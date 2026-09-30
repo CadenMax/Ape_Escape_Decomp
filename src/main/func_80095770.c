@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x8144];
-    u16 unk8144;
-} UnkEC410;
+#include "game.h"
 
 typedef struct {
     u8 pad0[4];
@@ -16,7 +12,7 @@ typedef struct {
     s32 unk20;
 } UnkF4E70;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern UnkF4E70 D_800F4E70;
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
@@ -78,7 +74,7 @@ s32 func_80095770(void) {
     Hud_DrawDigit_8005F7A0(0x34, vol + 0xD8, -1);
     f = 1;
     pitch = vol + 0xD8;
-    base = D_800EC410.unk8144;
+    base = D_800EC410.lives;
     lim = base - 1;
     if (D_800F4E70.unk10 != 0) {
         D_800F4E70.unk10--;

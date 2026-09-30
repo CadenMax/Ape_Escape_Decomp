@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -9,17 +10,6 @@ typedef struct {
     Tag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-    u8 pad8170[0x8262 - 0x8170];
-    s16 unk8262;
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -44,7 +34,7 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern u16 D_800B1970[];
@@ -58,7 +48,7 @@ void func_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     Scr *scr = (Scr *)0x1F800000;
     PolyFT4 *p;
     Tag *ot;
-    GfxCtx *gc;
+    Game *gc;
     s32 n, i, j;
     s32 a;
     s32 d;
@@ -78,13 +68,13 @@ void func_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     a = (gc->frame & 0xF) << 8;
     scr->c = func_8002FC40(a) * 48 >> 12;
     scr->s = func_8002FB70(a) * 48 >> 12;
-    if (!flag || ((pos->vy - gc->unk8262) >= 0 ? (pos->vy - gc->unk8262) : (gc->unk8262 - pos->vy)) >= 0x335) {
+    if (!flag || ((pos->vy - gc->cameraEye.vy) >= 0 ? (pos->vy - gc->cameraEye.vy) : (gc->cameraEye.vy - pos->vy)) >= 0x335) {
         n = 1;
     } else {
         n = 4;
     }
     p = (PolyFT4 *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     for (i = 0; i < n; i++) {
         for (j = -1; j < 2; j += 2) {
             scr->v.vx = pos->vx + scr->c * i * j;

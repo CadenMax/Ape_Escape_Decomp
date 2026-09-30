@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 type;
     s16 state;
     s16 unk4;
@@ -14,7 +15,7 @@ typedef struct {
     u8 pad12[6];
 } Obj;
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -25,18 +26,7 @@ typedef struct {
     u8 pad1A[0x1E];
 } Dev;
 
-typedef struct {
-    char pad0[0x8100];
-    s32 unk8100;
-    char pad8104[0x2A];
-    u16 unk812E;
-    char pad8130[0xE4];
-    Dev *unk8214;
-    char pad8218[0x10];
-    Obj *unk8228;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Dev *);
@@ -53,8 +43,8 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
 
     if (idx < 0)
         return -1;
-    o = &D_800EC410.unk8228[idx];
-    d = &D_800EC410.unk8214[o->unk4];
+    o = &D_800EC410.spawnEntries[idx];
+    d = &D_800EC410.roomObjs[o->unk4];
     switch (cmd) {
     case 0:
         break;
@@ -77,7 +67,7 @@ s32 func_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         if (o->state == 0) {
             o->state = 1;
             o->unk6 = o->unkA;
-            if (D_800EC410.unk812E == 0x29) {
+            if (D_800EC410.room == 0x29) {
                 Sound_PlaySEAt_80087AF8(0xAC, d);
                 func_8013D358(d->unk0, d->unk2, d->unk4);
             } else {

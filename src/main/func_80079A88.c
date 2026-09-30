@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x829E];
-    s16 unk829E;
-} Game;
+#include "game.h"
 
 extern Game D_800EC410;
 

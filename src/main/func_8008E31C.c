@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct OTag {
     u32 addr : 24;
@@ -10,20 +11,6 @@ typedef struct {
     u32 len : 8;
     u32 w[9];
 } Prim;
-
-typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    Prim *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct Unk800F5AC0 {
     u8 unk0;
@@ -39,7 +26,7 @@ typedef struct Unk800F5AC0 {
 } Unk800F5AC0;
 
 extern Unk800F5AC0 D_800F5AC0;
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 
 #define ADDPRIM(ot, p) \
     ((OTag *)(p))->addr = ((OTag *)(ot))->addr; \
@@ -71,9 +58,9 @@ void func_8008E31C(void) {
         x -= 0x80 / (D_800F5AC0.unk10 + 1);
     }
     y = 0x18;
-    v = D_800EC410.unk0;
+    v = D_800EC410.frame;
     p = D_800EC410.prim;
-    ot = &D_800EC410.buf[D_800EC410.bufIdx].ot[0];
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
     u = 0x1B - v % 28;
     for (j = 1; j >= 0; j--) {
         if (j == 0) {

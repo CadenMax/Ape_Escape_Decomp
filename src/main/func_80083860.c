@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct UnkStruct800EC410 {
-    u8 pad[0x8144];
-    u16 unk8144;
-} UnkStruct800EC410;
-
-extern UnkStruct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D2;
 extern u8 D_800B2970;
 
@@ -20,7 +16,7 @@ s32 func_80083860(void) {
     rnd = (D_800AE9D2 * 5) + 1;
     count = ((((u32)rnd >> 8) * 25) >> 6) + 1;
     D_800AE9D2 = rnd;
-    hp = D_800EC410.unk8144;
+    hp = D_800EC410.lives;
     if (D_800B2970 != 0) {
         return 5;
     }

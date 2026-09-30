@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Scr {
     u8 pad0[0x28];
@@ -44,14 +45,6 @@ typedef struct Fx {
     s16 unk20;
     s16 unk22;
 } Fx;
-
-typedef struct Game {
-    s32 unk0;
-    u8 pad4[0x80FC];
-    s32 unk8100;
-    u8 pad8104[0x56];
-    u16 unk815A;
-} Game;
 
 typedef struct Cam {
     u8 pad0[0x182];
@@ -266,7 +259,7 @@ void func_800987C0(void) {
         }
         g = &D_800F51E0_gadgets;
         g->unk8 = e;
-        ang = D_800EC410.unk0 << 8;
+        ang = D_800EC410.frame << 8;
         g->unkC = spawn(ang);
         ang += 0x514;
         g->unk10 = spawn(ang);

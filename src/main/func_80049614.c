@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Scratch {
     u16 unk0;
@@ -77,7 +78,7 @@ typedef struct Cam {
     u8 unk80;
 } Cam;
 
-typedef struct Game {
+typedef struct Unk800E6990 {
     u8 pad0[0x34];
     u16 unk34;
     u16 unk36;
@@ -87,25 +88,16 @@ typedef struct Game {
     u8 pad41[0x47 - 0x41];
     u8 unk47;
     u8 unk48;
-} Game;
-
-typedef struct Gfx {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x812E - 0x8104];
-    u16 unk812E;
-    u8 pad8130[0x8158 - 0x8130];
-    u16 unk8158;
-} Gfx;
+} Unk800E6990;
 
 typedef struct Pad {
     u8 pad0[0xA2];
     s8 unkA2;
 } Pad;
 
-extern Game D_800E6990_cameraCtl;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern s32 D_800E7980_viewMatrix[];
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
@@ -384,7 +376,7 @@ skip:
             cam->unk38 = 0x200;
         }
     }
-    if ((s16)sc->unkA > 0 && D_800EC410.unk812E != 7) {
+    if ((s16)sc->unkA > 0 && D_800EC410.room != 7) {
         sc->unkA = 0;
     }
     sc->unk0 = cam->unk12 + (func_8002FC40(cam->unk40) * cam->unk38 >> 12);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -13,7 +14,7 @@ typedef struct {
     s32 unk14;
 } StructB4DC0;
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -23,13 +24,8 @@ typedef struct {
     u8 pad[0x2C];
 } Item38;
 
-typedef struct {
-    u8 pad0[0x8214];
-    Item38 *unk8214;
-} StructC410;
-
 extern StructB4DC0 *D_800B4DC0;
-extern StructC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_80034B94(s16 arg0, s16 *arg1, u16 *arg2, u16 *arg3);
 extern s32 func_80034D50(s32 arg0, s32 arg1, s32 arg2, s16 *arg3);
@@ -52,9 +48,9 @@ void func_80034F18(u16 arg0, VECTOR *arg1) {
             arg1->vz = 0;
         }
     } else if (D_800B4DC0[arg0].unk0 & 1) {
-        arg1->vx = D_800B4DC0[arg0].unk4 + D_800EC410.unk8214[D_800B4DC0[arg0].unk10].unk0;
-        arg1->vy = D_800B4DC0[arg0].unk6 + D_800EC410.unk8214[D_800B4DC0[arg0].unk10].unk2 - D_800EC410.unk8214[D_800B4DC0[arg0].unk10].unk8;
-        arg1->vz = D_800B4DC0[arg0].unk8 + D_800EC410.unk8214[D_800B4DC0[arg0].unk10].unk4;
+        arg1->vx = D_800B4DC0[arg0].unk4 + D_800EC410.roomObjs[D_800B4DC0[arg0].unk10].unk0;
+        arg1->vy = D_800B4DC0[arg0].unk6 + D_800EC410.roomObjs[D_800B4DC0[arg0].unk10].unk2 - D_800EC410.roomObjs[D_800B4DC0[arg0].unk10].unk8;
+        arg1->vz = D_800B4DC0[arg0].unk8 + D_800EC410.roomObjs[D_800B4DC0[arg0].unk10].unk4;
     } else {
         arg1->vx = D_800B4DC0[arg0].unk4;
         arg1->vy = D_800B4DC0[arg0].unk6;

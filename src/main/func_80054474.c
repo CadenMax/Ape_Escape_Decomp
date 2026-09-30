@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Struct800EC410 {
-    u8 unk0[0x812C];
-    u16 unk812C;
-    u16 unk812E;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8013F408(void);
 extern void func_80140984(void);
@@ -18,7 +13,7 @@ extern void func_8013E02C(void);
 extern void func_80055348(void);
 
 void func_80054474(void) {
-    switch (D_800EC410.unk812C) {
+    switch (D_800EC410.level) {
     case 5:
         func_8013F408();
         break;
@@ -32,7 +27,7 @@ void func_80054474(void) {
         func_801405CC();
         break;
     case 21:
-        if (D_800EC410.unk812E < 0x3B) {
+        if (D_800EC410.room < 0x3B) {
             func_8013E150();
         } else {
             func_8013E074();

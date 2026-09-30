@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Target {
     u8 pad[0x2C];
@@ -33,14 +34,9 @@ typedef struct Obj {
     /* 0x2E */ u16 timer;
 } Obj;
 
-typedef struct GameState {
-    u8 pad[0x829E];
-    s16 unk829E;
-} GameState;
-
 extern Obj D_800B8DF0[];
 extern Player D_800EC2A0_player;
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 
 extern void Effect_Spawn_80069918(s32, void *);

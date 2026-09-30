@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef char *va_list;
 #define va_start(ap, last) (ap = (char *)&(last) + 4)
@@ -17,37 +18,13 @@ typedef struct {
 } Mode;
 
 typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    Mode *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxA;
-
-typedef struct {
-    u8 pad[0x82C2];
-    s16 unk82C2;
-} GfxB;
-
-typedef union {
-    GfxA a;
-    GfxB b;
-} Gfx;
-
-typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 } D_800DF898_t;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern D_800DF898_t D_800DF898;
 extern s32 D_800DF8BC;
 extern s32 D_800DF8C0;
@@ -70,8 +47,8 @@ void func_8008C7D0(s8 *fmt, ...) {
     s8 *s;
 
     width = 0;
-    ot = &D_800EC410.a.buf[D_800EC410.a.bufIdx].ot[0x1000];
-    if (D_800EC410.b.unk82C2 == 0) {
+    ot = (Tag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
+    if ((s16)D_800EC410.unk82C2 == 0) {
         return;
     }
     va_start(ap, fmt);
@@ -149,10 +126,10 @@ void func_8008C7D0(s8 *fmt, ...) {
             break;
         }
     }
-    p = D_800EC410.a.prim;
+    p = D_800EC410.prim;
     p->len = 1;
     p->code = (D_800DF8C0 & 0x9FF) | 0xE1000200;
     p->addr = ot->addr;
     ot->addr = (u32)p;
-    D_800EC410.a.prim = p + 1;
+    D_800EC410.prim = p + 1;
 }

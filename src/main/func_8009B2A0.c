@@ -1,13 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkArgSub { s32 x; } UnkArgSub;
 typedef struct UnkArg80039E70 {
     UnkArgSub *unk0;
     s8 unk4[0xC];
 } UnkArg80039E70;
-typedef struct UnkEC410Entry {
-    s8 unk0[16504];
-} UnkEC410Entry;
 typedef struct UnkE9D20 {
     s32 unk0[8];
 } UnkE9D20;
@@ -19,23 +17,16 @@ typedef struct Unk51E0 {
     u32 unk8;
 } Unk51E0;
 
-typedef struct UnkEC410 {
-    s8 unk0[0xC];
-    s32 unkC;
-    s8 unk10[0x70];
-    UnkEC410Entry unk80[1];
-} UnkEC410;
-
 extern Unk51E0 D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern UnkArg80039E70 D_800EC180;
 extern UnkArg80039E70 D_800EC240;
 extern UnkE9D20 D_800E9F00;
 extern s32 D_800E7DC0;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void func_8006CF50(void);
@@ -103,7 +94,7 @@ void func_8009B2A0(void) {
         p = &D_800EC180;
     }
     func_800161E0(p, &D_800E9F00, &D_800E7DC0);
-    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], &D_800E7DC0, p);
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, p);
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         func_8006CF50();
     }

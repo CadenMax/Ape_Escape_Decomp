@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Thing {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -29,12 +30,7 @@ typedef struct Arg {
     s16 unk16;
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8;
 extern RoomModel *D_800B4E24;
 
@@ -47,7 +43,7 @@ extern s32 func_80094B28(s32);
 s32 func_800944C0(Arg *a) {
     Thing *e;
 
-    e = &D_800EC410.unk8214[a->unk4];
+    e = &D_800EC410.roomObjs[a->unk4];
     switch (a->unk2) {
     case 0:
         if (D_800EC2F8 == a->unk4 || func_80094F3C(e) != 0) {
@@ -121,7 +117,7 @@ s32 func_8009476C(Arg *a) {
     Thing *e;
     s32 r;
 
-    e = &D_800EC410.unk8214[a->unk4];
+    e = &D_800EC410.roomObjs[a->unk4];
     switch (a->unk2) {
     case 0:
         r = func_80094B28(a->unkA);
@@ -165,7 +161,7 @@ s32 func_8009476C(Arg *a) {
 s32 func_80094930(Arg *a) {
     Thing *e;
 
-    e = &D_800EC410.unk8214[a->unk4];
+    e = &D_800EC410.roomObjs[a->unk4];
     e->unk18 = (e->unk18 & 0xFFF0) | 1;
     a->unk6 = 0;
     a->unk2 = a->unk14;
@@ -184,7 +180,7 @@ s32 func_80094930(Arg *a) {
 s32 func_800949F8(Arg *a) {
     Thing *e;
 
-    e = &D_800EC410.unk8214[a->unk4];
+    e = &D_800EC410.roomObjs[a->unk4];
     if (a->unk2 == 1) {
         func_80094C4C(a->unkA, e, &a->unkE);
         if (e->unk32 >= a->unkC * 2) {

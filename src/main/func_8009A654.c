@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkArgSub UnkArgSub;
 
@@ -7,21 +8,9 @@ typedef struct UnkArg80039E70 {
     s8 unk4[0xC];
 } UnkArg80039E70;
 
-typedef struct UnkEC410Entry {
-    s8 unk0[16504];
-} UnkEC410Entry;
-
 typedef struct UnkE9D20 {
     s32 unk0[8];
 } UnkE9D20;
-
-typedef struct UnkEC410 {
-    s32 unk0;
-    s8 pad4[8];
-    s32 unkC;
-    s8 pad10[0x70];
-    UnkEC410Entry unk80[1];
-} UnkEC410;
 
 typedef struct UnkEC140 {
     UnkArgSub *unk0;
@@ -35,13 +24,13 @@ typedef struct Unk9A654 {
     s16 unk2;
 } Unk9A654;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern UnkEC140 D_800EC140;
 extern s32 D_800E7DC0[];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
-extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
 extern void func_8002FB20(s32);
 extern void func_8002FB50(s32);
 extern void func_80031250(s32, SVECTOR *, SVECTOR *);
@@ -59,12 +48,12 @@ void func_8009A654(MATRIX *arg0, s32 arg1, Unk9A654 *arg2, s32 arg3) {
     VECTOR sp38;
     VECTOR sp48;
     SVECTOR sp58;
-    UnkEC410Entry *entry;
+    u32 *entry;
     s32 x;
     s32 y;
     s32 z;
 
-    entry = &D_800EC410.unk80[D_800EC410.unkC];
+    entry = D_800EC410.db[D_800EC410.bufIdx].ot;
     func_800161E0((UnkArg80039E70 *)&D_800EC140, (UnkE9D20 *)arg0, D_800E7DC0);
     Model_Draw_80017CF4(entry, D_800E7DC0, (UnkArg80039E70 *)&D_800EC140);
     func_8002FB20(arg1);

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -37,22 +38,13 @@ typedef struct {
 } Vec3s;
 
 typedef struct {
-    s32 unk0;
-    char pad4[0x8128];
-    u16 unk812C;
-    u16 unk812E;
-    char pad8130[0x170];
-    s16 unk82A0;
-} Struct800EC410;
-
-typedef struct {
     char pad0[0x24];
     s32 unk24;
     s32 unk28;
     s32 unk2C;
 } Struct800F5AE0;
 
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Struct800F5AE0 D_800F5AE0_rcCar;
 extern Struct72E2C *D_800B2198;
@@ -101,12 +93,12 @@ s32 func_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
             if (arg0->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
-                D_800EC410.unk812E != 0x44) {
-                if (D_800EC410.unk812C != 0x20) {
+                D_800EC410.room != 0x44) {
+                if (D_800EC410.level != 0x20) {
                     Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);
-                    if (D_800EC410.unk0 & 1) {
+                    if (D_800EC410.frame & 1) {
                         func_80011F6C(0xD);
                     } else {
                         func_80011F6C(0xF);

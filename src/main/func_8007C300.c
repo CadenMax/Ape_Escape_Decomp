@@ -1,17 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
-
-typedef struct UnkEC410 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x80 - 0x10];
-    UnkEC410Entry unk80[1];
-    u8 pad40F8[0x8100 - 0x40F8];
-    s32 unk8100;
-} UnkEC410;
 
 typedef struct Unk800F51E0 {
     u8 pad0[0x54];
@@ -51,7 +43,7 @@ typedef struct Unk800EC300 {
     /* 0x08 */ s32 unk8[38];
 } Unk800EC300;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Unk800EC300 D_800EC300;
 extern s32 D_800E7DC0[];
 extern Unk800F51E0 D_800F51E0_gadgets;
@@ -80,7 +72,7 @@ void func_8007C300(void) {
     func_80014D90(p);
     func_80015524(p, 3);
     Model_ProjectVerts_80016A80(p);
-    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, p);
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
     func_8007BD98();
     if (D_800F5234 >= 13) {
         if ((D_800F5234 % 5) == 0) {

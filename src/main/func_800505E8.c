@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "zako.h"
 
 typedef struct {
@@ -43,22 +44,12 @@ typedef struct {
 } Hdr;
 
 typedef struct {
-    u8 pad0[0x812C];
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[4];
-    u8 unk8134;
-    u8 pad8135[0x824C - 0x8135];
-    Hdr *unk824C;
-} Unk800EC410;
-
-typedef struct {
     u8 pad0[0x28];
     s32 unk28;
 } Unk800EC060;
 
 extern Unk800EC060 D_800EC060;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Unk800E7890 D_800E7890_zakoCtl;
 extern Unk800E7860 D_800E7860;
 extern Zako D_800E6A20_zako[];
@@ -119,7 +110,7 @@ void func_800505E8(void) {
         D_800E7870[i] = -1;
     }
     func_8005880C();
-    hdr = D_800EC410.unk824C;
+    hdr = D_800EC410.zakoData;
     if (hdr->magic != 0x44455A2E) {
         return;
     }
@@ -138,12 +129,12 @@ void func_800505E8(void) {
             D_800E7890_zakoCtl.unk10++;
         }
     }
-    if (D_800EC410.unk8134 == 0xD) {
+    if (D_800EC410.exitReason.b == 0xD) {
         func_800509C4();
         return;
     }
     o = D_800E6A20_zako;
-    idx = D_800EC410.unk812E - Level_FirstRoom_8009772C(D_800EC410.unk812C);
+    idx = D_800EC410.room - Level_FirstRoom_8009772C(D_800EC410.level);
     if (idx >= 8) {
         func_800A3800(&D_800A5040);
         idx = 0;

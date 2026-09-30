@@ -1,9 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
-extern u16 D_800EC410[];
+extern Game D_800EC410;
 
 s32 func_8005AB20(void) {
-    u16 v = D_800EC410[0x4097];
+    u16 v = D_800EC410.room;
 
     if (v == 0x44) {
         return 1;

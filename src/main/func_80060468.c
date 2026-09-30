@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -9,20 +10,6 @@ typedef struct {
     u16 clut;
     u32 wh;
 } Prim;
-
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    Prim *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
 
 typedef struct {
     u8 pad0[0x1C];
@@ -37,7 +24,7 @@ typedef struct {
     u8 unk7C;
 } Actor;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Rec *D_800B4DB0;
 extern char D_800B02F4[];
 extern char D_800B02FC[];
@@ -87,13 +74,13 @@ void func_80060468(Actor *arg0) {
     func_8008231C(r->unk6A, (0x180 - func_800822C4(r->unk6A)) / 2, 0xC8, 2);
 
     p = D_800EC410.prim;
-    ot = &D_800EC410.buf[D_800EC410.index].ot[4096];
+    ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[4096];
     p->len = 5;
     p->mode = 0xE100023A;
     p->code = 0x67;
     p->wh = 0x180018;
     p->xy = 0x100020;
-    p->u = (D_800EC410.flags & 0x10) ? 0 : 0x18;
+    p->u = (D_800EC410.frame & 0x10) ? 0 : 0x18;
     p->v = 0xA8;
     p->clut = 0x75EB;
     addPrim24(ot, p);

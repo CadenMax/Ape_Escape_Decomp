@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "tag24.h"
 
 typedef struct {
@@ -10,23 +11,7 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    PolyF4 *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[1];
-    u8 pad2[0x813A - 0x40F8];
-    s16 unk813A;
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern PolyF4 *D_800EC414;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -77,7 +62,7 @@ s32 func_80079F2C(void) {
         p->y2 = ((c * r) >> 12) + 0x80;
         p->x3 = ((ns * nr) >> 12) + 0xC0;
         p->y3 = ((nc * nr) >> 12) + 0x80;
-        ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
+        ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx] + 0x4000);
         addp1(ot, p);
         p++;
         s = ns;

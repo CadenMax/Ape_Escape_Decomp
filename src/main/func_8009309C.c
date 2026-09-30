@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Slot8009309C {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s32 unk4;
@@ -23,16 +24,7 @@ typedef struct Arg8009309C {
     s16 unkE;
 } Arg8009309C;
 
-typedef struct Global8009309C {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x54];
-    u16 unk8158;
-    u8 pad815A[0xCE];
-    Slot8009309C *unk8228;
-} Global8009309C;
-
-extern Global8009309C D_800EC410;
+extern Game D_800EC410;
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 func_8009309C(Arg8009309C *arg0) {
@@ -45,7 +37,7 @@ s32 func_8009309C(Arg8009309C *arg0) {
     }
     switch (arg0->unk2) {
     case 0:
-        p = &D_800EC410.unk8228[idx];
+        p = &D_800EC410.spawnEntries[idx];
         if ((p->unk16 >= arg0->unkA) && (D_800EC410.unk8158 == 8)) {
             arg0->unk2 = 1;
         }

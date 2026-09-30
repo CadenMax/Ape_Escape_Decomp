@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk93030 {
     s16 unk0;
@@ -14,24 +15,19 @@ typedef struct Unk93030 {
     s16 unk14;
 } Unk93030;
 
-typedef struct UnkEntry93030 {
+typedef struct SpawnEntry {
     u8 pad[0x16];
     s16 unk16;
 } UnkEntry93030;
 
-typedef struct UnkEC410 {
-    u8 pad[0x8228];
-    UnkEntry93030 *unk8228;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 s32 func_80093030(Unk93030 *arg0) {
     UnkEntry93030 *p;
 
     arg0->unk6 = 0;
     if (arg0->unk14 == 0) {
-        p = D_800EC410.unk8228 + arg0->unk8;
+        p = D_800EC410.spawnEntries + arg0->unk8;
         if (p->unk16 < arg0->unkA) {
             arg0->unk2 = 0;
         } else {

@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct UnkEC410 {
-    u32 unk0;
-    u8 pad4[0x8154];
-    u16 unk8158;
-} UnkEC410;
+#include "game.h"
 
 typedef struct UnkB4E30 {
     u8 pad0[0x86];
@@ -12,7 +7,7 @@ typedef struct UnkB4E30 {
 } UnkB4E30;
 
 extern s16 D_800EC388;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern UnkB4E30 *D_800B4E30;
 
 extern s32 func_8009B880(void);
@@ -32,7 +27,7 @@ void func_80067B50(void) {
     }
 
     if (var_s0 < 0) {
-        temp = D_800EC410.unk0;
+        temp = D_800EC410.frame;
         switch (temp - ((temp / 120) * 120)) {
         case 0:
             var_s0 = 0;

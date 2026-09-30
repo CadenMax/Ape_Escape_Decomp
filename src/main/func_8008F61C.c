@@ -1,11 +1,12 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     u16 x, y, z;
 } Vec16_3_8F61C;
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -23,7 +24,7 @@ typedef struct {
     char pad2A[0xE];
 } Entity8F61C;
 
-typedef struct {
+typedef struct SpawnEntry {
     char pad0[0x16];
     s16 unk16;
 } Item8F61C;
@@ -41,14 +42,7 @@ typedef struct {
     s16 unk12;
 } Arg8F61C;
 
-typedef struct {
-    char pad0[0x8214];
-    Entity8F61C *unk8214;
-    char pad8218[0x10];
-    Item8F61C *unk8228;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Entity8F61C *);
@@ -69,15 +63,15 @@ s32 func_8008F61C(Arg8F61C *arg0) {
     s32 res;
 
     sum = 0;
-    ent = &D_800EC410.unk8214[arg0->unk4];
+    ent = &D_800EC410.roomObjs[arg0->unk4];
     idx0 = arg0->unkE;
     if (idx0 >= 0) {
-        item = &D_800EC410.unk8228[idx0];
+        item = &D_800EC410.spawnEntries[idx0];
         sum = item->unk16;
     }
     idx1 = arg0->unk10;
     if (idx1 >= 0) {
-        item = &D_800EC410.unk8228[idx1];
+        item = &D_800EC410.spawnEntries[idx1];
         sum += item->unk16;
     }
 

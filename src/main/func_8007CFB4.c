@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -19,16 +20,7 @@ typedef struct {
     u8 pad4[0x4074];
 } UnkEntry;
 
-typedef struct {
-    u32 unk0;
-    PolyF3x *unk4;
-    u32 unk8;
-    s32 unkC;
-    u8 pad10[0x74];
-    UnkEntry unk84[1];
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern PolyF3x *D_800EC414;
 extern void *D_800F52B0[32];
 extern u8 D_800E7980_viewMatrix[];
@@ -46,7 +38,7 @@ void func_8007CFB4(void) {
     s32 x;
     s32 y;
 
-    poly = D_800EC410.unk4;
+    poly = D_800EC410.prim;
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     for (i = 0; i < 0x20; i++) {
@@ -65,10 +57,10 @@ void func_8007CFB4(void) {
             poly->y1 = y - 8;
             poly->x2 = x + 8;
             poly->y2 = y - 8;
-            idx = D_800EC410.unkC;
-            entries = D_800EC410.unk84;
+            idx = D_800EC410.bufIdx;
+            entries = (UnkEntry *)&D_800EC410.db[0].ot[1];
             poly->addr = entries[idx].ot.addr;
-            entries[D_800EC410.unkC].ot.addr = (u32)poly;
+            entries[D_800EC410.bufIdx].ot.addr = (u32)poly;
             poly++;
         }
     }

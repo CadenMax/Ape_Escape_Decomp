@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -21,17 +22,6 @@ typedef struct Struct800EC2A0 {
     s32 unk2C;
 } Struct800EC2A0;
 
-typedef struct Struct800EC410 {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u16 unk812A;
-    u16 unk812C;
-    u8 pad812E[0x8260 - 0x812E];
-    Vec3s16 unk8260;
-    u16 pad8266;
-    Vec3s16 unk8268;
-} Struct800EC410;
-
 typedef struct Struct800F51E0 {
     u8 pad0[0xA0];
     u8 unkA0;
@@ -41,7 +31,7 @@ typedef struct Struct800F51E0 {
 
 extern Struct800EC2C4 D_800EC2C4;
 extern u8 D_800EC2BC;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct800F51E0 D_800F51E0_gadgets;
 extern u8 D_800E69D6;
 
@@ -61,7 +51,7 @@ void func_8007AAF8(void) {
     case 1:
         if (D_800F51E0_gadgets.unkA1 != 0) {
             mode = 2;
-            if (D_800EC410.unk812C != 0x20 && D_800EC410.unk8128 != 0x13) {
+            if (D_800EC410.level != 0x20 && D_800EC410.gameMode != 0x13) {
                 D_800F51E0_gadgets.unkA1--;
             }
         }
@@ -69,16 +59,16 @@ void func_8007AAF8(void) {
     case 2:
         if (D_800F51E0_gadgets.unkA2 != 0) {
             mode = 3;
-            if (D_800EC410.unk812C != 0x20 && D_800EC410.unk8128 != 0x13) {
+            if (D_800EC410.level != 0x20 && D_800EC410.gameMode != 0x13) {
                 D_800F51E0_gadgets.unkA2--;
             }
         }
         break;
     }
     if (D_800E69D6 == 1) {
-        sp18.x = D_800EC410.unk8268.x - D_800EC410.unk8260.x;
-        sp18.y = D_800EC410.unk8268.y - D_800EC410.unk8260.y;
-        sp18.z = D_800EC410.unk8268.z - D_800EC410.unk8260.z;
+        sp18.x = D_800EC410.cameraAt.vx - D_800EC410.cameraEye.vx;
+        sp18.y = D_800EC410.cameraAt.vy - D_800EC410.cameraEye.vy;
+        sp18.z = D_800EC410.cameraAt.vz - D_800EC410.cameraEye.vz;
         func_80030200(&sp18, &sp18);
         func_80085700(&D_800EC2BC, &sp18, mode);
     } else {

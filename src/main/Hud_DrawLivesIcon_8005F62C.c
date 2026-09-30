@@ -18,7 +18,7 @@ static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot
 void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     Game *g = &D_800EC410;
     Packet *p = g->prim;
-    u32 *ot = &D_800EC410.db[0].unk4070 + D_800EC410.bufIdx * (sizeof(DrawBuffer) / 4);
+    u32 *ot = &D_800EC410.db[0].otTerm + D_800EC410.bufIdx * (sizeof(DrawBuffer) / 4);
 
     p->len = 5;
     ((u8 *)&p->color)[3] = 0x67;

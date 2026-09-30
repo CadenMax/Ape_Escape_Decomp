@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Box {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -23,15 +24,6 @@ typedef struct Box {
     u8 pad30[0x38 - 0x30];
 } Box;
 
-typedef struct Big {
-    u8 pad0[0x8214];
-    Box *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    s16 unk828C;
-    u8 pad828E[0x829C - 0x828E];
-    s16 unk829C;
-} Big;
-
 typedef struct Out {
     u16 unk0;
     s16 unk2;
@@ -48,7 +40,7 @@ typedef struct Out {
     s16 unk18;
 } Out;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 s32 func_80079858(s32 x, s32 y, s32 z) {
     Out *out;
@@ -79,8 +71,8 @@ s32 func_80079858(s32 x, s32 y, s32 z) {
     out->unk16 = 0;
     out->unk18 = 0;
     D_800EC410.unk829C = -1;
-    for (i = D_800EC410.unk828C - 1; i >= 0; i--) {
-        box = &D_800EC410.unk8214[i];
+    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
+        box = &D_800EC410.roomObjs[i];
         fl = box->unk12;
         f = fl;
         if ((f & 0xFF) != 9) continue;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     char unk0[2];
@@ -10,18 +11,13 @@ typedef struct {
     s16 unk10;
 } UnkA80090740;
 
-typedef struct {
+typedef struct RoomObj {
     char unk0[0xE];
     s16 unkE;
     char unk10[0x28];
 } UnkB80090740;
 
-typedef struct {
-    char unk0[0x8214];
-    UnkB80090740 *unk8214;
-} UnkEC41080090740;
-
-extern UnkEC41080090740 D_800EC410;
+extern Game D_800EC410;
 
 extern void Sound_PlaySEAt_80087AF8(s32, UnkB80090740 *);
 extern void func_8008FD10(s16, UnkA80090740 *);
@@ -31,7 +27,7 @@ extern s32 func_80090834(s32, UnkB80090740 *);
 s32 func_80090740(UnkA80090740 *arg0) {
     UnkB80090740 *sp;
 
-    sp = &D_800EC410.unk8214[arg0->unk4];
+    sp = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (func_80090834(1, sp) != 0) {

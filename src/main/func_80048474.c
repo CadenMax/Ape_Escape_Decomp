@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Actor {
     u8 pad0[4];
@@ -36,19 +37,12 @@ typedef struct Unk800E53E0 {
     s32 unk160;
 } Unk800E53E0;
 
-typedef struct Unk800EC410 {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u8 pad8130[0x28];
-    u16 unk8158;
-} Unk800EC410;
-
 extern u8 D_800E69C2;
 extern u8 D_800E69D6;
 extern Unk800E53E0 D_800E53E0;
 extern Unk800E6990 D_800E6990_cameraCtl;
 extern Player D_800EC2A0_player;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Entity *D_800B4E00_cameras;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -77,7 +71,7 @@ void func_80048474(Actor *arg0) {
         }
     } else if (func_8004D124() == 0) {
         if (D_800E53E0.unk158 & D_800E53E0.unk160 & 1) {
-            if (D_800EC410.unk812E == 0x13 || D_800EC410.unk812E == 0x24) {
+            if (D_800EC410.room == 0x13 || D_800EC410.room == 0x24) {
                 func_800489AC();
             } else {
                 state = D_800EC410.unk8158;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkStruct800BF730 {
     s16 unk0;
@@ -9,7 +10,7 @@ typedef struct UnkStruct800BF730 {
 } UnkStruct800BF730;
 
 extern UnkStruct800BF730 D_800BF730_sound;
-extern s32 D_800EC410[];
+extern Game D_800EC410;
 
 extern s16 func_800A1E90(s16, s32);
 extern void func_800A2508(s16, s16);
@@ -18,7 +19,7 @@ s32 func_80087460(void) {
     s16 temp_v0;
     s32 temp_a1;
 
-    temp_a1 = D_800EC410[0x208E];
+    temp_a1 = D_800EC410.unk8238;
     if ((temp_a1 == 0) || (D_800BF730_sound.unk2 < 0)) {
         return -1;
     }

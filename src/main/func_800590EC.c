@@ -1,23 +1,10 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -28,7 +15,7 @@ typedef struct {
     u32 xy3;
 } PolyF4;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800EC3F0;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -79,7 +66,7 @@ void func_800590EC(VECTOR *pos, s32 w, s32 h) {
         p->xy1 = sxy[1];
         p->xy2 = sxy[2];
         p->xy3 = sxy[3];
-        ot = D_800EC410.buf[idx].ot;
+        ot = (Tag *)D_800EC410.db[idx].ot;
         p->tag.addr = ot[otz].addr;
         ot[otz].addr = (u32)p;
         p++;

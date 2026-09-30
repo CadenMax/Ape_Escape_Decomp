@@ -24,7 +24,7 @@ extern Pos D_800B02C0[];
 void Hud_DrawCookies_8005E4D8(void) {
     s32 i;
     Packet *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
 
     for (i = D_800EC388 - 1; i >= 0; i--) {
         p->len = 5;

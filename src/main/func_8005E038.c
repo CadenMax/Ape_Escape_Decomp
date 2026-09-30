@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 tag;
@@ -7,24 +8,15 @@ typedef struct {
     s16 w, h;
 } TILE;
 
-typedef struct {
-    s32 unk0;
-    TILE *unk4;
-    s32 unk8;
-    s32 unkC;
-    s8 unk10[0x70];
-    u32 unk80[2][0x101E];
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern TILE *D_800EC414;
 
 void func_8005E038(s32 arg0) {
     TILE *p;
     u32 *ot;
 
-    p = D_800EC410.unk4;
-    ot = D_800EC410.unk80[D_800EC410.unkC];
+    p = D_800EC410.prim;
+    ot = D_800EC410.db[D_800EC410.bufIdx].ot;
 
     ((u8 *)p)[3] = 3;
     p->code = 0x60;

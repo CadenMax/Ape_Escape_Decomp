@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
@@ -16,14 +17,10 @@ typedef struct Unk4DC0 {
     u8 padC[0xC];
 } Unk4DC0;
 
-typedef struct {
-    u32 unk0;
-} Gfx;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern Unk4DB8 *D_800B4DB8;
 extern Unk4DC0 *D_800B4DC0;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern u32 D_800AEC40;
 extern s8 D_800AECE8[];
 extern s8 D_800AECEC[];
@@ -136,7 +133,7 @@ void func_8003CDA4(void) {
         D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->posZ;
     } else {
         D_800B4DC8_curMonkey->destDist = func_8003475C(&D_800B4DC8_curMonkey->posX, (s32 *)&D_800B4DC8_curMonkey->dest);
-        if (D_800EC410.unk0 % 300 == 0) {
+        if (D_800EC410.frame % 300 == 0) {
             m = func_80032E50() * func_80032E50();
             if (m % 300 == 0) {
                 D_800AECE8[D_800B4DC8_curMonkey->nearSlot] = -D_800AECE8[D_800B4DC8_curMonkey->nearSlot];

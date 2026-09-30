@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "gte_extra.h"
+#include "game.h"
 
 /* DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style) */
 #define gte_SetDQ40( ) __asm__ volatile (  \
@@ -48,15 +49,10 @@ typedef struct {
     u8 unk14B;
 } Base;
 
-typedef struct {
-    u8 pad0[8];
-    void *unk8;
-} Gfx;
-
 extern Base D_800BBD10;
 extern Obj D_800BBD14;
 extern Obj D_800BBD84;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern void func_8002FB20(MATRIX *);
@@ -83,7 +79,6 @@ void func_80071A58(void) {
     s32 x, y;
     s32 flag;
     Base *b;
-    u8 *g;
 
     n = D_800BBD10.count;
     if (n == 0) {
@@ -159,7 +154,7 @@ void func_80071A58(void) {
                 func_80014824(&e->rot, o->unk14);
                 Model_PoseBones_800157A0(o, 1);
                 Model_ProjectVerts_80016A80(o);
-                func_80017DB4(D_800EC410.unk8, D_800E7DC0, o, flag);
+                func_80017DB4(D_800EC410.ot, D_800E7DC0, o, flag);
                 func_8001F624(&o->x, e->pos.vy, 0x40, 0);
             }
         }
@@ -167,8 +162,7 @@ void func_80071A58(void) {
     if (D_800BBD10.unk149 == 2 && func_8007165C() == 1) {
         func_8007BCFC();
         func_80071614();
-        g = (u8 *)&D_800EC410;
-        *(s32 *)(g + 0x8100) = 0;
+        D_800EC410.unk8100 = 0;
     }
     b = &D_800BBD10;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {

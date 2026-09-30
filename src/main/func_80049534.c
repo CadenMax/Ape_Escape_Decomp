@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     u16 x;
@@ -32,15 +33,10 @@ typedef struct {
     u8 unk44[0x6C];   /* 0x44 */
 } UnkB4E00;
 
-typedef struct {
-    u8 unk0[0x8260];   /* 0x0000 */
-    UnkVec4 unk8260;   /* 0x8260 */
-} UnkEC410;
-
 extern u8 D_800E69A8;
 extern UnkB4E00 *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
@@ -52,7 +48,7 @@ void func_80049534(void) {
     p = &D_800B4E00_cameras[D_800E69A8];
     p->unk33 = 1;
     p->unk32 = 0;
-    p->unkA = D_800EC410.unk8260;
+    *(SVECTOR *)&p->unkA = D_800EC410.cameraEye;
     p->unk30 = 0;
     p->unk38 = 0x460;
     p->unk4 = 0x460;

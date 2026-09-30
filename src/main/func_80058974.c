@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -39,16 +40,7 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 
-typedef struct {
-    u32 unk0;
-    Line *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Unk7890 D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7980_viewMatrix[];
@@ -115,7 +107,7 @@ void func_80058974(void) {
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
     p = D_800EC410.prim;
-    b = &D_800EC410.buf[D_800EC410.bufIdx];
+    b = (DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot;
     for (i = 0; i < D_800E7890_zakoCtl.unk10; i++) {
         m = &D_800E6A20_zako[i];
         if (!((m->flags.w >> 4) & 1)) {

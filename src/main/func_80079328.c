@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct RoomObj {
     s16 x;
     s16 y;
     s16 z;
@@ -24,17 +25,8 @@ typedef struct Pos {
     s16 unk34;
 } Pos;
 
-typedef struct GameState {
-    u8 pad0[0x8158];
-    u16 unk8158;
-    u8 pad815A[0x8214 - 0x815A];
-    Ent *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    u16 unk828C;
-} GameState;
-
 extern Player D_800EC2A0_player;
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern s32 *D_800B2194;
 extern s32 func_8004FFE8(s16, s16 *, s32 *, s32 *);
 extern s32 func_800500F8(s16, s16 *, s32 *, s32 *);
@@ -45,7 +37,7 @@ s32 func_80079328(Pos *pos, s16 mode) {
     s32 *out = (s32 *)0x1F8000F0;
     s32 *d = (s32 *)0x1F8000FC;
     s32 *r = (s32 *)0x1F800108;
-    GameState *g;
+    Game *g;
     Ent *e;
     s16 i;
     u16 f;
@@ -63,8 +55,8 @@ s32 func_80079328(Pos *pos, s16 mode) {
         return 0;
     }
     g = &D_800EC410;
-    for (i = g->unk828C - 1; i >= 0; i--) {
-        e = &g->unk8214[i];
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
+        e = &g->roomObjs[i];
         if ((e->unk18 & 0xF) == 3) {
             continue;
         }

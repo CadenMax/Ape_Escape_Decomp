@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct P2 {
     s16 x;
@@ -27,16 +28,11 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-typedef struct Thing {
+typedef struct RoomObj {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1A[0x38 - 0x1A];
 } Thing;
-
-typedef struct Big {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-} Big;
 
 typedef struct Obj {
     s16 unk0;
@@ -47,7 +43,7 @@ typedef struct Obj {
 } Obj;
 
 extern Player D_800EC2A0_player;
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -61,7 +57,7 @@ extern void func_80066F4C(SVECTOR *, s32);
 s32 func_80093820(Obj *o) {
     Thing *e;
 
-    e = &D_800EC410.unk8214[o->unk4];
+    e = &D_800EC410.roomObjs[o->unk4];
     e->unk18 |= 0x8000;
     o->unk2 = 0;
     o->unk6 = 0;
@@ -72,7 +68,7 @@ s32 func_80093868(Obj *o) {
     Thing *e;
     SVECTOR v;
 
-    e = &D_800EC410.unk8214[o->unk4];
+    e = &D_800EC410.roomObjs[o->unk4];
     switch (o->unk2) {
     case 0:
         if (func_80093928(o->unk8, e, &v) != 0) {

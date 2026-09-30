@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Item {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -21,7 +22,7 @@ typedef struct Item {
     s32 unk20[6];
 } Item;
 
-typedef struct Node {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -36,14 +37,7 @@ typedef struct Node {
     s16 unk16;
 } Node;
 
-typedef struct UnkEC410 {
-    u8 unk0[0x8214];
-    Item *items;
-    u8 unk8218[0x10];
-    Node *nodes;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 s32 func_80090310(Node *arg0);
@@ -57,20 +51,20 @@ s32 func_80090310(Node *arg0) {
         return 0;
     }
 
-    item = &D_800EC410.items[idx];
+    item = &D_800EC410.roomObjs[idx];
     arg0->unk2 = 1;
     if (item->unkE >= 0) {
         D_800B4E24[item->unkE].areaMask = 0xFFFF;
     }
     item->unk18 = (item->unk18 & 0xFFF0) | 2;
     if (arg0->unkE >= 0) {
-        func_80090310(&D_800EC410.nodes[arg0->unkE]);
+        func_80090310(&D_800EC410.spawnEntries[arg0->unkE]);
     }
     if (arg0->unk10 >= 0) {
-        func_80090310(&D_800EC410.nodes[arg0->unk10]);
+        func_80090310(&D_800EC410.spawnEntries[arg0->unk10]);
     }
     if (arg0->unk12 >= 0) {
-        func_80090310(&D_800EC410.nodes[arg0->unk12]);
+        func_80090310(&D_800EC410.spawnEntries[arg0->unk12]);
     }
     arg0->unkE = item->unk0;
     arg0->unk10 = item->unk2;

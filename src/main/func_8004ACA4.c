@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Actor {
     u8 pad0[0xC];
@@ -48,15 +49,10 @@ typedef struct {
     s32 unk158;
 } Struct800E53E0;
 
-typedef struct {
-    u8 pad0[0x8158];
-    u16 unk8158;
-} Struct800EC410;
-
 extern Struct800E6990 D_800E6990_cameraCtl;
 extern Struct800E53E0 D_800E53E0;
 extern Player D_800EC2A0_player;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Actor *D_800B4E00_cameras;
 
 extern void Matrix_Identity_8004639C(MATRIX *);

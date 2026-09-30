@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Thing {
     u8 pad0[0xA];
@@ -18,13 +19,8 @@ typedef struct Ctl {
     u8 unk38;
 } Ctl;
 
-typedef struct Big {
-    u8 pad0[0x8100];
-    u32 unk8100;
-} Big;
-
 extern Ctl D_800E6990_cameraCtl;
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 void func_800476B0(s32 arg0, s32 arg1, s32 arg2) {
     Thing *p = D_800E6990_cameraCtl.unk8;

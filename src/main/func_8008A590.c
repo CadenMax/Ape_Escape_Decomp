@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Thing {
     s16 unk0;
@@ -42,14 +43,9 @@ typedef struct {
     s32 unk70;
 } RcCar;
 
-typedef struct {
-    u8 pad[0x812E];
-    u16 unk812E;
-} Unk800EC410;
-
 extern Player D_800EC2A0_player;
 extern RcCar D_800F5AE0_rcCar;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern void func_8013FC18(s16, s16);
 extern void func_800476B0(s16, s16, s16);
 extern s32 func_80043420(s32, s32, s32);
@@ -90,7 +86,7 @@ s32 func_8008A590(Thing *a) {
         func_8013FC18(dx, dz);
         break;
     case 0x300:
-        if (D_800EC410.unk812E == 0x1D) {
+        if (D_800EC410.room == 0x1D) {
             func_8013FC18(dx, dz);
         }
         if ((p->stateFlags & 0xF0) == 0x80) {

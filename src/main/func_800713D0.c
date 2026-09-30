@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct { s16 x, y, z; } Vec3s;
 
@@ -17,18 +18,11 @@ typedef struct {
 
 typedef struct { u8 d[0x4078]; } ObjBig;
 
-typedef struct {
-    /* 0x00 */ u8 unk0[0xC];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 unk10[0x70];
-    /* 0x80 */ ObjBig arr[1];
-} EcStruct;
-
 extern Debris D_800BB9E0[12];
 extern RoomModel *D_800B4E24;
 extern MATRIX D_800E7DC0;
 extern MATRIX D_800E7980_viewMatrix;
-extern EcStruct D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8002FCE0(SVECTOR *rot, MATRIX *m);
 extern void func_80031850(MATRIX *a, MATRIX *b, MATRIX *out);
@@ -59,7 +53,7 @@ void func_800713D0(void) {
         func_80031850(&sp10, &p->mtx, &sp10);
         func_8002FF70(&D_800E7980_viewMatrix, &sp10, &sp10);
         func_8001610C(&D_800B4E24[p->index], &sp10, &D_800E7DC0);
-        func_80017E7C(&D_800EC410.arr[D_800EC410.unkC], &D_800E7DC0, &D_800B4E24[p->index]);
+        func_80017E7C((ObjBig *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800B4E24[p->index]);
 
         p->rot.vx += p->rotVel.vx;
         p->rot.vy += p->rotVel.vy;

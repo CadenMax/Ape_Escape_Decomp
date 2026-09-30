@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -48,15 +49,6 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u32 flags;
-    PolyFT4 *prim;
-    Tag *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-typedef struct {
     union { struct { s16 x; s16 y; } s; u32 xy; } u;
     s32 z;
 } Out;
@@ -68,7 +60,7 @@ typedef struct {
 extern Elem D_800B8DF0[];
 extern Model D_800F4CF0[];
 extern s32 D_800E7DC0;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void *func_800A3820(void *, s32, s32);
@@ -121,7 +113,7 @@ void func_80059B74(void) {
             m.t[2] = e->z;
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             func_800161E0(&D_800F4CF0[e->model], &m, &D_800E7DC0);
-            Model_Draw_80017CF4(&D_800EC410.buf[D_800EC410.index], &D_800E7DC0, &D_800F4CF0[e->model]);
+            Model_Draw_80017CF4((DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0, &D_800F4CF0[e->model]);
             continue;
         }
         func_8002FB20(&D_800E7980_viewMatrix);
@@ -143,7 +135,7 @@ void func_80059B74(void) {
         xl = x0 & 0xFFFF; x1 = x0 + w;
         y0 = y - h;
         o.u.xy = (y0 << 16) | xl;
-        ot = D_800EC410.buf[D_800EC410.index].ot;
+        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         p->len = 9;
         p->code = 0x2D000000;
         p->xy0 = o.u.xy;

@@ -1,16 +1,12 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Struct80084990 {
     u8 unk0;
     u8 unk1;
 } Struct80084990;
 
-typedef struct UnkD_800EC410 {
-    u8 pad[0x8172];
-    s16 unk8172;
-} UnkD_800EC410;
-
-extern UnkD_800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct80084990 *func_800963C8(void);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 

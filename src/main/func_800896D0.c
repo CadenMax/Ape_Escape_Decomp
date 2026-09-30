@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -7,7 +8,7 @@ typedef struct Vec3s16 {
     s16 z;
 } Vec3s16;
 
-typedef struct Thing {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -38,12 +39,7 @@ typedef struct Thing {
     s16 unk36;
 } Thing;
 
-typedef struct {
-    u8 pad[0x8214];
-    Thing *unk8214;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -73,9 +69,9 @@ s32 func_800896D0(Thing *a, s16 id) {
         cy = a->unk2;
         cz = a->unk4;
     } else {
-        cx = D_800EC410.unk8214[a->unk22].unk0;
-        cy = D_800EC410.unk8214[a->unk22].unk2;
-        cz = D_800EC410.unk8214[a->unk22].unk4;
+        cx = D_800EC410.roomObjs[a->unk22].unk0;
+        cy = D_800EC410.roomObjs[a->unk22].unk2;
+        cz = D_800EC410.roomObjs[a->unk22].unk4;
     }
     ang = (a->unkC << 12) / a->unk1C;
     if (type == 5) {

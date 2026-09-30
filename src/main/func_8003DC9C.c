@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct {
     u32 unk0;
@@ -32,17 +33,10 @@ typedef struct {
     u32 pad4;
 } Key;
 
-typedef struct {
+typedef struct RoomObj {
     s16 x, y, z;
     u8 pad6[0x38 - 6];
 } Spawn;
-
-typedef struct {
-    u8 pad[0x8134];
-    u8 unk8134;
-    u8 pad8135[0x8214 - 0x8135];
-    Spawn *unk8214;
-} Gfx;
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern Surface *D_800B4DC0;
@@ -50,7 +44,7 @@ extern Zone *D_800B4DB0;
 extern StateInfo D_800AEA20_monkeyActionInfo[];
 extern u32 D_800AEC40;
 extern s32 D_800AEC3C;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800405E4(s32 a);
 extern s32 func_800356E0(void);
@@ -207,9 +201,9 @@ void func_8003DC9C(void) {
     } else {
         if (D_800B4DC0[p->nodeHistory[0]].flags & 0x40) {
             n2 = D_800B4DC0[p->nodeHistory[0]].unk10;
-            p->posX = D_800EC410.unk8214[n2].x;
-            p->posY = D_800EC410.unk8214[n2].y;
-            p->posZ = D_800EC410.unk8214[n2].z;
+            p->posX = D_800EC410.roomObjs[n2].x;
+            p->posY = D_800EC410.roomObjs[n2].y;
+            p->posZ = D_800EC410.roomObjs[n2].z;
             D_800B4DC8_curMonkey->posY = func_80043420(p->posX, p->posY - 0x40, p->posZ);
         }
     }
@@ -274,7 +268,7 @@ void func_8003DC9C(void) {
         return;
     }
     if (func_80033A5C() != 0) {
-        if (func_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410.unk8134 == 3) {
+        if (func_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410.exitReason.b == 3) {
             func_80037570();
             D_800AEC3C = 0;
         }
@@ -368,7 +362,7 @@ void func_8003DC9C(void) {
         D_800B4DC8_curMonkey->unk222--;
         goto tail;
     }
-    if (func_80033A0C() != 0 && D_800EC410.unk8134 != 3) {
+    if (func_80033A0C() != 0 && D_800EC410.exitReason.b != 3) {
         goto call31d0;
     }
     q7 = D_800B4DC8_curMonkey;

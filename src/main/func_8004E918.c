@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -13,12 +14,7 @@ typedef struct {
     s16 unk4;
 } Struct6;
 
-typedef struct {
-    u8 pad[0x829E];
-    s16 unk829E;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct10 D_800A4ED0;
 extern s32 func_80077518(s32, VECTOR *, SVECTOR *, void *);
 

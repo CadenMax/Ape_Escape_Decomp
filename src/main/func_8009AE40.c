@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 /* IR1..IR3 read one at a time -- local, gte_extra.h style */
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
@@ -11,22 +12,6 @@ typedef struct {
     u32 addr:24;
     u32 len:8;
 } Tag;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x62];
-    u16 unk4062;
-    u8 pad4064[0x14];
-} DrawBuf;
-
-typedef struct {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -64,7 +49,7 @@ typedef struct {
     u8 *unkC;
 } Obj;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Pad D_800E53E0;
 extern u16 D_800EC2FE_playerState;
 extern Cam D_800F51E0_gadgets;
@@ -97,7 +82,7 @@ void func_8009AE40(void) {
     s32 y;
     LineG3 *p;
 
-    if (D_800EC410.buf[1].unk4062 != 0xB && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400)) {
+    if (D_800EC410.unk815A != 0xB && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400)) {
         Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE_playerState == 0x83) {
@@ -112,7 +97,7 @@ void func_8009AE40(void) {
         return;
     }
     func_800161E0(&D_800EC150, &D_800E9F00, D_800E7DC0);
-    Model_Draw_80017CF4(D_800EC410.buf[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC150);
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC150);
     func_8002FB20(&D_800F49D0[0]);
     func_8002FB50(&D_800F49D0[0]);
     gte_ldv0(D_800EC150.unkC + 8);
@@ -177,8 +162,8 @@ void func_8009AE40(void) {
     gte_ReadSZ2(z);
     if (z < 0xA40) {
         gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
-        p->tag.addr = (*(Tag *)((u8 *)(D_800EC410.buf[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuf))).addr;
-        (*(Tag *)((u8 *)(D_800EC410.buf[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuf))).addr = (u32)p;
+        p->tag.addr = (*(Tag *)((u8 *)(D_800EC410.db[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuffer))).addr;
+        (*(Tag *)((u8 *)(D_800EC410.db[0].ot + (z >> 2)) + D_800EC410.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
         p++;
         D_800EC410.prim = (u8 *)p;
     }

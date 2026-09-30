@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct UnkArgSub {
     s8 unk0[4];
@@ -15,33 +16,22 @@ typedef struct UnkE9D20 {
     s32 unk0[8];
 } UnkE9D20;
 
-typedef struct UnkEC410Entry {
-    s8 unk0[16504];
-} UnkEC410Entry;
-
-typedef struct UnkEC410 {
-    s8 unk0[12];
-    s32 unkC;
-    s8 unk10[112];
-    UnkEC410Entry entries[1];
-} UnkEC410;
-
 extern UnkArg80039E70 D_800EC120[];
 extern Player D_800EC2A0_player;
 extern UnkE9D20 D_800E9D20[];
 extern UnkE9D20 D_800F47F0[];
 extern s32 D_800E7DC0;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void func_8006D01C(UnkE9D20 *);
-extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, UnkArg80039E70 *);
 
 void func_80099D24(void) {
     func_800161E0(&D_800EC120[D_800EC2A0_player.heldGadget],
                   &D_800E9D20[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4],
                   &D_800E7DC0);
     func_8006D01C(&D_800F47F0[D_800EC120[D_800EC2A0_player.heldGadget].unk0->unk4]);
-    Model_Draw_80017CF4(&D_800EC410.entries[D_800EC410.unkC], &D_800E7DC0,
+    Model_Draw_80017CF4(D_800EC410.db[D_800EC410.bufIdx].ot, &D_800E7DC0,
                   &D_800EC120[D_800EC2A0_player.heldGadget]);
 }

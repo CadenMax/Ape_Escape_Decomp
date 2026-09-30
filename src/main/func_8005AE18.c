@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Ent {
+typedef struct SpawnEntry {
     s16 unk0;
     u8 pad2[0x6];
     u16 unk8;
@@ -14,17 +15,7 @@ typedef struct Row {
     u8 pad6[0x2];
 } Row;
 
-typedef struct Big {
-    u8 pad0[0x812C];
-    u16 unk812C;
-    u8 pad812E[0x8224 - 0x812E];
-    Row *unk8224;
-    Ent *unk8228;
-    u8 pad822C[0x8290 - 0x822C];
-    s32 unk8290;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8005B150(s32, Ent *);
 
@@ -34,16 +25,16 @@ s32 func_8005AE18(void) {
     s32 j;
     s32 k;
 
-    if (D_800EC410.unk812C == 0x20) {
+    if (D_800EC410.level == 0x20) {
         return 0;
     }
-    for (i = 0; i < D_800EC410.unk8290; i++) {
-        row = &D_800EC410.unk8224[i];
+    for (i = 0; i < D_800EC410.spawnGroupCount; i++) {
+        row = &((Row *)D_800EC410.spawnGroups)[i];
         for (j = 0; j < row->unk0; j++) {
             k = row->unk4 + j;
-            switch (D_800EC410.unk8228[k].unk0) {
+            switch (D_800EC410.spawnEntries[k].unk0) {
             case 2:
-                if (D_800EC410.unk8228[k].unk8 >= 0x37 && D_800EC410.unk8228[k].unk8 <= 0x3A) {
+                if (D_800EC410.spawnEntries[k].unk8 >= 0x37 && D_800EC410.spawnEntries[k].unk8 <= 0x3A) {
                     break;
                 }
                 /* fallthrough */
@@ -72,7 +63,7 @@ s32 func_8005AE18(void) {
             case 47:
             case 48:
             case 50:
-                func_8005B150(k, &D_800EC410.unk8228[k]);
+                func_8005B150(k, &D_800EC410.spawnEntries[k]);
                 break;
             }
         }

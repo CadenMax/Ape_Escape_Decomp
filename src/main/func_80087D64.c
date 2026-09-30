@@ -1,15 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 pad[0x8142];
-    u16 unk8142;
-    u8 pad8144[0x8260 - 0x8144];
-    SVECTOR unk8260;
-    s32 unk8268;
-    s32 unk826C;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern SVECTOR D_800BF748;
 extern s32 func_800303E0(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -42,14 +34,14 @@ s32 func_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         right = left;
     }
     if (D_800EC410.unk8142 != 0) {
-        sp20 = D_800EC410.unk8260;
+        sp20 = D_800EC410.cameraEye;
         sp10.vx = pos->vx - sp20.vx;
         sp10.vy = 0;
         sp10.vz = pos->vz - sp20.vz;
         func_80030200(&sp10, &sp18);
         sp10.vy = 0;
-        sp10.vx = D_800EC410.unk8268 - sp20.vx;
-        sp10.vz = D_800EC410.unk826C - sp20.vz;
+        sp10.vx = D_800EC410.cameraAt.vx - sp20.vx;
+        sp10.vz = D_800EC410.cameraAt.vz - sp20.vz;
         func_80030200(&sp10, &sp28);
         c = -sp28.vz * sp18.vx + sp28.vx * sp18.vz;
         if (c > 0) {

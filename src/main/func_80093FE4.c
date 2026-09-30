@@ -1,9 +1,10 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-typedef struct Item {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -35,14 +36,7 @@ typedef struct Node {
     s16 unk10;
 } Node;
 
-typedef struct UnkEC410 {
-    u8 unk0[0x812E];
-    u16 unk812E;
-    u8 unk8130[0x8214 - 0x8130];
-    Item *items;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
@@ -60,7 +54,7 @@ s32 func_80093FE4(Node *arg0) {
     s32 *p;
     s32 e;
 
-    item = &D_800EC410.items[arg0->unk4];
+    item = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         if (func_80094410(item, &D_800EC2A0_player.posX, arg0->unkC, arg0->unkE) == 0) {
@@ -88,7 +82,7 @@ s32 func_80093FE4(Node *arg0) {
         case 4:
         case 6:
             d = func_80077518(0, &D_800EC2A0_player.posX, item, sp18);
-            if (D_800EC410.unk812E == 0x54 && arg0->unkC < d) {
+            if (D_800EC410.room == 0x54 && arg0->unkC < d) {
                 return 0;
             }
             if (ABS(d) > arg0->unkC) {
@@ -122,9 +116,9 @@ s32 func_80093FE4(Node *arg0) {
         D_800EC2A0_player.dir.vx = sp10.vx;
         D_800EC2A0_player.dir.vz = sp10.vz;
         arg0->unk2 = 1;
-        if (D_800EC410.unk812E == 0x15) {
+        if (D_800EC410.room == 0x15) {
             Sound_PlaySE_800878D0(0xB3);
-        } else if (D_800EC410.unk812E == 0x54) {
+        } else if (D_800EC410.room == 0x54) {
             Sound_PlaySE_800878D0(0xB4);
         }
         func_80066F4C(&sp10, arg0->unkA);

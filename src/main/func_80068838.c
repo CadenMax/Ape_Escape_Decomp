@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct UnkArgSub UnkArgSub;
 
@@ -55,17 +56,9 @@ typedef struct Struct800B4E30 {
     s16 unk86;
 } Struct800B4E30;
 
-typedef struct Struct800EC410 {
-    s32 unk0;
-    s8 pad4[0xC - 0x4];
-    s32 unkC;
-    s8 pad10[0x80 - 0x10];
-    UnkEC410Entry unk80[1];
-} Struct800EC410;
-
 extern Struct800B4E30 *D_800B4E30;
 extern Player D_800EC2A0_player;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E7DC0[];
 
 extern void Player_CheckTransitions_80064A38(s32);
@@ -98,10 +91,10 @@ void func_80068838(void) {
     func_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.unk68, D_800B4E30->unk24, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30 + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30 + 0x10));
-    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], (s32 *)D_800E7DC0,
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, (s32 *)D_800E7DC0,
                   (UnkArg80039E70 *)((u8 *)D_800B4E30 + 0x10));
     if (D_800B4E30->unk86 == 5) {
-        temp = D_800EC410.unk0 & 0x1F;
+        temp = D_800EC410.frame & 0x1F;
         if (temp >= 0x11U) {
             temp = 0x20 - temp;
         }

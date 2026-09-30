@@ -33,7 +33,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     u8 v;
 
     p = D_800EC410.prim;
-    ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
+    ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
     if (D_800EC410.unk8136 == 1) {
         return;
     }

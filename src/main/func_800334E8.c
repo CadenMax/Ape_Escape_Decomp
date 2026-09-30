@@ -1,22 +1,18 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
     u8 pad4[0x14];
 } Entry18;
 
-typedef struct {
-    u8 pad0[0x8174];
-    u8 unk8174[8];
-} D_800EC410_t;
-
 extern s16 D_800AEC48;
 extern u8 D_800B4DB4;
 extern Entry18 *D_800B4DC0;
 extern Monkey *D_800B4DC8_curMonkey;
 extern Monkey D_800E55C0_monkeys[8];
-extern D_800EC410_t D_800EC410;
+extern Game D_800EC410;
 
 void func_800334E8(void) {
     s32 i;
@@ -25,15 +21,15 @@ void func_800334E8(void) {
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
         if (D_800AEC48 == 0 || D_800B4DB4 != 0) {
-            D_800EC410.unk8174[i] = 0;
+            D_800EC410.savedMonkeyStates[i] = 0;
         } else if (D_800E55C0_monkeys[i].state == 4 && (D_800B4DC0[D_800E55C0_monkeys[i].nodeHistory[1]].unk0 & 0x400) && D_800E55C0_monkeys[i].action == 0x2B) {
-            D_800EC410.unk8174[i] = 5;
+            D_800EC410.savedMonkeyStates[i] = 5;
         } else if (D_800B4DC8_curMonkey->state == 1) {
-            D_800EC410.unk8174[i] = 0;
+            D_800EC410.savedMonkeyStates[i] = 0;
         } else if (D_800B4DC8_curMonkey->state == 3) {
-            D_800EC410.unk8174[i] = 2;
+            D_800EC410.savedMonkeyStates[i] = 2;
         } else {
-            D_800EC410.unk8174[i] = D_800E55C0_monkeys[i].state;
+            D_800EC410.savedMonkeyStates[i] = D_800E55C0_monkeys[i].state;
         }
     }
 }

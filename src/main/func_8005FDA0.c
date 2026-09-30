@@ -1,16 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Unk800F4E70 {
     s16 unk0;
     u8 unk2;
     u8 unk3;
 } Unk800F4E70;
-
-typedef struct Unk800EC410 {
-    u16 unk0;
-    u8 pad2[0x816E];
-    s16 unk8170;
-} Unk800EC410;
 
 typedef struct Vec4h {
     s16 unk0;
@@ -28,7 +23,7 @@ typedef struct Unk800A5AF0 {
 
 extern Unk800F4E70 D_800F4E70;
 extern u8 D_800F4E72;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800B02E0[];
 extern Unk800A5AF0 D_800A5AF0;
 extern s32 D_800F4DE0;
@@ -92,7 +87,7 @@ s32 func_8005FDA0(void) {
     sp10.unk4 = 0x148;
     func_800A3820(&sp20, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
-    sp20.unk2 = D_800EC410.unk0 << 5;
+    sp20.unk2 = D_800EC410.frame << 5;
     sp18 = sp20;
     sp28 = D_800A5AF0;
     func_800207D4(&D_800F4DE0, &sp10, &sp18, &sp28);

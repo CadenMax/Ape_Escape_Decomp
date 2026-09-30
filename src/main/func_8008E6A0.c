@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Thing {
+typedef struct RoomObj {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -30,12 +31,7 @@ typedef struct Arg {
     /* 0x10 */ s16 unk10;
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 
 extern void func_8008EDDC(Thing *, s16, s32);
 extern void func_8008F3E8(Arg *, s16);
@@ -43,7 +39,7 @@ extern void func_8008F3E8(Arg *, s16);
 s32 func_8008E6A0(Arg *arg0) {
     Thing *e;
 
-    e = &D_800EC410.unk8214[arg0->unk4];
+    e = &D_800EC410.roomObjs[arg0->unk4];
     e->unk6 /= 2;
     e->unkA /= 2;
     switch (arg0->unk8) {

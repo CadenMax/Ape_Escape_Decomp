@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "monkey.h"
+#include "game.h"
 
-typedef struct Box90834 {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -26,16 +27,9 @@ typedef struct RcCar {
     s32 unk70;
 } RcCar;
 
-typedef struct Big90834 {
-    u8 pad0[0x8214];
-    Box90834 *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    s16 unk828C;
-} Big90834;
-
 extern Player D_800EC2A0_player;
 extern RcCar D_800F5AE0_rcCar;
-extern Big90834 D_800EC410;
+extern Game D_800EC410;
 extern Monkey D_800E55C0_monkeys[8];
 
 extern s32 func_800909FC(Box90834 *, s32, s32, s32);
@@ -56,9 +50,9 @@ s32 func_80090834(s32 arg0, Box90834 *arg1) {
         }
     }
 
-    i = D_800EC410.unk828C - 1;
+    i = D_800EC410.roomObjCount - 1;
     if (i >= 0) {
-        list = D_800EC410.unk8214;
+        list = D_800EC410.roomObjs;
         do {
             box = &list[i];
             if (box->unk12 == 1) {

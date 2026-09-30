@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct Info {
     u8 pad0[4];
@@ -22,17 +23,10 @@ typedef struct Obj {
     u8 pad24[4];
 } Obj;
 
-typedef struct Big {
-    u8 pad0[0x8240];
-    Obj *unk8240;
-    u8 pad8244[0x8294 - 0x8244];
-    s32 unk8294;
-} Big;
-
 extern Monkey D_800E55C0_monkeys[];
 extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_800465A4(s32);
 extern u8 *func_80097F68(s32, s32 *);
@@ -85,8 +79,8 @@ s32 func_8009A284(void) {
         }
     }
     if (cnt == 0) {
-        list = D_800EC410.unk8240;
-        for (i = 0; i < D_800EC410.unk8294; i++) {
+        list = D_800EC410.triggerZones;
+        for (i = 0; i < D_800EC410.triggerZoneCount; i++) {
             o = &list[i];
             p = func_80097F68(o->unk20, &n);
             if (p == 0) {

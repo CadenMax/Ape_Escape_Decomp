@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -18,14 +19,8 @@ typedef struct {
     u16 t;
 } Unk800E6990;
 
-typedef struct {
-    u8 pad0[0x8260];
-    SVECTOR eye;
-    SVECTOR at;
-} UnkEC410;
-
 extern Unk800E6990 D_800E6990_cameraCtl;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 void func_80048010(void) {
     Thing *th;
@@ -36,8 +31,8 @@ void func_80048010(void) {
 
     th = D_800E6990_cameraCtl.thing;
     if (D_800E6990_cameraCtl.t == 0) {
-        D_800EC410.eye = th->a;
-        D_800EC410.at = th->b;
+        D_800EC410.cameraEye = th->a;
+        D_800EC410.cameraAt = th->b;
         return;
     }
     switch (D_800E6990_cameraCtl.mode) {
@@ -67,10 +62,10 @@ void func_80048010(void) {
     b = th->b;
     t = D_800E6990_cameraCtl.t;
     inv = 0x80 - t;
-    D_800EC410.eye.vx = (D_800E6990_cameraCtl.eye.vx * t + a.vx * inv) / 128;
-    D_800EC410.eye.vy = (D_800E6990_cameraCtl.eye.vy * t + a.vy * inv) / 128;
-    D_800EC410.eye.vz = (D_800E6990_cameraCtl.eye.vz * t + a.vz * inv) / 128;
-    D_800EC410.at.vx = (D_800E6990_cameraCtl.at.vx * t + b.vx * inv) / 128;
-    D_800EC410.at.vy = (D_800E6990_cameraCtl.at.vy * t + b.vy * inv) / 128;
-    D_800EC410.at.vz = (D_800E6990_cameraCtl.at.vz * t + b.vz * inv) / 128;
+    D_800EC410.cameraEye.vx = (D_800E6990_cameraCtl.eye.vx * t + a.vx * inv) / 128;
+    D_800EC410.cameraEye.vy = (D_800E6990_cameraCtl.eye.vy * t + a.vy * inv) / 128;
+    D_800EC410.cameraEye.vz = (D_800E6990_cameraCtl.eye.vz * t + a.vz * inv) / 128;
+    D_800EC410.cameraAt.vx = (D_800E6990_cameraCtl.at.vx * t + b.vx * inv) / 128;
+    D_800EC410.cameraAt.vy = (D_800E6990_cameraCtl.at.vy * t + b.vy * inv) / 128;
+    D_800EC410.cameraAt.vz = (D_800E6990_cameraCtl.at.vz * t + b.vz * inv) / 128;
 }

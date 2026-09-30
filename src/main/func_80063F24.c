@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -8,14 +9,6 @@ typedef struct {
     u16 unk6;
     u16 unk8;
 } ScratchB;
-
-typedef struct {
-    s32 unk0;
-    char pad4[0x8154];
-    u16 unk8158;
-    char pad815A[0x144];
-    s16 unk829E;
-} Struct800EC410;
 
 typedef struct {
     s32 x;
@@ -27,7 +20,7 @@ typedef struct {
 } Box;
 
 extern Player D_800EC2A0_player;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC300;
 extern s16 D_800EC304;
 

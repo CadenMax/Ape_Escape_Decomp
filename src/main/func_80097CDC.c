@@ -1,20 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x8128];
-    u16 unk8128;
-    u16 unk812A;
-    u16 unk812C;
-    u8 pad812E[0x8136 - 0x812E];
-    u16 unk8136;
-    u8 pad8138[0x816E - 0x8138];
-    s16 unk816E;
-    u8 pad8170[2];
-    u16 unk8172;
-    u8 pad8174[0x818E - 0x8174];
-    s16 unk818E;
-    s16 unk8190;
-} UnkEC410;
+#include "game.h"
 
 typedef struct Entry {
     u8 unk0;
@@ -36,7 +21,7 @@ typedef struct Info {
     u16 unk10;
 } Info;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800DFD70;
 extern u8 D_800DFD58[];
 extern s32 func_80096694(s32);
@@ -44,10 +29,10 @@ extern u16 func_800966CC(s32);
 extern s32 Save_LevelStatus_80096660(s32);
 
 s32 func_80097CDC(void) {
-    if (D_800EC410.unk8128 != 0xB || D_800EC410.unk812A == 3) {
+    if (D_800EC410.gameMode != 0xB || D_800EC410.stageKind == 3) {
         return 0;
     }
-    switch (D_800EC410.unk812C) {
+    switch (D_800EC410.level) {
     case 0x11:
     case 0x16:
     case 0x18:
@@ -56,7 +41,7 @@ s32 func_80097CDC(void) {
     case 0x1B:
     case 0x1C:
     case 0x1D:
-        if (D_800EC410.unk816E >= D_800EC410.unk8190) {
+        if (D_800EC410.monkeysCaught >= D_800EC410.monkeysToCatch) {
             D_800EC410.unk8136 = 2;
         } else {
             D_800EC410.unk8136 = 1;
@@ -66,10 +51,10 @@ s32 func_80097CDC(void) {
         D_800EC410.unk8136 = 2;
         break;
     default:
-        if (D_800EC410.unk816E >= D_800EC410.unk8190) {
+        if (D_800EC410.monkeysCaught >= D_800EC410.monkeysToCatch) {
             D_800EC410.unk8136 = 1;
         }
-        if (D_800EC410.unk816E >= D_800EC410.unk818E) {
+        if (D_800EC410.monkeysCaught >= D_800EC410.unk818E) {
             D_800EC410.unk8136 = 2;
         }
         break;
@@ -99,9 +84,9 @@ s32 func_80097DEC(u32 idx, Info *out) {
     } else {
         out->unkE = e[idx].unk3;
     }
-    if (D_800EC410.unk8128 == 0xB || D_800EC410.unk8128 == 0x13) {
+    if (D_800EC410.gameMode == 0xB || D_800EC410.gameMode == 0x13) {
         out->unkC = D_800EC410.unk8172;
-        out->unk4 = D_800EC410.unk816E;
+        out->unk4 = D_800EC410.monkeysCaught;
     } else {
         out->unkC = 0;
         if (idx - 0x18 < 6) {

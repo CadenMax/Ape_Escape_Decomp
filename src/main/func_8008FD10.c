@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Thing {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -18,7 +19,7 @@ typedef struct Thing {
     u8 pad1A[0x1E];
 } Thing;
 
-typedef struct Arg {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -32,17 +33,7 @@ typedef struct Arg {
     u8 pad14[4];
 } Arg;
 
-typedef struct Big {
-    u8 pad0[0x812C];
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[0x8214 - 0x8130];
-    Thing *unk8214;
-    u8 pad8218[0x8228 - 0x8218];
-    Arg *unk8228;
-} Big;
-
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8008EDDC(Thing *, s16, s32);
@@ -61,8 +52,8 @@ s32 func_8008FD10(s16 idx, Arg *other) {
     if (idx < 0) {
         return 0;
     }
-    s = &D_800EC410.unk8228[idx];
-    e = &D_800EC410.unk8214[s->unk4];
+    s = &D_800EC410.spawnEntries[idx];
+    e = &D_800EC410.roomObjs[s->unk4];
     switch (s->unk0) {
     case 101:
         switch (s->unk2) {
@@ -148,7 +139,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         e->unk18 |= 0x8000;
         break;
     case 22:
-        if (D_800EC410.unk812C == 6 || D_800EC410.unk812E == 0x65) {
+        if (D_800EC410.level == 6 || D_800EC410.room == 0x65) {
             Sound_PlaySEAt_80087AF8(0xB0, e);
         }
     case 6:
@@ -171,7 +162,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         }
         func_8008FD10(s->unkC, s);
         s->unk2 = 2;
-        if (D_800EC410.unk812E == 0x10) {
+        if (D_800EC410.room == 0x10) {
             Sound_PlaySE_800878D0(0xB0);
         }
         break;
@@ -193,7 +184,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         } else {
             s->unk2 = 2;
         }
-        if (D_800EC410.unk812E == 0x15) {
+        if (D_800EC410.room == 0x15) {
             Sound_PlaySEAt_80087AF8(0x9B, e);
         }
         break;
@@ -201,7 +192,7 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         if (other->unk2 == 0 && s->unk2 == 0) {
             s->unk2 = 1;
         }
-        s = &D_800EC410.unk8228[idx + 1];
+        s = &D_800EC410.spawnEntries[idx + 1];
         if (other->unk2 == 0 && s->unk2 == 0) {
             s->unk2 = 1;
         }
@@ -237,8 +228,8 @@ s32 func_8008FD10(s16 idx, Arg *other) {
         func_80090F34(e->unkE, x, x, y);
         break;
     case 30:
-        { Arg *t = &D_800EC410.unk8228[(s16)s->unk8]; t->unk2 = 5; }
-        { Arg *t = &D_800EC410.unk8228[(s16)s->unkA]; t->unk2 = 5; }
+        { Arg *t = &D_800EC410.spawnEntries[(s16)s->unk8]; t->unk2 = 5; }
+        { Arg *t = &D_800EC410.spawnEntries[(s16)s->unkA]; t->unk2 = 5; }
         break;
     case 41:
         if (s->unk2 == 0) {

@@ -1,18 +1,6 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    char pad0[0x8100];
-    s32 unk8100;
-    char pad8104[0x2A];
-    u16 unk812E;
-    u16 unk8130;
-    u16 unk8132;
-    u16 unk8134;
-    u16 unk8136;
-    u16 unk8138;
-    u16 unk813A;
-} GameState;
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -26,7 +14,7 @@ typedef struct {
     s32 unk68;
 } Card;
 
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800EC2FE_playerState;
 extern Card D_800E3950;
 extern Player D_800EC2A0_player;
@@ -49,21 +37,21 @@ s32 func_8005D8C0(void) {
     s32 r;
     s32 t;
 
-    st = D_800EC410.unk8134 & 0xFF;
+    st = D_800EC410.exitReason.h & 0xFF;
     if (st >= 3 && st <= 5) {
         if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == 0x2D)
-            Game_Transition_8005D130(10, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(10, D_800EC410.room, D_800EC410.entrance);
     }
     Cd_Manage_800125B8();
-    st = D_800EC410.unk8134;
+    st = D_800EC410.exitReason.h;
     if ((st & 0xC000) && D_800E3950.unk0 == 0) {
         D_800E3950.unk4 = -1;
         D_800E3950.unk10 = -1;
         D_800E3950.unk8 = 0;
-        D_800EC410.unk8134 = st & 0x7FFF;
+        D_800EC410.exitReason.h = st & 0x7FFF;
     }
-    flags = D_800EC410.unk8134 & 0x6000;
-    switch (D_800EC410.unk8134 & 0xFF) {
+    flags = D_800EC410.exitReason.h & 0x6000;
+    switch (D_800EC410.exitReason.h & 0xFF) {
     case 3:
         r = func_80010D80(0);
         if (r >= 0) {
@@ -105,7 +93,7 @@ s32 func_8005D8C0(void) {
         if (r < 0 || D_800E3950.unk14 != r) {
         fail:
             D_800E3950.unk4 = -1;
-            Game_Transition_8005D130(flags | 3, D_800EC410.unk812E, D_800EC410.unk8132);
+            Game_Transition_8005D130(flags | 3, D_800EC410.room, D_800EC410.entrance);
             break;
         }
         r = func_80010D80(1);

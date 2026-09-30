@@ -1,14 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x812A];
-    u16 unk812A;
-    u16 unk812C;
-    u16 unk812E;
-    u16 unk8130;
-    u16 unk8132;
-    u8 unk8134;
-} Game;
+#include "game.h"
 
 typedef struct {
     u8 pad0[0x88];
@@ -41,7 +32,7 @@ void func_8007B1CC(void) {
     s32 r;
 
     r = D_800EC392_heldGadget;
-    switch (D_800EC410.unk8134) {
+    switch (D_800EC410.exitReason.b) {
     case 0:
     case 7:
     case 8:
@@ -54,7 +45,7 @@ void func_8007B1CC(void) {
         func_8007CA38();
         break;
     case 1:
-        switch (D_800EC410.unk812A) {
+        switch (D_800EC410.stageKind) {
         case 14:
             r = func_8007B024(r);
             break;
@@ -66,7 +57,7 @@ void func_8007B1CC(void) {
             D_800F51E0_gadgets.unk88 = -1;
             D_800F51E0_gadgets.unk89 = -1;
             D_800F51E0_gadgets.unk8A = -1;
-            if (D_800EC410.unk812E == 19) {
+            if (D_800EC410.room == 19) {
                 D_800F51E0_gadgets.unk8B = -1;
                 r = 9;
             } else {
@@ -77,10 +68,10 @@ void func_8007B1CC(void) {
         }
         break;
     case 2:
-        if (D_800EC410.unk812E == 90 && D_800EC410.unk8132 != 0) {
+        if (D_800EC410.room == 90 && D_800EC410.entrance != 0) {
             func_8007CA70();
             r = D_800EC392_heldGadget;
-        } else if (D_800EC410.unk812E >= 92 && D_800EC410.unk812E < 99) {
+        } else if (D_800EC410.room >= 92 && D_800EC410.room < 99) {
             r = func_8007B024(r);
         }
         break;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkArgSub {
     s8 unk0[0xA];
@@ -23,17 +24,10 @@ typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
 
-typedef struct UnkEC410 {
-    s8 unk0[0xC];
-    s32 unkC;
-    s8 unk10[0x70];
-    UnkEC410Entry unk80[1];
-} UnkEC410;
-
 extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0[];
 extern UnkArg80039E70 D_800F4CF0[];
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80014770(s32, MATRIX *);
@@ -59,5 +53,5 @@ void func_800846B0(s32 arg0, Unk800847A8 *arg1) {
         ptr = D_800E7DC0;
     }
     func_800161E0(entry, &sp10, ptr);
-    Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], ptr, entry);
+    Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, ptr, entry);
 }

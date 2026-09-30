@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Struct800BF730 {
     s8 pad0[6];
@@ -13,13 +14,8 @@ typedef struct Struct800BF730 {
     u16 unk16;
 } Struct800BF730;
 
-typedef struct Struct800EC410 {
-    u8 pad0[0x8128];
-    u16 unk8128;
-} Struct800EC410;
-
 extern Struct800BF730 D_800BF730_sound;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800E3974;
 
 extern s32 func_800874E4(void);
@@ -45,7 +41,7 @@ s32 func_80087534(void) {
             func_800A2F1C(D_800BF730_sound.unk6, 0x5A, D_800BF730_sound.unkE);
         }
     } else {
-        mode = D_800EC410.unk8128;
+        mode = D_800EC410.gameMode;
         if (mode == 3) {
             func_800A2F1C(p->unk6, 0x5A, 0x6E);
         } else if (mode == 8 || mode == 0x10 || (u16) (mode - 0x1D) < 2) {

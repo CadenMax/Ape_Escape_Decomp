@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     short x, y, z;
     unsigned char pad6[2];
     unsigned short value;
@@ -9,18 +10,11 @@ typedef struct {
     unsigned char pad2A[0xE];
 } Object;
 
-typedef struct {
+typedef struct SpawnEntry {
     unsigned char pad0[6];
     unsigned short value;
     unsigned char pad8[0x10];
 } Entry;
-
-typedef struct {
-    unsigned char pad0[0x8214];
-    Object *objects;
-    unsigned char pad8218[0x10];
-    Entry *entries;
-} Engine;
 
 typedef struct {
     short field0;
@@ -35,11 +29,11 @@ typedef struct {
     short field12;
 } Task;
 
-extern Engine D_800EC410;
+extern Game D_800EC410;
 
 int func_8008F548(Task *task)
 {
-    Object *object = &D_800EC410.objects[task->object];
+    Object *object = &D_800EC410.roomObjs[task->object];
     short x = object->x;
     short y = object->y;
     short z = object->z;
@@ -47,11 +41,11 @@ int func_8008F548(Task *task)
     object->savedY = y;
     object->savedZ = z;
     if (task->entry1 >= 0) {
-        Entry *entry = &D_800EC410.entries[task->entry1];
+        Entry *entry = &D_800EC410.spawnEntries[task->entry1];
         entry->value = object->value;
     }
     if (task->entry2 >= 0) {
-        Entry *entry = &D_800EC410.entries[task->entry2];
+        Entry *entry = &D_800EC410.spawnEntries[task->entry2];
         entry->value = object->value;
     }
     if (task->mode == 0) {

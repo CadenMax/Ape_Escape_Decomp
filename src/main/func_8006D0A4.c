@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -7,19 +8,8 @@ typedef struct {
 
 typedef struct {
     Tag ot[0x1000];
-    u8 pad[0x60];
-    u16 unk60;
-    u8 pad62[0x16];
+    u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -54,7 +44,7 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69C2;
 extern Emitter D_800BAE50;
@@ -88,7 +78,7 @@ void func_8006D0A4(void) {
     if (D_800EC392_heldGadget != 7) {
         return;
     }
-    if (D_800EC410.buf[1].unk60 == 0xA) {
+    if (D_800EC410.unk8158 == 0xA) {
         return;
     }
     if (D_800E69C2 == 1) {
@@ -150,7 +140,7 @@ void func_8006D0A4(void) {
     p->xy1 = ((sy - hh) << 16) | ((sx + hw) & 0xFFFF);
     p->xy2 = ((sy + hh) << 16) | ((sx - hw) & 0xFFFF);
     p->xy3 = ((sy + hh) << 16) | ((sx + hw) & 0xFFFF);
-    ot = D_800EC410.buf[bi].ot;
+    ot = (Tag *)D_800EC410.db[bi].ot;
     p->tag.addr = ot[scr->otz].addr;
     ot[scr->otz].addr = (u32)p;
     p++;

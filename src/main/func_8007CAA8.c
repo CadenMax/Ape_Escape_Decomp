@@ -1,14 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 #include "player.h"
 
-typedef struct {
-    char pad0[0x8158];
-    u16 unk8158;
-    u16 unk815A;
-} StructEC410;
-
 extern Player D_800EC2A0_player;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 
 s32 func_8007CAA8(s32 arg0) {
     u16 v;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 x, y, z;
@@ -16,7 +17,7 @@ typedef struct {
     s32 unk10;
 } Pos;
 
-typedef struct {
+typedef struct RoomObj {
     u8 pad0[0x12];
     u16 unk12;
     u8 pad14[4];
@@ -25,16 +26,6 @@ typedef struct {
     s16 unk32;
     u8 pad34[4];
 } Thing;
-
-typedef struct {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    s16 unk828C;
-    u8 pad828E[0x82B0 - 0x828E];
-    s32 unk82B0;
-    s32 unk82B4;
-} Game;
 
 extern Ent *D_800B2190;
 extern u8 *D_800B21A0;
@@ -69,7 +60,7 @@ s32 func_800730AC(s16 arg0, Pos *arg1) {
         }
         D_800B2190[i].z = D_800B2190[0].z;
     }
-    k = ((((arg1->vx + D_800EC410.unk82B0) % 512 - 256) >> 31) & 2) | (((arg1->vz + D_800EC410.unk82B4) % 512 - 256) < 0);
+    k = ((((arg1->vx + D_800EC410.gridHalfX) % 512 - 256) >> 31) & 2) | (((arg1->vz + D_800EC410.gridHalfZ) % 512 - 256) < 0);
     switch (k) {
     case 0:
         func_8007343C(0x200, 0x200);
@@ -92,22 +83,22 @@ s32 func_800730AC(s16 arg0, Pos *arg1) {
             D_800B2190[i].unk8 = o->unk8;
             D_800B2190[i].unkA = o->unkA;
             t = o->x;
-            D_800B2190[i].x = (t << 9) - D_800EC410.unk82B0 + 0x100;
+            D_800B2190[i].x = (t << 9) - D_800EC410.gridHalfX + 0x100;
             t = o->y;
             D_800B2190[i].y = -(t << 9);
             t = o->z;
-            D_800B2190[i].z = (t << 9) - D_800EC410.unk82B4 + 0x100;
+            D_800B2190[i].z = (t << 9) - D_800EC410.gridHalfZ + 0x100;
         }
     }
-    for (i = D_800EC410.unk828C - 1; i >= 0; i--) {
+    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         D_800B21A0[i] = 0;
-        if (D_800EC410.unk8214[i].unk18 & 0x8000) {
+        if (D_800EC410.roomObjs[i].unk18 & 0x8000) {
             D_800B21A0[i] = 1;
-        } else if (D_800EC410.unk8214[i].unk12 != 14) {
-            if (arg0 == 1 && D_800EC410.unk8214[i].unk12 == 1) {
-                D_800EC410.unk8214[i].unk32 = -1;
+        } else if (D_800EC410.roomObjs[i].unk12 != 14) {
+            if (arg0 == 1 && D_800EC410.roomObjs[i].unk12 == 1) {
+                D_800EC410.roomObjs[i].unk32 = -1;
             }
-            if (func_80073B00(&D_800EC410.unk8214[i], arg1)) {
+            if (func_80073B00(&D_800EC410.roomObjs[i], arg1)) {
                 D_800B21A0[i] = 1;
             }
         }

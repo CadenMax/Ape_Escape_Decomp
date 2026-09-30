@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    char pad0[0x812E];
-    u16 unk812E;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800B397A;
 extern s16 D_800B397C;
 extern s16 D_800B38B0[];
@@ -21,7 +17,7 @@ s32 func_80097798(s32 arg0, s32 arg1) {
     s16 temp;
 
     if ((func_800979C0(6) == 0) && (Save_LevelStatus_80096660(0x18) > 0) && (Room_Kind_80010CA4(arg0) != 3)) {
-        D_800EC410.unk812E = 0xFFFF;
+        D_800EC410.room = 0xFFFF;
         D_800B397A = arg1;
         D_800B397C = arg0;
         return 2;

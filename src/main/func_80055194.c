@@ -1,16 +1,12 @@
 #include "ctx.h"
+#include "game.h"
 #include "zako.h"
 
 typedef struct Vec8 {
     s16 vx, vy, vz, pad;
 } Vec8;
 
-typedef struct {
-    char pad0[0x812E];
-    u16 unk812E;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 /* two overlay entry points that share one load address (level 0x51 / 0x52) */
 extern void D_8013D6B8(s32, s32, s32);
 extern void D_8013D6B8_lvl52(s32, s32, s32);
@@ -48,9 +44,9 @@ void func_80055194(Zako *o) {
         o->flags.w |= 8;
     }
     if ((o->contact >> 28) == 0xB) {
-        if (D_800EC410.unk812E == 0x51) {
+        if (D_800EC410.room == 0x51) {
             fn = D_8013D6B8;
-        } else if (D_800EC410.unk812E == 0x52) {
+        } else if (D_800EC410.room == 0x52) {
             fn = D_8013D6B8_lvl52;
         } else {
             fn = D_80141418;

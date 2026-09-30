@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct {
     /* 0x00 */ s16 unk0;
@@ -23,12 +24,7 @@ typedef struct {
     /* 0x0A */ s16 unkA;
 } Struct92BEC_Out;
 
-typedef struct {
-    char pad0[0x812E];
-    u16 unk812E;
-} StructEC410;
-
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern s32 D_800EC2C8;
 extern RoomModel *D_800B4E24;
 
@@ -92,11 +88,11 @@ s32 func_80092BEC(Struct92BEC *arg0) {
         func_80091E04(4, &sp40, arg0->unk10);
         *(MATRIX *)D_800B4E24[arg0->unkC].mtx = sp20;
         if (arg0->unk6 == arg0->unkA / 2) {
-            if (D_800EC410.unk812E == 0x3C) {
+            if (D_800EC410.room == 0x3C) {
                 if (D_800EC2C8 < -0xB00) {
                     Sound_PlaySEAt_80087AF8(0xB4, &sp40);
                 }
-            } else if (D_800EC410.unk812E == 0x17) {
+            } else if (D_800EC410.room == 0x17) {
                 Sound_PlaySEAt_80087AF8(0xB2, &sp40);
             }
         }

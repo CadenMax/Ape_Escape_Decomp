@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -68,15 +69,8 @@ typedef struct {
     u8 pad6C[0x10];
 } Unk800E6990;
 
-typedef struct {
-    u8 pad[0x8258];
-    u8 *unk8258;
-    s32 unk825C;
-    SVECTOR unk8260;
-} UnkEC410;
-
 extern Unk800E6990 D_800E6990_cameraCtl;
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Hdr D_800AF200;
 extern u8 *D_800B4E00_cameras;
 extern s32 D_800B4E04;
@@ -144,10 +138,10 @@ void func_80047774(void) {
     D_800E6990_cameraCtl.unk30 = 0;
     D_800E6990_cameraCtl.unk2E = 0;
     func_8004B530();
-    hdr = (Hdr *)D_800EC410.unk8258;
-    D_800E6990_cameraCtl.unk50 = D_800EC410.unk825C;
+    hdr = (Hdr *)D_800EC410.cameraData;
+    D_800E6990_cameraCtl.unk50 = (s32)D_800EC410.cameraTable;
     base = (u8 *)hdr;
-    D_800E6990_cameraCtl.unk58 = D_800EC410.unk825C + 8;
+    D_800E6990_cameraCtl.unk58 = (s32)D_800EC410.cameraTable + 8;
     if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->unk2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
@@ -178,9 +172,9 @@ void func_80047774(void) {
     D_800E6990_cameraCtl.unk54 = (u16 *)(base + hdr->unkE);
     D_800E6990_cameraCtl.unk5C = (ListEnt *)(D_800E6990_cameraCtl.unk54 + 4);
     D_800E6990_cameraCtl.unk68 = hdr->unk8;
-    D_800E6990_cameraCtl.unk60 = D_800EC410.unk8258 + hdr->unkC;
+    D_800E6990_cameraCtl.unk60 = (u8 *)D_800EC410.cameraData + hdr->unkC;
     D_800E6990_cameraCtl.unk6A = hdr->unk6;
-    D_800E6990_cameraCtl.unk64 = D_800EC410.unk8258 + hdr->unkA;
+    D_800E6990_cameraCtl.unk64 = (u8 *)D_800EC410.cameraData + hdr->unkA;
     ent = D_800E6990_cameraCtl.entries;
     cnt = D_800E6990_cameraCtl.unk54;
     list = D_800E6990_cameraCtl.unk5C;
@@ -213,7 +207,7 @@ void func_80047774(void) {
     for (k = 0; k < 12; k++) {
         D_800B4E00_cameras[k * 0xB0] = 0;
     }
-    sv = D_800EC410.unk8260;
+    sv = D_800EC410.cameraEye;
     e2 = D_800E6990_cameraCtl.entries;
     D_800E6990_cameraCtl.unk18 = func_80047204(1, &sv);
     D_800E6990_cameraCtl.unk19 = func_80047204(2, &sv);

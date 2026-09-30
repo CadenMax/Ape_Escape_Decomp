@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -17,12 +18,7 @@ typedef struct {
     u16 unk8;
 } HwState;
 
-typedef struct {
-    u8 pad0[0x829E];
-    s16 unk829E;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_8008B484(Box *arg0, s16 arg1, s16 arg2, u16 *arg3) {

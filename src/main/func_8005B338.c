@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 type;
     s16 pad2;
     s16 pad4;
@@ -25,16 +26,7 @@ typedef struct {
     s32 unk8;
 } Entry;
 
-typedef struct {
-    char pad0[0x812C];
-    u16 unk812C;
-    u16 unk812E;
-    char pad8130[0xF4];
-    Group *unk8224;
-    Obj *unk8228;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern Entry *D_800AF948[];
 
 extern s32 func_8009640C(s16);
@@ -47,14 +39,14 @@ s32 func_8005B338(void) {
     Obj *o;
     s32 i, j;
 
-    if (D_800EC410.unk812C != 0x20) {
-        tbl = D_800AF948[D_800EC410.unk812E];
+    if (D_800EC410.level != 0x20) {
+        tbl = D_800AF948[D_800EC410.room];
         if (tbl == 0)
             return 0;
         for (i = 0; tbl[i].unk0 != 0; i++) {
-            grp = &D_800EC410.unk8224[i];
+            grp = &((Group *)D_800EC410.spawnGroups)[i];
             for (j = 0; j < grp->count; j++) {
-                o = &D_800EC410.unk8228[grp->start + j];
+                o = &D_800EC410.spawnEntries[grp->start + j];
                 switch (o->type) {
                 case 0x22:
                     if (func_8009640C(o->unk12) != 0)

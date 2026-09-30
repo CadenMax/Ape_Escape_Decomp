@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -50,13 +51,6 @@ typedef struct PathNode {
     s16 unkE;
 } PathNode;
 
-typedef struct StructEC410 {
-    u8 unk0[0x8158];
-    u16 unk8158;
-    u8 pad815A[0x821C - 0x815A];
-    PathNode *unk821C;
-} StructEC410;
-
 typedef struct RcCar {
     u8 pad0[0x24];
     s32 unk24;
@@ -70,7 +64,7 @@ typedef struct RcCar {
     s16 unk64;
 } RcCar;
 
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8008AB4C(Struct8008A9FC *, Vec3s16 *, s16);
@@ -102,7 +96,7 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
     if (arg0->unk22 < 0) {
         return 0;
     }
-    node = &D_800EC410.unk821C[arg0->unk22];
+    node = &((PathNode *)D_800EC410.pathNodes)[arg0->unk22];
     t0 = arg0->unk12;
     x = node->unk0;
     y = node->unk2;
@@ -181,7 +175,7 @@ s32 func_80089E4C(Struct8008A9FC *arg0, s16 arg1) {
     }
     arg0->unk20 = func_80088ACC(arg0);
     {
-        s16 nx = D_800EC410.unk821C[arg0->unk22].unkE;
+        s16 nx = ((PathNode *)D_800EC410.pathNodes)[arg0->unk22].unkE;
         arg0->unk32++;
         arg0->unk22 = nx;
     }

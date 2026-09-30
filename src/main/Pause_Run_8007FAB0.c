@@ -702,7 +702,7 @@ s32 Pause_Run_8007FAB0(void) {
             u32 *o2 = (u32 *)&D_800EC490[D_800EC410.bufIdx];
             func_80028CE0(o2 + 0xFFF);
         }
-        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].unk4070);
+        func_80028CE0(&D_800EC410.db[D_800EC410.bufIdx].otTerm);
         if ((u32)(bufs[D_800EC410.bufIdx] + 0x9000) < (u32)D_800EC410.prim) {
             func_800A3800(D_800A61C4);
         }

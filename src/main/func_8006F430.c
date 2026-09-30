@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -9,15 +10,6 @@ typedef struct {
     Tag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -57,7 +49,7 @@ typedef struct {
     Edge e[16];
 } Scr;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -181,7 +173,7 @@ void func_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     *pe++ = *sx + a;
     *pe++ = *sy - b;
     p = (PolyFT4 *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     u0 = tex->u0;
     vv = tex->v0;
     du = tex->du;

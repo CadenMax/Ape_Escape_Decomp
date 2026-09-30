@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "zako.h"
 
 typedef struct Struct800E7860 {
@@ -7,20 +8,15 @@ typedef struct Struct800E7860 {
     u8 unk2;
 } Struct800E7860;
 
-typedef struct Struct800EC410 {
-    char unk0[0x812E];
-    u16 unk812E;
-} Struct800EC410;
-
 extern Struct800E7860 D_800E7860;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern void func_80051EB8(Zako *, s32);
 
 void func_80057FF0(Zako *arg0, s32 arg1, s32 arg2) {
     arg0->flags.w |= 0x40000;
     switch (arg1) {
     case 0x6F:
-        if (D_800EC410.unk812E == 0x4C) {
+        if (D_800EC410.room == 0x4C) {
             func_80051EB8(arg0, 0);
         }
         break;

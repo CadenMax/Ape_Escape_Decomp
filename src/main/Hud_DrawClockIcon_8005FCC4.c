@@ -15,7 +15,7 @@ extern Game D_800EC410;
 // timed stages.
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     Packet *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
 
     frame >>= 3;
     p->len = 5;

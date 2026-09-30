@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -26,15 +27,6 @@ typedef struct Node {
     struct Node *unkC;
     struct Node *unk10;
 } Node;
-
-typedef struct {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    s16 unk828C;
-    u8 pad828E[0x8298 - 0x828E];
-    s16 unk8298;
-} Game;
 
 typedef struct {
     u8 pad0[0x100];
@@ -98,8 +90,8 @@ s32 func_800724DC(void) {
     D_800B21A4 = 0;
     g = &D_800EC410;
     g->unk8298 = -1;
-    for (i = g->unk828C - 1; i >= 0; i--) {
-        g->unk8214[i].unk1E = -1;
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
+        g->roomObjs[i].unk1E = -1;
     }
     func_800724B4();
     for (; n != 0; n = next) {

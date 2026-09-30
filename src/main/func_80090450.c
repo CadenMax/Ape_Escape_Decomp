@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -13,7 +14,7 @@ typedef struct {
     s16 unk12;
 } Arg;
 
-typedef struct {
+typedef struct RoomObj {
     char pad0[0xE];
     s16 unkE;
     char pad10[8];
@@ -21,12 +22,7 @@ typedef struct {
     char pad1A[0x1E];
 } UnkA80090740;
 
-typedef struct {
-    char pad0[0x8214];
-    UnkA80090740 *unk8214;
-} StructEC410;
-
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 *D_800B4E24;
 
 extern void func_8008FD10(s16, Arg *);
@@ -40,7 +36,7 @@ s32 func_80090450(Arg *arg0) {
     u16 temp_a0;
     UnkA80090740 *temp_s3;
 
-    temp_s3 = &D_800EC410.unk8214[arg0->unk4];
+    temp_s3 = &D_800EC410.roomObjs[arg0->unk4];
     temp_a0 = arg0->unk8;
     if ((u32) (temp_a0 - 0x2A) < 4U) {
         if (arg0->unkA == 0) {

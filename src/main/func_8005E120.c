@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "gte_extra.h"
 #include "tag24.h"
 
@@ -18,25 +19,11 @@ typedef struct {
 } Env;
 
 typedef struct {
-    u32 flags;
-    Tile *prim;
-    u32 *ot;
-    u8 pad0C[0x812C - 0xC];
-    u16 unk812C;
-    u8 pad812E[6];
-    u8 unk8134;
-    u8 pad8135[0x13];
-    s32 unk8148;
-    u8 pad814C[0x50];
-    Env *unk819C;
-} Gfx;
-
-typedef struct {
     u8 pad[0x20];
     s32 unk20;
 } Flags;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800E798E;
 extern u8 D_800E69C8;
 extern Flags D_800F4E70;
@@ -65,8 +52,8 @@ void func_8005E120(void) {
     s32 b;
     s32 k;
 
-    k = D_800EC410.unk8134;
-    env = D_800EC410.unk819C;
+    k = D_800EC410.exitReason.b;
+    env = D_800EC410.levelHeader;
     if (k == 0xB || k == 7 || k == 9) {
         return;
     }
@@ -102,7 +89,7 @@ void func_8005E120(void) {
     if (func_8009B880() != 0) {
         return;
     }
-    switch (D_800EC410.unk812C) {
+    switch (D_800EC410.level) {
     case 0x1F:
     case 0x20:
         func_800816F8();
@@ -112,8 +99,8 @@ void func_8005E120(void) {
             break;
         }
         if (Stage_IsTimed_80097758() != 0) {
-            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.unk8148);
-            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.unk8148);
+            Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410.stageClock);
+            Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410.stageClock);
             r = func_8005DD64();
             if (r != 0) {
                 func_8005FFF4(r);
@@ -139,9 +126,9 @@ void func_8005E120(void) {
     if (D_800F4E70.unk20 & 1) {
         func_80095A04();
     }
-    if (D_800EC410.unk812C == 7) {
+    if (D_800EC410.level == 7) {
         func_8013D424(0);
-    } else if (D_800EC410.unk812C == 0xE) {
+    } else if (D_800EC410.level == 0xE) {
         func_8013D424(1);
     }
     if (env->unk2A != 0) {

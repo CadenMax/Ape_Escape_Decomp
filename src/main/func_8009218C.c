@@ -1,10 +1,11 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u16 x, y, z;
 } Vec16_3_8F61C;
 
-typedef struct {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -36,19 +37,12 @@ typedef struct {
     s16 unk16;
 } StructArg;
 
-typedef struct {
+typedef struct SpawnEntry {
     u8 pad0[0x16];
     u16 unk16;
 } Struct18;
 
-typedef struct {
-    u8 pad0[0x8214];
-    Struct38 *unk8214;
-    u8 pad8218[0x8228 - 0x8218];
-    Struct18 *unk8228;
-} StructEC410;
-
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
@@ -68,14 +62,14 @@ s32 func_8009218C(StructArg *arg0) {
     var_a2 = 0;
     temp = arg0->unkA;
     idx = temp & 0xFF;
-    p = &D_800EC410.unk8214[arg0->unk4];
+    p = &D_800EC410.roomObjs[arg0->unk4];
     if (idx != 0xFF) {
-        e = &D_800EC410.unk8228[idx];
+        e = &D_800EC410.spawnEntries[idx];
         var_a2 = (s16)e->unk16 / 2;
     }
     idx = temp >> 8;
     if (idx != 0xFF) {
-        e = &D_800EC410.unk8228[idx];
+        e = &D_800EC410.spawnEntries[idx];
         var_a2 += (s16)e->unk16 / 2;
     }
 

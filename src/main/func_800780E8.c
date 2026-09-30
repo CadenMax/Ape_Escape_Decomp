@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Obj {
     s32 unk0;
@@ -34,11 +35,6 @@ typedef struct Node {
     Owner *unk8;
     struct Node *unkC;
 } Node;
-
-typedef struct {
-    u8 pad[0x829E];
-    s16 unk829E;
-} Game;
 
 extern Node *D_800B21B8;
 extern Player D_800EC2A0_player;

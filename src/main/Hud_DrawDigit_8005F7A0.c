@@ -15,7 +15,7 @@ extern Game D_800EC410;
 void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit) {
     u32 u, v;
     Packet *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
 
     if (digit == -1)
         digit = 10;

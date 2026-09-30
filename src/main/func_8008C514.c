@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct CVec {
     u8 r;
@@ -51,20 +52,6 @@ typedef struct Sprt {
     u16 h;
 } Sprt;
 
-typedef struct OtBuf {
-    OTag ot;
-    u8 pad[0x4074];
-} OtBuf;
-
-typedef struct GfxCtx {
-    u32 unk0;
-    void *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x4070];
-    OtBuf buf[2];
-} GfxCtx;
-
 typedef struct Unk800DF898 {
     u16 unk0;
     u16 unk2;
@@ -81,7 +68,7 @@ typedef struct Glyph {
     u8 w;
 } Glyph;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Unk800DF898 D_800DF898;
 extern s32 D_800DF8BC;
 extern u16 D_800DF8C0;
@@ -98,7 +85,7 @@ void func_8008C514(s32 ch) {
     s32 h;
     s32 row;
 
-    ot = &D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (OTag *)&D_800EC410.db[D_800EC410.bufIdx].otTerm;
     if (D_800DF8BC < 4) {
         s = D_800EC410.prim;
         if (ch != 0) {

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -13,19 +14,7 @@ typedef struct {
     s16 unk12;
 } Node;
 
-typedef struct {
-    u8 pad[0x8210];
-    Node *nodes;
-    s32 unk8214;
-    s16 *grid;
-    u8 pad821C[0x82A8 - 0x821C];
-    s32 width;
-    s32 unk82AC;
-    s32 hx;
-    s32 hz;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Node *D_800B8DB4;
 extern s16 *D_800B8DB0;
 
@@ -41,9 +30,9 @@ Node *func_8004F708(s16 *p) {
     s32 k;
     s32 t;
 
-    hx = D_800EC410.hx;
+    hx = D_800EC410.gridHalfX;
     if (-hx < p[0] && p[0] < hx) {
-        hz = D_800EC410.hz;
+        hz = D_800EC410.gridHalfZ;
         if (-hz < p[2] && p[2] < hz) {
             if (p[1] <= 0) {
                 goto start;
@@ -52,12 +41,12 @@ Node *func_8004F708(s16 *p) {
     }
     return 0;
 start:
-    D_800B8DB4 = D_800EC410.nodes;
-    D_800B8DB0 = D_800EC410.grid;
+    D_800B8DB4 = D_800EC410.unk8210;
+    D_800B8DB0 = D_800EC410.areaGrid;
     gx = (p[0] + hx) / 512;
     gz = (p[2] + hz) / 512;
     y = -p[1] / 512;
-    k = D_800B8DB0[D_800EC410.width * gz + gx];
+    k = D_800B8DB0[D_800EC410.gridW * gz + gx];
     if (k < 0) {
         return 0;
     }

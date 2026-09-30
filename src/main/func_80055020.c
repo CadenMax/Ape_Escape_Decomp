@@ -1,18 +1,14 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 unk0[0x812C];
-    u16 unk812C;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 
 extern void func_801411B8(void);
 extern void func_8013EAF8(void);
 extern void func_8013FF2C(void);
 
 void func_80055020(void) {
-    switch (D_800EC410.unk812C) {
+    switch (D_800EC410.level) {
     case 4:
     case 33:
         func_801411B8();

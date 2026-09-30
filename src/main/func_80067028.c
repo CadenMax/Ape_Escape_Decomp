@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -16,11 +17,6 @@ typedef struct {
     SVECTOR v10;
     VECTOR v18;
 } Scr;
-
-typedef struct {
-    u8 pad0[0x8158];
-    u16 unk8158;
-} Gfx;
 
 typedef struct {
     u8 pad0[0x32];
@@ -40,7 +36,7 @@ extern s16 D_800EC38A;
 extern Player D_800EC2A0_player;
 extern s16 D_800F4E8E;
 extern u8 D_800EC390;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Unk6990 D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
 extern s16 D_800EC388;

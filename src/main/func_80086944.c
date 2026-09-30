@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "player.h"
 #include "monkey.h"
 
@@ -26,17 +27,10 @@ typedef struct {
     s16 unk13A;
 } Unk800F4410;
 
-typedef struct {
-    u8 pad[0x8134];
-    u8 unk8134;
-    u8 pad8135[0x8260 - 0x8135];
-    SVECTOR unk8260;
-} Unk800EC410;
-
 extern Unk800BF430 D_800BF430[];
 extern Monkey D_800E55C0_monkeys[];
 extern Unk800F4410 D_800F4410;
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern SVECTOR D_800BF748;
 extern u8 D_800E69C8;
@@ -59,8 +53,8 @@ s32 func_80086944(void) {
     s16 neg;
     SVECTOR *pv;
 
-    if (D_800EC410.unk8134 == 0x18 || D_800E69C8 == 1) {
-        D_800BF748 = D_800EC410.unk8260;
+    if (D_800EC410.exitReason.b == 0x18 || D_800E69C8 == 1) {
+        D_800BF748 = D_800EC410.cameraEye;
     } else {
         D_800BF748.vx = D_800EC2A0_player.posX;
         D_800BF748.vy = D_800EC2A0_player.posY;

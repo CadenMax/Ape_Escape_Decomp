@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct {
     u32 unk0;
@@ -22,22 +23,13 @@ typedef struct {
 } Hdr;
 
 typedef struct {
-    u8 pad0[0x8174];
-    u8 unk8174[8];
-    u8 pad817C[0x81BC - 0x817C];
-    s32 unk81BC;
-    u8 pad81C0[0x8248 - 0x81C0];
-    s32 unk8248;
-} Gfx;
-
-typedef struct {
     u32 unk0;
     u32 unk4;
 } Unk8;
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern Hdr *D_800B4DD4;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800B4DD8;
 extern s16 D_800AEC48;
 extern Tbl *D_800B4DCC;
@@ -104,7 +96,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->velDamp = 0xC8;
     D_800B4DC8_curMonkey->routeStep = 0;
     D_800B4DC8_curMonkey->waitCount = 0;
-    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.unk8248 + D_800B4DD4->unk18);
+    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk18);
     if (D_800B4DC8_curMonkey->startNodeCount == 0) {
         id = func_80032E50() % D_800B4DD8;
     } else {
@@ -119,7 +111,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     }
     func_80040DB0(D_800B4DC8_curMonkey->nodeHistory[0]);
     func_80034F18(id, &vec);
-    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) || D_800EC410.unk8174[D_800B4DC8_curMonkey->id] != 5) {
+    if (!(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) || D_800EC410.savedMonkeyStates[D_800B4DC8_curMonkey->id] != 5) {
         D_800B4DC8_curMonkey->posX = vec.vx;
         D_800B4DC8_curMonkey->posY = vec.vy;
         D_800B4DC8_curMonkey->posZ = vec.vz;
@@ -137,7 +129,7 @@ void func_8003A434(s16 arg0, u8 arg1, u8 arg2) {
         func_80033028();
     }
     D_800B4DC8_curMonkey->contact = 0;
-    D_800B4DC8_curMonkey->animData = D_800EC410.unk81BC;
+    D_800B4DC8_curMonkey->animData = D_800EC410.monkeyAnimA;
     D_800B4DC8_curMonkey->catchFlash = 1;
     D_800B4DC8_curMonkey->dir.pad = 2;
     func_800331D0();

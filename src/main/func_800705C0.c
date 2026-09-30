@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -9,20 +10,6 @@ typedef struct {
     Tag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
-
-typedef struct {
-    u8 pad[0x812E];
-    u16 unk812E;
-} GfxCtx2;
 
 typedef struct {
     Tag tag;
@@ -70,7 +57,7 @@ typedef struct {
     MATRIX cam;
 } Scr;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Chunk D_800BB500[32];
 extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800B20A4[];
@@ -101,7 +88,7 @@ void func_800705C0(void) {
     u32 uu, vv, cl, du, dv;
     u32 uv0, uv1, uv2;
 
-    flag = (((GfxCtx2 *)&D_800EC410)->unk812E == 0x23) << 25;
+    flag = (D_800EC410.room == 0x23) << 25;
     scr->cam = D_800E7980_viewMatrix;
     for (i = 31, e = D_800BB500; i >= 0; i--, e++) {
         if (e->life == 0) {
@@ -135,7 +122,7 @@ void func_800705C0(void) {
         gte_rtpt();
         gte_stsxy01c(&scr->sxy[6]);
         p = (PolyGT3 *)D_800EC410.prim;
-        ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+        ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
         tpg = e->tpage;
         uu = e->u;
         vv = e->v;

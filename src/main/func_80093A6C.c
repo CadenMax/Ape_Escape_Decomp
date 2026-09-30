@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Item {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -35,14 +36,7 @@ typedef struct Node {
     s16 unk12;
 } Node;
 
-typedef struct UnkEC410 {
-    u8 unk0[0x812E];
-    u16 unk812E;
-    u8 unk8130[0x8214 - 0x8130];
-    Item *items;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 
@@ -66,7 +60,7 @@ s32 func_80093A6C(Node *arg0) {
     s32 y;
     u16 lvl;
 
-    item = &D_800EC410.items[arg0->unk4];
+    item = &D_800EC410.roomObjs[arg0->unk4];
     switch (arg0->unk2) {
     case 0:
         c = &D_800EC2A0_player;
@@ -79,7 +73,7 @@ s32 func_80093A6C(Node *arg0) {
             arg0->unk8 = 0x300;
             arg0->unkA = 0;
             Pad_Vibrate_8001418C(0, 1, 5);
-            lvl = D_800EC410.unk812E;
+            lvl = D_800EC410.room;
             if (lvl == 7) {
                 Sound_PlaySE_800878D0(0xB5);
             } else if (lvl == 0x51 || lvl == 0x52 || lvl == 0x54) {
@@ -113,7 +107,7 @@ s32 func_80093A6C(Node *arg0) {
         } else {
             arg0->unk2 = 2;
         }
-        if (D_800EC410.unk812E == 0x19) {
+        if (D_800EC410.room == 0x19) {
             Sound_PlaySE_800878D0(0xBB);
         }
         arg0->unk8 = 0x300;

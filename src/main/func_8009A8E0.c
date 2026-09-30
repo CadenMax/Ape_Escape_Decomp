@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct F51E0 {
     u8 pad0[4];
@@ -16,17 +17,12 @@ typedef struct F51E0 {
     s16 unk48;
 } F51E0;
 
-typedef struct Big {
-    u8 pad0[0x8100];
-    s32 unk8100;
-} Big;
-
 typedef struct EC120 {
     u8 pad0[0x9C];
     u8 *unk9C;
 } EC120;
 
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern F51E0 D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern s16 D_800E5594;

@@ -1,17 +1,9 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
-
-typedef struct UnkEC410 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x80 - 0x10];
-    UnkEC410Entry unk80[1];
-    u8 pad40F8[0x812C - 0x40F8];
-    u16 unk812C;
-} UnkEC410;
 
 typedef struct {
     s16 x, y, z;
@@ -60,7 +52,7 @@ typedef struct {
     SVECTOR *unk6C;
 } Obj6C;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Obj6C D_800EC1A0;
 extern MATRIX D_800E9F00;
 extern s32 D_800E7DC0[];
@@ -145,7 +137,7 @@ void func_8007BD98(void) {
         i2 = 8;
         pts = D_800EC13C;
     }
-    if (D_800EC410.unk812C == 0x20) {
+    if (D_800EC410.level == 0x20) {
         return;
     }
     func_80031250(&pts[i0], &a, &flag);
@@ -184,10 +176,10 @@ void func_8007BD98(void) {
         func_80015524(&D_800F5170, 1);
         Model_ProjectVerts_80016A80(&D_800F5170);
         t = func_80032E78();
-        func_80017DB4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F5170, t);
+        func_80017DB4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F5170, t);
         mdl2 = &D_800F46F0[D_800AECD8[t >> 6]];
         func_800161E0(mdl2, &D_800E9D20[mdl2->unk0->unk4], D_800E7DC0);
-        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl2);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl2);
     }
     if (func_80068BDC() != 0) {
         mdl = &D_800EC200;
@@ -198,7 +190,7 @@ void func_8007BD98(void) {
     }
     if (D_800F5234 < 9) {
         func_800161E0(mdl, &m, D_800E7DC0);
-        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl);
     } else {
         func_800161E0(mdl, &m, D_800E7DC0);
         for (i = 0; i < 6; i++) {
@@ -206,6 +198,6 @@ void func_8007BD98(void) {
             func_8002FB50(&D_800E9D20[j[i].unk0]);
             func_80031350(&j[i].unk4, &D_800E7DC0[j[i].unk2 * 2], &flag, &flag);
         }
-        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, mdl);
+        Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, mdl);
     }
 }

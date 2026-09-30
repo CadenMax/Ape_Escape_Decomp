@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct Sub0 {
     u8 pad0[6];
@@ -10,23 +11,12 @@ typedef struct Entry {
     s8 unk0[0x4078];
 } Entry;
 
-typedef struct Gfx {
-    s8 pad0[0xC];
-    s32 unkC;
-    s8 pad10[0x70];
-    Entry unk80[1];
-    u8 pad40F8[0x8158 - 0x40F8];
-    u16 unk8158;
-    u8 pad815A[0x8284 - 0x815A];
-    u32 unk8284;
-} Gfx;
-
-typedef struct Game {
+typedef struct Unk800E6990 {
     u8 pad0[0x32];
     u8 unk32;
     u8 pad33[0x46 - 0x33];
     u8 unk46;
-} Game;
+} Unk800E6990;
 
 typedef struct Pad {
     u8 pad0[0xA2];
@@ -79,8 +69,8 @@ typedef struct Scratch {
 } Scratch;
 
 extern Player D_800EC2A0_player;
-extern Gfx D_800EC410;
-extern Game D_800E6990_cameraCtl;
+extern Game D_800EC410;
+extern Unk800E6990 D_800E6990_cameraCtl;
 extern u8 D_800E69C2;
 extern Pad D_800E53E0;
 extern SVECTOR D_800F4BF0[];
@@ -157,7 +147,7 @@ static inline void shadow(Player *p, Scratch *sc) {
     SVECTOR s1;
     func_80016BB4(p);
     sc->unk3F4 = 2;
-    func_8001CE74(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, p);
+    func_8001CE74((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, p);
     func_800A3820(&s1, 0, 8);
     s1.vx = p->posX;
     s1.vy = p->posY - 0xC0;
@@ -218,7 +208,7 @@ void func_80063688(void) {
     }
     func_80015524(q, D_800EC410.unk8158 == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
-    if ((q->unk138 >> 12) == 1 && (D_800EC410.unk8284 >> 12) != 1) {
+    if ((q->unk138 >> 12) == 1 && (D_800EC410.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
         y = (u16)q->unk13C;
         z = (u16)q->posZ;
@@ -244,7 +234,7 @@ void func_80063688(void) {
                 w->colour[1] = func_800463C4(w->colour[1], w->colourTarget[1], 4);
                 w->colour[2] = func_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
-            Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, w);
+            Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, w);
             func_80015D78(3, 0, 0, 0);
         }
     }
@@ -257,7 +247,7 @@ void func_80063688(void) {
         }
     } else if (func_80068BDC() != 0) {
         func_800161E0(&D_800EC1A0, &D_800E9F00, D_800E7DC0);
-        Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, &D_800EC1A0);
+        Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800EC1A0);
         if (D_800E6990_cameraCtl.unk32 != 1 && (D_800E53E0.unk158 & D_800E53E0.unk160 & 0x400) &&
             D_800EC388 > 0 && D_800F52A0 == 0) {
             func_8007C678();
@@ -277,7 +267,7 @@ void func_80063688(void) {
         default:
             e = &D_800EC120[D_800EC392_heldGadget];
             func_800161E0(e, &D_800E9D20[e->unk0->unk4], D_800E7DC0);
-            Model_Draw_80017CF4(&D_800EC410.unk80[D_800EC410.unkC], D_800E7DC0, e);
+            Model_Draw_80017CF4((Entry *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, e);
             break;
         case 4:
             func_800987C0();

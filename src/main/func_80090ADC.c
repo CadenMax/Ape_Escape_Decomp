@@ -1,16 +1,12 @@
 #include "ctx.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct Struct8214 {
+typedef struct RoomObj {
     char pad0[0x1E];
     s16 unk1E;
     char pad20[0x18];
 } Struct8214;
-
-typedef struct StructEC410 {
-    char pad0[0x8214];
-    Struct8214 *unk8214;
-} StructEC410;
 
 typedef struct Struct90ADC {
     /* 0x00 */ s16 unk0;
@@ -23,7 +19,7 @@ typedef struct Struct90ADC {
     /* 0x16 */ s16 unk16;
 } Struct90ADC;
 
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern RoomModel *D_800B4E24;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -35,7 +31,7 @@ s32 func_80090ADC(Struct90ADC *arg0) {
     s16 delta;
     s32 ang;
 
-    p = &D_800EC410.unk8214[arg0->unk4];
+    p = &D_800EC410.roomObjs[arg0->unk4];
     if (p->unk1E >= 0) {
         arg0->unk14 += 0x60;
         if (arg0->unk14 >= 0xB5) {

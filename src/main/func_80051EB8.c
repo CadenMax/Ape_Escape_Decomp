@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "zako.h"
 
 typedef struct UnkEntry80051EB8 {
@@ -7,12 +8,7 @@ typedef struct UnkEntry80051EB8 {
     u8 pad17[0x9];
 } UnkEntry80051EB8;
 
-typedef struct UnkGlobal80051EB8 {
-    u8 pad0[0x8168];
-    u16 unk8168;
-} UnkGlobal80051EB8;
-
-extern UnkGlobal80051EB8 D_800EC410;
+extern Game D_800EC410;
 extern UnkEntry80051EB8 *D_800E7894;
 
 extern void func_80051E54(Zako *);

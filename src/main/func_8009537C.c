@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x812C];
-    u16 unk812C;
-    u8 pad812E[0x818E - 0x812E];
-    s16 unk818E;
-} UnkEC410;
+#include "game.h"
 
 typedef struct {
     u8 pad0[8];
@@ -15,7 +9,7 @@ typedef struct {
     s32 unk20;
 } UnkF4E70;
 
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern UnkF4E70 D_800F4E70;
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 
@@ -24,7 +18,7 @@ s32 func_8009537C(void) {
     s16 t;
     s32 w;
 
-    if (D_800EC410.unk812C == 0x1F) {
+    if (D_800EC410.level == 0x1F) {
         return 0;
     }
     vol = 0;

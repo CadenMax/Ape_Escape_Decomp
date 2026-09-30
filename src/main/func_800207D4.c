@@ -89,7 +89,7 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
         func_8002FB20(&mt);
         func_80016D80(m);
         s->unk3F4 = 1;
-        func_8001CE74(&D_800EC410.db[D_800EC410.bufIdx].unk4070, &D_800E7DC0, m);
+        func_8001CE74(&D_800EC410.db[D_800EC410.bufIdx].otTerm, &D_800E7DC0, m);
         return;
     }
     s->unk3C6 = 0;
@@ -97,5 +97,5 @@ void func_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     s->unk3F4 = 7;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    Model_EmitPrims_800180D8(&D_800EC410.db[D_800EC410.bufIdx].unk4070, p, &D_800E7DC0);
+    Model_EmitPrims_800180D8(&D_800EC410.db[D_800EC410.bufIdx].otTerm, p, &D_800E7DC0);
 }

@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "player.h"
-
-typedef struct {
-    u8 b[8];
-} Blk8;
+#include "game.h"
 
 typedef struct {
     s16 x;
@@ -36,8 +33,8 @@ typedef struct {
     u8 unk19;
     u8 unk1A;
     u8 unk1B;
-    Blk8 unk1C;
-    Blk8 unk24;
+    SVECTOR unk1C;
+    SVECTOR unk24;
     u8 pad2C[0x2];
     u8 unk2E;
     u8 pad2F;
@@ -52,16 +49,10 @@ typedef struct {
     u8 unk46;
 } Struct6990;
 
-typedef struct {
-    u8 pad0[0x8260];
-    Blk8 unk8260;
-    Blk8 unk8268;
-} StructEC410;
-
 extern Struct6990 D_800E6990_cameraCtl;
 extern Entity *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern void func_80046DCC(s32);
 extern s32 func_8004A960(void);
 extern s32 func_80049534(void);
@@ -135,8 +126,8 @@ void func_80046E08(void) {
     if (var_s2 == 4 && D_800E6990_cameraCtl.unk41 != 0) {
         D_800E6990_cameraCtl.unk30 = 0;
     }
-    D_800E6990_cameraCtl.unk1C = D_800EC410.unk8260;
-    D_800E6990_cameraCtl.unk24 = D_800EC410.unk8268;
+    D_800E6990_cameraCtl.unk1C = D_800EC410.cameraEye;
+    D_800E6990_cameraCtl.unk24 = D_800EC410.cameraAt;
     D_800E6990_cameraCtl.unkE = var_s1;
     D_800E6990_cameraCtl.unkF = var_s2;
     func_80046DCC(var_s1);

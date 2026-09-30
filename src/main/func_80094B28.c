@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct Struct80094B28 {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -15,12 +16,7 @@ typedef struct Struct80094B28 {
     s16 unk16;
 } Struct80094B28;
 
-typedef struct Struct800EC410 {
-    u8 pad[0x8228];
-    Struct80094B28 *unk8228;
-} Struct800EC410;
-
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s16 D_800EC2F8[];
 
 s32 func_80094B28(s32 arg0) {
@@ -28,7 +24,7 @@ s32 func_80094B28(s32 arg0) {
     s32 ret;
 
     if (arg0 >= 0) {
-        temp = &D_800EC410.unk8228[arg0];
+        temp = &D_800EC410.spawnEntries[arg0];
         if (temp->unk4 == D_800EC2F8[0]) {
             return 1;
         }

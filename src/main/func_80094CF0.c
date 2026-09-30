@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "player.h"
 #include "roommodel.h"
+#include "game.h"
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -17,7 +18,7 @@ typedef struct {
     s16 unk16;
 } Struct18;
 
-typedef struct {
+typedef struct RoomObj {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -38,17 +39,10 @@ typedef struct {
     s32 unk70;
 } StructF5AE0;
 
-typedef struct {
-    u8 pad[0x8214];
-    Struct38 *unk8214;
-    u8 pad2[0x10];
-    Struct18 *unk8228;
-} StructEC410;
-
 extern RoomModel *D_800B4E24;
 extern Player D_800EC2A0_player;
 extern StructF5AE0 D_800F5AE0_rcCar;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern s32 func_800909FC(Struct38 *, s32, s32, s32);
 extern void func_800476B0(s16, s16, s16);
@@ -68,8 +62,8 @@ s32 func_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
         return 0;
     }
 
-    e = &D_800EC410.unk8228[arg0];
-    p = &D_800EC410.unk8214[e->unk4];
+    e = &D_800EC410.spawnEntries[arg0];
+    p = &D_800EC410.roomObjs[e->unk4];
 
     if (func_800909FC(p, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         D_800EC2A0_player.posX += arg1;

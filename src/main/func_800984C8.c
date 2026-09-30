@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Fade {
     u8 unk0;
@@ -33,23 +34,9 @@ typedef struct Poly {
     u16 pad26;
 } Poly;
 
-typedef struct Entry {
-    OTag ot;
-    u8 pad[16500];
-} Entry;
-
-typedef struct Gfx {
-    u32 unk0;
-    Poly *prim;
-    u32 unk8;
-    s32 unkC;
-    u8 pad10[0x70];
-    Entry unk80[1];
-} Gfx;
-
 extern u8 D_800B2972;
 extern Fade D_800E0880;
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern s32 Stage_IsTimed_80097758(void);
 
 void func_800984C8(void) {
@@ -86,7 +73,7 @@ void func_800984C8(void) {
     n = 4;
     sz = D_800E0880.unk2;
     p = D_800EC410.prim;
-    ot = &D_800EC410.unk80[D_800EC410.unkC].ot;
+    ot = (OTag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     do {
         f = &D_800E0880;
         if (D_800E0880.unk0 == 5) {

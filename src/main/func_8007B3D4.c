@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "player.h"
 
 typedef struct {
@@ -29,19 +30,6 @@ typedef struct {
 
 
 typedef struct {
-    u8 pad0[0x8100];
-    s32 unk8100;
-    u8 pad8104[0x812C - 0x8104];
-    u16 unk812C;
-    u16 unk812E;
-    u8 pad8130[2];
-    u16 unk8132;
-    u8 pad8134[0x8158 - 0x8134];
-    u16 unk8158;
-    u16 unk815A;
-} Gfx;
-
-typedef struct {
     u8 pad0[0x20];
     u32 unk20;
 } Unk4E70;
@@ -66,7 +54,7 @@ typedef struct {
     u8 unk46;
 } Unk6990;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Unk4E70 D_800F4E70;
 extern Player D_800EC2A0_player;
 extern Unk51E0 D_800F51E0_gadgets;
@@ -150,7 +138,7 @@ void func_8007B3D4(s32 arg0) {
             c4->moveZ = 0;
             D_800EC410.unk8158 = 1;
             func_8004B5B0(0, 0);
-            if (D_800EC410.unk812E != 0x52) {
+            if (D_800EC410.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
             Gadget_Switch_8007ACC4(9, c4->heldGadget);
@@ -303,13 +291,13 @@ void func_8007B3D4(s32 arg0) {
         case 0:
         default:
             D_800EC410.unk8100 = 0;
-            if (D_800EC410.unk812C == 0x20) {
-                Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+            if (D_800EC410.level == 0x20) {
+                Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
                 D_800EC410.unk8158 = arg0;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {
-                Game_Transition_8005D130(0x12, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(0x12, D_800EC410.room, D_800EC410.entrance);
             } else {
-                Game_Transition_8005D130(3, D_800EC410.unk812E, D_800EC410.unk8132);
+                Game_Transition_8005D130(3, D_800EC410.room, D_800EC410.entrance);
                 func_80095324(0);
                 D_800EC410.unk8158 = arg0;
             }

@@ -1,19 +1,15 @@
 #include "ctx.h"
 #include "monkey.h"
+#include "game.h"
 
 typedef struct UnkAEA20 {
     s32 unk0;
     u32 unk4;
 } UnkAEA20;
 
-typedef struct UnkEC410 {
-    char pad0[0x8134];
-    u8 unk8134;
-} UnkEC410;
-
 extern Monkey *D_800B4DC8_curMonkey;
 extern UnkAEA20 D_800AEA20_monkeyActionInfo[];
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 
 extern void func_800331D0(void);
 extern u16 func_80032E50(void);
@@ -43,7 +39,7 @@ void func_80037570(void) {
     if (D_800B4DC8_curMonkey->unk79 == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
-    if (func_80033A0C() != 0 && D_800EC410.unk8134 != 3) {
+    if (func_80033A0C() != 0 && D_800EC410.exitReason.b != 3) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             func_800331D0();
         } else {

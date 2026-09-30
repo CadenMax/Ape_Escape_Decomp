@@ -39,7 +39,7 @@ typedef struct DrawBuffer {
     PsxDrawEnv draw;        // 0x00
     PsxDispEnv disp;        // 0x5C
     u32 ot[0x1000];         // 0x70
-    u32 unk4070;            // 0x4070
+    u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (func_8005DF78)
     void *primBase;         // 0x4074 set by bns/007000 func_80136A38, loaded by func_801362A8
 } DrawBuffer;
 

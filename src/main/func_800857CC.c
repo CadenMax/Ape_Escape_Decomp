@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "player.h"
 
 typedef struct {
@@ -46,19 +47,10 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[0x70];
-    union { DrawBuf unk80[2]; struct { u8 p[0x812E - 0x80]; u16 unk812E; } s; } u;
-} Gfx;
-
-typedef struct {
     s32 unk0[4];
 } Model;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Fx D_800BF3C0[];
 extern u8 D_800B2A2C[];
@@ -95,7 +87,7 @@ void func_800857CC(void) {
     u16 k;
 
     Matrix_Identity_8004639C(&m2);
-    func_80030710((D_800EC410.unk0 & 0xF) << 8, &m2);
+    func_80030710((D_800EC410.frame & 0xF) << 8, &m2);
     e = D_800BF3C0;
     for (i = 3; i >= 0; i--, e++) {
         if (e->unk12 == 0) {
@@ -109,7 +101,7 @@ void func_800857CC(void) {
                 v.vx = D_800EC2A0_player.posX - e->unkC;
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.posZ - e->unk10;
-                do { k = D_800EC410.u.s.unk812E; } while (0);
+                do { k = D_800EC410.room; } while (0);
                 if (k == 0x42) {
                     func_8014263C(&e->unkC, &v);
                 } else if (k == 0x38) {
@@ -213,7 +205,7 @@ void func_800857CC(void) {
             func_8002FF70(&m, &m2, &m);
             func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
             { Model *mp; s32 k; k = D_800B2A2C[e->unk12]; mp = D_800F4CF0; func_800161E0(&mp[k], &m, D_800E7DC0); }
-            { Model_Draw_80017CF4(&D_800EC410.u.unk80[D_800EC410.unkC], D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
+            { Model_Draw_80017CF4((DrawBuf *)D_800EC410.db[D_800EC410.bufIdx].ot, D_800E7DC0, &D_800F4CF0[D_800B2A2C[e->unk12]]); }
         }
     }
 }

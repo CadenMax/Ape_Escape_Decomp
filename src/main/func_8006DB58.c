@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     u32 addr:24;
@@ -10,15 +11,6 @@ typedef struct {
     Tag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s32 frame;
-    u8 *prim;
-    u32 unk8;
-    s32 bufIdx;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} GfxCtx;
 
 typedef struct {
     Tag tag;
@@ -68,7 +60,7 @@ typedef struct {
     s32 rad;
 } Scr;
 
-extern GfxCtx D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern Info D_800F51E0_gadgets;
 extern Part D_800F4F90[];
@@ -113,7 +105,7 @@ void func_8006DB58(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     p = D_800F4F90;
     prim = (PolyFT4 *)D_800EC410.prim;
-    ot = D_800EC410.buf[D_800EC410.bufIdx].ot;
+    ot = (Tag *)D_800EC410.db[D_800EC410.bufIdx].ot;
     for (i = 39; i >= 0; i--, p++) {
         if ((p->f.w & 0x1F) == 0) {
             if (scr->flag != 0) {

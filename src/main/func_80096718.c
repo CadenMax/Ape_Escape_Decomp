@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-extern u8 D_800EC410[];
+extern Game D_800EC410;
 extern u8 D_800DFD30_levelStatus[];
 extern u8 D_800DFD48;
 extern s32 Stage_IsTimed_80097758(s32);
@@ -10,9 +11,9 @@ s32 func_80096718(s32 arg0) {
         return 0;
     }
     if ((u32)(arg0 - 0x18) < 6U) {
-        D_800DFD48 = D_800EC410[0x8136];
+        D_800DFD48 = D_800EC410.unk8136;
     } else {
-        D_800DFD30_levelStatus[arg0] = D_800EC410[0x8136];
+        D_800DFD30_levelStatus[arg0] = D_800EC410.unk8136;
     }
     return 0;
 }

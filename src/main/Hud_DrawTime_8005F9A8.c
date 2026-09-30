@@ -21,7 +21,7 @@ static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = (
 // page shows that for a level with no best time).
 void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
     Prim *p = D_800EC410.prim;
-    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].unk4070;
+    u32 *ot = &D_800EC410.db[D_800EC410.bufIdx].otTerm;
     s32 i;
     s32 a, d0, d1, d2;
 

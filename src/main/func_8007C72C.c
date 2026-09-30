@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 #include "player.h"
 
 typedef struct Vec8 {
@@ -36,18 +37,13 @@ typedef struct Struct5290 {
     U10 unk10;
 } Struct5290;
 
-typedef struct StructEC410 {
-    s8 pad0[0x815A];
-    u16 unk815A;
-} StructEC410;
-
 extern Struct5290 D_800F5290;
 extern s32 D_800F52A0;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0[];
 extern s32 D_800EC1F0[];
 extern Player D_800EC2A0_player;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern void *D_800EC418;
 
 extern void Matrix_Identity_8004639C(MATRIX *);

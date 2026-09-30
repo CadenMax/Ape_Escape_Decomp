@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct UnkHeader {
     u16 unk0;
@@ -29,12 +30,7 @@ typedef struct Obj {
     u8 unk90[0x1C];
 } Obj;
 
-typedef struct {
-    u8 pad0[0x812C];
-    u16 unk812C;
-} UnkEC410;
-
-extern UnkEC410 D_800EC410;
+extern Game D_800EC410;
 extern Obj *D_800B4E84;
 extern void *D_800B4E80;
 extern void *D_800B4E88;
@@ -72,7 +68,7 @@ void func_8009B4AC(void *arg0x, s32 arg1) {
     o->unk18 = (u32 *)arg0 + (arg0->unk8 + 1);
     o->unk14 = D_800E9D20;
     o->unk8F = 0;
-    switch (D_800EC410.unk812C) {
+    switch (D_800EC410.level) {
     case 21:
         D_800B4E90 = D_80141128;
         D_800B4E88 = D_8014085C;

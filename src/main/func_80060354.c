@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -13,27 +14,13 @@ typedef struct {
     u32 mode;
 } DrMode;
 
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    u32 flags;
-    Sprt8 *prim;
-    u32 *ot;
-    s32 index;
-    u8 pad[0x70];
-    DrawBuf buf[2];
-} Gfx;
-
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 
 void func_80060354(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
     Sprt8 *p = D_800EC410.prim;
-    u32 *ot = (u32 *)((u8 *)&D_800EC410.buf[D_800EC410.index] + 0x4000);
+    u32 *ot = &((OtBuf *)D_800EC410.db[0].ot)[D_800EC410.bufIdx].ot[0x1000];
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {

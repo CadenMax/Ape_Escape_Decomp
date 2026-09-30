@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad[0x88];
@@ -11,13 +12,8 @@ typedef struct {
     s8 unkA2;
 } Struct800F51E0;
 
-typedef struct {
-    u8 pad[0x812E];
-    u16 unk812E;
-} Struct800EC410;
-
 extern Struct800F51E0 D_800F51E0_gadgets;
-extern Struct800EC410 D_800EC410;
+extern Game D_800EC410;
 extern s8 D_800F526B;
 
 extern s32 func_8007CA38(s32);
@@ -32,7 +28,7 @@ s32 func_8007B024(s32 arg0) {
     D_800F51E0_gadgets.unk8A = -1;
     D_800F51E0_gadgets.unk8B = -1;
 
-    switch (D_800EC410.unk812E) {
+    switch (D_800EC410.room) {
     case 0x5C:
         D_800F526B = 2;
         ret = 2;

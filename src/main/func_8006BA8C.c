@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s16 vx;
@@ -28,7 +29,7 @@ extern Player D_800EC2A0_player;
 extern s16 D_800B4E50;
 extern u8 D_800E69C2;
 extern s32 D_800EC310;
-extern s32 D_800EC410;
+extern Game D_800EC410;
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 extern u16 D_800BAE3C;
@@ -115,7 +116,7 @@ end:
                 D_800EC2A0_player.posY - D_800EC2A0_player.unk13C < 0xC8) {
                 func_8006B9B0();
             }
-            if (!(D_800EC410 & 1)) {
+            if (!(D_800EC410.frame & 1)) {
                 func_800A3820(&sp30, 0, 8);
                 sp30.vx = D_800EC2A0_player.posX;
                 sp30.vy = D_800EC2A0_player.unk13C;

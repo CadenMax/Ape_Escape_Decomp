@@ -1,11 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
-    u8 unk0[0x8158];
-    u16 unk8158;
-} UnkD_800EC410;
-
-extern UnkD_800EC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E69C8;
 
 extern void func_8004B61C(void);

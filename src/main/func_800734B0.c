@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct Obj {
     u8 pad0[0xE];
@@ -13,7 +14,7 @@ typedef struct Ent {
     Obj *unkC;
 } Ent;
 
-typedef struct Thing {
+typedef struct RoomObj {
     s16 x;
     u16 unk2;
     s16 z;
@@ -28,13 +29,6 @@ typedef struct Thing {
     u16 unk32;
     u8 pad34[4];
 } Thing;
-
-typedef struct Game {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    u16 unk828C;
-} Game;
 
 typedef struct Mover {
     s32 x;
@@ -146,7 +140,7 @@ s32 func_800734B0(s32 arg0, Mover *o) {
             maxv = res->r3;
         }
     }
-    for (i = D_800EC410.unk828C - 1; i >= 0; i--) {
+    for (i = D_800EC410.roomObjCount - 1; i >= 0; i--) {
         D_800B21A6 = i;
         if (D_800B21A0[i] != 0) {
             continue;
@@ -155,25 +149,25 @@ s32 func_800734B0(s32 arg0, Mover *o) {
         D_800B2194[0] = o->x + acc[0];
         { s32 *t = D_800B2194 + 1; *t = o->y + o->vy + acc[1]; }
         D_800B2194[2] = o->z + acc[2];
-        q[1] = D_800EC410.unk8214[i].unk10;
-        fp2 = (s32 (**)(Thing *, s32 *, s32 *))((u8 *)D_800B21E8 + ((D_800EC410.unk8214[i].unk10 & 0xF000) >> 10));
+        q[1] = D_800EC410.roomObjs[i].unk10;
+        fp2 = (s32 (**)(Thing *, s32 *, s32 *))((u8 *)D_800B21E8 + ((D_800EC410.roomObjs[i].unk10 & 0xF000) >> 10));
         res->r0 = 0;
         res->r5 = 0;
         res->r4 = 0;
         res->r3 = 0;
         res->r2 = 0;
         res->r1 = 0;
-        if ((*fp2)(&D_800EC410.unk8214[i], q, (s32 *)res) == 0) {
+        if ((*fp2)(&D_800EC410.roomObjs[i], q, (s32 *)res) == 0) {
             continue;
         }
         if (z < res->r3 &&
-            func_80073A5C(D_800B2194[1], o->unk22, D_800EC410.unk8214[i].unk2 + res->r4, D_800EC410.unk8214[i].unk8 + res->r5)) {
+            func_80073A5C(D_800B2194[1], o->unk22, D_800EC410.roomObjs[i].unk2 + res->r4, D_800EC410.roomObjs[i].unk8 + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;
             acc[2] += res->r2;
         }
-        e = (Thing *)(i * 56 + (s32)D_800EC410.unk8214);
+        e = (Thing *)(i * 56 + (s32)D_800EC410.roomObjs);
         t12 = e->unk12;
         flags = e->unk16 | 0xA0000000;
         if ((u8)t12 == 1) {

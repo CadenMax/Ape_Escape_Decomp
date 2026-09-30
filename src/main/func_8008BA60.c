@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -12,7 +13,7 @@ typedef struct {
     s16 unkE;
 } Node;
 
-typedef struct Thing {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -28,12 +29,7 @@ typedef struct Thing {
     s16 unk36;
 } Thing;
 
-typedef struct {
-    u8 pad[0x8214];
-    Thing *unk8214;
-} Unk800EC410;
-
-extern Unk800EC410 D_800EC410;
+extern Game D_800EC410;
 extern Player D_800EC2A0_player;
 extern s32 func_80046638(s32, s32, s32);
 extern void func_8008BE94(Thing *);
@@ -77,7 +73,7 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
         goto common;
     case 'T':
         if (n->unk4 >= 0) {
-            dist = func_80046638(D_800EC410.unk8214[n->unk4].unk0 - a->unk0, D_800EC410.unk8214[n->unk4].unk2 - a->unk2, D_800EC410.unk8214[n->unk4].unk4 - a->unk4);
+            dist = func_80046638(D_800EC410.roomObjs[n->unk4].unk0 - a->unk0, D_800EC410.roomObjs[n->unk4].unk2 - a->unk2, D_800EC410.roomObjs[n->unk4].unk4 - a->unk4);
         }
         if (dist < n->unk6) {
             u16 st = a->unk18;
@@ -110,7 +106,7 @@ s32 func_8008BA60(Thing *a, Node *n, s32 dist, s16 id) {
         if ((st & 0xF) != 1) {
             break;
         }
-        if ((D_800EC410.unk8214[n->unk4].unk18 & 0xF) != 2) {
+        if ((D_800EC410.roomObjs[n->unk4].unk18 & 0xF) != 2) {
             break;
         }
         a->unk18 = (st & 0x8000) | 2;

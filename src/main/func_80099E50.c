@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "tag24.h"
+#include "game.h"
 
 typedef struct Entry {
     u32 ot[4126];
@@ -10,17 +11,6 @@ typedef struct DB {
     u32 ot[1];
     u8 pad88[16504 - 0x88];
 } DB;
-
-typedef struct Gfx {
-    u32 unk0;
-    u8 *prim;
-    u32 unk8;
-    s32 unkC;
-    u8 pad10[0x70];
-    Entry unk80[1];
-    u8 pad[0x8100 - 0x80 - 16504];
-    s32 unk8100;
-} Gfx;
 
 typedef struct F51E0 {
     s32 unk0;
@@ -61,7 +51,7 @@ typedef struct Sprt {
     u32 wh;
 } Sprt;
 
-extern Gfx D_800EC410;
+extern Game D_800EC410;
 extern F51E0 D_800F51E0_gadgets;
 extern E53E0 D_800E53E0;
 extern s16 D_800EC388;
@@ -91,30 +81,30 @@ void func_80099E50(void) {
     u32 c;
     u8 *p;
     F51E0 *f;
-    Gfx *g;
+    Game *g;
     DB *db;
 
     if (D_800EC410.unk8100 & 1) {
-        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.unk0 << 7);
+        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         return;
     }
     if (func_8007CAA8(2) != 0 && D_800E53E0.unk17A != 0 && D_800EC388 > 0) {
         func_80066CF0(D_800E53E0.unk19C, D_800F51E0_gadgets.unk4, 0x155);
         n = func_8009A284();
-        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.unk0 << 7);
+        func_8009A5C8(D_800E9F00, D_800F49D0, D_800F51E0_gadgets.unk4, D_800EC410.frame << 7);
         if (n > 0) {
             g = &D_800EC410;
-            { Entry *e = g->unk80; ot = (e + g->unkC)->ot + 1; }
+            { Entry *e = (Entry *)g->db[0].ot; ot = (e + g->bufIdx)->ot + 1; }
             if (n < 0x15) {
                 c = n * 8 + 0x20;
             } else {
                 c = 0xFF;
             }
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
-            func_80020A40(&D_800EC230, (D_800EC410.unk0 & 0x1F) << 8, 0, 6, c);
-            Model_EmitPrims_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
+            func_80020A40(&D_800EC230, (D_800EC410.frame & 0x1F) << 8, 0, 6, c);
+            Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0);
             p = D_800EC410.prim;
-            if (D_800EC410.unk0 % (0x28 - n) < 10) {
+            if (D_800EC410.frame % (0x28 - n) < 10) {
                 ((Sprt *)p)->len = 5;
                 ((Sprt *)p)->code = 0xE100023D;
                 ((Sprt *)p)->code2 = 0x67;
@@ -138,8 +128,8 @@ void func_80099E50(void) {
                 Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
-            func_80020A40(&D_800EC230, ((D_800EC410.unk0 & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            Model_EmitPrims_800180D8(&D_800EC410.unk80[D_800EC410.unkC], D_800EC230.unk8, &D_800E7DC0);
+            func_80020A40(&D_800EC230, ((D_800EC410.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
+            Model_EmitPrims_800180D8(D_800EC410.db[D_800EC410.bufIdx].ot, D_800EC230.unk8, &D_800E7DC0);
 
             if (D_800F51E0_gadgets.unk16 != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     short field0, field2;
@@ -15,17 +16,12 @@ typedef struct {
     short field8, fieldA;
 } Slot;
 
-typedef struct {
-    unsigned char pad0[0x8298];
-    short field8298, field829A, field829C, field829E, field82A0;
-} Engine;
-
 extern int D_800B21B8, D_800B21BC;
 extern Entry D_800BBE60[];
 extern Effect D_800BD260[];
 extern short D_800BEE60[];
 extern Slot D_800BEF60[];
-extern Engine D_800EC410;
+extern Game D_800EC410;
 extern int func_800722EC(Effect *);
 
 int func_80071D9C(void)
@@ -51,7 +47,7 @@ int func_80071D9C(void)
         D_800BEF60[i].field8 = 0;
         D_800BEF60[i].field4 = 0;
     }
-    D_800EC410.field82A0 = D_800EC410.field829E = 0;
-    D_800EC410.field8298 = -1;
+    D_800EC410.unk82A0 = D_800EC410.unk829E = 0;
+    D_800EC410.unk8298 = -1;
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct StructA {
     s16 x0;
@@ -16,12 +17,7 @@ typedef struct StructB {
     s32 unk8;
 } StructB;
 
-typedef struct {
-    u8 pad0[0x8158];
-    u16 unk8158;
-} GameState;
-
-extern GameState D_800EC410;
+extern Game D_800EC410;
 extern s32 *D_800B2194;
 extern s16 D_800B21AC;
 extern s16 D_800B21A8;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "game.h"
 
 typedef struct {
     s32 unk0;
@@ -20,25 +21,8 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-typedef struct {
-    u8 pad0[0x812E];
-    u16 unk812E;
-    u16 unk8130;
-    u16 unk8132;
-    u8 pad8134[0x74];
-    s32 unk81A8;
-    u8 pad81AC[0xB4];
-    s16 unk8260;
-    s16 unk8262;
-    s16 unk8264;
-    s16 unk8266;
-    s16 unk8268;
-    s16 unk826A;
-    s16 unk826C;
-} StructEC410;
-
 extern Player D_800EC2A0_player;
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern u8 D_800E9D20[];
 
 extern s16 func_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -52,13 +36,13 @@ s32 func_80032BDC(void) {
     Vec3s sp38;
     s16 temp;
 
-    func_80010C3C(D_800EC410.unk812E, D_800EC410.unk8132, &sp10);
-    D_800EC410.unk8260 = sp10.unkC;
-    D_800EC410.unk8262 = sp10.unk10;
-    D_800EC410.unk8264 = sp10.unk14;
-    D_800EC410.unk8268 = sp10.unk0;
-    D_800EC410.unk826A = sp10.unk4;
-    D_800EC410.unk826C = sp10.unk8;
+    func_80010C3C(D_800EC410.room, D_800EC410.entrance, &sp10);
+    D_800EC410.cameraEye.vx = sp10.unkC;
+    D_800EC410.cameraEye.vy = sp10.unk10;
+    D_800EC410.cameraEye.vz = sp10.unk14;
+    D_800EC410.cameraAt.vx = sp10.unk0;
+    D_800EC410.cameraAt.vy = sp10.unk4;
+    D_800EC410.cameraAt.vz = sp10.unk8;
     D_800EC2A0_player.rootTrans[0] = D_800EC2A0_player.posX = sp10.unk0;
     D_800EC2A0_player.rootTrans[2] = D_800EC2A0_player.posZ = sp10.unk8;
     temp = func_80043420(sp10.unk0, sp10.unk4, sp10.unk8);
@@ -81,7 +65,7 @@ s32 func_80032BDC(void) {
     D_800EC2A0_player.collFlags = 0x200;
     D_800EC2A0_player.unk58 = -1;
     D_800EC2A0_player.unk102 = 0;
-    D_800EC2A0_player.animData = D_800EC410.unk81A8;
+    D_800EC2A0_player.animData = D_800EC410.playerAnim;
     sp38.x = sp10.unk18;
     sp38.y = sp10.unk1C;
     sp38.z = sp10.unk20;
@@ -89,7 +73,7 @@ s32 func_80032BDC(void) {
     D_800EC2A0_player.unk68.vy = 0x1000;
     D_800EC2A0_player.unk68.vx = 0;
     D_800EC2A0_player.unk68.vz = 0;
-    D_800EC2A0_player.boneMats = D_800E9D20;
+    D_800EC2A0_player.boneMats = (s32)D_800E9D20;
     D_800EC2A0_player.dir.vx = sp38.x;
     D_800EC2A0_player.dir.vy = sp38.y;
     D_800EC2A0_player.dir.vz = sp38.z;

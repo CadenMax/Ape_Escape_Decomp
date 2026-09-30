@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "game.h"
 
-typedef struct {
+typedef struct RoomObj {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -31,7 +32,7 @@ typedef struct {
     s16 unk36;
 } Struct38;
 
-typedef struct {
+typedef struct SpawnEntry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -61,21 +62,14 @@ typedef struct {
     s16 unk16;
 } StructArg;
 
-typedef struct {
-    u8 unk0[0x8214];
-    Struct38 *unk8214;
-    u8 unk8218[0x10];
-    Struct18 *unk8228;
-} StructBig;
-
-extern StructBig D_800EC410;
+extern Game D_800EC410;
 extern s16 func_80092404(StructArg *, Struct38 *);
 
 s32 func_80092090(StructArg *arg0) {
     Struct38 *ptr;
     Struct18 *slot;
 
-    ptr = &D_800EC410.unk8214[arg0->unk4];
+    ptr = &D_800EC410.roomObjs[arg0->unk4];
     ptr->unk1C = -1;
     ptr->unk24 = ptr->unk0;
     ptr->unk26 = ptr->unk2;
@@ -87,11 +81,11 @@ s32 func_80092090(StructArg *arg0) {
     arg0->unk6 = 0;
     arg0->unk16 = 0;
     if ((arg0->unkA & 0xFF) != 0xFF) {
-        slot = D_800EC410.unk8228 + (arg0->unkA & 0xFF);
+        slot = D_800EC410.spawnEntries + (arg0->unkA & 0xFF);
         slot->unk6 = arg0->unkE * 2;
     }
     if ((arg0->unkA >> 8) != 0xFF) {
-        slot = D_800EC410.unk8228 + (arg0->unkA >> 8);
+        slot = D_800EC410.spawnEntries + (arg0->unkA >> 8);
         slot->unk6 = arg0->unkE * 2;
     }
     ptr->unk10 = func_80092404(arg0, ptr);

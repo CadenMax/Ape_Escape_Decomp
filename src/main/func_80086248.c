@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad[0x8128];
-    u16 unk8128;
-} StructEC410;
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -11,7 +7,7 @@ typedef struct {
     s16 unk4;
 } Struct800BF730;
 
-extern StructEC410 D_800EC410;
+extern Game D_800EC410;
 extern Struct800BF730 D_800BF730_sound;
 extern u16 D_800BF740;
 
@@ -27,7 +23,7 @@ s32 func_80086248(void) {
 
     Sound_StopAllSE_800A350C(1);
     func_8002E540(0);
-    mode = D_800EC410.unk8128;
+    mode = D_800EC410.gameMode;
     if (((u32) (mode - 0xA) < 4U) || ((u32) (mode - 0x11) < 4U) || ((u32) (mode - 0x17) < 3U) || (mode == 9)) {
         var_s0 = D_800BF740;
     } else {

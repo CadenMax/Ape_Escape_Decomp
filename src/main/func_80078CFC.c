@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -14,7 +15,7 @@ typedef struct {
     Col *unkC;
 } Ent;
 
-typedef struct {
+typedef struct RoomObj {
     u8 pad0[0x10];
     s16 unk10;
     u8 pad12[2];
@@ -24,13 +25,6 @@ typedef struct {
     u16 unk1E;
     u8 pad20[0x18];
 } Thing;
-
-typedef struct {
-    u8 pad0[0x8214];
-    Thing *unk8214;
-    u8 pad8218[0x828C - 0x8218];
-    u16 unk828C;
-} Game;
 
 typedef struct {
     u16 id;
@@ -101,11 +95,11 @@ s32 func_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         }
     }
     g = &D_800EC410;
-    for (i = g->unk828C - 1; i >= 0; i--) {
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
         if (D_800B21A0[i] != 0) {
             continue;
         }
-        *D_800B219C = g->unk8214[i];
+        *D_800B219C = g->roomObjs[i];
         d[1] = (u16)D_800B219C->unk10;
         k2 = D_800B219C->unk10;
         r[0] = 0;
@@ -125,11 +119,11 @@ s32 func_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         }
         res = D_800B219C->unk16;
         if (mode == 1) {
-            if (func_800723E0(2, &g->unk8214[i])) {
+            if (func_800723E0(2, &g->roomObjs[i])) {
                 *hit = mode;
-                func_80072394(2, &g->unk8214[i]);
+                func_80072394(2, &g->roomObjs[i]);
                 D_800B219C->unk1E = arg0;
-                g->unk8214[i] = *D_800B219C;
+                g->roomObjs[i] = *D_800B219C;
             }
             if (res == 10) {
                 return res;
@@ -137,9 +131,9 @@ s32 func_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
             continue;
         }
         if ((u16)(mode - 2) < 2) {
-            if (func_800723E0(2, &g->unk8214[i])) {
+            if (func_800723E0(2, &g->roomObjs[i])) {
                 *hit = 1;
-                func_80072394(2, &g->unk8214[i]);
+                func_80072394(2, &g->roomObjs[i]);
             }
         }
         return res;

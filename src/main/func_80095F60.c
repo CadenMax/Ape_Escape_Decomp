@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "game.h"
 
 typedef struct {
     s16 unk0;
@@ -33,24 +34,6 @@ typedef struct {
 } UnkE1940;
 
 typedef struct {
-    u8 pad0[0x8140];
-    u8 unk8140;
-    u8 pad8141;
-    u16 unk8142;
-    u16 unk8144;
-    u8 pad8146[0x815C - 0x8146];
-    u16 unk815C;
-    u16 unk815E;
-    u16 unk8160;
-    u8 pad8162[0x8170 - 0x8162];
-    u16 unk8170;
-    u16 unk8172;
-    u8 pad8174[0x82D4 - 0x8174];
-    s8 unk82D4;
-    s8 unk82D5;
-} Big;
-
-typedef struct {
     u8 pad0[0x88];
     s32 unk88;
     u8 pad8C[0xA1 - 0x8C];
@@ -74,7 +57,7 @@ typedef struct {
 extern UnkE00D8 D_800E00D8;
 extern UnkE1940 D_800E1940;
 extern s16 D_800E3946;
-extern Big D_800EC410;
+extern Game D_800EC410;
 extern F51E0 D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC;
@@ -101,7 +84,7 @@ s32 func_80095F60(void) {
     u8 *dst;
 
     D_800E00D8 = D_800E1940.slot[D_800E3946];
-    D_800EC410.unk8144 = D_800E00D8.unk2 & 0xFF;
+    D_800EC410.lives = D_800E00D8.unk2 & 0xFF;
     D_800EC410.unk8170 = (D_800E00D8.unk2 >> 8) & 0xFF;
     D_800F51E0_gadgets.unkA4 = D_800E00D8.unk4;
     D_800F51E0_gadgets.unk88 = D_800E00D8.unk8;
@@ -124,8 +107,8 @@ s32 func_80095F60(void) {
     t.b = D_800E00D8.unk14 >> 24;
     Sound_SetVolume_800863BC(t);
     D_800EC410.unk8160 = D_800E00D8.unk710;
-    D_800EC410.unk82D4 = D_800E00D8.unk714 >> 16;
-    D_800EC410.unk82D5 = D_800E00D8.unk714;
+    D_800EC410.selEra = D_800E00D8.unk714 >> 16;
+    D_800EC410.selLevel = D_800E00D8.unk714;
     dst = D_800DF8E0;
     for (i = 0; i < 0x2F0; i++) {
         dst[i] = D_800E00D8.unk2F4[i];
