@@ -12,7 +12,7 @@
 // D_800F4E90_hudPanelFlags = flags. Evidence: docs/hud.md.
 
 // flags bits
-#define HUD_ITEMS 0x01    // Game+0x8170 counter (Hud_DrawItemCounter_80095A04)
+#define HUD_ITEMS 0x01    // Game.energyChips counter (Hud_DrawItemCounter_80095A04)
 #define HUD_HINTS 0x02    // shoulder-button hints (Hud_DrawButtonHints_80046BE4)
 #define HUD_MONKEYS 0x04  // monkey counter (Hud_DrawMonkeyPanel_8009537C)
 #define HUD_LIVES 0x08    // lives (Hud_DrawLivesPanel_80095770)
@@ -21,7 +21,7 @@
 
 typedef struct HudPanels {
     s16 itemTimer;          // 0x00 item-counter frame count: 0x4B on show, done at 0x5B (Hud_DrawItemCount_8005FDA0)
-    u8 itemPending;         // 0x02 items not yet counted up; the counter shows Game+0x8170 minus this (alias D_800F4E72)
+    u8 itemPending;         // 0x02 items not yet counted up; the counter shows Game.energyChips minus this (alias D_800F4E72)
     u8 itemTickDelay;       // 0x03 frames to the next count-up tick (reset to 3)
     s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0 or vol - 0x1C)
     u8 pad06[2];

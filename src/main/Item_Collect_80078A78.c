@@ -48,7 +48,7 @@ void Item_Collect_80078A78(s16 type) {
             }
             StageClock_AddFreeze_8005DDA8(k);
         } else {
-            n = D_800EC410_game.unk8170;
+            n = D_800EC410_game.energyChips;
             k = 1;
             if (type == 5) {
                 k = 5;
@@ -65,7 +65,7 @@ void Item_Collect_80078A78(s16 type) {
                 Sound_PlaySE_800878D0(0xD);
                 Hud_ShowLivesPanel_800956E0(0, 1);
             }
-            D_800EC410_game.unk8170 = n;
+            D_800EC410_game.energyChips = n;
             Hud_ShowItemCounter_800959A0(0);
         }
         break;

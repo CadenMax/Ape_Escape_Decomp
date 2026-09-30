@@ -101,7 +101,7 @@ typedef struct Game {
     s16 unk816A;                // 0x816A Monkey Book level cursor on exit (D_801391BA); no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
-    s16 unk8170;                    // 0x8170
+    s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Name from the game help text on the disc ("The triangular chips scattered around are called Energy Chips", byte 0x2BA44B of the PAL .bin); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
     s16 coins;                  // 0x8172 Specter Coins collected, capped at 60
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];
