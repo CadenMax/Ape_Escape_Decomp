@@ -1,51 +1,21 @@
 #include "ctx.h"
+#include "zako.h"
 
-typedef struct Entity {
-    /* 0x00 */ u8 unk00[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u16 unk28;
-    /* 0x2A */ u16 unk2A;
-    /* 0x2C */ u16 unk2C;
-    /* 0x2E */ u8 unk2E[0x5C - 0x2E];
-    /* 0x5C */ u16 unk5C;
-    /* 0x5E */ u16 unk5E;
-    /* 0x60 */ s16 unk60;
-    /* 0x62 */ s16 unk62;
-    /* 0x64 */ s16 unk64;
-    /* 0x66 */ u8 unk66[0x7F - 0x66];
-    /* 0x7F */ u8 unk7F;
-    /* 0x80 */ u8 unk80[8];
-    /* 0x88 */ u16 *unk88;
-    /* 0x8C */ u8 unk8C[3];
-    /* 0x8F */ u8 unk8F;
-    /* 0x90 */ u8 unk90[4];
-    /* 0x94 */ s16 unk94;
-    /* 0x96 */ s16 unk96;
-    /* 0x98 */ s16 unk98;
-    /* 0x9A */ u8 unk9A[0xBC - 0x9A];
-    /* 0xBC */ s16 unkBC;
-    /* 0xBE */ s16 unkBE;
-    /* 0xC0 */ s16 unkC0;
-    /* 0xC2 */ u8 unkC2[0xE0 - 0xC2];
-    /* 0xE0 */ u32 unkE0;
-} Entity;
+extern void Obj_PlaySE_80055424(Zako *, s32);
 
-extern void Obj_PlaySE_80055424(Entity *, s32);
-
-void func_8013D5C0(Entity *arg0) {
-    if (!((arg0->unkE0 >> 2) & 1)) {
-        if (arg0->unk7F == 2) {
-            if (arg0->unk5C == arg0->unk88[arg0->unk7F * 2] + 7) {
-                arg0->unk94 = ((arg0->unk60 * 0xF) >> 0xB);
-                arg0->unk96 = ((arg0->unk62 * 0xF) >> 0xB);
-                arg0->unk98 = ((arg0->unk64 * 0xF) >> 0xB);
-                arg0->unkBC = arg0->unk24 + (arg0->unk94 * 2);
-                arg0->unkBE = arg0->unk28 + (arg0->unk96 * 2);
-                arg0->unkC0 = arg0->unk2C + (arg0->unk98 * 2);
+void func_8013D5C0(Zako *arg0) {
+    if (!((arg0->flags.w >> 2) & 1)) {
+        if (arg0->anim == 2) {
+            if (arg0->animFrame == arg0->animTable[arg0->anim * 2] + 7) {
+                arg0->velX = ((arg0->dir.vx * 0xF) >> 0xB);
+                arg0->velY = ((arg0->dir.vy * 0xF) >> 0xB);
+                arg0->velZ = ((arg0->dir.vz * 0xF) >> 0xB);
+                arg0->unkBC = arg0->posX + (arg0->velX * 2);
+                arg0->unkBE = arg0->posY + (arg0->velY * 2);
+                arg0->unkC0 = arg0->posZ + (arg0->velZ * 2);
                 Obj_PlaySE_80055424(arg0, 0x4D);
                 arg0->unk8F = 1;
-                arg0->unkE0 |= 1;
+                arg0->flags.w |= 1;
             }
         }
     }

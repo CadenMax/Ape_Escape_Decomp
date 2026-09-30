@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Particle {
     /* 0x00 */ u8 pad00[0x14];
@@ -21,14 +22,6 @@ typedef struct Particle {
     /* 0x83 */ u8 unk83;
 } Particle;
 
-typedef struct Obj {
-    u8 pad0[0x28];
-    s32 unk28;
-    u8 pad2C[0x70];
-    s16 unk9C;
-    u8 pad9E[0x46];
-} Obj;
-
 typedef struct BigElem {
     u8 pad[0x4078];
 } BigElem;
@@ -42,7 +35,7 @@ typedef struct GlobalBlk {
 
 extern GlobalBlk D_800EC410;
 extern Particle D_80140BC8[16];
-extern Obj D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern u8 D_800E7DC0;
 
 extern s32 func_80051430(void *, s32, s32);
@@ -55,7 +48,7 @@ void func_8013D488(void) {
     SVECTOR sp10;
     Particle *base;
     Particle *p;
-    Obj *o;
+    Zako *o;
     s32 i;
 
     base = D_80140BC8;
@@ -70,10 +63,10 @@ void func_8013D488(void) {
         p->unk2C += p->unk74;
         p->unk72 += 7;
         o = &D_800E6A20_zako[p->unk82];
-        if (o->unk9C < p->unk28) {
+        if (o->homeY < p->unk28) {
             {
                 s16 v = -(*(volatile s16 *)&p->unk72 / 2);
-                s32 w = o->unk28;
+                s32 w = o->posY;
                 s16 x = p->unk24;
                 p->unk72 = v;
                 p->unk28 = w;

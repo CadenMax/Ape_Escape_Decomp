@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Deb {
     u8 pad0[0x24];
@@ -22,26 +23,13 @@ typedef struct Deb {
     u8 pad88[0];
 } Deb;
 
-typedef struct Obj {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0x30];
-    s16 unk60;
-    u8 pad62[2];
-    s16 unk64;
-    u8 pad66[0xCB - 0x66];
-    u8 unkCB;
-} Obj;
-
 extern Deb D_80141950[16];
 extern u16 D_800AE9D0;
 extern u16 D_800AE9D2;
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
 
-void func_8013D89C(Obj *obj) {
+void func_8013D89C(Zako *obj) {
     Deb *p;
     s32 i;
     s32 a, b, c, d, e;
@@ -51,12 +39,12 @@ void func_8013D89C(Obj *obj) {
     for (i = 0; i < 16; i++) {
         p = &D_80141950[i];
         d = RAND1();
-        p->x = obj->x + d - 0x80;
+        p->x = obj->posX + d - 0x80;
         a = RAND0();
-        e = RAND1(); p->y = obj->y - e;
+        e = RAND1(); p->y = obj->posY - e;
         b = RAND0();
         c = RAND0();
-        p->z = obj->z + RAND1() - 0x80;
+        p->z = obj->posZ + RAND1() - 0x80;
         p->unk80 = 0;
         p->unk7E = 0;
         p->unk7C = 0;
@@ -68,8 +56,8 @@ void func_8013D89C(Obj *obj) {
         p->unk78 = ((u16)(RAND0() % 4U) << 12) / 360;
         p->unk7A = ((u16)(RAND0() % 4U) << 12) / 360;
         p->unk83 = 0x1E;
-        p->unk82 = obj->unkCB;
-        p->unk86 = obj->y - 0x32;
+        p->unk82 = obj->slot;
+        p->unk86 = obj->posY - 0x32;
         p->unk84 = w;
     }
 }

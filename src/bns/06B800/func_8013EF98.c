@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Entry {
     s32 unk00;
@@ -19,29 +20,20 @@ typedef struct Entry {
     s32 unk34;
 } Entry;
 
-typedef struct Actor {
-    s32 unk00[9];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30[33];
-    Entry *unkB4;
-} Actor;
-
 extern Entry D_80143780[];
-extern void Collision_Set_80071EA4(s32, Entry *, Actor *);
+extern void Collision_Set_80071EA4(s32, Entry *, Zako *);
 
-void func_8013EF98(Actor *actor, s32 idx) {
+void func_8013EF98(Zako *actor, s32 idx) {
     Entry *e;
 
     e = &D_80143780[idx];
-    e->unk00 = actor->unk24;
-    e->unk04 = actor->unk28;
-    e->unk08 = actor->unk2C;
+    e->unk00 = actor->posX;
+    e->unk04 = actor->posY;
+    e->unk08 = actor->posZ;
     e->unk26 = -0x4000;
     e->unk20 = 0x96;
     e->unk24 = 0;
     e->unk22 = 0xFA;
-    actor->unkB4 = e;
+    actor->hit[0] = (s32)e;
     Collision_Set_80071EA4(4, e, actor);
 }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Unk60 {
     u8 b[8];
@@ -29,7 +30,7 @@ extern void func_800520C8(Unk80144F38 *, s32);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
 
-void func_8013DD64(Unk80144F38 *arg0) {
+void func_8013DD64(Zako *arg0) {
     s32 i;
     s32 id;
     Unk80144F38 *p;
@@ -40,10 +41,10 @@ void func_8013DD64(Unk80144F38 *arg0) {
         func_80052058(p, id);
         func_800520C8(p, id);
         p->unk5C = 0;
-        p->unk60 = arg0->unk60;
-        p->unk24 = arg0->unk24;
-        p->unk28 = arg0->unk28;
-        p->unk2C = arg0->unk2C;
+        p->unk60 = *(Unk60 *)&arg0->dir;
+        p->unk24 = arg0->posX;
+        p->unk28 = arg0->posY;
+        p->unk2C = arg0->posZ;
         if (id == 0x7B) {
             p->unk70 = 0;
             p->unk74 = 0;

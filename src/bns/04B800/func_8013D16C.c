@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Deb {
     u8 pad0[0x24];
@@ -26,15 +27,6 @@ typedef struct Deb {
     u8 unk83;
 } Deb;
 
-typedef struct Obj {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0xCB - 0x30];
-    u8 unkCB;
-} Obj;
-
 typedef struct Vec { s32 x, y, z; } Vec;
 extern Vec D_80140B80;
 extern void func_800575A8(void *);
@@ -48,7 +40,7 @@ extern void func_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0 * 5 + 1, D_800AE9D0 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2 * 5 + 1, D_800AE9D2 = t, t >> 8)
-void func_8013D16C(Obj *obj) {
+void func_8013D16C(Zako *obj) {
     Deb *p;
     s32 i;
     u16 t;
@@ -77,7 +69,7 @@ void func_8013D16C(Obj *obj) {
         p->unk7E = 0;
         p->unk7C = 0;
         p->unk83 = 0x3C;
-        p->unk82 = obj->unkCB;
+        p->unk82 = obj->slot;
     }
     func_800575A8(func_8013D488);
 }

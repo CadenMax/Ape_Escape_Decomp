@@ -1,47 +1,10 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
 } Entry;
-
-typedef struct Obj {
-    char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    char pad30[0x44 - 0x30];
-    s16 unk44;
-    s16 unk46;
-    s16 unk48;
-    s16 unk4A;
-    char pad4C[0x5C - 0x4C];
-    u16 unk5C;
-    char pad5E[0x7C - 0x5E];
-    s8 unk7C;
-    char pad7D[2];
-    u8 unk7F;
-    u8 unk80;
-    char pad81[0x88 - 0x81];
-    Entry *unk88;
-    u8 unk8C;
-    char pad8D;
-    u8 unk8E;
-    u8 unk8F;
-    char pad90[0x94 - 0x90];
-    s16 unk94;
-    s16 unk96;
-    s16 unk98;
-    char pad9A[0xA0 - 0x9A];
-    s16 unkA0;
-    char padA2[0xAA - 0xA2];
-    s16 unkAA;
-    s16 unkAC;
-    s16 unkAE;
-    s16 unkB0;
-    char padB2[0xE0 - 0xB2];
-    u32 unkE0;
-} Obj;
 
 typedef struct {
     u8 unk0;
@@ -50,63 +13,63 @@ typedef struct {
 
 extern Counter D_800E7860;
 
-extern void func_80058658(Obj *, s32);
-extern void func_8005868C(Obj *, s32);
+extern void func_80058658(Zako *, s32);
+extern void func_8005868C(Zako *, s32);
 extern void func_8013D804(void);
-extern void func_80058154(Obj *, s32);
+extern void func_80058154(Zako *, s32);
 extern s8 func_8008850C(s32, s32, s32 *);
-extern void func_800585F0(Obj *, s32, s32, s32);
-extern s16 func_8005848C(Obj *, s32 *, s32, s32);
-extern void Obj_ApplyVelocity_80055510(Obj *);
-extern s32 func_80058240(Obj *, s32, s16, s16, s16, s32, s32);
-extern void func_8013D89C(Obj *);
+extern void func_800585F0(Zako *, s32, s32, s32);
+extern s16 func_8005848C(Zako *, s32 *, s32, s32);
+extern void Obj_ApplyVelocity_80055510(Zako *);
+extern s32 func_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern void func_8013D89C(Zako *);
 extern void func_800881F8(s32);
-extern void Obj_PlaySE_80055424(Obj *, s32);
-extern void func_80051EB8(Obj *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern void func_80051EB8(Zako *, s32);
 
-void func_8013DD40(Obj *obj) {
-    if (!((obj->unkE0 >> 3) & 1)) {
-        obj->unkB0 = 0x5B;
+void func_8013DD40(Zako *obj) {
+    if (!((obj->flags.w >> 3) & 1)) {
+        obj->turnSpeed = 0x5B;
         obj->unkA0 = 0x190;
-        obj->unk46 = 0x320;
+        obj->viewRadius = 0x320;
         obj->unk44 = 1;
         obj->unk4A = -0x7EFD;
         obj->unk48 = 1;
-        obj->unk98 = 0;
-        obj->unk96 = 0;
-        obj->unk94 = 0;
+        obj->velZ = 0;
+        obj->velY = 0;
+        obj->velX = 0;
         obj->unk8F = 0;
         obj->unkAA = 0;
-        obj->unkE0 &= ~0x1000;
-        obj->unk8E = 1;
-        obj->unkE0 &= ~0x40;
+        obj->flags.w &= ~0x1000;
+        obj->pathIdx = 1;
+        obj->flags.w &= ~0x40;
         func_80058658(obj, 0);
         func_8005868C(obj, 2);
         func_8013D804();
-        obj->unk7F = 0;
-        obj->unk5C = obj->unk88[0].unk0;
-        obj->unkE0 |= 8;
+        obj->anim = 0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->flags.w |= 8;
     }
     func_80058154(obj, obj->unk44);
-    switch (obj->unk80) {
+    switch (obj->state) {
     case 1:
-        if (obj->unk8E == 2) {
-            obj->unk7C = func_8008850C(0x707C, 0x1000, &obj->unk24);
-            obj->unk80 = 2;
+        if (obj->pathIdx == 2) {
+            obj->unk7C = func_8008850C(0x707C, 0x1000, &obj->posX);
+            obj->state = 2;
             obj->unk8F = 0x11;
         }
     case 2:
         if (obj->unk8F != 0) {
             obj->unk8F--;
         }
-        func_800585F0(obj, obj->unk8E == 1 ? 0x6E : 0x28, 0, 1);
-        if (func_8005848C(obj, &obj->unk24, 0x64, (u8)(obj->unk8C - 1)) != 0) {
-            obj->unk80 = 3;
+        func_800585F0(obj, obj->pathIdx == 1 ? 0x6E : 0x28, 0, 1);
+        if (func_8005848C(obj, &obj->posX, 0x64, (u8)(obj->pathLen - 1)) != 0) {
+            obj->state = 3;
             break;
         }
         Obj_ApplyVelocity_80055510(obj);
-        func_80058240(obj, 0x190, obj->unk24, obj->unk28 - 0x190, obj->unk2C, 0xA01, 0x200);
-        obj->unkAE = 0;
+        func_80058240(obj, 0x190, (s16)obj->posX, (s16)(obj->posY - 0x190), (s16)obj->posZ, 0xA01, 0x200);
+        obj->turnLeft = 0;
         break;
     case 3:
         func_8013D89C(obj);

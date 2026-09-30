@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Vec3s {
     s16 x;
@@ -6,27 +7,19 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-typedef struct Obj8013E384 {
-    u8 pad[0xB4];
-    s32 unkB4;
-    s32 unkB8;
-    u8 pad2[0x24];
-    s32 unkE0;
-} Obj8013E384;
-
 extern s32 func_8013E334(void);
-extern s32 func_80058240(Obj8013E384 *, s32, s32, s32, s32, s32, s32);
+extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-void func_8013E384(Obj8013E384 *arg0, Vec3s *arg1, Vec3s *arg2) {
+void func_8013E384(Zako *arg0, Vec3s *arg1, Vec3s *arg2) {
     s32 flag;
 
-    if ((arg0->unkE0 & 1) != (flag = 1)) {
+    if (((s32)arg0->flags.w & 1) != (flag = 1)) {
         if (func_8013E334() != 0) {
-            arg0->unkE0 = arg0->unkE0 | flag;
+            arg0->flags.w = arg0->flags.w | flag;
             return;
         }
-        arg0->unkB4 = func_80058240(arg0, 0xC8, arg1->x, arg1->y, arg1->z, flag, 0x203);
-        arg0->unkB8 = func_80058240(arg0, 0xC8,
+        arg0->hit[0] = func_80058240(arg0, 0xC8, arg1->x, arg1->y, arg1->z, flag, 0x203);
+        arg0->hit[1] = func_80058240(arg0, 0xC8,
             (s16) ((arg1->x + arg2->x * 2) / 3),
             (s16) ((arg1->y + arg2->y * 2) / 3),
             (s16) ((arg1->z + arg2->z * 2) / 3), flag, 0x203);

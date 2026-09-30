@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct {
     s16 x, y, z, pad6;
@@ -6,14 +7,10 @@ typedef struct {
     s8 timer, pad11, object, type;
 } Entry;
 
-typedef struct {
-    u8 pad[0xE4];
-} Object;
-
 extern s32 D_8013F8B0;
 extern Entry *D_8013F8B4;
-extern Object D_800E6A20_zako[];
-extern void func_8013D9C4(Object *, Entry *, s32);
+extern Zako D_800E6A20_zako[];
+extern void func_8013D9C4(Zako *, Entry *, s32);
 
 void func_8013DAFC(void) {
     s32 i = 0;

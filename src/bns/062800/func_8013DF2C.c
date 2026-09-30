@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Entity {
     u8 pad0[0x14];
@@ -16,11 +17,6 @@ typedef struct Entity {
     s16 unk76;
 } Entity;
 
-typedef struct Obj {
-    u8 pad0[0x28];
-    s32 unk28;
-} Obj;
-
 typedef struct Block {
     u8 data[0x4078];
 } Block;
@@ -37,14 +33,14 @@ extern Entity D_80144F38[7];
 extern u8 D_800E7DC0[];
 
 extern void func_8013DC04(void *);
-extern void Obj_PlaySE_80055424(Obj *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 func_80051430(s32 *, s32, s32);
 extern void func_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
 extern void func_80016EDC(Block *, u8 *, Entity *);
 extern void func_8013DD40(void *);
-void func_8013DF2C(Obj *obj) {
+void func_8013DF2C(Zako *obj) {
     SVECTOR pos;
     Entity *e;
     s32 i;
@@ -56,8 +52,8 @@ void func_8013DF2C(Obj *obj) {
             D_80144F38[i].unk2C = D_80144F38[i].unk2C + D_80144F38[i].unk74;
             D_80144F38[i].unk72 = D_80144F38[i].unk72 + 4;
             e = &D_80144F38[i];
-            if (obj->unk28 < D_80144F38[i].unk28) {
-                D_80144F38[i].unk28 = obj->unk28;
+            if (obj->posY < D_80144F38[i].unk28) {
+                D_80144F38[i].unk28 = obj->posY;
                 D_80144F38[i].unk76++;
                 func_8013DC04(e->unk1C);
                 if (i % 3 == 0) {

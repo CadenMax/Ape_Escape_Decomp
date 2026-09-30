@@ -1,10 +1,12 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Unk60 {
     u8 unk0[6];
     s16 unk6;
 } Unk60;
 
+// dst is the shot target D_80141380, not a Zako slot
 typedef struct Unk8013F2EC {
     u8 unk00[0x24];
     s32 unk24;
@@ -19,13 +21,13 @@ typedef struct Unk8013F2EC {
 extern void func_80052058(Unk8013F2EC *, void *);
 extern void func_800520C8(Unk8013F2EC *, void *);
 
-void func_8013F2EC(Unk8013F2EC *src, Unk8013F2EC *dst, void *arg2) {
+void func_8013F2EC(Zako *src, Unk8013F2EC *dst, void *arg2) {
     func_80052058(dst, arg2);
     func_800520C8(dst, arg2);
     dst->unk5C = 0;
     dst->unk60.unk6 = 3;
-    dst->unk60 = src->unk60;
-    dst->unk24 = src->unk24;
-    dst->unk28 = src->unk28;
-    dst->unk2C = src->unk2C;
+    dst->unk60 = *(Unk60 *)&src->dir;
+    dst->unk24 = src->posX;
+    dst->unk28 = src->posY;
+    dst->unk2C = src->posZ;
 }

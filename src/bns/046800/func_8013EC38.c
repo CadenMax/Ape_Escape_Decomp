@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct Blob8 {
     u8 b[8];
@@ -18,13 +19,13 @@ typedef struct Entity {
 extern void func_80052058(Entity *, void *);
 extern void func_800520C8(Entity *, void *);
 
-void func_8013EC38(Entity *src, Entity *dst, void *arg2) {
+void func_8013EC38(Zako *src, Entity *dst, void *arg2) {
     func_80052058(dst, arg2);
     func_800520C8(dst, arg2);
     dst->unk5C = 0;
     *(s16 *)((u8 *)dst + 0x66) = 3;
-    dst->unk60 = src->unk60;
-    dst->unk24 = src->unk24;
-    dst->unk28 = src->unk28;
-    dst->unk2C = src->unk2C;
+    dst->unk60 = *(Blob8 *)&src->dir;
+    dst->unk24 = src->posX;
+    dst->unk28 = src->posY;
+    dst->unk2C = src->posZ;
 }

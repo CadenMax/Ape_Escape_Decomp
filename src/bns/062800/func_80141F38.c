@@ -1,43 +1,22 @@
 #include "ctx.h"
+#include "zako.h"
 
 typedef struct SubA {
     char pad0[0xC];
     u16 unkC;
 } SubA;
 
-typedef struct Entity {
-    char pad0[0x24];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    char pad2E[0x46 - 0x2E];
-    u16 unk46;
-    s16 unk48;
-    s16 unk4A;
-    char pad4C[0x5C - 0x4C];
-    s16 unk5C;
-    char pad5E[0x7F - 0x5E];
-    s8 unk7F;
-    s8 unk80;
-    char pad81[0x88 - 0x81];
-    SubA *unk88;
-    char pad8C[0xB4 - 0x8C];
-    s32 unkB4;
-} Entity;
+extern s32 func_8005830C(Zako *, s32);
+extern void Obj_PlaySE_80055424(Zako *, s32);
+extern s32 func_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-extern s32 func_8005830C(Entity *, s32);
-extern void Obj_PlaySE_80055424(Entity *, s32);
-extern s32 func_80058240(Entity *, s32, s32, s32, s32, s32, s32);
-
-void func_80141F38(Entity *arg0) {
+void func_80141F38(Zako *arg0) {
     if (func_8005830C(arg0, 0) == 6) {
-        arg0->unk80 = 4;
-        arg0->unk7F = 3;
-        arg0->unk5C = arg0->unk88->unkC;
+        arg0->state = 4;
+        arg0->anim = 3;
+        arg0->animFrame = arg0->animTable[6];
         Obj_PlaySE_80055424(arg0, 0x51);
         return;
     }
-    arg0->unkB4 = func_80058240(arg0, 0x96, arg0->unk24, (s16)(arg0->unk28 - (((s16)arg0->unk46) >> 1)), arg0->unk2C, arg0->unk48, arg0->unk4A);
+    arg0->hit[0] = func_80058240(arg0, 0x96, (s16)arg0->posX, (s16)(arg0->posY - (arg0->viewRadius >> 1)), (s16)arg0->posZ, arg0->unk48, arg0->unk4A);
 }

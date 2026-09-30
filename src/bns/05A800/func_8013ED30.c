@@ -1,17 +1,10 @@
 #include "ctx.h"
-
-typedef struct Unk8013ED30 {
-    u8 unk00[0x44];
-    u16 unk44;
-    u16 unk46;
-    s16 unk48;
-    s16 unk4A;
-} Unk8013ED30;
+#include "zako.h"
 
 extern void func_8006D5A8(SVECTOR *);
-extern void func_80058240(Unk8013ED30 *, s16, s16, s16, s32, s32, s32);
+extern void func_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
-void func_8013ED30(Unk8013ED30 *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void func_8013ED30(Zako *arg0, s16 arg1, s16 arg2, s16 arg3) {
     SVECTOR sp20;
 
     sp20.vx = arg1;

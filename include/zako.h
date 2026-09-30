@@ -97,6 +97,39 @@ typedef struct Zako {
         u32 w;              // bit 3 initialised, bit 4 active, bits 22-23 rotation mode
         u16 h[2];
         u8 b[4];
+        struct {
+            u32 b0 : 1;
+            u32 b1 : 1;
+            u32 b2 : 1;
+            u32 init : 1;       // bit 3
+            u32 active : 1;     // bit 4
+            u32 b5 : 1;
+            u32 b6 : 1;
+            u32 b7 : 1;
+            u32 b8 : 1;
+            u32 b9 : 1;
+            u32 b10 : 1;
+            u32 b11 : 1;
+            u32 b12 : 1;
+            u32 b13 : 1;
+            u32 b14 : 1;
+            u32 b15 : 1;
+            u32 b16 : 1;
+            u32 b17 : 1;
+            u32 b18 : 1;
+            u32 b19 : 1;
+            u32 b20 : 1;
+            u32 b21 : 1;
+            u32 rotMode : 2;    // bits 22-23 (1 = rotX/rotZ Euler)
+            u32 b24 : 1;
+            u32 b25 : 1;
+            u32 b26 : 1;
+            u32 b27 : 1;
+            u32 b28 : 1;
+            u32 b29 : 1;
+            u32 b30 : 1;
+            u32 b31 : 1;
+        } bits;             // some handlers use bitfield stores
     } flags;                // 0xE0
 } Zako;
 

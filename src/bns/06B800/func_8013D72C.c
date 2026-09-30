@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x24];
-    s32 x, y, z;
-    u8 pad30[0x30];
-    s16 dx, dy, dz;
-} Object;
+#include "zako.h"
 
 typedef struct {
     s32 x, y, z;
@@ -15,17 +9,17 @@ typedef struct {
 
 extern Effect D_80142CA0;
 extern SVECTOR D_80142CD8;
-extern s32 Collision_Set_80071EA4(s32, Effect *, Object *);
+extern s32 Collision_Set_80071EA4(s32, Effect *, Zako *);
 extern void func_8007CDE8(SVECTOR *);
 
-void func_8013D72C(Object *obj) {
+void func_8013D72C(Zako *obj) {
     Effect *effect = &D_80142CA0;
-    s32 dz = obj->dz;
-    s32 dx = obj->dx;
+    s32 dz = obj->dir.vz;
+    s32 dx = obj->dir.vx;
 
-    effect->x = obj->x + ((dx * 25) >> 6);
-    effect->y = obj->y;
-    effect->z = obj->z + ((dz * 25) >> 6);
+    effect->x = obj->posX + ((dx * 25) >> 6);
+    effect->y = obj->posY;
+    effect->z = obj->posZ + ((dz * 25) >> 6);
     effect->unk24 = 0;
     effect->unk26 = -0x4000;
     effect->unk20 = 700;
