@@ -31,8 +31,8 @@ typedef struct HudPanels {
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 arg1)
     u8 pad12[2];
-    s16 cookieLoss;         // 0x14 cookies just lost (Player_Damage_8005E720 stores n; alias D_800F4E84)
-    s16 cookieLossTimer;    // 0x16 set to 12 by Player_Damage_8005E720
+    s16 cookieLoss;         // 0x14 cookies just lost (Player_Damage_8005E720 stores n; alias D_800F4E84); in PCSX-Redux nothing reads it (2026-10-01)
+    s16 cookieLossTimer;    // 0x16 set to 12 by Player_Damage_8005E720; never read or counted down in PCSX-Redux (2026-10-01)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills
     s16 unk1C;              // 0x1C cookie panel: capped at 0x14 by Hud_ShowCookies_8005E45C(1), 0x14 in the pause menu (alias D_800F4E8C)
