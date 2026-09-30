@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80145D20;
+extern s32 D_80145D20_type1EPhase;
 extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type24_InitPoint_801419DC(Zako *);
@@ -24,7 +24,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *arg0) {
 
     switch (arg0->state) {
     case 1:
-        if (D_80145D20 != 0) {
+        if (D_80145D20_type1EPhase != 0) {
             ZakoAI_Type24_ArmTimer_80141A38(arg0);
         }
         break;
@@ -34,7 +34,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *arg0) {
         if (((temp >> 8) % 5) == 0) {
             ZakoAI_Type24_Spark_8014198C(arg0);
         }
-        if (D_80145D20 == 0) {
+        if (D_80145D20_type1EPhase == 0) {
             arg0->state = 1;
         }
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
@@ -52,7 +52,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *arg0) {
                 ZakoAI_Type24_ArmTimer_80141A38(arg0);
             }
         }
-        if (D_80145D20 == 0) {
+        if (D_80145D20_type1EPhase == 0) {
             arg0->state = 1;
         }
         break;

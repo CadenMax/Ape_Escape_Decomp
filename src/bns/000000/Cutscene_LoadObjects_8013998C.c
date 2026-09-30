@@ -38,9 +38,9 @@ typedef struct {
     u8 unk3;
 } PrimSet;
 
-extern Ent *D_8013C5D0;
-extern Obj **D_8013C5D4;
-extern u32 D_8013C5D8;
+extern Ent *D_8013C5D0_objectEntries;
+extern Obj **D_8013C5D4_objects;
+extern u32 D_8013C5D8_objectCount;
 extern u32 D_8013C5DC;
 extern u32 D_8013C5E0;
 
@@ -72,9 +72,9 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
     buf = (u8 *)0x80193800;
     e = (Ent *)(arg0 + 1);
     size = 0;
-    D_8013C5D0 = e;
-    D_8013C5D8 = n;
-    for (i = 0; i < D_8013C5D8; i++) {
+    D_8013C5D0_objectEntries = e;
+    D_8013C5D8_objectCount = n;
+    for (i = 0; i < D_8013C5D8_objectCount; i++) {
         switch (e[i].type & 0xF) {
         case 2:
             size += 0x1C;
@@ -85,20 +85,20 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
             break;
         }
     }
-    pp = &D_8013C5D4;
-    *pp = Mem_Smalloc_8008C17C(D_8013C5D8 * 4 + size);
-    o = (Obj *)(D_8013C5D4 + D_8013C5D8);
-    for (i = 0; i < D_8013C5D8; i++, e++) {
-        D_8013C5D4[i] = o;
+    pp = &D_8013C5D4_objects;
+    *pp = Mem_Smalloc_8008C17C(D_8013C5D8_objectCount * 4 + size);
+    o = (Obj *)(D_8013C5D4_objects + D_8013C5D8_objectCount);
+    for (i = 0; i < D_8013C5D8_objectCount; i++, e++) {
+        D_8013C5D4_objects[i] = o;
         switch (e->type) {
         case 2:
             Cutscene_BindRoomModel_80139EC4(o, arg0 + (*(u32 *)e & 0xFFFFFF));
             o++;
-            v = D_8013C5D4[i]->unk0->unk12;
+            v = D_8013C5D4_objects[i]->unk0->unk12;
             if (D_8013C5DC < v) {
                 D_8013C5DC = v;
             }
-            v = D_8013C5D4[i]->unk0->unkE;
+            v = D_8013C5D4_objects[i]->unk0->unkE;
             if (D_8013C5E0 < v) {
                 D_8013C5E0 = v;
             }
@@ -106,11 +106,11 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
         case 3:
             Cutscene_BindModel_80139F08(o, arg0 + (*(u32 *)e & 0xFFFFFF));
             o++;
-            v = D_8013C5D4[i]->unk0->unk6;
+            v = D_8013C5D4_objects[i]->unk0->unk6;
             if (D_8013C5DC < v) {
                 D_8013C5DC = v;
             }
-            v = D_8013C5D4[i]->unk0->unk8;
+            v = D_8013C5D4_objects[i]->unk0->unk8;
             if (D_8013C5E0 < v) {
                 D_8013C5E0 = v;
             }
@@ -121,28 +121,28 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
             u8 *b;
             u8 *d;
             u8 *a;
-            switch (D_8013C5D0[e->ref].type) {
+            switch (D_8013C5D0_objectEntries[e->ref].type) {
             case 2:
-                src = D_8013C5D4[e->ref];
+                src = D_8013C5D4_objects[e->ref];
                 Cutscene_BindRoomModel_80139EC4(o, src->unk0);
                 a = src->unk4;
                 b = src->unk8;
                 c = src->unk0->unkE;
                 o++;
                 size = src->unk0->unk16;
-                D_8013C5D4[i]->unk8 = buf;
+                D_8013C5D4_objects[i]->unk8 = buf;
                 m = func_80139FEC(b, size);
                 d = buf;
                 break;
             case 3:
-                src = D_8013C5D4[e->ref];
+                src = D_8013C5D4_objects[e->ref];
                 Cutscene_BindModel_80139F08(o, src->unk0);
                 a = src->unk4;
                 b = src->unk8;
                 c = src->unk0->unk8;
                 o++;
                 m = src->unk0->unk2;
-                D_8013C5D4[i]->unk8 = buf;
+                D_8013C5D4_objects[i]->unk8 = buf;
                 size = Cutscene_PrimListSize_80139FB8(b, m);
                 d = buf;
                 break;
@@ -162,7 +162,7 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
             if (f->flags & 0x10) {
-                f = (Ent *)D_8013C5D4[i];
+                f = (Ent *)D_8013C5D4_objects[i];
                 ((Obj *)f)->unk4 = buf;
                 func_800A3840(buf, a, c * 4);
                 buf += c * 4;
@@ -174,5 +174,5 @@ void Cutscene_LoadObjects_8013998C(u32 *arg0) {
         }
         }
     }
-    Cutscene_AllocObjectFlags_80139F8C(D_8013C5D8);
+    Cutscene_AllocObjectFlags_80139F8C(D_8013C5D8_objectCount);
 }

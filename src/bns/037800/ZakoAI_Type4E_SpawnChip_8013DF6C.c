@@ -16,7 +16,7 @@ typedef struct {
     s16 unk22;
 } Entry;
 
-extern Entry D_80142860[64];
+extern Entry D_80142860_type4EChips[64];
 extern u16 D_800AE9D0_rand1;
 
 void ZakoAI_Type4E_SpawnChip_8013DF6C(SVECTOR *arg0, SVECTOR *arg1, s16 arg2) {
@@ -24,7 +24,7 @@ void ZakoAI_Type4E_SpawnChip_8013DF6C(SVECTOR *arg0, SVECTOR *arg1, s16 arg2) {
     s32 i;
 
     i = 0;
-    e = D_80142860;
+    e = D_80142860_type4EChips;
     while (i < 64) {
         if (e->unk0 == 0) {
             e->unk0 = 1;

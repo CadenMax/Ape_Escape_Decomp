@@ -34,8 +34,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_801427C0[];
-extern u8 D_80141F88[];
+extern Spark D_801427C0_chargeLines[];
+extern u8 D_80141F88_fxScripts[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void Effect_SpawnFrom_8006974C(s32, Spark *, void *, s32);
@@ -53,7 +53,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
     Tag *ot;
     s32 i;
 
-    for (i = 31, p = D_801427C0; i >= 0; i--, p++) {
+    for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {
         if (p->life != 0) {
             if (p->delay != 0) {
                 p->delay--;
@@ -69,7 +69,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
     func_8002FB50(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    for (i = 31, p = D_801427C0; i >= 0; i--, p++) {
+    for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
             gte_rtps();
@@ -99,7 +99,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(Obj *o) {
                 prim++;
             } else {
                 t3 = 0xE1000220;
-                Effect_SpawnFrom_8006974C(0xCF, p, D_80141F88, 0);
+                Effect_SpawnFrom_8006974C(0xCF, p, D_80141F88_fxScripts, 0);
             }
         }
     }

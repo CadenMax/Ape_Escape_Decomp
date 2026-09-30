@@ -13,7 +13,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u16 D_800AE9D2_rand2;
-extern u8 D_8013F088[];
+extern u8 D_8013F088_glyphWidths[];
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -49,7 +49,7 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
         addp(ot, p);
         p++;
         text++;
-        x += D_8013F088[c];
+        x += D_8013F088_glyphWidths[c];
     }
     D_800EC410_game.prim = p;
 }

@@ -6,13 +6,13 @@ typedef struct {
     u8 padE[0x6];
 } Entry;
 
-extern Entry D_80141738[];
+extern Entry D_80141738_type42Shots[];
 
 s32 ZakoAI_Type42_FindFreeShot_8013D4C0(void) {
     s32 i;
 
     for (i = 3; i >= 0; i--) {
-        if (D_80141738[i].unkC == 0) {
+        if (D_80141738_type42Shots[i].unkC == 0) {
             return i;
         }
     }

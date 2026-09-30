@@ -23,7 +23,7 @@ typedef struct Thing {
 } Thing;
 
 extern Game D_800EC410_game;
-extern Thing D_80144688[];
+extern Thing D_80144688_type6BParts[];
 extern s32 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
@@ -40,7 +40,7 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *arg0) {
     Thing *base;
     s32 i;
 
-    base = D_80144688;
+    base = D_80144688_type6BParts;
     for (i = 0; i < 7; i++) {
         Thing *p = &base[i];
 

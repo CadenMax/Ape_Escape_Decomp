@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef Bytes4 Word4;
 
@@ -54,7 +55,7 @@ extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800EC3F0_cameraRot;
-extern u32 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s32 D_80154240;
 extern s32 D_80154000;
 extern Word4 D_800AE9F4[];
@@ -190,11 +191,11 @@ s32 Room_Enter_80031B80(s32 level, s32 arg1) {
         switch (t) {
         case 64:
             StageObj_Init_8009B4AC(a, 1);
-            D_800F51E0_gadgets |= 1;
+            D_800F51E0_gadgets.stageObjFlags |= 1;
             break;
         case 65:
             StageObj_Init_8009B4AC(a, 2);
-            D_800F51E0_gadgets |= 2;
+            D_800F51E0_gadgets.stageObjFlags |= 2;
             break;
         case 32:
             Vram_MoveList_80069148(a);

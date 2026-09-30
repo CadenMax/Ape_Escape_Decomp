@@ -22,9 +22,9 @@ typedef struct ShotTarget {
     SVECTOR unk60;
 } ShotTarget;
 
-extern Shot D_80141758[];
+extern Shot D_80141758_type28Shots[];
 extern Zako D_800E6A20_zako[];
-extern ShotTarget D_801417F8;
+extern ShotTarget D_801417F8_type28ShotModel;
 
 extern void ZakoAI_Type28_ShotTrailFx_8013EFA4(Shot *);
 extern void ZakoAI_Type28_ShotBurst_8013EFE4(Shot *);
@@ -39,10 +39,10 @@ void ZakoAI_Type28_UpdateShots_8013F044(void) {
     Shot *p;
     Zako *owner;
     s32 i;
-    ShotTarget *g = &D_801417F8;
+    ShotTarget *g = &D_801417F8_type28ShotModel;
 
     for (i = 7; i >= 0; i--) {
-        p = &D_80141758[i];
+        p = &D_80141758_type28Shots[i];
         if (p->timer != 0) {
             p->timer++;
             p->vy += 4;

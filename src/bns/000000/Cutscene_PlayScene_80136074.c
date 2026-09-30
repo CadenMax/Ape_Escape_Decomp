@@ -20,11 +20,11 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
-extern s32 D_8013C4F0;
-extern Unk8013C100 *D_8013C4F4;
-extern s32 D_8013C520;
-extern s32 D_8013C524;
-extern void (*D_8013C21C[])(u16 *, u16 *);
+extern s32 D_8013C4F0_cdMode;
+extern Unk8013C100 *D_8013C4F4_scene;
+extern s32 D_8013C520_sceneVSyncRate;
+extern s32 D_8013C524_vsyncRate;
+extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
 
 extern s32 Cutscene_SetupScene_80136684(s32 *, s32);
 extern s32 func_80025D84(void *);
@@ -46,7 +46,7 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 extern void Pad_Update_80013254(s32);
 
-// Scene table D_8013C100 (0x1C bytes): +0 VSync rate, +1 stream ring sectors, +3 fade type, +4 "\DEMO\<name>.ALL;1", +8 ".STR;1", +0xC..+0x14 from the .ALL header (+0x10 flags: bit 0 CD mode 0x1A0, bit 1 XA audio, bit 2 isbg, bit 3 letterbox; +0x14 end frame), +0x18 STR position.
+// Scene table D_8013C100_scenes (0x1C bytes): +0 VSync rate, +1 stream ring sectors, +3 fade type, +4 "\DEMO\<name>.ALL;1", +8 ".STR;1", +0xC..+0x14 from the .ALL header (+0x10 flags: bit 0 CD mode 0x1A0, bit 1 XA audio, bit 2 isbg, bit 3 letterbox; +0x14 end frame), +0x18 STR position.
 s32 Cutscene_PlayScene_80136074(s32 arg0) {
     u16 *sp10;
     s32 tp;
@@ -65,10 +65,10 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
     flag = 0;
     pad = flag;
     cnt = flag;
-    while (Cutscene_SetupScene_80136684(&D_8013C4F0, arg0) != 0) {
+    while (Cutscene_SetupScene_80136684(&D_8013C4F0_cdMode, arg0) != 0) {
     }
-    func_80025C80(func_80025D84(&D_8013C4F4->unk18) + 5, &D_8013C4F4->unk18);
-    Cutscene_StreamStart_8013644C(&D_8013C4F4->unk18, D_8013C4F0);
+    func_80025C80(func_80025D84(&D_8013C4F4_scene->unk18) + 5, &D_8013C4F4_scene->unk18);
+    Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->unk18, D_8013C4F0_cdMode);
     tp = Cutscene_StreamNext_80136E68(&sp10, &sp14);
     if (tp != 0) {
         Cutscene_EndScene_80136A38(2);
@@ -82,7 +82,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
         p = sp10;
         while (*p != 0) {
             do {
-            D_8013C21C[((u8 *)p)[2]](p, p + 2);
+            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             } while (0);
             p += *p;
         }
@@ -92,7 +92,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
         if (p[1] == 0xFFFF) {
             break;
         }
-        if (D_8013C4F4->unk14 != 0 && D_800EC410_game.frame >= D_8013C4F4->unk14) {
+        if (D_8013C4F4_scene->unk14 != 0 && D_800EC410_game.frame >= D_8013C4F4_scene->unk14) {
             Cutscene_EndScene_80136A38(0);
             return 1;
         }
@@ -122,7 +122,7 @@ s32 Cutscene_PlayScene_80136074(s32 arg0) {
             } while (--n);
         }
         func_800286EC(0);
-        D_8013C524 = D_8013C520;
+        D_8013C524_vsyncRate = D_8013C520_sceneVSyncRate;
         func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         tp = t;
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
@@ -137,7 +137,7 @@ old = func_8002E540(-1); n = tp; t = old; cnt += t - n;
         pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
     }
     func_800286EC(0);
-    func_8002E540(D_8013C524);
+    func_8002E540(D_8013C524_vsyncRate);
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Cutscene_EndScene_80136A38(0);

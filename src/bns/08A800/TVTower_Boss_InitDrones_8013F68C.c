@@ -7,7 +7,7 @@ typedef struct Unk8013F68C {
     u8 pad[0x13];
 } Unk8013F68C;
 
-extern Unk8013F68C D_80143AF0[4];
+extern Unk8013F68C D_80143AF0_drones[4];
 
 extern void TVTower_BindActorModel_8013D1F0(s32, void *, void *);
 
@@ -17,7 +17,7 @@ void TVTower_Boss_InitDrones_8013F68C(void) {
     u8 *q;
 
     i = 3;
-    p = D_80143AF0;
+    p = D_80143AF0_drones;
     q = p->unk7C;
     do {
         TVTower_BindActorModel_8013D1F0(2, p, q);

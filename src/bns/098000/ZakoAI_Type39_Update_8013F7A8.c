@@ -16,8 +16,8 @@ typedef struct Vec3s {
 extern s32 D_800EC2C8_playerPosY;
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern s32 D_80140D50;
-extern s32 D_80140D40;
+extern s32 D_80140D50_regroupFlag;
+extern s32 D_80140D40_hittable;
 extern u8 D_800B1DB0[];
 
 extern void ZakoAI_Type39_Init_8013F528(Zako *);
@@ -110,7 +110,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
             Zako_LoadModel_80052058(arg0, 0x39);
             Obj_PlaySE_80055424(arg0, 0xB2);
             ZakoAI_Type39_StopLoopSE_8013F490(arg0);
-            D_80140D50 = 1;
+            D_80140D50_regroupFlag = 1;
             Sound_PlaySE_800878D0(0x79);
             for (i = 0; i < 32; i++) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -144,7 +144,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *arg0) {
             arg0->anim = 3;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
             Obj_Countdown_800558AC(arg0, 0x3C);
-            D_80140D40 = 1;
+            D_80140D40_hittable = 1;
             ZakoAI_Type39_SetLoopSE_8013F4D4(arg0, 0xB1);
         }
         break;

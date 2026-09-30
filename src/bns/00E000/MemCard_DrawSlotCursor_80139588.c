@@ -39,11 +39,11 @@ typedef struct {
 } TexEnt;
 
 extern Game D_800EC410_game;
-extern TexEnt D_8013AFD4[];
+extern TexEnt D_8013AFD4_fileScreenTex[];
 
 
 #define P ((PolyFT4 *)D_800EC410_game.prim)
-#define E D_8013AFD4[0]
+#define E D_8013AFD4_fileScreenTex[0]
 
 #define OTADD() { \
         Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \

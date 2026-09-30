@@ -10,7 +10,7 @@ typedef struct {
     volatile u16 unkE;
 } Pad;
 
-extern u8 D_801398F4[];
+extern u8 D_801398F4_eraLevels[];
 extern Blob D_80138A00_eraTable[];
 
 extern s32 Room_Level_80010CC0(s32);
@@ -27,7 +27,7 @@ extern s32 Save_LevelCoins_80098090(s32);
 s32 LevelSelect_AllCoins_80138444(s32 arg0, s32 arg1) {
     s32 id;
 
-    id = Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4[(arg1 * 2) + (arg0 * 9) + 1]]);
+    id = Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4_eraLevels[(arg1 * 2) + (arg0 * 9) + 1]]);
     func_80097DEC(id, (Pad *)0x1F800000);
     switch (id) {
     case 7:

@@ -6,7 +6,7 @@ typedef struct Anim {
 extern void ZakoAI_Type26_Init_8013E698(Zako*),ZakoAI_Type26_BurrowFX_8013E528(Zako*),ZakoAI_Type26_CheckHit_8013E554(Zako*),ZakoAI_Type26_UpdateShots_8013E360(Zako*),ZakoAI_Type26_Emerge_8013E5E4(Zako*),ZakoAI_Type26_Fire_8013E674(Zako*);
 extern void func_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_WalkSnap_80055480(Zako*),Zako_EnableCollision_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),Zako_TurnToPlayer_8005698C(Zako*),Zako_DisableCollision_80051E54(Zako*),Zako_SetRandomDir_80055D48(Zako*,s32,s32);
 extern s32 Obj_Countdown_800558AC(Zako*,s32),Zako_SeesPlayer_800567D8(Zako*,s32,s32,s32),Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
-// // Hides with collision off and moves away from Spike, surfaces, looks for him and fires arcing shots (8 slots in D_801421D0, model 0x83), then sinks again.
+// // Hides with collision off and moves away from Spike, surfaces, looks for him and fires arcing shots (8 slots in D_801421D0_type26Shots, model 0x83), then sinks again.
 void ZakoAI_Type26_Update_8013E778(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
         ZakoAI_Type26_Init_8013E698(a);

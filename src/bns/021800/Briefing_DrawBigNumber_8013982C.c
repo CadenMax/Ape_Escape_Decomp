@@ -12,7 +12,7 @@ typedef struct {
 } TpSprt;
 
 extern Game D_800EC410_game;
-extern s32 D_8013B71C;
+extern s32 D_8013B71C_countUp;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -22,9 +22,9 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     s32 d;
     s32 q;
 
-    if (D_8013B71C >> 1 < n) {
-        n = D_8013B71C >> 1;
-        D_8013B71C++;
+    if (D_8013B71C_countUp >> 1 < n) {
+        n = D_8013B71C_countUp >> 1;
+        D_8013B71C_countUp++;
     }
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;

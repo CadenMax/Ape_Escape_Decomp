@@ -3,7 +3,7 @@
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern s32 D_80144070;
+extern s32 D_80144070_diveTrailRing;
 extern void Effect_SpawnRings_800702E4(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, SVECTOR *arg4);
 
 void ZakoAI_Type10_DiveTrailFX_8013DB70(Zako *arg0) {
@@ -11,6 +11,6 @@ void ZakoAI_Type10_DiveTrailFX_8013DB70(Zako *arg0) {
     s32 v = p->attach1;
 
     if (D_800EC410_game.frame & 1) {
-        Effect_SpawnRings_800702E4(v, &D_80144070, 1, 0, &p->dir);
+        Effect_SpawnRings_800702E4(v, &D_80144070_diveTrailRing, 1, 0, &p->dir);
     }
 }

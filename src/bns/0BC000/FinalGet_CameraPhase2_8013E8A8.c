@@ -25,9 +25,9 @@ typedef struct {
     s16 tz;
 } Scratch;
 
-extern Pos D_80142338;
+extern Pos D_80142338_boss;
 extern Player D_800EC2A0_player;
-extern State D_80142320;
+extern State D_80142320_bossCtl;
 extern void FinalGet_CaptureSequence_8013EA9C(s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
@@ -38,8 +38,8 @@ extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 s32 FinalGet_CameraPhase2_8013E8A8(s32 arg0) {
     s32 a = arg0;
     Scratch *sp = (Scratch *)0x1F800000;
-    Pos *obj = &D_80142338;
-    State *st = &D_80142320;
+    Pos *obj = &D_80142338_boss;
+    State *st = &D_80142320_bossCtl;
     SVECTOR v;
     s32 x;
     s32 z;

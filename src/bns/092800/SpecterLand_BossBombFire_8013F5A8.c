@@ -15,10 +15,10 @@ typedef struct {
     u8 pad8E[2];
 } Spark;
 
-extern Spark D_801418A0[8];
+extern Spark D_801418A0_bombs[8];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1[];
-extern u8 D_80141640[];
+extern u8 D_80141640_fxScripts[];
 extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -31,7 +31,7 @@ void SpecterLand_BossBombFire_8013F5A8(s16 *pos) {
     s16 d;
 
     Player *cam;
-    Spark *p = D_801418A0;
+    Spark *p = D_801418A0_bombs;
     for (i = 0; i < 8; i++, p++) {
         if (p->unk84 == 0) {
             cam = &D_800EC2A0_player;
@@ -48,9 +48,9 @@ void SpecterLand_BossBombFire_8013F5A8(s16 *pos) {
             p->unk88 = d + nv - 15;
             p->unk8A = -16;
             p->unk8C = ((r2 >> 8) & 0xF) + 30;
-            Effect_SpawnFrom_8006974C(0xCA, pos, D_80141640, 0);
+            Effect_SpawnFrom_8006974C(0xCA, pos, D_80141640_fxScripts, 0);
             for (n = 8; n > 0; n--) {
-                Effect_SpawnFrom_8006974C(0xCB, pos, D_80141640, 0);
+                Effect_SpawnFrom_8006974C(0xCB, pos, D_80141640_fxScripts, 0);
             }
             Sound_PlaySE_800878D0(0x4B);
             return;

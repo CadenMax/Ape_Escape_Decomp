@@ -2,16 +2,7 @@
 #include "player.h"
 #include "monkey.h"
 #include "game.h"
-
-typedef struct Info {
-    u8 pad0[4];
-    s16 unk4;
-    s16 pad6;
-    s16 unk8;
-    u8 padA[0x18 - 0xA];
-    Monkey *unk18;
-    s32 unk1C;
-} Info;
+#include "gadget.h"
 
 typedef struct Obj {
     u8 pad0[4];
@@ -25,7 +16,7 @@ typedef struct Obj {
 
 extern Monkey D_800E55C0_monkeys[];
 extern Player D_800EC2A0_player;
-extern Info D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Game D_800EC410_game;
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 Math_Sqrt_800465A4(s32);
@@ -60,7 +51,7 @@ s32 Radar_SignalStrength_8009A284(void) {
         v.vy = 0;
         v.vz = m->posZ - D_800EC2A0_player.posZ + ((s16)D_800EC2A0_player.dir.vz >> 5);
         d = Math_Sqrt_800465A4(func_80030200(&v, &v));
-        dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
+        dot = (v.vx * D_800F51E0_gadgets.u.radar.dir.vx + v.vz * D_800F51E0_gadgets.u.radar.dir.vz) >> 12;
         cnt++;
         if (dot < 0xDDC) {
             continue;
@@ -74,8 +65,8 @@ s32 Radar_SignalStrength_8009A284(void) {
         total += dot;
         if (best < dot) {
             best = dot;
-            D_800F51E0_gadgets.unk1C = 1;
-            D_800F51E0_gadgets.unk18 = m;
+            D_800F51E0_gadgets.u.radar.hasTarget = 1;
+            D_800F51E0_gadgets.u.radar.target = m;
         }
     }
     if (cnt == 0) {
@@ -97,7 +88,7 @@ s32 Radar_SignalStrength_8009A284(void) {
                 v.vy = 0;
                 v.vz = o->unkC - D_800EC2A0_player.posZ;
                 d = Math_Sqrt_800465A4(func_80030200(&v, &v));
-                dot = (v.vx * D_800F51E0_gadgets.unk4 + v.vz * D_800F51E0_gadgets.unk8) >> 12;
+                dot = (v.vx * D_800F51E0_gadgets.u.radar.dir.vx + v.vz * D_800F51E0_gadgets.u.radar.dir.vz) >> 12;
                 if (dot >= 0xDDC) {
                     total = 1;
                 }

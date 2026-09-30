@@ -44,7 +44,7 @@ extern Item D_8013FEA0[];
 extern Obj20 D_80140240[];
 extern Pair D_8013F188[];
 extern s32 *D_8013FDA0;
-extern u8 D_8013EE24[];
+extern u8 D_8013EE24_strDataInit[];
 extern Game D_800EC410_game;
 extern Pad D_8013FC38[];
 extern State D_8013F420;
@@ -92,7 +92,7 @@ void GalaxyMonkey_InitAssets_80138634(void) {
     t = *r;
     D_8013FDA0 = r;
     if (t == 0) {
-        func_800A3800(D_8013EE24);
+        func_800A3800(D_8013EE24_strDataInit);
         *D_8013FDA0 = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }

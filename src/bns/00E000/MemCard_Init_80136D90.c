@@ -22,11 +22,11 @@ typedef struct Context {
     s32 x, y, z;
 } Context;
 
-extern Model *D_8013B234;
+extern Model *D_8013B234_models;
 extern Context D_800EC060;
 extern char D_800E7980_viewMatrix[];
-extern s32 D_8013AF98, D_8013AF9C;
-extern s16 D_8013AF92, D_8013AF8E, D_8013AF90;
+extern s32 D_8013AF98_spinAngle, D_8013AF9C_spinSpeed;
+extern s16 D_8013AF92_caller, D_8013AF8E_fadeState, D_8013AF90_fadeLevel;
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Model *, void *);
@@ -42,10 +42,10 @@ s32 MemCard_Init_80136D90(void) {
 
     Mem_Init_8008C0FC();
     count = archive->count;
-    D_8013B234 = (Model *)Mem_Smalloc_8008C17C(count * 32);
+    D_8013B234_models = (Model *)Mem_Smalloc_8008C17C(count * 32);
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
-            RoomModel_Bind_80015C54(&D_8013B234[i - 1],
+            RoomModel_Bind_80015C54(&D_8013B234_models[i - 1],
                          (u32 *)archive + ((SourceEntry *)archive)[i].offset);
         }
     }
@@ -57,10 +57,10 @@ s32 MemCard_Init_80136D90(void) {
     D_800EC060.flag = 0;
     Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
-    D_8013AF98 = 0;
-    D_8013AF9C = 16;
-    D_8013AF92 = -1;
-    D_8013AF8E = 0;
-    D_8013AF90 = 30;
+    D_8013AF98_spinAngle = 0;
+    D_8013AF9C_spinSpeed = 16;
+    D_8013AF92_caller = -1;
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 30;
     return 0;
 }

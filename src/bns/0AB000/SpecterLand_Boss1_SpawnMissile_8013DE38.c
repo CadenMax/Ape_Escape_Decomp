@@ -26,8 +26,8 @@ typedef struct {
     Vec8 unk24;
 } Table;
 
-extern Entry D_80140948[];
-extern Table D_801408C0;
+extern Entry D_80140948_missiles[];
+extern Table D_801408C0_bossCtl;
 
 void SpecterLand_Boss1_SpawnMissile_8013DE38(s32 arg0, Vec8 *src) {
     Entry *p;
@@ -35,7 +35,7 @@ void SpecterLand_Boss1_SpawnMissile_8013DE38(s32 arg0, Vec8 *src) {
     s32 n;
 
     n = 3;
-    p = D_80140948;
+    p = D_80140948_missiles;
     do {
         if (p->unk54 == 0) {
             p->unk54 = 1;
@@ -43,7 +43,7 @@ void SpecterLand_Boss1_SpawnMissile_8013DE38(s32 arg0, Vec8 *src) {
             p->unk44 = *src;
             p->unk44.unk2 += 0xC0;
             for (i = 0; i < 8; i++) {
-                p->unk04[i] = D_801408C0.unk24;
+                p->unk04[i] = D_801408C0_bossCtl.unk24;
             }
             return;
         }

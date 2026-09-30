@@ -7,8 +7,8 @@ typedef struct Unk8013E034 {
     u8 unk7D;
 } Unk8013E034;
 
-extern s16 D_8013F2BC;
-extern s16 D_8013F2B4;
+extern s16 D_8013F2BC_pocketFormatDelay;
+extern s16 D_8013F2B4_notPocketStation;
 extern s16 D_800E3940_card;
 
 extern void Card_Request_80010000(s32, s32);
@@ -20,8 +20,8 @@ extern void MemCard_PocketShowTransfer_8013E1A8(s32);
 extern void MemCard_PocketHideTransfer_8013E24C(s32);
 
 s32 MemCard_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
-    D_8013F2BC = D_8013F2BC + 1;
-    if (D_8013F2BC < 3) {
+    D_8013F2BC_pocketFormatDelay = D_8013F2BC_pocketFormatDelay + 1;
+    if (D_8013F2BC_pocketFormatDelay < 3) {
         return 0;
     }
 
@@ -36,7 +36,7 @@ s32 MemCard_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
         return 0;
     }
     MemCard_PocketCheckType_8013E0B8();
-    if (D_8013F2B4 != 0) {
+    if (D_8013F2B4_notPocketStation != 0) {
         MemCard_PocketSetState_8013CD3C(0x24, 0);
         return 0;
     }

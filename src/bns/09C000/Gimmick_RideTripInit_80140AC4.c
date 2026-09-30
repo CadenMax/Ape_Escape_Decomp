@@ -21,8 +21,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern Flag D_801434C0;
-extern Flag D_801434C4;
+extern Flag D_801434C0_rollSEA;
+extern Flag D_801434C4_rollSEB;
 
 extern void func_8002FCE0(SVECTOR *, void *);
 extern s16 func_80088590(s32, s32);
@@ -36,10 +36,10 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *arg0) {
     obj = &D_800EC410_game.roomObjs[arg0->roomObj];
     arg0->unk6 = 0;
     if (D_800EC410_game.entrance == 0) {
-        D_801434C0.unk0 = -1;
-        D_801434C0.unk2 = 0;
-        D_801434C4.unk0 = -1;
-        D_801434C4.unk2 = 0;
+        D_801434C0_rollSEA.unk0 = -1;
+        D_801434C0_rollSEA.unk2 = 0;
+        D_801434C4_rollSEB.unk0 = -1;
+        D_801434C4_rollSEB.unk2 = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
         arg0->state = 0;
         i = 0;
@@ -65,13 +65,13 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *arg0) {
         arg0->state = 2;
         obj->unk22 = arg0->unkC;
         D_800EC410_game.playerMode = 2;
-        if (D_801434C0.unk0 < 0) {
-            D_801434C0.unk0 = func_80088590(0, 0x50AD);
-            D_801434C0.unk2 = 1;
+        if (D_801434C0_rollSEA.unk0 < 0) {
+            D_801434C0_rollSEA.unk0 = func_80088590(0, 0x50AD);
+            D_801434C0_rollSEA.unk2 = 1;
         }
-        if (D_801434C4.unk0 < 0) {
-            D_801434C4.unk0 = func_80088590(0, 0x50AE);
-            D_801434C4.unk2 = 1;
+        if (D_801434C4_rollSEB.unk0 < 0) {
+            D_801434C4_rollSEB.unk0 = func_80088590(0, 0x50AE);
+            D_801434C4_rollSEB.unk2 = 1;
         }
     }
     return 0;

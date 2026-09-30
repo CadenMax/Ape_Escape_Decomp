@@ -11,13 +11,13 @@ typedef struct {
     u8  pad[3];
 } Effect;
 
-extern Effect D_80140D00[];
+extern Effect D_80140D00_lockOns[];
 extern Player D_800EC2A0_player;
 extern void Sound_PlaySE_800878D0(s32, s32, Player *, s32);
 
 void SpecterLand_Boss1_StartLockOn_8013E8E4(void) {
     s32 i = 3;
-    Effect *p = D_80140D00;
+    Effect *p = D_80140D00_lockOns;
     s32 flag = 1;
     s32 type = 0x1B;
     Player *src = &D_800EC2A0_player;

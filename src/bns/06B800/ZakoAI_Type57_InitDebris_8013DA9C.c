@@ -11,7 +11,7 @@ typedef struct Unk8013 {
     u8 unk68[0x20];
 } Unk8013;
 
-extern Unk8013 D_80142CE0[];
+extern Unk8013 D_80142CE0_type57Debris[];
 extern void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
 extern s32 Zako_AddFrameHook_800575A8(void *);
 extern void Zako_LoadModel_80052058(Unk8013 *, s32);
@@ -28,7 +28,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
         scale = 0x1000;
         mode = 3;
         do {
-            Unk8013 *p = &D_80142CE0[i];
+            Unk8013 *p = &D_80142CE0_type57Debris[i];
             v = (i & 1) + 0xA1;
             Zako_LoadModel_80052058(p, v);
             Zako_LoadAnims_800520C8(p, v);

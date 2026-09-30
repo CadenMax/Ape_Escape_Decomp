@@ -26,8 +26,8 @@ typedef struct {
     u8 unk1F, unk20;
 } State;
 
-extern Actor D_80144A10, D_80144978;
-extern State D_80144BE8;
+extern Actor D_80144A10_coreBox, D_80144978_core;
+extern State D_80144BE8_bossCtl;
 extern void Collision_Set_80071EA4(s32, void *, Actor *);
 extern void SpecterLand_Boss2_BindPartModel_8013D000(s32, Actor *, void *);
 extern void SpecterLand_Boss2_SetAnim_801406F8(s32);
@@ -38,7 +38,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     Actor *a;
     State *s;
 
-    a = &D_80144A10;
+    a = &D_80144A10_coreBox;
     a->unk88 = 0;
     a->unk24 = 0;
     a->unk28 = -0x3200;
@@ -51,7 +51,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     a->unk44 = 0x100;
     a->unk46 = 0x100;
     a->unk48 = 0;
-    a = &D_80144978;
+    a = &D_80144978_core;
     SpecterLand_Boss2_BindPartModel_8013D000(7, a, &a->unk84);
     a->unk8F = 3;
     a->unk8E = 3;
@@ -71,7 +71,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     a->unk7C.vx = 0;
     a->unk7C.vy = -0x3100;
     a->unk7C.vz = 0xEB8;
-    s = &D_80144BE8;
+    s = &D_80144BE8_bossCtl;
     s->unkF = 1;
     s->unk8 = a->unk84;
     s->unkC = 0;

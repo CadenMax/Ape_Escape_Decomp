@@ -7,11 +7,11 @@ typedef struct Unk8013E034 {
     u8 unk7D;
 } Unk8013E034;
 
-extern s32 D_80142728;
+extern s32 D_80142728_loopSE;
 extern s32 Sound_StopSE_80088144(Unk8013E034 *arg0, s32 arg1);
 
 s32 SpecterLand_BossLoopSEStop_8013DF60(Unk8013E034 *arg0) {
-    if (D_80142728 != -1) {
-        Sound_StopSE_80088144(arg0, D_80142728);
+    if (D_80142728_loopSE != -1) {
+        Sound_StopSE_80088144(arg0, D_80142728_loopSE);
     }
 }

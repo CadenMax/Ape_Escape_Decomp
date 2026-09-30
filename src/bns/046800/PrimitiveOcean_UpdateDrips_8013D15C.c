@@ -46,8 +46,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Puff D_80141350[];
-extern u8 D_80141750;
+extern Puff D_80141350_dripSources[];
+extern u8 D_80141750_dripCount;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -72,11 +72,11 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
     s32 xy;
 
     scr = (Scr *)0x1F800000;
-    if (D_80141750 == 0) {
+    if (D_80141750_dripCount == 0) {
         return 0;
     }
-    e = D_80141350;
-    for (i = 0; i < D_80141750; i++, e++) {
+    e = D_80141350_dripSources;
+    for (i = 0; i < D_80141750_dripCount; i++, e++) {
         if (e->active == 0) {
             if (--e->timer == 0) {
                 e->tick = 0;
@@ -89,12 +89,12 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
                 e->y = e->sy;
                 e->z = e->sz;
                 e->phase = 0;
-                *(u32 *)&D_80141350[i].u = 0x170F60C0;
+                *(u32 *)&D_80141350_dripSources[i].u = 0x170F60C0;
             }
         }
     }
-    e = D_80141350;
-    for (i = 0; i < D_80141750; i++, e++) {
+    e = D_80141350_dripSources;
+    for (i = 0; i < D_80141750_dripCount; i++, e++) {
         if (e->active != 0) {
             switch (e->phase) {
             case 0:
@@ -130,10 +130,10 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    e = D_80141350;
+    e = D_80141350_dripSources;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
-    for (i = 0; i < D_80141750; i++, e++) {
+    for (i = 0; i < D_80141750_dripCount; i++, e++) {
         if (e->active == 0) {
             continue;
         }

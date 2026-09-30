@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct {
     u32 addr:24;
@@ -26,14 +27,6 @@ typedef struct {
     u16 uv3;
     u16 pad3;
 } PolyFT4;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-} Info;
 
 typedef struct {
     s16 x, y, z;
@@ -62,7 +55,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Info D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Part D_800F4F90_hoopSparks[];
 extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
@@ -93,7 +86,7 @@ void DashHoop_UpdateSparks_8006DB58(void) {
         return;
     }
     scr->flag = 0;
-    if (D_800F51E0_gadgets.unk4 != 1) {
+    if (D_800F51E0_gadgets.u.dashHoop.dashing != 1) {
         scr->flag = 1;
     }
     scr->dx = D_800EC2A0_player.moveX * 2 / 3;
@@ -101,7 +94,7 @@ void DashHoop_UpdateSparks_8006DB58(void) {
     scr->seed = D_800AE9D0_rand1;
     scr->unk14 = D_800EC2A0_player.moveY;
     scr->v = *(SVECTOR *)D_800EC2A0_player.rootTrans;
-    scr->rad = D_800F51E0_gadgets.unk8 / 6 + 0x5A;
+    scr->rad = D_800F51E0_gadgets.u.dashHoop.charge / 6 + 0x5A;
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     p = D_800F4F90_hoopSparks;

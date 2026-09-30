@@ -49,13 +49,13 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Spark D_80141948[];
+extern Spark D_80141948_shellSparks[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// Draws the spark pool D_80141948 that the tank's R3 shells fill on impact (SpecterFactory_TankShellImpact).
+// Draws the spark pool D_80141948_shellSparks that the tank's R3 shells fill on impact (SpecterFactory_TankShellImpact).
 s32 Gimmick_ShellSparksUpdate_8013FDF0(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Spark *p;
@@ -105,7 +105,7 @@ s32 Gimmick_ShellSparksUpdate_8013FDF0(void) {
     prim = (PolyG3 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 63; i >= 0; i--) {
-        p = &D_80141948[i];
+        p = &D_80141948_shellSparks[i];
         if (p->life != 0) {
             p->life--;
             p->x += p->vx;

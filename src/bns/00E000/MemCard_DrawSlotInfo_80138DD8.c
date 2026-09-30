@@ -29,10 +29,10 @@ typedef struct {
 } Save;
 
 extern Game D_800EC410_game;
-extern s16 D_8013AF86;
-extern Entry D_8013B238[];
-extern s8 D_8013AF50[];
-extern u8 D_8013AE10[];
+extern s16 D_8013AF86_infoPage;
+extern Entry D_8013B238_slotInfo[];
+extern s8 D_8013AF50_levelNameIndex[];
+extern u8 D_8013AE10_levelNames[];
 extern Save D_800E1AD8[];
 
 extern s32 MemCard_DrawIcon_80139484(s32, s32, s32);
@@ -55,7 +55,7 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
         x = 0x6E;
         y = 0x50;
     }
-    mode = D_8013AF86;
+    mode = D_8013AF86_infoPage;
     if (mode == 1) {
         MemCard_DrawIcon_80139484(0x11, x - 0x24, y);
         MemCard_DrawIcon_80139484(0x10, x - 0x24, y + 0x10);
@@ -68,33 +68,33 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
             setaddr24(D_800EC410_game.prim, t);
         }
         D_800EC410_game.prim += sizeof(Tpage);
-        MemCard_DrawText_80136000(D_8013B238[idx].name0, x + 0x1E, y, 1);
-        MemCard_DrawText_80136000(D_8013B238[idx].name1, x + 0x1E, y + 0x10, 1);
+        MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name0, x + 0x1E, y, 1);
+        MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name1, x + 0x1E, y + 0x10, 1);
     } else if (mode == 2) {
         MemCard_DrawIcon_80139484(0xF, x - 0x24, y + 0x10);
         MemCard_DrawIcon_80139484(0x12, x + 0x34, y + 0x10);
-        if (D_8013B238[idx].flags & 1) {
+        if (D_8013B238_slotInfo[idx].flags & 1) {
             MemCard_DrawIcon_80139484(8, x - 0x24, y);
         }
-        if (D_8013B238[idx].flags & 2) {
+        if (D_8013B238_slotInfo[idx].flags & 2) {
             MemCard_DrawIcon_80139484(7, x - 0x12, y);
         }
-        if (D_8013B238[idx].flags & 4) {
+        if (D_8013B238_slotInfo[idx].flags & 4) {
             MemCard_DrawIcon_80139484(0xC, x, y);
         }
-        if (D_8013B238[idx].flags & 8) {
+        if (D_8013B238_slotInfo[idx].flags & 8) {
             MemCard_DrawIcon_80139484(0xB, x + 0x12, y);
         }
-        if (D_8013B238[idx].flags & 0x10) {
+        if (D_8013B238_slotInfo[idx].flags & 0x10) {
             MemCard_DrawIcon_80139484(9, x + 0x24, y);
         }
-        if (D_8013B238[idx].flags & 0x40) {
+        if (D_8013B238_slotInfo[idx].flags & 0x40) {
             MemCard_DrawIcon_80139484(0xE, x + 0x36, y);
         }
-        if (D_8013B238[idx].flags & 0x80) {
+        if (D_8013B238_slotInfo[idx].flags & 0x80) {
             MemCard_DrawIcon_80139484(0xD, x + 0x48, y);
         }
-        if (D_8013B238[idx].flags & 0x20) {
+        if (D_8013B238_slotInfo[idx].flags & 0x20) {
             MemCard_DrawIcon_80139484(0xA, x + 0x5A, y);
         }
         ((Tpage *)D_800EC410_game.prim)->len = 1;
@@ -106,14 +106,14 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 arg0, s32 idx) {
             setaddr24(D_800EC410_game.prim, t);
         }
         D_800EC410_game.prim += sizeof(Tpage);
-        MemCard_DrawText_80136000(D_8013B238[idx].name2, x + 0x48, y + 0x10, 1);
-        MemCard_DrawText_80136000(D_8013B238[idx].name3, x - 0x10, y + 0x10, 1);
+        MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name2, x + 0x48, y + 0x10, 1);
+        MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name3, x - 0x10, y + 0x10, 1);
     } else {
-        s = MemCard_NthString_80136A88(D_8013AE10, D_8013AF50[MemCard_SlotLastLevel_801399FC(idx)]);
+        s = MemCard_NthString_80136A88(D_8013AE10_levelNames, D_8013AF50_levelNameIndex[MemCard_SlotLastLevel_801399FC(idx)]);
         MemCard_DrawText_80136000(D_800E1AD8[idx].name, x - 0x2E, y, 1);
         MemCard_DrawText_80136000(s, x - 0x1E, y + 0x10, 0);
-        w = MemCard_TextWidth_80136120(D_8013B238[idx].name4) - 0x7E;
-        MemCard_DrawText_80136000(D_8013B238[idx].name4, x - w, y, 0);
+        w = MemCard_TextWidth_80136120(D_8013B238_slotInfo[idx].name4) - 0x7E;
+        MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name4, x - w, y, 0);
     }
     return 0;
 }

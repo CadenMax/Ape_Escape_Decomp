@@ -18,7 +18,7 @@ typedef struct {
     u8 data[0x4078];
 } Buffer;
 
-extern Actor D_80143D70;
+extern Actor D_80143D70_bossActors;
 extern MATRIX D_800E9F80[2];
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(void *, MATRIX *);
@@ -61,7 +61,7 @@ s32 TVTower_DrawActorModel_8013E9C8(Actor *arg0, void *arg1, s32 arg2, s32 arg3)
         func_80030E80(arg0->unk14, arg1);
         Model_PoseBones_800157A0(arg0, 3);
     } else {
-        Actor *other = &D_80143D70;
+        Actor *other = &D_80143D70_bossActors;
         Matrix_Identity_8004639C((MATRIX *)0x1F800018);
         func_80030710(other->unkA4, (MATRIX *)0x1F800018);
         Matrix_FromDir_8001486C(&arg0->unk60, arg0->unk14);

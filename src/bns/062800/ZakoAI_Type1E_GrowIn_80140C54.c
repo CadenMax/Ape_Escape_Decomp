@@ -7,7 +7,7 @@ typedef struct {
     s16 z;
 } Vec3s;
 
-extern u8 D_80144AEC[];
+extern u8 D_80144AEC_growInRings[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
@@ -34,15 +34,15 @@ void ZakoAI_Type1E_GrowIn_80140C54(Zako *arg0) {
     sp18.x = arg0->posX;
     sp18.y = arg0->posY;
     sp18.z = arg0->posZ;
-    Effect_SpawnRings_800702E4(&sp18, &D_80144AEC[0], 1, 0, 0);
-    Effect_SpawnRings_800702E4(&sp18, &D_80144AEC[0x54], 1, 0, 0);
+    Effect_SpawnRings_800702E4(&sp18, &D_80144AEC_growInRings[0], 1, 0, 0);
+    Effect_SpawnRings_800702E4(&sp18, &D_80144AEC_growInRings[0x54], 1, 0, 0);
     if (arg0->countdown % 18 == 0) {
         sp18.y -= 0x20;
-        Effect_SpawnRings_800702E4(&sp18, &D_80144AEC[0xA8], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, &D_80144AEC_growInRings[0xA8], 1, 0, 0);
         Sound_PlaySE_800878D0(9);
     }
     if (arg0->countdown < 8U) {
-        Effect_SpawnRings_800702E4(&sp18, &D_80144AEC[0xFC], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, &D_80144AEC_growInRings[0xFC], 1, 0, 0);
     }
     if (arg0->countdown < 30U) {
         sp18.y -= ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4;

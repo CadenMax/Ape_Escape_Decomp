@@ -21,12 +21,12 @@ typedef struct {
 } Mdl;
 
 extern Game D_800EC410_game;
-extern s32 D_8013AF98;
-extern s32 D_8013AF9C;
-extern s32 D_8013AFA0;
-extern s16 D_8013AF7A;
-extern s16 D_8013AF94;
-extern Mdl *D_8013B234;
+extern s32 D_8013AF98_spinAngle;
+extern s32 D_8013AF9C_spinSpeed;
+extern s32 D_8013AFA0_carouselAngle;
+extern s16 D_8013AF7A_actionCursor;
+extern s16 D_8013AF94_pocketEnabled;
+extern Mdl *D_8013B234_models;
 extern u8 D_800E7DC0_projVerts[];
 
 extern void MemCard_LookAt_801368E8(SVECTOR *, SVECTOR *);
@@ -63,36 +63,36 @@ s32 MemCard_DrawBackground_80139A80(void) {
     MemCard_LookAt_801368E8(&a, &b);
     func_8002FB10(0xA4);
     Matrix_Identity_8004639C(&m);
-    func_80030710(D_8013AF98 / 8, &m);
-    func_800308B0(D_8013AF98 / 8, &m);
-    func_80030A50(D_8013AF98 / 8, &m);
-    RoomModel_Project_8001610C(D_8013B234, &m, D_800E7DC0_projVerts);
+    func_80030710(D_8013AF98_spinAngle / 8, &m);
+    func_800308B0(D_8013AF98_spinAngle / 8, &m);
+    func_80030A50(D_8013AF98_spinAngle / 8, &m);
+    RoomModel_Project_8001610C(D_8013B234_models, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
-    func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234);
+    func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234_models);
     if (g->gameMode == 0x15) {
-        lim = -D_8013AF7A << 9;
-        if (D_8013AFA0 < lim - 0x80) {
-            D_8013AFA0 += 0x80;
-        } else if (lim + 0x80 < D_8013AFA0) {
-            D_8013AFA0 -= 0x80;
+        lim = -D_8013AF7A_actionCursor << 9;
+        if (D_8013AFA0_carouselAngle < lim - 0x80) {
+            D_8013AFA0_carouselAngle += 0x80;
+        } else if (lim + 0x80 < D_8013AFA0_carouselAngle) {
+            D_8013AFA0_carouselAngle -= 0x80;
         } else {
-            D_8013AFA0 = lim;
+            D_8013AFA0_carouselAngle = lim;
         }
         for (i = 0; i < 3; i++) {
-            pos.vx = func_8002FB70(D_8013AFA0 + (i << 9)) >> 1;
-            pos.vy = (func_8002FC40(D_8013AFA0 + (i << 9)) >> 2) - 0xC8;
-            pos.vz = 0xED8 - (func_8002FC40(D_8013AFA0 + (i << 9)) >> 1);
+            pos.vx = func_8002FB70(D_8013AFA0_carouselAngle + (i << 9)) >> 1;
+            pos.vy = (func_8002FC40(D_8013AFA0_carouselAngle + (i << 9)) >> 2) - 0xC8;
+            pos.vz = 0xED8 - (func_8002FC40(D_8013AFA0_carouselAngle + (i << 9)) >> 1);
             rot.vx = 0x80;
             rot.vz = 0;
             rot.vy = -(u16)D_800EC410_game.frame << 3;
-            if (i != 0 || D_8013AF94 != 0) {
-                MemCard_DrawModel_8013A81C(&pos, &rot, &D_8013B234[i + 1], 0x1000);
+            if (i != 0 || D_8013AF94_pocketEnabled != 0) {
+                MemCard_DrawModel_8013A81C(&pos, &rot, &D_8013B234_models[i + 1], 0x1000);
             }
         }
     }
-    t = Math_StepToward_800463C4(D_8013AF9C, 0x10, 0x20);
-    D_8013AF9C = t;
-    D_8013AF98 += t;
+    t = Math_StepToward_800463C4(D_8013AF9C_spinSpeed, 0x10, 0x20);
+    D_8013AF9C_spinSpeed = t;
+    D_8013AF98_spinAngle += t;
     return 0;
 }

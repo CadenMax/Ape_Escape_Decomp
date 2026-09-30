@@ -27,8 +27,8 @@ typedef struct {
     /* 0x88 */ s16 unk88;
 } CamCtx;
 
-extern PlayerState D_80141880;
-extern CamCtx D_80142260;
+extern PlayerState D_80141880_bossCtl;
+extern CamCtx D_80142260_bossBody;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800AE9D0_rand1;
@@ -44,23 +44,23 @@ extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 // Room 0x46 stage-actor camera hook: frames Spike and the boss during the fight; returns 0 (normal camera) before it and after Spike leaves the arena.
 s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
     CamScratch *scr = (CamScratch *)0x1F800000;
-    CamCtx *ctx = &D_80142260;
+    CamCtx *ctx = &D_80142260_bossBody;
     s32 ofs;
 
-    if (D_80141880.unk00 != 0) {
+    if (D_80141880_bossCtl.unk00 != 0) {
         return 0;
     }
     if (ctx->unk84 == 0) {
-        if (D_80141880.unk1F != 0) {
+        if (D_80141880_bossCtl.unk1F != 0) {
             return 0;
         }
         if (D_800EC2C4_playerPosX < -0x180) {
-            D_80141880.unk1F = 1;
-            Camera_ResetFollowToEye_80049534(&D_80141880);
+            D_80141880_bossCtl.unk1F = 1;
+            Camera_ResetFollowToEye_80049534(&D_80141880_bossCtl);
             Sound_PlaySE_800878D0(4);
         }
     }
-    if (D_80141880.unk1F != 0) {
+    if (D_80141880_bossCtl.unk1F != 0) {
         return 0;
     }
 
@@ -77,16 +77,16 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
     scr->unk08.vx = (D_800EC2A0_player.posX - 0x600) / 2 + 0x600;
     scr->unk08.vz = scr->unk00.vz + 0xBB8;
 
-    if (D_80141880.unk01 == 0xD) {
+    if (D_80141880_bossCtl.unk01 == 0xD) {
         scr->unk00.vz = scr->unk00.vz + 0x320;
-    } else if (((D_80141880.unk01 == 4) || (D_80141880.unk01 == 8)) &&
+    } else if (((D_80141880_bossCtl.unk01 == 4) || (D_80141880_bossCtl.unk01 == 8)) &&
                (ctx->unk2C < D_800EC2A0_player.posZ)) {
         scr->unk00.vz = scr->unk00.vz + 0x400;
         scr->unk08.vz = scr->unk08.vz + 0x400;
         scr->unk08.vy = scr->unk08.vy + 0x258;
-    } else if (D_80141880.unk01 == 0x14) {
+    } else if (D_80141880_bossCtl.unk01 == 0x14) {
         scr->unk00.vz = scr->unk00.vz - 0x400;
-    } else if (D_80141880.unk01 == 0x18) {
+    } else if (D_80141880_bossCtl.unk01 == 0x18) {
         ofs = -0x258;
         if (ctx->unk24 < D_800EC2C4_playerPosX) {
             ofs = 0x258;
@@ -97,8 +97,8 @@ s32 SpecterLand_BossCamera_8013F1AC(s32 arg0) {
         scr->unk00.vx = scr->unk00.vx + ((ctx->unk88 * 8 - ofs) + ((D_800AE9D0_rand1 >> 8) - 0x80));
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         scr->unk00.vz = scr->unk00.vz + (D_800AE9D0_rand1 >> 8);
-    } else if (D_80141880.unk01 == 0x19) {
-        if (D_80141880.unk0C >= 0x49) {
+    } else if (D_80141880_bossCtl.unk01 == 0x19) {
+        if (D_80141880_bossCtl.unk0C >= 0x49) {
             scr->unk00.vz = scr->unk00.vz + 0x400;
             scr->unk08.vy = scr->unk08.vy - 0x100;
         } else {

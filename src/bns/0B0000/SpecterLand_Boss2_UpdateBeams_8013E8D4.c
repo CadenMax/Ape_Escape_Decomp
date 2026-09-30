@@ -76,13 +76,13 @@ typedef struct State
   u8 pad1E;
   u8 unk1F;
 } State;
-extern Slot D_801452E0[];
-extern State D_80144BE8;
+extern Slot D_801452E0_beams[];
+extern State D_80144BE8_bossCtl;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80143F6C[][0x54];
-extern u8 D_80143F00[];
-extern u8 D_80144460[];
-extern u8 D_8014435C[][8];
+extern u8 D_80143F6C_beamRings[][0x54];
+extern u8 D_80143F00_fxScripts[];
+extern u8 D_80144460_bossParts[];
+extern u8 D_8014435C_beamTextures[][8];
 extern void func_8006E614(void *, s32, s32, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -102,7 +102,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
   s32 i;
   s32 k;
   u8 c;
-  for (i = 3, s = D_801452E0; i >= 0; i--, s++)
+  for (i = 3, s = D_801452E0_beams; i >= 0; i--, s++)
   {
     if (s->state == 0)
     {
@@ -133,16 +133,16 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->unk16 = 0x16;
         if (s->idx == 0)
       {
-        D_80144BE8.unk14 = (D_80144BE8.unk15 = -0x20);
-        D_80144BE8.unk16 = 0;
+        D_80144BE8_bossCtl.unk14 = (D_80144BE8_bossCtl.unk15 = -0x20);
+        D_80144BE8_bossCtl.unk16 = 0;
       }
         Effect_Spawn_80069918(0x114 - s->idx, &s->pos2);
-        Effect_SpawnRings_800702E4(&s->pos2, D_80143F6C[s->idx], 1, 0, &s->vel);
+        Effect_SpawnRings_800702E4(&s->pos2, D_80143F6C_beamRings[s->idx], 1, 0, &s->vel);
         Camera_Shake_80048A20(0);
         if (s->idx == 0)
       {
-        D_80144BE8.unk1D = 0;
-        D_80144BE8.unk1C = (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 7) + 9;
+        D_80144BE8_bossCtl.unk1D = 0;
+        D_80144BE8_bossCtl.unk1C = (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 7) + 9;
         Sound_PlaySE_800878D0(0x8F);
         Sound_PlaySE_800878D0(0x77);
         Sound_PlaySE_800878D0(0x93);
@@ -157,7 +157,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->unk1A++;
         if (s->idx == 0)
       {
-        if (D_80144BE8.unkF == 1)
+        if (D_80144BE8_bossCtl.unkF == 1)
         {
           if (s->unk16 < 0x5C)
           {
@@ -180,7 +180,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->pos.vx += s->vel.vx;
         s->pos.vy += s->vel.vy;
         s->pos.vz += s->vel.vz;
-        Effect_SpawnFrom_8006974C(s->idx + 0xC8, &s->pos, D_80143F00, 0);
+        Effect_SpawnFrom_8006974C(s->idx + 0xC8, &s->pos, D_80143F00_fxScripts, 0);
         if (((s->pos.vy >= (-0x3000)) || (s->unk1A >= 0x20)) || ((s->unk0 != 0) && ((s->unk0->unk2C >> 28) == 6)))
       {
         if ((((s->pos.vy - (-0x3020)) < 0) ? (-(s->pos.vy - (-0x3020))) : (s->pos.vy - (-0x3020))) < 0x100)
@@ -190,28 +190,28 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->state = 3;
         s->timer = s->unk1A;
         Effect_Spawn_80069918(0x114 - s->idx, &s->pos);
-        Effect_SpawnRings_800702E4(&s->pos, D_80143F6C[s->idx], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&s->pos, D_80143F6C_beamRings[s->idx], 1, 0, 0);
         if (s->idx == 1)
         {
           if ((((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 3) < 3)
           {
-            D_80144BE8.unk1F = 1;
+            D_80144BE8_bossCtl.unk1F = 1;
             SpecterLand_Boss2_DropItem_8013DA54(&s->pos);
           }
           if (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 1)
           {
-            D_80144BE8.unk1F = 1;
+            D_80144BE8_bossCtl.unk1F = 1;
             SpecterLand_Boss2_DropItem_8013DA54(&s->pos);
           }
         }
-        if ((D_80144BE8.unkF == 1) && (s->idx == 0))
+        if ((D_80144BE8_bossCtl.unkF == 1) && (s->idx == 0))
         {
           SpecterLand_Boss2_BreakFloorAt_80142528(&s->pos);
         }
       }
       else
       {
-        SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(s, D_80144460, 0x50, 0x200);
+        SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(s, D_80144460_bossParts, 0x50, 0x200);
       }
         break;
 
@@ -234,7 +234,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
 
   }
 
-  for (i = 3, s = D_801452E0; i >= 0; i--, s++)
+  for (i = 3, s = D_801452E0_beams; i >= 0; i--, s++)
   {
     if (s->state != 0)
     {
@@ -247,7 +247,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         pt->vz = ((s->pos2.vz * k) + (s->pos.vz * (16 - k))) / 16;
       }
 
-      Effect_DrawStrip_8006F430(pts, 16, D_8014435C[s->idx], s->unk16);
+      Effect_DrawStrip_8006F430(pts, 16, D_8014435C_beamTextures[s->idx], s->unk16);
     }
   }
 

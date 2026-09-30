@@ -22,13 +22,13 @@ typedef struct Struct800EC060 {
 
 extern Game D_800EC410_game;
 extern Struct800EC060 D_800EC060;
-extern CdlLOC D_8013C1C0;
-extern s32 D_8013C218;
-extern s32 D_8013C4F8;
-extern s32 D_8013C4FC;
-extern s32 D_8013C500;
-extern s32 D_8013C504;
-extern Unk4 D_8013C508;
+extern CdlLOC D_8013C1C0_end3StrPos;
+extern s32 D_8013C218_ringBuf;
+extern s32 D_8013C4F8_savedVSyncCallback;
+extern s32 D_8013C4FC_savedGeomScreen;
+extern s32 D_8013C500_savedDepthCue24;
+extern s32 D_8013C504_savedDepthCue28;
+extern Unk4 D_8013C508_savedBackColor;
 extern Unk4 D_8013C50C;
 
 extern void func_80026A70(void);
@@ -55,7 +55,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
 
     func_80026A70();
     if (D_800EC410_game.cutscene == 6 && arg0 == 0) {
-        base = func_80025D84(&D_8013C1C0);
+        base = func_80025D84(&D_8013C1C0_end3StrPos);
         a.minute = 0;
         a.second = 0x25;
         a.sector = 0x33;
@@ -75,16 +75,16 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     }
     Cutscene_FadeOut_80137050(arg0);
     Cutscene_FreeObjects_80139E2C();
-    Mem_Sfree_8008C144(D_8013C218);
-    D_8013C218 = 0;
-    func_8002E7E0(D_8013C4F8);
-    func_8002FB10(D_8013C4FC);
+    Mem_Sfree_8008C144(D_8013C218_ringBuf);
+    D_8013C218_ringBuf = 0;
+    func_8002E7E0(D_8013C4F8_savedVSyncCallback);
+    func_8002FB10(D_8013C4FC_savedGeomScreen);
     D_800EC410_game.db[0].primBase = (void *)0x801A8000; // the word after each OT
     D_800EC410_game.db[1].primBase = (void *)0x801C1000;
     p = &D_800EC060;
-    p->unk24 = D_8013C500;
-    p->unk28 = D_8013C504;
-    p->unk20 = D_8013C508;
+    p->unk24 = D_8013C500_savedDepthCue24;
+    p->unk28 = D_8013C504_savedDepthCue28;
+    p->unk20 = D_8013C508_savedBackColor;
     p->unk1C = D_8013C50C;
     Cutscene_RestoreTextClut_8013AAE0();
     Cutscene_SaveVram_8013BAF0(1);

@@ -4,7 +4,7 @@
 
 extern u16 D_800AE9D0_rand1;
 extern Game D_800EC410_game;
-extern u8 D_801449E4;
+extern u8 D_801449E4_appearChunks;
 
 extern void func_800A3820(void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -30,6 +30,6 @@ void ZakoAI_Type1E_AppearFX_80140B40(Zako *arg0) {
     }
     if (D_800EC410_game.frame % 10 == 0) {
         Effect_GroundImpact_8006B5D0(sp18.vx, sp18.vy, sp18.vz);
-        Effect_SpawnChunks_80070310(&sp18, &D_801449E4);
+        Effect_SpawnChunks_80070310(&sp18, &D_801449E4_appearChunks);
     }
 }

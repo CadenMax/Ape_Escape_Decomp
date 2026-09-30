@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "gadget.h"
 
 typedef struct UnkB {
     u8 pad0[0x20];
@@ -17,17 +18,6 @@ typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
 
-typedef struct Unk800F51E0 {
-    u8 pad0[0x60];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-    s16 unk66;
-    s16 unk68;
-    s16 unk6A;
-    s16 unk6C;
-} Unk800F51E0;
-
 typedef struct Unk800E9D20 {
     u8 pad0[0x1E0];
     MATRIX unk1E0;
@@ -38,7 +28,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800A6910;
 extern SVECTOR D_800A6918;
 extern s16 D_800F5240;
-extern Unk800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Unk800E9D20 D_800E9D20_boneMats;
 extern MainStruct D_800E0890_timeNetModel;
 extern s32 D_800E7DC0_projVerts;
@@ -73,28 +63,28 @@ void TimeNet_Draw_800990CC(void) {
     } else if (x > 0x1000) {
         x = 0x1000;
     }
-    D_800F51E0_gadgets.unk68 = x;
+    D_800F51E0_gadgets.netSwing.vx = x;
 
-    y = (D_800F51E0_gadgets.unk62 - sp10.vy) << 6;
+    y = (D_800F51E0_gadgets.netPos.vy - sp10.vy) << 6;
     y += 0x400;
     if (y < -0x1000) {
         y = -0x1000;
     } else if (y > 0x1000) {
         y = 0x1000;
     }
-    D_800F51E0_gadgets.unk6A = y;
+    D_800F51E0_gadgets.netSwing.vy = y;
 
-    z = (D_800F51E0_gadgets.unk64 - sp10.vz) << 6;
+    z = (D_800F51E0_gadgets.netPos.vz - sp10.vz) << 6;
     if (z < -0x1000) {
         z = -0x1000;
     } else if (z > 0x1000) {
         z = 0x1000;
     }
-    D_800F51E0_gadgets.unk6C = z;
+    D_800F51E0_gadgets.netSwing.vz = z;
 
-    D_800F51E0_gadgets.unk60 = sp10.vx;
-    D_800F51E0_gadgets.unk62 = sp10.vy;
-    D_800F51E0_gadgets.unk64 = sp10.vz;
+    D_800F51E0_gadgets.netPos.vx = sp10.vx;
+    D_800F51E0_gadgets.netPos.vy = sp10.vy;
+    D_800F51E0_gadgets.netPos.vz = sp10.vz;
 
     D_800E0890_timeNetModel.unk14->unk20 = D_800E9D20_boneMats.unk1E0;
 
@@ -107,9 +97,9 @@ void TimeNet_Draw_800990CC(void) {
 
     func_8002FF70(&D_800F49D0, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
 
-    D_800E0890_timeNetModel.unk14->unk40.m[0][0] += D_800F51E0_gadgets.unk68;
-    D_800E0890_timeNetModel.unk14->unk40.m[1][0] += D_800F51E0_gadgets.unk6A;
-    D_800E0890_timeNetModel.unk14->unk40.m[2][0] += D_800F51E0_gadgets.unk6C;
+    D_800E0890_timeNetModel.unk14->unk40.m[0][0] += D_800F51E0_gadgets.netSwing.vx;
+    D_800E0890_timeNetModel.unk14->unk40.m[1][0] += D_800F51E0_gadgets.netSwing.vy;
+    D_800E0890_timeNetModel.unk14->unk40.m[2][0] += D_800F51E0_gadgets.netSwing.vz;
 
     func_800302F0(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
     Matrix_Identity_8004639C(&D_800E0890_timeNetModel.unk14->unk60);
@@ -120,9 +110,9 @@ void TimeNet_Draw_800990CC(void) {
 
     func_8002FF70(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
 
-    D_800E0890_timeNetModel.unk14->unk60.m[0][0] += D_800F51E0_gadgets.unk68 >> 1;
-    D_800E0890_timeNetModel.unk14->unk60.m[1][0] += D_800F51E0_gadgets.unk6A >> 1;
-    D_800E0890_timeNetModel.unk14->unk60.m[2][0] += D_800F51E0_gadgets.unk6C >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[0][0] += D_800F51E0_gadgets.netSwing.vx >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[1][0] += D_800F51E0_gadgets.netSwing.vy >> 1;
+    D_800E0890_timeNetModel.unk14->unk60.m[2][0] += D_800F51E0_gadgets.netSwing.vz >> 1;
 
     func_800302F0(&D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
 

@@ -8,9 +8,9 @@ typedef struct {
     u8 pad199[0x7A0 - 0x199];
 } Save;
 
-extern s16 D_8013AF7E;
+extern s16 D_8013AF7E_state;
 extern s16 D_800E3940_card[];
-extern s16 D_8013AF92;
+extern s16 D_8013AF92_caller;
 extern s16 D_8013AF80;
 extern Save D_800E1940_cardFile[];
 
@@ -37,7 +37,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
     s32 r;
     s32 k;
 
-    switch (D_8013AF7E) {
+    switch (D_8013AF7E_state) {
     case 0:
         if (D_800E3940_card[2] == 1) {
             MemCard_DrawChecking_8013FF2C(1);
@@ -112,7 +112,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
             break;
         }
         Sound_PlaySE_800878D0(3);
-        if (D_8013AF7E != 0x29) {
+        if (D_8013AF7E_state != 0x29) {
             goto L1;
         }
         Sound_PlaySE_800878D0(3);
@@ -133,7 +133,7 @@ s32 MemCard_FileScreenStep_80137E64(void) {
         MemCard_SetState_8013784C(1, 5);
         break;
     case 11:
-        if (D_8013AF92 == 0x23) {
+        if (D_8013AF92_caller == 0x23) {
             MemCard_DrawMainWindow_80139A54(4);
             MemCard_DrawBackground_80139A80();
             return -5;

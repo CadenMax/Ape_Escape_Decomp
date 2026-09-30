@@ -41,9 +41,9 @@ typedef struct Unk2 {
     u8 unk1F;
 } Unk2;
 
-extern Unk D_80142260[1];
-extern Unk D_801422F8;
-extern Unk2 D_80141880;
+extern Unk D_80142260_bossBody[1];
+extern Unk D_801422F8_weakPoint;
+extern Unk2 D_80141880_bossCtl;
 extern s16 D_800E6A7E_zako0Status;
 extern u8 D_800AF920_stageActorOff;
 
@@ -67,7 +67,7 @@ void SpecterLand_BossInit_8013DF90(void) {
         return;
     }
     D_800E6A7E_zako0Status = 0;
-    for (i = 0, p = D_80142260; i < 1; i++, p++) {
+    for (i = 0, p = D_80142260_bossBody; i < 1; i++, p++) {
         SpecterLand_BindModel_8013D440(i, p, &p->unk74);
         p->unk87 = 5;
         p->unk86 = 5;
@@ -89,17 +89,17 @@ void SpecterLand_BossInit_8013DF90(void) {
         p->unk44 = 0x1C2;
         p->unk46 = 0x168;
     }
-    D_80141880.unk0 = 1;
+    D_80141880_bossCtl.unk0 = 1;
     SpecterLand_BossSetState_8013EF00(0);
-    D_80141880.unk10 = 0;
-    D_80141880.unk1C = 0;
-    D_80141880.unk1D = 0;
-    D_80141880.unk1F = 0;
-    Collision_Set_80071EA4(5, &D_801422F8.unk24, &D_801422F8);
-    D_801422F8.unk4A = 0x4000;
-    D_801422F8.unk44 = 0x50;
-    D_801422F8.unk48 = 0;
-    D_801422F8.unk46 = 0x80;
+    D_80141880_bossCtl.unk10 = 0;
+    D_80141880_bossCtl.unk1C = 0;
+    D_80141880_bossCtl.unk1D = 0;
+    D_80141880_bossCtl.unk1F = 0;
+    Collision_Set_80071EA4(5, &D_801422F8_weakPoint.unk24, &D_801422F8_weakPoint);
+    D_801422F8_weakPoint.unk4A = 0x4000;
+    D_801422F8_weakPoint.unk44 = 0x50;
+    D_801422F8_weakPoint.unk48 = 0;
+    D_801422F8_weakPoint.unk46 = 0x80;
     SpecterLand_BossBombsInit_8013F544();
     SpecterLand_BossSeekersInit_8013E14C();
     SpecterLand_BossWreckInit_8013EC5C();

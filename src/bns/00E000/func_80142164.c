@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-extern u32 D_80142504;
-extern u32 D_80142508;
+extern u32 D_80142504_rc2Start;
+extern u32 D_80142508_rc2Wait;
 
 s32 func_80142164(void) {
     u32 t;
 
     t = *(volatile u16 *)0x1F801120;
-    if (t < D_80142504) {
+    if (t < D_80142504_rc2Start) {
         if (*(volatile u16 *)0x1F801128 != 0) {
             t += *(volatile u16 *)0x1F801128;
         } else {
@@ -15,7 +15,7 @@ s32 func_80142164(void) {
         }
     }
     if (*(volatile u16 *)0x1F801124 & 0x200) {
-        return (t - D_80142504) >= D_80142508;
+        return (t - D_80142504_rc2Start) >= D_80142508_rc2Wait;
     }
-    return ((t - D_80142504) >> 3) >= D_80142508;
+    return ((t - D_80142504_rc2Start) >> 3) >= D_80142508_rc2Wait;
 }

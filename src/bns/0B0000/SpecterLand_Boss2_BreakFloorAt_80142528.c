@@ -6,8 +6,8 @@ typedef struct Unk80145430 {
     s8 unkA[2];
 } Unk80145430;
 
-extern Unk80145430 D_80145430[];
-extern u8 D_801441B8[];
+extern Unk80145430 D_80145430_floorSections[];
+extern u8 D_801441B8_breakFloorRing[];
 
 extern void SpecterLand_Boss2_SetFloorSectionState_80142508(s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
@@ -27,8 +27,8 @@ void SpecterLand_Boss2_BreakFloorAt_80142528(s16 *arg0) {
         idx = 2;
     }
     SpecterLand_Boss2_SetFloorSectionState_80142508(idx, 2);
-    D_80145430[idx].unk9 = 0x32;
-    Effect_SpawnRings_800702E4(arg0, D_801441B8, 1, 0, 0);
+    D_80145430_floorSections[idx].unk9 = 0x32;
+    Effect_SpawnRings_800702E4(arg0, D_801441B8_breakFloorRing, 1, 0, 0);
     SpecterLand_Boss2_SpawnShardBurst_8013D4A4(arg0);
     Camera_Shake_80048A20(2);
     Sound_PlaySE_800878D0(0x80);

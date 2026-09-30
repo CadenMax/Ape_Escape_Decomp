@@ -12,11 +12,11 @@ typedef struct Unk800EC060 {
 extern RoomModel *D_800B4E24_roomModels;
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
-extern s32 D_8013C4FC;
-extern s32 D_8013C218;
-extern s32 D_8013C524;
-extern s32 D_8013C510;
-extern s32 D_8013C514;
+extern s32 D_8013C4FC_savedGeomScreen;
+extern s32 D_8013C218_ringBuf;
+extern s32 D_8013C524_vsyncRate;
+extern s32 D_8013C510_inGameSavedDepthCue24;
+extern s32 D_8013C514_inGameSavedDepthCue28;
 
 extern void Mem_Sfree_8008C144();
 extern void func_8002FB10(s32);
@@ -48,19 +48,19 @@ void Cutscene_EndInGame_80137950(s32 arg0, u8 *arg1) {
         }
         Mem_Sfree_8008C144(arg1);
     }
-    func_8002FB10(D_8013C4FC);
+    func_8002FB10(D_8013C4FC_savedGeomScreen);
     func_80026A70();
     while (func_800240AC(9, 0, 0) == 0) {
     }
     Cutscene_FreeObjects_80139E2C();
-    Mem_Sfree_8008C144(D_8013C218);
+    Mem_Sfree_8008C144(D_8013C218_ringBuf);
     Cutscene_EndRoomFixup_8005BC30();
     Gfx_InitBuffers_8005D00C();
     func_800286EC(0);
-    func_8002E540(D_8013C524);
+    func_8002E540(D_8013C524_vsyncRate);
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    D_800EC060.unk24 = D_8013C510;
-    D_800EC060.unk28 = D_8013C514;
-    D_800EC060.unk2C = (D_8013C514 * 4) + 0x400;
+    D_800EC060.unk24 = D_8013C510_inGameSavedDepthCue24;
+    D_800EC060.unk28 = D_8013C514_inGameSavedDepthCue28;
+    D_800EC060.unk2C = (D_8013C514_inGameSavedDepthCue28 * 4) + 0x400;
 }

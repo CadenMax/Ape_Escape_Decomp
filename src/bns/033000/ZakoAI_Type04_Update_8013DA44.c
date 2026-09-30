@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_80141154;
+extern s32 D_80141154_type04SmashPending;
 
 extern void ZakoAI_Type04_Init_8013D95C(Zako *);
 extern void func_80058154(Zako *, s32);
@@ -98,8 +98,8 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             obj->state = 1;
             obj->anim = 0;
             obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
-            if (D_80141154 != 0) {
-                D_80141154 = 0;
+            if (D_80141154_type04SmashPending != 0) {
+                D_80141154_type04SmashPending = 0;
                 Obj_Countdown_800558AC(obj, 0x5A);
             }
         }

@@ -14,8 +14,8 @@ typedef struct {
 } Mode;
 
 extern Game D_800EC410_game;
-extern u32 D_8013F3BC[];
-extern u8 D_8013F36C[][8];
+extern u32 D_8013F3BC_segmentMasks[];
+extern u8 D_8013F36C_segmentLines[][8];
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -25,18 +25,18 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (D_8013F3BC[digit] & (1 << i)) {
+        if (D_8013F3BC_segmentMasks[digit] & (1 << i)) {
             p->color = 0xFF00;
             p->len = 5;
             ((u8 *)&p->color)[3] = 0x28;
-            p->x0 = x + (D_8013F36C[i][0] >> shift);
-            p->y0 = y + (D_8013F36C[i][1] >> shift);
-            p->x1 = x + (D_8013F36C[i][2] >> shift);
-            p->y1 = y + (D_8013F36C[i][3] >> shift);
-            p->x2 = x + (D_8013F36C[i][4] >> shift);
-            p->y2 = y + (D_8013F36C[i][5] >> shift);
-            p->x3 = x + (D_8013F36C[i][6] >> shift);
-            p->y3 = y + (D_8013F36C[i][7] >> shift);
+            p->x0 = x + (D_8013F36C_segmentLines[i][0] >> shift);
+            p->y0 = y + (D_8013F36C_segmentLines[i][1] >> shift);
+            p->x1 = x + (D_8013F36C_segmentLines[i][2] >> shift);
+            p->y1 = y + (D_8013F36C_segmentLines[i][3] >> shift);
+            p->x2 = x + (D_8013F36C_segmentLines[i][4] >> shift);
+            p->y2 = y + (D_8013F36C_segmentLines[i][5] >> shift);
+            p->x3 = x + (D_8013F36C_segmentLines[i][6] >> shift);
+            p->y3 = y + (D_8013F36C_segmentLines[i][7] >> shift);
             addp(ot, p);
             p++;
         }

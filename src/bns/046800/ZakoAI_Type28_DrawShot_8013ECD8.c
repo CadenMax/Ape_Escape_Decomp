@@ -13,7 +13,7 @@ typedef struct {
     u8 pad[0x4078];
 } Item;
 
-extern Actor D_801417F8[];
+extern Actor D_801417F8_type28ShotModel[];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -28,7 +28,7 @@ void ZakoAI_Type28_DrawShot_8013ECD8(s32 arg0, s32 arg1) {
     s32 sp10[3];
     Actor *self;
 
-    self = &D_801417F8[arg0];
+    self = &D_801417F8_type28ShotModel[arg0];
     if (Obj_IsOffscreen_80051430(self->unk24, 0, 0) == 0) {
         sp10[0] = sp10[1] = sp10[2] = arg1 << 8;
         Matrix_FromDir_8001486C(self->unk60, self->unk14);

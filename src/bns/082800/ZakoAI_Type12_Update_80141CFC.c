@@ -13,7 +13,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
-extern s32 D_80144850;
+extern s32 D_80144850_type12HeightGate;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_LoadModel_80052058(Zako *, s32);
@@ -30,7 +30,7 @@ extern void ZakoAI_Type12_Tilt_80141A98(Zako *);
 void ZakoAI_Type12_Update_80141CFC(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->turnSpeed = 0x5B;
-        D_80144850 = -0x365;
+        D_80144850_type12HeightGate = -0x365;
         arg0->shadowSize = 0;
         arg0->scaleX = 0;
         arg0->unkA8 = 0;

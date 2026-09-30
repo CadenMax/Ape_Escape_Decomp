@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
-extern s32 D_8013F7F4[];
+extern s32 D_8013F7F4_type4AChargeSe[];
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -74,7 +74,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *arg0) {
         break;
     case 3:
         if (arg0->animFrame == ((Entry *)arg0->animTable)[arg0->anim].unk0) {
-            Obj_PlaySE_80055424(arg0, D_8013F7F4[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
+            Obj_PlaySE_80055424(arg0, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
         }
         Zako_SetForwardVel_80056220(arg0, 0x28);
         Zako_WalkSnap_80055480(arg0);

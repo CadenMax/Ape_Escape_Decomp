@@ -10,7 +10,7 @@ typedef struct SubD {
     u16 unk1C;
 } SubD;
 
-extern s32 D_80141154;
+extern s32 D_80141154_type04SmashPending;
 
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, u16 *, s32, s32);
@@ -43,14 +43,14 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *arg0) {
         arg0->anim = 6;
         arg0->animFrame = ((SubD *)arg0->animTable)->unk18;
         ZakoAI_Type04_SmashEffect_8013D040(arg0);
-        D_80141154 = 1;
+        D_80141154_type04SmashPending = 1;
         break;
     case 6:
         if (Zako_IsNearPathPoint_8005848C(arg0, (u16 *)&arg0->posX, 0x2BC, arg0->pathIdx) != 0) {
             arg0->state = 5;
             arg0->anim = 5;
             arg0->animFrame = ((SubD *)arg0->animTable)->unk14;
-            D_80141154 = 1;
+            D_80141154_type04SmashPending = 1;
             ZakoAI_Type04_SmashEffect_8013D040(arg0);
         } else if (arg0->state == 3) {
             arg0->state = 8;

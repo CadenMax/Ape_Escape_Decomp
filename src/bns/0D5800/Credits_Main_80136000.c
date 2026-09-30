@@ -6,9 +6,9 @@ typedef struct Unk8 {
 } Unk8;
 
 extern Game D_800EC410_game;
-extern Unk8 D_80137830;
-extern u8 D_80137840[];
-extern u8 D_80137860[];
+extern Unk8 D_80137830_clearRect;
+extern u8 D_80137840_loadListEnd1[];
+extern u8 D_80137860_loadListEnd2[];
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -37,15 +37,15 @@ s32 Credits_Main_80136000(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80137830;
+    sp10 = D_80137830_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
     if (D_800EC410_game.gameMode == 0x1D) {
-        Load_StartList_80011194(D_80137840);
+        Load_StartList_80011194(D_80137840_loadListEnd1);
     } else {
-        Load_StartList_80011194(D_80137860);
+        Load_StartList_80011194(D_80137860_loadListEnd2);
     }
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();

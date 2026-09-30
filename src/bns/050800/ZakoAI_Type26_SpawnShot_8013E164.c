@@ -26,7 +26,7 @@ typedef struct Spark {
     s16 unk12;
 } Spark;
 
-extern Spark D_801421D0[];
+extern Spark D_801421D0_type26Shots[];
 
 extern s32 ZakoAI_Type26_FindFreeShot_8013E128(void);
 extern s16 func_8002FC40(s16);
@@ -41,7 +41,7 @@ void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type26_FindFreeShot_8013E128();
     if (idx != -1) {
-        sp = &D_801421D0[idx];
+        sp = &D_801421D0_type26Shots[idx];
         a = func_8002FC40(actor->unkAC);
         b = func_8002FB70(actor->unkAC);
         sp->unk0 = actor->unk24 + ((a * arg2) >> 12);

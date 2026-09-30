@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern Zako D_800E6A20_zako[];
-extern s32 D_80141868;
+extern s32 D_80141868_type36FireSignal;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -40,7 +40,7 @@ void ZakoAI_Type30_Update_8013FF9C(Zako *arg0) {
         break;
     case 2:
         if (arg0->animFrame >= arg0->animTable[arg0->anim * 2 + 1]) {
-            D_80141868 = 1;
+            D_80141868_type36FireSignal = 1;
             arg0->state = 3;
             arg0->anim = 1;
             arg0->animFrame = arg0->animTable[2];

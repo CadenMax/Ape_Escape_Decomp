@@ -30,7 +30,7 @@ typedef struct {
 } Obj;
 
 extern Struct16 D_80141384;
-extern Obj D_801421C0;
+extern Obj D_801421C0_wreck;
 
 extern s16 func_8002FC40(s32);
 extern s16 func_8002FB70(s32);
@@ -46,28 +46,28 @@ void SpecterLand_BossWreckUpdate_8013ECD4(void) {
     u16 frame;
 
     sp10 = D_80141384;
-    if (D_801421C0.unk78 != 0) {
-        frame = D_801421C0.unk5C + 1;
-        D_801421C0.unk5C = frame;
-        if (D_801421C0.unk70->unk2 < frame) {
-            D_801421C0.unk5C = D_801421C0.unk70->unk0;
+    if (D_801421C0_wreck.unk78 != 0) {
+        frame = D_801421C0_wreck.unk5C + 1;
+        D_801421C0_wreck.unk5C = frame;
+        if (D_801421C0_wreck.unk70->unk2 < frame) {
+            D_801421C0_wreck.unk5C = D_801421C0_wreck.unk70->unk0;
         }
-        angle = (D_801421C0.unk78 << 9) % 4096;
-        D_801421C0.unk60 = func_8002FC40(angle);
-        D_801421C0.unk62 = 0;
-        D_801421C0.unk64 = func_8002FB70(angle);
-        SpecterLand_DrawModel_8013D63C(&D_801421C0, &sp10, 0);
+        angle = (D_801421C0_wreck.unk78 << 9) % 4096;
+        D_801421C0_wreck.unk60 = func_8002FC40(angle);
+        D_801421C0_wreck.unk62 = 0;
+        D_801421C0_wreck.unk64 = func_8002FB70(angle);
+        SpecterLand_DrawModel_8013D63C(&D_801421C0_wreck, &sp10, 0);
         func_800A3820(&sp28, 0, 8);
-        sp28.vx = D_801421C0.pos.vx;
-        sp28.vy = D_801421C0.pos.vy - 0x40;
-        sp28.vz = D_801421C0.pos.vz;
+        sp28.vx = D_801421C0_wreck.pos.vx;
+        sp28.vy = D_801421C0_wreck.pos.vy - 0x40;
+        sp28.vz = D_801421C0_wreck.pos.vz;
         sp20 = sp28;
         Effect_Spawn_80069918(5, &sp20);
         Effect_Spawn_80069918(5, &sp20);
         Effect_Spawn_80069918(0x28, &sp20);
         Effect_Spawn_80069918(0x30, &sp20);
-        D_801421C0.pos.vy += D_801421C0.unk7A;
-        D_801421C0.unk7A += 2;
-        D_801421C0.unk78--;
+        D_801421C0_wreck.pos.vy += D_801421C0_wreck.unk7A;
+        D_801421C0_wreck.unk7A += 2;
+        D_801421C0_wreck.unk78--;
     }
 }

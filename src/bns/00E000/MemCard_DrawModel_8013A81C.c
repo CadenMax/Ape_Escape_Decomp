@@ -9,7 +9,7 @@ typedef struct {
     u8  unk_3F4;
 } Scratch;
 
-extern VECTOR D_8013ADF8;
+extern VECTOR D_8013ADF8_modelScale;
 extern void func_80030E80(MATRIX *, VECTOR *);
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
@@ -38,7 +38,7 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *arg1, Model *arg2, s32 arg3)
     sp->unk_3C4 = 0;
     Matrix_Identity_8004639C(&m);
     func_80030BF0(arg1, &m);
-    scale = D_8013ADF8;
+    scale = D_8013ADF8_modelScale;
     func_80030E80(&m, &scale);
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;

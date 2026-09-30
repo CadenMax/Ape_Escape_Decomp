@@ -21,11 +21,11 @@ typedef struct {
 } Mode;
 
 extern Game D_800EC410_game;
-extern s16 D_8013AF90;
+extern s16 D_8013AF90_fadeLevel;
 
 s32 MemCard_DrawFade_8013A724(void) {
     u8 *prim = D_800EC410_game.prim;
-    s32 c = D_8013AF90 * 255 / 30;
+    s32 c = D_8013AF90_fadeLevel * 255 / 30;
 
     ((Tile *)prim)->len = 3;
     ((Tile *)prim)->code = 0x62;

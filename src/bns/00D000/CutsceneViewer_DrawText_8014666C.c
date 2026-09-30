@@ -21,7 +21,7 @@ typedef struct {
 } Sprt8;
 
 extern Game D_800EC410_game;
-extern u8 D_801469D0[];
+extern u8 D_801469D0_glyphWidths[];
 extern void func_8002B430(u8 *, s32, s32, s32);
 
 void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
@@ -42,7 +42,7 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
         addPrim24(ot, prim);
         prim += 0x10;
         str++;
-        x += D_801469D0[c];
+        x += D_801469D0_glyphWidths[c];
     }
     func_8002B430(prim, 0, 1, 0x16);
     addPrim24(ot, prim);

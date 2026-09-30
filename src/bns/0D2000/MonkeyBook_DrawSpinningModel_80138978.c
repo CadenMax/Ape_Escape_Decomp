@@ -17,8 +17,8 @@ typedef struct {
 } Mat;
 
 extern Game D_800EC410_game;
-extern s32 D_801391C0;
-extern s32 D_801391C4;
+extern s32 D_801391C0_spinAngle;
+extern s32 D_801391C4_spinSpeed;
 extern s32 D_8013947C;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -48,14 +48,14 @@ s32 MonkeyBook_DrawSpinningModel_80138978(void) {
     MonkeyBook_LookAt_801368E8(&a, &b);
     func_8002FB10(0xA4);
     Matrix_Identity_8004639C(&m);
-    func_80030710(D_801391C0 / 8, &m);
-    func_800308B0(D_801391C0 / 8, &m);
-    func_80030A50(D_801391C0 / 8, &m);
+    func_80030710(D_801391C0_spinAngle / 8, &m);
+    func_800308B0(D_801391C0_spinAngle / 8, &m);
+    func_80030A50(D_801391C0_spinAngle / 8, &m);
     RoomModel_Project_8001610C(D_8013947C, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     func_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013947C);
-    t = Math_StepToward_800463C4(D_801391C4, 0x10, 0x20);
-    D_801391C4 = t;
-    D_801391C0 += t;
+    t = Math_StepToward_800463C4(D_801391C4_spinSpeed, 0x10, 0x20);
+    D_801391C4_spinSpeed = t;
+    D_801391C0_spinAngle += t;
     return 0;
 }

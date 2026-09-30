@@ -13,7 +13,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
-extern s32 D_801422E0;
+extern s32 D_801422E0_type12ChaseMinY;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 ZakoAI_Type12_ShouldChase_8013F8BC(Zako *);
@@ -30,7 +30,7 @@ extern void ZakoAI_Type12_Tilt_8013FAB8(Zako *);
 void ZakoAI_Type12_Update_8013FCE0(Zako *arg0) {
     if (((arg0->flags.w >> 3) & 1) == 0) {
         arg0->turnSpeed = 0x5B;
-        D_801422E0 = -0x764;
+        D_801422E0_type12ChaseMinY = -0x764;
         arg0->shadowSize = 0;
         arg0->anim = 0;
         arg0->flags.w = (arg0->flags.w & ~0xC00000) | 0x400000;

@@ -32,7 +32,7 @@ typedef struct Obj {
     s32 z;
 } Obj;
 
-extern Deb D_80144688[7];
+extern Deb D_80144688_type6BParts[7];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 
@@ -48,7 +48,7 @@ void ZakoAI_Type6B_ScatterParts_8013E9E0(Obj *obj) {
     u16 t;
 
     for (i = 0; i < 7; i++) {
-        p = &D_80144688[i];
+        p = &D_80144688_type6BParts[i];
         Zako_LoadModel_80052058(p, i + 0x96);
         Zako_LoadAnims_800520C8(p, i + 0x96);
         p->unk64 = 0x1000;

@@ -65,17 +65,17 @@ typedef struct {
     s16 unk6;
 } Range;
 
-extern Unk8 D_8013AE30;
+extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
 extern Ctl D_8013B9D8_textCursor;
-extern u8 D_8013B090[];
-extern u8 D_8013B1D0[];
+extern u8 D_8013B090_script[];
+extern u8 D_8013B1D0_scriptRace[];
 extern u8 D_8013B130[];
-extern Unk8013AEE4 D_8013AEE4;
+extern Unk8013AEE4 D_8013AEE4_screenLoadList;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern s32 D_8013AEE0;
+extern s32 D_8013AEE0_state;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -118,7 +118,7 @@ s32 Briefing_Screen_801375B4(void) {
     Range *r;
     s32 v;
 
-    sp10 = D_8013AE30;
+    sp10 = D_8013AE30_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
@@ -133,26 +133,26 @@ s32 Briefing_Screen_801375B4(void) {
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
-        D_8013AEE4.unk0 = 0x1B;
-        D_8013AEE4.unk10 = 0x26;
-        D_8013B9D8_textCursor.unk20 = D_8013B1D0;
+        D_8013AEE4_screenLoadList.unk0 = 0x1B;
+        D_8013AEE4_screenLoadList.unk10 = 0x26;
+        D_8013B9D8_textCursor.unk20 = D_8013B1D0_scriptRace;
         break;
     case 0x2D:
     case 0x3F:
     case 0x45:
     case 0x57:
         if (D_800EC410_game.gameMode == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410_game.room)) > 0) {
-            D_8013B9D8_textCursor.unk20 = D_8013B090;
+            D_8013B9D8_textCursor.unk20 = D_8013B090_script;
         } else {
-            D_8013AEE4.unk10 = 0x27;
+            D_8013AEE4_screenLoadList.unk10 = 0x27;
             D_8013B9D8_textCursor.unk20 = D_8013B130;
         }
         break;
     default:
-        D_8013B9D8_textCursor.unk20 = D_8013B090;
+        D_8013B9D8_textCursor.unk20 = D_8013B090_script;
         break;
     }
-    Load_StartList_80011194(&D_8013AEE4);
+    Load_StartList_80011194(&D_8013AEE4_screenLoadList);
     D_800EC410_game.bufIdx = 0;
     D_8013B9D8_textCursor.unk4 = 0x1B;
     D_8013B9D8_textCursor.unk6 = 0x26;
@@ -201,7 +201,7 @@ s32 Briefing_Screen_801375B4(void) {
         }
         func_800286EC(0);
         func_8002E540(2);
-        switch (D_8013AEE0) {
+        switch (D_8013AEE0_state) {
         case 1:
             k = D_8013B9D8_textCursor.unk28;
             if (k == 0) {
@@ -220,7 +220,7 @@ s32 Briefing_Screen_801375B4(void) {
                 func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.unk2C ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
-                D_8013AEE0 = k;
+                D_8013AEE0_state = k;
             }
             break;
         case 3:

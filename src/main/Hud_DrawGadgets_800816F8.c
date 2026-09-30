@@ -2,6 +2,7 @@
 #include "game.h"
 #include "player.h"
 #include "tag24.h"
+#include "gadget.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -22,17 +23,10 @@ typedef struct {
     u16 clut;
 } Icon;
 
-typedef struct {
-    u8 pad[0x88];
-    s8 unk88[0xC];
-    s16 unk94;
-    s16 unk96;
-} Unk800F51E0;
-
 extern Game D_800EC410_game;
 extern Spr *D_800EC414_gamePrim;
 extern Player D_800EC2A0_player;
-extern Unk800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Pos D_800B2314_hudGadgetPos[];
 extern Icon D_800B2334_gadgetIcons[];
 extern s32 Player_IsSwimming_80068BDC(void);
@@ -66,21 +60,21 @@ void Hud_DrawGadgets_800816F8(void) {
     cx = 0;
     cy = 0;
     for (i = 0; i < 4; i++) {
-        if (D_800F51E0_gadgets.unk88[i] != -1) {
+        if (D_800F51E0_gadgets.buttons[i] != -1) {
             p->mode = 0xE100021E;
             p->len = 5;
             p->code = 0x65;
-            p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].clut;
+            p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].clut;
             p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
             d = -0x11;
-            if (D_800F51E0_gadgets.unk88[i] == sel) {
+            if (D_800F51E0_gadgets.buttons[i] == sel) {
                 d = -0xE;
             }
             p->y = D_800B2314_hudGadgetPos[i].y + d;
             p->w = 0x20;
             p->h = 0x20;
-            p->u = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].u;
-            p->v = D_800B2334_gadgetIcons[D_800F51E0_gadgets.unk88[i]].v;
+            p->u = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].u;
+            p->v = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].v;
             addPrim24(ot, p);
             p++;
         }
@@ -93,28 +87,28 @@ void Hud_DrawGadgets_800816F8(void) {
         p->w = 0x20;
         p->h = 0x20;
         p->v = (i / 2) * 32 + 0x40;
-        if (D_800F51E0_gadgets.unk88[i] == sel) {
+        if (D_800F51E0_gadgets.buttons[i] == sel) {
             p->u = ((i % 2) << 6) + 0x20;
         } else {
             p->u = (i % 2) << 6;
         }
         addPrim24(ot, p);
         p++;
-        if (D_800F51E0_gadgets.unk88[i] == sel) {
+        if (D_800F51E0_gadgets.buttons[i] == sel) {
             cx = D_800B2314_hudGadgetPos[i].x - 0x18;
             cy = D_800B2314_hudGadgetPos[i].y - 0x17;
         }
     }
     if (cx != 0 && cy != 0) {
-        cx = (D_800F51E0_gadgets.unk94 + cx) >> 1;
-        cy = (D_800F51E0_gadgets.unk96 + cy) >> 1;
+        cx = (D_800F51E0_gadgets.cursorX + cx) >> 1;
+        cy = (D_800F51E0_gadgets.cursorY + cy) >> 1;
         p->len = 5;
         p->mode = 0xE100023D;
         p->code = 0x67;
         p->x = cx;
         p->y = cy;
-        D_800F51E0_gadgets.unk94 = cx;
-        D_800F51E0_gadgets.unk96 = cy;
+        D_800F51E0_gadgets.cursorX = cx;
+        D_800F51E0_gadgets.cursorY = cy;
         *(u16 *)&p->u = 0x50C0;
         *(u32 *)&p->w = 0x300030;
         p->clut = 0x363F;

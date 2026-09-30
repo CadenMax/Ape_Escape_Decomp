@@ -14,9 +14,9 @@ typedef struct Shake {
 } Shake;
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80143718[];
+extern u8 D_80143718_fxScripts[];
 extern Player D_800EC2A0_player;
-extern Shake D_80143EF8;
+extern Shake D_80143EF8_bossCtl;
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, u8 *, s32);
 
 void TVTower_Boss_PushBack_80140BF0(Obj *o, s32 n, s32 flag) {
@@ -33,16 +33,16 @@ void TVTower_Boss_PushBack_80140BF0(Obj *o, s32 n, s32 flag) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vy = o->unk28 - ((u32)(D_800AE9D0_rand1 >> 8) * 2 + 0x100);
             v.vz = o->unk2C;
-            Effect_SpawnFrom_8006974C(n + 0xCA, &v, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(n + 0xCA, &v, D_80143718_fxScripts, 0);
         }
     }
     if (0xA8C - (n << 9) < D_800EC2A0_player.posZ) {
-        D_80143EF8.amp = n * 16 + 0x50;
-        D_80143EF8.time = 10;
+        D_80143EF8_bossCtl.amp = n * 16 + 0x50;
+        D_80143EF8_bossCtl.time = 10;
     }
-    if (D_80143EF8.time != 0) {
-        D_80143EF8.time--;
-        D_800EC2A0_player.moveZ = -D_80143EF8.amp;
-        D_80143EF8.amp = D_80143EF8.amp * 3 / 4;
+    if (D_80143EF8_bossCtl.time != 0) {
+        D_80143EF8_bossCtl.time--;
+        D_800EC2A0_player.moveZ = -D_80143EF8_bossCtl.amp;
+        D_80143EF8_bossCtl.amp = D_80143EF8_bossCtl.amp * 3 / 4;
     }
 }

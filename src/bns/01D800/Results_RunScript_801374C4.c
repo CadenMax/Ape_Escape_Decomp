@@ -70,8 +70,8 @@ typedef struct Sys {
 
 extern Script D_80139B70_textCursor;
 extern Obj D_80139BD0[];
-extern Event D_801399B0[];
-extern u8 D_80139980[];
+extern Event D_801399B0_textEvents[];
+extern u8 D_80139980_strings[];
 extern Sys D_800F4410_gameHi;
 
 extern void Results_CopyVramTile_80137D1C(s32);
@@ -212,7 +212,7 @@ void Results_RunScript_801374C4(void) {
             break;
         case 0xC0:
             pc++;
-            D_801399B0[(s16)*pc].unk7 = 1;
+            D_801399B0_textEvents[(s16)*pc].unk7 = 1;
             break;
         case 0x240:
             D_80139B70_textCursor.unk24 = pc + 1;
@@ -258,7 +258,7 @@ done:
         D_80139B70_textCursor.unk1A += dy;
         D_80139B70_textCursor.unk1C += dz;
     }
-    for (e = D_801399B0; e->unk7 >= 0; e++) {
+    for (e = D_801399B0_textEvents; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }
@@ -267,10 +267,10 @@ done:
         switch (e->unk6) {
         case 0:
             D_80139B70_textCursor.unkC = 0x20;
-            Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980, e->unk4));
+            Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980_strings, e->unk4));
             break;
         case 1:
-            Results_PrintAtCursor_801373F4(Results_NthString_801361D8(D_80139980, e->unk4));
+            Results_PrintAtCursor_801373F4(Results_NthString_801361D8(D_80139980_strings, e->unk4));
             break;
         case 2:
             Results_DrawMonkeyIcons_80137DC0();
@@ -280,7 +280,7 @@ done:
             break;
         case 4:
             D_80139B70_textCursor.unkC = 0x10;
-            Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980, e->unk4));
+            Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980_strings, e->unk4));
             break;
         case 5:
             if (D_800F4410_gameHi.unk128 == 0x19) {

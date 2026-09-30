@@ -22,7 +22,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Body D_8013FDB0;
 extern PadState D_8013FC38;
-extern s8 D_8013F417;
+extern s8 D_8013F417_howToStickX;
 extern s8 D_8013F418;
 extern s8 D_8013F419;
 extern s8 D_8013F41A;
@@ -97,9 +97,9 @@ L1:
 REST:
     ly = t;
     lx = CLAMP(lx);
-    va = Math_StepToward_800463C4(D_8013F417, lx, 0x20);
+    va = Math_StepToward_800463C4(D_8013F417_howToStickX, lx, 0x20);
     D_8013FC38.unk22 = va;
-    D_8013F417 = va;
+    D_8013F417_howToStickX = va;
     vb = Math_StepToward_800463C4(D_8013F418, ly, 0x20);
     D_8013FC38.unk23 = vb;
     D_8013F418 = vb;

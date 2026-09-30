@@ -39,9 +39,9 @@ typedef struct {
 } Quad8;
 
 extern Game D_800EC410_game;
-extern Quad8 D_8013C560;
+extern Quad8 D_8013C560_zoomCorners;
 extern MATRIX D_800AF180;
-extern s32 D_8013C5A4;
+extern s32 D_8013C5A4_zoomCapture;
 
 extern void func_800A3820(void *, s32, s32);
 extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
@@ -83,7 +83,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
     m.m[2][1] = 0;
     m.m[2][2] = s;
     func_800A3820(m.t, 0, 0xC);
-    q = D_8013C560;
+    q = D_8013C560_zoomCorners;
     func_80031850(&D_800AF180, &m, &m);
     for (i = 3; i >= 0; i--) {
         func_800300D0(&m, &q.a[i], &q.a[i]);
@@ -155,8 +155,8 @@ void Cutscene_CmdZoomScreen_80139244(s32 arg0, s32 *arg1) {
     ((PolyF4 *)p)->y3 = 0x100;
     addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     D_800EC410_game.prim = (u8 *)p + sizeof(PolyF4);
-    if (D_8013C5A4 != 0) {
-        D_8013C5A4 = 0;
+    if (D_8013C5A4_zoomCapture != 0) {
+        D_8013C5A4_zoomCapture = 0;
         func_8002B3A0((u8 *)p + sizeof(PolyF4), &r2, 0x280, 0);
         addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (u8 *)p + sizeof(PolyF4));
     }

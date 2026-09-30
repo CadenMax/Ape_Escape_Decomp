@@ -3,10 +3,10 @@
 
 
 extern Pad D_800E53E0_pad;
-extern char D_80136ABC[];
-extern char D_80136ACC[];
-extern char D_80136AE4[];
-extern char D_80136AF8[];
+extern char D_80136ABC_strCommonTest[];
+extern char D_80136ACC_strAllSeStop[];
+extern char D_80136AE4_strExit[];
+extern char D_80136AF8_strSeStatus[];
 extern s32 D_80136B44_seId;
 extern s32 D_80136B4C_page;
 extern s32 D_80136FD0;
@@ -26,11 +26,11 @@ s32 SoundTest_CommonTest_80136698(void) {
     s32 temp;
 
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0(D_80136ABC);
+    DebugText_Printf_8008C7D0(D_80136ABC_strCommonTest);
     DebugText_SetPos_8008C4A0(0x82, 0xC4);
-    DebugText_Printf_8008C7D0(D_80136ACC);
+    DebugText_Printf_8008C7D0(D_80136ACC_strAllSeStop);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
-    DebugText_Printf_8008C7D0(D_80136AE4);
+    DebugText_Printf_8008C7D0(D_80136AE4_strExit);
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
@@ -59,6 +59,6 @@ s32 SoundTest_CommonTest_80136698(void) {
     }
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FD0, &D_80136FD4);
     DebugText_SetPos_8008C4A0(0x82, 0x82);
-    DebugText_Printf_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FD0, D_80136FD4, D_80136FD8);
+    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FD0, D_80136FD4, D_80136FD8);
     return 0;
 }

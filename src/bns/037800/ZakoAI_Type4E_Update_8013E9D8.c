@@ -11,9 +11,9 @@ typedef struct Entry {
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2D8;
-extern s32 D_80143168;
-extern s32 D_80143164;
-extern s32 D_80143160;
+extern s32 D_80143168_type4EHitCooldown;
+extern s32 D_80143164_type4EAttackSide;
+extern s32 D_80143160_type4EPartHits;
 
 extern void ZakoAI_Type4E_Init_8013E8A8(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -37,8 +37,8 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
         arg0->flags.w |= 8;
     }
     func_80058154(arg0, arg0->radius);
-    if (D_80143168 != 0) {
-        D_80143168--;
+    if (D_80143168_type4EHitCooldown != 0) {
+        D_80143168_type4EHitCooldown--;
     }
     if (arg0->unkA8 != 0) {
         arg0->unkA8 -= 10;
@@ -84,11 +84,11 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
             arg0->state = 8;
             arg0->anim = 5;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-            D_80143164 = 0;
+            D_80143164_type4EAttackSide = 0;
         }
         break;
     case 5:
-        if ((arg0->anim == 2 || arg0->anim == 3) && D_80143160 == 3) {
+        if ((arg0->anim == 2 || arg0->anim == 3) && D_80143160_type4EPartHits == 3) {
             arg0->animFrame += 3;
             if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk0 + 0x1F) {
                 if (arg0->anim == 2) {
@@ -111,11 +111,11 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
             if (D_800EC410_game.frame & 1) {
                 arg0->anim = 10;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-                D_80143164 = 1;
+                D_80143164_type4EAttackSide = 1;
             } else {
                 arg0->anim = 11;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-                D_80143164 = 0;
+                D_80143164_type4EAttackSide = 0;
             }
         }
         break;
@@ -136,7 +136,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *arg0) {
             if (arg0->anim == 5) {
                 arg0->anim = 6;
                 arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-                D_80143164 = 1;
+                D_80143164_type4EAttackSide = 1;
             } else {
                 ZakoAI_Type4E_EnterBlowState_8013E7EC(arg0);
             }

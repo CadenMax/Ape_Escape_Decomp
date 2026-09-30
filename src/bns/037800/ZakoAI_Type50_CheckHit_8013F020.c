@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80143168;
-extern s32 D_80143160;
+extern s32 D_80143168_type4EHitCooldown;
+extern s32 D_80143160_type4EPartHits;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800B1D08[];
 extern u16 D_800AE9D0_rand1;
@@ -19,14 +19,14 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
     s32 i;
     u16 t;
 
-    if ((obj->contact >> 28) == 0xB && D_80143168 == 0) {
+    if ((obj->contact >> 28) == 0xB && D_80143168_type4EHitCooldown == 0) {
         if (obj->unk8F == 0) {
-            D_80143160 |= 1;
+            D_80143160_type4EPartHits |= 1;
         } else {
-            D_80143160 |= 2;
+            D_80143160_type4EPartHits |= 2;
         }
         obj->hitFlash = 0x14;
-        D_80143168 = 10;
+        D_80143168_type4EHitCooldown = 10;
         Obj_PlaySE_80055424(obj, 0xB7);
         Zako_DisableCollision_80051E54(obj);
         ZakoAI_Type50_SpawnChipBurst_8013F354(obj, &D_800E6A20_zako[obj->parent]);

@@ -9,11 +9,11 @@ extern s32 D_80136B4C_page;
 extern s32 D_80136FDC;
 extern s32 D_80136FE0;
 extern s32 D_80136FE4;
-extern char D_80136ACC[];
-extern char D_80136AE4[];
-extern char D_80136AF8[];
-extern char D_80136B18[];
-extern char D_80136B28[];
+extern char D_80136ACC_strAllSeStop[];
+extern char D_80136AE4_strExit[];
+extern char D_80136AF8_strSeStatus[];
+extern char D_80136B18_strSightTest[];
+extern char D_80136B28_strBgmMute[];
 
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0();
@@ -30,13 +30,13 @@ s32 SoundTest_SightTest_8013684C(void) {
     s32 temp;
 
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0(D_80136B18);
+    DebugText_Printf_8008C7D0(D_80136B18_strSightTest);
     DebugText_SetPos_8008C4A0(0x82, 0xB4);
-    DebugText_Printf_8008C7D0(D_80136B28);
+    DebugText_Printf_8008C7D0(D_80136B28_strBgmMute);
     DebugText_SetPos_8008C4A0(0x82, 0xC4);
-    DebugText_Printf_8008C7D0(D_80136ACC);
+    DebugText_Printf_8008C7D0(D_80136ACC_strAllSeStop);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
-    DebugText_Printf_8008C7D0(D_80136AE4);
+    DebugText_Printf_8008C7D0(D_80136AE4_strExit);
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
@@ -73,6 +73,6 @@ s32 SoundTest_SightTest_8013684C(void) {
     }
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FDC, &D_80136FE0);
     DebugText_SetPos_8008C4A0(0x82, 0x82);
-    DebugText_Printf_8008C7D0(D_80136AF8, D_80136B44_seId, D_80136FDC, D_80136FE0, D_80136FE4);
+    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FDC, D_80136FE0, D_80136FE4);
     return 0;
 }

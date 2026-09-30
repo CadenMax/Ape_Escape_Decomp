@@ -1,14 +1,10 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct UnkEC410Entry {
     s8 unk0[16504];
 } UnkEC410Entry;
-
-typedef struct Unk800F51E0 {
-    u8 pad0[0x54];
-    s16 unk54;
-} Unk800F51E0;
 
 typedef struct UnkB {
     s32 unk0;
@@ -46,7 +42,7 @@ typedef struct Unk800EC300 {
 extern Game D_800EC410_game;
 extern Unk800EC300 D_800EC300_playerDir;
 extern s32 D_800E7DC0_projVerts[];
-extern Unk800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F5234_captureTimer;
 extern s32 D_800F5194[];
 
@@ -94,8 +90,8 @@ void Capture_Update_8007C300(void) {
         Player_PlaySE_800689CC(6);
         break;
     }
-    D_800F51E0_gadgets.unk54--;
-    if (D_800F51E0_gadgets.unk54 == 0) {
+    D_800F51E0_gadgets.captureTimer--;
+    if (D_800F51E0_gadgets.captureTimer == 0) {
         Player_SetMode_8007B3D4(0);
     }
 }

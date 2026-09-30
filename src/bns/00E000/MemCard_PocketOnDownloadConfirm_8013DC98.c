@@ -7,8 +7,8 @@ typedef struct Unk8013E034 {
     u8 unk7D;
 } Unk8013E034;
 
-extern s16 D_8013F2BC;
-extern s16 D_8013F2B4;
+extern s16 D_8013F2BC_pocketFormatDelay;
+extern s16 D_8013F2B4_notPocketStation;
 extern s16 D_800E3940_card;
 
 extern void Card_Request_80010000(s32, s32);
@@ -19,19 +19,19 @@ extern s32 MemCard_PocketAppRunning_8013E134(void);
 extern void MemCard_PocketShowTransfer_8013E1A8(s32);
 extern void MemCard_PocketHideTransfer_8013E24C(s32);
 
-extern s32 D_8013F2C0;
-extern s16 D_8013AF7E;
+extern s32 D_8013F2C0_downloadConfirmed;
+extern s16 D_8013AF7E_state;
 
 s32 MemCard_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0) {
     switch ((s16)(D_800E3940_card + 8)) {
     case 8:
-        if (D_8013F2C0 == 0) break;
-        if (D_8013AF7E == 0x27) {
+        if (D_8013F2C0_downloadConfirmed == 0) break;
+        if (D_8013AF7E_state == 0x27) {
             MemCard_PocketSetState_8013CD3C(0x1A, 0);
             break;
         }
         MemCard_PocketCheckType_8013E0B8();
-        if (D_8013F2B4 != 0) {
+        if (D_8013F2B4_notPocketStation != 0) {
             MemCard_PocketSetState_8013CD3C(0x24, 0);
             break;
         }
@@ -40,7 +40,7 @@ s32 MemCard_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0) {
             break;
         }
         MemCard_PocketShowTransfer_8013E1A8(1);
-        if (D_8013AF7E == 0x25) {
+        if (D_8013AF7E_state == 0x25) {
             MemCard_PocketSetState_8013CD3C(0x30, 0);
             Card_Request_80010000(0xD, 0);
             if (D_800E3940_card == 0) {

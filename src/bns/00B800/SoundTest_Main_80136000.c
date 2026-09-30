@@ -6,7 +6,7 @@ typedef struct Unk8 {
 } Unk8;
 
 extern Game D_800EC410_game;
-extern Unk8 D_80136A80;
+extern Unk8 D_80136A80_clearRect;
 extern s32 D_80136B40_sightStage;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
@@ -32,7 +32,7 @@ s32 SoundTest_Main_80136000(void) {
     Unk8 sp10;
     s32 idx;
 
-    sp10 = D_80136A80;
+    sp10 = D_80136A80_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);

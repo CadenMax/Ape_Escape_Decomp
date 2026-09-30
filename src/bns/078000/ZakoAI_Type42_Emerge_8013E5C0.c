@@ -6,7 +6,7 @@ typedef struct Unk80141788 {
     u16 unk5C;
 } Unk80141788;
 
-extern Unk80141788 D_80141788;
+extern Unk80141788 D_80141788_type42Parts;
 
 extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Sound_FreeLoopSlot_800881F8(s32);
@@ -16,7 +16,7 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 
 s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *arg0) {
-    Unk80141788 *p = &D_80141788;
+    Unk80141788 *p = &D_80141788_type42Parts;
     u16 temp;
 
     switch (arg0->unk8F) {

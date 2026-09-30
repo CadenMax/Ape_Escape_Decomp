@@ -14,14 +14,14 @@ typedef struct {
     u8 pad2[2];
 } Entry;
 
-extern Entry D_80144598[];
+extern Entry D_80144598_bomb[];
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *arg0) {
     s32 i;
     Entry *p;
 
-    p = D_80144598;
+    p = D_80144598_bomb;
     for (i = 0; i < 1; i++) {
         if (p->flag == 0) {
             p->flag = 1;

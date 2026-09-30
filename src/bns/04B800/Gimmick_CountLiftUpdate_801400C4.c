@@ -20,7 +20,7 @@ typedef struct Ctrl {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern s16 D_80141B3C;
+extern s16 D_80141B3C_countLiftSe;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
@@ -81,14 +81,14 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     }
 
     if (p->unk12 > 0) {
-        if (D_80141B3C < 0) {
-            D_80141B3C = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (D_80141B3C_countLiftSe < 0) {
+            D_80141B3C_countLiftSe = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C, 0x2000, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C_countLiftSe, 0x2000, sp);
         }
-    } else if (D_80141B3C >= 0) {
-        Sound_StopSE_80088144(0x7F, D_80141B3C);
-        D_80141B3C = -1;
+    } else if (D_80141B3C_countLiftSe >= 0) {
+        Sound_StopSE_80088144(0x7F, D_80141B3C_countLiftSe);
+        D_80141B3C_countLiftSe = -1;
     }
 
     sp->y = p->unk14 + p->unk10 * p->unk12;

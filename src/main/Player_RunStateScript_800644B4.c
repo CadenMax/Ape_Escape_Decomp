@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "gadget.h"
 
 typedef struct Eff {
     s32 unk0;
@@ -14,13 +15,6 @@ typedef struct Eff {
     s16 unk24;
     s16 unk26;
 } Eff;
-
-typedef struct Cam {
-    u8 pad0[0x60];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} Cam;
 
 typedef struct Game4410 {
     u8 pad0[0x15A];
@@ -47,7 +41,7 @@ typedef struct Payload {
 
 extern Player D_800EC2A0_player;
 extern Game4410 D_800F4410_gameHi;
-extern Cam D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern MATRIX D_800F47F0_poseMats;
 extern s32 (*D_800B035C_playerScriptCallbacks[])(void);
 extern void (*D_800B048C_playerActions[])(void);
@@ -67,7 +61,7 @@ void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
     SVECTOR sv;
     Player *pl;
     Game4410 *g;
-    Cam *cam;
+    Gadgets *cam;
     MATRIX *m;
     MATRIX *m3;
     s32 (**tb)(void);
@@ -152,9 +146,9 @@ loop:
                     o7 = Collision_AllocShape_80072280();
                     if (o7 != 0) {
                         o7->unk18 = pl->dir;
-                        o7->unk0 = cam->unk60;
-                        o7->unk4 = cam->unk62;
-                        o7->unk8 = cam->unk64;
+                        o7->unk0 = cam->netPos.vx;
+                        o7->unk4 = cam->netPos.vy;
+                        o7->unk8 = cam->netPos.vz;
                         o7->unk20 = ((Payload *)(script + off))->unk3 * 8;
                         Collision_Set_80071EA4(8, o7, pl);
                         o7->unk24 = 0x100;

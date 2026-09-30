@@ -47,7 +47,7 @@ typedef struct Ctl {
 } Ctl;
 
 extern Ctl D_8013B9D8_textCursor;
-extern u8 D_8013B090[];
+extern u8 D_8013B090_script[];
 extern s32 D_800EA120;
 extern s32 D_800E9D40;
 extern u8 *D_800B4E24_roomModels;
@@ -115,7 +115,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             if (D_800EC410_game.gameMode == 0x17) {
                 continue;
             }
-            if (D_8013B9D8_textCursor.unk20 == D_8013B090) {
+            if (D_8013B9D8_textCursor.unk20 == D_8013B090_script) {
                 k = func_8002FB70(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
                 k = func_8002FB70(D_800EC410_game.frame << 4) / 50 + 0x8C;

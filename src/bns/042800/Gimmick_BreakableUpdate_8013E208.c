@@ -14,7 +14,7 @@ extern void Effect_SpawnAtPlayer_8006AB70(void);
 extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
 extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern u8 D_8013E980[];
+extern u8 D_8013E980_breakableChunks[];
 extern void Gimmick_FallToGround_80091678(RoomObj *arg0, SpawnEntry *arg1);
 
 s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
@@ -41,7 +41,7 @@ s32 Gimmick_BreakableUpdate_8013E208(SpawnEntry *arg0) {
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0;
                     Camera_Shake_80048A20(2);
-                    Effect_SpawnChunks_80070310(obj, D_8013E980);
+                    Effect_SpawnChunks_80070310(obj, D_8013E980_breakableChunks);
                     Effect_Explosion_8006B450(obj->x, obj->y, obj->z);
                     Sound_PlaySEAt_80087AF8(0x6C, obj);
                     Pad_Vibrate_8001418C(1, 0xA0, 7);

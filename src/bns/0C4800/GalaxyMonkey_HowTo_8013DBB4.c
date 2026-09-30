@@ -25,8 +25,8 @@ extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_8013EE38[];
-extern u8 D_8013EE40[];
+extern u8 D_8013EE38_strReady[];
+extern u8 D_8013EE40_strGo[];
 
 extern void GalaxyMonkey_ResetRound_801388A0(void);
 extern void GalaxyMonkey_ClearPowerUps_8013B8D0(void);

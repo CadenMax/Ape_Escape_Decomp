@@ -3,19 +3,13 @@
 #include "camera.h"
 #include "player.h"
 #include "stageobj.h"
+#include "gadget.h"
 
 
 typedef struct {
     u8 pad0[0x20];
     u32 unk20;
 } Unk4E70;
-
-typedef struct {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[2];
-    s32 unk8;
-} Unk51E0;
 
 typedef struct {
     u8 pad0[0x80];
@@ -26,7 +20,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Unk4E70 D_800F4E70_hudPanels;
 extern Player D_800EC2A0_player;
-extern Unk51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern StageObj *D_800B4E84_stageObj;
 extern s16 D_800F5234_captureTimer;
 extern Unk4E30 *D_800B4E30_idleAnim;
@@ -83,9 +77,9 @@ void Player_SetMode_8007B3D4(s32 arg0) {
         D_800EC2A0_player.moveX = 0;
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveZ = 0;
-        if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.unk4 != 0) {
-            D_800F51E0_gadgets.unk4 = 0;
-            D_800F51E0_gadgets.unk8 = 0;
+        if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.u.dashHoop.dashing != 0) {
+            D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+            D_800F51E0_gadgets.u.dashHoop.charge = 0;
         }
         return;
     }

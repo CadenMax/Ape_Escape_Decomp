@@ -6,11 +6,11 @@ typedef struct {
     u8 pad81[3];
 } Entry;
 
-extern Entry D_80144598[1];
+extern Entry D_80144598_bomb[1];
 
 Entry *TVTower_Boss_ClearBomb_8013F190(void)
 {
-    Entry *entry = D_80144598;
+    Entry *entry = D_80144598_bomb;
     s32 i;
 
     for (i = 0; i < 1; i++, entry++) {

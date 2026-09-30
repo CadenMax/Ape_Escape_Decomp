@@ -16,11 +16,11 @@ typedef struct {
     u8 pad[15];
 } Level;
 
-extern s16 D_801391B0;
-extern s16 D_801391B2;
-extern s16 D_801391B4;
-extern s16 D_801391BA;
-extern u8 D_80139200[];
+extern s16 D_801391B0_cursor;
+extern s16 D_801391B2_nextMonkey;
+extern s16 D_801391B4_monkeyCount;
+extern s16 D_801391BA_levelIdx;
+extern u8 D_80139200_levelOrder[];
 extern Slot D_80139368[];
 extern s32 Level_FirstRoom_8009772C(s32);
 extern u8 *Save_GetRoomMonkeyStates_80096384(void);
@@ -34,16 +34,16 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
     s32 i, j, k;
     s32 id;
 
-    D_801391B0 = 0;
-    D_801391B2 = 0;
-    D_801391B4 = 0;
+    D_801391B0_cursor = 0;
+    D_801391B2_nextMonkey = 0;
+    D_801391B4_monkeyCount = 0;
     for (i = 0; i < 32; i++) {
         D_80139368[i].ptr = 0;
         D_80139368[i].active = 0;
         D_80139368[i].id = 0;
     }
     lv = (Level *)0x80102400;
-    id = D_80139200[D_801391BA];
+    id = D_80139200_levelOrder[D_801391BA_levelIdx];
     n = lv[id].count;
     if (id == 0x18) {
         for (i = 0x19; i < 0x1E; i++) {
@@ -51,7 +51,7 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
         }
     }
     base = (Obj *)0x80158000;
-    first = Level_FirstRoom_8009772C(D_80139200[D_801391BA]);
+    first = Level_FirstRoom_8009772C(D_80139200_levelOrder[D_801391BA_levelIdx]);
     types = Save_GetRoomMonkeyStates_80096384();
     for (i = 0; i < n; i++) {
         for (j = 0; j < 8; j++) {
@@ -60,12 +60,12 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
                 break;
             }
             if ((u8)(types[k] - 2) < 2) {
-                D_80139368[D_801391B4].active = 1;
+                D_80139368[D_801391B4_monkeyCount].active = 1;
             }
-            D_80139368[D_801391B4].id = base[k].unk0;
-            D_80139368[D_801391B4].ptr = &base[k];
-            if (++D_801391B4 >= 0x19) {
-                D_801391B4 = 0x18;
+            D_80139368[D_801391B4_monkeyCount].id = base[k].unk0;
+            D_80139368[D_801391B4_monkeyCount].ptr = &base[k];
+            if (++D_801391B4_monkeyCount >= 0x19) {
+                D_801391B4_monkeyCount = 0x18;
             }
         }
     }

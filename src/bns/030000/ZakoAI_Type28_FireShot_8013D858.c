@@ -13,7 +13,7 @@ typedef struct Unk8013F2A0 {
     u8 pad10[4];
 } Unk8013F2A0;
 
-extern Unk8013F2A0 D_8013F2A0[];
+extern Unk8013F2A0 D_8013F2A0_type28Shots[];
 
 extern s32 ZakoAI_Type28_FindFreeShot_8013D81C(Zako *);
 extern s16 func_8002FC40(s16);
@@ -27,7 +27,7 @@ void ZakoAI_Type28_FireShot_8013D858(Zako *arg0, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type28_FindFreeShot_8013D81C(arg0);
     if (idx != -1) {
-        p = &D_8013F2A0[idx];
+        p = &D_8013F2A0_type28Shots[idx];
         sn = func_8002FC40(arg0->heading);
         cs = func_8002FB70(arg0->heading);
         p->unk0 = arg0->posX + ((sn * arg2) >> 12);

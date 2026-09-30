@@ -2,7 +2,7 @@
 
 extern void Card_Request_80010000(s32, s32);
 extern s16 D_800E3940_card[];
-extern s16 D_8013AF94;
+extern s16 D_8013AF94_pocketEnabled;
 
 void MemCard_MenuPollThread_80138388(void) {
     for (;;) {
@@ -14,7 +14,7 @@ void MemCard_MenuPollThread_80138388(void) {
         case 6:
         case 7:
         case 8:
-            D_8013AF94 = 0;
+            D_8013AF94_pocketEnabled = 0;
         case 2:
         case 5:
         case 9:

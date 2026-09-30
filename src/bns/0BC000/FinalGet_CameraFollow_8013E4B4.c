@@ -20,9 +20,9 @@ typedef struct {
     s16 tx, ty, tz;
 } Scratch;
 
-extern Pos D_80142338;
+extern Pos D_80142338_boss;
 extern Player D_800EC2A0_player;
-extern State D_80142320;
+extern State D_80142320_bossCtl;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 extern s32 FinalGet_CameraPhase2_8013E8A8(s32);
@@ -37,8 +37,8 @@ extern void func_8004AF98(s32);
 // // The intro orbit writes Spike's posX into the target z (sp->tz), which looks like a bug in the original code.
 s32 FinalGet_CameraFollow_8013E4B4(s32 arg0) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Pos *obj = &D_80142338;
-    State *st = &D_80142320;
+    Pos *obj = &D_80142338_boss;
+    State *st = &D_80142320_bossCtl;
     s16 v[4];
     s32 t, ang, r;
 
@@ -75,10 +75,10 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 arg0) {
     sp->tx = obj->x;
     sp->ty = obj->y;
     sp->tz = obj->z;
-    if ((u8)(D_80142320.unk1 - 0xC) < 2) {
+    if ((u8)(D_80142320_bossCtl.unk1 - 0xC) < 2) {
         sp->x = D_800EC2A0_player.posX - v[0] / 4;
         sp->z = D_800EC2A0_player.posZ - v[2] / 4;
-        if (D_80142320.unk1 == 0xC) {
+        if (D_80142320_bossCtl.unk1 == 0xC) {
             sp->x = obj->x - ((v[0] * 225) >> 10);
             sp->y = obj->y - 0x5F4;
             sp->z = obj->z - ((v[2] * 225) >> 10);

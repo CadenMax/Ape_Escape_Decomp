@@ -8,7 +8,7 @@ typedef struct Unk80144AD0 {
     s32 unk10;
 } Unk80144AD0;
 
-extern Unk80144AD0 D_80144AD0[];
+extern Unk80144AD0 D_80144AD0_type08Bolts[];
 
 extern void ZakoAI_Type08_DrawBolts_80140310(void);
 extern void Zako_AddFrameHook_800575A8(void (*func)(void));
@@ -17,7 +17,7 @@ void ZakoAI_Type08_ClearBolts_801401F4(void) {
     s32 i;
 
     for (i = 5; i >= 0; i--) {
-        D_80144AD0[i].unk10 = 0;
+        D_80144AD0_type08Bolts[i].unk10 = 0;
     }
     Zako_AddFrameHook_800575A8(&ZakoAI_Type08_DrawBolts_80140310);
 }

@@ -48,11 +48,11 @@ typedef struct {
     u8 unkD;
 } Flags;
 
-extern Obj D_80143AF0[];
+extern Obj D_80143AF0_drones[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern Flags D_80143EF8;
-extern u8 D_80143718[];
+extern Flags D_80143EF8_bossCtl;
+extern u8 D_80143718_fxScripts[];
 
 extern void TVTower_Boss_DroneBurst_8013F838(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
@@ -89,7 +89,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
     s32 snd;
     u16 t;
 
-    for (i = 3, o = D_80143AF0; i >= 0; i--, o++) {
+    for (i = 3, o = D_80143AF0_drones; i >= 0; i--, o++) {
         if (o->state == 0) {
             continue;
         }
@@ -143,9 +143,9 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     o->state = 3;
                     Sound_PlaySE_800878D0(0x90);
                     Sound_PlaySE_800878D0(0x6E);
-                    if (D_80143EF8.unkD == 0 && !((RAND() >> 8) & 1)) {
+                    if (D_80143EF8_bossCtl.unkD == 0 && !((RAND() >> 8) & 1)) {
                         TVTower_Boss_DropItem_8013DB04(&v);
-                        D_80143EF8.unkD = 1;
+                        D_80143EF8_bossCtl.unkD = 1;
                     }
                 } else {
                     o->state = 4;
@@ -163,7 +163,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     Sound_PlaySE_800878D0(snd);
                 }
             }
-            Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718, 0);
+            Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718_fxScripts, 0);
             if (o->state == 4) {
                 o->vel.vx = o->vel.vx * 7 / 8;
                 o->vel.vy = o->vel.vy * 7 / 8;

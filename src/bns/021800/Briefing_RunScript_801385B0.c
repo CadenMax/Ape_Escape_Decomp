@@ -71,7 +71,7 @@ typedef struct Sys {
 
 extern Script D_8013B9D8_textCursor;
 extern Obj D_8013B730[];
-extern Event D_8013AF24[];
+extern Event D_8013AF24_textEvents[];
 extern Sys D_800F4410_gameHi;
 extern Game D_800EC410_game;
 
@@ -199,7 +199,7 @@ void Briefing_RunScript_801385B0(void) {
             break;
         case 0xC0:
             pc++;
-            D_8013AF24[(s16)*pc].unk7 = 1;
+            D_8013AF24_textEvents[(s16)*pc].unk7 = 1;
             break;
         case 0x240:
             D_8013B9D8_textCursor.unk24 = pc + 1;
@@ -278,7 +278,7 @@ done:
         D_8013B9D8_textCursor.unk1A += dy;
         D_8013B9D8_textCursor.unk1C += dz;
     }
-    for (e = D_8013AF24; e->unk7 >= 0; e++) {
+    for (e = D_8013AF24_textEvents; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }

@@ -5,17 +5,17 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern u8 D_801391C8[];
-extern s16 D_801391BA;
+extern u8 D_801391C8_loadList[];
+extern s16 D_801391BA_levelIdx;
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void MonkeyBook_Init_80136CC4(void);
 extern s32 MonkeyBook_Update_80137470(void);
 extern Game D_800EC410_game;
-extern Unk8 D_80138EBC;
+extern Unk8 D_80138EBC_clearRect;
 extern s16 D_8013AF7E;
-extern s16 D_801391B6;
+extern s16 D_801391B6_fadeState;
 extern s16 D_8013AF90;
 
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -42,8 +42,8 @@ s32 MonkeyBook_Main_80136AB8(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80138EBC;
-    Load_StartList_80011194(D_801391C8);
+    sp10 = D_80138EBC_clearRect;
+    Load_StartList_80011194(D_801391C8_loadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
@@ -76,9 +76,9 @@ s32 MonkeyBook_Main_80136AB8(void) {
         }
         if (MonkeyBook_Update_80137470() < 0) {
             /* Repeated stores preserve GCC loop-invariant scheduling. */
-            D_801391B6 = 2;
-            D_801391B6 = 2;
-            D_801391B6 = 2;
+            D_801391B6_fadeState = 2;
+            D_801391B6_fadeState = 2;
+            D_801391B6_fadeState = 2;
         }
         func_800286EC(0);
         func_8002E540(0);
@@ -88,7 +88,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.unk816A = D_801391BA;
+    D_800EC410_game.unk816A = D_801391BA_levelIdx;
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
     D_800EC410_game.gameMode = 0x15;

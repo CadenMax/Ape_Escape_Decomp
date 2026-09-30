@@ -16,7 +16,7 @@ typedef struct {
 } Entry;
 
 extern u32 D_800E3950_cd[];
-extern void D_80136B70(void);
+extern void D_80136B70_keySectors(void);
 
 extern void Cd_StopXA_8001231C(void);
 extern void Cd_Flush_80012964(s32);
@@ -36,7 +36,7 @@ s32 Boot_ReadKeySectors_80136A50(void) {
     func_80025C80(0x18, &buf);
     p = &D_800E3950_cd[0x11];
     entry.name = buf.name;
-    entry.unk4 = (void *)D_80136B70;
+    entry.unk4 = (void *)D_80136B70_keySectors;
     entry.unk8 = 2;
     Cd_Queue_80012360(0xE, &D_800E3950_cd[0x1C], p, 0);
     Cd_Queue_80012360(2, &entry, p, 0);

@@ -21,9 +21,9 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern u16 D_800AE9D0_rand1;
 extern s32 D_800E5538_padHeld;
 extern MATRIX D_800F47F0_poseMats;
-extern s32 D_80141718[];
-extern s32 D_80141720[];
-extern SVECTOR D_80141728;
+extern s32 D_80141718_shellMuzzle[];
+extern s32 D_80141720_gunMuzzle[];
+extern SVECTOR D_80141728_shotDir;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -165,8 +165,8 @@ void SpecterFactory_TankRidden_8014085C(void) {
             if ((D_800E5538_padHeld & 0x400) && a->unk8C >= 0x1F) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80141718, &v, sp50);
-                func_800300D0(&D_800F47F0_poseMats, &D_80141728, &w);
+                func_80031250(D_80141718_shellMuzzle, &v, sp50);
+                func_800300D0(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 a->unk8C = 0;
             } else {
@@ -175,8 +175,8 @@ void SpecterFactory_TankRidden_8014085C(void) {
             if ((D_800E5538_padHeld & 0x200) && a->unk8D >= 6) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80141720, &v, sp50);
-                func_800300D0(&D_800F47F0_poseMats, &D_80141728, &w);
+                func_80031250(D_80141720_gunMuzzle, &v, sp50);
+                func_800300D0(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 a->unk8D = 0;
             } else {

@@ -30,9 +30,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern State D_8013B9D8_textCursor;
-extern s32 D_8013AEE0;
-extern s16 D_8013B4B4;
-extern s16 D_8013B4B6;
+extern s32 D_8013AEE0_state;
+extern s16 D_8013B4B4_introLoading;
+extern s16 D_8013B4B6_introWaitTimer;
 extern u8 D_8013B730[];
 extern Pad D_800E53E0_pad;
 
@@ -61,20 +61,20 @@ s32 Briefing_IntroUpdate_80137198(void) {
     s32 y;
     TileW *t;
 
-    switch (D_8013AEE0) {
+    switch (D_8013AEE0_state) {
     case 0:
-        if (D_8013B4B4 != 0 && Load_Poll_800116C0() < 0) {
+        if (D_8013B4B4_introLoading != 0 && Load_Poll_800116C0() < 0) {
             Sound_StopSEResetVolume_80086248();
-            D_8013B4B4 = 0;
+            D_8013B4B4_introLoading = 0;
         }
-        D_8013B4B6 += 2;
-        if (D_8013B4B6 < 0x79) {
+        D_8013B4B6_introWaitTimer += 2;
+        if (D_8013B4B6_introWaitTimer < 0x79) {
             return 0;
         }
-        if (D_8013B4B4 != 0) {
+        if (D_8013B4B4_introLoading != 0) {
             return 0;
         }
-        D_8013B4B6 = 0;
+        D_8013B4B6_introWaitTimer = 0;
         if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
             n = 2;
         } else {
@@ -89,7 +89,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
         Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
         func_80016F54();
         Briefing_UpdateModels_801399DC(D_8013B730);
-        D_8013AEE0 = 1;
+        D_8013AEE0_state = 1;
         D_8013B9D8_textCursor.unk28 = 0;
         D_8013B9D8_textCursor.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
@@ -117,8 +117,8 @@ s32 Briefing_IntroUpdate_80137198(void) {
     case 2:
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
-            D_8013B4B4 = 1;
-            D_8013AEE0 = 3;
+            D_8013B4B4_introLoading = 1;
+            D_8013AEE0_state = 3;
             D_8013B9D8_textCursor.unk28 = 0;
             D_8013B9D8_textCursor.unk2A = 10;
         }

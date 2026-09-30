@@ -29,7 +29,7 @@ typedef struct BigElem {
 } BigElem;
 
 extern Game D_800EC410_game;
-extern Particle D_80142C40[16];
+extern Particle D_80142C40_type60Debris[16];
 extern u8 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
@@ -47,7 +47,7 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
     s32 i;
     s16 v;
 
-    base = D_80142C40;
+    base = D_80142C40_type60Debris;
     for (i = 0; i < 16; i++) {
         p = &base[i];
         if (p->unk83 == 0) {

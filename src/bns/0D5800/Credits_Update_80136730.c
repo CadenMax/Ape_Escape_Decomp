@@ -45,11 +45,11 @@ typedef struct {
 } Credits;
 
 extern Game D_800EC410_game;
-extern u8 D_80137990[];
+extern u8 D_80137990_staffText[];
 extern Credits D_801380C0;
 extern u16 D_800AE9D0_rand1;
-extern u16 D_80137988[];
-extern u16 D_8013798C[];
+extern u16 D_80137988_pictureTpages[];
+extern u16 D_8013798C_pictureCluts[];
 
 extern void Credits_UpdateParticles_80136E7C(void);
 extern void Credits_DrawMesh_801376EC(void);
@@ -78,7 +78,7 @@ s32 Credits_Update_80136730(void) {
 
     Credits_UpdateParticles_80136E7C();
     Credits_DrawMesh_801376EC();
-    s = D_80137990;
+    s = D_80137990_staffText;
     y = 0xF0 - D_801380C0.unk2;
     while (1) {
         if (*s == 0) {
@@ -148,22 +148,22 @@ s32 Credits_Update_80136730(void) {
     if (t4 != 0 && D_801380C0.unk14 == 7) {
         c = t4 << 2;
         p->len = 5;
-        p->mode = (D_80137988[t6] & 0x9FF) | 0xE1000200;
+        p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
         p->code = (c << 16) | (c << 8) | c | 0x66000000;
         p->xy = 0x7000B0;
         p->wh = 0x8000C0;
-        p->uv = D_8013798C[t6] << 16;
+        p->uv = D_8013798C_pictureCluts[t6] << 16;
         p->addr = ot[2].addr;
         ot[2].addr = (u32)p;
         p++;
     } else if (t4 == 0) {
         if ((u32)(D_801380C0.unk14 - 1) < 6) {
             p->len = 5;
-            p->mode = (D_80137988[t6] & 0x9FF) | 0xE1000200;
+            p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
             p->code = 0x65000000;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
-            p->uv = D_8013798C[t6] << 16;
+            p->uv = D_8013798C_pictureCluts[t6] << 16;
             p->addr = ot[2].addr;
             ot[2].addr = (u32)p;
             p++;
@@ -178,13 +178,13 @@ s32 Credits_Update_80136730(void) {
             s32 k = t6 << 1;
             t6 ^= 1;
             p->len = 5;
-            p->mode = (*(u16 *)((u8 *)D_80137988 + k) & 0x9FF) | 0xE1000200;
+            p->mode = (*(u16 *)((u8 *)D_80137988_pictureTpages + k) & 0x9FF) | 0xE1000200;
             p->code = (a2 << 16) | (a2 << 8) | a2 | 0x66000000;
             a2 ^= 0x7F;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
             m--;
-            p->uv = *(u16 *)((u8 *)D_8013798C + k) << 16;
+            p->uv = *(u16 *)((u8 *)D_8013798C_pictureCluts + k) << 16;
             p->addr = ot[2].addr;
             ot[2].addr = (u32)p;
             p++;

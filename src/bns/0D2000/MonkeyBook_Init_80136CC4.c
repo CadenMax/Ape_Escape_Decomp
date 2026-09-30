@@ -28,20 +28,20 @@ typedef struct {
     s8 unk2D5;
 } Save;
 
-extern s16 D_801391AA;
-extern s16 D_801391AC;
-extern s16 D_801391AE;
-extern s16 D_801391B0;
-extern s16 D_801391B2;
-extern s16 D_801391B6;
-extern s16 D_801391B8;
-extern s16 D_801391BA;
-extern s16 D_801391BC;
-extern s16 D_801391BE;
-extern s32 D_801391C0;
-extern s32 D_801391C4;
-extern u8 D_80139200[];
-extern u8 D_80139214[];
+extern s16 D_801391AA_showTotal;
+extern s16 D_801391AC_totalMonkeys;
+extern s16 D_801391AE_caughtMonkeys;
+extern s16 D_801391B0_cursor;
+extern s16 D_801391B2_nextMonkey;
+extern s16 D_801391B6_fadeState;
+extern s16 D_801391B8_fadeLevel;
+extern s16 D_801391BA_levelIdx;
+extern s16 D_801391BC_furthestLevel;
+extern s16 D_801391BE_levelSlide;
+extern s32 D_801391C0_spinAngle;
+extern s32 D_801391C4_spinSpeed;
+extern u8 D_80139200_levelOrder[];
+extern u8 D_80139214_selToLevel[];
 extern u8 D_80139340[];
 extern u8 D_80139468[];
 extern u8 D_80139470[];
@@ -70,45 +70,45 @@ s32 MonkeyBook_Init_80136CC4(void) {
     s16 count;
     u8 key;
 
-    D_801391AA = 0;
+    D_801391AA_showTotal = 0;
     if (Save_LevelStatus_80096660(0x18) > 0) {
-        D_801391AA = 1;
+        D_801391AA_showTotal = 1;
     }
-    D_801391AC = MonkeyBook_TotalMonkeys_80138ABC();
-    D_801391AE = Save_TotalMonkeysCaught_80096390(0);
-    MonkeyBook_FormatNumber3_8013734C(D_801391AE, D_80139468);
-    if (D_801391AA != 0) {
-        MonkeyBook_FormatNumber3_8013734C(D_801391AC, D_80139470);
+    D_801391AC_totalMonkeys = MonkeyBook_TotalMonkeys_80138ABC();
+    D_801391AE_caughtMonkeys = Save_TotalMonkeysCaught_80096390(0);
+    MonkeyBook_FormatNumber3_8013734C(D_801391AE_caughtMonkeys, D_80139468);
+    if (D_801391AA_showTotal != 0) {
+        MonkeyBook_FormatNumber3_8013734C(D_801391AC_totalMonkeys, D_80139470);
     } else {
         D_80139470[0] = 0x7F;
         D_80139470[1] = 0x7F;
         D_80139470[2] = 0;
     }
-    D_801391BC = 1;
+    D_801391BC_furthestLevel = 1;
     for (i = 1; i < 25; i++) {
         D_80139340[i] = 0;
         if (Save_LevelStatus_80096660(i) >= 2) {
             D_80139340[i] = 1;
         }
         if (Save_LevelStatus_80096660(i) > 0) {
-            D_801391BC = i;
+            D_801391BC_furthestLevel = i;
         }
     }
-    D_801391B0 = 0;
-    D_801391B2 = 0;
-    D_801391BE = 0;
-    D_801391BA = 0;
-    for (i = 0; D_80139200[i] < 25; i++) {
-        if (D_80139214[D_800F4410_gameHi.unk2D5 + D_800F4410_gameHi.unk2D4 * 3] == D_80139200[i]) {
-            D_801391BA = i;
+    D_801391B0_cursor = 0;
+    D_801391B2_nextMonkey = 0;
+    D_801391BE_levelSlide = 0;
+    D_801391BA_levelIdx = 0;
+    for (i = 0; D_80139200_levelOrder[i] < 25; i++) {
+        if (D_80139214_selToLevel[D_800F4410_gameHi.unk2D5 + D_800F4410_gameHi.unk2D4 * 3] == D_80139200_levelOrder[i]) {
+            D_801391BA_levelIdx = i;
             break;
         }
     }
-    while (D_80139200[D_801391BA] > D_801391BC) {
-        D_801391BA--;
+    while (D_80139200_levelOrder[D_801391BA_levelIdx] > D_801391BC_furthestLevel) {
+        D_801391BA_levelIdx--;
     }
-    D_801391B6 = 0;
-    D_801391B8 = 0x1E;
+    D_801391B6_fadeState = 0;
+    D_801391B8_fadeLevel = 0x1E;
     MonkeyBook_BuildMonkeyList_80136FF0();
     Mem_Init_8008C0FC();
     count = archive->count;
@@ -127,8 +127,8 @@ s32 MonkeyBook_Init_80136CC4(void) {
     D_800EC060.flag = 0;
     Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);
-    D_801391C0 = 0;
-    D_801391C4 = 16;
+    D_801391C0_spinAngle = 0;
+    D_801391C4_spinSpeed = 16;
     D_80139478 = Mem_Smalloc_8008C17C(0x4800);
     return 0;
 }

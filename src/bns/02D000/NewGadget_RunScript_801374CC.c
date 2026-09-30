@@ -84,8 +84,8 @@ typedef struct Sys {
 
 extern Script D_80138CE0;
 extern Obj D_80138D40[];
-extern Event D_80138BBC[];
-extern u8 D_80138AEC[];
+extern Event D_80138BBC_textEvents[];
+extern u8 D_80138AEC_strings[];
 
 extern void NewGadget_CopyVramTile_80137D48(s32);
 extern void NewGadget_PlayXA_80138464(void);
@@ -223,11 +223,11 @@ void NewGadget_RunScript_801374CC(void) {
             break;
         case 0xC0:
             pc++;
-            D_80138BBC[(s16)*pc].unk7 = 1;
+            D_80138BBC_textEvents[(s16)*pc].unk7 = 1;
             break;
         case 0x100:
             pc++;
-            D_80138BBC[(s16)*pc].unk7 = 0;
+            D_80138BBC_textEvents[(s16)*pc].unk7 = 0;
             break;
         case 0x240:
             D_80138CE0.unk24 = pc + 1;
@@ -282,7 +282,7 @@ done:
         D_80138CE0.unk1C += dz;
     }
     do {
-    for (e = D_80138BBC; e->unk7 >= 0; e++) {
+    for (e = D_80138BBC_textEvents; e->unk7 >= 0; e++) {
         if ((u8)e->unk7 == 0) {
             continue;
         }
@@ -290,10 +290,10 @@ done:
         D_80138CE0.unk2 = e->unk2;
         switch (e->unk6) {
         case 0:
-            NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC, e->unk4));
+            NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->unk4));
             break;
         case 1:
-            NewGadget_PrintBold_80137330(NewGadget_NthString_801361D8(D_80138AEC, e->unk4));
+            NewGadget_PrintBold_80137330(NewGadget_NthString_801361D8(D_80138AEC_strings, e->unk4));
             break;
         case 2:
             NewGadget_DrawGadget_801380D4();

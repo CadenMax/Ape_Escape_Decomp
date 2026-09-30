@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80143898;
+extern s32 D_80143898_childrenCleared;
 extern void ZakoAI_Type71_Init_8013FE88(Zako *);
 extern void ZakoAI_Type71_ResetCamFlag_8013D0A0(void);
 extern void ZakoAI_Type71_SetCamFlag_8013D0AC(void);
@@ -36,7 +36,7 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
             }
             break;
         case 2:
-            if (D_80143898) {
+            if (D_80143898_childrenCleared) {
                 a->state = 3;
                 a->size = 12;
             }
@@ -67,7 +67,7 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
             if (a->posY < bottom) {
                 a->state = 2;
                 a->posY = bottom;
-                D_80143898 = 0;
+                D_80143898_childrenCleared = 0;
                 a->size = 0;
                 ZakoAI_Type71_ClearCamFlag_8013D0BC();
             }

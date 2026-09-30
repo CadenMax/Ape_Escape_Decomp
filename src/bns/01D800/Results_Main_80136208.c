@@ -54,16 +54,16 @@ typedef struct {
     s16 unk10;
 } Unk801389F4;
 
-extern Unk8 D_801394C0;
+extern Unk8 D_801394C0_clearRect;
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
 extern Ctl D_80139B70_textCursor;
 extern s16 D_80139B74;
-extern u8 D_801395D4[];
-extern u8 D_801395B4[];
-extern u8 D_80139594[];
-extern s16 D_80139590;
-extern s16 D_80139592;
+extern u8 D_801395D4_loadListRace[];
+extern u8 D_801395B4_loadListAllCleared[];
+extern u8 D_80139594_loadList[];
+extern s16 D_80139590_state;
+extern s16 D_80139592_allCleared;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -103,7 +103,7 @@ s32 Results_Main_80136208(void) {
     s32 k;
     s32 j;
 
-    sp10 = D_801394C0;
+    sp10 = D_801394C0_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
@@ -118,19 +118,19 @@ s32 Results_Main_80136208(void) {
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
-        Load_StartList_80011194(D_801395D4);
+        Load_StartList_80011194(D_801395D4_loadListRace);
         D_80139B74 = 0x1B;
         break;
     case 0xFF:
-        Load_StartList_80011194(D_801395B4);
+        Load_StartList_80011194(D_801395B4_loadListAllCleared);
         break;
     default:
-        Load_StartList_80011194(D_80139594);
+        Load_StartList_80011194(D_80139594_loadList);
         break;
     }
     D_800EC410_game.bufIdx = 0;
     Results_SelectVoiceAndRank_80138F8C();
-    D_80139590 = 0;
+    D_80139590_state = 0;
     D_80139B70_textCursor.unk6 = 0x26;
     D_80139B70_textCursor.unkC = 0x20;
     D_80139B70_textCursor.unk14 = -0x1000;
@@ -159,7 +159,7 @@ s32 Results_Main_80136208(void) {
         }
         func_800286EC(0);
         func_8002E540(2);
-        switch (D_80139590) {
+        switch (D_80139590_state) {
         case 1:
             k = D_80139B70_textCursor.unk28;
             if (k == 0) {
@@ -178,7 +178,7 @@ s32 Results_Main_80136208(void) {
                 func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
-                D_80139590 = k;
+                D_80139590_state = k;
             }
             break;
         case 3:
@@ -196,7 +196,7 @@ s32 Results_Main_80136208(void) {
             } else if (j == 2) {
                 func_80028F1C(&D_800EC410_game.db[D_80139B70_textCursor.unk2C].disp);
                 func_80028D50(&D_800EC410_game.db[(s16)(D_80139B70_textCursor.unk2C ^ 1)].draw);
-                D_80139590 = 4;
+                D_80139590_state = 4;
             }
             break;
         default:
@@ -206,12 +206,12 @@ s32 Results_Main_80136208(void) {
         }
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
-    } while (D_80139590 != 4);
+    } while (D_80139590_state != 4);
     func_800286EC(0);
     func_8002E540(0);
     Cd_StopXA_8001231C();
     Sound_StopAndUnload_800870A8(1);
-    if (D_80139592 != 0) {
+    if (D_80139592_allCleared != 0) {
         D_800EC410_game.room = 0xFF;
     } else if (D_800EC410_game.gameMode == 0x14) {
         D_800EC410_game.gameMode = 9;

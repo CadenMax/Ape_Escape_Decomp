@@ -49,11 +49,11 @@ typedef struct {
 
 typedef union { Scr *p; u32 i; } SP;
 
-extern Spark D_80140D00[4];
+extern Spark D_80140D00_lockOns[4];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern StructB D_801408C0;
-extern u8 D_80140470[];
+extern StructB D_801408C0_bossCtl;
+extern u8 D_80140470_bossParts[];
 extern u16 D_800AE9D0_rand1;
 extern SVECTOR T_80140280;
 
@@ -88,7 +88,7 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     p = (PFT4 *)D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    for (i = 3, e = D_80140D00; i >= 0; i--, e++) {
+    for (i = 3, e = D_80140D00_lockOns; i >= 0; i--, e++) {
         if (e->active == 0) {
             continue;
         }
@@ -148,8 +148,8 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
             p = (PFT4 *)(s + 1);
         }
         if (--e->timer == 0) {
-            SpecterLand_Boss1_SpawnMissile_8013DE38(D_80140470, e);
-            b = &D_801408C0;
+            SpecterLand_Boss1_SpawnMissile_8013DE38(D_80140470_bossParts, e);
+            b = &D_801408C0_bossCtl;
             e->active = 0;
             b->unk18 = 0x10;
             Camera_Shake_80048A20(0);

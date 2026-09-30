@@ -21,7 +21,7 @@ typedef struct Vec3s {
     s16 z;
 } Vec3s;
 
-extern Foo D_80140A60[];
+extern Foo D_80140A60_satellites[];
 
 extern void ZakoAI_Type56_SatelliteSetAnim_8013D8F0(Foo *, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
@@ -34,7 +34,7 @@ void ZakoAI_Type56_SatelliteEmerge_8013E650(s32 arg0, s32 arg1) {
 
     idx = arg1 / 5;
     arg1 = 5 - (arg1 % 5);
-    p = &D_80140A60[idx];
+    p = &D_80140A60_satellites[idx];
     p->unk73 = arg1;
     p->unk72 = 1;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(p, 0);

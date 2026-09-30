@@ -1,26 +1,26 @@
 #include "ctx.h"
-extern s16 D_800E3940_card, D_8013AF8C;
+extern s16 D_800E3940_card, D_8013AF8C_unformatted;
 extern void MemCard_SetState_8013784C(s32,s32);
 extern void Card_Request_80010000(s32,s32);
 s32 MemCard_OnNoCard_8013875C(void) {
     switch ((s16)(D_800E3940_card + 8)) {
     case 8:
-        D_8013AF8C=0;
+        D_8013AF8C_unformatted=0;
         MemCard_SetState_8013784C(1,5);
         break;
     case 3:
-        D_8013AF8C=0;
+        D_8013AF8C_unformatted=0;
         MemCard_SetState_8013784C(1,2);
         Card_Request_80010000(7,0);
         break;
     case 0:
-        D_8013AF8C=1;
+        D_8013AF8C_unformatted=1;
         MemCard_SetState_8013784C(1,2);
         Card_Request_80010000(7,0);
         break;
     case 6:
     case 7:
-        D_8013AF8C=0;
+        D_8013AF8C_unformatted=0;
         MemCard_SetState_8013784C(0x29,0);
         break;
     case 1:

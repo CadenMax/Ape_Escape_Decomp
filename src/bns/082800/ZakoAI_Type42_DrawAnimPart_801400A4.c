@@ -22,11 +22,11 @@ typedef struct Thing {
     u32 unkE0;
 } Thing;
 
-extern Thing D_80144770;
+extern Thing D_80144770_type42AnimPart;
 extern void ZakoAI_Type42_DrawPart_8013F550(s32 arg0);
 
 void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *arg0) {
-    Thing *p = &D_80144770;
+    Thing *p = &D_80144770_type42AnimPart;
     u16 old;
     s32 nw;
 

@@ -27,9 +27,9 @@ typedef struct {
 } DrMode;
 
 extern Game D_800EC410_game;
-extern s16 D_8013B4C8;
-extern s16 D_8013B4C6;
-extern u16 D_8013B4C0[];
+extern s16 D_8013B4C8_blinkTimer;
+extern s16 D_8013B4C6_blinkRow;
+extern u16 D_8013B4C0_blinkX[];
 extern u16 D_800AE9D0_rand1;
 // Unreferenced: blinks a 56x13 sprite at one of three random rows (y 0x3C + 40*i), re-picked every 20-220 frames.
 s32 func_80138370(void) {
@@ -38,30 +38,30 @@ s32 func_80138370(void) {
     s16 t;
     u16 r;
 
-    if (D_8013B4C8 > 0) {
-        t = D_8013B4C8 - 1;
-        D_8013B4C8 = t;
+    if (D_8013B4C8_blinkTimer > 0) {
+        t = D_8013B4C8_blinkTimer - 1;
+        D_8013B4C8_blinkTimer = t;
         if (t % 10 >= 6) {
             return 0;
         }
     } else {
         r = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = r;
-        D_8013B4C6 = (r >> 8) % 3U;
+        D_8013B4C6_blinkRow = (r >> 8) % 3U;
         r = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = r;
-        D_8013B4C8 = ((u16)((r >> 8) % 11U) + 1) * 20;
+        D_8013B4C8_blinkTimer = ((u16)((r >> 8) % 11U) + 1) * 20;
     }
-    k = D_8013B4C6 + 2;
+    k = D_8013B4C6_blinkRow + 2;
     if (k >= 3) {
-        k = D_8013B4C6 - 1;
+        k = D_8013B4C6_blinkRow - 1;
     }
     p = D_800EC410_game.prim;
     *(u32 *)&((Sprt *)p)->r = 0x808080;
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x64;
-    ((Sprt *)p)->x = D_8013B4C0[D_8013B4C6];
-    ((Sprt *)p)->y = D_8013B4C6 * 40 + 0x3C;
+    ((Sprt *)p)->x = D_8013B4C0_blinkX[D_8013B4C6_blinkRow];
+    ((Sprt *)p)->y = D_8013B4C6_blinkRow * 40 + 0x3C;
     ((Sprt *)p)->v = k * 13 - 0x50;
     ((Sprt *)p)->w = 0x38;
     ((Sprt *)p)->h = 0xD;

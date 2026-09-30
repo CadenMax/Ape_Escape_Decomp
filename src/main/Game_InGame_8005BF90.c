@@ -1,13 +1,14 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "gadget.h"
 
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 D_800A8B38_demoPlaying;
 extern u8 D_800AFC40[];
-extern u32 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern void (*D_800B4E8C_boatIdleCb)(s32);
 extern void (*D_800B4E90_tankIdleCb)(s32);
 extern s32 D_800F5B50_rcCarActive;
@@ -138,8 +139,8 @@ s32 Game_InGame_8005BF90(void) {
             } else {
                 Player_Update_800607E0();
             }
-            if (D_800F51E0_gadgets & 0xC) {
-                if (D_800F51E0_gadgets & 8) {
+            if (D_800F51E0_gadgets.stageObjFlags & 0xC) {
+                if (D_800F51E0_gadgets.stageObjFlags & 8) {
                     if (D_800EC410_game.playerMode != 3) {
                         D_800B4E8C_boatIdleCb(0);
                         StageObj_UpdateRemount_8009B7A8();

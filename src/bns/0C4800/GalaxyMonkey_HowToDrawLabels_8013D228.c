@@ -41,11 +41,11 @@ extern Cursor D_8013FD70;
 extern Obj D_8013FD30;
 extern s32 D_8013FD74;
 extern s16 D_8013FD36;
-extern u8 D_8013EF30[];
-extern u8 D_8013EF38[];
-extern u8 D_8013EF44[];
-extern u8 D_8013EF4C[];
-extern u8 D_8013EF58[];
+extern u8 D_8013EF30_strMove[];
+extern u8 D_8013EF38_strLeftStick[];
+extern u8 D_8013EF44_strShoot[];
+extern u8 D_8013EF4C_strRightStick[];
+extern u8 D_8013EF58_strPowerUp[];
 
 extern s32 func_8002FB70(s32);
 extern s32 func_8002FC40(s32);
@@ -122,12 +122,12 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
         prim += sizeof(Mode);
         D_800EC410_game.prim = prim;
         GalaxyMonkey_SetTextPalette_80138390(2);
-        GalaxyMonkey_DrawText_801383A8(0x40, 0x94, D_8013EF30, 0x808080);
-        GalaxyMonkey_DrawText_801383A8(0x1C, 0x88, D_8013EF38, 0x808080);
-        GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013EF44, 0x808080);
-        GalaxyMonkey_DrawText_801383A8(0xEA, 0x88, D_8013EF4C, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0x40, 0x94, D_8013EF30_strMove, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0x1C, 0x88, D_8013EF38_strLeftStick, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013EF44_strShoot, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0xEA, 0x88, D_8013EF4C_strRightStick, 0x808080);
         if (D_8013FD74 == 3 && D_8013FD36 != 0) {
-            GalaxyMonkey_DrawText_801383A8(x - 0x40, y - 0x2C, D_8013EF58, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(x - 0x40, y - 0x2C, D_8013EF58_strPowerUp, 0x808080);
         }
     }
 }

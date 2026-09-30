@@ -30,13 +30,13 @@ typedef struct Obj {
     u8 pad9E[2];
 } Obj;
 
-extern Obj D_80144AA8[];
+extern Obj D_80144AA8_drones[];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern Player D_800EC2A0_player;
-extern u8 D_80144014[];
+extern u8 D_80144014_blastRing[];
 extern T4 T_80143C50;
-extern u8 D_80144384[];
+extern u8 D_80144384_droneScale[];
 
 extern void SpecterLand_Boss2_SpawnZap_8013E4D0(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -61,7 +61,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
     s32 x;
     u8 c;
 
-    for (i = 0, o = D_80144AA8; i < 2; i++, o++) {
+    for (i = 0, o = D_80144AA8_drones; i < 2; i++, o++) {
         o->cur.vx = o->pos.vx;
         o->cur.vy = o->pos.vy;
         o->cur.vz = o->pos.vz;
@@ -88,7 +88,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
                     Effect_Spawn_80069918(6, &o->cur);
                 }
                 Effect_Spawn_80069918(0x112, &o->cur);
-                Effect_SpawnRings_800702E4(&o->cur, D_80144014, 1, 0, &o->dir);
+                Effect_SpawnRings_800702E4(&o->cur, D_80144014_blastRing, 1, 0, &o->dir);
                 o->state = 2;
                 o->timer = 0;
                 Sound_PlaySE_800878D0(0x74);
@@ -199,7 +199,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
         case 1:
             break;
         default:
-            o->flag = SpecterLand_Boss2_DrawPart_8013D1FC(o, D_80144384, 0);
+            o->flag = SpecterLand_Boss2_DrawPart_8013D1FC(o, D_80144384_droneScale, 0);
             Shadow_Draw_8001F624(&o->pos, -0x3010, 0x80, 0);
             break;
         case 2:

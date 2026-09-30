@@ -20,8 +20,8 @@ typedef struct Unk8013E730 {
     u8 unk7E[6];
 } Unk8013E730;
 
-extern s32 D_80140CF4;
-extern Unk8013E730 D_80140A60[];
+extern s32 D_80140CF4_satelliteCount;
+extern Unk8013E730 D_80140A60_satellites[];
 
 extern void ZakoAI_Type56_SatelliteFollow_8013DF10(Unk8013E730 *, void *);
 extern void ZakoAI_Type56_SatelliteCheckHit_8013E44C(Unk8013E730 *);
@@ -38,8 +38,8 @@ void ZakoAI_Type56_SatellitesUpdate_8013E4E0(void *arg0) {
     Unk8013E730 *sp;
     u16 temp;
 
-    for (i = D_80140CF4 - 1; i >= 0; i--) {
-        sp = &D_80140A60[i];
+    for (i = D_80140CF4_satelliteCount - 1; i >= 0; i--) {
+        sp = &D_80140A60_satellites[i];
         if (sp->unk73 != 0) {
             switch (sp->unk72) {
             case 1:

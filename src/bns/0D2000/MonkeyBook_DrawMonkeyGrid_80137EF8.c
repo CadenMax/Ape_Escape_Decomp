@@ -22,12 +22,12 @@ typedef struct {
     void *ptr;
 } Slot;
 
-extern s16 D_801391B0;
-extern s16 D_801391B4;
-extern s16 D_801391BA;
-extern s16 D_801391BC;
-extern s16 D_801391BE;
-extern u8 D_80139200[];
+extern s16 D_801391B0_cursor;
+extern s16 D_801391B4_monkeyCount;
+extern s16 D_801391BA_levelIdx;
+extern s16 D_801391BC_furthestLevel;
+extern s16 D_801391BE_levelSlide;
+extern u8 D_80139200_levelOrder[];
 extern Slot D_80139368[];
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
@@ -43,18 +43,18 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     Slot *slot;
 
     p = D_800EC414_gamePrim;
-    if (D_801391BE == 0) {
+    if (D_801391BE_levelSlide == 0) {
         off = 0;
-    } else if (D_801391BE >= 16) {
-        off = (D_801391BE - 30) * 24;
-    } else if (D_801391BE < -15) {
-        off = (30 - abs(D_801391BE)) * 24;
+    } else if (D_801391BE_levelSlide >= 16) {
+        off = (D_801391BE_levelSlide - 30) * 24;
+    } else if (D_801391BE_levelSlide < -15) {
+        off = (30 - abs(D_801391BE_levelSlide)) * 24;
     } else {
-        off = D_801391BE * 24;
+        off = D_801391BE_levelSlide * 24;
     }
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 8; j++) {
-            if (i * 8 + j >= D_801391B4) {
+            if (i * 8 + j >= D_801391B4_monkeyCount) {
                 goto done;
             }
             s = (Sprt *)p;
@@ -110,13 +110,13 @@ done:
     ((DrMode *)p)->code = 0xE1000287;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p += sizeof(DrMode);
-    if (D_801391BE == 0) {
+    if (D_801391BE_levelSlide == 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;
         s->clut = 0x3F9D;
-        s->x0 = (s16)(D_801391B0 % 8) * 42 + 15;
-        s->y0 = (D_801391B0 / 8) * 48 + 0x3C;
+        s->x0 = (s16)(D_801391B0_cursor % 8) * 42 + 15;
+        s->y0 = (D_801391B0_cursor / 8) * 48 + 0x3C;
         s->w = 0x30;
         s->h = 0x30;
         s->u0 = 0;
@@ -124,7 +124,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
-    if (D_801391BA > 0) {
+    if (D_801391BA_levelIdx > 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;
@@ -138,7 +138,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
-    if (D_80139200[D_801391BA] < D_801391BC) {
+    if (D_80139200_levelOrder[D_801391BA_levelIdx] < D_801391BC_furthestLevel) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;

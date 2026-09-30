@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "gadget.h"
 
 typedef struct Unk8005815CSub {
     s32 unk0;
@@ -15,23 +16,8 @@ typedef struct Unk8005815CSub {
     s16 unk26;
 } Unk8005815CSub;
 
-typedef struct UnkF51E0 {
-    s8 pad0[0x34];
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    s16 unk3C;
-    s16 unk3E;
-    s16 unk40;
-    s16 unk42;
-    s8 pad44[8];
-    Unk8005815CSub *unk4C;
-    Unk8005815CSub *unk50;
-} UnkF51E0;
-
 extern Player D_800EC2A0_player;
-extern UnkF51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -41,26 +27,26 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
     p = Collision_AllocShape_80072280();
     if (p != 0) {
-        p->unk0 = (D_800F51E0_gadgets.unk34 + D_800F51E0_gadgets.unk3C * 7) >> 3;
-        p->unk4 = (D_800F51E0_gadgets.unk36 + D_800F51E0_gadgets.unk3E * 7) >> 3;
-        p->unk8 = (D_800F51E0_gadgets.unk38 + D_800F51E0_gadgets.unk40 * 7) >> 3;
+        p->unk0 = (D_800F51E0_gadgets.u.stunClub.base.vx + D_800F51E0_gadgets.u.stunClub.tip.vx * 7) >> 3;
+        p->unk4 = (D_800F51E0_gadgets.u.stunClub.base.vy + D_800F51E0_gadgets.u.stunClub.tip.vy * 7) >> 3;
+        p->unk8 = (D_800F51E0_gadgets.u.stunClub.base.vz + D_800F51E0_gadgets.u.stunClub.tip.vz * 7) >> 3;
         p->unk20 = arg1 + 0x20;
         p->unk18 = D_800EC2A0_player.dir;
         p->unk24 = arg2;
         p->unk26 = arg3;
-        D_800F51E0_gadgets.unk4C = p;
+        D_800F51E0_gadgets.u.stunClub.hitA = p;
         Collision_Set_80071EA4(6, p, &D_800EC2A0_player);
     }
     p = Collision_AllocShape_80072280();
     if (p != 0) {
-        p->unk0 = (D_800F51E0_gadgets.unk34 * 5 + D_800F51E0_gadgets.unk3C * 3) >> 3;
-        p->unk4 = (D_800F51E0_gadgets.unk36 * 5 + D_800F51E0_gadgets.unk3E * 3) >> 3;
-        p->unk8 = (D_800F51E0_gadgets.unk38 * 5 + D_800F51E0_gadgets.unk40 * 3) >> 3;
+        p->unk0 = (D_800F51E0_gadgets.u.stunClub.base.vx * 5 + D_800F51E0_gadgets.u.stunClub.tip.vx * 3) >> 3;
+        p->unk4 = (D_800F51E0_gadgets.u.stunClub.base.vy * 5 + D_800F51E0_gadgets.u.stunClub.tip.vy * 3) >> 3;
+        p->unk8 = (D_800F51E0_gadgets.u.stunClub.base.vz * 5 + D_800F51E0_gadgets.u.stunClub.tip.vz * 3) >> 3;
         p->unk20 = arg1;
         p->unk18 = D_800EC2A0_player.dir;
         p->unk24 = arg2;
         p->unk26 = arg3;
-        D_800F51E0_gadgets.unk50 = p;
+        D_800F51E0_gadgets.u.stunClub.hitB = p;
         Collision_Set_80071EA4(6, p, &D_800EC2A0_player);
     }
 }

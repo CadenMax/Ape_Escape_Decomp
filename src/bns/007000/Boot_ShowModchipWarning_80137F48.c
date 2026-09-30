@@ -24,7 +24,7 @@ typedef struct {
     u8 pad0, pad1;
 } DISPENV;
 
-extern u32 D_801384A0;
+extern u32 D_801384A0_glyphColor;
 extern u8 T_801383D0[];
 
 extern void func_80028370(s32);
@@ -70,14 +70,14 @@ void Boot_ShowModchipWarning_80137F48(void) {
     prim[1] = 0xE6000002;
     prim[2] = 0;
     func_80028C84(prim);
-    D_801384A0 = 0xFFFF;
+    D_801384A0_glyphColor = 0xFFFF;
     for (i = 0; i < 2; i++) {
         r.x = i + 0x50;
         r.h = 0xF;
         r.w = 0x10;
         r.y = i + 0x5C;
         Boot_DrawKanjiText_80138090(T_801383D0, &r);
-        D_801384A0 = 0x8000;
+        D_801384A0_glyphColor = 0x8000;
     }
     Boot_DrawNoEntrySign_80138244();
     func_80028654(1);

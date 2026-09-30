@@ -7,7 +7,7 @@ typedef struct Obj {
     u8 unk18[0x58];
 } Obj;
 
-extern Obj D_80142270[];
+extern Obj D_80142270_type26ShotModel[];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -20,7 +20,7 @@ extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Obj *);
 
 void ZakoAI_Type26_DrawShot_8013E018(s32 arg0, s32 arg1) {
     s32 sp10[3];
-    Obj *obj = &D_80142270[arg0];
+    Obj *obj = &D_80142270_type26ShotModel[arg0];
     if (Obj_IsOffscreen_80051430((u8 *)obj + 0x24, 0, 0) == 0) {
         sp10[2] = arg1 << 8;
         sp10[1] = arg1 << 8;

@@ -21,7 +21,7 @@ typedef struct Node {
     s16 unkA;
 } Node;
 
-extern Node D_8013FC50[];
+extern Node D_8013FC50_bonePoints[];
 
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void ZakoAI_Type6C_FireBeam_8013DC60(s16 *, Vec3s *, Zako *, s32);
@@ -35,11 +35,11 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
     if (e->animFrame == ((Anim *)e->animTable)[e->anim].unk0 + 0xD) {
         if (!((e->flags.w >> 2) & 1)) {
             dx = (e->dir.vz * 55) >> 11;
-            e->unkBC = D_8013FC50[0].x + dx;
-            e->unkBE = D_8013FC50[0].y;
+            e->unkBC = D_8013FC50_bonePoints[0].x + dx;
+            e->unkBE = D_8013FC50_bonePoints[0].y;
             dy = -((e->dir.vx * 55) >> 11);
-            e->unkC0 = D_8013FC50[0].z + dy;
-            p = &D_8013FC50[1];
+            e->unkC0 = D_8013FC50_bonePoints[0].z + dy;
+            p = &D_8013FC50_bonePoints[1];
             e->scaleX = p->x - dx;
             e->scaleY = p->y;
             e->scaleZ = p->z - dy;

@@ -26,9 +26,9 @@ typedef struct {
     u8 unkD;
 } Ctl;
 
-extern Obj D_801442D0[];
+extern Obj D_801442D0_missiles[];
 extern Player D_800EC2A0_player;
-extern Ctl D_80143EF8;
+extern Ctl D_80143EF8_bossCtl;
 extern u16 D_800AE9D0_rand1;
 extern VECTOR T_80143250;
 extern u8 D_800E7980_viewMatrix[];
@@ -60,7 +60,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
     u32 t;
 
     for (i = 7; i >= 0; i--) {
-        p = &D_801442D0[i];
+        p = &D_801442D0_missiles[i];
         if (p->active == 0) {
             continue;
         }
@@ -86,7 +86,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
                 p->vel.vx = d.vx / 128;
                 p->vel.vy = d.vy / 128;
                 p->vel.vz = d.vz / 128;
-                Effect_Spawn_80069918(0x27, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(0x27, &D_801442D0_missiles[i].pos);
             } else {
                 p->vel.vx = d.vx / 256;
                 p->vel.vy = d.vy / 256;
@@ -98,12 +98,12 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
                 (p->unk0 != 0 && ((t = p->unk0->unk2C >> 28) == 6 || t == 10 || t == 11))) {
                 p->active = 0;
                 p->pos.vy = -0x1020;
-                Effect_Spawn_80069918(0x102, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(0x102, &D_801442D0_missiles[i].pos);
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
-                if (D_80143EF8.unkD == 0 && !(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1)) {
-                    TVTower_Boss_DropItem_8013DB04(&D_801442D0[i].pos);
-                    D_80143EF8.unkD = 1;
+                if (D_80143EF8_bossCtl.unkD == 0 && !(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1)) {
+                    TVTower_Boss_DropItem_8013DB04(&D_801442D0_missiles[i].pos);
+                    D_80143EF8_bossCtl.unkD = 1;
                 }
             }
             break;
@@ -111,7 +111,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
         if (p->active != 0) {
             TVTower_AddAttackShapeFlat_8013D500(p, arg0, 0x50, 0x200);
             if (p->timer & 1) {
-                Effect_Spawn_80069918(5, &D_801442D0[i].pos);
+                Effect_Spawn_80069918(5, &D_801442D0_missiles[i].pos);
             }
             p->pos.vx += p->vel.vx;
             p->pos.vy += p->vel.vy;
@@ -119,7 +119,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
         }
     }
     for (i = 7; i >= 0; i--) {
-        p = &D_801442D0[i];
+        p = &D_801442D0_missiles[i];
         if (p->active != 0) {
             func_800A3820(&v, 0, 16);
             v.vx = p->pos.vx;
@@ -127,7 +127,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
             v.vz = p->pos.vz;
             v2 = v;
             Shadow_Draw_8001F624(&v2, -0x1010, 0x80, 0);
-            Matrix_FromDir_8001486C(&D_801442D0[i].vel, &m);
+            Matrix_FromDir_8001486C(&D_801442D0_missiles[i].vel, &m);
             v = T_80143250;
             func_80030E80(&m, &v);
             m.t[0] = p->pos.vx;

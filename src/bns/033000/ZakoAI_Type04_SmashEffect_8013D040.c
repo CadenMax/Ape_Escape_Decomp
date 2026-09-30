@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141064[];
+extern u8 D_80141064_type04SmashChunks[];
 extern u8 D_800B1DB0[];
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
@@ -19,7 +19,7 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
     pos.vy = e->posY;
     pos.vz = e->posZ + (e->dir.vz * 5 >> 5);
     Obj_PlaySE_80055424(e, 0x4D);
-    Effect_SpawnChunks_80070310(&pos, D_80141064);
+    Effect_SpawnChunks_80070310(&pos, D_80141064_type04SmashChunks);
     Camera_Shake_80048A20(2);
     for (i = 0; i < 0x20; i++) {
         p2.vx = pos.vx + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;

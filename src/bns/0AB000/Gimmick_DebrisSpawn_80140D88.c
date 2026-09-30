@@ -18,7 +18,7 @@ typedef struct {
     u8 unkB;
 } Particle;
 
-extern Particle D_80141880[16];
+extern Particle D_80141880_debris[16];
 extern u16 D_800AE9D0_rand1;
 extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 
@@ -39,15 +39,15 @@ void Gimmick_DebrisSpawn_80140D88(Vec4sT *p, s32 arg1) {
     v = Ground_GetHeight_80043420(p->x, p->y, p->z);
 
     for (i = 15; i >= 0; i--) {
-        if (D_80141880[i].unkB == 0) {
-            D_80141880[i].unkB = (RND & 0x1F) + 0x28;
-            D_80141880[i].unk6 = v;
-            D_80141880[i].x = x + ((s32)(RND - 0x80) / 4);
-            D_80141880[i].y = y - ((s32)(RND - 0x80) / 4);
-            D_80141880[i].z = z + ((s32)(RND - 0x80) / 4);
-            D_80141880[i].unk8 = (s8)((s32)(RND - 0x80) / 8);
-            D_80141880[i].unk9 = (s8)(-(RND & 0x1F) - 0x18);
-            D_80141880[i].unkA = (s8)((s32)(RND - 0x80) / 8);
+        if (D_80141880_debris[i].unkB == 0) {
+            D_80141880_debris[i].unkB = (RND & 0x1F) + 0x28;
+            D_80141880_debris[i].unk6 = v;
+            D_80141880_debris[i].x = x + ((s32)(RND - 0x80) / 4);
+            D_80141880_debris[i].y = y - ((s32)(RND - 0x80) / 4);
+            D_80141880_debris[i].z = z + ((s32)(RND - 0x80) / 4);
+            D_80141880_debris[i].unk8 = (s8)((s32)(RND - 0x80) / 8);
+            D_80141880_debris[i].unk9 = (s8)(-(RND & 0x1F) - 0x18);
+            D_80141880_debris[i].unkA = (s8)((s32)(RND - 0x80) / 8);
             if (--count == 0) {
                 break;
             }

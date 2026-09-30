@@ -41,11 +41,11 @@ typedef struct {
     s16 unk26;
 } Eff;
 
-extern Boom D_80140900;
+extern Boom D_80140900_shockwave;
 extern Blk32 D_800B1C90;
 extern u16 D_800AE9D0_rand1;
 extern s32 D_801408C4;
-extern u8 D_80140394[];
+extern u8 D_80140394_fxScripts[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
@@ -68,7 +68,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
     s32 sh;
     u32 sc;
 
-    b = &D_80140900;
+    b = &D_80140900_shockwave;
     if (b->state == 1) {
         if (--b->timer == 0) {
             b->state = 2;
@@ -100,7 +100,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
                 v.vx = (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
                 v.vy = -0x3800;
                 v.vz = 0x10B8;
-                Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394, 0);
+                Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394_fxScripts, 0);
             }
             Camera_Shake_80048A20(0);
         }
@@ -144,7 +144,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
             v.vx = (func_8002FC40(ang) * p->unk10) >> 12;
             v.vy = -0x3680;
             v.vz = ((func_8002FB70(ang) * p->unk10) >> 12) + 0x12B8;
-            Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394, 0);
+            Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394_fxScripts, 0);
         }
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);

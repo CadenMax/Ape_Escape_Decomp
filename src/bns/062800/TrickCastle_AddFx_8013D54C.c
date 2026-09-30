@@ -13,7 +13,7 @@ typedef struct Entry {
     s8 unk13;
 } Entry;
 
-extern Entry *D_80144F34;
+extern Entry *D_80144F34_fxSlots;
 extern s32 TrickCastle_FindFreeFxSlot_8013D4F8(void);
 
 s32 TrickCastle_AddFx_8013D54C(s32 arg0, s32 arg1, Blob8 *arg2, Blob8 *arg3, s32 arg4) {
@@ -24,7 +24,7 @@ s32 TrickCastle_AddFx_8013D54C(s32 arg0, s32 arg1, Blob8 *arg2, Blob8 *arg3, s32
     if (idx == -1) {
         return -1;
     }
-    e = &D_80144F34[idx];
+    e = &D_80144F34_fxSlots[idx];
     e->unk10 = 8;
     e->unk00 = *arg2;
     e->unk08 = *arg3;

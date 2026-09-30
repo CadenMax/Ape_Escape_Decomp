@@ -6,13 +6,13 @@ typedef struct {
     u8 pad14[0x0];
 } Entry;
 
-extern Entry D_801431B0[];
+extern Entry D_801431B0_type52Bolts[];
 
 s32 ZakoAI_Type52_FindFreeBolt_8013F948(void) {
     s32 i;
 
     for (i = 11; i >= 0; i--) {
-        if (D_801431B0[i].unk10 == 0) {
+        if (D_801431B0_type52Bolts[i].unk10 == 0) {
             return i;
         }
     }

@@ -5,13 +5,13 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern s32 D_8013FB50, D_8013F2B0;
+extern s32 D_8013FB50_pocketMenuCursor, D_8013F2B0_pocketScreen;
 extern s32 MemCard_PocketMenuUpdate_8013F838(void);
 extern Game D_800EC410_game;
-extern Unk8 D_8013FB40;
-extern s16 D_8013AF7E;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern Unk8 D_8013FB40_pocketMenuClearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -37,7 +37,7 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013FB40;
+    sp10 = D_8013FB40_pocketMenuClearRect;
 
 
     D_800EC410_game.db[1].draw.isbg = 1;
@@ -53,10 +53,10 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
     p->draw.g0 = 0;
     p->draw.b0 = 0;
 
-    D_8013AF90 = 0x1E;
+    D_8013AF90_fadeLevel = 0x1E;
     D_800EC410_game.bufIdx = 0;
-    D_8013AF8E = 0;
-    D_8013FB50 = 2;
+    D_8013AF8E_fadeState = 0;
+    D_8013FB50_pocketMenuCursor = 2;
 
     while (1) {
         Pad_Update_80013254(2);
@@ -68,9 +68,9 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
         if (temp != 0) {
             var_s2 = temp;
             /* Repeated stores preserve GCC loop-invariant scheduling. */
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
         }
         func_800286EC(0);
         func_8002E540(0);
@@ -85,6 +85,6 @@ s32 MemCard_PocketRunMenu_8013F660(void) {
     if (var_s2 < 0) {
         return -1;
     }
-    D_8013F2B0 = var_s2;
+    D_8013F2B0_pocketScreen = var_s2;
     return 0;
 }

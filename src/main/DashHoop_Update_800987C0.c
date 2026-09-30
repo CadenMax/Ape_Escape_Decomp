@@ -2,6 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct Scr {
     u8 pad0[0x28];
@@ -31,22 +32,6 @@ typedef struct Obj {
     u32 unk2C;
 } Obj;
 
-typedef struct Fx {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    Obj *unkC;
-    Obj *unk10;
-    Obj *unk14;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 pad1E;
-    s16 unk20;
-    s16 unk22;
-} Fx;
-
 typedef struct Mdl {
     u8 pad0[4];
     u16 unk4;
@@ -55,7 +40,7 @@ typedef struct Mdl {
 extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
 extern Pad D_800E53E0_pad;
-extern Fx D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Mdl *D_800EC160;
 extern MATRIX D_800F47F0_poseMats[];
@@ -88,7 +73,7 @@ static inline Obj *spawn(s32 ang) {
     if (o != 0) {
         sn = func_8002FB70(ang);
         cs = func_8002FC40(ang);
-        m = D_800F51E0_gadgets.unk8;
+        m = D_800F51E0_gadgets.u.dashHoop.charge;
         o->unk18 = cs;
         o->unk1A = 0;
         o->unk1C = sn;
@@ -106,7 +91,7 @@ static inline Obj *spawn(s32 ang) {
 void DashHoop_Update_800987C0(void) {
     SVECTOR v;
     Scr *sc;
-    Fx *f;
+    Gadgets *f;
     Player *p;
     Obj *o;
     s32 d;
@@ -115,7 +100,7 @@ void DashHoop_Update_800987C0(void) {
     s32 c;
     s32 flag;
     u16 st;
-    Fx *g;
+    Gadgets *g;
     s32 e;
     s32 ang;
     s32 sn;
@@ -137,31 +122,31 @@ void DashHoop_Update_800987C0(void) {
         sc->unk7C = D_800E53E0_pad.rightTravel;
     }
     f = &D_800F51E0_gadgets;
-    switch (f->unk4) {
+    switch (f->u.dashHoop.dashing) {
     default:
     case 0:
-        if (f->unk20 != -1) {
-            Sound_StopSE_80088144(0x2C, f->unk20);
-            f->unk20 = -1;
+        if (f->u.dashHoop.voiceSpin != -1) {
+            Sound_StopSE_80088144(0x2C, f->u.dashHoop.voiceSpin);
+            f->u.dashHoop.voiceSpin = -1;
         }
-        if (f->unk22 != -1) {
-            Sound_StopSE_80088144(0x2D, f->unk22);
-            f->unk22 = -1;
+        if (f->u.dashHoop.voiceDash != -1) {
+            Sound_StopSE_80088144(0x2D, f->u.dashHoop.voiceDash);
+            f->u.dashHoop.voiceDash = -1;
         }
         Matrix_Identity_8004639C(&sc->m);
-        f->unk6 = 0;
+        f->u.dashHoop.dashStart = 0;
         if (Gadget_CanUse_8007CAA8(4)) {
-            f->unk18 = (D_800E53E0_pad.rightWorld.vx * sc->unk66) >> 13;
-            sc->m.t[0] = f->unk18;
-            f->unk1C = (D_800E53E0_pad.rightWorld.vz * sc->unk66) >> 13;
-            sc->m.t[2] = f->unk1C;
-            d = f->unk8;
+            f->u.dashHoop.stickX = (D_800E53E0_pad.rightWorld.vx * sc->unk66) >> 13;
+            sc->m.t[0] = f->u.dashHoop.stickX;
+            f->u.dashHoop.stickZ = (D_800E53E0_pad.rightWorld.vz * sc->unk66) >> 13;
+            sc->m.t[2] = f->u.dashHoop.stickZ;
+            d = f->u.dashHoop.charge;
             a = abs(sc->unk78);
             if (d > 0x140) {
-                f->unk4 = 1;
-                f->unk6 = 1;
-                if (f->unk20 == -1) {
-                    f->unk20 = Sound_PlayLooped_800879B8(0, 0x2C);
+                f->u.dashHoop.dashing = 1;
+                f->u.dashHoop.dashStart = 1;
+                if (f->u.dashHoop.voiceSpin == -1) {
+                    f->u.dashHoop.voiceSpin = Sound_PlayLooped_800879B8(0, 0x2C);
                 }
             }
             d = d + a - 8;
@@ -170,10 +155,10 @@ void DashHoop_Update_800987C0(void) {
             }
             D_800F51E8 = d;
         } else {
-            f->unk18 = 0;
-            f->unk1C = 0;
+            f->u.dashHoop.stickX = 0;
+            f->u.dashHoop.stickZ = 0;
         }
-        D_800F51E0_gadgets.unk1A = 0;
+        D_800F51E0_gadgets.u.dashHoop.unk1A = 0;
         func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160->unk4], &sc->m);
         switch (D_800EC2FE_playerState) {
         case 0x31:
@@ -188,8 +173,8 @@ void DashHoop_Update_800987C0(void) {
         }
         break;
     case 1:
-        if (D_800EC2FE_playerState == 0x8D && f->unk22 == -1) {
-            f->unk22 = Sound_PlayLooped_800879B8(0, 0x2D);
+        if (D_800EC2FE_playerState == 0x8D && f->u.dashHoop.voiceDash == -1) {
+            f->u.dashHoop.voiceDash = Sound_PlayLooped_800879B8(0, 0x2D);
         }
         p = &D_800EC2A0_player;
         v.vx = p->posX;
@@ -197,23 +182,23 @@ void DashHoop_Update_800987C0(void) {
         v.vz = p->posZ;
         Effect_Spawn_80069918(9, &v);
         flag = 0;
-        o = D_800F51E0_gadgets.unkC;
+        o = D_800F51E0_gadgets.u.dashHoop.hoops[0];
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { p->velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; p->velZ -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; p->velZ -= t << 5; }
         }
-        o = D_800F51E0_gadgets.unk10;
+        o = D_800F51E0_gadgets.u.dashHoop.hoops[1];
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
         }
-        o = D_800F51E0_gadgets.unk14;
+        o = D_800F51E0_gadgets.u.dashHoop.hoops[2];
         if (o != 0 && (o->unk2C >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.unk8; s32 t = o->unk1C; D_800F51E0_gadgets.unk8 = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
+            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
         }
         if (flag) {
             D_800EC2A0_player.velY += -0x8000;
@@ -231,13 +216,13 @@ void DashHoop_Update_800987C0(void) {
             func_80098EAC();
             break;
         }
-        e = D_800F51E0_gadgets.unk8;
+        e = D_800F51E0_gadgets.u.dashHoop.charge;
         e -= 3;
         if (e < 0) {
-            D_800F51E0_gadgets.unk4 = 0;
+            D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         } else {
-            if (D_800F51E0_gadgets.unk20 != -1) {
-                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.unk20, e * 8 + 0x200, 0x1000);
+            if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
+                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
             }
             cs = (e << 8) / 320;
             if (cs > 0x78) {
@@ -246,13 +231,13 @@ void DashHoop_Update_800987C0(void) {
             Pad_Vibrate_8001418C(1, cs, 2);
         }
         g = &D_800F51E0_gadgets;
-        g->unk8 = e;
+        g->u.dashHoop.charge = e;
         ang = D_800EC410_game.frame << 8;
-        g->unkC = spawn(ang);
+        g->u.dashHoop.hoops[0] = spawn(ang);
         ang += 0x514;
-        g->unk10 = spawn(ang);
+        g->u.dashHoop.hoops[1] = spawn(ang);
         ang += 0x514;
-        g->unk14 = spawn(ang);
+        g->u.dashHoop.hoops[2] = spawn(ang);
         break;
     }
 }

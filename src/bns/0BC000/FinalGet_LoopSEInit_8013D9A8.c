@@ -16,8 +16,8 @@ typedef struct Unk8013E730 {
     u8 unk74[0x10];
 } Unk8013E730;
 
-extern s32 D_80142798;
+extern s32 D_80142798_loopSE;
 
 void FinalGet_LoopSEInit_8013D9A8(Unk8013E730 *arg0) {
-    D_80142798 = -1;
+    D_80142798_loopSE = -1;
 }

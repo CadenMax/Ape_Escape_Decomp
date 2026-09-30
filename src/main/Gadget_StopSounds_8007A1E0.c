@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "gadget.h"
 
 typedef struct Struct800F51E0 {
     /* 0x00 */ s16 unk0;
@@ -20,7 +21,7 @@ typedef struct Struct800F51E0 {
     /* 0x4A */ s16 unk4A;
 } Struct800F51E0;
 
-extern Struct800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Struct800F51E0 D_800F5290;
 
 extern void Sound_StopSE_80088144(s32, s16);
@@ -31,40 +32,40 @@ extern void Sound_StopSE_80088144(s32, s16);
 void Gadget_StopSounds_8007A1E0(s32 arg0) {
     switch (arg0) {
     case 6:
-        if (D_800F51E0_gadgets.unk8 != 0) {
-            if (D_800F51E0_gadgets.unk8 & 1) {
-                Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.unk4);
+        if (D_800F51E0_gadgets.u.propeller.playing != 0) {
+            if (D_800F51E0_gadgets.u.propeller.playing & 1) {
+                Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.u.propeller.voiceA);
             }
-            if (D_800F51E0_gadgets.unk8 & 2) {
-                Sound_StopSE_80088144(0x1E, D_800F51E0_gadgets.unk6);
+            if (D_800F51E0_gadgets.u.propeller.playing & 2) {
+                Sound_StopSE_80088144(0x1E, D_800F51E0_gadgets.u.propeller.voiceB);
             }
-            D_800F51E0_gadgets.unk8 = 0;
+            D_800F51E0_gadgets.u.propeller.playing = 0;
         }
         break;
     case 0:
-        if (D_800F51E0_gadgets.unk48 != -1) {
-            Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.unk48);
-            D_800F51E0_gadgets.unk48 = -1;
+        if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
+            Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
+            D_800F51E0_gadgets.u.stunClub.voice = -1;
         }
         break;
     case 2:
-        if (D_800F51E0_gadgets.unk14 != -1) {
-            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.unk14);
-            D_800F51E0_gadgets.unk14 = -1;
+        if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
+            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
+            D_800F51E0_gadgets.u.radar.voiceSearch = -1;
         }
-        if (D_800F51E0_gadgets.unk16 != -1) {
-            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.unk16);
-            D_800F51E0_gadgets.unk16 = -1;
+        if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
+            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
+            D_800F51E0_gadgets.u.radar.voiceSignal = -1;
         }
         break;
     case 4:
-        if (D_800F51E0_gadgets.unk20 != -1) {
-            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.unk20);
-            D_800F51E0_gadgets.unk20 = -1;
+        if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
+            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
+            D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
         }
-        if (D_800F51E0_gadgets.unk22 != -1) {
-            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.unk22);
-            D_800F51E0_gadgets.unk22 = -1;
+        if (D_800F51E0_gadgets.u.dashHoop.voiceDash != -1) {
+            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceDash);
+            D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
         }
         break;
     }

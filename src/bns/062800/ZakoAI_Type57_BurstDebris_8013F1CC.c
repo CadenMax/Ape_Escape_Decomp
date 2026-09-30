@@ -22,7 +22,7 @@ typedef struct Deb {
     s16 unk86;
 } Deb;
 
-extern Deb D_80145280[20];
+extern Deb D_80145280_type57Debris[20];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 
@@ -35,7 +35,7 @@ void ZakoAI_Type57_BurstDebris_8013F1CC(Zako *obj) {
     u16 t;
 
     for (i = 0; i < 20; i++) {
-        p = &D_80145280[i];
+        p = &D_80145280_type57Debris[i];
         p->x = obj->posX + RAND1() - 0x80;
         p->y = obj->posY - RAND1();
         p->z = obj->posZ + RAND1() - 0x80;

@@ -28,13 +28,13 @@ typedef struct Elem {
 } Elem;
 
 extern u16 D_800AE9D0_rand1;
-extern Elem D_80141D20[];
+extern Elem D_80141D20_seekers[];
 
 void SpecterLand_BossSeekerSpawn_8013E1D0(s16 *pos, s32 type) {
     Elem *p;
     s32 i;
 
-    p = D_80141D20;
+    p = D_80141D20_seekers;
     for (i = 0; i < 8; i++, p++) {
         if (p->unk84 == 0) {
             p->unk84 = 1;

@@ -16,9 +16,9 @@ typedef struct Vec3s {
 extern Game D_800EC410_game;
 extern u16 D_800EC2FE_playerState;
 extern u8 D_800B4E48_playerBodyPoint[];
-extern u8 D_80141158[];
+extern u8 D_80141158_type09HitChunks[];
 extern u8 D_800B1CB4[];
-extern u8 D_80141150[];
+extern u8 D_80141150_type09SlidePuffFx[];
 
 extern void ZakoAI_Type09_Init_8013DD5C(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -135,7 +135,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
                                   arg0->posZ + ((arg0->dir.vz * 125) >> 10), arg0->attack, arg0->collFlags);
                 }
                 if ((d == 25 || d == 38) && (arg0->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
-                    Effect_SpawnChunks_80070310(D_800B4E48_playerBodyPoint, D_80141158);
+                    Effect_SpawnChunks_80070310(D_800B4E48_playerBodyPoint, D_80141158_type09HitChunks);
                     Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
                     Effect_SpawnRings_800702E4(D_800B4E48_playerBodyPoint, D_800B1CB4, 1, 0, &arg0->dir);
                 }
@@ -263,9 +263,9 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *arg0) {
         v.y = arg0->posY - 0x1B8;
         v.z = arg0->posZ + arg0->dir.vz / 16;
         if (r == 0) {
-            Effect_SpawnFrom_8006974C(200, &v, D_80141150, 0);
+            Effect_SpawnFrom_8006974C(200, &v, D_80141150_type09SlidePuffFx, 0);
         } else if (r == 2) {
-            Effect_SpawnFrom_8006974C(201, &v, D_80141150, 0);
+            Effect_SpawnFrom_8006974C(201, &v, D_80141150_type09SlidePuffFx, 0);
         }
     }
 }

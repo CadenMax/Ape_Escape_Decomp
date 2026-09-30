@@ -14,25 +14,25 @@ typedef struct AnimState {
     u32 unk8;
 } AnimState;
 
-extern AnimState D_80144BE8;
+extern AnimState D_80144BE8_bossCtl;
 
 void SpecterLand_Boss2_AdvanceAnim_80140738(void) {
     u16 temp_a3;
     u16 temp_a0;
     AnimEntry *entry;
 
-    temp_a3 = D_80144BE8.unk4;
+    temp_a3 = D_80144BE8_bossCtl.unk4;
     temp_a0 = temp_a3 + 1;
-    D_80144BE8.unk4 = temp_a0;
-    entry = (AnimEntry *)((D_80144BE8.unk0 * 4) + D_80144BE8.unk8);
+    D_80144BE8_bossCtl.unk4 = temp_a0;
+    entry = (AnimEntry *)((D_80144BE8_bossCtl.unk0 * 4) + D_80144BE8_bossCtl.unk8);
     if (temp_a0 == entry->unk2) {
-        D_80144BE8.unk6 = 0;
+        D_80144BE8_bossCtl.unk6 = 0;
     }
     if (entry->unk2 < temp_a0) {
-        if (D_80144BE8.unk7 == 1) {
-            D_80144BE8.unk4 = temp_a3;
+        if (D_80144BE8_bossCtl.unk7 == 1) {
+            D_80144BE8_bossCtl.unk4 = temp_a3;
             return;
         }
-        D_80144BE8.unk4 = entry->unk0;
+        D_80144BE8_bossCtl.unk4 = entry->unk0;
     }
 }

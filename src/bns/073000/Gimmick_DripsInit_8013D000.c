@@ -49,8 +49,8 @@ typedef struct SndSlot {
 } SndSlot;
 
 extern Game D_800EC410_game;
-extern u8 D_801418F0;
-extern SndSlot D_801414F0[];
+extern u8 D_801418F0_dripCount;
+extern SndSlot D_801414F0_drips[];
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
@@ -60,33 +60,33 @@ s32 Gimmick_DripsInit_8013D000(Actor *arg0) {
     s32 i;
     s16 tmp;
 
-    D_801418F0 = 0;
+    D_801418F0_dripCount = 0;
     hdr = D_800EC410_game.soundHeader;
     ent = hdr->unk8;
     if ((hdr->unk0 != 0x452E) || (hdr->unk2 != 0x46)) {
         return 1;
     }
-    D_801418F0 = hdr->unk4;
-    if (D_801418F0 > 0x20) {
-        D_801418F0 = 0x20;
+    D_801418F0_dripCount = hdr->unk4;
+    if (D_801418F0_dripCount > 0x20) {
+        D_801418F0_dripCount = 0x20;
     }
-    for (i = 0; i < D_801418F0; i++) {
-        D_801414F0[i].unkE = 0;
+    for (i = 0; i < D_801418F0_dripCount; i++) {
+        D_801414F0_drips[i].unkE = 0;
         tmp = ent[i].unk2;
-        D_801414F0[i].unk0 = tmp;
-        D_801414F0[i].unk8 = tmp;
+        D_801414F0_drips[i].unk0 = tmp;
+        D_801414F0_drips[i].unk8 = tmp;
         tmp = ent[i].unk4;
-        D_801414F0[i].unk2 = tmp;
-        D_801414F0[i].unkA = tmp;
+        D_801414F0_drips[i].unk2 = tmp;
+        D_801414F0_drips[i].unkA = tmp;
         tmp = ent[i].unk6;
-        D_801414F0[i].unk4 = tmp;
-        D_801414F0[i].unkC = tmp;
-        D_801414F0[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x200, ent[i].unk6);
-        if (D_801414F0[i].unk6 < ent[i].unk4) {
-            D_801414F0[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x1000, ent[i].unk6);
+        D_801414F0_drips[i].unk4 = tmp;
+        D_801414F0_drips[i].unkC = tmp;
+        D_801414F0_drips[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x200, ent[i].unk6);
+        if (D_801414F0_drips[i].unk6 < ent[i].unk4) {
+            D_801414F0_drips[i].unk6 = Ground_GetHeight_80043420(ent[i].unk2, ent[i].unk4 + 0x1000, ent[i].unk6);
         }
-        D_801414F0[i].unk18 = 1;
-        D_801414F0[i].unk1A = ent[i].unkA;
+        D_801414F0_drips[i].unk18 = 1;
+        D_801414F0_drips[i].unk1A = ent[i].unkA;
     }
     return 0;
 }

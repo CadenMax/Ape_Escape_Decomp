@@ -12,11 +12,11 @@ typedef struct {
     s32 unk20;
 } UnkStruct8013E810;
 
-extern UnkStruct8013E810 D_801413F0;
+extern UnkStruct8013E810 D_801413F0_type20Stack;
 
 void ZakoAI_Type20_Spin_8013E810(void) {
     s32 temp;
 
-    temp = D_801413F0.unk18 + (((D_801413F0.unk20 + 3) << 12) / 360);
-    D_801413F0.unk18 = temp % 4096;
+    temp = D_801413F0_type20Stack.unk18 + (((D_801413F0_type20Stack.unk20 + 3) << 12) / 360);
+    D_801413F0_type20Stack.unk18 = temp % 4096;
 }

@@ -48,7 +48,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_801423D8[];
+extern Spark D_801423D8_chunks[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -103,7 +103,7 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
     for (i = 79; i >= 0; i--) {
-        p = &D_801423D8[i];
+        p = &D_801423D8_chunks[i];
         if (p->life != 0) {
             p->life--;
             p->x += p->vx;

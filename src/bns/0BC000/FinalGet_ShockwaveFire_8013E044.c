@@ -22,7 +22,7 @@ typedef struct UnkEntry {
     /* 0x1B */ u8 unk1B;
 } UnkEntry;
 
-extern UnkEntry D_801427A0[];
+extern UnkEntry D_801427A0_shockwave[];
 extern void func_80030200(s16 *a, s16 *b);
 
 void FinalGet_ShockwaveFire_8013E044(UnkVec *arg0) {
@@ -36,7 +36,7 @@ void FinalGet_ShockwaveFire_8013E044(UnkVec *arg0) {
     flag = 1;
     offXZ = -0x100;
     offY = -0xA00;
-    p = D_801427A0;
+    p = D_801427A0_shockwave;
     for (; i >= 0; i--, p++) {
         if (p->unk0A == 0) {
             p->unk0A = flag;

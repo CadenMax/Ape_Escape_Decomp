@@ -5,11 +5,11 @@ typedef struct {
     u8 pad[0x23];
 } Entry;
 
-extern Entry D_80142860[64];
+extern Entry D_80142860_type4EChips[64];
 
 Entry *ZakoAI_Type4E_ClearChips_8013DF48(void)
 {
-    Entry *entry = D_80142860;
+    Entry *entry = D_80142860_type4EChips;
     s32 i;
 
     for (i = 0; i < 64; i++, entry++) {

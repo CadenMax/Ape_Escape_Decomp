@@ -6,7 +6,7 @@ typedef struct Frame {
     u16 unk2;
 } Frame;
 
-extern u32 D_80142CA0[];
+extern u32 D_80142CA0_type15BodyShape[];
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -30,7 +30,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *arg0) {
         Zako_WarpToPathPoint_80058658(arg0, 0);
         Zako_FacePathPoint_8005868C(arg0, 1);
         ZakoAI_Type15_AddBodyBox_8013D72C(arg0);
-        arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
+        arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0_type15BodyShape);
         arg0->anim = 0;
         arg0->animFrame = ((Frame *)arg0->animTable)->unk0;
         arg0->flags.w |= 8;
@@ -49,7 +49,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *arg0) {
         break;
     case 3:
         if (Obj_Countdown_800558AC(arg0, -1) == 0) {
-            if (Player_WithinXZ_80057114(D_80142CA0[0], D_80142CA0[2], 0x600) == 0) {
+            if (Player_WithinXZ_80057114(D_80142CA0_type15BodyShape[0], D_80142CA0_type15BodyShape[2], 0x600) == 0) {
                 arg0->state = 4;
                 arg0->anim = 1;
                 arg0->animFrame = ((Frame *)arg0->animTable)[1].unk2 - 2;
@@ -65,7 +65,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *arg0) {
             arg0->state = 1;
             arg0->anim = 0;
             arg0->animFrame = ((Frame *)arg0->animTable)[0].unk0;
-            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0);
+            arg0->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0_type15BodyShape);
         }
         break;
     }

@@ -19,7 +19,7 @@ typedef struct Ctrl {
 
 extern Game D_800EC410_game;
 extern s16 D_800EC2F8_playerFloorObj;
-extern void *D_80142320;
+extern void *D_80142320_liftLoopSE;
 
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 extern void Gimmick_StartLinked_8014173C(s32, s32);
@@ -48,7 +48,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
             if (arg0->unk0A >= 0) {
                 Gimmick_StartLinked_8014173C(arg0->unk0A, 1);
             }
-            D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
+            D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
@@ -64,9 +64,9 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
                 Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
             arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
-            Sound_StopSE_80088144(0xB3, D_80142320);
+            Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, act);
         }
         break;
     case 2:
@@ -80,7 +80,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
             if (arg0->unk0A >= 0) {
                 Gimmick_StartLinked_8014173C(arg0->unk0A, 3);
             }
-            D_80142320 = Sound_PlayLooped_800879B8(0, 0xB3);
+            D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (arg0->unk06 != 0)) {
             arg0->unk06 = 0;
         }
@@ -96,9 +96,9 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *arg0) {
                 Sound_PlaySEAt_80087AF8(arg0->unk08, act);
             }
             arg0->unk06 = (D_800EC2F8_playerFloorObj == arg0->unk04);
-            Sound_StopSE_80088144(0xB3, D_80142320);
+            Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320, 0x1000, act);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, act);
         }
         break;
     }

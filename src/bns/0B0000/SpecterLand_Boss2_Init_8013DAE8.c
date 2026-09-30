@@ -69,10 +69,10 @@ typedef struct {
 extern s16 D_800E6A7E_zako0Status;
 extern u8 D_800AF920_stageActorOff;
 extern Game D_800EC410_game;
-extern Actor D_80144460[];
-extern Actor2 D_80144888[];
-extern Ctrl D_80144BE8;
-extern s32 D_801444E4;
+extern Actor D_80144460_bossParts[];
+extern Actor2 D_80144888_armTipBoxes[];
+extern Ctrl D_80144BE8_bossCtl;
+extern s32 D_801444E4_bodyAnimTable;
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void SpecterLand_Boss2_BindPartModel_8013D000(s32, Actor *, u8 *);
@@ -100,7 +100,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         return;
     }
     e = (u16 *)((u8 *)D_800EC410_game.zakoData + hdr->unk8);
-    for (i = 0, p = D_80144460; i < 7; i++, p++) {
+    for (i = 0, p = D_80144460_bossParts; i < 7; i++, p++) {
         SpecterLand_Boss2_BindPartModel_8013D000(i, p, p->unk84);
         p->unk8C = 1;
         p->unk8F = 6;
@@ -122,7 +122,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         }
         e += 0x10;
     }
-    for (i = 0, q = D_80144888, p = &D_80144460[3]; i < 2; i++, p++, q++) {
+    for (i = 0, q = D_80144888_armTipBoxes, p = &D_80144460_bossParts[3]; i < 2; i++, p++, q++) {
         Collision_Set_80071EA4(5, &q->x, q);
         q->unk70 = 0x180 - i * 0x300;
         q->unk4A = -0x4000;
@@ -135,20 +135,20 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         p->unk8E = 2;
     }
     {
-        s32 v = D_801444E4;
-        D_80144BE8.unk8 = v;
+        s32 v = D_801444E4_bodyAnimTable;
+        D_80144BE8_bossCtl.unk8 = v;
     }
     SpecterLand_Boss2_SetAnim_801406F8(0);
-    D_80144BE8.unk10 = 0x5A;
-    D_80144BE8.unk1E = 3;
-    D_80144BE8.unk14 = 0;
-    D_80144BE8.unkD = 0;
-    D_80144BE8.unkC = 0;
-    D_80144BE8.unk1C = 0;
-    D_80144BE8.unkE = 1;
-    D_80144BE8.unkF = 0;
-    D_80144BE8.unk1F = 0;
-    D_80144BE8.unk24 = 0;
+    D_80144BE8_bossCtl.unk10 = 0x5A;
+    D_80144BE8_bossCtl.unk1E = 3;
+    D_80144BE8_bossCtl.unk14 = 0;
+    D_80144BE8_bossCtl.unkD = 0;
+    D_80144BE8_bossCtl.unkC = 0;
+    D_80144BE8_bossCtl.unk1C = 0;
+    D_80144BE8_bossCtl.unkE = 1;
+    D_80144BE8_bossCtl.unkF = 0;
+    D_80144BE8_bossCtl.unk1F = 0;
+    D_80144BE8_bossCtl.unk24 = 0;
     SpecterLand_Boss2_InitDrones_8013F86C();
     SpecterLand_Boss2_ClearZaps_8013E4A8();
     SpecterLand_Boss2_ClearShards_8013D47C();

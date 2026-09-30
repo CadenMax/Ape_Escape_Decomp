@@ -19,10 +19,10 @@ typedef struct Ctrl {
 } Ctrl;
 
 extern Game D_800EC410_game;
-extern s32 D_801413E8;
+extern s32 D_801413E8_spinnerSe;
 extern RoomModel *D_800B4E24_roomModels;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141240[];
+extern u8 D_80141240_spinnerPuffFx[];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
@@ -54,8 +54,8 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
             c->unk6 = 0;
         } else {
             c->state = 1;
-            if (D_801413E8 < 0) {
-                D_801413E8 = Sound_PlayLooped_800879B8(1, 0xAD);
+            if (D_801413E8_spinnerSe < 0) {
+                D_801413E8_spinnerSe = Sound_PlayLooped_800879B8(1, 0xAD);
             }
         }
     }
@@ -74,8 +74,8 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
-        Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240, 0);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_spinnerSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
+        Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240_spinnerPuffFx, 0);
         break;
     case 2:
         spd = c->unkE;
@@ -83,20 +83,20 @@ s32 Gimmick_SpinnerUpdate_8013FC64(Ctrl *c) {
             c->state = 3;
             c->unk6 = c->unk10;
         }
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_spinnerPuffFx, 0);
         break;
     case 3:
         if (--c->unk6 < 0) {
             spd = 0;
             c->unk6 = 0;
             c->state = 0;
-            Sound_StopSE_80088144(0xAD, D_801413E8);
-            D_801413E8 = -1;
+            Sound_StopSE_80088144(0xAD, D_801413E8_spinnerSe);
+            D_801413E8_spinnerSe = -1;
             break;
         }
         spd = c->unkE * c->unk6 / c->unk10;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240, 0);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_spinnerSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_spinnerPuffFx, 0);
         break;
     }
     c->unk14 += spd;

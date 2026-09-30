@@ -11,7 +11,7 @@ typedef struct {
 } Arg;
 
 extern Game D_800EC410_game;
-extern short D_801434D2;
+extern short D_801434D2_noHop;
 
 int Gimmick_RideNoHopZone_80141C70(Arg *arg) {
     RoomObj *e;
@@ -19,9 +19,9 @@ int Gimmick_RideNoHopZone_80141C70(Arg *arg) {
 
     e = D_800EC410_game.roomObjs + arg->unk4;
     val = e->unk32;
-    D_801434D2 = 0;
+    D_801434D2_noHop = 0;
     if ((val >= arg->unk8) && (arg->unkA >= val)) {
-        D_801434D2 = 1;
+        D_801434D2_noHop = 1;
     }
     return 0;
 }

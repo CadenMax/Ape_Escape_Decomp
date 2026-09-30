@@ -20,7 +20,7 @@ typedef struct Model {
     u8 padC0[4];
 } Model;
 
-extern Model D_80143D70[2];
+extern Model D_80143D70_bossActors[2];
 extern s32 TVTower_DrawActorModel_8013E9C8(Model *, VECTOR *, s32, s32);
 
 void TVTower_Boss_Draw_8013EBC8(void) {
@@ -30,8 +30,8 @@ void TVTower_Boss_Draw_8013EBC8(void) {
     s32 flags;
     s32 t;
 
-    e = &D_80143D70[0];
-    e2 = &D_80143D70[1];
+    e = &D_80143D70_bossActors[0];
+    e2 = &D_80143D70_bossActors[1];
     if (e->unkBA != 0) {
         return;
     }

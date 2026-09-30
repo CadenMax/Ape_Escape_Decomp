@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern s32 D_800EC2C8_playerPosY;
-extern s32 D_80144650;
+extern s32 D_80144650_type6BDropCount;
 extern u8 D_800E7861_zakoGenLive;
 
 extern void ZakoAI_Type6B_Init_8013FBDC(Zako *);
@@ -34,7 +34,7 @@ extern void ZakoAI_Type6B_EmitPuff_8013F630(Zako *);
 extern void ZakoAI_Type6B_StopLoopSE_8013F1B0(Zako *);
 extern void ZakoAI_Type6B_AddBodyHitSphere_8013FB24(Zako *);
 
-// // A big shooter that waits high above its home (posY - 0xBB8). Each one counts itself into D_80144650 when Spike comes near, and they all drop together once the count reaches D_800E7861_zakoGenLive. It fires missiles (state 7), shots (state 9) or, up close, smoke puffs (state 10). When the last one is removed, Gimmick_Signal(0xF, 0x1E, 0) advances spawn entry 0x1E.
+// // A big shooter that waits high above its home (posY - 0xBB8). Each one counts itself into D_80144650_type6BDropCount when Spike comes near, and they all drop together once the count reaches D_800E7861_zakoGenLive. It fires missiles (state 7), shots (state 9) or, up close, smoke puffs (state 10). When the last one is removed, Gimmick_Signal(0xF, 0x1E, 0) advances spawn entry 0x1E.
 void ZakoAI_Type6B_Update_8013FD38(Zako *arg0) {
     s32 d;
 
@@ -67,13 +67,13 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *arg0) {
     case 1:
         if (Player_WithinXZ_80057114(arg0->homeX, arg0->homeZ, 0x800) != 0) {
             if (((arg0->homeY - D_800EC2C8_playerPosY) < 0 ? -(arg0->homeY - D_800EC2C8_playerPosY) : (arg0->homeY - D_800EC2C8_playerPosY)) < 200) {
-                D_80144650++;
+                D_80144650_type6BDropCount++;
                 arg0->state = 2;
             }
         }
         break;
     case 2:
-        if (D_80144650 == D_800E7861_zakoGenLive) {
+        if (D_80144650_type6BDropCount == D_800E7861_zakoGenLive) {
             arg0->state = 3;
             arg0->anim = 12;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;

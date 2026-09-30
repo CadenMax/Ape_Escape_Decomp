@@ -13,7 +13,7 @@ typedef struct Anim {
     s8 unk13;
 } Anim;
 
-extern Anim *D_80144F34;
+extern Anim *D_80144F34_fxSlots;
 extern Zako D_800E6A20_zako[];
 extern void TrickCastle_DrawFadeQuad_8013D230(Half *, s32, s32, s32);
 
@@ -22,7 +22,7 @@ void TrickCastle_FxRibbon_8013D628(Anim *arg0) {
     Anim *other;
     s32 mode;
 
-    other = &D_80144F34[arg0->unk11];
+    other = &D_80144F34_fxSlots[arg0->unk11];
     mode = 4;
     if (other->unk10 != 0) {
         sp[0] = arg0->h[0];

@@ -29,12 +29,12 @@ typedef struct {
     u16 count;
 } Rocket;
 
-extern Rocket D_80140948[];
+extern Rocket D_80140948_missiles[];
 extern u16 D_800AE9D0_rand1;
-extern u8 D_801403A0[];
-extern u8 D_80140394[];
-extern u8 D_80140470[];
-extern u8 D_80140448[];
+extern u8 D_801403A0_missileTrailRing[];
+extern u8 D_80140394_fxScripts[];
+extern u8 D_80140470_bossParts[];
+extern u8 D_80140448_missileTrailTexture[];
 
 extern void func_8006E614(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
@@ -60,7 +60,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
     s32 n;
     u8 c;
 
-    for (i = 3, q = D_80140948; i >= 0; i--, q++) {
+    for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
         if (q->state == 0) {
             continue;
         }
@@ -80,11 +80,11 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
                 q->vz = -((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
                 q->state = 2;
                 q->count = 0;
-                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0, 1, 0, &q->vx);
+                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, &q->vx);
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(4, &q->trail[0]);
                 for (k = 0; k < 5; k++) {
-                    Effect_SpawnFrom_8006974C(0xC8, &q->trail[0], D_80140394, 0);
+                    Effect_SpawnFrom_8006974C(0xC8, &q->trail[0], D_80140394_fxScripts, 0);
                 }
                 Sound_PlaySE_800878D0(0x8F);
                 Sound_PlaySE_800878D0(0x77);
@@ -104,9 +104,9 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
                 q->state = 3;
                 q->timer = q->count;
                 Effect_Spawn_80069918(0x113, &q->trail[0]);
-                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, 0);
             } else {
-                SpecterLand_Boss1_AddHitSphere_8013D708(q, D_80140470, 0x80);
+                SpecterLand_Boss1_AddHitSphere_8013D708(q, D_80140470_bossParts, 0x80);
             }
             q->vx = (q->vx * 925) >> 10;
             q->vy = (q->vy * 925) >> 10;
@@ -139,9 +139,9 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
             break;
         }
     }
-    for (i = 3, q = D_80140948; i >= 0; i--, q++) {
+    for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
         if (q->state != 0) {
-            Effect_DrawStrip_8006F430(&q->trail[0], 7, D_80140448, q->size);
+            Effect_DrawStrip_8006F430(&q->trail[0], 7, D_80140448_missileTrailTexture, q->size);
         }
     }
 }

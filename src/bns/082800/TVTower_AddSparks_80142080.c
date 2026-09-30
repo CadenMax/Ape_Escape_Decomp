@@ -12,7 +12,7 @@ typedef struct Particle {
 } Particle;
 
 extern u16 D_800AE9D0_rand1;
-extern Particle D_80144858[];
+extern Particle D_80144858_shellSparks[];
 
 void TVTower_AddSparks_80142080(u16 *arg0, s32 arg1) {
     Particle *p;
@@ -26,7 +26,7 @@ void TVTower_AddSparks_80142080(u16 *arg0, s32 arg1) {
     z = arg0[2];
 
     for (i = 0x3F; i >= 0; i--) {
-        p = &D_80144858[i];
+        p = &D_80144858_shellSparks[i];
         if (p->unkA == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->unkA = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;

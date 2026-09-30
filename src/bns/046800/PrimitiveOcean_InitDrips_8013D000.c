@@ -42,8 +42,8 @@ typedef struct {
     u16 unk1E;
 } SndDst;
 
-extern SndDst D_80141350[];
-extern u8 D_80141750;
+extern SndDst D_80141350_dripSources[];
+extern u8 D_80141750_dripCount;
 extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
@@ -56,18 +56,18 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
     s16 tmp;
     u16 t;
 
-    D_80141750 = 0;
+    D_80141750_dripCount = 0;
     hdr = (SndHdr *)D_800EC410_game.soundHeader;
     ent = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;
     }
-    D_80141750 = hdr->count;
-    if (D_80141750 > 0x20) {
-        D_80141750 = 0x20;
+    D_80141750_dripCount = hdr->count;
+    if (D_80141750_dripCount > 0x20) {
+        D_80141750_dripCount = 0x20;
     }
-    for (i = 0; i < (s32)D_80141750; i++) {
-        d = &D_80141350[i];
+    for (i = 0; i < (s32)D_80141750_dripCount; i++) {
+        d = &D_80141350_dripSources[i];
         e = &ent[i];
         d->unkE = 0;
         t = e->unk2;

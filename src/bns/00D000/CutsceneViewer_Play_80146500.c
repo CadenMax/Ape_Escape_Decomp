@@ -7,9 +7,9 @@ typedef struct {
     s32 unk8;
 } Entry;
 
-extern Entry D_80146878[];
-extern s32 D_80146774;
-extern s32 D_80146770;
+extern Entry D_80146878_entries[];
+extern s32 D_80146774_cursor;
+extern s32 D_80146770_state;
 extern Game D_800EC410_game;
 
 extern void Load_StartList_80011194(s32);
@@ -31,13 +31,13 @@ s32 CutsceneViewer_Play_80146500(void) {
     u8 *p2;
     u8 *p3;
 
-    Load_StartList_80011194(D_80146878[D_80146774].unk8);
+    Load_StartList_80011194(D_80146878_entries[D_80146774_cursor].unk8);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
     Gfx_ResetScreen_8005BF10();
-    Room_Enter_80031B80(D_80146878[D_80146774].unk0, 0);
-    func_8009B890(D_80146878[D_80146774].unk4);
+    Room_Enter_80031B80(D_80146878_entries[D_80146774_cursor].unk0, 0);
+    func_8009B890(D_80146878_entries[D_80146774_cursor].unk4);
     while (1) {
         Pad_Update_80013254(1);
         Cutscene_UpdateInGame_8009B8DC();
@@ -54,6 +54,6 @@ s32 CutsceneViewer_Play_80146500(void) {
         p3 = (u8 *)&D_800EC410_game + 0x4080;
         Gfx_QueueFlip_8005DF10(t + p1, t + p2, (s32)D_800EC410_game.ot + 0x3FFC, t + p3);
     }
-    D_80146770 = 0;
+    D_80146770_state = 0;
     return 0;
 }

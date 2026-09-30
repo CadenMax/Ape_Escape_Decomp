@@ -17,8 +17,8 @@ typedef struct {
 } Col;
 
 extern Game D_800EC410_game;
-extern Info *D_8013C4F4;
-extern s32 D_8013C524;
+extern Info *D_8013C4F4_scene;
+extern s32 D_8013C524_vsyncRate;
 
 extern void func_800286EC(s32);
 extern void func_8002E540(s32);
@@ -36,12 +36,12 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     s32 n;
     s32 i;
 
-    if ((D_8013C4F4->unk10 >> 3) & 1) {
+    if ((D_8013C4F4_scene->unk10 >> 3) & 1) {
         n = 0x100;
     } else {
         n = (arg0 != 0) << 8;
     }
-    switch (D_8013C4F4->unk3) {
+    switch (D_8013C4F4_scene->unk3) {
     case 2:
     case 3:
     case 6:
@@ -60,7 +60,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         break;
     }
     func_800286EC(0);
-    func_8002E540(D_8013C524);
+    func_8002E540(D_8013C524_vsyncRate);
     i = 0;
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
@@ -77,7 +77,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         col.r = i;
         Cutscene_CmdFadeTile_801383D4(&r, &col);
         func_800286EC(0);
-        func_8002E540(D_8013C524);
+        func_8002E540(D_8013C524_vsyncRate);
         func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);

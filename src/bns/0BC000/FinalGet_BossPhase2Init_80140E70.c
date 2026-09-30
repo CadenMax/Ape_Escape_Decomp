@@ -26,28 +26,28 @@ typedef struct Unk80142338 {
     s16 unk9E;
 } Unk80142338;
 
-extern Unk80142338 D_80142338;
-extern s8 D_80142322;
+extern Unk80142338 D_80142338_boss;
+extern s8 D_80142322_orbLaunchSE;
 
 extern void FinalGet_BindModel_8013D000(s32, Unk80142338 *, u8 *);
 extern void FinalGet_OrbsClear_8013FFFC(void);
 
 void FinalGet_BossPhase2Init_80140E70(void) {
-    FinalGet_BindModel_8013D000(1, &D_80142338, D_80142338.unk74);
-    D_80142338.unk28 = -0xA00;
-    D_80142338.unk7E = 5;
-    D_80142338.unk7C = 1;
-    D_80142338.unk92 = 0xF;
-    D_80142338.unk8E = 0x78;
-    D_80142338.unk94 = -0x100;
-    D_80142338.unk98 = -0x100;
-    D_80142338.unk44 = 0x80;
-    D_80142338.unk86 = 0;
-    D_80142338.unk90 = 0;
-    D_80142338.unk9E = 0;
-    D_80142338.unk9C = 0;
-    D_80142338.unk96 = 0;
-    D_80142338.unk46 = 0x100;
+    FinalGet_BindModel_8013D000(1, &D_80142338_boss, D_80142338_boss.unk74);
+    D_80142338_boss.unk28 = -0xA00;
+    D_80142338_boss.unk7E = 5;
+    D_80142338_boss.unk7C = 1;
+    D_80142338_boss.unk92 = 0xF;
+    D_80142338_boss.unk8E = 0x78;
+    D_80142338_boss.unk94 = -0x100;
+    D_80142338_boss.unk98 = -0x100;
+    D_80142338_boss.unk44 = 0x80;
+    D_80142338_boss.unk86 = 0;
+    D_80142338_boss.unk90 = 0;
+    D_80142338_boss.unk9E = 0;
+    D_80142338_boss.unk9C = 0;
+    D_80142338_boss.unk96 = 0;
+    D_80142338_boss.unk46 = 0x100;
     FinalGet_OrbsClear_8013FFFC();
-    D_80142322 = 0;
+    D_80142322_orbLaunchSE = 0;
 }

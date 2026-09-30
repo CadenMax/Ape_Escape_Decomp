@@ -17,7 +17,7 @@ typedef struct {
 } Tile;
 
 extern Game D_800EC410_game;
-extern s16 D_8013AF4C;
+extern s16 D_8013AF4C_boxWipe;
 
 #define TILE_HEAD(p) \
     (p)->b = 0; \
@@ -38,8 +38,8 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     TILE_HEAD(p);
     p->x = 0;
     p->w = 0x180;
-    p->y = off + (D_8013AF4C + 0x6A);
-    p->h = 0x88 - D_8013AF4C;
+    p->y = off + (D_8013AF4C_boxWipe + 0x6A);
+    p->h = 0x88 - D_8013AF4C_boxWipe;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
@@ -50,7 +50,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->x = 0;
     p->y = off;
     p->w = 0x180;
-    p->h = 0x6A - D_8013AF4C;
+    p->h = 0x6A - D_8013AF4C_boxWipe;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
@@ -61,7 +61,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     p->x = 0;
     p->y = off;
     p->h = 0x100;
-    p->w = 0xC0 - (D_8013AF4C * 384) / 152;
+    p->w = 0xC0 - (D_8013AF4C_boxWipe * 384) / 152;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = buf->ot;
@@ -69,7 +69,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     }
     p++;
     TILE_HEAD(p);
-    q = (D_8013AF4C * 384) / 152;
+    q = (D_8013AF4C_boxWipe * 384) / 152;
     p->y = off;
     p->h = 0x100;
     p->x = q + 0xC0;
@@ -83,19 +83,19 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     D_800EC410_game.prim = p;
     switch (dir) {
     case 0:
-        D_8013AF4C = 0;
+        D_8013AF4C_boxWipe = 0;
         break;
     case 1:
-        D_8013AF4C += 2;
-        if (D_8013AF4C >= 0x4D) {
-            D_8013AF4C = 0x4C;
+        D_8013AF4C_boxWipe += 2;
+        if (D_8013AF4C_boxWipe >= 0x4D) {
+            D_8013AF4C_boxWipe = 0x4C;
             return 1;
         }
         break;
     case -1:
-        D_8013AF4C -= 2;
-        if (D_8013AF4C < 0) {
-            D_8013AF4C = 0;
+        D_8013AF4C_boxWipe -= 2;
+        if (D_8013AF4C_boxWipe < 0) {
+            D_8013AF4C_boxWipe = 0;
             return -1;
         }
         break;

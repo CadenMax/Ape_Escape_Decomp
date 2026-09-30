@@ -11,8 +11,8 @@ typedef struct {
     u8 pad5E[0x80 - 0x5E];
 } Actor;
 
-extern Actor D_801407F0[];
-extern u8 D_80140458[];
+extern Actor D_801407F0_bossPart7[];
+extern u8 D_80140458_dormantScale[];
 extern Player D_800EC2A0_player;
 
 extern s32 SpecterLand_Boss1_DrawPart_8013D43C(Actor *, void *, s32);
@@ -26,10 +26,10 @@ void SpecterLand_Boss1_UpdateDormant_8013FC8C(void) {
     Actor *o;
 
     for (i = 0; i < 1; i++) {
-        D_801407F0[i].unk5C = 0;
-        SpecterLand_Boss1_DrawPart_8013D43C(&D_801407F0[i], D_80140458, 0);
+        D_801407F0_bossPart7[i].unk5C = 0;
+        SpecterLand_Boss1_DrawPart_8013D43C(&D_801407F0_bossPart7[i], D_80140458_dormantScale, 0);
     }
-    o = D_801407F0;
+    o = D_801407F0_bossPart7;
     v.vy = 0;
     v.vx = D_800EC2A0_player.posX - o->unk24;
     v.vz = D_800EC2A0_player.posZ - o->unk2C;

@@ -92,15 +92,15 @@ typedef struct {
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
-extern s16 D_80139590;
-extern s16 D_80139A00;
-extern s16 D_80139A02;
+extern s16 D_80139590_state;
+extern s16 D_80139A00_loading;
+extern s16 D_80139A02_waitTimer;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80139BD0[];
 extern State D_80139B70_textCursor;
-extern s16 D_80139894[];
-extern s16 D_8013990C[];
+extern s16 D_80139894_scriptRaceWin[];
+extern s16 D_8013990C_scriptRaceLose[];
 extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
@@ -112,10 +112,10 @@ extern void Model_Bind_80015AE0(Anim *, void *);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Results_CheckAllCleared_80138AF0(void);
 extern void Results_DrawTunnel_80138E74(void);
-extern s16 D_80139848[];
-extern s16 D_801395EC[];
-extern s16 D_80139678[];
-extern s16 D_801397C4[];
+extern s16 D_80139848_scriptAllLevelsCleared[];
+extern s16 D_801395EC_scriptClear[];
+extern s16 D_80139678_scriptAllClear[];
+extern s16 D_801397C4_scriptTimeAttack[];
 extern void Results_RunScript_801374C4(void);
 extern void Results_LookAt_80136000(void *, void *);
 extern void func_80016F54(void);
@@ -139,20 +139,20 @@ s32 Results_Update_801368FC(void) {
     s32 y;
     s32 unused[2];
 
-    switch (D_80139590) {
+    switch (D_80139590_state) {
     case 0:
-        if (D_80139A00 != 0 && Load_Poll_800116C0() < 0) {
+        if (D_80139A00_loading != 0 && Load_Poll_800116C0() < 0) {
             Sound_StopSEResetVolume_80086248();
-            D_80139A00 = 0;
+            D_80139A00_loading = 0;
         }
-        D_80139A02 += 2;
-        if (D_80139A02 < 0x79) {
+        D_80139A02_waitTimer += 2;
+        if (D_80139A02_waitTimer < 0x79) {
             return 0;
         }
-        if (D_80139A00 != 0) {
+        if (D_80139A00_loading != 0) {
             return 0;
         }
-        D_80139A02 = 0;
+        D_80139A02_waitTimer = 0;
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
@@ -183,27 +183,27 @@ s32 Results_Update_801368FC(void) {
             t->unk72 = 0;
         }
         if (D_800EC410_game.room == 0xFF) {
-            D_80139B70_textCursor.unk20 = D_80139848;
+            D_80139B70_textCursor.unk20 = D_80139848_scriptAllLevelsCleared;
             D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
             case 0xC:
                 if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
-                    D_80139B70_textCursor.unk20 = D_80139678;
+                    D_80139B70_textCursor.unk20 = D_80139678_scriptAllClear;
                     Results_CheckAllCleared_80138AF0();
                 } else {
-                    D_80139B70_textCursor.unk20 = D_801395EC;
+                    D_80139B70_textCursor.unk20 = D_801395EC_scriptClear;
                     D_800EC410_game.selAdvance = 1;
                 }
                 break;
             case 0x14:
-                D_80139B70_textCursor.unk20 = D_801397C4;
+                D_80139B70_textCursor.unk20 = D_801397C4_scriptTimeAttack;
                 break;
             case 0x19:
                 if (D_800EC410_game.exitReason.h == 8) {
-                    D_80139B70_textCursor.unk20 = D_80139894;
+                    D_80139B70_textCursor.unk20 = D_80139894_scriptRaceWin;
                 } else {
-                    D_80139B70_textCursor.unk20 = D_8013990C;
+                    D_80139B70_textCursor.unk20 = D_8013990C_scriptRaceLose;
                 }
                 break;
             }
@@ -213,7 +213,7 @@ s32 Results_Update_801368FC(void) {
         Results_LookAt_80136000(D_80139B70_textCursor.unk10, D_80139B70_textCursor.unk18);
         func_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0);
-        D_80139590 = 1;
+        D_80139590_state = 1;
         D_80139B70_textCursor.unk28 = 0;
         D_80139B70_textCursor.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
@@ -298,7 +298,7 @@ s32 Results_Update_801368FC(void) {
         }
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80139B70_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
-            D_80139590 = 3;
+            D_80139590_state = 3;
             D_80139B70_textCursor.unk28 = 0;
             D_80139B70_textCursor.unk2A = 10;
         }

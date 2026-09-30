@@ -12,7 +12,7 @@ typedef struct {
 } Counter;
 
 extern Counter D_800E7860_zakoGen;
-extern u8 D_801426F8[];
+extern u8 D_801426F8_type2EChunks[];
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void func_80058154(Zako *, s32);
@@ -81,7 +81,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         a.vy = obj->posY;
         a.vz = obj->posZ;
         b = a;
-        Effect_SpawnChunks_80070310(&b, D_801426F8);
+        Effect_SpawnChunks_80070310(&b, D_801426F8_type2EChunks);
         b.vy -= 0x80;
         for (i = 0; i < 9; i++) {
             Effect_Spawn_80069918(6, &b);

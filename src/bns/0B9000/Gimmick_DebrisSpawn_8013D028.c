@@ -19,7 +19,7 @@ typedef struct {
 } Struct8013FAD0;
 
 extern u16 D_800AE9D0_rand1;
-extern Struct8013FAD0 D_8013FAD0[];
+extern Struct8013FAD0 D_8013FAD0_debris[];
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
@@ -37,15 +37,15 @@ void Gimmick_DebrisSpawn_8013D028(Struct8013D6B8 *arg0, s32 arg1) {
     val = Ground_GetHeight_80043420(arg0->unk0, arg0->unk2, arg0->unk4);
 
     for (i = 15; i >= 0; i--) {
-        if (D_8013FAD0[i].unkB == 0) {
-            D_8013FAD0[i].unkB = ((RAND() >> 8) & 0x1F) + 0x28;
-            D_8013FAD0[i].unk6 = val;
-            D_8013FAD0[i].unk0 = x + (((s32) (RAND() >> 8) - 0x80) / 4);
-            D_8013FAD0[i].unk2 = y - (((s32) (RAND() >> 8) - 0x80) / 4);
-            D_8013FAD0[i].unk4 = z + (((s32) (RAND() >> 8) - 0x80) / 4);
-            D_8013FAD0[i].unk8 = ((s32) (RAND() >> 8) - 0x80) / 8;
-            D_8013FAD0[i].unk9 = -((RAND() >> 8) & 0x1F) - 0x18;
-            D_8013FAD0[i].unkA = ((s32) (RAND() >> 8) - 0x80) / 8;
+        if (D_8013FAD0_debris[i].unkB == 0) {
+            D_8013FAD0_debris[i].unkB = ((RAND() >> 8) & 0x1F) + 0x28;
+            D_8013FAD0_debris[i].unk6 = val;
+            D_8013FAD0_debris[i].unk0 = x + (((s32) (RAND() >> 8) - 0x80) / 4);
+            D_8013FAD0_debris[i].unk2 = y - (((s32) (RAND() >> 8) - 0x80) / 4);
+            D_8013FAD0_debris[i].unk4 = z + (((s32) (RAND() >> 8) - 0x80) / 4);
+            D_8013FAD0_debris[i].unk8 = ((s32) (RAND() >> 8) - 0x80) / 8;
+            D_8013FAD0_debris[i].unk9 = -((RAND() >> 8) & 0x1F) - 0x18;
+            D_8013FAD0_debris[i].unkA = ((s32) (RAND() >> 8) - 0x80) / 8;
             if (--arg1 == 0) {
                 break;
             }

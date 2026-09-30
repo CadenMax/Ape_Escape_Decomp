@@ -8,7 +8,7 @@ typedef struct Entry {
 } Entry;
 
 extern Game D_800EC410_game;
-extern s32 D_80141868;
+extern s32 D_80141868_type36FireSignal;
 extern u16 D_800AE9D2_rand2;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
@@ -54,12 +54,12 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && Obj_Countdown_800558AC(obj, -1) == 0 &&
             Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0xC00) == 0) {
             obj->state = 4;
-            D_80141868 = 0;
+            D_80141868_type36FireSignal = 0;
         }
         break;
     case 4:
         Zako_TurnToPlayer_8005698C(obj);
-        if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && D_80141868 != 0) {
+        if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && D_80141868_type36FireSignal != 0) {
             obj->state = 2;
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[1].unk0;

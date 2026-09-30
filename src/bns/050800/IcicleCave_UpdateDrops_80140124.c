@@ -46,8 +46,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Puff D_801422E8[];
-extern u8 D_801426E8;
+extern Puff D_801422E8_dripSources[];
+extern u8 D_801426E8_dripCount;
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -73,11 +73,11 @@ s32 IcicleCave_UpdateDrops_80140124(void) {
     s32 xy;
 
     scr = (Scr *)0x1F800000;
-    if (D_801426E8 == 0) {
+    if (D_801426E8_dripCount == 0) {
         return 0;
     }
-    e = D_801422E8;
-    for (i = 0; i < D_801426E8; i++, e++) {
+    e = D_801422E8_dripSources;
+    for (i = 0; i < D_801426E8_dripCount; i++, e++) {
         if (e->active == 0) {
             if (--e->timer == 0) {
                 e->tick = 0;
@@ -90,12 +90,12 @@ s32 IcicleCave_UpdateDrops_80140124(void) {
                 e->y = e->sy;
                 e->z = e->sz;
                 e->phase = 0;
-                *(u32 *)&D_801422E8[i].u = 0x170F60C0;
+                *(u32 *)&D_801422E8_dripSources[i].u = 0x170F60C0;
             }
         }
     }
-    e = D_801422E8;
-    for (i = 0; i < D_801426E8; i++, e++) {
+    e = D_801422E8_dripSources;
+    for (i = 0; i < D_801426E8_dripCount; i++, e++) {
         if (e->active != 0) {
             switch (e->phase) {
             case 0:
@@ -132,10 +132,10 @@ s32 IcicleCave_UpdateDrops_80140124(void) {
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    e = D_801422E8;
+    e = D_801422E8_dripSources;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
-    for (i = 0; i < D_801426E8; i++, e++) {
+    for (i = 0; i < D_801426E8_dripCount; i++, e++) {
         if (e->active == 0) {
             continue;
         }

@@ -50,13 +50,13 @@ typedef struct {
 } Entry;
 
 extern Game D_800EC410_game;
-extern TexEnt D_8013AFD4[];
+extern TexEnt D_8013AFD4_fileScreenTex[];
 extern Entity D_800E1940_cardFile[];
-extern Entry D_8013B238[];
-extern s16 D_8013AF7A;
-extern s16 D_8013AF7C;
+extern Entry D_8013B238_slotInfo[];
+extern s16 D_8013AF7A_actionCursor;
+extern s16 D_8013AF7C_choosingSlot;
 extern s16 D_800E3946_cardSlot;
-extern s16 D_8013B010[];
+extern s16 D_8013B010_actionEnabled[];
 
 extern void MemCard_DrawActionList_8013FC5C(s32, s16 *);
 extern void MemCard_DrawEmptySlot_80140124(s32);
@@ -79,7 +79,7 @@ extern void MemCard_DrawBackground_80139A80(void);
 s32 MemCard_DrawFileScreen_801388A4(void) {
     s32 i;
 
-    MemCard_DrawActionList_8013FC5C(D_8013AF7A, D_8013B010);
+    MemCard_DrawActionList_8013FC5C(D_8013AF7A_actionCursor, D_8013B010_actionEnabled);
     for (i = 0; i < 4; i++) {
         if (D_800E1940_cardFile[i].unk180 < 0) {
             MemCard_DrawEmptySlot_80140124(i);
@@ -87,10 +87,10 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
             MemCard_DrawSlotInfo_80138DD8(0, i);
         }
     }
-    MemCard_DrawButtonHelp_801400A4(D_8013AF7C);
+    MemCard_DrawButtonHelp_801400A4(D_8013AF7C_choosingSlot);
     MemCard_DrawIcon_80139484(0, 0x19, 0x7C);
     MemCard_DrawIcon_80139484(1, 0x2D, 0x7C);
-    if (D_8013AF7C == 1) {
+    if (D_8013AF7C_choosingSlot == 1) {
         MemCard_DrawIcon_80139484(2, 0x19, 0xAA);
         MemCard_DrawIcon_80139484(3, 0x2D, 0xAA);
     } else {
@@ -101,14 +101,14 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
     ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
     OTADD();
     D_800EC410_game.prim += sizeof(Tpage);
-    if (D_8013AF7C == 1) {
+    if (D_8013AF7C_choosingSlot == 1) {
         MemCard_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
     }
     for (i = 0; i < 4; i++) {
-        if (D_8013B238[i].unkA >= 0 && D_800E1940_cardFile[i].unk180 >= 0) {
+        if (D_8013B238_slotInfo[i].unkA >= 0 && D_800E1940_cardFile[i].unk180 >= 0) {
             P->len = 9;
             P->code = 0x2D;
-            P->clut = D_8013AFD4[i + 0xB].clut;
+            P->clut = D_8013AFD4_fileScreenTex[i + 0xB].clut;
             P->tpage = 0x87;
             P->x0 = 0x120;
             P->y0 = i * 48 + 0x20;
@@ -118,14 +118,14 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
             P->y2 = i * 48 + 0x40;
             P->x3 = 0x160;
             P->y3 = i * 48 + 0x40;
-            P->u0 = D_8013AFD4[i + 0xB].u;
-            P->v0 = D_8013AFD4[i + 0xB].v;
-            P->u1 = D_8013AFD4[i + 0xB].u + 0x3F;
-            P->v1 = D_8013AFD4[i + 0xB].v;
-            P->u2 = D_8013AFD4[i + 0xB].u;
-            P->v2 = D_8013AFD4[i + 0xB].v + 0x1F;
-            P->u3 = D_8013AFD4[i + 0xB].u + 0x3F;
-            P->v3 = D_8013AFD4[i + 0xB].v + 0x1F;
+            P->u0 = D_8013AFD4_fileScreenTex[i + 0xB].u;
+            P->v0 = D_8013AFD4_fileScreenTex[i + 0xB].v;
+            P->u1 = D_8013AFD4_fileScreenTex[i + 0xB].u + 0x3F;
+            P->v1 = D_8013AFD4_fileScreenTex[i + 0xB].v;
+            P->u2 = D_8013AFD4_fileScreenTex[i + 0xB].u;
+            P->v2 = D_8013AFD4_fileScreenTex[i + 0xB].v + 0x1F;
+            P->u3 = D_8013AFD4_fileScreenTex[i + 0xB].u + 0x3F;
+            P->v3 = D_8013AFD4_fileScreenTex[i + 0xB].v + 0x1F;
             OTADD();
             D_800EC410_game.prim += sizeof(PolyFT4);
         }
@@ -133,7 +133,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
     for (i = 0; i < 15; i++) {
         P->len = 9;
         P->code = 0x2D;
-        P->clut = D_8013AFD4[2].clut;
+        P->clut = D_8013AFD4_fileScreenTex[2].clut;
         P->tpage = 8;
         P->x0 = 0x118;
         P->y0 = i * 16;
@@ -143,14 +143,14 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
         P->y2 = i * 16 + 0x10;
         P->x3 = 0x168;
         P->y3 = i * 16 + 0x10;
-        P->u0 = D_8013AFD4[2].u;
-        P->v0 = D_8013AFD4[2].v;
-        P->u1 = D_8013AFD4[2].u + 0x4F;
-        P->v1 = D_8013AFD4[2].v;
-        P->u2 = D_8013AFD4[2].u;
-        P->v2 = D_8013AFD4[2].v + 0xF;
-        P->u3 = D_8013AFD4[2].u + 0x4F;
-        P->v3 = D_8013AFD4[2].v + 0xF;
+        P->u0 = D_8013AFD4_fileScreenTex[2].u;
+        P->v0 = D_8013AFD4_fileScreenTex[2].v;
+        P->u1 = D_8013AFD4_fileScreenTex[2].u + 0x4F;
+        P->v1 = D_8013AFD4_fileScreenTex[2].v;
+        P->u2 = D_8013AFD4_fileScreenTex[2].u;
+        P->v2 = D_8013AFD4_fileScreenTex[2].v + 0xF;
+        P->u3 = D_8013AFD4_fileScreenTex[2].u + 0x4F;
+        P->v3 = D_8013AFD4_fileScreenTex[2].v + 0xF;
         OTADD();
         D_800EC410_game.prim += sizeof(PolyFT4);
     }

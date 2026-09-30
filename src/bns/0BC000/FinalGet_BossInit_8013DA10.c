@@ -44,9 +44,9 @@ typedef struct {
 
 extern s16 D_800E6A7E_zako0Status;
 extern u8 D_800AF920_stageActorOff;
-extern Actor D_80142338[];
-extern Start D_80141CC0;
-extern State D_80142320;
+extern Actor D_80142338_boss[];
+extern Start D_80141CC0_teleportPoints;
+extern State D_80142320_bossCtl;
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void FinalGet_BindModel_8013D000(s32, Actor *, u8 *);
@@ -68,11 +68,11 @@ void FinalGet_BossInit_8013DA10(void) {
         D_800AF920_stageActorOff = 1;
         return;
     }
-    for (i = 0, p = D_80142338; i < 1; i++, p++) {
+    for (i = 0, p = D_80142338_boss; i < 1; i++, p++) {
         FinalGet_BindModel_8013D000(i, p, p->unk74);
-        p->x = D_80141CC0.x;
-        p->y = D_80141CC0.y;
-        p->z = D_80141CC0.z;
+        p->x = D_80141CC0_teleportPoints.x;
+        p->y = D_80141CC0_teleportPoints.y;
+        p->z = D_80141CC0_teleportPoints.z;
         p->unk88 = 1;
         p->unk86 = 0;
         p->unk7E = 4;
@@ -95,8 +95,8 @@ void FinalGet_BossInit_8013DA10(void) {
     FinalGet_FloorDebrisClear_801407BC();
     FinalGet_LoopSEInit_8013D9A8();
     FinalGet_ChargeLinesClear_8013EE9C();
-    D_80142320.unk0 = 1;
-    D_80142320.unk8 = 0;
-    D_80142320.unk3 = 1;
-    D_80142320.unkE = 100;
+    D_80142320_bossCtl.unk0 = 1;
+    D_80142320_bossCtl.unk8 = 0;
+    D_80142320_bossCtl.unk3 = 1;
+    D_80142320_bossCtl.unkE = 100;
 }

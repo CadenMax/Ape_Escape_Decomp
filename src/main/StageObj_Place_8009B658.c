@@ -2,6 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 #include "stageobj.h"
+#include "gadget.h"
 
 typedef struct Struct80090FEC {
     s16 unk0;
@@ -14,7 +15,7 @@ typedef struct Struct80090FEC {
 
 extern Game D_800EC410_game;
 extern StageObj *D_800B4E84_stageObj;
-extern s32 D_800F51E0_gadgets[4];
+extern Gadgets D_800F51E0_gadgets;
 
 extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
@@ -49,13 +50,13 @@ void StageObj_Place_8009B658(s32 arg0, s32 arg1, s32 arg2, Struct80090FEC *arg3)
 
     switch (arg0) {
     case 1:
-        D_800F51E0_gadgets[0] |= 4;
+        D_800F51E0_gadgets.stageObjFlags |= 4;
         ptr->roomObj->sizeX = 0x80;
         ptr->roomObj->sizeY = 0xC0;
         ptr->roomObj->sizeZ = 0x80;
         break;
     case 2:
-        D_800F51E0_gadgets[0] |= 8;
+        D_800F51E0_gadgets.stageObjFlags |= 8;
         ptr->roomObj->sizeX = 0x80;
         ptr->roomObj->sizeY = 0x80;
         ptr->roomObj->sizeZ = 0x80;

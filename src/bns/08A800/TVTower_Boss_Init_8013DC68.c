@@ -60,11 +60,11 @@ typedef struct Obj2 {
     s16 unk4A;
 } Obj2;
 
-extern State D_80143EF8;
+extern State D_80143EF8_bossCtl;
 extern Game D_800EC410_game;
 extern u8 D_800AF920_stageActorOff;
 extern s16 D_800E6A7E_zako0Status[];
-extern Obj D_80143D70[];
+extern Obj D_80143D70_bossActors[];
 
 extern s32 Save_ProgressByte_8009648C(s32);
 extern void TVTower_BindActorModel_8013D1F0(s32, Obj *, u8 *);
@@ -84,7 +84,7 @@ void TVTower_Boss_Init_8013DC68(void) {
     Obj *o;
     s32 i;
 
-    st = &D_80143EF8;
+    st = &D_80143EF8_bossCtl;
     st->unkC = 1;
     hdr = D_800EC410_game.zakoData;
     if (Save_ProgressByte_8009648C(0) == 5) {
@@ -92,7 +92,7 @@ void TVTower_Boss_Init_8013DC68(void) {
         return;
     }
     i = 0;
-    o = D_80143D70;
+    o = D_80143D70_bossActors;
     D_800E6A7E_zako0Status[0] = 0;
     st->unk3 = 0;
     st->unk2 = 0;

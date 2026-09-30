@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct Unk8 {
     u8 b[8];
@@ -63,15 +64,15 @@ typedef struct {
     s16 unk10;
 } Unk801389F4;
 
-extern Unk8 D_801388C0;
+extern Unk8 D_801388C0_clearRect;
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
 extern Ctl D_80138CE0;
-extern Unk801389F4 D_801389F4;
-extern s16 D_801389F0;
-extern s16 D_80138A04;
+extern Unk801389F4 D_801389F4_loadList;
+extern s16 D_801389F0_state;
+extern s16 D_80138A04_gadgetFile;
 extern s32 D_80138D28;
-extern u8 D_800F51E0_gadgets[];
+extern Gadgets D_800F51E0_gadgets;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -104,7 +105,7 @@ s32 NewGadget_Main_80136208(void) {
     s32 k;
     s32 j;
 
-    sp10 = D_801388C0;
+    sp10 = D_801388C0_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0);
@@ -124,50 +125,50 @@ s32 NewGadget_Main_80136208(void) {
     case 6:
         D_800EC410_game.room = 0x5C;
         D_80138CE0.unk48 = 2;
-        D_80138A04 = 0x30;
+        D_80138A04_gadgetFile = 0x30;
         D_80138CE0.unk4C = 0x19;
         break;
     case 15:
         D_800EC410_game.room = 0x5D;
         D_80138CE0.unk48 = 3;
-        D_800F51E0_gadgets[0xA1] = 7;
-        D_800F51E0_gadgets[0xA2] = 3;
-        D_80138A04 = 0x31;
+        D_800F51E0_gadgets.slingAmmoA = 7;
+        D_800F51E0_gadgets.slingAmmoB = 3;
+        D_80138A04_gadgetFile = 0x31;
         D_80138CE0.unk4C = 0x1A;
         break;
     case 20:
         D_800EC410_game.room = 0x5E;
         D_80138CE0.unk48 = 4;
-        D_80138A04 = 0x32;
+        D_80138A04_gadgetFile = 0x32;
         D_80138CE0.unk4C = 0x1B;
         break;
     case 30:
         D_800EC410_game.room = 0x60;
         D_80138CE0.unk48 = 6;
-        D_80138A04 = 0x33;
+        D_80138A04_gadgetFile = 0x33;
         D_80138CE0.unk4C = 0x1C;
         break;
     case 53:
         D_800EC410_game.room = 0x61;
         D_80138CE0.unk48 = 7;
-        D_801389F4.unk8 = 0x24;
-        D_801389F4.unk10 = 0x34;
+        D_801389F4_loadList.unk8 = 0x24;
+        D_801389F4_loadList.unk10 = 0x34;
         D_80138CE0.unk4C = 0x1D;
         break;
     default:
         D_800EC410_game.room = 0x5F;
         D_80138CE0.unk48 = 5;
-        D_80138A04 = 0x35;
+        D_80138A04_gadgetFile = 0x35;
         D_80138CE0.unk4C = 0x1E;
         break;
     }
-    Load_StartList_80011194(&D_801389F4);
+    Load_StartList_80011194(&D_801389F4_loadList);
     D_800EC410_game.bufIdx = 0;
     D_80138CE0.unk4 = 0x3FDF;
     D_80138CE0.unk6 = 0x26;
     D_80138CE0.unkC = 0x20;
     D_80138CE0.unk14 = -0x1000;
-    D_801389F0 = 0;
+    D_801389F0_state = 0;
     D_80138CE0.unk10 = 0;
     D_80138CE0.unk12 = 0;
     D_80138CE0.unk18 = 0;
@@ -192,7 +193,7 @@ s32 NewGadget_Main_80136208(void) {
         }
         func_800286EC(0);
         func_8002E540(2);
-        switch (D_801389F0) {
+        switch (D_801389F0_state) {
         case 1:
             k = D_80138CE0.unk28;
             if (k == 0) {
@@ -211,7 +212,7 @@ s32 NewGadget_Main_80136208(void) {
                 func_80028D50(&D_800EC410_game.db[(s16)(D_80138CE0.unk2C ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1; // DRAWENV isbg
                 D_800EC410_game.db[0].draw.isbg = 1; // DRAWENV isbg
-                D_801389F0 = k;
+                D_801389F0_state = k;
             }
             break;
         case 3:
@@ -229,7 +230,7 @@ s32 NewGadget_Main_80136208(void) {
             } else if (j == 2) {
                 func_80028F1C(&D_800EC410_game.db[D_80138CE0.unk2C].disp);
                 func_80028D50(&D_800EC410_game.db[(s16)(D_80138CE0.unk2C ^ 1)].draw);
-                D_801389F0 = 4;
+                D_801389F0_state = 4;
             }
             break;
         default:
@@ -239,7 +240,7 @@ s32 NewGadget_Main_80136208(void) {
         }
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
-    } while (D_801389F0 != 4);
+    } while (D_801389F0_state != 4);
     func_800286EC(0);
     func_8002E540(0);
     Cd_StopXA_8001231C();

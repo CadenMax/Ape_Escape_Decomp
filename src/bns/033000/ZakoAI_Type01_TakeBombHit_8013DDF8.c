@@ -6,8 +6,8 @@ typedef struct Unk88 {
     u16 unk8;
 } Unk88;
 
-extern s32 D_80141158;
-extern s32 D_80141160;
+extern s32 D_80141158_type01BombHit;
+extern s32 D_80141160_type01StopAngle;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -16,7 +16,7 @@ void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *arg0) {
     s32 count;
     u8 next;
 
-    if ((D_80141158 != 0) && (arg0->state != 2)) {
+    if ((D_80141158_type01BombHit != 0) && (arg0->state != 2)) {
         p = (Unk88 *)arg0->animTable;
         count = arg0->life;
         arg0->state = 2;
@@ -27,10 +27,10 @@ void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *arg0) {
             next = count - 1;
             arg0->life = next;
             if (next == 0) {
-                D_80141160 = (arg0->orbitAngle + 0x800) % 0x1000;
+                D_80141160_type01StopAngle = (arg0->orbitAngle + 0x800) % 0x1000;
                 Obj_PlaySE_80055424(arg0, 0x4E);
             }
         }
     }
-    D_80141158 = 0;
+    D_80141158_type01BombHit = 0;
 }

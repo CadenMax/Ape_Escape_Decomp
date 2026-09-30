@@ -8,7 +8,7 @@ typedef struct {
 } TRect;
 
 extern volatile u32 *D_80139478;
-extern char D_80138EDC[];
+extern char D_80138EDC_strTimPmode[];
 
 extern void func_8002AE38(TRect *rect, volatile u32 *data);
 extern void func_800A3800(char *fmt, u32 arg);
@@ -43,13 +43,13 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void) {
                     p += (*p >> 2);
                     func_8002AE38(&rect1, p + 3);
                 } else {
-                    func_800A3800(D_80138EDC, *p);
+                    func_800A3800(D_80138EDC_strTimPmode, *p);
                 }
             } else {
-                func_800A3800(D_80138EDC, *p);
+                func_800A3800(D_80138EDC_strTimPmode, *p);
             }
         } else {
-            func_800A3800(D_80138EDC, *p);
+            func_800A3800(D_80138EDC_strTimPmode, *p);
         }
     }
     func_800286EC(0);

@@ -10,8 +10,8 @@ typedef struct Obj80140B80 {
     s16 unk22;
 } Obj80140B80;
 
-extern Obj80140B80 D_80140B80;
-extern SVECTOR D_80140BB8;
+extern Obj80140B80 D_80140B80_type07BackCollider;
+extern SVECTOR D_80140BB8_type07BackTarget;
 extern u8 D_800E78A5;
 extern void Zako_DebugDrawBox_800590EC(Obj80140B80 *, s32, s32);
 
@@ -33,16 +33,16 @@ void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *arg0) {
         arg0->flags.w = flags | 0x2000;
     }
 
-    D_80140BB8.vx = (a->vx + b->vx) / 2;
-    D_80140B80.x = D_80140BB8.vx;
-    D_80140BB8.vy = (a->vy + b->vy) / 2;
-    D_80140B80.y = D_80140BB8.vy;
-    D_80140BB8.vz = (a->vz + b->vz) / 2;
-    D_80140B80.unk20 = 0x96;
-    D_80140B80.unk22 = 0x12C;
-    D_80140B80.z = D_80140BB8.vz;
+    D_80140BB8_type07BackTarget.vx = (a->vx + b->vx) / 2;
+    D_80140B80_type07BackCollider.x = D_80140BB8_type07BackTarget.vx;
+    D_80140BB8_type07BackTarget.vy = (a->vy + b->vy) / 2;
+    D_80140B80_type07BackCollider.y = D_80140BB8_type07BackTarget.vy;
+    D_80140BB8_type07BackTarget.vz = (a->vz + b->vz) / 2;
+    D_80140B80_type07BackCollider.unk20 = 0x96;
+    D_80140B80_type07BackCollider.unk22 = 0x12C;
+    D_80140B80_type07BackCollider.z = D_80140BB8_type07BackTarget.vz;
 
     if (D_800E78A5 >= 2) {
-        Zako_DebugDrawBox_800590EC(&D_80140B80, 0x96, 0x12C);
+        Zako_DebugDrawBox_800590EC(&D_80140B80_type07BackCollider, 0x96, 0x12C);
     }
 }

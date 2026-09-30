@@ -14,9 +14,9 @@ typedef struct {
 } Tpage;
 
 extern Game D_800EC410_game;
-extern s32 D_8013FB50;
-extern u8 D_8013FB54[];
-extern s16 D_8013AF8E;
+extern s32 D_8013FB50_pocketMenuCursor;
+extern u8 D_8013FB54_pocketMenuEnabled[];
+extern s16 D_8013AF8E_fadeState;
 extern s32 D_800E5548_padRepeat;
 
 extern void MemCard_PocketDrawMenu_8013FE14(s32, u8 *);
@@ -28,7 +28,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 MemCard_ConfirmPressed_8013A418(void);
 
 s32 MemCard_PocketMenuUpdate_8013F838(void) {
-    MemCard_PocketDrawMenu_8013FE14(D_8013FB50, D_8013FB54);
+    MemCard_PocketDrawMenu_8013FE14(D_8013FB50_pocketMenuCursor, D_8013FB54_pocketMenuEnabled);
     MemCard_DrawIcon_80139484(0, 0xFE, 0xD8);
     MemCard_DrawIcon_80139484(1, 0x112, 0xD8);
     ((Tpage *)D_800EC410_game.prim)->len = 1;
@@ -40,29 +40,29 @@ s32 MemCard_PocketMenuUpdate_8013F838(void) {
         setaddr24(D_800EC410_game.prim, t);
     }
     D_800EC410_game.prim += sizeof(Tpage);
-    func_8013FA28(D_8013FB50 - 2);
+    func_8013FA28(D_8013FB50_pocketMenuCursor - 2);
     MemCard_DrawMainWindow_80139A54(4);
     MemCard_DrawBackground_80139A80();
 
-    if (D_8013AF8E != 1) {
+    if (D_8013AF8E_fadeState != 1) {
         return 0;
     }
     if (D_800E5548_padRepeat == 0x1000) {
         Sound_PlaySE_800878D0(0);
-        D_8013FB50 -= 1;
-        if (D_8013FB50 < 2) {
-            D_8013FB50 = 4;
+        D_8013FB50_pocketMenuCursor -= 1;
+        if (D_8013FB50_pocketMenuCursor < 2) {
+            D_8013FB50_pocketMenuCursor = 4;
         }
     }
     if (D_800E5548_padRepeat == 0x4000) {
         Sound_PlaySE_800878D0(0);
-        D_8013FB50 += 1;
-        if (D_8013FB50 >= 5) {
-            D_8013FB50 = 2;
+        D_8013FB50_pocketMenuCursor += 1;
+        if (D_8013FB50_pocketMenuCursor >= 5) {
+            D_8013FB50_pocketMenuCursor = 2;
         }
     }
     if (MemCard_ConfirmPressed_8013A418() != 0) {
-        switch (D_8013FB50) {
+        switch (D_8013FB50_pocketMenuCursor) {
         case 2:
             Sound_PlaySE_800878D0(3);
             return -1;

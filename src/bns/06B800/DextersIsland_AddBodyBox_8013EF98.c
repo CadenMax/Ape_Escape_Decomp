@@ -20,13 +20,13 @@ typedef struct Entry {
     s32 unk34;
 } Entry;
 
-extern Entry D_80143780[];
+extern Entry D_80143780_bodyBoxes[];
 extern void Collision_Set_80071EA4(s32, Entry *, Zako *);
 
 void DextersIsland_AddBodyBox_8013EF98(Zako *actor, s32 idx) {
     Entry *e;
 
-    e = &D_80143780[idx];
+    e = &D_80143780_bodyBoxes[idx];
     e->unk00 = actor->posX;
     e->unk04 = actor->posY;
     e->unk08 = actor->posZ;

@@ -39,9 +39,9 @@ extern Game D_800EC410_game;
 extern Base D_800E7940_rideCar;
 extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
-extern s16 D_801434CC;
-extern s16 D_801434CE;
-extern s16 D_801434D0;
+extern s16 D_801434CC_crashed;
+extern s16 D_801434CE_crashPitch;
+extern s16 D_801434D0_crashRoll;
 extern s32 D_800E7958;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
@@ -89,7 +89,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vx = 0;
             rot.vy = 0;
             rot.vz = 0;
-            if (D_801434CC == 0) {
+            if (D_801434CC_crashed == 0) {
                 if (D_800E7940_rideCar.unk14 != 0) {
                     rot.vz = ((D_800E7940_rideCar.unk14 * 30 / 128) << 12) / 360;
                 }
@@ -97,10 +97,10 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
                     rot.vx = D_800E7940_rideCar.unk18;
                 }
             } else {
-                rot.vz = (D_801434D0 << 12) / 360;
-                rot.vx = (D_801434CE << 12) / 360;
-                D_801434D0 += 30;
-                D_801434CE += 10;
+                rot.vz = (D_801434D0_crashRoll << 12) / 360;
+                rot.vx = (D_801434CE_crashPitch << 12) / 360;
+                D_801434D0_crashRoll += 30;
+                D_801434CE_crashPitch += 10;
             }
             func_8002FCE0(&rot, &m1);
             func_80031380(m, &m1);

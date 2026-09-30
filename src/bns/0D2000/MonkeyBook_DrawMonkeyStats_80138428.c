@@ -34,14 +34,14 @@ typedef struct {
     u8 text[0x20];
 } Label;
 
-extern s16 D_801391B0;
+extern s16 D_801391B0_cursor;
 extern Slot D_80139368[];
-extern Label D_80138EF0[];
-extern u8 D_801391E0[];
+extern Label D_80138EF0_statLabels[];
+extern u8 D_801391E0_digitGlyphs[];
 extern Game D_800EC410_game;
 extern PolyG4 *D_800EC414_gamePrim;
-extern s32 D_80139330;
-extern s32 D_80139334;
+extern s32 D_80139330_statGlow;
+extern s32 D_80139334_statGlowDir;
 
 extern s32 MonkeyBook_TextWidth_80136120(void *);
 extern void MonkeyBook_DrawText_80136000(void *, s32, s32, s32);
@@ -60,28 +60,28 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s32 c;
     s32 c2;
 
-    obj = D_80139368[D_801391B0].ptr;
+    obj = D_80139368[D_801391B0_cursor].ptr;
     v = (s16)obj->unk1C;
     k = v / 1000;
     MonkeyBook_DrawText_80136000(obj->unk5E, 0x10B - MonkeyBook_TextWidth_80136120(obj->unk5E) / 2, 0x50, 0);
     MonkeyBook_DrawText_80136000(obj->unk6A, 0xC6 - MonkeyBook_TextWidth_80136120(obj->unk6A) / 2, 0xD8, 0);
-    MonkeyBook_DrawText_80136000(D_80138EF0[0].text, D_80138EF0[0].x, D_80138EF0[0].y, 0);
-    MonkeyBook_DrawText_80136000(D_80138EF0[1].text, D_80138EF0[1].x, D_80138EF0[1].y, 0);
-    MonkeyBook_DrawText_80136000(D_80138EF0[2].text, D_80138EF0[2].x, D_80138EF0[2].y, 0);
-    MonkeyBook_DrawText_80136000(D_80138EF0[3].text, D_80138EF0[3].x, D_80138EF0[3].y, 0);
-    s[0] = D_801391E0[k];
+    MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[0].text, D_80138EF0_statLabels[0].x, D_80138EF0_statLabels[0].y, 0);
+    MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[1].text, D_80138EF0_statLabels[1].x, D_80138EF0_statLabels[1].y, 0);
+    MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[2].text, D_80138EF0_statLabels[2].x, D_80138EF0_statLabels[2].y, 0);
+    MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[3].text, D_80138EF0_statLabels[3].x, D_80138EF0_statLabels[3].y, 0);
+    s[0] = D_801391E0_digitGlyphs[k];
     s[1] = 0;
     MonkeyBook_DrawText_80136000(s, 0x150, 0x74, 0);
     p = D_800EC414_gamePrim;
-    if (D_80139334 == 1) {
-        D_80139330 += 4;
-        if (D_80139330 > 0xD0) {
-            D_80139334 = -1;
+    if (D_80139334_statGlowDir == 1) {
+        D_80139330_statGlow += 4;
+        if (D_80139330_statGlow > 0xD0) {
+            D_80139334_statGlowDir = -1;
         }
     } else {
-        D_80139330 -= 4;
-        if (D_80139330 < 0) {
-            D_80139334 = 1;
+        D_80139330_statGlow -= 4;
+        if (D_80139330_statGlow < 0) {
+            D_80139334_statGlowDir = 1;
         }
     }
     for (i = 0; i < 3; i++) {
@@ -99,8 +99,8 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
                 c = 0;
                 c2 = 0;
             } else {
-                c = 0xF0 - D_80139330;
-                c2 = D_80139330 + 0x20;
+                c = 0xF0 - D_80139330_statGlow;
+                c2 = D_80139330_statGlow + 0x20;
             }
             if (i == 0) {
                 p->r0 = 0; p->g0 = 0; p->b0 = c;

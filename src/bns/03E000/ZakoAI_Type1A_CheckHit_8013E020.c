@@ -25,7 +25,7 @@ typedef struct {
     u8 unk1;
 } Lives;
 
-extern D_801413F0_s D_801413F0;
+extern D_801413F0_s D_801413F0_type20Stack;
 extern Lives D_800E7860_zakoGen;
 
 extern Target *Collision_GetShape_800721D0(s32);
@@ -40,10 +40,10 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
     if (arg0->state == 1 || arg0->state == 2) {
         return;
     }
-    if (D_801413F0.unk04 != 0) {
+    if (D_801413F0_type20Stack.unk04 != 0) {
         return;
     }
-    if (D_801413F0.unk00 == 2) {
+    if (D_801413F0_type20Stack.unk00 == 2) {
         return;
     }
     if ((arg0->contact >> 28) != 0xB) {
@@ -56,16 +56,16 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *arg0) {
     Zako_TakeDamage_800525C0(arg0, t);
     if (arg0->life == 0) {
         Zako_ApplyKnockback_8005242C(arg0, t);
-        D_801413F0.unk00 = 2;
-        D_801413F0.unk08 = 0;
-        D_801413F0.unk0C = 0;
+        D_801413F0_type20Stack.unk00 = 2;
+        D_801413F0_type20Stack.unk08 = 0;
+        D_801413F0_type20Stack.unk0C = 0;
         D_800E7860_zakoGen.unk1--;
     } else {
-        D_801413F0.unk00 = 1;
+        D_801413F0_type20Stack.unk00 = 1;
     }
-    D_801413F0.unk10 = arg0->unk8F;
-    D_801413F0.unk04 = 0x14;
-    D_801413F0.unk14 = 1;
+    D_801413F0_type20Stack.unk10 = arg0->unk8F;
+    D_801413F0_type20Stack.unk04 = 0x14;
+    D_801413F0_type20Stack.unk14 = 1;
     arg0->hitFlash = 0x14;
     Zako_SpawnHitEffect_800573C0(arg0, (s16)(t->unk0 - arg0->posX), (s16)(t->unk4 - arg0->posY), (s16)(t->unk8 - arg0->posZ));
     Obj_PlaySE_80055424(arg0, 0x15);

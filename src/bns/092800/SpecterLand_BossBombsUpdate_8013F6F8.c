@@ -28,11 +28,11 @@ typedef struct {
 } Spark;
 
 extern Tbl D_80141394;
-extern Spark D_801418A0[8];
+extern Spark D_801418A0_bombs[8];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141640[];
-extern u8 D_80142260[];
+extern u8 D_80141640_fxScripts[];
+extern u8 D_80142260_bossBody[];
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -52,7 +52,7 @@ void SpecterLand_BossBombsUpdate_8013F6F8(void) {
 
     t = D_80141394;
     i = 0;
-    p = D_801418A0;
+    p = D_801418A0_bombs;
     for (; i < 8; i++, p++) {
         if (p->unk84 != 0) {
             if (p->z >= -0x1917 || D_800EC2A0_player.posZ - 0x400 < p->z) {
@@ -82,11 +82,11 @@ void SpecterLand_BossBombsUpdate_8013F6F8(void) {
             b.vx = p->x;
             b.vy = p->y;
             b.vz = p->z + 0x20;
-            Effect_SpawnFrom_8006974C(0xCC, &b, D_80141640, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &b, D_80141640_fxScripts, 0);
             p->unk74 = p->x;
             p->unk76 = p->y;
             p->unk78 = p->z;
-            SpecterLand_AddHitSphere_8013D890(p->unk70, D_80142260, 0x50, 0x200);
+            SpecterLand_AddHitSphere_8013D890(p->unk70, D_80142260_bossBody, 0x50, 0x200);
             func_80030200(&p->unk88, p->unk60);
             p->unk5C = 0;
             SpecterLand_DrawModel_8013D63C(p, &t, 0);

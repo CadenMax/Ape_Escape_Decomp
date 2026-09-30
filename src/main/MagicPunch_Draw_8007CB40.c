@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "gadget.h"
 
 typedef struct UnkArgSub { s32 x; } UnkArgSub;
 
@@ -15,13 +16,6 @@ typedef struct UnkE9D20 {
     s32 unk0[8];
 } UnkE9D20;
 
-typedef struct StructF51E0 {
-    s8 unk0[0xC];
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-} StructF51E0;
-
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_80030E80(MATRIX *, VECTOR *);
@@ -31,7 +25,7 @@ extern void func_80031960(SVECTOR *, VECTOR *, VECTOR *);
 extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, UnkE9D20 *, s32 *);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
-extern StructF51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern MATRIX D_800E7980_viewMatrix;
 extern UnkArg80039E70 D_800EC170;
 extern UnkArg80039E70 D_800EC1C0;
@@ -67,9 +61,9 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     func_8002FB50(&m1);
     func_80031960(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
     if (arg2 != 0) {
-        D_800F51E0_gadgets.unkC = m2.t[0];
-        D_800F51E0_gadgets.unkE = m2.t[1];
-        D_800F51E0_gadgets.unk10 = m2.t[2];
+        D_800F51E0_gadgets.u.magicPunch.fist.vx = m2.t[0];
+        D_800F51E0_gadgets.u.magicPunch.fist.vy = m2.t[1];
+        D_800F51E0_gadgets.u.magicPunch.fist.vz = m2.t[2];
     }
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
     Model_ProjectRigid_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0_projVerts);

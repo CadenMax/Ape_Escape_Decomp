@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s16 D_8013AF7E;
+extern s16 D_8013AF7E_state;
 
 extern void MemCard_PocketDrawIcons_8013E458(void);
 extern void MemCard_PocketDrawCounts_8013E628(void);
@@ -12,7 +12,7 @@ extern void MemCard_DrawBackground_80139A80(void);
 s32 MemCard_PocketDrawTransferScreen_8013E2B0(void) {
     MemCard_PocketDrawIcons_8013E458();
     MemCard_PocketDrawCounts_8013E628();
-    if (D_8013AF7E == 0x1D) {
+    if (D_8013AF7E_state == 0x1D) {
         MemCard_PocketDrawButtonIcons_8013EC08();
         MemCard_PocketDrawButtonLabels_8013FED0();
     }

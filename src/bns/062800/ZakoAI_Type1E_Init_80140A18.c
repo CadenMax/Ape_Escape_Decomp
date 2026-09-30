@@ -6,10 +6,10 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void TrickCastle_InitFxSlots_8013D13C(void);
-extern s32 D_80145D20;
-extern s32 D_80145D24;
-extern s32 D_80145D28;
-extern s32 D_80145D38;
+extern s32 D_80145D20_type1EPhase;
+extern s32 D_80145D24_type1EPowerTimer;
+extern s32 D_80145D28_type1EFlinch;
+extern s32 D_80145D38_type1ECharged;
 
 void ZakoAI_Type1E_Init_80140A18(Zako *arg0) {
     arg0->shadowSize = 0xFA;
@@ -26,10 +26,10 @@ void ZakoAI_Type1E_Init_80140A18(Zako *arg0) {
     arg0->flags.w = arg0->flags.w | 0x2000;
     arg0->attach0 = Zako_AllocAttachPoint_80057160(arg0, 0x12, 0x135);
     arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 0x12, 0x12E);
-    D_80145D20 = 0;
-    D_80145D24 = 0;
-    D_80145D38 = 0;
-    D_80145D28 = 1;
+    D_80145D20_type1EPhase = 0;
+    D_80145D24_type1EPowerTimer = 0;
+    D_80145D38_type1ECharged = 0;
+    D_80145D28_type1EFlinch = 1;
     Zako_DisableCollision_80051E54(arg0);
     if (arg0->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(arg0, 0);

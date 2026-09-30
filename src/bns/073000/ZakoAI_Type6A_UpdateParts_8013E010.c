@@ -22,7 +22,7 @@ typedef struct Obj {
     s16 active;
 } Obj;
 
-extern Obj D_80141908[7];
+extern Obj D_80141908_type6AParts[7];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -40,7 +40,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *arg0) {
     s32 i;
     Obj *base;
 
-    base = D_80141908;
+    base = D_80141908_type6AParts;
     for (i = 0; i < 7; i++) {
         Obj *o = base + i;
 

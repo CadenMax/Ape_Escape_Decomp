@@ -36,12 +36,12 @@ extern Tally D_8013FD80;
 extern State D_8013F420;
 extern Game D_800EC410_game;
 extern s32 D_8013FCAC;
-extern u8 D_8013EFE0[];
-extern u8 D_8013EFE8[];
-extern u8 D_8013EFEC[];
-extern u8 D_8013EFF4[];
+extern u8 D_8013EFE0_strBonus[];
+extern u8 D_8013EFE8_strX[];
+extern u8 D_8013EFEC_strLevel[];
+extern u8 D_8013EFF4_strScore[];
 extern u8 T_8013EAD0[];
-extern u8 D_8013EAEC[];
+extern u8 D_8013EAEC_str2P[];
 
 extern void GalaxyMonkey_DrawPressToSkip_8013DB28(s32, s32);
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
@@ -73,7 +73,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
     }
     if (D_8013FD80.t < 0x7BC) {
         GalaxyMonkey_SetTextPalette_80138390(2);
-        GalaxyMonkey_DrawText_801383A8(0xA2, 0x34, D_8013EFE0, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0xA2, 0x34, D_8013EFE0_strBonus, 0x808080);
         n = D_8013FC38.pl[0].n;
         if (n < 10) {
             buf[0] = n + '0';
@@ -106,8 +106,8 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
             GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, T_8013EAD0, 0x808080);
             GalaxyMonkey_SetTextPalette_80138390(2);
             GalaxyMonkey_DrawLifeIcon_8013B484(0x50, 0x54);
-            GalaxyMonkey_DrawSmallText_8013850C(0x70, 0x64, D_8013EFE8, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x50, 0x76, D_8013EFEC, 0x808080);
+            GalaxyMonkey_DrawSmallText_8013850C(0x70, 0x64, D_8013EFE8_strX, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x50, 0x76, D_8013EFEC_strLevel, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x80, 0x60, buf + 10, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x98, 0x76, buf, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0xDC, 0x60, buf + 0x1E, 0x808080);
@@ -136,11 +136,11 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
         }
         if (D_8013F420.unk24 & 2) {
             GalaxyMonkey_SetTextPalette_80138390(1);
-            GalaxyMonkey_DrawText_801383A8(0xB4, 0x8C, D_8013EAEC, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xB4, 0x8C, D_8013EAEC_str2P, 0x808080);
             GalaxyMonkey_SetTextPalette_80138390(2);
             GalaxyMonkey_DrawLifeIcon_8013B484(0x50, 0x96);
-            GalaxyMonkey_DrawSmallText_8013850C(0x70, 0xA6, D_8013EFE8, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x50, 0xB8, D_8013EFEC, 0x808080);
+            GalaxyMonkey_DrawSmallText_8013850C(0x70, 0xA6, D_8013EFE8_strX, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x50, 0xB8, D_8013EFEC_strLevel, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x80, 0xA2, buf + 20, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x98, 0xB8, buf + 5, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0xDC, 0xA2, buf + 0x28, 0x808080);
@@ -190,7 +190,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
         }
     } else {
     GalaxyMonkey_SetTextPalette_80138390(2);
-    GalaxyMonkey_DrawText_801383A8(0xA2, 0x34, D_8013EFF4, 0x808080);
+    GalaxyMonkey_DrawText_801383A8(0xA2, 0x34, D_8013EFF4_strScore, 0x808080);
     if (D_8013F420.unk24 & 1) {
         GalaxyMonkey_SetTextPalette_80138390(0);
         GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, T_8013EAD0, 0x808080);
@@ -198,7 +198,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
     }
     if (D_8013F420.unk24 & 2) {
         GalaxyMonkey_SetTextPalette_80138390(1);
-        GalaxyMonkey_DrawText_801383A8(0xB4, 0x8C, D_8013EAEC, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0xB4, 0x8C, D_8013EAEC_str2P, 0x808080);
         GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0xA4, D_8013FC38.pl[1].score);
     }
     if (pad & 0x60) {

@@ -23,17 +23,17 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern u16 D_801391B6;
-extern s16 D_801391B8;
+extern u16 D_801391B6_fadeState;
+extern s16 D_801391B8_fadeLevel;
 
 s32 MonkeyBook_DrawFade_80138C44(void) {
     u8 *p = D_800EC414_gamePrim;
     s32 c; s32 tp = 0x40;
 
-    if ((u16)(D_801391B6 - 3) < 2) {
-        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8 * 17;
+    if ((u16)(D_801391B6_fadeState - 3) < 2) {
+        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8_fadeLevel * 17;
     } else {
-        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8 * 255 / 30;
+        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8_fadeLevel * 255 / 30;
     }
     ((Tile *)p)->len = 3;
     ((Tile *)p)->code = 0x62;

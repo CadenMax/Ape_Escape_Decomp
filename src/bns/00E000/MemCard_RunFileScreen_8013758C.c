@@ -5,16 +5,16 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern s16 D_8013AF7A, D_8013AF78, D_8013AF7C, D_8013AF88, D_8013AF8A;
+extern s16 D_8013AF7A_actionCursor, D_8013AF78, D_8013AF7C_choosingSlot, D_8013AF88, D_8013AF8A;
 extern void MemCard_StartCheck_80137DC0(s32);
 extern void MemCard_CardThread_801382B4(void);
 extern void MemCard_ThreadStart_80141A40(void (*)(void));
 extern s32 MemCard_FileScreenUpdate_80137E34(void);
 extern Game D_800EC410_game;
-extern Unk8 D_8013A9EC;
-extern s16 D_8013AF7E;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern Unk8 D_8013A9EC_clearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -61,16 +61,16 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
     p->draw.g0 = 0;
     p->draw.b0 = 0;
 
-    D_8013AF7A = 0;
+    D_8013AF7A_actionCursor = 0;
     D_8013AF78 = 5;
-    D_8013AF7C = 0;
+    D_8013AF7C_choosingSlot = 0;
     D_8013AF88 = 0;
     D_800EC410_game.bufIdx = 0;
     D_8013AF8A = 0;
     MemCard_StartCheck_80137DC0(0);
     MemCard_ThreadStart_80141A40(MemCard_CardThread_801382B4);
-    D_8013AF8E = 0;
-    D_8013AF90 = 0x1E;
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 0x1E;
 
     while (1) {
         Pad_Update_80013254(2);
@@ -95,9 +95,9 @@ s32 MemCard_RunFileScreen_8013758C(s32 arg0) {
             case -5: var_s2 = 0; break;
             }
             /* Repeated stores preserve GCC loop-invariant scheduling. */
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
         }
         func_800286EC(0);
         func_8002E540(0);

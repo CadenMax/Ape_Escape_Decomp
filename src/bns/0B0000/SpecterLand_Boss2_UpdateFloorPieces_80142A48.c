@@ -17,11 +17,11 @@ typedef struct {
 
 extern void *D_800EC418_gameOt;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80143F00[];
-extern u8 D_80144068[];
+extern u8 D_80143F00_fxScripts[];
+extern u8 D_80144068_dustRing[];
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0_projVerts[];
-extern Particle D_80145458[];
+extern Particle D_80145458_floorPieces[];
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
@@ -40,7 +40,7 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
     s32 j;
     u16 r;
 
-    for (i = 0, p = D_80145458; i < 12; i++, p++) {
+    for (i = 0, p = D_80145458_floorPieces; i < 12; i++, p++) {
         if (p->active == 0) {
             continue;
         }
@@ -55,9 +55,9 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
         }
         if (p->pos[1] >= -0x2DFF) {
             for (j = 0; j < 16; j++) {
-                Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00_fxScripts, 0);
             }
-            Effect_SpawnRings_800702E4(p->pos, D_80144068, 1, 0, 0);
+            Effect_SpawnRings_800702E4(p->pos, D_80144068_dustRing, 1, 0, 0);
             Sound_PlaySE_800878D0(0xBA);
             SpecterLand_Boss2_RumbleStrong_8013D9DC();
             p->active = 0;

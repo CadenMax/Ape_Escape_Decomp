@@ -6,8 +6,8 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_80141160;
-extern s32 D_8014115C;
+extern s32 D_80141160_type01StopAngle;
+extern s32 D_8014115C_type01OrbitRadius;
 extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type01_Init_8013E320(Zako *);
@@ -44,7 +44,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     switch (obj->state) {
     case 1:
         ZakoAI_Type01_Orbit_8013E284(obj);
-        if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160) < 5) {
+        if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160_type01StopAngle) < 5) {
             obj->state = 5;
         }
         break;
@@ -60,7 +60,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         }
         break;
     case 3:
-        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, 7);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, 7);
         ZakoAI_Type01_AddBodyHitSphere_8013E214(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->state = 4;
@@ -73,7 +73,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         if (obj->unkA8 != 0) {
             obj->unkA8--;
         }
-        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C, obj->unkA8 >> 3);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, obj->unkA8 >> 3);
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
             obj->state = 1;
             obj->anim = 0;

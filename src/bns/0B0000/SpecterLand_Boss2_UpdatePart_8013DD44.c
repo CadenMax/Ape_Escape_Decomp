@@ -47,12 +47,12 @@ typedef struct V8 {
     u16 a, b, c, d;
 } V8;
 
-extern UnkBE8 D_80144BE8;
+extern UnkBE8 D_80144BE8_bossCtl;
 extern u16 D_80144BFA;
 extern UnkMtx D_800F48B0[];
 extern UnkMtx D_800F4810;
-extern u8 D_80143D00[];
-extern Actor D_801444F8[];
+extern u8 D_80143D00_partScale[];
+extern Actor D_801444F8_bossParts1[];
 
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Actor *, u8 *, s32);
 extern void func_800300D0(UnkMtx *, u8 *, u16 *);
@@ -63,26 +63,26 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
     UnkMtx *m;
     u8 *base;
 
-    if (D_80144BE8.unk14 != 0) {
-        if (D_80144BE8.unk16 == 0) {
-            arg0->unk2C -= D_80144BE8.unk14;
+    if (D_80144BE8_bossCtl.unk14 != 0) {
+        if (D_80144BE8_bossCtl.unk16 == 0) {
+            arg0->unk2C -= D_80144BE8_bossCtl.unk14;
         } else {
-            arg0->unk28 -= D_80144BE8.unk14;
+            arg0->unk28 -= D_80144BE8_bossCtl.unk14;
         }
-        D_80144BE8.unk14 += D_80144BE8.unk15;
-        D_80144BE8.unk15 += 8;
-        if (D_80144BE8.unk14 > 0) {
-            D_80144BE8.unk14 = 0;
+        D_80144BE8_bossCtl.unk14 += D_80144BE8_bossCtl.unk15;
+        D_80144BE8_bossCtl.unk15 += 8;
+        if (D_80144BE8_bossCtl.unk14 > 0) {
+            D_80144BE8_bossCtl.unk14 = 0;
         }
     }
 
     color = 0;
-    if (D_80144BE8.unk1C != 0) {
-        x = D_80144BE8.unk12 & 0xF;
+    if (D_80144BE8_bossCtl.unk1C != 0) {
+        x = D_80144BE8_bossCtl.unk12 & 0xF;
         if (x >= 8) {
             x = 0xF - x;
         }
-        switch (D_80144BE8.unk1D) {
+        switch (D_80144BE8_bossCtl.unk1D) {
         case 0:
             color = (((x * 12) + 1) << 16) | ((x * 3) << 10) | (x << 4);
             break;
@@ -91,7 +91,7 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
             break;
         }
     } else if (arg0->unk8E == 2 && arg0->unk8F != 2) {
-        x = D_80144BE8.unk12 & 0xF;
+        x = D_80144BE8_bossCtl.unk12 & 0xF;
         if (x >= 8) {
             x = 0xF - x;
         }
@@ -104,17 +104,17 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Actor *arg0) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Boss2_DrawPart_8013D1FC(arg0, D_80143D00, color) != 0) {
+    if (SpecterLand_Boss2_DrawPart_8013D1FC(arg0, D_80143D00_partScale, color) != 0) {
         return;
     }
 
-    if (arg0 == &D_801444F8[0] || arg0 == &D_801444F8[1] || arg0 == &D_801444F8[4] || arg0 == &D_801444F8[5]) {
+    if (arg0 == &D_801444F8_bossParts1[0] || arg0 == &D_801444F8_bossParts1[1] || arg0 == &D_801444F8_bossParts1[4] || arg0 == &D_801444F8_bossParts1[5]) {
         func_800300D0(&D_800F4810, arg0->unk10 + 0x50, &arg0->unk74);
         arg0->unk74 += D_800F4810.tx;
         arg0->unk76 += D_800F4810.ty;
         arg0->unk78 += D_800F4810.tz;
         *(V8 *)&arg0->unk7C = *(V8 *)&arg0->unk74;
-    } else if (arg0 == &D_801444F8[2] || arg0 == &D_801444F8[3]) {
+    } else if (arg0 == &D_801444F8_bossParts1[2] || arg0 == &D_801444F8_bossParts1[3]) {
         m = D_800F48B0;
         base = arg0->unk10;
         func_800300D0(m, base + 0x340, &arg0->unk74);

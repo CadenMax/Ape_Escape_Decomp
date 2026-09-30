@@ -22,9 +22,9 @@ typedef struct {
     s32 unk2C;
 } Spark;
 
-extern Spark D_8013FB90[];
+extern Spark D_8013FB90_beams[];
 extern u8 D_800B1D08[];
-extern u8 D_8013F990[];
+extern u8 D_8013F990_beamTexture[];
 
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -44,7 +44,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
     s32 d;
     SVECTOR *q;
 
-    for (i = 3, e = D_8013FB90; i >= 0; i--, e++) {
+    for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {
         if (e->state == 0) {
             continue;
         }
@@ -96,7 +96,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             break;
         }
     }
-    for (i = 3, e = D_8013FB90; i >= 0; i--, e++) {
+    for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {
         if (e->state >= 2) {
             q = pts;
             pts[0] = e->b;
@@ -106,7 +106,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 q->vz = (e->b.vz * k + e->a.vz * (16 - k)) / 16;
                 q++;
             }
-            Effect_DrawStrip_8006F430(pts, 16, D_8013F990, e->unk1A);
+            Effect_DrawStrip_8006F430(pts, 16, D_8013F990_beamTexture, e->unk1A);
             Effect_Spawn_80069918(0x2F, &e->a);
         }
     }

@@ -18,7 +18,7 @@ typedef struct EntryB {
     s16 roomIds[24];
 } EntryB;
 
-extern EntryA D_801398F4[];
+extern EntryA D_801398F4_eraLevels[];
 extern EntryB D_80138A00_eraTable[];
 
 // Per-level clear status (main's Save_LevelStatus_80096660 on the level's number). 2 was
@@ -28,5 +28,5 @@ extern EntryB D_80138A00_eraTable[];
 // 1 draws the other half of the badge texture (v 0..0xF), probably "Clear"
 // without all monkeys; not observed yet.
 void LevelSelect_ClearStatus_801383C8(s32 arg0, s32 arg1) {
-    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4[arg0].unk0[arg1].unk1]));
+    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[arg0].roomIds[D_801398F4_eraLevels[arg0].unk0[arg1].unk1]));
 }

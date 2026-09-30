@@ -5,15 +5,15 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern s32 D_8013F2B0, D_8013F2B8;
+extern s32 D_8013F2B0_pocketScreen, D_8013F2B8_transferRow;
 extern void Save_PackHeader_80095E24(void);
 extern void MemCard_PocketTransferThread_8013D784(void);
 extern void MemCard_ThreadStart_80141A40(void *);
 extern Game D_800EC410_game;
-extern Unk8 D_8013EF10;
-extern s16 D_8013AF7E;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern Unk8 D_8013EF10_pocketClearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -45,7 +45,7 @@ s32 MemCard_PocketRunTransfer_8013CB50(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013EF10;
+    sp10 = D_8013EF10_pocketClearRect;
 
 
     D_800EC410_game.db[1].draw.isbg = 1;
@@ -64,9 +64,9 @@ s32 MemCard_PocketRunTransfer_8013CB50(void) {
     D_800EC410_game.bufIdx = 0;
     MemCard_PocketStartCheck_8013D1BC();
     MemCard_ThreadStart_80141A40(MemCard_PocketTransferThread_8013D784);
-    D_8013AF90 = 0x1E;
-    D_8013AF8E = 0;
-    D_8013F2B8 = 0;
+    D_8013AF90_fadeLevel = 0x1E;
+    D_8013AF8E_fadeState = 0;
+    D_8013F2B8_transferRow = 0;
 
     while (1) {
         Pad_Update_80013254(2);
@@ -76,9 +76,9 @@ s32 MemCard_PocketRunTransfer_8013CB50(void) {
         }
         if (MemCard_PocketTransferUpdate_8013D238() != 0) {
             /* Repeated stores preserve GCC loop-invariant scheduling. */
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
         }
         MemCard_ThreadRun_80141B30();
         func_800286EC(0);
@@ -94,6 +94,6 @@ s32 MemCard_PocketRunTransfer_8013CB50(void) {
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);
     Save_PackHeader_80095E24();
-    D_8013F2B0 = 0;
+    D_8013F2B0_pocketScreen = 0;
     return 0;
 }

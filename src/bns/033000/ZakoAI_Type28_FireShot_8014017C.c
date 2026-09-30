@@ -13,7 +13,7 @@ typedef struct Thing {
     s32 unk10;
 } Thing;
 
-extern Thing D_801411A0[];
+extern Thing D_801411A0_type28Shots[];
 extern s32 ZakoAI_Type28_FindFreeShot_80140140(void);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
@@ -26,7 +26,7 @@ void ZakoAI_Type28_FireShot_8014017C(Zako *ent, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type28_FindFreeShot_80140140();
     if (idx != -1) {
-        p = &D_801411A0[idx];
+        p = &D_801411A0_type28Shots[idx];
         c = func_8002FC40(ent->heading);
         s = func_8002FB70(ent->heading);
         p->unk0 = ent->posX + ((c * arg2) >> 12);

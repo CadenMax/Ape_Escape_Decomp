@@ -18,7 +18,7 @@ typedef struct {
 } Pos;
 
 extern u16 D_800AE9D0_rand1;
-extern Particle D_80142368[];
+extern Particle D_80142368_debris[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -33,7 +33,7 @@ void SpecterLand_BossDebrisBurst_8013D8E4(Pos *arg0) {
     y = arg0->y;
     z = arg0->z;
     for (i = 0x4F; i >= 0; i--) {
-        p = &D_80142368[i];
+        p = &D_80142368_debris[i];
         p->unkA = ((RND() >> 8) & 0x1F) + 0x28;
         p->unk0 = x + (((RND() >> 8) - 0x80) * 2);
         p->unk2 = y - (((RND() >> 8) - 0x80) * 2);

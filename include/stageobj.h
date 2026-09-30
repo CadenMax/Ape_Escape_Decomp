@@ -76,7 +76,7 @@ typedef struct StageObj {
     s16 savedZ;             // 0x7C   callback returns there
     s16 pad7E;
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
-    s32 kind;               // 0x88 1 or 2 (StageObj_Place_8009B658 arg0; sets D_800F51E0_gadgets bit 4 / 8)
+    s32 kind;               // 0x88 1 or 2 (StageObj_Place_8009B658 arg0; sets D_800F51E0_gadgets.stageObjFlags bit 4 / 8)
     u8 unk8C;               // 0x8C kind 1: gun 5 cooldown (fires at >= 0x1F); kind 2: right-oar stroke (bit 0, 0x10 = splash)
     u8 unk8D;               // 0x8D kind 1: gun 4 cooldown (fires at >= 6); kind 2: left-oar stroke
     s8 hp;                  // 0x8E 6 at spawn / reset; minus the hitter's damage; <= 0 blows up

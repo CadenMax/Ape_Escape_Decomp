@@ -43,8 +43,8 @@ typedef struct {
     u8 unk2EC;
 } Obj;
 
-extern Ctl D_80144BE8;
-extern Obj D_80144460;
+extern Ctl D_80144BE8_bossCtl;
+extern Obj D_80144460_bossParts;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
@@ -59,13 +59,13 @@ extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
     MyVec v;
     Spad *sp = (Spad *)0x1F800000;
-    Obj *o = &D_80144460;
+    Obj *o = &D_80144460_bossParts;
     s32 d;
     s32 h;
     s32 e;
     u8 k;
 
-    if (D_80144BE8.unkE != 0) {
+    if (D_80144BE8_bossCtl.unkE != 0) {
         return 0;
     }
     v.vy = 0;
@@ -92,44 +92,44 @@ s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
     if ((s16)sp->unk4 > 0x9C4) {
         sp->unk4 = 0x9C4;
     }
-    if (D_80144BE8.unkF == 0) {
-        if (D_80144BE8.unkC == 6) {
+    if (D_80144BE8_bossCtl.unkF == 0) {
+        if (D_80144BE8_bossCtl.unkC == 6) {
             sp->unkA = h - 0x3800;
-        } else if (D_80144BE8.unkC == 7 || D_80144BE8.unkC == 8) {
+        } else if (D_80144BE8_bossCtl.unkC == 7 || D_80144BE8_bossCtl.unkC == 8) {
             d = 0x9C4;
             sp->unkA = h - 0x3400;
             sp->unk2 = e - 0x4B0;
-        } else if (D_80144BE8.unkC == 4) {
+        } else if (D_80144BE8_bossCtl.unkC == 4) {
             d = 0x898;
             sp->unkA = h - 0x3470;
             sp->unk2 = e - 0x200;
-        } else if (D_80144BE8.unkC == 1 || D_80144BE8.unkC == 2) {
+        } else if (D_80144BE8_bossCtl.unkC == 1 || D_80144BE8_bossCtl.unkC == 2) {
             sp->unkA = h - 0x3680;
             d = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x7F) * 3 + 0x6A4;
             sp->unk2 = (u16)(e + (u16)(((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) & 0x3F) - 0x20));
-        } else if (D_80144BE8.unkC == 13 || D_80144BE8.unkC == 14 || o->unk254 == 2 || o->unk2EC == 2) {
+        } else if (D_80144BE8_bossCtl.unkC == 13 || D_80144BE8_bossCtl.unkC == 14 || o->unk254 == 2 || o->unk2EC == 2) {
             d = 0xAF0;
             sp->unkA += 0x200;
             sp->unk2 -= 0x5DC;
-        } else if (D_80144BE8.unkC == 12) {
+        } else if (D_80144BE8_bossCtl.unkC == 12) {
             d = 0x834;
             sp->unk0 = (s16)sp->unk0 / 4;
             sp->unk2 = -0x30C0;
         }
-    } else if (D_80144BE8.unkF == 1) {
-        if (D_80144BE8.unkC == 7) {
+    } else if (D_80144BE8_bossCtl.unkF == 1) {
+        if (D_80144BE8_bossCtl.unkC == 7) {
             d = 0x834;
             sp->unk0 = (s16)sp->unk0 / 4;
             sp->unk2 = -0x30C0;
         }
-        if (D_80144BE8.unkC == 8) {
+        if (D_80144BE8_bossCtl.unkC == 8) {
             d = 0x3E8;
             sp->unkA -= 0x80;
             sp->unk2 += 0x80;
-        } else if (D_80144BE8.unkC == 9) {
+        } else if (D_80144BE8_bossCtl.unkC == 9) {
             d = 0xAF0;
             sp->unk2 -= 0x230;
-        } else if (D_80144BE8.unkC >= 1 && D_80144BE8.unkC <= 4) {
+        } else if (D_80144BE8_bossCtl.unkC >= 1 && D_80144BE8_bossCtl.unkC <= 4) {
             d = 0xAF0;
             sp->unkA += 0x200;
             sp->unk2 -= 0x5DC;

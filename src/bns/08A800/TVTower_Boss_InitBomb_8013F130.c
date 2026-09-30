@@ -11,7 +11,7 @@ typedef struct Entry8013F130 {
     Sub8013F130 sub;
 } Entry8013F130;
 
-extern Entry8013F130 D_80144598[];
+extern Entry8013F130 D_80144598_bomb[];
 extern void TVTower_BindActorModel_8013D1F0(s32, Entry8013F130 *, Sub8013F130 *);
 
 void TVTower_Boss_InitBomb_8013F130(void) {
@@ -20,8 +20,8 @@ void TVTower_Boss_InitBomb_8013F130(void) {
     Sub8013F130 *s;
 
     i = 0;
-    e = D_80144598;
-    s = &D_80144598[0].sub;
+    e = D_80144598_bomb;
+    s = &D_80144598_bomb[0].sub;
     while (i < 1) {
         TVTower_BindActorModel_8013D1F0(3, e, s);
         s->unk0C = 0;

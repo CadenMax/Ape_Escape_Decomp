@@ -3,6 +3,7 @@
 #include "player.h"
 #include "game.h"
 #include "camera.h"
+#include "gadget.h"
 
 typedef struct Sub0 {
     u8 pad0[6];
@@ -12,13 +13,6 @@ typedef struct Sub0 {
 typedef struct Entry {
     s8 unk0[0x4078];
 } Entry;
-
-typedef struct St51E0 {
-    u8 pad0[4];
-    s16 unk4;
-    u8 pad6[2];
-    s32 unk8;
-} St51E0;
 
 typedef struct St5290 {
     u8 pad0[0x18];
@@ -62,7 +56,7 @@ extern SVECTOR D_800F4BF0_boneAngles[];
 extern s32 D_800E7980_viewMatrix[];
 extern s32 D_800E7DC0_projVerts[];
 extern s8 D_800EC392_heldGadget;
-extern St51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern St5290 D_800F5290;
 extern s16 D_800F4E8E_playerBlink;
 extern s16 D_800EC388_playerCookies;
@@ -225,9 +219,9 @@ void Player_Draw_80063688(void) {
     }
 
     if (D_800E6990_cameraCtl.lookMode == 1) {
-        if (D_800EC392_heldGadget == 4 && D_800F51E0_gadgets.unk4 == 1) {
-            D_800F51E0_gadgets.unk4 = 0;
-            D_800F51E0_gadgets.unk8 = 0;
+        if (D_800EC392_heldGadget == 4 && D_800F51E0_gadgets.u.dashHoop.dashing == 1) {
+            D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+            D_800F51E0_gadgets.u.dashHoop.charge = 0;
             Gadget_StopSounds_8007A1E0(4);
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {

@@ -15,7 +15,7 @@ typedef struct Particle {
     s8  unk13;
 } Particle;
 
-extern Particle D_80144A28[];
+extern Particle D_80144A28_type6BPuffs[];
 
 extern void Effect_SpawnSmokeStill_8006D5C8(Particle *);
 extern void ZakoAI_Type6B_PuffHitTest_8013F018(Particle *);
@@ -25,7 +25,7 @@ void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
     Particle *p;
 
     for (i = 7; i >= 0; i--) {
-        p = &D_80144A28[i];
+        p = &D_80144A28_type6BPuffs[i];
         if (p->life != 0) {
             p->life = p->life - 1;
             p->x = p->x + p->vx;

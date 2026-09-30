@@ -1,15 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct {
-    u8 pad0[0x88];
-    s8 unk88;
-    s8 unk89;
-    s8 unk8A;
-    s8 unk8B;
-    u8 pad8C[0xA4 - 0x8C];
-    s32 unkA4;
-} State;
+#include "gadget.h"
 
 typedef struct {
     u8 pad0[0x18];
@@ -18,7 +9,7 @@ typedef struct {
 } Cur;
 
 extern Game D_800EC410_game;
-extern State D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Cur D_800F5290;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800F5283;
@@ -37,11 +28,11 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     case 7:
     case 8:
         r = 0;
-        D_800F51E0_gadgets.unk89 = -1;
-        D_800F51E0_gadgets.unk8A = -1;
-        D_800F51E0_gadgets.unk8B = 1;
-        D_800F51E0_gadgets.unk88 = 0;
-        D_800F51E0_gadgets.unkA4 = 3;
+        D_800F51E0_gadgets.buttons[1] = -1;
+        D_800F51E0_gadgets.buttons[2] = -1;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.owned = 3;
         Gadget_SaveLoadout_8007CA38();
         break;
     case 1:
@@ -54,14 +45,14 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
             break;
         case 3:
             Gadget_SaveLoadout_8007CA38();
-            D_800F51E0_gadgets.unk88 = -1;
-            D_800F51E0_gadgets.unk89 = -1;
-            D_800F51E0_gadgets.unk8A = -1;
+            D_800F51E0_gadgets.buttons[0] = -1;
+            D_800F51E0_gadgets.buttons[1] = -1;
+            D_800F51E0_gadgets.buttons[2] = -1;
             if (D_800EC410_game.room == 19) {
-                D_800F51E0_gadgets.unk8B = -1;
+                D_800F51E0_gadgets.buttons[3] = -1;
                 r = 9;
             } else {
-                D_800F51E0_gadgets.unk8B = 6;
+                D_800F51E0_gadgets.buttons[3] = 6;
                 r = 6;
             }
             break;

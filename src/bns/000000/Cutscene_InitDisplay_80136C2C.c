@@ -72,8 +72,8 @@ typedef struct {
 
 extern MYDRAWENV D_800EC420_gameDb;
 extern Struct800EC060 D_800EC060;
-extern Info *D_8013C4F4;
-extern Q8 D_8013C0C0;
+extern Info *D_8013C4F4_scene;
+extern Q8 D_8013C0C0_clearRect;
 
 extern void func_800A3820(void *, s32, s32);
 extern void func_8002FB10(s32);
@@ -94,11 +94,11 @@ void Cutscene_InitDisplay_80136C2C(void) {
     u32 bg;
     Scratch *sc = (Scratch *)0x1F800000;
 
-    q = D_8013C0C0;
+    q = D_8013C0C0_clearRect;
     func_800A3820(buf, 0, 0x20);
     func_8002FB10(0x148);
     func_8002FAF0(0xC0, 0x80);
-    if (D_8013C4F4->b3 == 1) {
+    if (D_8013C4F4_scene->b3 == 1) {
         m.y = 0x1E;
         m.h = 0x3C;
     } else {
@@ -126,7 +126,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     db[0].draw.dtd = 1;
     db[1].draw.dfe = 0;
     db[0].draw.dfe = 0;
-    bg = D_8013C4F4->b2;
+    bg = D_8013C4F4_scene->b2;
     db[1].disp.isinter = 0;
     db[0].disp.isinter = 0;
     draw0->r0 = 0;

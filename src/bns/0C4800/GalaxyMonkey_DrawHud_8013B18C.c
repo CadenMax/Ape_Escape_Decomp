@@ -22,9 +22,9 @@ typedef struct {
 
 extern Pads D_8013FC38;
 extern State D_8013F420;
-extern u8 D_8013EEFC[];
-extern u8 D_8013EF08[];
-extern u8 D_8013EF14[];
+extern u8 D_8013EEFC_strPlayer1[];
+extern u8 D_8013EF08_strPlayer2[];
+extern u8 D_8013EF14_strHighScore[];
 
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
@@ -57,7 +57,7 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     }
     GalaxyMonkey_DrawText_801383A8(0x10, 0x1A, buf, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(1);
-    GalaxyMonkey_DrawSmallText_8013850C(0x22, 0x12, D_8013EEFC, 0x808080);
+    GalaxyMonkey_DrawSmallText_8013850C(0x22, 0x12, D_8013EEFC_strPlayer1, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(1);
     t = D_8013FC38.score1;
     buf[8] = 0;
@@ -71,7 +71,7 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     }
     GalaxyMonkey_DrawText_801383A8(0x106, 0x1A, buf, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(0);
-    GalaxyMonkey_DrawSmallText_8013850C(0x118, 0x12, D_8013EF08, 0x808080);
+    GalaxyMonkey_DrawSmallText_8013850C(0x118, 0x12, D_8013EF08_strPlayer2, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(2);
     st = D_8013F420.hiscore;
     for (i = 7; i >= 0; i--) {
@@ -80,7 +80,7 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
         st /= 10;
     }
     GalaxyMonkey_DrawText_801383A8(0x90, 0x1A, buf, 0x808080);
-    GalaxyMonkey_DrawSmallText_8013850C(0x98, 0x12, D_8013EF14, 0x808080);
+    GalaxyMonkey_DrawSmallText_8013850C(0x98, 0x12, D_8013EF14_strHighScore, 0x808080);
     if (D_8013FC38.unk1D) {
         for (i = 0; i < D_8013FC38.n0; i++) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x10 + i * 0x18, 0x24);

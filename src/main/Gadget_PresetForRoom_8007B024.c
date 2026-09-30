@@ -1,18 +1,8 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
-typedef struct {
-    u8 pad[0x88];
-    s8 unk88;
-    s8 unk89;
-    s8 unk8A;
-    s8 unk8B;
-    u8 pad8C[0x15];
-    s8 unkA1;
-    s8 unkA2;
-} Struct800F51E0;
-
-extern Struct800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Game D_800EC410_game;
 extern s8 D_800F526B;
 
@@ -23,10 +13,10 @@ s32 Gadget_PresetForRoom_8007B024(s32 arg0) {
 
     ret = arg0;
     Gadget_SaveLoadout_8007CA38(arg0);
-    D_800F51E0_gadgets.unk88 = -1;
-    D_800F51E0_gadgets.unk89 = -1;
-    D_800F51E0_gadgets.unk8A = -1;
-    D_800F51E0_gadgets.unk8B = -1;
+    D_800F51E0_gadgets.buttons[0] = -1;
+    D_800F51E0_gadgets.buttons[1] = -1;
+    D_800F51E0_gadgets.buttons[2] = -1;
+    D_800F51E0_gadgets.buttons[3] = -1;
 
     switch (D_800EC410_game.room) {
     case 0x5C:
@@ -60,31 +50,31 @@ s32 Gadget_PresetForRoom_8007B024(s32 arg0) {
     case 0x63:
     case 0x64:
         ret = 0;
-        D_800F51E0_gadgets.unk88 = 0;
-        D_800F51E0_gadgets.unk8B = 1;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
         break;
     case 0x65:
         ret = 0;
-        D_800F51E0_gadgets.unk89 = 3;
-        D_800F51E0_gadgets.unk8A = 7;
-        D_800F51E0_gadgets.unk8B = 1;
-        D_800F51E0_gadgets.unkA1 = 9;
-        D_800F51E0_gadgets.unk88 = 0;
-        D_800F51E0_gadgets.unkA2 = 5;
+        D_800F51E0_gadgets.buttons[1] = 3;
+        D_800F51E0_gadgets.buttons[2] = 7;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.slingAmmoA = 9;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.slingAmmoB = 5;
         break;
     case 0x66:
         ret = 0;
-        D_800F51E0_gadgets.unk89 = 2;
-        D_800F51E0_gadgets.unk8A = 4;
-        D_800F51E0_gadgets.unk88 = 0;
-        D_800F51E0_gadgets.unk8B = 1;
+        D_800F51E0_gadgets.buttons[1] = 2;
+        D_800F51E0_gadgets.buttons[2] = 4;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
         break;
     case 0x67:
         ret = 0;
-        D_800F51E0_gadgets.unk89 = 6;
-        D_800F51E0_gadgets.unk8A = 7;
-        D_800F51E0_gadgets.unk88 = 0;
-        D_800F51E0_gadgets.unk8B = 1;
+        D_800F51E0_gadgets.buttons[1] = 6;
+        D_800F51E0_gadgets.buttons[2] = 7;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
         break;
     }
     return ret;

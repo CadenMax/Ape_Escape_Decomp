@@ -11,8 +11,8 @@ typedef struct SubB4 {
 } SubB4;
 
 extern Player D_800EC2A0_player;
-extern s32 D_8014389C;
-extern s32 D_80143898;
+extern s32 D_8014389C_childrenAway;
+extern s32 D_80143898_childrenCleared;
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 Collision_GetShape_800721D0(s32);
@@ -41,9 +41,9 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *arg0) {
             arg0->animFrame = arg0->animTable[4];
             arg0->life = 4;
             arg0->velY = -0xA0;
-            D_8014389C += 1;
-            if (D_8014389C == 4) {
-                D_80143898 = 1;
+            D_8014389C_childrenAway += 1;
+            if (D_8014389C_childrenAway == 4) {
+                D_80143898_childrenCleared = 1;
             }
         }
     } else {

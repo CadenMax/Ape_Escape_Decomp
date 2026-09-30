@@ -1,8 +1,9 @@
 #include "ctx.h"
+#include "gadget.h"
 
-extern int D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 
-// Room_Enter: clears the first word of D_800F51E0_gadgets.
+// Room_Enter: clears D_800F51E0_gadgets.stageObjFlags.
 void func_8007B018(void) {
-    D_800F51E0_gadgets = 0;
+    D_800F51E0_gadgets.stageObjFlags = 0;
 }

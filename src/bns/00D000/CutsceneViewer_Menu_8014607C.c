@@ -6,8 +6,8 @@ typedef struct Unk8 {
 } Unk8;
 
 extern Game D_800EC410_game;
-extern Unk8 D_80146760;
-extern s32 D_80146774;
+extern Unk8 D_80146760_clearRect;
+extern s32 D_80146774_cursor;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -29,7 +29,7 @@ s32 CutsceneViewer_Menu_8014607C(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80146760;
+    sp10 = D_80146760_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
     func_80028870(&sp10, 0, 0, 0x7F);
@@ -49,7 +49,7 @@ s32 CutsceneViewer_Menu_8014607C(void) {
     p->draw.b0 = 0x7F;
 
     D_800EC410_game.bufIdx = 0;
-    D_80146774 = 0;
+    D_80146774_cursor = 0;
 
     while (1) {
         Pad_Update_80013254(0);

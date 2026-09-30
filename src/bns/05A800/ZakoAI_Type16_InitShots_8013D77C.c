@@ -20,9 +20,9 @@ typedef struct Obj {
 
 extern s16 D_800E78A0_zakoCount;
 extern u8 D_800E6A20_zako[];
-extern s32 D_8013F8B0;
-extern Thing *D_8013F8B4;
-extern Obj D_8013F8B8;
+extern s32 D_8013F8B0_type16ShotCount;
+extern Thing *D_8013F8B4_type16Shots;
+extern Obj D_8013F8B8_type16ShotModel;
 
 extern void Zako_LoadModel_80052058(Obj *, int);
 extern void Zako_LoadAnims_800520C8(Obj *, int);
@@ -33,20 +33,20 @@ extern void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 void ZakoAI_Type16_InitShots_8013D77C(void) {
     s32 i;
 
-    D_8013F8B4 = (Thing *)&D_800E6A20_zako[D_800E78A0_zakoCount * 0xE4];
-    D_8013F8B0 = (u32)((0x10 - D_800E78A0_zakoCount) * 0xE4) / 20;
-    if (D_8013F8B0 >= 0x21) {
-        D_8013F8B0 = 0x20;
+    D_8013F8B4_type16Shots = (Thing *)&D_800E6A20_zako[D_800E78A0_zakoCount * 0xE4];
+    D_8013F8B0_type16ShotCount = (u32)((0x10 - D_800E78A0_zakoCount) * 0xE4) / 20;
+    if (D_8013F8B0_type16ShotCount >= 0x21) {
+        D_8013F8B0_type16ShotCount = 0x20;
     }
-    for (i = D_8013F8B0 - 1; i >= 0; i--) {
-        D_8013F8B4[i].unk10 = 0;
-        D_8013F8B4[i].unk11 = 0;
-        D_8013F8B4[i].unk12 = -1;
+    for (i = D_8013F8B0_type16ShotCount - 1; i >= 0; i--) {
+        D_8013F8B4_type16Shots[i].unk10 = 0;
+        D_8013F8B4_type16Shots[i].unk11 = 0;
+        D_8013F8B4_type16Shots[i].unk12 = -1;
     }
-    Zako_LoadModel_80052058(&D_8013F8B8, 0x6D);
-    Zako_LoadAnims_800520C8(&D_8013F8B8, 0x6D);
-    D_8013F8B8.unk5C = 0;
-    D_8013F8B8.unk66 = 3;
-    D_8013F8B8.unk62 = 0;
+    Zako_LoadModel_80052058(&D_8013F8B8_type16ShotModel, 0x6D);
+    Zako_LoadAnims_800520C8(&D_8013F8B8_type16ShotModel, 0x6D);
+    D_8013F8B8_type16ShotModel.unk5C = 0;
+    D_8013F8B8_type16ShotModel.unk66 = 3;
+    D_8013F8B8_type16ShotModel.unk62 = 0;
     Zako_AddFrameHook_800575A8(ZakoAI_Type16_UpdateShots_8013DAFC);
 }

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80145D28;
+extern s32 D_80145D28_type1EFlinch;
 
 void ZakoAI_Type1E_OnDamage_801402D8(Zako *e, s32 idx) {
     u32 temp;
@@ -15,7 +15,7 @@ void ZakoAI_Type1E_OnDamage_801402D8(Zako *e, s32 idx) {
             e->anim = 1;
             flag = 1;
             e->animFrame = e->animTable[2];
-            D_80145D28 = flag;
+            D_80145D28_type1EFlinch = flag;
             return;
         }
         e->state = 4;

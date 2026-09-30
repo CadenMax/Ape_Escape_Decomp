@@ -22,7 +22,7 @@ typedef struct Rect {
     s16 h;
 } Rect;
 
-extern u8 D_80143850[];
+extern u8 D_80143850_hitRing[];
 
 extern void *func_800A3820(void *, int, int);
 extern void Effect_SpawnRings_800702E4(Rect *, void *, int, int, Rect *);
@@ -46,7 +46,7 @@ void TVTower_Boss_FireFX_80140A90(Entity *ent, int arg1, int arg2) {
     if (ent->unkA0 > 0) {
         sp20.y += ent->unkA0;
     }
-    Effect_SpawnRings_800702E4(&sp20, D_80143850, 1, 0, &sp18);
+    Effect_SpawnRings_800702E4(&sp20, D_80143850_hitRing, 1, 0, &sp18);
     TVTower_SpawnSmoke8_8013DE24(&sp20);
     TVTower_SpawnSmoke8_8013DE24(&sp20);
     Sound_PlaySE_800878D0(0x27);

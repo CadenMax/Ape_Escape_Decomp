@@ -22,7 +22,7 @@ typedef struct Obj {
     s16 active;
 } Obj;
 
-extern Obj D_80142008[6];
+extern Obj D_80142008_type3FDebris[6];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -40,7 +40,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *arg0) {
     s32 i;
     Obj *base;
 
-    base = D_80142008;
+    base = D_80142008_type3FDebris;
     for (i = 0; i < 6; i++) {
         Obj *o = base + i;
 

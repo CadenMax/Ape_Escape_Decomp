@@ -13,7 +13,7 @@ typedef struct Blk {
     s32 unk10;
 } Blk;
 
-extern Blk D_801440F0[];
+extern Blk D_801440F0_type28Shots[];
 extern s32 ZakoAI_Type28_FindFreeShot_80140A54(void);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
@@ -26,7 +26,7 @@ void ZakoAI_Type28_FireShot_80140A90(Zako *ent, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type28_FindFreeShot_80140A54();
     if (idx != -1) {
-        b = &D_801440F0[idx];
+        b = &D_801440F0_type28Shots[idx];
         sn = func_8002FC40(ent->heading);
         cs = func_8002FB70(ent->heading);
         b->unk0 = ent->posX + ((sn * arg2) >> 12);

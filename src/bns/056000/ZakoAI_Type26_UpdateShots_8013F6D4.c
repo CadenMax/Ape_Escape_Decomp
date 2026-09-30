@@ -22,8 +22,8 @@ typedef struct ShotTarget {
     SVECTOR unk60;
 } ShotTarget;
 
-extern Shot D_801412E0[];
-extern ShotTarget D_80141380;
+extern Shot D_801412E0_type26Shots[];
+extern ShotTarget D_80141380_type26ShotModel;
 
 extern void ZakoAI_Type26_ShotTrailFX_8013F654(Shot *);
 extern void ZakoAI_Type26_ShotBurstFX_8013F694(Shot *);
@@ -40,7 +40,7 @@ void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
     s32 res;
 
     for (i = 7; i >= 0; i--) {
-        p = &D_801412E0[i];
+        p = &D_801412E0_type26Shots[i];
         if (p->timer != 0 && p->owner == self->slot) {
             p->timer++;
             p->vy += 4;
@@ -54,13 +54,13 @@ void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
                 ZakoAI_Type26_ShotBurstFX_8013F694(p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
-                D_80141380.unk24 = p->x;
-                D_80141380.unk28 = p->y;
-                D_80141380.unk2C = p->z;
-                D_80141380.unk60.vx = p->vx;
-                D_80141380.unk60.vy = p->vy;
-                D_80141380.unk60.vz = p->vz;
-                func_80030200(&D_80141380.unk60, &D_80141380.unk60);
+                D_80141380_type26ShotModel.unk24 = p->x;
+                D_80141380_type26ShotModel.unk28 = p->y;
+                D_80141380_type26ShotModel.unk2C = p->z;
+                D_80141380_type26ShotModel.unk60.vx = p->vx;
+                D_80141380_type26ShotModel.unk60.vy = p->vy;
+                D_80141380_type26ShotModel.unk60.vz = p->vz;
+                func_80030200(&D_80141380_type26ShotModel.unk60, &D_80141380_type26ShotModel.unk60);
                 ZakoAI_Type26_DrawShot_8013F38C(0, 3);
                 self->hit[0] = Zako_AddHitSphere_8005815C(self, 0x1E, p->x, p->y, p->z, 1, 0x203);
             }

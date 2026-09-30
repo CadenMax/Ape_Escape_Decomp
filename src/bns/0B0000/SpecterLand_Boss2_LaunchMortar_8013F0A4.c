@@ -21,7 +21,7 @@ typedef struct Thing {
 } Thing;
 
 extern u16 D_800AE9D0_rand1;
-extern Entry D_80145390[];
+extern Entry D_80145390_mortars[];
 extern void Effect_Spawn_80069918(s32 arg0, s16 *arg1);
 
 void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *arg0) {
@@ -31,7 +31,7 @@ void SpecterLand_Boss2_LaunchMortar_8013F0A4(Thing *arg0) {
     u16 off;
     u8 val;
 
-    p = D_80145390;
+    p = D_80145390_mortars;
     i = 7;
     val = 1;
     for (; i >= 0; i--, p++) {

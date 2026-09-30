@@ -34,8 +34,8 @@ typedef struct {
 } Sprt;
 
 extern Game D_800EC410_game;
-extern u8 D_8013C5F0;
-extern s16 D_8013C5F2;
+extern u8 D_8013C5F0_splitSpeed;
+extern s16 D_8013C5F2_splitOffset;
 
 extern u16 func_8002B460(s32, s32, s32, s32);
 
@@ -48,9 +48,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s32 tp;
     s32 code;
 
-    D_8013C5F2 += D_8013C5F0;
-    if (D_8013C5F2 > 0xC0) {
-        D_8013C5F2 = D_8013C5F0;
+    D_8013C5F2_splitOffset += D_8013C5F0_splitSpeed;
+    if (D_8013C5F2_splitOffset > 0xC0) {
+        D_8013C5F2_splitOffset = D_8013C5F0_splitSpeed;
     }
     s = (Sprt *)D_800EC410_game.prim;
     r = (Rect *)&D_800EC410_game.db[D_800EC410_game.bufIdx].disp;
@@ -58,9 +58,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s->code = 0x65;
     s->x0 = 0;
     s->y0 = 0;
-    s->w = 0xC0 - D_8013C5F2;
+    s->w = 0xC0 - D_8013C5F2_splitOffset;
     s->h = 0x100;
-    s->u0 = D_8013C5F0;
+    s->u0 = D_8013C5F0_splitSpeed;
     s->v0 = 0;
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], s);
     D_800EC410_game.prim += 0x50;
@@ -68,21 +68,21 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->len = 9;
     p->code = 0x2D;
     code = 0x2D;
-    p->x0 = 0xC0 - D_8013C5F2;
+    p->x0 = 0xC0 - D_8013C5F2_splitOffset;
     p->y0 = 0x5D;
-    p->x1 = 0xD0 - D_8013C5F2;
+    p->x1 = 0xD0 - D_8013C5F2_splitOffset;
     p->y1 = 0x67;
-    p->x2 = 0xC0 - D_8013C5F2;
+    p->x2 = 0xC0 - D_8013C5F2_splitOffset;
     p->y2 = 0xA3;
-    p->x3 = 0xD0 - D_8013C5F2;
+    p->x3 = 0xD0 - D_8013C5F2_splitOffset;
     p->y3 = 0x99;
-    p->u0 = D_8013C5F0 - (D_8013C5F2 + 0x40);
+    p->u0 = D_8013C5F0_splitSpeed - (D_8013C5F2_splitOffset + 0x40);
     p->v0 = 0x5D;
-    p->u1 = D_8013C5F0 - (D_8013C5F2 + 0x30);
+    p->u1 = D_8013C5F0_splitSpeed - (D_8013C5F2_splitOffset + 0x30);
     p->v1 = 0x67;
-    p->u2 = D_8013C5F0 - (D_8013C5F2 + 0x40);
+    p->u2 = D_8013C5F0_splitSpeed - (D_8013C5F2_splitOffset + 0x40);
     p->v2 = 0xA3;
-    p->u3 = D_8013C5F0 - (D_8013C5F2 + 0x30);
+    p->u3 = D_8013C5F0_splitSpeed - (D_8013C5F2_splitOffset + 0x30);
     p->v3 = 0x99;
     p->tpage = func_8002B460(2, 0, 0, r->y);
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
@@ -90,9 +90,9 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s = (Sprt *)D_800EC410_game.prim;
     s->len = 4;
     s->code = 0x65;
-    s->x0 = D_8013C5F2 + 0xD0;
+    s->x0 = D_8013C5F2_splitOffset + 0xD0;
     s->y0 = 0;
-    s->u0 = (D_8013C5F2 + 0x10) - D_8013C5F0;
+    s->u0 = (D_8013C5F2_splitOffset + 0x10) - D_8013C5F0_splitSpeed;
     s->w = 0xB0;
     s->v0 = 0;
     s->h = 0x100;
@@ -101,21 +101,21 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p = (PolyFT4 *)D_800EC410_game.prim;
     p->len = 9;
     p->code = code;
-    p->x0 = D_8013C5F2 + 0xC0;
+    p->x0 = D_8013C5F2_splitOffset + 0xC0;
     p->y0 = 0;
-    p->x1 = D_8013C5F2 + 0xD0;
+    p->x1 = D_8013C5F2_splitOffset + 0xD0;
     p->y1 = 0;
-    p->x2 = D_8013C5F2 + 0xC0;
+    p->x2 = D_8013C5F2_splitOffset + 0xC0;
     p->y2 = 0x5D;
-    p->x3 = D_8013C5F2 + 0xD0;
+    p->x3 = D_8013C5F2_splitOffset + 0xD0;
     p->y3 = 0x67;
-    p->u0 = D_8013C5F2 - D_8013C5F0;
+    p->u0 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed;
     p->v0 = 0;
-    p->u1 = D_8013C5F2 - D_8013C5F0 + 0x10;
+    p->u1 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed + 0x10;
     p->v1 = 0;
-    p->u2 = D_8013C5F2 - D_8013C5F0;
+    p->u2 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed;
     p->v2 = 0x5D;
-    p->u3 = D_8013C5F2 - D_8013C5F0 + 0x10;
+    p->u3 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed + 0x10;
     p->v3 = 0x67;
     tp = func_8002B460(2, 0, 0xC0, r->y);
     p->tpage = tp;
@@ -124,21 +124,21 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p = (PolyFT4 *)D_800EC410_game.prim;
     p->len = 9;
     p->code = code;
-    p->x0 = D_8013C5F2 + 0xC0;
+    p->x0 = D_8013C5F2_splitOffset + 0xC0;
     p->y0 = 0xA3;
-    p->x1 = D_8013C5F2 + 0xD0;
+    p->x1 = D_8013C5F2_splitOffset + 0xD0;
     p->y1 = 0x99;
-    p->x2 = D_8013C5F2 + 0xC0;
+    p->x2 = D_8013C5F2_splitOffset + 0xC0;
     p->y2 = 0x100;
-    p->x3 = D_8013C5F2 + 0xD0;
+    p->x3 = D_8013C5F2_splitOffset + 0xD0;
     p->y3 = 0x100;
-    p->u0 = D_8013C5F2 - D_8013C5F0;
+    p->u0 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed;
     p->v0 = 0xA3;
-    p->u1 = D_8013C5F2 - D_8013C5F0 + 0x10;
+    p->u1 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed + 0x10;
     p->v1 = 0x99;
-    p->u2 = D_8013C5F2 - D_8013C5F0;
+    p->u2 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed;
     p->v2 = 0;
-    p->u3 = D_8013C5F2 - D_8013C5F0 + 0x10;
+    p->u3 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed + 0x10;
     p->v3 = 0;
     p->tpage = tp;
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);

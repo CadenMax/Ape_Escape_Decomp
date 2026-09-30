@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-
-typedef struct {
-    u8 pad0[0xA1];
-    u8 unkA1;
-    u8 unkA2;
-} State;
+#include "gadget.h"
 
 typedef struct {
     u8 unk0;
@@ -15,7 +10,7 @@ typedef struct {
 } Msg;
 
 extern Game D_800EC410_game;
-extern State D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Msg D_800F4E70_hudPanels;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_AddCookies_8005E7C4(s32);
@@ -88,18 +83,18 @@ void Item_Collect_80078A78(s16 arg0) {
         Save_AddRoomCoin_80084A34(D_800EC410_game.room);
         break;
     case 6:
-        x = D_800F51E0_gadgets.unkA1;
+        x = D_800F51E0_gadgets.slingAmmoA;
         if (x < D_800EC410_game.unk815C) {
             x++;
         }
-        D_800F51E0_gadgets.unkA1 = x;
+        D_800F51E0_gadgets.slingAmmoA = x;
         break;
     case 7:
-        x = D_800F51E0_gadgets.unkA2;
+        x = D_800F51E0_gadgets.slingAmmoB;
         if (x < D_800EC410_game.unk815E) {
             x++;
         }
-        D_800F51E0_gadgets.unkA2 = x;
+        D_800F51E0_gadgets.slingAmmoB = x;
         break;
     }
 }

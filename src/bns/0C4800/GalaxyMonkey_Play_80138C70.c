@@ -25,8 +25,8 @@ extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_8013EE38[];
-extern u8 D_8013EE40[];
+extern u8 D_8013EE38_strReady[];
+extern u8 D_8013EE40_strGo[];
 
 extern void GalaxyMonkey_ResetRound_801388A0(void);
 extern void GalaxyMonkey_ClearPowerUps_8013B8D0(void);
@@ -109,10 +109,10 @@ void GalaxyMonkey_Play_80138C70(void) {
         GalaxyMonkey_DrawEdgeWarnings_8013C850();
         GalaxyMonkey_SetTextPalette_80138390(2);
         if (D_8013F420.unk1C == 0xF0) {
-            GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, D_8013EE38, 0x64);
+            GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, D_8013EE38_strReady, 0x64);
         }
         if (D_8013F420.unk1C == 0x78) {
-            GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, D_8013EE40, 0x64);
+            GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, D_8013EE40_strGo, 0x64);
         }
         GalaxyMonkey_UpdateMessage_80138150();
         GalaxyMonkey_DrawScorePopups_80138300();

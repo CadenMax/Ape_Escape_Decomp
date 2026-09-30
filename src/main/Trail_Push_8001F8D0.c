@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "gadget.h"
 
 typedef struct {
     u8 b[8];
@@ -15,21 +16,22 @@ typedef struct {
     Item items[12];
 } Pool;
 
+// the Stun Club points u.stunClub.base / tip, copied as unaligned bytes
 typedef struct {
     u8 pad[0x34];
-    Buf8 lo;
-    Buf8 hi;
-} Src;
+    Buf8 base;
+    Buf8 tip;
+} ClubPts;
 
 extern Pool D_800B8B70_trail;
-extern Src D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 
 void Trail_Push_8001F8D0(void) {
     s32 idx;
 
     idx = (D_800B8B70_trail.count + 1) % 12;
-    D_800B8B70_trail.items[idx].lo = D_800F51E0_gadgets.lo;
-    D_800B8B70_trail.items[idx].hi = D_800F51E0_gadgets.hi;
+    D_800B8B70_trail.items[idx].lo = ((ClubPts *)&D_800F51E0_gadgets)->base;
+    D_800B8B70_trail.items[idx].hi = ((ClubPts *)&D_800F51E0_gadgets)->tip;
     D_800B8B70_trail.items[idx].unk10 = 0xFF;
     D_800B8B70_trail.count = idx;
 }

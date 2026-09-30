@@ -18,9 +18,9 @@ typedef struct Thing2 {
     s16 z;
 } Thing2;
 
-extern Thing D_80140B80;
-extern Thing2 D_80140BB8;
-extern s32 D_80140BC0;
+extern Thing D_80140B80_type07BackCollider;
+extern Thing2 D_80140BB8_type07BackTarget;
+extern s32 D_80140BC0_type07BackTargetOn;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -46,18 +46,18 @@ void ZakoAI_Type07_Init_8013DA40(Zako *arg0) {
     arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 3, 0x2D);
     arg0->flags.w = (arg0->flags.w & 0xFF3FFFFF) | 0x400000;
     arg0->unkBE = arg0->posY;
-    D_80140B80.unk20 = 0x96;
-    D_80140B80.unk22 = 0x12C;
-    D_80140B80.unk24 = 0;
-    D_80140B80.unk26 = -0x7EFD;
-    D_80140BB8.x = arg0->posX;
-    D_80140B80.vx = D_80140BB8.x;
-    D_80140BB8.y = arg0->posY - 0x4B0;
-    D_80140B80.vy = D_80140BB8.y;
-    D_80140BB8.z = arg0->posZ;
-    D_80140B80.vz = D_80140BB8.z;
-    Collision_Set_80071EA4(4, &D_80140B80, arg0);
-    Target_Add_8007CDE8(&D_80140BB8);
+    D_80140B80_type07BackCollider.unk20 = 0x96;
+    D_80140B80_type07BackCollider.unk22 = 0x12C;
+    D_80140B80_type07BackCollider.unk24 = 0;
+    D_80140B80_type07BackCollider.unk26 = -0x7EFD;
+    D_80140BB8_type07BackTarget.x = arg0->posX;
+    D_80140B80_type07BackCollider.vx = D_80140BB8_type07BackTarget.x;
+    D_80140BB8_type07BackTarget.y = arg0->posY - 0x4B0;
+    D_80140B80_type07BackCollider.vy = D_80140BB8_type07BackTarget.y;
+    D_80140BB8_type07BackTarget.z = arg0->posZ;
+    D_80140B80_type07BackCollider.vz = D_80140BB8_type07BackTarget.z;
+    Collision_Set_80071EA4(4, &D_80140B80_type07BackCollider, arg0);
+    Target_Add_8007CDE8(&D_80140BB8_type07BackTarget);
     Zako_SpawnType_80056BE4(0x1B, 0, arg0->slot);
-    D_80140BC0 = 1;
+    D_80140BC0_type07BackTargetOn = 1;
 }

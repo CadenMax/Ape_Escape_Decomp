@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern s16 D_80144C0C;
+extern s16 D_80144C0C_paletteFlash;
 
 void SpecterLand_Boss2_SetPaletteFlash_80140630(s16 arg0) {
-    D_80144C0C = arg0;
+    D_80144C0C_paletteFlash = arg0;
 }

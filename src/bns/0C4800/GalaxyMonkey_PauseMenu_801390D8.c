@@ -27,8 +27,8 @@ extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800E7980_viewMatrix[];
 extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_8013EE38[];
-extern u8 D_8013EE40[];
+extern u8 D_8013EE38_strReady[];
+extern u8 D_8013EE40_strGo[];
 
 extern void GalaxyMonkey_ResetRound_801388A0(void);
 extern void GalaxyMonkey_ClearPowerUps_8013B8D0(void);
@@ -87,9 +87,9 @@ extern void GalaxyMonkey_DrawPressToSkip_8013DB28(s32, s32);
 typedef struct {
     s16 x, y, w, h;
 } Rect;
-extern u8 D_8013EE44[];
-extern u8 D_8013EE4C[];
-extern u8 D_8013EBD4[];
+extern u8 D_8013EE44_strPause[];
+extern u8 D_8013EE4C_strContinue[];
+extern u8 D_8013EBD4_strExit[];
 extern void func_8002B3A0(u8 *, Rect *, s32, s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
 extern void GalaxyMonkey_DrawBox_80139014(s32, s32, s32, s32);
@@ -145,10 +145,10 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
             sel ^= 1;
         }
         GalaxyMonkey_SetTextPalette_80138390(3);
-        GalaxyMonkey_DrawText_801383A8(0xA2, 0x6C, D_8013EE44, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0xA2, 0x6C, D_8013EE44_strPause, 0x808080);
         GalaxyMonkey_SetTextPalette_80138390(2);
-        GalaxyMonkey_DrawText_801383A8(0x90, 0x7C, D_8013EE4C, sel == 0 ? 0x808080 : 0x202020);
-        GalaxyMonkey_DrawText_801383A8(0xA8, 0x8C, D_8013EBD4, sel == 1 ? 0x808080 : 0x202020);
+        GalaxyMonkey_DrawText_801383A8(0x90, 0x7C, D_8013EE4C_strContinue, sel == 0 ? 0x808080 : 0x202020);
+        GalaxyMonkey_DrawText_801383A8(0xA8, 0x8C, D_8013EBD4_strExit, sel == 1 ? 0x808080 : 0x202020);
         GalaxyMonkey_DrawBox_80139014(0x82, 0x62, 0x7C, 0x3C);
         func_800286EC(0);
         func_8002E540(0);

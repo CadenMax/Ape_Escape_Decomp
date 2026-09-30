@@ -26,7 +26,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_80144FD8[];
+extern Spark D_80144FD8_chargeSparks[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
@@ -44,7 +44,7 @@ void SpecterLand_Boss2_UpdateChargeSparks_8013E22C(void) {
     u32 t2;
 
     for (i = 31; i >= 0; i--) {
-        p = &D_80144FD8[i];
+        p = &D_80144FD8_chargeSparks[i];
         if (p->life != 0) {
             if (p->delay != 0) {
                 p->delay--;
@@ -61,7 +61,7 @@ void SpecterLand_Boss2_UpdateChargeSparks_8013E22C(void) {
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 31; i >= 0; i--) {
-        p = &D_80144FD8[i];
+        p = &D_80144FD8_chargeSparks[i];
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
             gte_rtps();

@@ -10,11 +10,11 @@ typedef struct Entry {
     s16 sx, sy, sz, unk2A;
 } Entry;
 
-extern Entry D_80145458[];
+extern Entry D_80145458_floorPieces[];
 extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss2_DropFloorPiece_80142924(s32 index) {
-    Entry *e = &D_80145458[index];
+    Entry *e = &D_80145458_floorPieces[index];
 
     e->active = 1;
     e->rx = 0;

@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-extern s16 D_8013AF7E;
+extern s16 D_8013AF7E_state;
 extern s16 D_800E3944_cardOp;
-extern s32 D_8013F2C4;
-extern s32 D_8013F2B8;
-extern s32 D_8013F2C0;
-extern s16 D_8013F614[];
-extern s16 D_8013F62C[];
-extern u16 D_8013F644[];
+extern s32 D_8013F2C4_countAnimFrame;
+extern s32 D_8013F2B8_transferRow;
+extern s32 D_8013F2C0_downloadConfirmed;
+extern s16 D_8013F614_counts[];
+extern s16 D_8013F62C_countDeltas[];
+extern u16 D_8013F644_countStart[];
 extern void MemCard_DrawChecking_8013FF2C(s32);
 extern void MemCard_DrawMainWindow_80139A54(s32);
 extern void MemCard_DrawBackground_80139A80(void);
@@ -26,7 +26,7 @@ s32 MemCard_PocketUpdate_8013D258(void) {
     s32 r;
     s32 i;
 
-    switch (D_8013AF7E) {
+    switch (D_8013AF7E_state) {
     case 19:
     case 28:
         MemCard_DrawChecking_8013FF2C(0);
@@ -69,16 +69,16 @@ s32 MemCard_PocketUpdate_8013D258(void) {
         MemCard_PocketSetState_8013CD3C(0x1D, 1);
         break;
     case 34:
-        if (++D_8013F2C4 >= 0x5B) {
+        if (++D_8013F2C4_countAnimFrame >= 0x5B) {
             MemCard_PocketSetState_8013CD3C(0x1D, 1);
-        } else if (D_8013F2B8 == 0) {
-            D_8013F614[6] = D_8013F614[0] * D_8013F2C4 / 90;
+        } else if (D_8013F2B8_transferRow == 0) {
+            D_8013F614_counts[6] = D_8013F614_counts[0] * D_8013F2C4_countAnimFrame / 90;
         } else {
             for (i = 1; i < 6; i++) {
-                D_8013F614[i] = D_8013F644[i] + D_8013F62C[i] * D_8013F2C4 / 90;
+                D_8013F614_counts[i] = D_8013F644_countStart[i] + D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
             }
             for (i = 7; i < 12; i++) {
-                D_8013F614[i] = D_8013F644[i] - D_8013F62C[i] * D_8013F2C4 / 90;
+                D_8013F614_counts[i] = D_8013F644_countStart[i] - D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
             }
         }
     case 32:
@@ -150,13 +150,13 @@ s32 MemCard_PocketUpdate_8013D258(void) {
         if (r == 0) {
             break;
         }
-        if (D_8013F2C0 != 0) {
+        if (D_8013F2C0_downloadConfirmed != 0) {
             break;
         }
         if (r == 2) {
             return 1;
         }
-        D_8013F2C0 = 1;
+        D_8013F2C0_downloadConfirmed = 1;
         break;
     case 25:
         func_8014019C();

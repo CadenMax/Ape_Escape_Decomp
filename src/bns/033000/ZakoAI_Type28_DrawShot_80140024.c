@@ -9,7 +9,7 @@ typedef struct Thing {
     /* 0x60 */ u8 unk60[0x10];
 } Thing; /* size 0x70 */
 
-extern Thing D_80141240[];
+extern Thing D_80141240_type28ShotModel[];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
@@ -24,7 +24,7 @@ void ZakoAI_Type28_DrawShot_80140024(s32 arg0, s32 arg1) {
     s32 sp10[3];
     Thing *thing;
 
-    thing = &D_80141240[arg0];
+    thing = &D_80141240_type28ShotModel[arg0];
     if (Obj_IsOffscreen_80051430(thing->unk24, 0, 0) == 0) {
         sp10[2] = arg1 << 8;
         sp10[1] = arg1 << 8;

@@ -41,9 +41,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern s32 D_8013F2B8;
-extern s16 D_8013AF7E;
-extern Ent D_8013F2CC[];
+extern s32 D_8013F2B8_transferRow;
+extern s16 D_8013AF7E_state;
+extern Ent D_8013F2CC_pocketIcons[];
 
 extern void MemCard_PocketAnimateIcons_8013EB4C(s32);
 static inline void addp(Tag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
@@ -56,7 +56,7 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
 
     p = D_800EC410_game.prim;
     for (i = 0; i < 20; i++) {
-        if (D_8013F2CC[i].unk0 == D_8013F2B8 && D_8013AF7E == 0x1D) {
+        if (D_8013F2CC_pocketIcons[i].unk0 == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
             ((Sprt *)p)->len = 4;
             ((Sprt *)p)->code = 0x65;
         } else {
@@ -66,14 +66,14 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
             ((Sprt *)p)->g = 0x30;
             ((Sprt *)p)->b = 0x30;
         }
-        ((Sprt *)p)->clut = (D_8013F2CC[i].unk8 << 6) | ((D_8013F2CC[i].unk6 >> 4) & 0x3F);
-        ((Sprt *)p)->x = D_8013F2CC[i].unkA;
-        ((Sprt *)p)->y = D_8013F2CC[i].unkC + 0x10;
-        ((Sprt *)p)->w = D_8013F2CC[i].unkE;
-        t = D_8013F2CC[i].unk10;
+        ((Sprt *)p)->clut = (D_8013F2CC_pocketIcons[i].unk8 << 6) | ((D_8013F2CC_pocketIcons[i].unk6 >> 4) & 0x3F);
+        ((Sprt *)p)->x = D_8013F2CC_pocketIcons[i].unkA;
+        ((Sprt *)p)->y = D_8013F2CC_pocketIcons[i].unkC + 0x10;
+        ((Sprt *)p)->w = D_8013F2CC_pocketIcons[i].unkE;
+        t = D_8013F2CC_pocketIcons[i].unk10;
         ((Sprt *)p)->h = t;
-        ((Sprt *)p)->u = D_8013F2CC[i].unk12;
-        ((Sprt *)p)->v = D_8013F2CC[i].unk14;
+        ((Sprt *)p)->u = D_8013F2CC_pocketIcons[i].unk12;
+        ((Sprt *)p)->v = D_8013F2CC_pocketIcons[i].unk14;
         {
             Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
@@ -82,8 +82,8 @@ s32 MemCard_PocketDrawIcons_8013E458(void) {
         }
         p += sizeof(Sprt);
         ((Tpage *)p)->len = 1;
-        t = D_8013F2CC[i].unk4 & 0x100;
-        ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC[i].unk2 & 0x3FF) >> 6) | ((D_8013F2CC[i].unk4 & 0x200) << 2) | 0xE1000200;
+        t = D_8013F2CC_pocketIcons[i].unk4 & 0x100;
+        ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC_pocketIcons[i].unk2 & 0x3FF) >> 6) | ((D_8013F2CC_pocketIcons[i].unk4 & 0x200) << 2) | 0xE1000200;
         {
             Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);

@@ -23,7 +23,7 @@ typedef struct Block {
 } Block;
 
 extern Game D_800EC410_game;
-extern Entity D_80144F38[7];
+extern Entity D_80144F38_type3CPieces[7];
 extern u8 D_800E7DC0_projVerts[];
 
 extern void ZakoAI_Type3C_PieceDust_8013DC04(void *);
@@ -40,25 +40,25 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        if (D_80144F38[i].unk76 != 2) {
-            D_80144F38[i].unk24 = D_80144F38[i].unk24 + D_80144F38[i].unk70;
-            D_80144F38[i].unk28 = D_80144F38[i].unk28 + D_80144F38[i].unk72;
-            D_80144F38[i].unk2C = D_80144F38[i].unk2C + D_80144F38[i].unk74;
-            D_80144F38[i].unk72 = D_80144F38[i].unk72 + 4;
-            e = &D_80144F38[i];
-            if (obj->posY < D_80144F38[i].unk28) {
-                D_80144F38[i].unk28 = obj->posY;
-                D_80144F38[i].unk76++;
+        if (D_80144F38_type3CPieces[i].unk76 != 2) {
+            D_80144F38_type3CPieces[i].unk24 = D_80144F38_type3CPieces[i].unk24 + D_80144F38_type3CPieces[i].unk70;
+            D_80144F38_type3CPieces[i].unk28 = D_80144F38_type3CPieces[i].unk28 + D_80144F38_type3CPieces[i].unk72;
+            D_80144F38_type3CPieces[i].unk2C = D_80144F38_type3CPieces[i].unk2C + D_80144F38_type3CPieces[i].unk74;
+            D_80144F38_type3CPieces[i].unk72 = D_80144F38_type3CPieces[i].unk72 + 4;
+            e = &D_80144F38_type3CPieces[i];
+            if (obj->posY < D_80144F38_type3CPieces[i].unk28) {
+                D_80144F38_type3CPieces[i].unk28 = obj->posY;
+                D_80144F38_type3CPieces[i].unk76++;
                 ZakoAI_Type3C_PieceDust_8013DC04(e->unk1C);
                 if (i % 3 == 0) {
                     Obj_PlaySE_80055424(obj, 0x60);
                 }
-                D_80144F38[i].unk70 = D_80144F38[i].unk70 / 2;
-                D_80144F38[i].unk72 = D_80144F38[i].unk72 / -3;
-                D_80144F38[i].unk74 = D_80144F38[i].unk74 / 2;
-                pos.vx = D_80144F38[i].unk24;
-                pos.vy = D_80144F38[i].unk28;
-                pos.vz = D_80144F38[i].unk2C;
+                D_80144F38_type3CPieces[i].unk70 = D_80144F38_type3CPieces[i].unk70 / 2;
+                D_80144F38_type3CPieces[i].unk72 = D_80144F38_type3CPieces[i].unk72 / -3;
+                D_80144F38_type3CPieces[i].unk74 = D_80144F38_type3CPieces[i].unk74 / 2;
+                pos.vx = D_80144F38_type3CPieces[i].unk24;
+                pos.vy = D_80144F38_type3CPieces[i].unk28;
+                pos.vz = D_80144F38_type3CPieces[i].unk2C;
             }
             if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
                 Matrix_FromDirXZ_80014824(e->unk60, e->unk14);

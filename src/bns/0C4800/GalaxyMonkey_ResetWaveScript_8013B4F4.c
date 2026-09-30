@@ -14,13 +14,13 @@ typedef struct UnkStruct8013F420 {
 } UnkStruct8013F420;
 
 extern UnkStruct8013F420 D_8013F420;
-extern u8 D_8013F1C4[];
-extern u8 D_8013EF20[];
+extern u8 D_8013F1C4_waveScript[];
+extern u8 D_8013EF20_strLevel000[];
 
 void GalaxyMonkey_ResetWaveScript_8013B4F4(void) {
-    D_8013F420.unk00 = D_8013F1C4;
+    D_8013F420.unk00 = D_8013F1C4_waveScript;
     D_8013F420.unk06 = 0x1000;
-    D_8013F420.unk14 = D_8013EF20;
+    D_8013F420.unk14 = D_8013EF20_strLevel000;
     D_8013F420.unk0C = 0;
     D_8013F420.unk04 = 0;
     D_8013F420.unk08 = 0;

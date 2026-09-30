@@ -10,8 +10,8 @@ typedef struct {
     u8 pad[134];
 } UnkB;
 
-extern s16 D_801391BA;
-extern u8 D_80139200[];
+extern s16 D_801391BA_levelIdx;
+extern u8 D_80139200_levelOrder[];
 extern s32 Level_FirstRoom_8009772C(s32);
 
 s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 arg0) {
@@ -26,15 +26,15 @@ s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 arg0) {
     u8 idx;
 
     count = 0;
-    for (i = 0; i < D_801391BA; i++) {
-        idx = D_80139200[i];
+    for (i = 0; i < D_801391BA_levelIdx; i++) {
+        idx = D_80139200_levelOrder[i];
         total = tblA[idx].unk0;
         if (idx == 0x18) {
             for (j = 0x19; j < 0x1E; j++) {
                 total += tblA[j].unk0;
             }
         }
-        base = Level_FirstRoom_8009772C(D_80139200[i]);
+        base = Level_FirstRoom_8009772C(D_80139200_levelOrder[i]);
         for (j = 0; j < total; j++) {
             for (k = 0; k < 8; k++) {
                 if (tblB[(base + j) * 8 + k].unk0 == 0x7B) {

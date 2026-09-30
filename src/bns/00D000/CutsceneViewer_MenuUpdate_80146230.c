@@ -23,10 +23,10 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
-extern s32 D_80146770;
-extern s32 D_80146774;
-extern u8 D_80146908[];
-extern u8 D_80146910[][16];
+extern s32 D_80146770_state;
+extern s32 D_80146774_cursor;
+extern u8 D_80146908_title[];
+extern u8 D_80146910_rowNames[][16];
 extern void Sound_PlaySE_800878D0(s32);
 extern void CutsceneViewer_DrawText_8014666C(void *, s32, s32, s32);
 
@@ -39,7 +39,7 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
     t = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (t & 0x860) {
         Sound_PlaySE_800878D0(2);
-        D_80146770 = 1;
+        D_80146770_state = 1;
         return 1;
     }
     if (t & 0x100) {
@@ -47,31 +47,31 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
     }
     if (t & 0x1000) {
         Sound_PlaySE_800878D0(0);
-        if (--D_80146774 < 0) {
-            D_80146774 = 0xB;
+        if (--D_80146774_cursor < 0) {
+            D_80146774_cursor = 0xB;
         }
     }
     if ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 0x4000) {
         Sound_PlaySE_800878D0(0);
-        if (++D_80146774 >= 0xC) {
-            D_80146774 = 0;
+        if (++D_80146774_cursor >= 0xC) {
+            D_80146774_cursor = 0;
         }
     }
-    CutsceneViewer_DrawText_8014666C(D_80146908, 0xA0, 0x28, 0);
+    CutsceneViewer_DrawText_8014666C(D_80146908_title, 0xA0, 0x28, 0);
     for (i = 0; i < 12; i++) {
-        CutsceneViewer_DrawText_8014666C(D_80146910[i], 0x6E, i * 20 + 0x46, 1);
+        CutsceneViewer_DrawText_8014666C(D_80146910_rowNames[i], 0x6E, i * 20 + 0x46, 1);
     }
     ((PolyG4 *)D_800EC410_game.prim)->len = 8;
     ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
     ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
     ((PolyG4 *)D_800EC410_game.prim)->x0 = 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->y0 = D_80146774 * 20 + 0x46;
+    ((PolyG4 *)D_800EC410_game.prim)->y0 = D_80146774_cursor * 20 + 0x46;
     ((PolyG4 *)D_800EC410_game.prim)->x1 = 0x104;
-    ((PolyG4 *)D_800EC410_game.prim)->y1 = D_80146774 * 20 + 0x46;
+    ((PolyG4 *)D_800EC410_game.prim)->y1 = D_80146774_cursor * 20 + 0x46;
     ((PolyG4 *)D_800EC410_game.prim)->x2 = 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->y2 = D_80146774 * 20 + 0x56;
+    ((PolyG4 *)D_800EC410_game.prim)->y2 = D_80146774_cursor * 20 + 0x56;
     ((PolyG4 *)D_800EC410_game.prim)->x3 = 0x104;
-    ((PolyG4 *)D_800EC410_game.prim)->y3 = D_80146774 * 20 + 0x56;
+    ((PolyG4 *)D_800EC410_game.prim)->y3 = D_80146774_cursor * 20 + 0x56;
     ((PolyG4 *)D_800EC410_game.prim)->r0 = 0xF5;
     ((PolyG4 *)D_800EC410_game.prim)->g0 = 0xDC;
     ((PolyG4 *)D_800EC410_game.prim)->b0 = 0xC8;

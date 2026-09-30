@@ -40,11 +40,11 @@ typedef struct St {
 } St;
 
 extern Player D_800EC2A0_player;
-extern Ent D_80143D70;
-extern Ent2 D_80144598;
+extern Ent D_80143D70_bossActors;
+extern Ent2 D_80144598_bomb;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
-extern St D_80143EF8;
+extern St D_80143EF8_bossCtl;
 
 extern void Camera_FollowStep_80049614(void *, s32);
 extern void func_80030200(SVECTOR *, SVECTOR *);
@@ -56,7 +56,7 @@ extern void Camera_AddShift_80047740(s32, s32, s32);
 void TVTower_Boss_Camera_801402D8(void *arg0) {
     SVECTOR v;
     Cam *e = (Cam *)0x1F800000;
-    Ent *o = &D_80143D70;
+    Ent *o = &D_80143D70_bossActors;
     Ent2 *p;
     St *st;
     u8 k;
@@ -105,7 +105,7 @@ void TVTower_Boss_Camera_801402D8(void *arg0) {
         e->ty = o->y;
         e->cy = e->py - 0x17C;
     }
-    p = &D_80144598;
+    p = &D_80144598_bomb;
     if (p->state != 0) {
         v.vy = 0;
         v.vx = p->x - e->px;
@@ -126,7 +126,7 @@ void TVTower_Boss_Camera_801402D8(void *arg0) {
     }
     Camera_EaseAt_80047578(arg0, 0x20, 0x18, 0x20);
     Camera_EaseEye_80047484(arg0, 0x18, 0x18, 0x18);
-    st = &D_80143EF8;
+    st = &D_80143EF8_bossCtl;
     if (st->unk3 != 0) {
         Camera_AddShift_80047740(0, 0, st->unk4);
         st->unk4 += 0x18;

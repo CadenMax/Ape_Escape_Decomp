@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct Vec3s16 {
     s16 x;
@@ -22,17 +23,10 @@ typedef struct Struct800EC2A0 {
     s32 unk2C;
 } Struct800EC2A0;
 
-typedef struct Struct800F51E0 {
-    u8 pad0[0xA0];
-    u8 unkA0;
-    u8 unkA1;
-    u8 unkA2;
-} Struct800F51E0;
-
 extern Struct800EC2C4 D_800EC2C4_playerPosX;
 extern u8 D_800EC2BC;
 extern Game D_800EC410_game;
-extern Struct800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
 
 extern Vec3s16 *Target_FindAlongDir_8007CE5C(void *, Vec3s16 *, s32);
@@ -47,20 +41,20 @@ void Slingshot_Fire_8007AAF8(void) {
     Struct800EC2A0 *p;
 
     mode = 1;
-    switch (D_800F51E0_gadgets.unkA0) {
+    switch (D_800F51E0_gadgets.slingAmmoType) {
     case 1:
-        if (D_800F51E0_gadgets.unkA1 != 0) {
+        if (D_800F51E0_gadgets.slingAmmoA != 0) {
             mode = 2;
             if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
-                D_800F51E0_gadgets.unkA1--;
+                D_800F51E0_gadgets.slingAmmoA--;
             }
         }
         break;
     case 2:
-        if (D_800F51E0_gadgets.unkA2 != 0) {
+        if (D_800F51E0_gadgets.slingAmmoB != 0) {
             mode = 3;
             if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
-                D_800F51E0_gadgets.unkA2--;
+                D_800F51E0_gadgets.slingAmmoB--;
             }
         }
         break;

@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-extern s16 D_8013AF7A;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF94;
+extern s16 D_8013AF7A_actionCursor;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF94_pocketEnabled;
 extern s32 D_800E5548_padRepeat;
 
 extern void MemCard_DrawMenuTitle_8013FB60(s16);
@@ -17,33 +17,33 @@ s16 MemCard_MenuUpdate_80137454(void) {
     s16 temp_v0;
     s16 temp_v0_2;
 
-    MemCard_DrawMenuTitle_8013FB60(D_8013AF7A);
+    MemCard_DrawMenuTitle_8013FB60(D_8013AF7A_actionCursor);
     func_80139D08();
     MemCard_DrawBackground_80139A80();
-    if (D_8013AF8E == 1) {
+    if (D_8013AF8E_fadeState == 1) {
         if (MemCard_CancelPressed_8013A454() != 0) {
             Sound_PlaySE_800878D0(1);
             return 3;
         }
         if (MemCard_ConfirmPressed_8013A418() != 0) {
             Sound_PlaySE_800878D0(3);
-            return D_8013AF7A;
+            return D_8013AF7A_actionCursor;
         }
-        temp_a0 = D_8013AF94 == 0;
+        temp_a0 = D_8013AF94_pocketEnabled == 0;
         if (D_800E5548_padRepeat == 0x8000) {
-            temp_v0 = (u16)D_8013AF7A - 1;
-            D_8013AF7A = temp_v0;
+            temp_v0 = (u16)D_8013AF7A_actionCursor - 1;
+            D_8013AF7A_actionCursor = temp_v0;
             if (temp_v0 < temp_a0) {
-                D_8013AF7A = temp_a0;
+                D_8013AF7A_actionCursor = temp_a0;
             } else {
                 Sound_PlaySE_800878D0(0);
             }
         }
         if (D_800E5548_padRepeat == 0x2000) {
-            temp_v0_2 = (u16)D_8013AF7A + 1;
-            D_8013AF7A = temp_v0_2;
+            temp_v0_2 = (u16)D_8013AF7A_actionCursor + 1;
+            D_8013AF7A_actionCursor = temp_v0_2;
             if (temp_v0_2 >= 3) {
-                D_8013AF7A = 2;
+                D_8013AF7A_actionCursor = 2;
             } else {
                 Sound_PlaySE_800878D0(0);
             }

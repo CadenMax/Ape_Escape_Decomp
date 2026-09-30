@@ -9,13 +9,13 @@ extern void MemCard_OnRenameWrite_8013B420(void);
 extern void MemCard_OnFormat_80138814(void);
 extern void MemCard_OnDelete_801386E4(void);
 extern void MemCard_OnPollCard_801384D4(void);
-extern s16 D_8013AF7E;
+extern s16 D_8013AF7E_state;
 
 // Thread body: never returns; MemCard_ThreadRun switches into it once per frame.
 void MemCard_CardThread_801382B4(void) {
     for (;;) {
 again:
-        switch (D_8013AF7E) {
+        switch (D_8013AF7E_state) {
         case 0:
             MemCard_OnCheck_801383F8();
             Card_Request_80010000(4, 0);

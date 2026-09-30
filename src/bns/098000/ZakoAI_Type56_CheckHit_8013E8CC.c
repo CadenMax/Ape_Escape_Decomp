@@ -6,10 +6,10 @@ typedef struct Entry {
     u16 unk2;
 } Entry;
 
-extern s32 D_80140D40;
-extern u32 D_80140D2C;
-extern s32 D_80140CF4;
-extern s32 D_80140D44;
+extern s32 D_80140D40_hittable;
+extern u32 D_80140D2C_upperContact;
+extern s32 D_80140CF4_satelliteCount;
+extern s32 D_80140D44_rearmTimer;
 
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
@@ -19,14 +19,14 @@ extern void ZakoAI_Type56_SpawnType39_8013E83C(Zako *);
 extern void ZakoAI_Type56_Remove_8013E88C(Zako *);
 extern void ZakoAI_Type56_StartWindup_8013E7C8(Zako *);
 void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
-    if (D_80140D40 != 0 && (D_80140D2C >> 28) == 0xB) {
-        obj->contact = D_80140D2C;
+    if (D_80140D40_hittable != 0 && (D_80140D2C_upperContact >> 28) == 0xB) {
+        obj->contact = D_80140D2C_upperContact;
         Zako_TakeHit_80052600(obj);
         Zako_PlayHitFX_80052884(obj);
         Obj_PlaySE_80055424(obj, 0xAD);
         obj->contact = 0;
         if (obj->life < 13) {
-            D_80140CF4 = 5;
+            D_80140CF4_satelliteCount = 5;
         }
         if (obj->life == 0) {
             obj->anim = 0xB;
@@ -44,7 +44,7 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
             obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
             obj->prevAnim = 4;
         }
-        D_80140D40 = 0;
+        D_80140D40_hittable = 0;
         Zako_LoadModel_80052058(obj, 0xA5);
     } else if ((obj->flags.w >> 20) & 1) {
         obj->flags.w &= 0xFFEFFFFF;
@@ -56,14 +56,14 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
             obj->state = 5;
             obj->countdown = 0;
         } else if (obj->state == 6 || obj->state == 7) {
-            D_80140D44 = 30;
+            D_80140D44_rearmTimer = 30;
         } else {
             ZakoAI_Type56_StartWindup_8013E7C8(obj);
         }
     }
-    if (D_80140D44 != 0) {
-        if (--D_80140D44 == 0) {
-            D_80140D40 = 1;
+    if (D_80140D44_rearmTimer != 0) {
+        if (--D_80140D44_rearmTimer == 0) {
+            D_80140D40_hittable = 1;
         }
     }
 }

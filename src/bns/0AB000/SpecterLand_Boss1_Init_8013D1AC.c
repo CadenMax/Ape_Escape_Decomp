@@ -49,8 +49,8 @@ typedef struct {
 } StructB;
 
 extern Game D_800EC410_game;
-extern Actor D_80140470[];
-extern StructB D_801408C0;
+extern Actor D_80140470_bossParts[];
+extern StructB D_801408C0_bossCtl;
 extern s16 D_800E6A7E_zako0Status[];
 
 extern void SpecterLand_Boss1_BindPartModel_8013D10C(s32, Actor *, void **);
@@ -61,7 +61,7 @@ extern void SpecterLand_Boss1_ClearMissiles_8013DE14(void);
 extern void SpecterLand_Boss1_ClearZaps_8013E4D8(void);
 extern void SpecterLand_Boss1_ResetShockwave_8013D804(void);
 
-// // Room 0x53 (AMUSEF6) stage actor. The boss starts dormant (D_801408C0.unk3A = 1) with 6 hits (unk3B); Gimmick_BossTriggerUpdate wakes it through SpecterLand_Boss1_Activate.
+// // Room 0x53 (AMUSEF6) stage actor. The boss starts dormant (D_801408C0_bossCtl.unk3A = 1) with 6 hits (unk3B); Gimmick_BossTriggerUpdate wakes it through SpecterLand_Boss1_Activate.
 void SpecterLand_Boss1_Init_8013D1AC(void) {
     s32 i;
     Actor *a;
@@ -69,7 +69,7 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
     Header *h;
 
     i = 0;
-    a = D_80140470;
+    a = D_80140470_bossParts;
     h = D_800EC410_game.zakoData;
     D_800E6A7E_zako0Status[0] = 0;
     e = (Entry *)((u8 *)h + h->unk8);
@@ -90,16 +90,16 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
             a->unk46 = 0x384;
         }
     }
-    D_801408C0.unk8 = 1;
-    D_801408C0.unk0 = 0;
-    D_801408C0.unk4 = 0;
-    D_801408C0.unkC = 0;
-    D_801408C0.unk10 = 0;
-    D_801408C0.unk18 = 0;
-    D_801408C0.unk1A = 0;
-    D_801408C0.unk3A = 1;
-    D_801408C0.unk3B = 6;
-    D_801408C0.unk3C = 0;
+    D_801408C0_bossCtl.unk8 = 1;
+    D_801408C0_bossCtl.unk0 = 0;
+    D_801408C0_bossCtl.unk4 = 0;
+    D_801408C0_bossCtl.unkC = 0;
+    D_801408C0_bossCtl.unk10 = 0;
+    D_801408C0_bossCtl.unk18 = 0;
+    D_801408C0_bossCtl.unk1A = 0;
+    D_801408C0_bossCtl.unk3A = 1;
+    D_801408C0_bossCtl.unk3B = 6;
+    D_801408C0_bossCtl.unk3C = 0;
     SpecterLand_Boss1_ClearReadout_8013F4F0();
     SpecterLand_Boss1_ClearLockOns_8013E8C0();
     SpecterLand_Boss1_ClearMissiles_8013DE14();

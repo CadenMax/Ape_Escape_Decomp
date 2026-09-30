@@ -24,7 +24,7 @@ typedef struct {
     u8 pad20[4];
 } Ribbon;
 
-extern Ribbon D_80140AB8[16];
+extern Ribbon D_80140AB8_zaps[16];
 extern u8 D_800B1C70[];
 extern void Effect_DrawStrip_8006F430(Vec3u *, s32, u8 *, s32);
 
@@ -45,7 +45,7 @@ void SpecterLand_Boss1_DrawZaps_8013E650(void) {
     u16 seed;
 
     i = 15;
-    e = D_80140AB8;
+    e = D_80140AB8_zaps;
     span = 7;
     for (; i >= 0; i--, e++) {
         if (e->count != 0) {

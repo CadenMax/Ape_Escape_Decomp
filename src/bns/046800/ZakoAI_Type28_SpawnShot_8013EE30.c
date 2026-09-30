@@ -13,7 +13,7 @@ typedef struct Entry {
     s32 unk10;
 } Entry;
 
-extern Entry D_80141758[];
+extern Entry D_80141758_type28Shots[];
 extern s32 ZakoAI_Type28_FindFreeShot_8013EDF4(void);
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -26,7 +26,7 @@ void ZakoAI_Type28_SpawnShot_8013EE30(Zako *actor, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type28_FindFreeShot_8013EDF4();
     if (idx != -1) {
-        e = &D_80141758[idx];
+        e = &D_80141758_type28Shots[idx];
         sn = func_8002FC40(actor->heading);
         cs = func_8002FB70(actor->heading);
         e->unk0 = actor->posX + ((sn * arg2) >> 12);

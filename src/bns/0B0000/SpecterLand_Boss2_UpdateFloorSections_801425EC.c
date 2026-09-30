@@ -11,7 +11,7 @@ typedef struct {
     u8 padB;
 } Spout;
 
-extern Spout D_80145430[];
+extern Spout D_80145430_floorSections[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
@@ -25,7 +25,7 @@ void SpecterLand_Boss2_UpdateFloorSections_801425EC(void) {
     s32 i;
     s32 k;
 
-    for (i = 0, e = D_80145430; i < 3; i++, e++) {
+    for (i = 0, e = D_80145430_floorSections; i < 3; i++, e++) {
         switch (e->state) {
         case 0:
             if (--e->t2 == 0) {

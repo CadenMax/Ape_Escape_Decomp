@@ -14,7 +14,7 @@ typedef struct Unk80144AA8 {
     /* 0x9E */ s16 unk9E;
 } Unk80144AA8;
 
-extern Unk80144AA8 D_80144AA8[2];
+extern Unk80144AA8 D_80144AA8_drones[2];
 
 extern void SpecterLand_Boss2_BindPartModel_8013D000(s32, Unk80144AA8 *, void *);
 extern void SpecterLand_Boss2_SetDroneAnim_8013F75C(Unk80144AA8 *, s32);
@@ -26,7 +26,7 @@ void SpecterLand_Boss2_InitDrones_8013F86C(void) {
     s32 b;
 
     i = 0;
-    p = D_80144AA8;
+    p = D_80144AA8_drones;
     a = -0x3200;
     b = 0xBD2;
     do {

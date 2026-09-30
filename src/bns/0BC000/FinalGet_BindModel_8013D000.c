@@ -18,8 +18,8 @@ typedef struct Thing {
 } Thing;
 
 extern Game D_800EC410_game;
-extern void *D_80142330[];
-extern u16 *D_80142334[];
+extern void *D_80142330_partModels[];
+extern u16 *D_80142334_partAnims[];
 extern void Model_BindAuto_80015BC0(Thing *, void *);
 
 void FinalGet_BindModel_8013D000(s32 idx, Thing *arg1, u16 **arg2) {
@@ -29,12 +29,12 @@ void FinalGet_BindModel_8013D000(s32 idx, Thing *arg1, u16 **arg2) {
     u8 *next;
 
     entries = (ModelEntry *)((u8 *)D_800EC410_game.zakoData + ((ModelFile *)D_800EC410_game.zakoData)->unk8);
-    D_80142330[idx] = (u8 *)D_800EC410_game.zakoData + entries[idx].unk18;
-    p334 = &D_80142334[idx];
+    D_80142330_partModels[idx] = (u8 *)D_800EC410_game.zakoData + entries[idx].unk18;
+    p334 = &D_80142334_partAnims[idx];
     ptr = (u16 *)((u8 *)D_800EC410_game.zakoData + entries[idx].unk1C);
     *p334 = ptr;
     next = (u8 *)ptr + 4;
     *arg2 = (u16 *)next;
     arg1->unk18 = (u16 *)(next + (*ptr * 4));
-    Model_BindAuto_80015BC0(arg1, D_80142330[idx]);
+    Model_BindAuto_80015BC0(arg1, D_80142330_partModels[idx]);
 }

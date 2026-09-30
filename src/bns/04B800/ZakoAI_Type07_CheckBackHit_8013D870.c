@@ -11,7 +11,7 @@ typedef struct UnkD_80140B80 {
     UnkWord unk2C;
 } UnkD_80140B80;
 
-extern UnkD_80140B80 D_80140B80;
+extern UnkD_80140B80 D_80140B80_type07BackCollider;
 
 extern s32 Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
@@ -22,7 +22,7 @@ extern void Obj_Countdown_800558AC(Zako *, s32);
 
 void ZakoAI_Type07_CheckBackHit_8013D870(Zako *arg0) {
     if (arg0->life != 0) {
-        UnkD_80140B80 *p = &D_80140B80;
+        UnkD_80140B80 *p = &D_80140B80_type07BackCollider;
 
         if ((p->unk2C.w >> 0x1C) == 0xB) {
             if (Zako_TakeDamage_800525C0(arg0, Collision_GetShape_800721D0(p->unk2C.h & 0xFFF)) != 0) {

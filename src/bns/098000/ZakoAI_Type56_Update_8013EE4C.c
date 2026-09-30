@@ -7,8 +7,8 @@ typedef struct Entry {
 } Entry;
 
 extern s32 D_800EC2C8_playerPosY;
-extern s32 D_80140CF4;
-extern s32 D_80140D40;
+extern s32 D_80140CF4_satelliteCount;
+extern s32 D_80140D40_hittable;
 
 extern void ZakoAI_Type56_Init_8013ED4C(Zako *);
 extern void ZakoAI_Type56_SatellitesInit_8013D910();
@@ -40,7 +40,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
         ZakoAI_Type56_Init_8013ED4C(arg0);
         arg0->areaRadius = 0x600;
         ZakoAI_Type56_SatellitesInit_8013D910();
-        D_80140CF4 = 3;
+        D_80140CF4_satelliteCount = 3;
         arg0->state = 8;
         arg0->anim = 12;
         arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
@@ -121,7 +121,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
         }
         break;
     case 3:
-        if (((Entry *)arg0->animTable)[arg0->anim].unk2 - arg0->animFrame <= D_80140CF4 * 5 - 1) {
+        if (((Entry *)arg0->animTable)[arg0->anim].unk2 - arg0->animFrame <= D_80140CF4_satelliteCount * 5 - 1) {
             ZakoAI_Type56_SatelliteEmerge_8013E650(arg0, ((Entry *)arg0->animTable)[arg0->anim].unk2 - arg0->animFrame);
         }
         if (arg0->animFrame >= ((Entry *)arg0->animTable)[arg0->anim].unk2) {
@@ -138,8 +138,8 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *arg0) {
             arg0->state = 5;
             arg0->anim = 7;
             arg0->animFrame = ((Entry *)arg0->animTable)[arg0->anim].unk0;
-            Obj_Countdown_800558AC(arg0, D_80140CF4 * 51);
-            D_80140D40 = 1;
+            Obj_Countdown_800558AC(arg0, D_80140CF4_satelliteCount * 51);
+            D_80140D40_hittable = 1;
         }
         break;
     case 5:

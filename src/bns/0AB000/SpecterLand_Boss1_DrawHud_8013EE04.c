@@ -90,11 +90,11 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern StructB D_801408C0;
+extern StructB D_801408C0_bossCtl;
 extern s32 D_801408CC;
-extern Boom D_80140900;
-extern Icon D_80140450[];
-extern SVECTOR D_801408E4;
+extern Boom D_80140900_shockwave;
+extern Icon D_80140450_hudSprites[];
+extern SVECTOR D_801408E4_muzzlePoint;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -114,7 +114,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
 
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
-    i = D_801408C0.unk0 % 3;
+    i = D_801408C0_bossCtl.unk0 % 3;
     p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
@@ -130,7 +130,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(Tile1);
     }
-    for (i = D_801408C0.unk0 % 3; i < 0x78; i += 3) {
+    for (i = D_801408C0_bossCtl.unk0 % 3; i < 0x78; i += 3) {
         ((Tile1 *)p)->tag.len = 2;
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = (i << 16) | 0xC0;
@@ -143,13 +143,13 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
         p += sizeof(Tile1);
     }
     for (i = 0; i >= 0; i--) {
-        if ((D_801408C0.unk4 & 7) < 5) {
+        if ((D_801408C0_bossCtl.unk4 & 7) < 5) {
             ((SprM *)p)->tag.len = 5;
             ((SprM *)p)->mode = 0xE1000208;
             ((SprM *)p)->rgbc = 0x67000000;
-            ((SprM *)p)->xy = (D_80140450[i].y << 16) | (u16)D_80140450[i].x;
-            ((SprM *)p)->wh = (D_80140450[i].h << 16) | D_80140450[i].w;
-            ((SprM *)p)->uvc = (D_80140450[i].v << 8) | D_80140450[i].u | 0x38770000;
+            ((SprM *)p)->xy = (D_80140450_hudSprites[i].y << 16) | (u16)D_80140450_hudSprites[i].x;
+            ((SprM *)p)->wh = (D_80140450_hudSprites[i].h << 16) | D_80140450_hudSprites[i].w;
+            ((SprM *)p)->uvc = (D_80140450_hudSprites[i].v << 8) | D_80140450_hudSprites[i].u | 0x38770000;
             ADDP(p);
             p += sizeof(SprM);
         }
@@ -157,12 +157,12 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000208;
     ((SprM *)p)->rgbc = 0x67000000;
-    ((SprM *)p)->xy = ((D_801408C0.unk16 - 0x20) << 16) | ((D_801408C0.unk14 - 0x40) & 0xFFFF);
+    ((SprM *)p)->xy = ((D_801408C0_bossCtl.unk16 - 0x20) << 16) | ((D_801408C0_bossCtl.unk14 - 0x40) & 0xFFFF);
     ((SprM *)p)->wh = 0x100030;
     ((SprM *)p)->uvc = 0x3877A830;
     ADDP(p);
     p += sizeof(SprM);
-    if (D_801408C0.unk34 < 0x47C && (D_801408C0.unk0 & 7) < 3) {
+    if (D_801408C0_bossCtl.unk34 < 0x47C && (D_801408C0_bossCtl.unk0 & 7) < 3) {
         ((PolyFT4 *)p)->tag.len = 9;
         ((PolyFT4 *)p)->rgbc = 0x2E000040;
         ((PolyFT4 *)p)->xy0 = 0x400058;
@@ -178,8 +178,8 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     }
     col = D_801408CC;
     col = ((0xAA - col * 4) << 16) | ((0x3C - col * 2) << 8) | (col * 6 + 0x28);
-    if (D_80140900.state == 2) {
-        col = D_80140900.timer & 0xF;
+    if (D_80140900_shockwave.state == 2) {
+        col = D_80140900_shockwave.timer & 0xF;
         if (col >= 8) {
             col = 15 - col;
         }
@@ -200,7 +200,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((DrMode *)p)->mode = 0xE1000220;
     ADDP(p);
     p += sizeof(DrMode);
-    gte_ldv0(&D_801408E4);
+    gte_ldv0(&D_801408E4_muzzlePoint);
     gte_rtps();
     gte_stsxy(&scr->sxy);
     y = ((s32)scr->sxy >> 16) - 0x20;
@@ -211,7 +211,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000286;
     ((SprM *)p)->rgbc = 0x65000000;
-    ((SprM *)p)->xy = (((s16)y + D_801408C0.unk10 + D_801408C0.unk18) << 16) | (((s16)sx - 0x2E + D_801408C0.unk10 * 4) & 0xFFFF);
+    ((SprM *)p)->xy = (((s16)y + D_801408C0_bossCtl.unk10 + D_801408C0_bossCtl.unk18) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.unk10 * 4) & 0xFFFF);
     ((SprM *)p)->wh = 0x71005C;
     ((SprM *)p)->uvc = 0x3FE04852;
     ADDP(p);

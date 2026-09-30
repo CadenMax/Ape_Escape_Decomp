@@ -23,7 +23,7 @@ typedef struct Deb {
     u8 pad88[0];
 } Deb;
 
-extern Deb D_80141950[16];
+extern Deb D_80141950_type40Debris[16];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
@@ -37,7 +37,7 @@ void ZakoAI_Type40_BurstDebris_8013D89C(Zako *obj) {
     s32 w;
 
     for (i = 0; i < 16; i++) {
-        p = &D_80141950[i];
+        p = &D_80141950_type40Debris[i];
         d = RAND1();
         p->x = obj->posX + d - 0x80;
         a = RAND0();

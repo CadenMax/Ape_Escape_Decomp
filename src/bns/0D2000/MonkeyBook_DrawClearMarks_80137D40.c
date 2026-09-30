@@ -23,8 +23,8 @@ typedef struct {
 } Sprt;
 
 extern Game D_800EC410_game;
-extern u8 D_80139200[];
-extern s16 D_801391BA;
+extern u8 D_80139200_levelOrder[];
+extern s16 D_801391BA_levelIdx;
 extern s32 Save_LevelStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -33,7 +33,7 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     Sprt *t;
 
     t = (Sprt *)D_800EC410_game.prim;
-    if (Save_LevelStatus_80096660(D_80139200[D_801391BA]) < 2) {
+    if (Save_LevelStatus_80096660(D_80139200_levelOrder[D_801391BA_levelIdx]) < 2) {
         return 0;
     }
     if (D_800EC410_game.frame % 40 > 20) {

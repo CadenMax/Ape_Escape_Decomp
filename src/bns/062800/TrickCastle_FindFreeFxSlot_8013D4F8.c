@@ -6,8 +6,8 @@ typedef struct {
     u8 unk11[3];
 } Unk8013D4F8;
 
-extern s32 D_80144F30;
-extern Unk8013D4F8 *D_80144F34;
+extern s32 D_80144F30_fxSlotCount;
+extern Unk8013D4F8 *D_80144F34_fxSlots;
 
 s32 TrickCastle_FindFreeFxSlot_8013D4F8(void) {
     s32 i;
@@ -15,9 +15,9 @@ s32 TrickCastle_FindFreeFxSlot_8013D4F8(void) {
     Unk8013D4F8 *p;
 
     i = 0;
-    if (D_80144F30 > 0) {
-        n = D_80144F30;
-        p = D_80144F34;
+    if (D_80144F30_fxSlotCount > 0) {
+        n = D_80144F30_fxSlotCount;
+        p = D_80144F34_fxSlots;
         do {
             if (p->unk10 == 0) {
                 return i;

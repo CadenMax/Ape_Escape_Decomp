@@ -18,7 +18,7 @@ typedef struct SparkSrc {
 } SparkSrc;
 
 extern u16 D_800AE9D0_rand1;
-extern Spark D_80143F08[];
+extern Spark D_80143F08_debris[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -33,12 +33,12 @@ void TVTower_SpawnDebris_8013D554(SparkSrc *src) {
     z = src->z;
 
     for (i = 79; i >= 0; i--) {
-        D_80143F08[i].unkA = ((RND() >> 8) & 0x1F) + 0x28;
-        D_80143F08[i].x = x + (((RND() >> 8) - 0x80) * 2);
-        D_80143F08[i].y = y - (((RND() >> 8) - 0x80) * 2);
-        D_80143F08[i].z = z + (((RND() >> 8) - 0x80) * 2);
-        D_80143F08[i].unk8 = ((s32) ((RND() >> 8) - 0x80)) / 2;
-        D_80143F08[i].unk6 = -((RND() >> 8) & 0x3F) - 0x20;
-        D_80143F08[i].unk9 = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_80143F08_debris[i].unkA = ((RND() >> 8) & 0x1F) + 0x28;
+        D_80143F08_debris[i].x = x + (((RND() >> 8) - 0x80) * 2);
+        D_80143F08_debris[i].y = y - (((RND() >> 8) - 0x80) * 2);
+        D_80143F08_debris[i].z = z + (((RND() >> 8) - 0x80) * 2);
+        D_80143F08_debris[i].unk8 = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_80143F08_debris[i].unk6 = -((RND() >> 8) & 0x3F) - 0x20;
+        D_80143F08_debris[i].unk9 = ((s32) ((RND() >> 8) - 0x80)) / 2;
     }
 }

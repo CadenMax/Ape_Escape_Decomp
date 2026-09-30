@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
+#include "gadget.h"
 
 typedef struct Obj {
     u8 pad0[0x2C];
@@ -21,21 +22,6 @@ typedef struct Eff {
     s16 unk26;
 } Eff;
 
-typedef struct Cam {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 padA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 pad12;
-    Obj *unk14;
-    Obj *unk18;
-} Cam;
-
 typedef struct Scratch {
     u8 pad0[0x28];
     MATRIX m;
@@ -43,7 +29,7 @@ typedef struct Scratch {
 } Scratch;
 
 extern SVECTOR D_800A5FD0;
-extern Cam D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F51E6;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
@@ -68,10 +54,10 @@ void MagicPunch_Update_8007A574(void) {
     u8 unused[0x50];
     SVECTOR sv;
     Scratch *sc = (Scratch *)0x1F800000;
-    Cam *p;
-    Cam *pa;
-    Cam *pb;
-    Cam *pc;
+    Gadgets *p;
+    Gadgets *pa;
+    Gadgets *pb;
+    Gadgets *pc;
     Eff *o;
     MATRIX *m;
     MATRIX *mm;
@@ -83,11 +69,11 @@ void MagicPunch_Update_8007A574(void) {
     sv = D_800A5FD0;
     sc->unk48 = D_800F4EF4;
     pa = &D_800F51E0_gadgets;
-    st = pa->unk8;
+    st = pa->u.magicPunch.state;
     if (st == 2) {
-        pa->unk4 = 0x400;
+        pa->u.magicPunch.reachTarget = 0x400;
         if (D_800E555A == 0) {
-            pa->unk8 = 0;
+            pa->u.magicPunch.state = 0;
         }
         if (D_800EC2FE_playerState == 0x82) {
             Player_SetState_80064268(1);
@@ -98,17 +84,17 @@ void MagicPunch_Update_8007A574(void) {
             switch (D_800EC2A0_player.animFrame) {
             case 0:
                 if (D_800E53E0_pad.rightMag < 0x79) {
-                    pa->unk8 = 0;
-                    pa->unk4 = 0x400;
+                    pa->u.magicPunch.state = 0;
+                    pa->u.magicPunch.reachTarget = 0x400;
                 } else {
-                    pa->unk8 = 1;
-                    pa->unk4 = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
+                    pa->u.magicPunch.state = 1;
+                    pa->u.magicPunch.reachTarget = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
                 }
                 break;
             case 0xD:
                 if (st != 0) {
-                    pa->unk8 = 0;
-                    pa->unk4 = (D_800E53E0_pad.rightMag << 3) + 0x400;
+                    pa->u.magicPunch.state = 0;
+                    pa->u.magicPunch.reachTarget = (D_800E53E0_pad.rightMag << 3) + 0x400;
                     if (D_800E53E0_pad.state.s.right != 0) {
                         D_800EC2A0_player.animFrame--;
                     }
@@ -117,51 +103,51 @@ void MagicPunch_Update_8007A574(void) {
             }
             break;
         case 0x82:
-            pa->unk8 = 0;
-            pa->unk4 = (D_800E5562_padRightMag << 3) + 0x400;
+            pa->u.magicPunch.state = 0;
+            pa->u.magicPunch.reachTarget = (D_800E5562_padRightMag << 3) + 0x400;
             break;
         case 0x81:
             t = D_800EC2A0_player.animFrame - 0x13;
             if (t == 0) {
-                pa->unk8 = 1;
-                pa->unk4 = 0x1000;
+                pa->u.magicPunch.state = 1;
+                pa->u.magicPunch.reachTarget = 0x1000;
             } else if (t >= 0xE) {
-                pa->unk8 = 0;
-                pa->unk4 = 0x400;
+                pa->u.magicPunch.state = 0;
+                pa->u.magicPunch.reachTarget = 0x400;
             }
             break;
         default:
-            D_800F51E0_gadgets.unk4 = 0x400;
-            D_800F51E0_gadgets.unk8 = 0;
-            D_800F51E0_gadgets.unk14 = 0;
+            D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
+            D_800F51E0_gadgets.u.magicPunch.state = 0;
+            D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
             break;
         }
     }
     pb = &D_800F51E0_gadgets;
     snd = 0;
-    if (pb->unk14 != 0) {
-        if ((pb->unk14->unk2C >> 28) == 0xA) {
+    if (pb->u.magicPunch.fistShape != 0) {
+        if ((((Obj *)pb->u.magicPunch.fistShape)->unk2C >> 28) == 0xA) {
             snd = 0x1C;
-            pb->unk4 = 0x400;
-            pb->unk8 = 2;
+            pb->u.magicPunch.reachTarget = 0x400;
+            pb->u.magicPunch.state = 2;
             Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
-        pb->unk14 = 0;
+        pb->u.magicPunch.fistShape = 0;
     }
     pc = &D_800F51E0_gadgets;
-    if (pc->unk18 != 0) {
-        if ((pc->unk14->unk2C >> 28) == 0xA) {
+    if (pc->u.magicPunch.armShape != 0) {
+        if ((((Obj *)pc->u.magicPunch.fistShape)->unk2C >> 28) == 0xA) {
             snd = 0x1C;
-            pc->unk4 = 0x400;
-            pc->unk8 = 2;
+            pc->u.magicPunch.reachTarget = 0x400;
+            pc->u.magicPunch.state = 2;
             Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
-        pc->unk18 = 0;
+        pc->u.magicPunch.armShape = 0;
     }
     if (snd != 0) {
         Sound_PlaySE_800878D0(snd);
     }
-    D_800F51E0_gadgets.unk6 = (D_800F51E0_gadgets.unk6 + D_800F51E0_gadgets.unk4) / 2;
+    D_800F51E0_gadgets.u.magicPunch.reach = (D_800F51E0_gadgets.u.magicPunch.reach + D_800F51E0_gadgets.u.magicPunch.reachTarget) / 2;
     switch (D_800EC2FE_playerState) {
     case 0xE:
     case 0xF:
@@ -193,38 +179,38 @@ void MagicPunch_Update_8007A574(void) {
         MagicPunch_Draw_8007CB40(&D_800F4810, D_800F51E6, 1);
     }
     p = &D_800F51E0_gadgets;
-    if (p->unk8 == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
+    if (p->u.magicPunch.state == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;
-            o->unk0 = p->unkC;
-            y = p->unkE;
+            o->unk0 = p->u.magicPunch.fist.vx;
+            y = p->u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
             o->unk4 = y;
-            t = p->unk10;
+            t = p->u.magicPunch.fist.vz;
             o->unk8 = t;
             o->unk20 = 0x96;
             o->unk24 = 0x836;
             o->unk26 = 0x202;
-            p->unk14 = (Obj *)o;
+            p->u.magicPunch.fistShape = (Obj *)o;
             Collision_Set_80071EA4(0xD, o, &D_800EC2A0_player);
         }
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;
-            o->unk0 = (D_800EC2A0_player.posX + D_800F51E0_gadgets.unkC) >> 1;
-            y = D_800F51E0_gadgets.unkE;
+            o->unk0 = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
+            y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
             o->unk4 = y;
-            o->unk8 = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.unk10) >> 1;
+            o->unk8 = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
             o->unk20 = 0x96;
             o->unk24 = 0x836;
             o->unk26 = 0x202;
-            D_800F51E0_gadgets.unk18 = (Obj *)o;
+            D_800F51E0_gadgets.u.magicPunch.armShape = (Obj *)o;
             Collision_Set_80071EA4(0xC, o, &D_800EC2A0_player);
         }
     }

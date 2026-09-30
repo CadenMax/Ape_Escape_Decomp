@@ -8,10 +8,10 @@ typedef struct AnimData {
     u16 unkC;
 } AnimData;
 
-extern s32 D_801413F0;
+extern s32 D_801413F0_type20Stack;
 
 void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *arg0) {
-    switch (D_801413F0) {
+    switch (D_801413F0_type20Stack) {
     case 0:
         arg0->state = 3;
         arg0->anim = 2;

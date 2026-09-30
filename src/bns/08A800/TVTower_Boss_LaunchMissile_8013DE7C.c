@@ -19,16 +19,16 @@ typedef struct Entry {
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
-extern Entry D_801442D0[];
+extern Entry D_801442D0_missiles[];
 
 void TVTower_Boss_LaunchMissile_8013DE7C(SV8 *arg0) {
     Entry *p;
     s32 i;
 
     for (i = 7; i >= 0; i--) {
-        p = &D_801442D0[i];
+        p = &D_801442D0_missiles[i];
         if (p->v.unk6 == 0) {
-            { SV8 *d = &D_801442D0[i].v; *d = *arg0; }
+            { SV8 *d = &D_801442D0_missiles[i].v; *d = *arg0; }
             p->v.unk6 = 1;
             p->v.unk7 = 0x10;
             p->unk12 = 0;

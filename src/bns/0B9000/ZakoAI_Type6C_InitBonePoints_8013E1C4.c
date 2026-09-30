@@ -6,11 +6,11 @@ typedef struct {
     short fieldA;
 } Entry;
 
-extern Entry D_8013FC50[];
+extern Entry D_8013FC50_bonePoints[];
 
 void ZakoAI_Type6C_InitBonePoints_8013E1C4(void)
 {
-    Entry *entry = D_8013FC50;
+    Entry *entry = D_8013FC50_bonePoints;
 
     entry->field8 = 10;
     entry->fieldA = 0x121;

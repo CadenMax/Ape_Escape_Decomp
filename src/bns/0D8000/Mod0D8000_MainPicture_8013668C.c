@@ -6,21 +6,21 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern u8 D_80136D08[];
+extern u8 D_80136D08_pictureLoadList[];
 extern s16 D_801391BA;
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void func_80136CC4(void);
 extern s32 func_80137470(void);
-extern s16 D_80136CF4;
+extern s16 D_80136CF4_fadeLevel;
 extern Pad D_800E53E0_pad;
 extern void Sound_PlaySE_800878D0(s32);
 extern void Mod0D8000_DrawPicture_8013690C(void);
 extern Game D_800EC410_game;
-extern Unk8 D_80136CE0;
+extern Unk8 D_80136CE0_clearRect;
 extern s16 D_8013AF7E;
-extern s16 D_80136CF2;
+extern s16 D_80136CF2_fadeState;
 extern s16 D_8013AF90;
 
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -47,8 +47,8 @@ s32 Mod0D8000_MainPicture_8013668C(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_80136CE0;
-    Load_StartList_80011194(D_80136D08);
+    sp10 = D_80136CE0_clearRect;
+    Load_StartList_80011194(D_80136D08_pictureLoadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);
@@ -74,8 +74,8 @@ s32 Mod0D8000_MainPicture_8013668C(void) {
 
     D_800EC410_game.bufIdx = 0;
     D_800EC410_game.debugText |= 2;
-    D_80136CF2 = 0;
-    D_80136CF4 = 0x1E;
+    D_80136CF2_fadeState = 0;
+    D_80136CF4_fadeLevel = 0x1E;
 
     while (1) {
         Pad_Update_80013254(0);
@@ -83,10 +83,10 @@ s32 Mod0D8000_MainPicture_8013668C(void) {
         if (Mod0D8000_UpdateFade_80136A28() < 0) {
             break;
         }
-        if (D_80136CF2 == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860)) {
+        if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860)) {
             Sound_PlaySE_800878D0(2);
-            D_80136CF2 = 2;
-            D_80136CF4 = 0;
+            D_80136CF2_fadeState = 2;
+            D_80136CF4_fadeLevel = 0;
         }
         Mod0D8000_DrawPicture_8013690C();
         func_800286EC(0);

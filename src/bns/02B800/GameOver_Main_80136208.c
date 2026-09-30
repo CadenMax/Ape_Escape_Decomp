@@ -50,9 +50,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
-extern Rect16 D_80136DF0;
-extern s16 D_80136E30;
-extern u8 D_80136E34[];
+extern Rect16 D_80136DF0_clearRect;
+extern s16 D_80136E30_timer;
+extern u8 D_80136E34_loadList[];
 extern Cam D_80137010;
 extern s32 D_800E3950_cd;
 
@@ -93,7 +93,7 @@ s32 GameOver_Main_80136208(void) {
     s32 n;
     s32 dx, dy, dz;
 
-    r = D_80136DF0;
+    r = D_80136DF0_clearRect;
     Mem_Init_8008C0FC();
     Gfx_InitBuffers_8005D00C();
     func_80028870(&r, 0, 0, 0);
@@ -102,9 +102,9 @@ s32 GameOver_Main_80136208(void) {
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     func_8002E540(0);
-    D_80136E30 = 0;
+    D_80136E30_timer = 0;
     GameOver_PickVariant_80136C94();
-    Load_StartList_80011194(D_80136E34);
+    Load_StartList_80011194(D_80136E34_loadList);
     while (Load_Poll_800116C0() >= 0) {
         func_8002E540(2);
         Cd_Manage_800125B8();

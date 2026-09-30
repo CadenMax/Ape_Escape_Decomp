@@ -17,8 +17,8 @@ typedef struct State {
     u8 unkF;
 } State;
 
-extern Slot D_801452E0[];
-extern State D_80144BE8;
+extern Slot D_801452E0_beams[];
+extern State D_80144BE8_bossCtl;
 extern void SpecterLand_Boss2_SpawnChargeSparks_8013E098();
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -26,7 +26,7 @@ void SpecterLand_Boss2_FireBeam_8013E81C(u8 *arg0, u8 arg1) {
     Slot *s;
     s32 i;
 
-    s = D_801452E0;
+    s = D_801452E0_beams;
     for (i = 3; i >= 0; i--, s++) {
         if (s->active == 0) {
             s->active = 1;
@@ -35,7 +35,7 @@ void SpecterLand_Boss2_FireBeam_8013E81C(u8 *arg0, u8 arg1) {
             s->unk1C = arg0 + 0x74;
             s->unk20 = arg0 + 0x7C;
             SpecterLand_Boss2_SpawnChargeSparks_8013E098();
-            if (D_80144BE8.unkF != 1 || s->unk15 != 0) {
+            if (D_80144BE8_bossCtl.unkF != 1 || s->unk15 != 0) {
                 Sound_PlaySE_800878D0(0x92);
             }
             return;

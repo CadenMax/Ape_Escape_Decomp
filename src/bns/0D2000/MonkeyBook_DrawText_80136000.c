@@ -25,7 +25,7 @@ typedef struct {
 } SprtT;
 
 extern Game D_800EC410_game;
-extern u8 D_80139230[];
+extern u8 D_80139230_glyphWidths[];
 extern s32 MonkeyBook_TextWidth_80136120(u8 *);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -54,7 +54,7 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         addp(ot, prim);
         prim += 0x18;
         str++;
-        x += D_80139230[c];
+        x += D_80139230_glyphWidths[c];
     }
     D_800EC410_game.prim = prim;
 }

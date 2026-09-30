@@ -1,5 +1,5 @@
 #include "ctx.h"
-extern s16 D_800E3940_card, D_800E3944_cardOp, D_8013F2B4;
+extern s16 D_800E3940_card, D_800E3944_cardOp, D_8013F2B4_notPocketStation;
 extern void Card_Request_80010000(s32,s32);
 extern void MemCard_PocketCheckType_8013E0B8(void);
 extern void MemCard_PocketSetState_8013CD3C(s32,s32);
@@ -7,19 +7,19 @@ s32 MemCard_PocketOnDownloadCheck_8013D854(void) {
     switch ((s16)(D_800E3940_card + 8)) {
     case 3:
         MemCard_PocketCheckType_8013E0B8();
-        if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
+        if (D_8013F2B4_notPocketStation != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
         MemCard_PocketSetState_8013CD3C(0x25,0);
         break;
     case 8:
         if (D_800E3944_cardOp == 0xA) { Card_Request_80010000(0xC,0); break; }
         MemCard_PocketCheckType_8013E0B8();
-        if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
+        if (D_8013F2B4_notPocketStation != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
         MemCard_PocketSetState_8013CD3C(0x27,0);
         break;
     case 1: MemCard_PocketSetState_8013CD3C(0x12,0); break;
     case 0:
         MemCard_PocketCheckType_8013E0B8();
-        if (D_8013F2B4 != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
+        if (D_8013F2B4_notPocketStation != 0) { MemCard_PocketSetState_8013CD3C(0x24,0); break; }
         MemCard_PocketSetState_8013CD3C(0x18,0);
         break;
     case 6:

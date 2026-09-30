@@ -20,7 +20,7 @@ extern void ZakoAI_Type52_StopZap_8013FE4C(Zako *);
 extern void ZakoAI_Type52_SwitchAnimAtEnd_8013FD9C(Zako *, s32);
 extern void ZakoAI_Type52_ReturnToStart_80140150(Zako *);
 
-// ZAKO type 0x52 (level 4 / 0x21): charges along its first path segment, turns to Spike and zaps him with jittered bolts (D_801431B0, 12 x 0x14) from its muzzle; returns to path point 0 when he leaves its area.
+// ZAKO type 0x52 (level 4 / 0x21): charges along its first path segment, turns to Spike and zaps him with jittered bolts (D_801431B0_type52Bolts, 12 x 0x14) from its muzzle; returns to path point 0 when he leaves its area.
 void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     SVECTOR v;
 

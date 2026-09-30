@@ -42,8 +42,8 @@ typedef struct {
     u16 unk1E;
 } SndDst;
 
-extern SndDst D_801422E8[];
-extern u8 D_801426E8;
+extern SndDst D_801422E8_dripSources[];
+extern u8 D_801426E8_dripCount;
 extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
@@ -57,18 +57,18 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     s16 tmp;
     u16 t;
 
-    D_801426E8 = 0;
+    D_801426E8_dripCount = 0;
     hdr = (SndHdr *)D_800EC410_game.soundHeader;
     ent = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;
     }
-    D_801426E8 = hdr->count;
-    if (D_801426E8 > 0x20) {
-        D_801426E8 = 0x20;
+    D_801426E8_dripCount = hdr->count;
+    if (D_801426E8_dripCount > 0x20) {
+        D_801426E8_dripCount = 0x20;
     }
-    for (i = 0; i < (s32)D_801426E8; i++) {
-        d = &D_801422E8[i];
+    for (i = 0; i < (s32)D_801426E8_dripCount; i++) {
+        d = &D_801422E8_dripSources[i];
         e = &ent[i];
         d->unkE = 0;
         t = e->unk2;

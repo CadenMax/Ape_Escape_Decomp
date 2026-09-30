@@ -51,11 +51,11 @@ typedef struct {
     u8 unk1C;
 } Flags;
 
-extern Obj D_80141D20[];
+extern Obj D_80141D20_seekers[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern Flags D_80141880;
-extern u8 D_80142260[];
+extern Flags D_80141880_bossCtl;
+extern u8 D_80142260_bossBody[];
 
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -83,7 +83,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
     s32 len;
     u16 r;
 
-    for (i = 7, o = D_80141D20; i >= 0; i--, o++) {
+    for (i = 7, o = D_80141D20_seekers; i >= 0; i--, o++) {
         if (o->state == 0) {
             continue;
         }
@@ -101,7 +101,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
             Effect_Spawn_80069918(0x113, &v);
             Sound_PlaySE_800878D0(0x18);
             o->state = 2;
-            Collision_Set_80071EA4(4, &o->pos, D_80142260);
+            Collision_Set_80071EA4(4, &o->pos, D_80142260_bossBody);
             o->unk48 = 1;
             o->unk4A = 0x200;
             o->unk44 = 0x60;
@@ -129,9 +129,9 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
                     Sound_PlaySE_800878D0(0x4D);
                     o->timer = 0;
                     o->state = 3;
-                    if (D_80141880.unk1C == 0 && !((RAND() >> 8) & 1)) {
+                    if (D_80141880_bossCtl.unk1C == 0 && !((RAND() >> 8) & 1)) {
                         SpecterLand_SeekerDropItem_8013DE94(&v);
-                        D_80141880.unk1C = 1;
+                        D_80141880_bossCtl.unk1C = 1;
                     }
                 } else {
                     o->state = 4;
@@ -243,7 +243,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
         o->cur.vz = o->pos.vz;
         if (o->state == 2) {
             if (ABS(D_800EC2A0_player.posX - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.posZ - o->pos.vz) < 0x200) {
-                SpecterLand_AddHitSphere_8013D890((u8 *)o + 0x70, D_80142260, 0x50, 0x200);
+                SpecterLand_AddHitSphere_8013D890((u8 *)o + 0x70, D_80142260_bossBody, 0x50, 0x200);
             }
         }
         {

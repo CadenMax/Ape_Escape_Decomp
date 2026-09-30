@@ -31,7 +31,7 @@ typedef struct Unk80136F88 {
 } Unk80136F88;
 
 extern s32 D_80137058;
-extern Unk80136E4C D_80136E4C[];
+extern Unk80136E4C D_80136E4C_variants[];
 extern Unk80136F88 D_80136F88;
 
 void GameOver_StartCharacterAnim_80136C04(void) {
@@ -40,7 +40,7 @@ void GameOver_StartCharacterAnim_80136C04(void) {
     u16 val;
 
     i = D_80137058;
-    idx = D_80136E4C[i].unk1;
+    idx = D_80136E4C_variants[i].unk1;
     val = D_80136F88.unk74[idx * 2];
     D_80136F88.unk60 = -0x400;
     D_80136F88.unk64 = -0x1000;

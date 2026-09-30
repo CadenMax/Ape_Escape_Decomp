@@ -7,8 +7,8 @@ typedef struct {
     CVECTOR unk168;
 } ParticleSet;
 
-extern ParticleSet D_8013C600;
-extern s32 D_8013C76C;
+extern ParticleSet D_8013C600_ring;
+extern s32 D_8013C76C_ringInited;
 extern s16 D_800AF1A8;
 extern MATRIX D_800AF180;
 extern MATRIX D_800AE920;
@@ -33,7 +33,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *arg0, s16 arg1, s16 arg2) {
 
     func_800A3820(&sp10, 0, 8);
     func_800A3820(&sp18, 0, 8);
-    p = &D_8013C600;
+    p = &D_8013C600_ring;
     sp30 = D_800AF180;
     sp50 = D_800AE920;
     p->unk168 = *arg0;
@@ -53,5 +53,5 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *arg0, s16 arg1, s16 arg2) {
         p->unkF0[i].vy = sp20.vy;
         p->unkF0[i].vz = 0;
     }
-    D_8013C76C = 1;
+    D_8013C76C_ringInited = 1;
 }

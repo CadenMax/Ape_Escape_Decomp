@@ -14,7 +14,7 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410_game;
-extern s32 D_80144630;
+extern s32 D_80144630_liftLoopSE;
 
 s32 Gimmick_RideRiseInit_8013E704(Actor *arg0) {
     RoomObj *entry;
@@ -25,7 +25,7 @@ s32 Gimmick_RideRiseInit_8013E704(Actor *arg0) {
     arg0->unk10 = entry->x;
     arg0->unk12 = entry->y;
     arg0->unk14 = entry->z;
-    D_80144630 = -1;
+    D_80144630_liftLoopSE = -1;
     entry->baseY = entry->y;
     return 0;
 }

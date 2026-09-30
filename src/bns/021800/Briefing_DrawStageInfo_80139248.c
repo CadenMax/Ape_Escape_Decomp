@@ -16,13 +16,13 @@ typedef struct {
 } Scratch;
 
 extern Game D_800EC410_game;
-extern u8 D_8013B608[];
-extern u8 D_8013B5D2[];
-extern u8 D_8013B58A[];
-extern u8 D_8013B578[];
-extern u8 D_8013B5AE[];
-extern u8 D_8013B59C[];
-extern u8 D_8013B5C0[];
+extern u8 D_8013B608_linesRaceRule[];
+extern u8 D_8013B5D2_linesCatchSpecter[];
+extern u8 D_8013B58A_linesRemaining[];
+extern u8 D_8013B578_linesCapture[];
+extern u8 D_8013B5AE_linesCaptureMore[];
+extern u8 D_8013B59C_linesCleared[];
+extern u8 D_8013B5C0_linesCompleted[];
 extern u8 D_8013B4CC_messages[];
 extern s16 D_8013B82A;
 
@@ -48,7 +48,7 @@ void Briefing_DrawStageInfo_80139248(void) {
 
     m = D_800EC410_game.room;
     if (m == 0x13 || m == 0x24) {
-        Briefing_DrawLines_8013912C(D_8013B608, 3);
+        Briefing_DrawLines_8013912C(D_8013B608_linesRaceRule, 3);
         return;
     }
     sc = (Scratch *)0x1F800000;
@@ -59,14 +59,14 @@ void Briefing_DrawStageInfo_80139248(void) {
         switch ((s16)sc->unk10) {
         case 0:
             if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
-                Briefing_DrawLines_8013912C(D_8013B5D2, 2);
+                Briefing_DrawLines_8013912C(D_8013B5D2_linesCatchSpecter, 2);
             } else if ((s16)sc->unk4 > 0) {
                 v = (s16)sc->unk6 - (s16)sc->unk4;
-                Briefing_DrawLines_8013912C(D_8013B58A, 3);
+                Briefing_DrawLines_8013912C(D_8013B58A_linesRemaining, 3);
                 Briefing_DrawBigNumber_8013982C(0x30, 0x58, v);
             } else {
                 v = (s16)sc->unk6;
-                Briefing_DrawLines_8013912C(D_8013B578, 3);
+                Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
                 Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
             }
             break;
@@ -74,15 +74,15 @@ void Briefing_DrawStageInfo_80139248(void) {
             func_80097DEC(0x18, sc->unk14);
             if ((s16)sc->unk24 > 0) {
                 v = (s16)sc->unk8 - (s16)sc->unk4;
-                Briefing_DrawLines_8013912C(D_8013B5AE, 3);
+                Briefing_DrawLines_8013912C(D_8013B5AE_linesCaptureMore, 3);
                 Briefing_DrawBigNumber_8013982C(0x90, 0x58, v);
             } else {
-                Briefing_DrawLines_8013912C(D_8013B59C, 2);
+                Briefing_DrawLines_8013912C(D_8013B59C_linesCleared, 2);
                 D_8013B82A = 0;
             }
             break;
         case 2:
-            Briefing_DrawLines_8013912C(D_8013B5C0, 2);
+            Briefing_DrawLines_8013912C(D_8013B5C0_linesCompleted, 2);
             D_8013B82A = 0;
             break;
         }
@@ -92,14 +92,14 @@ void Briefing_DrawStageInfo_80139248(void) {
         break;
     case 0x12:
         v = (s16)sc->unkA;
-        Briefing_DrawLines_8013912C(D_8013B578, 3);
+        Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
         r = TimeAttack_RankTimes_80097F40(lvl);
         g = D_800EC410_game.nextRankTime;
         if (g != -1) {
-            q = D_8013B578 + 0x7E;
+            q = D_8013B578_linesCapture + 0x7E;
             Briefing_DrawLines_8013912C(q, 1);
-            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578 + 0x7E)));
+            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578_linesCapture + 0x7E)));
             Hud_DrawTime_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
             Hud_DrawRankIcon_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
         }

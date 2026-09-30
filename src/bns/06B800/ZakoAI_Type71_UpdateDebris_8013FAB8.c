@@ -22,7 +22,7 @@ typedef struct Entity {
     u8 unk83;
 } Entity;
 
-extern Entity D_801438B0[16];
+extern Entity D_801438B0_type71Debris[16];
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
@@ -37,7 +37,7 @@ void ZakoAI_Type71_UpdateDebris_8013FAB8(void) {
     Entity *base;
     Entity *p;
 
-    base = D_801438B0;
+    base = D_801438B0_type71Debris;
     for (i = 0; i < 16; i++) {
         p = base + i;
         if (p->unk83 != 0) {

@@ -9,7 +9,7 @@ typedef struct Obj70 {
     s32 unk60[4];
 } Obj70;
 
-extern Obj70 D_80144690[];
+extern Obj70 D_80144690_type42Parts[];
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
@@ -22,7 +22,7 @@ extern void Model_DrawEnvOrLit_80016EDC(OtBuf *, s32 *, Obj70 *);
 void ZakoAI_Type42_DrawPart_8013F550(s32 arg0) {
     Obj70 *obj;
 
-    obj = &D_80144690[arg0];
+    obj = &D_80144690_type42Parts[arg0];
     if (Obj_IsOffscreen_80051430(obj->unk24, 0, 0) == 0) {
         Matrix_FromDir_8001486C(obj->unk60, obj->unk14);
         Model_PoseBones_800157A0(obj, 3);

@@ -7,7 +7,7 @@ typedef struct Foo {
     char unk18[0x70 - 0x18];
 } Foo;
 
-extern Foo D_80141380[];
+extern Foo D_80141380_type26ShotModel[];
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
@@ -23,7 +23,7 @@ void ZakoAI_Type26_DrawShot_8013F38C(s32 arg0, s32 arg1) {
     Foo *s0;
     s32 v0;
 
-    s0 = &D_80141380[arg0];
+    s0 = &D_80141380_type26ShotModel[arg0];
     if (Obj_IsOffscreen_80051430((void *)((u8 *)s0 + 0x24), 0, 0) == 0) {
         v0 = arg1 << 8;
         sp10[2] = v0;

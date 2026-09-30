@@ -35,7 +35,7 @@ typedef struct Actor {
     u8 unkCB;
 } Actor;
 
-extern Shot D_80141DF0[];
+extern Shot D_80141DF0_type3FShots[];
 extern Player D_800EC2A0_player;
 extern u8 D_800E78B0;
 
@@ -65,7 +65,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *arg0, s16 arg1, s16 arg2, s16 arg3, 
     if (idx == -1) {
         return;
     }
-    p = &D_80141DF0[idx];
+    p = &D_80141DF0_type3FShots[idx];
     { s32 _k = arg0->unkB2 + 0x1000; ang = (arg0->unkAC + _k) % 0x1000; }
     s = func_8002FC40(ang);
     c = func_8002FB70(ang);

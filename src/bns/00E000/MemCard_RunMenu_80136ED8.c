@@ -6,10 +6,10 @@ typedef struct Unk8 {
 } Unk8;
 
 extern Game D_800EC410_game;
-extern Unk8 D_8013A9EC;
-extern s16 D_8013AF7E;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern Unk8 D_8013A9EC_clearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -41,7 +41,7 @@ s32 MemCard_RunMenu_80136ED8(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013A9EC;
+    sp10 = D_8013A9EC_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
@@ -76,8 +76,8 @@ s32 MemCard_RunMenu_80136ED8(void) {
             case 3: var_s2 = 0xD; break;
             }
             /* Repeated store preserves GCC loop-invariant scheduling. */
-            D_8013AF8E = 2;
-            D_8013AF8E = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
         }
         func_800286EC(0);
         func_8002E540(2);

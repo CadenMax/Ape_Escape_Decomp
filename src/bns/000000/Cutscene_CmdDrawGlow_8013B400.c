@@ -42,7 +42,7 @@ extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern u16 D_8013C800[];
+extern u16 D_8013C800_glowCluts[];
 
 extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -155,7 +155,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *arg0, s16 *arg1) {
                 g = (g >> 2) + ((g * (5 - j)) >> 2);
                 b = (b >> 2) + ((b * (5 - j)) >> 2);
                 p->rgbc = (b << 16) | (g << 8) | r | 0x2E000000;
-                p->uv0 = D_8013C800[(j & 3) == 2] << 16;
+                p->uv0 = D_8013C800_glowCluts[(j & 3) == 2] << 16;
                 p->uv2 = 0x3F00;
                 p->uv1 = 0x3B003F;
                 p->uv3 = 0x3F3F;

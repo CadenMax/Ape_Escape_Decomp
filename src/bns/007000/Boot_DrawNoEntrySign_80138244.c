@@ -10,8 +10,8 @@ typedef struct {
     s8 v[4][2];
 } Offs;
 
-extern Offs D_8013840C;
-extern u8 D_80138470[][2];
+extern Offs D_8013840C_signQuadOffsets;
+extern u8 D_80138470_signRingTable[][2];
 extern void func_80028C84(void *);
 
 void Boot_DrawNoEntrySign_80138244(void) {
@@ -23,11 +23,11 @@ void Boot_DrawNoEntrySign_80138244(void) {
     q.color = 0x280000FF;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
-            o = D_8013840C;
+            o = D_8013840C_signQuadOffsets;
             for (k = 0; k < 4; k++) {
                 s32 u = (k + 2) >> 2;
                 s32 t = i + (k & 1);
-                q.xy[k] = ((o.v[j][1] * D_80138470[16 - t][u] + 0x78) << 16) | (o.v[j][0] * D_80138470[t][u] + 0xA0);
+                q.xy[k] = ((o.v[j][1] * D_80138470_signRingTable[16 - t][u] + 0x78) << 16) | (o.v[j][0] * D_80138470_signRingTable[t][u] + 0xA0);
             }
             func_80028C84(&q);
         }

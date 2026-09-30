@@ -36,9 +36,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern State D_8013B9D8_textCursor;
-extern s32 D_8013AEE0;
-extern s16 D_8013B4BC;
-extern s16 D_8013B4BE;
+extern s32 D_8013AEE0_state;
+extern s16 D_8013B4BC_loading;
+extern s16 D_8013B4BE_waitTimer;
 extern u8 D_8013B730[];
 extern Pad D_800E53E0_pad;
 
@@ -59,7 +59,7 @@ extern void Sound_StopAndUnload_800870A8(s32);
 extern void Briefing_AnimateCityTexture_80136EAC(void);
 extern void Briefing_DrawScanlines_8013A3F4(void);
 
-extern Cfg D_8013AF24;
+extern Cfg D_8013AF24_textEvents;
 extern void Load_StartTable_80011104(s32, s32);
 extern void Briefing_DrawTunnel_8013AB40(void);
 
@@ -68,32 +68,32 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
     s32 x;
     s32 y;
 
-    switch (D_8013AEE0) {
+    switch (D_8013AEE0_state) {
     case 0:
-        if (D_8013B4BC != 0 && Load_Poll_800116C0() < 0) {
+        if (D_8013B4BC_loading != 0 && Load_Poll_800116C0() < 0) {
             Sound_StopSEResetVolume_80086248();
-            D_8013B4BC = 0;
+            D_8013B4BC_loading = 0;
         }
-        D_8013B4BE += 2;
-        if (D_8013B4BE < 0x79) {
+        D_8013B4BE_waitTimer += 2;
+        if (D_8013B4BE_waitTimer < 0x79) {
             return 0;
         }
-        if (D_8013B4BC != 0) {
+        if (D_8013B4BC_loading != 0) {
             return 0;
         }
-        D_8013B4BE = 0;
+        D_8013B4BE_waitTimer = 0;
         Briefing_LoadModels_80138138(2);
         switch (D_800EC410_game.gameMode) {
         case 0xB:
             break;
         case 0x12:
-            D_8013AF24.unk4 = 3;
+            D_8013AF24_textEvents.unk4 = 3;
             break;
         case 0x17:
-            D_8013AF24.unk4 = 4;
-            D_8013AF24.unkC = 5;
-            D_8013AF24.unk14 = 6;
-            D_8013AF24.unk1E = -1;
+            D_8013AF24_textEvents.unk4 = 4;
+            D_8013AF24_textEvents.unkC = 5;
+            D_8013AF24_textEvents.unk14 = 6;
+            D_8013AF24_textEvents.unk1E = -1;
             switch (D_800EC410_game.level) {
             case 7:
                 D_800EC410_game.selEra = 2;
@@ -109,7 +109,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         Briefing_RunScript_801385B0();
         Briefing_LookAt_80136000(&D_8013B9D8_textCursor.unk10, &D_8013B9D8_textCursor.unk18);
         Briefing_UpdateModels_801399DC(D_8013B730);
-        D_8013AEE0 = 1;
+        D_8013AEE0_state = 1;
         D_8013B9D8_textCursor.unk28 = 0;
         D_8013B9D8_textCursor.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
@@ -137,15 +137,15 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
     case 2:
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_8013B9D8_textCursor.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
-            D_8013B4BC = 2;
-            D_8013AEE0 = 3;
+            D_8013B4BC_loading = 2;
+            D_8013AEE0_state = 3;
             D_8013B9D8_textCursor.unk28 = 0;
             D_8013B9D8_textCursor.unk2A = 10;
         }
         break;
     case 3:
-        if (D_8013B4BC == 1 && Load_Poll_800116C0() < 0) {
-            D_8013B4BC = 0;
+        if (D_8013B4BC_loading == 1 && Load_Poll_800116C0() < 0) {
+            D_8013B4BC_loading = 0;
         }
         if (D_8013B9D8_textCursor.unk28 < 2) {
             y = D_8013B9D8_textCursor.unk2A;
@@ -166,14 +166,14 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             if (--D_8013B9D8_textCursor.unk2A < 0) {
                 D_8013B9D8_textCursor.unk28 = 2;
                 Load_StartTable_80011104(1, D_800EC410_game.room);
-                D_8013B4BC = 1;
+                D_8013B4BC_loading = 1;
                 if (D_800EC410_game.room != 0x13 && D_800EC410_game.room != 0x24) {
                     Sound_StopAndUnload_800870A8(1);
                 }
             }
         }
-        if (D_8013B4BC == 0) {
-            D_8013B4BC = 1;
+        if (D_8013B4BC_loading == 0) {
+            D_8013B4BC_loading = 1;
             return -1;
         }
         return 0;

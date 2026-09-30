@@ -9,9 +9,9 @@ typedef struct Entry {
     u8 pad7E[0x6];
 } Entry;
 
-extern Entry D_80140A60[];
-extern s32 D_80140CF4;
-extern s32 D_80140CF8;
+extern Entry D_80140A60_satellites[];
+extern s32 D_80140CF4_satelliteCount;
+extern s32 D_80140CF8_nextSatellite;
 
 void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 arg0) {
     s32 id;
@@ -21,8 +21,8 @@ void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 arg0) {
     Entry *p;
 
     id = arg0 & 0xFF;
-    idx = D_80140CF8;
-    last = D_80140CF4 - 1;
+    idx = D_80140CF8_nextSatellite;
+    last = D_80140CF4_satelliteCount - 1;
     if (id == last) {
         return;
     }
@@ -31,13 +31,13 @@ void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 arg0) {
     }
     cnt = last;
     while (id < cnt) {
-        p = &D_80140A60[idx];
+        p = &D_80140A60_satellites[idx];
         if (p->unk73 != 0 && p->unk72 == 1) {
             p->unk7D = 0;
             return;
         }
         idx++;
-        if (idx >= D_80140CF4) {
+        if (idx >= D_80140CF4_satelliteCount) {
             idx = id + 1;
         }
         cnt--;

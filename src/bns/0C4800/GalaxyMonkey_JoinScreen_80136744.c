@@ -29,8 +29,8 @@ extern GameStruct D_8013F420;
 extern u8 D_800F4670_cameraEye[];
 extern u8 D_800F4678_cameraAt[];
 extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_8013EE38[];
-extern u8 D_8013EE40[];
+extern u8 D_8013EE38_strReady[];
+extern u8 D_8013EE40_strGo[];
 
 extern void GalaxyMonkey_ResetRound_801388A0(void);
 extern void GalaxyMonkey_ClearPowerUps_8013B8D0(void);
@@ -104,7 +104,7 @@ typedef struct {
 extern Body D_8013FDB0[];
 extern Model D_8013FE10[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
-extern s32 D_8013F020;
+extern s32 D_8013F020_bgScroll;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern u8 D_800E7DC0_projVerts[];
@@ -164,7 +164,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             Model_ProjectVerts_80016A80(p);
             Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, D_800E7DC0_projVerts, p);
         }
-        D_8013F020 = 0;
+        D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_DrawJoinText_80136610();
         func_800286EC(0);

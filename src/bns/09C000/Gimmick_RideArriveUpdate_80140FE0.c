@@ -6,7 +6,7 @@
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s16 D_800EC2F8_playerFloorObj, D_801434C0, D_801434C4;
+extern s16 D_800EC2F8_playerFloorObj, D_801434C0_rollSEA, D_801434C4_rollSEB;
 extern RoomModel *D_800B4E24_roomModels;
 extern void SpecterLand_RideStop_801402D8(RoomObj*);
 extern void SpecterLand_RideStopSounds_801402F8(void);
@@ -43,8 +43,8 @@ s32 Gimmick_RideArriveUpdate_80140FE0(Actor* actor) {
         actor->timer=60;
         break;
     case 4:
-        Sound_ScaleSEVolume_80087C7C(0xAD,D_801434C0,actor->timer,60);
-        Sound_ScaleSEVolume_80087C7C(0xAE,D_801434C4,actor->timer,60);
+        Sound_ScaleSEVolume_80087C7C(0xAD,D_801434C0_rollSEA,actor->timer,60);
+        Sound_ScaleSEVolume_80087C7C(0xAE,D_801434C4_rollSEB,actor->timer,60);
         if (--actor->timer <= 0) {
             actor->state=5;
             SpecterLand_RideStopSounds_801402F8();

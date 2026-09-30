@@ -13,16 +13,16 @@ typedef struct {
     u8 unk24;
 } StructB;
 
-extern StructA D_80142320;
-extern StructB D_80142338;
+extern StructA D_80142320_bossCtl;
+extern StructB D_80142338_boss;
 
 extern void Collision_Remove_80072078(u8 *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
 void FinalGet_CaptureStart_8013EA24(void) {
-    StructB *b = &D_80142338;
-    StructA *a = &D_80142320;
+    StructB *b = &D_80142338_boss;
+    StructA *a = &D_80142320_bossCtl;
 
     if (a->unk8 == 0) {
         Collision_Remove_80072078(&b->unk24);

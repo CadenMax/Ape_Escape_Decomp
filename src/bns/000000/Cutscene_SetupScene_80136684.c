@@ -9,10 +9,10 @@ typedef struct Unk8013C100 {
     u32 unk18;
 } Unk8013C100;
 
-extern Unk8013C100 D_8013C100[];
-extern Unk8013C100 *D_8013C4F4;
-extern s32 D_8013C520;
-extern s32 D_8013C524;
+extern Unk8013C100 D_8013C100_scenes[];
+extern Unk8013C100 *D_8013C4F4_scene;
+extern s32 D_8013C520_sceneVSyncRate;
+extern s32 D_8013C524_vsyncRate;
 
 extern void Cutscene_SaveVram_8013BAF0(s32);
 extern void Cutscene_SaveRenderState_801365FC(void);
@@ -38,21 +38,21 @@ s32 Cutscene_SetupScene_80136684(s32 *arg0, s32 arg1) {
     Cutscene_ClearWords_8013AB38((void *)0x80193000, 0x800);
     Mem_Init_8008C0FC();
     func_800A3830(1);
-    D_8013C4F4 = &D_8013C100[arg1];
+    D_8013C4F4_scene = &D_8013C100_scenes[arg1];
     if (Cutscene_LoadSceneFiles_80136898(arg1) != 0) {
         return 1;
     }
-    temp = D_8013C4F4->unk0;
-    D_8013C524 = temp;
-    D_8013C520 = temp;
+    temp = D_8013C4F4_scene->unk0;
+    D_8013C524_vsyncRate = temp;
+    D_8013C520_sceneVSyncRate = temp;
     Cutscene_LoadObjects_8013998C((void *)0x80148000);
     Cutscene_AllocWork_80137DA0();
-    Cutscene_StreamInit_80136000(0, D_8013C4F4->unk1);
+    Cutscene_StreamInit_80136000(0, D_8013C4F4_scene->unk1);
     *arg0 = 0x120;
-    if (D_8013C4F4->unk10 & 1) {
+    if (D_8013C4F4_scene->unk10 & 1) {
         *arg0 = 0x1A0;
     }
-    if ((D_8013C4F4->unk10 >> 1) & 1) {
+    if ((D_8013C4F4_scene->unk10 >> 1) & 1) {
         *arg0 |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }

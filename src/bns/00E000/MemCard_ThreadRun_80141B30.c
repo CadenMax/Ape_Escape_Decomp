@@ -1,12 +1,12 @@
 #include "ctx.h"
 
-extern s16 D_80141BBC;
-extern s32 D_80141BB8;
+extern s16 D_80141BBC_threadActive;
+extern s32 D_80141BB8_threadId;
 extern void func_8002F270(s32);
 
 s32 MemCard_ThreadRun_80141B30(void) {
-    if (D_80141BBC != 0) {
-        func_8002F270(D_80141BB8);
+    if (D_80141BBC_threadActive != 0) {
+        func_8002F270(D_80141BB8_threadId);
     }
     return 0;
 }

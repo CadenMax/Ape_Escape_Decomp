@@ -22,7 +22,7 @@ typedef struct Thing {
     u8 pad7F[0x84 - 0x7F];
 } Thing;
 
-extern Thing D_80140A60[];
+extern Thing D_80140A60_satellites[];
 
 extern void Zako_LoadModel_80052058(Thing *, s32);
 extern s32 Zako_LoadAnims_800520C8(Thing *, s32);
@@ -44,19 +44,19 @@ void ZakoAI_Type56_SatellitesInit_8013D910(void) {
             val = 0x63;
             break;
         }
-        Zako_LoadModel_80052058(&D_80140A60[i], val);
-        D_80140A60[i].unk74 = Zako_LoadAnims_800520C8(&D_80140A60[i], 0x5F);
-        D_80140A60[i].unk44 = 0x50;
-        D_80140A60[i].unk46 = 0x82;
-        D_80140A60[i].unk66 = 3;
-        D_80140A60[i].unk4A = -0x7EFD;
-        D_80140A60[i].unk48 = 1;
-        D_80140A60[i].unk70 = i;
-        D_80140A60[i].unk73 = 0;
-        D_80140A60[i].unk72 = 1;
-        D_80140A60[i].unk7A = 0;
-        D_80140A60[i].unk7D = i * 0x33;
-        D_80140A60[i].unk7E = -1;
-        ZakoAI_Type56_SatelliteSetAnim_8013D8F0(&D_80140A60[i], 0);
+        Zako_LoadModel_80052058(&D_80140A60_satellites[i], val);
+        D_80140A60_satellites[i].unk74 = Zako_LoadAnims_800520C8(&D_80140A60_satellites[i], 0x5F);
+        D_80140A60_satellites[i].unk44 = 0x50;
+        D_80140A60_satellites[i].unk46 = 0x82;
+        D_80140A60_satellites[i].unk66 = 3;
+        D_80140A60_satellites[i].unk4A = -0x7EFD;
+        D_80140A60_satellites[i].unk48 = 1;
+        D_80140A60_satellites[i].unk70 = i;
+        D_80140A60_satellites[i].unk73 = 0;
+        D_80140A60_satellites[i].unk72 = 1;
+        D_80140A60_satellites[i].unk7A = 0;
+        D_80140A60_satellites[i].unk7D = i * 0x33;
+        D_80140A60_satellites[i].unk7E = -1;
+        ZakoAI_Type56_SatelliteSetAnim_8013D8F0(&D_80140A60_satellites[i], 0);
     }
 }

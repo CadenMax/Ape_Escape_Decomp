@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct {
     s16 unk0;
@@ -34,16 +35,6 @@ typedef struct {
 } UnkE1940;
 
 typedef struct {
-    u8 pad0[0x88];
-    s32 unk88;
-    u8 pad8C[0xA1 - 0x8C];
-    u8 unkA1;
-    u8 unkA2;
-    u8 padA3;
-    s32 unkA4;
-} F51E0;
-
-typedef struct {
     u16 pad;
     u16 lo : 8;
     u16 hi : 8;
@@ -58,7 +49,7 @@ extern UnkE00D8 D_800E00D8_save;
 extern UnkE1940 D_800E1940_cardFile;
 extern s16 D_800E3946_cardSlot;
 extern Game D_800EC410_game;
-extern F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC_saveLevelCursor;
 extern u8 D_800DF8E0_roomMonkeyStates[];
@@ -86,10 +77,10 @@ s32 Save_Load_80095F60(void) {
     D_800E00D8_save = D_800E1940_cardFile.slot[D_800E3946_cardSlot];
     D_800EC410_game.lives = D_800E00D8_save.unk2 & 0xFF;
     D_800EC410_game.unk8170 = (D_800E00D8_save.unk2 >> 8) & 0xFF;
-    D_800F51E0_gadgets.unkA4 = D_800E00D8_save.unk4;
-    D_800F51E0_gadgets.unk88 = D_800E00D8_save.unk8;
-    D_800F51E0_gadgets.unkA1 = D_800E00D8_save.unkC >> 8;
-    D_800F51E0_gadgets.unkA2 = D_800E00D8_save.unkC;
+    D_800F51E0_gadgets.owned = D_800E00D8_save.unk4;
+    *(s32 *)D_800F51E0_gadgets.buttons = D_800E00D8_save.unk8;
+    D_800F51E0_gadgets.slingAmmoA = D_800E00D8_save.unkC >> 8;
+    D_800F51E0_gadgets.slingAmmoB = D_800E00D8_save.unkC;
     D_800EC410_game.unk815C = (D_800E00D8_save.unk10 >> 8) & 0xFF;
     D_800EC410_game.unk815E = D_800E00D8_save.unk10 & 0xFF;
     Gadget_Switch_8007ACC4((D_800E00D8_save.unkC >> 16) & 0xFF, -1);

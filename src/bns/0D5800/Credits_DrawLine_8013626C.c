@@ -21,8 +21,8 @@ typedef struct {
 } GfxBuf;
 
 extern Game D_800EC410_game;
-extern u16 D_80137980[];
-extern u8 D_80137880[];
+extern u16 D_80137980_lineCluts[];
+extern u8 D_80137880_glyphWidths[];
 
 u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
     s32 y;
@@ -83,11 +83,11 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 arg2, s32 flags) {
             p->xy = (y << 16) | (x & 0xFFFF);
             p->len = len;
             p->wh = 0x100010;
-            p->uv = ((c >> 4) << 12) | ((c & 0xF) << 4) | (D_80137980[flags] << 16);
+            p->uv = ((c >> 4) << 12) | ((c & 0xF) << 4) | (D_80137980_lineCluts[flags] << 16);
             p->addr = ot->addr;
             ot->addr = (u32)p;
             p++;
-            x += D_80137880[c];
+            x += D_80137880_glyphWidths[c];
         }
         str++;
     }

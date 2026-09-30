@@ -6,8 +6,8 @@ typedef struct {
     u16 count;
 } MenuEntry;
 
-extern s32 D_8013C780;
-extern MenuEntry *D_8013C7C8;
+extern s32 D_8013C780_textIdx;
+extern MenuEntry *D_8013C7C8_textEntries;
 extern s32 Cutscene_FindText_8013AD08(u32);
 extern s32 Text_WidthUntil_8008DF48(u8 *, s32);
 extern void Text_SetPos_8008DE90(s32, s32);
@@ -23,13 +23,13 @@ void Cutscene_CmdDrawText_8013AB60(u32 arg0) {
     s32 w, max, y;
     s32 i, j, k;
     s32 idx;
-    idx = D_8013C780;
-    base = (u8 *)D_8013C7C8;
+    idx = D_8013C780_textIdx;
+    base = (u8 *)D_8013C7C8_textEntries;
     n = ((MenuEntry *)base)[idx].count;
     text = base + (((MenuEntry *)base)[idx].off - 4);
 
-    D_8013C780 = Cutscene_FindText_8013AD08(arg0);
-    if (D_8013C780 < 0) {
+    D_8013C780_textIdx = Cutscene_FindText_8013AD08(arg0);
+    if (D_8013C780_textIdx < 0) {
         return;
     }
     max = i = 0;

@@ -53,16 +53,16 @@ typedef struct State {
     u8 unk8;
 } State;
 
-extern Obj D_80142338;
-extern State D_80142320;
-extern u8 D_80142321;
-extern u8 D_80142322;
+extern Obj D_80142338_boss;
+extern State D_80142320_bossCtl;
+extern u8 D_80142321_bossState;
+extern u8 D_80142322_orbLaunchSE;
 extern u8 D_80142323;
-extern SVECTOR D_80142318;
+extern SVECTOR D_80142318_bossCenterP2;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88[];
+extern u8 D_80141F88_fxScripts[];
 
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 extern s32 func_800303E0(s32);
@@ -122,19 +122,19 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     s32 b;
     s32 c;
 
-    o = &D_80142338;
+    o = &D_80142338_boss;
     v10.vy = 0;
-    D_80142318.vx = o->unk24;
-    D_80142318.vy = o->unk28 - 0x80;
-    D_80142318.vz = o->unk2C;
-    v10.vx = D_800EC2A0_player.posX - D_80142318.vx;
-    v10.vz = D_800EC2A0_player.posZ - D_80142318.vz;
+    D_80142318_bossCenterP2.vx = o->unk24;
+    D_80142318_bossCenterP2.vy = o->unk28 - 0x80;
+    D_80142318_bossCenterP2.vz = o->unk2C;
+    v10.vx = D_800EC2A0_player.posX - D_80142318_bossCenterP2.vx;
+    v10.vz = D_800EC2A0_player.posZ - D_80142318_bossCenterP2.vz;
     dist = func_800303E0(func_80030200(&v10, &v10));
-    if ((D_80142320.state >= 0x16 && D_80142320.state < 0x19) || (o->unk7C == 0 && D_80142320.unk8 == 0)) {
+    if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->unk7C == 0 && D_80142320_bossCtl.unk8 == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
-            Effect_SpawnFrom_8006974C(0xD0, &D_80142318, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
         } else if ((D_800EC410_game.frame & 3) == 2) {
-            Effect_SpawnFrom_8006974C(0xD1, &D_80142318, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xD1, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
         }
     }
     if (o->unk7C == 0) {
@@ -148,7 +148,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         }
         return;
     }
-    switch (D_80142321) {
+    switch (D_80142321_bossState) {
     case 0x16:
         if (o->unk7A == 0) {
             FinalGet_SetBossState_8013F398(0x17);
@@ -174,7 +174,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         if (o->unk7A == 0) {
             FinalGet_SetBossState_8013F398(0x15);
             FinalGet_SetBossAnim_8013F3A4(o, 0);
-            FinalGet_ShieldRestore_80140F68(o, &D_80142318);
+            FinalGet_ShieldRestore_80140F68(o, &D_80142318_bossCenterP2);
         }
         break;
     case 0x14:
@@ -241,35 +241,35 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             w = o->unk92 * 10 + 0x32;
             if (!(o->unk90 & 1)) {
                 a = k * 4;
-                func_8006E614(&D_80142318, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
-                func_8006E614(&D_80142318, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
+                func_8006E614(&D_80142318_bossCenterP2, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
+                func_8006E614(&D_80142318_bossCenterP2, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
             }
             if (!(o->unk8C & 2)) {
-                Effect_SpawnZigzag_80070BD0(&D_80142318, 0, 0, (w >> 1) + k * 4);
+                Effect_SpawnZigzag_80070BD0(&D_80142318_bossCenterP2, 0, 0, (w >> 1) + k * 4);
             }
-            Effect_SpawnFrom_8006974C(0xCE, &D_80142318, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xCE, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
             o->unk44 = w;
         }
         break;
     }
-    if (o->unk8E != 0 && D_80142321 == 0x15) {
+    if (o->unk8E != 0 && D_80142321_bossState == 0x15) {
         if (--o->unk8E == 0 && o->unk92 == 0) {
-            FinalGet_ShieldRestore_80140F68(o, &D_80142318);
+            FinalGet_ShieldRestore_80140F68(o, &D_80142318_bossCenterP2);
         }
     }
     if (dist < 0x600 && o->unk8E == 0) {
         o->unk8E = 0x14;
         if (FinalGet_OrbSpawn_80140020()) {
             o->unk8E = 0x12C;
-            D_80142322 = 1;
+            D_80142322_orbLaunchSE = 1;
         } else {
             for (i = 0x10; i > 0; i--) {
-                Effect_SpawnFrom_8006974C(0xCD, &D_80142318, D_80141F88, 0);
-                Effect_Spawn_80069918(0x2E, &D_80142318);
+                Effect_SpawnFrom_8006974C(0xCD, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
+                Effect_Spawn_80069918(0x2E, &D_80142318_bossCenterP2);
             }
         }
         if (--o->unk92 == 0) {
-            FinalGet_ShieldBreak_80140F08(o, &D_80142318);
+            FinalGet_ShieldBreak_80140F08(o, &D_80142318_bossCenterP2);
             o->unk8E = o->unk7E * 16 + 0x96;
         }
     }
@@ -296,13 +296,13 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         Collision_GetShape_800721D0(*(u16 *)&o->unk50 & 0xFFF);
         Collision_GetType_80072214(*(u16 *)&o->unk50 & 0xFFF);
         if (o->unk92 == 0) {
-            FinalGet_ChunksBurst_8013D364(&D_80142318);
+            FinalGet_ChunksBurst_8013D364(&D_80142318_bossCenterP2);
             Camera_Shake_80048A20(0);
-            Effect_Explosion_8006B450(D_80142318.vx, D_80142318.vy, D_80142318.vz);
+            Effect_Explosion_8006B450(D_80142318_bossCenterP2.vx, D_80142318_bossCenterP2.vy, D_80142318_bossCenterP2.vz);
             FinalGet_SetBossState_8013F398(0x16);
             FinalGet_SetBossAnim_8013F3A4(o, 1);
             o->unk7B = 1;
-            D_80142320.unk4 = 0x1E;
+            D_80142320_bossCtl.unk4 = 0x1E;
             o->unk90 = 0x78;
             o->unk9C = -v10.vx / 48;
             o->unk9E = -v10.vz / 48;
@@ -321,26 +321,26 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             }
             FinalGet_RumbleStrong_8013D89C();
         } else {
-            Effect_Spawn_80069918(0x112, &D_80142318);
-            Effect_Spawn_80069918(0x109, &D_80142318);
-            Effect_SpawnGlow_8006EDD8(&D_80142318, 1, 0x200, 0);
+            Effect_Spawn_80069918(0x112, &D_80142318_bossCenterP2);
+            Effect_Spawn_80069918(0x109, &D_80142318_bossCenterP2);
+            Effect_SpawnGlow_8006EDD8(&D_80142318_bossCenterP2, 1, 0x200, 0);
             o->unk90 = 0x18;
             o->unk9C = -v10.vx / 32;
             o->unk9E = -v10.vz / 32;
             Sound_PlaySE_800878D0(0x60);
             Sound_PlaySE_800878D0(0x69);
-            FinalGet_FloorDebrisSpawn_801407E4(&D_80142318, 0x20);
+            FinalGet_FloorDebrisSpawn_801407E4(&D_80142318_bossCenterP2, 0x20);
             if (o->unk92 != 0) {
                 o->unk92 -= 2;
                 if (o->unk92 <= 0) {
-                    FinalGet_ShieldBreak_80140F08(o, &D_80142318);
+                    FinalGet_ShieldBreak_80140F08(o, &D_80142318_bossCenterP2);
                 }
             }
             FinalGet_RumbleMid_80140794();
         }
     }
     if (o->unk7E < 4) {
-        Effect_Spawn_80069918(7, &D_80142318);
+        Effect_Spawn_80069918(7, &D_80142318_bossCenterP2);
     }
     FinalGet_StepBossAnim_8013F3DC(o);
     FinalGet_BossDrawScaled_8013DDC4(o);

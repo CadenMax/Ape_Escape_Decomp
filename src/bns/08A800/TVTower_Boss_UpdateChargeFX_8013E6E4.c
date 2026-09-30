@@ -27,9 +27,9 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Spark D_80144370[];
-extern u32 D_80143A9C[];
-extern u8 D_80143718[];
+extern Spark D_80144370_chargeStreaks[];
+extern u32 D_80143A9C_chargeStreakColors[];
+extern u8 D_80143718_fxScripts[];
 extern void Effect_SpawnFrom_8006974C(s32, Spark *, void *, s32);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -44,7 +44,7 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
     Tag *ot;
     s32 i;
 
-    for (i = 31, p = D_80144370; i >= 0; i--, p++) {
+    for (i = 31, p = D_80144370_chargeStreaks; i >= 0; i--, p++) {
         if (p->life != 0) {
             if (p->delay != 0) {
                 p->delay--;
@@ -60,7 +60,7 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
     func_8002FB50(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    for (i = 31, p = D_80144370; i >= 0; i--, p++) {
+    for (i = 31, p = D_80144370_chargeStreaks; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
             gte_rtps();
@@ -78,7 +78,7 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
                 gte_stsxy(sxy1);
                 prim->tag.len = 5;
                 prim->tpage = 0xE100023C;
-                prim->c0 = D_80143A9C[p->col] | 0x52000000;
+                prim->c0 = D_80143A9C_chargeStreakColors[p->col] | 0x52000000;
                 prim->xy0 = sxy0[0];
                 prim->c1 = 0;
                 prim->xy1 = sxy1[0];
@@ -86,7 +86,7 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
                 ot[otz].addr = (u32)prim;
                 prim++;
             } else {
-                Effect_SpawnFrom_8006974C(p->col + 0xD1, p, D_80143718, 0);
+                Effect_SpawnFrom_8006974C(p->col + 0xD1, p, D_80143718_fxScripts, 0);
             }
         }
     }

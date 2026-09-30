@@ -12,15 +12,15 @@ typedef struct {
     s8      unk21;
 } Particle;
 
-extern Particle D_80140AB8[];
-extern u8 D_80140CF8;
+extern Particle D_80140AB8_zaps[];
+extern u8 D_80140CF8_nextZap;
 extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 arg3, s8 arg4) {
     Particle *p;
     u32 r;
 
-    p = &D_80140AB8[D_80140CF8];
+    p = &D_80140AB8_zaps[D_80140CF8_nextZap];
     p->unk1C = 8;
     p->unk1D = 1;
     p->unk00 = *arg0;
@@ -46,5 +46,5 @@ void SpecterLand_Boss1_SpawnZap_8013E500(SVECTOR *arg0, s32 arg1, s32 arg2, s8 a
         p->unk0C.vz = ((r >> 8) & 0x1F) - 0x10;
     }
     p->unk14 = p->unk0C;
-    D_80140CF8 = (D_80140CF8 + 1) % 16;
+    D_80140CF8_nextZap = (D_80140CF8_nextZap + 1) % 16;
 }

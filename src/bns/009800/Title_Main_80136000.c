@@ -28,7 +28,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Unk800EC060 D_800EC060;
-extern u8 D_80137848[];
+extern u8 D_80137848_titleLoadList[];
 extern s32 D_80137830_subState;
 extern s16 D_80137838_fadeState;
 extern s16 D_8013783A_fadeLevel;
@@ -91,7 +91,7 @@ s32 Title_Main_80136000(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    Load_StartList_80011194(D_80137848);
+    Load_StartList_80011194(D_80137848_titleLoadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);

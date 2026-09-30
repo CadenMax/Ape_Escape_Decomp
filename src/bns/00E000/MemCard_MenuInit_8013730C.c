@@ -12,11 +12,11 @@ typedef struct ColorPair {
     Color3 b;
 } ColorPair;
 
-extern s16 D_8013AF7A;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
-extern s16 D_8013AF94;
-extern s32 D_8013AFA0;
+extern s16 D_8013AF7A_actionCursor;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
+extern s16 D_8013AF94_pocketEnabled;
+extern s32 D_8013AFA0_carouselAngle;
 extern s16 D_80138388[];
 
 extern s32 Save_LevelStatus_80096660(s32);
@@ -53,11 +53,11 @@ s32 MemCard_MenuInit_8013730C(void) {
     ptr->b.g = sp18.g;
     ptr->b.b = sp18.b;
     ptr->b.pad = 0;
-    D_8013AF7A = 1;
-    D_8013AFA0 = -0x200;
-    D_8013AF8E = 0;
-    D_8013AF90 = 0x1E;
-    D_8013AF94 = 0;
+    D_8013AF7A_actionCursor = 1;
+    D_8013AFA0_carouselAngle = -0x200;
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 0x1E;
+    D_8013AF94_pocketEnabled = 0;
     MemCard_StartCheck_80137DC0(1);
     MemCard_ThreadStart_80141A40(D_80138388);
     return 0;

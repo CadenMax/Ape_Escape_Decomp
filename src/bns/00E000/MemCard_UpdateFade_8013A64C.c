@@ -1,31 +1,31 @@
 #include "ctx.h"
 
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 extern void MemCard_DrawFade_8013A724(void);
 
 s32 MemCard_UpdateFade_8013A64C(void) {
     s16 temp;
 
-    switch (D_8013AF8E) {
+    switch (D_8013AF8E_fadeState) {
     case 0:
         MemCard_DrawFade_8013A724();
-        temp = D_8013AF90 - 1;
-        D_8013AF90 = temp;
+        temp = D_8013AF90_fadeLevel - 1;
+        D_8013AF90_fadeLevel = temp;
         if (temp < 0) {
-            D_8013AF8E = 1;
-            D_8013AF90 = 0;
+            D_8013AF8E_fadeState = 1;
+            D_8013AF90_fadeLevel = 0;
         }
         return 0;
     case 1:
         return 0;
     case 2:
         MemCard_DrawFade_8013A724();
-        temp = D_8013AF90 + 1;
-        D_8013AF90 = temp;
+        temp = D_8013AF90_fadeLevel + 1;
+        D_8013AF90_fadeLevel = temp;
         if (temp >= 0x1F) {
-            D_8013AF8E = 1;
-            D_8013AF90 = 0;
+            D_8013AF8E_fadeState = 1;
+            D_8013AF90_fadeLevel = 0;
             return -1;
         }
         return 0;

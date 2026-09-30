@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80142000;
+extern s32 D_80142000_hitSphereCooldown;
 
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
@@ -10,13 +10,13 @@ void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *arg0) {
     s32 var_t0;
     s32 var_v1;
 
-    if (D_80142000 != 0) {
-        D_80142000 -= 1;
+    if (D_80142000_hitSphereCooldown != 0) {
+        D_80142000_hitSphereCooldown -= 1;
         return;
     }
     if (Zako_PopHitResult_8005830C(arg0, 1) == 6) {
         if (arg0->state != 0x11) {
-            D_80142000 = 0xA;
+            D_80142000_hitSphereCooldown = 0xA;
         }
         return;
     }

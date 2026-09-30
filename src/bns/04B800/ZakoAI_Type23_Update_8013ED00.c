@@ -12,7 +12,7 @@ typedef struct {
 } Counter;
 
 extern Counter D_800E7860_zakoGen;
-extern u8 D_80140AC8[];
+extern u8 D_80140AC8_type23Chunks[];
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
@@ -74,7 +74,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         a.vy = obj->posY;
         a.vz = obj->posZ;
         b = a;
-        Effect_SpawnChunks_80070310(&b, D_80140AC8);
+        Effect_SpawnChunks_80070310(&b, D_80140AC8_type23Chunks);
         Zako_Kill_80051EB8(obj, 0);
         D_800E7860_zakoGen.unk1--;
         break;

@@ -19,7 +19,7 @@ typedef struct Src {
 } Src;
 
 extern u16 D_800AE9D0_rand1;
-extern Drop D_801427C0[];
+extern Drop D_801427C0_chargeLines[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -31,7 +31,7 @@ void FinalGet_ChargeLinesSpawn_8013EEC0(Src *arg0, s32 arg1) {
     s32 k;
 
     i = 31;
-    p = D_801427C0;
+    p = D_801427C0_chargeLines;
     life = 0x20;
 
     for (; i >= 0; i--, p++) {

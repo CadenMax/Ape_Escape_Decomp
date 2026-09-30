@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "player.h"
+#include "gadget.h"
 
 typedef struct {
     s32 unk0;
@@ -9,16 +10,9 @@ typedef struct {
     s32 jusp1;
 } StructEC0D0;
 
-typedef struct {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-} StructF51E0;
-
 extern Player D_800EC2A0_player;
 extern StructEC0D0 D_800EC0D0_kakeruParams;
-extern StructF51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 
 extern void Camera_ExitLook_80048450(void);
 
@@ -28,12 +22,12 @@ extern void Camera_ExitLook_80048450(void);
 void PlayerAct_Jump_80065C80(void) {
     s32 x, z, m;
     if (D_800EC2A0_player.heldGadget == 4) {
-        if (D_800F51E0_gadgets.unk4 == 1) {
+        if (D_800F51E0_gadgets.u.dashHoop.dashing == 1) {
             D_800EC2A0_player.prevVelX >>= 1;
             D_800EC2A0_player.prevVelZ >>= 1;
         }
-        D_800F51E0_gadgets.unk4 = 0;
-        D_800F51E0_gadgets.unk8 = 0;
+        D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+        D_800F51E0_gadgets.u.dashHoop.charge = 0;
     }
     Camera_ExitLook_80048450();
     x = D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp1 / 100;

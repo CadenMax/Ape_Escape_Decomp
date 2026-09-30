@@ -6,7 +6,7 @@ typedef struct {
     s16 unk4;
 } Struct800E3940;
 
-extern s16 D_8013AF7E;
+extern s16 D_8013AF7E_state;
 extern Struct800E3940 D_800E3940_card;
 extern void MemCard_PocketOnTransferCheck_8013D94C(void);
 extern void MemCard_PocketOnLoading_8013DE10(void);
@@ -17,7 +17,7 @@ extern void Card_Request_80010000(s32, s32);
 
 void MemCard_PocketTransferThread_8013D784(void) {
     while (1) {
-        switch (D_8013AF7E) {
+        switch (D_8013AF7E_state) {
         case 19:
             MemCard_PocketOnTransferCheck_8013D94C();
             if (D_800E3940_card.unk4 != 13) {

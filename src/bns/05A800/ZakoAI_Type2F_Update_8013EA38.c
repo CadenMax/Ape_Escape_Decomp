@@ -7,8 +7,8 @@ typedef struct Entry {
 } Entry;
 
 extern u16 D_800AE9D0_rand1, D_800AE9D2_rand2;
-extern u8 D_8013F7E8[];
-extern u8 D_8013F6A0[];
+extern u8 D_8013F7E8_type2FPuffFx[];
+extern u8 D_8013F6A0_type2FRingFx[];
 extern u8 D_800B1FFC[];
 
 extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
@@ -46,10 +46,10 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
         v.vy = arg0->posY;
         v.vz = arg0->posZ;
         Zako_AddHitSphereNear_80058240(arg0, 100, arg0->posX, arg0->posY, arg0->posZ, arg0->attack, arg0->collFlags);
-        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
-        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8_type2FPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &v, D_8013F7E8_type2FPuffFx, 0);
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
-            Effect_SpawnFrom_8006974C(0xC9, &v, D_8013F7E8, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &v, D_8013F7E8_type2FPuffFx, 0);
         }
     }
     if (arg0->countdown == 0) {
@@ -57,10 +57,10 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *arg0) {
             v.vx = arg0->posX;
             v.vy = t;
             v.vz = arg0->posZ;
-            Effect_SpawnRings_800702E4(&v, D_8013F6A0, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_8013F6A0_type2FRingFx, 1, 0, 0);
             Effect_SpawnRings_800702E4(&v, D_800B1FFC, 1, 0, 0);
             for (i = 0; i < 16; i++) {
-                Effect_SpawnFrom_8006974C(0xCA, &v, D_8013F7E8, 0);
+                Effect_SpawnFrom_8006974C(0xCA, &v, D_8013F7E8_type2FPuffFx, 0);
             }
             Zako_PlaceRandomAroundHome_80056D00(arg0, arg0->areaRadius);
             arg0->velZ = 0;

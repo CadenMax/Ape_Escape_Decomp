@@ -50,7 +50,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern Star *D_8013FCB8;
-extern s32 D_8013F020;
+extern s32 D_8013F020_bgScroll;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern PadStruct D_8013FC38;
@@ -84,7 +84,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     p = D_800EC410_game.prim;
     s = D_8013FCB8;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    sc = D_8013F020;
+    sc = D_8013F020_bgScroll;
     x = sc >> 4;
     if (x > -0x100 && x < 0x100) {
         y = x + 0x80;
@@ -158,5 +158,5 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     if (sc > 0x3840) {
         sc = 0x3840;
     }
-    D_8013F020 = sc;
+    D_8013F020_bgScroll = sc;
 }

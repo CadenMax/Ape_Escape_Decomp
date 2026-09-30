@@ -28,7 +28,7 @@ typedef struct BigElem {
 } BigElem;
 
 extern Game D_800EC410_game;
-extern Particle D_80140BC8[16];
+extern Particle D_80140BC8_type07Debris[16];
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7DC0_projVerts;
 
@@ -45,7 +45,7 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
     Zako *o;
     s32 i;
 
-    base = D_80140BC8;
+    base = D_80140BC8_type07Debris;
     for (i = 0; i < 16; i++) {
         p = &base[i];
         if (p->unk83 == 0) {

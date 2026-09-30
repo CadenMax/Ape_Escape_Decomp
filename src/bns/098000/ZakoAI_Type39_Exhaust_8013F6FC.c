@@ -9,7 +9,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern Game D_800EC410_game;
-extern s32 D_801409FC;
+extern s32 D_801409FC_fxScripts;
 
 extern void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s *arg1, s32 *arg2, s32 arg3);
 
@@ -22,8 +22,8 @@ void ZakoAI_Type39_Exhaust_8013F6FC(Zako *arg0) {
     temp_a0 = D_800EC410_game.frame & 3;
     sp.z = arg0->posZ - ((s32) (arg0->dir.vz * 0x7D) >> 0xB);
     if (temp_a0 == 0) {
-        Effect_SpawnFrom_8006974C(0xC8, &sp, &D_801409FC, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &sp, &D_801409FC_fxScripts, 0);
     } else if (temp_a0 == 2) {
-        Effect_SpawnFrom_8006974C(0xC9, &sp, &D_801409FC, 0);
+        Effect_SpawnFrom_8006974C(0xC9, &sp, &D_801409FC_fxScripts, 0);
     }
 }

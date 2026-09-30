@@ -1,28 +1,8 @@
 #include "ctx.h"
 #include "player.h"
+#include "gadget.h"
 
-typedef struct {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    u8 pad1C[4];
-    s16 unk20;
-    s16 unk22;
-    s16 unk24;
-    u8 pad26[0x98 - 0x26];
-    s16 unk98;
-    s16 unk9A;
-    s16 unk9C;
-    s16 unk9E;
-    u8 unkA0;
-} State;
-
-extern State D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern Player D_800EC2A0_player;
 extern s8 D_800EC392_heldGadget;
@@ -77,15 +57,15 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         break;
     case 3:
         if (D_800EC392_heldGadget == a) {
-            D_800F51E0_gadgets.unk9A = 28;
-            D_800F51E0_gadgets.unkA0 = (D_800F51E0_gadgets.unkA0 + 1) % 3;
+            D_800F51E0_gadgets.ammoBlink = 28;
+            D_800F51E0_gadgets.slingAmmoType = (D_800F51E0_gadgets.slingAmmoType + 1) % 3;
             Sound_PlaySE_800878D0(3);
             Slingshot_ClearLockOns_8007A364();
         } else {
-            D_800F51E0_gadgets.unk9C = 1;
-            D_800F51E0_gadgets.unk98 = 400;
-            D_800F51E0_gadgets.unkA0 = 0;
-            D_800F51E0_gadgets.unk24 = 0;
+            D_800F51E0_gadgets.ammoPanelIn = 1;
+            D_800F51E0_gadgets.ammoPanelX = 400;
+            D_800F51E0_gadgets.slingAmmoType = 0;
+            D_800F51E0_gadgets.u.slingshot.pouchSet = 0;
         }
         if (D_800E69C2_camLookMode == 1) {
             Camera_StartSlingshotAim_8004B4D8();
@@ -102,13 +82,13 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 4:
-        D_800F51E0_gadgets.unk4 = 0;
-        D_800F51E0_gadgets.unk8 = 0;
-        D_800F51E0_gadgets.unkC = 0;
-        D_800F51E0_gadgets.unk10 = 0;
-        D_800F51E0_gadgets.unk14 = 0;
-        D_800F51E0_gadgets.unk20 = -1;
-        D_800F51E0_gadgets.unk22 = -1;
+        D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+        D_800F51E0_gadgets.u.dashHoop.charge = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[0] = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[1] = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[2] = 0;
+        D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
+        D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
         DashHoop_ClearSparks_8006DB28();
         break;
     case 2:
@@ -117,11 +97,11 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         break;
     case 5:
-        D_800F51E0_gadgets.unk4 = 0x400;
-        *(s16 *)&D_800F51E0_gadgets.unk8 = 0;
-        D_800F51E0_gadgets.unk14 = 0;
-        D_800F51E0_gadgets.unk18 = 0;
-        D_800F51E0_gadgets.unk6 = 0x400;
+        D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
+        D_800F51E0_gadgets.u.magicPunch.state = 0;
+        D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
+        D_800F51E0_gadgets.u.magicPunch.armShape = 0;
+        D_800F51E0_gadgets.u.magicPunch.reach = 0x400;
         break;
     case 1:
         break;

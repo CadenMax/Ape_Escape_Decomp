@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "gadget.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -29,13 +30,6 @@ typedef struct {
 } Hud;
 
 typedef struct {
-    u8 pad[0x88];
-    s8 unk88[4]; // gadget on Triangle, Square, Circle, Cross
-    u8 pad8C[0x18];
-    u32 unkA4; // owned gadgets, bit per gadget id
-} Save;
-
-typedef struct {
     s32 unk0[4];
 } Model;
 
@@ -52,7 +46,7 @@ extern OtBuf D_800EC490_gameDbOt[];
 extern Menu D_800BF034_pause;
 extern Pad D_800E53E0_pad;
 extern Hud D_800F4E70_hudPanels;
-extern Save D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
 extern Help D_800B2678_gadgetHelp[];
@@ -548,45 +542,45 @@ s32 Pause_Run_8007FAB0(void) {
                 if (Gadget_CanSwitch_80066FB0() == 0) {
                     Sound_PlaySE_800878D0(0x30);
                 } else if (b & 0x10) {
-                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[0]) {
+                    if ((1 << ret) & D_800F51E0_gadgets.owned) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[0]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[0]);
-                        D_800F51E0_gadgets.unk88[0] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[0]);
+                        D_800F51E0_gadgets.buttons[0] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x80) {
-                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[1]) {
+                    if ((1 << ret) & D_800F51E0_gadgets.owned) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[1]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[1]);
-                        D_800F51E0_gadgets.unk88[1] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[1]);
+                        D_800F51E0_gadgets.buttons[1] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x20) {
-                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[2]) {
+                    if ((1 << ret) & D_800F51E0_gadgets.owned) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[2]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[2]);
-                        D_800F51E0_gadgets.unk88[2] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[2]);
+                        D_800F51E0_gadgets.buttons[2] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
                 } else if (b & 0x40) {
-                    if ((1 << ret) & D_800F51E0_gadgets.unkA4) {
-                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.unk88[3]) {
+                    if ((1 << ret) & D_800F51E0_gadgets.owned) {
+                        if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[3]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
-                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.unk88[3]);
-                        D_800F51E0_gadgets.unk88[3] = ret;
+                        Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[3]);
+                        D_800F51E0_gadgets.buttons[3] = ret;
                         Sound_PlaySE_800878D0(0x24);
                     } else {
                         Sound_PlaySE_800878D0(0x30);

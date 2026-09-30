@@ -6,7 +6,7 @@ typedef struct Globals {
     u16 unk5C;
 } Globals;
 
-extern Globals D_80144690;
+extern Globals D_80144690_type42Parts;
 
 extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Sound_FreeLoopSlot_800881F8(s32);
@@ -16,7 +16,7 @@ extern void ZakoAI_Type42_EmergeFX_8013FE00(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 
 s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *arg0) {
-    Globals *g = &D_80144690;
+    Globals *g = &D_80144690_type42Parts;
 
     switch (arg0->unk8F) {
     case 0:

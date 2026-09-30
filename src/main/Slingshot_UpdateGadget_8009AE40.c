@@ -2,6 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "gadget.h"
 
 /* IR1..IR3 read one at a time -- local, gte_extra.h style */
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
@@ -26,19 +27,6 @@ typedef struct {
 } LineG3;
 
 typedef struct {
-    u8 pad0[4];
-    SVECTOR a;
-    SVECTOR b;
-    SVECTOR c;
-    u8 pad1C[0x24 - 0x1C];
-    s16 flag;
-    u8 pad26[0xA0 - 0x26];
-    u8 unkA0;
-    u8 padA1;
-    u8 unkA2;
-} Cam;
-
-typedef struct {
     u8 pad0[0xC];
     u8 *unkC;
 } Obj;
@@ -46,7 +34,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern u16 D_800EC2FE_playerState;
-extern Cam D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
 extern Obj D_800EC150;
 extern MATRIX D_800E9F00;
@@ -80,7 +68,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         Gadget_Switch_8007ACC4(3, 3);
     }
     if (D_800EC2FE_playerState == 0x83) {
-        if (D_800F51E0_gadgets.unkA0 + 1 == 3 && D_800F51E0_gadgets.unkA2 != 0) {
+        if (D_800F51E0_gadgets.slingAmmoType + 1 == 3 && D_800F51E0_gadgets.slingAmmoB != 0) {
             Slingshot_UpdateLockOn_8007A38C();
         }
     } else {
@@ -98,23 +86,23 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_rtv0tr();
     gte_ReadIR1(ax);
     gte_ReadIR2(ay);
-    D_800F51E0_gadgets.a.vx = ax;
+    D_800F51E0_gadgets.u.slingshot.forkL.vx = ax;
     gte_ReadIR3(ax);
-    D_800F51E0_gadgets.a.vy = ay;
-    D_800F51E0_gadgets.a.vz = ax;
+    D_800F51E0_gadgets.u.slingshot.forkL.vy = ay;
+    D_800F51E0_gadgets.u.slingshot.forkL.vz = ax;
     gte_ldv0(D_800EC150.unkC + 0x28);
     gte_rtv0tr();
     gte_ReadIR1(bx);
     gte_ReadIR2(by);
-    D_800F51E0_gadgets.b.vx = bx;
+    D_800F51E0_gadgets.u.slingshot.forkR.vx = bx;
     gte_ReadIR3(bx);
-    D_800F51E0_gadgets.b.vy = by;
-    D_800F51E0_gadgets.b.vz = bx;
-    if (D_800F51E0_gadgets.flag == 0) {
-        D_800F51E0_gadgets.c.vy = (D_800F51E0_gadgets.b.vy + D_800F51E0_gadgets.a.vy) >> one;
-        D_800F51E0_gadgets.c.vz = (D_800F51E0_gadgets.b.vz + D_800F51E0_gadgets.a.vz) >> one;
-        D_800F51E0_gadgets.flag = one;
-        D_800F51E0_gadgets.c.vx = (D_800F51E0_gadgets.b.vx + D_800F51E0_gadgets.a.vx) >> one;
+    D_800F51E0_gadgets.u.slingshot.forkR.vy = by;
+    D_800F51E0_gadgets.u.slingshot.forkR.vz = bx;
+    if (D_800F51E0_gadgets.u.slingshot.pouchSet == 0) {
+        D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.forkR.vy + D_800F51E0_gadgets.u.slingshot.forkL.vy) >> one;
+        D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.forkR.vz + D_800F51E0_gadgets.u.slingshot.forkL.vz) >> one;
+        D_800F51E0_gadgets.u.slingshot.pouchSet = one;
+        D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.forkR.vx + D_800F51E0_gadgets.u.slingshot.forkL.vx) >> one;
     } else {
         switch (D_800EC2A0_player.state) {
         case 0x81:
@@ -128,15 +116,15 @@ void Slingshot_UpdateGadget_8009AE40(void) {
             gte_rtv0tr();
             gte_ReadIR1(a);
             gte_ReadIR2(b);
-            D_800F51E0_gadgets.c.vx = a;
+            D_800F51E0_gadgets.u.slingshot.pouch.vx = a;
             gte_ReadIR3(a);
-            D_800F51E0_gadgets.c.vy = b;
-            D_800F51E0_gadgets.c.vz = a;
+            D_800F51E0_gadgets.u.slingshot.pouch.vy = b;
+            D_800F51E0_gadgets.u.slingshot.pouch.vz = a;
             break;
         default:
-            D_800F51E0_gadgets.c.vx = (D_800F51E0_gadgets.c.vx + ((D_800F51E0_gadgets.b.vx + D_800F51E0_gadgets.a.vx) >> 1)) >> 1;
-            D_800F51E0_gadgets.c.vy = (D_800F51E0_gadgets.c.vy + ((D_800F51E0_gadgets.b.vy + 0x40 + D_800F51E0_gadgets.a.vy) >> 1)) >> 1;
-            D_800F51E0_gadgets.c.vz = (D_800F51E0_gadgets.c.vz + ((D_800F51E0_gadgets.b.vz + D_800F51E0_gadgets.a.vz) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.pouch.vx + ((D_800F51E0_gadgets.u.slingshot.forkR.vx + D_800F51E0_gadgets.u.slingshot.forkL.vx) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.pouch.vy + ((D_800F51E0_gadgets.u.slingshot.forkR.vy + 0x40 + D_800F51E0_gadgets.u.slingshot.forkL.vy) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.pouch.vz + ((D_800F51E0_gadgets.u.slingshot.forkR.vz + D_800F51E0_gadgets.u.slingshot.forkL.vz) >> 1)) >> 1;
             break;
         }
         D_800F5204 = 1;

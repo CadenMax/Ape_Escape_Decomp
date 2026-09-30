@@ -37,7 +37,7 @@ typedef struct {
     Vec3 unk18;
 } Hdr;
 
-extern Ctx *D_8013C4F4;
+extern Ctx *D_8013C4F4_scene;
 
 extern s32 func_80026100(CdlFILE *, s32);
 extern void Cutscene_CdReadStart_8013AE10(void *, CdlFILE *);
@@ -52,13 +52,13 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
     void *p2 = (void *)0x80148024;
     Hdr *hdr = (Hdr *)0x80148000;
 
-    while (func_80026100(&file, D_8013C4F4->unk4) == 0) {
+    while (func_80026100(&file, D_8013C4F4_scene->unk4) == 0) {
     }
     file.size = 0x800;
     Cutscene_CdReadStart_8013AE10(hdr, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
-    D_8013C4F4->unkC = hdr->unk18;
+    D_8013C4F4_scene->unkC = hdr->unk18;
     base = func_80025D84(&file);
     if (hdr->unk4 != 0) {
         func_80025C80(base + hdr->unk0, &file);
@@ -80,8 +80,8 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
     Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
-    while (func_80026100(&file, D_8013C4F4->unk8) == 0) {
+    while (func_80026100(&file, D_8013C4F4_scene->unk8) == 0) {
     }
-    D_8013C4F4->unk18 = file.pos;
+    D_8013C4F4_scene->unk18 = file.pos;
     return 0;
 }

@@ -1,0 +1,101 @@
+#ifndef GADGET_H
+#define GADGET_H
+
+// The gadget state D_800F51E0_gadgets, 0xA8 bytes (Game_ResetActors_80010B50 zeroes 0x2A words).
+// +0x04..+0x53 belongs to whichever gadget is held: Gadget_Switch_8007ACC4 sets it up for the
+// new gadget, so the per-gadget views overlap in `u`. Gadget ids: 0 Stun Club, 1 Time Net,
+// 2 Monkey Radar, 3 Slingshot, 4 Dash Hoop, 5 Magic Punch, 6 Propeller, 7 RC Car.
+// Several fields are also reached through absolute aliases, which stay as they are:
+// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkL, u.stunClub.mat), D_800F51E6 = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
+// D_800F51EC/F4 = u.slingshot.forkR/pouch, D_800F5204 = u.slingshot.pouchSet,
+// D_800F5224 = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240 = netPos.vx,
+// D_800F526B = buttons[3], D_800F527C = ammoPanelIn, D_800F5281_slingAmmoA = slingAmmoA,
+// D_800F5283 = shown, D_800F5284 = owned. Evidence: docs/gadgets.md.
+
+struct Monkey;
+
+typedef struct Gadgets {
+    u32 stageObjFlags;          // 0x00 1/2: the room has a stage object of kind 1/2 (Room_Enter); 4/8: one was placed (StageObj_Place); Player_Update mounts on 8 -> mode 3, 4 -> mode 1
+    union {
+        struct {                // gadget 0
+            MATRIX mat;             // 0x04 club matrix; its points are transformed into base/tip
+            s32 unk24;              // 0x24 zeroed by StunClub_ResetState (probably spin state)
+            s16 angle;              // 0x28 spin angle (0..0x960), StunClub_InitSpin sets 0
+            s16 speed;              // 0x2A added to angle each frame
+            s16 accel;              // 0x2C added to speed each frame
+            s16 pad2E;
+            u8 pad30[4];
+            SVECTOR base;           // 0x34 club points for the trail and hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
+            SVECTOR tip;            // 0x3C
+            s16 spinHold;           // 0x44 5 at spin start (PlayerAct_ClubSpinStart), counts down; the spin continues while nonzero
+            s16 unk46;
+            s16 voice;              // 0x48 SE 0x3D voice while spinning (-1 = none)
+            s16 unk4A;              // 0x4A 0x1000 after StunClub_ResetState (probably a scale)
+            void *hitA;             // 0x4C collision shapes from Gadget_SpawnHitSpheres (Player_Update rumbles on a hit)
+            void *hitB;             // 0x50
+        } stunClub;
+        struct {                // gadget 2
+            SVECTOR dir;            // 0x04 radar facing, turned toward the right stick (Vec_TurnTowardXZ)
+            s32 unkC;               // 0x0C zeroed by Radar_ResetGadget
+            s32 unk10;              // 0x10 zeroed by Radar_ResetGadget
+            s16 voiceSearch;        // 0x14 SE 0x25 voice (-1 = none)
+            s16 voiceSignal;        // 0x16 SE 0x26 voice, pitch from the signal strength
+            struct Monkey *target;  // 0x18 monkey found by Radar_SignalStrength (the camera's radar target)
+            s32 hasTarget;          // 0x1C 1 when target is set
+        } radar;
+        struct {                // gadget 3
+            SVECTOR forkL;          // 0x04 band end on the fork (model vertex 1)
+            SVECTOR forkR;          // 0x0C band end on the fork (model vertex 5)
+            SVECTOR pouch;          // 0x14 band middle: Spike's hand while pulling, else eased to the fork midpoint
+            u8 pad1C[8];
+            s16 pouchSet;           // 0x24 0 until pouch is first set (Gadget_Switch clears it)
+        } slingshot;
+        struct {                // gadget 4
+            s16 dashing;            // 0x04 1 while dashing (PlayerCond_HoopDashing)
+            s16 dashStart;          // 0x06 1 on the frame the dash starts (Player_Update consumes it: SE 0x27)
+            s32 charge;             // 0x08 spin charge; the dash starts above 0x140 and burns it down
+            void *hoops[3];         // 0x0C collision shapes spawned each dash frame
+            s16 stickX;             // 0x18 right-stick offset
+            s16 unk1A;              // 0x1A
+            s16 stickZ;             // 0x1C
+            s16 pad1E;
+            s16 voiceSpin;          // 0x20 SE 0x2C voice (-1 = none)
+            s16 voiceDash;          // 0x22 SE 0x2D voice (-1 = none)
+        } dashHoop;
+        struct {                // gadget 5
+            s16 reachTarget;        // 0x04 arm extension target (0x400 rest .. 0x1000)
+            s16 reach;              // 0x06 eased toward reachTarget; drawn by MagicPunch_Draw
+            s16 state;              // 0x08 0 idle, 1 punching, 2 hit something
+            s16 padA;
+            SVECTOR fist;           // 0x0C fist position (MagicPunch_Draw)
+            void *fistShape;        // 0x14 collision shape 0xD
+            void *armShape;         // 0x18 collision shape 0xC
+        } magicPunch;
+        struct {                // gadget 6
+            s16 voiceA;             // 0x04 SE 0x1D voice (states 0x80-0x82)
+            s16 voiceB;             // 0x06 SE 0x1E voice (states 0x83-0x84)
+            s32 playing;            // 0x08 0 none, 1 voiceA, 2 voiceB
+        } propeller;
+    } u;
+    s16 captureTimer;           // 0x54 capture countdown (0x26 from Player_SetMode(8); Capture_Update)
+    u8 pad56[0xA];
+    SVECTOR netPos;             // 0x60 Time Net position last frame
+    SVECTOR netSwing;           // 0x68 net lag (position change << 6, clamped), bends the net model
+    u8 pad70[0x18];
+    s8 buttons[4];              // 0x88 gadget on Triangle, Square, Circle, Cross (-1 = none)
+    u8 savedButtons[4];         // 0x8C Gadget_SaveLoadout / Gadget_RestoreLoadout
+    s32 savedHeld;              // 0x90 held gadget saved with them
+    s16 cursorX;                // 0x94 HUD cursor on the held gadget's button
+    s16 cursorY;                // 0x96
+    s16 ammoPanelX;             // 0x98 Slingshot ammo panel x (slides between 300 and 400)
+    s16 ammoBlink;              // 0x9A 28 when the ammo type cycles, counts down
+    s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
+    s16 unk9E;
+    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row (0..2)
+    u8 slingAmmoA;              // 0xA1 ammo count for row 1
+    u8 slingAmmoB;              // 0xA2 ammo count for row 2
+    u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
+    s32 owned;                  // 0xA4 owned-gadget mask, bit per id
+} Gadgets;
+
+#endif

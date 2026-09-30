@@ -4,6 +4,7 @@
 #include "game.h"
 #include "camera.h"
 #include "stageobj.h"
+#include "gadget.h"
 
 typedef struct Anim {
     u16 unk0;
@@ -85,25 +86,6 @@ typedef struct GlobalD {
     u8 unk44[0x2C];
 } GlobalD;
 
-typedef struct St51E0 {
-    u32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    u8 pad18[0x24 - 0x18];
-    s16 unk24;
-    u8 pad26[0x4C - 0x26];
-    struct Ptr2C *unk4C;
-    struct Ptr2C *unk50;
-    u8 pad54[0x60 - 0x54];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
-} St51E0;
-
 typedef struct St4E70 {
     u8 pad0[0x18];
     s16 unk18;
@@ -174,7 +156,7 @@ extern void (*D_800B4E88_tankRiddenCb)(void);
 extern void (*D_800B4E80_boatRiddenCb)(void);
 extern GlobalD D_800E3950_cd;
 extern Tbl16 D_800F4EA0_playerAnimSets[];
-extern St51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern St4E70 D_800F4E70_hudPanels;
 extern s32 D_800EC0D4_gravt;
 extern s32 D_800EC0F4_runsp;
@@ -412,9 +394,9 @@ void Player_Update_800607E0(void) {
                 if (s->remountDelay >= 2) {
                     s->remountDelay--;
                 } else if (D_800EC410_game.playerMode == 0) {
-                    if (D_800F51E0_gadgets.unk0 & 8) {
+                    if (D_800F51E0_gadgets.stageObjFlags & 8) {
                         Player_SetMode_8007B3D4(3);
-                    } else if ((D_800F51E0_gadgets.unk0 & 4) && s->hp > 0) {
+                    } else if ((D_800F51E0_gadgets.stageObjFlags & 4) && s->hp > 0) {
                         Player_SetMode_8007B3D4(1);
                     }
                 }
@@ -860,10 +842,10 @@ L613A4:
         case 16:
             D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * D_800EC0F4_runsp >> 4;
             D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * D_800EC0F4_runsp >> 4;
-            if (D_800F51E0_gadgets.unk6 != 0) {
+            if (D_800F51E0_gadgets.u.dashHoop.dashStart != 0) {
                 D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX;
                 D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ;
-                D_800F51E0_gadgets.unk6 = 0;
+                D_800F51E0_gadgets.u.dashHoop.dashStart = 0;
                 Sound_PlaySE_800878D0(0x27);
             }
             D_800EC2A0_player.animFrame++;
@@ -1008,14 +990,14 @@ L613A4:
             PlayerAct_ResetAir_80066640();
             switch (D_800EC2A0_player.heldGadget) {
             case 4:
-                D_800F51E0_gadgets.unk4 = 0;
-                D_800F51E0_gadgets.unk8 = 0;
-                D_800F51E0_gadgets.unkC = 0;
-                D_800F51E0_gadgets.unk10 = 0;
-                D_800F51E0_gadgets.unk14 = 0;
+                D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+                D_800F51E0_gadgets.u.dashHoop.charge = 0;
+                D_800F51E0_gadgets.u.dashHoop.hoops[0] = 0;
+                D_800F51E0_gadgets.u.dashHoop.hoops[1] = 0;
+                D_800F51E0_gadgets.u.dashHoop.hoops[2] = 0;
                 break;
             case 3:
-                D_800F51E0_gadgets.unk24 = 0;
+                D_800F51E0_gadgets.u.slingshot.pouchSet = 0;
                 break;
             }
         }
@@ -1132,9 +1114,9 @@ L62CC8:
                 Eff *f = Collision_AllocShape_80072280();
                 if (f) {
                     f->unk18 = D_800EC2A0_player.dir;
-                    f->unk0 = D_800F51E0_gadgets.unk60;
-                    f->unk4 = D_800F51E0_gadgets.unk62;
-                    f->unk8 = D_800F51E0_gadgets.unk64;
+                    f->unk0 = D_800F51E0_gadgets.netPos.vx;
+                    f->unk4 = D_800F51E0_gadgets.netPos.vy;
+                    f->unk8 = D_800F51E0_gadgets.netPos.vz;
                     f->unk20 = 0x80;
                     Collision_Set_80071EA4(8, f, &D_800EC2A0_player);
                     f->unk24 = 0x100;
@@ -1144,14 +1126,14 @@ L62CC8:
         }
     }
     if (D_800EC2A0_player.heldGadget == 0) {
-        if (D_800F51E0_gadgets.unk4C && D_800F51E0_gadgets.unk4C->unk2C) {
+        if (D_800F51E0_gadgets.u.stunClub.hitA && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitA)->unk2C) {
             Pad_Vibrate_8001418C(0, 1, 1);
         }
-        if (D_800F51E0_gadgets.unk50 && D_800F51E0_gadgets.unk50->unk2C) {
+        if (D_800F51E0_gadgets.u.stunClub.hitB && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitB)->unk2C) {
             Pad_Vibrate_8001418C(0, 1, 1);
         }
-        D_800F51E0_gadgets.unk4C = 0;
-        D_800F51E0_gadgets.unk50 = 0;
+        D_800F51E0_gadgets.u.stunClub.hitA = 0;
+        D_800F51E0_gadgets.u.stunClub.hitB = 0;
     }
     {
         if (D_800EC2A0_player.heldGadget == 6 && D_800EC2A0_player.state == 0x84 && D_800EC2A0_player.moveY < -7) {

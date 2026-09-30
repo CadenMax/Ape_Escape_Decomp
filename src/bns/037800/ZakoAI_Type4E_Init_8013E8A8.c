@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80143160;
-extern s32 D_80143164;
-extern s32 D_80143168;
+extern s32 D_80143160_type4EPartHits;
+extern s32 D_80143164_type4EAttackSide;
+extern s32 D_80143168_type4EHitCooldown;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
@@ -29,9 +29,9 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *arg0) {
     arg0->attach1 = Zako_AllocAttachPoint_80057160(arg0, 9, 0x6F);
     Zako_SpawnType_80056BE4(0x50, 0, arg0->slot);
     Zako_SpawnType_80056BE4(0x50, 0, arg0->slot);
-    D_80143164 = 0;
-    D_80143160 = 0;
-    D_80143168 = 0;
+    D_80143164_type4EAttackSide = 0;
+    D_80143160_type4EPartHits = 0;
+    D_80143168_type4EHitCooldown = 0;
     arg0->unkA8 = 0;
     if (arg0->pathLen != 0) {
         Zako_FacePathPoint_8005868C(arg0, 1);

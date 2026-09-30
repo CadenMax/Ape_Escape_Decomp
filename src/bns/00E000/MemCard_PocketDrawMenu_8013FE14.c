@@ -1,14 +1,14 @@
 #include "ctx.h"
 
-extern char D_80141854[];
+extern char D_80141854_pocketMenuItems[];
 extern void MemCard_DrawText_80136000(char *text, int x, int y, unsigned char selected);
 
 int MemCard_PocketDrawMenu_8013FE14(int selected, short *enabled)
 {
     int i;
     short active = 1;
-    char (*text)[36] = (char (*)[36])D_80141854;
-    short *coords = (short *)D_80141854 - 2;
+    char (*text)[36] = (char (*)[36])D_80141854_pocketMenuItems;
+    short *coords = (short *)D_80141854_pocketMenuItems - 2;
     for (i = 0; i < 7; i++) {
         if (enabled[i] == active) {
             if (selected == i) {

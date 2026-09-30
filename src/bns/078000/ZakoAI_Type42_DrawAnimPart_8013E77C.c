@@ -22,11 +22,11 @@ typedef struct Entity {
     s32 unkE0;
 } Entity;
 
-extern Entity D_80141868;
+extern Entity D_80141868_type42AnimPart;
 extern void ZakoAI_Type42_DrawPart_8013D41C(s32);
 
 void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *arg0) {
-    Entity *p = &D_80141868;
+    Entity *p = &D_80141868_type42AnimPart;
     u16 temp;
     s32 next;
 

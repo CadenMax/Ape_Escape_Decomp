@@ -15,22 +15,22 @@ typedef struct AnimTarget {
     s16 unk14;
 } AnimTarget;
 
-extern AnimTarget D_8013F2CC[];
-extern AnimEntry D_8013F58C[];
+extern AnimTarget D_8013F2CC_pocketIcons[];
+extern AnimEntry D_8013F58C_iconAnims[];
 
 s32 MemCard_PocketAnimateIcons_8013EB4C(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_8013F58C[i].unk8++;
-        if ((s16) D_8013F58C[i].unk8 > D_8013F58C[i].unkA) {
-            D_8013F58C[i].unk8 = 0;
-            D_8013F58C[i].unk4++;
-            if ((s16) D_8013F58C[i].unk4 >= D_8013F58C[i].unk6) {
-                D_8013F58C[i].unk4 = 0;
+        D_8013F58C_iconAnims[i].unk8++;
+        if ((s16) D_8013F58C_iconAnims[i].unk8 > D_8013F58C_iconAnims[i].unkA) {
+            D_8013F58C_iconAnims[i].unk8 = 0;
+            D_8013F58C_iconAnims[i].unk4++;
+            if ((s16) D_8013F58C_iconAnims[i].unk4 >= D_8013F58C_iconAnims[i].unk6) {
+                D_8013F58C_iconAnims[i].unk4 = 0;
             }
-            D_8013F2CC[D_8013F58C[i].unk0].unk14 =
-                D_8013F58C[i].unkC + D_8013F58C[i].unk2 * D_8013F58C[i].unk4;
+            D_8013F2CC_pocketIcons[D_8013F58C_iconAnims[i].unk0].unk14 =
+                D_8013F58C_iconAnims[i].unkC + D_8013F58C_iconAnims[i].unk2 * D_8013F58C_iconAnims[i].unk4;
         }
     }
     return 0;

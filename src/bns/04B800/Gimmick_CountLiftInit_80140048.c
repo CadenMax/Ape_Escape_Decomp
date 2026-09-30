@@ -17,7 +17,7 @@ typedef struct Arg {
 } Arg;
 
 extern Game D_800EC410_game;
-extern s16 D_80141B3C;
+extern s16 D_80141B3C_countLiftSe;
 
 s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
     RoomObj *sp;
@@ -29,7 +29,7 @@ s32 Gimmick_CountLiftInit_80140048(Arg *arg0) {
     arg0->unk2 = 0;
     arg0->unk6 = 0;
     arg0->unk12 = 0;
-    D_80141B3C = -1;
+    D_80141B3C_countLiftSe = -1;
     arg0->unk14 = sp->y;
     idx = arg0->unk8;
     if (idx >= 0) {

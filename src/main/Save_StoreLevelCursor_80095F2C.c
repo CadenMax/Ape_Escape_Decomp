@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "game.h"
+#include "gadget.h"
 
 typedef struct {
     u8 pad0[2];
@@ -36,16 +37,6 @@ typedef struct {
 } UnkE1940;
 
 typedef struct {
-    u8 pad0[0x88];
-    s32 unk88;
-    u8 pad8C[0xA1 - 0x8C];
-    u8 unkA1;
-    u8 unkA2;
-    u8 padA3;
-    s32 unkA4;
-} F51E0;
-
-typedef struct {
     u16 pad;
     u16 lo : 8;
     u16 hi : 8;
@@ -60,7 +51,7 @@ extern UnkE00D8 D_800E00D8_save;
 extern UnkE1940 D_800E1940_cardFile;
 extern s16 D_800E3946_cardSlot;
 extern Game D_800EC410_game;
-extern F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
 extern s32 D_800E07EC_saveLevelCursor;
 extern u8 D_800DF8E0_roomMonkeyStates[];

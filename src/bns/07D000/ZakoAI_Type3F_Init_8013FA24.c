@@ -6,7 +6,7 @@ extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type3F_LoadShotModel_8013F9F4(Zako *);
-extern s32 D_80142000;
+extern s32 D_80142000_hitSphereCooldown;
 
 void ZakoAI_Type3F_Init_8013FA24(Zako *arg0) {
     s32 t;
@@ -28,7 +28,7 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *arg0) {
     arg0->searchRadius = 0x320;
     arg0->loopSE = -1;
     arg0->pathIdx = 1;
-    D_80142000 = 0;
+    D_80142000_hitSphereCooldown = 0;
     arg0->flags.w &= ~0x40;
     t = arg0->pathLen;
     arg0->flags.w &= ~0x1000;

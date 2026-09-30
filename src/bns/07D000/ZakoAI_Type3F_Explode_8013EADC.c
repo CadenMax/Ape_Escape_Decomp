@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern u8 D_80141AF8[];
+extern u8 D_80141AF8_explodeChunks[];
 
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -17,8 +17,8 @@ void ZakoAI_Type3F_Explode_8013EADC(Zako *arg0) {
     sp10.vx = arg0->posX;
     sp10.vy = arg0->posY;
     sp10.vz = arg0->posZ;
-    Effect_SpawnChunks_80070310(&sp10, D_80141AF8);
-    Effect_SpawnChunks_80070310(&sp10, &D_80141AF8[0xC]);
+    Effect_SpawnChunks_80070310(&sp10, D_80141AF8_explodeChunks);
+    Effect_SpawnChunks_80070310(&sp10, &D_80141AF8_explodeChunks[0xC]);
     Obj_PlaySE_80055424(arg0, 0x4D);
     Effect_Explosion_8006B450(arg0->posX, arg0->posY, arg0->posZ);
     arg0->state = 0x15;

@@ -6,8 +6,8 @@ typedef struct {
 } Buf8;
 
 extern Game D_800EC410_game;
-extern Buf8 D_8013AE30;
-extern s32 D_8013AEE0;
+extern Buf8 D_8013AE30_clearRect;
+extern s32 D_8013AEE0_state;
 extern s32 D_8013BA20;
 extern s8 D_8013B48C_levelNameIndex[];
 extern u8 D_8013AF50_levelNames[];
@@ -36,12 +36,12 @@ s32 Briefing_Main_8013683C(void) {
     u8 *src;
     u8 *dst;
 
-    sp10 = D_8013AE30;
-    D_8013AEE0 = 0;
+    sp10 = D_8013AE30_clearRect;
+    D_8013AEE0_state = 0;
     if (D_800EC410_game.gameMode == 8) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
         D_800EC410_game.gameMode = 0xA;
-        D_8013AEE0 = 0;
+        D_8013AEE0_state = 0;
         D_8013BA20 = 0;
     }
     if (D_800EC410_game.room == 6) {

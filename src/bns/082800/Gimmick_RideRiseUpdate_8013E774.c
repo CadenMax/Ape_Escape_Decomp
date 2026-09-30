@@ -21,13 +21,13 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8_playerFloorObj;
-extern s32 D_80144630;
+extern s32 D_80144630_liftLoopSE;
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern s32 Gimmick_ChainRidden_80094B28(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
-// Lift that rises while Spike (or the chain unk8) rides it and sinks back 30 frames after he leaves. Shares one loop-SE handle (D_80144630) across all instances.
+// Lift that rises while Spike (or the chain unk8) rides it and sinks back 30 frames after he leaves. Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
 s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
     SpawnEntry *e;
     RoomObj *th;
@@ -42,19 +42,19 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
     e = &D_800EC410_game.spawnEntries[arg0->unk16];
     if (e->state == 1) {
         arg0->unk2 = 1;
-        if (D_80144630 < 0) {
-            D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
+        if (D_80144630_liftLoopSE < 0) {
+            D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (D_800EC2F8_playerFloorObj == arg0->unk4 || Gimmick_ChainRidden_80094B28(arg0->unk8) != 0) {
         arg0->unk2 = 2;
-        if (D_80144630 < 0) {
-            D_80144630 = Sound_PlayLooped_800879B8(0, 0xB1);
+        if (D_80144630_liftLoopSE < 0) {
+            D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (arg0->unk2 != 4) {
         arg0->unk2 = 3;
-        if (D_80144630 >= 0) {
-            Sound_StopSE_80088144(0xB1, D_80144630);
-            D_80144630 = -1;
+        if (D_80144630_liftLoopSE >= 0) {
+            Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
+            D_80144630_liftLoopSE = -1;
         }
     }
     switch (arg0->unk2) {
@@ -65,9 +65,9 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         th->y -= arg0->unkC;
         if (th->y < th->baseY) {
             th->y = th->baseY;
-            if (D_80144630 >= 0) {
-                Sound_StopSE_80088144(0xB1, D_80144630);
-                D_80144630 = -1;
+            if (D_80144630_liftLoopSE >= 0) {
+                Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
+                D_80144630_liftLoopSE = -1;
             }
         }
         break;
@@ -77,9 +77,9 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         th->y += arg0->unkE;
         if (th->baseY + arg0->unkA < th->y) {
             th->y = th->baseY + arg0->unkA;
-            if (D_80144630 >= 0) {
-                Sound_StopSE_80088144(0xB1, D_80144630);
-                D_80144630 = -1;
+            if (D_80144630_liftLoopSE >= 0) {
+                Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
+                D_80144630_liftLoopSE = -1;
             }
         }
         break;
@@ -93,9 +93,9 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *arg0) {
         th->y -= arg0->unkC / 2;
         if (th->y < th->baseY) {
             th->y = th->baseY;
-            if (D_80144630 >= 0) {
-                Sound_StopSE_80088144(0xB1, D_80144630);
-                D_80144630 = -1;
+            if (D_80144630_liftLoopSE >= 0) {
+                Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
+                D_80144630_liftLoopSE = -1;
             }
         }
         break;

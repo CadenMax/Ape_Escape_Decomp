@@ -15,7 +15,7 @@ typedef struct {
 } State;
 
 extern Zako D_800E6A20_zako[];
-extern State D_801413F0;
+extern State D_801413F0_type20Stack;
 
 extern void ZakoAI_Type1A_SetHeading_8013E22C(Zako *, Zako *);
 extern void ZakoAI_Type1A_Die_8013DE6C(Zako *);
@@ -25,7 +25,7 @@ extern void ZakoAI_Type1A_Fire_8013DF40(Zako *);
 extern void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 
-// ZAKO type 0x1A (D_800AF430_zakoHandlers[0x1A] and [0x2B]): one segment of the type-0x20 stack; spins with it and fires shots (D_80141418, 32 x 0x14).
+// ZAKO type 0x1A (D_800AF430_zakoHandlers[0x1A] and [0x2B]): one segment of the type-0x20 stack; spins with it and fires shots (D_80141418_type1AShots, 32 x 0x14).
 void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
     Zako *o = &D_800E6A20_zako[obj->parent];
     u32 f;
@@ -78,7 +78,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
     case 3:
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0.unk0 != 0) {
+        if (D_801413F0_type20Stack.unk0 != 0) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
@@ -86,16 +86,16 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         Zako_ClampAnimFrame_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].unk2);
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0.unk0 != 1) {
+        if (D_801413F0_type20Stack.unk0 != 1) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
     case 5:
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0.unk10 < obj->unk8F) {
-            obj->posY = obj->homeY + D_801413F0.unkC;
+        if (D_801413F0_type20Stack.unk10 < obj->unk8F) {
+            obj->posY = obj->homeY + D_801413F0_type20Stack.unkC;
         }
-        if (D_801413F0.unk0 == 0) {
+        if (D_801413F0_type20Stack.unk0 == 0) {
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = ((Entry *)obj->animTable)[2].unk0;

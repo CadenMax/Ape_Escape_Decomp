@@ -3,7 +3,7 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern u8 D_8014416C[];
+extern u8 D_8014416C_fireRing[];
 
 extern void func_80030200(SVECTOR *a, SVECTOR *b);
 extern void Weapon_Spawn_80059324(void *a, Zako *b, int c, SVECTOR *d);
@@ -40,6 +40,6 @@ void ZakoAI_Type08_Fire_80140598(Zako *arg0) {
     temp_s0 = &arg0->velX;
     sp18.vz = z >> 4;
     Weapon_Spawn_80059324(temp_s0, arg0, 2, &sp18);
-    Effect_SpawnRings_800702E4(temp_s0, D_8014416C, 1, 0, &arg0->dir);
+    Effect_SpawnRings_800702E4(temp_s0, D_8014416C_fireRing, 1, 0, &arg0->dir);
     Obj_PlaySE_80055424(arg0, 0xA0);
 }

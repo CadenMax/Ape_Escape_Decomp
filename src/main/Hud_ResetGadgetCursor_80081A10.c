@@ -1,12 +1,5 @@
 #include "ctx.h"
-
-typedef struct Unk800F51E0 {
-    s8 unk0[0x88];
-    s8 unk88[4];
-    s8 pad8C[8];
-    s16 unk94;
-    s16 unk96;
-} Unk800F51E0;
+#include "gadget.h"
 
 typedef struct Unk800B2314 {
     s16 unk0;
@@ -14,7 +7,7 @@ typedef struct Unk800B2314 {
 } Unk800B2314;
 
 extern s8 D_800EC392_heldGadget;
-extern Unk800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern Unk800B2314 D_800B2314_hudGadgetPos[4];
 
 void Hud_ResetGadgetCursor_80081A10(void) {
@@ -27,12 +20,12 @@ void Hud_ResetGadgetCursor_80081A10(void) {
     x = 0x148;
     y = 0x48;
     for (i = 0; i < 4; i++) {
-        if (D_800F51E0_gadgets.unk88[i] == id) {
+        if (D_800F51E0_gadgets.buttons[i] == id) {
             x = D_800B2314_hudGadgetPos[i].unk0 - 0x18;
             y = D_800B2314_hudGadgetPos[i].unk2 - 0x17;
             break;
         }
     }
-    D_800F51E0_gadgets.unk94 = x;
-    D_800F51E0_gadgets.unk96 = y;
+    D_800F51E0_gadgets.cursorX = x;
+    D_800F51E0_gadgets.cursorY = y;
 }

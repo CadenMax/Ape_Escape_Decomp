@@ -40,7 +40,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern Snow D_801380E8[];
-extern u16 D_801380B0[];
+extern u16 D_801380B0_particleCluts[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -96,7 +96,7 @@ void Credits_UpdateParticles_80136E7C(void) {
             prim->xy1 = (p->y << 16) | ((p->x + w) & 0xFFFF);
             prim->xy2 = ((p->y + h) << 16) | (p->x & 0xFFFF);
             prim->xy3 = ((p->y + h) << 16) | ((p->x + w) & 0xFFFF);
-            prim->uvc0 = D_801380B0[p->active] << 16;
+            prim->uvc0 = D_801380B0_particleCluts[p->active] << 16;
             prim->uvt1 = 0x3B003F;
             prim->uv2 = 0x3F00;
             prim->uv3 = 0x3F3F;

@@ -11,7 +11,7 @@ typedef struct UnkBig {
     unsigned char unk00[0x4078];
 } UnkBig;
 
-extern Unk70 D_80141E40[];
+extern Unk70 D_80141E40_type3FParts[];
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
@@ -24,7 +24,7 @@ extern void Model_DrawEnvOrLit_80016EDC(UnkBig *, s32 *, Unk70 *);
 void ZakoAI_Type3F_DrawPart_8013D208(s32 arg0) {
     Unk70 *sp;
 
-    sp = &D_80141E40[arg0];
+    sp = &D_80141E40_type3FParts[arg0];
     if (Obj_IsOffscreen_80051430(&sp->unk14 + 4, 0, 0) == 0) {
         Matrix_FromDir_8001486C(&sp->unk18[0x48], sp->unk14);
         Model_PoseBones_800157A0(sp, 3);

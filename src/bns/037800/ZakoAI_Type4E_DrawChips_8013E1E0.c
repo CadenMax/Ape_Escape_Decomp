@@ -46,15 +46,15 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern Chip D_80142860[];
-extern SVECTOR D_801426D8[];
-extern SVECTOR D_801426F0;
+extern Chip D_80142860_type4EChips[];
+extern SVECTOR D_801426D8_chipQuadVerts[];
+extern SVECTOR D_801426F0_chipQuadVert3;
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// Frame hook: 64 falling, spinning textured chips in D_80142860 (0x24 bytes each), drawn as POLY_FT4.
+// Frame hook: 64 falling, spinning textured chips in D_80142860_type4EChips (0x24 bytes each), drawn as POLY_FT4.
 void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
@@ -68,7 +68,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
     prim = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sp->base = D_800E7980_viewMatrix;
-    for (i = 0, p = D_80142860; i < 64; i++, p++) {
+    for (i = 0, p = D_80142860_type4EChips; i < 64; i++, p++) {
         p->tick++;
         p->x += p->vx;
         p->y += p->vy;
@@ -91,7 +91,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         func_8002FF70(&sp->base, &m, &sp->out);
         func_8002FB20(&sp->out);
         func_8002FB50(&sp->out);
-        gte_ldv3c(D_801426D8);
+        gte_ldv3c(D_801426D8_chipQuadVerts);
         gte_rtpt();
         gte_stsxy3c(&sp->sxy[0]);
         gte_stszotz(&sp->otz);
@@ -109,7 +109,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         if (sy > 0x120) {
             continue;
         }
-        gte_ldv0(&D_801426F0);
+        gte_ldv0(&D_801426F0_chipQuadVert3);
         gte_rtps();
         gte_stsxy(&sp->sxy[3]);
         prim->tag.len = 9;

@@ -38,13 +38,13 @@ typedef struct {
     u8 unk2;
 } State;
 
-extern Spark D_80142940[];
-extern Obj D_80142338;
+extern Spark D_80142940_orbs[];
+extern Obj D_80142338_boss;
 extern Player D_800EC2A0_player;
-extern State D_80142320;
+extern State D_80142320_bossCtl;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88[];
-extern u8 D_801421FC[];
+extern u8 D_80141F88_fxScripts[];
+extern u8 D_801421FC_orbBurstRing[];
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -66,13 +66,13 @@ void FinalGet_OrbsUpdate_801400F4(void) {
     VECTOR vb;
     VECTOR va;
     Spark *p;
-    Obj *o = &D_80142338;
+    Obj *o = &D_80142338_boss;
     s32 i;
     s32 r;
     s32 t;
     s32 n;
 
-    for (i = 3, p = D_80142940; i >= 0; i--, p++) {
+    for (i = 3, p = D_80142940_orbs; i >= 0; i--, p++) {
         if (p->state == 0) {
             continue;
         }
@@ -89,16 +89,16 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             t = ((func_8002FB70(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->unk28 - t;
             p->pos.vz = o->unk2C + ((func_8002FB70(p->angB) * r) >> 12);
-            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_fxScripts, 0);
             if (p->timer > 0x80) {
                 p->state = 2;
                 p->vx = (p->pos.vx - o->unk24) / 8;
                 p->vy = (p->pos.vy - o->unk28) / 8 - 0x30;
                 p->vz = (p->pos.vz - o->unk2C) / 8;
                 Sound_PlaySE_800878D0(0x8F);
-                if (D_80142320.unk2 != 0) {
+                if (D_80142320_bossCtl.unk2 != 0) {
                     Sound_PlaySE_800878D0(0xB2);
-                    D_80142320.unk2 = 0;
+                    D_80142320_bossCtl.unk2 = 0;
                 }
             }
             p->bright = p->timer + 0x18;
@@ -135,21 +135,21 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             }
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
-            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88_fxScripts, 0);
             if (p->pos.vy >= -0xA20 || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x112, &p->pos);
                 Effect_SpawnGlow_8006EDD8(&p->pos, 5, 0x12C, 0);
-                Effect_SpawnRings_800702E4(&p->pos, D_801421FC, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&p->pos, D_801421FC_orbBurstRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
                     FinalGet_OrbDropItem_8013D914(&p->pos);
                 }
                 continue;
             }
-            FinalGet_OrbHitSphere_8013D310(p, &D_80142338, 0x50, 0x200);
+            FinalGet_OrbHitSphere_8013D310(p, &D_80142338_boss, 0x50, 0x200);
             break;
         }
         if (p->timer < 0xFF) {

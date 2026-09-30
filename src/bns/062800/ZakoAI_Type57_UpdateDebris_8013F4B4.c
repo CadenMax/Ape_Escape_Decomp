@@ -30,7 +30,7 @@ typedef struct Big {
 
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
-extern Entry D_80145280[20];
+extern Entry D_80145280_type57Debris[20];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void func_80030FC0(s16 *, s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
     s32 i;
     s32 t;
 
-    base = D_80145280;
+    base = D_80145280_type57Debris;
     for (i = 0; i < 20; i++) {
         e = &base[i];
         if (e->unk83 != 0) {

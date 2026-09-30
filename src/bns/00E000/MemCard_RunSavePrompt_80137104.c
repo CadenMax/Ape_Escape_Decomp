@@ -6,10 +6,10 @@ typedef struct Unk8 {
 } Unk8;
 
 extern Game D_800EC410_game;
-extern Unk8 D_8013A9EC;
-extern s16 D_8013AF7E;
-extern s16 D_8013AF8E;
-extern s16 D_8013AF90;
+extern Unk8 D_8013A9EC_clearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(s32);
@@ -35,7 +35,7 @@ s32 MemCard_RunSavePrompt_80137104(void) {
     s32 i;
     DrawBuffer *p;
 
-    sp10 = D_8013A9EC;
+    sp10 = D_8013A9EC_clearRect;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
 
@@ -52,10 +52,10 @@ s32 MemCard_RunSavePrompt_80137104(void) {
     p->draw.g0 = 0;
     p->draw.b0 = 0;
 
-    D_8013AF8E = 0;
-    D_8013AF90 = 0x1E;
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 0x1E;
     D_800EC410_game.bufIdx = 0;
-    D_8013AF7E = 0x23;
+    D_8013AF7E_state = 0x23;
 
     while (1) {
         Pad_Update_80013254(2);
@@ -73,7 +73,7 @@ s32 MemCard_RunSavePrompt_80137104(void) {
             } else {
                 var_s2 = 0xE;
             }
-            D_8013AF8E = 2;
+            D_8013AF8E_fadeState = 2;
         }
         func_800286EC(0);
         func_8002E540(2);

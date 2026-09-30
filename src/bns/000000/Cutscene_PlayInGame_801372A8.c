@@ -37,16 +37,16 @@ extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern Unk800EC060 D_800EC060;
 extern Unk800F5B60 D_800F5B60_cutsceneReq;
-extern Movie D_8013C2B4[];
-extern s32 D_8013C4FC;
-extern u8 D_8013C0EC[];
-extern s32 D_8013C510;
-extern s32 D_8013C514;
-extern s32 D_8013C524;
+extern Movie D_8013C2B4_inGameScenes[];
+extern s32 D_8013C4FC_savedGeomScreen;
+extern u8 D_8013C0EC_strDemoError[];
+extern s32 D_8013C510_inGameSavedDepthCue24;
+extern s32 D_8013C514_inGameSavedDepthCue28;
+extern s32 D_8013C524_vsyncRate;
 extern u32 D_8013C2C0;
-extern void *D_8013C228;
+extern void *D_8013C228_cmdSetCameraHandler;
 extern RoomModel *D_800B4E24_roomModels;
-extern void (*D_8013C21C[])(u16 *, u16 *);
+extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
 
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern s32 func_800315F0(void);
@@ -84,7 +84,7 @@ extern void func_80028CE0(void *);
 extern void Pad_Update_80013254(s32);
 extern void Cutscene_EndInGame_80137950(s32, u8 *);
 
-// In-game scene table D_8013C2B4 (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 ring sectors 0x1E, +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
+// In-game scene table D_8013C2B4_inGameScenes (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 ring sectors 0x1E, +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
 s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     u16 *sp10;
     s32 sp14;
@@ -108,12 +108,12 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     pad = flag;
     cnt = flag;
     Gfx_WaitFlip_8005DEBC();
-    D_8013C4FC = func_800315F0();
+    D_8013C4FC_savedGeomScreen = func_800315F0();
     if (D_800F5B60_cutsceneReq.unk8 == 0) {
-        func_800A3800(D_8013C0EC);
+        func_800A3800(D_8013C0EC_strDemoError);
         func_800A37E0(1);
     }
-    Cd_FilePos_80012C0C(D_8013C2B4[arg0].unk10, D_8013C2B4[arg0].unk0);
+    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[arg0].unk10, D_8013C2B4_inGameScenes[arg0].unk0);
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
@@ -136,16 +136,16 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.unkC);
     }
     if (arg0 == 6) {
-        D_8013C228 = Cutscene_CmdSetCameraScaled_80138114;
+        D_8013C228_cmdSetCameraHandler = Cutscene_CmdSetCameraScaled_80138114;
     }
-    if ((D_8013C2B4[arg0].unk8 >> 1) & 1) {
+    if ((D_8013C2B4_inGameScenes[arg0].unk8 >> 1) & 1) {
         mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }
     Sound_SetCDVolume_80086320(-1);
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
-    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4[arg0].unk10) + 5, D_8013C2B4[arg0].unk10), mode);
+    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[arg0].unk10) + 5, D_8013C2B4_inGameScenes[arg0].unk10), mode);
     if (Cutscene_StreamNext_80136E68(&sp10, &sp14) != 0) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
@@ -155,17 +155,17 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
     D_800EC060.unk24 = 0xF000;
     D_800EC060.unk28 = 0x1000;
     D_800EC060.unk2C = 0x4400;
-    D_8013C510 = t24;
-    D_8013C514 = t28;
+    D_8013C510_inGameSavedDepthCue24 = t24;
+    D_8013C514_inGameSavedDepthCue28 = t28;
     Cutscene_ClearScreens_80137AC4();
-    D_8013C524 = 2;
+    D_8013C524_vsyncRate = 2;
     t = func_8002E540(-1);
     D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         p = sp10;
         while (*p != 0) {
-            D_8013C21C[((u8 *)p)[2]](p, p + 2);
+            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             p += *p;
         }
         func_80016F54();
@@ -201,7 +201,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 arg0) {
         }
         func_800286EC(0);
         n = t;
-        func_8002E540(D_8013C524);
+        func_8002E540(D_8013C524_vsyncRate);
         func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         t = func_8002E540(-1);
@@ -220,7 +220,7 @@ fail:
         }
     }
     func_800286EC(0);
-    func_8002E540(D_8013C524);
+    func_8002E540(D_8013C524_vsyncRate);
     func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);

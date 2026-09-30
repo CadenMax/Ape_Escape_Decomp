@@ -55,7 +55,7 @@ typedef struct {
 } Obj;
 
 extern Score D_8013FC38[];
-extern Award D_8013F19C[];
+extern Award D_8013F19C_enemyAwards[];
 extern Counter D_8013FC18;
 extern Particle *D_8013FD20;
 
@@ -64,7 +64,7 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void GalaxyMonkey_SpawnPowerUp_8013B8F8(s32, s32 *, s16 *);
 extern void Sound_PlaySE_800878D0(s32);
 
-// Points per enemy type come from D_8013F19C {points, text}: 200, 400, 800, 5024, 100.
+// Points per enemy type come from D_8013F19C_enemyAwards {points, text}: 200, 400, 800, 5024, 100.
 void GalaxyMonkey_CheckEnemyHits_8013A308(Obj *o) {
     Body *b;
     Particle *p;
@@ -103,8 +103,8 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(Obj *o) {
                 b->vy += p->vy >> 9;
             }
             if (--b->hits <= 0) {
-                D_8013FC38[p->owner - 1].unk0[14] += D_8013F19C[o->state - 1].pts;
-                GalaxyMonkey_SpawnScorePopup_8013829C((b->x >> 3) + 0xC0, (b->y >> 3) + 0x80, D_8013F19C[o->state - 1].str, p->owner - 1);
+                D_8013FC38[p->owner - 1].unk0[14] += D_8013F19C_enemyAwards[o->state - 1].pts;
+                GalaxyMonkey_SpawnScorePopup_8013829C((b->x >> 3) + 0xC0, (b->y >> 3) + 0x80, D_8013F19C_enemyAwards[o->state - 1].str, p->owner - 1);
                 o->state = 0;
                 v.vx = b->x >> 1;
                 v.vy = b->y >> 1;

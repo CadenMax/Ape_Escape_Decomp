@@ -20,11 +20,11 @@ typedef struct {
     u8 unk1F;
 } Ctl;
 
-extern Obj D_80145390[];
-extern Ctl D_80144BE8;
-extern u8 D_80143F00[];
-extern u8 D_80144260[];
-extern u8 D_80144460[];
+extern Obj D_80145390_mortars[];
+extern Ctl D_80144BE8_bossCtl;
+extern u8 D_80143F00_fxScripts[];
+extern u8 D_80144260_mortarMarkRing[];
+extern u8 D_80144460_bossParts[];
 extern u16 D_800AE9D0_rand1;
 
 extern void func_800A3820(void *, s32, s32);
@@ -44,7 +44,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
     SVECTOR sp18;
     SVECTOR sp20;
 
-    for (i = 7, p = D_80145390; i >= 0; i--, p++) {
+    for (i = 7, p = D_80145390_mortars; i >= 0; i--, p++) {
         if (p->state == 0) {
             continue;
         }
@@ -63,7 +63,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 sp20.vy = -0x3020;
                 sp20.vz = p->pos.vz;
                 sp18 = sp20;
-                Effect_SpawnRings_800702E4(&sp18, D_80144260, 2, 0x14, 0);
+                Effect_SpawnRings_800702E4(&sp18, D_80144260_mortarMarkRing, 2, 0x14, 0);
             }
             break;
         case 2:
@@ -84,19 +84,19 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
-            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460, 0x80, 0x200);
+            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         case 3:
             if (--p->timer == 0) {
                 p->state = 0;
-                if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) && D_80144BE8.unk1F == 0) {
-                    D_80144BE8.unk1F = 1;
+                if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) && D_80144BE8_bossCtl.unk1F == 0) {
+                    D_80144BE8_bossCtl.unk1F = 1;
                     SpecterLand_Boss2_DropItem_8013DA54(&p->pos);
                 }
             }
-            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00, 0);
-            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
-            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460, 0x80, 0x200);
+            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00_fxScripts, 0);
+            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         }
         if (p->state != 3) {
@@ -104,9 +104,9 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
             func_8006E614(&p->pos, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
             if (p->pos.vy >= -0x39FF) {
                 p->pos.vy += 0x60;
-                Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00, 0);
-                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
-                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00, 0);
+                Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80143F00_fxScripts, 0);
+                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00_fxScripts, 0);
+                Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80143F00_fxScripts, 0);
                 p->pos.vy -= 0x60;
             }
         }

@@ -12,11 +12,11 @@ typedef struct {
 extern Item D_8013FEA0[5];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
-extern u8 D_8013EF64[];
-extern u8 D_8013EF74[];
-extern u8 D_8013EF84[];
-extern u8 D_8013EF94[];
-extern u8 D_8013EFA4[];
+extern u8 D_8013EF64_str200Points[];
+extern u8 D_8013EF74_str400Points[];
+extern u8 D_8013EF84_str800Points[];
+extern u8 D_8013EF94_strUnknownPoints[];
+extern u8 D_8013EFA4_str100Points[];
 
 extern void GalaxyMonkey_UpdateEnemy1_8013BC68(Item *);
 extern void GalaxyMonkey_UpdateEnemy2_8013BE9C(Item *);
@@ -47,27 +47,27 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
         case 0:
             GalaxyMonkey_UpdateEnemy1_8013BC68(it);
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x34, D_8013EF64, 0x808080);
+            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x34, D_8013EF64_str200Points, 0x808080);
             break;
         case 1:
             GalaxyMonkey_UpdateEnemy2_8013BE9C(it);
             GalaxyMonkey_SetTextPalette_80138390(1);
-            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x56, D_8013EF74, 0x808080);
+            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x56, D_8013EF74_str400Points, 0x808080);
             break;
         case 2:
             GalaxyMonkey_UpdateEnemy3_8013C124(it);
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x78, D_8013EF84, 0x808080);
+            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x78, D_8013EF84_str800Points, 0x808080);
             break;
         case 3:
             GalaxyMonkey_UpdateEnemy4_8013C3A8(it);
             GalaxyMonkey_SetTextPalette_80138390(1);
-            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x9A, D_8013EF94, 0x808080);
+            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0x9A, D_8013EF94_strUnknownPoints, 0x808080);
             break;
         case 4:
             GalaxyMonkey_UpdateEnemy5_8013C630(it);
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0xBC, D_8013EFA4, 0x808080);
+            GalaxyMonkey_DrawText_801383A8((it->x >> 3) + 0xF0, 0xBC, D_8013EFA4_str100Points, 0x808080);
             break;
         }
         switch (it->unk50) {

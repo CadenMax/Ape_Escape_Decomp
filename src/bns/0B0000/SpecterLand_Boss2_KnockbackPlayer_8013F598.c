@@ -18,9 +18,9 @@ typedef struct {
     s32 z;
 } StructB;
 
-extern StructA D_80144BE8;
+extern StructA D_80144BE8_bossCtl;
 extern Player D_800EC2A0_player;
-extern u8 D_8014420C[];
+extern u8 D_8014420C_knockbackRing[];
 extern u8 D_800B4E48_playerBodyPoint[];
 
 extern s32 func_80030200(SVECTOR *a, SVECTOR *b);
@@ -36,15 +36,15 @@ void SpecterLand_Boss2_KnockbackPlayer_8013F598(StructB *arg0) {
     s32 nz;
     s16 cnt;
 
-    if (D_80144BE8.unk26 != 0) {
-        dx = D_80144BE8.unk28;
-        dz = D_80144BE8.unk2C;
-        D_80144BE8.unk26--;
+    if (D_80144BE8_bossCtl.unk26 != 0) {
+        dx = D_80144BE8_bossCtl.unk28;
+        dz = D_80144BE8_bossCtl.unk2C;
+        D_80144BE8_bossCtl.unk26--;
         D_800EC2A0_player.posX += dx;
         nz = D_800EC2A0_player.posZ + dz;
         D_800EC2A0_player.posZ = nz;
-        D_80144BE8.unk28 = dx * 7 / 8;
-        D_80144BE8.unk2C = dz * 7 / 8;
+        D_80144BE8_bossCtl.unk28 = dx * 7 / 8;
+        D_80144BE8_bossCtl.unk2C = dz * 7 / 8;
         if (nz < 0x73A) {
             D_800EC2A0_player.posZ = 0x73A;
         }
@@ -52,20 +52,20 @@ void SpecterLand_Boss2_KnockbackPlayer_8013F598(StructB *arg0) {
     sp18.vx = D_800EC2A0_player.posX - arg0->x;
     sp18.vy = 0;
     sp18.vz = D_800EC2A0_player.posZ - arg0->z;
-    if (D_80144BE8.unk26 == 0 && func_80030200(&sp18, &sp18) <= 0x70E3F) {
+    if (D_80144BE8_bossCtl.unk26 == 0 && func_80030200(&sp18, &sp18) <= 0x70E3F) {
         cnt = 0x14;
-        if (D_80144BE8.unkF == 1) {
+        if (D_80144BE8_bossCtl.unkF == 1) {
             cnt = 4;
         }
-        D_80144BE8.unk26 = cnt;
-        D_80144BE8.unk2A = 0;
-        D_80144BE8.unk28 = sp18.vx / 20;
-        D_80144BE8.unk2C = sp18.vz / 20;
-        if (D_80144BE8.unkF == 0) {
+        D_80144BE8_bossCtl.unk26 = cnt;
+        D_80144BE8_bossCtl.unk2A = 0;
+        D_80144BE8_bossCtl.unk28 = sp18.vx / 20;
+        D_80144BE8_bossCtl.unk2C = sp18.vz / 20;
+        if (D_80144BE8_bossCtl.unkF == 0) {
             sp20.vy = -0x3000;
             sp20.vx = 0;
             sp20.vz = 0x10B8;
-            Effect_SpawnRings_800702E4(&sp20, D_8014420C, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&sp20, D_8014420C_knockbackRing, 1, 0, 0);
             Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0x4B);

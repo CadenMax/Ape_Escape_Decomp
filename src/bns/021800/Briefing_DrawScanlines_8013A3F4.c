@@ -7,7 +7,7 @@ typedef struct {
 } Rect;
 
 extern Game D_800EC410_game;
-extern s32 D_8013B720;
+extern s32 D_8013B720_jitterTimer;
 extern u16 D_800AE9D0_rand1;
 extern void func_8002B3A0(void *, Rect *, s32, s32);
 
@@ -65,8 +65,8 @@ void Briefing_DrawScanlines_8013A3F4(void) {
         p += 0x30;
     }
     D_800EC410_game.prim = p;
-    t = D_8013B720;
-    D_8013B720 = t - 1;
+    t = D_8013B720_jitterTimer;
+    D_8013B720_jitterTimer = t - 1;
     if (t >= 11) {
         lim = 0;
         amp = 4;
@@ -74,7 +74,7 @@ void Briefing_DrawScanlines_8013A3F4(void) {
         lim = 10;
         amp = 4;
         if (t <= 0) {
-            D_8013B720 = (u16)(rnd() % 200) + 20;
+            D_8013B720_jitterTimer = (u16)(rnd() % 200) + 20;
         }
     }
     y = (D_800EC410_game.bufIdx != 0) << 8;

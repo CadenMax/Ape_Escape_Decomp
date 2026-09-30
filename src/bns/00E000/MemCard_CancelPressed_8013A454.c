@@ -2,11 +2,11 @@
 #include "pad.h"
 
 
-extern s16 D_8013AF8E;
+extern s16 D_8013AF8E_fadeState;
 extern Pad D_800E53E0_pad;
 
 s32 MemCard_CancelPressed_8013A454(void) {
-    if (D_8013AF8E != 1) {
+    if (D_8013AF8E_fadeState != 1) {
         return 0;
     }
     return (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x90) != 0;

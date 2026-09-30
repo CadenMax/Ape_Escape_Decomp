@@ -26,7 +26,7 @@ typedef struct Deb {
     s16 unk82;
 } Deb;
 
-extern Deb D_80142008[6];
+extern Deb D_80142008_type3FDebris[6];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Zako_LoadModel_80052058(Deb *, s32);
@@ -40,7 +40,7 @@ void ZakoAI_Type3F_SpawnDebris_8013E388(Zako *obj) {
     u16 t;
 
     for (i = 0; i < 6; i++) {
-        p = &D_80142008[i];
+        p = &D_80142008_type3FDebris[i];
         Zako_LoadModel_80052058(p, i + 0x72);
         Zako_LoadAnims_800520C8(p, i + 0x72);
         p->unk64 = 0x1000;

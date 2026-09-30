@@ -32,20 +32,20 @@ typedef struct {
 
 extern s32 D_80139BBC_menuState;
 extern s32 D_80139BA4_selEra;
-extern s32 D_80139BA8;
+extern s32 D_80139BA8_selRoom;
 extern s32 D_80139BAC_selLevel;
-extern s32 D_80139BB4;
-extern s32 D_80139BB8;
+extern s32 D_80139BB4_slideX;
+extern s32 D_80139BB8_slidePhase;
 extern s32 D_80139BC0;
-extern u8 D_80139BC4;
-extern s32 D_80139BC8;
+extern u8 D_80139BC4_cursorFlash;
+extern s32 D_80139BC8_lastRoom;
 extern Pad D_800E53E0_pad;
 extern u32 D_800E5548_padRepeat;
 extern StructB D_80138A00_eraTable[];
-extern StructA D_801398F4[];
+extern StructA D_801398F4_eraLevels[];
 extern s8 D_80139958_levelNameIndex[][4];
 extern u8 D_801389E8_debugTitle[];
-extern u8 D_801389F8[];
+extern u8 D_801389F8_strFmtS[];
 extern u8 D_80139B08_eraTitles[];
 extern TextState D_80139CD0_textCursor;
 extern Game D_800EC410_game;
@@ -67,7 +67,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
 // names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
-// D_801398F4: per era, byte 0 = number of levels, then {first room, room count}
+// D_801398F4_eraLevels: per era, byte 0 = number of levels, then {first room, room count}
 // per level; pairs[k].unk1 below is level k's first room.
 
 // Per-frame input and state step of the level select, called by the module's
@@ -87,7 +87,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
 // 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548_padRepeat is the newly-pressed mask.
 // Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
-// 1 = back, 0xB = era change. D_80139BB8 / D_80139BB4 drive the sideways
+// 1 = back, 0xB = era change. D_80139BB8_slidePhase / D_80139BB4_slideX drive the sideways
 // slide when the era changes (func_8013606C animates it).
 s32 LevelSelect_Update_8013792C(void) {
     u32 pad;
@@ -110,26 +110,26 @@ s32 LevelSelect_Update_8013792C(void) {
             Sound_PlaySE_800878D0(2);
             if (D_80139BA4_selEra < 0xB) {
                 D_80139BBC_menuState = 3;
-                D_80139BA8 = 0;
-                D_80139BC8 = 0;
+                D_80139BA8_selRoom = 0;
+                D_80139BC8_lastRoom = 0;
                 while (1) {
-                    if (D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_80139BC8] == -2) {
-                        D_80139BC8--;
+                    if (D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_80139BC8_lastRoom] == -2) {
+                        D_80139BC8_lastRoom--;
                         break;
                     }
-                    D_80139BC8++;
+                    D_80139BC8_lastRoom++;
                 }
             }
         } else if (PAD & 0x4000) {
             Sound_PlaySE_800878D0(0);
-            D_80139BC4 = 8;
+            D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra += 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra %= 3;
             }
         } else if (PAD & 0x1000) {
             Sound_PlaySE_800878D0(0);
-            D_80139BC4 = 8;
+            D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra -= 3;
             if (D_80139BA4_selEra < 0) {
                 D_80139BA4_selEra = (D_80139BA4_selEra + 3) % 3 + 9;
@@ -139,14 +139,14 @@ s32 LevelSelect_Update_8013792C(void) {
             }
         } else if (PAD & 0x8004) {
             Sound_PlaySE_800878D0(0);
-            D_80139BC4 = 8;
+            D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 2) % 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra = 0xA;
             }
         } else if (PAD & 0x2008) {
             Sound_PlaySE_800878D0(0);
-            D_80139BC4 = 8;
+            D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 4) % 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra = 0xA;
@@ -157,12 +157,12 @@ draw:
         DebugText_Printf_8008C7D0(D_801389E8_debugTitle);
         for (i = 0; i < 0xB; i++) {
             if (i == D_80139BA4_selEra) {
-                t = 5 - D_80139BC4;
+                t = 5 - D_80139BC4_cursorFlash;
             } else {
                 t = 0;
             }
             DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
-            DebugText_Printf_8008C7D0(D_801389F8, &D_80138A00_eraTable[i]);
+            DebugText_Printf_8008C7D0(D_801389F8_strFmtS, &D_80138A00_eraTable[i]);
         }
         ((PolyG4 *)D_800EC410_game.prim)->len = 8;
         ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
@@ -189,7 +189,7 @@ draw:
         ((PolyG4 *)D_800EC410_game.prim)->b3 = 8;
         addPrimX(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
         D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
-        D_80139BC4 >>= 1;
+        D_80139BC4_cursorFlash >>= 1;
         break;
     case 1:
         if (Load_Poll_800116C0() < 0) {
@@ -205,7 +205,7 @@ draw:
             D_80139CD0_textCursor.ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             LevelSelect_DrawText_801386DC(s);
         }
-        if (D_80139BB8 != 0) {
+        if (D_80139BB8_slidePhase != 0) {
             break;
         }
         switch (D_800E5548_padRepeat) {
@@ -220,10 +220,10 @@ draw:
             if (D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel] == -1) {
                 break;
             }
-            idx = D_801398F4[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
+            idx = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
             // room id of the chosen level's first room
             D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
-            D_80139BA8 = idx;
+            D_80139BA8_selRoom = idx;
             r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0_pad.repeat);
             if (D_800E53E0_pad.repeat == 0x800) {
                 if (r != 3) {
@@ -253,15 +253,15 @@ draw:
             }
             return -4;
         case 0x2000:
-            if (D_801398F4[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selLevel + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selLevel + 1) != 0) {
+            if (D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selLevel + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selLevel + 1) != 0) {
                 D_80139BC0 = 0;
                 D_80139BAC_selLevel++;
                 Sound_PlaySE_800878D0(0);
                 break;
             }
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
-                D_80139BB8 = -1;
-                D_80139BB4 = 0;
+                D_80139BB8_slidePhase = -1;
+                D_80139BB4_slideX = 0;
                 D_80139BC0 = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
@@ -272,24 +272,24 @@ draw:
                 D_80139BC0 = 0;
                 Sound_PlaySE_800878D0(0);
             } else if (D_80139BA4_selEra != 0) {
-                D_80139BB4 = 0;
-                D_80139BB8 = 1;
+                D_80139BB4_slideX = 0;
+                D_80139BB8_slidePhase = 1;
                 D_80139BC0 = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 4:
             if (D_80139BA4_selEra != 0) {
-                D_80139BB4 = 0;
-                D_80139BB8 = 1;
+                D_80139BB4_slideX = 0;
+                D_80139BB8_slidePhase = 1;
                 D_80139BC0 = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 8:
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
-                D_80139BB8 = -1;
-                D_80139BB4 = 0;
+                D_80139BB8_slidePhase = -1;
+                D_80139BB4_slideX = 0;
                 D_80139BC0 = 0;
                 Sound_PlaySE_800878D0(0xB);
             }

@@ -16,12 +16,12 @@ typedef struct Bomb {
     Pos p;
 } Bomb;
 
-extern Bomb D_801427A0[];
+extern Bomb D_801427A0_shockwave[];
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88[];
-extern u8 D_80141FB0[];
-extern u8 D_80142004[];
-extern u8 D_80142338[];
+extern u8 D_80141F88_fxScripts[];
+extern u8 D_80141FB0_shockwaveLandRing[];
+extern u8 D_80142004_shockwaveRings[];
+extern u8 D_80142338_boss[];
 
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnGlow_8006EDD8(Pos *, s32, s32, s32);
@@ -43,7 +43,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
     s32 i, k, s;
 
     i = 0;
-    e = D_801427A0;
+    e = D_801427A0_shockwave;
     for (; i >= 0; i--, e++) {
         if (e->p.state == 0) {
             continue;
@@ -57,7 +57,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             v.vy = e->p.y + e->p.vy / 16;
             v.vz = e->p.z + e->p.vz / 16;
             for (k = 3; k >= 0; k--) {
-                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88, 0);
+                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88_fxScripts, 0);
             }
             e->p.timer++;
             if (e->p.y >= -0xA00) {
@@ -66,7 +66,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 e->p.timer = 0x41;
                 Effect_SpawnGlow_8006EDD8(&e->p, 1, 0x400, 0);
                 Camera_Shake_80048A20(2);
-                Effect_SpawnRings_800702E4(&e->p, D_80141FB0, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->p, D_80141FB0_shockwaveLandRing, 1, 0, 0);
                 FinalGet_ChunksBurst_8013D364(&e->p);
                 FinalGet_EffectBurst_8013DFB0(&e->p);
                 Sound_PlaySE_800878D0(0xB1);
@@ -80,16 +80,16 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             }
             func_8006E614(&e->p, s + 0x70, 5, 0x808080);
             func_8006E614(&e->p, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
-            FinalGet_AddHitSphere_8013D1FC(e, D_80142338, s, 0x400, 0x200);
+            FinalGet_AddHitSphere_8013D1FC(e, D_80142338_boss, s, 0x400, 0x200);
             e->p.timer--;
             if (e->p.timer == 0) {
                 e->p.state = 0;
                 Effect_Spawn_80069918(0x112, &e->p);
             } else if ((e->p.timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
-                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->p, D_80141F88, 0);
+                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->p, D_80141F88_fxScripts, 0);
                 }
-                Effect_SpawnRings_800702E4(&e->p, &D_80142004[e->p.idx * 84], 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->p, &D_80142004_shockwaveRings[e->p.idx * 84], 1, 0, 0);
                 e->p.idx = 1;
                 Sound_PlaySE_800878D0(0xB1);
             }

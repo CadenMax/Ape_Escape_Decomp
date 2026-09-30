@@ -6,9 +6,9 @@ typedef struct Sub8013F528 {
     u16 unkC;
 } Sub8013F528;
 
-extern s32 D_80140D40;
-extern s32 D_80140D48;
-extern Zako *D_80140D4C;
+extern s32 D_80140D40_hittable;
+extern s32 D_80140D48_type39Active;
+extern Zako *D_80140D4C_type39;
 extern void ZakoAI_Type39_SetLoopSE_8013F4D4(Zako *, s32);
 
 void ZakoAI_Type39_Init_8013F528(Zako *arg0) {
@@ -23,12 +23,12 @@ void ZakoAI_Type39_Init_8013F528(Zako *arg0) {
     arg0->hitAnim = 3;
     arg0->size = 0xF;
     arg0->loopSE = -1;
-    D_80140D40 = 1;
-    D_80140D48 = 1;
+    D_80140D40_hittable = 1;
+    D_80140D48_type39Active = 1;
     arg0->flags.w = arg0->flags.w & ~0x1000;
     ZakoAI_Type39_SetLoopSE_8013F4D4(arg0, 0xB1);
     arg0->state = 1;
     arg0->anim = 3;
-    D_80140D4C = arg0;
+    D_80140D4C_type39 = arg0;
     arg0->animFrame = ((Sub8013F528 *)arg0->animTable)->unkC;
 }

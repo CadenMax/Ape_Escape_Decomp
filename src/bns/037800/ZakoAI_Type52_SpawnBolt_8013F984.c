@@ -10,7 +10,7 @@ typedef struct Entry {
     s32 c;
 } Entry;
 
-extern Entry D_801431B0[];
+extern Entry D_801431B0_type52Bolts[];
 extern s32 ZakoAI_Type52_FindFreeBolt_8013F948(void);
 
 void ZakoAI_Type52_SpawnBolt_8013F984(Blob8 *arg0, Blob8 *arg1) {
@@ -19,7 +19,7 @@ void ZakoAI_Type52_SpawnBolt_8013F984(Blob8 *arg0, Blob8 *arg1) {
 
     idx = ZakoAI_Type52_FindFreeBolt_8013F948();
     if (idx != -1) {
-        p = &D_801431B0[idx];
+        p = &D_801431B0_type52Bolts[idx];
         p->a = *arg0;
         p->b = *arg1;
         p->c = 3;

@@ -15,7 +15,7 @@ typedef struct Bullet {
     u8 pad12[2];
 } Bullet;
 
-extern Bullet D_80144640[];
+extern Bullet D_80144640_type42Shots[];
 extern Player D_800EC2A0_player;
 
 extern s32 ZakoAI_Type42_FindFreeShot_8013F5F4(void);
@@ -40,7 +40,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
     if (idx == -1) {
         return;
     }
-    b = &D_80144640[idx];
+    b = &D_80144640_type42Shots[idx];
     { s32 _k = 0x1000; ang = (o->heading + (o->turnStep + _k)) % 0x1000; }
     cs = func_8002FC40(ang);
     sn = func_8002FB70(ang);

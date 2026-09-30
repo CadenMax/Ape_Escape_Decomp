@@ -52,21 +52,21 @@ typedef struct {
 extern Struct8013FC38 D_8013FC38;
 extern Game D_800EC410_game;
 extern State D_8013F420;
-extern s32 D_8013F020;
+extern s32 D_8013F020_bgScroll;
 extern SVECTOR D_800F4BF0_boneAngles[];
 extern Obj D_8013FDB0[];
 extern Obj2 D_8013FE10[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180;
 extern s32 D_800E7DC0_projVerts;
-extern u8 D_8013EBA0[];
-extern u8 D_8013EBAC[];
-extern u8 D_8013EBC4[];
-extern u8 D_8013EBCC[];
-extern u8 D_8013EBD4[];
-extern u8 D_8013EBDC[];
-extern u8 D_8013EB10[];
-extern u8 D_8013EB14[];
+extern u8 D_8013EBA0_strNormalPlay[];
+extern u8 D_8013EBAC_strTimeAttack[];
+extern u8 D_8013EBC4_strHowTo[];
+extern u8 D_8013EBCC_strOption[];
+extern u8 D_8013EBD4_strExit[];
+extern u8 D_8013EBDC_strExitQ[];
+extern u8 D_8013EB10_strYes[];
+extern u8 D_8013EB14_strNo[];
 
 extern void GalaxyMonkey_ResetPlayer_8013AE5C(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
@@ -137,7 +137,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         addpm(D_800EC410_game.ot, p);
         p++;
         D_800EC410_game.prim = p;
-        D_8013F020 = 0;
+        D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         for (i = 0; i < 1; i++) {
             D_8013FDB0[i].unk24 = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
@@ -172,18 +172,18 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         if (sel < 9) {
             sel = (sel + 5) % 5;
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8(0x84, 0x94, D_8013EBA0, sel == 0 ? 0x808080 : 0x202020);
-            GalaxyMonkey_DrawText_801383A8(0x4E, 0xA2, D_8013EBAC, sel == 1 ? 0x808080 : 0x202020);
-            GalaxyMonkey_DrawText_801383A8(0xA2, 0xB0, D_8013EBC4, sel == 2 ? 0x808080 : 0x202020);
-            GalaxyMonkey_DrawText_801383A8(0xA2, 0xBE, D_8013EBCC, sel == 3 ? 0x808080 : 0x202020);
-            GalaxyMonkey_DrawText_801383A8(0xAE, 0xCC, D_8013EBD4, sel == 4 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0x84, 0x94, D_8013EBA0_strNormalPlay, sel == 0 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0x4E, 0xA2, D_8013EBAC_strTimeAttack, sel == 1 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0xA2, 0xB0, D_8013EBC4_strHowTo, sel == 2 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0xA2, 0xBE, D_8013EBCC_strOption, sel == 3 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0xAE, 0xCC, D_8013EBD4_strExit, sel == 4 ? 0x808080 : 0x202020);
         } else {
             sel = sel % 2 + 10;
             GalaxyMonkey_SetTextPalette_80138390(1);
-            GalaxyMonkey_DrawText_801383A8(0xA2, 0x9E, D_8013EBDC, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xA2, 0x9E, D_8013EBDC_strExitQ, 0x808080);
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8(0xAE, 0xAC, D_8013EB10, sel == 10 ? 0x808080 : 0x202020);
-            GalaxyMonkey_DrawText_801383A8(0xB4, 0xBA, D_8013EB14, sel == 11 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0xAE, 0xAC, D_8013EB10_strYes, sel == 10 ? 0x808080 : 0x202020);
+            GalaxyMonkey_DrawText_801383A8(0xB4, 0xBA, D_8013EB14_strNo, sel == 11 ? 0x808080 : 0x202020);
         }
         func_800286EC(0);
         func_8002E540(0);

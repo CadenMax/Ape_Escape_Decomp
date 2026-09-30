@@ -7,7 +7,7 @@ typedef struct {
     short height;
 } Rect;
 
-extern Rect D_801389B0; // {0, 0, 384, 512}: both display buffers
+extern Rect D_801389B0_clearRect; // {0, 0, 384, 512}: both display buffers
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void func_80028370(int);
 extern void func_80028870(Rect *, int, int, int);
@@ -17,7 +17,7 @@ extern void func_800286EC(int);
 // black with ClearImage, then DrawSync(0). (SDK names from psyq_names.json.)
 int LevelSelect_ClearScreen_80136000(void)
 {
-    Rect rectangle = D_801389B0;
+    Rect rectangle = D_801389B0_clearRect;
 
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);

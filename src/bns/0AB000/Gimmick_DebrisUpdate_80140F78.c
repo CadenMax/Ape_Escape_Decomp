@@ -49,7 +49,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Spark D_80141880[];
+extern Spark D_80141880_debris[];
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -107,7 +107,7 @@ s32 Gimmick_DebrisUpdate_80140F78(void) {
     prim = (PolyG3 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 15; i >= 0; i--) {
-        p = &D_80141880[i];
+        p = &D_80141880_debris[i];
         if (p->life != 0) {
             p->life--;
             p->x += p->vx;

@@ -6,7 +6,7 @@ typedef struct {
     u16 end;
 } AnimRange;
 
-extern s32 D_80140BC0;
+extern s32 D_80140BC0_type07BackTargetOn;
 
 extern void ZakoAI_Type07_Init_8013DA40(void);
 extern void func_80058154(Zako *, s16);
@@ -19,7 +19,7 @@ extern void Zako_LoadModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *);
 
-// // A large path walker with a collision shape and slingshot target on its back (D_80140B80 / D_80140BB8). Only hits on the back shape take life; the rider (type 0x1B) shoots while it is stunned (state 4).
+// // A large path walker with a collision shape and slingshot target on its back (D_80140B80_type07BackCollider / D_80140BB8_type07BackTarget). Only hits on the back shape take life; the rider (type 0x1B) shoots while it is stunned (state 4).
 void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
     s32 frame;
     s32 start;
@@ -35,7 +35,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
         e->monkeySignal = 0;
         return;
     }
-    if (D_80140BC0 == 0) {
+    if (D_80140BC0_type07BackTargetOn == 0) {
         e->status = 1;
     }
     switch (e->state) {

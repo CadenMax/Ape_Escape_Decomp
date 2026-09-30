@@ -34,7 +34,7 @@ typedef struct {
 extern Score D_8013FC38[];
 extern Pickup D_8013FD30[];
 extern Player D_8013FDB0[];
-extern u8 D_8013EF2C[];
+extern u8 D_8013EF2C_str500[];
 
 extern void GalaxyMonkey_SpawnScorePopup_8013829C(s32, s32, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -65,7 +65,7 @@ void GalaxyMonkey_CollectPowerUps_8013BB00(s32 arg0) {
                     if (pl->unk54 < 2) {
                         pl->unk54++;
                     } else {
-                        GalaxyMonkey_SpawnScorePopup_8013829C((pl->x >> 3) + 0xC0, (pl->y >> 3) + 0x80, D_8013EF2C, arg0);
+                        GalaxyMonkey_SpawnScorePopup_8013829C((pl->x >> 3) + 0xC0, (pl->y >> 3) + 0x80, D_8013EF2C_str500, arg0);
                         sc = D_8013FC38;
                         sc[arg0 + 1].unk0 += 500;
                     }

@@ -7,7 +7,7 @@ typedef struct Unk8013E14C {
     u8 unk_85[0x0F];
 } Unk8013E14C;
 
-extern Unk8013E14C D_80141D20[];
+extern Unk8013E14C D_80141D20_seekers[];
 
 extern void SpecterLand_BindModel_8013D440(s32 arg0, void *arg1, void *arg2);
 
@@ -17,8 +17,8 @@ void SpecterLand_BossSeekersInit_8013E14C(void) {
     u8 *q;
 
     i = 7;
-    p = D_80141D20;
-    q = D_80141D20[0].unk_7C;
+    p = D_80141D20_seekers;
+    q = D_80141D20_seekers[0].unk_7C;
     do {
         SpecterLand_BindModel_8013D440(2, p, q);
         q[8] = 0;

@@ -36,11 +36,11 @@ typedef struct Obj {
 } Obj;
 
 typedef struct Vec { s32 x, y, z; } Vec;
-extern Vec D_80143780;
+extern Vec D_80143780_bodyBoxes;
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type71_UpdateDebris_8013FAB8();
 
-extern Deb D_801438B0[16];
+extern Deb D_801438B0_type71Debris[16];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Zako_LoadModel_80052058(Deb *, s32);
@@ -52,10 +52,10 @@ void ZakoAI_Type71_ScatterDebris_8013F78C(Obj *obj) {
     Deb *p;
     s32 i;
     u16 t;
-    Vec *v = &D_80143780;
+    Vec *v = &D_80143780_bodyBoxes;
 
     for (i = 0; i < 16; i++) {
-        p = &D_801438B0[i];
+        p = &D_801438B0_type71Debris[i];
         Zako_LoadModel_80052058(p, (i & 1) + 0xA3);
         Zako_LoadAnims_800520C8(p, (i & 1) + 0xA3);
         p->unk64 = 0x1000;

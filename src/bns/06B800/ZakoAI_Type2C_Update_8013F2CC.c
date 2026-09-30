@@ -3,11 +3,11 @@
 typedef struct Anim {
     u16 start,end;
 } Anim;
-extern s32 D_80143898,D_8014389C;
+extern s32 D_80143898_childrenCleared,D_8014389C_childrenAway;
 extern u16 D_800AE9D0_rand1;
 extern void ZakoAI_Type2C_Init_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),ZakoAI_Type2C_RandomizeFacing_8013F010(Zako*),Zako_LoadModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),ZakoAI_Type2C_SinkEffects_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),Gimmick_Signal_8005B8A0(s32,s32,s32),ZakoAI_Type2C_UpdateBody_8013ECF8(Zako*),ZakoAI_Type2C_RemoveBodyOnDeath_8013F138(Zako*);
 extern s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako*),Obj_Countdown_800558AC(Zako*,s32),Player_WithinXZ_80057114(s32,s32,s32);
-// Shared by types 0x2C and 0x70. The four type-0x70 children of Type 0x71 drop in from above once their parent has risen away. Each hit knocks one back up, and when all four are knocked away (D_8014389C back to 4) D_80143898 brings the parent down. Type 0x2C is a stand-alone variant with life 0xC that signals gimmick entry 2 when it dies.
+// Shared by types 0x2C and 0x70. The four type-0x70 children of Type 0x71 drop in from above once their parent has risen away. Each hit knocks one back up, and when all four are knocked away (D_8014389C_childrenAway back to 4) D_80143898_childrenCleared brings the parent down. Type 0x2C is a stand-alone variant with life 0xC that signals gimmick entry 2 when it dies.
 void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
         ZakoAI_Type2C_Init_8013F1D0(a);
@@ -55,10 +55,10 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         else a->posY+=a->velY;
         break;
     case 5:
-        if(D_80143898) a->state=6;
+        if(D_80143898_childrenCleared) a->state=6;
         else if(a->scaleX) a->scaleX--;
         else {
-            D_8014389C--;
+            D_8014389C_childrenAway--;
             a->state=7;
             a->anim=4;
             a->animFrame=((Anim *)a->animTable)[4].start;
@@ -68,7 +68,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         }
         break;
     case 6:
-        if(!D_80143898) {
+        if(!D_80143898_childrenCleared) {
             a->state=5;
             a->scaleX=(((D_800AE9D0_rand1=D_800AE9D0_rand1*5+1)>>8)*60)/255;
         }

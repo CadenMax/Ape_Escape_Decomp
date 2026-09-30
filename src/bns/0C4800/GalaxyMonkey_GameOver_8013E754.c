@@ -25,7 +25,7 @@ extern Struct8013FD98 D_8013FD98;
 extern Struct8013F420 D_8013F420;
 extern Struct8013FC38 D_8013FC38;
 extern s16 D_8013F442;
-extern char D_8013EFFC[];
+extern char D_8013EFFC_strGameOver[];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void GalaxyMonkey_ExplodeAllEnemies_80136000(void);
@@ -55,7 +55,7 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
         if (y >= 0x7B) {
             y = 0x7A;
         }
-        GalaxyMonkey_DrawText_801383A8(0x8A, y, D_8013EFFC, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0x8A, y, D_8013EFFC_strGameOver, 0x808080);
         if (var_s0 == 0x7F) {
             if (D_8013FD98.unk4 != -1) {
                 Sound_StopSE_80088144(0x50, D_8013FD98.unk4);

@@ -27,7 +27,7 @@ typedef struct Elem {
 } Elem;
 
 extern u16 D_800AE9D0_rand1;
-extern Elem D_80143AF0[];
+extern Elem D_80143AF0_drones[];
 
 void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
     Elem *p;
@@ -35,7 +35,7 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *arg0) {
     s32 type;
 
     type = 0;
-    p = D_80143AF0;
+    p = D_80143AF0_drones;
     for (i = 0; i < 4; i++, p++) {
         p->unk84 = 1;
         p->unk87 = i * 30;

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "camera.h"
+#include "gadget.h"
 
 typedef struct Unk800F4E70 {
     u8 pad0[4];
@@ -9,14 +10,8 @@ typedef struct Unk800F4E70 {
     s32 unk20;
 } Unk800F4E70;
 
-typedef struct Unk800F51E0 {
-    u8 pad0[0x18];
-    s32 unk18;
-    s32 unk1C;
-} Unk800F51E0;
-
 extern Unk800F4E70 D_800F4E70_hudPanels;
-extern Unk800F51E0 D_800F51E0_gadgets;
+extern Gadgets D_800F51E0_gadgets;
 extern CameraCtl D_800E6990_cameraCtl;
 extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
@@ -43,7 +38,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
     base += 0xC8;
 
     mode = 1;
-    if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.unk1C == 1 && D_800F51E0_gadgets.unk18 != 0) {
+    if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.u.radar.hasTarget == 1 && D_800F51E0_gadgets.u.radar.target != 0) {
         mode = 2;
     }
     Hud_DrawIcon_80046AEC(mode, 0x18, (s16) base, 0);

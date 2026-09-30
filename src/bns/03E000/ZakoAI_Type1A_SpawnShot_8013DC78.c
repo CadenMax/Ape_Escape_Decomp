@@ -15,7 +15,7 @@ typedef struct Effect {
     s8  unk13;
 } Effect;
 
-extern Effect D_80141418[];
+extern Effect D_80141418_type1AShots[];
 extern s32 ZakoAI_Type1A_FindFreeShot_8013DC3C(void);
 
 void ZakoAI_Type1A_SpawnShot_8013DC78(SVECTOR *arg0, SVECTOR *arg1, s8 arg2) {
@@ -24,7 +24,7 @@ void ZakoAI_Type1A_SpawnShot_8013DC78(SVECTOR *arg0, SVECTOR *arg1, s8 arg2) {
 
     idx = ZakoAI_Type1A_FindFreeShot_8013DC3C();
     if (idx != -1) {
-        e = &D_80141418[idx];
+        e = &D_80141418_type1AShots[idx];
         e->unk0 = arg0->vx;
         e->unk2 = arg0->vy;
         e->unk4 = arg0->vz;

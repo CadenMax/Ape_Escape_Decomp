@@ -6,10 +6,10 @@ typedef struct {
     u8 unk78;
 } UnkStruct8013EC5C;
 
-extern UnkStruct8013EC5C D_801421C0;
+extern UnkStruct8013EC5C D_801421C0_wreck;
 extern void SpecterLand_BindModel_8013D440(s32, void*, void*);
 
 void SpecterLand_BossWreckInit_8013EC5C(void) {
-    SpecterLand_BindModel_8013D440(3, &D_801421C0, &D_801421C0.unk70);
-    D_801421C0.unk78 = 0;
+    SpecterLand_BindModel_8013D440(3, &D_801421C0_wreck, &D_801421C0_wreck.unk70);
+    D_801421C0_wreck.unk78 = 0;
 }

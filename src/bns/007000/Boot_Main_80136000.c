@@ -11,8 +11,8 @@ typedef struct {
 } Pad;
 
 extern Game D_800EC410_game;
-extern GRECT D_80136B40;
-extern u8 D_80136B50[];
+extern GRECT D_80136B40_clearRect;
+extern u8 D_80136B50_bootLoadList[];
 extern Pad D_800E5390_padBufs;
 
 extern s32 func_8002E540(s32);
@@ -46,10 +46,10 @@ s32 Boot_Main_80136000(void) {
     GRECT r;
     s32 t;
 
-    r = D_80136B40;
+    r = D_80136B40_clearRect;
     func_8002E540(0);
     t = func_8002E540(-1);
-    Load_StartList_80011194(D_80136B50);
+    Load_StartList_80011194(D_80136B50_bootLoadList);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);

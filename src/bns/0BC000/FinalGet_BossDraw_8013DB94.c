@@ -29,7 +29,7 @@ typedef struct {
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
-extern State D_80142320;
+extern State D_80142320_bossCtl;
 extern Player D_800EC2A0_player;
 extern u32 *D_800EC418_gameOt;
 extern void func_8002FB20(MATRIX *);
@@ -72,12 +72,12 @@ s32 FinalGet_BossDraw_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     }
     Matrix_FromDir_8001486C(&arg0->unk60, arg0->unk14);
     func_80030E80(arg0->unk14, arg1);
-    if (D_80142320.unk8 != 0) {
+    if (D_80142320_bossCtl.unk8 != 0) {
         Matrix_Identity_8004639C(&m);
         func_800308B0(0x71, &m);
         func_800300D0(&m, &arg0->unk60, &arg0->unk60);
-        if (D_80142320.unk9 == 0) {
-            t = D_80142320.unkC;
+        if (D_80142320_bossCtl.unk9 == 0) {
+            t = D_80142320_bossCtl.unkC;
             func_800A3820(&sc, 0, 0x10);
             sc.vx = 0x1000 - (t << 7);
             sc.vy = (t << 10) + 0x1000;
@@ -88,7 +88,7 @@ s32 FinalGet_BossDraw_8013DB94(Actor *arg0, void *arg1, s32 arg2) {
     }
     Model_PoseBones_800157A0(arg0, 3);
     Model_ProjectVerts_80016A80(arg0);
-    if ((u8)(D_80142320.unk1 - 2) < 3 || D_80142320.unk8 != 0) {
+    if ((u8)(D_80142320_bossCtl.unk1 - 2) < 3 || D_80142320_bossCtl.unk8 != 0) {
         Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->unk6);
         Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, arg0);
         return 0;

@@ -28,11 +28,11 @@ typedef struct Deb {
 } Deb;
 
 typedef struct Vec { s32 x, y, z; } Vec;
-extern Vec D_80140B80;
+extern Vec D_80140B80_type07BackCollider;
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type07_UpdateDebris_8013D488();
 
-extern Deb D_80140BC8[16];
+extern Deb D_80140BC8_type07Debris[16];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Zako_LoadModel_80052058(Deb *, s32);
@@ -47,10 +47,10 @@ void ZakoAI_Type07_BurstDebris_8013D16C(Zako *obj) {
     Vec *v;
 
     for (i = 0; i < 16; i++) {
-        p = &D_80140BC8[i];
+        p = &D_80140BC8_type07Debris[i];
         Zako_LoadModel_80052058(p, (i & 1) + 0xA1);
         Zako_LoadAnims_800520C8(p, (i & 1) + 0xA1);
-        v = &D_80140B80;
+        v = &D_80140B80_type07BackCollider;
         p->unk64 = 0x1000;
         p->unk5C = 0;
         p->unk62 = 0;

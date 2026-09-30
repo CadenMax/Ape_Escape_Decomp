@@ -29,7 +29,7 @@ typedef struct Block {
 } Block;
 
 extern Game D_800EC410_game;
-extern Entity D_80142CE0[20];
+extern Entity D_80142CE0_type57Debris[20];
 extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
@@ -47,23 +47,23 @@ void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
     s16 w;
 
     for (i = 0; i < 20; i++) {
-        if (D_80142CE0[i].unk83 != 0) {
-            D_80142CE0[i].unk83--;
-            D_80142CE0[i].unk24 = D_80142CE0[i].unk24 + D_80142CE0[i].unk70;
-            D_80142CE0[i].unk28 = D_80142CE0[i].unk28 + D_80142CE0[i].unk72;
-            D_80142CE0[i].unk2C = D_80142CE0[i].unk2C + D_80142CE0[i].unk74;
-            D_80142CE0[i].unk72 = D_80142CE0[i].unk72 + 7;
-            if (D_80142CE0[i].unk28 > D_80142CE0[i].unk84) {
-                D_80142CE0[i].unk28 = D_80142CE0[i].unk84;
-                D_80142CE0[i].unk72 = -(D_80142CE0[i].unk72 / 2);
-                pos.vx = D_80142CE0[i].unk24;
-                pos.vy = D_80142CE0[i].unk28;
-                pos.vz = D_80142CE0[i].unk2C;
+        if (D_80142CE0_type57Debris[i].unk83 != 0) {
+            D_80142CE0_type57Debris[i].unk83--;
+            D_80142CE0_type57Debris[i].unk24 = D_80142CE0_type57Debris[i].unk24 + D_80142CE0_type57Debris[i].unk70;
+            D_80142CE0_type57Debris[i].unk28 = D_80142CE0_type57Debris[i].unk28 + D_80142CE0_type57Debris[i].unk72;
+            D_80142CE0_type57Debris[i].unk2C = D_80142CE0_type57Debris[i].unk2C + D_80142CE0_type57Debris[i].unk74;
+            D_80142CE0_type57Debris[i].unk72 = D_80142CE0_type57Debris[i].unk72 + 7;
+            if (D_80142CE0_type57Debris[i].unk28 > D_80142CE0_type57Debris[i].unk84) {
+                D_80142CE0_type57Debris[i].unk28 = D_80142CE0_type57Debris[i].unk84;
+                D_80142CE0_type57Debris[i].unk72 = -(D_80142CE0_type57Debris[i].unk72 / 2);
+                pos.vx = D_80142CE0_type57Debris[i].unk24;
+                pos.vy = D_80142CE0_type57Debris[i].unk28;
+                pos.vz = D_80142CE0_type57Debris[i].unk2C;
             }
-            D_80142CE0[i].unk7C = (D_80142CE0[i].unk7C + D_80142CE0[i].unk76) % 4096;
-            D_80142CE0[i].unk7E = (D_80142CE0[i].unk7E + D_80142CE0[i].unk78) % 4096;
-            D_80142CE0[i].unk80 = (D_80142CE0[i].unk80 + D_80142CE0[i].unk7A) % 4096;
-            e = &D_80142CE0[i];
+            D_80142CE0_type57Debris[i].unk7C = (D_80142CE0_type57Debris[i].unk7C + D_80142CE0_type57Debris[i].unk76) % 4096;
+            D_80142CE0_type57Debris[i].unk7E = (D_80142CE0_type57Debris[i].unk7E + D_80142CE0_type57Debris[i].unk78) % 4096;
+            D_80142CE0_type57Debris[i].unk80 = (D_80142CE0_type57Debris[i].unk80 + D_80142CE0_type57Debris[i].unk7A) % 4096;
+            e = &D_80142CE0_type57Debris[i];
             if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
                 func_80030FC0(&e->unk7C, e->unk14);
                 w = e->unk86;

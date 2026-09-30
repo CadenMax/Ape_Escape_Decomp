@@ -25,8 +25,8 @@ extern void D_8005CF54(void);
 extern Cam D_800EC060;
 extern Game D_800EC410_game;
 extern State D_8013F420;
-extern u8 D_8013F024[];
-extern Unk8 D_8013EC18;
+extern u8 D_8013F024_loadList[];
+extern Unk8 D_8013EC18_clearRect;
 
 extern void func_8002E7E0(void *);
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -80,7 +80,7 @@ void GalaxyMonkey_Main_80137694(void) {
     D_800EC060.unk24 = 0;
     D_800EC060.unk28 = 0x1000;
     func_8002E540(0);
-    Load_StartList_80011194(D_8013F024);
+    Load_StartList_80011194(D_8013F024_loadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         func_8002E540(2);
@@ -106,7 +106,7 @@ void GalaxyMonkey_Main_80137694(void) {
         }
     }
     func_800286EC(0);
-    sp10 = D_8013EC18;
+    sp10 = D_8013EC18_clearRect;
     func_8002E540(0);
     func_80028870(&sp10, 0, 0, 0);
     func_800286EC(0);

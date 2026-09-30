@@ -7,7 +7,7 @@ typedef struct Entry {
     s32 unk_18[22];
 } Entry;
 
-extern Entry D_8013F340[];
+extern Entry D_8013F340_type28ShotModel[];
 extern Game D_800EC410_game;
 extern char D_800E7DC0_projVerts[];
 
@@ -22,7 +22,7 @@ void ZakoAI_Type28_DrawShot_8013D700(s32 arg0, s32 arg1) {
     s32 sp10[3];
     Entry *e;
 
-    e = &D_8013F340[arg0];
+    e = &D_8013F340_type28ShotModel[arg0];
     if (Obj_IsOffscreen_80051430((char *)e + 0x24, 0, 0) == 0) {
         sp10[2] = arg1 << 8;
         sp10[1] = arg1 << 8;

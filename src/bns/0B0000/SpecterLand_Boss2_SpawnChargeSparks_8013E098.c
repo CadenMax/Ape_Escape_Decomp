@@ -25,7 +25,7 @@ typedef struct Particle {
     s16 unkE;
 } Particle;
 
-extern Particle D_80144FD8[];
+extern Particle D_80144FD8_chargeSparks[];
 extern u16 D_800AE9D0_rand1;
 
 void SpecterLand_Boss2_SpawnChargeSparks_8013E098(Entity *arg0, s16 arg1, s16 arg2) {
@@ -37,7 +37,7 @@ void SpecterLand_Boss2_SpawnChargeSparks_8013E098(Entity *arg0, s16 arg1, s16 ar
     i = 0x1F;
     life = 6;
     for (; i >= 0; i--) {
-        p = &D_80144FD8[i];
+        p = &D_80144FD8_chargeSparks[i];
         p->unk6 = life;
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         p->unk7 = (D_800AE9D0_rand1 >> 8) & 3;

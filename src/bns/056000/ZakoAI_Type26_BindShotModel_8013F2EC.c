@@ -6,7 +6,7 @@ typedef struct Unk60 {
     s16 unk6;
 } Unk60;
 
-// dst is the shot target D_80141380, not a Zako slot
+// dst is the shot target D_80141380_type26ShotModel, not a Zako slot
 typedef struct Unk8013F2EC {
     u8 unk00[0x24];
     s32 unk24;

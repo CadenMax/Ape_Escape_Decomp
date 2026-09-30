@@ -87,15 +87,15 @@ typedef struct {
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
-extern s16 D_801389F0;
-extern s16 D_80138BCC;
-extern s16 D_80138BCE;
+extern s16 D_801389F0_state;
+extern s16 D_80138BCC_loading;
+extern s16 D_80138BCE_waitTimer;
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Anim D_80138D40[];
 extern State D_80138CE0;
-extern s16 D_80138AA4[];
-extern s16 D_80138A14[];
+extern s16 D_80138AA4_scriptGadget7[];
+extern s16 D_80138A14_script[];
 extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
@@ -127,20 +127,20 @@ s32 NewGadget_Update_80136954(void) {
     s32 y;
     s32 unused[2];
 
-    switch (D_801389F0) {
+    switch (D_801389F0_state) {
     case 0:
-        if (D_80138BCC != 0 && Load_Poll_800116C0() < 0) {
+        if (D_80138BCC_loading != 0 && Load_Poll_800116C0() < 0) {
             Sound_StopSEResetVolume_80086248();
-            D_80138BCC = 0;
+            D_80138BCC_loading = 0;
         }
-        D_80138BCE += 2;
-        if (D_80138BCE < 0x79) {
+        D_80138BCE_waitTimer += 2;
+        if (D_80138BCE_waitTimer < 0x79) {
             return 0;
         }
-        if (D_80138BCC != 0) {
+        if (D_80138BCC_loading != 0) {
             return 0;
         }
-        D_80138BCE = 0;
+        D_80138BCE_waitTimer = 0;
         Ground_SetData_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
@@ -172,15 +172,15 @@ s32 NewGadget_Update_80136954(void) {
         }
         func_801383B4();
         if (D_80138CE0.unk48 == 7) {
-            D_80138CE0.unk20 = D_80138AA4;
+            D_80138CE0.unk20 = D_80138AA4_scriptGadget7;
         } else {
-            D_80138CE0.unk20 = D_80138A14;
+            D_80138CE0.unk20 = D_80138A14_script;
         }
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(D_80138CE0.unk10, D_80138CE0.unk18);
         func_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40);
-        D_801389F0 = 1;
+        D_801389F0_state = 1;
         D_80138CE0.unk28 = 0;
         D_80138CE0.unk2A = 0;
         Sound_PlaySE_800878D0(0xAC);
@@ -261,7 +261,7 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_DrawScanlines_8013848C();
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || *D_80138CE0.unk20 == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
-            D_801389F0 = 3;
+            D_801389F0_state = 3;
             D_80138CE0.unk28 = 0;
             D_80138CE0.unk2A = 10;
         }

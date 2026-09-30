@@ -1,14 +1,14 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s32 D_80145D24;
+extern s32 D_80145D24_type1EPowerTimer;
 extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type1E_TakeHit_801401D4(Zako *);
 
 s32 ZakoAI_Type1E_CheckHit_80140244(Zako *arg0) {
-    if (D_80145D24 != 0 || (arg0->contact >> 0x1C) != 0xB) {
+    if (D_80145D24_type1EPowerTimer != 0 || (arg0->contact >> 0x1C) != 0xB) {
         return 0;
     }
     Zako_SpawnHitEffect_800573C0(arg0, 0, 0, 0);

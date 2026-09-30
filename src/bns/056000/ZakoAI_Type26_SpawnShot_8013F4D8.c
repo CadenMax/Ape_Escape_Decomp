@@ -26,7 +26,7 @@ typedef struct Slot {
     s16 unk12;
 } Slot;
 
-extern Slot D_801412E0[];
+extern Slot D_801412E0_type26Shots[];
 extern s32 ZakoAI_Type26_FindFreeShot_8013F49C(void);
 extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
@@ -40,7 +40,7 @@ void ZakoAI_Type26_SpawnShot_8013F4D8(Ent *arg0, s32 arg1, s16 arg2) {
 
     idx = ZakoAI_Type26_FindFreeShot_8013F49C();
     if (idx != -1) {
-        sp = &D_801412E0[idx];
+        sp = &D_801412E0_type26Shots[idx];
         sv = func_8002FC40(arg0->unkAC);
         cv = func_8002FB70(arg0->unkAC);
         sp->unk0 = arg0->unk24 + ((sv * arg2) >> 12);

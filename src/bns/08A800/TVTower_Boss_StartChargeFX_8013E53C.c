@@ -25,7 +25,7 @@ typedef struct Particle {
     u8 unkF;
 } Particle;
 
-extern Particle D_80144370[];
+extern Particle D_80144370_chargeStreaks[];
 extern u16 D_800AE9D0_rand1;
 
 void TVTower_Boss_StartChargeFX_8013E53C(Entity *arg0, s32 arg1) {
@@ -35,7 +35,7 @@ void TVTower_Boss_StartChargeFX_8013E53C(Entity *arg0, s32 arg1) {
     s32 life;
 
     i = 0x1F;
-    p = D_80144370;
+    p = D_80144370_chargeStreaks;
     life = 0x10;
     for (; i >= 0; i--, p++) {
         p->unk6 = life;

@@ -19,11 +19,11 @@ extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
 extern Ctrl D_800E7940_rideCar;
 extern s32 D_800E7948;
-extern Snd D_801434C0;
-extern Snd D_801434C4;
-extern s16 D_801434CC;
-extern s16 D_801434CE;
-extern s16 D_801434D0;
+extern Snd D_801434C0_rollSEA;
+extern Snd D_801434C4_rollSEB;
+extern s16 D_801434CC_crashed;
+extern s16 D_801434CE_crashPitch;
+extern s16 D_801434D0_crashRoll;
 extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 Game_PlayerInControl_8005DCA8(Game *);
@@ -57,21 +57,21 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
                 } else {
                     Cd_PlayXA_80011F6C(0xF);
                 }
-                D_801434CC = 1;
-                D_801434CE = 0;
-                D_801434D0 = 0;
+                D_801434CC_crashed = 1;
+                D_801434CE_crashPitch = 0;
+                D_801434D0_crashRoll = 0;
                 if (D_800E7940_rideCar.unk8 < 0) {
                     D_800E7940_rideCar.unk14 -= 0x80;
                 } else {
                     D_800E7940_rideCar.unk14 = -0x80;
                     D_800E7940_rideCar.unk8 = -0x80;
-                    if (D_801434C0.unk2 != 0) {
-                        Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
-                        D_801434C0.unk2 = 0;
+                    if (D_801434C0_rollSEA.unk2 != 0) {
+                        Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
+                        D_801434C0_rollSEA.unk2 = 0;
                     }
-                    if (D_801434C4.unk2 != 0) {
-                        Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
-                        D_801434C4.unk2 = 0;
+                    if (D_801434C4_rollSEB.unk2 != 0) {
+                        Sound_StopLoop_800881A8(0x50AE, D_801434C4_rollSEB.unk0);
+                        D_801434C4_rollSEB.unk2 = 0;
                     }
                 }
             } else {
@@ -102,13 +102,13 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
         if (D_800E7940_rideCar.unk8 == 0) {
             D_800E7940_rideCar.unk14 = -0x80;
             D_800E7940_rideCar.unk8 = -0x80;
-            if (D_801434C0.unk2 != 0) {
-                Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
-                D_801434C0.unk2 = 0;
+            if (D_801434C0_rollSEA.unk2 != 0) {
+                Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
+                D_801434C0_rollSEA.unk2 = 0;
             }
-            if (D_801434C4.unk2 != 0) {
-                Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
-                D_801434C4.unk2 = 0;
+            if (D_801434C4_rollSEB.unk2 != 0) {
+                Sound_StopLoop_800881A8(0x50AE, D_801434C4_rollSEB.unk0);
+                D_801434C4_rollSEB.unk2 = 0;
             }
         }
         break;
@@ -124,13 +124,13 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *arg0) {
         if (D_800E7940_rideCar.unk8 == 0) {
             D_800E7940_rideCar.unk14 = -0x80;
             D_800E7940_rideCar.unk8 = -0x80;
-            if (D_801434C0.unk2 != 0) {
-                Sound_StopLoop_800881A8(0x50AD, D_801434C0.unk0);
-                D_801434C0.unk2 = 0;
+            if (D_801434C0_rollSEA.unk2 != 0) {
+                Sound_StopLoop_800881A8(0x50AD, D_801434C0_rollSEA.unk0);
+                D_801434C0_rollSEA.unk2 = 0;
             }
-            if (D_801434C4.unk2 != 0) {
-                Sound_StopLoop_800881A8(0x50AE, D_801434C4.unk0);
-                D_801434C4.unk2 = 0;
+            if (D_801434C4_rollSEB.unk2 != 0) {
+                Sound_StopLoop_800881A8(0x50AE, D_801434C4_rollSEB.unk0);
+                D_801434C4_rollSEB.unk2 = 0;
             }
         }
         break;
