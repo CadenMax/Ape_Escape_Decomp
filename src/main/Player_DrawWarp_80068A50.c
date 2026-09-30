@@ -39,21 +39,21 @@ extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 
 // Player modes 12/13: while flyTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyTimer) before drawing. Called by Player_UpdateWarpIn_80068B3C and Player_UpdateWarpOut_80068B7C.
 void Player_DrawWarp_80068A50(void) {
-    Vec3 sp10;
-    s16 temp;
+    Vec3 scale;
+    s16 timer;
     s32 t;
 
-    temp = D_800EC2A0_player.flyTimer;
-    if (temp < 8) {
+    timer = D_800EC2A0_player.flyTimer;
+    if (timer < 8) {
         Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
         Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, (UnkB *)D_800EC2A0_player.boneMats, 0);
-        t = 0x1000 - (temp << 9);
-        sp10.x = t;
-        sp10.y = (temp << 11) + 0x1000;
-        sp10.z = t;
-        func_800305D0((UnkB *)D_800EC2A0_player.boneMats, &sp10);
+        t = 0x1000 - (timer << 9);
+        scale.x = t;
+        scale.y = (timer << 11) + 0x1000;
+        scale.z = t;
+        func_800305D0((UnkB *)D_800EC2A0_player.boneMats, &scale);
         ((UnkB *)D_800EC2A0_player.boneMats)->unk14 = 0;
-        ((UnkB *)D_800EC2A0_player.boneMats)->unk18 = temp << 5;
+        ((UnkB *)D_800EC2A0_player.boneMats)->unk18 = timer << 5;
         ((UnkB *)D_800EC2A0_player.boneMats)->unk1C = 0;
         Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
         Model_ProjectVerts_80016A80(&D_800EC2A0_player);

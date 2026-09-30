@@ -34,7 +34,7 @@ extern void Collision_GetCenter_80077C88(s16, Obj *, u16 *);
 extern void func_800301BC(s32 *, s16 *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 
-s32 Collision_PushBodies_8007780C(Node *arg0) {
+s32 Collision_PushBodies_8007780C(Node *self) {
     Node *node;
     Obj *obj;
     s32 *d;
@@ -50,11 +50,11 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
     out = (s16 *)0x1F800100;
     pa = (u16 *)0x1F800108;
     pb = (u16 *)0x1F800110;
-    if (arg0->unk4->unk2C != 0) {
+    if (self->unk4->unk2C != 0) {
         return 0;
     }
     for (node = D_800B21B8_collisionHead; node != 0;) {
-        if (arg0 == node) {
+        if (self == node) {
             node = node->unkC;
             continue;
         }
@@ -68,10 +68,10 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
         if (node->unk4->unk2C != 0) {
             goto adv;
         }
-        if (arg0->unk0 == 3 && node->unk0 != 1 && node->unk0 != 3 && node->unk0 != 2) {
+        if (self->unk0 == 3 && node->unk0 != 1 && node->unk0 != 3 && node->unk0 != 2) {
             goto adv;
         }
-        if (arg0->unk0 == 4) {
+        if (self->unk0 == 4) {
             if (node->unk0 == 3) {
                 goto adv;
             }
@@ -79,7 +79,7 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
                 goto adv;
             }
         }
-        if (arg0->unk0 == 5) {
+        if (self->unk0 == 5) {
             if (node->unk0 == 5) {
                 goto adv;
             }
@@ -90,12 +90,12 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
         obj = node->unk4;
         Collision_GetCenter_80077C88(node->unk0, obj, pb);
         for (;;) {
-            Collision_GetCenter_80077C88(arg0->unk0, arg0->unk4, pa);
+            Collision_GetCenter_80077C88(self->unk0, self->unk4, pa);
             d[0] = (s16)pb[0] - (s16)pa[0];
             d[1] = (s16)pb[1] - (s16)pa[1];
             d[2] = (s16)pb[2] - (s16)pa[2];
-            if (Vec_Length_80046638(d[0], 0, d[2]) < obj->unk20 + arg0->unk4->unk20) {
-                s32 lim = abs(arg0->unk4->unk22 / 2) + abs(obj->unk22 / 2);
+            if (Vec_Length_80046638(d[0], 0, d[2]) < obj->unk20 + self->unk4->unk20) {
+                s32 lim = abs(self->unk4->unk22 / 2) + abs(obj->unk22 / 2);
 
                 if ((s16)pb[1] - (s16)pa[1] >= 0) {
                     if ((s16)pb[1] - (s16)pa[1] >= lim) {
@@ -106,11 +106,11 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
                     break;
                 }
                 {
-                    if ((node->unk0 == 5 && arg0->unk0 == 4) || (node->unk0 == 4 && arg0->unk0 == 5) || node->unk0 == 1) {
-                        node->unk4->unk2C = (arg0->unk0 << 28) | arg0->unk2;
+                    if ((node->unk0 == 5 && self->unk0 == 4) || (node->unk0 == 4 && self->unk0 == 5) || node->unk0 == 1) {
+                        node->unk4->unk2C = (self->unk0 << 28) | self->unk2;
                     }
-                    arg0->unk4->unk2C = (node->unk0 << 28) | node->unk2;
-                    if (arg0->unk0 != 3 || node->unk0 != arg0->unk0) {
+                    self->unk4->unk2C = (node->unk0 << 28) | node->unk2;
+                    if (self->unk0 != 3 || node->unk0 != self->unk0) {
                         func_800301BC(d, out);
                         sx = out[0] >> 10;
                         sz = out[2] >> 10;
@@ -120,7 +120,7 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
                             x = (x < 0) ? -4 : 4;
                             z = (z < 0) ? -4 : 4;
                         }
-                        if (((arg0->unk4->unk26 & 0x8000) && (u16)(node->unk0 - 1) < 2) || (arg0->unk0 == 5 && node->unk0 == 4)) {
+                        if (((self->unk4->unk26 & 0x8000) && (u16)(node->unk0 - 1) < 2) || (self->unk0 == 5 && node->unk0 == 4)) {
                             node->unk4->unk0 += x;
                             node->unk4->unk8 += z;
                             Collision_GetCenter_80077C88(node->unk0, node->unk4, pb);
@@ -128,8 +128,8 @@ s32 Collision_PushBodies_8007780C(Node *arg0) {
                                 Camera_MoveCurrent_800476B0(x, 0, z);
                             }
                         } else {
-                            arg0->unk4->unk0 -= x;
-                            arg0->unk4->unk8 -= z;
+                            self->unk4->unk0 -= x;
+                            self->unk4->unk8 -= z;
                         }
                         continue;
                     }

@@ -18,28 +18,28 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 Camera_FocusFacing_80047380(void *arg0);
 extern u32 D_800E5560_padLeftMag;
 
-void Camera_TrackFocus_80048DF0(CameraActor *arg0) {
+void Camera_TrackFocus_80048DF0(CameraActor *cam) {
     ScratchStruct *sc;
 
     sc = (ScratchStruct *)0x1F800000;
-    arg0->facing = Math_AngleXZ_80046360(-(s16)sc->unk40, -(s16)sc->unk44);
-    arg0->yawDiff = (arg0->yaw - arg0->facing + 0x1000) % 0x1000;
-    if (arg0->yawDiff > 0x800) {
-        arg0->yawDiff -= 0x1000;
+    cam->facing = Math_AngleXZ_80046360(-(s16)sc->unk40, -(s16)sc->unk44);
+    cam->yawDiff = (cam->yaw - cam->facing + 0x1000) % 0x1000;
+    if (cam->yawDiff > 0x800) {
+        cam->yawDiff -= 0x1000;
     }
-    Camera_FocusFacing_80047380(arg0);
+    Camera_FocusFacing_80047380(cam);
     if ((u16)D_800E5560_padLeftMag >= 0x65) {
-        arg0->moveFrames += (arg0->moveFrames < 0xFF);
+        cam->moveFrames += (cam->moveFrames < 0xFF);
     } else {
-        arg0->moveFrames = 0;
+        cam->moveFrames = 0;
     }
-    if (D_800E5560_padLeftMag == 0 && arg0->lastFocusX == (s16)sc->unk10 &&
-        arg0->lastFocusY == (s16)sc->unk1A && arg0->lastFocusZ == (s16)sc->unk14) {
-        arg0->stillFrames += (arg0->stillFrames < 0xFF);
+    if (D_800E5560_padLeftMag == 0 && cam->lastFocusX == (s16)sc->unk10 &&
+        cam->lastFocusY == (s16)sc->unk1A && cam->lastFocusZ == (s16)sc->unk14) {
+        cam->stillFrames += (cam->stillFrames < 0xFF);
     } else {
-        arg0->stillFrames = 0;
+        cam->stillFrames = 0;
     }
-    arg0->turnRate = ((s16)sc->unk44 * arg0->prevFocusDir.vx -
-                   (s16)sc->unk40 * arg0->prevFocusDir.vz) >> 12;
-    arg0->prevFocusDir = *(SVECTOR *)&sc->unk40;
+    cam->turnRate = ((s16)sc->unk44 * cam->prevFocusDir.vx -
+                   (s16)sc->unk40 * cam->prevFocusDir.vz) >> 12;
+    cam->prevFocusDir = *(SVECTOR *)&sc->unk40;
 }

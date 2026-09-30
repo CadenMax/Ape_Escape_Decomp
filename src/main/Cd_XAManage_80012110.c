@@ -35,10 +35,10 @@ extern void Cd_PlayXA_80011F6C(s32);
 // XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
 // its messages call it "XAmanage".
 s32 Cd_XAManage_80012110(void) {
-    u8 sp10[8];
+    u8 result[8];
     s32 ret;
     s32 mode;
-    s32 v;
+    s32 sector;
 
     ret = func_80024044(1, 0);
     mode = ret;
@@ -46,10 +46,10 @@ s32 Cd_XAManage_80012110(void) {
     case 2:
         if (D_800E3950_cd.unk34 == 0) {
             if (D_800E3950_cd.unk2C % 10 != 0) {
-                if (func_800240AC(0x11, 0, sp10) != 0) {
-                    v = func_80025D84(&sp10[5]);
-                    D_800E3950_cd.unk30 = v;
-                    if (D_800A8610_xaTracks[D_800E3950_cd.unk40].unk4 < v - D_800A8610_xaTracks[D_800E3950_cd.unk40].unk0) {
+                if (func_800240AC(0x11, 0, result) != 0) {
+                    sector = func_80025D84(&result[5]);
+                    D_800E3950_cd.unk30 = sector;
+                    if (D_800A8610_xaTracks[D_800E3950_cd.unk40].unk4 < sector - D_800A8610_xaTracks[D_800E3950_cd.unk40].unk0) {
                         if (D_800A8610_xaTracks[D_800E3950_cd.unk40].unkA & 2) {
                             Cd_PlayXA_80011F6C(D_800E3950_cd.unk40);
                         }
@@ -59,9 +59,9 @@ s32 Cd_XAManage_80012110(void) {
                     func_800A3800(D_800A41C0);
                 }
             } else {
-                func_800240AC(1, 0, sp10);
-                if (sp10[0] & 5) {
-                    func_800A3800(D_800A41D8, sp10[0]);
+                func_800240AC(1, 0, result);
+                if (result[0] & 5) {
+                    func_800A3800(D_800A41D8, result[0]);
                 }
             }
         } else {
@@ -72,8 +72,8 @@ s32 Cd_XAManage_80012110(void) {
         func_800A3800(D_800A41F0);
         break;
     case 5:
-        func_800240AC(1, 0, sp10);
-        func_800A3800(D_800A4204, sp10[0]);
+        func_800240AC(1, 0, result);
+        func_800A3800(D_800A4204, result[0]);
         if (D_800E3950_cd.unk0 & 0x10000) {
             D_800E3950_cd.unk0 = 0xF0000;
             if (D_800A8610_xaTracks[D_800E3950_cd.unk40].unkA & 2) {

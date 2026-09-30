@@ -14,19 +14,19 @@ extern Unk800B4DB8 *D_800B4DB8_monkeyTarget;
 extern s32 Vec_AngleXZ_800344E8(VECTOR *, VECTOR *);
 
 s32 Monkey_TargetAngle_8003457C(void) {
-    VECTOR sp10;
-    VECTOR sp20;
-    s32 var_v0;
+    VECTOR facing;
+    VECTOR toTarget;
+    s32 angle;
 
-    sp10.vx = D_800B4DC8_curMonkey->dir.vx;
-    sp10.vy = 0;
-    sp10.vz = D_800B4DC8_curMonkey->dir.vz;
-    sp20.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    sp20.vy = 0;
-    sp20.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
-    var_v0 = Vec_AngleXZ_800344E8(&sp10, &sp20);
-    if (var_v0 <= 0) {
-        var_v0 += 0x1000;
+    facing.vx = D_800B4DC8_curMonkey->dir.vx;
+    facing.vy = 0;
+    facing.vz = D_800B4DC8_curMonkey->dir.vz;
+    toTarget.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.vy = 0;
+    toTarget.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    angle = Vec_AngleXZ_800344E8(&facing, &toTarget);
+    if (angle <= 0) {
+        angle += 0x1000;
     }
-    return var_v0;
+    return angle;
 }

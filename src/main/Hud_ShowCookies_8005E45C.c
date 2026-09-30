@@ -10,8 +10,8 @@ typedef struct Struct800F4E70 {
 extern Struct800F4E70 D_800F4E70_hudPanels;
 extern s16 D_800F4E8C;
 
-void Hud_ShowCookies_8005E45C(s32 arg0) {
-    switch (arg0) {
+void Hud_ShowCookies_8005E45C(s32 mode) {
+    switch (mode) {
     case 0:
         D_800F4E8C = 0;
         break;

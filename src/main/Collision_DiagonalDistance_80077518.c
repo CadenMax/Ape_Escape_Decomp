@@ -2,43 +2,43 @@
 
 extern s32 func_800303E0(s32);
 
-s32 Collision_DiagonalDistance_80077518(s32 arg0, VECTOR *arg1, SVECTOR *arg2, VECTOR *arg3) {
+s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin, VECTOR *foot) {
     s32 sign;
     s32 dx;
     s32 dz;
 
     sign = -1;
-    switch (arg0 & 0xF00) {
+    switch (flags & 0xF00) {
     case 0x000:
-        arg3->vx = ((arg2->vx + arg2->vz) - (arg1->vz - arg1->vx)) / 2;
-        arg3->vz = ((arg2->vx + arg2->vz) + (arg1->vz - arg1->vx)) / 2;
-        if (arg1->vz < ((-arg1->vx + arg2->vx) + arg2->vz)) {
+        foot->vx = ((origin->vx + origin->vz) - (pos->vz - pos->vx)) / 2;
+        foot->vz = ((origin->vx + origin->vz) + (pos->vz - pos->vx)) / 2;
+        if (pos->vz < ((-pos->vx + origin->vx) + origin->vz)) {
             sign = 1;
         }
         break;
     case 0x400:
-        arg3->vx = ((arg1->vx + arg1->vz) - (arg2->vz - arg2->vx)) / 2;
-        arg3->vz = ((arg1->vx + arg1->vz) + (arg2->vz - arg2->vx)) / 2;
-        if (((arg1->vx + arg2->vz) - arg2->vx) < arg1->vz) {
+        foot->vx = ((pos->vx + pos->vz) - (origin->vz - origin->vx)) / 2;
+        foot->vz = ((pos->vx + pos->vz) + (origin->vz - origin->vx)) / 2;
+        if (((pos->vx + origin->vz) - origin->vx) < pos->vz) {
             sign = 1;
         }
         break;
     case 0x800:
-        arg3->vx = ((arg2->vx + arg2->vz) - (arg1->vz - arg1->vx)) / 2;
-        arg3->vz = ((arg2->vx + arg2->vz) + (arg1->vz - arg1->vx)) / 2;
-        if (((-arg1->vx + arg2->vx) + arg2->vz) < arg1->vz) {
+        foot->vx = ((origin->vx + origin->vz) - (pos->vz - pos->vx)) / 2;
+        foot->vz = ((origin->vx + origin->vz) + (pos->vz - pos->vx)) / 2;
+        if (((-pos->vx + origin->vx) + origin->vz) < pos->vz) {
             sign = 1;
         }
         break;
     case 0xC00:
-        arg3->vx = ((arg1->vx + arg1->vz) - (arg2->vz - arg2->vx)) / 2;
-        arg3->vz = ((arg1->vx + arg1->vz) + (arg2->vz - arg2->vx)) / 2;
-        if (arg1->vz < ((arg1->vx + arg2->vz) - arg2->vx)) {
+        foot->vx = ((pos->vx + pos->vz) - (origin->vz - origin->vx)) / 2;
+        foot->vz = ((pos->vx + pos->vz) + (origin->vz - origin->vx)) / 2;
+        if (pos->vz < ((pos->vx + origin->vz) - origin->vx)) {
             sign = 1;
         }
         break;
     }
-    dx = arg1->vx - arg3->vx;
-    dz = arg1->vz - arg3->vz;
+    dx = pos->vx - foot->vx;
+    dz = pos->vz - foot->vz;
     return sign * func_800303E0((dx * dx) + (dz * dz));
 }

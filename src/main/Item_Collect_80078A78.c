@@ -19,13 +19,13 @@ extern void StageClock_AddFreeze_8005DDA8(s32);
 extern void Hud_ShowItemCounter_800959A0(s32);
 extern void Save_AddRoomCoin_80084A34(s32);
 
-void Item_Collect_80078A78(s16 arg0) {
+void Item_Collect_80078A78(s16 type) {
     s32 snd;
     s32 n;
     s32 k;
-    s32 x;
+    s32 ammo;
 
-    snd = arg0;
+    snd = type;
     if (snd == 4) {
         snd = 0xE;
     } else if (snd == 2) {
@@ -34,7 +34,7 @@ void Item_Collect_80078A78(s16 arg0) {
         snd = 0x7A;
     }
     Sound_PlaySE_800878D0(snd);
-    switch (arg0) {
+    switch (type) {
     case 1:
         Player_AddCookies_8005E7C4(1);
         break;
@@ -49,14 +49,14 @@ void Item_Collect_80078A78(s16 arg0) {
     case 5:
         if (D_800EC410_game.gameMode == 19) {
             k = 5;
-            if (arg0 == 3) {
+            if (type == 3) {
                 k = 1;
             }
             StageClock_AddFreeze_8005DDA8(k);
         } else {
             n = D_800EC410_game.unk8170;
             k = 1;
-            if (arg0 == 5) {
+            if (type == 5) {
                 k = 5;
             }
             n += k;
@@ -83,18 +83,18 @@ void Item_Collect_80078A78(s16 arg0) {
         Save_AddRoomCoin_80084A34(D_800EC410_game.room);
         break;
     case 6:
-        x = D_800F51E0_gadgets.slingAmmoA;
-        if (x < D_800EC410_game.unk815C) {
-            x++;
+        ammo = D_800F51E0_gadgets.slingAmmoA;
+        if (ammo < D_800EC410_game.unk815C) {
+            ammo++;
         }
-        D_800F51E0_gadgets.slingAmmoA = x;
+        D_800F51E0_gadgets.slingAmmoA = ammo;
         break;
     case 7:
-        x = D_800F51E0_gadgets.slingAmmoB;
-        if (x < D_800EC410_game.unk815E) {
-            x++;
+        ammo = D_800F51E0_gadgets.slingAmmoB;
+        if (ammo < D_800EC410_game.unk815E) {
+            ammo++;
         }
-        D_800F51E0_gadgets.slingAmmoB = x;
+        D_800F51E0_gadgets.slingAmmoB = ammo;
         break;
     }
 }

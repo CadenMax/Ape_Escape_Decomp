@@ -59,7 +59,7 @@ typedef struct {
 } OutB;
 
 // Finds the n-th prim with code `code` (0x2C FT4 or 0x3C GT4) in the model's prim list and copies its vertex xy and uv words into a GPU packet; returns 1 if found. No callers.
-s32 Model_CopyNthFace_80015F90(Obj *arg0, void *arg1, s32 code, s32 n) {
+s32 Model_CopyNthFace_80015F90(Obj *obj, void *pkt, s32 code, s32 n) {
     s32 k;
     s32 i;
     Prim *p;
@@ -67,29 +67,29 @@ s32 Model_CopyNthFace_80015F90(Obj *arg0, void *arg1, s32 code, s32 n) {
     s32 *v;
 
     k = 0;
-    p = arg0->unk8;
-    cnt = arg0->unk0->unk16;
-    v = arg0->unk4;
+    p = obj->unk8;
+    cnt = obj->unk0->unk16;
+    v = obj->unk4;
     for (i = 0; i < cnt; i++) {
         if (p->unk3 == code) {
             if (k == n) {
                 switch (code & 0xFC) {
                 case 0x2C:
-                    ((OutA *)arg1)->xy0 = v[p->unk18];
-                    ((OutA *)arg1)->uv0 = p->unkC;
-                    ((OutA *)arg1)->uv1 = p->unk10;
-                    ((OutA *)arg1)->uv2 = p->unk14;
-                    ((OutA *)arg1)->uv3 = p->unk16;
+                    ((OutA *)pkt)->xy0 = v[p->unk18];
+                    ((OutA *)pkt)->uv0 = p->unkC;
+                    ((OutA *)pkt)->uv1 = p->unk10;
+                    ((OutA *)pkt)->uv2 = p->unk14;
+                    ((OutA *)pkt)->uv3 = p->unk16;
                     return 1;
                 case 0x3C:
-                    ((OutB *)arg1)->xy0 = v[p->unk18];
-                    ((OutB *)arg1)->xy1 = v[p->unk19];
-                    ((OutB *)arg1)->xy2 = v[p->unk1A];
-                    ((OutB *)arg1)->xy3 = v[p->unk1B];
-                    ((OutB *)arg1)->uv0 = p->unkC;
-                    ((OutB *)arg1)->uv1 = p->unk10;
-                    ((OutB *)arg1)->uv2 = p->unk14;
-                    ((OutB *)arg1)->uv3 = p->unk16;
+                    ((OutB *)pkt)->xy0 = v[p->unk18];
+                    ((OutB *)pkt)->xy1 = v[p->unk19];
+                    ((OutB *)pkt)->xy2 = v[p->unk1A];
+                    ((OutB *)pkt)->xy3 = v[p->unk1B];
+                    ((OutB *)pkt)->uv0 = p->unkC;
+                    ((OutB *)pkt)->uv1 = p->unk10;
+                    ((OutB *)pkt)->uv2 = p->unk14;
+                    ((OutB *)pkt)->uv3 = p->unk16;
                     return 1;
                 }
                 return 0;

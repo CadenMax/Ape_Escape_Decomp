@@ -15,12 +15,12 @@ typedef struct Struct8007D240 {
 extern void DebugMenu_NoCallback_8007D170(void);
 extern s32 DebugMenu_ReadValue_8007D178(s32 arg0, s32 arg1);
 
-void DebugMenu_BindValue_8007D240(Struct8007D240 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk20 = arg2;
-    arg0->unkC = &DebugMenu_NoCallback_8007D170;
-    arg0->unk8 = arg1;
-    arg0->unk18 = DebugMenu_ReadValue_8007D178(arg1, arg2);
-    arg0->unk10 = -0x270F;
-    arg0->unk14 = 0x270F;
-    arg0->unk1C = 1;
+void DebugMenu_BindValue_8007D240(Struct8007D240 *item, s32 addr, s32 type) {
+    item->unk20 = type;
+    item->unkC = &DebugMenu_NoCallback_8007D170;
+    item->unk8 = addr;
+    item->unk18 = DebugMenu_ReadValue_8007D178(addr, type);
+    item->unk10 = -0x270F;
+    item->unk14 = 0x270F;
+    item->unk1C = 1;
 }

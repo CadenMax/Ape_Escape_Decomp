@@ -38,17 +38,17 @@ extern void Items_DrawModel_800846B0(s32, void *);
 extern void Items_DrawEnvModel_800847A8(s32, void *);
 
 void Items_Draw_8008442C(void) {
-    Vec3s16 sp10;
-    s32 sp18;
+    Vec3s16 pos;
+    s32 sxy;
     s32 sp1C;
     Struct800BF060 *e;
     Struct800BF360 *q;
     s32 max;
     s32 i;
-    s32 r;
+    s32 depth;
     s32 n;
-    s32 vx;
-    s32 vy;
+    s32 sx;
+    s32 sy;
 
     max = 0x800;
     if (D_800EC088 < max) {
@@ -65,20 +65,20 @@ void Items_Draw_8008442C(void) {
         }
         func_8002FB20(D_800E7980_viewMatrix);
         func_8002FB50(D_800E7980_viewMatrix);
-        r = func_80031350(&e->unk4, &sp18, &sp1C, &sp1C);
-        if (r > max || r <= 0) {
+        depth = func_80031350(&e->unk4, &sxy, &sp1C, &sp1C);
+        if (depth > max || depth <= 0) {
             continue;
         }
-        vy = sp18;
-        vx = (s16)vy;
-        if (vx < -0x20 || vx > 0x1A0) {
+        sy = sxy;
+        sx = (s16)sy;
+        if (sx < -0x20 || sx > 0x1A0) {
             continue;
         }
-        vy >>= 16;
-        if (vy < -0x20) {
+        sy >>= 16;
+        if (sy < -0x20) {
             continue;
         }
-        if (vy > 0x120) {
+        if (sy > 0x120) {
             continue;
         }
         switch (e->unkA) {
@@ -109,15 +109,15 @@ void Items_Draw_8008442C(void) {
         q = &D_800BF360;
         n = D_800B2972;
         q->unkB = n * 4;
-        sp10.x = D_800EC2A0_player.posX;
-        sp10.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
-        sp10.z = D_800EC2A0_player.posZ;
+        pos.x = D_800EC2A0_player.posX;
+        pos.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
+        pos.z = D_800EC2A0_player.posZ;
         if ((n & 7) == 0) {
-            Effect_Spawn_80069918(0x104, &sp10);
+            Effect_Spawn_80069918(0x104, &pos);
         }
-        q->unk4 = sp10.x;
-        q->unk6 = sp10.y;
-        q->unk8 = sp10.z;
+        q->unk4 = pos.x;
+        q->unk6 = pos.y;
+        q->unk8 = pos.z;
         Items_DrawEnvModel_800847A8(0xD, q);
         D_800B2972--;
     }

@@ -10,8 +10,8 @@ extern void Monkey_FindEdge_8003B8A0(s16, s16, s16 *, Monkey *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 
 s32 Monkey_StartFly_8003583C(void) {
-    VECTOR sp10;
-    s16 sp20[4];
+    VECTOR center;
+    s16 len[4];
     s32 prev;
     s32 temp;
     s16 angle;
@@ -24,13 +24,13 @@ s32 Monkey_StartFly_8003583C(void) {
     D_800B4DC8_curMonkey->flags.w |= 0x80000000;
     D_800B4DC8_curMonkey->collFlags = -0x4000;
     D_800B4DC8_curMonkey->flags.w &= 0xFEFFFFFF;
-    Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], sp20, D_800B4DC8_curMonkey);
+    Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], len, D_800B4DC8_curMonkey);
 
-    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
-    D_800B4DC8_curMonkey->flyCenterX = sp10.vx;
-    D_800B4DC8_curMonkey->flyCenterY = sp10.vy;
-    angle = sp20[0];
-    temp = sp10.vz;
+    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &center);
+    D_800B4DC8_curMonkey->flyCenterX = center.vx;
+    D_800B4DC8_curMonkey->flyCenterY = center.vy;
+    angle = len[0];
+    temp = center.vz;
     D_800B4DC8_curMonkey->flyRadius = angle;
     D_800B4DC8_curMonkey->flyCenterZ = temp;
     Monkey_SpawnFootEffect_80038F20(temp);

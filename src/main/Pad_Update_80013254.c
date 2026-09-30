@@ -37,7 +37,7 @@ extern void Pad_StopVibrate_8001422C(s32);
 extern int abs(int);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-void Pad_Update_80013254(s32 arg0) {
+void Pad_Update_80013254(s32 mode) {
     SVECTOR sv;
     s32 r;
     s32 i;
@@ -117,7 +117,7 @@ void Pad_Update_80013254(s32 arg0) {
         D_800E53E0_pad.id = (pb->unk0 << 8) | pb->unk1;
         Pad_FixRecv_800130D8(pb);
         a2v = ~((pb->unk2 << 8) | pb->unk3);
-        if (arg0 & 2) {
+        if (mode & 2) {
             a2v = Pad_StickToDpad_800140D8(a2v);
         }
         D_800E53E0_pad.changed = D_800E53E0_pad.held ^ a2v;
@@ -316,7 +316,7 @@ void Pad_Update_80013254(s32 arg0) {
             D_800E53E0_pad.state.s.right = 0;
             break;
         }
-        if (arg0 & 1) {
+        if (mode & 1) {
             func_800300D0(D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
             func_800300D0(D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
             sv.vx = D_800EC2A0_player.dir.vx;

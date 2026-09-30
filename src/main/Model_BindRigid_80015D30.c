@@ -17,13 +17,13 @@ typedef struct Out {
     char *unkC;
 } Out;
 
-void Model_BindRigid_80015D30(Out *arg0, Hdr *arg1) {
+void Model_BindRigid_80015D30(Out *out, Hdr *hdr) {
     Hdr *old;
 
-    arg0->unk0 = arg1;
-    arg0->unk8 = (char *)arg1 + ((arg1->unk6 * 2 + arg1->unk8) * 4 + 0xC);
-    old = arg1;
-    arg1 = (Hdr *)((char *)arg1 + (arg1->unk8 * 4 + 0xC));
-    arg0->unk4 = (char *)old + 0xC;
-    arg0->unkC = (char *)arg1;
+    out->unk0 = hdr;
+    out->unk8 = (char *)hdr + ((hdr->unk6 * 2 + hdr->unk8) * 4 + 0xC);
+    old = hdr;
+    hdr = (Hdr *)((char *)hdr + (hdr->unk8 * 4 + 0xC));
+    out->unk4 = (char *)old + 0xC;
+    out->unkC = (char *)hdr;
 }

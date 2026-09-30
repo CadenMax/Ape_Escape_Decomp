@@ -17,25 +17,25 @@ typedef struct Vec3u16 {
 extern void func_80030200(Vec3u16 *arg0, Vec3u16 *arg1);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-void Camera_KeepEyeAboveGround_80048F8C(CameraActor *arg0) {
+void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
     Scratch *sc;
-    Vec3u16 sp;
-    s32 temp;
-    s32 val;
+    Vec3u16 dir;
+    s32 ground;
+    s32 top;
 
     sc = (Scratch *) 0x1F800000;
-    sp.x = sc->unk18 - arg0->eye.vx;
-    sp.y = arg0->eye.vy;
-    sp.z = sc->unk1C - arg0->eye.vz;
-    func_80030200(&sp, &sp);
-    temp = Ground_GetHeight_80043420(arg0->eye.vx + ((s16) sp.x >> 5), arg0->eye.vy, arg0->eye.vz + ((s16) sp.z >> 5));
-    val = temp - 0x80;
-    if (val < arg0->eye.vy && arg0->eye.vy < temp + 0x110) {
-        if ((s16) sc->unk1A < temp + 0x100) {
-            arg0->eye.vy = val;
+    dir.x = sc->unk18 - cam->eye.vx;
+    dir.y = cam->eye.vy;
+    dir.z = sc->unk1C - cam->eye.vz;
+    func_80030200(&dir, &dir);
+    ground = Ground_GetHeight_80043420(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
+    top = ground - 0x80;
+    if (top < cam->eye.vy && cam->eye.vy < ground + 0x110) {
+        if ((s16) sc->unk1A < ground + 0x100) {
+            cam->eye.vy = top;
         }
-        if (arg0->eye.vy < (s16) sc->unk1A - 0x400) {
-            arg0->eye.vy = sc->unk1A - 0x400;
+        if (cam->eye.vy < (s16) sc->unk1A - 0x400) {
+            cam->eye.vy = sc->unk1A - 0x400;
         }
     }
 }

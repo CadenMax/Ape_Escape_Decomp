@@ -19,11 +19,11 @@ typedef struct {
 
 extern s32 Ground_RampObjHeight_8004F568(StructA *arg0, StructB *arg1);
 
-s32 Ground_RampObjTest_8004F534(StructA *arg0, StructB *arg1, s32 *arg2) {
-    s32 temp;
+s32 Ground_RampObjTest_8004F534(StructA *obj, StructB *pos, s32 *height) {
+    s32 h;
 
-    *arg2 = 0;
-    temp = Ground_RampObjHeight_8004F568(arg0, arg1);
-    *arg2 = temp;
-    return temp != 0;
+    *height = 0;
+    h = Ground_RampObjHeight_8004F568(obj, pos);
+    *height = h;
+    return h != 0;
 }

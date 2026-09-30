@@ -26,10 +26,10 @@ extern s32 Radar_CloseUpAvailable_8004690C(void);
 void Hud_DrawButtonHints_80046BE4(void) {
     s32 base;
     s32 mode;
-    s32 var_s3;
-    s32 var_s2;
-    s32 var_s0;
-    u8 temp;
+    s32 markX;
+    s32 aiming;
+    s32 icon;
+    u8 blink;
 
     base = 0;
     if (D_800F4E70_hudPanels.unk20 & 8) {
@@ -43,28 +43,28 @@ void Hud_DrawButtonHints_80046BE4(void) {
     }
     Hud_DrawIcon_80046AEC(mode, 0x18, (s16) base, 0);
 
-    var_s3 = 0x18;
-    var_s2 = 0;
+    markX = 0x18;
+    aiming = 0;
     if (D_800E6990_cameraCtl.slingshotAim == 1 || D_800E6990_cameraCtl.lookMode == 1) {
-        var_s3 = 0x2D;
-        var_s2 = 1;
+        markX = 0x2D;
+        aiming = 1;
     }
-    Hud_DrawIcon_80046AEC(4, 0x19, (s16) (base + 0x10), var_s2);
+    Hud_DrawIcon_80046AEC(4, 0x19, (s16) (base + 0x10), aiming);
 
-    temp = D_800E6990_cameraCtl.denyBlink;
-    if (temp != 0) {
-        D_800E6990_cameraCtl.denyBlink = temp + 0xFF;
-        if (temp & 1) {
+    blink = D_800E6990_cameraCtl.denyBlink;
+    if (blink != 0) {
+        D_800E6990_cameraCtl.denyBlink = blink + 0xFF;
+        if (blink & 1) {
             Hud_DrawIcon_80046AEC(3, 0x2D, (s16) (base + 0x12), 0);
         }
     }
 
-    var_s0 = 5;
+    icon = 5;
     if (Radar_CloseUpAvailable_8004690C() != 0) {
-        var_s0 = 6;
+        icon = 6;
     } else if (D_800EC392_heldGadget == 3) {
-        var_s0 = 7;
+        icon = 7;
     }
-    Hud_DrawIcon_80046AEC(var_s0, 0x2D, (s16) (base + 0x12), var_s2 ^ 1);
-    Hud_DrawIcon_80046AEC(0, var_s3 - 2, (s16) (base + 0xE), 1);
+    Hud_DrawIcon_80046AEC(icon, 0x2D, (s16) (base + 0x12), aiming ^ 1);
+    Hud_DrawIcon_80046AEC(0, markX - 2, (s16) (base + 0xE), 1);
 }

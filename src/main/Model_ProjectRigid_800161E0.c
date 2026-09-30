@@ -47,17 +47,17 @@ typedef struct {
     Vert *verts;
 } Model;
 
-void Model_ProjectRigid_800161E0(Model *arg0, MATRIX *m, s32 *out) {
+void Model_ProjectRigid_800161E0(Model *mdl, MATRIX *m, s32 *out) {
     s32 i;
     s32 n;
     Vert *v;
     s32 xy0, xy1, xy2;
 
     i = 0;
-    v = arg0->verts;
+    v = mdl->verts;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
-    n = arg0->hdr->count;
+    n = mdl->hdr->count;
     xy0 = v[0].xy;
     xy1 = v[1].xy;
     xy2 = v[2].xy;

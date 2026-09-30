@@ -10,8 +10,8 @@ typedef struct {
 
 extern Unk800B2724 D_800B2724_pauseLabels[];
 
-void Pause_SetLabelLayout_80081C30(s32 arg0) {
-    switch (arg0) {
+void Pause_SetLabelLayout_80081C30(s32 layout) {
+    switch (layout) {
     case 0:
         D_800B2724_pauseLabels[0].tx = 0x80;
         D_800B2724_pauseLabels[0].ty = -0x20;

@@ -10,11 +10,11 @@ typedef struct Struct1F800000 {
 #define SCRATCH ((Struct1F800000 *)0x1F800000)
 
 s32 PlayerCond_StickBack_80064FBC(void) {
-    s32 var_v1;
+    s32 ret;
 
-    var_v1 = 0;
+    ret = 0;
     if ((s16) SCRATCH->unk74 < -0xB50) {
-        var_v1 = SCRATCH->unk5C != 0;
+        ret = SCRATCH->unk5C != 0;
     }
-    return var_v1;
+    return ret;
 }

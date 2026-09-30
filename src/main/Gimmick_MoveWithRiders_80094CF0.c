@@ -13,9 +13,9 @@ extern Game D_800EC410_game;
 extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
 extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
 
-s32 Gimmick_MoveWithRiders_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
+s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 arg1, s16 arg2, s16 arg3) {
     SpawnEntry *e;
-    RoomObj *p;
+    RoomObj *obj;
     s16 dx;
     s16 dy;
     s16 dz;
@@ -24,14 +24,14 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     dy = arg2;
     dz = arg3;
 
-    if (arg0 < 0) {
+    if (idx < 0) {
         return 0;
     }
 
-    e = &D_800EC410_game.spawnEntries[arg0];
-    p = &D_800EC410_game.roomObjs[e->roomObj];
+    e = &D_800EC410_game.spawnEntries[idx];
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
 
-    if (RoomObj_ContainsPoint_800909FC(p, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
+    if (RoomObj_ContainsPoint_800909FC(obj, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         D_800EC2A0_player.posX += arg1;
         D_800EC2A0_player.posY += arg2;
         D_800EC2A0_player.posZ += arg3;
@@ -39,21 +39,21 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     }
 
     if (D_800F5AE0_rcCar.active != 0) {
-        if (RoomObj_ContainsPoint_800909FC(p, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
+        if (RoomObj_ContainsPoint_800909FC(obj, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
             D_800F5AE0_rcCar.posX += arg1;
             D_800F5AE0_rcCar.posY += arg2;
             D_800F5AE0_rcCar.posZ += arg3;
         }
     }
 
-    p->x += dx;
-    p->y += dy;
-    p->z += dz;
+    obj->x += dx;
+    obj->y += dy;
+    obj->z += dz;
 
-    if (p->model >= 0) {
-        D_800B4E24_roomModels[p->model].posX += dx;
-        D_800B4E24_roomModels[p->model].posY += dy;
-        D_800B4E24_roomModels[p->model].posZ += dz;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].posX += dx;
+        D_800B4E24_roomModels[obj->model].posY += dy;
+        D_800B4E24_roomModels[obj->model].posZ += dz;
     }
 
     if (e->type == 0xB && e->unkA >= 0) {

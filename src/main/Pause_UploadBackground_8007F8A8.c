@@ -14,7 +14,7 @@ extern void func_80028998(MyRect *rect, void *addr);
 void Pause_UploadBackground_8007F8A8(void) {
     MyRect rect;
     s32 count;
-    s32 var_a0;
+    s32 y;
 
     count = D_800BF03C;
     rect.x = 0;
@@ -24,13 +24,13 @@ void Pause_UploadBackground_8007F8A8(void) {
         rect.y = (D_800EC41C_gameBufIdx != 0) << 8;
         func_80028998(&rect, (void *)0x801A8000);
     }
-    var_a0 = count;
+    y = count;
     if (count < 0x100) {
         rect.h = 0x100 - count;
         if (D_800EC41C_gameBufIdx != 0) {
-            var_a0 = count + 0x100;
+            y = count + 0x100;
         }
-        rect.y = var_a0;
+        rect.y = y;
         func_80028998(&rect, (void *)(0x801A8000 + (count + 2) * 0x300));
     }
 }

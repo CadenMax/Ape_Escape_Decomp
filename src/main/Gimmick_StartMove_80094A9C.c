@@ -4,16 +4,16 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_StartMove_80094A9C(s16 arg0, s16 arg1) {
-    SpawnEntry *entry;
-    RoomObj *sp;
+s32 Gimmick_StartMove_80094A9C(s16 idx, s16 state) {
+    SpawnEntry *e;
+    RoomObj *obj;
 
-    entry = &D_800EC410_game.spawnEntries[arg0];
-    sp = &D_800EC410_game.roomObjs[entry->roomObj];
-    sp->flags = (sp->flags & 0xFFF0) | 2;
-    entry->state = arg1;
-    entry->unk12 = sp->x;
-    entry->unk14 = sp->y;
-    entry->count = sp->z;
+    e = &D_800EC410_game.spawnEntries[idx];
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->flags = (obj->flags & 0xFFF0) | 2;
+    e->state = state;
+    e->unk12 = obj->x;
+    e->unk14 = obj->y;
+    e->count = obj->z;
     return 0;
 }

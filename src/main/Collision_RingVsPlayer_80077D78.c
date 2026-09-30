@@ -35,11 +35,11 @@ extern void Collision_GetCenter_80077C88(s16, Obj *, s16 *);
 extern s32 func_80098400(void);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
-s32 Collision_RingVsPlayer_80077D78(s32 arg0, Node *arg1) {
+s32 Collision_RingVsPlayer_80077D78(s32 arg0, Node *ring) {
     Node *node;
     Obj *obj;
     s16 *pos;
-    s32 d;
+    s32 dist;
     s32 k;
 
     pos = (s16 *)0x1F8000F0;
@@ -55,19 +55,19 @@ s32 Collision_RingVsPlayer_80077D78(s32 arg0, Node *arg1) {
 ok:
         obj = node->unk4;
         Collision_GetCenter_80077C88(node->unk0, obj, pos);
-        d = Vec_Length_80046638(pos[0] - arg1->unk4->unk0, 0, (s16)(u16)pos[2] - arg1->unk4->unk8);
-        if (ABS(d - arg1->unk4->unk20) < arg1->unk4->unk22) {
-        if (obj->unk4 - obj->unk22 - 0x40 < arg1->unk4->unk4 && arg1->unk4->unk4 < obj->unk4 + 0x40) {
-            k = arg1->unk4->unk24;
+        dist = Vec_Length_80046638(pos[0] - ring->unk4->unk0, 0, (s16)(u16)pos[2] - ring->unk4->unk8);
+        if (ABS(dist - ring->unk4->unk20) < ring->unk4->unk22) {
+        if (obj->unk4 - obj->unk22 - 0x40 < ring->unk4->unk4 && ring->unk4->unk4 < obj->unk4 + 0x40) {
+            k = ring->unk4->unk24;
             k <<= 12;
             if (func_80098400() == 0) {
-                node->unk4->unk2C = mk(k & 0xFFFF000, (arg1->unk2 & 0xFFF) | 0xB0000000);
-                arg1->unk4->unk2C = 0x60000000;
-                if (arg1->unk8 != 0) {
-                    arg1->unk8->unk50 = 0x60000000;
+                node->unk4->unk2C = mk(k & 0xFFFF000, (ring->unk2 & 0xFFF) | 0xB0000000);
+                ring->unk4->unk2C = 0x60000000;
+                if (ring->unk8 != 0) {
+                    ring->unk8->unk50 = 0x60000000;
                 }
             } else {
-                arg1->unk4->unk2C = mk(k & 0xFFFF000, (node->unk2 & 0xFFF) | 0xB0000000);
+                ring->unk4->unk2C = mk(k & 0xFFFF000, (node->unk2 & 0xFFF) | 0xB0000000);
             }
         }
         }

@@ -40,7 +40,7 @@ extern s32 Collision_ShapeLyingCylinder_80075690(StructA *, StructC *, s32 *);
 extern s32 func_80075AA0(StructA *, StructC *, s32 *);
 extern s32 Collision_ShapeSegment_80076EE0(StructA *, StructC *, s32 *);
 
-s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
+s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     s32 r;
     s32 dist;
     s32 t;
@@ -51,47 +51,47 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
     s16 d;
     StructB *P;
 
-    r = arg1->unk0;
-    switch (arg1->unk4 & 0xFF) {
+    r = query->unk0;
+    switch (query->unk4 & 0xFF) {
     case 0x36:
     case 0x44:
     case 0x4E:
     case 0x4F:
     case 0x50:
     case 0x51:
-        dist = func_800303E0((arg0->unk0 - D_800B2194_collisionPos->unk0) * (arg0->unk0 - D_800B2194_collisionPos->unk0) +
-                             (arg0->unk4 - D_800B2194_collisionPos->unk8) * (arg0->unk4 - D_800B2194_collisionPos->unk8));
+        dist = func_800303E0((cyl->unk0 - D_800B2194_collisionPos->unk0) * (cyl->unk0 - D_800B2194_collisionPos->unk0) +
+                             (cyl->unk4 - D_800B2194_collisionPos->unk8) * (cyl->unk4 - D_800B2194_collisionPos->unk8));
         if (dist == 0) {
             dist = 1;
         }
-        if (D_800B2194_collisionPos->unk4 < arg0->unk2 - arg0->unk8 + 0x40) {
+        if (D_800B2194_collisionPos->unk4 < cyl->unk2 - cyl->unk8 + 0x40) {
             return 0;
         }
-        if (arg0->unk2 < D_800B2194_collisionPos->unk4 - arg1->unk8) {
+        if (cyl->unk2 < D_800B2194_collisionPos->unk4 - query->unk8) {
             return 0;
         }
-        r = arg0->unk6 * 75 / 1000;
+        r = cyl->unk6 * 75 / 1000;
         if (r < 0x40) {
             r = 0x40;
         }
-        t = arg0->unk6 - dist;
-        if (t >= 0 ? r < t : r < dist - arg0->unk6) {
+        t = cyl->unk6 - dist;
+        if (t >= 0 ? r < t : r < dist - cyl->unk6) {
             return 0;
         }
-        if ((u32)((arg1->unk4 & 0xFF) - 0x4E) < 4) {
-            if (Ground_HalfPlaneGate_8004FF40(arg0, D_800B2194_collisionPos) == 0) {
+        if ((u32)((query->unk4 & 0xFF) - 0x4E) < 4) {
+            if (Ground_HalfPlaneGate_8004FF40(cyl, D_800B2194_collisionPos) == 0) {
                 return 0;
             }
         }
-        if (dist < arg0->unk6) {
-            dx = (arg0->unk6 - r) * (D_800B2194_collisionPos->unk0 - arg0->unk0) * 100 / dist / 100;
-            dz = (arg0->unk6 - r) * (D_800B2194_collisionPos->unk8 - arg0->unk4) * 100 / dist / 100;
+        if (dist < cyl->unk6) {
+            dx = (cyl->unk6 - r) * (D_800B2194_collisionPos->unk0 - cyl->unk0) * 100 / dist / 100;
+            dz = (cyl->unk6 - r) * (D_800B2194_collisionPos->unk8 - cyl->unk4) * 100 / dist / 100;
         } else {
-            dx = (arg0->unk6 + r) * (D_800B2194_collisionPos->unk0 - arg0->unk0) * 100 / dist / 100;
-            dz = (arg0->unk6 + r) * (D_800B2194_collisionPos->unk8 - arg0->unk4) * 100 / dist / 100;
+            dx = (cyl->unk6 + r) * (D_800B2194_collisionPos->unk0 - cyl->unk0) * 100 / dist / 100;
+            dz = (cyl->unk6 + r) * (D_800B2194_collisionPos->unk8 - cyl->unk4) * 100 / dist / 100;
         }
-        arg2[0] = arg0->unk0 + dx - D_800B2194_collisionPos->unk0;
-        arg2[2] = arg0->unk4 + dz - D_800B2194_collisionPos->unk8;
+        out[0] = cyl->unk0 + dx - D_800B2194_collisionPos->unk0;
+        out[2] = cyl->unk4 + dz - D_800B2194_collisionPos->unk8;
         return 1;
     case 0x3B:
     case 0x59:
@@ -101,33 +101,33 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
             }
             break;
         }
-        dist = func_800303E0((arg0->unk0 - D_800B2194_collisionPos->unk0) * (arg0->unk0 - D_800B2194_collisionPos->unk0) +
-                             (arg0->unk4 - D_800B2194_collisionPos->unk8) * (arg0->unk4 - D_800B2194_collisionPos->unk8));
+        dist = func_800303E0((cyl->unk0 - D_800B2194_collisionPos->unk0) * (cyl->unk0 - D_800B2194_collisionPos->unk0) +
+                             (cyl->unk4 - D_800B2194_collisionPos->unk8) * (cyl->unk4 - D_800B2194_collisionPos->unk8));
         if (dist == 0) {
             dist = 1;
         }
-        if (!(dist < r + arg0->unk6)) {
+        if (!(dist < r + cyl->unk6)) {
             return 0;
         }
-        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, cyl->unk2, cyl->unk8) == 0) {
             break;
         }
         if (D_800B21AC == 1) {
-            if ((arg1->unk4 & 0xFF) == 0x3B) {
-                Player_SetClimb_80066E88(arg0->unk0, arg0->unk2, arg0->unk4, arg0->unk6, arg0->unk8, 1);
+            if ((query->unk4 & 0xFF) == 0x3B) {
+                Player_SetClimb_80066E88(cyl->unk0, cyl->unk2, cyl->unk4, cyl->unk6, cyl->unk8, 1);
             } else {
-                Player_SetClimb_80066E88(arg0->unk0, arg0->unk2, arg0->unk4, arg0->unk6, arg0->unk8, 0);
+                Player_SetClimb_80066E88(cyl->unk0, cyl->unk2, cyl->unk4, cyl->unk6, cyl->unk8, 0);
             }
             D_800EC2F8_playerFloorObj = D_800B21A6;
         }
-        dx = (r + arg0->unk6) * (D_800B2194_collisionPos->unk0 - arg0->unk0) * 100 / dist / 100;
-        dz = (r + arg0->unk6) * (D_800B2194_collisionPos->unk8 - arg0->unk4) * 100 / dist / 100;
-        arg2[0] = arg0->unk0 + dx - D_800B2194_collisionPos->unk0;
-        arg2[2] = arg0->unk4 + dz - D_800B2194_collisionPos->unk8;
-        if (D_800B2194_collisionPos->unk4 - arg1->unk8 < arg0->unk2) {
-            if (arg0->unk2 - arg0->unk8 < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, arg0) && dist < arg0->unk6) {
-                    arg2[3] = arg0->unk2 - (D_800B2194_collisionPos->unk4 - arg1->unk8);
+        dx = (r + cyl->unk6) * (D_800B2194_collisionPos->unk0 - cyl->unk0) * 100 / dist / 100;
+        dz = (r + cyl->unk6) * (D_800B2194_collisionPos->unk8 - cyl->unk4) * 100 / dist / 100;
+        out[0] = cyl->unk0 + dx - D_800B2194_collisionPos->unk0;
+        out[2] = cyl->unk4 + dz - D_800B2194_collisionPos->unk8;
+        if (D_800B2194_collisionPos->unk4 - query->unk8 < cyl->unk2) {
+            if (cyl->unk2 - cyl->unk8 < D_800B2194_collisionPos->unk4) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, cyl) && dist < cyl->unk6) {
+                    out[3] = cyl->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }
         }
@@ -136,61 +136,61 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *arg0, StructC *arg1, s32 *arg2) {
     case 0x47:
     case 0x48:
     case 0x49:
-        return Collision_ShapeCurvedRamp_80076B28(arg0, arg1, arg2);
+        return Collision_ShapeCurvedRamp_80076B28(cyl, query, out);
     case 0x24:
     case 0x25:
-        w = arg0->unk6 + arg1->unk0;
-        d = arg0->unkA + arg1->unk0;
-        if (D_800B2194_collisionPos->unk0 > arg0->unk0 + w || D_800B2194_collisionPos->unk0 < arg0->unk0 - w ||
-            arg0->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < arg0->unk4 - d) {
+        w = cyl->unk6 + query->unk0;
+        d = cyl->unkA + query->unk0;
+        if (D_800B2194_collisionPos->unk0 > cyl->unk0 + w || D_800B2194_collisionPos->unk0 < cyl->unk0 - w ||
+            cyl->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < cyl->unk4 - d) {
             return 0;
         }
-        return Collision_ShapeLyingCylinder_80075690(arg0, arg1, arg2);
+        return Collision_ShapeLyingCylinder_80075690(cyl, query, out);
     case 0x53:
-        w = arg0->unk6 + arg1->unk0;
-        d = arg0->unkA + (s16)(arg1->unk0 + 0x100);
-        if (D_800B2194_collisionPos->unk0 > arg0->unk0 + w || D_800B2194_collisionPos->unk0 < arg0->unk0 - w ||
-            arg0->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < arg0->unk4 - d) {
+        w = cyl->unk6 + query->unk0;
+        d = cyl->unkA + (s16)(query->unk0 + 0x100);
+        if (D_800B2194_collisionPos->unk0 > cyl->unk0 + w || D_800B2194_collisionPos->unk0 < cyl->unk0 - w ||
+            cyl->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < cyl->unk4 - d) {
             return 0;
         }
-        return func_80075AA0(arg0, arg1, arg2);
+        return func_80075AA0(cyl, query, out);
     case 0x54:
-        w = arg0->unk6 + (s16)(arg1->unk0 + 0x100);
-        d = arg0->unkA + arg1->unk0;
+        w = cyl->unk6 + (s16)(query->unk0 + 0x100);
+        d = cyl->unkA + query->unk0;
         P = D_800B2194_collisionPos;
-        if (arg0->unk0 + w < D_800B2194_collisionPos->unk0 || D_800B2194_collisionPos->unk0 < arg0->unk0 - w ||
-            arg0->unk4 + d < P->unk8 || D_800B2194_collisionPos->unk8 < arg0->unk4 - d) {
+        if (cyl->unk0 + w < D_800B2194_collisionPos->unk0 || D_800B2194_collisionPos->unk0 < cyl->unk0 - w ||
+            cyl->unk4 + d < P->unk8 || D_800B2194_collisionPos->unk8 < cyl->unk4 - d) {
             return 0;
         }
-        return func_80075AA0(arg0, arg1, arg2);
+        return func_80075AA0(cyl, query, out);
     case 0x52:
-        return Collision_ShapeSegment_80076EE0(arg0, arg1, arg2);
+        return Collision_ShapeSegment_80076EE0(cyl, query, out);
     default:
-        dist = func_800303E0((arg0->unk0 - D_800B2194_collisionPos->unk0) * (arg0->unk0 - D_800B2194_collisionPos->unk0) +
-                             (arg0->unk4 - D_800B2194_collisionPos->unk8) * (arg0->unk4 - D_800B2194_collisionPos->unk8));
+        dist = func_800303E0((cyl->unk0 - D_800B2194_collisionPos->unk0) * (cyl->unk0 - D_800B2194_collisionPos->unk0) +
+                             (cyl->unk4 - D_800B2194_collisionPos->unk8) * (cyl->unk4 - D_800B2194_collisionPos->unk8));
         if (dist == 0) {
             dist = 1;
         }
-        if (!(dist < r + arg0->unk6)) {
+        if (!(dist < r + cyl->unk6)) {
             return 0;
         }
-        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+        if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, cyl->unk2, cyl->unk8) == 0) {
             return 0;
         }
-        l = r + arg0->unk6;
+        l = r + cyl->unk6;
         if (l > 0x1000) {
-            dx = l * (D_800B2194_collisionPos->unk0 - arg0->unk0) / dist;
-            dz = l * (D_800B2194_collisionPos->unk8 - arg0->unk4) / dist;
+            dx = l * (D_800B2194_collisionPos->unk0 - cyl->unk0) / dist;
+            dz = l * (D_800B2194_collisionPos->unk8 - cyl->unk4) / dist;
         } else {
-            dx = l * (D_800B2194_collisionPos->unk0 - arg0->unk0) * 100 / dist / 100;
-            dz = l * (D_800B2194_collisionPos->unk8 - arg0->unk4) * 100 / dist / 100;
+            dx = l * (D_800B2194_collisionPos->unk0 - cyl->unk0) * 100 / dist / 100;
+            dz = l * (D_800B2194_collisionPos->unk8 - cyl->unk4) * 100 / dist / 100;
         }
-        arg2[0] = arg0->unk0 + dx - D_800B2194_collisionPos->unk0;
-        arg2[2] = arg0->unk4 + dz - D_800B2194_collisionPos->unk8;
-        if (D_800B2194_collisionPos->unk4 - arg1->unk8 < arg0->unk2) {
-            if (arg0->unk2 - arg0->unk8 < D_800B2194_collisionPos->unk4) {
-                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, arg0) && dist < arg0->unk6) {
-                    arg2[3] = arg0->unk2 - (D_800B2194_collisionPos->unk4 - arg1->unk8);
+        out[0] = cyl->unk0 + dx - D_800B2194_collisionPos->unk0;
+        out[2] = cyl->unk4 + dz - D_800B2194_collisionPos->unk8;
+        if (D_800B2194_collisionPos->unk4 - query->unk8 < cyl->unk2) {
+            if (cyl->unk2 - cyl->unk8 < D_800B2194_collisionPos->unk4) {
+                if (Collision_InsideBoxXZ_80073BC4(D_800B2198, cyl) && dist < cyl->unk6) {
+                    out[3] = cyl->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
                 }
             }
         }

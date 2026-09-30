@@ -16,25 +16,25 @@ extern u8 D_800AECD4;
 
 extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, void *d);
 
-void Monkey_SpawnWeapon_80033CEC(s32 arg0) {
-    SVECTOR sp10;
-    SVECTOR sp18;
+void Monkey_SpawnWeapon_80033CEC(s32 kind) {
+    SVECTOR pos;
+    SVECTOR dir;
 
-    if ((u32) (arg0 - 3) < 2U) {
-        sp10.vx = D_800B4DC8_curMonkey->posX;
-        sp10.vy = D_800B4DC8_curMonkey->posY;
-        sp10.vz = D_800B4DC8_curMonkey->posZ;
+    if ((u32) (kind - 3) < 2U) {
+        pos.vx = D_800B4DC8_curMonkey->posX;
+        pos.vy = D_800B4DC8_curMonkey->posY;
+        pos.vz = D_800B4DC8_curMonkey->posZ;
     } else {
-        sp10.vx = D_800B4DC8_curMonkey->posX;
-        sp10.vy = D_800B4DC8_curMonkey->posY - 0xC8;
-        sp10.vz = D_800B4DC8_curMonkey->posZ;
+        pos.vx = D_800B4DC8_curMonkey->posX;
+        pos.vy = D_800B4DC8_curMonkey->posY - 0xC8;
+        pos.vz = D_800B4DC8_curMonkey->posZ;
     }
-    sp18.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    sp18.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    sp18.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
-    if (arg0 == 6) {
-        Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, arg0, (void *) (u8) (D_800AECD4++ % 5));
+    dir.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    dir.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    dir.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    if (kind == 6) {
+        Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (void *) (u8) (D_800AECD4++ % 5));
     } else {
-        Weapon_Spawn_80059324(&sp10, D_800B4DC8_curMonkey, arg0, &sp18);
+        Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, &dir);
     }
 }

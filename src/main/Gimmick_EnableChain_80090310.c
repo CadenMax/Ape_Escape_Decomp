@@ -8,32 +8,32 @@ extern RoomModel *D_800B4E24_roomModels;
 
 s32 Gimmick_EnableChain_80090310(SpawnEntry *arg0);
 
-s32 Gimmick_EnableChain_80090310(SpawnEntry *arg0) {
-    RoomObj *item;
+s32 Gimmick_EnableChain_80090310(SpawnEntry *e) {
+    RoomObj *obj;
     s16 idx;
 
-    idx = arg0->roomObj;
+    idx = e->roomObj;
     if (idx < 0) {
         return 0;
     }
 
-    item = &D_800EC410_game.roomObjs[idx];
-    arg0->state = 1;
-    if (item->model >= 0) {
-        D_800B4E24_roomModels[item->model].areaMask = 0xFFFF;
+    obj = &D_800EC410_game.roomObjs[idx];
+    e->state = 1;
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
-    item->flags = (item->flags & 0xFFF0) | 2;
-    if (arg0->unkE >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[arg0->unkE]);
+    obj->flags = (obj->flags & 0xFFF0) | 2;
+    if (e->unkE >= 0) {
+        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unkE]);
     }
-    if (arg0->unk10 >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[arg0->unk10]);
+    if (e->unk10 >= 0) {
+        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unk10]);
     }
-    if (arg0->unk12 >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[arg0->unk12]);
+    if (e->unk12 >= 0) {
+        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unk12]);
     }
-    arg0->unkE = item->x;
-    arg0->unk10 = item->y;
-    arg0->unk12 = item->z;
+    e->unkE = obj->x;
+    e->unk10 = obj->y;
+    e->unk12 = obj->z;
     return 0;
 }

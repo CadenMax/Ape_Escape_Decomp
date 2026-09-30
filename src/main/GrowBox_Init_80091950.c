@@ -6,18 +6,18 @@ extern Game D_800EC410_game;
 
 extern void GrowBox_Apply_80091BD0(RoomObj *, SpawnEntry *);
 
-s32 GrowBox_Init_80091950(SpawnEntry *arg0) {
-    RoomObj *temp;
+s32 GrowBox_Init_80091950(SpawnEntry *e) {
+    RoomObj *obj;
 
-    temp = &D_800EC410_game.roomObjs[arg0->roomObj];
-    temp->flags = (temp->flags & 0xFFF0) | 1;
-    arg0->state = 0;
-    arg0->unk6 = 0;
-    temp->unk32 = temp->sizeX;
-    temp->unk34 = temp->sizeY;
-    temp->unk36 = temp->sizeZ;
-    if (temp->model >= 0) {
-        GrowBox_Apply_80091BD0(temp, arg0);
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    obj->flags = (obj->flags & 0xFFF0) | 1;
+    e->state = 0;
+    e->unk6 = 0;
+    obj->unk32 = obj->sizeX;
+    obj->unk34 = obj->sizeY;
+    obj->unk36 = obj->sizeZ;
+    if (obj->model >= 0) {
+        GrowBox_Apply_80091BD0(obj, e);
     }
     return 0;
 }

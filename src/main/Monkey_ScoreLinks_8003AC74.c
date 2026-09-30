@@ -36,20 +36,20 @@ extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern void Monkey_NodePos_80034F18(u16, Vec3i *);
 extern s16 Vec_DotXZ_800348EC(Vec3s *, Vec3s *);
 
-void Monkey_ScoreLinks_8003AC74(s16 arg0) {
+void Monkey_ScoreLinks_8003AC74(s16 node) {
     Vec3i pos;
-    Vec3s a;
-    Vec3s b;
+    Vec3s toTarget;
+    Vec3s toLink;
     s32 i;
 
-    a.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    a.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    a.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
-    for (i = 0; i < D_800B4DC0_monkeyNodes[arg0].unkB; i++) {
-        Monkey_NodePos_80034F18(Monkey_NodeLink_8003388C(arg0, i), &pos);
-        b.x = pos.x - D_800B4DC8_curMonkey->posX;
-        b.y = pos.y - D_800B4DC8_curMonkey->posY;
-        b.z = pos.z - D_800B4DC8_curMonkey->posZ;
-        D_800B4DC8_curMonkey->nodeScore[i] = Vec_DotXZ_800348EC(&a, &b);
+    toTarget.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    toTarget.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    for (i = 0; i < D_800B4DC0_monkeyNodes[node].unkB; i++) {
+        Monkey_NodePos_80034F18(Monkey_NodeLink_8003388C(node, i), &pos);
+        toLink.x = pos.x - D_800B4DC8_curMonkey->posX;
+        toLink.y = pos.y - D_800B4DC8_curMonkey->posY;
+        toLink.z = pos.z - D_800B4DC8_curMonkey->posZ;
+        D_800B4DC8_curMonkey->nodeScore[i] = Vec_DotXZ_800348EC(&toTarget, &toLink);
     }
 }

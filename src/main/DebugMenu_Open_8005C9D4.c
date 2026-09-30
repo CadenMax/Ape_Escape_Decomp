@@ -16,14 +16,14 @@ extern s32 D_800B0254;
 // runtime; forcing a call in PCSX-Redux (control.py debug-menu) shows live
 // values, e.g. Spike's GRAVT 173 and RUNSP 1010 at 0x800EC0D4 / 0x800EC0F4.
 void DebugMenu_Open_8005C9D4(void) {
-    Struct8005C9D4 sp10;
+    Struct8005C9D4 win;
 
-    sp10.unk0 = 0x14;
-    sp10.unk2 = 0x46;
-    sp10.unk4 = &D_800B00EC_debugMenuMain;
-    DebugMenu_AddWindow_8007D338(&sp10);
-    sp10.unk0 = 0x10E;
-    sp10.unk2 = 0xBE;
-    sp10.unk4 = &D_800B0254;
-    DebugMenu_AddWindow_8007D338(&sp10);
+    win.unk0 = 0x14;
+    win.unk2 = 0x46;
+    win.unk4 = &D_800B00EC_debugMenuMain;
+    DebugMenu_AddWindow_8007D338(&win);
+    win.unk0 = 0x10E;
+    win.unk2 = 0xBE;
+    win.unk4 = &D_800B0254;
+    DebugMenu_AddWindow_8007D338(&win);
 }

@@ -22,29 +22,29 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 // Every 3rd frame spawns effect 9 at the feet (pos, y-0x20) while the param set's Speed2 is non-zero, except in actions 0x1A/0x35/0xC/0x24; called on jump/run starts and in running actions 3/8.
 void Monkey_SpawnFootEffect_80038F20(void) {
-    Vec3s16 sp10;
-    Monkey *p;
-    u8 state;
+    Vec3s16 pos;
+    Monkey *m;
+    u8 act;
 
     if (D_800AEC40_monkeyClock % 3 != 0) {
         return;
     }
-    p = D_800B4DC8_curMonkey;
-    if (D_800B4DB0_monParams[p->id].unk4 == 0) {
+    m = D_800B4DC8_curMonkey;
+    if (D_800B4DB0_monParams[m->id].unk4 == 0) {
         return;
     }
-    state = p->action;
-    if (state == 0x1A) {
+    act = m->action;
+    if (act == 0x1A) {
         return;
     }
-    if (state == 0x35) {
+    if (act == 0x35) {
         return;
     }
     if (Monkey_IsSwimming_80033C20() != 0) {
         return;
     }
-    sp10.x = D_800B4DC8_curMonkey->posX;
-    sp10.y = D_800B4DC8_curMonkey->posY - 0x20;
-    sp10.z = D_800B4DC8_curMonkey->posZ;
-    Effect_Spawn_80069918(9, &sp10);
+    pos.x = D_800B4DC8_curMonkey->posX;
+    pos.y = D_800B4DC8_curMonkey->posY - 0x20;
+    pos.z = D_800B4DC8_curMonkey->posZ;
+    Effect_Spawn_80069918(9, &pos);
 }

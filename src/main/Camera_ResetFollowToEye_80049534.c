@@ -26,19 +26,19 @@ extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void Camera_ResetFollowToEye_80049534(void) {
-    UnkVec4s sp10;
-    CameraActor *p;
+    UnkVec4s dir;
+    CameraActor *cam;
 
-    p = &D_800B4E00_cameras[D_800E69A8_camFollowCam];
-    p->snap = 1;
-    p->recenterTimer = 0;
-    p->eye = D_800EC410_game.cameraEye;
-    p->stillFrames = 0;
-    p->dist = 0x460;
-    p->baseDist = 0x460;
-    sp10.x = D_800EC2A0_player.posX - p->eye.vx;
-    sp10.y = 0;
-    sp10.z = D_800EC2A0_player.posZ - p->eye.vz;
-    func_80030200(&sp10, &sp10);
-    p->yaw = Math_AngleXZ_80046360(-sp10.x, -sp10.z);
+    cam = &D_800B4E00_cameras[D_800E69A8_camFollowCam];
+    cam->snap = 1;
+    cam->recenterTimer = 0;
+    cam->eye = D_800EC410_game.cameraEye;
+    cam->stillFrames = 0;
+    cam->dist = 0x460;
+    cam->baseDist = 0x460;
+    dir.x = D_800EC2A0_player.posX - cam->eye.vx;
+    dir.y = 0;
+    dir.z = D_800EC2A0_player.posZ - cam->eye.vz;
+    func_80030200(&dir, &dir);
+    cam->yaw = Math_AngleXZ_80046360(-dir.x, -dir.z);
 }

@@ -4,8 +4,8 @@
 extern Game D_800EC410_game;
 extern u8 D_800A85FC[];
 
-// // True when exitReason != 0xB and rooms arg0 and arg1 are both in the 0xFF-terminated list D_800A85FC: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
-s32 Load_StartsAtFirstFile_800115F4(s16 arg0, s16 arg1) {
+// // True when exitReason != 0xB and rooms from and to are both in the 0xFF-terminated list D_800A85FC: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
+s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
     s32 count;
     s32 i;
 
@@ -15,7 +15,7 @@ s32 Load_StartsAtFirstFile_800115F4(s16 arg0, s16 arg1) {
     count = 0;
     i = 0;
     while (D_800A85FC[i] != 0xFF) {
-        if (D_800A85FC[i] == arg0) {
+        if (D_800A85FC[i] == from) {
             count++;
             break;
         }
@@ -26,7 +26,7 @@ s32 Load_StartsAtFirstFile_800115F4(s16 arg0, s16 arg1) {
     }
     i = 0;
     while (D_800A85FC[i] != 0xFF) {
-        if (D_800A85FC[i] == arg1) {
+        if (D_800A85FC[i] == to) {
             return 1;
         }
         i++;

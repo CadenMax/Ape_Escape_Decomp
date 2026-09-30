@@ -17,17 +17,17 @@ extern void func_80024488(s32, s32);
 extern void func_80024098(s32);
 extern void func_800A3800(u8 *);
 
-void Cd_ReadyCallback_800128C8(s32 arg0) {
-    s32 temp;
+void Cd_ReadyCallback_800128C8(s32 status) {
+    s32 left;
     s32 mode;
 
-    mode = arg0 & 0xFF;
+    mode = status & 0xFF;
     if (mode == 1) {
         func_80024488(D_800E3950_cd.unk4C, 0x200);
-        temp = D_800E3950_cd.unk60 - 1;
+        left = D_800E3950_cd.unk60 - 1;
         D_800E3950_cd.unk4C += 0x800;
-        D_800E3950_cd.unk60 = temp;
-        if (temp <= 0) {
+        D_800E3950_cd.unk60 = left;
+        if (left <= 0) {
             func_80024098(0);
             if (D_800E3950_cd.unk58 != 0) {
                 *D_800E3950_cd.unk58 = mode;

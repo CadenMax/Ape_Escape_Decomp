@@ -21,26 +21,26 @@ extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void 
 
 // // While D_800BAE28_bigBurst.unk8 counts down (0x10F from func_8006B37C), spawns rising effects 5 / 0x2B and two func_800702E4 emitters at D_800BAE28_bigBurst. Called each frame by func_8006B860.
 void Effect_UpdateBigBurst_8006B1C8(void) {
-    Vec4h sp18;
+    Vec4h pos;
 
     if (D_800BAE28_bigBurst.unk8 != 0) {
-        sp18 = D_800BAE28_bigBurst.vec;
+        pos = D_800BAE28_bigBurst.vec;
         D_800BAE28_bigBurst.unk8--;
         if ((D_800BAE28_bigBurst.unk8 & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp18.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&sp18, &D_800B1974[0], 1, 0, 0);
+            pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            sp18.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&sp18, &D_800B1974[0x54], 1, 0, 0);
+            pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974[0x54], 1, 0, 0);
         }
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.unk0 = D_800BAE28_bigBurst.vec.unk0 + ((D_800AE9D0_rand1 >> 8) - 128);
+        pos.unk0 = D_800BAE28_bigBurst.vec.unk0 + ((D_800AE9D0_rand1 >> 8) - 128);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.unk2 = D_800BAE28_bigBurst.vec.unk2 - ((D_800AE9D0_rand1 >> 8) * 2);
+        pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - ((D_800AE9D0_rand1 >> 8) * 2);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.unk4 = D_800BAE28_bigBurst.vec.unk4 + ((D_800AE9D0_rand1 >> 8) - 128);
-        Effect_Spawn_80069918(5, &sp18);
-        Effect_Spawn_80069918(0x2B, &sp18);
+        pos.unk4 = D_800BAE28_bigBurst.vec.unk4 + ((D_800AE9D0_rand1 >> 8) - 128);
+        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(0x2B, &pos);
     }
 }

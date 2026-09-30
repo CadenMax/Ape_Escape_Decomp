@@ -16,26 +16,26 @@ extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16 arg0, Struct8004EC5C_A *arg1, S
 extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
 
-s32 Ground_ShapeRound_8004EC5C(s16 arg0, Struct8004EC5C_A *arg1, Struct8004EC5C_B *arg2, s32 *arg3) {
-    s32 sp10;
+s32 Ground_ShapeRound_8004EC5C(s16 shape, Struct8004EC5C_A *size, Struct8004EC5C_B *pos, s32 *out) {
+    s32 height;
 
-    *arg3 = 0;
-    if ((u32) ((u16) (arg0 - 0x46)) < 4U) {
+    *out = 0;
+    if ((u32) ((u16) (shape - 0x46)) < 4U) {
         return 0;
     }
-    if ((u32) ((u16) (arg0 - 0x24)) < 2U) {
-        if (Ground_ShapeHalfCylinder_8004FFE8(arg0, arg1, arg2, &sp10) != 0) {
-            *arg3 = sp10;
+    if ((u32) ((u16) (shape - 0x24)) < 2U) {
+        if (Ground_ShapeHalfCylinder_8004FFE8(shape, size, pos, &height) != 0) {
+            *out = height;
             return 1;
         }
         goto check;
-    } else if ((u32) ((u16) (arg0 - 0x53)) >= 2U) {
-        if (arg0 != 0x52) {
+    } else if ((u32) ((u16) (shape - 0x53)) >= 2U) {
+        if (shape != 0x52) {
         check:
-            if (Vec_Length_80046638(arg2->unk0, 0, arg2->unk8) < arg1->unk0) {
+            if (Vec_Length_80046638(pos->unk0, 0, pos->unk8) < size->unk0) {
                 D_800AF3D0_groundSlopeZ = 0;
                 D_800AF3CC_groundSlopeX = 0;
-                *arg3 = arg1->unk2;
+                *out = size->unk2;
                 return 1;
             }
         }

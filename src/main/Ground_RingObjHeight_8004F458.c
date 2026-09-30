@@ -16,23 +16,23 @@ typedef struct UnkStruct8004F458B {
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
-s32 Ground_RingObjHeight_8004F458(UnkStruct8004F458 *arg0, UnkStruct8004F458B *arg1, s32 *arg2) {
+s32 Ground_RingObjHeight_8004F458(UnkStruct8004F458 *obj, UnkStruct8004F458B *pos, s32 *height) {
     s32 range;
     s32 half;
-    s32 temp;
+    s32 dist;
     s16 base;
 
-    *arg2 = 0;
-    range = (arg0->unk6 * 75) / 1000;
+    *height = 0;
+    range = (obj->unk6 * 75) / 1000;
     if (range < 0x40) {
         range = 0x40;
     }
-    temp = Vec_Length_80046638(arg0->unk0 - arg1->unk0, 0, arg0->unk4 - arg1->unk8);
-    base = arg0->unk6;
+    dist = Vec_Length_80046638(obj->unk0 - pos->unk0, 0, obj->unk4 - pos->unk8);
+    base = obj->unk6;
     half = range / 2;
-    if ((base - half) >= temp || temp >= (base + half)) {
+    if ((base - half) >= dist || dist >= (base + half)) {
         return 0;
     }
-    *arg2 = arg0->unk8;
+    *height = obj->unk8;
     return 1;
 }

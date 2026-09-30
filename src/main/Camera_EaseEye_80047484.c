@@ -7,10 +7,10 @@ typedef struct ScratchPad80047484 {
     u16 unk4;
 } ScratchPad80047484;
 
-void Camera_EaseEye_80047484(CameraActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Camera_EaseEye_80047484(CameraActor *cam, s32 nx, s32 ny, s32 nz) {
     ScratchPad80047484 *sp = (ScratchPad80047484 *)0x1F800000;
 
-    arg0->eye.vx = ((arg0->eye.vx * (arg1 - 1)) + sp->unk0) / arg1;
-    arg0->eye.vy = ((arg0->eye.vy * (arg2 - 1)) + (s16)sp->unk2) / arg2;
-    arg0->eye.vz = ((arg0->eye.vz * (arg3 - 1)) + (s16)sp->unk4) / arg3;
+    cam->eye.vx = ((cam->eye.vx * (nx - 1)) + sp->unk0) / nx;
+    cam->eye.vy = ((cam->eye.vy * (ny - 1)) + (s16)sp->unk2) / ny;
+    cam->eye.vz = ((cam->eye.vz * (nz - 1)) + (s16)sp->unk4) / nz;
 }

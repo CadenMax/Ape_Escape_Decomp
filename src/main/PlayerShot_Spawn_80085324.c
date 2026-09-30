@@ -54,7 +54,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Projectile_SetTrail_80084C44(Obj *, s32);
 
-s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
+s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
     SVECTOR v;
     Entry *e;
     Obj *o;
@@ -85,26 +85,26 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             break;
         }
         e->unk4 = o;
-        e->unk8 = arg3;
-        e->unk12 = arg2;
+        e->unk8 = lockOn;
+        e->unk12 = kind;
         Projectile_SetLife_80084C88(o, 0x1E);
-        e->pos.vx = arg0->vx;
-        e->pos.vy = arg0->vy;
-        e->pos.vz = arg0->vz;
+        e->pos.vx = pos->vx;
+        e->pos.vy = pos->vy;
+        e->pos.vz = pos->vz;
         if (D_800E6990_cameraCtl.slingshotAim == 1) {
             e->pos.vx = D_800F4410_gameHi.unk260;
             e->pos.vz = D_800F4410_gameHi.unk264;
             e->pos.vy = D_800F4410_gameHi.unk262;
-            if (arg2 == 5) {
+            if (kind == 5) {
                 e->pos.vy = D_800F4410_gameHi.unk262 + 0x20;
             }
         }
-        func_80030200(arg1, &v);
+        func_80030200(dir, &v);
         v.vx = v.vx / 20;
         v.vy = v.vy / 20;
         v.vz = v.vz / 20;
         Projectile_Set_80084C18(o, &e->pos, &v, 0);
-        switch (arg2) {
+        switch (kind) {
         case 4:
             Sound_PlaySE_800878D0(0x76);
             if (D_800E6990_cameraCtl.slingshotAim != 1) {
@@ -142,7 +142,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             o->unk2A = 0xF24;
             o->unk2C = 0x202;
             Projectile_SetHitEffect_80084D48(o, 0x112, 0x4F, 0x4F);
-            if (arg3 != 0) {
+            if (lockOn != 0) {
                 o->unk1E = -0x3C;
                 Projectile_SetLife_80084C88(o, 0x5A);
             }
@@ -153,7 +153,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3) {
             o->unk2C = 0x203;
             Projectile_SetHitEffect_80084D48(o, 0, 0xFF, 0xFF);
             e->unk13 = 0;
-            Effect_SpawnGlow_8006EDD8(arg0, 0, 0x1D6, 0);
+            Effect_SpawnGlow_8006EDD8(pos, 0, 0x1D6, 0);
             break;
         }
         if (D_800E6990_cameraCtl.slingshotAim != 1) {

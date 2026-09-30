@@ -40,7 +40,7 @@ extern s32 Collision_GetCenter_80077C88(s16 type, Obj80078918 *src, s16 *dst);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
-s32 Collision_SphereVsBodies_80077F48(s32 arg0, Arg80078918 *arg1) {
+s32 Collision_SphereVsBodies_80077F48(s32 arg0, Arg80078918 *body) {
     Node80078918 *node;
     Obj80078918 *obj;
     s16 *pos;
@@ -60,11 +60,11 @@ s32 Collision_SphereVsBodies_80077F48(s32 arg0, Arg80078918 *arg1) {
 ok:
         obj = node->unk4;
         Collision_GetCenter_80077C88(node->unk0, obj, pos);
-        if (Vec_Length_80046638(pos[0] - arg1->unk4->unk0, 0, pos[2] - arg1->unk4->unk8) < obj->unk20 + arg1->unk4->unk20) {
-            r = arg1->unk4->unk20 + abs(obj->unk22 / 2);
-            if (ABS(pos[1] - arg1->unk4->unk4) < r) {
-                node->unk4->unk2C = mk((arg1->unk4->unk24 << 12) & 0xFFFF000, (arg1->unk2 & 0xFFF) | 0xB0000000);
-                arg1->unk4->unk2C = 0x60000000;
+        if (Vec_Length_80046638(pos[0] - body->unk4->unk0, 0, pos[2] - body->unk4->unk8) < obj->unk20 + body->unk4->unk20) {
+            r = body->unk4->unk20 + abs(obj->unk22 / 2);
+            if (ABS(pos[1] - body->unk4->unk4) < r) {
+                node->unk4->unk2C = mk((body->unk4->unk24 << 12) & 0xFFFF000, (body->unk2 & 0xFFF) | 0xB0000000);
+                body->unk4->unk2C = 0x60000000;
             }
         }
         node = node->unkC;

@@ -18,21 +18,21 @@ typedef struct Unk93030 {
 
 extern Game D_800EC410_game;
 
-s32 CamOnTrigger_Init_80093184(Unk93030 *arg0) {
-    SpawnEntry *p;
-    s32 temp;
+s32 CamOnTrigger_Init_80093184(Unk93030 *e) {
+    SpawnEntry *target;
+    s32 st;
 
-    arg0->unk6 = 0;
-    if (arg0->unk14 == 0) {
-        p = D_800EC410_game.spawnEntries + arg0->unk8;
-        temp = p->state;
-        if (temp == 1) {
-            arg0->unk2 = temp;
+    e->unk6 = 0;
+    if (e->unk14 == 0) {
+        target = D_800EC410_game.spawnEntries + e->unk8;
+        st = target->state;
+        if (st == 1) {
+            e->unk2 = st;
         } else {
-            arg0->unk2 = 0;
+            e->unk2 = 0;
         }
     } else {
-        arg0->unk2 = 1;
+        e->unk2 = 1;
     }
     return 0;
 }

@@ -51,42 +51,42 @@ extern void Cd_PlayXA_80011F6C(s32);
 extern void RCCar_Remove_8009954C(void);
 extern void Player_Damage_8005E720(s32);
 
-s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
+s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2) {
     ScratchB *spB = (ScratchB *)0x1F8003F0;
     ScratchA *spA = (ScratchA *)0x1F8000F0;
-    Vec3s sp10;
-    s32 temp;
+    Vec3s pos;
+    s32 ground;
     s32 y;
     s32 dy;
-    u16 var_a1;
+    u16 surface;
 
     D_800EC410_game.skipAreaFloor = 1;
-    temp = Ground_GetHeight_80043420(arg0->unk0, (arg0->unk4 + arg0->unk10) - ((s16)arg0->unk22 / 2), arg0->unk8);
-    spA->unkC = temp;
-    y = arg0->unk4;
-    dy = arg0->unk10;
-    if (temp < y + dy) {
-        arg0->unk10 = temp - y;
-        arg0->unk4 = spA->unkC;
+    ground = Ground_GetHeight_80043420(shape->unk0, (shape->unk4 + shape->unk10) - ((s16)shape->unk22 / 2), shape->unk8);
+    spA->unkC = ground;
+    y = shape->unk4;
+    dy = shape->unk10;
+    if (ground < y + dy) {
+        shape->unk10 = ground - y;
+        shape->unk4 = spA->unkC;
     } else {
-        arg0->unk4 = y + (dy + arg2);
+        shape->unk4 = y + (dy + arg2);
     }
 
-    if (arg0->unk4 - D_800B2198->unk4 < -0xFF) {
-        arg0->unk0 = D_800B2198->unk0;
-        arg0->unk4 = D_800B2198->unk4;
-        arg0->unk8 = D_800B2198->unk8;
-        arg0->unk14 = 0;
-        arg0->unkC = 0;
-        arg0->unk10 = D_800B2198->unk10;
-        if (arg1 == 1) {
-            var_a1 = 0;
-            if (spB->unk0 == arg1) {
-                var_a1 = spB->unk4 & 0xFF;
+    if (shape->unk4 - D_800B2198->unk4 < -0xFF) {
+        shape->unk0 = D_800B2198->unk0;
+        shape->unk4 = D_800B2198->unk4;
+        shape->unk8 = D_800B2198->unk8;
+        shape->unk14 = 0;
+        shape->unkC = 0;
+        shape->unk10 = D_800B2198->unk10;
+        if (ownerType == 1) {
+            surface = 0;
+            if (spB->unk0 == ownerType) {
+                surface = spB->unk4 & 0xFF;
             }
-            if (arg0->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
+            if (shape->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
-                D_800EC2A0_player.state != 0x2D && var_a1 != 0x24 && var_a1 != 0x25 &&
+                D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != 0x44) {
                 if (D_800EC410_game.level != 0x20) {
                     Player_Damage_8005E720(5);
@@ -99,13 +99,13 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *arg0, s32 arg1, s32 arg2) {
                     }
                 }
             }
-        } else if (arg1 == 2) {
+        } else if (ownerType == 2) {
             RCCar_Remove_8009954C();
             Sound_PlaySE_800878D0(0x79);
-            sp10.x = D_800F5AE0_rcCar.posX;
-            sp10.y = D_800F5AE0_rcCar.posY;
-            sp10.z = D_800F5AE0_rcCar.posZ;
-            Effect_Spawn_80069918(0x102, &sp10);
+            pos.x = D_800F5AE0_rcCar.posX;
+            pos.y = D_800F5AE0_rcCar.posY;
+            pos.z = D_800F5AE0_rcCar.posZ;
+            Effect_Spawn_80069918(0x102, &pos);
         }
     }
     return 0;

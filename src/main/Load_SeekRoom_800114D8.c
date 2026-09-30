@@ -39,29 +39,29 @@ extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
 extern s32 func_80025D84(Struct10 *arg0);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
-s32 Load_SeekRoom_800114D8(s32 arg0) {
-    Struct10 sp10;
-    u8 sp28;
-    StructItem *item;
+s32 Load_SeekRoom_800114D8(s32 room) {
+    Struct10 filePos;
+    u8 mode;
+    StructItem *files;
     Game *c;
-    Struct3950 *p;
+    Struct3950 *cd;
 
     c = &D_800EC410_game;
-    p = &D_800E3950_cd;
-    item = D_800A8290_rooms[arg0].unk0;
-    p->unk24 = arg0;
-    p->unk1C = item;
-    if (Load_StartsAtFirstFile_800115F4(c->room, (s16)arg0) != 0) {
-        p->unk20 = 0;
-        Cd_FilePos_80012C0C(&sp10, item->unk0);
+    cd = &D_800E3950_cd;
+    files = D_800A8290_rooms[room].unk0;
+    cd->unk24 = room;
+    cd->unk1C = files;
+    if (Load_StartsAtFirstFile_800115F4(c->room, (s16)room) != 0) {
+        cd->unk20 = 0;
+        Cd_FilePos_80012C0C(&filePos, files->unk0);
     } else {
-        p->unk20 = 1;
-        Cd_FilePos_80012C0C(&sp10, item->unk8);
+        cd->unk20 = 1;
+        Cd_FilePos_80012C0C(&filePos, files->unk8);
     }
-    sp28 = 0x80;
-    D_800E3950_cd.unk18 = func_80025D84(&sp10);
-    Cd_Queue_80012360(0xE, &sp28, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(2, &sp10, &D_800E3950_cd.unk44, 0);
+    mode = 0x80;
+    D_800E3950_cd.unk18 = func_80025D84(&filePos);
+    Cd_Queue_80012360(0xE, &mode, &D_800E3950_cd.unk44, 0);
+    Cd_Queue_80012360(2, &filePos, &D_800E3950_cd.unk44, 0);
     Cd_Queue_80012360(1, 0, &D_800E3950_cd.unk44, 0);
     Cd_Queue_80012360(0x15, 0, &D_800E3950_cd.unk44, 0);
     Cd_Queue_80012360(1, 0, &D_800E3950_cd.unk44, 0);

@@ -15,25 +15,25 @@ typedef struct {
 } Pos;
 
 // room object sub-shapes 0x4E-0x51: true when the point is on one side (z <, x <, z >, x >) of the object's centre line
-s32 Ground_HalfPlaneGate_8004FF40(Trigger *arg0, Pos *arg1) {
-    switch (arg0->unk10) {
+s32 Ground_HalfPlaneGate_8004FF40(Trigger *obj, Pos *pos) {
+    switch (obj->unk10) {
     case 0x4E:
-        if (arg1->unk8 < arg0->unk4) {
+        if (pos->unk8 < obj->unk4) {
             return 1;
         }
         break;
     case 0x4F:
-        if (arg1->unk0 < arg0->unk0) {
+        if (pos->unk0 < obj->unk0) {
             return 1;
         }
         break;
     case 0x50:
-        if (arg0->unk4 < arg1->unk8) {
+        if (obj->unk4 < pos->unk8) {
             return 1;
         }
         break;
     case 0x51:
-        if (arg0->unk0 < arg1->unk0) {
+        if (obj->unk0 < pos->unk0) {
             return 1;
         }
         break;

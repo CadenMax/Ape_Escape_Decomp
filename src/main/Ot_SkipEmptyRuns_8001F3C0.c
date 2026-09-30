@@ -1,11 +1,11 @@
 #include "ctx.h"
 
-void Ot_SkipEmptyRuns_8001F3C0(u32 arg0) {
+void Ot_SkipEmptyRuns_8001F3C0(u32 ot) {
     u32 base;
     u32 *ptr;
     u32 *found;
 
-    base = arg0 & 0xFFFFFF;
+    base = ot & 0xFFFFFF;
     found = (u32 *)0;
     for (ptr = (u32 *)(base + 0x3FFC); base < (u32)ptr; ptr--) {
         if (found == (u32 *)0) {

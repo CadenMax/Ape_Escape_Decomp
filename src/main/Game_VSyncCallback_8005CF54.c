@@ -10,13 +10,13 @@ extern Game D_800EC410_game;
 extern s32 D_800A8B38_demoPlaying;
 
 void Game_VSyncCallback_8005CF54(void) {
-    u32 temp_v0;
+    u32 clock;
 
     Gfx_VSyncFlip_8005DE24();
     if (StageClock_Tick_8005DDD0() != 0) {
-        temp_v0 = D_800EC410_game.stageClock + 1;
-        D_800EC410_game.stageClock = temp_v0;
-        if (temp_v0 > 0x493DF) {
+        clock = D_800EC410_game.stageClock + 1;
+        D_800EC410_game.stageClock = clock;
+        if (clock > 0x493DF) {
             D_800EC410_game.stageClock = 0x493DF;
         }
     }

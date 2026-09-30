@@ -29,7 +29,7 @@ static inline s32 clamp(s32 t) {
     return r;
 }
 
-void Model_EnvMapUVsRigid_80016D80(Model *arg0) {
+void Model_EnvMapUVsRigid_80016D80(Model *mdl) {
     SVECTOR *v;
     UvOut *out;
     s32 i;
@@ -38,8 +38,8 @@ void Model_EnvMapUVsRigid_80016D80(Model *arg0) {
 
     i = 0;
     out = D_800EA120;
-    v = (SVECTOR *)((u32 *)arg0->hdr + arg0->hdr->unk0);
-    for (; i < arg0->hdr->unk6; i++) {
+    v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
+    for (; i < mdl->hdr->unk6; i++) {
         gte_ldv0(&v[i]);
         gte_rtv0();
         gte_ReadMac3(z);

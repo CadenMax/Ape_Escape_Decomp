@@ -9,13 +9,13 @@ typedef struct UnkB {
 
 extern void func_80030200(void *, SVECTOR *);
 
-void Matrix_FromDirUp_80014AA4(s32 *arg0, s32 *arg1, MATRIX *m, s32 mode) {
+void Matrix_FromDirUp_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
     SVECTOR c;
     SVECTOR b;
     SVECTOR a;
 
-    func_80030200(arg0, &a);
-    func_80030200(arg1, &b);
+    func_80030200(dir, &a);
+    func_80030200(up, &b);
     a.vx = -a.vx;
     a.vy = -a.vy;
     a.vz = -a.vz;

@@ -12,29 +12,29 @@ extern s32 PlayerShot_Spawn_80085324(s32, void *, s32, s32);
 extern s32 D_800B2A20[];
 extern Unk800F5150 D_800F5150_slingLockOns[];
 
-s32 PlayerShot_Fire_80085700(s32 arg0, void *arg1, s32 arg2) {
-    MATRIX sp10;
-    SVECTOR sp30;
+s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
+    MATRIX mtx;
+    SVECTOR vec;
     SVECTOR *out;
-    s32 *var_s0;
-    Unk800F5150 *var_s1;
+    s32 *ang;
+    Unk800F5150 *lock;
     s32 i;
 
-    if (arg2 != 3) {
-        return PlayerShot_Spawn_80085324(arg0, arg1, arg2, 0);
+    if (kind != 3) {
+        return PlayerShot_Spawn_80085324(pos, dir, kind, 0);
     }
     i = 0;
-    out = &sp30;
-    var_s1 = D_800F5150_slingLockOns;
-    var_s0 = D_800B2A20;
+    out = &vec;
+    lock = D_800F5150_slingLockOns;
+    ang = D_800B2A20;
     do {
-        Matrix_Identity_8004639C(&sp10);
-        func_800308B0(*var_s0, &sp10);
-        var_s0++;
+        Matrix_Identity_8004639C(&mtx);
+        func_800308B0(*ang, &mtx);
+        ang++;
         i++;
-        func_800300D0(&sp10, arg1, out);
-        PlayerShot_Spawn_80085324(arg0, out, 3, var_s1->unk0);
-        var_s1++;
+        func_800300D0(&mtx, dir, out);
+        PlayerShot_Spawn_80085324(pos, out, 3, lock->unk0);
+        lock++;
     } while (i < 3);
     return 0;
 }

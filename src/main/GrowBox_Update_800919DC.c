@@ -7,36 +7,36 @@ extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void GrowBox_Apply_80091BD0(RoomObj *, SpawnEntry *);
 
-s32 GrowBox_Update_800919DC(SpawnEntry *arg0) {
-    RoomObj *item;
+s32 GrowBox_Update_800919DC(SpawnEntry *e) {
+    RoomObj *obj;
     s16 state;
 
-    item = &D_800EC410_game.roomObjs[arg0->roomObj];
-    state = arg0->state;
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    state = e->state;
     switch (state) {
     case 0:
         break;
     case 1:
-        if (arg0->unk6 == 0) {
-            Sound_PlaySEAt_80087AF8(0x9B, item);
+        if (e->unk6 == 0) {
+            Sound_PlaySEAt_80087AF8(0x9B, obj);
         }
-        arg0->unk6 += arg0->unkA;
-        if (arg0->unk6 > 0x1000) {
-            arg0->unk6 = 0x1000;
-            arg0->state = 2;
-            Sound_PlaySEAt_80087AF8(0x9B, item);
+        e->unk6 += e->unkA;
+        if (e->unk6 > 0x1000) {
+            e->unk6 = 0x1000;
+            e->state = 2;
+            Sound_PlaySEAt_80087AF8(0x9B, obj);
         }
         break;
     case 2:
-        arg0->unk6 -= arg0->unkE;
-        if (arg0->unk6 < 0) {
-            arg0->unk6 = 0;
-            arg0->state = 0;
+        e->unk6 -= e->unkE;
+        if (e->unk6 < 0) {
+            e->unk6 = 0;
+            e->state = 0;
         }
         break;
     }
-    if (arg0->state != 0) {
-        GrowBox_Apply_80091BD0(item, arg0);
+    if (e->state != 0) {
+        GrowBox_Apply_80091BD0(obj, e);
     }
     return 0;
 }

@@ -9,11 +9,11 @@ extern u16 D_800E00A0[];
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Level_FirstRoom_8009772C(s32);
 
-// Writes to *arg0 how many of this room's monkeys (D_800E55C0_monkeys[8]) are in
+// Writes to *outCount how many of this room's monkeys (D_800E55C0_monkeys[8]) are in
 // state 2 or 3, and returns whether that count reaches the room's threshold
 // D_800E00A0[...] (Archipelago labels this area "local lamp"). State 3 was seen
 // at the moment of a capture in PCSX-Redux (roaming monkeys read 4).
-s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
+s32 Lamp_RoomCaughtCheck_80097534(s32 *outCount) {
     s32 count;
     s32 i;
     s16 idx;
@@ -24,7 +24,7 @@ s32 Lamp_RoomCaughtCheck_80097534(s32 *arg0) {
             count++;
         }
     }
-    *arg0 = count;
+    *outCount = count;
     idx = D_800EC410_game.room - Level_FirstRoom_8009772C(Room_Level_80010CC0(D_800EC410_game.room));
     return count >= (s32) D_800E00A0[idx];
 }

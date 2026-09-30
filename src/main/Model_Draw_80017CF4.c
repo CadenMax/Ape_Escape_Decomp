@@ -32,8 +32,8 @@ extern UnkEC060 D_800EC060;
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 // Lights the model's vertex colours (GTE colour calc into the scratchpad) and
-// emits its polygons into ordering table `arg0` via Model_EmitPrims.
-void Model_Draw_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
+// emits its polygons into ordering table `ot` via Model_EmitPrims.
+void Model_Draw_80017CF4(void *ot, void *arg1, UnkA17CF4 *mdl) {
     Scratch17CF4 *s;
     CVECTOR *src;
     void *p;
@@ -41,9 +41,9 @@ void Model_Draw_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
     s32 n;
 
     s = (Scratch17CF4 *)0x1F800000;
-    n = arg2->unk0->unk8;
-    p = arg2->unk8;
-    src = arg2->unk4;
+    n = mdl->unk0->unk8;
+    p = mdl->unk8;
+    src = mdl->unk4;
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
@@ -55,5 +55,5 @@ void Model_Draw_80017CF4(void *arg0, void *arg1, UnkA17CF4 *arg2) {
     s->unk3F4 = 2;
     s->unk3C0 = D_800EC060.unk24;
     s->unk3C2 = D_800EC060.unk28;
-    Model_EmitPrims_800180D8(arg0, p, arg1, n);
+    Model_EmitPrims_800180D8(ot, p, arg1, n);
 }

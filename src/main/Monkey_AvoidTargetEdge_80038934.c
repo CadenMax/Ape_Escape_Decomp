@@ -9,21 +9,21 @@ extern s32 func_8002FC40(s32);
 extern void Monkey_ReverseEdge_800386B4(void);
 
 void Monkey_AvoidTargetEdge_80038934(void) {
-    s16 sp10;
-    s16 sp12;
+    s16 dot0;
+    s16 dot1;
     s32 cur;
     s32 next;
     s32 tgt;
-    Monkey *p;
+    Monkey *m;
 
-    p = D_800B4DC8_curMonkey;
-    cur = p->nodeHistory[0];
-    tgt = p->avoidNode;
+    m = D_800B4DC8_curMonkey;
+    cur = m->nodeHistory[0];
+    tgt = m->avoidNode;
     if (cur == tgt) {
         Monkey_ReverseEdge_800386B4();
         return;
     }
-    next = p->nodeHistory[1];
+    next = m->nodeHistory[1];
     if (next == tgt) {
         return;
     }
@@ -37,11 +37,11 @@ void Monkey_AvoidTargetEdge_80038934(void) {
     if ((u16) (Monkey_Rand_80032E50() % 10) < 7) {
         return;
     }
-    if (Monkey_TargetEdgeDots_8003B554(&sp10, &sp12) == 0) {
+    if (Monkey_TargetEdgeDots_8003B554(&dot0, &dot1) == 0) {
         return;
     }
-    if (sp10 > func_8002FC40(0x2AA)) {
-        if (sp10 > sp12) {
+    if (dot0 > func_8002FC40(0x2AA)) {
+        if (dot0 > dot1) {
             Monkey_ReverseEdge_800386B4();
         }
     }

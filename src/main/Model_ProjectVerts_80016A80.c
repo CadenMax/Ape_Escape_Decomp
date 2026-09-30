@@ -35,7 +35,7 @@ extern Vert D_800E7DC0_projVerts[];
 
 // Projects the model's vertices to the screen with the GTE (RTPT), one bone
 // group at a time with that bone's matrix, into D_800E7DC0_projVerts.
-void Model_ProjectVerts_80016A80(Model *arg0) {
+void Model_ProjectVerts_80016A80(Model *mdl) {
     s32 i;
     s32 j;
     s32 n;
@@ -49,10 +49,10 @@ void Model_ProjectVerts_80016A80(Model *arg0) {
     s32 xy2;
 
     out = D_800E7DC0_projVerts;
-    mats = arg0->mats;
-    v = arg0->verts;
-    n = arg0->hdr->count;
-    g = arg0->groups;
+    mats = mdl->mats;
+    v = mdl->verts;
+    n = mdl->hdr->count;
+    g = mdl->groups;
     for (j = 0; j < n; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);

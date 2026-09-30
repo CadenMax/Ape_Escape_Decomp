@@ -22,14 +22,14 @@ typedef struct {
 extern StructB2190 *D_800B2190_collisionProbes;
 
 // Offsets the x or z of grid probes 1-7 in D_800B2190_collisionProbes by ±0x200 so Collision_GatherNearby samples the quadrant's neighbouring cells.
-s32 Collision_OffsetProbes_8007343C(s32 arg0, s32 arg1) {
-    D_800B2190_collisionProbes->unk14 = (u16) (D_800B2190_collisionProbes->unk14 + arg1);
-    D_800B2190_collisionProbes->unk24 = (u16) (D_800B2190_collisionProbes->unk24 + arg1);
-    D_800B2190_collisionProbes->unk20 = (u16) (D_800B2190_collisionProbes->unk20 + arg0);
-    D_800B2190_collisionProbes->unk30 = (u16) (D_800B2190_collisionProbes->unk30 + arg0);
-    D_800B2190_collisionProbes->unk44 = (u16) (D_800B2190_collisionProbes->unk44 + arg1);
-    D_800B2190_collisionProbes->unk54 = (u16) (D_800B2190_collisionProbes->unk54 + arg1);
-    D_800B2190_collisionProbes->unk50 = (u16) (D_800B2190_collisionProbes->unk50 + arg0);
-    D_800B2190_collisionProbes->unk60 = (u16) (D_800B2190_collisionProbes->unk60 + arg0);
+s32 Collision_OffsetProbes_8007343C(s32 dx, s32 dz) {
+    D_800B2190_collisionProbes->unk14 = (u16) (D_800B2190_collisionProbes->unk14 + dz);
+    D_800B2190_collisionProbes->unk24 = (u16) (D_800B2190_collisionProbes->unk24 + dz);
+    D_800B2190_collisionProbes->unk20 = (u16) (D_800B2190_collisionProbes->unk20 + dx);
+    D_800B2190_collisionProbes->unk30 = (u16) (D_800B2190_collisionProbes->unk30 + dx);
+    D_800B2190_collisionProbes->unk44 = (u16) (D_800B2190_collisionProbes->unk44 + dz);
+    D_800B2190_collisionProbes->unk54 = (u16) (D_800B2190_collisionProbes->unk54 + dz);
+    D_800B2190_collisionProbes->unk50 = (u16) (D_800B2190_collisionProbes->unk50 + dx);
+    D_800B2190_collisionProbes->unk60 = (u16) (D_800B2190_collisionProbes->unk60 + dx);
     return 0;
 }

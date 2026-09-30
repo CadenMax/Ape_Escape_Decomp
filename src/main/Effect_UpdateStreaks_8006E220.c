@@ -54,9 +54,9 @@ extern void func_8002FB50(MATRIX *);
 
 // // Updates and draws the 8 D_800BAF60_streaks streaks (Gouraud triangles trailing along their velocity); spawns them behind Spike in state 6 (pushed). Called by func_8006AA58.
 void Effect_UpdateStreaks_8006E220(void) {
-    Vec8 sp10;
-    Vec8 sp18;
-    Vec8 sp20;
+    Vec8 pos;
+    Vec8 v;
+    Vec8 vel;
     Scr *scr = (Scr *)0x1F800000;
     Spark *e;
     PolyG3T *p;
@@ -65,16 +65,16 @@ void Effect_UpdateStreaks_8006E220(void) {
     s32 s;
 
     if (D_800EC2A0_player.state == 6) {
-        func_800A3820(&sp18, 0, 8);
-        sp18.vx = D_800EC2A0_player.posX;
-        sp18.vy = D_800EC2A0_player.posY;
-        sp18.vz = D_800EC2A0_player.posZ;
-        sp10 = sp18;
-        func_800A3820(&sp20, 0, 8);
-        sp20.vx = -D_800EC2A0_player.moveX;
-        sp20.vz = -D_800EC2A0_player.moveZ;
-        sp18 = sp20;
-        Effect_SpawnStreak_8006E13C(&sp10, &sp18, 0);
+        func_800A3820(&v, 0, 8);
+        v.vx = D_800EC2A0_player.posX;
+        v.vy = D_800EC2A0_player.posY;
+        v.vz = D_800EC2A0_player.posZ;
+        pos = v;
+        func_800A3820(&vel, 0, 8);
+        vel.vx = -D_800EC2A0_player.moveX;
+        vel.vz = -D_800EC2A0_player.moveZ;
+        v = vel;
+        Effect_SpawnStreak_8006E13C(&pos, &v, 0);
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);

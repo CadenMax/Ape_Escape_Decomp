@@ -13,7 +13,7 @@ extern void *Text_NextGlyph_8008DE48(void *arg0, u16 *arg1);
 extern void func_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
 
 void MsgWin_DrawText_8008E060(void) {
-    u16 sp10;
+    u16 glyph;
     void *p;
     void *end;
     s32 val;
@@ -26,7 +26,7 @@ void MsgWin_DrawText_8008E060(void) {
         if (p >= end) {
             return;
         }
-        p = Text_NextGlyph_8008DE48(p, &sp10);
-        func_8008DAB0(sp10, val, 1);
+        p = Text_NextGlyph_8008DE48(p, &glyph);
+        func_8008DAB0(glyph, val, 1);
     }
 }

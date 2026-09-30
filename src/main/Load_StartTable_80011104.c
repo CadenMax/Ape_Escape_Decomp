@@ -28,27 +28,27 @@ extern void Cd_ReadFile_800112E4(u16, s32);
 // Starts loading a predefined file list: kind 0 -> D_800A7200_loadTables[n], kind 1 -> the
 // list for room n (D_800A8290_rooms[n]). Each entry is {file id, destination}; the
 // load then proceeds through Load_Poll_800116C0.
-s32 Load_StartTable_80011104(s32 arg0, s32 arg1) {
+s32 Load_StartTable_80011104(s32 kind, s32 n) {
     Struct800A7200 *p;
-    u16 var_a0;
-    s32 var_a2;
+    u16 file;
+    s32 dest;
 
-    if (arg0 == 0) {
+    if (kind == 0) {
         p = D_800A7200_loadTables;
-        var_a0 = p[arg1].unk0;
-        var_a2 = p[arg1].unk4;
+        file = p[n].unk0;
+        dest = p[n].unk4;
         D_800E3950_cd.unk1C = p;
-        D_800E3950_cd.unk20 = arg1;
+        D_800E3950_cd.unk20 = n;
         D_800E3950_cd.unk24 = -1;
     } else {
-        p = D_800A8290_rooms[arg1].unk0;
-        var_a0 = p->unk0;
-        var_a2 = p->unk4;
+        p = D_800A8290_rooms[n].unk0;
+        file = p->unk0;
+        dest = p->unk4;
         D_800E3950_cd.unk1C = p;
         D_800E3950_cd.unk20 = 0;
-        D_800E3950_cd.unk24 = arg1;
+        D_800E3950_cd.unk24 = n;
     }
     D_800E3978 = 0;
-    Cd_ReadFile_800112E4(var_a0, var_a2);
+    Cd_ReadFile_800112E4(file, dest);
     return 0;
 }

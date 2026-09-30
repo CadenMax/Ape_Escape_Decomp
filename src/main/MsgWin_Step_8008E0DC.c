@@ -22,8 +22,8 @@ extern void MsgWin_DrawText_8008E060(void);
 extern void Sound_PlaySE_800878D0(s32);
 
 void MsgWin_Step_8008E0DC(void) {
-    u16 sp10;
-    u8 st;
+    u16 glyph;
+    u8 state;
     s32 btn;
     u8 *p;
     u8 *q;
@@ -33,12 +33,12 @@ void MsgWin_Step_8008E0DC(void) {
         return;
     }
     MsgWin_DrawText_8008E060();
-    st = D_800F5AC0_msgWin.unk0;
+    state = D_800F5AC0_msgWin.unk0;
     btn = (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xEA) != 0;
-    if (st == 4) {
+    if (state == 4) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
         func_8008DAB0(0x104, 0x1F0, 1);
-        if (D_800F5AC0_msgWin.unk0 == st && btn) {
+        if (D_800F5AC0_msgWin.unk0 == state && btn) {
             goto skip;
         }
     }
@@ -73,9 +73,9 @@ cF:
     return;
 L:
     while (1) {
-        q = Text_NextGlyph_8008DE48(D_800F5AC0_msgWin.unk4, &sp10);
+        q = Text_NextGlyph_8008DE48(D_800F5AC0_msgWin.unk4, &glyph);
         D_800F5AC0_msgWin.unk4 = q;
-        old = sp10;
+        old = glyph;
         if (old == 0 || old == 0xF) {
             D_800F5AC0_msgWin.unk4 = q - 1;
             break;
@@ -85,16 +85,16 @@ L:
         return;
     }
     *(volatile u16 *)&D_800F5AC0_msgWin.unk12 = 1;
-    p = Text_NextGlyph_8008DE48(*(u8 * volatile *)&D_800F5AC0_msgWin.unk4, &sp10);
-    { u16 o2 = D_800F5AC0_msgWin.unk14;
-    old = sp10;
+    p = Text_NextGlyph_8008DE48(*(u8 * volatile *)&D_800F5AC0_msgWin.unk4, &glyph);
+    { u16 prev = D_800F5AC0_msgWin.unk14;
+    old = glyph;
     D_800F5AC0_msgWin.unk4 = p;
-    D_800F5AC0_msgWin.unk14 = sp10;
-    if ((u8)sp10 < 0x10) {
+    D_800F5AC0_msgWin.unk14 = glyph;
+    if ((u8)glyph < 0x10) {
         if (old == 0) goto c0;
         if (old == 0xF) goto cF;
         if (old == 0xD) {
-            if (o2 == 0xD) {
+            if (prev == 0xD) {
                 D_800F5AC0_msgWin.unk12 = 0xD;
             }
         }

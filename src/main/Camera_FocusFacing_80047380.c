@@ -26,20 +26,20 @@ extern void func_800A3820(void *, s32, s32);
 extern void func_80030200(Vec8 *, Vec8 *);
 
 // scratch +0x78 = -(focusDir . unit(eye->focus)) and +0x74 = their cross product (returned): how far the focus faces toward / across the camera; callers Camera_StartRecenter, Camera_TrackFocus, Camera_FollowBoat_8004B61C
-s32 Camera_FocusFacing_80047380(CameraActor *arg0) {
-    Vec8 sp10;
-    Vec8 sp18;
+s32 Camera_FocusFacing_80047380(CameraActor *cam) {
+    Vec8 norm;
+    Vec8 delta;
     s32 p0;
     s32 p1;
 
-    func_800A3820(&sp18, 0, 8);
-    sp18.unk0 = SCRATCH->unk10 - arg0->eye.vx;
-    sp18.unk4 = SCRATCH->unk14 - arg0->eye.vz;
-    sp10 = sp18;
-    func_80030200(&sp10, &sp10);
-    p0 = (s16)SCRATCH->unk40 * sp10.unk0;
-    p1 = (s16)SCRATCH->unk44 * sp10.unk4;
+    func_800A3820(&delta, 0, 8);
+    delta.unk0 = SCRATCH->unk10 - cam->eye.vx;
+    delta.unk4 = SCRATCH->unk14 - cam->eye.vz;
+    norm = delta;
+    func_80030200(&norm, &norm);
+    p0 = (s16)SCRATCH->unk40 * norm.unk0;
+    p1 = (s16)SCRATCH->unk44 * norm.unk4;
     SCRATCH->unk78 = -(p0 + p1) / 4096;
-    SCRATCH->unk74 = (((s16)SCRATCH->unk40 * sp10.unk4) - ((s16)SCRATCH->unk44 * sp10.unk0)) / 4096;
+    SCRATCH->unk74 = (((s16)SCRATCH->unk40 * norm.unk4) - ((s16)SCRATCH->unk44 * norm.unk0)) / 4096;
     return SCRATCH->unk74;
 }

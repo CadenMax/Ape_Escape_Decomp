@@ -37,24 +37,24 @@ extern void Cd_Flush_80012964(s32);
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, s32 arg1);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
-// Queues a CD read of file `arg0` (an index into the KKIIDDZZ.HED sector
-// table built by Cd_LoadFileTable_80011CF8) to address `arg1`. Returns immediately;
+// Queues a CD read of file `file` (an index into the KKIIDDZZ.HED sector
+// table built by Cd_LoadFileTable_80011CF8) to address `dst`. Returns immediately;
 // callers wait with Cd_Sync_8001256C(0).
-s32 Cd_ReadFile_800112E4(s32 arg0, s32 arg1) {
-    Struct10 sp10;
-    StructC2 sp28;
+s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
+    Struct10 pos;
+    StructC2 req;
 
     if (D_800E3950_cd.unk00 & 0x10000) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
-    Cd_FilePos_80012C0C(&sp10, arg0);
-    sp28.unk0 = sp10.unk0;
-    sp28.unk4 = arg1;
-    sp28.unk8 = sp10.unk4 >> 11;
+    Cd_FilePos_80012C0C(&pos, file);
+    req.unk0 = pos.unk0;
+    req.unk4 = dst;
+    req.unk8 = pos.unk4 >> 11;
     Cd_Queue_80012360(0xE, &D_800E3950_cd.unk70, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(2, &sp28, &D_800E3950_cd.unk44, 0);
+    Cd_Queue_80012360(2, &req, &D_800E3950_cd.unk44, 0);
     Cd_Queue_80012360(1, 0, &D_800E3950_cd.unk44, 0);
-    Cd_Queue_80012360(0x20, &sp28, &D_800E3950_cd.unk44, 0);
+    Cd_Queue_80012360(0x20, &req, &D_800E3950_cd.unk44, 0);
     return 0;
 }

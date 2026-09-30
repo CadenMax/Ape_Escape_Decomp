@@ -28,13 +28,13 @@ typedef struct MainStruct {
 
 extern SVECTOR D_800F4BF0_boneAngles[];
 
-void Anim_BlendFramePtrs_8001528C(MainStruct *arg0, Packed *p1, Packed *p2, s32 t) {
+void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 t) {
     s32 i;
     s32 count;
     s32 a;
     s32 b;
 
-    count = arg0->unk0->unk4;
+    count = anim->unk0->unk4;
     for (i = 0; i < count; i++) {
         a = p1[i + 2].x * 4;
         b = p2[i + 2].x * 4;
@@ -64,7 +64,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *arg0, Packed *p1, Packed *p2, s32 
         D_800F4BF0_boneAngles[i].vz = (a * (0x1000 - t) + b * t) / 0x1000;
     }
 
-    arg0->unkC->unk4 = (p1[1].x * (0x1000 - t) + p2[1].x * t) / 0x1000;
-    arg0->unkC->unk8 = (p1[1].z * (0x1000 - t) + p2[1].z * t) / 0x1000;
-    arg0->unkC->unk6 = (p1[1].y * (0x1000 - t) + p2[1].y * t) / 0x1000;
+    anim->unkC->unk4 = (p1[1].x * (0x1000 - t) + p2[1].x * t) / 0x1000;
+    anim->unkC->unk8 = (p1[1].z * (0x1000 - t) + p2[1].z * t) / 0x1000;
+    anim->unkC->unk6 = (p1[1].y * (0x1000 - t) + p2[1].y * t) / 0x1000;
 }

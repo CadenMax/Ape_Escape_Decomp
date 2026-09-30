@@ -36,8 +36,8 @@ extern s32 Vec_DistanceXZV_8003475C(VECTOR *, VECTOR *);
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 
 void Monkey_UpdateDest_80035494(void) {
-    VECTOR sp10;
-    VECTOR sp20;
+    VECTOR nodePos;
+    VECTOR pos;
 
     if (D_800B4DC8_curMonkey->action != 0x1E || (D_800B4DC8_curMonkey->flags.b[3] & 1)) {
         if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) {
@@ -45,16 +45,16 @@ void Monkey_UpdateDest_80035494(void) {
             D_800B4DC8_curMonkey->dest.vy = 0;
             D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C;
         } else {
-            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], (UVec *)&sp10);
-            D_800B4DC8_curMonkey->dest = sp10;
-            sp20.vx = D_800B4DC8_curMonkey->posX;
-            sp20.vy = D_800B4DC8_curMonkey->posY;
-            sp20.vz = D_800B4DC8_curMonkey->posZ;
+            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], (UVec *)&nodePos);
+            D_800B4DC8_curMonkey->dest = nodePos;
+            pos.vx = D_800B4DC8_curMonkey->posX;
+            pos.vy = D_800B4DC8_curMonkey->posY;
+            pos.vz = D_800B4DC8_curMonkey->posZ;
             if ((D_800B4DC8_curMonkey->edgeFlags & 2) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->climbDir == 1) {
-                sp20.vy -= 0xC8;
+                pos.vy -= 0xC8;
             }
         }
     }
-    D_800B4DC8_curMonkey->destDist = Vec_DistanceXZV_8003475C(&sp20, &D_800B4DC8_curMonkey->dest);
-    D_800B4DC8_curMonkey->destDist2 = Vec_Distance_800346A4(&sp20, &D_800B4DC8_curMonkey->dest);
+    D_800B4DC8_curMonkey->destDist = Vec_DistanceXZV_8003475C(&pos, &D_800B4DC8_curMonkey->dest);
+    D_800B4DC8_curMonkey->destDist2 = Vec_Distance_800346A4(&pos, &D_800B4DC8_curMonkey->dest);
 }

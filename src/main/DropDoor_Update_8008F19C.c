@@ -9,62 +9,62 @@ extern RoomModel *D_800B4E24_roomModels;
 extern s32 Gimmick_ActorInBox_8008EC38(RoomObj *, s16, s16 *);
 extern void RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *);
 
-s32 DropDoor_Update_8008F19C(SpawnEntry *arg0) {
-    RoomObj *e;
+s32 DropDoor_Update_8008F19C(SpawnEntry *e) {
+    RoomObj *obj;
 
-    e = &D_800EC410_game.roomObjs[arg0->roomObj];
-    switch (arg0->state) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    switch (e->state) {
     case 3:
-        if (Gimmick_ActorInBox_8008EC38(e, 1, &arg0->unkE) != 0) {
-            arg0->state = 5;
+        if (Gimmick_ActorInBox_8008EC38(obj, 1, &e->unkE) != 0) {
+            e->state = 5;
         }
         break;
     case 5:
-        arg0->unk6 += 0x20;
-        if (arg0->unk6 == 0x80) {
-            RoomObj_PlaySurfaceSE_8008EBC4(e);
+        e->unk6 += 0x20;
+        if (e->unk6 == 0x80) {
+            RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
-        if (arg0->unk6 > e->sizeY) {
-            arg0->unk6 = e->sizeY;
-            if (arg0->type == 1) {
-                arg0->state = 0;
+        if (e->unk6 > obj->sizeY) {
+            e->unk6 = obj->sizeY;
+            if (e->type == 1) {
+                e->state = 0;
             } else {
-                arg0->state = 1;
+                e->state = 1;
             }
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].areaMask = 0;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         } else {
-            e->y -= 0x20;
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].posY -= 0x20;
+            obj->y -= 0x20;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].posY -= 0x20;
             }
         }
         break;
     case 0:
-        if (Gimmick_ActorInBox_8008EC38(e, 1, &arg0->unkE) == 0) {
-            arg0->state = 2;
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
+        if (Gimmick_ActorInBox_8008EC38(obj, 1, &e->unkE) == 0) {
+            e->state = 2;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
         break;
     case 2:
-        arg0->unk6 -= 0x20;
-        if (arg0->unk6 == (e->sizeY / 32 - 4) * 32) {
-            RoomObj_PlaySurfaceSE_8008EBC4(e);
+        e->unk6 -= 0x20;
+        if (e->unk6 == (obj->sizeY / 32 - 4) * 32) {
+            RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
-        if (arg0->unk6 < 0) {
-            arg0->unk6 = 0;
-            if (arg0->type == 1) {
-                arg0->state = 3;
+        if (e->unk6 < 0) {
+            e->unk6 = 0;
+            if (e->type == 1) {
+                e->state = 3;
             } else {
-                arg0->state = 4;
+                e->state = 4;
             }
         } else {
-            e->y += 0x20;
-            if (e->model >= 0) {
-                D_800B4E24_roomModels[e->model].posY += 0x20;
+            obj->y += 0x20;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].posY += 0x20;
             }
         }
         break;

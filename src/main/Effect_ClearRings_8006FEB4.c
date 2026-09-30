@@ -10,16 +10,16 @@ extern Struct800BAFC0 D_800BAFC0_rings;
 
 // Clears the 16 entries of D_800BAFC0_rings. Called by Effects_ClearPools_8006AA10.
 void Effect_ClearRings_8006FEB4(void) {
-    s32 var_v1;
+    s32 i;
     u8 *base;
-    Struct800BAFC0 *var_v0;
+    Struct800BAFC0 *p;
 
-    var_v1 = 0xF;
+    i = 0xF;
     base = (u8 *)&D_800BAFC0_rings;
-    var_v0 = (Struct800BAFC0 *)(base + 0x4EC);
+    p = (Struct800BAFC0 *)(base + 0x4EC);
     do {
-        var_v0->unk4A = 0;
-        var_v1 -= 1;
-        var_v0 -= 1;
-    } while (var_v1 >= 0);
+        p->unk4A = 0;
+        i -= 1;
+        p -= 1;
+    } while (i >= 0);
 }

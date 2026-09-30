@@ -31,20 +31,20 @@ extern void func_80028D50(void *);
 extern void func_80028CE0(void *);
 
 s32 Load_NowLoading_80011754(void) {
-    UnkRect sp10;
+    UnkRect rect;
     OtBuf *entry;
     s32 i;
 
-    sp10.x = 0;
-    sp10.y = 0;
-    sp10.w = 0x180;
-    sp10.h = 0x100;
-    func_80028870(&sp10, 0, 0, 0);
-    sp10.x = 0;
-    sp10.y = 0x100;
-    sp10.w = 0x180;
-    sp10.h = 0x100;
-    func_80028870(&sp10, 0, 0, 0);
+    rect.x = 0;
+    rect.y = 0;
+    rect.w = 0x180;
+    rect.h = 0x100;
+    func_80028870(&rect, 0, 0, 0);
+    rect.x = 0;
+    rect.y = 0x100;
+    rect.w = 0x180;
+    rect.h = 0x100;
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     Cd_ReadFile_800112E4(6, 0x80154000);
     Cd_Sync_8001256C(0);

@@ -3,8 +3,8 @@
 
 extern Game D_800EC410_game;
 
-s32 Pause_ButtonEnabled_800820C4(s32 arg0) {
-    switch (arg0) {
+s32 Pause_ButtonEnabled_800820C4(s32 button) {
+    switch (button) {
     case 2:
         return D_800EC410_game.stageKind != 0xF;
     case 3:

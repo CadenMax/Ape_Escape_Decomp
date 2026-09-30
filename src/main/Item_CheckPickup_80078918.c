@@ -36,7 +36,7 @@ extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void Collision_GetCenter_80077C88(s16 arg0, Obj80078918 *arg1, s16 *arg2);
 extern void Item_Collect_80078A78(s16 arg0);
 
-s32 Item_CheckPickup_80078918(s32 arg0, Arg80078918 *arg1) {
+s32 Item_CheckPickup_80078918(s32 arg0, Arg80078918 *item) {
     Node80078918 *node;
     Obj80078918 *obj;
     s16 *pos;
@@ -47,7 +47,7 @@ s32 Item_CheckPickup_80078918(s32 arg0, Arg80078918 *arg1) {
     pos = (s16 *)0x1F8000F0;
     t8 = 8;
     t13 = 13;
-    if (arg1->unk4->unk2C != 0) {
+    if (item->unk4->unk2C != 0) {
         return 0;
     }
     node = D_800B21B8_collisionHead;
@@ -57,9 +57,9 @@ s32 Item_CheckPickup_80078918(s32 arg0, Arg80078918 *arg1) {
             if (type == 1 || type == 2 || type == t8 || type == t13) {
                 obj = node->unk4;
                 Collision_GetCenter_80077C88(node->unk0, obj, pos);
-                if (Vec_Length_80046638(pos[0] - arg1->unk4->unk0, pos[1] - arg1->unk4->unk4, pos[2] - arg1->unk4->unk8) < obj->unk20 + arg1->unk4->unk20) {
-                    Item_Collect_80078A78(arg1->unk4->unk24);
-                    arg1->unk4->unk2C = (node->unk0 << 28) | (node->unk2 & 0xFFF);
+                if (Vec_Length_80046638(pos[0] - item->unk4->unk0, pos[1] - item->unk4->unk4, pos[2] - item->unk4->unk8) < obj->unk20 + item->unk4->unk20) {
+                    Item_Collect_80078A78(item->unk4->unk24);
+                    item->unk4->unk2C = (node->unk0 << 28) | (node->unk2 & 0xFFF);
                     return 0;
                 }
             }

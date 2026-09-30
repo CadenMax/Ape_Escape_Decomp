@@ -20,18 +20,18 @@ typedef struct {
     u8 unk1A8[0x7A0 - 0x1A8];
 } Unk80010720;
 
-s32 Card_ClearSlots_80010720(Unk80010720 *arg0) {
+s32 Card_ClearSlots_80010720(Unk80010720 *slots) {
     s32 i;
     s32 j;
-    s32 k;
+    s32 ofs;
 
     for (i = 0; i < 4; i++) {
-        arg0[i].unk180 = -1;
-        arg0[i].unk182 = 0;
+        slots[i].unk180 = -1;
+        slots[i].unk182 = 0;
         D_800A6CB0.unk4 = i + 0x6B;
-        k = i * 0x7A0;
+        ofs = i * 0x7A0;
         for (j = 0; j < 0x10; j++) {
-            *((j + k) + (u8 *)arg0 + 0x198) = ((u8 *)&D_800A6CB0)[j];
+            *((j + ofs) + (u8 *)slots + 0x198) = ((u8 *)&D_800A6CB0)[j];
         }
     }
     return 0;

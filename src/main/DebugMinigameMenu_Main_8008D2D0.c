@@ -47,15 +47,15 @@ extern void Cd_Manage_800125B8(void);
 // Result 3 plays cutscene D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx] and result 4
 // attract demo D_800B36DC_debugDemoIdx, but those rows are unreachable: the cursor wraps at 2.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {
-    Rect sp10;
+    Rect rect;
     u8 unused[8];
     s32 r;
     s32 v;
 
-    sp10 = D_800A6544;
+    rect = D_800A6544;
     Gfx_InitBuffers_8005D00C();
     func_80028370(1);
-    func_80028870(&sp10, 0, 0, 0);
+    func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;

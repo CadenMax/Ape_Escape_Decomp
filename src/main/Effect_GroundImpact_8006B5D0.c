@@ -16,25 +16,25 @@ extern void Camera_Shake_80048A20(s32 arg0);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 // Ground impact at (x, y, z) snapped to the ground height: emitter D_800B1CB4, Camera_Shake(1), 25 scattered effect 0x16.
-void Effect_GroundImpact_8006B5D0(s16 arg0, s16 arg1, s16 arg2) {
-    Vec8 sp18;
-    s16 y;
+void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
+    Vec8 pos;
+    s16 gy;
     s32 i;
 
-    y = Ground_GetHeight_80043420(arg0, arg1, arg2) - 0x10;
-    sp18.vx = arg0;
-    sp18.vy = y;
-    sp18.vz = arg2;
-    Effect_SpawnRings_800702E4(&sp18, &D_800B1CB4, 1, 4, 0);
+    gy = Ground_GetHeight_80043420(x, y, z) - 0x10;
+    pos.vx = x;
+    pos.vy = gy;
+    pos.vz = z;
+    Effect_SpawnRings_800702E4(&pos, &D_800B1CB4, 1, 4, 0);
     Camera_Shake_80048A20(1);
     i = 0x18;
     do {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.vx = arg0 + ((D_800AE9D0_rand1 >> 8) + 0xFF80);
+        pos.vx = x + ((D_800AE9D0_rand1 >> 8) + 0xFF80);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.vy = y + (D_800AE9D0_rand1 >> 10);
+        pos.vy = gy + (D_800AE9D0_rand1 >> 10);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        sp18.vz = arg2 + ((D_800AE9D0_rand1 >> 8) + 0xFF80);
-        Effect_Spawn_80069918(0x16, &sp18);
+        pos.vz = z + ((D_800AE9D0_rand1 >> 8) + 0xFF80);
+        Effect_Spawn_80069918(0x16, &pos);
     } while (--i >= 0);
 }

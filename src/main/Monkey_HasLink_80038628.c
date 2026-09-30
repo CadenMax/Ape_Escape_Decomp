@@ -10,7 +10,7 @@ typedef struct Entry {
 
 extern Entry *D_800B4DC0_monkeyNodes;
 
-s16 Monkey_HasLink_80038628(s16 id, s32 arg1) {
+s16 Monkey_HasLink_80038628(s16 id, s32 target) {
     u16 *p;
     u16 c;
     s32 i;
@@ -22,7 +22,7 @@ s16 Monkey_HasLink_80038628(s16 id, s32 arg1) {
 
     i = 0;
     if (n != 0) {
-        key = (s16)arg1;
+        key = (s16)target;
         p = D_800B4DC0_monkeyNodes[id].list;
         do {
             c = *p;

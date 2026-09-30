@@ -32,25 +32,25 @@ extern UnkArg80039E70 D_800F4CF0[];
 extern void *D_800EC418_gameOt;
 
 // Items_Draw's second model path: like Items_DrawModel_800846B0 but draws through Model_EnvMapUVsRigid_80016D80 / Model_DrawEnvMap_8001CE74 (the path Pause_DrawSpinModel uses); used for item types 3, 4, 5 and the coin pickup.
-void Items_DrawEnvModel_800847A8(s32 arg0, Unk800847A8 *arg1) {
-    MATRIX sp10;
+void Items_DrawEnvModel_800847A8(s32 model, Unk800847A8 *item) {
+    MATRIX mtx;
     UnkArg80039E70 *entry;
-    void *ptr;
+    void *verts;
 
-    Matrix_Identity_8004639C(&sp10);
-    sp10.t[0] = arg1->unk4;
-    sp10.t[1] = arg1->unk6;
-    sp10.t[2] = arg1->unk8;
-    Matrix_RotateY_80014770(arg1->unkB << 6, &sp10);
-    func_8002FF70(D_800E7980_viewMatrix, &sp10, &sp10);
-    entry = &D_800F4CF0[arg0];
+    Matrix_Identity_8004639C(&mtx);
+    mtx.t[0] = item->unk4;
+    mtx.t[1] = item->unk6;
+    mtx.t[2] = item->unk8;
+    Matrix_RotateY_80014770(item->unkB << 6, &mtx);
+    func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
+    entry = &D_800F4CF0[model];
     if (entry->unk0->unkA != 0) {
-        ptr = (void *)0x1F800080;
+        verts = (void *)0x1F800080;
     } else {
-        ptr = D_800E7DC0_projVerts;
+        verts = D_800E7DC0_projVerts;
     }
-    Model_ProjectRigid_800161E0(entry, &sp10, ptr);
+    Model_ProjectRigid_800161E0(entry, &mtx, verts);
     Model_EnvMapUVsRigid_80016D80(entry);
     *(u8 *)0x1F8003F4 = 2;
-    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, ptr, entry);
+    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, verts, entry);
 }

@@ -47,28 +47,28 @@ extern u8 D_800B213D;
 extern Tbl80071180 D_800B2140[];
 extern Obj80071180 D_800BB9E0_debris[];
 
-void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
-    Vec3s sp10;
+void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
+    Vec3s scale;
     Obj80071180 *p;
-    s32 val;
+    s32 groundY;
     s32 i;
 
-    val = Ground_GetHeight_80043420(arg0->x, arg0->y, arg0->z);
+    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
     i = 0;
     p = D_800BB9E0_debris;
     do {
         p->unk3C = 3;
         p->unk3D = 0;
-        p->unk30 = arg0->x + D_800B2140[i].unk0;
-        p->unk32 = arg0->y + D_800B2140[i].unk2;
-        p->unk34 = arg0->z + D_800B2140[i].unk4;
+        p->unk30 = pos->x + D_800B2140[i].unk0;
+        p->unk32 = pos->y + D_800B2140[i].unk2;
+        p->unk34 = pos->z + D_800B2140[i].unk4;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         p->unk36 = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->unk38 = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x5A;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         p->unk3A = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
-        p->unk3E = val;
+        p->unk3E = groundY;
         p->unk40 = arg1;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->unk28.x = (D_800AE9D0_rand1 >> 8) - 0x80;
@@ -77,10 +77,10 @@ void Effect_SpawnDebris_80071180(Vec3s *arg0, s32 arg1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->unk28.z = (D_800AE9D0_rand1 >> 8) - 0x80;
         p->unk20 = p->unk28;
-        sp10.x = D_800B2140[i].unk6;
-        sp10.y = D_800B2140[i].unk8;
-        sp10.z = D_800B2140[i].unkA;
-        Matrix_FromScale_800147F0(&sp10, p);
+        scale.x = D_800B2140[i].unk6;
+        scale.y = D_800B2140[i].unk8;
+        scale.z = D_800B2140[i].unkA;
+        Matrix_FromScale_800147F0(&scale, p);
         D_800B213D = (D_800B213D + 1) % 12;
         i++;
         p++;

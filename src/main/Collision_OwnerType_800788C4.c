@@ -15,17 +15,17 @@ typedef struct Arg788C4 {
 
 extern Node800B21B8 *D_800B21B8_collisionHead;
 
-s16 Collision_OwnerType_800788C4(Arg788C4 *arg0) {
+s16 Collision_OwnerType_800788C4(Arg788C4 *obj) {
     Node800B21B8 *node;
     Node800B21B8 *next;
 
-    if (arg0 == 0) {
+    if (obj == 0) {
         return -1;
     }
     node = D_800B21B8_collisionHead;
     while (node != 0) {
         next = node->unkC;
-        if (arg0->unk4C == node->unk2) {
+        if (obj->unk4C == node->unk2) {
             return node->unk0;
         }
         node = next;

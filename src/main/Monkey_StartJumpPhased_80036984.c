@@ -24,19 +24,19 @@ extern void Monkey_SolveJump_800364DC(void);
 extern void Monkey_SpawnFootEffect_80038F20(void);
 
 s32 Monkey_StartJumpPhased_80036984(void) {
-    Monkey *p;
-    s32 temp;
-    Unk16C *q;
+    Monkey *m;
+    s32 prevNode;
+    Unk16C *anim;
 
-    p = D_800B4DC8_curMonkey;
-    temp = p->nodeHistory[1];
-    p->animOfs = 3;
-    p->action = 0x2C;
-    p->avoidNode = temp;
-    Monkey_RestartAnim_800331D0(temp);
+    m = D_800B4DC8_curMonkey;
+    prevNode = m->nodeHistory[1];
+    m->animOfs = 3;
+    m->action = 0x2C;
+    m->avoidNode = prevNode;
+    Monkey_RestartAnim_800331D0(prevNode);
 
-    q = (Unk16C *)D_800B4DC8_curMonkey->animTable;
-    D_800B4DC8_curMonkey->animSpan = (q->unk112 - q->unk110) + 1;
+    anim = (Unk16C *)D_800B4DC8_curMonkey->animTable;
+    D_800B4DC8_curMonkey->animSpan = (anim->unk112 - anim->unk110) + 1;
     Monkey_RefreshNodeDest_800355FC(D_800B4DC8_curMonkey);
     Monkey_SolveJump_800364DC();
     Monkey_SpawnFootEffect_80038F20();

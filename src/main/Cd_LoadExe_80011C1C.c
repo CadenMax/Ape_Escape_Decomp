@@ -18,13 +18,13 @@ extern StructB7710 D_800B7710;
 extern void Cd_ReadSectors_800113CC(s8, s32, u32, void *);
 extern void Cd_Sync_8001256C(s32);
 
-// Reads the PS-X EXE header from HED file `arg0` (its first sector), copies the
-// exec info (+0x10) to *arg1, then reads the body to its load address.
-s32 Cd_LoadExe_80011C1C(s8 arg0, Struct3C *arg1) {
-    Cd_ReadSectors_800113CC(arg0, 0, 1, &D_800B7710);
+// Reads the PS-X EXE header from HED file `file` (its first sector), copies the
+// exec info (+0x10) to *exec, then reads the body to its load address.
+s32 Cd_LoadExe_80011C1C(s8 file, Struct3C *exec) {
+    Cd_ReadSectors_800113CC(file, 0, 1, &D_800B7710);
     Cd_Sync_8001256C(0);
-    *arg1 = D_800B7710.unk10;
-    Cd_ReadSectors_800113CC(arg0, 1, (arg1->unkC + 0x7FF) >> 11, (void *)arg1->unk8);
+    *exec = D_800B7710.unk10;
+    Cd_ReadSectors_800113CC(file, 1, (exec->unkC + 0x7FF) >> 11, (void *)exec->unk8);
     Cd_Sync_8001256C(0);
     return 0;
 }

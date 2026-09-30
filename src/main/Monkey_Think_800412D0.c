@@ -103,15 +103,15 @@ extern int Monkey_AnimId_80032EA4(void);
 // 13/16/19/58 -> MonkeyAct_LookStart_8003F1AC). D_800AEA20_monkeyActionInfo[action] holds
 // per-action flag bits (+4) consulted along the way.
 void Monkey_Think_800412D0(void) {
-    VECTOR v;
-    MATRIX m;
+    VECTOR nodePos;
+    MATRIX mat;
     SVECTOR sv2;
     SVECTOR sv;
     s32 flag;
     s32 t;
     s16 k;
     s32 q;
-    u8 st;
+    u8 act;
 
     if (D_800B4DC8_curMonkey->missileCooldown != 0) {
         D_800B4DC8_curMonkey->missileCooldown--;
@@ -298,9 +298,9 @@ void Monkey_Think_800412D0(void) {
                 Monkey_StartFall_80035D38();
                 break;
             }
-            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &v);
+            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
             D_800B4DC8_curMonkey->action = 6;
-            D_800B4DC8_curMonkey->dest = v;
+            D_800B4DC8_curMonkey->dest = nodePos;
             Monkey_RestartAnim_800331D0();
             break;
         case 64:
@@ -361,7 +361,7 @@ void Monkey_Think_800412D0(void) {
         Monkey_RestartAnim_800331D0();
     }
     if (!Monkey_IsJumping_80033C54() && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x400) &&
-        !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) && (st = D_800B4DC8_curMonkey->action, st != 0x1E) && st != 0x20 && (st < 0x2F || st > 0x30)) {
+        !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unk0 & 0x40) && (act = D_800B4DC8_curMonkey->action, act != 0x1E) && act != 0x20 && (act < 0x2F || act > 0x30)) {
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {
             if (func_80033A0C() && D_800B4DC8_curMonkey->action == 0x1A) {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(1);
@@ -448,8 +448,8 @@ skip:
         Monkeys_SelectNearest_800426E4();
     }
     if (D_800B4DC8_curMonkey->action != 9 && !Monkey_InNodeAnim_80033C00() && D_800B4DC8_curMonkey->action != 0x29 && D_800B4DC8_curMonkey->action != 0x2B) {
-        func_80030BF0(&D_800B4DC8_curMonkey->angVel, &m);
-        func_800300D0(&m, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
+        func_80030BF0(&D_800B4DC8_curMonkey->angVel, &mat);
+        func_800300D0(&mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
         func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
     D_800B4DC8_curMonkey->prevDir = D_800B4DC8_curMonkey->dir;

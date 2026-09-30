@@ -21,9 +21,9 @@ extern u8 D_800B4DC4;
 extern s32 func_80033A0C(void);
 extern s32 Monkey_LineOfSight_80040214(s32);
 
-s32 Monkey_DetectTarget_800405E4(u32 arg0) {
+s32 Monkey_DetectTarget_800405E4(u32 sector) {
     s32 k;
-    s32 x;
+    s32 angle;
     s32 flag;
     s32 ok;
     u32 v;
@@ -46,9 +46,9 @@ s32 Monkey_DetectTarget_800405E4(u32 arg0) {
             D_800B4DC8_curMonkey->flags.w |= 0x10000000;
         return 1;
         }
-        x = D_800B4DC8_curMonkey->targetAngle;
+        angle = D_800B4DC8_curMonkey->targetAngle;
         flag = 0;
-        switch (arg0) {
+        switch (sector) {
         case 0:
         default:
             flag = 1;
@@ -56,16 +56,16 @@ s32 Monkey_DetectTarget_800405E4(u32 arg0) {
             break;
         case 1:
             flag = 1;
-            ok = (x >= 0 && x < 0x239) || (x >= 0xDC8 && x < 0x1001);
+            ok = (angle >= 0 && angle < 0x239) || (angle >= 0xDC8 && angle < 0x1001);
             break;
         case 2:
-            ok = x >= 0x1C8 && x < 0x639;
+            ok = angle >= 0x1C8 && angle < 0x639;
             break;
         case 3:
-            ok = x >= 0x5C8 && x < 0xA39;
+            ok = angle >= 0x5C8 && angle < 0xA39;
             break;
         case 4:
-            ok = x >= 0x9C8 && x < 0xE39;
+            ok = angle >= 0x9C8 && angle < 0xE39;
             break;
         }
         if (ok) {

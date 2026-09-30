@@ -1,7 +1,7 @@
 /* Investigation: Archipelago's USA SPIKE_INVINCIBILITY_ADDR (0x8005E748)
  * maps to PAL 0x8005E778, inside this function, not to its entry. The retail
  * instruction is sh v0,0xE8(v1); the randomiser changes its offset to 0xE0.
- * This body subtracts arg0 from the signed halfword at D_800EC2A0_player+0xE8,
+ * This body subtracts n from the signed halfword at D_800EC2A0_player+0xE8,
  * clamps negative results to zero, then makes a call and writes other state.
  * Archipelago labels the low byte cookieAddress and the next byte
  * instakillAddress. PAL runtime: a Fossil Field enemy hit called this with 1
@@ -28,21 +28,21 @@ extern Struct800F4E70 D_800F4E70_hudPanels;
 
 extern void Hud_ShowCookies_8005E45C(s32);
 
-// Takes `arg0` cookies from Spike (the halfword D_800EC388_playerCookies). Traced on an enemy hit
+// Takes `n` cookies from Spike (the halfword D_800EC388_playerCookies). Traced on an enemy hit
 // in PCSX-Redux (docs/function-identification.md), and PlayerAct_Land calls it
 // with 1 for fall damage.
-void Player_Damage_8005E720(s32 arg0) {
-    s32 temp;
+void Player_Damage_8005E720(s32 n) {
+    s32 left;
 
-    if ((arg0 != 0) && (D_800EC410_game.level != 0x20) && (D_800EC410_game.level != 0x1F)) {
-        temp = D_800EC2A0_player.cookies - arg0;
-        if (temp >= 0) {
-            D_800EC2A0_player.cookies = temp;
+    if ((n != 0) && (D_800EC410_game.level != 0x20) && (D_800EC410_game.level != 0x1F)) {
+        left = D_800EC2A0_player.cookies - n;
+        if (left >= 0) {
+            D_800EC2A0_player.cookies = left;
         } else {
             D_800EC2A0_player.cookies = 0;
         }
         Hud_ShowCookies_8005E45C(1);
-        D_800F4E70_hudPanels.unk14 = arg0;
+        D_800F4E70_hudPanels.unk14 = n;
         D_800F4E70_hudPanels.unk16 = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;
         D_800EC2A0_player.hurtLatch = 1;

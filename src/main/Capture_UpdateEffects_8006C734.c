@@ -33,15 +33,15 @@ extern void Sound_PlaySE_800878D0(s32 arg0);
 void Capture_UpdateEffects_8006C734(void) {
     Vec8 pos;
     Vec8 v;
-    s32 t;
+    s32 timer;
     s32 i;
 
-    t = D_800BAE40.unk0;
-    if (t == 0) {
+    timer = D_800BAE40.unk0;
+    if (timer == 0) {
         return;
     }
     pos = D_800BAE40.pos;
-    if (t == 30) {
+    if (timer == 30) {
         for (i = 0; i < 3; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vx = (D_800AE9D0_rand1 >> 4) & 0xFF0;
@@ -58,16 +58,16 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x37);
     }
-    if (t == 18) {
+    if (timer == 18) {
         Sound_PlaySE_800878D0(0x38);
     }
-    if (t == 14) {
+    if (timer == 14) {
         Sound_PlaySE_800878D0(0x39);
     }
-    if (t == 5) {
+    if (timer == 5) {
         Effect_SpawnRings_800702E4(&pos, &D_800B1B18, 2, 3, 0);
     }
-    if (t == 1) {
+    if (timer == 1) {
         for (i = 0; i < 20; i++) {
             Effect_Spawn_80069918(0x29, &pos);
         }
@@ -80,6 +80,6 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x3C);
     }
-    t--;
-    D_800BAE40.unk0 = t;
+    timer--;
+    D_800BAE40.unk0 = timer;
 }

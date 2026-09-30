@@ -3,9 +3,9 @@
 
 extern s32 Camera_FocusFacing_80047380(CameraActor *arg0);
 
-void Camera_StartRecenter_80047674(CameraActor *arg0) {
-    Camera_FocusFacing_80047380(arg0);
-    arg0->recenterTimer = 0x18;
-    arg0->recenterYaw = arg0->yaw;
-    arg0->recenterTo = arg0->facing;
+void Camera_StartRecenter_80047674(CameraActor *cam) {
+    Camera_FocusFacing_80047380(cam);
+    cam->recenterTimer = 0x18;
+    cam->recenterYaw = cam->yaw;
+    cam->recenterTo = cam->facing;
 }

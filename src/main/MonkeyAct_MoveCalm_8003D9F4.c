@@ -27,13 +27,13 @@ extern void Monkey_StepTurnLerp_8003C588(void);
 extern void func_800300D0(void *a, void *b, void *c);
 
 void MonkeyAct_MoveCalm_8003D9F4(void) {
-    VECTOR sp10;
-    VECTOR sp20;
-    u32 temp;
-    s32 mode;
+    VECTOR pos0;
+    VECTOR pos1;
+    u32 clock;
+    s32 prevAction;
 
-    temp = D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id;
-    if ((temp % 3) == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
+    clock = D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id;
+    if ((clock % 3) == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
         if (func_800339AC() != 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 6) & 1) == 0) {
             Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
             Monkey_DecideAlert_80037570();
@@ -45,13 +45,13 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
     }
 
     if (Monkey_ReachedDest_8003518C() != 0) {
-        mode = D_800B4DC8_curMonkey->action;
+        prevAction = D_800B4DC8_curMonkey->action;
         if (D_800B4DC8_curMonkey->turnSteps > 0) {
             if (D_800B4DC8_curMonkey->action == 0x1A || D_800B4DC8_curMonkey->action == 0x35) {
-                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
-                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
-                D_800B4DC8_curMonkey->dest.vx = sp10.vx - sp20.vx;
-                D_800B4DC8_curMonkey->dest.vz = sp10.vz - sp20.vz;
+                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &pos0);
+                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &pos1);
+                D_800B4DC8_curMonkey->dest.vx = pos0.vx - pos1.vx;
+                D_800B4DC8_curMonkey->dest.vz = pos0.vz - pos1.vz;
             }
         }
         Monkey_SelectNode_8003B094(1, 0);
@@ -59,7 +59,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
         if (D_800B4DC8_curMonkey->action != 9) {
             Monkey_PlanTurn_8003C224();
         }
-        if (D_800B4DC8_curMonkey->action != mode) {
+        if (D_800B4DC8_curMonkey->action != prevAction) {
             return;
         }
     }

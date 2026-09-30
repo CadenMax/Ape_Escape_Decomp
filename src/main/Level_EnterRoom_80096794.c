@@ -34,16 +34,16 @@ extern void Sound_Reset_80086220(void);
 extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Level_MonkeyCount_800966CC(s32);
 
-s32 Level_EnterRoom_80096794(s32 arg0) {
+s32 Level_EnterRoom_80096794(s32 room) {
     s16 i;
     s16 j;
-    s32 n;
+    s32 firstRoom;
     Entry *tbl;
     u8 *hdr;
     u8 *p;
 
-    D_800EC410_game.stageKind = Room_Kind_80010CA4(arg0);
-    D_800EC410_game.level = Room_Level_80010CC0(arg0);
+    D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
+    D_800EC410_game.level = Room_Level_80010CC0(room);
     if (D_800EC410_game.exitReason.b == 1) {
         D_800EC410_game.monkeysCaught = 0;
         if (D_800EC410_game.gameMode == 0x13) {
@@ -61,8 +61,8 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
     Items_ClearCollected_80084894();
     Zako_ClearRoomKills_800509C4();
     Sound_Reset_80086220();
-    n = Level_FirstRoom_8009772C(D_800EC410_game.level);
-    if (n == arg0 && D_800EC410_game.level != 0x1F && D_800EC410_game.level != 0x20 && D_800EC410_game.level != 0x22 &&
+    firstRoom = Level_FirstRoom_8009772C(D_800EC410_game.level);
+    if (firstRoom == room && D_800EC410_game.level != 0x1F && D_800EC410_game.level != 0x20 && D_800EC410_game.level != 0x22 &&
         D_800EC410_game.level != 0x21 && D_800EC410_game.stageKind != 3) {
         hdr = (u8 *)0x80154000 + *(s32 *)0x801544CC;
         tbl = (Entry *)0x80102400;
@@ -87,7 +87,7 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
         } else {
             D_800EC410_game.levelCoins = tbl[D_800EC410_game.level].b3;
         }
-        if (n != 0x45) {
+        if (firstRoom != 0x45) {
             if (D_800EC410_game.gameMode == 0x13) {
                 for (i = 0; i < 12; i++) {
                     for (j = 0; j < 8; j++) {
@@ -122,7 +122,7 @@ s32 Level_EnterRoom_80096794(s32 arg0) {
             }
         }
         for (i = 0; i < 8; i++) {
-            D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[arg0 - Level_FirstRoom_8009772C(D_800EC410_game.level)][i];
+            D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[room - Level_FirstRoom_8009772C(D_800EC410_game.level)][i];
         }
         if (D_800EC410_game.gameMode == 0x13) {
             D_800EC410_game.clearStatus = 2;

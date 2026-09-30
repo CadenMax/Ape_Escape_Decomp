@@ -36,7 +36,7 @@ extern u8 *Model_EmitG4_80018624(void *, u8 *, void *);
 extern u8 *func_8001B3EC(void *, u8 *, void *);
 
 // Emits a model's polygons from projected vertices into an ordering table.
-void Model_EmitPrims_800180D8(void *arg0, u8 *p, void *arg2) {
+void Model_EmitPrims_800180D8(void *ot, u8 *p, void *arg2) {
     s32 code;
 
     code = p[3] & 0xFC;
@@ -44,37 +44,37 @@ void Model_EmitPrims_800180D8(void *arg0, u8 *p, void *arg2) {
     gte_ldGFC(0);
     gte_ldBFC(0);
     if (code == 0x24) {
-        p = Model_EmitFT3_8001980C(arg0, p, arg2);
+        p = Model_EmitFT3_8001980C(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x2C) {
-        p = Model_EmitFT4_8001A5B8(arg0, p, arg2);
+        p = Model_EmitFT4_8001A5B8(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x34) {
-        p = Model_EmitGT3_80019DFC(arg0, p, arg2);
+        p = Model_EmitGT3_80019DFC(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x3C) {
-        p = func_8001B3EC(arg0, p, arg2);
+        p = func_8001B3EC(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     gte_ldRFC(D_800EC060.r);
     gte_ldGFC(D_800EC060.g);
     gte_ldBFC(D_800EC060.b);
     if (code == 0x20) {
-        p = Model_EmitF3_80018EC0(arg0, p, arg2);
+        p = Model_EmitF3_80018EC0(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x28) {
-        p = Model_EmitF4_800191F8(arg0, p, arg2);
+        p = Model_EmitF4_800191F8(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x30) {
-        p = Model_EmitG3_80018270(arg0, p, arg2);
+        p = Model_EmitG3_80018270(ot, p, arg2);
         code = p[3] & 0xFC;
     }
     if (code == 0x38) {
-        Model_EmitG4_80018624(arg0, p, arg2);
+        Model_EmitG4_80018624(ot, p, arg2);
     }
 }

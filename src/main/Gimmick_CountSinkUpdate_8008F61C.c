@@ -31,45 +31,45 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
 // // Gimmick update: sinks the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
 s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
-    RoomObj *ent;
-    SpawnEntry *item;
+    RoomObj *obj;
+    SpawnEntry *e;
     s32 idx0;
     s32 idx1;
     s32 idx2;
     s32 idx3;
     s32 idx4;
     s32 sum;
-    s32 res;
+    s32 sfx;
 
     sum = 0;
-    ent = &D_800EC410_game.roomObjs[arg0->unk4];
+    obj = &D_800EC410_game.roomObjs[arg0->unk4];
     idx0 = arg0->unkE;
     if (idx0 >= 0) {
-        item = &D_800EC410_game.spawnEntries[idx0];
-        sum = item->count;
+        e = &D_800EC410_game.spawnEntries[idx0];
+        sum = e->count;
     }
     idx1 = arg0->unk10;
     if (idx1 >= 0) {
-        item = &D_800EC410_game.spawnEntries[idx1];
-        sum += item->count;
+        e = &D_800EC410_game.spawnEntries[idx1];
+        sum += e->count;
     }
 
-    if (ent->sizeY < sum) {
-        idx2 = ent->model;
+    if (obj->sizeY < sum) {
+        idx2 = obj->model;
         if (idx2 >= 0) {
             D_800B4E24_roomModels[idx2].areaMask = 0;
         }
         arg0->unk2 = 0;
     } else if (sum <= 0) {
         if (arg0->unk2 == 5) {
-            res = RoomObj_SurfaceSoundId_8005BBB8(ent->surface);
-            if (res >= 0) {
-                Sound_PlaySEAt_80087AF8(res, ent);
+            sfx = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
+            if (sfx >= 0) {
+                Sound_PlaySEAt_80087AF8(sfx, obj);
             }
         }
         arg0->unk2 = 3;
     } else {
-        idx3 = ent->model;
+        idx3 = obj->model;
         if (idx3 >= 0) {
             D_800B4E24_roomModels[idx3].areaMask = 0xFFFF;
         }
@@ -80,7 +80,7 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
         if (arg0->unk12 < 0) {
             arg0->unk12 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&ent->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&obj->baseX);
         }
     } else {
         if (arg0->unk12 >= 0) {
@@ -89,10 +89,10 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
         }
     }
 
-    idx4 = ent->model;
-    ent->y = ent->baseY - sum;
+    idx4 = obj->model;
+    obj->y = obj->baseY - sum;
     if (idx4 >= 0) {
-        D_800B4E24_roomModels[idx4].posY = ent->baseY - sum;
+        D_800B4E24_roomModels[idx4].posY = obj->baseY - sum;
     }
     return 0;
 }

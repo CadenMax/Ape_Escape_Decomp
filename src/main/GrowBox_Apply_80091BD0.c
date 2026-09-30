@@ -23,33 +23,33 @@ typedef struct Ctl80091AF8 {
 extern RoomModel *D_800B4E24_roomModels;
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 
-s32 GrowBox_Apply_80091BD0(Item80091950 *arg0, Ctl80091AF8 *arg1) {
-    SVECTOR sp10;
+s32 GrowBox_Apply_80091BD0(Item80091950 *obj, Ctl80091AF8 *e) {
+    SVECTOR scale;
     s16 type;
-    s32 tmp;
+    s32 size;
 
-    type = arg1->unk8;
+    type = e->unk8;
     if (type == 0) {
-        tmp = arg0->unk32 * (s16) arg1->unk6 / 4096;
-        arg0->unk6 = tmp;
-        sp10.vx = arg1->unk6;
-        sp10.vz = 0x1000;
-        sp10.vy = 0x1000;
+        size = obj->unk32 * (s16) e->unk6 / 4096;
+        obj->unk6 = size;
+        scale.vx = e->unk6;
+        scale.vz = 0x1000;
+        scale.vy = 0x1000;
     } else if (type == 1) {
-        sp10.vy = 0x1000;
-        sp10.vx = 0x1000;
-        sp10.vz = arg1->unk6;
-        tmp = arg0->unk36 * (s16) arg1->unk6 / 4096;
-        arg0->unkA = tmp;
+        scale.vy = 0x1000;
+        scale.vx = 0x1000;
+        scale.vz = e->unk6;
+        size = obj->unk36 * (s16) e->unk6 / 4096;
+        obj->unkA = size;
     } else {
-        sp10.vz = 0x1000;
-        sp10.vx = 0x1000;
-        sp10.vy = arg1->unk6;
-        tmp = arg0->unk34 * (s16) arg1->unk6 / 4096;
-        arg0->unk8 = tmp;
+        scale.vz = 0x1000;
+        scale.vx = 0x1000;
+        scale.vy = e->unk6;
+        size = obj->unk34 * (s16) e->unk6 / 4096;
+        obj->unk8 = size;
     }
-    if (arg0->unkE >= 0) {
-        Matrix_FromScale_800147F0(&sp10, (MATRIX *)D_800B4E24_roomModels[arg0->unkE].mtx);
+    if (obj->unkE >= 0) {
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->unkE].mtx);
     }
     return 0;
 }

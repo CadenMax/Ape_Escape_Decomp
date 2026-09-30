@@ -12,19 +12,19 @@ typedef struct Unk6A10 {
 extern Unk6A10 D_800E6A10_camShake;
 extern u16 D_800AE9D0_rand1;
 
-// Starts a camera shake of strength `arg0` (0..2; a weaker one does not override
+// Starts a camera shake of strength `level` (0..2; a weaker one does not override
 // a stronger one still running): random offsets in D_800E6A10_camShake for 10 /
 // 11 / 12 frames. 54 callers.
-void Camera_Shake_80048A20(s32 arg0) {
+void Camera_Shake_80048A20(s32 level) {
     u32 rnd;
 
-    if ((D_800E6A10_camShake.unk8 == 0) || (arg0 >= (s32)D_800E6A10_camShake.unk9)) {
-        D_800E6A10_camShake.unk9 = arg0;
-        if (arg0 == 1) {
+    if ((D_800E6A10_camShake.unk8 == 0) || (level >= (s32)D_800E6A10_camShake.unk9)) {
+        D_800E6A10_camShake.unk9 = level;
+        if (level == 1) {
             goto lab1;
         }
-        if (arg0 > 1) {
-            if (arg0 == 2) {
+        if (level > 1) {
+            if (level == 2) {
                 goto lab2;
             }
         }

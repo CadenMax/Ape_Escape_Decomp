@@ -12,11 +12,11 @@ extern Struct800E3940 D_800E3940_card;
 extern void Card_Request_80010000(s16 arg0, s32 arg1);
 
 s32 Card_Retry_800106C4(void) {
-    s16 temp;
+    s16 tries;
 
-    temp = D_800E3940_card.unk8 + 1;
-    D_800E3940_card.unk8 = temp;
-    if (temp >= 6) {
+    tries = D_800E3940_card.unk8 + 1;
+    D_800E3940_card.unk8 = tries;
+    if (tries >= 6) {
         D_800E3940_card.unk0 = -1;
         D_800E3940_card.unk8 = 0;
     } else {

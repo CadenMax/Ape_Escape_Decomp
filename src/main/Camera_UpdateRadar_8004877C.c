@@ -36,7 +36,7 @@ extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
 extern void func_80046990(void);
 extern void Radar_DrawMonkeyInfo_80060468(s32);
 
-void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
+void Camera_UpdateRadar_8004877C(CameraActor *cam) {
     Scratch *sp = (Scratch *)0x1F800000;
 
     if (D_800E69C8_camRadarView == 1) {
@@ -58,12 +58,12 @@ void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
                 Camera_StartFlash_80046998(3, 0xC8, -0x3C);
                 Sound_PlaySE_800878D0(4);
                 Camera_FocusRadarTarget_80047F00();
-                Camera_PlaceBehindSpike_80048D30(arg0, &sp->unk10, 0x333);
-                arg0->yaw = Math_AngleXZ_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
-                arg0->snap = 1;
-                arg0->dist = 0x460;
-                arg0->baseDist = 0x460;
-                arg0->recenterTimer = 0;
+                Camera_PlaceBehindSpike_80048D30(cam, &sp->unk10, 0x333);
+                cam->yaw = Math_AngleXZ_80046360(-(s16)sp->unk40, -(s16)sp->unk44);
+                cam->snap = 1;
+                cam->dist = 0x460;
+                cam->baseDist = 0x460;
+                cam->recenterTimer = 0;
             }
             break;
         case 1:
@@ -80,7 +80,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *arg0) {
     if (D_800E69C8_camRadarView == 1) {
         Camera_FocusRadarTarget_80047F00();
         sp->unk2C = Ground_GetHeight_80043420((s16)sp->unk10, (s16)sp->unk12, (s16)sp->unk14);
-        Camera_FollowStep_80049614(arg0, 1);
+        Camera_FollowStep_80049614(cam, 1);
         Radar_DrawMonkeyInfo_80060468(D_800B4E04_radarTarget);
     }
 }

@@ -18,14 +18,14 @@ typedef struct Struct800B4DB0 {
 extern Struct800B4DB0 *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
-s32 Monkey_AttackChance_80037088(s16 arg0) {
-    Monkey *p;
+s32 Monkey_AttackChance_80037088(s16 attack) {
+    Monkey *m;
 
-    p = D_800B4DC8_curMonkey;
-    if (p->unkD4 <= 0) {
-        return D_800B4DB0_monParams[p->id].unk20[arg0].unk0;
+    m = D_800B4DC8_curMonkey;
+    if (m->unkD4 <= 0) {
+        return D_800B4DB0_monParams[m->id].unk20[attack].unk0;
     }
-    if (arg0 == 7) {
-        return D_800B4DB0_monParams[p->id].unk58 * 100;
+    if (attack == 7) {
+        return D_800B4DB0_monParams[m->id].unk58 * 100;
     }
 }

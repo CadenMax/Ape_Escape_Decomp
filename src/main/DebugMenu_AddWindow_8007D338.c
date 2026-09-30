@@ -43,32 +43,32 @@ extern Struct800F5330 D_800F5330_debugWindows[];
 extern s32 DebugMenu_TextLen_8007D30C(void *);
 
 // Opens a debug-menu window {x, y, items} and returns its index.
-s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
-    Struct800F5330 *p;
+s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *def) {
+    Struct800F5330 *win;
     Struct7D338Item *item;
     s32 max;
     s32 w;
     s16 h;
     s32 q;
 
-    item = arg0->unk4;
+    item = def->unk4;
     max = 0;
     if (D_800BF020_debugWindowCount >= 6) {
         return -1;
     }
-    p = &D_800F5330_debugWindows[D_800BF020_debugWindowCount];
-    p->hdr = *arg0;
-    p->unkC = 1;
-    p->unkD = 2;
-    p->unk18 = 0x11;
-    p->unk1A = 0xF;
-    p->unk1E = -1;
-    p->unkF = -1;
-    p->unk12 = 0;
-    p->unk10 = 0;
-    p->unk1F = 0;
-    p->unk1C = 0x5C2;
-    p->unkE = 0;
+    win = &D_800F5330_debugWindows[D_800BF020_debugWindowCount];
+    win->hdr = *def;
+    win->unkC = 1;
+    win->unkD = 2;
+    win->unk18 = 0x11;
+    win->unk1A = 0xF;
+    win->unk1E = -1;
+    win->unkF = -1;
+    win->unk12 = 0;
+    win->unk10 = 0;
+    win->unk1F = 0;
+    win->unk1C = 0x5C2;
+    win->unkE = 0;
     while (item->unk0 != 0) {
         w = DebugMenu_TextLen_8007D30C(item->unk4);
         if (item->unk0 & 0x6000) {
@@ -77,31 +77,31 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0) {
         if (max < w) {
             max = w;
         }
-        if (p->unkF == -1 && (item->unk0 & 0x8000)) {
-            p->unkF = p->unkE;
+        if (win->unkF == -1 && (item->unk0 & 0x8000)) {
+            win->unkF = win->unkE;
         }
         item++;
-        p->unkE++;
+        win->unkE++;
     }
-    if (p->unkF == -1) {
-        p->unkC = 2;
+    if (win->unkF == -1) {
+        win->unkC = 2;
     } else {
-        p->unk18 += 0x12;
+        win->unk18 += 0x12;
         D_800BF022 = D_800BF020_debugWindowCount;
     }
-    p->unk22 = p->hdr.unk0 + p->unk18;
-    p->unk24 = p->hdr.unk2 + p->unk1A;
-    p->unk8 = p->unk18 + (max + 1) * 8;
-    h = (p->unk1A + p->unkE * 5) * 2 - 5;
-    p->unkA = h;
-    if (p->hdr.unk2 + h >= 0xF0) {
-        p->hdr.unk2 -= (p->hdr.unk2 + h) - 0xE8;
+    win->unk22 = win->hdr.unk0 + win->unk18;
+    win->unk24 = win->hdr.unk2 + win->unk1A;
+    win->unk8 = win->unk18 + (max + 1) * 8;
+    h = (win->unk1A + win->unkE * 5) * 2 - 5;
+    win->unkA = h;
+    if (win->hdr.unk2 + h >= 0xF0) {
+        win->hdr.unk2 -= (win->hdr.unk2 + h) - 0xE8;
     }
-    p->unk14 = 0;
-    q = p->unkA / 4;
-    p->unk16 = q;
+    win->unk14 = 0;
+    q = win->unkA / 4;
+    win->unk16 = q;
     if (q < 0x10) {
-        p->unk16 = 0x10;
+        win->unk16 = 0x10;
     }
     D_800BF020_debugWindowCount++;
     return D_800BF020_debugWindowCount - 1;

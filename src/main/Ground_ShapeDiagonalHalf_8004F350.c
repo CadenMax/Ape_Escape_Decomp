@@ -19,7 +19,7 @@ extern s32 D_800AF3D0_groundSlopeZ;
 extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 
 // D_800AF260_groundShapes shapes 0x26-0x29: inside the box and func_80077518(shape | D_800A4ED0[shape - 0x26]) <= 0 -> height box[1], slope 0 (probably a diagonal half-tile)
-s32 Ground_ShapeDiagonalHalf_8004F350(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32 *arg3) {
+s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, Struct6 *box, VECTOR *pos, s32 *height) {
     Struct10 sp10;
     u8 sp20[16];
     SVECTOR sp30;
@@ -27,27 +27,27 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 arg0, Struct6 *arg1, VECTOR *arg2, s32
 
     sp10 = D_800A4ED0;
     p = (u8 *)&sp10;
-    *arg3 = 0;
-    if (arg2->vx < -arg1->unk0) {
+    *height = 0;
+    if (pos->vx < -box->unk0) {
         return 0;
     }
-    if (arg2->vx > arg1->unk0) {
+    if (pos->vx > box->unk0) {
         return 0;
     }
-    if (arg2->vz < -arg1->unk4) {
+    if (pos->vz < -box->unk4) {
         return 0;
     }
-    if (arg2->vz > arg1->unk4) {
+    if (pos->vz > box->unk4) {
         return 0;
     }
     sp30.vz = 0;
     sp30.vy = 0;
     sp30.vx = 0;
-    if (Collision_DiagonalDistance_80077518(arg0 | *(s32 *)(p + ((arg0 - 0x26) << 2)), arg2, &sp30, sp20) > 0) {
+    if (Collision_DiagonalDistance_80077518(shape | *(s32 *)(p + ((shape - 0x26) << 2)), pos, &sp30, sp20) > 0) {
         return 0;
     }
     D_800AF3CC_groundSlopeX = 0;
     D_800AF3D0_groundSlopeZ = 0;
-    *arg3 = arg1->unk2;
+    *height = box->unk2;
     return 1;
 }

@@ -37,34 +37,34 @@ extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 
 // // Follow camera while Spike rides the boat (playerMode 3, kind-2 stage object): orbits him at dist -> 0x464, d-pad left/right or his facing turn it, up/down raise/lower; eases with Camera_EaseAt(8,8,8) / Camera_EaseEye(5,8,5)
-void Camera_FollowBoat_8004B61C(Unk8004B61C *arg0) {
+void Camera_FollowBoat_8004B61C(Unk8004B61C *cam) {
     Scratch *sp = (Scratch *)0x1F800000;
 
     sp->unk10 = D_800EC2A0_player.posX;
     sp->unk12 = D_800EC2A0_player.posY - 0x80;
     sp->unk14 = D_800EC2A0_player.posZ;
-    arg0->unk38 = (arg0->unk38 + 0x464) / 2;
-    Camera_FocusFacing_80047380(arg0);
+    cam->unk38 = (cam->unk38 + 0x464) / 2;
+    Camera_FocusFacing_80047380(cam);
     if ((D_800E5538_padHeld & 0xA000) == 0) {
         if (sp->unk74 < -0xB6) {
-            arg0->unk40 = (arg0->unk40 + 0x1016) % 0x1000;
+            cam->unk40 = (cam->unk40 + 0x1016) % 0x1000;
         } else if (sp->unk74 >= 0xB7) {
-            arg0->unk40 = (arg0->unk40 + 0xFEA) % 0x1000;
+            cam->unk40 = (cam->unk40 + 0xFEA) % 0x1000;
         }
     } else {
         if (D_800E5538_padHeld & 0x8000) {
-            arg0->unk40 = (arg0->unk40 + 0xFC8) % 0x1000;
+            cam->unk40 = (cam->unk40 + 0xFC8) % 0x1000;
         }
         if (D_800E5538_padHeld & 0x2000) {
-            arg0->unk40 = (arg0->unk40 + 0x1038) % 0x1000;
+            cam->unk40 = (cam->unk40 + 0x1038) % 0x1000;
         }
     }
     sp->unk8 = sp->unk10;
     sp->unkA = sp->unk12;
     sp->unkC = sp->unk14;
-    sp->unk0 = sp->unk10 + ((func_8002FC40(arg0->unk40) * arg0->unk38) >> 12);
+    sp->unk0 = sp->unk10 + ((func_8002FC40(cam->unk40) * cam->unk38) >> 12);
     sp->unk2 = sp->unk12 - 0x1E0;
-    sp->unk4 = sp->unk14 + ((func_8002FB70(arg0->unk40) * arg0->unk38) >> 12);
+    sp->unk4 = sp->unk14 + ((func_8002FB70(cam->unk40) * cam->unk38) >> 12);
     if (D_800E53E0_pad.held & 0x4000) {
         sp->unk2 += 0x180;
     }
@@ -72,6 +72,6 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *arg0) {
         sp->unk2 -= 0x200;
         sp->unkA += 0x100;
     }
-    Camera_EaseAt_80047578(arg0, 8, 8, 8);
-    Camera_EaseEye_80047484(arg0, 5, 8, 5);
+    Camera_EaseAt_80047578(cam, 8, 8, 8);
+    Camera_EaseEye_80047484(cam, 5, 8, 5);
 }

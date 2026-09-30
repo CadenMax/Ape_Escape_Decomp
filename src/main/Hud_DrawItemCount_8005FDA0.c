@@ -35,19 +35,19 @@ extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
 // // Counter of Game.unk8170 (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.unk2 with SE 0x7A, plus the spinning model D_800F4DE0; returns 1 after 0x5B frames. Hud_DrawItemCounter_80095A04, Pause_Run.
 s32 Hud_DrawItemCount_8005FDA0(void) {
-    Vec4h sp10;
+    Vec4h pos;
     Vec4h sp18;
-    Vec4h sp20;
+    Vec4h rot;
     Unk800A5AF0 sp28;
-    s32 var_s4;
+    s32 timer;
     s32 sec;
     s32 tens;
     s32 now;
     s32 base;
-    s32 var_s3;
-    s32 var_s2;
+    s32 y0;
+    s32 y1;
 
-    var_s4 = D_800F4E70_hudPanels.unk0;
+    timer = D_800F4E70_hudPanels.unk0;
     if (D_800F4E70_hudPanels.unk2 != 0) {
         D_800F4E70_hudPanels.unk3--;
         if (D_800F4E70_hudPanels.unk3 == 0) {
@@ -63,35 +63,35 @@ s32 Hud_DrawItemCount_8005FDA0(void) {
     base = D_800F4E72 - 0x64;
     sec = (now - base) % 100;
 
-    if (var_s4 >= 0x5B) {
+    if (timer >= 0x5B) {
         return 1;
     }
-    if (var_s4 >= 0x51) {
-        var_s3 = 0x1E - ((var_s4 - 0x50) * 4);
-        var_s2 = var_s3;
-    } else if (var_s4 >= 0xF) {
-        var_s3 = 0x1E;
-        var_s2 = var_s3;
+    if (timer >= 0x51) {
+        y0 = 0x1E - ((timer - 0x50) * 4);
+        y1 = y0;
+    } else if (timer >= 0xF) {
+        y0 = 0x1E;
+        y1 = y0;
     } else {
-        var_s3 = D_800B02E0[var_s4 + 2];
-        var_s2 = D_800B02E0[var_s4];
+        y0 = D_800B02E0[timer + 2];
+        y1 = D_800B02E0[timer];
     }
 
     tens = sec / 10;
-    var_s4++;
-    Hud_DrawDigit_8005F7A0(0xA6, var_s3 + 8, tens);
-    Hud_DrawDigit_8005F7A0(0xBA, var_s2 + 8, sec - (tens * 10));
+    timer++;
+    Hud_DrawDigit_8005F7A0(0xA6, y0 + 8, tens);
+    Hud_DrawDigit_8005F7A0(0xBA, y1 + 8, sec - (tens * 10));
 
-    func_800A3820(&sp10, 0, 8);
-    sp10.unk0 = 0x96;
-    sp10.unk2 = var_s3 + 0x16;
-    sp10.unk4 = 0x148;
-    func_800A3820(&sp20, 0, 8);
+    func_800A3820(&pos, 0, 8);
+    pos.unk0 = 0x96;
+    pos.unk2 = y0 + 0x16;
+    pos.unk4 = 0x148;
+    func_800A3820(&rot, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
-    sp20.unk2 = D_800EC410_game.frame << 5;
-    sp18 = sp20;
+    rot.unk2 = D_800EC410_game.frame << 5;
+    sp18 = rot;
     sp28 = D_800A5AF0;
-    Model_DrawScreen_800207D4(&D_800F4DE0, &sp10, &sp18, &sp28);
-    D_800F4E70_hudPanels.unk0 = var_s4;
+    Model_DrawScreen_800207D4(&D_800F4DE0, &pos, &sp18, &sp28);
+    D_800F4E70_hudPanels.unk0 = timer;
     return 0;
 }

@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_GetInfo_8005B7DC(s16 arg0, OutVec *arg1) {
+s32 Gimmick_GetInfo_8005B7DC(s16 idx, OutVec *out) {
     s32 i;
     s32 total;
 
@@ -25,11 +25,11 @@ s32 Gimmick_GetInfo_8005B7DC(s16 arg0, OutVec *arg1) {
     for (i = 0; i < D_800EC410_game.spawnGroupCount; i++) {
         total += ((EntryA *)D_800EC410_game.spawnGroups)[i].unk0;
     }
-    if (arg0 >= total) {
+    if (idx >= total) {
         return -1;
     }
-    arg1->unk0 = D_800EC410_game.spawnEntries[arg0].type;
-    arg1->unk2 = D_800EC410_game.spawnEntries[arg0].state;
-    arg1->unk4 = D_800EC410_game.spawnEntries[arg0].roomObj;
+    out->unk0 = D_800EC410_game.spawnEntries[idx].type;
+    out->unk2 = D_800EC410_game.spawnEntries[idx].state;
+    out->unk4 = D_800EC410_game.spawnEntries[idx].roomObj;
     return 0;
 }

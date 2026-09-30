@@ -25,7 +25,7 @@ extern StructB *D_800B2194_collisionPos;
 extern s32 Collision_OverlapsHeight_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
 // Grid-cell shapes 1 and 5 (D_800B21C0_gridShapeFns): thin wall through the cell centre along x or z (orientation from bits 0xC00, or the side of the diagonal), pushes to radius + 0xC.
-s32 Collision_ShapeCentreWall_80075FA8(StructA *arg0, StructC *arg1, StructC *arg2) {
+s32 Collision_ShapeCentreWall_80075FA8(StructA *wall, StructC *query, StructC *out) {
     s32 r;
     s32 flags;
     s32 dx;
@@ -33,13 +33,13 @@ s32 Collision_ShapeCentreWall_80075FA8(StructA *arg0, StructC *arg1, StructC *ar
     s32 mode;
     s32 dist;
 
-    r = arg1->unk0;
-    flags = arg1->unk4;
-    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, arg1->unk8, arg0->unk2, arg0->unk8) == 0) {
+    r = query->unk0;
+    flags = query->unk4;
+    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, wall->unk2, wall->unk8) == 0) {
         return 0;
     }
-    dz = D_800B2194_collisionPos->unk8 - arg0->unk4;
-    dx = D_800B2194_collisionPos->unk0 - arg0->unk0;
+    dz = D_800B2194_collisionPos->unk8 - wall->unk4;
+    dx = D_800B2194_collisionPos->unk0 - wall->unk0;
     if ((flags & 0xF000) == 0x1000) {
         mode = 2;
         if (flags & 0xC00) {
@@ -66,35 +66,35 @@ s32 Collision_ShapeCentreWall_80075FA8(StructA *arg0, StructC *arg1, StructC *ar
         }
     }
     if (mode == 1) {
-        if (r + 0xC >= dx && dx >= -(r + 0xC) && arg0->unkA >= dz && dz >= -arg0->unkA) {
+        if (r + 0xC >= dx && dx >= -(r + 0xC) && wall->unkA >= dz && dz >= -wall->unkA) {
             if (dx > 0) {
-                arg2->unk0 = (r + 0xC) - dx;
+                out->unk0 = (r + 0xC) - dx;
             } else {
-                arg2->unk0 = -(r + 0xC) - dx;
+                out->unk0 = -(r + 0xC) - dx;
             }
         } else {
             return 0;
         }
     } else if (mode == 2) {
-        if (r + 0xC >= dz && dz >= -(r + 0xC) && arg0->unk6 >= dx && dx >= -arg0->unk6) {
+        if (r + 0xC >= dz && dz >= -(r + 0xC) && wall->unk6 >= dx && dx >= -wall->unk6) {
             if (dz > 0) {
-                arg2->unk8 = (r + 0xC) - dz;
+                out->unk8 = (r + 0xC) - dz;
             } else {
-                arg2->unk8 = -(r + 0xC) - dz;
+                out->unk8 = -(r + 0xC) - dz;
             }
         } else {
             return 0;
         }
     } else if (mode == 3) {
         if (dx > 0) {
-            arg2->unk0 = (r + 0xC) - dx;
+            out->unk0 = (r + 0xC) - dx;
         } else {
-            arg2->unk0 = -(r + 0xC) - dx;
+            out->unk0 = -(r + 0xC) - dx;
         }
         if (dz > 0) {
-            arg2->unk8 = (r + 0xC) - dz;
+            out->unk8 = (r + 0xC) - dz;
         } else {
-            arg2->unk8 = -(r + 0xC) - dz;
+            out->unk8 = -(r + 0xC) - dz;
         }
     }
     return mode;

@@ -33,9 +33,9 @@ extern s32 func_8002FC40(s32);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_MarkBlockedLinks_80038074(s16);
 
-s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
+s32 Monkey_StepTowardGoal_80038140(s32 force) {
     s16 list[52];
-    SVECTOR vec;
+    SVECTOR toTarget;
     s32 speed;
     s32 a;
     s32 i;
@@ -43,9 +43,9 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
     s16 best;
     s16 bestIdx;
     s16 bestId;
-    s16 id;
+    s16 link;
     s16 own;
-    s32 v;
+    s32 val;
 
     if (func_80033A0C()) {
         return Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB);
@@ -62,21 +62,21 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
     if (Monkey_IsSwimming_80033C20()) {
         speed <<= 1;
     }
-    vec.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    vec.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    vec.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    toTarget.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    toTarget.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
     best = -10000;
     bestIdx = -1;
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
     cnt = 0;
     for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
-        id = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
-        if (id != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
-            list[cnt++] = id;
-            if (D_800B4DC0_monkeyNodes[id].unk14[D_800B4DC8_curMonkey->nearSlot] > best) {
-                best = D_800B4DC0_monkeyNodes[id].unk14[D_800B4DC8_curMonkey->nearSlot];
+        link = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
+        if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
+            list[cnt++] = link;
+            if (D_800B4DC0_monkeyNodes[link].unk14[D_800B4DC8_curMonkey->nearSlot] > best) {
+                best = D_800B4DC0_monkeyNodes[link].unk14[D_800B4DC8_curMonkey->nearSlot];
                 bestIdx = i;
-                bestId = id;
+                bestId = link;
             }
         }
     }
@@ -87,7 +87,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
         }
         return -1;
     }
-    if (own < best || (s16)arg0 != 0) {
+    if (own < best || (s16)force != 0) {
         if (bestIdx >= 0) {
             if (D_800B4DC8_curMonkey->alerted == 0 || func_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
                 D_800B4DC8_curMonkey->nodeScore[bestIdx] < speed) {
@@ -95,12 +95,12 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
             }
         }
         for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].unkB; i++) {
-            id = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
-            if (id != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
-                v = D_800B4DC0_monkeyNodes[id].unk14[D_800B4DC8_curMonkey->nearSlot];
-                if (own < v || (best == 0 && own == 0 && v == 0)) {
+            link = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
+            if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
+                val = D_800B4DC0_monkeyNodes[link].unk14[D_800B4DC8_curMonkey->nearSlot];
+                if (own < val || (best == 0 && own == 0 && val == 0)) {
                     if (D_800B4DC8_curMonkey->alerted == 0 || D_800B4DC8_curMonkey->nodeScore[i] < speed) {
-                        return id;
+                        return link;
                     }
                 }
             }

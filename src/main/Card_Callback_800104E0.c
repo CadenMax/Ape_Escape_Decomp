@@ -13,10 +13,10 @@ extern void Card_Request_80010000(s16 arg0, s32 arg1);
 extern s32 Card_Retry_800106C4(void);
 extern void func_8002139C(void);
 
-void Card_Callback_800104E0(s32 arg0, u32 arg1) {
-    switch (arg0) {
+void Card_Callback_800104E0(s32 op, u32 result) {
+    switch (op) {
     case 1:
-        switch (arg1) {
+        switch (result) {
         case 0:
             D_800E3940_card.unk0 = 0;
             break;
@@ -38,7 +38,7 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
         }
         break;
     case 2:
-        switch (arg1) {
+        switch (result) {
         case 0:
             D_800E3940_card.unk0 = 0;
             break;
@@ -64,7 +64,7 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
         break;
     case 3:
     case 5:
-        switch (arg1) {
+        switch (result) {
         case 0:
             D_800E3940_card.unk0 = 0;
             func_8002139C();
@@ -91,7 +91,7 @@ void Card_Callback_800104E0(s32 arg0, u32 arg1) {
         break;
     case 4:
     case 6:
-        switch (arg1) {
+        switch (result) {
         case 0:
             D_800E3940_card.unk0 = 0;
             func_8002139C();

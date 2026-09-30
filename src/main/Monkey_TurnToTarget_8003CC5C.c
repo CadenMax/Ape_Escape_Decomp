@@ -21,9 +21,9 @@ extern s32 Math_Angle_800349D4(s32, s32);
 extern void func_80030FC0(SVECTOR *, MATRIX *);
 extern void func_800300D0(MATRIX *, MATRIX *, MATRIX *);
 
-void Monkey_TurnToTarget_8003CC5C(s32 arg0) {
-    SVECTOR sp10;
-    MATRIX sp18;
+void Monkey_TurnToTarget_8003CC5C(s32 step) {
+    SVECTOR rot;
+    MATRIX mat;
     s32 ang;
     s32 diff;
 
@@ -31,18 +31,18 @@ void Monkey_TurnToTarget_8003CC5C(s32 arg0) {
     ang = -Math_Angle_800349D4(D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ,
                          D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX);
     diff = -Math_Angle_800349D4(D_800B4DC8_curMonkey->dir.vz, D_800B4DC8_curMonkey->dir.vx) - ang;
-    if (abs(diff) >= arg0 + 0x2D) {
+    if (abs(diff) >= step + 0x2D) {
         if (diff < 0) {
-            sp10.vx = 0;
-            sp10.vy = arg0;
-            sp10.vz = 0;
+            rot.vx = 0;
+            rot.vy = step;
+            rot.vz = 0;
         } else {
-            sp10.vx = 0;
-            sp10.vy = -arg0;
-            sp10.vz = 0;
+            rot.vx = 0;
+            rot.vy = -step;
+            rot.vz = 0;
         }
-        func_80030FC0(&sp10, &sp18);
-        func_800300D0(&sp18, (MATRIX *)&D_800B4DC8_curMonkey->dir,
+        func_80030FC0(&rot, &mat);
+        func_800300D0(&mat, (MATRIX *)&D_800B4DC8_curMonkey->dir,
                       (MATRIX *)&D_800B4DC8_curMonkey->dir);
     }
 }

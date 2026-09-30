@@ -77,19 +77,19 @@ extern void Monkey_TurnToTarget_8003CC5C(s32);
 #define FLAG3(st) ((D_800AEA20_monkeyActionInfo[st].unk4 >> 3) & 1)
 
 void MonkeyAct_InPlace_8003DC9C(void) {
-    VECTOR sp10;
-    VECTOR sp20;
+    VECTOR pos0;
+    VECTOR pos1;
     Monkey *q1;
     Monkey *q7;
     Surface *s2, *s5, *s8, *s9;
     u32 fl5, fl8, fl9;
-    s32 n2, st4, st6, st10;
+    s32 objIdx, st4, st6, st10;
     u8 c;
     s32 st3;
     Monkey *pq;
     Surface *s;
     Zone *z;
-    s32 n;
+    s32 lostCount;
     s32 st;
     u32 fl;
     Monkey **pp;
@@ -107,8 +107,8 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             D_800B4DC8_curMonkey->alerted = 1;
             D_800B4DC8_curMonkey->flags.b[1] = 0;
         } else {
-            n = p->flags.b[1];
-            if (n >= Monkey_LostSightLimit_80033020()) {
+            lostCount = p->flags.b[1];
+            if (lostCount >= Monkey_LostSightLimit_80033020()) {
                 D_800B4DC8_curMonkey->alerted = 0;
                 D_800B4DC8_curMonkey->flags.b[1] = 0;
             } else if (D_800AEC40_monkeyClock % 300 == 0 && Monkey_DetectTarget_800405E4(1) == 0) {
@@ -139,20 +139,20 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             } else {
                 Monkey *p4;
                 Monkey *p5;
-                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
-                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
+                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &pos1);
+                Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &pos0);
                 p4 = D_800B4DC8_curMonkey;
-                p4->dest.vx = sp10.vx;
-                p4->dest.vy = sp10.vy;
-                p4->dest.vz = sp10.vz;
-                p4->dir.vx = sp10.vx - sp20.vx;
+                p4->dest.vx = pos0.vx;
+                p4->dest.vy = pos0.vy;
+                p4->dest.vz = pos0.vz;
+                p4->dir.vx = pos0.vx - pos1.vx;
                 p4->dir.vy = 0;
-                p4->dir.vz = sp10.vz - sp20.vz;
+                p4->dir.vz = pos0.vz - pos1.vz;
                 func_80030200((SVECTOR *)&p4->dir, (SVECTOR *)&p4->dir);
                 p5 = D_800B4DC8_curMonkey;
-                p5->posX = sp20.vx;
-                p5->posY = sp20.vy + 0x32;
-                p5->posZ = sp20.vz;
+                p5->posX = pos1.vx;
+                p5->posY = pos1.vy + 0x32;
+                p5->posZ = pos1.vz;
                 if (!(p5->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[p5->nodeHistory[0]].flags & 0x400)) {
                     D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(p5->posY, p5->posY - 0x32, p5->posZ);
                 }
@@ -164,14 +164,14 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 Monkey_RestartAnim_800331D0();
             }
         } else if (p2->action == 0x2A) {
-            s16 y;
-            s32 m;
-            m = p2->hopCount;
-            p2->posY = p2->hopBaseY - m * 100 + m * 4 * m;
+            s16 ground;
+            s32 hop;
+            hop = p2->hopCount;
+            p2->posY = p2->hopBaseY - hop * 100 + hop * 4 * hop;
             p2->hopCount++;
             q1 = D_800B4DC8_curMonkey;
-            y = Ground_GetHeight_80043420(q1->posX, q1->posY, q1->posZ);
-            if (y < q1->posY) {
+            ground = Ground_GetHeight_80043420(q1->posX, q1->posY, q1->posZ);
+            if (ground < q1->posY) {
                 Monkey_SetAction_80033240(0x2B);
                 D_800B4DC8_curMonkey->dir.vx = 0x1000;
                 D_800B4DC8_curMonkey->dir.vy = 0;
@@ -179,7 +179,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 D_800B4DC8_curMonkey->angVel.vx = 0;
                 D_800B4DC8_curMonkey->angVel.vy = 0;
                 D_800B4DC8_curMonkey->angVel.vz = 0;
-                D_800B4DC8_curMonkey->posY = y;
+                D_800B4DC8_curMonkey->posY = ground;
             }
             if (Monkey_ActionRunning_80033A5C() == 0) {
                 Monkey_RestartAnim_800331D0();
@@ -196,10 +196,10 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
     } else {
         if (D_800B4DC0_monkeyNodes[p->nodeHistory[0]].flags & 0x40) {
-            n2 = D_800B4DC0_monkeyNodes[p->nodeHistory[0]].unk10;
-            p->posX = D_800EC410_game.roomObjs[n2].x;
-            p->posY = D_800EC410_game.roomObjs[n2].y;
-            p->posZ = D_800EC410_game.roomObjs[n2].z;
+            objIdx = D_800B4DC0_monkeyNodes[p->nodeHistory[0]].unk10;
+            p->posX = D_800EC410_game.roomObjs[objIdx].x;
+            p->posY = D_800EC410_game.roomObjs[objIdx].y;
+            p->posZ = D_800EC410_game.roomObjs[objIdx].z;
             D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(p->posX, p->posY - 0x40, p->posZ);
         }
     }
@@ -219,25 +219,25 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             }
         }
         {
-            s32 a;
+            s32 angle;
             Monkey *p7 = D_800B4DC8_curMonkey;
-            a = p7->targetAngle;
+            angle = p7->targetAngle;
             if ((p7->flags.w >> 19) & 1) {
                 Monkey_QueueVoice_80033764(Monkey_LookVoice_80035770(), 0);
             }
-            if ((u32)(a - 0x156) < 0x555) {
+            if ((u32)(angle - 0x156) < 0x555) {
                 D_800B4DC8_curMonkey->action = 0xD;
                 Monkey_RestartAnim_800331D0();
                 return;
-            } else if ((u32)(a - 0x556) < 0x555) {
+            } else if ((u32)(angle - 0x556) < 0x555) {
                 D_800B4DC8_curMonkey->action = 0x13;
                 Monkey_RestartAnim_800331D0();
                 return;
-            } else if ((u32)(a - 0x956) < 0x555) {
+            } else if ((u32)(angle - 0x956) < 0x555) {
                 D_800B4DC8_curMonkey->action = 0x10;
                 Monkey_RestartAnim_800331D0();
                 return;
-            } else if ((u32)a < 0x2E4 || (u32)(a - 0xD1D) < 0x2E4) {
+            } else if ((u32)angle < 0x2E4 || (u32)(angle - 0xD1D) < 0x2E4) {
                 D_800B4DC8_curMonkey->action = 0x3A;
             } else {
                 goto end1;

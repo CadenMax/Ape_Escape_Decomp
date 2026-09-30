@@ -23,24 +23,24 @@ extern RoomModel *D_800B4E24_roomModels;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 s32 Gimmick_FallToGround_80091678(UnkA80091678 *arg0, UnkB80091678 *arg1) {
-    s32 res;
-    s32 idx;
+    s32 groundY;
+    s32 model;
 
     D_800EC410_game.floorIgnoreObj = arg1->unk4;
-    res = Ground_GetHeight_80043420(arg0->unk0, arg0->unk2 + arg1->unk16 + 8, arg0->unk4);
-    if (res < arg0->unk2 + arg1->unk16 + 8) {
+    groundY = Ground_GetHeight_80043420(arg0->unk0, arg0->unk2 + arg1->unk16 + 8, arg0->unk4);
+    if (groundY < arg0->unk2 + arg1->unk16 + 8) {
         arg1->unk16 = 0;
-        idx = arg0->unkE;
-        arg0->unk2 = res;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].posY = res;
+        model = arg0->unkE;
+        arg0->unk2 = groundY;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].posY = groundY;
         }
     } else {
         arg1->unk16 += 8;
-        idx = arg0->unkE;
+        model = arg0->unkE;
         arg0->unk2 += arg1->unk16;
-        if (idx >= 0) {
-            D_800B4E24_roomModels[idx].posY += arg1->unk16;
+        if (model >= 0) {
+            D_800B4E24_roomModels[model].posY += arg1->unk16;
         }
     }
     return 0;

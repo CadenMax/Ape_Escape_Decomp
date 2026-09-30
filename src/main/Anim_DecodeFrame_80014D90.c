@@ -35,19 +35,19 @@ typedef struct MainStruct {
 
 extern SVECTOR D_800F4BF0_boneAngles[];
 
-void Anim_DecodeFrame_80014D90(MainStruct *arg0) {
+void Anim_DecodeFrame_80014D90(MainStruct *anim) {
     Packed *p;
     s32 i;
     u16 count;
 
-    count = arg0->unk0->unk4;
-    p = arg0->unk18 + (count + 2) * arg0->unk5C;
+    count = anim->unk0->unk4;
+    p = anim->unk18 + (count + 2) * anim->unk5C;
     for (i = 0; i < count; i++) {
         D_800F4BF0_boneAngles[i].vx = p[i + 2].x * 4;
         D_800F4BF0_boneAngles[i].vy = p[i + 2].y * 4;
         D_800F4BF0_boneAngles[i].vz = p[i + 2].z * 4;
     }
-    arg0->unk0C->unk4 = p[1].x;
-    arg0->unk0C->unk8 = p[1].z;
-    arg0->unk0C->unk6 = p[1].y;
+    anim->unk0C->unk4 = p[1].x;
+    anim->unk0C->unk8 = p[1].z;
+    anim->unk0C->unk6 = p[1].y;
 }

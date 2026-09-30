@@ -20,18 +20,18 @@ typedef struct {
 } StructArg0;
 
 // Gimmick init paired with Gimmick_TouchWheelUpdate_80090ADC in 14 handler tables: loop handle unk12 = -1, clears unk14/unk16/state, unk6 = the box's sizeY * 2.
-s32 Gimmick_TouchWheelInit_80090A88(StructArg0 *arg0) {
+s32 Gimmick_TouchWheelInit_80090A88(StructArg0 *e) {
     s32 idx;
     RoomObj *table;
-    RoomObj *entry;
+    RoomObj *obj;
 
-    idx = arg0->unk4;
+    idx = e->unk4;
     table = D_800EC410_game.roomObjs;
-    arg0->unk12 = -1;
-    arg0->unk14 = 0;
-    arg0->unk16 = 0;
-    arg0->unk2 = 0;
-    entry = (RoomObj *)((u8 *)table + idx * 0x38);
-    arg0->unk6 = (s16) (entry->sizeY * 2);
+    e->unk12 = -1;
+    e->unk14 = 0;
+    e->unk16 = 0;
+    e->unk2 = 0;
+    obj = (RoomObj *)((u8 *)table + idx * 0x38);
+    e->unk6 = (s16) (obj->sizeY * 2);
     return 0;
 }

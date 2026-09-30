@@ -50,7 +50,7 @@ extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
 // "item.c: sight_idx overflow") is the room's index within its level, room id -
 // Level_FirstRoom_8009772C(level), and must be < 8.
 void Items_SpawnRoom_80083540(void) {
-    Vec3s16 sp10;
+    Vec3s16 pos;
     Hdr *h;
     Rec *rec;
     s32 i;
@@ -84,17 +84,17 @@ void Items_SpawnRoom_80083540(void) {
         if (rec->type == 0xFF) {
             break;
         }
-        sp10.x = rec->x;
-        sp10.y = rec->y;
-        sp10.z = rec->z;
+        pos.x = rec->x;
+        pos.y = rec->y;
+        pos.z = rec->z;
         if (!(bits & 1)) {
             if (rec->type == 4) {
                 if (Save_RoomCoinTaken_800849D4(D_800EC410_game.room) == 0) {
-                    Items_Spawn_80083914(4, &sp10, 0, i);
+                    Items_Spawn_80083914(4, &pos, 0, i);
                     D_800BF398[i] = 1;
                 }
             } else {
-                Items_Spawn_80083914(rec->type, &sp10, 0, i);
+                Items_Spawn_80083914(rec->type, &pos, 0, i);
                 D_800BF398[i] = 1;
             }
         }

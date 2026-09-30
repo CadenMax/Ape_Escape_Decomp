@@ -1,6 +1,6 @@
 /* Obj_ContactKind_80039304 - verified byte-identical */
-int Obj_ContactKind_80039304(void *arg0)
+int Obj_ContactKind_80039304(void *obj)
 {
-    int temp = *(int *)((char *)arg0 + 0x50);
-    return (temp >> 28) & 0xF;
+    int word = *(int *)((char *)obj + 0x50);
+    return (word >> 28) & 0xF;
 }

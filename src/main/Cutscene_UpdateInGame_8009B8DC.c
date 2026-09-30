@@ -38,11 +38,11 @@ extern void Cutscene_DrawBars_8009BAA8(s32 arg0, s32 arg1, s16 arg2);
 extern void func_801372A8(s32 arg0);
 
 void Cutscene_UpdateInGame_8009B8DC(void) {
-    StructC2 sp10;
-    Struct10 sp20;
+    StructC2 req;
+    Struct10 pos;
     s32 state;
-    s32 temp;
-    s32 temp2;
+    s32 h;
+    s32 h2;
 
     state = D_800F5B60_cutsceneReq.unk0;
     switch (state) {
@@ -53,21 +53,21 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         if (D_800F5B60_cutsceneReq.unk1 == 0) {
             Player_SetMode_8007B3D4(0xB);
             if (D_800E3950_cd[0] == 0) {
-                Cd_FilePos_80012C0C(&sp20, 0x180);
-                sp10.unk0 = sp20.unk0;
-                sp10.unk4 = 0x80136000;
-                sp10.unk8 = sp20.unk4 >> 11;
+                Cd_FilePos_80012C0C(&pos, 0x180);
+                req.unk0 = pos.unk0;
+                req.unk4 = 0x80136000;
+                req.unk8 = pos.unk4 >> 11;
                 Cd_Queue_80012360(0xE, &D_800E3950_cd[28], &D_800E3950_cd[17], 0);
-                Cd_Queue_80012360(2, &sp10, &D_800E3950_cd[17], 0);
-                Cd_Queue_80012360(0x20, &sp10, &D_800E3950_cd[17], (s32) &D_800F5B60_cutsceneReq.unk2);
+                Cd_Queue_80012360(2, &req, &D_800E3950_cd[17], 0);
+                Cd_Queue_80012360(0x20, &req, &D_800E3950_cd[17], (s32) &D_800F5B60_cutsceneReq.unk2);
                 D_800F5B60_cutsceneReq.unk1 = state;
                 D_800F5B60_cutsceneReq.unk4 = 0;
             }
         } else {
-            temp = D_800F5B60_cutsceneReq.unk4;
-            if (temp < 0xF0) {
-                temp += 0x10;
-                D_800F5B60_cutsceneReq.unk4 = temp;
+            h = D_800F5B60_cutsceneReq.unk4;
+            if (h < 0xF0) {
+                h += 0x10;
+                D_800F5B60_cutsceneReq.unk4 = h;
             }
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, D_800F5B60_cutsceneReq.unk4);
             if (D_800F5B60_cutsceneReq.unk2 != 0) {
@@ -79,11 +79,11 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         }
         break;
     case 2:
-        temp2 = D_800F5B60_cutsceneReq.unk4;
-        if (temp2 > 0) {
-            temp2 -= 0x10;
-            D_800F5B60_cutsceneReq.unk4 = temp2;
-            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, temp2);
+        h2 = D_800F5B60_cutsceneReq.unk4;
+        if (h2 > 0) {
+            h2 -= 0x10;
+            D_800F5B60_cutsceneReq.unk4 = h2;
+            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, h2);
         } else {
             *(s32 *) &D_800F5B60_cutsceneReq = 0;
             D_800F4E90 = 0x32;

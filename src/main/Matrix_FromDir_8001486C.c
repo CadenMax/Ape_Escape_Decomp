@@ -9,12 +9,12 @@ typedef struct Vec8 {
 
 extern void *func_80030200(void *, void *);
 
-void Matrix_FromDir_8001486C(Vec8 *arg0, MATRIX *m) {
+void Matrix_FromDir_8001486C(Vec8 *dir, MATRIX *m) {
     SVECTOR c;
     SVECTOR b;
     SVECTOR a;
 
-    func_80030200(arg0, &a);
+    func_80030200(dir, &a);
     a.vx = -a.vx;
     a.vy = -a.vy;
     a.vz = -a.vz;

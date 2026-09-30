@@ -16,12 +16,12 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 // // Effect 0x115 at Spike's body point D_800B4E48_playerBodyPoint pushed ahead by facing and motion, skipped in look / slingshot views. Gadget_Switch after a switch, and func_8007CD6C when the gadget's shown flag changes.
 void Player_GadgetPuff_8006CE40(void) {
-    s16 sp10[3];
+    s16 pos[3];
 
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
-        sp10[0] = D_800B4E48_playerBodyPoint.unk0 + D_800EC2A0_player.dir.vx / 64 + D_800EC2A0_player.moveX * 4;
-        sp10[1] = D_800B4E48_playerBodyPoint.unk2 + D_800EC2A0_player.moveY * 4;
-        sp10[2] = D_800B4E48_playerBodyPoint.unk4 + D_800EC2A0_player.dir.vz / 64 + D_800EC2A0_player.moveZ * 4;
-        Effect_Spawn_80069918(0x115, sp10);
+        pos[0] = D_800B4E48_playerBodyPoint.unk0 + D_800EC2A0_player.dir.vx / 64 + D_800EC2A0_player.moveX * 4;
+        pos[1] = D_800B4E48_playerBodyPoint.unk2 + D_800EC2A0_player.moveY * 4;
+        pos[2] = D_800B4E48_playerBodyPoint.unk4 + D_800EC2A0_player.dir.vz / 64 + D_800EC2A0_player.moveZ * 4;
+        Effect_Spawn_80069918(0x115, pos);
     }
 }

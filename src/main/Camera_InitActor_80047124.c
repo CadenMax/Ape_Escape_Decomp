@@ -6,16 +6,16 @@ extern Game D_800EC410_game;
 extern void Camera_InitFollow_800493F4(void);
 extern void Camera_InitScripted_8004C304(void);
 
-void Camera_InitActor_80047124(CameraActor *arg0, s32 arg1) {
-    arg0->eyeOfsY = -0x172;
-    arg0->atOfsY = -0x6E;
-    arg0->baseDist = 0x460;
-    arg0->eye = D_800EC410_game.cameraEye;
-    arg0->at = D_800EC410_game.cameraAt;
-    arg0->dist = 0x460;
-    arg0->unk2C = 0;
-    arg0->padEyeY = 0;
-    switch (arg1) {
+void Camera_InitActor_80047124(CameraActor *cam, s32 kind) {
+    cam->eyeOfsY = -0x172;
+    cam->atOfsY = -0x6E;
+    cam->baseDist = 0x460;
+    cam->eye = D_800EC410_game.cameraEye;
+    cam->at = D_800EC410_game.cameraAt;
+    cam->dist = 0x460;
+    cam->unk2C = 0;
+    cam->padEyeY = 0;
+    switch (kind) {
     case 1:
     case 3:
         Camera_InitFollow_800493F4();

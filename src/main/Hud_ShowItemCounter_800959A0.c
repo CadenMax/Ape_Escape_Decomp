@@ -19,22 +19,22 @@ typedef struct Struct800F4E70 {
 extern Struct800F4E70 D_800F4E70_hudPanels;
 
 s32 Hud_ShowItemCounter_800959A0(s32 arg0) {
-    s32 val;
+    s32 timer;
 
     D_800F4E70_hudPanels.unk20 |= 1;
-    val = D_800F4E70_hudPanels.unk0;
+    timer = D_800F4E70_hudPanels.unk0;
     if (arg0 != 0) {
         D_800F4E70_hudPanels.unk0 = 0x4B;
         return 0;
     }
-    if (val < 0xE) {
+    if (timer < 0xE) {
         return 0;
     }
-    if (val >= 0x50) {
+    if (timer >= 0x50) {
         D_800F4E70_hudPanels.unk0 = 0;
         return 0;
     }
-    if (val < 0x50) {
+    if (timer < 0x50) {
         D_800F4E70_hudPanels.unk0 = 8;
     }
     return 0;

@@ -10,8 +10,8 @@ typedef struct {
 
 extern Struct800F5AC0 D_800F5AC0_msgWin;
 
-void MsgWin_SetText_8008E000(s32 arg0) {
+void MsgWin_SetText_8008E000(s32 text) {
     D_800F5AC0_msgWin.unk16 = 1;
-    D_800F5AC0_msgWin.unk4 = arg0;
-    D_800F5AC0_msgWin.unk8 = arg0;
+    D_800F5AC0_msgWin.unk4 = text;
+    D_800F5AC0_msgWin.unk8 = text;
 }

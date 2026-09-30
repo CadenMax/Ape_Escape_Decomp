@@ -31,17 +31,17 @@ typedef struct {
 
 extern Unk8006968C *Effect_Alloc_800695A8(void);
 
-// Starts one particle script `arg0` at the given position in a free effect slot.
-void Effect_SpawnOne_8006968C(s32 arg0, Unk8006968CSub *arg1, s32 *arg2) {
+// Starts one particle script `id` at the given position in a free effect slot.
+void Effect_SpawnOne_8006968C(s32 id, Unk8006968CSub *pos, s32 *scripts) {
     Unk8006968C *p;
 
     p = Effect_Alloc_800695A8();
-    p->unk0 = arg0;
-    p->unk14 = *arg1;
-    if (arg0 < 200) {
-        p->unk4 = arg2[arg0];
+    p->unk0 = id;
+    p->unk14 = *pos;
+    if (id < 200) {
+        p->unk4 = scripts[id];
     } else {
-        p->unk4 = arg2[arg0 - 200];
+        p->unk4 = scripts[id - 200];
     }
     p->unk3 = -1;
     p->unk30 = 0x2C000000;

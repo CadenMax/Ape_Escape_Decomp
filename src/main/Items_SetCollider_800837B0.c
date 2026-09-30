@@ -19,11 +19,11 @@ typedef struct S1 {
     u8 unkA;
 } S1;
 
-void Items_SetCollider_800837B0(S1 *arg0) {
-    arg0->unk0->unk0 = arg0->unk4;
-    arg0->unk0->unk4 = arg0->unk6;
-    arg0->unk0->unk8 = arg0->unk8;
-    arg0->unk0->unk24 = arg0->unkA;
-    arg0->unk0->unk26 = 0;
-    arg0->unk0->unk20 = 0x80;
+void Items_SetCollider_800837B0(S1 *item) {
+    item->unk0->unk0 = item->unk4;
+    item->unk0->unk4 = item->unk6;
+    item->unk0->unk8 = item->unk8;
+    item->unk0->unk24 = item->unkA;
+    item->unk0->unk26 = 0;
+    item->unk0->unk20 = 0x80;
 }

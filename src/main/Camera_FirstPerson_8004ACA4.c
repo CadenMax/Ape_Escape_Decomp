@@ -35,9 +35,9 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern void func_8004AF98(CameraActor *);
 
 void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
-    MATRIX sp10;
+    MATRIX mat;
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 var_s6;
+    s32 yOfs;
     s32 angle;
     s32 rot;
     s32 pitch;
@@ -55,9 +55,9 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         return;
     }
 
-    var_s6 = 0;
+    yOfs = 0;
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
-        var_s6 = 0x50;
+        yOfs = 0x50;
     }
 
     angle = D_800E53E0_pad.stick.b[2] / 4;
@@ -69,9 +69,9 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         rot += 0x18;
     }
 
-    Matrix_Identity_8004639C(&sp10);
-    func_800308B0(rot, &sp10);
-    func_800300D0(&sp10, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+    Matrix_Identity_8004639C(&mat);
+    func_800308B0(rot, &mat);
+    func_800300D0(&mat, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
     func_80030200(&D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
 
     temp = D_800EC2A0_player.posX + D_800EC2A0_player.dir.vx / 2;
@@ -103,7 +103,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     }
 
     sp->unk0 = D_800EC2A0_player.posX;
-    sp->unk2 = D_800EC2A0_player.posY + (var_s6 - 0xC8);
+    sp->unk2 = D_800EC2A0_player.posY + (yOfs - 0xC8);
     sp->unk4 = D_800EC2A0_player.posZ;
     Camera_EaseAt_80047578(actor, 4, 3, 4);
     Camera_EaseEye_80047484(actor, 4, 3, 4);

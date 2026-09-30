@@ -60,7 +60,7 @@ extern void func_80030E80(MATRIX *, VECTOR *);
 // Builds a model's bone matrices for its current animation frame (+0x5C):
 // per-bone rotation (type 1) and translation (type 2) keys, identity where a bone
 // has none; bone 0 is placed at the model position (+0x24) in view space.
-void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
+void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
     SVECTOR r;
     VECTOR s;
     Anim *a;
@@ -71,15 +71,15 @@ void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
     Packed *d;
     s32 i;
 
-    a = arg0->unk18;
+    a = mdl->unk18;
     k = a->keys;
-    d = (Packed *)k + a->count * (arg0->unk5C + 1);
-    m = arg0->unk14;
-    n = arg0->unk0->unk4;
-    b = arg0->unkC;
-    m->t[0] = arg0->unk24;
-    m->t[1] = arg0->unk28;
-    m->t[2] = arg0->unk2C;
+    d = (Packed *)k + a->count * (mdl->unk5C + 1);
+    m = mdl->unk14;
+    n = mdl->unk0->unk4;
+    b = mdl->unkC;
+    m->t[0] = mdl->unk24;
+    m->t[1] = mdl->unk28;
+    m->t[2] = mdl->unk2C;
     D_800F47F0_poseMats[0] = *m;
     func_8002FF70(&D_800E7980_viewMatrix, m, m);
     for (i = 0; i < n; i++) {
@@ -118,7 +118,7 @@ void Model_PoseBones_800157A0(Model *arg0, s32 flags) {
         func_8002FF70(&m[b->parent], &m[i + 1], &m[i + 1]);
         b++;
     }
-    arg0->unk1C = D_800F47F0_poseMats[1].t[0];
-    arg0->unk1E = D_800F47F0_poseMats[1].t[1];
-    arg0->unk20 = D_800F47F0_poseMats[1].t[2];
+    mdl->unk1C = D_800F47F0_poseMats[1].t[0];
+    mdl->unk1E = D_800F47F0_poseMats[1].t[1];
+    mdl->unk20 = D_800F47F0_poseMats[1].t[2];
 }

@@ -9,7 +9,7 @@ typedef struct {
 
 extern UnkF5B60 D_800F5B60_cutsceneReq;
 
-void Cutscene_IsActive_8009B880(u8 arg0) {
+void Cutscene_IsActive_8009B880(u8 scene) {
     __asm__ volatile(
         "lui $2, %%hi(D_800F5B60_cutsceneReq)\n"
         "\tlbu $2, %%lo(D_800F5B60_cutsceneReq)($2)\n"
@@ -18,5 +18,5 @@ void Cutscene_IsActive_8009B880(u8 arg0) {
         :
     );
     D_800F5B60_cutsceneReq.unk0 = 1;
-    D_800F5B60_cutsceneReq.unk3 = arg0;
+    D_800F5B60_cutsceneReq.unk3 = scene;
 }

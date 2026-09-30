@@ -1,26 +1,26 @@
 #include "ctx.h"
 
 // // Height overlap for the Collision_Shape* handlers: (mover y, mover height, shape y, shape height); true when sample heights of one span fall inside the other
-s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg0 - 0x60 > arg2 - arg3 && arg0 - 0x60 < arg2) {
+s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 shapeY, s32 shapeHeight) {
+    if (y - 0x60 > shapeY - shapeHeight && y - 0x60 < shapeY) {
         return 1;
     }
-    if (arg1 < 0x60) {
+    if (height < 0x60) {
         return 0;
     }
-    if (arg0 - arg1 / 2 > arg2 - arg3 && arg0 - arg1 / 2 < arg2) {
+    if (y - height / 2 > shapeY - shapeHeight && y - height / 2 < shapeY) {
         return 1;
     }
-    if (arg0 - arg1 > arg2 - arg3 && arg0 - arg1 < arg2) {
+    if (y - height > shapeY - shapeHeight && y - height < shapeY) {
         return 1;
     }
-    if (arg0 - 0x60 > arg2 - arg3 && arg0 - arg1 < arg2 - arg3) {
+    if (y - 0x60 > shapeY - shapeHeight && y - height < shapeY - shapeHeight) {
         return 1;
     }
-    if (arg0 - 0x60 > arg2 - arg3 / 2 && arg0 - arg1 < arg2 - arg3 / 2) {
+    if (y - 0x60 > shapeY - shapeHeight / 2 && y - height < shapeY - shapeHeight / 2) {
         return 1;
     }
-    if (arg0 - 0x60 > arg2 && arg0 - arg1 < arg2) {
+    if (y - 0x60 > shapeY && y - height < shapeY) {
         return 1;
     }
     return 0;

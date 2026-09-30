@@ -16,22 +16,22 @@ extern void func_80028D50(s32);
 extern void func_80028CE0(s32);
 
 void Gfx_VSyncFlip_8005DE24(void) {
-    s32 var_a0;
+    s32 count;
 
-    var_a0 = D_800B9880_vsyncFlip.unk00 + 1;
+    count = D_800B9880_vsyncFlip.unk00 + 1;
     if (D_800B9880_vsyncFlip.unk02 == 0) {
-        D_800B9880_vsyncFlip.unk00 = var_a0;
+        D_800B9880_vsyncFlip.unk00 = count;
         return;
     }
-    if (var_a0 >= 2) {
+    if (count >= 2) {
         func_80028F1C(D_800B9880_vsyncFlip.unk08);
         func_80028D50(D_800B9880_vsyncFlip.unk04);
         func_80028CE0(D_800B9880_vsyncFlip.unk0C);
         if (D_800B9880_vsyncFlip.unk10 != 0) {
             func_80028CE0(D_800B9880_vsyncFlip.unk10);
         }
-        var_a0 = 0;
+        count = 0;
         D_800B9880_vsyncFlip.unk02 = 0;
     }
-    D_800B9880_vsyncFlip.unk00 = var_a0;
+    D_800B9880_vsyncFlip.unk00 = count;
 }

@@ -37,15 +37,15 @@ extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
 extern void StageClock_Start_8005DD48(void);
 
 void EventCam_Update_8004D42C(void) {
-    Vec4h sp10;
-    Vec4h sp18;
-    Vec4h sp20;
+    Vec4h at;
+    Vec4h pos;
+    Vec4h playerPos;
 
-    func_800A3820(&sp20, 0, 8);
-    sp20.x = D_800EC2A0_player.posX;
-    sp20.y = D_800EC2A0_player.posY;
-    sp20.z = D_800EC2A0_player.posZ;
-    sp18 = sp20;
+    func_800A3820(&playerPos, 0, 8);
+    playerPos.x = D_800EC2A0_player.posX;
+    playerPos.y = D_800EC2A0_player.posY;
+    playerPos.z = D_800EC2A0_player.posZ;
+    pos = playerPos;
 
     if (D_800B8D80_eventCam.unk20 != 0) {
         D_800B8D80_eventCam.unk20--;
@@ -56,35 +56,35 @@ void EventCam_Update_8004D42C(void) {
                     D_800B8D80_eventCam.unk22 = 0;
                 } else {
                     D_800EC410_game.freezeFlags = 0;
-                    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&sp18, 0x333);
+                    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&pos, 0x333);
                     StageClock_Start_8005DD48();
                     return;
                 }
             } else if (D_800B8D80_eventCam.unk24 == 0) {
                 D_800EC410_game.freezeFlags = 0;
-                Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&sp18, 0x333);
+                Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&pos, 0x333);
                 return;
             }
         }
 
         if (D_800B8D80_eventCam.unk28 == 0) {
             if (D_800B8D80_eventCam.unk20 < 5 || D_800B8D80_eventCam.unk22 != 0) {
-                s32 val;
+                s32 darkness;
                 if (D_800B8D80_eventCam.unk22 != 0) {
-                    val = D_800B8D80_eventCam.unk22 * 31;
+                    darkness = D_800B8D80_eventCam.unk22 * 31;
                     D_800B8D80_eventCam.unk22--;
                 } else {
-                    val = (4 - D_800B8D80_eventCam.unk20) * 31;
+                    darkness = (4 - D_800B8D80_eventCam.unk20) * 31;
                 }
-                Screen_Darken_800469B0(val);
+                Screen_Darken_800469B0(darkness);
             }
         }
 
-        sp10.x = D_800B8D80_eventCam.v[0].x + D_800B8D80_eventCam.v[2].x;
-        sp10.y = D_800B8D80_eventCam.v[0].y + D_800B8D80_eventCam.v[2].y;
-        sp10.z = D_800B8D80_eventCam.v[0].z + D_800B8D80_eventCam.v[2].z;
+        at.x = D_800B8D80_eventCam.v[0].x + D_800B8D80_eventCam.v[2].x;
+        at.y = D_800B8D80_eventCam.v[0].y + D_800B8D80_eventCam.v[2].y;
+        at.z = D_800B8D80_eventCam.v[0].z + D_800B8D80_eventCam.v[2].z;
         D_800EC410_game.cameraEye = *(SVECTOR *)&D_800B8D80_eventCam.v[0];
-        D_800EC410_game.cameraAt = *(SVECTOR *)&sp10;
+        D_800EC410_game.cameraAt = *(SVECTOR *)&at;
 
         {
             Vec4h *p0 = &D_800B8D80_eventCam.v[0];

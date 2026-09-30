@@ -19,14 +19,14 @@ typedef struct UnkOut800433D0 {
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 // Ground height at (x, y, z) from the room's ground data (Ground_GetHeight_80043420), with
-// two surface values copied to *arg3. Player_Update stores the result as player
+// two surface values copied to *out. Player_Update stores the result as player
 // +0x12C: in PCSX-Redux it stayed -1536 while Spike's y rose to -1710 in a jump.
-s16 Ground_HeightAt_800433D0(s32 arg0, s32 arg1, s32 arg2, UnkOut800433D0 *arg3) {
+s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, UnkOut800433D0 *out) {
     UnkRegs803F0 *regs = (UnkRegs803F0 *)0x1F8003F0;
-    s16 ret;
+    s16 height;
 
-    ret = Ground_GetHeight_80043420(arg0, arg1, arg2);
-    arg3->unk2 = regs->unkE;
-    arg3->unk0 = regs->unkC;
-    return ret;
+    height = Ground_GetHeight_80043420(x, y, z);
+    out->unk2 = regs->unkE;
+    out->unk0 = regs->unkC;
+    return height;
 }

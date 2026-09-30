@@ -10,15 +10,15 @@ extern Struct800BB900 D_800BB900_zigzags[];
 extern u8 D_800B213C_zigzagNext;
 
 void Effect_ClearZigzags_80070BA8(void) {
-    Struct800BB900 *var_v0;
-    s32 var_v1;
+    Struct800BB900 *p;
+    s32 i;
 
-    var_v1 = 7;
-    var_v0 = D_800BB900_zigzags;
+    i = 7;
+    p = D_800BB900_zigzags;
     do {
-        var_v0->unk18 = 0;
-        var_v1 -= 1;
-        var_v0 += 1;
-    } while (var_v1 >= 0);
+        p->unk18 = 0;
+        i -= 1;
+        p += 1;
+    } while (i >= 0);
     D_800B213C_zigzagNext = 0;
 }

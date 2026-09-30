@@ -22,8 +22,8 @@ extern void func_8002FB50(void *);
 extern s32 func_80031350(Vec3s16 *, Out *, s32 *, s32 *);
 
 s32 Monkey_IsOffscreen_80039404(void) {
-    Vec3s16 sp10;
-    Out sp18;
+    Vec3s16 pos;
+    Out scr;
     s32 temp;
     u16 x;
     s32 y;
@@ -39,18 +39,18 @@ s32 Monkey_IsOffscreen_80039404(void) {
     }
     func_8002FB20(D_800E7980_viewMatrix);
     func_8002FB50(D_800E7980_viewMatrix);
-    sp10.x = D_800B4DC8_curMonkey->posX;
-    sp10.y = D_800B4DC8_curMonkey->posY;
-    sp10.z = D_800B4DC8_curMonkey->posZ;
-    temp = func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
-    x = sp18.x;
+    pos.x = D_800B4DC8_curMonkey->posX;
+    pos.y = D_800B4DC8_curMonkey->posY;
+    pos.z = D_800B4DC8_curMonkey->posZ;
+    temp = func_80031350(&pos, &scr, &scr.a, &scr.b);
+    x = scr.x;
     D_800B4DC8_curMonkey->screenX = x;
-    y = sp18.y;
-    sp10.x = D_800B4DC8_curMonkey->posX;
-    sp10.y = D_800B4DC8_curMonkey->posY - 0x190;
-    sp10.z = D_800B4DC8_curMonkey->posZ;
-    func_80031350(&sp10, &sp18, &sp18.a, &sp18.b);
-    D_800B4DC8_curMonkey->screenY = y2 = sp18.y;
+    y = scr.y;
+    pos.x = D_800B4DC8_curMonkey->posX;
+    pos.y = D_800B4DC8_curMonkey->posY - 0x190;
+    pos.z = D_800B4DC8_curMonkey->posZ;
+    func_80031350(&pos, &scr, &scr.a, &scr.b);
+    D_800B4DC8_curMonkey->screenY = y2 = scr.y;
     if ((u16)(x + 0x32) < 0x1E5 && (s16)y >= -0x19 && (s16)y < 0x11A && temp > 0) {
         return 0;
     }

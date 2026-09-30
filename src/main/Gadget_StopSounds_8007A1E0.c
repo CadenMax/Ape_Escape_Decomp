@@ -26,11 +26,11 @@ extern Struct800F51E0 D_800F5290;
 
 extern void Sound_StopSE_80088144(s32, s16);
 
-// Stops the sounds gadget `arg0` left running (voices stored in
+// Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey
 // Radar) with Sound_StopSE. Pause_Update calls it for the held gadget.
-void Gadget_StopSounds_8007A1E0(s32 arg0) {
-    switch (arg0) {
+void Gadget_StopSounds_8007A1E0(s32 gadget) {
+    switch (gadget) {
     case 6:
         if (D_800F51E0_gadgets.u.propeller.playing != 0) {
             if (D_800F51E0_gadgets.u.propeller.playing & 1) {

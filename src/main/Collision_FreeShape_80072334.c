@@ -8,7 +8,7 @@ extern Struct800BD260 D_800BD260_hitShapes[];
 extern s16 D_800BEE60[];
 extern void Collision_ClearShape_800722EC(Struct800BD260 *);
 
-s32 Collision_FreeShape_80072334(Struct800BD260 *arg0) {
+s32 Collision_FreeShape_80072334(Struct800BD260 *shape) {
     s32 i;
     s16 val;
     s16 *q;
@@ -20,7 +20,7 @@ s32 Collision_FreeShape_80072334(Struct800BD260 *arg0) {
     p = D_800BD260_hitShapes;
     while (i < 0x80) {
         i++;
-        if (p == arg0) {
+        if (p == shape) {
             *q = val;
             Collision_ClearShape_800722EC(p);
             return 0;

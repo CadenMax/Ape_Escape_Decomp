@@ -13,14 +13,14 @@ extern s32 Monkey_Rand_80032E50(void);
 
 // // Spawns one spark (effect 7) at a random offset around the monkey; MonkeyAct_Fly while unk8E < 1000.
 void Monkey_SpawnSpark_80039118(void) {
-    Vec3s sp10;
-    Vec3s sp18;
+    Vec3s pos;
+    Vec3s at;
 
-    sp10.x = D_800B4DC8_curMonkey->posX;
-    sp10.y = D_800B4DC8_curMonkey->posY;
-    sp10.z = D_800B4DC8_curMonkey->posZ;
-    sp18.x = sp10.x - (((u16)Monkey_Rand_80032E50() % 200) - 100);
-    sp18.y = sp10.y - (((u16)Monkey_Rand_80032E50() % 200) - 50);
-    sp18.z = sp10.z - (((u16)Monkey_Rand_80032E50() % 200) - 100);
-    Effect_Spawn_80069918(7, &sp18);
+    pos.x = D_800B4DC8_curMonkey->posX;
+    pos.y = D_800B4DC8_curMonkey->posY;
+    pos.z = D_800B4DC8_curMonkey->posZ;
+    at.x = pos.x - (((u16)Monkey_Rand_80032E50() % 200) - 100);
+    at.y = pos.y - (((u16)Monkey_Rand_80032E50() % 200) - 50);
+    at.z = pos.z - (((u16)Monkey_Rand_80032E50() % 200) - 100);
+    Effect_Spawn_80069918(7, &at);
 }

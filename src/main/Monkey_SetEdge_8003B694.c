@@ -15,30 +15,30 @@ extern s16 D_800B4DE0_monkeyEdgeCount;
 extern s32 func_80033A0C(void);
 extern s32 Monkey_HasLink_80038628(s16, s16);
 
-void Monkey_SetEdge_8003B694(s16 arg0, s16 arg1) {
+void Monkey_SetEdge_8003B694(s16 from, s16 to) {
     s32 min;
     s32 max;
     s32 i;
 
-    if (Monkey_HasLink_80038628(arg0, arg1) == 0) {
+    if (Monkey_HasLink_80038628(from, to) == 0) {
         return;
     }
 
-    if (arg0 < arg1) {
-        min = arg0;
-        max = arg1;
+    if (from < to) {
+        min = from;
+        max = to;
     } else {
-        max = arg0;
-        min = arg1;
+        max = from;
+        min = to;
     }
 
-    if (D_800B4DC8_curMonkey->edgeA == arg0 && D_800B4DC8_curMonkey->edgeB == arg1) {
+    if (D_800B4DC8_curMonkey->edgeA == from && D_800B4DC8_curMonkey->edgeB == to) {
         return;
     }
 
     D_800B4DC8_curMonkey->edgeFlags = 0;
-    D_800B4DC8_curMonkey->edgeA = arg0;
-    D_800B4DC8_curMonkey->edgeB = arg1;
+    D_800B4DC8_curMonkey->edgeA = from;
+    D_800B4DC8_curMonkey->edgeB = to;
 
     for (i = 0; i < D_800B4DE0_monkeyEdgeCount; i++) {
         if (min < D_800B4DDC_monkeyEdges[i].unk0) {
@@ -62,7 +62,7 @@ void Monkey_SetEdge_8003B694(s16 arg0, s16 arg1) {
     }
 
     if (D_800B4DC8_curMonkey->edgeFlags & 0x200) {
-        D_800B4DC8_curMonkey->avoidNode = arg0;
+        D_800B4DC8_curMonkey->avoidNode = from;
     }
 
     if (D_800B4DC8_curMonkey->edgeFlags & 0x2000) {

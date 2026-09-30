@@ -18,8 +18,8 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800AF211_scriptLookDown;
 extern Vec3sA D_800B4E48_playerBodyPoint;
 
-void CameraScript_Event_8004BA2C(s32 arg0) {
-    switch (arg0) {
+void CameraScript_Event_8004BA2C(s32 event) {
+    switch (event) {
     case 1:
         break;
     case 2:

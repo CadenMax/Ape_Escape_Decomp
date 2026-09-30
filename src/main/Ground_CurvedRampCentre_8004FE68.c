@@ -16,23 +16,23 @@ typedef struct {
     s32 unk4;
 } Pos;
 
-s32 Ground_CurvedRampCentre_8004FE68(Trigger *arg0, Pos *arg1) {
-    switch (arg0->unk10) {
+s32 Ground_CurvedRampCentre_8004FE68(Trigger *obj, Pos *out) {
+    switch (obj->unk10) {
     case 0x46:
-        arg1->unk0 = arg0->unk0 + arg0->unk6;
-        arg1->unk4 = arg0->unk4 + arg0->unkA;
+        out->unk0 = obj->unk0 + obj->unk6;
+        out->unk4 = obj->unk4 + obj->unkA;
         break;
     case 0x47:
-        arg1->unk0 = arg0->unk0 + arg0->unk6;
-        arg1->unk4 = arg0->unk4 - arg0->unkA;
+        out->unk0 = obj->unk0 + obj->unk6;
+        out->unk4 = obj->unk4 - obj->unkA;
         break;
     case 0x48:
-        arg1->unk0 = arg0->unk0 - arg0->unk6;
-        arg1->unk4 = arg0->unk4 - arg0->unkA;
+        out->unk0 = obj->unk0 - obj->unk6;
+        out->unk4 = obj->unk4 - obj->unkA;
         break;
     case 0x49:
-        arg1->unk0 = arg0->unk0 - arg0->unk6;
-        arg1->unk4 = arg0->unk4 + arg0->unkA;
+        out->unk0 = obj->unk0 - obj->unk6;
+        out->unk4 = obj->unk4 + obj->unkA;
         break;
     }
     return 0;

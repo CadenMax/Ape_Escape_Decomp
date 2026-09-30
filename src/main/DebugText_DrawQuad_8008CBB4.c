@@ -49,7 +49,7 @@ extern Game D_800EC410_game;
 extern Unk800DF898 D_800DF898_debugText;
 
 // Draws a (w, h) textured quad (uv 0,0x18-0x40,0x28) at the debug-print cursor. No callers.
-void DebugText_DrawQuad_8008CBB4(s32 arg0, s32 arg1) {
+void DebugText_DrawQuad_8008CBB4(s32 w, s32 h) {
     PolyFT4 *p;
     OTag *ot;
 
@@ -60,10 +60,10 @@ void DebugText_DrawQuad_8008CBB4(s32 arg0, s32 arg1) {
     p->code = 0x2C;
     p->x0 = D_800DF898_debugText.unk0 + D_800DF898_debugText.unk8;
     p->y0 = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
-    p->x1 = p->x0 + arg0;
+    p->x1 = p->x0 + w;
     p->y1 = p->y0;
     p->x2 = p->x0;
-    p->y2 = p->y0 + arg1;
+    p->y2 = p->y0 + h;
     p->x3 = p->x1;
     p->y3 = p->y2;
     p->u0 = 0;

@@ -21,22 +21,22 @@ typedef struct UnkStruct800722EC {
     s32 unk30;
 } UnkStruct800722EC;
 
-s32 Collision_ClearShape_800722EC(UnkStruct800722EC *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
-    arg0->unk10 = 0;
-    arg0->unk14 = 0;
-    arg0->unk20 = 0;
-    arg0->unk22 = 0;
-    arg0->unk24 = 0;
-    arg0->unk26 = 0;
-    arg0->unk2A = 0;
-    arg0->unk2C = 0;
-    arg0->unk30 = 0;
-    arg0->unk1C = 0;
-    arg0->unk1A = 0;
-    arg0->unk18 = 0;
+s32 Collision_ClearShape_800722EC(UnkStruct800722EC *shape) {
+    shape->unk0 = 0;
+    shape->unk4 = 0;
+    shape->unk8 = 0;
+    shape->unkC = 0;
+    shape->unk10 = 0;
+    shape->unk14 = 0;
+    shape->unk20 = 0;
+    shape->unk22 = 0;
+    shape->unk24 = 0;
+    shape->unk26 = 0;
+    shape->unk2A = 0;
+    shape->unk2C = 0;
+    shape->unk30 = 0;
+    shape->unk1C = 0;
+    shape->unk1A = 0;
+    shape->unk18 = 0;
     return 0;
 }

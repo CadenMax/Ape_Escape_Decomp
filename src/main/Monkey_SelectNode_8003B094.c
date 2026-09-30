@@ -29,24 +29,24 @@ extern void Monkey_EnterNode_80040DB0(s16);
 extern void Monkey_SetEdge_8003B694(s16, s16);
 extern void func_800A3800(u8 *, s16);
 
-// Picks the current monkey's next navigation node toward (arg0, arg1); its path
+// Picks the current monkey's next navigation node toward (force, arg1); its path
 // is kept in +0xF2[6]. A failure prints "select node failed(%d)".
-u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
-    u16 sp10[6];
-    s32 sp20[10];
+u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
+    u16 saved[6];
+    s32 others[10];
     s32 i;
     s32 best;
     s32 bestVal;
     s32 count;
-    s32 t;
-    s16 old;
+    s32 score;
+    s16 oldNode;
     u8 ret;
     u8 flag;
 
     ret = 1;
-    old = D_800B4DC8_curMonkey->nodeHistory[0];
+    oldNode = D_800B4DC8_curMonkey->nodeHistory[0];
     for (i = 0; i < 6; i++) {
-        sp10[i] = D_800B4DC8_curMonkey->nodeHistory[i];
+        saved[i] = D_800B4DC8_curMonkey->nodeHistory[i];
     }
     if (((D_800B4DC8_curMonkey->flags.w >> 27) & 1) &&
         D_800B4DC8_curMonkey->nodeHistory[0] == D_800B4DC8_curMonkey->goalNode) {
@@ -56,16 +56,16 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_ScoreLinks_8003AC74(D_800B4DC8_curMonkey->nodeHistory[0]);
     if (D_800B4DC8_curMonkey->alerted == 0) {
-        if (Monkey_RouteGoal_80038A3C(arg0, 1) == 0) {
-            Monkey_RouteAway_80038ABC(arg0, 1);
+        if (Monkey_RouteGoal_80038A3C(force, 1) == 0) {
+            Monkey_RouteAway_80038ABC(force, 1);
         }
     } else {
         if (func_80033A0C() != 0) {
             arg1 = 1;
         }
-        if (Monkey_RouteGoal_80038A3C(arg0, arg1) != 0 ||
+        if (Monkey_RouteGoal_80038A3C(force, arg1) != 0 ||
             (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
-             Monkey_RouteAway_80038ABC(arg0, 1) != 0)) {
+             Monkey_RouteAway_80038ABC(force, 1) != 0)) {
             if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x10000) && arg1 != 1 &&
                 Monkey_IsNodeLooping_80035624() != 0) {
                 bestVal = 0x40000000;
@@ -77,12 +77,12 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
                     if (Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->nodeHistory[0] &&
                         Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->avoidNode &&
                         D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
-                        t = D_800B4DC8_curMonkey->nodeScore[i];
-                        if (t < bestVal) {
-                            bestVal = t;
+                        score = D_800B4DC8_curMonkey->nodeScore[i];
+                        if (score < bestVal) {
+                            bestVal = score;
                             best = i;
                         } else if (count < 10) {
-                            sp20[count] = i;
+                            others[count] = i;
                             count++;
                         }
                     }
@@ -92,11 +92,11 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
                     Monkey_RefreshNodeDest_800355FC();
                 } else if (count > 0) {
                     D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(
-                        D_800B4DC8_curMonkey->nodeHistory[1], sp20[Monkey_Rand_80032E50() % count]);
+                        D_800B4DC8_curMonkey->nodeHistory[1], others[Monkey_Rand_80032E50() % count]);
                     Monkey_RefreshNodeDest_800355FC();
                 } else {
                     for (i = 0; i < 6; i++) {
-                        D_800B4DC8_curMonkey->nodeHistory[i] = sp10[i];
+                        D_800B4DC8_curMonkey->nodeHistory[i] = saved[i];
                     }
                     ret = 0;
                     func_80036404();
@@ -110,14 +110,14 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
         }
     }
     flag = ret;
-    if (old != D_800B4DC8_curMonkey->nodeHistory[0]) {
+    if (oldNode != D_800B4DC8_curMonkey->nodeHistory[0]) {
         Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[1]);
     }
     if (flag != 0) {
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
     if (arg1 != 0 && flag == 0) {
-        func_800A3800(D_800A4A7C, old);
+        func_800A3800(D_800A4A7C, oldNode);
     }
     return ret;
 }

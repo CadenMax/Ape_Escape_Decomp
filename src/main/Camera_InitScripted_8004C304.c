@@ -18,15 +18,15 @@ typedef struct {
 extern u8 D_800AF210_zoomBlurTimer;
 extern u8 D_800AF211_scriptLookDown;
 
-void Camera_InitScripted_8004C304(Struct_8004C304 *arg0) {
-    arg0->unk90 = 0;
-    arg0->unk91 = 0;
-    arg0->unk92 = 0;
-    arg0->unk3 = 0;
-    arg0->unk33 = 0;
+void Camera_InitScripted_8004C304(Struct_8004C304 *cam) {
+    cam->unk90 = 0;
+    cam->unk91 = 0;
+    cam->unk92 = 0;
+    cam->unk3 = 0;
+    cam->unk33 = 0;
     D_800AF210_zoomBlurTimer = 0;
-    arg0->unk8A = 0;
-    arg0->unk88 = 0;
-    arg0->unk84 = 0;
+    cam->unk8A = 0;
+    cam->unk88 = 0;
+    cam->unk84 = 0;
     D_800AF211_scriptLookDown = 0;
 }

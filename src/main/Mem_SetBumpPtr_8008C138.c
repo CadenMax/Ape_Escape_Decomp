@@ -2,6 +2,6 @@
 
 extern s32 D_800DF858_bumpPtr;
 
-void Mem_SetBumpPtr_8008C138(s32 arg0) {
-    D_800DF858_bumpPtr = arg0;
+void Mem_SetBumpPtr_8008C138(s32 ptr) {
+    D_800DF858_bumpPtr = ptr;
 }

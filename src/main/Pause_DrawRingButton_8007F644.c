@@ -31,31 +31,31 @@ extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
 // Draws face-button i of the pause ring at (x, y); called four times per
 // frame by Pause_Run.
-s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) {
     ScratchPad7F644 *scr = (ScratchPad7F644 *)0x1F800000;
-    Vec3s16 sp10;
-    Vec3s16 sp18;
-    s32 sp20[3];
+    Vec3s16 pos;
+    Vec3s16 rot;
+    s32 scale[3];
     s32 temp;
     s32 temp2;
     s32 temp3;
 
     if (arg3 >= 0) {
-        sp18.x = func_8002FC40(D_800EC410_game.frame << 6) >> 4;
-        sp18.y = func_8002FB70(D_800EC410_game.frame << 6) >> 4;
-        sp18.z = 0;
+        rot.x = func_8002FC40(D_800EC410_game.frame << 6) >> 4;
+        rot.y = func_8002FB70(D_800EC410_game.frame << 6) >> 4;
+        rot.z = 0;
     } else {
-        sp18.x = 0;
-        sp18.y = 0;
-        sp18.z = 0;
+        rot.x = 0;
+        rot.y = 0;
+        rot.z = 0;
     }
 
     switch (D_800BF034_pause.state) {
     case 1:
         temp = 0x1000 - (D_800BF034_pause.timer << 8);
-        sp20[0] = temp;
-        sp20[1] = temp;
-        sp20[2] = temp;
+        scale[0] = temp;
+        scale[1] = temp;
+        scale[2] = temp;
         /* fallthrough */
     case 3:
         if (arg3 == -1) {
@@ -63,51 +63,51 @@ s32 Pause_DrawRingButton_8007F644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
         } else {
             temp2 = 0x1000 - (D_800BF036 << 8);
         }
-        sp20[0] = temp2;
-        sp20[1] = temp2;
-        sp20[2] = temp2;
+        scale[0] = temp2;
+        scale[1] = temp2;
+        scale[2] = temp2;
         break;
     case 2:
         temp3 = 0x1000 - (D_800BF034_pause.timer << 6);
         if (temp3 < 0x800) {
             temp3 = 0x800;
         }
-        sp20[0] = temp3;
-        sp20[1] = temp3;
-        sp20[2] = temp3;
-        arg0 = (arg0 * temp3) >> 12;
-        arg1 = (arg1 * temp3) >> 12;
+        scale[0] = temp3;
+        scale[1] = temp3;
+        scale[2] = temp3;
+        x = (x * temp3) >> 12;
+        y = (y * temp3) >> 12;
         break;
     }
 
-    sp10.x = arg0 + 0xC0;
-    sp10.y = arg1 + 0x80;
-    sp10.z = 0x148;
-    D_800EC414_gamePrim = arg4;
+    pos.x = x + 0xC0;
+    pos.y = y + 0x80;
+    pos.z = 0x148;
+    D_800EC414_gamePrim = prim;
 
-    switch (arg2) {
+    switch (button) {
     case 0:
-        arg2 = 2;
+        button = 2;
         break;
     case 1:
-        arg2 = 3;
+        button = 3;
         break;
     case 2:
-        arg2 = 1;
+        button = 1;
         break;
     default:
-        arg2 = 0;
+        button = 0;
         break;
     }
 
-    if (Pause_ButtonEnabled_800820C4(arg2) != 0) {
+    if (Pause_ButtonEnabled_800820C4(button) != 0) {
         scr->unk3C8 = 0;
     } else {
         scr->unk3C8 = 1;
-        sp18.x = 0;
-        sp18.y = 0;
-        sp18.z = 0;
+        rot.x = 0;
+        rot.y = 0;
+        rot.z = 0;
     }
-    Model_DrawScreen_800207D4(&D_800F4D60[arg2 * 16], &sp10, &sp18, sp20);
+    Model_DrawScreen_800207D4(&D_800F4D60[button * 16], &pos, &rot, scale);
     return D_800EC414_gamePrim;
 }

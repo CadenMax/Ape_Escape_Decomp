@@ -10,8 +10,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern StructB *Collision_GetShape_800721D0(s32 arg0);
 
 s32 Monkey_HitPower_800412A0(void) {
-    StructB *v;
+    StructB *shape;
 
-    v = Collision_GetShape_800721D0(D_800B4DC8_curMonkey->contact & 0xFFF);
-    return v->unk24 & 0xF0;
+    shape = Collision_GetShape_800721D0(D_800B4DC8_curMonkey->contact & 0xFFF);
+    return shape->unk24 & 0xF0;
 }

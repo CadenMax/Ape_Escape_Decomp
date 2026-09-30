@@ -38,9 +38,9 @@ extern Struct800E3950 D_800E3950_cd;
 extern void Cd_Manage_800125B8(void);
 extern void func_8002E540(s32);
 
-void Cd_Flush_80012964(s32 arg0) {
+void Cd_Flush_80012964(s32 mode) {
     if (D_800E3950_cd.unk74 != D_800E3950_cd.unk76) {
-        if (arg0 == -1) {
+        if (mode == -1) {
             D_800E3950_cd.unk74 = D_800E3950_cd.unk76;
             return;
         }

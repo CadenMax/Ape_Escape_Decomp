@@ -13,25 +13,25 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_NodeLink_8003388C(s16, s16);
 extern s32 Monkey_CanTakeLink_80037EAC(s16, s32);
 
-void Monkey_MarkBlockedLinks_80038074(s16 arg0) {
-    Monkey *p;
+void Monkey_MarkBlockedLinks_80038074(s16 node) {
+    Monkey *m;
     u8 *q;
     s32 i;
     s32 count;
 
-    p = D_800B4DC8_curMonkey;
-    // q is the monkey shifted by i bytes, so these are p->nodeBlocked[i]
+    m = D_800B4DC8_curMonkey;
+    // q is the monkey shifted by i bytes, so these are m->nodeBlocked[i]
     // (indexing nodeBlocked directly changes the address arithmetic)
     i = 0x31;
-    q = (u8 *)p + i;
+    q = (u8 *)m + i;
     do {
         ((Monkey *)q)->nodeBlocked[0] = 0;
         q--;
     } while (--i >= 0);
-    count = D_800B4DC0_monkeyNodes[arg0].unkB;
+    count = D_800B4DC0_monkeyNodes[node].unkB;
     for (i = 0; i < count; i++) {
-        if (Monkey_CanTakeLink_80037EAC(arg0, Monkey_NodeLink_8003388C(arg0, i)) == 0) {
-            q = (u8 *)p + i;
+        if (Monkey_CanTakeLink_80037EAC(node, Monkey_NodeLink_8003388C(node, i)) == 0) {
+            q = (u8 *)m + i;
             ((Monkey *)q)->nodeBlocked[0] = 1;
         }
     }

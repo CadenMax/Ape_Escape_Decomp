@@ -32,7 +32,7 @@ extern s16 func_8002FB70(s32);
 extern s16 func_8002FC40(s32);
 
 // Adds {type, pos, angle} to D_800BBD10_messageObjs.entries (max 4, else func_800A37E0(1)) and returns its index; only caller the gimmick handler MessageObj_Init_80091140, which skips it in timed stages (Stage_IsTimed).
-s32 MessageObj_Add_8007174C(s32 arg0, Vec4s *arg1, s32 arg2) {
+s32 MessageObj_Add_8007174C(s32 type, Vec4s *pos, s32 angle) {
     s32 count;
     UnkEntry *entry;
 
@@ -41,14 +41,14 @@ s32 MessageObj_Add_8007174C(s32 arg0, Vec4s *arg1, s32 arg2) {
         func_800A37E0(1);
     }
     entry = &D_800BBD10_messageObjs.entries[count];
-    entry->unk0 = arg0;
-    entry->unk2 = arg2;
-    entry->unk4 = *arg1;
+    entry->unk0 = type;
+    entry->unk2 = angle;
+    entry->unk4 = *pos;
     entry->unk14 = 0;
     entry->unk16 = 0;
-    entry->unkC = func_8002FB70(arg2);
+    entry->unkC = func_8002FB70(angle);
     entry->unkE = 0;
-    entry->unk10 = func_8002FC40(arg2);
+    entry->unk10 = func_8002FC40(angle);
     entry->unk4.pad = 0;
     D_800BBD10_messageObjs.count = count + 1;
     return count;

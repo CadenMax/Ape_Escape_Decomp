@@ -14,7 +14,7 @@ extern s32 Items_RollLifeDrop_80083860(void);
 extern void Items_Spawn_80083914(s32, void *, s32, s32);
 
 void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
-    u8 sp10[5];
+    u8 cum[5];
     s32 count;
     s32 i;
     u8 acc;
@@ -37,7 +37,7 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
             mode = D_800BF3B8;
         }
         i = 0;
-        q = sp10;
+        q = cum;
         row = D_800B2962[mode][0];
         p = row + D_800EC388_playerCookies;
         for (; i < 5; i++) {
@@ -49,7 +49,7 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
         acc = ((((u32)rnd >> 8) * 25) >> 6) + 1;
         D_800AE9D2_rand2 = rnd;
         for (i = 0; i < 5; i++) {
-            if ((u8)acc < sp10[i]) {
+            if ((u8)acc < cum[i]) {
                 kind = D_800B2974[i];
                 break;
             }

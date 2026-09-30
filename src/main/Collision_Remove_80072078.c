@@ -22,14 +22,14 @@ extern s16 D_800F5B38_rcCarFloorObj;
 
 extern void Sound_StopSE_80088144(s32, s16);
 
-s32 Collision_Remove_80072078(void *arg0) {
+s32 Collision_Remove_80072078(void *owner) {
     Struct800BBE60 *found;
     Struct800BBE60 *next;
     s32 i;
 
     found = 0;
     for (i = 0; i < 0x100; i++) {
-        if (D_800BBE60_collisionNodes[i].unk4 == arg0) {
+        if (D_800BBE60_collisionNodes[i].unk4 == owner) {
             found = &D_800BBE60_collisionNodes[i];
             break;
         }

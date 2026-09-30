@@ -4,24 +4,24 @@
 extern CameraActor *D_800B4E00_cameras;
 extern CameraCtl D_800E6990_cameraCtl;
 
-void Camera_Free_800472B0(s32 arg0) {
-    CameraActor *p;
+void Camera_Free_800472B0(s32 idx) {
+    CameraActor *cam;
 
-    p = &D_800B4E00_cameras[arg0];
+    cam = &D_800B4E00_cameras[idx];
     if (D_800E6990_cameraCtl.forced != 0) {
         D_800E6990_cameraCtl.forced = 0;
     }
-    if (p->zoneIdx != 0xFF) {
-        D_800E6990_cameraCtl.zones[p->zoneIdx].flags &= 0xFFF0;
+    if (cam->zoneIdx != 0xFF) {
+        D_800E6990_cameraCtl.zones[cam->zoneIdx].flags &= 0xFFF0;
     }
     D_800E6990_cameraCtl.camCount--;
-    if ((u32)(p->type - 4) < 2U && D_800E6990_cameraCtl.zoneCam == arg0) {
+    if ((u32)(cam->type - 4) < 2U && D_800E6990_cameraCtl.zoneCam == idx) {
         D_800E6990_cameraCtl.zoneCam = 0xFF;
         D_800E6990_cameraCtl.zoneDelay = 0;
         D_800E6990_cameraCtl.zone = 0xFF;
     }
-    if (D_800E6990_cameraCtl.curIdx == arg0) {
-        D_800E6990_cameraCtl.selIdx = arg0;
+    if (D_800E6990_cameraCtl.curIdx == idx) {
+        D_800E6990_cameraCtl.selIdx = idx;
     }
-    p->type = 0;
+    cam->type = 0;
 }

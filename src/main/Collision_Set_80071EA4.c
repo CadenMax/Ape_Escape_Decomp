@@ -37,23 +37,23 @@ extern Node71EA4 *D_800B21BC_collisionTail;
 // Registers a collision node {type, shape, owner} in the active list (head
 // D_800B21B8_collisionHead, tail D_800B21BC_collisionTail). Out of nodes prints the developers' "Collision_set
 // Error %d". 55 callers.
-s32 Collision_Set_80071EA4(s32 arg0, Unk71EA4A *arg1, Unk71EA4B *arg2) {
+s32 Collision_Set_80071EA4(s32 bodyType, Unk71EA4A *shape, Unk71EA4B *owner) {
     Node71EA4 *node;
     Node71EA4 *last;
     u16 type;
 
     node = Collision_AllocNode_8007203C();
     if (node == 0) {
-        func_800A3800(D_800A5E00, arg0);
+        func_800A3800(D_800A5E00, bodyType);
         return -1;
     }
 
-    node->unk0 = arg0;
-    node->unk8 = arg2;
-    node->unk4 = arg1;
+    node->unk0 = bodyType;
+    node->unk8 = owner;
+    node->unk4 = shape;
 
     if ((node->unk0 == 1) || (node->unk0 == 3) || (node->unk0 == 4) || (node->unk0 == 5)) {
-        if (arg2 != 0) {
+        if (owner != 0) {
             node->unk8->unk4C = node->unk2;
         }
     }
@@ -63,7 +63,7 @@ s32 Collision_Set_80071EA4(s32 arg0, Unk71EA4A *arg1, Unk71EA4B *arg2) {
     }
 
     if (node->unk0 == 2) {
-        if (arg2 != 0) {
+        if (owner != 0) {
             node->unk8->unk4C = node->unk2;
         }
         D_800B21B0_rcCarEngineSe.unk0 = Sound_PlayLooped_800879B8(1, 0x16);

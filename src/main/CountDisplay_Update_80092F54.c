@@ -18,19 +18,19 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 
-s32 CountDisplay_Update_80092F54(Arg80092F54 *arg0) {
+s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {
     s16 idx;
     s32 count;
     s32 i;
-    SpawnEntry *p;
+    SpawnEntry *e;
 
-    idx = arg0->unkA;
-    if ((idx >= 0) && (arg0->unkC >= 0) && (arg0->unkE >= 0)) {
-        p = &D_800EC410_game.spawnEntries[idx];
-        count = p->count;
-        for (i = 0; i < arg0->unk8; i++) {
+    idx = self->unkA;
+    if ((idx >= 0) && (self->unkC >= 0) && (self->unkE >= 0)) {
+        e = &D_800EC410_game.spawnEntries[idx];
+        count = e->count;
+        for (i = 0; i < self->unk8; i++) {
             if (i < count) {
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[arg0->unkC + i], arg0->unkE);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC + i], self->unkE);
             }
         }
     }

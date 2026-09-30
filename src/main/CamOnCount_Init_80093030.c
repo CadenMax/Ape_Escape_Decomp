@@ -18,19 +18,19 @@ typedef struct Unk93030 {
 
 extern Game D_800EC410_game;
 
-s32 CamOnCount_Init_80093030(Unk93030 *arg0) {
-    SpawnEntry *p;
+s32 CamOnCount_Init_80093030(Unk93030 *e) {
+    SpawnEntry *target;
 
-    arg0->unk6 = 0;
-    if (arg0->unk14 == 0) {
-        p = D_800EC410_game.spawnEntries + arg0->unk8;
-        if (p->count < arg0->unkA) {
-            arg0->unk2 = 0;
+    e->unk6 = 0;
+    if (e->unk14 == 0) {
+        target = D_800EC410_game.spawnEntries + e->unk8;
+        if (target->count < e->unkA) {
+            e->unk2 = 0;
         } else {
-            arg0->unk2 = 2;
+            e->unk2 = 2;
         }
     } else {
-        arg0->unk2 = 2;
+        e->unk2 = 2;
     }
     return 0;
 }

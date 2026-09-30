@@ -22,12 +22,12 @@ extern void Monkey_Decide_800378E0(void);
 extern s32 Monkey_EdgeY_80040D1C(s32);
 
 s32 MonkeyAct_JumpPhased_8003F88C(void) {
-    VECTOR sp10;
-    u16 x;
+    VECTOR nodePos;
+    u16 t;
     u8 c;
 
     c = D_800B4DC8_curMonkey->action;
-    x = D_800B4DC8_curMonkey->moveTime;
+    t = D_800B4DC8_curMonkey->moveTime;
     switch (c) {
     case 0x2C:
         if (Monkey_ActionRunning_80033A5C() == 0) {
@@ -36,27 +36,27 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
         break;
     case 0x2D:
     default:
-        if ((s16) x >= (s32) D_800B4DC8_curMonkey->moveLen) {
+        if ((s16) t >= (s32) D_800B4DC8_curMonkey->moveLen) {
             D_800B4DC8_curMonkey->action = 0x2E;
             Monkey_RestartAnim_800331D0();
-            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp10);
+            Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
             if (D_800B4DC8_curMonkey->action == 0x1D) {
-                D_800B4DC8_curMonkey->posX = sp10.vx;
-                D_800B4DC8_curMonkey->posY = sp10.vy;
-                D_800B4DC8_curMonkey->posZ = sp10.vz;
+                D_800B4DC8_curMonkey->posX = nodePos.vx;
+                D_800B4DC8_curMonkey->posY = nodePos.vy;
+                D_800B4DC8_curMonkey->posZ = nodePos.vz;
             }
         } else {
             if (D_800B4DC8_curMonkey->animFrame < ((Sub16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2) {
                 Monkey_StepAnim_800330E8();
             }
-            D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) x;
-            D_800B4DC8_curMonkey->posZ = D_800B4DC8_curMonkey->jumpStart.vz + (D_800B4DC8_curMonkey->jumpVel.vz >> 12) * (s16) x;
+            D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) t;
+            D_800B4DC8_curMonkey->posZ = D_800B4DC8_curMonkey->jumpStart.vz + (D_800B4DC8_curMonkey->jumpVel.vz >> 12) * (s16) t;
             D_800B4DC8_curMonkey->posY =
-                (Monkey_EdgeY_80040D1C(1) < D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) x) / 4096 +
-                                        ((s16) x * 300) * (s16) x / 100)
+                (Monkey_EdgeY_80040D1C(1) < D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) t) / 4096 +
+                                        ((s16) t * 300) * (s16) t / 100)
                     ? Monkey_EdgeY_80040D1C(1)
-                    : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) x) / 4096 +
-                          ((s16) x * 300) * (s16) x / 100;
+                    : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) t) / 4096 +
+                          ((s16) t * 300) * (s16) t / 100;
             D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
         }
         break;

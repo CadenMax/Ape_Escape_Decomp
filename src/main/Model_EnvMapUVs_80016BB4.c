@@ -42,7 +42,7 @@ static inline s32 clamp(s32 t) {
     return r;
 }
 
-void Model_EnvMapUVs_80016BB4(Model *arg0) {
+void Model_EnvMapUVs_80016BB4(Model *mdl) {
     UvOut *out;
     SVECTOR *v;
     MATRIX *mats;
@@ -52,13 +52,13 @@ void Model_EnvMapUVs_80016BB4(Model *arg0) {
     s32 q;
 
     out = D_800EA120;
-    v = &arg0->verts[arg0->hdr->vofs];
-    mats = arg0->mats;
-    for (j = 0; j < arg0->hdr->ngroups; j++) {
+    v = &mdl->verts[mdl->hdr->vofs];
+    mats = mdl->mats;
+    for (j = 0; j < mdl->hdr->ngroups; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);
-        k = arg0->groups[j].start;
-        end = k + arg0->groups[j].count;
+        k = mdl->groups[j].start;
+        end = k + mdl->groups[j].count;
         for (i = k; i < end; i++) {
             gte_ldv0(&v[i]);
             gte_rtv0();

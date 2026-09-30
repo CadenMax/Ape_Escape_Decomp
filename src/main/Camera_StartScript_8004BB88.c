@@ -11,16 +11,16 @@ extern void Camera_SetScript_8004BAF8(s32, s32, s32, s32);
 extern void Camera_SetCurrent_80046DCC(s32);
 extern s8 D_800E69AB_camZoneCam;
 
-s32 Camera_StartScript_8004BB88(s32 arg0, s32 arg1, s32 arg2) {
-    Unk800470EC sp10;
-    s32 temp;
+s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData) {
+    Unk800470EC eye;
+    s32 idx;
 
-    Camera_GetEye_800470EC(&sp10);
-    temp = Camera_Create_80047204(4, &sp10);
-    Camera_SetScript_8004BAF8(temp, arg0, 0, arg2);
-    if (arg1 == 0) {
-        Camera_SetCurrent_80046DCC(temp);
-        D_800E69AB_camZoneCam = temp;
+    Camera_GetEye_800470EC(&eye);
+    idx = Camera_Create_80047204(4, &eye);
+    Camera_SetScript_8004BAF8(idx, id, 0, fromData);
+    if (keepCur == 0) {
+        Camera_SetCurrent_80046DCC(idx);
+        D_800E69AB_camZoneCam = idx;
     }
-    return temp;
+    return idx;
 }

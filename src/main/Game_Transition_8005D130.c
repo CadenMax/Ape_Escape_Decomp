@@ -66,7 +66,7 @@ extern void func_8013EA24(void);
 //   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage
 //   arrival, 16 monkey caught (+0x816E++), 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
 // While the reason is 0x20 or 0x22 further requests are ignored.
-s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
+s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     Rect8 r;
     Game *g;
     s32 v;
@@ -86,10 +86,10 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800B02A2_clockHold = 0;
         D_800EC410_game.stageClock = 0;
         if (D_800EC410_game.room != 0x56) {
-            Level_EnterRoom_80096794(arg1);
+            Level_EnterRoom_80096794(room);
             Player_Init_8003274C();
         }
-        Room_Enter_80031B80(arg1, arg2);
+        Room_Enter_80031B80(room, entrance);
         D_800EC410_game.unk8138 = 1;
         D_800EC410_game.unk813A = 0x30;
         if (D_800EC410_game.stageKind == 3) {
@@ -110,17 +110,17 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         func_80028870(&r, 0, 0, 0);
         func_800286EC(0);
         StageClock_Start_8005DD48();
-        Room_RestoreStateOnEnter_800973C0(arg1);
-        if (arg1 == 0x35 || arg1 == 0x18) {
+        Room_RestoreStateOnEnter_800973C0(room);
+        if (room == 0x35 || room == 0x18) {
             Sound_StopAndUnload_800870A8(2);
         }
-        if (Sound_RoomSwapsBGM_80086FD8(arg1, D_800EC410_game.room)) {
+        if (Sound_RoomSwapsBGM_80086FD8(room, D_800EC410_game.room)) {
             Sound_StopAndUnload_800870A8(3);
         }
-        if ((u32)(arg1 - 0x36) < 2 || arg1 == 0x19 || arg1 == 0x49) {
+        if ((u32)(room - 0x36) < 2 || room == 0x19 || room == 0x49) {
             Sound_StartBGM_80087534();
         }
-        Room_Enter_80031B80(arg1, arg2);
+        Room_Enter_80031B80(room, entrance);
         D_800EC410_game.unk8138 = 4;
         D_800EC410_game.unk813A = 0x18;
         Sound_PlaySE_800878D0(0x7B);
@@ -128,12 +128,12 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
     case 13:
         StageClock_Start_8005DD48();
         D_800B02A2_clockHold = 0;
-        Room_RestoreStateOnEnter_800973C0(arg1);
-        if (arg1 != 0x35 && arg1 != 0x18 && arg1 != 0x57 && arg1 != 0x48) {
+        Room_RestoreStateOnEnter_800973C0(room);
+        if (room != 0x35 && room != 0x18 && room != 0x57 && room != 0x48) {
             Sound_StartBGM_80087534();
         }
         Player_Init_8003274C();
-        Room_Enter_80031B80(arg1, arg2);
+        Room_Enter_80031B80(room, entrance);
         D_800EC410_game.db[1].draw.isbg = 0;
         D_800EC410_game.db[0].draw.isbg = 0;
         D_800EC410_game.unk8138 = 1;
@@ -208,12 +208,12 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         break;
     case 4:
         D_800E3960 = -1;
-        Load_SeekRoom_800114D8(arg1);
+        Load_SeekRoom_800114D8(room);
         break;
     case 6:
         StageClock_Stop_8005DD58();
-        Room_StoreStateOnExit_8009708C(arg1);
-        if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, arg1)) {
+        Room_StoreStateOnExit_8009708C(room);
+        if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room)) {
             Sound_StopAndUnload_800870A8(1);
         }
         Sound_PlaySE_800878D0(0x7B);
@@ -256,12 +256,12 @@ s32 Game_Transition_8005D130(s32 mode, s32 arg1, s32 arg2) {
         D_800E3950_cd.unk4 = -1;
         D_800E3950_cd.unk8 = 0;
         D_800E3950_cd.unk10 = -1;
-        Room_StoreStateOnExit_8009708C(arg1);
+        Room_StoreStateOnExit_8009708C(room);
         Sound_FadeOutBGM_800876E4();
         D_800EC388_playerCookies = 0;
         D_800EC410_game.unk8138 = 3;
         D_800EC410_game.unk813A = 0;
-        Load_SeekRoom_800114D8(arg1);
+        Load_SeekRoom_800114D8(room);
         break;
     case 16:
         D_800EC410_game.monkeysCaught++;

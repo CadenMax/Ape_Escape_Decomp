@@ -32,7 +32,7 @@ extern UnkArg80039E70 D_800EC1C0;
 extern UnkEC410Entry *D_800EC418_gameOt;
 extern s32 D_800E7DC0_projVerts[];
 
-void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
+void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     VECTOR scale;
     SVECTOR rot;
     MATRIX m1;
@@ -44,11 +44,11 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     Matrix_Identity_8004639C(&m1);
     m1.t[1] = -0x10;
     m1.t[2] = -0x40;
-    func_8002FF70(arg0, &m1, &m1);
-    temp = 0x1000000 / arg1;
+    func_8002FF70(base, &m1, &m1);
+    temp = 0x1000000 / stretch;
     m2 = m1;
     scale.vx = 0x1000;
-    scale.vz = arg1;
+    scale.vz = stretch;
     if (temp > 0x1000) {
         temp = 0x1000;
     }
@@ -60,7 +60,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     func_8002FB20(&m1);
     func_8002FB50(&m1);
     func_80031960(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
-    if (arg2 != 0) {
+    if (setFist != 0) {
         D_800F51E0_gadgets.u.magicPunch.fist.vx = m2.t[0];
         D_800F51E0_gadgets.u.magicPunch.fist.vy = m2.t[1];
         D_800F51E0_gadgets.u.magicPunch.fist.vz = m2.t[2];
@@ -68,7 +68,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *arg0, s32 arg1, s32 arg2) {
     func_8002FF70(&D_800E7980_viewMatrix, &m1, &m1);
     Model_ProjectRigid_800161E0(&D_800EC170, (UnkE9D20 *)&m1, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170);
-    temp = arg1 * 3;
+    temp = stretch * 3;
     val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
     temp = val;
     scale.vx = temp;

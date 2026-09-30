@@ -16,17 +16,17 @@ extern void func_800A3800(u8 *);
 extern void EventCam_Load_8004D154(s32);
 extern void StageClock_Stop_8005DD58(void);
 
-// Starts event camera `arg0` from the room's table (32-byte entries at
+// Starts event camera `id` from the room's table (32-byte entries at
 // D_800E6990_cameraCtl+0x60, count +0x68); a bad id prints "Illegal EventCam ID.".
 // Event cameras run camera scripts (CameraScript_Run), which can end a stage.
-void EventCam_Start_8004D3BC(s32 arg0) {
-    if (arg0 >= (s32)D_800E6990_cameraCtl.eventCamCount) {
+void EventCam_Start_8004D3BC(s32 id) {
+    if (id >= (s32)D_800E6990_cameraCtl.eventCamCount) {
         func_800A3800(D_800A4E90);
         return;
     }
     D_800E6990_cameraCtl.slingshotAim = 0;
-    EventCam_Load_8004D154((s32)(D_800E6990_cameraCtl.eventCams + (arg0 * 32)));
+    EventCam_Load_8004D154((s32)(D_800E6990_cameraCtl.eventCams + (id * 32)));
     D_800B8D80_eventCam.unk29 = 0;
-    D_800B8D80_eventCam.unk26 = arg0;
+    D_800B8D80_eventCam.unk26 = id;
     StageClock_Stop_8005DD58();
 }

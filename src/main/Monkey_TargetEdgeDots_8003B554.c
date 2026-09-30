@@ -35,24 +35,24 @@ extern void Monkey_NodePos_80034F18(u16 arg0, UVec *arg1);
 extern s16 Vec_DotXZ_800348EC(Vec3s *a, Vec3s *b);
 
 // Vec_DotXZ of (to target) with (to nodeHistory[0]) and with (to nodeHistory[1]); outputs for Monkey_AvoidTargetEdge.
-void Monkey_TargetEdgeDots_8003B554(s16 *arg0, s16 *arg1) {
-    Vec3s sp10;
-    Vec3s sp18;
-    UVec sp20;
+void Monkey_TargetEdgeDots_8003B554(s16 *dot0, s16 *dot1) {
+    Vec3s toNode;
+    Vec3s toTarget;
+    UVec nodePos;
 
-    sp18.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    sp18.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    sp18.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    toTarget.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+    toTarget.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
 
-    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &sp20);
-    sp10.x = sp20.vx - D_800B4DC8_curMonkey->posX;
-    sp10.y = sp20.vy - D_800B4DC8_curMonkey->posY;
-    sp10.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-    *arg0 = Vec_DotXZ_800348EC(&sp18, &sp10);
+    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
+    toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+    toNode.y = nodePos.vy - D_800B4DC8_curMonkey->posY;
+    toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+    *dot0 = Vec_DotXZ_800348EC(&toTarget, &toNode);
 
-    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &sp20);
-    sp10.x = sp20.vx - D_800B4DC8_curMonkey->posX;
-    sp10.y = sp20.vy - D_800B4DC8_curMonkey->posY;
-    sp10.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-    *arg1 = Vec_DotXZ_800348EC(&sp18, &sp10);
+    Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &nodePos);
+    toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+    toNode.y = nodePos.vy - D_800B4DC8_curMonkey->posY;
+    toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+    *dot1 = Vec_DotXZ_800348EC(&toTarget, &toNode);
 }

@@ -17,9 +17,9 @@ typedef struct {
 } Struct8006C704Arg;
 
 // // Arms the 0x1E-frame capture effect D_800BAE40 at a point 0x40 above arg. Called by Capture_Update_8007C300 as a capture starts (D_800F5234_captureTimer == 0x26) and bns FinalGet_CaptureSequence.
-void Capture_StartEffects_8006C704(Struct8006C704Arg *arg0) {
-    D_800BAE44.unk0 = arg0->unk0;
-    D_800BAE44.unk2 = arg0->unk4 - 0x40;
+void Capture_StartEffects_8006C704(Struct8006C704Arg *pos) {
+    D_800BAE44.unk0 = pos->unk0;
+    D_800BAE44.unk2 = pos->unk4 - 0x40;
     *((u8 *)&D_800BAE44 - 4) = 0x1E;
-    D_800BAE44.unk4 = arg0->unk8;
+    D_800BAE44.unk4 = pos->unk8;
 }

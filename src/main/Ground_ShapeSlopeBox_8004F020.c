@@ -15,44 +15,44 @@ typedef struct Pos {
 extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
 
-s32 Ground_ShapeSlopeBox_8004F020(s16 arg0, Box *arg1, Pos *arg2, s32 *arg3) {
+s32 Ground_ShapeSlopeBox_8004F020(s16 shape, Box *size, Pos *pos, s32 *out) {
     s16 h;
 
-    if (arg2->unk0 < -arg1->unk0 || arg1->unk0 < arg2->unk0 ||
-        arg2->unk8 < -arg1->unk4 || arg1->unk4 < arg2->unk8) {
+    if (pos->unk0 < -size->unk0 || size->unk0 < pos->unk0 ||
+        pos->unk8 < -size->unk4 || size->unk4 < pos->unk8) {
         return 0;
     }
-    *arg3 = 0;
-    if (arg1->unk0 < 0x41 || arg1->unk4 < 0x41) {
-        *arg3 = arg1->unk2;
+    *out = 0;
+    if (size->unk0 < 0x41 || size->unk4 < 0x41) {
+        *out = size->unk2;
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
         return 1;
     }
-    switch (arg0) {
+    switch (shape) {
     case 0x55:
-        h = arg1->unk2 / 2;
-        *arg3 = h + h * arg2->unk8 / arg1->unk4;
+        h = size->unk2 / 2;
+        *out = h + h * pos->unk8 / size->unk4;
         D_800AF3CC_groundSlopeX = 0;
-        D_800AF3D0_groundSlopeZ = (-arg1->unk2 << 9) / (arg1->unk4 * 2);
+        D_800AF3D0_groundSlopeZ = (-size->unk2 << 9) / (size->unk4 * 2);
         break;
     case 0x57:
-        h = arg1->unk2 / 2;
-        *arg3 = h - h * arg2->unk8 / arg1->unk4;
+        h = size->unk2 / 2;
+        *out = h - h * pos->unk8 / size->unk4;
         D_800AF3CC_groundSlopeX = 0;
-        D_800AF3D0_groundSlopeZ = (arg1->unk2 << 9) / (arg1->unk4 * 2);
+        D_800AF3D0_groundSlopeZ = (size->unk2 << 9) / (size->unk4 * 2);
         break;
     case 0x58:
-        h = arg1->unk2 / 2;
-        *arg3 = h + h * arg2->unk0 / arg1->unk0;
+        h = size->unk2 / 2;
+        *out = h + h * pos->unk0 / size->unk0;
         D_800AF3D0_groundSlopeZ = 0;
-        D_800AF3CC_groundSlopeX = (-arg1->unk2 << 9) / (arg1->unk0 * 2);
+        D_800AF3CC_groundSlopeX = (-size->unk2 << 9) / (size->unk0 * 2);
         break;
     case 0x56:
-        h = arg1->unk2 / 2;
-        *arg3 = h - h * arg2->unk0 / arg1->unk0;
+        h = size->unk2 / 2;
+        *out = h - h * pos->unk0 / size->unk0;
         D_800AF3D0_groundSlopeZ = 0;
-        D_800AF3CC_groundSlopeX = (arg1->unk2 << 9) / (arg1->unk0 * 2);
+        D_800AF3CC_groundSlopeX = (size->unk2 << 9) / (size->unk0 * 2);
         break;
     }
     return 1;

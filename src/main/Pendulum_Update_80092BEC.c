@@ -34,66 +34,66 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Sound_PlaySEAt_80087AF8(s32, Struct92BEC_Out *);
 extern void Gimmick_HazardBox_80091E04(s16, Struct92BEC_Out *, s32);
 
-s32 Pendulum_Update_80092BEC(Struct92BEC *arg0) {
-    SVECTOR sp10;
-    SVECTOR sp18;
-    MATRIX sp20;
-    Struct92BEC_Out sp40;
-    s32 value;
+s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
+    SVECTOR sv;
+    SVECTOR ofs;
+    MATRIX mtx;
+    Struct92BEC_Out box;
+    s32 angle;
 
-    sp10.vz = 0;
-    sp10.vy = 0;
-    sp10.vx = 0;
+    sv.vz = 0;
+    sv.vy = 0;
+    sv.vx = 0;
 
-    switch (arg0->unk2) {
+    switch (p->unk2) {
     case 0:
-        arg0->unk6++;
-        if (arg0->unkA < (s16) arg0->unk6) {
-            arg0->unk2 = 1;
-            arg0->unk6 = 0;
-            value = arg0->unkE / 2;
+        p->unk6++;
+        if (p->unkA < (s16) p->unk6) {
+            p->unk2 = 1;
+            p->unk6 = 0;
+            angle = p->unkE / 2;
         } else {
-            value = (-arg0->unkE / 2) * func_8002FC40(((s16) arg0->unk6 << 11) / arg0->unkA) / 4096;
+            angle = (-p->unkE / 2) * func_8002FC40(((s16) p->unk6 << 11) / p->unkA) / 4096;
         }
         break;
     case 1:
-        arg0->unk6++;
-        if (arg0->unkA < (s16) arg0->unk6) {
-            arg0->unk2 = 0;
-            arg0->unk6 = 0;
-            value = -arg0->unkE / 2;
+        p->unk6++;
+        if (p->unkA < (s16) p->unk6) {
+            p->unk2 = 0;
+            p->unk6 = 0;
+            angle = -p->unkE / 2;
         } else {
-            value = (arg0->unkE / 2) * func_8002FC40(((s16) arg0->unk6 << 11) / arg0->unkA) / 4096;
+            angle = (p->unkE / 2) * func_8002FC40(((s16) p->unk6 << 11) / p->unkA) / 4096;
         }
         break;
     }
 
-    if (arg0->unkC >= 0) {
-        if (arg0->unk8 == 0) {
-            sp10.vx = value;
+    if (p->unkC >= 0) {
+        if (p->unk8 == 0) {
+            sv.vx = angle;
         } else {
-            sp10.vz = value;
+            sv.vz = angle;
         }
-        func_8002FCE0(&sp10, &sp20);
-        sp10.vx = 0;
-        sp10.vy = arg0->unk12;
-        sp10.vz = 0;
-        func_800300D0(&sp20, &sp10, &sp18);
-        sp40.unk0 = D_800B4E24_roomModels[arg0->unkC].posX + sp18.vx;
-        sp40.unk2 = D_800B4E24_roomModels[arg0->unkC].posY + sp18.vy;
-        sp40.unk4 = D_800B4E24_roomModels[arg0->unkC].posZ + sp18.vz;
-        sp40.unk6 = arg0->unk10;
-        sp40.unk8 = arg0->unk10;
-        sp40.unkA = arg0->unk10;
-        Gimmick_HazardBox_80091E04(4, &sp40, arg0->unk10);
-        *(MATRIX *)D_800B4E24_roomModels[arg0->unkC].mtx = sp20;
-        if (arg0->unk6 == arg0->unkA / 2) {
+        func_8002FCE0(&sv, &mtx);
+        sv.vx = 0;
+        sv.vy = p->unk12;
+        sv.vz = 0;
+        func_800300D0(&mtx, &sv, &ofs);
+        box.unk0 = D_800B4E24_roomModels[p->unkC].posX + ofs.vx;
+        box.unk2 = D_800B4E24_roomModels[p->unkC].posY + ofs.vy;
+        box.unk4 = D_800B4E24_roomModels[p->unkC].posZ + ofs.vz;
+        box.unk6 = p->unk10;
+        box.unk8 = p->unk10;
+        box.unkA = p->unk10;
+        Gimmick_HazardBox_80091E04(4, &box, p->unk10);
+        *(MATRIX *)D_800B4E24_roomModels[p->unkC].mtx = mtx;
+        if (p->unk6 == p->unkA / 2) {
             if (D_800EC410_game.room == 0x3C) {
                 if (D_800EC2C8_playerPosY < -0xB00) {
-                    Sound_PlaySEAt_80087AF8(0xB4, &sp40);
+                    Sound_PlaySEAt_80087AF8(0xB4, &box);
                 }
             } else if (D_800EC410_game.room == 0x17) {
-                Sound_PlaySEAt_80087AF8(0xB2, &sp40);
+                Sound_PlaySEAt_80087AF8(0xB2, &box);
             }
         }
     }

@@ -1,16 +1,16 @@
 #include "ctx.h"
 
-s32 Math_StepToward_800463C4(s32 arg0, s32 arg1, s32 arg2) {
-    s32 diff = arg0 - arg1;
+s32 Math_StepToward_800463C4(s32 target, s32 cur, s32 step) {
+    s32 diff = target - cur;
 
     if (diff == 0) {
-        return arg0;
+        return target;
     }
-    if (diff >= arg2) {
-        return arg0 - arg2;
+    if (diff >= step) {
+        return target - step;
     }
-    if (diff <= -arg2) {
-        return arg0 + arg2;
+    if (diff <= -step) {
+        return target + step;
     }
-    return arg1;
+    return cur;
 }

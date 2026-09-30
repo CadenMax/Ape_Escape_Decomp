@@ -56,7 +56,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern int abs(int);
 
-s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
+s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     s32 *q = (s32 *)0x1F8000F0;
     Res *res = (Res *)0x1F800100;
     s32 *acc = (s32 *)0x1F800118;
@@ -64,13 +64,13 @@ s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
     u32 flags;
     s16 i;
     s32 maxv;
-    RoomObj *e;
+    RoomObj *obj;
     s32 ret;
     s32 (**fp1)(Ent *, s32 *, s32 *);
     Ent *ent;
     s32 (**fp2)(RoomObj *, s32 *, s32 *);
     s32 z;
-    u16 t12;
+    u16 objKind;
 
     flags = 0;
     maxv = 0;
@@ -144,21 +144,21 @@ s32 Collision_PushOut_800734B0(s32 arg0, Mover *o) {
             acc[0] += res->r0;
             acc[2] += res->r2;
         }
-        e = (RoomObj *)(i * 56 + (s32)D_800EC410_game.roomObjs);
-        t12 = e->kind;
-        flags = e->surface | 0xA0000000;
-        if ((u8)t12 == 1) {
+        obj = (RoomObj *)(i * 56 + (s32)D_800EC410_game.roomObjs);
+        objKind = obj->kind;
+        flags = obj->surface | 0xA0000000;
+        if ((u8)objKind == 1) {
             flags |= 0x08000000;
         }
-        if (t12 == 1) {
-            e->unk32 = o->unk28;
+        if (objKind == 1) {
+            obj->unk32 = o->unk28;
             o->unk2C = flags | 0xA0000000;
         }
     }
     o->x += acc[0];
     o->z += acc[2];
     if (acc[0] != 0 || acc[2] != 0 || flags != 0) {
-        if (arg0 == 2 && (abs(acc[0]) >= 0x61 || abs(acc[2]) >= 0x61)) {
+        if (ownerType == 2 && (abs(acc[0]) >= 0x61 || abs(acc[2]) >= 0x61)) {
             acc[2] = 0;
             acc[0] = 0;
             RCCar_Remove_8009954C();

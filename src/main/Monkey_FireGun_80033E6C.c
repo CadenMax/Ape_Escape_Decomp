@@ -35,9 +35,9 @@ extern s32 Monkey_AnimId_80032EA4(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
 
-void Monkey_FireGun_80033E6C(s16 arg0) {
-    SVECTOR w;
-    SVECTOR v;
+void Monkey_FireGun_80033E6C(s16 kind) {
+    SVECTOR pos;
+    SVECTOR vel;
     s32 vx, vy, vz;
     s32 k;
     s32 j;
@@ -48,33 +48,33 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
     s16 t;
     Monkey *p;
 
-    v.vx = D_800B4DB8_monkeyTarget->unk24 + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
-    v.vz = D_800B4DB8_monkeyTarget->unk2C + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
-    if (arg0 == 0) {
-        v.vy = D_800B4DB8_monkeyTarget->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
+    vel.vx = D_800B4DB8_monkeyTarget->unk24 + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
+    vel.vz = D_800B4DB8_monkeyTarget->unk2C + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
+    if (kind == 0) {
+        vel.vy = D_800B4DB8_monkeyTarget->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
-        v.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+        vel.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
     }
-    func_80030200(&v, &v);
+    func_80030200(&vel, &vel);
     do {
-        v.vx = vx = v.vx / 64;
-        v.vy = vy = v.vy / 64;
-        v.vz = vz = v.vz / 64;
-        w.vx = px = (u16)D_800B4DC8_curMonkey->posX;
-        w.vy = py = (u16)D_800B4DC8_curMonkey->posY;
-        w.vz = pz = (u16)D_800B4DC8_curMonkey->posZ;
+        vel.vx = vx = vel.vx / 64;
+        vel.vy = vy = vel.vy / 64;
+        vel.vz = vz = vel.vz / 64;
+        pos.vx = px = (u16)D_800B4DC8_curMonkey->posX;
+        pos.vy = py = (u16)D_800B4DC8_curMonkey->posY;
+        pos.vz = pz = (u16)D_800B4DC8_curMonkey->posZ;
     } while (0);
     if (D_800B4DC8_curMonkey->action == 0x1E) {
-        w.vy = py + 0x14;
+        pos.vy = py + 0x14;
     } else {
-        w.vx = px + vx * 3;
+        pos.vx = px + vx * 3;
         do {
             t = py - 100;
-            w.vy = t + vy * 2;
+            pos.vy = t + vy * 2;
         } while (0);
-        w.vz = pz + vz * 3;
+        pos.vz = pz + vz * 3;
     }
-    y = v.vy;
+    y = vel.vy;
     n = ((y << 6) >= 0) ? (y << 6) : -(y << 6);
     if (D_800B4DC8_curMonkey->action != 0x1E) {
         if ((s16)n < 0x424) {
@@ -85,27 +85,27 @@ void Monkey_FireGun_80033E6C(s16 arg0) {
             k = (y > 0) ? 0 : 8;
         }
             D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart = ((u16 *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4() * 4] + k;
-        D_800B4DC8_curMonkey->dir.vx = v.vx;
-        D_800B4DC8_curMonkey->dir.vz = v.vz;
+        D_800B4DC8_curMonkey->dir.vx = vel.vx;
+        D_800B4DC8_curMonkey->dir.vz = vel.vz;
         func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
-    if ((arg0 == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (arg0 == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
+    if ((kind == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (kind == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
         D_800B4DC8_curMonkey->moveTime++;
-        if (arg0 == 5) {
+        if (kind == 5) {
             j = 2;
-            v.vx = v.vx * 180 / 100;
-            v.vy = v.vy * 180 / 100;
-            v.vz = v.vz * 180 / 100;
+            vel.vx = vel.vx * 180 / 100;
+            vel.vy = vel.vy * 180 / 100;
+            vel.vz = vel.vz * 180 / 100;
             Monkey_QueueVoice_80033764(0x4F, 3);
         } else {
             j = 1;
-            v.vx <<= j;
-            v.vy <<= j;
-            v.vz <<= j;
+            vel.vx <<= j;
+            vel.vy <<= j;
+            vel.vz <<= j;
             Monkey_QueueVoice_80033764(100, j);
             Monkey_QueueVoice_80033764(100, 3);
         }
-        Weapon_Spawn_80059324(&w, D_800B4DC8_curMonkey, j, &v);
+        Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, j, &vel);
         D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
         D_800B4DC8_curMonkey->shotsLeft--;
     }

@@ -10,7 +10,7 @@ extern struct {
     UnkStruct8 unk8260;
 } D_800EC410_game;
 
-void Camera_GetEye_800470EC(UnkStruct8 *arg0) {
-    *arg0 = D_800EC410_game.unk8260;
+void Camera_GetEye_800470EC(UnkStruct8 *out) {
+    *out = D_800EC410_game.unk8260;
     __asm__ volatile("0:" : : : "memory");
 }

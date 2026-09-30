@@ -7,21 +7,21 @@ extern s16 D_800EC2F8_playerFloorObj[];
 
 s32 Gimmick_ResetChain_80094BC0(s32 arg0);
 
-s32 Gimmick_ResetChain_80094BC0(s32 arg0) {
-    SpawnEntry *temp;
+s32 Gimmick_ResetChain_80094BC0(s32 idx) {
+    SpawnEntry *e;
 
-    if (arg0 < 0) {
+    if (idx < 0) {
         return 0;
     }
-    temp = &D_800EC410_game.spawnEntries[arg0];
-    temp->state = 0;
-    temp->unk6 = (D_800EC2F8_playerFloorObj[0] == temp->roomObj);
-    if (temp->type != 0xB) {
+    e = &D_800EC410_game.spawnEntries[idx];
+    e->state = 0;
+    e->unk6 = (D_800EC2F8_playerFloorObj[0] == e->roomObj);
+    if (e->type != 0xB) {
         return 0;
     }
-    if (temp->unkA < 0) {
+    if (e->unkA < 0) {
         return 0;
     }
-    Gimmick_ResetChain_80094BC0(temp->unkA);
+    Gimmick_ResetChain_80094BC0(e->unkA);
     return 0;
 }

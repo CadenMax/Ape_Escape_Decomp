@@ -84,17 +84,17 @@ extern s32 func_80025D84(Struct10 *);
 extern void func_80025C80(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
-// // MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + arg1 into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2: drops three items 0x140 above it (90-frame cooldown). SE 0xF.
-void MessageObj_Activate_80071814(s32 arg0, s32 arg1) {
+// // MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + msgNo into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2: drops three items 0x140 above it (90-frame cooldown). SE 0xF.
+void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     Struct8 sp10;
     Struct25C80 sp18;
-    Struct10 sp28;
-    Vec3s sp40;
+    Struct10 file;
+    Vec3s dropPos;
     StructBBDF4 *e;
     StructBBD10 *g;
     StructE3950 *h;
 
-    e = &D_800BBDF4[arg0];
+    e = &D_800BBDF4[idx];
     switch (e->unk0) {
     case 0:
     case 1:
@@ -110,8 +110,8 @@ void MessageObj_Activate_80071814(s32 arg0, s32 arg1) {
         e->unk14 = 0x1D;
         g->unk144 = (s32)Mem_Smalloc_8008C17C(0x800);
         g->unk14A = 0;
-        Cd_FilePos_80012C0C(&sp28, 0x14);
-        func_80025C80(func_80025D84(&sp28) + arg1, &sp18);
+        Cd_FilePos_80012C0C(&file, 0x14);
+        func_80025C80(func_80025D84(&file) + msgNo, &sp18);
         sp10.unk0 = 0x80;
         Cd_Queue_80012360(0xE, &sp10, D_800E3994, 0);
         sp18.unk4 = g->unk144;
@@ -138,12 +138,12 @@ void MessageObj_Activate_80071814(s32 arg0, s32 arg1) {
         e->unk16 = 1;
         e->unk14 = 0x3A;
         e->unkA = 0x5A;
-        sp40.x = e->unk4;
-        sp40.y = e->unk6 - 0x140;
-        sp40.z = e->unk8;
-        Items_Drop_80083B78(1, &sp40, 3, 0);
-        Items_Drop_80083B78(1, &sp40, 3, 0);
-        Items_Drop_80083B78(1, &sp40, 3, 0);
+        dropPos.x = e->unk4;
+        dropPos.y = e->unk6 - 0x140;
+        dropPos.z = e->unk8;
+        Items_Drop_80083B78(1, &dropPos, 3, 0);
+        Items_Drop_80083B78(1, &dropPos, 3, 0);
+        Items_Drop_80083B78(1, &dropPos, 3, 0);
         break;
     default:
         return;

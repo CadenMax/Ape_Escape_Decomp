@@ -52,62 +52,62 @@ extern s32 Monkey_IgnoreTargetDir_80032F44(Monkey *arg0);
 extern s32 func_8002FC40(s32 arg0);
 
 s32 Monkey_CheckTurnBack_800386E8(void) {
-    Vec3s2 sp10;
-    Vec3s2 sp18;
-    UVec2 sp20;
-    Monkey *p;
-    s32 var_s0;
-    u16 f2;
-    u16 f4;
-    u8 idx;
+    Vec3s2 toTarget;
+    Vec3s2 toNode;
+    UVec2 nodePos;
+    Monkey *m;
+    s32 cone;
+    u16 node0;
+    u16 node1;
+    u8 slot;
 
     if (func_80033A0C() != 0) {
         return 1;
     }
-    p = D_800B4DC8_curMonkey;
-    if (p->nodeHistory[0] == p->avoidNode) {
+    m = D_800B4DC8_curMonkey;
+    if (m->nodeHistory[0] == m->avoidNode) {
         Monkey_ReverseEdge_800386B4();
         return 1;
     }
-    if (p->nodeHistory[1] == p->avoidNode) {
+    if (m->nodeHistory[1] == m->avoidNode) {
         return 1;
     }
-    if (Monkey_HasLink_80038628(p->nodeHistory[0], p->nodeHistory[1]) == 0) {
+    if (Monkey_HasLink_80038628(m->nodeHistory[0], m->nodeHistory[1]) == 0) {
         return 1;
     }
     if (Monkey_HasLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         return Monkey_ReverseEdge_800386B4();
     }
     if (func_800339AC() != 0) {
-        var_s0 = Monkey_RoomConeAngle_80037D8C();
+        cone = Monkey_RoomConeAngle_80037D8C();
     } else {
-        var_s0 = Monkey_AvoidConeAngle_80037E0C();
+        cone = Monkey_AvoidConeAngle_80037E0C();
     }
-    sp10.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    sp10.y = 0;
-    sp10.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
-    f2 = D_800B4DC8_curMonkey->nodeHistory[0];
-    idx = D_800B4DC8_curMonkey->nearSlot;
-    f4 = D_800B4DC8_curMonkey->nodeHistory[1];
-    if (D_800B4DC0_monkeyNodes[f2].unk14[idx] < D_800B4DC0_monkeyNodes[f4].unk14[idx]) {
-        Monkey_NodePos_80034F18(f4, &sp20);
-        sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
-        sp18.y = 0;
-        sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
+    toTarget.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.y = 0;
+    toTarget.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    node0 = D_800B4DC8_curMonkey->nodeHistory[0];
+    slot = D_800B4DC8_curMonkey->nearSlot;
+    node1 = D_800B4DC8_curMonkey->nodeHistory[1];
+    if (D_800B4DC0_monkeyNodes[node0].unk14[slot] < D_800B4DC0_monkeyNodes[node1].unk14[slot]) {
+        Monkey_NodePos_80034F18(node1, &nodePos);
+        toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+        toNode.y = 0;
+        toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
         if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
-        if (Vec_DotXZ_800348EC(&sp10, &sp18) < func_8002FC40(var_s0)) {
+        if (Vec_DotXZ_800348EC(&toTarget, &toNode) < func_8002FC40(cone)) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
     } else {
-        Monkey_NodePos_80034F18(f2, &sp20);
-        sp18.x = sp20.vx - D_800B4DC8_curMonkey->posX;
-        sp18.y = 0;
-        sp18.z = sp20.vz - D_800B4DC8_curMonkey->posZ;
-        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&sp10, &sp18) < func_8002FC40(var_s0)) {
+        Monkey_NodePos_80034F18(node0, &nodePos);
+        toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+        toNode.y = 0;
+        toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&toTarget, &toNode) < func_8002FC40(cone)) {
             return 1;
         }
     }
