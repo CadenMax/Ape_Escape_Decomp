@@ -99,17 +99,17 @@ void MonkeyAct_InPlace_8003DC9C(void) {
 
     p = D_800B4DC8_curMonkey;
     if (D_800B4DC0[p->nodeHistory[1]].flags & 0x400) {
-        if (p->unk79 == 0) {
+        if (p->alerted == 0) {
             if (Monkey_DetectTarget_800405E4(1) == 0) {
                 goto check;
             }
             Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
-            D_800B4DC8_curMonkey->unk79 = 1;
+            D_800B4DC8_curMonkey->alerted = 1;
             D_800B4DC8_curMonkey->flags.b[1] = 0;
         } else {
             n = p->flags.b[1];
             if (n >= func_80033020()) {
-                D_800B4DC8_curMonkey->unk79 = 0;
+                D_800B4DC8_curMonkey->alerted = 0;
                 D_800B4DC8_curMonkey->flags.b[1] = 0;
             } else if (D_800AEC40 % 300 == 0 && Monkey_DetectTarget_800405E4(1) == 0) {
                 D_800B4DC8_curMonkey->flags.b[1]++;
@@ -274,7 +274,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
                 Monkey_DecideAlert_80037570();
             } else {
-                D_800B4DC8_curMonkey->unk79 = st4;
+                D_800B4DC8_curMonkey->alerted = st4;
                 Monkey_StartNotice_80035800();
             }
             return;
@@ -436,7 +436,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     if ((fl9 & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10) == 2) {
         goto f0e0;
     }
-    if (D_800B4DC8_curMonkey->unk79 == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) {
+    if (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) {
         goto f0e0;
     }
     if (D_800B4DC8_curMonkey->action == 0x37) {

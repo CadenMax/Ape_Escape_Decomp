@@ -35,10 +35,10 @@ s32 Monkey_CanTakeLink_80037EAC(s16 arg0, s32 arg1) {
     if ((flags & 0x1000) && D_800B4DC8_curMonkey->id != sp30) {
         return 0;
     }
-    if ((flags & 0x200000) && D_800B4DC8_curMonkey->unk79 != 1) {
+    if ((flags & 0x200000) && D_800B4DC8_curMonkey->alerted != 1) {
         return 0;
     }
-    if ((flags & 0x400000) && D_800B4DC8_curMonkey->unk79 == 1) {
+    if ((flags & 0x400000) && D_800B4DC8_curMonkey->alerted == 1) {
         return 0;
     }
     if ((flags & 0x40000) && Zako_GetStatusBySpawn_80052C6C((s16)sp30) == 1) {

@@ -44,7 +44,7 @@ void Monkey_DecideCalm_80037928(void) {
     u8 cond;
     u8 c;
 
-    cond = D_800B4DC8_curMonkey->unk79 == 1;
+    cond = D_800B4DC8_curMonkey->alerted == 1;
     c = D_800B4DC8_curMonkey->action;
     flag = 0;
     if (c == 0xC || c == 0x24) {
@@ -57,7 +57,7 @@ void Monkey_DecideCalm_80037928(void) {
         Monkey_DecideAlert_80037570();
         return;
     }
-    D_800B4DC8_curMonkey->unk79 = 0;
+    D_800B4DC8_curMonkey->alerted = 0;
     p = D_800B4DC8_curMonkey;
     if (((D_800AEA20_monkeyActionInfo[p->action].unk4 >> 3) & 1) && p->unk222 > 0) {
         Monkey_RestartAnim_800331D0();

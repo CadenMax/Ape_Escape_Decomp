@@ -89,7 +89,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
     }
     if (own < best || (s16)arg0 != 0) {
         if (bestIdx >= 0) {
-            if (D_800B4DC8_curMonkey->unk79 == 0 || func_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
+            if (D_800B4DC8_curMonkey->alerted == 0 || func_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
                 D_800B4DC8_curMonkey->nodeScore[bestIdx] < speed) {
                 return bestId;
             }
@@ -99,7 +99,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 arg0) {
             if (id != D_800B4DC8_curMonkey->unkEC && D_800B4DC8_curMonkey->nodeBlocked[i] == 0) {
                 v = D_800B4DC0[id].unk14[D_800B4DC8_curMonkey->nearSlot];
                 if (own < v || (best == 0 && own == 0 && v == 0)) {
-                    if (D_800B4DC8_curMonkey->unk79 == 0 || D_800B4DC8_curMonkey->nodeScore[i] < speed) {
+                    if (D_800B4DC8_curMonkey->alerted == 0 || D_800B4DC8_curMonkey->nodeScore[i] < speed) {
                         return id;
                     }
                 }

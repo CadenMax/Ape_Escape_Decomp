@@ -108,7 +108,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             } else {
                 spd = D_800B4DB0[D_800B4DC8_curMonkey->id].unk2 * 80 / 100;
             }
-        } else if (m2->unk79 == 1) {
+        } else if (m2->alerted == 1) {
             n3 = m2->targetDist;
             if (n3 >= 0x259) {
                 n3 = 0x258;
@@ -119,7 +119,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             spd = t16 + t16 / 2 * s / 4096;
         } else {
             spd = 0;
-            if (m2->unk79 == 0) {
+            if (m2->alerted == 0) {
                 spd = D_800B4DB0[m2->id].unk2;
             }
         }
@@ -135,7 +135,7 @@ post:
     if (m3->turnLeft > 0) {
         spd = spd * 40 / 100;
     } else if (m3->unk94 > 0) {
-        if (m3->unk79 == 1) {
+        if (m3->alerted == 1) {
             spd = spd * 85 / 100;
         } else {
             spd = spd / 5;

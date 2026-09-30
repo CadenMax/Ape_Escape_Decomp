@@ -35,7 +35,7 @@ typedef struct Monkey {
     SVECTOR toDest;         // 0x68 direction to dest (0x1000 at spawn)
     SVECTOR vel;            // 0x70 per-frame velocity added to the position
     u8 action;              // 0x78 current action
-    u8 unk79;               // 0x79 probably "alerted" (0/1)
+    u8 alerted;             // 0x79 1 while chasing Spike (the alerted decision sets it, the calm one clears it)
     u8 state;               // 0x7A 0 spawned, 1 far, 2 empty/removed, 3 being caught, 4 active
     u8 nearSlot;            // 0x7B slot in D_800E55B0_nearMonkeys
     u8 id;                  // 0x7C monkey id

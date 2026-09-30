@@ -45,7 +45,7 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
     }
     m2 = D_800B4DC8_curMonkey;
     m2->flags.w &= ~0x00400000;
-    if (m2->unk79 == 1 && (D_800B4DC0[(s16)arg0].unk0 & 0x1000)) {
+    if (m2->alerted == 1 && (D_800B4DC0[(s16)arg0].unk0 & 0x1000)) {
         m2->moveTime = 0;
         m2->moveLen = 0x1E;
         m2->unk24C |= 1;
@@ -68,13 +68,13 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
         Monkey_SetAction_80033240(0x29);
         ret = 1;
     }
-    if (D_800B4DC8_curMonkey->unk79 == 0 && (D_800B4DC0[(s16)arg0].unk0 & 0x80000)) {
+    if (D_800B4DC8_curMonkey->alerted == 0 && (D_800B4DC0[(s16)arg0].unk0 & 0x80000)) {
         Monkey_StartNodeAnim_80035938(arg0);
         ret = 1;
     }
     if (D_800B4DC0[(s16)arg0].unk0 & 4) {
         t = D_800B4DC0[(s16)arg0].unk10;
-        save = D_800B4DC8_curMonkey->unk79;
+        save = D_800B4DC8_curMonkey->alerted;
         if (D_800B4DC0[(s16)arg0].unk10 < 0) {
             t = 0;
         }
@@ -82,7 +82,7 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
         D_800B4DC8_curMonkey->flags.w |= 0x400000;
         Monkey_SetAction_80033240(0x42);
         ret = 1;
-        D_800B4DC8_curMonkey->unk79 = save;
+        D_800B4DC8_curMonkey->alerted = save;
     } else {
         if (D_800B4DC0[(s16)arg0].unk0 & 8) {
             if (func_80033A0C()) {
@@ -94,14 +94,14 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
                 }
                 ret = 1;
                 D_800B4DC8_curMonkey->flags.w |= 0x400000;
-                D_800B4DC8_curMonkey->unk79 = 0;
+                D_800B4DC8_curMonkey->alerted = 0;
                 goto end;
             }
             if ((D_800B4DC0[(s16)arg0].unk0 & 8) && D_800B4DC0[(s16)arg0].unk10 < D_800B4DC8_curMonkey->targetDist) {
                 func_80036404();
                 ret = 1;
                 D_800B4DC8_curMonkey->flags.w |= 0x400000;
-                D_800B4DC8_curMonkey->unk79 = 0;
+                D_800B4DC8_curMonkey->alerted = 0;
                 goto end;
             }
         }
@@ -109,13 +109,13 @@ s32 Monkey_EnterNode_80040DB0(s16 arg0) {
             D_800B4DC8_curMonkey->flags.w |= 0x400000;
             Monkey_SetAction_80033240(0x42);
             ret = 1;
-            D_800B4DC8_curMonkey->unk79 = 0;
+            D_800B4DC8_curMonkey->alerted = 0;
         } else if (D_800B4DC0[(s16)arg0].unk0 & 0x10000) {
             if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk10 / 100) != 2) {
                 D_800B4DC8_curMonkey->flags.w |= 0x400000;
                 Monkey_SetAction_80033240(0);
                 ret = 1;
-                D_800B4DC8_curMonkey->unk79 = 0;
+                D_800B4DC8_curMonkey->alerted = 0;
             }
         }
     }

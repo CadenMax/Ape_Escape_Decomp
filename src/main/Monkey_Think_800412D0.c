@@ -153,7 +153,7 @@ void Monkey_Think_800412D0(void) {
         case 36:
         case 53:
         case 57:
-            if (D_800B4DC8_curMonkey->unk79 == 1) {
+            if (D_800B4DC8_curMonkey->alerted == 1) {
                 MonkeyAct_MoveAlert_8003C6F4();
             } else {
                 MonkeyAct_MoveCalm_8003D9F4();
@@ -311,7 +311,7 @@ void Monkey_Think_800412D0(void) {
                 Monkey_StartFall_80035D38();
                 break;
             }
-            if (!D_800B4DC8_curMonkey->unk79) {
+            if (!D_800B4DC8_curMonkey->alerted) {
                 func_800363C4();
             } else {
                 Monkey_Decide_800378E0();
@@ -327,7 +327,7 @@ void Monkey_Think_800412D0(void) {
             if (Monkey_ActionRunning_80033A5C()) {
                 break;
             }
-            if (!D_800B4DC8_curMonkey->unk79) {
+            if (!D_800B4DC8_curMonkey->alerted) {
                 func_800363C4();
             } else {
                 Monkey_Decide_800378E0();
@@ -343,7 +343,7 @@ void Monkey_Think_800412D0(void) {
         D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410.monkeyData + D_800B4DD4->unk18);
         Monkey_RestartAnim_800331D0();
     }
-    if (D_800B4DC8_curMonkey->unk79 == 1 && D_800B4DB0[D_800B4DC8_curMonkey->id].unk4 == 0) {
+    if (D_800B4DC8_curMonkey->alerted == 1 && D_800B4DB0[D_800B4DC8_curMonkey->id].unk4 == 0) {
         Monkey_TurnToTarget_8003CC5C(0x22);
     }
     if ((D_800B4DC8_curMonkey->edgeFlags & 0x4000) || (D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 0x10) ||
@@ -455,7 +455,7 @@ skip:
     D_800B4DC8_curMonkey->prevDir = D_800B4DC8_curMonkey->dir;
     if (((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) && D_800B4DC8_curMonkey->unkF0 <= 0) {
         D_800B4DC8_curMonkey->unkF0++;
-    } else if (D_800B4DC8_curMonkey->unk79 == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 6) & 1) && func_800361D4()) {
+    } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].unk4 >> 6) & 1) && func_800361D4()) {
         if (!func_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) ||
             ((D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 4) && D_800B4DC8_curMonkey->unk22C == 0) ||
             ((D_800B4DC0[D_800B4DC8_curMonkey->nodeHistory[1]].unk0 & 8) && !func_80033A0C() &&

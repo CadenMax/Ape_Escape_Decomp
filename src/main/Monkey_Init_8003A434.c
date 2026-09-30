@@ -79,7 +79,7 @@ void Monkey_Init_8003A434(s16 arg0, u8 arg1, u8 arg2) {
     D_800B4DC8_curMonkey->loopSnd1 = -1;
     D_800B4DC8_curMonkey->unk220 = 0xC8;
     D_800B4DC8_curMonkey->unk4E = 0;
-    D_800B4DC8_curMonkey->unk79 = 0;
+    D_800B4DC8_curMonkey->alerted = 0;
     D_800B4DC8_curMonkey->unk8C = 0x64;
     D_800B4DC8_curMonkey->unk8E = 0x3E8;
     D_800B4DC8_curMonkey->dir.vx = 0x1000;

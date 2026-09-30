@@ -55,7 +55,7 @@ u8 Monkey_SelectNode_8003B094(s16 arg0, s16 arg1) {
     }
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_ScoreLinks_8003AC74(D_800B4DC8_curMonkey->nodeHistory[0]);
-    if (D_800B4DC8_curMonkey->unk79 == 0) {
+    if (D_800B4DC8_curMonkey->alerted == 0) {
         if (Monkey_RouteGoal_80038A3C(arg0, 1) == 0) {
             Monkey_RouteAway_80038ABC(arg0, 1);
         }

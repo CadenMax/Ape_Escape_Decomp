@@ -38,12 +38,12 @@ void MonkeyAct_LookHold_8003F328(void) {
             break;
         }
         if (Monkey_DetectTarget_800405E4(mode) != 0) {
-            D_800B4DC8_curMonkey->unk79 = 1;
+            D_800B4DC8_curMonkey->alerted = 1;
             if (func_800339AC() != 0) {
                 Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
                 Monkey_DecideAlert_80037570();
             } else {
-                D_800B4DC8_curMonkey->unk79 = 1;
+                D_800B4DC8_curMonkey->alerted = 1;
                 Monkey_StartNotice_80035800();
             }
         }

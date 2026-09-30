@@ -36,7 +36,7 @@ void Monkey_DecideAlert_80037570(void) {
     if ((D_800B4DC8_curMonkey->flags.w >> 20) & 1) {
         return;
     }
-    if (D_800B4DC8_curMonkey->unk79 == 0) {
+    if (D_800B4DC8_curMonkey->alerted == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
     if (func_80033A0C() != 0 && D_800EC410.exitReason.b != 3) {
@@ -47,7 +47,7 @@ void Monkey_DecideAlert_80037570(void) {
         }
         return;
     }
-    D_800B4DC8_curMonkey->unk79 = 1;
+    D_800B4DC8_curMonkey->alerted = 1;
     cond = (u32)(D_800B4DC8_curMonkey->targetDist - 300) < 1201;
     if (func_80033A0C() == 0 && D_800B4DC8_curMonkey->action == 0xB && cond != 0) {
         Monkey_RestartAnim_800331D0();

@@ -38,7 +38,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
             Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
             Monkey_DecideAlert_80037570();
         } else {
-            D_800B4DC8_curMonkey->unk79 = 1;
+            D_800B4DC8_curMonkey->alerted = 1;
             Monkey_StartNotice_80035800();
         }
         return;
