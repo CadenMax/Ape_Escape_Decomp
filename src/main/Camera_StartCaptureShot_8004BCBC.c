@@ -8,7 +8,7 @@ extern s32 D_800B4E04_radarTarget;
 
 extern CameraCtl D_800E6990_cameraCtl;
 
-// SE 0x52, then forced table camera script 2 or 3 (bit 8 of the D_800AE9D0_rand1 = x*5+1 generator), clears radarView and D_800B4E04_radarTarget; caller func_8007C300 (player mode 8) case 0x26 and bns.0BC000
+// SE 0x52, then forced table camera script 2 or 3 (bit 8 of the D_800AE9D0_rand1 = x*5+1 generator), clears radarView and D_800B4E04_radarTarget; caller Capture_Update_8007C300 (player mode 8) case 0x26 and bns.0BC000
 void Camera_StartCaptureShot_8004BCBC(void) {
     u16 rnd;
 

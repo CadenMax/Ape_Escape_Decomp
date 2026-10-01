@@ -16,7 +16,7 @@ typedef struct Unk80090E74 {
 } Unk80090E74;
 
 extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);
-extern s32 func_800975E4(void);
+extern s32 globalLamp_MonkeyDetect_800975E4(void);
 extern void Gimmick_Trigger_8008FD10(s16, Unk80090E74 *);
 
 // Triggers entry unkC once the caught-monkey count reaches unkA, and keeps the count in unk16. Probably the lamp
@@ -44,7 +44,7 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
         }
         goto call;
     } else {
-        count = func_800975E4();
+        count = globalLamp_MonkeyDetect_800975E4();
         if (count < trig->unkA) {
             goto done;
         }

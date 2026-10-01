@@ -14,7 +14,7 @@ extern Player D_800EC2A0_player;
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Effect 0x115 at Spike's body point D_800B4E48_playerBodyPoint pushed ahead by facing and motion, skipped in look / slingshot views. Gadget_Switch after a switch, and func_8007CD6C when the gadget's shown flag changes.
+// Effect 0x115 at Spike's body point D_800B4E48_playerBodyPoint pushed ahead by facing and motion, skipped in look / slingshot views. Gadget_Switch after a switch, and Gadget_SetShown_8007CD6C when the gadget's shown flag changes.
 void Player_GadgetPuff_8006CE40(void) {
     s16 pos[3];
 

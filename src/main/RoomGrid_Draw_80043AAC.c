@@ -51,7 +51,7 @@ extern u32 D_800AF140[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 extern void func_80044F14(s32);
-extern void func_80045C04(void);
+extern void Gfx_EmitDepthCuedG4_80045C04(void);
 
 void RoomGrid_Draw_80043AAC(void) {
     Scratch *s;
@@ -251,7 +251,7 @@ void RoomGrid_Draw_80043AAC(void) {
                             *(u32 *)&s->uv[2] += t; }
                             func_80044F14(3);
                         } else {
-                            func_80045C04();
+                            Gfx_EmitDepthCuedG4_80045C04();
                         }
                     half2:
                         s->v[1] = s->p[r * 2 + 9 + c];
@@ -319,7 +319,7 @@ void RoomGrid_Draw_80043AAC(void) {
                             *(u32 *)&s->uv[2] += t; }
                             func_80044F14(3);
                         } else {
-                            func_80045C04();
+                            Gfx_EmitDepthCuedG4_80045C04();
                         }
                     }
                 }
@@ -468,7 +468,7 @@ void RoomGrid_Draw_80043AAC(void) {
                         if ((s->cell >> 1) & 1) {
                             func_80044F14(0);
                         } else {
-                            func_80045C04();
+                            Gfx_EmitDepthCuedG4_80045C04();
                         }
                     }
                 }

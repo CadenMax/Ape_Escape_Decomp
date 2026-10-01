@@ -35,14 +35,14 @@ extern u16 D_800EC084_fogScale;
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
-extern s32 func_8004628C(s32, s32, s32, s32);
-extern void func_800162B4(RoomModel *, void *);
-extern void func_800168E8(RoomModel *, void *);
-extern void func_80016E88(RoomModel *);
-extern void func_80017F1C(void *, void *, RoomModel *, s32);
-extern void func_8001A434(void *, void *, RoomModel *);
-extern void func_8001610C(RoomModel *, MATRIX *, void *);
-extern void func_8006D5A8(void *);
+extern s32 Room_AreaMaskAt_8004628C(s32, s32, s32, s32);
+extern void RoomModel_ProjectTurned_800162B4(RoomModel *, void *);
+extern void RoomModel_ProjectMorph_800168E8(RoomModel *, void *);
+extern void RoomModel_StepFrame_80016E88(RoomModel *);
+extern void RoomModel_Draw_80017F1C(void *, void *, RoomModel *, s32);
+extern void Model_DrawFlags7_8001A434(void *, void *, RoomModel *);
+extern void RoomModel_Project_8001610C(RoomModel *, MATRIX *, void *);
+extern void Effect_SpawnSmoke_8006D5A8(void *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 
 void RoomModels_Draw_80016F54(void) {
@@ -72,8 +72,8 @@ void RoomModels_Draw_80016F54(void) {
     i = D_800EC410_game.modelCount - 1;
     sc->unk3C0 = D_800EC060_roomGrid.fogScale;
     sc->unk3C2 = D_800EC060_roomGrid.fogStart;
-    mask = func_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
-    mask |= func_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
+    mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
+    mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
     fl = *(u32 *)D_800EC410_game.levelHeader & 4;
     while (i >= 0) {
         // set per model so loop.c hoists its %hi first (the case 3 %hi then merges into it)
@@ -104,8 +104,8 @@ void RoomModels_Draw_80016F54(void) {
                     sc->v.vy = 0;
                 }
                 sc->unk3C0 = 0;
-                func_800162B4(&D_800B4E24_roomModels[i], cam45);
-                func_8001A434(base + 0x3FFC, cam45, &D_800B4E24_roomModels[i]);
+                RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
+                Model_DrawFlags7_8001A434(base + 0x3FFC, cam45, &D_800B4E24_roomModels[i]);
                 // same address as &D_800E7980_viewMatrix; the other symbol keeps this %hi local (built in a0)
                 func_8002FB50((MATRIX *)(D_800E7DC0_projVerts - 0x110));
                 i--;
@@ -141,14 +141,14 @@ void RoomModels_Draw_80016F54(void) {
                     if (d >= 0 && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 && d >= sc->p.vy * 3 &&
                         d >= -sc->p.vy * 3 && (far >= z - r || (w & 0xF00) == 0xF00)) {
                         if ((w & 0x300000) && !(w & 0x2000)) {
-                            func_80016E88(&D_800B4E24_roomModels[i]);
+                            RoomModel_StepFrame_80016E88(&D_800B4E24_roomModels[i]);
                         }
                         if (w & 0x200000) {
-                            func_800168E8(&D_800B4E24_roomModels[i], camL);
+                            RoomModel_ProjectMorph_800168E8(&D_800B4E24_roomModels[i], camL);
                         } else {
-                            func_800162B4(&D_800B4E24_roomModels[i], camL);
+                            RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], camL);
                         }
-                        func_80017F1C(base + ((w >> 12) & 0xF0), camL, &D_800B4E24_roomModels[i], fl | ((w >> 24) & 0xF));
+                        RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), camL, &D_800B4E24_roomModels[i], fl | ((w >> 24) & 0xF));
                     }
                     }
                 }
@@ -184,8 +184,8 @@ void RoomModels_Draw_80016F54(void) {
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
-                        func_800162B4(&(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), cam);
-                        func_80017F1C(base + 0x10, cam, &(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), fl);
+                        RoomModel_ProjectTurned_800162B4(&(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), cam);
+                        RoomModel_Draw_80017F1C(base + 0x10, cam, &(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), fl);
                     }
                 }
             next7:
@@ -222,8 +222,8 @@ void RoomModels_Draw_80016F54(void) {
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
-                        func_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
-                        func_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
+                        RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
                         gte_SetTransMatrix(&D_800E7980_viewMatrix);
                     }
@@ -262,8 +262,8 @@ void RoomModels_Draw_80016F54(void) {
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
-                        func_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
-                        func_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
+                        RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
                         gte_SetTransMatrix(&D_800E7980_viewMatrix);
                     }
@@ -299,15 +299,15 @@ void RoomModels_Draw_80016F54(void) {
                         sc->m.t[2] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
                         func_8002FF70(&D_800E7980_viewMatrix, pv, pv);
                         if ((w & 0x102000) == 0x100000) {
-                            func_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
+                            RoomModel_StepFrame_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
                         }
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
-                        func_8001610C((RoomModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
-                        func_80017F1C(base + ((w >> 12) & 0xF0), cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_Project_8001610C((RoomModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
+                        RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         func_8002FB20(vm);
                         func_8002FB50(vm);
                     }
@@ -336,7 +336,7 @@ void RoomModels_Draw_80016F54(void) {
                 d = zz + ((w >> 28) << 9);
                 if (d >= 0 && far >= zz && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 &&
                     d >= sc->p.vy * 3 && d >= -sc->p.vy * 3 && (*gp0 & 1)) {
-                    func_8006D5A8(&D_800B4E24_roomModels[i].posX);
+                    Effect_SpawnSmoke_8006D5A8(&D_800B4E24_roomModels[i].posX);
                 }
                 }
                 i--;

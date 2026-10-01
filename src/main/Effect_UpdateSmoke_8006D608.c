@@ -52,7 +52,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// Ages and draws the D_800BAE60_smokePuffs smoke puffs as three camera-facing grey semi-transparent FT4s each (5 texture frames); variants other than 1 jitter and rise. Called by func_8006AA58.
+// Ages and draws the D_800BAE60_smokePuffs smoke puffs as three camera-facing grey semi-transparent FT4s each (5 texture frames); variants other than 1 jitter and rise. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdateSmoke_8006D608(void) {
     Scr *scr = (Scr *)0x1F800000;
     Puff *e;

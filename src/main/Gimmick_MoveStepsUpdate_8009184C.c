@@ -9,7 +9,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
 
-// Gimmick update paired with func_800917E4: once triggered (state 1) waits until the room object's path step counter unk32 reaches unkC, then mode 1 (stopped) and state 2; SE 0x9B at the first and last step except in level 6 / room 0x65.
+// Gimmick update paired with Gimmick_MoveStepsInit_800917E4: once triggered (state 1) waits until the room object's path step counter unk32 reaches unkC, then mode 1 (stopped) and state 2; SE 0x9B at the first and last step except in level 6 / room 0x65.
 s32 Gimmick_MoveStepsUpdate_8009184C(SpawnEntry *e) {
     RoomObj *obj;
     s16 state;

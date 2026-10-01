@@ -28,7 +28,7 @@ extern s32 Ground_TestShape_8004F8A4(s32 arg0, StructA *arg1, s32 *arg2, s32 *ar
 extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 
-// Collision shape 2 (both tables): box whose top height comes from the sub-type's profile function (D_800AF260_groundShapes through func_8004F8A4; sub-types 0x40-0x43 and 7-10 special-cased).
+// Collision shape 2 (both tables): box whose top height comes from the sub-type's profile function (D_800AF260_groundShapes through Ground_TestShape_8004F8A4; sub-types 0x40-0x43 and 7-10 special-cased).
 s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) {
     s32 *top = (s32 *)0x1F800124;
     s32 *pos = (s32 *)0x1F800134;

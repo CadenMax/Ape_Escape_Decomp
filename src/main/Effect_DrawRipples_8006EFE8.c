@@ -46,7 +46,7 @@ extern Ring D_800F4F50_ripples[];
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
 
-// Draws the D_800F4F50_ripples water ripples as flat textured quads on the surface, fading with life. Called by func_8006B860.
+// Draws the D_800F4F50_ripples water ripples as flat textured quads on the surface, fading with life. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawRipples_8006EFE8(void) {
     Scr *scr;
     Ring *e;

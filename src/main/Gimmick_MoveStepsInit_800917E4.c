@@ -6,7 +6,7 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-// Gimmick init paired with func_8009184C (bns 042800, 05D800): room object mode 1 (links only), model hidden (areaMask 0), state 0; Gimmick_Trigger_8008FD10 later shows it and sets mode 2.
+// Gimmick init paired with Gimmick_MoveStepsUpdate_8009184C (bns 042800, 05D800): room object mode 1 (links only), model hidden (areaMask 0), state 0; Gimmick_Trigger_8008FD10 later shows it and sets mode 2.
 s32 Gimmick_MoveStepsInit_800917E4(SpawnEntry *e) {
     RoomObj *obj;
     s32 model;

@@ -4,7 +4,7 @@
 extern Player D_800EC2A0_player;
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
-// 3-D form of func_800669FC: also limits velY - prevVelY. Called by Player_Update with 0x1000.
+// 3-D form of Player_LimitVelChangeXZ_800669FC: also limits velY - prevVelY. Called by Player_Update with 0x1000.
 s32 Player_LimitVelChange_80066B3C(s32 maxDelta) {
     s32 dx;
     s32 dy;
