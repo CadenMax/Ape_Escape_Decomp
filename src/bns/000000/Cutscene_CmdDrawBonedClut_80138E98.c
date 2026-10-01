@@ -32,8 +32,8 @@ void Cutscene_CmdDrawBonedClut_80138E98(Struct80138E98 *cmd, u16 *packet) {
     Cutscene_SetBoneMatrices_801397B8(bones, obj, 0);
     D_8013C5C8_drawParams.unk0 = 0;
     v = packet[0];
-    D_8013C5C8_drawParams.unk4 = 2;
+    D_8013C5C8_drawParams.emitFlags = 2;
     D_8013C5C8_drawParams.unk6 = 0;
-    D_8013C5C8_drawParams.unk2 = v << 6;
+    D_8013C5C8_drawParams.clutOffset = v << 6;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
 }

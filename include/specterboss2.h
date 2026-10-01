@@ -127,7 +127,8 @@ typedef struct Boss2Ctl {
     u8 lastAttack;          // 0x1E previous attack k (0 beams, 1 mortars, 2 slam, 3 drones); never picked twice in a row
     u8 itemDropped;         // 0x1F set when a drone beam or a mortar drops an item (DropItem); only the mortar drop checks it, so mortars drop at most one per attack
     u8 coreGone;            // 0x20 phase-2 death: the core is no longer drawn
-    u8 unk21;               // 0x21 phase-2 counter (2 or 1 by the core's hits)
+    u8 beamsLeft;           // 0x21 UpdatePhase2: set to 2 (core hp < 2) or 1 as an attack starts; each state-2 pass
+                            //      fires one beam (FireBeam_8013E81C) then decrements it: nonzero = charge again, 0 = state 3
     u16 screenFlash;        // 0x22 phase-2 death screen flash, 0xDC down by 4
     u16 paletteFlash;       // 0x24 fast palette cycle frames (SetPaletteFlash)
     u16 knockTimer;         // 0x26 frames of Spike's knockback left (KnockbackPlayer: 0x14, 4 in phase 2)

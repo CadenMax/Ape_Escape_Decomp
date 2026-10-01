@@ -22,8 +22,11 @@ typedef struct CollisionShape {
     u8 pad18[8];            // 0x18 (the RC Car's prevDir)
     s16 radius;             // 0x20 radius (types 16 ring: the ring radius)
     s16 height;             // 0x22 height (type 16 ring: the ring's half width)
-    s16 unk24;              // 0x24 hit data: the item id for Item_Collect_80078A78 (type 9), attack strength / kind for
-                            //      the hit tests (<< 12 into the victim's contact); read through Collision_GetShape_800721D0
+    s16 unk24;              // 0x24 read in a different role per type: the item id for Item_Collect_80078A78 (type 9,
+                            //      Item_CheckPickup_80078918); otherwise shifted << 12 into the contact word of the shape it
+                            //      touches (Collision_SphereVsBodies_80077F48, Collision_UpdateAttack_800780E8,
+                            //      Collision_RingVsPlayer_80077D78). Probably a per-hitter kind or strength; stage modules
+                            //      read it through Collision_GetShape_800721D0
     u16 flags;              // 0x26 bit 14 = type-8 attacks ignore this type-3 body (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
                             //      RC Car it pushes (set by Collision_Set_80071EA4 for type 3, read by Collision_PushBodies_8007780C)
     s16 node;               // 0x28 the node's index (the owner's collNode)

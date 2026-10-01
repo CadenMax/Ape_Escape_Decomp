@@ -75,7 +75,8 @@ typedef struct Boss1Ctl {
 // D_80140944_shockwaveActive is an absolute alias of state.
 typedef struct Boss1Shockwave {
     SVECTOR pos;            // 0x00 centre (StartShockwave copies 8 bytes from T_80140280)
-    s16 unk8;               // 0x08 -0x200
+    s16 outerZ;             // 0x08 -0x200 (UpdateShockwave state 3); Effect_DrawRing_8006FA70 uses it as the local z of
+                            //      every r1-radius vertex (the r2 vertices get z 0); r1 is the outer radius here
     s16 cx;                 // 0x0A 0
     s16 cy;                 // 0x0C 0
     u8 n;                   // 0x0E ring segments (0x20)

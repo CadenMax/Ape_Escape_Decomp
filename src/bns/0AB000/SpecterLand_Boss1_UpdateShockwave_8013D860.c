@@ -75,7 +75,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
         }
     }
     if (b->state == 3) {
-        b->unk8 = -0x200;
+        b->outerZ = -0x200;
         b->r1 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->r2 = b->timer * 96 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->m = D_800B1C90_rotX90Matrix;

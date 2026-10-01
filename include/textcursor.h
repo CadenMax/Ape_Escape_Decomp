@@ -24,7 +24,10 @@ typedef struct TextCursor {
     s16 wipeStep;           // 0x2A wipe frame, 0..11 opening, 10..0 closing
     s16 wipeBuf;            // 0x2C draw buffer frozen on screen during the wipe; picks tpage 0x180/0x190
     u8 pad2E[2];
-    void *unk30;            // 0x30 new gadget / results: a {s32 count; {u16, u16} ents[]} table from the file at 0x80154000 (entry 12), checked against `counter`
+    void *unk30;            // 0x30 a section of the file at 0x80154000 (results: entry 12, Results_Update_801368FC; new gadget:
+                            //      the section at +0x1C, func_801383B4). Only NewGadget_RunScript_801374CC reads it, as
+                            //      {count; {u16, u16} ents[]}: once `counter` passes every entry's second halfword it sets
+                            //      counterFlags bit 1. Probably a list of counter thresholds; what the entries mean is not known
     s16 eyeToX;             // 0x34 camera eye lerp destination (op 0x40 n=19) ...
     s16 eyeToY;             // 0x36
     s16 eyeToZ;             // 0x38
@@ -36,7 +39,10 @@ typedef struct TextCursor {
     s32 wait;               // 0x44 script wait count (op 0x1C0 sets it, op 0x200 counts it down)
     s32 unk48;              // 0x48 results: bits hiding models 0/1; briefing: amusement-park intro; new gadget: gadget id
     s32 xaTrack;            // 0x4C XA voice line played by op 0x3C0 (results, new gadget)
-    s32 unk50;              // 0x50 results: time-attack result index (3-8), read as u16 for a model's loop animation
+    s32 unk50;              // 0x50 results only (Results_SelectVoiceAndRank_80138F8C): 0, or for time attack 4 = slower than
+                            //      the rank-time table's first entry, 5-7 = this run's rank 1-3 when it beats the best time's
+                            //      rank, else 3 = new best time, 8 = not; script op 0x400 copies it into models[n].unk70, the
+                            //      animation entry Results_UpdateModels_80137F48 loops back to. Probably the result reaction anim
     u8 pad54[4];
     u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `unk30` entry
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380

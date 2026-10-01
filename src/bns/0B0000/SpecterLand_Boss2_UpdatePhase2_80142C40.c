@@ -88,7 +88,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             D_80144BE8_bossCtl.state = 1;
             SpecterLand_Boss2_SetAnim_801406F8(1);
             D_80144BE8_bossCtl.timer = 0x40;
-            D_80144BE8_bossCtl.unk21 = (o->hp < 2) ? 2 : 1;
+            D_80144BE8_bossCtl.beamsLeft = (o->hp < 2) ? 2 : 1;
             SpecterLand_Boss2_SetPaletteFlash_80140630(0x32);
             SpecterLand_Boss2_FixedPointBurst_8014081C();
             Sound_PlaySE_800878D0(0x92);
@@ -133,7 +133,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             SpecterLand_Boss2_FireBeam_8013E81C(o, 0);
         }
         if (D_80144BE8_bossCtl.animPlaying == 0) {
-            if (--D_80144BE8_bossCtl.unk21 != 0) {
+            if (--D_80144BE8_bossCtl.beamsLeft != 0) {
                 D_80144BE8_bossCtl.state = 1;
                 SpecterLand_Boss2_SetAnim_801406F8(1);
                 D_80144BE8_bossCtl.timer = 0x40;

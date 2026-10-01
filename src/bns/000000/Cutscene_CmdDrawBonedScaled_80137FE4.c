@@ -26,8 +26,8 @@ void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *cmd, void *args) {
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_SetBoneMatrices_801397B8(args, obj, 1);
     D_8013C5C8_drawParams.unk0 = 0;
-    D_8013C5C8_drawParams.unk2 = 0;
-    D_8013C5C8_drawParams.unk4 = 2;
+    D_8013C5C8_drawParams.clutOffset = 0;
+    D_8013C5C8_drawParams.emitFlags = 2;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
 }
