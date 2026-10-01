@@ -4,18 +4,18 @@
 
 typedef struct {
     s16 x, y, z;
-    s16 unk6, unk8, unkA;
+    s16 sizeX, sizeY, sizeZ;            // 0x0A box[2]
 } Obj;
 
 typedef struct {
     s16 x, y, z;
-    s16 unk6, unk8, unkA;
-    Obj *unkC;
+    s16 sizeX, sizeY, sizeZ;            // 0x0A the node's half-depth
+    Obj *node;                          // 0x0C the floor node found under the probe, 0 = none
 } Ent;
 
 typedef struct {
     s32 vx, vy, vz, pad;
-    s32 unk10;
+    s32 moveY;                          // CollisionShape.moveY
 } Pos;
 
 extern Ent *D_800B2190_collisionProbes;
@@ -39,8 +39,8 @@ s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *pos) {
     D_800B2190_collisionProbes[0].x = pos->vx;
     y = pos->vy;
     D_800B2190_collisionProbes[0].y = y;
-    if (pos->unk10 > 0) {
-        D_800B2190_collisionProbes[0].y = y + pos->unk10;
+    if (pos->moveY > 0) {
+        D_800B2190_collisionProbes[0].y = y + pos->moveY;
     }
     D_800B2190_collisionProbes[0].z = pos->vz;
     for (i = 1; i < 8; i++) {
@@ -68,11 +68,11 @@ s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *pos) {
     }
     for (i = 7; i >= 0; i--) {
         node = Ground_FindNode_8004F708(&D_800B2190_collisionProbes[i]);
-        D_800B2190_collisionProbes[i].unkC = node;
+        D_800B2190_collisionProbes[i].node = node;
         if (node != 0) {
-            D_800B2190_collisionProbes[i].unk6 = node->unk6;
-            D_800B2190_collisionProbes[i].unk8 = node->unk8;
-            D_800B2190_collisionProbes[i].unkA = node->unkA;
+            D_800B2190_collisionProbes[i].sizeX = node->sizeX;
+            D_800B2190_collisionProbes[i].sizeY = node->sizeY;
+            D_800B2190_collisionProbes[i].sizeZ = node->sizeZ;
             t = node->x;
             D_800B2190_collisionProbes[i].x = (t << 9) - D_800EC410_game.gridHalfX + 0x100;
             t = node->y;

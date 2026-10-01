@@ -5,13 +5,13 @@ typedef struct {
     s16 y;
     s16 z;
     s16 w;
-    s16 unk8;
+    s16 sizeY;                          // 0x08 RoomObj.sizeY: the ramp's end height
     s16 d;
     u8 padC[4];
     u8 type;
     u8 pad11[0x24 - 0x11];
-    s16 unk24;
-    s16 unk26;
+    s16 unk24;                          // probably a band parameter of the curved ramp: the band test uses sizeX - unk24 as half-width around radius sizeX + unk24 from the corner (so it spans 2*unk24 .. 2*sizeX); RoomObj +0x24 is baseX in roomobj.h, so this is a per-shape reuse
+    s16 unk26;                          // probably the ramp height at the start of the quarter turn: the height is unk26 + (sizeY - unk26) * (angle % 0x400) / 0x400, and min(unk26, sizeY) is the band's thickness; RoomObj +0x26 is baseY in roomobj.h
 } Obj;
 
 typedef struct {
@@ -93,13 +93,13 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
         }
     }
     k = o->unk26;
-    t = (o->unk8 - k) * (a % 0x400);
+    t = (o->sizeY - k) * (a % 0x400);
     res = k + t / 0x400;
     v.vx = p->z - c.z;
     v.vy = 0;
     v.vz = p->x - c.x;
     func_800301BC(&v, &sv);
-    out[0] = ((((o->unk8 - o->unk26) * sv.vx) / 4096) * 204800) / (r * 628);
-    out[1] = ((((o->unk26 - o->unk8) * sv.vz) / 4096) * 204800) / (r * 628);
+    out[0] = ((((o->sizeY - o->unk26) * sv.vx) / 4096) * 204800) / (r * 628);
+    out[1] = ((((o->unk26 - o->sizeY) * sv.vz) / 4096) * 204800) / (r * 628);
     return res;
 }

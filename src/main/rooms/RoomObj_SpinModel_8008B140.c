@@ -7,8 +7,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xE];
-    s16 unkE;
-    u16 unk10;
+    s16 model;                          // RoomObj.model (include/roomobj.h:27)
+    u16 shape;                          // RoomObj.shape (include/roomobj.h:28)
     u8 pad12[0x2A - 0x12];
     s16 unk2A;
     s16 unk2C;
@@ -25,10 +25,10 @@ s32 RoomObj_SpinModel_8008B140(Thing *a) {
     RoomModel *n;
 
     n = D_800B4E24_roomModels;
-    if ((*n[a->unkE].model & 0xF) != 3) {
+    if ((*n[a->model].model & 0xF) != 3) {
         return -1;
     }
-    if ((a->unk10 & 0xF000) == 0x3000) {
+    if ((a->shape & 0xF000) == 0x3000) {
         if (a->unk2C != 0) {
             v.vy = (a->unk36 << 12) / a->unk2C;
             if (a->unk2C > 0) {
@@ -53,7 +53,7 @@ s32 RoomObj_SpinModel_8008B140(Thing *a) {
         } else {
             return 0;
         }
-        func_8002FCE0(&v, n[a->unkE].mtx);
+        func_8002FCE0(&v, n[a->model].mtx);
         return 1;
     }
     return 0;

@@ -12,9 +12,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x1F8];
-    Vec2s unk1F8[19];
+    Vec2s off[19];                      // per-part offsets (only [0]/[1] = feet are used here)
     Seq seq[2];
-    u8 unk248;
+    u8 move;                            // 0 none, 1 lift foot 0, 2 lift foot 1, 3 jump
 } Obj;
 
 extern s8 D_80115DDC_footLiftTable[];
@@ -26,7 +26,7 @@ s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
     s32 c;
 
     do {} while (0);
-    ret = o->unk248;
+    ret = o->move;
     map[0] = 0;
     map[1] = 1;
     switch (o->seq[i].mode & 0xFF) {
@@ -36,7 +36,7 @@ s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
     case 2:
         c = *(o->seq[i].pos + D_80115DDC_footLiftTable);
         if (c != 99) {
-            o->unk1F8[*(map + i)].y = c;
+            o->off[*(map + i)].y = c;
             o->seq[i].pos++;
             out[2] = D_80115DF4_footLiftRumble[o->seq[i].pos];
             out[3] = 2;

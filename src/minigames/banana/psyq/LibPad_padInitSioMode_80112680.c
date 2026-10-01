@@ -15,13 +15,13 @@ typedef struct Pad {
     u8 pad0[0xC];
     u8 *unkC;
     u8 pad10[0x36 - 0x10];
-    u8 unk36;
+    u8 cmd;                             // pending command byte, 0 = plain read
     u8 pad37[0x3C - 0x37];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
     u8 pad40[0x50 - 0x40];
     u8 unk50;
     u8 pad51[0xE8 - 0x51];
-    u8 unkE8;
+    u8 curId;                           // current terminal ID (InfoModeCurID)
 } Pad;
 
 extern SioRegs *D_80118C64_sioRegs;
@@ -41,7 +41,7 @@ s32 LibPad_padInitSioMode_80112680(Pad *p) {
     D_80118C64_sioRegs->ctrl = 0;
     D_80118C64_sioRegs->mode = 0xD;
     D_80118C64_sioRegs->baud = 0x88;
-    func_80114864(p->unkE8 == 8 ? 0x50 : 0x91);
+    func_80114864(p->curId == 8 ? 0x50 : 0x91);
     D_80118C64_sioRegs->ctrl = D_80118C40_padSioChan ? 0x3003 : 0x1003;
     if (D_80118C58_padFixResult[D_80118C40_padSioChan] >= 0) {
         while (D_80118C58_padFixResult[D_80118C40_padSioChan] > 0) {
@@ -65,11 +65,11 @@ s32 LibPad_padInitSioMode_80112680(Pad *p) {
         *D_80118C60_intrStat = ~0x80;
     }
     do { do { do {
-    if (p->unk50 != 0 && p->unk36 != 0) {
+    if (p->unk50 != 0 && p->cmd != 0) {
         return 0;
     }
     } while (0); } while (0); } while (0);
-    *p->unk3C = 0;
+    *p->rxRaw = 0;
     return 1;
 
 }

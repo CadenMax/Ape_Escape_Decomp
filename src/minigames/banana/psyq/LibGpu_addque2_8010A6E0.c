@@ -8,12 +8,12 @@ typedef struct {
 } Que;
 
 typedef struct {
-    u8 unk0;
+    u8 version;                         // GPU type (ResetGraph GEnv.version)
     u8 intr;
     u8 debug;
     u8 pad3[5];
     s32 unk8;
-    s32 unkC;
+    s32 drawSyncCb;                     // DrawSync callback (GetGraphDebug / ResetGraph GEnv.drawSyncCb)
 } GEnv;
 
 extern GEnv D_80116448_gpuEnv;
@@ -45,7 +45,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     s = &D_80116448_gpuEnv;
     s->unk8 = 1;
     if (s->intr == 0 ||
-        (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && s->unkC == 0)) {
+        (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && s->drawSyncCb == 0)) {
         while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
         exec(param, mode);

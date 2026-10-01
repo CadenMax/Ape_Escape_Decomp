@@ -2,16 +2,17 @@
 
 typedef struct {
     u8 pad0[0x80];
-    s32 *unk80;
-    u8 unk84;
+    s32 *curOt;                         // ordering table being filled this frame
+    u8 bufIndex;                        // double-buffer index 0/1 (Banana_DispGetBufIndex_80101444 returns it)
 } Obj;
 
 extern void func_8010D7F0(s32 *);
 
 void Banana_DispAddPrim_8010141C(Obj *obj, s32 arg1, s32 idx) {
-    func_8010D7F0(&obj->unk80[idx]);
+    func_8010D7F0(&obj->curOt[idx]);
 }
 
-u8 func_80101444(Obj *obj) {
-    return obj->unk84;
+// returns the display buffer index (+0x84)
+u8 Banana_DispGetBufIndex_80101444(Obj *obj) {
+    return obj->bufIndex;
 }

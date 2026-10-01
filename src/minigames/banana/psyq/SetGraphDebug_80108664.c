@@ -15,7 +15,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x34];
-    s32 (*unk34)(s32);
+    s32 (*reset)(s32);                  // LIBGPU sys.o _reset (GPU jump table +0x34)
 } GpuFuncs;
 
 extern GEnv D_80116448_gpuEnv;

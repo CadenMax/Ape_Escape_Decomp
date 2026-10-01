@@ -12,6 +12,7 @@ s32 FloorSwitch_Init_80090684(SpawnEntry *e) {
     s16 val;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // unkA != 0 starts it pressed (triggers unkC at once); unkE is the up mesh, unk10 the pressed mesh
     if (e->unkA == 0) {
         e->state = 0;
         obj->flags |= 0x8000;

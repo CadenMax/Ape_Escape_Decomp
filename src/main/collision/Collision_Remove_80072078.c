@@ -2,8 +2,8 @@
 #include "collision.h"
 
 typedef struct Struct800B21B0 {
-    s16 unk0;
-    s16 unk2;
+    s16 handle;                         // SE 0x16 loop handle from Sound_PlayLooped_800879B8
+    s16 playing;                        // 1 while the SE 0x16 loop runs
 } Struct800B21B0;
 
 extern CollisionNode D_800BBE60_collisionNodes[256];
@@ -33,9 +33,9 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
 
     if (found->type == 2) {
         D_800F5B38_rcCarFloorObj = -1;
-        if (D_800B21B0_rcCarEngineSe.unk2 != 0) {
-            Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.unk0);
-            D_800B21B0_rcCarEngineSe.unk2 = 0;
+        if (D_800B21B0_rcCarEngineSe.playing != 0) {
+            Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.handle);
+            D_800B21B0_rcCarEngineSe.playing = 0;
         }
     }
 

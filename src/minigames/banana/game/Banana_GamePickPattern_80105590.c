@@ -6,9 +6,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x5EA];
-    u8 unk5EA;
+    u8 level;                           // "LEVEL" in the debug overlay (Banana_GameDrawDebug_80106298)
     u8 pad5EB;
-    P64 *unk5EC;
+    P64 *pattern;                       // current dance pattern (array of 8-byte steps)
 } Hi;
 
 typedef struct {
@@ -30,25 +30,25 @@ void Banana_GamePickPattern_80105590(Obj *o) {
 
     r = func_80107840() % 10;
     h = &o->hi;
-    switch ((D_80116388_levelPatterns[h->unk5EA])[r]) {
+    switch ((D_80116388_levelPatterns[h->level])[r]) {
     case 0:
         r = func_80107840();
         k = r % 4;
-        h->unk5EC = &D_80115E68_patternSet0[k];
+        h->pattern = &D_80115E68_patternSet0[k];
         break;
     case 1:
         r = func_80107840();
         k = r % 4;
-        h->unk5EC = &D_80115FA8_patternSet1[k];
+        h->pattern = &D_80115FA8_patternSet1[k];
         break;
     case 2:
         r = func_80107840();
         k = r % 4;
-        h->unk5EC = &D_801160E8_patternSet2[k];
+        h->pattern = &D_801160E8_patternSet2[k];
         break;
     case 3:
         k = func_80107840() % 3;
-        h->unk5EC = &D_80116228_patternSet3[k];
+        h->pattern = &D_80116228_patternSet3[k];
         break;
     }
 }

@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad0[0x10];
-    u16 unk10;
+    u16 shape;                          // RoomObj.shape (include/roomobj.h:28)
 } Struct8008AC90;
 
 extern Player D_800EC2A0_player;
@@ -18,7 +18,7 @@ s32 RoomObj_RotateRiders_8008AC90(Struct8008AC90 *obj, SVECTOR *center, s16 id) 
     SVECTOR delta;
     SVECTOR prev;
 
-    if ((obj->unk10 & 0xF000) != 0x3000) {
+    if ((obj->shape & 0xF000) != 0x3000) {
         return 0;
     }
     if (D_800EC2A0_player.floorObj == id) {

@@ -2,12 +2,12 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u16 unk6;
-    s16 unk8;
-    u16 unkA;
+    s16 x;                              // RoomObj.x (include/roomobj.h:14)
+    s16 y;                              // RoomObj.y (include/roomobj.h:15)
+    s16 z;                              // RoomObj.z (include/roomobj.h:16)
+    u16 sizeX;                          // RoomObj.sizeX (include/roomobj.h:17)
+    s16 sizeY;                          // RoomObj.sizeY (include/roomobj.h:18)
+    u16 sizeZ;                          // RoomObj.sizeZ (include/roomobj.h:19)
 } Box;
 
 typedef struct {
@@ -35,14 +35,14 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     hw = (HwState *)0x1F8003F0;
     scr = (s16 *)0x1F80003C;
 
-    dx = box->unk6 - 2;
-    dz = box->unkA - 2;
+    dx = box->sizeX - 2;
+    dz = box->sizeZ - 2;
     D_800EC410_game.queryMode = 1;
 
-    t = Ground_GetHeight_80043420(box->unk0 + offX - dx, box->unk2, box->unk4 + offZ + dz);
+    t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ + dz);
     scr[0] = t;
-    if (t < box->unk2) {
-        *outY = box->unk2;
+    if (t < box->y) {
+        *outY = box->y;
         return 1;
     }
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
@@ -50,10 +50,10 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     }
 
     D_800EC410_game.queryMode = 1;
-    t = Ground_GetHeight_80043420(box->unk0 + offX + dx, box->unk2, box->unk4 + offZ + dz);
+    t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ + dz);
     scr[1] = t;
-    if (t < box->unk2) {
-        *outY = box->unk2;
+    if (t < box->y) {
+        *outY = box->y;
         return 1;
     }
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
@@ -61,10 +61,10 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     }
 
     D_800EC410_game.queryMode = 1;
-    t = Ground_GetHeight_80043420(box->unk0 + offX - dx, box->unk2, box->unk4 + offZ - dz);
+    t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ - dz);
     scr[2] = t;
-    if (t < box->unk2) {
-        *outY = box->unk2;
+    if (t < box->y) {
+        *outY = box->y;
         return 1;
     }
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
@@ -72,10 +72,10 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     }
 
     D_800EC410_game.queryMode = 1;
-    t = Ground_GetHeight_80043420(box->unk0 + offX + dx, box->unk2, box->unk4 + offZ - dz);
+    t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ - dz);
     scr[3] = t;
-    if (t < box->unk2) {
-        *outY = box->unk2;
+    if (t < box->y) {
+        *outY = box->y;
         return 1;
     }
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
@@ -83,9 +83,9 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     }
 
     D_800EC410_game.queryMode = 1;
-    scr[4] = Ground_GetHeight_80043420(box->unk0 + offX, box->unk2, box->unk4 + offZ);
-    if (scr[3] < box->unk2) {
-        *outY = box->unk2;
+    scr[4] = Ground_GetHeight_80043420(box->x + offX, box->y, box->z + offZ);
+    if (scr[3] < box->y) {
+        *outY = box->y;
         return 1;
     }
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {

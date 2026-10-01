@@ -14,6 +14,7 @@ s32 Gimmick_ChainRidden_80094B28(s32 idx) {
         if (e->roomObj == D_800EC2F8_playerFloorObj[0]) {
             return 1;
         }
+        // type 0xB: unkA is the next entry of the chain (-1 ends it)
         if (e->type == 0xB) {
             if (e->unkA >= 0) {
                 ret = Gimmick_ChainRidden_80094B28(e->unkA);

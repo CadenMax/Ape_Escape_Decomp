@@ -4,12 +4,12 @@ typedef struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x2C - 0x10];
-    s32 unk2C;
+    s32 cmdData;                        // command data
     u8 pad30[0x35 - 0x30];
-    u8 unk35;
-    u8 unk36;
+    u8 cmdLen;                          // command data length
+    u8 cmd;                             // pending command byte, 0 = plain read
     u8 pad37[0x3C - 0x37];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
 } Port;
 
 extern s32 (*D_80118C18_padFuncSendAuto)();
@@ -33,7 +33,7 @@ s32 LibPad_intFuncSize_801138BC(Port *p) {
         D_80118C18_padFuncSendAuto(p->unkC + 0x1E0);
         D_80118C18_padFuncSendAuto(p->unkC + 0x2D0);
     }
-    r = LibPad_padSioRW2_80112B34(p, p->unk36 ? 0 : D_80118C4C_padModeMtap);
+    r = LibPad_padSioRW2_80112B34(p, p->cmd ? 0 : D_80118C4C_padModeMtap);
     if (r < 0) {
         return r;
     }

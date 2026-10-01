@@ -1,18 +1,18 @@
 #include "ctx.h"
 
 typedef struct StructA {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // 0x00 cell-centre x
+    s16 y;                              // 0x02 base y; y grows down, so the box spans y - sizeY (top) .. y (Collision_OverlapsHeight_800504B0, Ground_FindFloor_8004D8E0: floor = y - sizeY)
+    s16 z;                              // 0x04 cell-centre z
+    s16 sizeX;                          // 0x06 the floor node box[0], half-width
+    s16 sizeY;                          // 0x08 the floor node box[1], height
+    s16 sizeZ;                          // 0x0A the floor node box[2], half-depth
 } StructA;
 
 typedef struct StructB {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 world position
+    s32 y;                              // 0x04 world position
+    s32 z;                              // 0x08 world position
 } StructB;
 
 extern StructB *D_800B2194_collisionPos;
@@ -35,23 +35,23 @@ s32 Collision_ShapeDiagonalWall_800764E8(StructA *wall, s32 *query, s32 *out) {
     foot = (s32 *)0x1F800124;
     r = query[0];
     lim = r + 0xC;
-    dz = D_800B2194_collisionPos->unk8 - wall->unk4;
-    dx = D_800B2194_collisionPos->unk0 - wall->unk0;
-    if (wall->unk6 + r < dx || dx < -(wall->unk6 + r) || wall->unkA + r < dz || dz < -(wall->unkA + r)
-        || Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query[2], wall->unk2, wall->unk8) == 0
+    dz = D_800B2194_collisionPos->z - wall->z;
+    dx = D_800B2194_collisionPos->x - wall->x;
+    if (wall->sizeX + r < dx || dx < -(wall->sizeX + r) || wall->sizeZ + r < dz || dz < -(wall->sizeZ + r)
+        || Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query[2], wall->y, wall->sizeY) == 0
         || (dist = Collision_DiagonalDistance_80077518(query[1], D_800B2194_collisionPos, wall, (s32 *)0x1F800124), lim < ABS(dist))) {
         return 0;
     }
     if (dist == 0) {
         dist = 1;
     }
-    ax = foot[0] - D_800B2194_collisionPos->unk0;
+    ax = foot[0] - D_800B2194_collisionPos->x;
     if (ax < 0) {
-        ax = D_800B2194_collisionPos->unk0 - foot[0];
+        ax = D_800B2194_collisionPos->x - foot[0];
     }
-    az = foot[2] - D_800B2194_collisionPos->unk8;
+    az = foot[2] - D_800B2194_collisionPos->z;
     if (az < 0) {
-        az = D_800B2194_collisionPos->unk8 - foot[2];
+        az = D_800B2194_collisionPos->z - foot[2];
     }
     switch (query[1] & 0xF00) {
     case 0:

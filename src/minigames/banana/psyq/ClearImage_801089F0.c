@@ -6,7 +6,7 @@ typedef struct {
 
 typedef struct {
     s32 unk0;
-    s32 unk4;
+    s32 addque;                         // LIBGPU sys.o _addque (GPU jump table +0x4)
     s32 (*addque2)(s32, void *, s32, s32);
     s32 clr;
 } GpuCw;

@@ -32,12 +32,12 @@ typedef struct {
 
 typedef struct {
     Row rows[256];
-    F4 unk5000[2];
-    s32 unk5030;
-    s32 unk5034;
-    s32 unk5038;
-    s32 unk503C;
-    s32 unk5040;
+    F4 bg[2];                           // black F4 box behind the text, one per buffer
+    s32 count;                          // glyph quads used this frame
+    s32 vramX;                          // glyph cell area VRAM x (tx)
+    s32 vramY;                          // glyph cell area VRAM y (ty)
+    s32 clutX;                          // CLUT x (cx)
+    s32 clutY;                          // CLUT y (cy)
 } Obj;
 
 #define setlen(p, _len) (((u8 *)(p))[3] = (u8)(_len))
@@ -54,11 +54,11 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
     F4 *f;
     FT4 *q;
 
-    o->unk5030 = 0;
-    o->unk5034 = tx;
-    o->unk5038 = ty;
-    o->unk503C = cx;
-    o->unk5040 = cy;
+    o->count = 0;
+    o->vramX = tx;
+    o->vramY = ty;
+    o->clutX = cx;
+    o->clutY = cy;
     i = 0;
     while (1) {
         if (i >= 2) {
@@ -67,8 +67,8 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
         f = (F4 *)((u8 *)o + i * sizeof(F4) + 0x5000);
         { s32 c = 0x28; setlen(f, 5); setcode(f, c); }
 
-        func_8010D830(&o->unk5000[i], 1);
-        func_8010D860(&o->unk5000[i], 0);
+        func_8010D830(&o->bg[i], 1);
+        func_8010D860(&o->bg[i], 0);
         f->r0 = 0;
         f->g0 = 0;
         f->b0 = 0;

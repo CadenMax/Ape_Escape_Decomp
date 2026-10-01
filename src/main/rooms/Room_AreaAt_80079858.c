@@ -4,16 +4,16 @@
 
 typedef struct Out {
     u16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 unk2;                           // probably the area push strength: the box unk1C, which kind 9 multiplies its push direction by (roomobj.h:34-41)
+    s16 colFlags;                       // box colFlags of the area box found
+    s16 surface;                        // box surface of the area box found
+    s16 x;                              // box x of the area box found
+    s16 y;                              // box y (top) of the area box found
+    s16 z;                              // box z of the area box found
+    s16 sizeX;                          // box sizeX of the area box found
+    s16 sizeY;                          // box sizeY of the area box found
+    s16 sizeZ;                          // box sizeZ of the area box found
+    s16 unk14;                          // probably the area push direction x * 0x1000 (with unk16/unk18 for y/z): box unk2A..2E, kind 9 push direction (roomobj.h:52-58)
     s16 unk16;
     s16 unk18;
 } Out;
@@ -37,14 +37,14 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     ret = 0;
     out->unk0 = 0;
     out->unk2 = 0;
-    out->unk4 = 0;
-    out->unk6 = 0;
-    out->unk8 = 0;
-    out->unkA = 0;
-    out->unkC = 0;
-    out->unkE = 0;
-    out->unk10 = 0;
-    out->unk12 = 0;
+    out->colFlags = 0;
+    out->surface = 0;
+    out->x = 0;
+    out->y = 0;
+    out->z = 0;
+    out->sizeX = 0;
+    out->sizeY = 0;
+    out->sizeZ = 0;
     out->unk14 = 0;
     out->unk16 = 0;
     out->unk18 = 0;
@@ -63,7 +63,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         h = box->sizeY;
         if (box->y < y) continue;
         f = (f & 0xF00) << 4;
-        out->unk10 = h;
+        out->sizeY = h;
         fd = top - h;
         d = fd;
         if (d <= y && y - 0x40 < d) {
@@ -78,13 +78,13 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         }
         out->unk0 = f | v;
         out->unk2 = box->unk1C;
-        out->unk4 = box->colFlags;
-        out->unk6 = box->surface;
-        out->unk8 = box->x;
-        out->unkA = box->y;
-        out->unkC = box->z;
-        out->unkE = box->sizeX;
-        out->unk12 = box->sizeZ;
+        out->colFlags = box->colFlags;
+        out->surface = box->surface;
+        out->x = box->x;
+        out->y = box->y;
+        out->z = box->z;
+        out->sizeX = box->sizeX;
+        out->sizeZ = box->sizeZ;
         out->unk14 = box->unk2A * 0x1000;
         out->unk16 = box->unk2C * 0x1000;
         out->unk18 = box->unk2E * 0x1000;

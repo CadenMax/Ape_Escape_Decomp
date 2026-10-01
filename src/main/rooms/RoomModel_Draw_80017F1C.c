@@ -21,12 +21,12 @@ typedef struct {
 
 typedef struct {
     u32 cols[0xF0];
-    u16 unk3C0;
-    u16 unk3C2;
-    u16 unk3C4;
+    u16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale for the prim emitters
+    u16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
+    u16 unk3C4;                         // probably the clut offset added to textured prims (0 here)
     u16 unk3C6;
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 unk3F4;
+    u8 unk3F4;                          // probably the Model_EmitPrims emit flags (arg3 here)
 } Scratch;
 
 extern void Model_EmitPrims_800180D8(void *, u8 *, void *);

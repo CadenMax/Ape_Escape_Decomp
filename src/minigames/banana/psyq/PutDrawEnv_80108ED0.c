@@ -7,8 +7,8 @@ typedef struct {
 } DrawEnv;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
+    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
+    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
     u8 debug;
     u8 pad3[9];
     void *drawSyncCb;
@@ -17,9 +17,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x8];
-    void (*unk8)(void *, void *, s32, s32);
+    void (*addque2)(void *, void *, s32, s32); // LIBGPU sys.o _addque2 (GPU jump table +0x8)
     u8 padC[0x18 - 0xC];
-    void *unk18;
+    void *cwc;                          // LIBGPU sys.o _cwc (GPU jump table +0x18)
 } GpuFuncs;
 
 extern GEnv D_80116448_gpuEnv;
@@ -36,7 +36,7 @@ DrawEnv *PutDrawEnv_80108ED0(DrawEnv *env) {
     }
     LibGpu_SetDrawEnv2_8010998C(&env->tag, env);
     env->tag |= 0xFFFFFF;
-    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk18, &env->tag, 0x40, 0);
+    D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->cwc, &env->tag, 0x40, 0);
     func_8010B510(&D_80116448_gpuEnv.draw, env, 0x5C);
     return env;
 }
@@ -47,7 +47,7 @@ void func_80108F90(u32 *ot, DrawEnv *env) {
     }
     LibGpu_SetDrawEnv2_8010998C(&env->tag, env);
     env->tag = (env->tag & 0xFF000000) | ((u32)ot & 0xFFFFFF);
-    D_80116440_gpuJtbPtr->unk8(D_80116440_gpuJtbPtr->unk18, &env->tag, 0x40, 0);
+    D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->cwc, &env->tag, 0x40, 0);
     func_8010B510(&D_80116448_gpuEnv.draw, env, 0x5C);
 }
 

@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct Struct8004FFE8_A {
-    s16 unk0;
+    s16 sizeX;                          // half-width
     s16 unk2;
-    s16 unk4;
+    s16 sizeZ;                          // half-depth
 } Struct8004FFE8_A;
 
 typedef struct Struct8004FFE8_B {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // x relative to the centre
+    s32 y;                              // y
+    s32 z;                              // z relative to the centre
 } Struct8004FFE8_B;
 
 extern s32 D_800AF3CC_groundSlopeX;
@@ -25,26 +25,26 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct80
     s32 h;
 
     *height = 0;
-    dz = pos->unk8;
-    rz = box->unk4;
+    dz = pos->z;
+    rz = box->sizeZ;
     if (rz < abs(dz)) {
         goto fail;
     }
-    dx = pos->unk0;
-    rx = box->unk0;
+    dx = pos->x;
+    rx = box->sizeX;
     if (rx < abs(dx)) {
         goto fail;
     }
     if (shape == 0x24) {
         h = func_800303E0((rz * rz) - (dz * dz));
-        if (h < pos->unk4) {
+        if (h < pos->y) {
             goto fail;
         }
         *height = h;
         D_800AF3CC_groundSlopeX = 0;
     } else {
         h = func_800303E0((rx * rx) - (dx * dx));
-        if (h < pos->unk4) {
+        if (h < pos->y) {
         fail:
             return 0;
         }

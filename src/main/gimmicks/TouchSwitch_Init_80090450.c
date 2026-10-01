@@ -18,6 +18,7 @@ s32 TouchSwitch_Init_80090450(SpawnEntry *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     id = e->unk8;
+    // sub-types 0x2A-0x2D (unk8): unkA != 0 starts it hit (triggers unkC); meshes unkE unhit / unk10 hit. Sub-types 0x2E-0x31: unkA is the start state 0/1/2, meshes unkE/unk10/unk12
     if ((u32) (id - 0x2A) < 4U) {
         if (e->unkA == 0) {
             cur = e->unkE;

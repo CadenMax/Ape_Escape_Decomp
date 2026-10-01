@@ -26,10 +26,10 @@ typedef struct {
 typedef struct {
     Buf bufs[2];
     u8 pad[0x620 - 0x2F8 * 2];
-    u16 unk620;
-    u16 unk622;
+    u16 x;                              // screen X of the bar text
+    u16 y;                              // screen Y of the text
     u8 pad2[0x2C5F - 0x624];
-    u8 unk2C5F;
+    u8 glyphCount;                      // glyphs in the text
 } Obj;
 
 void Banana_CaptionLayout_80106920(Obj *self) {
@@ -39,21 +39,21 @@ void Banana_CaptionLayout_80106920(Obj *self) {
     Buf *buf;
     PolyFT4 *prim;
 
-    base = self->unk620 + (0x13 - self->unk2C5F) * 8;
+    base = self->x + (0x13 - self->glyphCount) * 8;
     for (i = 0; ; i++) {
         if (i >= 2) return;
         buf = &self->bufs[i];
-        for (j = 0; j < self->unk2C5F; j++) {
+        for (j = 0; j < self->glyphCount; j++) {
             prim = (PolyFT4 *)((s32)buf + j * 0x28 + 0x30);
             x = base + j * 16;
             prim->x0 = x;
-            prim->y0 = self->unk622;
+            prim->y0 = self->y;
             prim->x1 = x + 16;
-            prim->y1 = self->unk622;
+            prim->y1 = self->y;
             prim->x2 = x;
-            prim->y2 = self->unk622 + 16;
+            prim->y2 = self->y + 16;
             prim->x3 = x + 16;
-            prim->y3 = self->unk622 + 16;
+            prim->y3 = self->y + 16;
         }
     }
 }

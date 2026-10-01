@@ -1,18 +1,18 @@
 #include "ctx.h"
 
 typedef struct StructA {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // 0x00 cell-centre x
+    s16 y;                              // 0x02 base y; y grows down, so the box spans y - sizeY (top) .. y (Collision_OverlapsHeight_800504B0, Ground_FindFloor_8004D8E0: floor = y - sizeY)
+    s16 z;                              // 0x04 cell-centre z
+    s16 sizeX;                          // 0x06 the floor node box[0], half-width
+    s16 sizeY;                          // 0x08 the floor node box[1], height
+    s16 sizeZ;                          // 0x0A the floor node box[2], half-depth
 } StructA;
 
 typedef struct StructB {
-    s32 unk0;
-    void *unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 world position
+    void *y;                            // 0x04 world position
+    s32 z;                              // 0x08 world position
 } StructB;
 
 typedef struct StructC {
@@ -39,11 +39,11 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
 
     d = query->unk0 + 0xC;
     flags = query->unk4;
-    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, wall->unk2, wall->unk8) == 0) {
+    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->unk8, wall->y, wall->sizeY) == 0) {
         return 0;
     }
-    dz = D_800B2194_collisionPos->unk8 - wall->unk4;
-    dx = D_800B2194_collisionPos->unk0 - wall->unk0;
+    dz = D_800B2194_collisionPos->z - wall->z;
+    dx = D_800B2194_collisionPos->x - wall->x;
     if ((flags & 0xF000) == 0x6000) {
         switch (flags & 0xF00) {
         case 0:
@@ -92,7 +92,7 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
         }
     }
     if (mode == 1) {
-        w = wall->unkA + d;
+        w = wall->sizeZ + d;
         if (w < dz || dz < -w || cx + d < dx || dx < cx - d) return 0;
         if (dx <= cx) {
             out->unk0 = (cx - d) - dx;
@@ -100,7 +100,7 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
             out->unk0 = (cx + d) - dx;
         }
     } else if (mode == 2) {
-        w = wall->unk6 + d;
+        w = wall->sizeX + d;
         if (w < dx || dx < -w || cz + d < dz || dz < cz - d) return 0;
         if (dz <= cz) {
             out->unk8 = (cz - d) - dz;

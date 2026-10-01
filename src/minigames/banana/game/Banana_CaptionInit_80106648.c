@@ -36,14 +36,14 @@ typedef struct {
     PolyF4 bg[2];
     PolyFT4 ft[2][19];
     u8 pad[0x620 - 0x30 - 2 * 19 * 0x28];
-    u16 unk620;
-    u16 unk622;
-    u16 unk624;
-    u16 unk626;
-    u16 unk628;
-    u16 unk62A;
+    u16 x;                              // screen X of the bar text
+    u16 y;                              // screen Y of the text
+    u16 vramX;                          // glyph area in VRAM: x (RECT)
+    u16 vramY;                          // glyph area in VRAM: y
+    u16 vramW;                          // glyph area width (0x130)
+    u16 vramH;                          // glyph area height (0x10)
     u8 pad2[0x2C5F - 0x62C];
-    u8 unk2C5F;
+    u8 glyphCount;                      // glyphs in the text
 } Obj;
 
 //  libgpu primitive macros; setlen/setcode must go through the P_TAG
@@ -74,13 +74,13 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
     u8 bx, by;
 
     bx = tx;
-    o->unk620 = x;
-    o->unk622 = y;
-    o->unk2C5F = 0x13;
-    o->unk628 = 0x130;
-    o->unk624 = tx;
-    o->unk62A = 0x10;
-    o->unk626 = ty;
+    o->x = x;
+    o->y = y;
+    o->glyphCount = 0x13;
+    o->vramW = 0x130;
+    o->vramX = tx;
+    o->vramH = 0x10;
+    o->vramY = ty;
     Banana_CaptionClearVram_801068EC(o);
     by = ty;
     for (i = 0; ; i++) {

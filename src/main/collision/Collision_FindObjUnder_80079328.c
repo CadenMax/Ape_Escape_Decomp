@@ -8,7 +8,7 @@ typedef struct Pos {
     s32 y;
     s32 z;
     u8 padC[0x34 - 0xC];
-    s16 unk34;
+    s16 floorObj;                       // CollisionShape.floorObj
 } Pos;
 
 extern Player D_800EC2A0_player;
@@ -71,7 +71,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
                 if (e->y + *r < pos->y) {
                     continue;
                 }
-                pos->unk34 = i;
+                pos->floorObj = i;
             } else if ((u32)(k - 0x53) < 2) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
@@ -85,7 +85,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
                 if (e->y - *r + 0x40 < pos->y) {
                     continue;
                 }
-                pos->unk34 = i;
+                pos->floorObj = i;
             } else {
                 if ((e->x - pos->x) * (e->x - pos->x) + (e->z - pos->z) * (e->z - pos->z) >= e->sizeX * e->sizeX) {
                     continue;
@@ -96,7 +96,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
                 if (e->y < pos->y) {
                     continue;
                 }
-                pos->unk34 = i;
+                pos->floorObj = i;
             }
         } else if ((f & 0xF000) == 0x4000) {
             if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
@@ -114,7 +114,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             if (Collision_DiagonalDistance_80077518(e->shape, D_800B2194_collisionPos, e, out) > 0) {
                 continue;
             }
-            pos->unk34 = i;
+            pos->floorObj = i;
         } else if ((f & 0xF000) == 0x2000) {
             if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
                 continue;
@@ -137,7 +137,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             if (e->y < pos->y) {
                 continue;
             }
-            pos->unk34 = i;
+            pos->floorObj = i;
         } else if ((f & 0xF000) == 0) {
             if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
                 continue;
@@ -151,7 +151,7 @@ s32 Collision_FindObjUnder_80079328(Pos *pos, s16 mode) {
             if (e->y < pos->y) {
                 continue;
             }
-            pos->unk34 = i;
+            pos->floorObj = i;
         }
     }
     return 0;

@@ -20,10 +20,10 @@ typedef struct RoomColour {
 typedef struct RoomGrid {
     u16 w;                  // 0x00 cells along X (0x200 units each); Collision_Update clamps x to +-(w - 1) << 8
     u16 d;                  // 0x02 cells along Z
-    s32 unk4;               // 0x04 word count of the block at unkC (room map header)
+    s32 colourCount;            // 0x04 words in colours (room map header n)
     u32 *cells;             // 0x08 w * d cell words: bit 0 tested by Room_BuildHalfMap; bit 11 adds bits 12-14 to the triangle type and bits 16+ go to scratchpad +0x3F8 (Ground_GetHeight)
-    u32 *unkC;              // 0x0C unk4 words, right after cells
-    u32 *unk10;             // 0x10 w * d 8-byte records
+    u32 *colours;               // 0x0C unk4 colour words, lit into the scratchpad colour table by RoomGrid_Draw
+    u32 *unk10;                 // 0x10 probably the per-cell colour indices into colours, two words per cell (one per triangle half)
     s16 *heights;           // 0x14 (w + 1) * (d + 1) corner heights, then w * d centre heights (Ground_GetHeight)
     u8 *halfMap;            // 0x18 (w / 2) * (d / 2) bytes, 0xFF where none of the 2x2 cells has bit 0 (Room_BuildHalfMap)
     RoomColour fogColour;   // 0x1C far (fog) colour: SetFarColor (func_80031650, Room_ApplyFog) and the GTE RFC/GFC/BFC (Model_EmitPrims)

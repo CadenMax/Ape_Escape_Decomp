@@ -5,13 +5,13 @@
 typedef struct {
     s16 count;
     s16 unk2;
-    s16 start;
+    s16 first;                          // SpawnGroup.first
     s16 pad6;
 } Group;
 
 typedef struct {
     s32 (*fn)(SpawnEntry *);
-    s32 unk4;
+    s32 update;                         // handler run every frame
     Group *grp;
 } Entry;
 
@@ -39,7 +39,7 @@ s32 Gimmicks_StartRoom_8005B558(void) {
             tbl[i].grp->unk2 = 0;
             grp = tbl[i].grp;
             for (j = 0; j < grp->count; j++)
-                tbl[i].fn(&D_800EC410_game.spawnEntries[grp->start + j]);
+                tbl[i].fn(&D_800EC410_game.spawnEntries[grp->first + j]);
         } else {
             tbl[i].fn(0);
         }

@@ -4,16 +4,16 @@
 
 typedef struct {
     u8 pad0[0xC];
-    u16 unkC;
-    s16 unkE;
+    u16 colFlags;                       // 0x0C collision flags
+    s16 surface;                        // 0x0E surface code
     u8 pad10[2];
-    s16 unk12;
+    s16 shape;                          // 0x12 shape word
 } Col;
 
 typedef struct {
     s16 x, y, z;
     s16 unk6, unk8, unkA;
-    Col *unkC;
+    Col *node;                          // 0x0C the floor node found under the probe, 0 = none
 } Ent;
 
 typedef struct {
@@ -55,11 +55,11 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
     d[0] = pos[3];
     d[2] = pos[4];
     for (i = 7; i >= 0; i--) {
-        if (D_800B2190_collisionProbes[i].unkC == 0) {
+        if (D_800B2190_collisionProbes[i].node == 0) {
             continue;
         }
-        d[1] = D_800B2190_collisionProbes[i].unkC->unk12;
-        k = (u16)D_800B2190_collisionProbes[i].unkC->unk12;
+        d[1] = D_800B2190_collisionProbes[i].node->shape;
+        k = (u16)D_800B2190_collisionProbes[i].node->shape;
         r[0] = 0;
         r[5] = 0;
         r[4] = 0;
@@ -69,19 +69,19 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
         if (D_800B21C0_gridShapeFns[k >> 12](&D_800B2190_collisionProbes[i], d, r) == 0) {
             continue;
         }
-        if (mode == 2 && (D_800B2190_collisionProbes[i].unkC->unkC & 0x2000)) {
+        if (mode == 2 && (D_800B2190_collisionProbes[i].node->colFlags & 0x2000)) {
             continue;
         }
-        if (Collision_ShapeFilter_80079A88(D_800B2190_collisionProbes[i].unkC->unk12, D_800B2190_collisionProbes[i].unkC->unkC & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(D_800B2190_collisionProbes[i].node->shape, D_800B2190_collisionProbes[i].node->colFlags & 0x8000) == 0) {
             continue;
         }
-        res = D_800B2190_collisionProbes[i].unkC->unkE;
-        if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190_collisionProbes[i].unkC) == 0) {
+        res = D_800B2190_collisionProbes[i].node->surface;
+        if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190_collisionProbes[i].node) == 0) {
             continue;
         }
         *hit = 1;
         if (mode != 0) {
-            Collision_MemoAdd_80072394(1, D_800B2190_collisionProbes[i].unkC);
+            Collision_MemoAdd_80072394(1, D_800B2190_collisionProbes[i].node);
         }
     }
     g = &D_800EC410_game;

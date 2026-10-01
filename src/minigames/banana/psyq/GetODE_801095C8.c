@@ -20,10 +20,10 @@ extern u32 LibGpu_get_mode_80109BFC(s32, s32, u32);
 
 typedef struct {
     u8 pad[0x38];
-    u32 (*unk38)(void);
+    u32 (*status)(void);                // LIBGPU sys.o _status (GPU jump table +0x38)
 } GpuFuncs;
 extern GpuFuncs *D_80116440_gpuJtbPtr;
 
 u32 GetODE_801095C8(void) {
-    return D_80116440_gpuJtbPtr->unk38() >> 31;
+    return D_80116440_gpuJtbPtr->status() >> 31;
 }

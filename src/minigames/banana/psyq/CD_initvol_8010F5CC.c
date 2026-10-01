@@ -2,16 +2,16 @@
 
 typedef struct {
     u8 pad0[0x180];
-    u16 unk180;
-    u16 unk182;
+    u16 mainVolL;                       // SpuRegs.mainVolL (include/sound.h)
+    u16 mainVolR;                       // SpuRegs.mainVolR (include/sound.h)
     u8 pad184[0x1AA - 0x184];
-    u16 unk1AA;
+    u16 ctrl;                           // SpuRegs.ctrl (include/sound.h)
     u8 pad1AC[0x1B0 - 0x1AC];
-    u16 unk1B0;
-    u16 unk1B2;
+    u16 cdVolL;                         // SpuRegs.cdVolL (include/sound.h)
+    u16 cdVolR;                         // SpuRegs.cdVolR (include/sound.h)
     u8 pad1B4[0x1B8 - 0x1B4];
-    u16 unk1B8;
-    u16 unk1BA;
+    u16 curVolL;                        // SpuRegs.curVolL (include/sound.h)
+    u16 curVolR;                        // SpuRegs.curVolR (include/sound.h)
 } SpuRegs;
 
 extern volatile SpuRegs *D_801179CC_spuRegs;
@@ -23,13 +23,13 @@ extern volatile u8 *D_801179C4_cdReg3;
 s32 CD_initvol_8010F5CC(void) {
     u8 c[4];
 
-    if (D_801179CC_spuRegs->unk1B8 == 0 && D_801179CC_spuRegs->unk1BA == 0) {
-        D_801179CC_spuRegs->unk180 = 0x3FFF;
-        D_801179CC_spuRegs->unk182 = 0x3FFF;
+    if (D_801179CC_spuRegs->curVolL == 0 && D_801179CC_spuRegs->curVolR == 0) {
+        D_801179CC_spuRegs->mainVolL = 0x3FFF;
+        D_801179CC_spuRegs->mainVolR = 0x3FFF;
     }
-    D_801179CC_spuRegs->unk1B0 = 0x3FFF;
-    D_801179CC_spuRegs->unk1B2 = 0x3FFF;
-    D_801179CC_spuRegs->unk1AA = 0xC001;
+    D_801179CC_spuRegs->cdVolL = 0x3FFF;
+    D_801179CC_spuRegs->cdVolR = 0x3FFF;
+    D_801179CC_spuRegs->ctrl = 0xC001;
     c[2] = 0x80;
     c[0] = 0x80;
     c[3] = 0;

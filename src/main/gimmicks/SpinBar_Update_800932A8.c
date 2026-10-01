@@ -3,9 +3,9 @@
 #include "roommodel.h"
 
 typedef struct Vec8 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 vx;                             // SVECTOR vx
+    s16 vy;                             // SVECTOR vy
+    s16 vz;                             // SVECTOR vz
     s16 unk6;
 } Vec8;
 
@@ -24,29 +24,29 @@ typedef struct Vec3l {
 } Vec3l;
 
 typedef struct Unk8005815CSub {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
     Vec8 unk18;
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // CollisionShape.radius
+    s16 height;                         // CollisionShape.height
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Unk8005815CSub;
 
 typedef struct Struct932A8 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 angle;                          // bar angle about y, 0 .. 0x1000
     s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 speed;                          // added to angle each frame (sign = direction)
+    s16 model;                          // room model turned (-1 = off)
+    s16 hitRadius;                      // distance from the bar that hits Spike, and the hit sphere's radius
+    s16 length;                         // reach of the bar from its centre
 } Struct932A8;
 
 extern RoomModel *D_800B4E24_roomModels;
@@ -66,52 +66,52 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
     Unk8005815CSub *p;
     s16 ang;
 
-    if (bar->unkC < 0) {
+    if (bar->model < 0) {
         return 0;
     }
 
-    ang = bar->unk6 + bar->unkA;
-    bar->unk6 = ang;
+    ang = bar->angle + bar->speed;
+    bar->angle = ang;
     if (ang > 0x1000) {
-        bar->unk6 = ang - 0x1000;
+        bar->angle = ang - 0x1000;
     } else if (ang < 0) {
-        bar->unk6 = ang + 0x1000;
+        bar->angle = ang + 0x1000;
     }
 
-    v.unk4 = 0;
-    v.unk0 = 0;
-    v.unk2 = bar->unk6;
-    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->unkC].mtx);
+    v.vz = 0;
+    v.vx = 0;
+    v.vy = bar->angle;
+    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].mtx);
 
-    if (D_800B4E24_roomModels[bar->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    if (D_800B4E24_roomModels[bar->model].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
-    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->unkC].posY) {
+    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->model].posY) {
         return 0;
     }
 
-    center.x = D_800B4E24_roomModels[bar->unkC].posX;
-    center.z = D_800B4E24_roomModels[bar->unkC].posZ;
+    center.x = D_800B4E24_roomModels[bar->model].posX;
+    center.z = D_800B4E24_roomModels[bar->model].posZ;
     pt.x = D_800EC2A0_player.posX;
     pt.z = D_800EC2A0_player.posZ;
-    if (Math_PointToLineXZ_800934D8(&center, &pt, -bar->unk6, &hit) > bar->unk10) {
+    if (Math_PointToLineXZ_800934D8(&center, &pt, -bar->angle, &hit) > bar->length) {
         return 0;
     }
 
-    if (hit.d < bar->unkE) {
-        v.unk0 = D_800EC2A0_player.posX - hit.x;
-        v.unk2 = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->unkC].posY;
-        v.unk4 = D_800EC2A0_player.posZ - hit.z;
+    if (hit.d < bar->hitRadius) {
+        v.vx = D_800EC2A0_player.posX - hit.x;
+        v.vy = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->model].posY;
+        v.vz = D_800EC2A0_player.posZ - hit.z;
         func_80030200(&v, &v);
         p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->unk18 = v;
-            p->unk0 = hit.x;
-            p->unk4 = D_800B4E24_roomModels[bar->unkC].posY;
-            p->unk8 = hit.z;
-            p->unk20 = bar->unkE;
+            p->x = hit.x;
+            p->y = D_800B4E24_roomModels[bar->model].posY;
+            p->z = hit.z;
+            p->radius = bar->hitRadius;
             p->unk24 = 1;
-            p->unk26 = 0x203;
+            p->flags = 0x203;
             Collision_Set_80071EA4(6, p, 0);
         }
     }

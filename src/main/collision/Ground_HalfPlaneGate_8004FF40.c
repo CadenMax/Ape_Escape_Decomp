@@ -1,39 +1,39 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
+    s16 x;                              // 0x00 RoomObj.x
     u8 pad2[0x2];
-    s16 unk4;
+    s16 z;                              // 0x04 RoomObj.z
     u8 pad6[0xA];
-    u8 unk10;
+    u8 subShape;                        // 0x10 low byte of RoomObj.shape
 } Trigger;
 
 typedef struct {
-    s32 unk0;
+    s32 x;                              // point x
     u8 pad4[0x4];
-    s32 unk8;
+    s32 z;                              // point z
 } Pos;
 
 // room object sub-shapes 0x4E-0x51: true when the point is on one side (z <, x <, z >, x >) of the object's centre line
 s32 Ground_HalfPlaneGate_8004FF40(Trigger *obj, Pos *pos) {
-    switch (obj->unk10) {
+    switch (obj->subShape) {
     case 0x4E:
-        if (pos->unk8 < obj->unk4) {
+        if (pos->z < obj->z) {
             return 1;
         }
         break;
     case 0x4F:
-        if (pos->unk0 < obj->unk0) {
+        if (pos->x < obj->x) {
             return 1;
         }
         break;
     case 0x50:
-        if (obj->unk4 < pos->unk8) {
+        if (obj->z < pos->z) {
             return 1;
         }
         break;
     case 0x51:
-        if (obj->unk0 < pos->unk0) {
+        if (obj->x < pos->x) {
             return 1;
         }
         break;

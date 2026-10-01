@@ -8,33 +8,33 @@ typedef struct Scr {
     u8 pad0[0x28];
     MATRIX m;
     u8 pad48[0x1E];
-    u16 unk66;
+    u16 rightMag;                       // copy of pad.rightMag (0 when Game.unk815A == 0xB or with no cookies)
     u8 pad68[0x10];
-    s16 unk78;
+    s16 rightSpin;                      // copy of pad.rightSpin
     u8 pad7A[2];
-    u16 unk7C;
+    u16 rightTravel;                    // copy of pad.rightTravel
 } Scr;
 
 typedef struct Obj {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
     u8 padC[0xC];
     s16 unk18;
     s16 unk1A;
     s16 unk1C;
     s16 pad1E;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius
     s16 pad22;
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
     u8 pad28[4];
-    u32 unk2C;
+    u32 contact;                        // CollisionShape.contact
 } Obj;
 
 typedef struct Mdl {
     u8 pad0[4];
-    u16 unk4;
+    u16 bone;                           // RigidModelHdr.bone
 } Mdl;
 
 extern Game D_800EC410_game;
@@ -77,12 +77,12 @@ static inline Obj *spawn(s32 ang) {
         o->unk18 = cs;
         o->unk1A = 0;
         o->unk1C = sn;
-        o->unk0 = D_800EC2A0_player.posX + ((cs * m) >> 14);
-        o->unk4 = D_800EC2A0_player.posY - 0x80;
-        o->unk8 = D_800EC2A0_player.posZ + ((sn * m) >> 14);
-        o->unk20 = 0x80;
+        o->x = D_800EC2A0_player.posX + ((cs * m) >> 14);
+        o->y = D_800EC2A0_player.posY - 0x80;
+        o->z = D_800EC2A0_player.posZ + ((sn * m) >> 14);
+        o->radius = 0x80;
         o->unk24 = 0x12;
-        o->unk26 = 0x201;
+        o->flags = 0x201;
         Collision_Set_80071EA4(6, o, &D_800EC2A0_player);
     }
     return o;
@@ -113,13 +113,13 @@ void DashHoop_Update_800987C0(void) {
         return;
     }
     if (D_800EC410_game.unk815A == 0xB || D_800EC388_playerCookies == 0) {
-        sc->unk66 = 0;
-        sc->unk7C = 0;
-        sc->unk78 = 0;
+        sc->rightMag = 0;
+        sc->rightTravel = 0;
+        sc->rightSpin = 0;
     } else {
-        sc->unk66 = D_800E53E0_pad.rightMag;
-        sc->unk78 = D_800E53E0_pad.rightSpin;
-        sc->unk7C = D_800E53E0_pad.rightTravel;
+        sc->rightMag = D_800E53E0_pad.rightMag;
+        sc->rightSpin = D_800E53E0_pad.rightSpin;
+        sc->rightTravel = D_800E53E0_pad.rightTravel;
     }
     f = &D_800F51E0_gadgets;
     switch (f->u.dashHoop.dashing) {
@@ -136,12 +136,12 @@ void DashHoop_Update_800987C0(void) {
         Matrix_Identity_8004639C(&sc->m);
         f->u.dashHoop.dashStart = 0;
         if (Gadget_CanUse_8007CAA8(4)) {
-            f->u.dashHoop.stickX = (D_800E53E0_pad.rightWorld.vx * sc->unk66) >> 13;
+            f->u.dashHoop.stickX = (D_800E53E0_pad.rightWorld.vx * sc->rightMag) >> 13;
             sc->m.t[0] = f->u.dashHoop.stickX;
-            f->u.dashHoop.stickZ = (D_800E53E0_pad.rightWorld.vz * sc->unk66) >> 13;
+            f->u.dashHoop.stickZ = (D_800E53E0_pad.rightWorld.vz * sc->rightMag) >> 13;
             sc->m.t[2] = f->u.dashHoop.stickZ;
             d = f->u.dashHoop.charge;
-            a = abs(sc->unk78);
+            a = abs(sc->rightSpin);
             if (d > 0x140) {
                 f->u.dashHoop.dashing = 1;
                 f->u.dashHoop.dashStart = 1;
@@ -159,7 +159,7 @@ void DashHoop_Update_800987C0(void) {
             f->u.dashHoop.stickZ = 0;
         }
         D_800F51E0_gadgets.u.dashHoop.unk1A = 0;
-        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->unk4], &sc->m);
+        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->bone], &sc->m);
         switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:
@@ -183,19 +183,19 @@ void DashHoop_Update_800987C0(void) {
         Effect_Spawn_80069918(9, &v);
         flag = 0;
         o = D_800F51E0_gadgets.u.dashHoop.hoops[0];
-        if (o != 0 && (o->unk2C >> 28)) {
+        if (o != 0 && (o->contact >> 28)) {
             flag = 1;
             do { p->velX -= o->unk18 << 5; } while (0);
             { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; p->velZ -= t << 5; }
         }
         o = D_800F51E0_gadgets.u.dashHoop.hoops[1];
-        if (o != 0 && (o->unk2C >> 28)) {
+        if (o != 0 && (o->contact >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
             { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
         }
         o = D_800F51E0_gadgets.u.dashHoop.hoops[2];
-        if (o != 0 && (o->unk2C >> 28)) {
+        if (o != 0 && (o->contact >> 28)) {
             flag = 1;
             do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
             { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }

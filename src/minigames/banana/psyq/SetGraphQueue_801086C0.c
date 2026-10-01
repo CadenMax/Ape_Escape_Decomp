@@ -15,7 +15,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x34];
-    s32 (*unk34)(s32);
+    s32 (*reset)(s32);                  // LIBGPU sys.o _reset (GPU jump table +0x34)
 } GpuFuncs;
 
 extern GEnv D_80116448_gpuEnv;
@@ -44,7 +44,7 @@ s32 SetGraphQueue_801086C0(s32 mode) {
         } while (0);
     }
     if (mode != D_80116448_gpuEnv.que) {
-        D_80116440_gpuJtbPtr->unk34(1);
+        D_80116440_gpuJtbPtr->reset(1);
         D_80116448_gpuEnv.que = mode;
         func_80111220(2, 0);
     }

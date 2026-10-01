@@ -4,12 +4,12 @@ typedef struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x2C - 0x10];
-    s32 unk2C;
+    s32 cmdData;                        // command data
     u8 pad30[0x35 - 0x30];
-    u8 unk35;
-    u8 unk36;
+    u8 cmdLen;                          // command data length
+    u8 cmd;                             // pending command byte, 0 = plain read
     u8 pad37[0x3C - 0x37];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
 } Port;
 
 extern s32 (*D_80118C18_padFuncSendAuto)();
@@ -27,7 +27,7 @@ extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
 // Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_BE8 run: small command-setup helper.
 void LibPad_cmdNext_80113784(Port *p) {
-    p->unk36 = 0x4B;
-    p->unk2C = 0;
-    p->unk35 = 0;
+    p->cmd = 0x4B;
+    p->cmdData = 0;
+    p->cmdLen = 0;
 }

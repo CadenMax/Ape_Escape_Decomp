@@ -1,17 +1,17 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
+    u8 len;                             // step length in 24-frame units
+    u8 move;                            // step's foot/jump move for Banana_DancerSetMove_80104234
     u8 r0, g0, b0;
     u8 r1, g1, b1;
 } ColorSet;
 
 typedef struct {
     u8 pad0[0x85DC];
-    u8 unk85DC;
+    u8 stepIndex;                       // current step of the pattern
     u8 pad85DD[0x85EC - 0x85DD];
-    ColorSet *unk85EC;
+    ColorSet *pattern;                  // current dance pattern (array of 8-byte steps)
 } Obj;
 
 extern void Banana_DancerSetArms_80104390(void *, u8, u8, u8, u8, u8, u8);
@@ -21,8 +21,8 @@ s32 Banana_GameCueStep_80105CDC(Obj *o) {
 
     for (i = 0; i < 2; i++) {
         Banana_DancerSetArms_80104390((u8 *)o + 0x234 + i * 0x250,
-                      o->unk85EC[o->unk85DC].r0, o->unk85EC[o->unk85DC].g0, o->unk85EC[o->unk85DC].b0,
-                      o->unk85EC[o->unk85DC].r1, o->unk85EC[o->unk85DC].g1, o->unk85EC[o->unk85DC].b1);
+                      o->pattern[o->stepIndex].r0, o->pattern[o->stepIndex].g0, o->pattern[o->stepIndex].b0,
+                      o->pattern[o->stepIndex].r1, o->pattern[o->stepIndex].g1, o->pattern[o->stepIndex].b1);
     }
-    return o->unk85EC[o->unk85DC].unk0 * 24;
+    return o->pattern[o->stepIndex].len * 24;
 }

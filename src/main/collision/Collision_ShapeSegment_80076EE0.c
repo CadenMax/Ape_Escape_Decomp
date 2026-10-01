@@ -14,7 +14,7 @@ typedef struct StructA {
 typedef struct StructB {
     s32 unk0;
     s32 unk4;
-    s32 unk8;
+    s32 height;                         // 0x08 mover height
 } StructB;
 
 extern Game D_800EC410_game;
@@ -61,7 +61,7 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
     cy = seg->y1 + (seg->y0 - seg->y1) / 2;
     hz = (seg->z0 - seg->z1) / 2;
     cz = seg->z1 + hz;
-    y = D_800B2194_collisionPos[1] - body->unk8 + 0x40;
+    y = D_800B2194_collisionPos[1] - body->height + 0x40;
     if (y < cy - 0x40 || cy + 0x40 < y) {
         return 0;
     }

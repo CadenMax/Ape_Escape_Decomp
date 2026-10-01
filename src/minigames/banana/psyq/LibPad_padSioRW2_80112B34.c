@@ -12,12 +12,12 @@ typedef struct {
 
 typedef struct Pad {
     u8 pad0[0x3C];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
     u8 pad40[0x44 - 0x40];
-    u8 unk44;
-    u8 unk45;
+    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
+    u8 txCount;                         // bytes sent this exchange
     u8 pad46[0xE8 - 0x46];
-    u8 unkE8;
+    u8 curId;                           // current terminal ID (InfoModeCurID)
 } Pad;
 
 extern SioRegs *D_80118C64_sioRegs;
@@ -35,8 +35,8 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
 
     s32 id;
 
-    id = *p->unk3C;
-    if ((id >> 4) == 8 && p->unk44 >= 9) {
+    id = *p->rxRaw;
+    if ((id >> 4) == 8 && p->rxCount >= 9) {
         baud = 0x22;
     } else {
         baud = 0x88;
@@ -45,7 +45,7 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
     }
     func_80114864(400);
     in = D_80118C64_sioRegs->data & 0xFF;
-    if (p->unk44 != 0 || (in >> 4) != 8) {
+    if (p->rxCount != 0 || (in >> 4) != 8) {
         D_80118C64_sioRegs->baud = baud;
     } else {
         D_80118C64_sioRegs->baud = 0x22;
@@ -70,17 +70,17 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
             }
         } while (!(*D_80118C60_intrStat & 0x80));
     }
-    if (p->unkE8 != 8 && D_80118C44_padSioState == 2) {
+    if (p->curId != 8 && D_80118C44_padSioState == 2) {
         func_80114864(0x3C);
         while (!func_80114884()) {
         }
     }
     D_80118C64_sioRegs->data = out;
-    p->unk45++;
-    if (*(volatile u8 *)&p->unk44 != 0xFF) {
+    p->txCount++;
+    if (*(volatile u8 *)&p->rxCount != 0xFF) {
 
-        p->unk3C[p->unk44] = in;
+        p->rxRaw[p->rxCount] = in;
     }
-    p->unk44++;
+    p->rxCount++;
     return in;
 }

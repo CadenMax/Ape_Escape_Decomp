@@ -8,16 +8,16 @@ typedef struct {
 } Vec16_3_8F61C;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 3 up, 5 lowered, 0 past sizeY (hidden)
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 entry1;                         // first linked entry; its count lowers the box
+    s16 entry2;                         // second linked entry
+    s16 loopSE;                         // looped SE 0x7F handle, -1 = none
 } Arg8F61C;
 
 extern Game D_800EC410_game;
@@ -42,13 +42,13 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
     s32 sfx;
 
     sum = 0;
-    obj = &D_800EC410_game.roomObjs[arg0->unk4];
-    idx0 = arg0->unkE;
+    obj = &D_800EC410_game.roomObjs[arg0->roomObj];
+    idx0 = arg0->entry1;
     if (idx0 >= 0) {
         e = &D_800EC410_game.spawnEntries[idx0];
         sum = e->count;
     }
-    idx1 = arg0->unk10;
+    idx1 = arg0->entry2;
     if (idx1 >= 0) {
         e = &D_800EC410_game.spawnEntries[idx1];
         sum += e->count;
@@ -59,33 +59,33 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *arg0) {
         if (idx2 >= 0) {
             D_800B4E24_roomModels[idx2].areaMask = 0;
         }
-        arg0->unk2 = 0;
+        arg0->state = 0;
     } else if (sum <= 0) {
-        if (arg0->unk2 == 5) {
+        if (arg0->state == 5) {
             sfx = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
             if (sfx >= 0) {
                 Sound_PlaySEAt_80087AF8(sfx, obj);
             }
         }
-        arg0->unk2 = 3;
+        arg0->state = 3;
     } else {
         idx3 = obj->model;
         if (idx3 >= 0) {
             D_800B4E24_roomModels[idx3].areaMask = 0xFFFF;
         }
-        arg0->unk2 = 5;
+        arg0->state = 5;
     }
 
     if (sum > 0) {
-        if (arg0->unk12 < 0) {
-            arg0->unk12 = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (arg0->loopSE < 0) {
+            arg0->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->unk12, 0x1800, (Vec16_3_8F61C *)&obj->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, arg0->loopSE, 0x1800, (Vec16_3_8F61C *)&obj->baseX);
         }
     } else {
-        if (arg0->unk12 >= 0) {
-            Sound_StopSE_80088144(0x7F, arg0->unk12);
-            arg0->unk12 = -1;
+        if (arg0->loopSE >= 0) {
+            Sound_StopSE_80088144(0x7F, arg0->loopSE);
+            arg0->loopSE = -1;
         }
     }
 

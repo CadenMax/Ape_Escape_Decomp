@@ -5,15 +5,15 @@
 
 typedef struct Obj {
     u8 pad0[0xE];
-    s16 unkE;
+    s16 surface;                        // 0x0E surface code
     u8 pad10[2];
-    u16 unk12;
+    u16 shape;                          // 0x12 shape word
 } Obj;
 
 typedef struct Ent {
     s16 x, y, z;
     s16 unk6, unk8, unkA;
-    Obj *unkC;
+    Obj *node;                          // 0x0C the floor node found under the probe, 0 = none
 } Ent;
 
 typedef struct Mover {
@@ -24,12 +24,12 @@ typedef struct Mover {
     s32 vy;
     s32 vz;
     u8 pad18[0x20 - 0x18];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // CollisionShape.radius
+    s16 height;                         // CollisionShape.height
     u8 pad24[4];
-    u16 unk28;
+    u16 node;                           // CollisionShape.node
     u8 pad2A[2];
-    u32 unk2C;
+    u32 contact;                        // CollisionShape.contact
 } Mover;
 
 typedef struct Res {
@@ -81,17 +81,17 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     acc[2] = 0;
     acc[1] = 0;
     D_800B21A6_collisionHitShape = -0x3E7;
-    q[0] = o->unk20;
-    q[2] = o->unk22;
+    q[0] = o->radius;
+    q[2] = o->height;
     for (i = 0; i < 8; i++) {
-        if (D_800B2190_collisionProbes[i].unkC == 0) {
+        if (D_800B2190_collisionProbes[i].node == 0) {
             continue;
         }
         D_800B2194_collisionPos[0] = o->x + acc[0];
         { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
         D_800B2194_collisionPos[2] = o->z + acc[2];
-        q[1] = (s16)D_800B2190_collisionProbes[i].unkC->unk12;
-        fp1 = (s32 (**)(Ent *, s32 *, s32 *))((u8 *)D_800B21C0_gridShapeFns + ((D_800B2190_collisionProbes[i].unkC->unk12 & 0xF000) >> 10));
+        q[1] = (s16)D_800B2190_collisionProbes[i].node->shape;
+        fp1 = (s32 (**)(Ent *, s32 *, s32 *))((u8 *)D_800B21C0_gridShapeFns + ((D_800B2190_collisionProbes[i].node->shape & 0xF000) >> 10));
         *(s32 *)res = 0;
         ent = &D_800B2190_collisionProbes[i];
         res->r5 = 0;
@@ -110,7 +110,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         }
         acc[2] += res->r2;
         acc[0] += res->r0;
-        flags = D_800B2190_collisionProbes[i].unkC->unkE | 0xA0000000;
+        flags = D_800B2190_collisionProbes[i].node->surface | 0xA0000000;
         continue;
     maxcheck:
         if (maxv < res->r3) {
@@ -138,7 +138,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             continue;
         }
         if (z < res->r3 &&
-            func_80073A5C(D_800B2194_collisionPos[1], o->unk22, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
+            func_80073A5C(D_800B2194_collisionPos[1], o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;
@@ -151,8 +151,8 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             flags |= 0x08000000;
         }
         if (objKind == 1) {
-            obj->unk32 = o->unk28;
-            o->unk2C = flags | 0xA0000000;
+            obj->unk32 = o->node;
+            o->contact = flags | 0xA0000000;
         }
     }
     o->x += acc[0];
@@ -168,7 +168,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             sv.vz = D_800F5AE0_rcCar.posZ;
             Effect_Spawn_80069918(0x102, &sv);
         }
-        o->unk2C = flags;
+        o->contact = flags;
         if (acc[0] != 0) {
             o->vx += acc[0];
         }

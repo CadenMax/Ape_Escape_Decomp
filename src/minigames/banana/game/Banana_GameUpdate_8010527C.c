@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x85D4];
-    u8 unk85D4;
+    u8 state;                           // 0 demo, 1 play (Banana_GameUpdate_8010527C also has an empty case 2)
 } Obj;
 
 extern void Banana_GameDemo_80105378(Obj *);
@@ -11,7 +11,7 @@ extern s32 func_80107840(void);
 extern void Banana_DancerSetMove_80104234(void *, u8);
 
 void Banana_GameUpdate_8010527C(Obj *o) {
-    switch (o->unk85D4) {
+    switch (o->state) {
     case 0:
         Banana_GameDemo_80105378(o);
         break;

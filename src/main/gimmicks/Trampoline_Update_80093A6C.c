@@ -29,6 +29,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
     u16 room;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // unk8 is the squash amount (0x300, halved after each wobble), unkA the wobble phase (+0x100 per frame) or animation frame; unk12 > 0 turns the side push off; state 3 steps the frame by unkE up to unk10 frames
     switch (e->state) {
     case 0:
         c = &D_800EC2A0_player;

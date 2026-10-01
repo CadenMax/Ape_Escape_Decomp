@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct Box {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // RoomObj.sizeX
+    s16 sizeY;                          // height: returned as the box top offset (RoomObj.sizeY)
+    s16 sizeZ;                          // RoomObj.sizeZ
 } Box;
 
 typedef struct Pos {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // x (absolute or relative to the object, per test)
+    s32 y;                              // y (absolute or relative to the object, per test)
+    s32 z;                              // z (absolute or relative to the object, per test)
 } Pos;
 
 typedef struct Obj {
@@ -57,9 +57,9 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (k != 0x44) {
                 return 0;
             }
-            v.unk0 = x;
-            v.unk4 = y;
-            v.unk8 = z;
+            v.x = x;
+            v.y = y;
+            v.z = z;
             if ((k >= 0x4E && k < 0x52) && Ground_HalfPlaneGate_8004FF40(o, &v) == 0) {
                 return 0;
             }
@@ -71,12 +71,12 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             return out[0];
         }
         if ((k >= 0x46 && k < 0x4A)) {
-            v.unk0 = x;
-            v.unk4 = y;
-            v.unk8 = z;
-            n.unk0 = 0;
-            n.unk4 = 0;
-            n.unk8 = 0;
+            v.x = x;
+            v.y = y;
+            v.z = z;
+            n.x = 0;
+            n.y = 0;
+            n.z = 0;
             r = Ground_CurvedRampHeight_8004F9A4(o, &v, &n, &sv);
             if (r < 0) {
                 return 0;
@@ -86,18 +86,18 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             return r;
         }
         if ((k >= 0x24 && k < 0x26)) {
-            v.unk0 = x - o->x;
-            v.unk8 = z - o->z;
-            v.unk4 = y - o->y;
+            v.x = x - o->x;
+            v.z = z - o->z;
+            v.y = y - o->y;
             if (Ground_ShapeHalfCylinder_8004FFE8(k, &o->box, &v, out) == 0) {
                 return 0;
             }
             return out[0];
         }
         if ((k >= 0x53 && k < 0x55)) {
-            v.unk0 = x - o->x;
-            v.unk8 = z - o->z;
-            v.unk4 = y - o->y;
+            v.x = x - o->x;
+            v.z = z - o->z;
+            v.y = y - o->y;
             if (Ground_LyingTubeHeight_800500F8(k, &o->box, &v, out) == 0) {
                 return 0;
             }
@@ -106,15 +106,15 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         if (k == 0x52) {
             return 0;
         }
-        if (Vec_Length_80046638(o->x - x, 0, o->z - z) >= o->box.unk0) {
+        if (Vec_Length_80046638(o->x - x, 0, o->z - z) >= o->box.sizeX) {
             goto ret0;
         }
         goto top;
     case 0x1000:
         if ((u32)((o->type & 0xFF) - 0x4A) < 4) {
-            v.unk0 = x;
-            v.unk4 = y;
-            v.unk8 = z;
+            v.x = x;
+            v.y = y;
+            v.z = z;
             if (Ground_RampObjTest_8004F534(o, &v, out) == 0) {
                 return 0;
             }
@@ -125,13 +125,13 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         return 0;
     case 0x2000:
     case 0x4000:
-        if (o->x + o->box.unk0 < x || x < o->x - o->box.unk0 ||
-            o->z + o->box.unk4 < z || z < o->z - o->box.unk4 || o->y < y) {
+        if (o->x + o->box.sizeX < x || x < o->x - o->box.sizeX ||
+            o->z + o->box.sizeZ < z || z < o->z - o->box.sizeZ || o->y < y) {
             return 0;
         }
-        v.unk0 = x - o->x;
-        v.unk8 = z - o->z;
-        v.unk4 = y;
+        v.x = x - o->x;
+        v.z = z - o->z;
+        v.y = y;
         k = o->type & 0xFF;
         out[0] = o->y;
         if (D_800AF260_groundShapes[k](k, &o->box, &v, out) == 0) {
@@ -139,8 +139,8 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         }
         return out[0];
     default:
-        if (o->x + o->box.unk0 < x || x < o->x - o->box.unk0 ||
-            o->z + o->box.unk4 < z || z < o->z - o->box.unk4) {
+        if (o->x + o->box.sizeX < x || x < o->x - o->box.sizeX ||
+            o->z + o->box.sizeZ < z || z < o->z - o->box.sizeZ) {
             return 0;
         }
     top:
@@ -149,7 +149,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         }
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
-        return o->box.unk2;
+        return o->box.sizeY;
     }
 ret0:
     return 0;

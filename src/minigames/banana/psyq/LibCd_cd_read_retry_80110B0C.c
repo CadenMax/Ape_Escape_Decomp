@@ -1,19 +1,19 @@
 #include "ctx.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
+    s32 sectors;                        // sectors to read (CdRead arg, LIBCD.H)
+    s32 buf;                            // destination buffer (CdRead arg, LIBCD.H)
+    s32 addr;                           // where the next sector goes (buf + done * sector size)
+    s32 mode;                           // CD mode byte (CdRead arg, LIBCD.H); sent with CdlSetmode
+    s32 sectorWords;                    // words per sector: 0x200 / 0x249 / 0x246 by mode & 0x30
+    s32 remain;                         // sectors left; -1 = error (CdReadSync result)
+    s32 lastTime;                       // VSync count at the last sector (retry after 60)
+    s32 startTime;                      // VSync count at the start (fail after 0x4B0)
+    s32 pos;                            // expected sector number (CdPosToInt of CdLastPos, +1 per sector)
+    s32 oldSyncCb;                      // CdSyncCallback saved by CdRead, restored by CdReadBreak
+    s32 oldReadyCb;                     // CdReadyCallback saved/restored
+    s32 oldDataCb;                      // CdDataCallback saved/restored when readMode & 1
+    s32 readMode;                       // CdReadMode value; & 1 = data callback used
 } CdState;
 
 extern volatile CdState D_80117A2C_cdReadState;
@@ -41,7 +41,7 @@ s32 LibCd_cd_read_retry_80110B0C(s32 arg0) {
 
     CdSyncCallback_8010DFB4(0);
     CdReadyCallback_8010DFC8(0);
-    if (D_80117A2C_cdReadState.unk30 & 1) {
+    if (D_80117A2C_cdReadState.readMode & 1) {
         CdDataCallback_8010E3F8(0);
     }
     if (CdStatus_8010DE30() & 0x10) {
@@ -49,34 +49,34 @@ s32 LibCd_cd_read_retry_80110B0C(s32 arg0) {
             func_8010FD20(D_80100CB0_cdShellOpenStr);
         }
         CdControlF_8010E118(1, 0);
-        D_80117A2C_cdReadState.unk1C = func_80110F90(-1);
-        D_80117A2C_cdReadState.unk14 = -1;
-        return D_80117A2C_cdReadState.unk14;
+        D_80117A2C_cdReadState.startTime = func_80110F90(-1);
+        D_80117A2C_cdReadState.remain = -1;
+        return D_80117A2C_cdReadState.remain;
     }
     if (arg0) {
         func_8010FD20(D_80100CC8_cdRetryStr);
         ((s32 (*)(s32, u8 *, float))CdControl_8010DFDC)(9, 0, 0);
         if (CdControl_8010DFDC(2, (u8 *)CdLastPos_8010DE60(), 0) == 0) {
-            D_80117A2C_cdReadState.unk14 = -1;
-            return D_80117A2C_cdReadState.unk14;
+            D_80117A2C_cdReadState.remain = -1;
+            return D_80117A2C_cdReadState.remain;
         }
     }
     CdFlush_8010DED8();
-    m = D_80117A2C_cdReadState.unkC;
+    m = D_80117A2C_cdReadState.mode;
     buf[0] = m;
     if (m != CdMode_8010DE40() || arg0) {
         if (CdControl_8010DFDC(0xE, buf, 0) == 0) {
-            return D_80117A2C_cdReadState.unk14 = -1;
+            return D_80117A2C_cdReadState.remain = -1;
         }
     }
-    D_80117A2C_cdReadState.unk20 = CdPosToInt_8010E540(CdLastPos_8010DE60());
+    D_80117A2C_cdReadState.pos = CdPosToInt_8010E540(CdLastPos_8010DE60());
     CdReadyCallback_8010DFC8((s32)T_801107E0);
-    if (D_80117A2C_cdReadState.unk30 & 1) {
+    if (D_80117A2C_cdReadState.readMode & 1) {
         CdDataCallback_8010E3F8((s32)T_80110A40);
     }
-    D_80117A2C_cdReadState.unk8 = D_80117A2C_cdReadState.unk4;
+    D_80117A2C_cdReadState.addr = D_80117A2C_cdReadState.buf;
     CdControlF_8010E118(6, 0);
-    D_80117A2C_cdReadState.unk14 = D_80117A2C_cdReadState.unk0;
-    D_80117A2C_cdReadState.unk18 = func_80110F90(-1);
-    return D_80117A2C_cdReadState.unk14;
+    D_80117A2C_cdReadState.remain = D_80117A2C_cdReadState.sectors;
+    D_80117A2C_cdReadState.lastTime = func_80110F90(-1);
+    return D_80117A2C_cdReadState.remain;
 }

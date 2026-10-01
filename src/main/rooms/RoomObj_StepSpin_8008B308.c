@@ -2,7 +2,7 @@
 
 typedef struct Obj {
     u8 pad0[0x10];
-    u16 unk10;
+    u16 shape;                          // RoomObj.shape (include/roomobj.h:28)
     u8 pad12[0x18];
     s16 unk2A;
     s16 unk2C;
@@ -12,7 +12,7 @@ typedef struct Obj {
 } Obj;
 
 s32 RoomObj_StepSpin_8008B308(Obj *obj) {
-    if ((obj->unk10 & 0xF000) != 0x3000) {
+    if ((obj->shape & 0xF000) != 0x3000) {
         return 0;
     }
     if (obj->unk2C != 0) {

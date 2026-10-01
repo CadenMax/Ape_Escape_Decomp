@@ -2,9 +2,9 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // half-width
+    s16 sizeY;                          // height (size[1])
+    s16 sizeZ;                          // half-depth
 } Box;
 
 typedef struct {
@@ -65,10 +65,10 @@ check:
         if ((u32)(pos->x + 0x40) >= 0x81U) {
             goto fail;
         }
-        if (size->unk4 < pos->z) {
+        if (size->sizeZ < pos->z) {
             goto fail;
         }
-        if (pos->z >= -size->unk4) {
+        if (pos->z >= -size->sizeZ) {
             goto ok;
         }
         goto fail;
@@ -76,14 +76,14 @@ check:
         if ((u32)(pos->z + 0x40) >= 0x81U) {
             goto fail;
         }
-        if (size->unk0 < pos->x) {
+        if (size->sizeX < pos->x) {
             goto fail;
         }
-        if (pos->x < -size->unk0) {
+        if (pos->x < -size->sizeX) {
             goto fail;
         }
     }
 ok:
-    *out = size->unk2;
+    *out = size->sizeY;
     return 1;
 }

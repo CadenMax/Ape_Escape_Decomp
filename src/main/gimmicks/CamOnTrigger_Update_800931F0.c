@@ -4,11 +4,11 @@
 
 typedef struct {
     char unk0[2];
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state
     char unk4[4];
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 starts the camera
     char unkA[2];
-    s16 unkC;
+    s16 eventCam;                       // event camera number + 1
 } Arg;
 
 extern Game D_800EC410_game;
@@ -20,20 +20,20 @@ s32 CamOnTrigger_Update_800931F0(Arg *e) {
     s32 state;
     SpawnEntry *target;
 
-    idx = e->unk8;
+    idx = e->watchEntry;
     if (idx < 0) {
         return 0;
     }
-    if (e->unk2 != 0) {
+    if (e->state != 0) {
         return 0;
     }
     target = &D_800EC410_game.spawnEntries[idx];
     state = target->state;
     if (state == 1) {
-        EventCam_Start_8004D3BC(e->unkC - 1);
+        EventCam_Start_8004D3BC(e->eventCam - 1);
         D_800EC410_game.freezeFlags = 7;
         D_800EC2F8_playerFloorObj = -1;
-        e->unk2 = state;
+        e->state = state;
     }
     return 0;
 }

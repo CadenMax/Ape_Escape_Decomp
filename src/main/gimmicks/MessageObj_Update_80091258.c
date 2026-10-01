@@ -21,6 +21,7 @@ s32 MessageObj_Update_80091258(SpawnEntry *e) {
 
     ent = &D_800EC410_game.roomObjs[e->roomObj];
     dist = Vec_Length_80046638(D_800EC2A0_player.posX - ent->x, D_800EC2A0_player.posY - ent->y, D_800EC2A0_player.posZ - ent->z);
+    // unkE is the distance that activates it, unk12 the message number, unk14 the message object index; in state 1 it reopens only when hit (contact) and unk10 is 0
     switch (e->state) {
     case 0:
         if (dist < e->unkE) {

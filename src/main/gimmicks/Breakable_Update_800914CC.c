@@ -4,10 +4,10 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 1 = broken
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 meshSlot;                       // index of the next unk8[] slot holding the mesh to bind (starts at 3); >= 8 or a negative mesh breaks it
     s16 unk8[8];
 } Arg;
 
@@ -26,8 +26,8 @@ s32 Breakable_Update_800914CC(Arg *e) {
     s16 v;
     s32 idx;
 
-    obj = &D_800EC410_game.roomObjs[e->unk4];
-    if (e->unk2 != 0) {
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    if (e->state != 0) {
         return 0;
     }
     hit = obj->contact;
@@ -39,13 +39,14 @@ s32 Breakable_Update_800914CC(Arg *e) {
         if (e->unk8[0] == 1 && (hit & 0xFF00) != 0x800) {
             return 0;
         }
+        // unk8[1] counts hits, unk8[2] is the hits per mesh step, unk8[3..7] the meshes in order
         Camera_Shake_80048A20(0);
         e->unk8[1]++;
         if (e->unk8[1] >= e->unk8[2]) {
             e->unk8[1] = 0;
-            idx = (u8) e->unk6;
+            idx = (u8) e->meshSlot;
             if (idx >= 8 || (v = e->unk8[idx]) < 0) {
-                e->unk2 = 1;
+                e->state = 1;
                 obj->flags |= 0x8000;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 if (obj->model >= 0) {
@@ -62,7 +63,7 @@ s32 Breakable_Update_800914CC(Arg *e) {
             if (obj->model >= 0) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
-            e->unk6++;
+            e->meshSlot++;
         }
     }
     Gimmick_FallToGround_80091678(obj, e);

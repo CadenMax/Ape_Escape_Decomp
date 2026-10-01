@@ -14,6 +14,7 @@ s32 SlideDoor_Update_8008F9B4(SpawnEntry *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // type 1 states: 3 at rest, waits for an actor in the unkE/unk10 area; 5 sliding (unk6 += 0x20 up to unk12); 0 slid, waits for the area to empty; 2 sliding back. Other types: 4 at rest, 1 slid, and this handler never leaves 1/4
     switch (e->state) {
     case 3:
         if (Gimmick_ActorInBox_8008EC38(obj, 2, &e->unkE) != 0) {

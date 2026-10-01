@@ -8,14 +8,14 @@
 
 typedef struct St4410 {
     u8 pad0[0x262];
-    u16 unk262;
+    u16 cameraEyeY;                     // Game.cameraEye.vy (game.h:171)
 } St4410;
 
 typedef struct Scratch {
     u8 pad0[0x3C0];
-    u16 unk3C0;
-    u16 unk3C2;
-    u16 unk3C4;
+    u16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale for the prim emitters
+    u16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
+    u16 unk3C4;                         // probably the clut offset added to textured prims (0 here)
     u16 unk3C6;
     SVECTOR v;
     VECTOR p;
@@ -70,8 +70,8 @@ void RoomModels_Draw_80016F54(void) {
     sc->unk3C6 = 0;
     sc->unk3C4 = 0;
     i = D_800EC410_game.modelCount - 1;
-    sc->unk3C0 = D_800EC060_roomGrid.fogScale;
-    sc->unk3C2 = D_800EC060_roomGrid.fogStart;
+    sc->fogScale = D_800EC060_roomGrid.fogScale;
+    sc->fogStart = D_800EC060_roomGrid.fogStart;
     mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
     mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
     fl = *(u32 *)D_800EC410_game.levelHeader & 4;
@@ -99,11 +99,11 @@ void RoomModels_Draw_80016F54(void) {
                 sc->v.vy = 0;
                 sc->v.vx = 0;
                 if ((w & 0xFF) == four) {
-                    sc->v.vy = -st->unk262;
+                    sc->v.vy = -st->cameraEyeY;
                 } else {
                     sc->v.vy = 0;
                 }
-                sc->unk3C0 = 0;
+                sc->fogScale = 0;
                 RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
                 Model_DrawFlags7_8001A434(base + 0x3FFC, cam45, &D_800B4E24_roomModels[i]);
                 // same address as &D_800E7980_viewMatrix; the other symbol keeps this %hi local (built in a0)
@@ -114,7 +114,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
                 w = *D_800B4E24_roomModels[i].model;
             } while ((w & 0xFF) - 4 < 2);
-            sc->unk3C0 = D_800EC084_fogScale;
+            sc->fogScale = D_800EC084_fogScale;
             }
             break;
         case 0:

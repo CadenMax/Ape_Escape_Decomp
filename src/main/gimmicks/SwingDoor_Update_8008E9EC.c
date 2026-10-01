@@ -13,6 +13,7 @@ s32 SwingDoor_Update_8008E9EC(SpawnEntry *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // type 1 states: 3 at rest, waits for an actor in the unkE/unk10 area; 5 swinging (unk6 += 0x20); 0 swung, waits for the area to empty; 2 swinging back. Other types: 4 at rest, 1 swung; Gimmick_Trigger_8008FD10 type 101 moves them
     switch (e->state) {
     case 3:
         if (Gimmick_ActorInBox_8008EC38(obj, 0, &e->unkE) != 0) {

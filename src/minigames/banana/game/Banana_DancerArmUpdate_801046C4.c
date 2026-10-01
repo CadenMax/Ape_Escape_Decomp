@@ -1,11 +1,11 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
+    u8 state;                           // 0 idle, 1 linear move, 2/3 turn (ArmStart Ent.state)
+    u8 cur;                             // current pose index (ArmStart Ent.cur)
+    u8 dst;                             // target pose index (ArmStart Ent.dst)
+    u8 posX;                            // pom-pom offset X x4, output of the move
+    u8 posY;                            // pom-pom offset Y x4, output of the move
     u8 unk5;
     s16 ang0;
     s16 ang;
@@ -15,13 +15,13 @@ typedef struct {
 } Swing;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6[5];
+    u8 prev;                            // state before the shake (ArmInput Ent1.prev)
+    u8 state;                           // arm input state, 1 = shake (Ent1.state)
+    u8 dir;                             // stick direction 1-8 (Ent1.dir)
+    u8 dir2;                            // direction when the state was entered (Ent1.dir2)
+    u8 cnt;                             // shake flips left (Ent1.cnt)
+    u8 timer;                           // frames to the next flip (Ent1.timer)
+    u8 jitter[5];                       // [0] jx, [1] jy random +-1 shake offsets (Ent1.jx/jy), then x, y, flag
 } Blink;
 
 typedef struct {
@@ -63,7 +63,7 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
     s32 tbl[2] = {4, 5};
     s32 st;
 
-    st = o->swing[i].unk0;
+    st = o->swing[i].state;
     if (st == 1) {
         Banana_DancerArmMove_80104F30(o, i);
     } else if (st >= 2) {
@@ -71,11 +71,11 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             Banana_DancerArmRotate_80104DD4(o, i);
         }
     }
-    if (o->blink[i].unk1 == 1) {
-        if ((s8)o->blink[i].unk4 < 0) {
-            o->blink[i].unk1 = 0;
-            o->blink[i].unk6[0] = 0;
-            o->blink[i].unk6[1] = 0;
+    if (o->blink[i].state == 1) {
+        if ((s8)o->blink[i].cnt < 0) {
+            o->blink[i].state = 0;
+            o->blink[i].jitter[0] = 0;
+            o->blink[i].jitter[1] = 0;
             (o->a + *(tbl + i))->u0 = 0;
             (o->a + *(tbl + i))->v0 = 100;
             (o->a + *(tbl + i))->u1 = 30;
@@ -92,12 +92,12 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             (o->b + *(tbl + i))->v2 = 130;
             (o->b + *(tbl + i))->u3 = 30;
             (o->b + *(tbl + i))->v3 = 130;
-        } else if ((s8)--o->blink[i].unk5 < 0) {
-            o->blink[i].unk5 = 4;
-            o->blink[i].unk4--;
-            o->blink[i].unk6[0] = (func_80107840() - 0x3FFF) % 2;
-            o->blink[i].unk6[1] = (func_80107840() - 0x3FFF) % 2;
-            if (o->blink[i].unk4 & 1) {
+        } else if ((s8)--o->blink[i].timer < 0) {
+            o->blink[i].timer = 4;
+            o->blink[i].cnt--;
+            o->blink[i].jitter[0] = (func_80107840() - 0x3FFF) % 2;
+            o->blink[i].jitter[1] = (func_80107840() - 0x3FFF) % 2;
+            if (o->blink[i].cnt & 1) {
                 (o->a + *(tbl + i))->u0 = 0;
                 (o->a + *(tbl + i))->v0 = 100;
                 (o->a + *(tbl + i))->u1 = 30;
@@ -134,6 +134,6 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             }
         }
     }
-    o->pos[*(tbl + i)].x = (s8)o->swing[i].unk3 / 4 + (s8)o->blink[i].unk6[0];
-    o->pos[*(tbl + i)].y = (s8)o->swing[i].unk4 / 4 + (s8)o->blink[i].unk6[1];
+    o->pos[*(tbl + i)].x = (s8)o->swing[i].posX / 4 + (s8)o->blink[i].jitter[0];
+    o->pos[*(tbl + i)].y = (s8)o->swing[i].posY / 4 + (s8)o->blink[i].jitter[1];
 }

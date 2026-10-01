@@ -11,45 +11,45 @@ typedef struct Vec3s16 {
 } Vec3s16;
 
 typedef struct Struct8008A9FC {
-    u16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 unk10;
+    u16 x;                              // RoomObj.x (include/roomobj.h:14)
+    s16 y;                              // RoomObj.y (include/roomobj.h:15)
+    s16 z;                              // RoomObj.z (include/roomobj.h:16)
+    s16 sizeX;                          // RoomObj.sizeX (include/roomobj.h:17)
+    s16 sizeY;                          // RoomObj.sizeY (include/roomobj.h:18)
+    s16 sizeZ;                          // RoomObj.sizeZ (include/roomobj.h:19)
+    s16 phase;                          // RoomObj.phase (include/roomobj.h:20)
+    s16 model;                          // RoomObj.model (include/roomobj.h:27)
+    u8 shape;                           // RoomObj.shape (u8 here: the low byte) (include/roomobj.h:28)
     u8 pad11;
-    u8 unk12;
+    u8 kind;                            // RoomObj.kind (u8 here: the low byte) (include/roomobj.h:29)
     u8 pad13;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    s16 unk1A;
+    s16 colFlags;                       // RoomObj.colFlags (include/roomobj.h:30)
+    s16 surface;                        // RoomObj.surface (include/roomobj.h:31)
+    s16 flags;                          // RoomObj.flags (include/roomobj.h:32)
+    s16 radius;                         // RoomObj.radius (include/roomobj.h:33)
     s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
+    s16 contact;                        // RoomObj.contact (include/roomobj.h:42)
+    s16 areaMask;                       // RoomObj.areaMask (include/roomobj.h:43)
     s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
+    s16 baseX;                          // RoomObj.baseX (include/roomobj.h:49)
+    s16 baseY;                          // RoomObj.baseY (include/roomobj.h:50)
+    s16 baseZ;                          // RoomObj.baseZ (include/roomobj.h:51)
     s16 unk2A;
     s16 unk2C;
     s16 unk2E;
-    s16 unk30;
+    s16 link;                           // RoomObj.link (include/roomobj.h:61)
     s16 unk32;
 } Struct8008A9FC;
 
 typedef struct PathNode {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // node position x
+    s16 y;                              // node position y
+    s16 z;                              // node position z
     s16 unk6;
     s16 unk8;
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 duration;                       // segment length in units of 2 frames (the kind-2 lerp, RoomObjKind02_PathLerp_800893A4); here only <= 0 matters: it resets the step counter unk32
+    s16 next;                           // index of the next path node
 } PathNode;
 
 extern Game D_800EC410_game;
@@ -85,89 +85,89 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
         return 0;
     }
     node = &((PathNode *)D_800EC410_game.pathNodes)[obj->unk22];
-    t0 = obj->unk12;
-    x = node->unk0;
-    y = node->unk2;
-    z = node->unk4;
-    d.x = x - obj->unk0;
-    d.y = y - obj->unk2;
-    d.z = z - obj->unk4;
+    t0 = obj->kind;
+    x = node->x;
+    y = node->y;
+    z = node->z;
+    d.x = x - obj->x;
+    d.y = y - obj->y;
+    d.z = z - obj->z;
     cid = id;
     RoomObj_MoveRiders_8008AB4C(obj, &d, cid);
     type = t0;
     if (type == 0xE) {
-        obj->unk24 += d.x;
-        obj->unk26 += d.y;
-        obj->unk28 += d.z;
+        obj->baseX += d.x;
+        obj->baseY += d.y;
+        obj->baseZ += d.z;
         if (D_800EC410_game.playerMode == 6 && D_800EC2F8_playerFloorObj == cid) {
-            Player_SetSegment_80066EEC(obj, &obj->unk24);
+            Player_SetSegment_80066EEC(obj, &obj->baseX);
         }
     }
-    if ((obj->unk10 == 0x3B || obj->unk10 == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
-        if (obj->unk10 == 0x3B) {
-            Player_SetClimb_80066E88(x, y, z, obj->unk6, obj->unk8, 1);
+    if ((obj->shape == 0x3B || obj->shape == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
+        if (obj->shape == 0x3B) {
+            Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 1);
         } else {
-            Player_SetClimb_80066E88(x, y, z, obj->unk6, obj->unk8, 0);
+            Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 0);
         }
     }
-    if (obj->unkE >= 0) {
-        D_800B4E24_roomModels[obj->unkE].posX = x;
-        D_800B4E24_roomModels[obj->unkE].posY = y;
-        D_800B4E24_roomModels[obj->unkE].posZ = z;
-        if ((*D_800B4E24_roomModels[obj->unkE].model & 0xF) == 3) {
+    if (obj->model >= 0) {
+        D_800B4E24_roomModels[obj->model].posX = x;
+        D_800B4E24_roomModels[obj->model].posY = y;
+        D_800B4E24_roomModels[obj->model].posZ = z;
+        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
                 r.vz = (-node->unkA / 100 << 12) / 360;
-                func_8002FCE0(&r, (MATRIX *)D_800B4E24_roomModels[obj->unkE].mtx);
+                func_8002FCE0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
                 cid = id;
                 c = &D_800EC2A0_player;
                 if (c->floorObj == cid) {
                     c->dir.vx = func_8002FC40(-r.vy);
                     c->dir.vz = func_8002FB70(-r.vy);
-                    c->posX = D_800B4E24_roomModels[obj->unkE].posX;
-                    c->posZ = D_800B4E24_roomModels[obj->unkE].posZ;
+                    c->posX = D_800B4E24_roomModels[obj->model].posX;
+                    c->posZ = D_800B4E24_roomModels[obj->model].posZ;
                 }
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->floorObj == cid) {
                     c2->dir.vx = func_8002FC40(-r.vy);
                     c2->dir.vz = func_8002FB70(-r.vy);
-                    c2->posX = D_800B4E24_roomModels[obj->unkE].posX;
-                    c2->posZ = D_800B4E24_roomModels[obj->unkE].posZ;
+                    c2->posX = D_800B4E24_roomModels[obj->model].posX;
+                    c2->posZ = D_800B4E24_roomModels[obj->model].posZ;
                 }
             } else {
                 r.vx = (node->unk6 << 12) / obj->unk2A;
                 r.vy = (node->unk8 << 12) / obj->unk2C;
                 r.vz = (node->unkA << 12) / obj->unk2E;
-                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->unkE].mtx);
+                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
                 if (D_800EC2A0_player.floorObj == id) {
-                    D_800EC2A0_player.posY += obj->unk8 - node->unk8;
-                    D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)obj->unk0) ? D_800EC2A0_player.posX + (obj->unk6 - node->unk6) : D_800EC2A0_player.posX - (obj->unk6 - node->unk6);
-                    D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < obj->unk4) ? D_800EC2A0_player.posZ + (obj->unkA - node->unkA) : D_800EC2A0_player.posZ - (obj->unkA - node->unkA);
+                    D_800EC2A0_player.posY += obj->sizeY - node->unk8;
+                    D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)obj->x) ? D_800EC2A0_player.posX + (obj->sizeX - node->unk6) : D_800EC2A0_player.posX - (obj->sizeX - node->unk6);
+                    D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < obj->z) ? D_800EC2A0_player.posZ + (obj->sizeZ - node->unkA) : D_800EC2A0_player.posZ - (obj->sizeZ - node->unkA);
                 }
                 if (D_800F5AE0_rcCar.floorObj == id) {
-                    D_800F5AE0_rcCar.posY += obj->unk8 - node->unk8;
-                    D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)obj->unk0) ? D_800F5AE0_rcCar.posX + (obj->unk6 - node->unk6) : D_800F5AE0_rcCar.posX - (obj->unk6 - node->unk6);
-                    D_800F5AE0_rcCar.posZ = (D_800F5AE0_rcCar.posZ < obj->unk4) ? D_800F5AE0_rcCar.posZ + (obj->unkA - node->unkA) : D_800F5AE0_rcCar.posZ - (obj->unkA - node->unkA);
+                    D_800F5AE0_rcCar.posY += obj->sizeY - node->unk8;
+                    D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)obj->x) ? D_800F5AE0_rcCar.posX + (obj->sizeX - node->unk6) : D_800F5AE0_rcCar.posX - (obj->sizeX - node->unk6);
+                    D_800F5AE0_rcCar.posZ = (D_800F5AE0_rcCar.posZ < obj->z) ? D_800F5AE0_rcCar.posZ + (obj->sizeZ - node->unkA) : D_800F5AE0_rcCar.posZ - (obj->sizeZ - node->unkA);
                 }
             }
         }
     }
-    obj->unk0 = x;
-    obj->unk2 = y;
-    obj->unk4 = z;
+    obj->x = x;
+    obj->y = y;
+    obj->z = z;
     if (type == 0xC) {
-        obj->unk6 = node->unk6;
-        obj->unk8 = node->unk8;
-        obj->unkA = node->unkA;
+        obj->sizeX = node->unk6;
+        obj->sizeY = node->unk8;
+        obj->sizeZ = node->unkA;
     }
-    obj->unk20 = RoomObj_AreaMask_80088ACC(obj);
+    obj->areaMask = RoomObj_AreaMask_80088ACC(obj);
     {
-        s16 nx = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].unkE;
+        s16 nx = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].next;
         obj->unk32++;
         obj->unk22 = nx;
     }
-    if (node->unkC <= 0) {
+    if (node->duration <= 0) {
         obj->unk32 = 0;
     }
     return 0;

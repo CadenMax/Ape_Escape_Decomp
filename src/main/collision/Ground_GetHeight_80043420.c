@@ -3,14 +3,14 @@
 #include "game.h"
 
 typedef struct Scr3F0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    u16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 source;                         // 0x00 -1 neither (Ground_GetHeight_80043420 resets it; the room heightmap or nothing won), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
+    s16 index;                          // 0x02 index of the room object or grid node
+    s16 shape;                          // 0x04 shape word
+    s16 kind;                           // 0x06 RoomObj.kind; 0 for a floor node or the heightmap
+    u16 colFlags;                       // 0x08 colFlags of the room object / floor node; for source -1 the heightmap cell word >> 16, bits 0-4 cleared when the point is above the ground (Ground_GetHeight_80043420)
+    s16 surface;                        // 0x0A surface code
+    s16 slopeX;                         // 0x0C ground slope along x
+    s16 slopeZ;                         // 0x0E ground slope along z
 } Scr3F0;
 
 extern Game D_800EC410_game;
@@ -34,14 +34,14 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     s32 v;
 
     res = 0x4000;
-    p->unk0 = -1;
-    p->unk2 = 0;
-    p->unk4 = 0;
-    p->unk6 = 0;
-    p->unkA = 0;
-    p->unk8 = 0;
-    p->unkE = 0;
-    p->unkC = 0;
+    p->source = -1;
+    p->index = 0;
+    p->shape = 0;
+    p->kind = 0;
+    p->surface = 0;
+    p->colFlags = 0;
+    p->slopeZ = 0;
+    p->slopeX = 0;
     if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
         w = D_800EC060_roomGrid.w;
         d = D_800EC060_roomGrid.d;
@@ -57,7 +57,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         tz = (z + (D_800EC060_roomGrid.d << 8)) & 0x1FF;
         fz = tz;
         type = ((tx < tz) << 1) | (0x200 - tx < tz); }
-        p->unk8 = cell >> 16;
+        p->colFlags = cell >> 16;
         if ((cell >> 11) & 1) {
             type |= 0x80 | ((cell >> 8) & 0x70);
         }
@@ -111,15 +111,15 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         v = (s16)Ground_FindFloor_8004D8E0(x, res, z);
     }
     if (res < v) {
-        p->unkC = nrm[0];
-        p->unkE = nrm[1];
+        p->slopeX = nrm[0];
+        p->slopeZ = nrm[1];
         if (y < res) {
-            p->unk8 &= 0xFFE0;
+            p->colFlags &= 0xFFE0;
         }
         return res;
     }
     if (y < v) {
-        p->unk8 &= 0xFFE0;
+        p->colFlags &= 0xFFE0;
     }
     return v;
 }

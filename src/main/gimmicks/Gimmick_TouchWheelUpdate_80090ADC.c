@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct Struct90ADC {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 turnMax;                        // cap of count (box sizeY * 2)
     s16 unk8[5]; // 0x08
     s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 unk16; // 0x16
+    s16 rate;                           // turn added to count each frame
+    s16 turn;                           // 0x16 SpawnEntry.count slot (other entries read it as count); here the accumulated turn, capped at turnMax
 } Struct90ADC;
 
 extern Game D_800EC410_game;
@@ -32,27 +32,28 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
     s16 delta;
     s32 ang;
 
-    obj = &D_800EC410_game.roomObjs[e->unk4];
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
     if (obj->contact >= 0) {
-        e->unk14 += 0x60;
-        if (e->unk14 >= 0xB5) {
-            e->unk14 = 0xB4;
+        e->rate += 0x60;
+        if (e->rate >= 0xB5) {
+            e->rate = 0xB4;
         }
-    } else if (e->unk14 > 0) {
-        delta = (s16) (e->unk14 / 100) * 8 + 8;
-        e->unk14 -= delta;
-    } else if (e->unk16 > 0) {
-        e->unk14 = -0x10;
+    } else if (e->rate > 0) {
+        delta = (s16) (e->rate / 100) * 8 + 8;
+        e->rate -= delta;
+    } else if (e->turn > 0) {
+        e->rate = -0x10;
     } else {
-        e->unk14 = 0;
-        e->unk16 = 0;
+        e->rate = 0;
+        e->turn = 0;
     }
 
-    e->unk16 += e->unk14;
-    if (e->unk6 < e->unk16) {
-        e->unk16 = e->unk6;
+    e->turn += e->rate;
+    if (e->turnMax < e->turn) {
+        e->turn = e->turnMax;
     }
 
+    // unk8[0] is the sub-type (0x37-0x3A: axis x or z and direction), unk8[1..4] the four room models turned
     for (i = 0; i < 4; i++) {
         if (e->unk8[i + 1] >= 0) {
             ang = (i << 8) + 0x80;
@@ -61,7 +62,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
             rot.vx = 0;
             switch (e->unk8[0]) {
             case 0x38:
-                rot.vx = -ang - e->unk16;
+                rot.vx = -ang - e->turn;
                 while (rot.vx < -0x400) {
                     rot.vx += 0x400;
                 }
@@ -70,7 +71,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
                 }
                 break;
             case 0x37:
-                rot.vx = e->unk16 + ang;
+                rot.vx = e->turn + ang;
                 while (rot.vx > 0x400) {
                     rot.vx -= 0x400;
                 }
@@ -79,7 +80,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
                 }
                 break;
             case 0x39:
-                rot.vz = -ang - e->unk16;
+                rot.vz = -ang - e->turn;
                 while (rot.vz < -0x400) {
                     rot.vz += 0x400;
                 }
@@ -88,7 +89,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
                 }
                 break;
             case 0x3A:
-                rot.vz = e->unk16 + ang;
+                rot.vz = e->turn + ang;
                 while (rot.vz > 0x400) {
                     rot.vz -= 0x400;
                 }

@@ -1,5 +1,5 @@
 #include "ctx.h"
-typedef struct { u8 pad[0xE]; u16 unkE; } Reg;
+typedef struct { u8 pad[0xE]; u16 baud; } Reg; // SIO0 baud register (0x1F80104E)
 extern s32 D_80118C50_padChanStart;
 extern s32 D_80118C54_padChanStop;
 extern s32 D_80118C68_padVsyncFlag;
@@ -37,7 +37,7 @@ s32 LibPad_intPad_801123F0(void) {
             while (D_80118C40_padSioChan <= D_80118C54_padChanStop) {
                 LibPad_execIntState_80112894(D_80118C34_padPorts + D_80118C40_padSioChan * 0xF0);
             }
-            D_80118C64_sioRegs->unkE = 0x88;
+            D_80118C64_sioRegs->baud = 0x88;
         }
     }
     return 0;

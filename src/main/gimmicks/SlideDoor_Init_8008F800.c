@@ -15,6 +15,7 @@ s32 SlideDoor_Init_8008F800(SpawnEntry *e) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
+    // unk12 is the slide distance (2 x the size along direction unk8), unk6 how far it has slid; unkE/unk10 are the x/z half-extents of the area Gimmick_ActorInBox_8008EC38 tests (type 1). Type 1 starts in state 3; other types with unkC != 0 start slid (state 1, moved by unk12, model hidden)
     switch (e->unk8) {
     case 0:
     case 5:

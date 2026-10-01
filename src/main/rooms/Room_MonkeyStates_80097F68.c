@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct Unk800DFEC0 {
-    u8 unk0[0x18];
+    u8 states[0x18];                    // monkey state bytes of one room
 } Unk800DFEC0;
 
 extern u16 D_800E00A0_roomMonkeyCounts[];

@@ -24,6 +24,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *ent) {
     s32 e;
 
     item = &D_800EC410_game.roomObjs[ent->roomObj];
+    // unkC/unkE are the x/z margins around the box (unkC also the largest diagonal distance), unkA the push frames and animation length, unk6 the animation counter, unk10 + 1 the model's frame count
     switch (ent->state) {
     case 0:
         if (RoomObj_ContainsPointMargin_80094410(item, &D_800EC2A0_player.posX, ent->unkC, ent->unkE) == 0) {

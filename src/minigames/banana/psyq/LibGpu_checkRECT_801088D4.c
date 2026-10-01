@@ -5,8 +5,8 @@ typedef struct {
 } RECT16;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
+    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
+    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
     u8 debug;
     u8 pad3;
     s16 w;

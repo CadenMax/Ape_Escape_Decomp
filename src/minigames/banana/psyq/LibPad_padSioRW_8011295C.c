@@ -13,10 +13,10 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x3C];
-    u8 *unk3C;
-    u8 *unk40;
-    u8 unk44;
-    u8 unk45;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
+    u8 *txRaw;                          // raw sent bytes (D_8011CB58_txrawdata[port])
+    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
+    u8 txCount;                         // bytes sent this exchange
 } Pad;
 
 extern volatile Sio *D_80118C64_sioRegs;
@@ -33,9 +33,9 @@ s32 LibPad_padSioRW_8011295C(Pad *p, s32 c) {
 
     if (c < 0) {
         r = D_80118C64_sioRegs->data;
-        p->unk44 = 0xFF;
-        p->unk45 = 1;
-        *p->unk40 = ~c;
+        p->rxCount = 0xFF;
+        p->txCount = 1;
+        *p->txRaw = ~c;
         while (!(D_80118C64_sioRegs->stat & 1)) {
         }
         while (!func_80114884()) {
@@ -43,7 +43,7 @@ s32 LibPad_padSioRW_8011295C(Pad *p, s32 c) {
         D_80118C64_sioRegs->data = ~c;
     } else {
     mode = 0x88;
-    if ((t = *p->unk3C, (t >> 4) == 8) && p->unk44 >= 9) {
+    if ((t = *p->rxRaw, (t >> 4) == 8) && p->rxCount >= 9) {
         mode = 0x22;
     }
     D_8011CD84_sioTimeout = 0x1AE;
@@ -58,9 +58,9 @@ s32 LibPad_padSioRW_8011295C(Pad *p, s32 c) {
         }
     }
     D_80118C64_sioRegs->data = c;
-    p->unk45++;
-    p->unk3C[p->unk44] = r;
-    p->unk44++;
+    p->txCount++;
+    p->rxRaw[p->rxCount] = r;
+    p->rxCount++;
     }
     return r;
 }

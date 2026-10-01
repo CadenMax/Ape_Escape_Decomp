@@ -5,14 +5,14 @@
 typedef struct {
     s16 count;
     s16 pad;
-    s16 start;
+    s16 first;                          // SpawnGroup.first
     s16 pad6;
 } Group;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 init;                           // handler run at room start
+    s32 update;                         // handler run every frame
+    s32 grp;                            // the group, set at room start
 } Entry;
 
 extern Game D_800EC410_game;
@@ -32,10 +32,10 @@ s32 Gimmicks_LoadSaveProgress_8005B338(void) {
         tbl = D_800AF948_gimmickTables[D_800EC410_game.room];
         if (tbl == 0)
             return 0;
-        for (i = 0; tbl[i].unk0 != 0; i++) {
+        for (i = 0; tbl[i].init != 0; i++) {
             grp = &((Group *)D_800EC410_game.spawnGroups)[i];
             for (j = 0; j < grp->count; j++) {
-                o = &D_800EC410_game.spawnEntries[grp->start + j];
+                o = &D_800EC410_game.spawnEntries[grp->first + j];
                 switch (o->type) {
                 case 0x22:
                     if (Save_GetFlag_8009640C(o->unk12) != 0)

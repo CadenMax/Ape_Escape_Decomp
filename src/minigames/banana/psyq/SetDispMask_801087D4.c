@@ -2,15 +2,15 @@
 
 typedef struct {
     s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
+    s32 addque;                         // LIBGPU sys.o _addque (GPU jump table +0x4)
+    s32 addque2;                        // LIBGPU sys.o _addque2 (GPU jump table +0x8)
+    s32 clr;                            // LIBGPU sys.o _clr (GPU jump table +0xC)
     void (*ctrl)(s32);
 } GpuCw;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
+    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
+    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
     u8 debug;
     u8 pad3[0x6C - 3];
     u8 disp[0x14];

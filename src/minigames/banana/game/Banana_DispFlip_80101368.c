@@ -9,12 +9,12 @@ typedef struct SubB {
 } SubB;
 
 typedef struct Struct80101368 {
-    u8 unk0[0x80];
-    void *unk80;
-    u8 unk84;
+    u8 ot[0x80];                        // two 16-entry ordering tables, [0] at +0, [1] at +0x40
+    void *curOt;                        // ordering table being filled this frame (ot[bufIndex])
+    u8 bufIndex;                        // double-buffer index 0/1
     u8 pad85[7];
-    SubA unk8C[2];
-    SubB unk144[2];
+    SubA drawEnv[2];                    // DRAWENV per buffer (LIBGPU.H)
+    SubB dispEnv[2];                    // DISPENV per buffer (LIBGPU.H)
 } Struct80101368;
 
 extern void func_80110F90(s32);
@@ -29,11 +29,11 @@ void Banana_DispFlip_80101368(Struct80101368 *disp) {
 
     func_80110F90(0);
     DrawSync_8010886C(0);
-    PutDrawEnv_80108ED0(&disp->unk8C[disp->unk84]);
-    func_8010909C(&disp->unk144[disp->unk84 ^ 1]);
-    DrawOTag_80108E60(disp->unk80);
-    disp->unk84 = (disp->unk84 == 0);
-    ot = (u8 *)disp + (*(volatile u8 *)&disp->unk84 << 6);
-    disp->unk80 = ot;
+    PutDrawEnv_80108ED0(&disp->drawEnv[disp->bufIndex]);
+    func_8010909C(&disp->dispEnv[disp->bufIndex ^ 1]);
+    DrawOTag_80108E60(disp->curOt);
+    disp->bufIndex = (disp->bufIndex == 0);
+    ot = (u8 *)disp + (*(volatile u8 *)&disp->bufIndex << 6);
+    disp->curOt = ot;
     ClearOTag_80108C90(ot, 0x10);
 }

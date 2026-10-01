@@ -2,9 +2,9 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // half-width
+    s16 sizeY;                          // height (size[1])
+    s16 sizeZ;                          // half-depth
 } Box;
 
 typedef struct {
@@ -97,10 +97,10 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *he
         if (pos->x < offz - 0x40) {
             goto fail;
         }
-        if (box->unk4 < pos->z) {
+        if (box->sizeZ < pos->z) {
             goto fail;
         }
-        if (pos->z >= -box->unk4) {
+        if (pos->z >= -box->sizeZ) {
             goto ok;
         }
         goto fail;
@@ -111,14 +111,14 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *he
         if (pos->z < offx - 0x40) {
             goto fail;
         }
-        if (box->unk0 < pos->x) {
+        if (box->sizeX < pos->x) {
             goto fail;
         }
-        if (pos->x < -box->unk0) {
+        if (pos->x < -box->sizeX) {
             goto fail;
         }
     }
 ok:
-    *height = box->unk2;
+    *height = box->sizeY;
     return 1;
 }

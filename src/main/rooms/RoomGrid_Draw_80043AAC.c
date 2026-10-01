@@ -68,7 +68,7 @@ void RoomGrid_Draw_80043AAC(void) {
     s32 x3;
     s32 mn;
 
-    src = D_800EC060_roomGrid.unkC;
+    src = D_800EC060_roomGrid.colours;
     s = (Scratch *)0x1F800000;
     if (*(u32 *)D_800EC410_game.levelHeader & 1) {
         return;
@@ -76,7 +76,7 @@ void RoomGrid_Draw_80043AAC(void) {
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);
     gte_ldfc1(0);
-    for (y = 0; y < (u32)D_800EC060_roomGrid.unk4; y++) {
+    for (y = 0; y < (u32)D_800EC060_roomGrid.colourCount; y++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[y]);
         gte_cc();

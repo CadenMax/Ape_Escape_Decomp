@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s8 unk0;
-    s8 unk1;
-    s8 unk2;
+    s8 minute;                          // CdlLOC.minute (BCD)
+    s8 second;                          // CdlLOC.second (BCD)
+    s8 sector;                          // CdlLOC.sector (BCD)
 } Unk8010E43C;
 
 Unk8010E43C *CdIntToPos_8010E43C(s32 sector, Unk8010E43C *pos) {
@@ -18,8 +18,8 @@ Unk8010E43C *CdIntToPos_8010E43C(s32 sector, Unk8010E43C *pos) {
     frames = total % 75;
     mins = secs / 60;
     s = secs % 60;
-    pos->unk2 = (frames / 10) * 16 + frames % 10;
-    pos->unk1 = (s / 10) * 16 + s % 10;
-    pos->unk0 = (mins / 10) * 16 + mins % 10;
+    pos->sector = (frames / 10) * 16 + frames % 10;
+    pos->second = (s / 10) * 16 + s % 10;
+    pos->minute = (mins / 10) * 16 + mins % 10;
     return pos;
 }

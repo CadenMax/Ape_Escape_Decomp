@@ -35,6 +35,7 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             Gimmick_Trigger_8008FD10(o->unkC, o);
             o->state = 1;
             d->flags |= 0x8000;
+            // cmd 1: unk10 is the mesh bound to the room object (RoomModel_BindFromTable_80015CE8), < 0 = no change
             Sound_PlaySEAt_80087AF8(0x75, d);
             if (o->unk10 >= 0 && d->model >= 0)
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[d->model], o->unk10);

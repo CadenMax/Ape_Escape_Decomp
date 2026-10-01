@@ -11,6 +11,7 @@ s32 TouchSwitch_Update_800905E0(SpawnEntry *e) {
     s16 val;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // the first touch triggers entry unkC and shows mesh unk10
     if (e->state == 0 && obj->contact >= 0) {
         Gimmick_Trigger_8008FD10(e->unkC, e);
         e->state = 1;

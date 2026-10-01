@@ -9,7 +9,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x16C];
-    void (*unk16C)();
+    void (*vtable)();                   // C++ vtable pointer (D_80100000_dispVtable)
 } Obj;
 
 extern void D_80100000_dispVtable();
@@ -21,7 +21,7 @@ extern void func_80110F90(s32);
 Obj *Banana_DispCreate_80100FA4(Obj *obj) {
     MyRect rect;
 
-    obj->unk16C = D_80100000_dispVtable;
+    obj->vtable = D_80100000_dispVtable;
     ResetGraph_801084F0(0);
     rect.x = 0;
     rect.y = 0;

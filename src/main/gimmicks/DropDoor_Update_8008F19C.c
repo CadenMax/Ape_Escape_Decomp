@@ -13,6 +13,7 @@ s32 DropDoor_Update_8008F19C(SpawnEntry *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // type 1 states: 3 up, waits for an actor in the unkE/unk10 area; 5 sinking; 0 sunk, waits for the area to empty; 2 rising. Other types: 4 up, 1 sunk, and this handler never leaves 1/4
     switch (e->state) {
     case 3:
         if (Gimmick_ActorInBox_8008EC38(obj, 1, &e->unkE) != 0) {

@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
+    s16 sizeX;                          // half-width
     s16 unk2;
-    s16 unk4;
+    s16 sizeZ;                          // half-depth
 } Box;
 
 typedef struct {
@@ -27,22 +27,22 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
 
     *height = 0;
     if (shape == 0x53) {
-        if (abs(pos->z) > box->unk4 + 0x100) {
+        if (abs(pos->z) > box->sizeZ + 0x100) {
             return 0;
         }
-        if (abs(pos->x) > box->unk0) {
+        if (abs(pos->x) > box->sizeX) {
             return 0;
         }
         d = Vec_Length_80046638(pos->y, 0, pos->z);
         if (pos->y < 0) {
-            r = box->unk4;
+            r = box->sizeZ;
             if (r - 0x100 < d) {
                 *height = func_800303E0((r + 0x100) * (r + 0x100) - pos->z * pos->z);
             } else {
                 *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->z * pos->z);
             }
         } else {
-            r = box->unk4;
+            r = box->sizeZ;
             if (r + 0x100 < d) {
                 *height = 0;
             } else if (d < r - 0xC0) {
@@ -53,7 +53,7 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
         }
         D_800AF3CC_groundSlopeX = 0;
         if (*height < 0) {
-            D_800AF3D0_groundSlopeZ = ((-(abs(*height) + 0x100) + box->unk4) * 3072) / (box->unk4 - 0x100);
+            D_800AF3D0_groundSlopeZ = ((-(abs(*height) + 0x100) + box->sizeZ) * 3072) / (box->sizeZ - 0x100);
             if (pos->z > 0) {
                 D_800AF3D0_groundSlopeZ = -D_800AF3D0_groundSlopeZ;
             }
@@ -64,22 +64,22 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
             D_800AF3D0_groundSlopeZ = 0;
         }
     } else {
-        if (abs(pos->x) > box->unk0 + 0x100) {
+        if (abs(pos->x) > box->sizeX + 0x100) {
             return 0;
         }
-        if (abs(pos->z) > box->unk4) {
+        if (abs(pos->z) > box->sizeZ) {
             return 0;
         }
         d = Vec_Length_80046638(pos->y, 0, pos->x);
         if (pos->y < 0) {
-            r = box->unk0;
+            r = box->sizeX;
             if (r - 0x100 < d) {
                 *height = func_800303E0((r + 0x100) * (r + 0x100) - pos->x * pos->x);
             } else {
                 *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->x * pos->x);
             }
         } else {
-            r = box->unk0;
+            r = box->sizeX;
             if (r + 0x100 < d) {
                 *height = 0;
             } else if (d < r - 0xC0) {
@@ -90,7 +90,7 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
         }
         D_800AF3D0_groundSlopeZ = 0;
         if (*height < 0) {
-            D_800AF3CC_groundSlopeX = ((-(abs(*height) + 0x100) + box->unk0) * 3072) / (box->unk0 - 0x100);
+            D_800AF3CC_groundSlopeX = ((-(abs(*height) + 0x100) + box->sizeX) * 3072) / (box->sizeX - 0x100);
             if (*(s32 *)pos > 0) {
                 D_800AF3CC_groundSlopeX = -D_800AF3CC_groundSlopeX;
             }

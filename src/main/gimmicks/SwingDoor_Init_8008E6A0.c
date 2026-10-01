@@ -80,6 +80,7 @@ s32 SwingDoor_Init_8008E6A0(SpawnEntry *e) {
         break;
     }
     obj->baseY = obj->y;
+    // unk6 is the swing angle (0 .. 0x400); unkE/unk10 are the x/z half-extents of the area Gimmick_ActorInBox_8008EC38 tests (type 1); unkC != 0 starts it swung (unk6 = 0x400)
     if (e->type == 1) {
         if (e->unkC != 0) {
             obj->flags |= 0x8000;

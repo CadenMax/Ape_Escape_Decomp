@@ -74,6 +74,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
             break;
         }
         break;
+    // type 2 sub-types 0x2E-0x31 (unk8): toggles state 0 <-> 2 with SE 0x75; binds mesh unk12 on entering state 2, unkE on entering state 0
     case 2:
         if ((u32)(((u16)s->unk8) - 0x2E) < 4) {
             Sound_PlaySEAt_80087AF8(0x75, e);
@@ -122,6 +123,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
     case 10:
         Gimmick_EnableChain_80090310(s);
         break;
+    // type 5: unkA becomes the room object's colFlags; kind bits 8-11 become 4 if unkA & 0xE, else 5; then triggers unkC and sets state 2
     case 5:
         e->colFlags = s->unkA;
         e->kind &= 0xF0FF;
@@ -136,6 +138,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
             Sound_PlaySE_800878D0(0xB0);
         }
         break;
+    // type 25: unkE/unk10/unk12 keep the room object's x/y/z at the trigger
     case 25:
         s->state = 1;
         s->unkE = e->x;
@@ -187,6 +190,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
             s->state = 1;
         }
         break;
+    // type 28: mesh unk10 while the triggering entry's state is 0, else mesh unkE
     case 28:
         y = 0;
         if (other->state == 0) {
@@ -197,6 +201,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
     call:
         Gimmick_SwapModel_80090F34(e->model, x, x, y);
         break;
+    // type 30: unk8 and unkA are two entry indices, both set to state 5
     case 30:
         { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unk8]; t->state = 5; }
         { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unkA]; t->state = 5; }

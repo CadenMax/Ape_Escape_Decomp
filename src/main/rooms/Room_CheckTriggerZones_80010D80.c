@@ -11,8 +11,8 @@ typedef struct Zone {
     s32 hx;
     s32 hy;
     s32 hz;
-    s32 unk20;
-    s32 unk24;
+    s32 room;                           // destination room
+    s32 entrance;                       // entrance in the destination room
 } Zone;
 
 extern Game D_800EC410_game;
@@ -53,7 +53,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
                 d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             }
             if (d < z->r) {
-                return (z->unk20 << 8) | z->unk24;
+                return (z->room << 8) | z->entrance;
             }
         } else if (z->type == 0) {
             zx = z->x;
@@ -61,7 +61,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
                 zz = z->z;
                 d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             if (d < z->hx) {
-                return (z->unk20 << 8) | z->unk24;
+                return (z->room << 8) | z->entrance;
             }
         } else if (z->type == 3) {
             return -1;
@@ -71,7 +71,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
                 Game_Transition_8005D130(0x1B, D_800EC410_game.room, D_800EC410_game.entrance);
                 return -1;
             }
-            return (z->unk20 << 8) | z->unk24;
+            return (z->room << 8) | z->entrance;
         }
     }
     z = zones;

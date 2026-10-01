@@ -12,8 +12,8 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x30];
-    u16 unk30;
-    u16 unk32;
+    u16 fadeDepthStart;                 // OT depth of the first fade layer
+    u16 fadeDepthEnd;                   // OT depth of the last fade layer
 } Info;
 
 typedef struct {
@@ -37,8 +37,8 @@ static inline void addpu(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(o
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
     u8 *p = D_800EC410_game.prim;
     Rect r = D_800A5AE8;
-    u32 a = ((Info *)D_800EC410_game.levelHeader)->unk30;
-    u32 b = ((Info *)D_800EC410_game.levelHeader)->unk32;
+    u32 a = ((Info *)D_800EC410_game.levelHeader)->fadeDepthStart;
+    u32 b = ((Info *)D_800EC410_game.levelHeader)->fadeDepthEnd;
     s32 i;
     u32 k;
     u32 v;

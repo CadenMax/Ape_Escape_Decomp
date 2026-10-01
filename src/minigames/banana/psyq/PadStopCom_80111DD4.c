@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad[0xE8];
-    u8 unkE8;
+    u8 curId;                           // current terminal ID (InfoModeCurID)
     u8 pad2[0xF0 - 0xE9];
 } Pad;
 
@@ -16,7 +16,7 @@ void PadStopCom_80111DD4(void) {
 
 s32 func_80111DF4(s32 port) {
     if (D_80118C4C_padModeMtap != 0) {
-        return D_80118C34_padPorts[port >> 4].unkE8 == 8;
+        return D_80118C34_padPorts[port >> 4].curId == 8;
     }
     return 0;
 }

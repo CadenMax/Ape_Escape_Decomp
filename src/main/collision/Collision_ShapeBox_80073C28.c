@@ -3,26 +3,26 @@
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 typedef struct StructA {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // 0x00 centre x
+    s16 y;                              // 0x02 base y; y grows down, so the box spans y - sizeY (top) .. y (Collision_OverlapsHeight_800504B0, Ground_FindFloor_8004D8E0: floor = y - sizeY)
+    s16 z;                              // 0x04 centre z
+    s16 sizeX;                          // 0x06 half-width
+    s16 sizeY;                          // 0x08 height
+    s16 sizeZ;                          // 0x0A half-depth
 } StructA;
 
 typedef struct StructB {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 world position
+    s32 y;                              // 0x04 world position
+    s32 z;                              // 0x08 world position
 } StructB;
 
 typedef struct StructD {
-    u16 unk0;
+    u16 radius;                         // 0x00 mover radius (low half of the s32 query word)
     u16 unk2;
-    u8 unk4;
+    u8 subShape;                        // 0x04 low byte of the shape word
     u8 pad5[3];
-    s32 unk8;
+    s32 height;                         // 0x08 mover height
 } StructD;
 
 extern StructB *D_800B2194_collisionPos;
@@ -37,49 +37,49 @@ s32 Collision_ShapeBox_80073C28(StructA *box, StructD *query, s32 *out) {
     s32 dz;
     s16 side;
 
-    switch (query->unk4) {
+    switch (query->subShape) {
     case 0x3C:
-        box->unk4 -= box->unkA;
+        box->z -= box->sizeZ;
         break;
     case 0x3D:
-        box->unk0 -= box->unk6;
+        box->x -= box->sizeX;
         break;
     case 0x3E:
-        box->unk4 += box->unkA;
+        box->z += box->sizeZ;
         break;
     case 0x3F:
-        box->unk0 += box->unk6;
+        box->x += box->sizeX;
         break;
     }
-    if (box->unk6 == 0) {
-        box->unk6 = 1;
+    if (box->sizeX == 0) {
+        box->sizeX = 1;
     }
-    w = box->unk6 + query->unk0;
-    d = box->unkA + query->unk0;
-    if (box->unk0 + w < D_800B2194_collisionPos->unk0 || D_800B2194_collisionPos->unk0 < box->unk0 - w
-        || box->unk4 + d < D_800B2194_collisionPos->unk8 || D_800B2194_collisionPos->unk8 < box->unk4 - d) {
+    w = box->sizeX + query->radius;
+    d = box->sizeZ + query->radius;
+    if (box->x + w < D_800B2194_collisionPos->x || D_800B2194_collisionPos->x < box->x - w
+        || box->z + d < D_800B2194_collisionPos->z || D_800B2194_collisionPos->z < box->z - d) {
         return 0;
     }
-    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->unk4, query->unk8, box->unk2, box->unk8) != 0) {
-        dx = D_800B2194_collisionPos->unk0 - box->unk0;
-        dz = D_800B2194_collisionPos->unk8 - box->unk4;
-        if (ABS(dx) > box->unk6 && ABS(dz) > box->unkA) {
-            dx = (dx > box->unk6) ? dx - box->unk6 : dx + box->unk6;
-            dz = (dz > box->unkA) ? dz - box->unkA : dz + box->unkA;
+    if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, box->y, box->sizeY) != 0) {
+        dx = D_800B2194_collisionPos->x - box->x;
+        dz = D_800B2194_collisionPos->z - box->z;
+        if (ABS(dx) > box->sizeX && ABS(dz) > box->sizeZ) {
+            dx = (dx > box->sizeX) ? dx - box->sizeX : dx + box->sizeX;
+            dz = (dz > box->sizeZ) ? dz - box->sizeZ : dz + box->sizeZ;
             side = ((dx < dz) << 1) | (-dx < dz);
         } else {
-            side = ((dx * box->unkA / box->unk6 < dz) << 1) | (dx * -box->unkA / box->unk6 < dz);
+            side = ((dx * box->sizeZ / box->sizeX < dz) << 1) | (dx * -box->sizeZ / box->sizeX < dz);
         }
         if (side == 0 || side == 3) {
-            out[2] = box->unk4 - D_800B2194_collisionPos->unk8;
-            out[2] = (D_800B2194_collisionPos->unk8 < box->unk4) ? out[2] - d : out[2] + d;
+            out[2] = box->z - D_800B2194_collisionPos->z;
+            out[2] = (D_800B2194_collisionPos->z < box->z) ? out[2] - d : out[2] + d;
         } else if (side == 1 || side == 2) {
-            out[0] = box->unk0 - D_800B2194_collisionPos->unk0;
-            out[0] = (D_800B2194_collisionPos->unk0 < box->unk0) ? out[0] - w : out[0] + w;
+            out[0] = box->x - D_800B2194_collisionPos->x;
+            out[0] = (D_800B2194_collisionPos->x < box->x) ? out[0] - w : out[0] + w;
         }
-        if (D_800B2194_collisionPos->unk4 - query->unk8 < box->unk2 && box->unk2 - box->unk8 < D_800B2194_collisionPos->unk4) {
+        if (D_800B2194_collisionPos->y - query->height < box->y && box->y - box->sizeY < D_800B2194_collisionPos->y) {
             if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
-                out[3] = box->unk2 - (D_800B2194_collisionPos->unk4 - query->unk8);
+                out[3] = box->y - (D_800B2194_collisionPos->y - query->height);
             }
         }
         return 1;

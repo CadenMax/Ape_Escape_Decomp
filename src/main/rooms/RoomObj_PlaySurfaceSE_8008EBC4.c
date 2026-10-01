@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x16];
-    u16 unk16;
+    u16 surface;                        // RoomObj.surface (include/roomobj.h:31)
 } UnkStruct8008EBC4;
 
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
@@ -18,7 +18,7 @@ extern Game D_800EC410_game;
 s32 RoomObj_PlaySurfaceSE_8008EBC4(UnkStruct8008EBC4 *obj) {
     s32 se;
 
-    se = RoomObj_SurfaceSoundId_8005BBB8(obj->unk16);
+    se = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
     if (se >= 0) {
         if (D_800EC410_game.freezeFlags & 1) {
             Sound_PlaySE_800878D0(se);

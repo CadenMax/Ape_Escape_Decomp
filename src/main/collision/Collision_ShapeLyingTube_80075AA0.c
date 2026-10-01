@@ -1,19 +1,19 @@
 #include "ctx.h"
 
 typedef struct StructA {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 x;                              // 0x00 centre x
+    s16 y;                              // 0x02 base y; y grows down, so the box spans y - sizeY (top) .. y (Collision_OverlapsHeight_800504B0, Ground_FindFloor_8004D8E0: floor = y - sizeY)
+    s16 z;                              // 0x04 centre z
+    s16 sizeX;                          // 0x06 half-width
     s16 unk8;
-    s16 unkA;
+    s16 sizeZ;                          // 0x0A half-depth
 } StructA;
 
 typedef struct StructC {
     s32 unk0;
-    u8 unk4;
+    u8 subShape;                        // 0x04 low byte of the shape word
     u8 pad5[3];
-    s32 unk8;
+    s32 height;                         // 0x08 mover height
 } StructC;
 
 extern s32 *D_800B2194_collisionPos;
@@ -35,56 +35,56 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     s32 t;
     s16 i;
 
-    type = shape->unk4;
-    d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-    d[1] = D_800B2194_collisionPos[1] - shape->unk8 - cyl->unk2;
-    d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
-    Ground_LyingTubeHeight_800500F8(type, &cyl->unk6, d, r1);
-    d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-    d[1] = D_800B2194_collisionPos[1] - cyl->unk2;
-    d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
-    Ground_LyingTubeHeight_800500F8(type, &cyl->unk6, d, r0);
+    type = shape->subShape;
+    d[0] = D_800B2194_collisionPos[0] - cyl->x;
+    d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
+    d[2] = D_800B2194_collisionPos[2] - cyl->z;
+    Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r1);
+    d[0] = D_800B2194_collisionPos[0] - cyl->x;
+    d[1] = D_800B2194_collisionPos[1] - cyl->y;
+    d[2] = D_800B2194_collisionPos[2] - cyl->z;
+    Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r0);
     if (type == 0x53) {
-        d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-        d[1] = D_800B2194_collisionPos[1] - shape->unk8 - cyl->unk2;
-        d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
+        d[0] = D_800B2194_collisionPos[0] - cyl->x;
+        d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
+        d[2] = D_800B2194_collisionPos[2] - cyl->z;
         a = func_800303E0(d[1] * d[1] + d[2] * d[2]);
-        d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-        d[1] = D_800B2194_collisionPos[1] - cyl->unk2;
-        d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
+        d[0] = D_800B2194_collisionPos[0] - cyl->x;
+        d[1] = D_800B2194_collisionPos[1] - cyl->y;
+        d[2] = D_800B2194_collisionPos[2] - cyl->z;
         b = func_800303E0(d[1] * d[1] + d[2] * d[2]);
-        if (cyl->unkA - 0xC0 < a || cyl->unkA - 0xC0 < b) {
+        if (cyl->sizeZ - 0xC0 < a || cyl->sizeZ - 0xC0 < b) {
             goto copy;
         }
-        r = func_800303E0((cyl->unkA - 0x100) * (cyl->unkA - 0x100) - shape->unk8 * shape->unk8) - 0x40;
-        if (*r0 == *r1 && cyl->unk4 - r < D_800B2194_collisionPos[2] && D_800B2194_collisionPos[2] < cyl->unk4 + r) {
+        r = func_800303E0((cyl->sizeZ - 0x100) * (cyl->sizeZ - 0x100) - shape->height * shape->height) - 0x40;
+        if (*r0 == *r1 && cyl->z - r < D_800B2194_collisionPos[2] && D_800B2194_collisionPos[2] < cyl->z + r) {
             return 0;
         }
-        if (D_800B2194_collisionPos[2] < cyl->unk4 - r) {
-            push[2] = (cyl->unk4 - r) - D_800B2194_collisionPos[2];
-        } else if (cyl->unk4 + r < D_800B2194_collisionPos[2]) {
-            push[2] = (cyl->unk4 + r) - D_800B2194_collisionPos[2];
+        if (D_800B2194_collisionPos[2] < cyl->z - r) {
+            push[2] = (cyl->z - r) - D_800B2194_collisionPos[2];
+        } else if (cyl->z + r < D_800B2194_collisionPos[2]) {
+            push[2] = (cyl->z + r) - D_800B2194_collisionPos[2];
         }
     } else if (type == 0x54) {
-        d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-        d[1] = D_800B2194_collisionPos[1] - shape->unk8 - cyl->unk2;
-        d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
+        d[0] = D_800B2194_collisionPos[0] - cyl->x;
+        d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
+        d[2] = D_800B2194_collisionPos[2] - cyl->z;
         a = func_800303E0(d[1] * d[1] + d[0] * d[0]);
-        d[0] = D_800B2194_collisionPos[0] - cyl->unk0;
-        d[1] = D_800B2194_collisionPos[1] - cyl->unk2;
-        d[2] = D_800B2194_collisionPos[2] - cyl->unk4;
+        d[0] = D_800B2194_collisionPos[0] - cyl->x;
+        d[1] = D_800B2194_collisionPos[1] - cyl->y;
+        d[2] = D_800B2194_collisionPos[2] - cyl->z;
         b = func_800303E0(d[1] * d[1] + d[0] * d[0]);
-        if (cyl->unk6 - 0xC0 < a || cyl->unk6 - 0xC0 < b) {
+        if (cyl->sizeX - 0xC0 < a || cyl->sizeX - 0xC0 < b) {
             goto copy;
         }
-        r = func_800303E0((cyl->unk6 - 0x100) * (cyl->unk6 - 0x100) - shape->unk8 * shape->unk8) - 0x40;
-        if (*r0 == *r1 && cyl->unk0 - r < D_800B2194_collisionPos[0] && D_800B2194_collisionPos[0] < cyl->unk0 + r) {
+        r = func_800303E0((cyl->sizeX - 0x100) * (cyl->sizeX - 0x100) - shape->height * shape->height) - 0x40;
+        if (*r0 == *r1 && cyl->x - r < D_800B2194_collisionPos[0] && D_800B2194_collisionPos[0] < cyl->x + r) {
             return 0;
         }
-        if (D_800B2194_collisionPos[0] < cyl->unk0 - r) {
-            push[0] = (cyl->unk0 - r) - D_800B2194_collisionPos[0];
-        } else if (cyl->unk0 + r < D_800B2194_collisionPos[0]) {
-            push[0] = (cyl->unk0 + r) - D_800B2194_collisionPos[0];
+        if (D_800B2194_collisionPos[0] < cyl->x - r) {
+            push[0] = (cyl->x - r) - D_800B2194_collisionPos[0];
+        } else if (cyl->x + r < D_800B2194_collisionPos[0]) {
+            push[0] = (cyl->x + r) - D_800B2194_collisionPos[0];
         }
     } else {
         goto copy;
@@ -92,7 +92,7 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     if (*r0 < 0) {
         if (*r1 > 0) {
             do {
-            push[3] = cyl->unk2 + *r0 - (D_800B2194_collisionPos[1] - shape->unk8);
+            push[3] = cyl->y + *r0 - (D_800B2194_collisionPos[1] - shape->height);
             push[4] = *r0;
             push[5] = abs(*r0);
             } while (0);

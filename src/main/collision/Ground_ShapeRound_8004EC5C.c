@@ -1,14 +1,14 @@
 #include "ctx.h"
 
 typedef struct Struct8004EC5C_A {
-    s16 unk0;
-    s16 unk2;
+    s16 sizeX;                          // radius (size[0]; Vec_Length < it)
+    s16 sizeY;                          // height (the flat top)
 } Struct8004EC5C_A;
 
 typedef struct Struct8004EC5C_B {
-    s32 unk0;
+    s32 x;                              // x relative to the centre
     s32 unk4;
-    s32 unk8;
+    s32 z;                              // z relative to the centre
 } Struct8004EC5C_B;
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
@@ -32,10 +32,10 @@ s32 Ground_ShapeRound_8004EC5C(s16 shape, Struct8004EC5C_A *size, Struct8004EC5C
     } else if ((u32) ((u16) (shape - 0x53)) >= 2U) {
         if (shape != 0x52) {
         check:
-            if (Vec_Length_80046638(pos->unk0, 0, pos->unk8) < size->unk0) {
+            if (Vec_Length_80046638(pos->x, 0, pos->z) < size->sizeX) {
                 D_800AF3D0_groundSlopeZ = 0;
                 D_800AF3CC_groundSlopeX = 0;
-                *out = size->unk2;
+                *out = size->sizeY;
                 return 1;
             }
         }

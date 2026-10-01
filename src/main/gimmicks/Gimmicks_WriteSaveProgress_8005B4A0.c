@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct Unk800B90F0 {
-    s16 unk0;
+    s16 used;                           // -1 = free slot
     u8 pad2[0x4];
-    s16 unk6;
+    s16 type;                           // the saved entry's type
     u8 pad8[0x6];
     s16 unkE;
     s16 unk10;
@@ -21,13 +21,14 @@ s32 Gimmicks_WriteSaveProgress_8005B4A0(void) {
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        if (D_800B90F0_gimmickSaves[i].unk0 >= 0) {
-            if (D_800B90F0_gimmickSaves[i].unk6 == 0x22) {
+        if (D_800B90F0_gimmickSaves[i].used >= 0) {
+            // slot unkE/unk10/unk18 are the saved entry's unk8/unkA/unk12: type 0x22 sets save flag unk12 when the saved state is set, type 0x32 writes progress byte unkA = unk8
+            if (D_800B90F0_gimmickSaves[i].type == 0x22) {
                 if (D_800B90F0_gimmickSaves[i].unk10 != 0) {
                     Save_SetFlag_800963D4(D_800B90F0_gimmickSaves[i].unk18);
                 }
             }
-            if (D_800B90F0_gimmickSaves[i].unk6 == 0x32) {
+            if (D_800B90F0_gimmickSaves[i].type == 0x32) {
                 Save_SetProgressByte_80096440(D_800B90F0_gimmickSaves[i].unk10, D_800B90F0_gimmickSaves[i].unkE);
             }
         }

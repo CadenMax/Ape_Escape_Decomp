@@ -3,16 +3,16 @@
 #include "roomobj.h"
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
-    short object;
+    short roomObj;                      // 0x04 SpawnEntry.roomObj
     unsigned short counter;
     short field8;
     short fieldA;
     short mode;
     short entry1;
     short entry2;
-    short field12;
+    short loopSE;                       // looped SE 0x7F handle, -1 = none
 } Task;
 
 extern Game D_800EC410_game;
@@ -20,7 +20,7 @@ extern Game D_800EC410_game;
 // Gimmick init paired with Gimmick_CountSinkUpdate_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
 int Gimmick_CountSinkInit_8008F548(Task *task)
 {
-    RoomObj *object = &D_800EC410_game.roomObjs[task->object];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x = object->x;
     short y = object->y;
     short z = object->z;
@@ -42,6 +42,6 @@ int Gimmick_CountSinkInit_8008F548(Task *task)
         task->state = 0;
         task->counter = object->sizeY;
     }
-    task->field12 = -1;
+    task->loopSE = -1;
     return 0;
 }

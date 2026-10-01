@@ -6,19 +6,19 @@ typedef struct {
 
 typedef struct {
     unsigned char pad0[8];
-    short height;
+    short sizeY;                        // RoomObj.sizeY (the test spans y +- sizeY)
     unsigned char padA[0x1A];
-    short x, y, z;
+    short baseX, baseY, baseZ;          // RoomObj.baseZ
 } Bounds;
 
 extern int abs(int);
 
 int Gimmick_PointInBox_8008ED50(Position *position, Bounds *bounds, int unused, short *extent)
 {
-    if (extent[1] > abs(position->z - bounds->z)) {
-        if (extent[0] > abs(position->x - bounds->x)) {
-            if (position->y < bounds->y + bounds->height &&
-                position->y > bounds->y - bounds->height) {
+    if (extent[1] > abs(position->z - bounds->baseZ)) {
+        if (extent[0] > abs(position->x - bounds->baseX)) {
+            if (position->y < bounds->baseY + bounds->sizeY &&
+                position->y > bounds->baseY - bounds->sizeY) {
                 return 1;
             }
         }

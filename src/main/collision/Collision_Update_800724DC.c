@@ -7,9 +7,9 @@
 
 typedef struct {
     u8 pad0[0x100];
-    s32 unk100;
+    s32 freezeFlags;                    // Game.freezeFlags (0x8100)
     u8 pad104[0x158 - 0x104];
-    u16 unk158;
+    u16 playerMode;                     // Game.playerMode (0x8158)
 } Unk800F4410;
 
 extern Player D_800EC2A0_player;
@@ -95,13 +95,13 @@ s32 Collision_Update_800724DC(void) {
         case 1:
             *D_800B2198_collisionPrev = *o;
             D_800B21A8_segmentObj = D_800B21AA_climbObj = -1;
-            if (D_800F4410_gameHi.unk158 == 2) {
+            if (D_800F4410_gameHi.playerMode == 2) {
                 Collision_GatherNearby_800730AC(1, o);
                 break;
             }
-            if (D_800F4410_gameHi.unk158 == 6) {
+            if (D_800F4410_gameHi.playerMode == 6) {
                 D_800B21A8_segmentObj = o->floorObj;
-            } else if (D_800F4410_gameHi.unk158 == 5) {
+            } else if (D_800F4410_gameHi.playerMode == 5) {
                 D_800B21AA_climbObj = o->floorObj;
                 o->moveZ = 0;
                 o->moveX = 0;
@@ -142,7 +142,7 @@ s32 Collision_Update_800724DC(void) {
             o->life--;
             break;
         case 9:
-            if (D_800F4410_gameHi.unk100 == 0 && D_800EC388_playerCookies > 0) {
+            if (D_800F4410_gameHi.freezeFlags == 0 && D_800EC388_playerCookies > 0) {
                 Item_CheckPickup_80078918(n->type, n);
             }
             break;

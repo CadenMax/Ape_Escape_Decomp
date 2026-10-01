@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x16C];
-    u8 *unk16C;
+    u8 *vtable;                         // C++ vtable pointer (D_80100000_dispVtable)
 } Obj;
 
 extern u8 D_80100000_dispVtable[];
@@ -11,7 +11,7 @@ extern void ResetGraph_801084F0(s32);
 extern void func_80111D40(Obj *);
 
 void Banana_DispDestroy_80101060(Obj *obj, s32 flags) {
-    obj->unk16C = D_80100000_dispVtable;
+    obj->vtable = D_80100000_dispVtable;
     DrawSync_8010886C(0);
     ResetGraph_801084F0(3);
     if (flags & 1) {

@@ -2,15 +2,15 @@
 
 typedef struct Pad {
     u8 pad0[0xC];
-    s32 unkC;
-    struct Pad *unk10;
+    s32 unkC;                           // probably the base of the multitap sub-port blocks (stride 0xF0)
+    struct Pad *unk10;                  // probably the port block's own address, compared in PadGetState
     u8 pad14[0x30 - 0x14];
-    u8 *unk30;
+    u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
     u8 pad34[0x3C - 0x34];
-    u8 *unk3C;
-    u8 *unk40;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
+    u8 *txRaw;                          // raw sent bytes (D_8011CB58_txrawdata[port])
     u8 pad44[0x5D - 0x44];
-    u8 unk5D[6];
+    u8 actAlign[6];                     // actuator alignment table, 6 bytes, 0xFF = unused
     u8 pad63[0xF0 - 0x63];
 } Pad;
 
@@ -56,17 +56,17 @@ void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
     D_80118C14_padFuncPort2Info = LibPad_port2PadInfo_801143C0;
     D_80118C24_padFuncClrCmdNo = LibPad_dirClrCmdNo_80114040;
     func_801077E0(D_8011CBA0_padPortBufs, 0x1E0);
-    D_8011CBA0_padPortBufs[0].unk30 = buf0;
-    D_8011CBA0_padPortBufs[1].unk30 = buf1;
+    D_8011CBA0_padPortBufs[0].recvBuf = buf0;
+    D_8011CBA0_padPortBufs[1].recvBuf = buf1;
     p = D_8011CBA0_padPortBufs;
     for (i = 0; i < 2; i++, p++) {
         p->unkC = 0;
         p->unk10 = p;
-        p->unk30[0] = 0xFF;
-        p->unk30[1] = 0;
-        p->unk3C = D_8011CB10_rxrawdata[i];
-        p->unk40 = D_8011CB58_txrawdata[i];
-        q = p->unk5D;
+        p->recvBuf[0] = 0xFF;
+        p->recvBuf[1] = 0;
+        p->rxRaw = D_8011CB10_rxrawdata[i];
+        p->txRaw = D_8011CB58_txrawdata[i];
+        q = p->actAlign;
         for (j = 0; j < 6; j++) {
             *q++ = 0xFF;
         }

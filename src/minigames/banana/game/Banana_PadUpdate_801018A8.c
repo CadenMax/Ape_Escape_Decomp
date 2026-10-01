@@ -2,27 +2,27 @@
 
 typedef struct {
     u8 unk0[8];
-    u8 unk8;
+    u8 status;                          // receive buffer status, 0 = data valid (PadRecv.status)
     u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
+    u8 btn0;                            // first button byte, active low (PadRecv.btn[0])
+    u8 btn1;                            // second button byte, active low (PadRecv.btn[1])
+    u8 rx;                              // right stick X (PadRecv.rx)
+    u8 ry;                              // right stick Y (PadRecv.ry)
+    u8 lx;                              // left stick X (PadRecv.lx)
+    u8 ly;                              // left stick Y (PadRecv.ly)
     u8 pad10[0x22 - 0x10];
 } PadBuf;
 
 typedef struct {
     PadBuf buf[2];
     u8 pad44[0x4C - 0x44];
-    u8 unk4C[2];
+    u8 connected[2];                    // per port, set by Banana_PadSetConnected_8010180C
     u8 pad4E[2];
-    u8 unk50[2][2];
-    s32 unk54[2][2];
-    u16 unk64[2];
-    u8 unk68[2][2];
-    u8 unk6C[2][2];
+    u8 motor[2][2];                     // PadSetAct actuator bytes, 2 per port
+    s32 motorTimer[2][2];               // frames left per motor; the motor byte is cleared at 0
+    u16 held[2];                        // buttons down per port, PAD_* bits (include/pad.h)
+    u8 leftStick[2][2];                 // left stick X/Y per port (recv bytes 6/7)
+    u8 rightStick[2][2];                // right stick X/Y per port (recv bytes 4/5)
 } PadState;
 
 extern void Banana_PadCheckPort_801015A4(PadState *, s32);
@@ -37,7 +37,7 @@ void Banana_PadUpdate_801018A8(PadState *ps) {
             return;
         }
         Banana_PadCheckPort_801015A4(ps, i);
-        if (ps->unk4C[i] != 0 && ps->buf[i].unk8 == 0) {
+        if (ps->connected[i] != 0 && ps->buf[i].status == 0) {
             j = 0;
             f = (u8 *)((s32)ps + i * 2 + 0x50);
             t = (s32 *)((s32)ps + i * 8 + 0x54);
@@ -48,23 +48,26 @@ void Banana_PadUpdate_801018A8(PadState *ps) {
                 }
                 t++;
             }
-            ps->unk64[i] = ~((ps->buf[i].unkA << 8) | ps->buf[i].unkB);
-            ps->unk6C[i][0] = ps->buf[i].unkC;
-            ps->unk6C[i][1] = ps->buf[i].unkD;
-            ps->unk68[i][0] = ps->buf[i].unkE;
-            ps->unk68[i][1] = ps->buf[i].unkF;
+            ps->held[i] = ~((ps->buf[i].btn0 << 8) | ps->buf[i].btn1);
+            ps->rightStick[i][0] = ps->buf[i].rx;
+            ps->rightStick[i][1] = ps->buf[i].ry;
+            ps->leftStick[i][0] = ps->buf[i].lx;
+            ps->leftStick[i][1] = ps->buf[i].ly;
         }
     }
 }
 
-u8 *func_801019C4(PadState *ps, s32 i) {
-    return ps->unk6C[i];
+// returns port i's right stick bytes (rx, ry)
+u8 *Banana_PadGetRightStick_801019C4(PadState *ps, s32 i) {
+    return ps->rightStick[i];
 }
 
-u8 *func_801019D4(PadState *ps, s32 i) {
-    return ps->unk68[i];
+// returns port i's left stick bytes (lx, ly)
+u8 *Banana_PadGetLeftStick_801019D4(PadState *ps, s32 i) {
+    return ps->leftStick[i];
 }
 
-u16 func_801019E4(PadState *ps, s32 i) {
+// returns port i's held buttons
+u16 Banana_PadGetHeld_801019E4(PadState *ps, s32 i) {
     return ((u16 *)ps)[i + 0x32];
 }

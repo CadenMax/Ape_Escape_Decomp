@@ -15,23 +15,23 @@ typedef union {
 } Ent;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    s32 flags;                          // bit 0: RoomGrid_Draw returns at once; bit 1: no ground grid (Room_SetupModels and Ground_GetHeight skip it); bit 2: passed into RoomModel_Draw's emit flags by RoomModels_Draw
+    s32 roomMapOfs;                     // word offset of the room map
+    s32 modelTableOfs;                  // word offset of the model table
+    s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
+    s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: area grid, floor nodes, room objects, path nodes, links (Room_Enter)
     u8 pad14[0xC];
-    RoomColour unk20;       // fog colour, copied to D_800EC060_roomGrid.fogColour
-    u8 unk24;
-    u8 unk25;
-    u8 unk26;
+    RoomColour fogColour;               // fog colour, copied to D_800EC060_roomGrid.fogColour
+    u8 fadeR;                           // fade texture target colour r
+    u8 fadeG;                           // fade texture target colour g
+    u8 fadeB;                           // fade texture target colour b
     u8 unk27;
-    u16 unk28;
-    u16 unk2A;
-    u16 unk2C;
-    u16 unk2E;
+    u16 fogOn;                          // non-zero: fogStart = fogNear and fogScale = 0x1000000 / (fogFar - fogNear) (Room_Enter then overwrites the scale with 0xF000); 0: fogStart 0x4B0
+    u16 fadeTex;                        // non-zero = build the fade textures
+    u16 fogNear;                        // fog start depth
+    u16 fogFar;                         // fog end depth
     u8 pad30[4];
-    Ent unk34[8];
+    Ent sections[8];                    // 8 section words: low byte type, >> 8 word offset
 } LvlHdr;
 
 
@@ -173,11 +173,11 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     MessageObj_ClearAll_80071600();
     Cutscene_SetRoomData_8009B8A8(0);
     for (i = 0; i < 8; i++) {
-        t = p->unk34[i].b;
+        t = p->sections[i].b;
         if (t == 0) {
             continue;
         }
-        a = (s32 *)p + (p->unk34[i].w >> 8);
+        a = (s32 *)p + (p->sections[i].w >> 8);
         switch (t) {
         case 64:
             StageObj_Init_8009B4AC(a, 1);
@@ -240,40 +240,40 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     } else {
         D_800EC410_game.triggerZones = (void *)0x80154244;
     }
-    D_800EC410_game.roomMap = (s32 *)p + p->unk4;
-    o1 = ((s32 *)p)[p->unk10 + 1];
-    o0 = ((s32 *)p)[p->unk10];
-    o2 = ((s32 *)p)[p->unk10 + 2];
-    o3 = ((s32 *)p)[p->unk10 + 3];
-    o4 = ((s32 *)p)[p->unk10 + 4];
-    D_800EC410_game.floorNodes = (u8 *)&((s32 *)p)[p->unk10] + o1 + 2;
-    D_800EC410_game.areaGrid = (u8 *)((s32 *)p + p->unk10) + o0 + 4;
-    x = *(s16 *)((u8 *)&((s32 *)p)[p->unk10] + o0);
+    D_800EC410_game.roomMap = (s32 *)p + p->roomMapOfs;
+    o1 = ((s32 *)p)[p->offsetTableOfs + 1];
+    o0 = ((s32 *)p)[p->offsetTableOfs];
+    o2 = ((s32 *)p)[p->offsetTableOfs + 2];
+    o3 = ((s32 *)p)[p->offsetTableOfs + 3];
+    o4 = ((s32 *)p)[p->offsetTableOfs + 4];
+    D_800EC410_game.floorNodes = (u8 *)&((s32 *)p)[p->offsetTableOfs] + o1 + 2;
+    D_800EC410_game.areaGrid = (u8 *)((s32 *)p + p->offsetTableOfs) + o0 + 4;
+    x = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0);
     D_800EC410_game.gridW = x;
-    y = *(s16 *)((u8 *)&((s32 *)p)[p->unk10] + o0 + 2);
+    y = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0 + 2);
     D_800EC410_game.gridHalfX = x << 8;
     D_800EC410_game.gridH = y;
     D_800EC410_game.gridHalfZ = y << 8;
-    D_800EC410_game.roomObjs = (u8 *)((s32 *)p + p->unk10) + o2 + 2;
-    D_800EC410_game.roomObjCount = *(u16 *)((u8 *)&((s32 *)p)[p->unk10] + o2);
-    D_800EC410_game.pathNodes = (u8 *)((s32 *)p + p->unk10) + o3 + 2;
-    D_800EC410_game.links = (u8 *)((s32 *)p + p->unk10) + o4 + 2;
-    D_800EC410_game.modelTable = (s32 *)p + p->unk8;
-    D_800EC410_game.modelPlacements = (s32 *)p + p->unkC + 1;
-    D_800EC410_game.modelCount = ((s32 *)p)[p->unkC];
+    D_800EC410_game.roomObjs = (u8 *)((s32 *)p + p->offsetTableOfs) + o2 + 2;
+    D_800EC410_game.roomObjCount = *(u16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o2);
+    D_800EC410_game.pathNodes = (u8 *)((s32 *)p + p->offsetTableOfs) + o3 + 2;
+    D_800EC410_game.links = (u8 *)((s32 *)p + p->offsetTableOfs) + o4 + 2;
+    D_800EC410_game.modelTable = (s32 *)p + p->modelTableOfs;
+    D_800EC410_game.modelPlacements = (s32 *)p + p->modelPlacementsOfs + 1;
+    D_800EC410_game.modelCount = ((s32 *)p)[p->modelPlacementsOfs];
     D_800EC410_game.spawnGroups = (u8 *)0x80154004 + tbl[4];
     z = *(s32 *)(tbl[4] + 0x80154000);
     D_800EC410_game.spawnGroupCount = z;
     D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[level % 9];
-    D_800EC060_roomGrid.fogColour = p->unk20;
-    if (p->unk28 != 0) {
-        i = p->unk2E - p->unk2C;
+    D_800EC060_roomGrid.fogColour = p->fogColour;
+    if (p->fogOn != 0) {
+        i = p->fogFar - p->fogNear;
         if (i <= 0) {
             i = 1;
         }
         D_800EC060_roomGrid.fogScale = 0x1000000 / i;
-        D_800EC060_roomGrid.fogStart = p->unk2C;
+        D_800EC060_roomGrid.fogStart = p->fogNear;
     } else {
         D_800EC060_roomGrid.fogStart = 0x4B0;
         D_800EC060_roomGrid.fogScale = 0;
@@ -304,10 +304,10 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     StageActor_Init_8005ABB0();
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();
-    if (p->unk2A != 0) {
+    if (p->fadeTex != 0) {
         buf = D_800A48D0_fadeTexSrcRect;
-        d = p->unk24 | (p->unk25 << 8);
-        d |= p->unk26 << 16;
+        d = p->fadeR | (p->fadeG << 8);
+        d |= p->fadeB << 16;
         d |= p->unk27 << 24;
         Room_BuildFadeTextures_8005E81C(&buf, 0, d);
     }

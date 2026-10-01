@@ -4,7 +4,7 @@
 
 typedef struct UnkArgSub { s32 x; } UnkArgSub;
 typedef struct UnkArg80039E70 {
-    UnkArgSub *unk0;
+    UnkArgSub *model;                   // GadgetModel.model (model header)
     s8 unk4[0xC];
 } UnkArg80039E70;
 typedef struct UnkE9D20 {

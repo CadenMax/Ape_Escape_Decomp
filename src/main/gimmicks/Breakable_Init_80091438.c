@@ -11,6 +11,7 @@ s32 Breakable_Init_80091438(SpawnEntry *e) {
     s32 idx;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // unkA != 0 at room start: start broken (model hidden, collision off); otherwise it is the hit counter (Breakable_Update's unk8[1]) and unk6 = 3 the first mesh slot
     if (e->unkA == 0) {
         e->state = 0;
         e->unk6 = 3;

@@ -3,9 +3,9 @@
 #include "roomobj.h"
 
 typedef struct Row {
-    s16 unk0;
+    s16 count;                          // SpawnGroup.count
     u8 pad2[0x2];
-    s16 unk4;
+    s16 first;                          // SpawnGroup.first
     u8 pad6[0x2];
 } Row;
 
@@ -24,8 +24,8 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
     }
     for (i = 0; i < D_800EC410_game.spawnGroupCount; i++) {
         row = &((Row *)D_800EC410_game.spawnGroups)[i];
-        for (j = 0; j < row->unk0; j++) {
-            k = row->unk4 + j;
+        for (j = 0; j < row->count; j++) {
+            k = row->first + j;
             switch (D_800EC410_game.spawnEntries[k].type) {
             case 2:
                 if (D_800EC410_game.spawnEntries[k].unk8 >= 0x37 && D_800EC410_game.spawnEntries[k].unk8 <= 0x3A) {

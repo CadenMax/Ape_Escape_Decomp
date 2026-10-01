@@ -32,6 +32,7 @@ s32 Gimmick_EnableChain_80090310(SpawnEntry *e) {
     if (e->unk12 >= 0) {
         Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unk12]);
     }
+    // unkE/unk10/unk12 were the chained entries; once enabled they keep the box's x/y/z
     e->unkE = obj->x;
     e->unk10 = obj->y;
     e->unk12 = obj->z;

@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 type;                           // link node type: 3 = trigger letter (RoomObj_LinkTrigger), 5 = path switch
+    s16 letter;                         // letter code: RoomObj_LinkTrigger_8008BA60 switches on 'A' (no-op), 'M', 'T', 'C', 'S', 'Z'; type 5 tests 'P' (0x50)
     s16 unk4;
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    s16 unkE;
+    s16 next;                           // index of the next link node, < 0 = end of chain
 } Node;
 
 extern Game D_800EC410_game;
@@ -32,7 +32,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
 
     type = a->kind & 0xFF;
     kind = a->kind & 0xF00;
-    switch (n->unk2) {
+    switch (n->letter) {
     case 'A':
         break;
     case 'M':

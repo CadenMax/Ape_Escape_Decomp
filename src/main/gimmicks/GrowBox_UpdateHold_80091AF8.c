@@ -10,6 +10,7 @@ s32 GrowBox_UpdateHold_80091AF8(SpawnEntry *e) {
     s16 scale;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // unk6 is the scale (0 .. 0x1000), unkA the grow step and unkE the shrink step; it holds at either end until the state changes
     switch (e->state) {
     case 0:
         break;

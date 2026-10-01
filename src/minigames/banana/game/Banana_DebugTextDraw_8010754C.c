@@ -14,13 +14,13 @@ typedef struct {
 
 typedef struct {
     Row rows[256];
-    E18 unk5000[2];
-    s32 unk5030;
+    E18 bg[2];                          // background box per buffer
+    s32 count;                          // glyph quads used this frame
 } Obj;
 
 typedef struct {
     u8 pad[0x84];
-    u8 unk84;
+    u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
 } Arg;
 
 extern void Banana_DispAddPrim_8010141C(Arg *, void *, s32);
@@ -32,13 +32,13 @@ void Banana_DebugTextDraw_8010754C(Obj *o, Arg *a) {
     i = 0;
     r = o->rows;
     while (1) {
-        if (i >= o->unk5030) {
+        if (i >= o->count) {
             break;
         }
-        Banana_DispAddPrim_8010141C(a, &r->e[a->unk84], 0);
+        Banana_DispAddPrim_8010141C(a, &r->e[a->bufIndex], 0);
         i++;
         r++;
     }
-    Banana_DispAddPrim_8010141C(a, &o->unk5000[a->unk84], 0);
-    o->unk5030 = 0;
+    Banana_DispAddPrim_8010141C(a, &o->bg[a->bufIndex], 0);
+    o->count = 0;
 }

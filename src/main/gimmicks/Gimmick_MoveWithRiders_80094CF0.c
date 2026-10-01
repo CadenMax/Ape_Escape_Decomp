@@ -56,6 +56,7 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 arg1, s16 arg2, s16 arg3) {
         D_800B4E24_roomModels[obj->model].posZ += dz;
     }
 
+    // type 0xB: unkA is the next entry of the chain, moved along
     if (e->type == 0xB && e->unkA >= 0) {
         Gimmick_MoveWithRiders_80094CF0(e->unkA, dx, dy, dz);
     }

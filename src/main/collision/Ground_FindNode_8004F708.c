@@ -2,16 +2,16 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
+    s16 x;                              // 0x00 x in 512-unit cells
     s16 y;
-    s16 unk4;
-    s16 unk6;
+    s16 z;                              // 0x04 z in 512-unit cells
+    s16 sizeX;                          // 0x06 box[0], half-width
     s16 h;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 sizeZ;                          // 0x0A box[2], half-depth
+    s16 colFlags;                       // 0x0C collision flags
+    s16 surface;                        // 0x0E surface code
     s16 next;
-    s16 unk12;
+    s16 shape;                          // 0x12 shape word (low byte the groundShapes index)
 } Node;
 
 extern Game D_800EC410_game;

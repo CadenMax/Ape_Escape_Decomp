@@ -4,19 +4,19 @@
 #include "rccar.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
     s32 unk18;
     s32 unk1C;
     u16 unk20;
-    u16 unk22;
+    u16 height;                         // CollisionShape.height
     s32 unk24;
     s32 unk28;
-    s32 unk2C;
+    s32 contact;                        // CollisionShape.contact
 } Struct72E2C;
 
 typedef struct {
@@ -27,9 +27,9 @@ typedef struct {
 } ScratchA;
 
 typedef struct {
-    s16 unk0;
+    s16 source;                         // 0x00 -1 neither (Ground_GetHeight_80043420 resets it; the room heightmap or nothing won), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
     s16 unk2;
-    u16 unk4;
+    u16 shape;                          // 0x04 shape word
 } ScratchB;
 
 typedef struct {
@@ -61,30 +61,30 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
     u16 surface;
 
     D_800EC410_game.skipAreaFloor = 1;
-    ground = Ground_GetHeight_80043420(shape->unk0, (shape->unk4 + shape->unk10) - ((s16)shape->unk22 / 2), shape->unk8);
+    ground = Ground_GetHeight_80043420(shape->x, (shape->y + shape->moveY) - ((s16)shape->height / 2), shape->z);
     spA->unkC = ground;
-    y = shape->unk4;
-    dy = shape->unk10;
+    y = shape->y;
+    dy = shape->moveY;
     if (ground < y + dy) {
-        shape->unk10 = ground - y;
-        shape->unk4 = spA->unkC;
+        shape->moveY = ground - y;
+        shape->y = spA->unkC;
     } else {
-        shape->unk4 = y + (dy + arg2);
+        shape->y = y + (dy + arg2);
     }
 
-    if (shape->unk4 - D_800B2198_collisionPrev->unk4 < -0xFF) {
-        shape->unk0 = D_800B2198_collisionPrev->unk0;
-        shape->unk4 = D_800B2198_collisionPrev->unk4;
-        shape->unk8 = D_800B2198_collisionPrev->unk8;
-        shape->unk14 = 0;
-        shape->unkC = 0;
-        shape->unk10 = D_800B2198_collisionPrev->unk10;
+    if (shape->y - D_800B2198_collisionPrev->y < -0xFF) {
+        shape->x = D_800B2198_collisionPrev->x;
+        shape->y = D_800B2198_collisionPrev->y;
+        shape->z = D_800B2198_collisionPrev->z;
+        shape->moveZ = 0;
+        shape->moveX = 0;
+        shape->moveY = D_800B2198_collisionPrev->moveY;
         if (ownerType == 1) {
             surface = 0;
-            if (spB->unk0 == ownerType) {
-                surface = spB->unk4 & 0xFF;
+            if (spB->source == ownerType) {
+                surface = spB->shape & 0xFF;
             }
-            if (shape->unk2C != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
+            if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != 0x44) {

@@ -3,33 +3,33 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
+    s16 x;                              // 0x00 x in 512-unit cells
     s16 y;
-    s16 unk4;
+    s16 z;                              // 0x04 z in 512-unit cells
     s16 box[3];
-    s16 unkC;
-    s16 unkE;
+    s16 colFlags;                       // 0x0C collision flags (0x2000 not for query mode 2, 0x8000 to Collision_ShapeFilter)
+    s16 surface;                        // 0x0E surface code
     s16 next;
     u8 type;
     u8 pad13;
 } Node;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
+    s16 source;                         // 0x00 -1 neither (Ground_GetHeight_80043420 resets it; the room heightmap or nothing won), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
+    s16 index;                          // 0x02 index of the room object or grid node
+    u16 shape;                          // 0x04 shape word
+    u16 kind;                           // 0x06 RoomObj.kind; 0 for a floor node or the heightmap
+    u16 colFlags;                       // 0x08 colFlags of the room object / floor node; for source -1 the heightmap cell word >> 16, bits 0-4 cleared when the point is above the ground (Ground_GetHeight_80043420)
+    u16 surface;                        // 0x0A surface code
+    u16 slopeX;                         // 0x0C ground slope along x
+    u16 slopeZ;                         // 0x0E ground slope along z
 } Result;
 
 typedef struct {
     u8 pad[0xA];
-    s16 unkA;
+    s16 y;                              // 0x0A the area box y (Room_AreaAt_80079858 output)
     u8 padC[4];
-    s16 unk10;
+    s16 sizeY;                          // 0x10 the area box sizeY (Room_AreaAt_80079858 output)
 } Plat;
 
 typedef struct {
@@ -191,7 +191,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         if (D_800EC410_game.areaObj >= 0) {
             w = D_800EC410_game.roomObjs[D_800EC410_game.areaObj].kind & 0xF00;
             if (w == 0x400 || w == 0x500) {
-                d = D_800AF3C8->unkA - D_800AF3C8->unk10;
+                d = D_800AF3C8->y - D_800AF3C8->sizeY;
                 if (d < best) {
                     bestObj = D_800EC410_game.areaObj;
                     best = d;
@@ -207,27 +207,27 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         if (bestObj < 0) {
             goto fail;
         }
-        D_800AF3C4_hitRecord->unk0 = 1;
-        D_800AF3C4_hitRecord->unk2 = bestObj;
-        D_800AF3C4_hitRecord->unk4 = D_800EC410_game.roomObjs[bestObj].shape;
-        D_800AF3C4_hitRecord->unk6 = D_800EC410_game.roomObjs[bestObj].kind;
-        D_800AF3C4_hitRecord->unk8 = D_800EC410_game.roomObjs[bestObj].colFlags;
-        D_800AF3C4_hitRecord->unkA = D_800EC410_game.roomObjs[bestObj].surface;
-        D_800AF3C4_hitRecord->unkC = c40;
-        D_800AF3C4_hitRecord->unkE = c44;
+        D_800AF3C4_hitRecord->source = 1;
+        D_800AF3C4_hitRecord->index = bestObj;
+        D_800AF3C4_hitRecord->shape = D_800EC410_game.roomObjs[bestObj].shape;
+        D_800AF3C4_hitRecord->kind = D_800EC410_game.roomObjs[bestObj].kind;
+        D_800AF3C4_hitRecord->colFlags = D_800EC410_game.roomObjs[bestObj].colFlags;
+        D_800AF3C4_hitRecord->surface = D_800EC410_game.roomObjs[bestObj].surface;
+        D_800AF3C4_hitRecord->slopeX = c40;
+        D_800AF3C4_hitRecord->slopeZ = c44;
         return best;
     }
     if (bestNode < 0) {
     fail:
         return 0x7FFF;
     }
-    D_800AF3C4_hitRecord->unk0 = 0;
-    D_800AF3C4_hitRecord->unk2 = bestNode;
-    D_800AF3C4_hitRecord->unk4 = *(u16 *)&D_800B8DB4_groundNodes[bestNode].type;
-    D_800AF3C4_hitRecord->unk6 = 0;
-    D_800AF3C4_hitRecord->unk8 = D_800B8DB4_groundNodes[bestNode].unkC;
-    D_800AF3C4_hitRecord->unkA = D_800B8DB4_groundNodes[bestNode].unkE;
-    D_800AF3C4_hitRecord->unkC = c38;
-    D_800AF3C4_hitRecord->unkE = c3C;
+    D_800AF3C4_hitRecord->source = 0;
+    D_800AF3C4_hitRecord->index = bestNode;
+    D_800AF3C4_hitRecord->shape = *(u16 *)&D_800B8DB4_groundNodes[bestNode].type;
+    D_800AF3C4_hitRecord->kind = 0;
+    D_800AF3C4_hitRecord->colFlags = D_800B8DB4_groundNodes[bestNode].colFlags;
+    D_800AF3C4_hitRecord->surface = D_800B8DB4_groundNodes[bestNode].surface;
+    D_800AF3C4_hitRecord->slopeX = c38;
+    D_800AF3C4_hitRecord->slopeZ = c3C;
     return floor;
 }

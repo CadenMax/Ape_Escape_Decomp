@@ -28,21 +28,21 @@ typedef struct {
 typedef struct {
     Row rows[256];
     u8 pad5000[0x30];
-    s32 unk5030;
-    s32 unk5034;
-    s32 unk5038;
+    s32 count;                          // glyph quads used this frame
+    s32 vramX;                          // glyph cell area VRAM x (tx)
+    s32 vramY;                          // glyph cell area VRAM y (ty)
 } Obj;
 
 typedef struct {
     u8 pad[0x84];
-    u8 unk84;
+    u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
 } Arg;
 
 extern void MoveImage_80108BD8(Rect *, s32, s32);
 
 void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
     Rect r;
-    s32 k = a->unk84;
+    s32 k = a->bufIndex;
 
     x *= 6;
     y *= 8;
@@ -51,19 +51,19 @@ void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
         r.y = 0x1F0;
         r.w = 3;
         r.h = 8;
-        MoveImage_80108BD8(&r, o->unk5034 + (o->rows[o->unk5030].e[k].u0 >> 1),
-                      o->unk5038 + o->rows[o->unk5030].e[k].v0);
-        ((FT4 *)&o->rows[o->unk5030])[k].x0 = x;
-        ((FT4 *)&o->rows[o->unk5030])[k].y0 = y;
-        ((FT4 *)&o->rows[o->unk5030])[k].x1 = x + 6;
-        ((FT4 *)&o->rows[o->unk5030])[k].y1 = y;
-        ((FT4 *)&o->rows[o->unk5030])[k].x2 = x;
-        ((FT4 *)&o->rows[o->unk5030])[k].y2 = y + 8;
-        ((FT4 *)&o->rows[o->unk5030])[k].x3 = x + 6;
-        ((FT4 *)&o->rows[o->unk5030])[k].y3 = y + 8;
+        MoveImage_80108BD8(&r, o->vramX + (o->rows[o->count].e[k].u0 >> 1),
+                      o->vramY + o->rows[o->count].e[k].v0);
+        ((FT4 *)&o->rows[o->count])[k].x0 = x;
+        ((FT4 *)&o->rows[o->count])[k].y0 = y;
+        ((FT4 *)&o->rows[o->count])[k].x1 = x + 6;
+        ((FT4 *)&o->rows[o->count])[k].y1 = y;
+        ((FT4 *)&o->rows[o->count])[k].x2 = x;
+        ((FT4 *)&o->rows[o->count])[k].y2 = y + 8;
+        ((FT4 *)&o->rows[o->count])[k].x3 = x + 6;
+        ((FT4 *)&o->rows[o->count])[k].y3 = y + 8;
         str++;
         x += 6;
-        if (++o->unk5030 >= 0x100) {
+        if (++o->count >= 0x100) {
             break;
         }
     }

@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct Arg80092F54 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 modelCount;                     // models in the display
+    s16 watchEntry;                     // spawn entry whose count is shown
+    s16 firstModel;                     // first room model of the display
+    s16 mesh;                           // mesh bound to the counted models (RoomModel_BindFromTable)
 } Arg80092F54;
 
 extern Game D_800EC410_game;
@@ -27,13 +27,13 @@ s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {
     s32 i;
     SpawnEntry *e;
 
-    idx = self->unkA;
-    if ((idx >= 0) && (self->unkC >= 0) && (self->unkE >= 0)) {
+    idx = self->watchEntry;
+    if ((idx >= 0) && (self->firstModel >= 0) && (self->mesh >= 0)) {
         e = &D_800EC410_game.spawnEntries[idx];
         count = e->count;
-        for (i = 0; i < self->unk8; i++) {
+        for (i = 0; i < self->modelCount; i++) {
             if (i < count) {
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC + i], self->unkE);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->firstModel + i], self->mesh);
             }
         }
     }

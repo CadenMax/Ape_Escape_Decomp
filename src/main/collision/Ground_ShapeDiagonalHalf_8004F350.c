@@ -8,9 +8,9 @@ typedef struct {
 } Struct10;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // half-width
+    s16 sizeY;                          // height (size[1])
+    s16 sizeZ;                          // half-depth
 } Struct6;
 
 extern Struct10 D_800A4ED0_diagonalOrients;
@@ -28,16 +28,16 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, Struct6 *box, VECTOR *pos, s32 
     sp10 = D_800A4ED0_diagonalOrients;
     p = (u8 *)&sp10;
     *height = 0;
-    if (pos->vx < -box->unk0) {
+    if (pos->vx < -box->sizeX) {
         return 0;
     }
-    if (pos->vx > box->unk0) {
+    if (pos->vx > box->sizeX) {
         return 0;
     }
-    if (pos->vz < -box->unk4) {
+    if (pos->vz < -box->sizeZ) {
         return 0;
     }
-    if (pos->vz > box->unk4) {
+    if (pos->vz > box->sizeZ) {
         return 0;
     }
     sp30.vz = 0;
@@ -48,6 +48,6 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, Struct6 *box, VECTOR *pos, s32 
     }
     D_800AF3CC_groundSlopeX = 0;
     D_800AF3D0_groundSlopeZ = 0;
-    *height = box->unk2;
+    *height = box->sizeY;
     return 1;
 }

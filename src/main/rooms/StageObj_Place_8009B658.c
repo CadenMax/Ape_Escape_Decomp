@@ -5,9 +5,9 @@
 #include "gadget.h"
 
 typedef struct Struct80090FEC {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // SpawnEntry.type (include/roomobj.h:91)
+    s16 state;                          // SpawnEntry.state (include/roomobj.h:92)
+    s16 roomObj;                        // SpawnEntry.roomObj (include/roomobj.h:93)
     s16 unk6;
     s16 unk8;
     s16 unkA;

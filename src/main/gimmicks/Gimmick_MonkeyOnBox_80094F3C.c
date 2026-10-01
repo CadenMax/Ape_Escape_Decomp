@@ -2,12 +2,12 @@
 #include "monkey.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // RoomObj.x
+    s16 y;                              // RoomObj.y
+    s16 z;                              // RoomObj.z
+    s16 sizeX;                          // RoomObj.sizeX
+    s16 sizeY;                          // RoomObj.sizeY
+    s16 sizeZ;                          // RoomObj.sizeZ
 } Box;
 
 extern Monkey D_800E55C0_monkeys[8];
@@ -18,10 +18,10 @@ s32 Gimmick_MonkeyOnBox_80094F3C(Box *box) {
 
     for (i = 0; i < 8; i++) {
         if (D_800E55C0_monkeys[i].state == 4) {
-            if (abs(D_800E55C0_monkeys[i].posZ - box->unk4) < box->unkA) {
-                if (abs(D_800E55C0_monkeys[i].posX - box->unk0) < box->unk6) {
+            if (abs(D_800E55C0_monkeys[i].posZ - box->z) < box->sizeZ) {
+                if (abs(D_800E55C0_monkeys[i].posX - box->x) < box->sizeX) {
                     y = D_800E55C0_monkeys[i].posY;
-                    if (y >= box->unk2 - box->unk8 - 0x10 && y < box->unk2) {
+                    if (y >= box->y - box->sizeY - 0x10 && y < box->y) {
                         return 1;
                     }
                 }

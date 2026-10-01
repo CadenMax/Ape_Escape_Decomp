@@ -2,46 +2,46 @@
 
 typedef struct Pad {
     u8 pad0[0x30];
-    u8 *unk30;
+    u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
     u8 pad34[0x3C - 0x34];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
     u8 pad40[0x46 - 0x40];
-    u8 unk46;
+    u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 pad47[2];
-    u8 unk49;
-    u8 unk4A;
+    u8 state;                           // PadState* value returned by PadGetState
+    u8 failCount;                       // consecutive failed exchanges
     u8 pad4B;
-    s32 unk4C;
+    s32 failTotal;                      // failed exchanges ever (PadInfoMode 100)
     u8 pad50[0xE8 - 0x50];
-    u8 unkE8;
+    u8 curId;                           // current terminal ID (InfoModeCurID)
 } Pad;
 
 extern void (*D_80118C04_padFuncClrInfo)(Pad *);
 
 // Psy-Q LIBPAD _dirFailAuto (0.99 op match to main 0x8002DD38).
 void LibPad_dirFailAuto_80114750(Pad *p) {
-    p->unk4C++;
-    if (p->unk46 != 0) {
-        if (p->unk46 == 1) {
-            if (p->unk4A < 2) {
-                p->unk4A++;
+    p->failTotal++;
+    if (p->step != 0) {
+        if (p->step == 1) {
+            if (p->failCount < 2) {
+                p->failCount++;
                 return;
             }
-            p->unk49 = 2;
-            p->unk46 = 0xFF;
+            p->state = 2;
+            p->step = 0xFF;
             return;
         }
-        if (p->unk4A < 4) {
-            p->unk4A++;
+        if (p->failCount < 4) {
+            p->failCount++;
             return;
         }
-        if (p->unk49 != 0) {
+        if (p->state != 0) {
             D_80118C04_padFuncClrInfo(p);
         }
     }
-    if (*p->unk3C != 0xF3) {
-        *p->unk30 = 0xFF;
-        p->unk30[1] = 0;
-        p->unkE8 = 0;
+    if (*p->rxRaw != 0xF3) {
+        *p->recvBuf = 0xFF;
+        p->recvBuf[1] = 0;
+        p->curId = 0;
     }
 }

@@ -13,6 +13,7 @@ s32 FloorSwitch_Update_80090740(SpawnEntry *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+    // state 0 up, 1 pressed; unkC is triggered on press and again on release, unk10/unkE are the pressed/up meshes
     switch (e->state) {
     case 0:
         if (Gimmick_BoxOccupied_80090834(1, obj) != 0) {

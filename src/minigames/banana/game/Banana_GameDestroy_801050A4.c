@@ -14,11 +14,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x234];
-    Sub250 unk234[2];
-    Sub250 unk6D4;
+    Sub250 dancers[2];                  // dancers 0 and 1 (Banana_DancerCreate_801022EC, 0x250 bytes each); Banana_GamePlay_8010572C drives them from the pattern
+    Sub250 playerDancer;                // dancer 2 (0x250 bytes); Banana_GamePlay_8010572C drives it from the pad via Banana_DancerControl_80102C50
     u8 pad924[0x596C - 0x924];
-    u8 unk596C[0x85F0 - 0x596C];
-    u8 *unk85F0;
+    u8 caption[0x85F0 - 0x596C];        // caption bar object (Banana_Caption*)
+    u8 *vtable;                         // C++ vtable pointer (D_80100174_gameVtable)
 } Obj;
 
 extern u8 D_80100174_gameVtable[];
@@ -32,11 +32,11 @@ void Banana_GameDestroy_801050A4(Obj *obj, s32 flags) {
     Sub250 *p;
     Sub250 *base;
 
-    obj->unk85F0 = D_80100174_gameVtable;
-    Banana_CaptionDestroy_80106610(obj->unk596C, 2);
+    obj->vtable = D_80100174_gameVtable;
+    Banana_CaptionDestroy_80106610(obj->caption, 2);
     Banana_DebugTextDestroy_801070B0(obj->pad924, 2);
-    Banana_DancerDestroy_80102300(&obj->unk6D4, 2);
-    base = obj->unk234;
+    Banana_DancerDestroy_80102300(&obj->playerDancer, 2);
+    base = obj->dancers;
     if (base != 0) {
         p = base + 2;
         if (base != p) {

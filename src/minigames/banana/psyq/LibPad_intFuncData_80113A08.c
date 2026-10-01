@@ -4,11 +4,11 @@ typedef struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x36 - 0x10];
-    u8 unk36;
+    u8 cmd;                             // pending command byte, 0 = plain read
     u8 pad37[0x3C - 0x37];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
     u8 pad40[4];
-    u8 unk44;
+    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
     u8 pad45[0xF0 - 0x45];
 } Port;
 
@@ -42,8 +42,8 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
 
     D_80118C0C_padFuncCurrLimit(p);
     flag = 0;
-    if (D_80118C4C_padModeMtap != 0 && (t = *p->unk3C, (t >> 4) == 8)) {
-        flag = p->unk36 == 0;
+    if (D_80118C4C_padModeMtap != 0 && (t = *p->rxRaw, (t >> 4) == 8)) {
+        flag = p->cmd == 0;
     }
     if (flag) {
         for (i = -1; i < 4; i++) {
@@ -118,7 +118,7 @@ out:
     }
     do { do { do { do { do { do { 
     LibPad_padWaitRXready_80112DF8();
-    p->unk3C[p->unk44++] = *D_80118C7C_sioData;
+    p->rxRaw[p->rxCount++] = *D_80118C7C_sioData;
     } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
 
     D_80118C00_padFuncNextPort(0);

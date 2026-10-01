@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct Box {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // half-width
+    s16 sizeY;                          // height (the flat top)
+    s16 sizeZ;                          // half-depth
 } Box;
 
 typedef struct Pos {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // x relative to the centre
+    s32 y;                              // y
+    s32 z;                              // z relative to the centre
 } Pos;
 
 extern s32 D_800AF3CC_groundSlopeX;
@@ -23,18 +23,18 @@ s32 Ground_ShapeFlat_8004E35C(s16 shape, Box *box, Pos *pos, s32 *height) {
     switch (shape) {
     case 0x3C:
         x = 0;
-        y = -box->unk4;
+        y = -box->sizeZ;
         break;
     case 0x3D:
-        x = -box->unk0;
+        x = -box->sizeX;
         y = 0;
         break;
     case 0x3E:
         x = 0;
-        y = box->unk4;
+        y = box->sizeZ;
         break;
     case 0x3F:
-        x = box->unk0;
+        x = box->sizeX;
         y = 0;
         break;
     default:
@@ -43,12 +43,12 @@ s32 Ground_ShapeFlat_8004E35C(s16 shape, Box *box, Pos *pos, s32 *height) {
         break;
     }
 
-    if ((pos->unk0 < x - box->unk0) || (x + box->unk0 < pos->unk0) ||
-        (pos->unk8 < y - box->unk4) || (y + box->unk4 < pos->unk8) ||
-        (box->unk0 == 0) || (box->unk4 == 0)) {
+    if ((pos->x < x - box->sizeX) || (x + box->sizeX < pos->x) ||
+        (pos->z < y - box->sizeZ) || (y + box->sizeZ < pos->z) ||
+        (box->sizeX == 0) || (box->sizeZ == 0)) {
         return 0;
     }
-    *height = box->unk2;
+    *height = box->sizeY;
     D_800AF3D0_groundSlopeZ = 0;
     D_800AF3CC_groundSlopeX = 0;
     return 1;

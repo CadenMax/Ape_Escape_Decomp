@@ -1,11 +1,11 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
+    u8 state;                           // 0 idle, 1 linear move, 2/3 turn (ArmStart Ent.state)
+    u8 cur;                             // current pose index (ArmStart Ent.cur)
+    u8 dst;                             // target pose index (ArmStart Ent.dst)
+    u8 posX;                            // pom-pom offset X x4, output of the move
+    u8 posY;                            // pom-pom offset Y x4, output of the move
     u8 unk5;
     s16 ang0;
     s16 ang;
@@ -15,12 +15,12 @@ typedef struct {
 } Swing;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
+    u8 prev;                            // state before the shake (ArmInput Ent1.prev)
+    u8 state;                           // arm input state, 1 = shake (Ent1.state)
+    u8 dir;                             // stick direction 1-8 (Ent1.dir)
+    u8 dir2;                            // direction when the state was entered (Ent1.dir2)
+    u8 cnt;                             // shake flips left (Ent1.cnt)
+    u8 timer;                           // frames to the next flip (Ent1.timer)
     u8 unk6[5];
 } Blink;
 
@@ -37,11 +37,11 @@ void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
     s16 a;
 
     if (--o->swing[i].count <= 0) {
-        o->swing[i].unk0 = 0;
-        o->blink[i].unk1 = 1;
-        o->blink[i].unk5 = 0;
-        o->blink[i].unk4 = 2;
-        o->swing[i].unk1 = o->swing[i].unk2;
+        o->swing[i].state = 0;
+        o->blink[i].state = 1;
+        o->blink[i].timer = 0;
+        o->blink[i].cnt = 2;
+        o->swing[i].cur = o->swing[i].dst;
         o->swing[i].ang = o->swing[i].ang0;
     } else {
         a = o->swing[i].ang + o->swing[i].step;
@@ -54,6 +54,6 @@ void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
         }
         o->swing[i].ang = a;
     }
-    o->swing[i].unk4 = func_8010D960(o->swing[i].ang) * 91 / 4096;
-    o->swing[i].unk3 = func_8010D890(o->swing[i].ang) * 91 / 4096;
+    o->swing[i].posY = func_8010D960(o->swing[i].ang) * 91 / 4096;
+    o->swing[i].posX = func_8010D890(o->swing[i].ang) * 91 / 4096;
 }

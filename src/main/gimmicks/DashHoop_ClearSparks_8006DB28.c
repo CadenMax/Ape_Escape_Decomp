@@ -1,7 +1,7 @@
 typedef struct {
-    unsigned short field0;
-    unsigned short field2;
-    unsigned short field4;
+    unsigned short x;                   // spark position
+    unsigned short y;                   // spark position
+    unsigned short z;                   // spark position
     unsigned short flags;
 } Entry;
 

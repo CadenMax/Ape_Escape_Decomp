@@ -10,13 +10,13 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x624];
-    u16 unk624;
-    u16 unk626;
+    u16 vramX;                          // glyph area in VRAM: x (RECT)
+    u16 vramY;                          // glyph area in VRAM: y
     u8 pad628[4];
-    Blk unk62C[19];
-    u16 unk2C2C[24];
+    Blk tex[19];                        // 16x16 16-bit glyph images (Banana_CaptionHighlight_80106A50 tex)
+    u16 text[24];                       // Shift-JIS caption text (2 bytes per glyph)
     u8 pad2C5C[3];
-    u8 unk2C5F;
+    u8 glyphCount;                      // glyphs in the text
 } Obj;
 
 extern void func_80107810(void *, s32, s32);
@@ -31,17 +31,17 @@ void Banana_CaptionBuildGlyphs_80106DF0(Obj *o) {
     s32 i;
 
     func_80107810(&r0, 0, 8);
-    r0.x = o->unk624;
-    r0.y = o->unk626;
+    r0.x = o->vramX;
+    r0.y = o->vramY;
     r0.w = 16;
     r0.h = 16;
     r = r0;
-    for (i = 0; i < o->unk2C5F; i++) {
-        r.x = o->unk624 + (i % 4) * 16;
-        r.y = o->unk626 + (i / 4) * 16;
-        Banana_GlyphFromKrom_80106FA4(o, &o->unk2C2C[i], &buf);
+    for (i = 0; i < o->glyphCount; i++) {
+        r.x = o->vramX + (i % 4) * 16;
+        r.y = o->vramY + (i / 4) * 16;
+        Banana_GlyphFromKrom_80106FA4(o, &o->text[i], &buf);
         LoadImage_80108B18(&r, &buf);
-        o->unk62C[i] = buf;
+        o->tex[i] = buf;
         DrawSync_8010886C(0);
     }
 }

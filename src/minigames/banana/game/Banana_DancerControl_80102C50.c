@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk244;
-    u8 unk245;
+    u8 pos;                             // foot-lift table position (LiftFoot Seq.pos)
+    u8 mode;                            // foot-lift state, 1 start / 2 running / 0 idle (LiftFoot Seq.mode)
 } Btn;
 
 typedef struct {
     u8 pad0[0x243];
-    u8 unk243;
+    u8 jumpMode;                        // 0 idle, 1 start, 2 running (Banana_DancerJump_80103F58)
     Btn b[2];
-    u8 unk248;
+    u8 move;                            // 0 none, 1 lift foot 0, 2 lift foot 1, 3 jump
 } Obj;
 
 typedef struct {
@@ -19,11 +19,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x64];
-    u16 unk64;
+    u16 held;                           // port 1 buttons down, PAD_* bits
     u8 pad66[2];
-    Stick unk68;
+    Stick leftStick;                    // port 1 left stick (lx, ly); moves pom-pom 0
     u8 pad6A[2];
-    Stick unk6C;
+    Stick rightStick;                   // port 1 right stick (rx, ry); moves pom-pom 1
 } Pad;
 
 extern u16 D_80118CF0_dancerButtons;
@@ -55,9 +55,9 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
     u8 flag;
 
     func_80107810(buf, 0, 4);
-    cur = pad->unk64;
-    stick[0] = pad->unk68;
-    stick[1] = pad->unk6C;
+    cur = pad->held;
+    stick[0] = pad->leftStick;
+    stick[1] = pad->rightStick;
     prev = D_80118CF0_dancerButtons;
     D_80118CF0_dancerButtons = cur;
     for (i = 0; ; i++) {
@@ -94,36 +94,36 @@ done:
         D_80118CCD_r1Held = 0;
     }
     flag = D_80118CCC_l1Held && D_80118CCD_r1Held;
-    switch (o->unk248) {
+    switch (o->move) {
     case 0:
-        if ((D_80118CF0_dancerButtons & 4) && o->b[0].unk245 == 0 && D_80118CCC_l1Held != 1) {
-            o->b[0].unk245 = 1;
-            o->unk248 = 1;
+        if ((D_80118CF0_dancerButtons & 4) && o->b[0].mode == 0 && D_80118CCC_l1Held != 1) {
+            o->b[0].mode = 1;
+            o->move = 1;
         }
-        if ((D_80118CF0_dancerButtons & 8) && o->b[1].unk245 == 0 && D_80118CCD_r1Held != 1) {
-            o->b[1].unk245 = 1;
-            o->unk248 = 2;
+        if ((D_80118CF0_dancerButtons & 8) && o->b[1].mode == 0 && D_80118CCD_r1Held != 1) {
+            o->b[1].mode = 1;
+            o->move = 2;
         }
         Banana_DancerBounce_80103E5C(o);
         break;
     case 1:
     case 2:
         for (i = 0; i < 2; i++) {
-            if (o->b[i].unk245) {
-                if (o->b[i].unk244 < 4 && flag) {
-                    o->b[i].unk245 = 0;
-                    o->unk243 = 1;
-                    o->unk248 = 3;
+            if (o->b[i].mode) {
+                if (o->b[i].pos < 4 && flag) {
+                    o->b[i].mode = 0;
+                    o->jumpMode = 1;
+                    o->move = 3;
                 } else {
-                    o->unk248 = Banana_DancerLiftFoot_8010415C(o, i, buf);
+                    o->move = Banana_DancerLiftFoot_8010415C(o, i, buf);
                 }
             }
         }
         Banana_DancerBounce_80103E5C(o);
         break;
     case 3:
-        if (o->unk243) {
-            o->unk248 = Banana_DancerJump_80103F58(o, flag, buf);
+        if (o->jumpMode) {
+            o->move = Banana_DancerJump_80103F58(o, flag, buf);
         }
         break;
     }

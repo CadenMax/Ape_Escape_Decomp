@@ -9,9 +9,9 @@ typedef struct {
 } Struct10;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 sizeX;                          // half-width
+    s16 sizeY;                          // height (size[1])
+    s16 sizeZ;                          // half-depth
 } Struct6;
 
 extern Game D_800EC410_game;
@@ -30,16 +30,16 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32
     p = (u8 *)sp10;
     *height = 0;
     if (D_800EC410_game.queryMode == 1) {
-        if (pos->vx < -box->unk0) {
+        if (pos->vx < -box->sizeX) {
             return 0;
         }
-        if (box->unk0 < pos->vx) {
+        if (box->sizeX < pos->vx) {
             return 0;
         }
-        if (pos->vz < -box->unk4) {
+        if (pos->vz < -box->sizeZ) {
             return 0;
         }
-        if (box->unk4 < pos->vz) {
+        if (box->sizeZ < pos->vz) {
             return 0;
         }
         {
@@ -63,7 +63,7 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32
             dist = -dist;
         }
         if (dist < 0x41) {
-            *height = box->unk2;
+            *height = box->sizeY;
             return 1;
         }
     }

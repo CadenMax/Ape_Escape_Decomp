@@ -2,8 +2,8 @@
 #include "collision.h"
 
 typedef struct Unk800B21B0 {
-    s16 unk0;
-    s16 unk2;
+    s16 handle;                         // SE 0x16 loop handle from Sound_PlayLooped_800879B8
+    s16 playing;                        // 1 while the SE 0x16 loop runs
 } Unk800B21B0;
 
 extern CollisionNode *Collision_AllocNode_8007203C(void);
@@ -46,8 +46,8 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
         if (owner != 0) {
             node->owner->collNode = node->id;
         }
-        D_800B21B0_rcCarEngineSe.unk0 = Sound_PlayLooped_800879B8(1, 0x16);
-        D_800B21B0_rcCarEngineSe.unk2 = 1;
+        D_800B21B0_rcCarEngineSe.handle = Sound_PlayLooped_800879B8(1, 0x16);
+        D_800B21B0_rcCarEngineSe.playing = 1;
     }
 
     node->shape->life = 0;

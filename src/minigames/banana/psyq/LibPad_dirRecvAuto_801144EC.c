@@ -2,27 +2,27 @@
 
 typedef struct Pad {
     u8 pad0[0x14];
-    void *unk14;
-    s32 (*unk18)(struct Pad *);
+    void *sendFunc;                     // command-sequence send step
+    s32 (*recvFunc)(struct Pad *);      // command-sequence receive step
     u8 pad1C[0x30 - 0x1C];
-    u8 *unk30;
+    u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
     u8 pad34[0x36 - 0x34];
-    u8 unk36;
-    u8 unk37;
+    u8 cmd;                             // pending command byte, 0 = plain read
+    u8 lastCmd;                         // command just completed
     u8 pad38[0x3C - 0x38];
-    u8 *unk3C;
+    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
     u8 pad40[0x44 - 0x40];
-    u8 unk44;
+    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
     u8 pad45;
-    u8 unk46;
-    u8 unk47;
+    u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
+    u8 entryIndex;                      // index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
     u8 pad48;
-    u8 unk49;
-    u8 unk4A;
+    u8 state;                           // PadState* value returned by PadGetState
+    u8 failCount;                       // consecutive failed exchanges
     u8 pad4B[0x50 - 0x4B];
     u8 unk50;
     u8 pad51[0xE8 - 0x51];
-    u8 unkE8;
+    u8 curId;                           // current terminal ID (InfoModeCurID)
 } Pad;
 
 extern void (*D_80118C04_padFuncClrInfo)(Pad *);
@@ -35,45 +35,45 @@ void LibPad_dirRecvAuto_801144EC(Pad *p) {
     s32 i;
     u32 r;
 
-    old = p->unkE8;
-    if ((p->unkE8 = p->unk3C[0] >> 4) == 0xF) {
-        p->unkE8 = old;
+    old = p->curId;
+    if ((p->curId = p->rxRaw[0] >> 4) == 0xF) {
+        p->curId = old;
     } else {
-        p->unk30[0] = 0;
-        p->unk30[1] = p->unk3C[0];
-        for (i = 2; i < p->unk44; i++) {
-            p->unk30[i] = p->unk3C[i];
+        p->recvBuf[0] = 0;
+        p->recvBuf[1] = p->rxRaw[0];
+        for (i = 2; i < p->rxCount; i++) {
+            p->recvBuf[i] = p->rxRaw[i];
         }
     }
-    if ((p->unk3C[1] == 0 && (p->unk46 != 1 || p->unk14 != 0) && p->unk50 == 0) ||
-        (LibPad_dirChkEngCmd_8011482C(p) == 0 && p->unk37 == 0 && p->unk4A == 0 && p->unkE8 != old)) {
+    if ((p->rxRaw[1] == 0 && (p->step != 1 || p->sendFunc != 0) && p->unk50 == 0) ||
+        (LibPad_dirChkEngCmd_8011482C(p) == 0 && p->lastCmd == 0 && p->failCount == 0 && p->curId != old)) {
         D_80118C04_padFuncClrInfo(p);
     }
-    p->unk4A = 0;
-    if ((u8)(p->unk46 - 2) < 0xFC && p->unk3C[0] != 0xF3) {
+    p->failCount = 0;
+    if ((u8)(p->step - 2) < 0xFC && p->rxRaw[0] != 0xF3) {
         D_80118C04_padFuncClrInfo(p);
     }
-    if (p->unk46 == 0 || p->unk46 == 0xFF || p->unk36 != 0) {
-        switch (p->unk46) {
+    if (p->step == 0 || p->step == 0xFF || p->cmd != 0) {
+        switch (p->step) {
         case 0:
-            if (p->unkE8 == 0) {
+            if (p->curId == 0) {
                 break;
             }
-            p->unk49 = 1;
-            p->unk46++;
+            p->state = 1;
+            p->step++;
             break;
         case 1:
-            p->unk47 = 0;
-            p->unk46++;
+            p->entryIndex = 0;
+            p->step++;
             break;
         case 0xFE:
-            { s32 v = 0xFF; p->unk46 = v; }
+            { s32 v = 0xFF; p->step = v; }
 
             break;
         case 0xFF:
             break;
         default:
-            if (p->unk18 != 0) { p->unk46 += p->unk18(p); } else { p->unk46 += LibPad_padRecvAtLoadInfo_80112EE4(p); }
+            if (p->recvFunc != 0) { p->step += p->recvFunc(p); } else { p->step += LibPad_padRecvAtLoadInfo_80112EE4(p); }
 
             break;
         }

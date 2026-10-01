@@ -2,9 +2,9 @@
 
 typedef struct Struct80116440 {
     u8 unk00[0x18];
-    s32 (*unk18)(void *);
-    s32 (*unk1C)(void *, void *);
-    s32 (*unk20)(void *, void *);
+    s32 (*cwc)(void *);                 // LIBGPU sys.o _cwc (GPU jump table +0x18)
+    s32 (*drs)(void *, void *);         // LIBGPU sys.o _drs (GPU jump table +0x1C)
+    s32 (*dws)(void *, void *);         // LIBGPU sys.o _dws (GPU jump table +0x20)
 } Struct80116440;
 
 extern Struct80116440 *D_80116440_gpuJtbPtr;
@@ -53,6 +53,6 @@ s32 MoveImage2_8010B26C(RECT16 *rect, s32 x, s32 y)
     D_801164E0_com[2] = *(u32 *)&rect->x;
     D_801164E0_com[3] = (y << 16) | (x & 0xFFFF);
     D_801164E0_com[4] = *(u32 *)&rect->w;
-    D_80116440_gpuJtbPtr->unk18(D_801164E0_com);
+    D_80116440_gpuJtbPtr->cwc(D_801164E0_com);
     return 0;
 }

@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x84];
-    u8 unk84;
+    u8 bufIndex;                        // double-buffer index 0/1
     u8 pad85;
     u8 r, g, b;
     u8 pad89[3];
