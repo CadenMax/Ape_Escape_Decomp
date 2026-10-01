@@ -2,9 +2,9 @@
 #include "player.h"
 
 typedef struct {
-    s16 unk0;
+    s16 vx;                             // 0x00 slope normal x
     s16 unk2;
-    s16 unk4;
+    s16 vz;                             // 0x04 slope normal z
 } Struct80066900;
 
 extern Player D_800EC2A0_player;
@@ -18,7 +18,7 @@ void Player_StartSlide_80066900(Struct80066900 *normal) {
     s32 temp;
 
     if (D_800EC2A0_player.cookies > 0) {
-        temp = (D_800EC2A0_player.dir.vx * normal->unk0) + (D_800EC2A0_player.dir.vz * normal->unk4);
+        temp = (D_800EC2A0_player.dir.vx * normal->vx) + (D_800EC2A0_player.dir.vz * normal->vz);
         if (D_800EC2A0_player.velY < 0) {
             D_800EC2A0_player.velY = 0;
         }

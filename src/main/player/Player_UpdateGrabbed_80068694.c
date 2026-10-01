@@ -4,9 +4,9 @@
 
 typedef struct {
     u8 pad0[0x48];
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
+    s32 states;                         // 0x48 current state table (PlayerAnimSet.states of set 0 below state 0x80, else of the held gadget's set)
+    s32 transitions;                    // 0x4C held gadget's transition list (PlayerAnimSet.transitions)
+    s32 script;                         // 0x50 held gadget's state script (PlayerAnimSet.script)
 } Scratch;
 
 typedef struct {
@@ -36,9 +36,9 @@ void Player_UpdateGrabbed_80068694(void) {
         t = (s32)D_800F4EA0_playerAnimSets[0].states;
     else
         t = (s32)D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
-    sc->unk48 = t;
-    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+    sc->states = t;
+    sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+    sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.velY = 0;
@@ -51,7 +51,7 @@ void Player_UpdateGrabbed_80068694(void) {
             D_800EC2A0_player.posZ = sp->z;
             D_800EC2A0_player.dir = sp->rot;
             Player_CheckTransitions_80064A38(D_800F4EA0_playerAnimSets[0].transitions);
-            Player_CheckTransitions_80064A38(sc->unk4C);
+            Player_CheckTransitions_80064A38(sc->transitions);
             return;
         }
     }

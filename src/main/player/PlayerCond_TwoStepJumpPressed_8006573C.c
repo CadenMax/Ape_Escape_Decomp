@@ -2,8 +2,8 @@
 
 typedef struct Scratch {
     u8 pad0[0x54];
-    s32 unk54;
-    s32 unk58;
+    s32 held;                           // 0x54 copy of Pad.held (0 or masked while input is blocked)
+    s32 changed;                        // 0x58 copy of Pad.changed; held & changed = newly pressed
 } Scratch;
 
 #define SCRATCH ((Scratch *)0x1F800000)
@@ -18,7 +18,7 @@ extern void Player_TwoStepJumpBurst_8006C5EC(void);
 s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
     s32 temp;
 
-    if (((SCRATCH->unk54 & SCRATCH->unk58) & 0xA) != 0) {
+    if (((SCRATCH->held & SCRATCH->changed) & 0xA) != 0) {
         temp = D_800EC2D4_playerMoveY;
         if (temp < 0) {
             temp = -temp;

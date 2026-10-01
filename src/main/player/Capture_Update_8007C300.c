@@ -27,7 +27,7 @@ typedef struct MainStruct {
     s32 unk08; // 0x08
     s32 unk0C; // 0x0C
     s32 unk10; // 0x10
-    UnkB *unk14; // 0x14
+    UnkB *boneMats;                     // 0x14 MATRIX * per bone (Player.boneMats)
     s32 unk18[18]; // 0x18
     s32 unk60[2]; // 0x60
     s32 unk68[38]; // 0x68
@@ -35,8 +35,8 @@ typedef struct MainStruct {
 } MainStruct;
 
 typedef struct Unk800EC300 {
-    s32 unk0[2]; // 0x00
-    s32 unk8[38]; // 0x08
+    s32 dir[2];                         // 0x00 Player.dir (0x800EC300 = player + 0x60)
+    s32 up[38];                         // 0x08 Player.up (player + 0x68)
 } Unk800EC300;
 
 extern Game D_800EC410_game;
@@ -62,9 +62,9 @@ void Capture_Update_8007C300(void) {
     s32 *base;
     MainStruct *p;
 
-    base = D_800EC300_playerDir.unk0;
+    base = D_800EC300_playerDir.dir;
     p = (MainStruct *)((u8 *)base - 0x60);
-    Matrix_FromDirUp_80014AA4(base, D_800EC300_playerDir.unk8, p->unk14, 0);
+    Matrix_FromDirUp_80014AA4(base, D_800EC300_playerDir.up, p->boneMats, 0);
     Anim_DecodeFrame_80014D90(p);
     Model_BuildBoneMats_80015524(p, 3);
     Model_ProjectVerts_80016A80(p);

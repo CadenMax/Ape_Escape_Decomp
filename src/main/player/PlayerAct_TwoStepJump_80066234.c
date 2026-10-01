@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 unk0[0x64];
-    u16 unk64;
+    u16 leftMag;                        // 0x64 copy of Pad.leftMag (0-127)
 } Scratch;
 
 extern Pad D_800E53E0_pad;
@@ -28,8 +28,8 @@ void PlayerAct_TwoStepJump_80066234(void) {
         D_800EC2A0_player.targetDir.vy = 0;
         D_800EC2A0_player.targetDir.vx = x;
         D_800EC2A0_player.targetDir.vz = z;
-        D_800EC2A0_player.prevVelX = ((x * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
-        D_800EC2A0_player.prevVelZ = ((z * p->unk64 >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
+        D_800EC2A0_player.prevVelX = ((x * p->leftMag >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
+        D_800EC2A0_player.prevVelZ = ((z * p->leftMag >> 7) * D_800EC0D0_kakeruParams.runsp * D_800EC0D0_kakeruParams.jusp3) >> 12;
     } else {
         D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
     }

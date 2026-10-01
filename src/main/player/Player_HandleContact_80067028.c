@@ -4,12 +4,12 @@
 #include "camera.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 shape position x
+    s32 y;                              // 0x04 shape position y
+    s32 z;                              // 0x08 shape position z
     u8 padC[0x24 - 0xC];
     u16 unk24;
-    u16 unk26;
+    u16 flags;                          // 0x26 shape flags (CollisionShape.flags)
 } Obj;
 
 typedef struct {
@@ -20,8 +20,8 @@ typedef struct {
 } Scr;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 speed;                          // 0x00 knockback speed
+    u16 angle;                          // 0x02 knockback elevation angle
 } Pair;
 
 extern s16 D_800EC38A_playerHurtTimer;
@@ -128,9 +128,9 @@ s32 Player_HandleContact_80067028(void) {
             return 0;
         }
         o = Collision_GetShape_800721D0((u16)c->contact & 0xFFF);
-        scr->v18.vx = o->unk0 - c->posX;
+        scr->v18.vx = o->x - c->posX;
         scr->v18.vy = 0;
-        scr->v18.vz = o->unk8 - c->posZ;
+        scr->v18.vz = o->z - c->posZ;
         func_800301BC(&scr->v18, &scr->v8);
         { s32 x = scr->v8.vx; s32 z;
         c->accelY = 0;
@@ -148,7 +148,7 @@ s32 Player_HandleContact_80067028(void) {
     }
     o = Collision_GetShape_800721D0((u16)c->contact & 0xFFF);
     m = &D_800E6990_cameraCtl;
-    s5 = o->unk26;
+    s5 = o->flags;
     s6 = o->unk24;
     if (m->radarView == 1) {
         Camera_EndRadarView_80048768();
@@ -233,9 +233,9 @@ s32 Player_HandleContact_80067028(void) {
     }
     {
     Player *cc = &D_800EC2A0_player;
-    scr->v18.vx = o->unk0 - cc->posX;
+    scr->v18.vx = o->x - cc->posX;
     scr->v18.vy = 0;
-    scr->v18.vz = o->unk8 - cc->posZ;
+    scr->v18.vz = o->z - cc->posZ;
     }
     if (scr->v18.vx != 0 || scr->v18.vz != 0) {
         func_800301BC(&scr->v18, &scr->v10);
@@ -298,8 +298,8 @@ s32 Player_HandleContact_80067028(void) {
             goto end;
         }
         case 0x400:
-            s1 = D_800B0330_contactKnockback[s5 & 0xFF].unk2;
-            s2 = D_800B0330_contactKnockback[s5 & 0xFF].unk0;
+            s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
+            s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
             a = scr->v10.vx * func_8002FC40(s1);
             c = &D_800EC2A0_player;
             c->prevVelX = -(a / 4096) * s2;
@@ -331,8 +331,8 @@ s32 Player_HandleContact_80067028(void) {
                 c->velZ = b_g5;
                 PlayerAct_StartBlink_80066078();
             } else {
-                s1 = D_800B0330_contactKnockback[s5 & 0xFF].unk2;
-                s2 = D_800B0330_contactKnockback[s5 & 0xFF].unk0;
+                s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
+                s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
                 c->prevVelX = -(scr->v10.vx * func_8002FC40(s1) / 4096) * s2;
                 c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
                 a_g6 = -s2 * func_8002FB70(s1);

@@ -3,7 +3,7 @@
 
 typedef struct UnkB4E30 {
     u8 pad0[0x86];
-    s16 unk86;
+    s16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
 } UnkB4E30;
 
 extern s16 D_800EC388_playerCookies;
@@ -23,7 +23,7 @@ void Player_UpdateEyes_80067B50(void) {
         eye = 0;
     } else if (D_800EC388_playerCookies <= 0) {
         eye = 1;
-    } else if ((D_800EC410_game.playerMode == 0xA) && (D_800B4E30_idleAnim->unk86 == 7)) {
+    } else if ((D_800EC410_game.playerMode == 0xA) && (D_800B4E30_idleAnim->variant == 7)) {
         eye = 2;
     }
 

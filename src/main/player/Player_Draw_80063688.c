@@ -7,7 +7,7 @@
 
 typedef struct Sub0 {
     u8 pad0[6];
-    u16 unk6;
+    u16 vertCount;                      // 0x06 vertex count of Spike's model
 } Sub0;
 
 typedef struct Entry {
@@ -20,13 +20,13 @@ typedef struct M32 {
 
 typedef struct Scratch {
     u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 waterPointX;                    // 0x10 x of (posX, waterY, posZ), projected to get the screen y of the water surface
+    s16 waterPointY;                    // 0x12 Player.waterY
+    s16 waterPointZ;                    // 0x14 Player.posZ
     u8 pad16[2];
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
+    s32 shadowX;                        // 0x18 position passed to Shadow_Draw_8001F624: rootTrans[0], minus dir.vx >> 8 in states 0xE / 0xF
+    s32 shadowY;                        // 0x1C rootTrans[1] (Shadow_Draw fades by floorY - it)
+    s32 shadowZ;                        // 0x20 rootTrans[2], minus dir.vz >> 8 in states 0xE / 0xF
     u8 pad24[0x3F4 - 0x24];
     u8 unk3F4;
 } Scratch;
@@ -175,15 +175,15 @@ void Player_Draw_80063688(void) {
         x = (u16)q->posX;
         y = (u16)q->waterY;
         z = (u16)q->posZ;
-        sc->unk10 = x;
-        sc->unk12 = y;
-        sc->unk14 = z;
+        sc->waterPointX = x;
+        sc->waterPointY = y;
+        sc->waterPointZ = z;
         func_8002FB20(D_800E7980_viewMatrix);
         func_8002FB50(D_800E7980_viewMatrix);
-        gte_ldv0(&sc->unk10);
+        gte_ldv0(&sc->waterPointX);
         gte_rtps();
         gte_ReadSXY2(sxy);
-        Model_WobbleBelowWater_8001F454(D_800E7DC0_projVerts, ((Sub0 *)D_800EC2A0_player.model)->unk6, sxy >> 16);
+        Model_WobbleBelowWater_8001F454(D_800E7DC0_projVerts, ((Sub0 *)D_800EC2A0_player.model)->vertCount, sxy >> 16);
     }
 
     w = &D_800EC2A0_player;
@@ -263,14 +263,14 @@ void Player_Draw_80063688(void) {
     func_8005E030(1, 0xFFFFFF);
 
     u = &D_800EC2A0_player;
-    sc->unk18 = u->rootTrans[0];
-    sc->unk1C = u->rootTrans[1];
-    sc->unk20 = u->rootTrans[2];
+    sc->shadowX = u->rootTrans[0];
+    sc->shadowY = u->rootTrans[1];
+    sc->shadowZ = u->rootTrans[2];
     if ((u16)(u->state - 0xE) < 2) {
-        sc->unk18 -= u->dir.vx >> 8;
-        sc->unk20 -= u->dir.vz >> 8;
+        sc->shadowX -= u->dir.vx >> 8;
+        sc->shadowZ -= u->dir.vz >> 8;
     }
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->onGround != 0) {
-        Shadow_Draw_8001F624(&sc->unk18, u->groundY, 0x54, *(s32 *)&u->slopeX);
+        Shadow_Draw_8001F624(&sc->shadowX, u->groundY, 0x54, *(s32 *)&u->slopeX);
     }
 }

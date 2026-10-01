@@ -2,10 +2,10 @@
 
 typedef struct Scratch {
     u8 pad[0x5E];
-    u16 unk5E;
+    u16 rightState;                     // 0x5E copy of Pad.state.s.right: 0 idle, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
     u16 unk60;
     u16 unk62[7];
-    u16 unk70;
+    u16 rightFwd;                       // 0x70 copy of Pad.rightFwd (right stick along the facing; 0x1000 while blocked)
 } Scratch;
 
 extern s16 D_800F5224_clubSpinHold;
@@ -17,7 +17,7 @@ s32 PlayerCond_ClubSpinContinue_80064CD4(void) {
 
     ret = 0;
     p = (Scratch *)0x1F800000;
-    if ((D_800F5224_clubSpinHold != 0) || (p->unk5E & 0x30) || ((s16)p->unk70 < 0xB50)) {
+    if ((D_800F5224_clubSpinHold != 0) || (p->rightState & 0x30) || ((s16)p->rightFwd < 0xB50)) {
         ret = 1;
     }
     return ret;

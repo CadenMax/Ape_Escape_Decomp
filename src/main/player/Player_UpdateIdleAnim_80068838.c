@@ -34,26 +34,26 @@ typedef struct Unk6A20 {
 
 typedef struct Scratch {
     s8 pad0[0x48];
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
+    s32 states;                         // 0x48 current state table (PlayerAnimSet.states of set 0 below state 0x80, else of the held gadget's set)
+    s32 transitions;                    // 0x4C held gadget's transition list (PlayerAnimSet.transitions)
+    s32 script;                         // 0x50 held gadget's state script (PlayerAnimSet.script)
 } Scratch;
 
 typedef struct Struct800B4E30 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
+    s32 frames;                         // 0x00 animation frame data (PlayerAnimSet.frames; copied to Player.animData)
+    s32 states;                         // 0x04 state table (PlayerAnimSet.states)
+    s32 transitions;                    // 0x08 transition list (PlayerAnimSet.transitions)
+    s32 script;                         // 0x0C state script (PlayerAnimSet.script)
     s8 pad10[0x24 - 0x10];
-    UnkB *unk24;
+    UnkB *boneMats;                     // 0x24 object +0x14: MATRIX * per bone
     s8 pad28[0x34 - 0x28];
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
+    s32 posX;                           // 0x34 object +0x24: position x (Spike's)
+    s32 posY;                           // 0x38 object +0x28
+    s32 posZ;                           // 0x3C object +0x2C
     s8 pad40[0x6C - 0x40];
-    s16 unk6C;
+    s16 animFrame;                      // 0x6C object +0x5C: animation frame (Spike's)
     s8 pad6E[0x86 - 0x6E];
-    s16 unk86;
+    s16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
 } Struct800B4E30;
 
 extern Struct800B4E30 *D_800B4E30_idleAnim;
@@ -75,33 +75,33 @@ void Player_UpdateIdleAnim_80068838(void) {
     u32 temp;
 
     scr = (Scratch *)0x1F800000;
-    scr->unk48 = D_800B4E30_idleAnim->unk4;
-    arg = D_800B4E30_idleAnim->unk8;
-    scr->unk4C = arg;
-    scr->unk50 = D_800B4E30_idleAnim->unkC;
-    D_800EC2A0_player.animData = D_800B4E30_idleAnim->unk0;
+    scr->states = D_800B4E30_idleAnim->states;
+    arg = D_800B4E30_idleAnim->transitions;
+    scr->transitions = arg;
+    scr->script = D_800B4E30_idleAnim->script;
+    D_800EC2A0_player.animData = D_800B4E30_idleAnim->frames;
     D_800EC2A0_player.animFrame++;
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.velZ = 0;
     Player_CheckTransitions_80064A38(arg);
-    D_800B4E30_idleAnim->unk34 = D_800EC2A0_player.posX;
-    D_800B4E30_idleAnim->unk38 = D_800EC2A0_player.posY;
-    D_800B4E30_idleAnim->unk3C = D_800EC2A0_player.posZ;
-    D_800B4E30_idleAnim->unk6C = D_800EC2A0_player.animFrame;
-    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, D_800B4E30_idleAnim->unk24, 1);
+    D_800B4E30_idleAnim->posX = D_800EC2A0_player.posX;
+    D_800B4E30_idleAnim->posY = D_800EC2A0_player.posY;
+    D_800B4E30_idleAnim->posZ = D_800EC2A0_player.posZ;
+    D_800B4E30_idleAnim->animFrame = D_800EC2A0_player.animFrame;
+    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, D_800B4E30_idleAnim->boneMats, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30_idleAnim + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30_idleAnim + 0x10));
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (s32 *)D_800E7DC0_projVerts,
                   (UnkArg80039E70 *)((u8 *)D_800B4E30_idleAnim + 0x10));
-    if (D_800B4E30_idleAnim->unk86 == 5) {
+    if (D_800B4E30_idleAnim->variant == 5) {
         temp = D_800EC410_game.frame & 0x1F;
         if (temp >= 0x11U) {
             temp = 0x20 - temp;
         }
         Effect_DrawGlowLine_8002022C((s32 *)&D_800E7DC0_projVerts[0x268], (s32 *)&D_800E7DC0_projVerts[0x270], temp + 0x18, 0xFF8080);
     }
-    scr->unk48 = D_800B4E30_idleAnim->unk4;
-    scr->unk4C = D_800B4E30_idleAnim->unk8;
-    scr->unk50 = D_800B4E30_idleAnim->unkC;
+    scr->states = D_800B4E30_idleAnim->states;
+    scr->transitions = D_800B4E30_idleAnim->transitions;
+    scr->script = D_800B4E30_idleAnim->script;
 }

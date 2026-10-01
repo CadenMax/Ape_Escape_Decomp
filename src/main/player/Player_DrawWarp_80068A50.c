@@ -5,7 +5,7 @@ typedef struct UnkA {
     s16 unk0;
     s16 unk2;
     s16 unk4;
-    u16 unk6;
+    u16 vertCount;                      // 0x06 vertex count of Spike's model
 } UnkA;
 
 typedef struct UnkB {
@@ -14,9 +14,9 @@ typedef struct UnkB {
     s32 unk8;
     s32 unkC;
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
+    s32 tx;                             // 0x14 MATRIX t[0]
+    s32 ty;                             // 0x18 MATRIX t[1]
+    s32 tz;                             // 0x1C MATRIX t[2]
 } UnkB;
 
 typedef struct Vec3 {
@@ -52,12 +52,12 @@ void Player_DrawWarp_80068A50(void) {
         scale.y = (timer << 11) + 0x1000;
         scale.z = t;
         func_800305D0((UnkB *)D_800EC2A0_player.boneMats, &scale);
-        ((UnkB *)D_800EC2A0_player.boneMats)->unk14 = 0;
-        ((UnkB *)D_800EC2A0_player.boneMats)->unk18 = timer << 5;
-        ((UnkB *)D_800EC2A0_player.boneMats)->unk1C = 0;
+        ((UnkB *)D_800EC2A0_player.boneMats)->tx = 0;
+        ((UnkB *)D_800EC2A0_player.boneMats)->ty = timer << 5;
+        ((UnkB *)D_800EC2A0_player.boneMats)->tz = 0;
         Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
         Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((UnkA *)D_800EC2A0_player.model)->unk6);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((UnkA *)D_800EC2A0_player.model)->vertCount);
         Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, &D_800EC2A0_player);
     }
 }

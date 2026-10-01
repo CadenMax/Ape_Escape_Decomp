@@ -1,16 +1,16 @@
 #include "ctx.h"
 
 typedef struct {
-    s32 unk0;
-    u16 unk4;
+    s32 xy;                             // 0x00 direction vx and vy as one word
+    u16 z;                              // 0x04 direction vz
 } Arg0Struct;
 
 typedef struct {
     u8 pad[0xD8];
-    s32 unkD8;
-    u16 unkDC;
-    s16 unkDE;
-    u32 unkE0;
+    s32 pushDirXY;                      // 0xD8 pushDir.vx and .vy as one word
+    u16 pushDirZ;                       // 0xDC pushDir.vz
+    s16 pushTimer;                      // 0xDE pushDir.pad, the push timer
+    u32 flags;                          // 0xE0 Player.flags (|= 8: push)
 } Struct1;
 
 extern s32 D_800EC378_playerPushDir;
@@ -26,11 +26,11 @@ void Player_SetPush_80066F4C(Arg0Struct *dir, s32 timer) {
     v1 = v1 - 0xD8;
     s1 = (Struct1 *) v1;
 
-    dirXY = dir->unk0;
-    dirZ = dir->unk4;
-    s1->unkDE = timer;
+    dirXY = dir->xy;
+    dirZ = dir->z;
+    s1->pushTimer = timer;
     D_800EC378_playerPushDir = dirXY;
-    s1->unkDC = dirZ;
-    s1->unkE0 |= 8;
+    s1->pushDirZ = dirZ;
+    s1->flags |= 8;
     Player_PushEffect_8006CEFC(dirZ, timer, dirXY);
 }

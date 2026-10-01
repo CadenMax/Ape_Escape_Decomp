@@ -8,7 +8,7 @@ typedef struct Vec8 {
 } Vec8;
 
 typedef struct {
-    u8 unk0;
+    u8 timer;                           // 0x00 frames left of the capture effect (0x1E at start, 0 = idle)
     u8 pad1[3];
     Vec8 pos;
 } StateAE40;
@@ -36,7 +36,7 @@ void Capture_UpdateEffects_8006C734(void) {
     s32 timer;
     s32 i;
 
-    timer = D_800BAE40_captureFx.unk0;
+    timer = D_800BAE40_captureFx.timer;
     if (timer == 0) {
         return;
     }
@@ -81,5 +81,5 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x3C);
     }
     timer--;
-    D_800BAE40_captureFx.unk0 = timer;
+    D_800BAE40_captureFx.timer = timer;
 }

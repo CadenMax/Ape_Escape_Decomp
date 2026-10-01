@@ -4,13 +4,13 @@
 
 typedef struct Scratch {
     u8 pad0[0x48];
-    PlayerAnimState *unk48;
-    s32 unk4C;
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
+    PlayerAnimState *states;            // 0x48 current state table (PlayerAnimSet.states of set 0 below state 0x80, else of the held gadget's set)
+    s32 transitions;                    // 0x4C held gadget's transition list (PlayerAnimSet.transitions)
+    s32 script;                         // 0x50 held gadget's state script (PlayerAnimSet.script)
+    s32 held;                           // 0x54 copy of Pad.held (0 or masked while input is blocked)
+    s32 changed;                        // 0x58 copy of Pad.changed; held & changed = newly pressed
     u8 pad5C[0x80 - 0x5C];
-    s32 unk80;
+    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.unk815A == 0xB, no cookies), else 0
 } Scratch;
 
 extern Player D_800EC2A0_player;
@@ -41,9 +41,9 @@ void Player_UpdateClimb_80067D0C(void) {
     } else {
         r = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
-    sc->unk48 = r;
-    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+    sc->states = r;
+    sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+    sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     t = D_800EC2A0_player.climbX - D_800EC2A0_player.targetDir.vx / 128;
     if (D_800EC2A0_player.posX != t) {
         D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
@@ -53,7 +53,7 @@ void Player_UpdateClimb_80067D0C(void) {
         D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ + t) / 2;
     }
     D_800EC2A0_player.animFrame++;
-    if (sc->unk80 == 0) {
+    if (sc->padMasked == 0) {
         dy = -D_800E5483_padStickLeftY / 8;
     } else {
         dy = 0;
@@ -105,7 +105,7 @@ void Player_UpdateClimb_80067D0C(void) {
             p->posY = p->climbY - p->climbHeight;
         }
         if (dy == 0) {
-            v = D_800EC2A0_player.animFrame - sc->unk48[D_800EC2A0_player.state].start;
+            v = D_800EC2A0_player.animFrame - sc->states[D_800EC2A0_player.state].start;
             if (v == 5 || v == 0xF) {
                 Player_SetState_80064268(0x39);
             }
@@ -116,8 +116,8 @@ void Player_UpdateClimb_80067D0C(void) {
         break;
     }
     Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
-    Player_CheckTransitions_80064A38(sc->unk4C);
-    if (sc->unk80 == 0) {
+    Player_CheckTransitions_80064A38(sc->transitions);
+    if (sc->padMasked == 0) {
         if (D_800E53E0_pad.stick.b[2] >= 0x79) {
             func_800300D0(&D_800AE880_rotY10Neg, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
@@ -127,11 +127,11 @@ void Player_UpdateClimb_80067D0C(void) {
     }
     Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);
     p = &D_800EC2A0_player;
-    if (p->animFrame < sc->unk48[p->state].start) {
-        p->animFrame = sc->unk48[p->state].end;
+    if (p->animFrame < sc->states[p->state].start) {
+        p->animFrame = sc->states[p->state].end;
     }
-    if (p->animFrame > sc->unk48[p->state].end) {
-        p->animFrame = sc->unk48[p->state].start;
+    if (p->animFrame > sc->states[p->state].end) {
+        p->animFrame = sc->states[p->state].start;
     }
     if (p->posY < p->climbY - p->climbHeight) {
         p->posY = p->climbY - p->climbHeight;
@@ -139,7 +139,7 @@ void Player_UpdateClimb_80067D0C(void) {
     if (p->climbY < p->posY) {
         p->posY = p->climbY;
     }
-    if ((sc->unk54 & sc->unk58 & 0xA) && D_800EC2A0_player.state != 0x38) {
+    if ((sc->held & sc->changed & 0xA) && D_800EC2A0_player.state != 0x38) {
         Player_SetState_80064268(8);
         D_800EC2A0_player.posX -= D_800EC2A0_player.dir.vx / 32;
         D_800EC2A0_player.posZ -= D_800EC2A0_player.dir.vz / 32;

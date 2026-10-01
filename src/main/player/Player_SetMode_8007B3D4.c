@@ -9,8 +9,8 @@
 
 typedef struct {
     u8 pad0[0x80];
-    s32 unk80;
-    s16 unk84;
+    s32 file;                           // 0x80 the 0xA000-byte buffer the idle animation file is read into
+    s16 savedGadget;                    // 0x84 heldGadget when mode 10 started; restored when it ends
 } Unk4E30;
 
 extern Game D_800EC410_game;
@@ -147,7 +147,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         case 10:
             D_800EC410_game.playerMode = mode;
             c9 = &D_800EC2A0_player;
-            D_800B4E30_idleAnim->unk84 = c9->heldGadget;
+            D_800B4E30_idleAnim->savedGadget = c9->heldGadget;
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
             c9->state = 0x80;
             c9->animFrame = 0;
@@ -157,7 +157,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             if (D_800E6990_cameraCtl.lookMode == 1) {
                 D_800E6990_cameraCtl.lookMode = 0;
             }
-            Player_SetIdleAnim_80032AFC(D_800B4E30_idleAnim->unk80);
+            Player_SetIdleAnim_80032AFC(D_800B4E30_idleAnim->file);
             break;
         case 9:
             D_800EC410_game.playerMode = mode;
@@ -275,8 +275,8 @@ void Player_SetMode_8007B3D4(s32 mode) {
         break;
     case 10:
         D_800EC410_game.playerMode = mode;
-        Gadget_Switch_8007ACC4(D_800B4E30_idleAnim->unk84, -1);
-        Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->unk80);
+        Gadget_Switch_8007ACC4(D_800B4E30_idleAnim->savedGadget, -1);
+        Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->file);
         Mem_Sfree_8008C144(D_800B4E30_idleAnim);
         Player_SetIdleAnim_80032AFC(0);
         Player_SetState_80064268(0);

@@ -3,15 +3,15 @@
 #include "game.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
+    s32 x;                              // 0x00 position x (Spike, Game.cameraAt)
+    s32 y;                              // 0x04 position y (ground probe height)
+    s32 z;                              // 0x08 position z
+    s32 eyeX;                           // 0x0C camera eye x (Game.cameraEye)
+    s32 eyeY;                           // 0x10 camera eye y
+    s32 eyeZ;                           // 0x14 camera eye z
+    s32 dirX;                           // 0x18 facing x (normalised into Player.dir)
+    s32 dirY;                           // 0x1C facing y
+    s32 dirZ;                           // 0x20 facing z
     s32 unk24;
 } Struct80010C3C;
 
@@ -37,15 +37,15 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     s16 temp;
 
     Room_GetEntrance_80010C3C(D_800EC410_game.room, D_800EC410_game.entrance, &entrance);
-    D_800EC410_game.cameraEye.vx = entrance.unkC;
-    D_800EC410_game.cameraEye.vy = entrance.unk10;
-    D_800EC410_game.cameraEye.vz = entrance.unk14;
-    D_800EC410_game.cameraAt.vx = entrance.unk0;
-    D_800EC410_game.cameraAt.vy = entrance.unk4;
-    D_800EC410_game.cameraAt.vz = entrance.unk8;
-    D_800EC2A0_player.rootTrans[0] = D_800EC2A0_player.posX = entrance.unk0;
-    D_800EC2A0_player.rootTrans[2] = D_800EC2A0_player.posZ = entrance.unk8;
-    temp = Ground_GetHeight_80043420(entrance.unk0, entrance.unk4, entrance.unk8);
+    D_800EC410_game.cameraEye.vx = entrance.eyeX;
+    D_800EC410_game.cameraEye.vy = entrance.eyeY;
+    D_800EC410_game.cameraEye.vz = entrance.eyeZ;
+    D_800EC410_game.cameraAt.vx = entrance.x;
+    D_800EC410_game.cameraAt.vy = entrance.y;
+    D_800EC410_game.cameraAt.vz = entrance.z;
+    D_800EC2A0_player.rootTrans[0] = D_800EC2A0_player.posX = entrance.x;
+    D_800EC2A0_player.rootTrans[2] = D_800EC2A0_player.posZ = entrance.z;
+    temp = Ground_GetHeight_80043420(entrance.x, entrance.y, entrance.z);
     D_800EC2A0_player.rootTrans[1] = temp;
     D_800EC2A0_player.groundY = temp;
     D_800EC2A0_player.posY = temp;
@@ -66,9 +66,9 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.floorObj = -1;
     D_800EC2A0_player.unk102 = 0;
     D_800EC2A0_player.animData = D_800EC410_game.playerAnim;
-    dir.x = entrance.unk18;
-    dir.y = entrance.unk1C;
-    dir.z = entrance.unk20;
+    dir.x = entrance.dirX;
+    dir.y = entrance.dirY;
+    dir.z = entrance.dirZ;
     func_80030200(&dir, &dir);
     D_800EC2A0_player.up.vy = 0x1000;
     D_800EC2A0_player.up.vx = 0;

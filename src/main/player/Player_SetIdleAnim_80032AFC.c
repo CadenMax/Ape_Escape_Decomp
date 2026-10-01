@@ -4,26 +4,26 @@
 typedef struct UnkHeader {
     u16 unk0;
     u16 unk2;
-    u16 unk4;
+    u16 framesOfs;                      // 0x04 word offset of the frame data
     u16 unk6;
-    u16 unk8;
+    u16 statesOfs;                      // 0x08 word offset of the state table
     u16 unkA;
-    u16 unkC;
+    u16 transitionsOfs;                 // 0x0C word offset of the transition list
     u16 unkE;
-    u16 unk10;
+    u16 scriptOfs;                      // 0x10 word offset of the state script
     u16 unk12;
-    u16 unk14;
+    u16 modelOfs;                       // 0x14 word offset of the model data
     u16 unk16;
-    u16 unk18;
+    u16 animDataOfs;                    // 0x18 word offset of the object's animation data
 } UnkHeader;
 
 typedef struct UnkB4E30 {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-    void *unkC;
-    u8 unk10[0x18];
-    void *unk28;
+    void *frames;                       // 0x00 animation frame data (PlayerAnimSet.frames; copied to Player.animData)
+    void *states;                       // 0x04 state table (PlayerAnimSet.states)
+    void *transitions;                  // 0x08 transition list (PlayerAnimSet.transitions)
+    void *script;                       // 0x0C state script (PlayerAnimSet.script)
+    u8 obj[0x18];                       // 0x10 start of the idle model's object header (model at +0x10, boneMats +0x24, animData +0x28, pos +0x34, animFrame +0x6C)
+    void *animData;                     // 0x28 object +0x18: animation data
 } UnkB4E30;
 
 extern UnkB4E30 *D_800B4E30_idleAnim;
@@ -44,18 +44,18 @@ void Player_SetIdleAnim_80032AFC(UnkHeader *file) {
         return;
     }
 
-    temp = (u32 *)file + file->unk4;
-    D_800B4E30_idleAnim->unk0 = temp;
+    temp = (u32 *)file + file->framesOfs;
+    D_800B4E30_idleAnim->frames = temp;
     D_800F4EA0_playerAnimSets[10].frames = (s32)temp;
-    temp = (u32 *)file + file->unk8;
-    D_800B4E30_idleAnim->unk4 = temp;
+    temp = (u32 *)file + file->statesOfs;
+    D_800B4E30_idleAnim->states = temp;
     D_800F4EA0_playerAnimSets[10].states = temp;
-    temp = (u32 *)file + file->unkC;
-    D_800B4E30_idleAnim->unk8 = temp;
+    temp = (u32 *)file + file->transitionsOfs;
+    D_800B4E30_idleAnim->transitions = temp;
     D_800F4EA0_playerAnimSets[10].transitions = (s32)temp;
-    temp = (u32 *)file + file->unk10;
-    D_800B4E30_idleAnim->unkC = temp;
+    temp = (u32 *)file + file->scriptOfs;
+    D_800B4E30_idleAnim->script = temp;
     D_800F4EA0_playerAnimSets[10].script = (s32)temp;
-    Model_Bind_80015AE0(D_800B4E30_idleAnim->unk10, (u32 *)file + file->unk14);
-    D_800B4E30_idleAnim->unk28 = (u32 *)file + file->unk18;
+    Model_Bind_80015AE0(D_800B4E30_idleAnim->obj, (u32 *)file + file->modelOfs);
+    D_800B4E30_idleAnim->animData = (u32 *)file + file->animDataOfs;
 }

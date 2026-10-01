@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 pad0[0x48];
-    PlayerAnimState *unk48;
+    PlayerAnimState *states;            // 0x48 current state table (PlayerAnimSet.states of set 0 below state 0x80, else of the held gadget's set)
 } Scratch64268;
 
 extern Player D_800EC2A0_player;
@@ -32,7 +32,7 @@ void Player_SetState_80064268(s32 newState) {
     } else {
         p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
-    sp->unk48 = p;
+    sp->states = p;
 
     if ((newState == 0 && D_800EC2A0_player.state != 0 &&
          D_800EC2A0_player.animFrame != p[D_800EC2A0_player.state & 0x7F].end + 1) ||
@@ -46,13 +46,13 @@ void Player_SetState_80064268(s32 newState) {
     }
 
     if (newState < 0x80) {
-        sp->unk48 = D_800F4EA4_playerStateTable;
+        sp->states = D_800F4EA4_playerStateTable;
     } else {
-        sp->unk48 = D_800F4EA0_playerAnimSets[D_800EC392_heldGadget + 1].states;
+        sp->states = D_800F4EA0_playerAnimSets[D_800EC392_heldGadget + 1].states;
     }
 
     D_800EC2A0_player.state = newState;
-    D_800EC2A0_player.animFrame = sp->unk48[newState % 0x80].start;
+    D_800EC2A0_player.animFrame = sp->states[newState % 0x80].start;
 
     if (newState < 0x80) {
         D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[0].frames;
@@ -60,6 +60,6 @@ void Player_SetState_80064268(s32 newState) {
         D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].frames;
     }
 
-    temp = sp->unk48[D_800EC2A0_player.state & 0x7F].flags;
+    temp = sp->states[D_800EC2A0_player.state & 0x7F].flags;
     D_800EC2A0_player.stateFlags = ((temp >> 24) & 0xF) | ((temp >> 28) << 4);
 }

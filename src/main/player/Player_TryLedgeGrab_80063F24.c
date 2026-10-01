@@ -3,11 +3,11 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
+    s16 source;                         // 0x00 -1 none, 0 grid node, 1 room object
+    s16 index;                          // 0x02 index of the room object or grid node
+    u16 shape;                          // 0x04 shape word
+    u16 kind;                           // 0x06 RoomObj.kind, 0 for a node
+    u16 colFlags;                       // 0x08 colFlags
 } ScratchB;
 
 typedef struct {
@@ -92,13 +92,13 @@ void Player_TryLedgeGrab_80063F24(void) {
     if (*(s32 *)&D_800EC2A0_player.slopeX != 0) {
         return;
     }
-    if (sp->unk0 < 0) {
+    if (sp->source < 0) {
         return;
     }
-    if (sp->unk8 & 0x4000) {
+    if (sp->colFlags & 0x4000) {
         return;
     }
-    id = sp->unk4 & 0xFF;
+    id = sp->shape & 0xFF;
     if (id == 0x24) {
         return;
     }
@@ -111,7 +111,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     if (id == 0x54) {
         return;
     }
-    if ((sp->unk6 & 0xFF) == 0xA) {
+    if ((sp->kind & 0xFF) == 0xA) {
         return;
     }
     if (Collision_QuerySurface_80078CFC(0, &box, &hit) >= 0) {

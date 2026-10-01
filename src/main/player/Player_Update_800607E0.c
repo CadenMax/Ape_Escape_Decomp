@@ -9,12 +9,12 @@
 #include "gadget.h"
 
 typedef struct Anim {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // 0x00 first frame (PlayerAnimState.start)
+    u16 end;                            // 0x02 last frame (PlayerAnimState.end)
     union {
         u32 w;
         u8 b[4];
-    } unk4;
+    } flags;                            // 0x04 behaviour word (PlayerAnimState.flags), read as bytes
 } Anim;
 
 typedef struct Sub4 {
@@ -30,92 +30,92 @@ typedef struct Struct10 {
 
 typedef struct Struct28 {
     Sub4 unk0;
-    s32 unk4;
-    u32 unk8;
+    s32 dest;                           // 0x04 read destination (the idle animation buffer)
+    u32 count;                          // 0x08 sectors to read (0x14 = 0xA000 bytes, the buffer size)
 } Struct28;
 
 
 typedef struct Scratch {
-    SVECTOR unk0;
-    SVECTOR unk8;
+    SVECTOR moveDiff;                   // 0x00 (moveX - prevVelX, 0, moveZ - prevVelZ), normalised in place; a length > 0x100 quarters moveX / moveZ
+    SVECTOR newDir;                     // 0x08 this frame's facing: starts as dir, changed per the state's turn mode (state flags & 0xF), then normalised into Player.dir
     SVECTOR unk10;
     u8 pad18[0x10];
     MATRIX unk28;
-    Anim *unk48;
-    s32 unk4C;
-    s32 unk50;
-    u32 unk54;
-    u32 unk58;
-    u16 unk5C;
-    u16 unk5E;
+    Anim *states;                       // 0x48 current state table (PlayerAnimSet.states of set 0 below state 0x80, else of the held gadget's set)
+    s32 transitions;                    // 0x4C held gadget's transition list (PlayerAnimSet.transitions)
+    s32 script;                         // 0x50 held gadget's state script (PlayerAnimSet.script)
+    u32 held;                           // 0x54 copy of Pad.held (0 or masked while input is blocked)
+    u32 changed;                        // 0x58 copy of Pad.changed; held & changed = newly pressed
+    u16 leftState;                      // 0x5C copy of Pad.state.s.left: 0 idle, 2 / 4 / 8 by leftMag
+    u16 rightState;                     // 0x5E copy of Pad.state.s.right: 0 idle, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
     u16 unk60;
-    u16 unk62;
-    u16 unk64;
-    u16 unk66;
-    s32 unk68;
-    s32 unk6C;
-    u16 unk70;
-    u16 unk72;
-    u16 unk74;
-    u16 unk76;
-    u16 unk78;
+    u16 rightFlick;                     // 0x62 copy of Pad.rightFlick (flick bits 4 / 8 raised this frame)
+    u16 leftMag;                        // 0x64 copy of Pad.leftMag (0-127)
+    u16 rightMag;                       // 0x66 copy of Pad.rightMag (0-127)
+    s32 rightTurn;                      // 0x68 copy of Pad.rightTurn
+    s32 leftTurn;                       // 0x6C copy of Pad.leftTurn
+    u16 rightFwd;                       // 0x70 copy of Pad.rightFwd (right stick along the facing; 0x1000 while blocked)
+    u16 rightSide;                      // 0x72 copy of Pad.rightSide (right stick across the facing)
+    u16 leftFwd;                        // 0x74 copy of Pad.leftFwd (left stick along the facing; 0x1000 while blocked)
+    u16 leftSide;                       // 0x76 copy of Pad.leftSide
+    u16 rightSpin;                      // 0x78 copy of Pad.rightSpin (signed spin score)
     u16 unk7A;
-    u16 unk7C;
-    u16 unk7E;
-    s32 unk80;
+    u16 rightTravel;                    // 0x7C copy of Pad.rightTravel (right stick shaking)
+    u16 leftTravel;                     // 0x7E copy of Pad.leftTravel
+    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.unk815A == 0xB, no cookies), else 0
 } Scratch;
 
 typedef struct Snd {
     u8 pad0[0x80];
-    s32 unk80;
+    s32 file;                           // 0x80 the 0xA000-byte buffer the idle animation file is read into
     u8 pad84[2];
-    u16 unk86;
+    u16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
 } Snd;
 
 typedef struct Lim {
-    s32 unk0;
-    s32 unk4;
+    s32 maxDeltaSettled;                // 0x00 Player_LimitVelChangeXZ limit while velSettled is 1
+    s32 maxDeltaUnsettled;              // 0x04 Player_LimitVelChangeXZ limit while velSettled is 0 (or the slope exceeds settleSlope); velSettled becomes 1 once it no longer clamps
     u8 pad8[2];
-    s16 unkA;
+    s16 slideSlope;                     // 0x0A |slopeX| or |slopeZ| above it starts a slide (Player_StartSlide), tested when just landed (flags & 0x4000000) or surface == -1
     u8 padC[2];
-    s16 unkE;
+    s16 settleSlope;                    // 0x0E |slope| above it clears velSettled and keeps the slope adding to the velocity
 } Lim;
 
 typedef struct Eff {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 shape position x
+    s32 y;                              // 0x04 shape position y
+    s32 z;                              // 0x08 shape position z
     u8 padC[0xC];
     SVECTOR unk18;
-    s16 unk20;
+    s16 radius;                         // 0x20 shape radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 shape flags (CollisionShape.flags)
 } Eff;
 
 typedef struct Ptr2C {
     u8 pad0[0x2C];
-    s32 unk2C;
+    s32 contact;                        // 0x2C contact word: nonzero = the shape touched something this frame (CollisionShape.contact)
 } Ptr2C;
 
 typedef struct Spad3D4 {
     u8 pad0[0xA];
-    u16 unkA;
+    u16 y;                              // 0x0A area box y, its base (y grows down: the top is y - sizeY)
     u8 padC[4];
-    u16 unk10;
+    u16 sizeY;                          // 0x10 area box height (the top is y - sizeY)
 } Spad3D4;
 
 typedef struct Spad3F0 {
     u8 pad0[8];
-    u16 unk8;
+    u16 colFlags;                       // 0x08 colFlags of the floor under Spike
 } Spad3F0;
 
 typedef struct Unk721D0 {
-    u16 unk0;
+    u16 x;                              // 0x00 shape position x
     u8 pad2[2];
-    u16 unk4;
+    u16 y;                              // 0x04 shape position y
     u8 pad6[2];
-    u16 unk8;
+    u16 z;                              // 0x08 shape position z
 } Unk721D0;
 
 extern int abs(int);
@@ -234,7 +234,7 @@ void Player_Update_800607E0(void) {
                     s32 k;
                     h = Mem_Smalloc_8008C17C(0xA000);
                     D_800B4E30_idleAnim = (Snd *)Mem_Smalloc_8008C17C(0x88);
-                    D_800B4E30_idleAnim->unk80 = (s32)h;
+                    D_800B4E30_idleAnim->file = (s32)h;
                     Cd_FilePos_80012C0C(&s38, 0x13);
                     base = func_80025D84(&s38);
                     do {} while (0);
@@ -243,12 +243,12 @@ void Player_Update_800607E0(void) {
                         k = (k + 1) % 8;
                     }
                     D_800EC410_game.lastIdleAnim = k;
-                    D_800B4E30_idleAnim->unk86 = k;
+                    D_800B4E30_idleAnim->variant = k;
                     func_80025C80(base + k * 20, (u8 *)&s28);
                     s50[0] = 0x80;
                     Cd_Queue_80012360(0xE, s50, D_800E3950_cd.result, 0);
-                    s28.unk4 = D_800B4E30_idleAnim->unk80;
-                    s28.unk8 = 0x14;
+                    s28.dest = D_800B4E30_idleAnim->file;
+                    s28.count = 0x14;
                     Cd_Queue_80012360(2, &s28, D_800E3950_cd.result, 0);
                     Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.result, (s32)&D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
@@ -260,7 +260,7 @@ void Player_Update_800607E0(void) {
         } else {
             D_800EC2A0_player.idleTimer = 0;
             if (D_800EC2A0_player.idleAnimReady) {
-                Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->unk80);
+                Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->file);
                 Mem_Sfree_8008C144(D_800B4E30_idleAnim);
                 Player_SetIdleAnim_80032AFC(0);
             }
@@ -270,65 +270,65 @@ void Player_Update_800607E0(void) {
     if (D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
         D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
         if (D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
-            sc->unk54 = 0;
-            sc->unk58 = 0;
+            sc->held = 0;
+            sc->changed = 0;
         } else {
             if (D_800E6990_cameraCtl.lookMode == 1) {
-                sc->unk54 = D_800E53E0_pad.held & 0xFA;
-                sc->unk58 = D_800E53E0_pad.changed;
+                sc->held = D_800E53E0_pad.held & 0xFA;
+                sc->changed = D_800E53E0_pad.changed;
             }
             if (D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1) {
-                sc->unk54 = D_800E53E0_pad.held & 0x2F0;
-                sc->unk58 = D_800E53E0_pad.changed;
+                sc->held = D_800E53E0_pad.held & 0x2F0;
+                sc->changed = D_800E53E0_pad.changed;
             }
         }
-        sc->unk5C = 0;
-        sc->unk64 = 0;
+        sc->leftState = 0;
+        sc->leftMag = 0;
         if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410_game.unk815A != 0xB) {
-            sc->unk5E = D_800E53E0_pad.state.s.right;
-            sc->unk66 = D_800E53E0_pad.rightMag;
+            sc->rightState = D_800E53E0_pad.state.s.right;
+            sc->rightMag = D_800E53E0_pad.rightMag;
         } else {
-            sc->unk5E = 0;
-            sc->unk66 = 0;
+            sc->rightState = 0;
+            sc->rightMag = 0;
         }
-        sc->unk70 = 0x1000;
-        sc->unk74 = 0x1000;
+        sc->rightFwd = 0x1000;
+        sc->leftFwd = 0x1000;
         sc->unk60 = 0;
-        sc->unk62 = 0;
-        sc->unk68 = 0;
-        sc->unk6C = 0;
-        sc->unk72 = 0;
-        sc->unk76 = 0;
-        sc->unk78 = 0;
+        sc->rightFlick = 0;
+        sc->rightTurn = 0;
+        sc->leftTurn = 0;
+        sc->rightSide = 0;
+        sc->leftSide = 0;
+        sc->rightSpin = 0;
         sc->unk7A = 0;
-        sc->unk7C = 0;
-        sc->unk7E = 0;
-        sc->unk80 = 1;
+        sc->rightTravel = 0;
+        sc->leftTravel = 0;
+        sc->padMasked = 1;
     } else {
-        sc->unk54 = D_800E53E0_pad.held;
-        sc->unk58 = D_800E53E0_pad.changed;
-        sc->unk5C = D_800E53E0_pad.state.s.left;
-        sc->unk5E = D_800E53E0_pad.state.s.right;
+        sc->held = D_800E53E0_pad.held;
+        sc->changed = D_800E53E0_pad.changed;
+        sc->leftState = D_800E53E0_pad.state.s.left;
+        sc->rightState = D_800E53E0_pad.state.s.right;
         sc->unk60 = D_800E53E0_pad.unk17C;
-        sc->unk62 = D_800E53E0_pad.rightFlick;
-        sc->unk64 = D_800E53E0_pad.leftMag;
-        sc->unk66 = D_800E53E0_pad.rightMag;
-        sc->unk68 = D_800E53E0_pad.rightTurn;
-        sc->unk6C = D_800E53E0_pad.leftTurn;
-        sc->unk72 = D_800E53E0_pad.rightSide;
-        sc->unk70 = D_800E53E0_pad.rightFwd;
-        sc->unk76 = D_800E53E0_pad.leftSide;
-        sc->unk74 = D_800E53E0_pad.leftFwd;
-        sc->unk78 = D_800E53E0_pad.rightSpin;
+        sc->rightFlick = D_800E53E0_pad.rightFlick;
+        sc->leftMag = D_800E53E0_pad.leftMag;
+        sc->rightMag = D_800E53E0_pad.rightMag;
+        sc->rightTurn = D_800E53E0_pad.rightTurn;
+        sc->leftTurn = D_800E53E0_pad.leftTurn;
+        sc->rightSide = D_800E53E0_pad.rightSide;
+        sc->rightFwd = D_800E53E0_pad.rightFwd;
+        sc->leftSide = D_800E53E0_pad.leftSide;
+        sc->leftFwd = D_800E53E0_pad.leftFwd;
+        sc->rightSpin = D_800E53E0_pad.rightSpin;
         sc->unk7A = D_800E53E0_pad.unk1B6;
-        sc->unk7C = D_800E53E0_pad.rightTravel;
-        sc->unk80 = 0;
-        sc->unk7E = D_800E53E0_pad.leftTravel;
+        sc->rightTravel = D_800E53E0_pad.rightTravel;
+        sc->padMasked = 0;
+        sc->leftTravel = D_800E53E0_pad.leftTravel;
     }
 
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
-    sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+    sc->states = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+    sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+    sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
         D_800EC2A0_player.onGround = 0;
@@ -339,9 +339,9 @@ void Player_Update_800607E0(void) {
     if (((u32)D_800EC2A0_player.contact >> 28) == 8) {
         SVECTOR s28;
         Unk721D0 *t = Collision_GetShape_800721D0((s16)D_800EC2A0_player.contact);
-        s28.vx = t->unk0;
-        s28.vy = t->unk4 - 0x80;
-        s28.vz = t->unk8;
+        s28.vx = t->x;
+        s28.vy = t->y - 0x80;
+        s28.vz = t->z;
         if (Game_NoQuitPending_8005DD14()) {
             if (D_800EC410_game.room == 0x57) {
                 Game_Transition_8005D130(0x21, D_800EC410_game.room, D_800EC410_game.entrance);
@@ -426,10 +426,10 @@ void Player_Update_800607E0(void) {
         goto L613A0;
     }
 
-    sc->unk0.vy = 0;
-    sc->unk0.vx = D_800EC2A0_player.moveX - D_800EC2A0_player.prevVelX;
-    sc->unk0.vz = D_800EC2A0_player.moveZ - D_800EC2A0_player.prevVelZ;
-    if (func_80030200(&sc->unk0, &sc->unk0) > 0x100) {
+    sc->moveDiff.vy = 0;
+    sc->moveDiff.vx = D_800EC2A0_player.moveX - D_800EC2A0_player.prevVelX;
+    sc->moveDiff.vz = D_800EC2A0_player.moveZ - D_800EC2A0_player.prevVelZ;
+    if (func_80030200(&sc->moveDiff, &sc->moveDiff) > 0x100) {
         D_800EC2A0_player.moveX /= 4;
         D_800EC2A0_player.moveZ /= 4;
     }
@@ -481,8 +481,8 @@ L613A4:
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     if ((D_800EC2A0_player.area >> 12) == 1) {
         Spad3D4 *q = (Spad3D4 *)0x1F8003D4;
-        D_800EC2A0_player.unk13E = q->unkA;
-        D_800EC2A0_player.waterY = q->unkA - q->unk10;
+        D_800EC2A0_player.unk13E = q->y;
+        D_800EC2A0_player.waterY = q->y - q->sizeY;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0x100 && D_800EC2A0_player.cookies > 0) {
             HudPanels *r = &D_800F4E70_hudPanels;
             s32 t = r->oxygen;
@@ -559,41 +559,41 @@ L613A4:
     D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
     D_800EC2A0_player.accelX = D_800EC2A0_player.accelY = D_800EC2A0_player.accelZ = D_800EC2A0_player.velX = D_800EC2A0_player.velZ = 0;
     if (Gadget_SwitchOnPress_800679D4()) {
-        sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
-        sc->unk4C = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
-        sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+        sc->states = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+        sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
+        sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
         if (D_800EC2A0_player.state >= 0x80) {
             Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
     }
-    a = sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.w & 0xF;
-    sc->unk8 = D_800EC2A0_player.dir;
+    a = sc->states[D_800EC2A0_player.state & 0x7F].flags.w & 0xF;
+    sc->newDir = D_800EC2A0_player.dir;
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
         switch (a) {
         case 0:
-            if (sc->unk5C) {
-                sc->unk8 = D_800E53E0_pad.leftWorld;
-                if (sc->unk8.vx == 0 && sc->unk8.vz == 0) {
-                    sc->unk8 = D_800EC2A0_player.dir;
+            if (sc->leftState) {
+                sc->newDir = D_800E53E0_pad.leftWorld;
+                if (sc->newDir.vx == 0 && sc->newDir.vz == 0) {
+                    sc->newDir = D_800EC2A0_player.dir;
                 }
             }
             break;
         case 1:
-            if (sc->unk5C) {
+            if (sc->leftState) {
                 sc->unk10 = D_800E53E0_pad.leftWorld;
-                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->newDir, 0x71);
             }
             break;
         case 2:
-            if (sc->unk5C) {
+            if (sc->leftState) {
                 sc->unk10 = D_800E53E0_pad.leftWorld;
-                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->newDir, 0x155);
             }
             break;
         case 4:
-            if (sc->unk5C) {
+            if (sc->leftState) {
                 sc->unk10 = D_800E53E0_pad.leftWorld;
-                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x71);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->newDir, 0x71);
             }
             {
             s32 t;
@@ -620,7 +620,7 @@ L613A4:
             sc->unk10.vx = 0;
             sc->unk10.vy = func_8002FB70(D_800EC2A0_player.swimPitch);
             sc->unk10.vz = -func_8002FC40(D_800EC2A0_player.swimPitch);
-            Matrix_FromDirXZ_80014824(&sc->unk8, &sc->unk28);
+            Matrix_FromDirXZ_80014824(&sc->newDir, &sc->unk28);
             func_800300D0(&sc->unk28, &sc->unk10, &D_800EC2A0_player.swimDir);
             break;
         case 5:
@@ -628,52 +628,52 @@ L613A4:
                 sc->unk10.vy = 0;
                 sc->unk10.vx = -D_800E53E0_pad.rightWorld.vx;
                 sc->unk10.vz = -D_800E53E0_pad.rightWorld.vz;
-                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x38);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->newDir, 0x38);
             }
             break;
         case 6:
-            if (sc->unk5E) {
+            if (sc->rightState) {
                 sc->unk10 = D_800E53E0_pad.rightWorld;
-                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->unk8, 0x155);
+                Vec_TurnTowardXZ_80066CF0(&sc->unk10, &sc->newDir, 0x155);
             }
             break;
         case 7:
             Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);
-            sc->unk8 = D_800EC2A0_player.dir;
+            sc->newDir = D_800EC2A0_player.dir;
             break;
         case 8:
-            func_800300D0(&D_800AE820_rotY30Pos, &D_800EC2A0_player.dir, &sc->unk8);
+            func_800300D0(&D_800AE820_rotY30Pos, &D_800EC2A0_player.dir, &sc->newDir);
             break;
         case 9:
-            func_800300D0(&D_800AE840_rotY30Neg, &D_800EC2A0_player.dir, &sc->unk8);
+            func_800300D0(&D_800AE840_rotY30Neg, &D_800EC2A0_player.dir, &sc->newDir);
             break;
         case 10:
-            if (sc->unk8.vx >= 0x800) {
-                sc->unk8.vx = 0x1000;
-            } else if (sc->unk8.vx < -0x7FF) {
-                sc->unk8.vx = -0x1000;
+            if (sc->newDir.vx >= 0x800) {
+                sc->newDir.vx = 0x1000;
+            } else if (sc->newDir.vx < -0x7FF) {
+                sc->newDir.vx = -0x1000;
             } else {
-                sc->unk8.vx = 0;
+                sc->newDir.vx = 0;
             }
-            if (sc->unk8.vz >= 0x800) {
-                sc->unk8.vz = 0x1000;
-            } else if (sc->unk8.vz < -0x7FF) {
-                sc->unk8.vz = -0x1000;
+            if (sc->newDir.vz >= 0x800) {
+                sc->newDir.vz = 0x1000;
+            } else if (sc->newDir.vz < -0x7FF) {
+                sc->newDir.vz = -0x1000;
             } else {
-                sc->unk8.vz = 0;
+                sc->newDir.vz = 0;
             }
-            func_80030200(&sc->unk8, &sc->unk8);
+            func_80030200(&sc->newDir, &sc->newDir);
             break;
         }
     }
-    func_80030200(&sc->unk8, &D_800EC2A0_player.dir);
+    func_80030200(&sc->newDir, &D_800EC2A0_player.dir);
     Player_SwapStateForGadget_80067A7C();
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
         D_800EC2A0_player.velZ = 0;
         D_800EC2A0_player.velX = 0;
         D_800EC2A0_player.animFrame++;
     } else {
-        switch (sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.b[1]) {
+        switch (sc->states[D_800EC2A0_player.state & 0x7F].flags.b[1]) {
         case 0:
             D_800EC2A0_player.velZ = 0;
             D_800EC2A0_player.velX = 0;
@@ -686,15 +686,15 @@ L613A4:
             D_800EC2A0_player.animFrame++;
             break;
         case 2:
-            D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx / 2 * sc->unk64 >> 2;
-            D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz / 2 * sc->unk64 >> 2;
+            D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx / 2 * sc->leftMag >> 2;
+            D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz / 2 * sc->leftMag >> 2;
             D_800EC2A0_player.animFrame++;
             break;
         case 3:
             if (D_800E53E0_pad.state.s.left != 0) {
                 if (D_800E53E0_pad.leftFwd > 0) {
-                    D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->unk64 / 8;
-                    D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->unk64 / 8;
+                    D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->leftMag / 8;
+                    D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->leftMag / 8;
                 } else {
                     D_800EC2A0_player.velX = 0;
                     D_800EC2A0_player.velZ = 0;
@@ -710,13 +710,13 @@ L613A4:
             }
             break;
         case 4:
-            D_800EC2A0_player.velX = (D_800EC2A0_player.dir.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
-            D_800EC2A0_player.velZ = (D_800EC2A0_player.dir.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velX = (D_800EC2A0_player.dir.vx * sc->leftMag >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velZ = (D_800EC2A0_player.dir.vz * sc->leftMag >> 7) * D_800EC0F4_runsp >> 5;
             D_800EC2A0_player.animFrame++;
             break;
         case 5:
-            D_800EC2A0_player.velX = sc->unk64 * D_800E53E0_pad.leftWorld.vx * D_800EC0EC_tobim >> 10;
-            D_800EC2A0_player.velZ = sc->unk64 * D_800E53E0_pad.leftWorld.vz * D_800EC0EC_tobim >> 10;
+            D_800EC2A0_player.velX = sc->leftMag * D_800E53E0_pad.leftWorld.vx * D_800EC0EC_tobim >> 10;
+            D_800EC2A0_player.velZ = sc->leftMag * D_800E53E0_pad.leftWorld.vz * D_800EC0EC_tobim >> 10;
             D_800EC2A0_player.animFrame++;
             break;
         case 6:
@@ -729,8 +729,8 @@ L613A4:
             D_800EC2A0_player.animFrac %= 4096;
             break;
         case 7:
-            D_800EC2A0_player.velX = (D_800E53E0_pad.leftWorld.vx * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
-            D_800EC2A0_player.velZ = (D_800E53E0_pad.leftWorld.vz * sc->unk64 >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velX = (D_800E53E0_pad.leftWorld.vx * sc->leftMag >> 7) * D_800EC0F4_runsp >> 5;
+            D_800EC2A0_player.velZ = (D_800E53E0_pad.leftWorld.vz * sc->leftMag >> 7) * D_800EC0F4_runsp >> 5;
             D_800EC2A0_player.animFrame++;
             break;
         case 8:
@@ -752,8 +752,8 @@ L613A4:
             break;
         case 11:
             if (D_800E53E0_pad.state.s.left != 0) {
-                D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->unk64 / 8;
-                D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->unk64 / 8;
+                D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->leftMag / 8;
+                D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->leftMag / 8;
             } else {
                 D_800EC2A0_player.velZ = 0;
                 D_800EC2A0_player.velX = 0;
@@ -765,15 +765,15 @@ L613A4:
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
-                if ((sc->unk58 & 0xA) && D_800F5290_swim.boostTimer == 0) {
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostTimer == 0) {
                     D_800F5290_swim.boostTimer = 0x1E;
                 }
-            } else if (sc->unk54 & 0xA) {
+            } else if (sc->held & 0xA) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.swimDir.vx << 5;
                 D_800EC2A0_player.velY = D_800EC2A0_player.swimDir.vy << 5;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz << 5;
                 D_800EC2A0_player.animFrame++;
-                if ((sc->unk58 & 0xA) && D_800F5290_swim.boostTimer == 0) {
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostTimer == 0) {
                     D_800F5290_swim.boostTimer = 0x1E;
                 } else {
                     Pad_Vibrate_8001418C(1, 0x4A, 2);
@@ -833,7 +833,7 @@ L613A4:
         if (D_800EC2A0_player.posY >= D_800EC2A0_player.groundY) {
             volatile Spad3F0 *q = (volatile Spad3F0 *)0x1F8003F0;
             SVECTOR b;
-            s2 = (q->unk8 >> 1) & 7;
+            s2 = (q->colFlags >> 1) & 7;
             v = Vec_Length_80046638(D_800EC2A0_player.slopeX, 0x200, 0);
             if (v) {
                 D_800EC2A0_player.velX = (D_800EC2A0_player.velX << 9) / v;
@@ -842,7 +842,7 @@ L613A4:
             if (v) {
                 D_800EC2A0_player.velZ = (D_800EC2A0_player.velZ << 9) / v;
             }
-            if (q->unk8 & 1) {
+            if (q->colFlags & 1) {
                 if (s2 != 0) {
                     if (s2 < 4 && D_800EC2A0_player.state != 0x4D) {
                         Player_SetState_80064268(0x4D);
@@ -895,10 +895,10 @@ L613A4:
                 }
             } else {
             lim_block:
-                lim = D_800AF040_surfaceGrip[s2].unkE;
+                lim = D_800AF040_surfaceGrip[s2].settleSlope;
                 if (!D_800EC2A0_player.velSettled || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
                     D_800EC2A0_player.slopeZ > lim || D_800EC2A0_player.slopeZ < -lim) {
-                    Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4);
+                    Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaUnsettled);
                     D_800EC2A0_player.velSettled = 0;
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
@@ -906,14 +906,14 @@ L613A4:
                 if ((D_800EC2A0_player.flags & 0x4000000) || D_800EC2A0_player.surface == -1) {
                     s32 t = D_800EC2A0_player.stateFlags & 0xF0;
                     if (t != 0xA0 && t != 0xC0) {
-                        lim = D_800AF040_surfaceGrip[s2].unkA;
+                        lim = D_800AF040_surfaceGrip[s2].slideSlope;
                         if (lim < abs(D_800EC2A0_player.slopeX) || lim < abs(D_800EC2A0_player.slopeZ)) {
                             Player_StartSlide_80066900(&sv10);
                         }
                     }
                 }
                 if (D_800EC2A0_player.velSettled) {
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk0)) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaSettled)) {
                         D_800EC2A0_player.velSettled = 0;
                         if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
@@ -925,7 +925,7 @@ L613A4:
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].unk4) == 0) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaUnsettled) == 0) {
                         D_800EC2A0_player.velSettled = 1;
                     }
                 }
@@ -981,23 +981,23 @@ L613A4:
     }
     Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     if (D_800EC2A0_player.heldGadget != 9) {
-        Player_CheckTransitions_80064A38(sc->unk4C);
+        Player_CheckTransitions_80064A38(sc->transitions);
     }
-    if (sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.b[2]) {
-        D_800B048C_playerActions[sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.b[2]]();
+    if (sc->states[D_800EC2A0_player.state & 0x7F].flags.b[2]) {
+        D_800B048C_playerActions[sc->states[D_800EC2A0_player.state & 0x7F].flags.b[2]]();
     }
 L62CC8:
     Player_HandleContact_80067028();
     if (D_800EC410_game.playerMode == 0xA) {
         D_800EC2A0_player.stateFlags = 0x12;
     } else {
-        u32 w = sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.w;
+        u32 w = sc->states[D_800EC2A0_player.state & 0x7F].flags.w;
         D_800EC2A0_player.stateFlags = ((w >> 24) & 0xF) | ((w >> 28) << 4);
     }
     if (D_800EC2A0_player.unk102 != 0) {
         D_800EC2A0_player.stateFlags &= 0xF0;
     }
-    v = sc->unk48[D_800EC2A0_player.state & 0x7F].unk4.b[0];
+    v = sc->states[D_800EC2A0_player.state & 0x7F].flags.b[0];
     switch ((u32)v >> 4) {
     case 0:
         D_800EC2A0_player.up.vz = 0;
@@ -1062,9 +1062,9 @@ L62CC8:
         u16 t;
         D_800EC2A0_player.blendTimer = 0xFFFE;
         if (D_800E53E0_pad.rightSide < 0) {
-            t = sc->unk48[2].unk0;
+            t = sc->states[2].start;
         } else {
-            t = sc->unk48[2].unk2;
+            t = sc->states[2].end;
         }
         if (D_800EC2A0_player.blendFrame != t) {
             D_800EC2A0_player.blendFrame = t;
@@ -1087,22 +1087,22 @@ L62CC8:
                 Eff *f = Collision_AllocShape_80072280();
                 if (f) {
                     f->unk18 = D_800EC2A0_player.dir;
-                    f->unk0 = D_800F51E0_gadgets.netPos.vx;
-                    f->unk4 = D_800F51E0_gadgets.netPos.vy;
-                    f->unk8 = D_800F51E0_gadgets.netPos.vz;
-                    f->unk20 = 0x80;
+                    f->x = D_800F51E0_gadgets.netPos.vx;
+                    f->y = D_800F51E0_gadgets.netPos.vy;
+                    f->z = D_800F51E0_gadgets.netPos.vz;
+                    f->radius = 0x80;
                     Collision_Set_80071EA4(8, f, &D_800EC2A0_player);
                     f->unk24 = 0x100;
-                    f->unk26 = 0;
+                    f->flags = 0;
                 }
             }
         }
     }
     if (D_800EC2A0_player.heldGadget == 0) {
-        if (D_800F51E0_gadgets.u.stunClub.hitA && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitA)->unk2C) {
+        if (D_800F51E0_gadgets.u.stunClub.hitA && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitA)->contact) {
             Pad_Vibrate_8001418C(0, 1, 1);
         }
-        if (D_800F51E0_gadgets.u.stunClub.hitB && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitB)->unk2C) {
+        if (D_800F51E0_gadgets.u.stunClub.hitB && ((Ptr2C *)D_800F51E0_gadgets.u.stunClub.hitB)->contact) {
             Pad_Vibrate_8001418C(0, 1, 1);
         }
         D_800F51E0_gadgets.u.stunClub.hitA = 0;
@@ -1115,13 +1115,13 @@ L62CC8:
                 f->unk18.vx = 0;
                 f->unk18.vy = -0x1000;
                 f->unk18.vz = 0;
-                f->unk0 = D_800EC2A0_player.posX;
-                f->unk4 = D_800EC2A0_player.posY - 0x100;
-                f->unk8 = D_800EC2A0_player.posZ;
-                f->unk20 = 0x80;
+                f->x = D_800EC2A0_player.posX;
+                f->y = D_800EC2A0_player.posY - 0x100;
+                f->z = D_800EC2A0_player.posZ;
+                f->radius = 0x80;
                 Collision_Set_80071EA4(6, f, &D_800EC2A0_player);
                 f->unk24 = 0x12;
-                f->unk26 = 0x201;
+                f->flags = 0x201;
             }
         }
     }
@@ -1159,11 +1159,11 @@ L62CC8:
     D_800EC2A0_player.lastPos[0] = D_800EC2A0_player.posX;
     D_800EC2A0_player.lastPos[1] = D_800EC2A0_player.posY;
     D_800EC2A0_player.lastPos[2] = D_800EC2A0_player.posZ;
-    sc->unk48 = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
-    sc->unk50 = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
-    Player_RunStateScript_800644B4((s32)sc->unk48, D_800F4EA0_playerAnimSets[0].script);
+    sc->states = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
+    sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
+    Player_RunStateScript_800644B4((s32)sc->states, D_800F4EA0_playerAnimSets[0].script);
     if (D_800EC2A0_player.heldGadget != 9) {
-        Player_RunStateScript_800644B4((s32)sc->unk48, sc->unk50);
+        Player_RunStateScript_800644B4((s32)sc->states, sc->script);
     }
     if (D_800EC2A0_player.blendTimer > 0xFFFD) {
         D_800EC2A0_player.blendTimer = 0;

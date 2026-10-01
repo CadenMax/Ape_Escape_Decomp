@@ -2,8 +2,8 @@
 #include "player.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // 0x00 first frame (PlayerAnimState.start)
+    u16 end;                            // 0x02 last frame (PlayerAnimState.end)
     u16 unk4;
     u16 unk6;
 } UnkStruct8;
@@ -23,6 +23,6 @@ s32 PlayerCond_AnimDone_80065BCC(void) {
     idx = D_800EC2A0_player.state & 0x7F;
     base = *(UnkStruct8 **)0x1F800048;
     v0 = D_800EC2A0_player.animFrame;
-    v1 = base[idx].unk2;
+    v1 = base[idx].end;
     return v1 < (v0 + a1);
 }

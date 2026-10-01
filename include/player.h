@@ -77,7 +77,7 @@ typedef struct Player {
     u16 fallFrames;             // 0xFC frames falling at the terminal speed (velY clamped at 0x80000); >= 6 on landing costs a cookie
     s16 squashTimer;            // 0xFE 0x3C after a hard landing or a crush hit (0xA00); while > 0 the model is squashed vertically
     s16 flyTimer;           // 0x100 compared with the KAKERU fly time
-    s16 unk102;             // 0x102
+    s16 unk102;                 // 0x102 probably a draw-mode flag: nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
     s16 slopeX;                 // 0x104 ground slope along x (height change per 0x200; Ground_GetHeight nrm[0])
     s16 slopeZ;                 // 0x106 ground slope along z (Ground_GetHeight nrm[1])
     s32 accelX;                 // 0x108 velocity added this frame (pushes, knockback); between frames it holds the sub-unit remainder of velX

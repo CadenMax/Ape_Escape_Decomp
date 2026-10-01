@@ -3,8 +3,8 @@
 
 typedef struct UnkAF040 {
     char pad0[0xC];
-    s16 unkC;
-    s16 unkE;
+    s16 slideJumpSlope;                 // 0x0C a slide can be jumped out of while |slopeX| and |slopeZ| are within it
+    s16 settleSlope;                    // 0x0E see Player_Update's Lim view
 } UnkAF040;
 
 extern Player D_800EC2A0_player;
@@ -21,7 +21,7 @@ s32 PlayerCond_SlideJumpPressed_80065A84(void) {
             return 1;
         }
         if (D_800EC2A0_player.surface >= 0) {
-            lim = D_800AF040_surfaceGrip[D_800EC2A0_player.surface].unkC;
+            lim = D_800AF040_surfaceGrip[D_800EC2A0_player.surface].slideJumpSlope;
             return (abs(D_800EC2A0_player.slopeZ) <= lim) && (abs(D_800EC2A0_player.slopeX) <= lim);
         }
     }

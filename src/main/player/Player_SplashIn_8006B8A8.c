@@ -11,9 +11,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xA];
-    u16 unkA;
+    u16 y;                              // 0x0A area box y, its base (y grows down: the top is y - sizeY)
     u8 padC[4];
-    u16 unk10;
+    u16 sizeY;                          // 0x10 area box height (the top is y - sizeY)
 } UnkStruct1F8003D4;
 
 extern WaterFx D_800BAE38_waterFx;
@@ -33,7 +33,7 @@ void Player_SplashIn_8006B8A8(void) {
 
     if (D_800BAE38_waterFx.splashTimer == 0) {
         Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
-        temp = p->unkA - p->unk10;
+        temp = p->y - p->sizeY;
         D_800BAE38_waterFx.surfaceY = temp;
         D_800B4E50_waterSurfaceY = temp;
         func_800A3820(&tmp, 0, 8);
