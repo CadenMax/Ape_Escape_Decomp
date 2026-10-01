@@ -11,14 +11,14 @@ typedef struct Actor8013 {
     s32 x; // 0x00
     s32 y; // 0x04
     s32 z; // 0x08
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
+    s32 moveX;                          // 0x0C CollisionShape.moveX
+    s32 moveY;                          // 0x10 CollisionShape.moveY
+    s32 moveZ;                          // 0x14 CollisionShape.moveZ
     SVECTOR rot; // 0x18
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // 0x20 CollisionShape.radius
+    s16 height;                         // 0x22 CollisionShape.height
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 CollisionShape.flags
 } Actor8013;
 
 extern Player D_800EC2A0_player;
@@ -47,9 +47,9 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 arg2, s32 arg3) 
                     shape->x = D_800EC2A0_player.posX;
                     shape->y = D_800EC2A0_player.posY - 0x80;
                     shape->z = D_800EC2A0_player.posZ - (arg2 << 7);
-                    shape->unk20 = 0x80;
+                    shape->radius = 0x80;
                     shape->unk24 = 1;
-                    shape->unk26 = 0x202;
+                    shape->flags = 0x202;
                     Collision_Set_80071EA4(6, shape, 0);
                     return 0;
                 }

@@ -4,18 +4,18 @@
 
 typedef struct Entity {
     u8 pad0[0x14];
-    s32 unk14;
+    s32 boneMats;                       // 0x14 per-bone matrices
     u8 pad18[4];
-    u8 unk1C[8];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    u8 rootTrans[8];                    // 0x1C root-bone translation (Model_PoseBones_800157A0 writes it from bone 1's pose matrix); used as the dust / effect position
+    s32 posX;                           // 0x24 posX
+    s32 posY;                           // 0x28 posY
+    s32 posZ;                           // 0x2C posZ
     u8 pad30[0x30];
-    u8 unk60[0x10];
-    s16 unk70;
-    s16 unk72;
-    s16 unk74;
-    s16 unk76;
+    u8 dir[0x10];                       // 0x60 facing (Matrix_FromDirXZ input)
+    s16 velX;                           // velocity x
+    s16 velY;                           // velocity y, +4 per frame
+    s16 velZ;                           // velocity z
+    s16 bounces;                        // ground hits; 2 = stopped and not drawn
 } Entity;
 
 typedef struct Block {
@@ -40,32 +40,32 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        if (D_80144F38_type3CPieces[i].unk76 != 2) {
-            D_80144F38_type3CPieces[i].unk24 = D_80144F38_type3CPieces[i].unk24 + D_80144F38_type3CPieces[i].unk70;
-            D_80144F38_type3CPieces[i].unk28 = D_80144F38_type3CPieces[i].unk28 + D_80144F38_type3CPieces[i].unk72;
-            D_80144F38_type3CPieces[i].unk2C = D_80144F38_type3CPieces[i].unk2C + D_80144F38_type3CPieces[i].unk74;
-            D_80144F38_type3CPieces[i].unk72 = D_80144F38_type3CPieces[i].unk72 + 4;
+        if (D_80144F38_type3CPieces[i].bounces != 2) {
+            D_80144F38_type3CPieces[i].posX = D_80144F38_type3CPieces[i].posX + D_80144F38_type3CPieces[i].velX;
+            D_80144F38_type3CPieces[i].posY = D_80144F38_type3CPieces[i].posY + D_80144F38_type3CPieces[i].velY;
+            D_80144F38_type3CPieces[i].posZ = D_80144F38_type3CPieces[i].posZ + D_80144F38_type3CPieces[i].velZ;
+            D_80144F38_type3CPieces[i].velY = D_80144F38_type3CPieces[i].velY + 4;
             e = &D_80144F38_type3CPieces[i];
-            if (obj->posY < D_80144F38_type3CPieces[i].unk28) {
-                D_80144F38_type3CPieces[i].unk28 = obj->posY;
-                D_80144F38_type3CPieces[i].unk76++;
-                ZakoAI_Type3C_PieceDust_8013DC04(e->unk1C);
+            if (obj->posY < D_80144F38_type3CPieces[i].posY) {
+                D_80144F38_type3CPieces[i].posY = obj->posY;
+                D_80144F38_type3CPieces[i].bounces++;
+                ZakoAI_Type3C_PieceDust_8013DC04(e->rootTrans);
                 if (i % 3 == 0) {
                     Obj_PlaySE_80055424(obj, 0x60);
                 }
-                D_80144F38_type3CPieces[i].unk70 = D_80144F38_type3CPieces[i].unk70 / 2;
-                D_80144F38_type3CPieces[i].unk72 = D_80144F38_type3CPieces[i].unk72 / -3;
-                D_80144F38_type3CPieces[i].unk74 = D_80144F38_type3CPieces[i].unk74 / 2;
-                pos.vx = D_80144F38_type3CPieces[i].unk24;
-                pos.vy = D_80144F38_type3CPieces[i].unk28;
-                pos.vz = D_80144F38_type3CPieces[i].unk2C;
+                D_80144F38_type3CPieces[i].velX = D_80144F38_type3CPieces[i].velX / 2;
+                D_80144F38_type3CPieces[i].velY = D_80144F38_type3CPieces[i].velY / -3;
+                D_80144F38_type3CPieces[i].velZ = D_80144F38_type3CPieces[i].velZ / 2;
+                pos.vx = D_80144F38_type3CPieces[i].posX;
+                pos.vy = D_80144F38_type3CPieces[i].posY;
+                pos.vz = D_80144F38_type3CPieces[i].posZ;
             }
-            if (Obj_IsOffscreen_80051430(&e->unk24, 0, 0) == 0) {
-                Matrix_FromDirXZ_80014824(e->unk60, e->unk14);
+            if (Obj_IsOffscreen_80051430(&e->posX, 0, 0) == 0) {
+                Matrix_FromDirXZ_80014824(e->dir, e->boneMats);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
                 Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
-                ZakoAI_Type3C_PieceFX_8013DD40(e->unk1C);
+                ZakoAI_Type3C_PieceFX_8013DD40(e->rootTrans);
             }
         }
     }

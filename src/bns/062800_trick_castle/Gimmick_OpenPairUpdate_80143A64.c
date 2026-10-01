@@ -2,7 +2,7 @@
 
 typedef struct Entry {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
     s16 unk6;
     s32 unk8;
@@ -13,18 +13,18 @@ typedef struct Entry {
 
 typedef struct Arg {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state: 1 opens both entries, then 2
     s16 unk4;
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 index1;                         // first spawn entry opened (state 4 -> 5)
+    s16 index2;                         // second spawn entry opened (state 4 -> 5)
 } Arg;
 
 typedef struct Bank {
     u8 pad0[0x100];
-    s32 unk100;
+    s32 freezeFlags;                    // 0x8100 Game.freezeFlags
     u8 pad104[0x124];
-    Entry *unk228;
+    Entry *spawnEntries;                // 0x8228 Game.spawnEntries
 } Bank;
 
 extern u8 D_800EC410_game[];
@@ -36,18 +36,18 @@ s32 Gimmick_OpenPairUpdate_80143A64(Arg *self) {
     Bank *g = (Bank *)(base + off);
     Entry *e;
 
-    if (self->unk2 == 1) {
-        self->unk2 = 2;
-        e = &g->unk228[self->unk8];
-        if (e->unk2 == 4) {
-            e->unk2 = 5;
+    if (self->state == 1) {
+        self->state = 2;
+        e = &g->spawnEntries[self->index1];
+        if (e->state == 4) {
+            e->state = 5;
         }
-        e = &g->unk228[self->unkA];
-        if (e->unk2 == 4) {
-            e->unk2 = 5;
+        e = &g->spawnEntries[self->index2];
+        if (e->state == 4) {
+            e->state = 5;
         }
         EventCam_Start_8004D3BC(0);
-        g->unk100 = 7;
+        g->freezeFlags = 7;
     }
     return 0;
 }

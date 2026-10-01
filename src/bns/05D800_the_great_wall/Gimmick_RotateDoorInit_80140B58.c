@@ -11,16 +11,16 @@ typedef struct Entry {
 extern Game D_800EC410_game;
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
-    s16 unk12;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
+    s16 angle;                          // model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
+    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
+    s16 unkA;                           // probably the saved state: non-zero starts already turned (state 2, angle 0x400); include/roomobj.h:96 says Gimmick_SaveState keeps the saved state in unkA for most stateful types
+    u16 boxIds;                         // room objects solid at angle 0 (high byte) and at 0x400 (low byte)
+    u16 touchIds1;                      // pair of room objects (high/low byte) whose touch starts the turn 0 -> 0x400
+    u16 touchIds2;                      // pair of room objects whose touch starts the turn 0x400 -> 0x800
+    s16 model;                          // room model it turns
 } Arg;
 
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
@@ -28,16 +28,16 @@ extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 s32 Gimmick_RotateDoorInit_80140B58(Arg *self) {
     s32 t;
     s32 u;
-    s32 c0 = self->unkC >> 8;
-    s32 c1 = self->unkC & 0xFF;
-    s32 e0 = self->unkE >> 8;
-    s32 e1 = self->unkE & 0xFF;
-    s32 g0 = self->unk10 >> 8;
-    s32 g1 = self->unk10 & 0xFF;
+    s32 c0 = self->boxIds >> 8;
+    s32 c1 = self->boxIds & 0xFF;
+    s32 e0 = self->touchIds1 >> 8;
+    s32 e1 = self->touchIds1 & 0xFF;
+    s32 g0 = self->touchIds2 >> 8;
+    s32 g1 = self->touchIds2 & 0xFF;
     Entry *e;
 
     if (self->unkA == 0) {
-        self->unk2 = 0;
+        self->state = 0;
         t = c0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
@@ -68,9 +68,9 @@ s32 Gimmick_RotateDoorInit_80140B58(Arg *self) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
-        self->unk6 = 0;
+        self->angle = 0;
     } else {
-        self->unk2 = 2;
+        self->state = 2;
         t = c0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
@@ -101,8 +101,8 @@ s32 Gimmick_RotateDoorInit_80140B58(Arg *self) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
-        self->unk6 = 0x400;
-        RoomModel_RotateByDir_80091CE4(self->unk8, self->unk12, 0x400);
+        self->angle = 0x400;
+        RoomModel_RotateByDir_80091CE4(self->dir, self->model, 0x400);
     }
     return 0;
 }

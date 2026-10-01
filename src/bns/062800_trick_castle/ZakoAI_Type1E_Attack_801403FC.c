@@ -8,8 +8,8 @@ typedef struct Vec3s {
 } Vec3s;
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } AnimEntry;
 
 extern s32 D_80145D38_type1ECharged;
@@ -26,7 +26,7 @@ void ZakoAI_Type1E_Attack_801403FC(Zako *self) {
     Vec3s *p0;
 
     p0 = (Vec3s *) self->attach0;
-    frame = self->animFrame - ((AnimEntry *) self->animTable)[self->anim].unk0;
+    frame = self->animFrame - ((AnimEntry *) self->animTable)[self->anim].start;
     p1 = (Vec3s *) self->attach1;
     if (D_80145D38_type1ECharged != 0) {
         ZakoAI_Type1E_Zigzag_80140398((s32) p0, 0);

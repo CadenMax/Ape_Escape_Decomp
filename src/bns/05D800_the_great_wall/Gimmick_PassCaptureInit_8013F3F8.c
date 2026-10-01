@@ -4,15 +4,15 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 inside;                         // 1 while Spike is within radius of the pass entry's object
+    s16 watchEntry;                     // spawn entry whose unk6 != 0 during a capture (playerMode 8) moves state 1 -> 2; already non-zero at init skips to state 3
+    s16 passEntry;                      // spawn entry whose object Spike passes; set to state 2 when passed, 5 at the end
+    s16 target;                         // first spawn entry started at the end (state 1, links running, model shown)
+    s16 target2;                        // second spawn entry started at the end
+    s16 radius;                         // distance from the pass object that counts as near
 } Arg0Struct;
 
 extern Game D_800EC410_game;
@@ -26,16 +26,16 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     s32 idx;
     RoomObj *obj;
 
-    sub = self->unk8;
+    sub = self->watchEntry;
     flag = 0;
-    self->unk2 = 0;
-    self->unk6 = 0;
+    self->state = 0;
+    self->inside = 0;
     if (sub >= 0) {
         entry = &D_800EC410_game.spawnEntries[sub];
         flag = entry->unk6;
     }
     if (flag != 0) {
-        idx = self->unkC;
+        idx = self->target;
         if (idx >= 0) {
             entry = &D_800EC410_game.spawnEntries[idx];
             entry->state = 1;
@@ -46,7 +46,7 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        idx = self->unkE;
+        idx = self->target2;
         if (idx >= 0) {
             entry = &D_800EC410_game.spawnEntries[idx];
             entry->state = 1;
@@ -58,7 +58,7 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         Camera_DisableAllZones_8004BD2C();
-        self->unk2 = 3;
+        self->state = 3;
     }
     return 0;
 }

@@ -5,11 +5,11 @@
 
 typedef struct Ent {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 hidden, waiting for watchEntry; 1 growing; 2 done
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames grown so far (z scale = timer / duration)
+    s16 watchEntry;                     // spawn entry whose state 1 starts the grow-in
+    s16 duration;                       // grow length in frames
 } Ent;
 
 typedef struct Scale {
@@ -34,15 +34,15 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
     s32 model;
     s32 state;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    state = self->unk2;
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    state = self->state;
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                trigger = &D_800EC410_game.spawnEntries[self->unk8];
+                trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
                 if (trigger->state == 1) {
-                    self->unk2 = 1;
-                    self->unk6 = 0;
+                    self->state = 1;
+                    self->timer = 0;
                     model = obj->model;
                     if (model >= 0) {
                         D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
@@ -55,11 +55,11 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
             }
         }
     } else {
-        duration = self->unkA;
-        timer = self->unk6 + 1;
-        self->unk6 = timer;
+        duration = self->duration;
+        timer = self->timer + 1;
+        self->timer = timer;
         if (duration < timer) {
-            self->unk2 = 2;
+            self->state = 2;
             Sound_PlaySE_800878D0(0x9C);
             obj->sizeZ = obj->unk36;
         } else {
@@ -67,7 +67,7 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
         }
         scale.y = 0x1000;
         scale.x = 0x1000;
-        scale.z = (self->unk6 << 12) / self->unkA;
+        scale.z = (self->timer << 12) / self->duration;
         model = obj->model;
         if (model >= 0) {
             Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[model].mtx);

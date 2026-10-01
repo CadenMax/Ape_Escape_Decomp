@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct SubStruct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } SubStruct;
 
 extern s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *, s32, s32, s32, s32);
@@ -17,7 +17,7 @@ void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
 
     if (e->anim == 0xB) {
         swinging = ZakoAI_Type3C_SwingFrame_8013E500(e, 0x14, 0x1F, 0x23, 0x14);
-        if (e->animFrame == ((SubStruct *)e->animTable)[e->anim].unk0 + 0x23) {
+        if (e->animFrame == ((SubStruct *)e->animTable)[e->anim].start + 0x23) {
             if (!(e->flags.w & 1)) {
                 Obj_PlaySE_80055424(e, 0x67);
             }

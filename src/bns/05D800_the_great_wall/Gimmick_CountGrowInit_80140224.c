@@ -3,15 +3,15 @@
 #include "roomobj.h"
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
-    short index;
-    short counter;
-    short entry;
-    short value;
+    short roomObj;                      // 0x04 SpawnEntry.roomObj
+    short holdTimer;                    // hold countdown (state 1), zeroed at init
+    short watchEntry;                   // spawn entry whose count drives the growth
+    short threshold;                    // count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6 (a TouchWheel's turnMax count cap, probably the watched type)
     unsigned char padC[6];
-    short field12;
-    short field14;
+    short scale;                        // current scale value passed to GreatWall_CountGrowApply
+    short loopSE;                       // Sound_PlayLooped handle for SE 0x7F, -1 = none
     short field16;
 } Task;
 
@@ -19,7 +19,7 @@ extern Game D_800EC410_game;
 
 int Gimmick_CountGrowInit_80140224(Task *task)
 {
-    RoomObj *object = &D_800EC410_game.roomObjs[task->index];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x;
     short y;
     short z;
@@ -27,18 +27,18 @@ int Gimmick_CountGrowInit_80140224(Task *task)
 
     object->flags = (object->flags & 0xFFF0) | 1;
     task->state = 0;
-    task->counter = 0;
-    task->field12 = 0;
-    task->field14 = -1;
+    task->holdTimer = 0;
+    task->scale = 0;
+    task->loopSE = -1;
     x = object->sizeX;
     y = object->sizeY;
     z = object->sizeZ;
     object->unk32 = x;
     object->unk34 = y;
     object->unk36 = z;
-    if (task->entry >= 0) {
-        entry = &D_800EC410_game.spawnEntries[task->entry];
-        entry->unk6 = task->value;
+    if (task->watchEntry >= 0) {
+        entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+        entry->unk6 = task->threshold;
     }
     return 0;
 }

@@ -5,15 +5,15 @@
 typedef struct SoundObj {
     s16 unk0;
     s16 state;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 scale;                          // current scale, 0x1000 = full size; passed to the apply function
+    s16 axis;                           // 0 scales x (sizeX), 1 z (sizeZ), else y (sizeY)
+    s16 countEntry;                     // spawn entry whose count drives the scale (< 0 = use the count argument)
+    s16 holdFrames;                     // hold length loaded on reaching full scale
+    s16 shrinkStep;                     // subtracted from the scale per frame in state 2
+    s16 scaleMin;                       // smallest (rest) scale; the loop SE runs while scale != scaleMin
+    s16 timer;                          // hold countdown in state 1
+    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none
 } SoundObj;
 
 extern Game D_800EC410_game;
@@ -29,51 +29,51 @@ s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *self, s32 count) {
     SpawnEntry *ent;
 
     cur = count;
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    if (self->unkA >= 0) {
-        ent = &D_800EC410_game.spawnEntries[self->unkA];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    if (self->countEntry >= 0) {
+        ent = &D_800EC410_game.spawnEntries[self->countEntry];
         cur = ent->count;
     }
 
     switch (self->state) {
     case 0:
-        if (cur < self->unk6) {
+        if (cur < self->scale) {
             self->state = 2;
         } else {
-            self->unk6 = cur;
+            self->scale = cur;
             if (cur >= 0x1000) {
-                self->unk6 = 0x1000;
+                self->scale = 0x1000;
                 self->state = 1;
-                self->unk12 = self->unkC;
+                self->timer = self->holdFrames;
             }
         }
         break;
     case 1:
-        if (--self->unk12 < 0) {
+        if (--self->timer < 0) {
             self->state = 2;
         }
         break;
     case 2:
-        self->unk6 -= self->unkE;
-        if (self->unk6 < cur) {
-            self->unk6 = cur;
+        self->scale -= self->shrinkStep;
+        if (self->scale < cur) {
+            self->scale = cur;
             self->state = 0;
-        } else if (self->unk6 < self->unk10) {
-            self->unk6 = self->unk10;
+        } else if (self->scale < self->scaleMin) {
+            self->scale = self->scaleMin;
             self->state = 0;
         }
         break;
     }
 
-    if (self->unk6 != self->unk10) {
-        if (self->unk14 < 0) {
-            self->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (self->scale != self->scaleMin) {
+        if (self->loopSE < 0) {
+            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk14, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->loopSE, 0x1800, obj);
         }
-    } else if (self->unk14 >= 0) {
-        Sound_StopSE_80088144(0x7F, self->unk14);
-        self->unk14 = -1;
+    } else if (self->loopSE >= 0) {
+        Sound_StopSE_80088144(0x7F, self->loopSE);
+        self->loopSE = -1;
     }
     TrickCastle_CountGrowApply_80143E94(obj, self);
     return 0;

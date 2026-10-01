@@ -4,12 +4,12 @@
 
 typedef struct Anim {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 sliding, 2 done
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // slide frame counter
+    s16 watchEntry;                     // spawn entry whose state 1 starts the slide (and sets D_800AFB00_slideZFlag)
+    s16 duration;                       // slide length in frames
+    s16 offsetZ;                        // z distance of the slide from baseZ
 } Anim;
 
 extern Game D_800EC410_game;
@@ -24,30 +24,30 @@ s32 Gimmick_SlideZUpdate_80143068(Anim *self) {
     s32 state;
     s32 phase;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    phase = self->unk2;
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    phase = self->state;
     if (phase != 1) {
         if (phase < 2) {
             if (phase == 0) {
-                trigger = &D_800EC410_game.spawnEntries[self->unk8];
+                trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
                 state = trigger->state;
                 if (state == 1) {
-                    self->unk2 = state;
-                    self->unk6 = 0;
+                    self->state = state;
+                    self->timer = 0;
                     D_800AFB00_slideZFlag = state;
                 }
             }
         }
     } else {
-        duration = self->unkA;
-        self->unk6 = self->unk6 + 1;
-        timer = self->unk6;
+        duration = self->duration;
+        self->timer = self->timer + 1;
+        timer = self->timer;
         if (duration < timer) {
-            self->unk2 = 2;
-            self->unk6 = 0;
-            obj->z = obj->baseZ + self->unkC;
+            self->state = 2;
+            self->timer = 0;
+            obj->z = obj->baseZ + self->offsetZ;
         } else {
-            obj->z = obj->baseZ + (timer * self->unkC) / duration;
+            obj->z = obj->baseZ + (timer * self->offsetZ) / duration;
         }
     }
     return 0;

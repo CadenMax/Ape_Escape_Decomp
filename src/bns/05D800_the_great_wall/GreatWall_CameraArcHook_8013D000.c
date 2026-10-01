@@ -3,17 +3,17 @@
 #include "player.h"
 
 typedef struct SPad {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484 reads scratchpad +0)
+    u16 eyeTargetY;                     // eye target y
+    u16 eyeTargetZ;                     // eye target z
     u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
+    u16 atTargetX;                      // look-at target x (Camera_EaseAt_80047578 reads scratchpad +8)
+    u16 atTargetY;                      // look-at target y
+    u16 atTargetZ;                      // look-at target z
     u16 unkE;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
+    u16 focusX;                         // focus x (scratchpad +0x10 block)
+    u16 focusY;                         // focus y
+    u16 focusZ;                         // focus z
 } SPad;
 
 extern Player D_800EC2A0_player;
@@ -32,11 +32,11 @@ void GreatWall_CameraArcHook_8013D000(s32 arg0) {
     s32 ofs;
     s32 max;
 
-    sp->unk10 = D_800EC2A0_player.posX;
-    sp->unk12 = D_800EC2A0_player.posY;
-    sp->unk14 = D_800EC2A0_player.posZ;
+    sp->focusX = D_800EC2A0_player.posX;
+    sp->focusY = D_800EC2A0_player.posY;
+    sp->focusZ = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(arg0, 2, aim);
-    ofs = (D_800E6980_camZoneBox.centre.vx - (s16)sp->unk10) + D_800E6980_camZoneBox.half.vx;
+    ofs = (D_800E6980_camZoneBox.centre.vx - (s16)sp->focusX) + D_800E6980_camZoneBox.half.vx;
     max = D_800E6980_camZoneBox.half.vx * 2;
     aim[1] += D_800E6980_camZoneBox.half.vy;
     if (max < ofs) {
@@ -45,14 +45,14 @@ void GreatWall_CameraArcHook_8013D000(s32 arg0) {
         ofs = 0;
     }
     angle = (ofs << 11) / (D_800E6980_camZoneBox.half.vx * 2);
-    sp->unk8 = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) / 8 >> 12);
-    sp->unkC = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) / 8 >> 12);
-    sp->unk8 = D_800EC2A0_player.posX;
-    sp->unkC = D_800EC2A0_player.posZ;
-    sp->unkA = aim[1] - 0x1EA;
+    sp->atTargetX = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) / 8 >> 12);
+    sp->atTargetZ = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) / 8 >> 12);
+    sp->atTargetX = D_800EC2A0_player.posX;
+    sp->atTargetZ = D_800EC2A0_player.posZ;
+    sp->atTargetY = aim[1] - 0x1EA;
     Camera_EaseAt_80047578(arg0, 4, 4, 4);
-    sp->unk0 = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
-    sp->unk4 = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
-    sp->unk2 = aim[1] - 0x400;
+    sp->eyeTargetX = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
+    sp->eyeTargetZ = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
+    sp->eyeTargetY = aim[1] - 0x400;
     Camera_EaseEye_80047484(arg0, 4, 4, 4);
 }

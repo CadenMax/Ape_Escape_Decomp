@@ -5,12 +5,12 @@
 
 typedef struct Arg801436A8 {
     s16 unk0;
-    u16 unk2;
+    u16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
-    s16 unk6;
-    u16 unk8;
+    s16 timer;                          // outro frame counter
+    u16 startState;                     // state the gimmick starts in (copied to state); 5 sets entry `index` from 4 to 5 and hides that entry's object
     s16 unkA;
-    s16 unkC;
+    s16 index;                          // spawn entry BossRoomUpdate sets from state 4 to 5 (SE 0xB3) once `ready` is set; Init does the same and hides its object when starting in state 5 or in Time Attack (game mode 0x13)
 } Arg801436A8;
 
 extern Game D_800EC410_game;
@@ -25,7 +25,7 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *self) {
     u16 raw;
 
     if (D_800EC410_game.gameMode == 0x13) {
-        ent = &D_800EC410_game.spawnEntries[self->unkC];
+        ent = &D_800EC410_game.spawnEntries[self->index];
         if (ent->state == 4) {
             ent->state = 5;
         }
@@ -35,15 +35,15 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *self) {
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
-        self->unk2 = 5;
+        self->state = 5;
         return 0;
     }
-    raw = self->unk8;
-    self->unk6 = 0;
-    self->unk2 = raw;
+    raw = self->startState;
+    self->timer = 0;
+    self->state = raw;
     state = (s16) raw;
     if (state == 5) {
-        ent = &D_800EC410_game.spawnEntries[self->unkC];
+        ent = &D_800EC410_game.spawnEntries[self->index];
         if (ent->state == 4) {
             ent->state = state;
         }

@@ -9,8 +9,8 @@ typedef struct Actor {
     s16 idx;
     s16 timer;
     s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 unkA;                           // probably the wobble length in frames; the code also uses it as the first room model index (rotated by +angle), so the two roles share one slot
+    s16 model2;                         // room model wobbled the opposite way (-angle), < 0 = none
     s16 unkE;
 } Actor;
 
@@ -64,12 +64,12 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
         func_8002FCE0(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[self->unkA].mtx = mtx;
     }
-    if (self->unkC >= 0) {
+    if (self->model2 >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = -angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[self->unkC].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[self->model2].mtx = mtx;
     }
     return 0;
 }

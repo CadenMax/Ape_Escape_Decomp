@@ -3,11 +3,11 @@
 
 typedef struct Elem {
     u8 pad0[6];
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 sizeX;                          // 0x06 RoomObj.sizeX
+    s16 sizeY;                          // 0x08 RoomObj.sizeY
+    s16 sizeZ;                          // 0x0A RoomObj.sizeZ
     u8 padC[2];
-    s16 unkE;
+    s16 model;                          // 0x0E RoomObj.model
     u8 pad10[0x32 - 0x10];
     s16 unk32;
     s16 unk34;
@@ -16,8 +16,8 @@ typedef struct Elem {
 
 typedef struct Ctl2 {
     u8 pad0[0x10];
-    s16 unk10;
-    s16 unk12;
+    s16 axis;                           // 0 = x, 1 = z, else y
+    s16 scale;                          // scale value, x/0x1000
 } Ctl2;
 
 typedef struct Scale {
@@ -34,27 +34,27 @@ s32 GreatWall_CountGrowApply_801404B0(Elem *obj, Ctl2 *ctl) {
     s32 val;
     s16 temp;
 
-    temp = ctl->unk10;
+    temp = ctl->axis;
     if (temp == 0) {
-        val = (obj->unk32 * ctl->unk12) / 0x1000;
-        obj->unk6 = val;
-        scale.x = ctl->unk12;
+        val = (obj->unk32 * ctl->scale) / 0x1000;
+        obj->sizeX = val;
+        scale.x = ctl->scale;
         scale.z = 0x1000;
         scale.y = 0x1000;
     } else if (temp == 1) {
         scale.y = 0x1000;
         scale.x = 0x1000;
-        scale.z = ctl->unk12;
-        val = (obj->unk36 * ctl->unk12) / 0x1000;
-        obj->unkA = val;
+        scale.z = ctl->scale;
+        val = (obj->unk36 * ctl->scale) / 0x1000;
+        obj->sizeZ = val;
     } else {
         scale.z = 0x1000;
         scale.x = 0x1000;
-        scale.y = ctl->unk12;
-        val = (obj->unk34 * ctl->unk12) / 0x1000;
-        obj->unk8 = val;
+        scale.y = ctl->scale;
+        val = (obj->unk34 * ctl->scale) / 0x1000;
+        obj->sizeY = val;
     }
-    temp = obj->unkE;
+    temp = obj->model;
     if (temp >= 0) {
         Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[temp].mtx);
     }

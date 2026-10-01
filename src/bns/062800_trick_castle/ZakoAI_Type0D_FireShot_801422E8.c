@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0; // 0x0
-    u16 unk2; // 0x2
+    u16 start;                          // Zako animTable entry start frame
+    u16 end;                            // Zako animTable entry end frame
 } AnimEntry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -11,7 +11,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 void ZakoAI_Type0D_FireShot_801422E8(Zako *z) {
     if (((z->flags.w >> 2) & 1) == 0) {
         if ((z->anim == 2) &&
-            (z->animFrame == ((AnimEntry *) z->animTable)[z->anim].unk0 + 7)) {
+            (z->animFrame == ((AnimEntry *) z->animTable)[z->anim].start + 7)) {
             z->velX = (z->dir.vx * 15) >> 11;
             z->velY = (z->dir.vy * 15) >> 11;
             z->velZ = (z->dir.vz * 15) >> 11;

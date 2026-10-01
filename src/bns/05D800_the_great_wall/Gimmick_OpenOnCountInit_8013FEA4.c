@@ -3,16 +3,16 @@
 #include "roomobj.h"
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
-    short index;
+    short roomObj;                      // 0x04 SpawnEntry.roomObj
     short counter;
-    short field8;
-    short entry;
-    short limit;
+    short steps;                        // the run ends when the box's unk32 step counter reaches steps * 2 + 1
+    short watchEntry;                   // spawn entry whose count is compared with threshold
+    short threshold;                    // count that opens it
     unsigned char padE[4];
     short field12;
-    short field14;
+    short field14;                      // probably the saved state (non-zero = already open, state 2); include/roomobj.h:101 says Gimmick_SaveState keeps saved states in unk14 for some types
     short field16;
 } Task;
 
@@ -20,12 +20,12 @@ extern Game D_800EC410_game;
 
 int Gimmick_OpenOnCountInit_8013FEA4(Task *task)
 {
-    RoomObj *object = &D_800EC410_game.roomObjs[task->index];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     SpawnEntry *entry;
 
     if (task->field14 == 0) {
-        entry = &D_800EC410_game.spawnEntries[task->entry];
-        if (entry->count < task->limit) {
+        entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+        if (entry->count < task->threshold) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;
             task->counter = 0;

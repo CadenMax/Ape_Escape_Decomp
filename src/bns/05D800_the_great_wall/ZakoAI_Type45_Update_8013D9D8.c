@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 extern ZakoGen D_800E7860_zakoGen;
@@ -41,7 +41,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->posY += 0x3E8;
         obj->state = 1;
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     func_80058154(obj, obj->radius);
@@ -53,17 +53,17 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
             obj->posY = obj->homeY;
             obj->state = 2;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         break;
     case 2:
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 3;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
         }
         break;
     case 3:

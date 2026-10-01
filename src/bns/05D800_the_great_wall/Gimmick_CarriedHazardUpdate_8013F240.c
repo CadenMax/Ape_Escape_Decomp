@@ -5,15 +5,15 @@
 
 typedef struct MyActor {
     s8 pad0[4];
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
     s16 unk6;
     s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 carrier;                        // room object it follows (index into roomObjs)
+    s16 carrierStartX;                  // the carrier's x copied at init and never updated; every frame Update adds carrier x - this to the object and its model
+    s16 carrierStartY;                  // the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
+    s16 carrierStartZ;                  // the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
     s16 unk12;
-    s16 unk14;
+    s16 loopSE;                         // Sound_PlayLooped handle for SE 0xB2
 } MyActor;
 
 typedef struct Vec6 {
@@ -39,17 +39,17 @@ s32 Gimmick_CarriedHazardUpdate_8013F240(MyActor *self, s32 arg1) {
     s32 kind;
 
     objs = D_800EC410_game.roomObjs;
-    obj = &objs[self->unk4];
-    carrier = &objs[self->unkA];
-    obj->x += carrier->x - self->unkC;
-    obj->y += carrier->y - self->unkE;
-    obj->z += carrier->z - self->unk10;
+    obj = &objs[self->roomObj];
+    carrier = &objs[self->carrier];
+    obj->x += carrier->x - self->carrierStartX;
+    obj->y += carrier->y - self->carrierStartY;
+    obj->z += carrier->z - self->carrierStartZ;
     if (obj->model >= 0) {
-        D_800B4E24_roomModels[obj->model].posX += carrier->x - self->unkC;
-        D_800B4E24_roomModels[obj->model].posY += carrier->y - self->unkE;
-        D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->unk10;
+        D_800B4E24_roomModels[obj->model].posX += carrier->x - self->carrierStartX;
+        D_800B4E24_roomModels[obj->model].posY += carrier->y - self->carrierStartY;
+        D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->carrierStartZ;
     }
-    Sound_SetSEPosVolume_80087C0C(0xB2, self->unk14, 0x1000, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB2, self->loopSE, 0x1000, obj);
     kind = 3;
     if (obj->z < D_800EC2CC_playerPosZ) {
         kind = 2;

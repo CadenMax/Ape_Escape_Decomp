@@ -1,14 +1,14 @@
 #include "ctx.h"
 
 typedef struct Unk801400A4 {
-    s16 unk0;
-    s16 unk2;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
-    s16 unk6;
+    s16 angle;                          // tilt, 0 .. 0x4AA; the z rotation is angle * angleScale
 } Unk801400A4;
 
 s32 Gimmick_RaiseTiltInit_801400A4(Unk801400A4 *self) {
-    self->unk2 = 4;
-    self->unk6 = 0;
+    self->state = 4;
+    self->angle = 0;
     return 0;
 }

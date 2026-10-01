@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } AnimEntry;
 
 
@@ -34,7 +34,7 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
         z->homeY = homeY;
         z->posY = (s16) homeY;
         z->flags.bits.rotMode = 2;
-        z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+        z->animFrame = ((AnimEntry *)z->animTable)[0].start;
         z->flags.bits.init = 1;
     }
     func_80058154(z, z->radius);
@@ -45,7 +45,7 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
         if (z->countdown == 0) {
             ZakoAI_Type0D_StartAttack_8013D6F0(z);
         }
-        if (z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
             if (z->countdown != 0) {
                 z->countdown = z->countdown - 1;
             }
@@ -54,15 +54,15 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
     case 2:
         ZakoAI_Type0D_FireShot_8013D5C0(z);
         anim = z->anim;
-        if (z->animFrame >= ((AnimEntry *)z->animTable)[anim].unk2) {
+        if (z->animFrame >= ((AnimEntry *)z->animTable)[anim].end) {
             if (anim == state) {
                 z->state = 1;
                 z->anim = 0;
-                z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+                z->animFrame = ((AnimEntry *)z->animTable)[0].start;
                 z->countdown = 5;
             } else {
                 z->anim = state;
-                z->animFrame = ((AnimEntry *)z->animTable)[2].unk0;
+                z->animFrame = ((AnimEntry *)z->animTable)[2].start;
             }
         }
         break;

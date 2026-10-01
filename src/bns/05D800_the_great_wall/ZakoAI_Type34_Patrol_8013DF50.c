@@ -3,7 +3,7 @@
 
 typedef struct Unk88 {
     u8 pad0[0xC];
-    u16 unkC;
+    u16 anim3Start;                     // animTable[3].start
 } Unk88;
 
 extern s16 Zako_MoveToPathPoint_80058420(Zako *, s32, s32, s32);
@@ -23,7 +23,7 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
                 z->state = 4;
                 z->anim = 3;
                 z->flags.w &= ~0x40;
-                z->animFrame = ((Unk88 *)z->animTable)->unkC;
+                z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
                 return;
             }
             next = idx - 1;
@@ -36,7 +36,7 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
             z->state = 4;
             z->anim = 3;
             z->flags.w |= 0x40;
-            z->animFrame = ((Unk88 *)z->animTable)->unkC;
+            z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
             return;
         }
         next = cur + 1;

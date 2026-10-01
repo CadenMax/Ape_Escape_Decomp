@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Anim88 {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Anim88;
 
 
@@ -46,7 +46,7 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
         if (z->countdown == 0) {
             ZakoAI_Type0D_StartAttack_80142418(z);
         }
-        if (z->animFrame >= ((Anim88 *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Anim88 *)z->animTable)[z->anim].end) {
             countdown = z->countdown;
             if (countdown != 0) {
                 z->countdown = countdown - 1;
@@ -56,7 +56,7 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
     case 2:
         ZakoAI_Type0D_FireShot_801422E8(z);
         anim = z->anim;
-        if (z->animFrame >= ((Anim88 *)z->animTable)[anim].unk2) {
+        if (z->animFrame >= ((Anim88 *)z->animTable)[anim].end) {
             if (anim == state) {
                 z->state = 1;
                 z->anim = 0;
@@ -64,7 +64,7 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
                 z->countdown = 5;
             } else {
                 z->anim = state;
-                z->animFrame = ((Anim88 *)z->animTable)[2].unk0;
+                z->animFrame = ((Anim88 *)z->animTable)[2].start;
             }
         }
         break;

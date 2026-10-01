@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct Anim {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 start;                          // animTable[0].start
+    u16 end;                            // animTable[0].end
+    u16 start1;                         // animTable[1].start (the struct is read flat, not indexed)
 } Anim;
 
 extern u16 D_800AE9D0_rand1;
@@ -57,7 +57,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
         z->unkDD = (D_800AE9D0_rand1 >> 8) & 1;
         z->loopSE = -1;
         z->anim = 1;
-        z->animFrame = ((Anim *)z->animTable)->unk4;
+        z->animFrame = ((Anim *)z->animTable)->start1;
         ZakoAI_Type57_InitDebris_8013F124(z);
         z->flags.w = z->flags.w | 8;
     }
@@ -90,7 +90,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
                 z->velX = 0;
                 z->state = 2;
                 z->anim = 0;
-                z->animFrame = ((Anim *)z->animTable)->unk0;
+                z->animFrame = ((Anim *)z->animTable)->start;
                 break;
             case 1:
                 Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
@@ -102,7 +102,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
                     z->velX = 0;
                     z->state = 2;
                     z->anim = bouncy;
-                    z->animFrame = ((Anim *)z->animTable)->unk4;
+                    z->animFrame = ((Anim *)z->animTable)->start1;
                     z->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &z->posX);
                 } else {
                     z->velY = -z->velY / 4;

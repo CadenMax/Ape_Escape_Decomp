@@ -3,10 +3,10 @@
 
 typedef struct Entry {
     u8 unk00[0x10];
-    u8 unk10;
-    u8 unk11;
-    s8 unk12;
-    u8 unk13;
+    u8 timer;                           // frames left, 0 = free slot
+    u8 prev;                            // slot of the previous entry of the trail (the ribbon draws a quad to it)
+    s8 zakoSlot;                        // D_800E6A20_zako slot that owns the entry, -1 = none
+    u8 type;                            // index into D_80144950_fxHandlers: 0 ribbon, 1 drift, 2 ring
 } Entry;
 
 extern s16 D_800E78A0_zakoCount;
@@ -26,9 +26,9 @@ void TrickCastle_InitFxSlots_8013D13C(void) {
         D_80144F30_fxSlotCount = 32;
     }
     for (i = D_80144F30_fxSlotCount - 1; i >= 0; i--) {
-        D_80144F34_fxSlots[i].unk10 = 0;
-        D_80144F34_fxSlots[i].unk11 = 0;
-        D_80144F34_fxSlots[i].unk12 = -1;
+        D_80144F34_fxSlots[i].timer = 0;
+        D_80144F34_fxSlots[i].prev = 0;
+        D_80144F34_fxSlots[i].zakoSlot = -1;
     }
     Zako_AddFrameHook_800575A8(&TrickCastle_UpdateFxSlots_8013DAFC);
 }

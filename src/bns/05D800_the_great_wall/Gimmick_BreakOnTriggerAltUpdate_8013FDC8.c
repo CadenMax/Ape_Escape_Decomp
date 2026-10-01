@@ -5,10 +5,10 @@
 
 typedef struct Actor {
     char pad0[0x2];
-    s16 unk2;
-    s16 unk4;
+    s16 state;                          // 0 until the watched entry reaches state 1, then 2 (the SpawnEntry.state slot of the twin Gimmick_BreakOnTriggerUpdate)
+    s16 roomObj;                        // index into D_800EC410_game.roomObjs (SpawnEntry.roomObj slot)
     char pad6[0x6];
-    s16 unkC;
+    s16 watchEntry;                     // spawn entry whose state 1 breaks this object
 } Actor;
 
 extern Game D_800EC410_game;
@@ -24,12 +24,12 @@ s32 Gimmick_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
     SpawnEntry *entry;
     s16 model;
 
-    if (a->unk2 == 0) {
-        entry = D_800EC410_game.spawnEntries + a->unkC;
+    if (a->state == 0) {
+        entry = D_800EC410_game.spawnEntries + a->watchEntry;
         if (entry->state == 1) {
-            obj = &D_800EC410_game.roomObjs[a->unk4];
+            obj = &D_800EC410_game.roomObjs[a->roomObj];
             obj->flags |= 0x8000;
-            a->unk2 = 2;
+            a->state = 2;
             Pad_Vibrate_8001418C(0, 1, 3, a);
             model = obj->model;
             if (model >= 0) {

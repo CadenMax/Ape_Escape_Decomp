@@ -7,9 +7,9 @@ typedef struct Half {
 
 typedef struct Anim {
     Half h[2];
-    s8 unk10;
-    s8 unk11;
-    s8 unk12;
+    s8 timer;                           // frames left; passed (minus 1) as the fade of each edge
+    s8 prev;                            // slot of the entry the ribbon joins
+    s8 zakoSlot;                        // owning zako slot (type 0x3C draws mode 8)
     s8 unk13;
 } Anim;
 
@@ -22,16 +22,16 @@ void TrickCastle_FxRibbon_8013D628(Anim *fx) {
     Anim *other;
     s32 mode;
 
-    other = &D_80144F34_fxSlots[fx->unk11];
+    other = &D_80144F34_fxSlots[fx->prev];
     mode = 4;
-    if (other->unk10 != 0) {
+    if (other->timer != 0) {
         quad[0] = fx->h[0];
         quad[1] = fx->h[1];
         quad[2] = other->h[0];
         quad[3] = other->h[1];
-        if (D_800E6A20_zako[fx->unk12].type == 0x3C) {
+        if (D_800E6A20_zako[fx->zakoSlot].type == 0x3C) {
             mode = 8;
         }
-        TrickCastle_DrawFadeQuad_8013D230(quad, fx->unk10 - 1, other->unk10 - 1, mode);
+        TrickCastle_DrawFadeQuad_8013D230(quad, fx->timer - 1, other->timer - 1, mode);
     }
 }

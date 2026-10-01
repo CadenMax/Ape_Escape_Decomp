@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 unk00[0x10];
-    s8 unk10;
+    s8 timer;                           // frames left, 0 = free
     u8 unk11[3];
 } Unk8013D4F8;
 
@@ -19,7 +19,7 @@ s32 TrickCastle_FindFreeFxSlot_8013D4F8(void) {
         n = D_80144F30_fxSlotCount;
         p = D_80144F34_fxSlots;
         do {
-            if (p->unk10 == 0) {
+            if (p->timer == 0) {
                 return i;
             }
             i++;

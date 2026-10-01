@@ -3,18 +3,18 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
+    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
     s16 unk8; // 0x08
     s16 unkA; // 0x0A
-    s16 unkC; // 0x0C
+    s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 + 1
     s16 unkE; // 0x0E
     s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 unk16; // 0x16
+    s16 unk12;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's x when a run starts, never read
+    s16 unk14;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's y when a run starts, never read
+    s16 unk16;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's z when a run starts, never read
 } Arg;
 
 extern Game D_800EC410_game;
@@ -26,15 +26,15 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
     RoomObj *obj;
     s16 idx;
 
-    idx = self->unk4;
+    idx = self->roomObj;
     obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (self->unk2) {
+    switch (self->state) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->riderLatch == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->unk6 = 1;
-            self->unk2 = 1;
+            self->riderLatch = 1;
+            self->state = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
@@ -46,25 +46,25 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
         if (obj->unk32 == 0xB5) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
-        if (obj->unk32 >= ((self->unkC * 2) + 1)) {
+        if (obj->unk32 >= ((self->steps * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            self->unk2 = 2;
+            self->state = 2;
             goto block_24;
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->riderLatch == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->unk2 = 3;
-            self->unk6 = 1;
+            self->state = 3;
+            self->riderLatch = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
             break;
         }
 block_17:
-        if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
-            self->unk6 = 0;
+        if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
+            self->riderLatch = 0;
         }
         break;
     case 3:
@@ -73,10 +73,10 @@ block_17:
         }
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            self->unk2 = 0;
+            self->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
 block_24:
-            self->unk6 = (D_800EC2F8_playerFloorObj == self->unk4);
+            self->riderLatch = (D_800EC2F8_playerFloorObj == self->roomObj);
         }
         break;
     }

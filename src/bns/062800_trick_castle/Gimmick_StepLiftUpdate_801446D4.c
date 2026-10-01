@@ -6,13 +6,13 @@ typedef struct Actor {
     s16 unk0;
     s16 state;
     s16 index;
-    s16 unk6;
-    s16 unk8;
+    s16 stepLatch;                      // 1 after the lift started until Spike's floor object goes < 0; blocks restarting while he stays on
+    s16 loopSE;                         // handle of loop SE 0xAE while it runs
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 stopStep;                       // the lift stops (mode 1, SE 0xAE stopped) when RoomObj.unk32 reaches stopStep * 2 + 1; probably a path-node duration (unk32 is the path step counter only on path kinds)
+    s16 startX;                         // object position when it started (written, no reader in this module)
+    s16 startY;                         // see startX
+    s16 startZ;                         // see startX
 } Actor;
 
 extern Game D_800EC410_game;
@@ -32,26 +32,26 @@ s32 Gimmick_StepLiftUpdate_801446D4(Actor *self) {
     obj = D_800EC410_game.roomObjs + idx;
     switch (state) {
     case 0:
-        if (self->unk6 == 0 && D_800EC2F8_playerFloorObj.v == idx) {
+        if (self->stepLatch == 0 && D_800EC2F8_playerFloorObj.v == idx) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->unk6 = 1;
+            self->stepLatch = 1;
             self->state = 1;
-            self->unkE = obj->x;
-            self->unk10 = obj->y;
-            self->unk12 = obj->z;
-            self->unk8 = Sound_PlayLooped_800879B8(1, 0xAE);
-        } else if (D_800EC2F8_playerFloorObj.v < 0 && self->unk6 != 0) {
-            self->unk6 = 0;
+            self->startX = obj->x;
+            self->startY = obj->y;
+            self->startZ = obj->z;
+            self->loopSE = Sound_PlayLooped_800879B8(1, 0xAE);
+        } else if (D_800EC2F8_playerFloorObj.v < 0 && self->stepLatch != 0) {
+            self->stepLatch = 0;
         }
         break;
     case 1:
-        if (obj->unk32 >= self->unkC * 2 + 1) {
+        if (obj->unk32 >= self->stopStep * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
-            self->unk6 = (D_800EC2F8_playerFloorObj.v == self->index);
-            Sound_StopSE_80088144(0xAE, self->unk8);
+            self->stepLatch = (D_800EC2F8_playerFloorObj.v == self->index);
+            Sound_StopSE_80088144(0xAE, self->loopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xAE, self->unk8, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xAE, self->loopSE, 0x1000, obj);
         }
         break;
     }

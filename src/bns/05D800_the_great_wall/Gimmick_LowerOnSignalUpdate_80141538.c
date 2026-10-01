@@ -6,9 +6,9 @@
 typedef struct EntityA {
     s16 unk0;
     s16 state;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
+    s16 lowered;                        // how far below baseY it has sunk
+    s16 watchEntry;                     // spawn entry whose state 2 lowers it
 } EntityA;
 
 extern Game D_800EC410_game;
@@ -20,23 +20,23 @@ s32 Gimmick_LowerOnSignalUpdate_80141538(EntityA *self) {
     SpawnEntry *signal;
     s16 newY;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
     switch (self->state) {
     case 0:
-        signal = &D_800EC410_game.spawnEntries[self->unk8];
+        signal = &D_800EC410_game.spawnEntries[self->watchEntry];
         if (signal->state == 2) {
             self->state = 1;
-            self->unk6 = 0;
+            self->lowered = 0;
         }
         break;
     case 1:
-        self->unk6 += 0x20;
-        if (obj->sizeY < self->unk6) {
-            self->unk6 = obj->sizeY;
+        self->lowered += 0x20;
+        if (obj->sizeY < self->lowered) {
+            self->lowered = obj->sizeY;
             self->state = 2;
             Sound_PlaySE_800878D0(0x81);
         }
-        newY = obj->baseY - self->unk6;
+        newY = obj->baseY - self->lowered;
         obj->y = newY;
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY = newY;

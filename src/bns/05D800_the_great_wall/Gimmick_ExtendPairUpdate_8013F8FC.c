@@ -4,13 +4,13 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
-    s16 unk6;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
+    s16 unk6;                           // probably the target scale while extending and a countdown in states 5/6
     s16 arr[5];
-    s16 unk12;
-    s16 unk14;
+    s16 step;                           // scale change per frame
+    s16 unk14;                          // probably which side moves next (see the Init row)
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -25,7 +25,7 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     RoomObj *obj;
     s32 k;
 
-    obj = &D_800EC410_game.roomObjs[c->unk4];
+    obj = &D_800EC410_game.roomObjs[c->roomObj];
     D_800B4E24_roomModels[c->arr[1]].posX = obj->x;
     D_800B4E24_roomModels[c->arr[1]].posY = obj->y - obj->sizeY;
     D_800B4E24_roomModels[c->arr[1]].posZ = obj->z + obj->sizeX;
@@ -35,13 +35,13 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;
-        c->unk12 = 0x2A;
+        c->step = 0x2A;
         c->state = c->unk14;
         break;
     case 1:
     case 3:
         k = (c->state == 1) ? 3 : 4;
-        c->arr[k] += c->unk12;
+        c->arr[k] += c->step;
         if (c->arr[k] >= c->unk6) {
             c->arr[k] = c->unk6;
             if (k == 3) {
@@ -54,7 +54,7 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     case 2:
     case 4:
         k = (c->state == 2) ? 3 : 4;
-        c->arr[k] -= c->unk12;
+        c->arr[k] -= c->step;
         if (c->arr[k] <= 0x100) {
             c->arr[k] = 0x100;
             if (c->unk6 == 0x2AA) {
@@ -72,7 +72,7 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         if (--c->unk6 < 0) {
             c->state = (c->unk14 == 3) ? 1 : 3;
             c->unk6 = 0x1000;
-            c->unk12 = 0x199;
+            c->step = 0x199;
             Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
         break;

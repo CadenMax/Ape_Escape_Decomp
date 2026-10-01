@@ -5,10 +5,10 @@
 
 typedef struct Arg {
     s16 unk00;
-    s16 unk02;
-    s16 unk04;
-    s16 unk06;
-    s16 unk08;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
+    s16 lowered;                        // how far below baseY it has sunk
+    s16 watchEntry;                     // spawn entry whose state 2 lowers it (state 3 at init: already lowered)
 } Arg;
 
 extern Game D_800EC410_game;
@@ -18,20 +18,20 @@ s32 Gimmick_LowerOnSignalInit_8014146C(Arg *self) {
     RoomObj *obj;
     SpawnEntry *signal;
 
-    obj = &D_800EC410_game.roomObjs[self->unk04];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    signal = &D_800EC410_game.spawnEntries[self->unk08];
+    signal = &D_800EC410_game.spawnEntries[self->watchEntry];
     if (signal->state == 3) {
-        self->unk02 = 2;
+        self->state = 2;
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY -= obj->sizeY;
         }
         obj->y -= obj->sizeY;
     } else {
-        self->unk02 = 0;
-        self->unk06 = 0;
+        self->state = 0;
+        self->lowered = 0;
     }
     return 0;
 }

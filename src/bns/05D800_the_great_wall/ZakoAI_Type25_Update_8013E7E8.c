@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } AnimEntry;
 
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
@@ -73,16 +73,16 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
         if (ZakoAI_Type25_CheckGiveUp_8013E604(actor) == 0) {
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (actor->anim == 1) {
-                    if (actor->animFrame == ((AnimEntry *)actor->animTable)[actor->anim].unk0 + 0x13) {
+                    if (actor->animFrame == ((AnimEntry *)actor->animTable)[actor->anim].start + 0x13) {
                         ZakoAI_Type25_Fire_8013E3AC(actor);
                     }
-                    if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].unk2) {
+                    if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
                         ZakoAI_Type25_StartOrbit_8013E5C4(actor);
                     }
                 } else {
-                    if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].unk2) {
+                    if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
                         actor->anim = 1;
-                        actor->animFrame = ((AnimEntry *)actor->animTable)[1].unk0;
+                        actor->animFrame = ((AnimEntry *)actor->animTable)[1].start;
                     }
                 }
             }

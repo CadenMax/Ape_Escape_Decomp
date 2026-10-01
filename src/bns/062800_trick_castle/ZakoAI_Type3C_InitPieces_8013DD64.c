@@ -7,18 +7,18 @@ typedef struct Unk60 {
 
 typedef struct Unk80144F38 {
     char pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 position (object header posX)
+    s32 posY;                           // 0x28 posY
+    s32 posZ;                           // 0x2C posZ
     char pad30[0x5C - 0x30];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C animFrame
     char pad5E[2];
-    Unk60 unk60;
+    Unk60 dir;                          // 0x60 facing, copied from the zako's dir
     char pad68[0x70 - 0x68];
-    s16 unk70;
-    s16 unk72;
-    s16 unk74;
-    s16 unk76;
+    s16 velX;                           // velocity x, added to posX per frame (halved on each bounce)
+    s16 velY;                           // velocity y: +4 per frame (gravity), negated / 3 on a bounce
+    s16 velZ;                           // velocity z
+    s16 bounces;                        // ground hits so far; the piece stops at 2
 } Unk80144F38;
 
 extern s32 D_8014495C_pieceAngles[];
@@ -40,19 +40,19 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
         id = i + 0x79;
         Zako_LoadModel_80052058(p, id);
         Zako_LoadAnims_800520C8(p, id);
-        p->unk5C = 0;
-        p->unk60 = *(Unk60 *)&z->dir;
-        p->unk24 = z->posX;
-        p->unk28 = z->posY;
-        p->unk2C = z->posZ;
+        p->animFrame = 0;
+        p->dir = *(Unk60 *)&z->dir;
+        p->posX = z->posX;
+        p->posY = z->posY;
+        p->posZ = z->posZ;
         if (id == 0x7B) {
-            p->unk70 = 0;
-            p->unk74 = 0;
+            p->velX = 0;
+            p->velZ = 0;
         } else {
-            p->unk70 = (func_8002FC40(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
-            p->unk74 = (func_8002FB70(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
+            p->velX = (func_8002FC40(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
+            p->velZ = (func_8002FB70(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
         }
-        p->unk76 = 0;
-        p->unk72 = -(s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 6 - 0x10;
+        p->bounces = 0;
+        p->velY = -(s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 6 - 0x10;
     }
 }

@@ -4,11 +4,11 @@
 #include "roomobj.h"
 
 typedef struct Arg0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 breaks this object
 } Arg0;
 
 extern Game D_800EC410_game;
@@ -23,14 +23,14 @@ s32 Gimmick_BreakOnTriggerUpdate_801412C4(Arg0 *self) {
     SpawnEntry *trigger;
     s32 trigState;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    if (self->unk2 == 0) {
-        trigger = &D_800EC410_game.spawnEntries[self->unk8];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    if (self->state == 0) {
+        trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
         trigState = trigger->state;
         if (trigState == 1) {
             Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(0, 1, 3);
-            self->unk2 = trigState;
+            self->state = trigState;
             obj->flags |= 0x8000;
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;

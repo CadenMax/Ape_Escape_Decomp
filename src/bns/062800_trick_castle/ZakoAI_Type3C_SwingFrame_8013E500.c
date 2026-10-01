@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct AnimData {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } AnimData;
 
 extern Player D_800EC2A0_player;
@@ -18,11 +18,11 @@ s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *z, s32 turnUntil, s32 seFrame, s32 h
     s32 base;
     s32 frame;
 
-    if (((s32) z->animFrame < (s32) (((AnimData *)z->animTable)[z->anim].unk0 + turnUntil)) || (turnUntil == 0)) {
+    if (((s32) z->animFrame < (s32) (((AnimData *)z->animTable)[z->anim].start + turnUntil)) || (turnUntil == 0)) {
         Obj_TurnToward_8005687C(z, (s16) (D_800EC2A0_player.posX - z->posX),
                       (s16) (D_800EC2A0_player.posZ - z->posZ), 0, (s32) z->turnSpeed);
     }
-    base = ((AnimData *)z->animTable)[z->anim].unk0;
+    base = ((AnimData *)z->animTable)[z->anim].start;
     frame = z->animFrame;
     seAt = base + seFrame;
     if (frame == seAt) {
@@ -33,7 +33,7 @@ s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *z, s32 turnUntil, s32 seFrame, s32 h
         if (frame < (base + hitEnd)) {
             ZakoAI_Type3C_SwordHitSpheres_8013E384(z, z->attach1, z->attach0);
         }
-        if ((s32) z->animFrame == (s32) (((AnimData *)z->animTable)[z->anim].unk0 + hitEnd)) {
+        if ((s32) z->animFrame == (s32) (((AnimData *)z->animTable)[z->anim].start + hitEnd)) {
             if (ZakoAI_Type3C_SwordHitResult_8013E334(z) != 0) {
                 z->flags.w |= 1;
             }
