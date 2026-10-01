@@ -123,7 +123,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         sz = D_8013906C_sinTable[(ang >> 2) & 0x3FF] * r / 1024;
         sx = D_8013906C_sinTable[((ang >> 2) + 0x100) & 0x3FF] * r / 1024;
-        n1 = &D_801404A8_courseNodes[k->unk5A];
+        n1 = &D_801404A8_courseNodes[k->cpuNode];
         n0 = &D_801404A8_courseNodes[n1->next];
         cx0 = n0->x + (n0->w >> 1);
         cz0 = n0->z + (n0->d >> 1);
@@ -293,7 +293,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             spdv = 0x40;
         }
         do {
-            spdv += D_8013906C_sinTable[k->unk6C & 0x3FF] >> 6;
+            spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6;
         } while (0);
         do {
             if (steer > 0xB0) {
@@ -327,7 +327,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             spdv = 0x40;
         }
         do {
-            spdv += D_8013906C_sinTable[k->unk6C & 0x3FF] >> 6;
+            spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6;
         } while (0);
         do {
             if (steer > 0xB0) {
@@ -366,7 +366,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             spdv = 0x50;
         }
         do {
-            spdv += D_8013906C_sinTable[k->unk6C & 0x3FF] >> 7;
+            spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7;
         } while (0);
         do {
             if (steer > 0xB0) {
@@ -400,7 +400,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             spdv = 0x50;
         }
         do {
-            spdv += D_8013906C_sinTable[k->unk6C & 0x3FF] >> 7;
+            spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7;
         } while (0);
         do {
             if (steer > 0xB0) {
@@ -562,9 +562,9 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 9:
         k->unk30 = 0;
         if (type == 9) {
-            lim = (D_8013906C_sinTable[k->unk6C & 0x3FF] >> 6) + 0x34;
+            lim = (D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6) + 0x34;
         } else {
-            lim = (D_8013906C_sinTable[k->unk6C & 0x3FF] >> 7) + 0x38;
+            lim = (D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7) + 0x38;
         }
         amt = 0;
         if (pw > 0x50) {
@@ -591,7 +591,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         break;
     case 6:
         k->unk30 = 0;
-        lim = (D_8013906C_sinTable[(k->unk6C >> 1) & 0x3FF] >> 7) + 0x3C;
+        lim = (D_8013906C_sinTable[(k->wobblePhase >> 1) & 0x3FF] >> 7) + 0x3C;
         if (pw > 0x40) {
             amt = pw - 0x40;
             if (amt > lim) {
@@ -627,13 +627,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         break;    }
     if (side >= 0) {
-        k->unk66 = lim - amt;
-        k->unk68 = lim;
+        k->cpuPush0 = lim - amt;
+        k->cpuPush1 = lim;
     } else {
-        k->unk66 = lim;
-        k->unk68 = lim - amt;
+        k->cpuPush0 = lim;
+        k->cpuPush1 = lim - amt;
     }
-    m1 = &D_801404A8_courseNodes[k->unk5A];
+    m1 = &D_801404A8_courseNodes[k->cpuNode];
     m0 = &D_801404A8_courseNodes[m1->next];
     t = ang >> 2;
     // cz0 reused for the cosine: the extra refs let cz0 outrank cx0 for $s6
@@ -641,18 +641,18 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     cz0 = D_8013906C_sinTable[(t + 0x100) & 0x3FF];
     if ((m0->x + (m0->w >> 1) - px) * sn + (m0->z + (m0->d >> 1) - pz) * cz0 < 0) {
         if ((px - m0->x) * m0->d - (pz - m0->z) * m0->w >= 0) {
-            k->unk5A = m1->next;
+            k->cpuNode = m1->next;
             m1 = m0;
         }
     } else if (!(D_800BCEC0_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
-        k->unk66 = k->unk68 = 0;
+        k->cpuPush0 = k->cpuPush1 = 0;
     }
-    if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & 1) && k->unk4A != 0) {
-        k->unk5A = m1->flags & 0xFFF;
+    if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & 1) && k->wallHitTimer != 0) {
+        k->cpuNode = m1->flags & 0xFFF;
     }
     do {
         if (!(D_800BCEC0_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
-            k->unk5A = D_801404A4 - 2;
+            k->cpuNode = D_801404A4 - 2;
         }
     } while (0);
 }

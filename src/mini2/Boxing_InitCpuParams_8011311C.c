@@ -18,5 +18,5 @@ void Boxing_InitCpuParams_8011311C(Boxer *o, s32 arg1) {
     o->cpuParams = &func_8012EB84[i];
     o->cpuPunchTimer[1] = 0;
     o->cpuPunchTimer[0] = 0;
-    o->cpuTimer = o->cpuParams->unkC;
+    o->cpuTimer = o->cpuParams->timerReload;
 }

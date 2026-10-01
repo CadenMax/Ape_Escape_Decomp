@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad[0xC];
-    s16 unkC;
+    s16 mixDist;            // SkiListener.mixDist (include/skiracer.h)
     u8 pad2[0xE];
 } Unk1C;
 
@@ -20,7 +20,7 @@ void Ski_StartLoopSE_80112354(void) {
     s16 i;
 
     for (i = 0; i < D_800BCE74_listenerCount; i++) {
-        D_80141D80_listeners[i].unkC = 0;
+        D_80141D80_listeners[i].mixDist = 0;
     }
     for (i = 0; i < 4; i++) {
         do {

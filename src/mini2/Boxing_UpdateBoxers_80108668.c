@@ -175,19 +175,19 @@ void Boxing_UpdateBoxers_80108668(void) {
                     v.vz = u.vz + v.vz;
                     func_8011CB08(&p->bodyMatInv, &v, &r);
                     if (i == 0) {
-                        p->unk24 = r.vx * 96;
-                        p->unk28 = r.vz * 96;
+                        p->leftGloveVelX = r.vx * 96;
+                        p->leftGloveVelZ = r.vz * 96;
                     } else {
-                        p->unk2C = r.vx * 96;
-                        p->unk30 = r.vz * 96;
+                        p->rightGloveVelX = r.vx * 96;
+                        p->rightGloveVelZ = r.vz * 96;
                     }
                     func_8011CB08(&q->bodyMatInv, &w, &r);
                     if (j == 0) {
-                        q->unk24 = r.vx * 96;
-                        q->unk28 = r.vz * 96;
+                        q->leftGloveVelX = r.vx * 96;
+                        q->leftGloveVelZ = r.vz * 96;
                     } else {
-                        q->unk2C = r.vx * 96;
-                        q->unk30 = r.vz * 96;
+                        q->rightGloveVelX = r.vx * 96;
+                        q->rightGloveVelZ = r.vz * 96;
                     }
                     if (p->clashCooldown[i] == 0 && n != 0) {
                         Boxing_SetVibSmallTimer_80117FB8(p->padPort, n);
@@ -245,9 +245,9 @@ void Boxing_UpdateBoxers_80108668(void) {
                     u.vy = (q->head[1].vy - sg[1].vy) + (sg[0].vy - sg[1].vy);
                     u.vz = (q->head[1].vz - sg[1].vz) + (sg[0].vz - sg[1].vz);
                     if (j == 0) {
-                        e = Boxing_Hypot_80111B30(p->unk14, p->unk18) >> 8;
+                        e = Boxing_Hypot_80111B30(p->leftGloveX, p->leftGloveZ) >> 8;
                     } else {
-                        e = Boxing_Hypot_80111B30(p->unk1C, p->unk20) >> 8;
+                        e = Boxing_Hypot_80111B30(p->rightGloveX, p->rightGloveZ) >> 8;
                     }
                     e = 0x74 - e;
                     if (e >= 0x25) {
@@ -289,9 +289,9 @@ void Boxing_UpdateBoxers_80108668(void) {
                     if (j == 0) {
                         g -= g >> 2;
                         h -= h >> 2;
-                        c = (p->unk20 >> 6) + 0x100;
+                        c = (p->rightGloveZ >> 6) + 0x100;
                     } else {
-                        c = (p->unk18 >> 6) + 0x100;
+                        c = (p->leftGloveZ >> 6) + 0x100;
                     }
                     if (c < 0x100) {
                         c = 0x100;
@@ -300,11 +300,11 @@ void Boxing_UpdateBoxers_80108668(void) {
                     h = (h << 8) / c;
                     s = Boxing_ApplyHeadHit_80108280(q, &p->bodyMatInv, &u, (g >> 1) + 0xC8);
                     if (j == 0) {
-                        p->unk24 -= s->vx;
-                        p->unk28 -= s->vz;
+                        p->leftGloveVelX -= s->vx;
+                        p->leftGloveVelZ -= s->vz;
                     } else {
-                        p->unk2C -= s->vx;
-                        p->unk30 -= s->vz;
+                        p->rightGloveVelX -= s->vx;
+                        p->rightGloveVelZ -= s->vz;
                     }
                     if (q->downTimer == 0 && p->hitCooldown[j] == 0) {
                         s32 r;
@@ -355,7 +355,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             t += 0x400;
                             q->damageBuildup = t;
                             q->unk334 = 0;
-                            q->unk32C = t;
+                            q->knockdownBuildup = t;
                             r = (u16)q->knockdowns;
                             q->knockdowns = r + 1;
                             t = q->damageBuildup / 1024 + 0x50;
@@ -379,33 +379,33 @@ void Boxing_UpdateBoxers_80108668(void) {
                             if (c >= 0x1D) {
                                 c = 0x1C;
                             }
-                            q->unk33A = (-s->vx * c) / 256;
+                            q->fallVelX = (-s->vx * c) / 256;
                             {
                                 s32 z = abs(s->vz);
-                                q->unk33E = (-z * c) / 256;
+                                q->fallVelZ = (-z * c) / 256;
                             }
-                            q->unk33C = -(c * 1800) / 256;
+                            q->fallVelY = -(c * 1800) / 256;
                             m = Boxing_Atan2_80110B90(s->vx, (s16)abs(s->vz));
-                            q->unk362 = m;
+                            q->fallAngle = m;
                             if (m & 0x800) {
                                 m |= 0xF000;
                             } else {
                                 m &= 0xFFF;
                             }
                             q->unk368 = (s16)m * c / 2;
-                            an = (q->unk362 >> 2) + (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk342 = q->unk33A * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
-                            q->unk346 = q->unk33E * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
+                            an = (q->fallAngle >> 2) + (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
+                            q->unk342 = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->unk346 = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
                             q->unk344 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
-                            an = (q->unk362 >> 2) - (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk34A = q->unk33A * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
-                            q->unk34E = q->unk33E * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
+                            an = (q->fallAngle >> 2) - (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
+                            q->unk34A = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->unk34E = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
                             q->unk34C = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
                             q->unk364 = -(c * 4000) / 256;
                             q->unk366 = -(c * 4400) / 256;
                             {
                                 s32 rr = (Boxing_Rand_80111D38() & 0x7F) + 0x140;
-                                an = (q->unk362 >> 2) - rr;
+                                an = (q->fallAngle >> 2) - rr;
                             }
                             e = c + 4;
                             q->unk352 = D_8012E354_sinTable[an & 0x3FF] * e / 256;
@@ -413,7 +413,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             q->unk354 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
                             {
                                 s32 rr = (Boxing_Rand_80111D38() & 0x7F) + 0x140;
-                                an = (q->unk362 >> 2) + rr;
+                                an = (q->fallAngle >> 2) + rr;
                             }
                             q->unk35A = D_8012E354_sinTable[an & 0x3FF] * e / 256;
                             q->unk35E = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;

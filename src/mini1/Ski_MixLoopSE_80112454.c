@@ -1,14 +1,15 @@
 #include "ctx.h"
 
+// A SkiListener (include/skiracer.h) as this file sees it.
 typedef struct {
     u8 pad0[0xC];
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    s16 mixDist;
+    s16 voice0VolL;
+    s16 voice0VolR;
+    s16 voice0Pitch;
+    s16 voice1VolL;
+    s16 voice1VolR;
+    s16 voice1Pitch;
     u8 pad1A[2];
 } E;
 
@@ -40,8 +41,8 @@ void Ski_MixLoopSE_80112454(void) {
             if ((mask >> j) & 1) {
                 continue;
             }
-            if (D_80141D80_listeners[j].unkC != 0 && (u16)D_80141D80_listeners[j].unkC < (u16)best) {
-                best = D_80141D80_listeners[j].unkC;
+            if (D_80141D80_listeners[j].mixDist != 0 && (u16)D_80141D80_listeners[j].mixDist < (u16)best) {
+                best = D_80141D80_listeners[j].mixDist;
                 bi = j;
             }
         }
@@ -59,10 +60,10 @@ void Ski_MixLoopSE_80112454(void) {
             break;
         }
         e = &D_80141D80_listeners[sel[k]];
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, e->unkE, e->unk10);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].a, e->unk12);
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, e->unk14, e->unk16);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].b, e->unk18);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, e->voice0VolL, e->voice0VolR);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].a, e->voice0Pitch);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, e->voice1VolL, e->voice1VolR);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].b, e->voice1Pitch);
     }
     for (; k >= 0; k--) {
         Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, 0, 0);

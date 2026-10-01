@@ -17,18 +17,18 @@
 // One AI parameter set: an entry of the table at 0x8012EB84 (func_8012EB84),
 // picked by Boxing_InitCpuParams_8011311C and read by Boxing_CpuControl_80112378.
 typedef struct BoxerCpuParams {
-    s16 unk0;               // 0x00
-    s16 unk2;               // 0x02 shift applied to the stick easing
-    s16 unk4[2];            // 0x04
-    u16 unk8;               // 0x08
-    u16 unkA;               // 0x0A
-    u16 unkC;               // 0x0C first value of Boxer.cpuTimer
-    u16 unkE;               // 0x0E
-    s16 unk10;              // 0x10
-    s16 unk12;              // 0x12
+    s16 punchEaseShift;     // 0x00 shift easing stick[i] toward the punch direction while cpuPunchTimer[i] runs; 0 = snap
+    s16 guardEaseShift;     // 0x02 shift easing the sticks toward the guard targets when no punch runs
+    s16 punchChance[2];     // 0x04 per glove: (rand & 0x1FF) < punchChance[i] starts cpuPunchTimer[i] = 0x240 (only while cpuTimer & 0x4000 is clear)
+    u16 unk8;               // 0x08 stick-Y guard target is -unk8 (minus a weave); also caps the dodge (0x40 - unk8); probably guard depth (stick Y moves the glove along Z, so -unk8 holds the gloves back toward the body)
+    u16 unkA;               // 0x0A 0 in all four table sets
+    u16 timerReload;        // 0x0C Boxer.cpuTimer reload at init, while down, and when the running value had 0x8000 set; probably phase A (sets 0/1: 0x61E0 = no punches + weave, 0x1E0 frames)
+    u16 timerReloadAlt;     // 0x0E Boxer.cpuTimer reload when the running value had 0x8000 clear, so the two alternate; probably phase B, punching (sets 0/1: 0x8168)
+    s16 repunchChance;      // 0x10 when cpuPunchTimer[i] runs out, (rand & 0x1FF) < repunchChance re-arms the same glove (0x240)
+    s16 otherGloveChance;   // 0x12 (rand & 0x1FF) < otherGloveChance starts the other glove's punch (cpuPunchTimer[i ^ 1] = 0x240)
     u8 pad14[4];
-    s16 unk18;              // 0x18
-    u16 unk1A;              // 0x1A
+    s16 downSpinBase;       // 0x18 while downTimer is set, the stick angle advances by (downSpinBase + (downSpinRandMask & rand)) * 6 / 5 per frame
+    u16 downSpinRandMask;   // 0x1A mask ANDed with Boxing_Rand_80111D38, added to downSpinBase
     u8 pad1C[4];
 } BoxerCpuParams;
 
@@ -80,25 +80,25 @@ typedef struct Boxer {
     s16 y;                  // 0x004
     s16 z;                  // 0x006
     s16 facing;             // 0x008 yaw; Boxing_PoseFromIK_8010AD80 builds bodyMat from it
-    s16 unkA;               // 0x00A normalised stick vectors (docs/boxing.md)
-    s16 unkC;               // 0x00C
-    s16 unkE;               // 0x00E
-    s16 unk10;              // 0x010
+    s16 stickOutLX;         // 0x00A stick after clamp to length 0x40, stun damping and (y) peak hold; x 0xBC / 0x94 = glove target (Boxing_UpdateBoxerControl_801067FC); from stick[0]
+    s16 stickOutLY;         // 0x00C the same from stick[1]
+    s16 stickOutRX;         // 0x00E the same from stick[2]
+    s16 stickOutRY;         // 0x010 the same from stick[3]
     u8 pad12[2];
-    s32 unk14;              // 0x014 left glove pair (docs: target and velocity); hypot(unk14, unk18) is the punch speed in the glove/head test
-    s32 unk18;              // 0x018
-    s32 unk1C;              // 0x01C right glove pair, the same
-    s32 unk20;              // 0x020
-    s32 unk24;              // 0x024 left glove push (x, z), set by clashes and hits
-    s32 unk28;              // 0x028
-    s32 unk2C;              // 0x02C right glove push (x, z)
-    s32 unk30;              // 0x030
-    s16 unk34;              // 0x034 head sway and its velocity (unk3A-unk3E set by Boxing_ApplyHeadHit_80108280)
-    s16 unk36;              // 0x036
-    s16 unk38;              // 0x038
-    s16 unk3A;              // 0x03A
-    s16 unk3C;              // 0x03C
-    s16 unk3E;              // 0x03E
+    s32 leftGloveX;         // 0x014 left glove offset in body space, << 8 (pose[8] gets / 256), not a world position: chases stickOutLX * 0xBC through leftGloveVelX, clamped to radius 0x6500; hypot(leftGloveX, leftGloveZ) = the glove's reach, used in the glove/head hit strength (Boxing_UpdateBoxers_80108668)
+    s32 leftGloveZ;         // 0x018 the same on the Z axis (from stickOutLY); > 0x4000 = extended (Boxing_CpuControl_80112378)
+    s32 rightGloveX;        // 0x01C right glove offset in body space, << 8, the same (stickOutRX * 0x94; pose[9])
+    s32 rightGloveZ;        // 0x020
+    s32 leftGloveVelX;      // 0x024 left glove velocity: eased toward (target - leftGlove), then leftGloveX += leftGloveVelX * 3 / 10 each frame; glove/glove clashes overwrite it and hits kick it
+    s32 leftGloveVelZ;      // 0x028
+    s32 rightGloveVelX;     // 0x02C right glove velocity, the same
+    s32 rightGloveVelZ;     // 0x030
+    s16 headSwayX;          // 0x034 head sway spring: each frame headSwayVel -= sway / 32, then sway += headSwayVel - sway / 32; added to pose[5] (Boxing_UpdateBoxerControl_801067FC, Boxing_UpdateTrainingTarget_8010806C)
+    s16 headSwayY;          // 0x036
+    s16 headSwayZ;          // 0x038
+    s16 headSwayVelX;       // 0x03A set from the hit vector in head space by Boxing_ApplyHeadHit_80108280
+    s16 headSwayVelY;       // 0x03C
+    s16 headSwayVelZ;       // 0x03E
     s16 clashCooldown[2];   // 0x040 per glove, 0x13 after a glove/glove clash
     s16 hitCooldown[2];     // 0x044 per glove, 3 after a glove/head hit
     s16 hitsTaken;          // 0x048 +1 per hit landed on this boxer
@@ -117,46 +117,46 @@ typedef struct Boxer {
     s16 stunLevel;          // 0x326 slows the sticks and drives the vibration
     s16 downTimer;          // 0x328 0x226 on a knock-down, counts down; -1 = counted out
     s16 damageBuildup;      // 0x32A +h*16 per hit while not down, decays while up, +bonus at the knock-down, drains while down (get up below 0); probably a knock-down/recovery meter
-    s16 unk32C;             // 0x32C damageBuildup at the knock-down
+    s16 knockdownBuildup;   // 0x32C damageBuildup at the knock-down; picks fall anim 4 (< 0x4268) or 5 (Boxing_UpdateDowned_8010559C)
     s16 knockdowns;         // 0x32E +1 per knock-down
     s16 unk330;             // 0x330
     u8 pad332[2];
-    s32 unk334;             // 0x334 cleared on a knock-down
-    s16 unk338;             // 0x338 unk33A-unk368: the knock-down fall, set from the blow's direction
-    s16 unk33A;             // 0x33A
-    s16 unk33C;             // 0x33C
-    s16 unk33E;             // 0x33E
+    s32 unk334;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (unk334 * 1.5); probably the down struggle-anim clock
+    s16 unk338;             // 0x338 fallVelX-unk368: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
+    s16 fallVelX;           // 0x33A fall velocity of pose[1] (root offset): decays 1 / 32, pose[1] += fallVel / 16, zeroed on landing
+    s16 fallVelY;           // 0x33C += 0x14 per frame (gravity), bounces (-v / 2 + 4) when pose[1].vy > 0
+    s16 fallVelZ;           // 0x33E
     s16 unk340;             // 0x340
-    s16 unk342;             // 0x342
+    s16 unk342;             // 0x342 probably the fall velocity of pose[12] (also moves pose[10]): unk342 -> .vx, unk346 -> .vy, unk344 -> .vz with +0x10 gravity and a floor bounce; the suffix order follows the pose component, not a world axis (unk346 is seeded from the blow's z); which joint pose[12] is is open
     s16 unk344;             // 0x344
     s16 unk346;             // 0x346
     s16 unk348;             // 0x348
-    s16 unk34A;             // 0x34A
+    s16 unk34A;             // 0x34A probably the same for pose[13] (also pose[11]): unk34A -> .vx, unk34E -> .vy, unk34C -> .vz (gravity, bounce); joint open
     s16 unk34C;             // 0x34C
     s16 unk34E;             // 0x34E
     s16 unk350;             // 0x350
-    s16 unk352;             // 0x352
+    s16 unk352;             // 0x352 probably the left glove's fall motion: pose[8] (which takes leftGlove) .vx += unk352 / 16, .vy += unk356 / 16, .vz from unk354 (+0x10 gravity, floor bounce); pose components, not world axes
     s16 unk354;             // 0x354
     s16 unk356;             // 0x356
     s16 unk358;             // 0x358
-    s16 unk35A;             // 0x35A
+    s16 unk35A;             // 0x35A probably the right glove's fall motion, the same for pose[9] (unk35A .vx, unk35E .vy, unk35C .vz)
     s16 unk35C;             // 0x35C
     s16 unk35E;             // 0x35E
     s16 unk360;             // 0x360
-    s16 unk362;             // 0x362 direction of the knock-down blow (Boxing_Atan2_80110B90)
-    s16 unk364;             // 0x364
+    s16 fallAngle;          // 0x362 Boxing_Atan2_80110B90 of the knock-down blow (vx, |vz|); pose[0].vy (root rotation) eases toward it while down, and Boxing_UpdateBoxer_80108468 passes it to Boxing_PoseFromAnim_8010A720 as the angle
+    s16 unk364;             // 0x364 probably the fall velocity of pose[2] / pose[3].vy: +0x20 per frame, bounce; also feeds pose[4].vx and pose[8] / pose[9].vz (Boxing_UpdateDowned_8010559C)
     s16 unk366;             // 0x366
-    s16 unk368;             // 0x368
-    s16 unk36A;             // 0x36A fatigue (docs/boxing.md); doubled on a knock-down, capped at 0x6000
-    s16 unk36C;             // 0x36C slows the health regeneration
-    s16 unk36E;             // 0x36E
-    s16 unk370;             // 0x370
-    s16 unk372[2];          // 0x372
-    s16 unk376[2];          // 0x376
-    s16 unk37A[2];          // 0x37A
-    s16 unk37E[8];          // 0x37E
-    s16 unk38E[8];          // 0x38E
-    s16 unk39E;             // 0x39E
+    s16 unk368;             // 0x368 probably a fall twist angle for pose[4].vz: blow angle * c / 2 at the knock-down, decays 1 / 32, pose[4].vz = angdiff(0, unk368) >> 4 (an angle offset, not a velocity like its neighbours)
+    s16 unk36A;             // 0x36A += glove travel >> 12, -2 per frame, clamped 0..0x6000, doubled on a knock-down; probably exertion/fatigue
+    s16 unk36C;             // 0x36C derived from unk36A above 0x1000; divides the get-up drain and the maxHealth regeneration, picks the KO-win script (0 / > 0 / >= 0x21, Boxing_RunMatch_801158F8); probably a fatigue level
+    s16 unk36E;             // 0x36E += unk370 each frame, written to pose[16].vz; its sine sets the lowHealthFx brightness (Boxing_DrawBoxer_80101620); probably a pulse phase
+    s16 unk370;             // 0x370 step of unk36E: eased to 0x100 when maxHealth < 0x1800 else 0x40, while down to clamp(damageBuildup >> 6, 0x40, 0x100); probably a pulse rate
+    s16 stickSpin[2];       // 0x372 per stick: += |stickAngleVel|, decays 1 / 8; stickSpin[0] + stickSpin[1] speeds the get-up drain of damageBuildup
+    s16 stickAngle[2];      // 0x376 per stick (left, right): last frame's Atan2 of the stick pair
+    s16 stickAngleVel[2];   // 0x37A per stick: angle delta * stick length / 128, smoothed 7 / 8
+    s16 stickLYHistory[8];  // 0x37E 8-frame ring of the left stick y, weighted by D_80100020_stickHistoryWeights for the peak hold
+    s16 stickRYHistory[8];  // 0x38E the same for the right stick y
+    s16 stickHistoryIndex;  // 0x39E ring index, (+ 1) & 7 per frame
     s16 slot;               // 0x3A0 0 = player 1, 1 = player 2
     s16 id;                 // 0x3A2 boxer id (D_8012F044_boxerNames); 0x14 or more = the training target
     void *model[2];         // 0x3A4 model, one per viewport (BXSARU.BIN entry and its copy)
@@ -165,7 +165,7 @@ typedef struct Boxer {
     s16 animFrame;          // 0x3B4
     u8 pad3B6[2];
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
-    s16 unk3BC;             // 0x3BC set by script command 0x80xx; nonzero = alternate head vertices
+    s16 unk3BC;             // 0x3BC set by script command 0x80xx (Boxing_StartAnimScript_8010A3CC); nonzero swaps the head's (bone 2) vertices for alternate ones, D_800BCE20_boneData[unk3BC - 1] (Boxing_DrawBoxer_80101620, only when its arg5 is nonzero)
     u8 pad3BE[2];
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]
@@ -175,7 +175,7 @@ typedef struct Boxer {
     BoxerCpuParams *cpuParams; // 0x778 AI parameter set
     s16 cpuPunchTimer[2];   // 0x77C
     u8 pad780[4];
-    u16 cpuTimer;           // 0x784 low 12 bits countdown; 0x2000 guard weave, 0x4000 no new punch, 0x8000 reload from CpuParams.unkC else unkE (Boxing_CpuControl)
+    u16 cpuTimer;           // 0x784 low 12 bits countdown; 0x2000 guard weave, 0x4000 no new punch, 0x8000 reload from CpuParams.timerReload else timerReloadAlt (Boxing_CpuControl)
     s16 padPort;            // 0x786
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels
 } Boxer; // 0x828

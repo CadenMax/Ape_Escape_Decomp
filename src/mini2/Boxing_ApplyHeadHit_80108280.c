@@ -29,9 +29,9 @@ SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 s
     t.vx = (D_800BCEAC.vx * scale) / 4096;
     t.vy = (D_800BCEAC.vy * scale) / 4096;
     t.vz = (D_800BCEAC.vz * scale) / 4096;
-    obj->unk3A = t.vx;
-    obj->unk3C = t.vy;
-    obj->unk3E = t.vz;
+    obj->headSwayVelX = t.vx;
+    obj->headSwayVelY = t.vy;
+    obj->headSwayVelZ = t.vz;
     func_8011CB08(mat, v, &D_800BCEAC);
     if (D_800BCEAC.vx == 0 && D_800BCEAC.vy == 0 && D_800BCEAC.vz == 0) {
         D_800BCEAC.vy = 1;

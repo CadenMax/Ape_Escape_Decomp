@@ -194,11 +194,11 @@ void func_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Po
         } else {
             t &= 0xFFF;
         }
-        D_80141E30_racers[idx].listeners[slot]->unk8 = t;
+        D_80141E30_racers[idx].listeners[slot]->panAngle = t;
         if (D_800BCEC0_raceFlags & 0x200) {
-            D_80141E30_racers[idx].listeners[slot]->unk0 = -1;
+            D_80141E30_racers[idx].listeners[slot]->camDist = -1;
         } else {
-            D_80141E30_racers[idx].listeners[slot]->unk0 = Ski_Dist2D_8011EDE0(D_800BCF30, D_800BCF34);
+            D_80141E30_racers[idx].listeners[slot]->camDist = Ski_Dist2D_8011EDE0(D_800BCF30, D_800BCF34);
         }
     }
     if (res == 0) {

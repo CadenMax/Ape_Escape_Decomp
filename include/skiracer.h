@@ -15,17 +15,17 @@
 // D_800BCE74_listenerCount). Each racer points at one or two of them
 // (Ski_AssignListeners_80112214).
 typedef struct SkiListener {
-    s32 unk0;               // 0x00 distance-like: (unk0 >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00); -1 at reset
-    s32 unk4;               // 0x04 -1 at reset
-    s16 unk8;               // 0x08 L/R balance added to one side's distance; 0 at reset
-    s16 unkA;               // 0x0A
-    s16 unkC;               // 0x0C Ski_MixLoopSE_80112454 takes the 4 smallest non-zero entries
-    s16 unkE;               // 0x0E first loop voice: volume scales (Snd_SetSEVolScale_80134D18)
-    s16 unk10;              // 0x10
-    s16 unk12;              // 0x12 first loop voice: pitch scale
-    s16 unk14;              // 0x14 second loop voice: volume scales
-    s16 unk16;              // 0x16
-    s16 unk18;              // 0x18 second loop voice: pitch scale
+    s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (func_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
+    s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (func_80112690); -1 at reset
+    s16 panAngle;           // 0x08 Atan2 of the camera-relative position (func_8011028C), used as the L/R volume split; 0 at reset
+    s16 unkA;               // 0x0A eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (func_80112690); probably a skid level (the same lateral-velocity quantity as SkiRacer.unk48)
+    s16 mixDist;            // 0x0C (camDist >> 6) - 8, 0 out of range; Ski_MixLoopSE_80112454 takes the 4 smallest non-zero entries
+    s16 voice0VolL;         // 0x0E first loop voice: volume scales, left / right (Snd_SetSEVolScale_80134D18); unkA times the pan split
+    s16 voice0VolR;         // 0x10
+    s16 voice0Pitch;        // 0x12 first loop voice: pitch scale, 0x3E00 - ((unkA - 0xC0) << 5)
+    s16 voice1VolL;         // 0x14 second loop voice: volume scales, left / right; (push0 + push1) times the pan split
+    s16 voice1VolR;         // 0x16
+    s16 voice1Pitch;        // 0x18 second loop voice: pitch scale, (prevCamDist - camDist) + unk30 * 2 + 0xE00 (func_80112690), cap 0x2000
     u8 pad1A[2];
 } SkiListener;
 
@@ -35,49 +35,49 @@ typedef struct SkiRacer {
     s32 y;                  // 0x08 height (grid Y << 8; the cameras use y * 4)
     s32 velX;               // 0x0C velocity (Ski_CollideRacers_801167E8)
     s32 velZ;               // 0x10
-    s32 unk14;              // 0x14 0 at reset
+    s32 velY;               // 0x14 vertical velocity: y += velY * 6 / 5 in the air, += 0xC0 per frame (gravity, cap 0x1333), reset on landing; 0 at reset
     s32 heading;            // 0x18 facing angle << 6 (grid angle << 6), used by the cameras
-    s32 unk1C;              // 0x1C 0 at reset
-    s16 unk20;              // 0x20 copied from unk66 by Ski_CpuSteer_8010EA44
-    s16 unk22;              // 0x22 copied from unk68 by Ski_CpuSteer_8010EA44
+    s32 headingVel;         // 0x1C on the ground this frame's heading change; in the air eased toward the turn term and heading += headingVel * 6 / 5; 0 at reset
+    s16 push0;              // 0x20 left-stick push 0..0x40 (0 when pulled back), scales the thrust along angleSmooth0; CPU racers: copied from cpuPush0 by Ski_CpuSteer_8010EA44
+    s16 push1;              // 0x22 the same from the right stick, thrust along angleSmooth1; CPU racers: copied from cpuPush1
     s16 angle0;             // 0x24 angle offset eased toward angleTarget0 (Ski_CpuSteer); the cameras turn off heading by (angle0 + angle1) << 6; probably one ski's angle
     s16 angle1;             // 0x26 angle offset eased toward angleTarget1; the CPU pushes the two targets in opposite directions, probably the other ski
-    s16 unk28;              // 0x28
-    s16 unk2A;              // 0x2A
+    s16 angleSmooth0;       // 0x28 eased 1/4 toward angle0; the ski direction used for thrust and drag
+    s16 angleSmooth1;       // 0x2A eased 1/4 toward angle1
     s16 unk2C;              // 0x2C eased toward unk6A by Ski_CpuSteer_8010EA44
-    s16 unk2E;              // 0x2E
-    s16 unk30;              // 0x30
-    s16 unk32;              // 0x32
+    s16 unk2E;              // 0x2E += (0x90 - unk2C) / 2 while push0 + push1 >= 0x20, decays 1/64; >= 0xC80 with both pushes > 0x30 raises unk30; also divides the drag; probably a boost charge
+    s16 unk30;              // 0x30 bit 0x8000 multiplies both pushes by 1 + (unk30 & 0x7FFF) / 512; +3 per frame while charged, at 0x100 becomes 0x8100 (SE 0x13 + rumble), -2 per frame; Ski_CpuSetTargets_8010CD7C zeroes it; probably a boost (bit 0x8000 = active)
+    s16 unk32;              // 0x32 0x200 when unk30 goes active, 0x100 at random while active, -0x10 per frame; drives the rumble and is subtracted in the render record; probably a boost pulse
     u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, & 0xF camera mode (Ski_UpdateCamera); 1 at reset
     u8 pad36[2];
-    s32 unk38;              // 0x38 set to y at the start
-    s32 unk3C;              // 0x3C 0 at reset
-    s16 unk40;              // 0x40
+    s32 unk38;              // 0x38 follows y through unk3C, clamped to y +- 0x2000; y at the start; probably a sprung body height (render offset unk38 - y)
+    s32 unk3C;              // 0x3C velocity of unk38; its change drives a rumble; 0 at reset; probably the spring velocity
+    s16 unk40;              // 0x40 cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (unk42: heading - angleSmooth1, unk44: heading + 0x100, sideways); passed to the pose (func_8011028C); probably ski tilt inputs
     s16 unk42;              // 0x42
     s16 unk44;              // 0x44
     s16 unk46;              // 0x46
-    s16 unk48;              // 0x48
-    s16 unk4A;              // 0x4A
+    s16 unk48;              // 0x48 += lateral velocity across both skis (0x1000 dead zone) >> 4, decays 1/8, clamp +-0x2000; the CPU corrects its turn by it (Ski_CpuSetTargets_8010CD7C); probably side slip
+    s16 wallHitTimer;       // 0x4A 0x40 after a wall collision, -1 per frame; walls tested again below 0x3D, hit SE 0x11 only below 0x30; fades both pushes while >= 0x1F
     s16 bumpTimer;          // 0x4C 8 after a racer-racer bump, counts down; no bump sound or push while set
-    s16 unk4E;              // 0x4E ranked as lap + unk4E (Ski_CompareRacers_80101F3C); -1 at reset
+    s16 unk4E;              // 0x4E ranked as lap + unk4E (Ski_CompareRacers_80101F3C); -1 at reset; +1 crossing the last-to-0 node seam forward, -1 backward (min -0x40), > 0 becomes lap++; probably a start-line crossing balance
     s16 lap;                // 0x50 current lap (the HUD prints lap + 1); -2 for racers not in the race
-    s16 unk52;              // 0x52
-    s16 unk54;              // 0x54
+    s16 lapSeconds;         // 0x52 lap clock seconds (cap 0x7D0), reset each lap; compared with the lap records D_80179D68 / D_80179C18
+    s16 lapTicks;           // 0x54 +0x20 per frame, carries into lapSeconds at 0x640
     s16 raceTime[2];        // 0x56 running race clock: [0] seconds (cap 2000), [1] 1/1600 s (+0x20 per frame, carries at 0x640); frozen at the finish, compared by Ski_CompareTime_8011ED9C
-    s16 unk5A;              // 0x5A course node set at the start (the last node on the grid, else the next node)
+    s16 cpuNode;            // 0x5A the CPU planner's course node (D_801404A8_courseNodes, advanced to ->next by Ski_CpuSetTargets_8010CD7C); set at the start (the last node on the grid, else the next node)
     s16 node;               // 0x5C course node index (indexes D_800BCF3C_nodeCamIdx); second rank key
-    u16 unk5E;              // 0x5E third rank key
-    s16 unk60;              // 0x60
+    u16 unk5E;              // 0x5E third rank key; (pos - gate) cross the gate direction >> 10; probably the signed distance past the current node's gate line
+    s16 unk60;              // 0x60 0 while inside the gate extent, else a +1, -1, +2, -2... node offset tried (sets flags 0x200 when it starts); probably a node re-search offset
     s16 angleTarget0;       // 0x62 target of angle0
     s16 angleTarget1;       // 0x64 target of angle1
-    s16 unk66;              // 0x66
-    s16 unk68;              // 0x68
-    s16 unk6A;              // 0x6A target of unk2C (CPU racers add a sine wobble)
-    s16 unk6C;              // 0x6C phase, += unk6E each frame (& 0xFFF)
-    s16 unk6E;              // 0x6E phase step, random 4..35 at reset
-    s16 unk70;              // 0x70
+    s16 cpuPush0;           // 0x66 the CPU planner's left push (Ski_CpuSetTargets_8010CD7C), copied to push0 by Ski_CpuSteer_8010EA44
+    s16 cpuPush1;           // 0x68 the same for push1
+    s16 unk6A;              // 0x6A target of unk2C (CPU racers add the wobblePhase sine)
+    s16 wobblePhase;        // 0x6C += wobbleStep each frame (& 0xFFF); its sine is added to the CPU's targets
+    s16 wobbleStep;         // 0x6E step of wobblePhase, random 4..35 at reset
+    s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8 ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
     s16 character;          // 0x72 character id (the racer id, or the player's pick)
-    s16 unk74;              // 0x74
+    s16 unk74;              // 0x74 two uses: with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA; probably a rumble counter
     u8 pad76[2];
     SkiListener *listeners[2]; // 0x78 loop-sound listener entries (Ski_AssignListeners_80112214)
 } SkiRacer;

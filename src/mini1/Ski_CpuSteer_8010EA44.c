@@ -47,7 +47,7 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             }
         }
     }
-    c->unk6C = (c->unk6C + c->unk6E) & 0xFFF;
+    c->wobblePhase = (c->wobblePhase + c->wobbleStep) & 0xFFF;
     if (c->unk2C > c->unk6A) {
         t = c->unk2C - 8;
         c->unk2C = t + (c->unk6A - c->unk2C) / 8;
@@ -97,6 +97,6 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             c->angle1 = c->angleTarget1;
         }
     }
-    c->unk20 = c->unk66;
-    c->unk22 = c->unk68;
+    c->push0 = c->cpuPush0;
+    c->push1 = c->cpuPush1;
 }

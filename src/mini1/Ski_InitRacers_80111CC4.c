@@ -95,13 +95,13 @@ void Ski_InitRacers_80111CC4(void) {
                 p->z = D_80173DF0_gridZ[j] << 10;
                 p->unk38 = p->y = D_80173DE0_gridY[j] << 8;
                 p->heading = D_80173DC0_gridAngle[j] << 6;
-                p->unk5A = last;
+                p->cpuNode = last;
             }
         } else {
             do {
                 r = (Ski_Rand_8011EF80() & 0xFFF) % D_80140472_courseNodeCount;
                 for (j = 0; j < i; j++) {
-                    if (D_80141E30_racers[j].unk5A == D_801404A8_courseNodes[r].next) {
+                    if (D_80141E30_racers[j].cpuNode == D_801404A8_courseNodes[r].next) {
                         break;
                     }
                 }
@@ -113,7 +113,7 @@ void Ski_InitRacers_80111CC4(void) {
             p->y = Ski_GetTerrainHeight_80117324(p->x >> 10, p->z >> 10) >> 2;
             p->unk38 = p->y;
             p->heading = (0x800 - (s16)Ski_Atan2_8011DD7C((D_801404A8_courseNodes[nx].x + D_801404A8_courseNodes[nx].w / 2) - (D_801404A8_courseNodes[r].x + D_801404A8_courseNodes[r].w / 2), (D_801404A8_courseNodes[nx].z + D_801404A8_courseNodes[nx].d / 2) - (D_801404A8_courseNodes[r].z + D_801404A8_courseNodes[r].d / 2))) << 6;
-            p->unk5A = nx;
+            p->cpuNode = nx;
         }
     }
     for (i = D_800BCE40_racerCount; i < 5; i++) {

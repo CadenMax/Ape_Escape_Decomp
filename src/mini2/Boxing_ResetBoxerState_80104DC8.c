@@ -6,14 +6,14 @@ extern MATRIX D_8012CC88_identityMatrix;
 void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
     s16 i;
 
-    o->unkA = o->unkC = 0;
-    o->unkE = o->unk10 = 0;
-    o->unk14 = o->unk18 = 0;
-    o->unk1C = o->unk20 = 0;
-    o->unk24 = o->unk28 = 0;
-    o->unk2C = o->unk30 = 0;
-    o->unk34 = o->unk36 = o->unk38 = 0;
-    o->unk3A = o->unk3C = o->unk3E = 0;
+    o->stickOutLX = o->stickOutLY = 0;
+    o->stickOutRX = o->stickOutRY = 0;
+    o->leftGloveX = o->leftGloveZ = 0;
+    o->rightGloveX = o->rightGloveZ = 0;
+    o->leftGloveVelX = o->leftGloveVelZ = 0;
+    o->rightGloveVelX = o->rightGloveVelZ = 0;
+    o->headSwayX = o->headSwayY = o->headSwayZ = 0;
+    o->headSwayVelX = o->headSwayVelY = o->headSwayVelZ = 0;
     o->clashCooldown[0] = o->clashCooldown[1] = 0;
     o->hitCooldown[0] = o->hitCooldown[1] = 0;
     o->bodyMat = D_8012CC88_identityMatrix;
@@ -39,15 +39,15 @@ void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
     o->unk36E = o->unk370 = 0;
 
     for (i = 0; i < 2; i++) {
-        o->unk372[i] = 0;
-        o->unk376[i] = 0;
-        o->unk37A[i] = 0;
+        o->stickSpin[i] = 0;
+        o->stickAngle[i] = 0;
+        o->stickAngleVel[i] = 0;
     }
 
     for (i = 0; i < 8; i++) {
-        o->unk37E[i] = o->unk38E[i] = 0;
+        o->stickLYHistory[i] = o->stickRYHistory[i] = 0;
     }
 
-    o->unk39E = 0;
+    o->stickHistoryIndex = 0;
     o->stick[0] = o->stick[1] = o->stick[2] = o->stick[3] = 0;
 }

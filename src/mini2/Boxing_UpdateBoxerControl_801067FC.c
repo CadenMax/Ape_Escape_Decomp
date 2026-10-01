@@ -81,34 +81,34 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
             tgt = l2;
             mul = m2;
         }
-        d = tgt - o->unk376[i];
+        d = tgt - o->stickAngle[i];
         if (d & 0x800) {
             d |= 0xF000;
         }
         f = d * mul / 128;
-        w = o->unk37A[i] * 7 + f;
-        o->unk376[i] = tgt;
-        o->unk37A[i] = w / 8;
-        o->unk372[i] += abs(o->unk37A[i]);
-        o->unk372[i] -= o->unk372[i] >> 3;
+        w = o->stickAngleVel[i] * 7 + f;
+        o->stickAngle[i] = tgt;
+        o->stickAngleVel[i] = w / 8;
+        o->stickSpin[i] += abs(o->stickAngleVel[i]);
+        o->stickSpin[i] -= o->stickSpin[i] >> 3;
         i++;
     } while (i < 2);
-    o->unk37E[o->unk39E] = y1;
-    o->unk38E[o->unk39E] = y2;
-    j = o->unk39E;
+    o->stickLYHistory[o->stickHistoryIndex] = y1;
+    o->stickRYHistory[o->stickHistoryIndex] = y2;
+    j = o->stickHistoryIndex;
     i = 1;
     do {
-        t = o->unk37E[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
+        t = o->stickLYHistory[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
         if (abs(y1) < abs(t)) {
             y1 = t;
         }
-        t = o->unk38E[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
+        t = o->stickRYHistory[(u16)(j - i) & 7] * D_80100020_stickHistoryWeights[i] >> 4;
         if (abs(y2) < abs(t)) {
             y2 = t;
         }
         do { do { do { do { i += 2; } while (0); } while (0); } while (0); } while (0);
     } while (i < 8);
-    o->unk39E = (o->unk39E + 1) & 7;
+    o->stickHistoryIndex = (o->stickHistoryIndex + 1) & 7;
     if (D_800BCE04_gameFlags & 0xDC0) {
         y1 = 0;
         x1 = 0;
@@ -137,16 +137,16 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
             Boxing_SetVibLevel_80117FE8(o->padPort, (o->stunLevel >> 3) + 0x40);
         }
     }
-    o->unkA = x1;
-    o->unkC = y1;
-    o->unkE = x2;
-    o->unk10 = y2;
-    X = o->unkA * 0xBC;
-    Z = o->unkC * 0xBC;
-    dx = X - o->unk14;
-    dz = Z - o->unk18;
+    o->stickOutLX = x1;
+    o->stickOutLY = y1;
+    o->stickOutRX = x2;
+    o->stickOutRY = y2;
+    X = o->stickOutLX * 0xBC;
+    Z = o->stickOutLY * 0xBC;
+    dx = X - o->leftGloveX;
+    dz = Z - o->leftGloveZ;
     dist = Boxing_Hypot_80111B30(dx, dz);
-    e = (Boxing_Hypot_80111B30(o->unk14, o->unk18 + 0x4E20) - Boxing_Hypot_80111B30(X, Z + 0x4E20)) >> 8;
+    e = (Boxing_Hypot_80111B30(o->leftGloveX, o->leftGloveZ + 0x4E20) - Boxing_Hypot_80111B30(X, Z + 0x4E20)) >> 8;
     if (e > 0) {
         k = 0x80 - e;
         if (k < 0x20) {
@@ -157,36 +157,36 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     o->unk36A += dist >> 12;
     if (dist < 0x1800) {
         {
-            s32 u = o->unk24 * 0x77;
-            o->unk24 = ((dx * 7 + u) << 1) / 256;
+            s32 u = o->leftGloveVelX * 0x77;
+            o->leftGloveVelX = ((dx * 7 + u) << 1) / 256;
         }
         {
-            s32 u = o->unk28 * 0x77;
-            o->unk28 = ((dz * 7 + u) << 1) / 256;
+            s32 u = o->leftGloveVelZ * 0x77;
+            o->leftGloveVelZ = ((dz * 7 + u) << 1) / 256;
         }
     } else {
         {
-            s32 u = o->unk24 * 0x77;
-            o->unk24 = ((dx * 0x15 + u) << 1) / 256;
+            s32 u = o->leftGloveVelX * 0x77;
+            o->leftGloveVelX = ((dx * 0x15 + u) << 1) / 256;
         }
         {
-            s32 w2 = o->unk28 * 0x77;
-            o->unk28 = ((dz * 0x15 + w2) << 1) / 256;
+            s32 w2 = o->leftGloveVelZ * 0x77;
+            o->leftGloveVelZ = ((dz * 0x15 + w2) << 1) / 256;
         }
     }
-    o->unk14 += o->unk24 * 3 / 10;
-    o->unk18 += o->unk28 * 3 / 10;
-    dist = Boxing_Hypot_80111B30(o->unk14, o->unk18);
+    o->leftGloveX += o->leftGloveVelX * 3 / 10;
+    o->leftGloveZ += o->leftGloveVelZ * 3 / 10;
+    dist = Boxing_Hypot_80111B30(o->leftGloveX, o->leftGloveZ);
     if (dist > 0x6500) {
-        o->unk14 -= o->unk14 * (dist - 0x6500) / dist;
-        o->unk18 -= o->unk18 * (dist - 0x6500) / dist;
+        o->leftGloveX -= o->leftGloveX * (dist - 0x6500) / dist;
+        o->leftGloveZ -= o->leftGloveZ * (dist - 0x6500) / dist;
     }
-    X = o->unkE * 0x94;
-    Z = o->unk10 * 0x94;
-    dx = X - o->unk1C;
-    dz = Z - o->unk20;
+    X = o->stickOutRX * 0x94;
+    Z = o->stickOutRY * 0x94;
+    dx = X - o->rightGloveX;
+    dz = Z - o->rightGloveZ;
     dist = Boxing_Hypot_80111B30(dx, dz);
-    e = (Boxing_Hypot_80111B30(o->unk1C, o->unk20 + 0x4E20) - Boxing_Hypot_80111B30(X, Z + 0x4E20)) >> 8;
+    e = (Boxing_Hypot_80111B30(o->rightGloveX, o->rightGloveZ + 0x4E20) - Boxing_Hypot_80111B30(X, Z + 0x4E20)) >> 8;
     if (e > 0) {
         k = 0x80 - e;
         if (k < 0x20) {
@@ -196,21 +196,21 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     }
     o->unk36A += dist >> 12;
     if (dist < 0x1000) {
-        o->unk2C = (o->unk2C * 0xF8 + dx * 10) / 256;
+        o->rightGloveVelX = (o->rightGloveVelX * 0xF8 + dx * 10) / 256;
         {
-            s32 w2 = o->unk30 * 0xF8;
-            o->unk30 = (dz * 10 + w2) / 256;
+            s32 w2 = o->rightGloveVelZ * 0xF8;
+            o->rightGloveVelZ = (dz * 10 + w2) / 256;
         }
     } else {
-        o->unk2C = (o->unk2C * 0xF8 + dx * 32) / 256;
-        o->unk30 = (o->unk30 * 0xF8 + dz * 32) / 256;
+        o->rightGloveVelX = (o->rightGloveVelX * 0xF8 + dx * 32) / 256;
+        o->rightGloveVelZ = (o->rightGloveVelZ * 0xF8 + dz * 32) / 256;
     }
-    o->unk1C += o->unk2C * 3 / 10;
-    o->unk20 += o->unk30 * 3 / 10;
-    dist = Boxing_Hypot_80111B30(o->unk1C, o->unk20);
+    o->rightGloveX += o->rightGloveVelX * 3 / 10;
+    o->rightGloveZ += o->rightGloveVelZ * 3 / 10;
+    dist = Boxing_Hypot_80111B30(o->rightGloveX, o->rightGloveZ);
     if (dist > 0x6500) {
-        o->unk1C -= o->unk1C * (dist - 0x6500) / dist;
-        o->unk20 -= o->unk20 * (dist - 0x6500) / dist;
+        o->rightGloveX -= o->rightGloveX * (dist - 0x6500) / dist;
+        o->rightGloveZ -= o->rightGloveZ * (dist - 0x6500) / dist;
     }
     o->unk36A -= 2;
     if (o->unk36A < 0) {
@@ -230,12 +230,12 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     } else {
         o->unk36C = 0;
     }
-    o->unk3A -= o->unk34 / 32;
-    o->unk3C -= o->unk36 / 32;
-    o->unk3E -= o->unk38 / 32;
-    o->unk34 += o->unk3A - o->unk34 / 32;
-    o->unk36 += o->unk3C - o->unk36 / 32;
-    o->unk38 += o->unk3E - o->unk38 / 32;
+    o->headSwayVelX -= o->headSwayX / 32;
+    o->headSwayVelY -= o->headSwayY / 32;
+    o->headSwayVelZ -= o->headSwayZ / 32;
+    o->headSwayX += o->headSwayVelX - o->headSwayX / 32;
+    o->headSwayY += o->headSwayVelY - o->headSwayY / 32;
+    o->headSwayZ += o->headSwayVelZ - o->headSwayZ / 32;
     if (o->stunTimer != 0) {
         o->stunTimer--;
         o->stunLevel += 6;
@@ -250,7 +250,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     }
     if (o->downTimer > 0) {
         k = ((s16)(0x38 - ((0x4000 - o->health) >> 9)) << 6) / (o->unk36C + 0x40);
-        k = (o->unk372[0] + o->unk372[1]) * k / 2048 + 0x12;
+        k = (o->stickSpin[0] + o->stickSpin[1]) * k / 2048 + 0x12;
         if (k < 0x10) {
             k = 0x10;
         }
@@ -277,10 +277,10 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         o->unk370 += (0x40 - o->unk370) >> 4;
     }
     o->pose[16].vz = o->unk36E += o->unk370;
-    a = o->unk14 / 256;
-    b = o->unk18 / 256;
-    c = o->unk1C / 256;
-    ee = o->unk20 / 256;
+    a = o->leftGloveX / 256;
+    b = o->leftGloveZ / 256;
+    c = o->rightGloveX / 256;
+    ee = o->rightGloveZ / 256;
     if (b >= 0) {
         k = b * 2;
         o->pose[8].vx += a;
@@ -446,18 +446,18 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
             o->pose[4].vy -= v * 2;
         }
     }
-    o->pose[5].vx += o->unk34;
-    o->pose[5].vy += o->unk36;
-    o->pose[5].vz += (o->unk38 >> 3) - (Boxing_Hypot_80111B30(o->unk34, o->unk36) >> 4);
-    o->pose[4].vx -= o->unk36 >> 5;
-    o->pose[4].vy += o->unk34 >> 5;
-    t = o->unk34 / 32;
+    o->pose[5].vx += o->headSwayX;
+    o->pose[5].vy += o->headSwayY;
+    o->pose[5].vz += (o->headSwayZ >> 3) - (Boxing_Hypot_80111B30(o->headSwayX, o->headSwayY) >> 4);
+    o->pose[4].vx -= o->headSwayY >> 5;
+    o->pose[4].vy += o->headSwayX >> 5;
+    t = o->headSwayX / 32;
     o->pose[2].vx += t;
     o->pose[3].vx += t;
-    t = o->unk36 / 32;
+    t = o->headSwayY / 32;
     o->pose[2].vy -= t;
     o->pose[3].vy -= t;
-    t = o->unk38 / 32;
+    t = o->headSwayZ / 32;
     o->pose[2].vz -= t;
     o->pose[3].vz -= t;
     if (o->pose[2].vx - o->pose[3].vx < 0x20) {

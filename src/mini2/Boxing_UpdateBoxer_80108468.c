@@ -52,7 +52,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
             }
             o->unk334 += s;
             if (o->downTimer < 0x1F5) {
-                Boxing_PoseFromAnim_8010A720(o, o->x, 0, o->z, o->facing, o->unk362);
+                Boxing_PoseFromAnim_8010A720(o, o->x, 0, o->z, o->facing, o->fallAngle);
                 Boxing_UpdateBodyPoints_8010B960(o);
                 D_800BCE04_gameFlags |= 0x20;
                 return;

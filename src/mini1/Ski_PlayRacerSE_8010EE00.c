@@ -15,8 +15,8 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
     s32 d;
 
     if (!(D_800BCEC0_raceFlags & 0x400)) {
-        n = (o->listeners[0]->unk0 >> 6) - 8;
-        d = o->listeners[0]->unk8;
+        n = (o->listeners[0]->camDist >> 6) - 8;
+        d = o->listeners[0]->panAngle;
         if (n < 0x10) {
             n = 0x10;
         }
@@ -41,7 +41,7 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
             } else {
                 k = 0;
             }
-            n = (o->listeners[i]->unk0 >> 6) - 8;
+            n = (o->listeners[i]->camDist >> 6) - 8;
             dd = k;
             if (n < 0x10) {
                 n = 0x10;
