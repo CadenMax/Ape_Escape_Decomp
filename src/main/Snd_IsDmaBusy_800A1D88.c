@@ -1,4 +1,4 @@
-/* Snd_IsDmaBusy_800A1D88 - verified byte-identical */
+// Snd_IsDmaBusy_800A1D88 - verified byte-identical
 int Snd_IsDmaBusy_800A1D88(void)
 {
     int busy;

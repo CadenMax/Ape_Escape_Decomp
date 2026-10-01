@@ -1,4 +1,4 @@
-/* PlayerCond_ContactBits24Not8_800654B8 - verified byte-identical */
+// PlayerCond_ContactBits24Not8_800654B8 - verified byte-identical
 extern unsigned char D_800EC2F3;
 
 // Player condition 23: contact byte 3 low nibble != 8. State 0x27 -> 0x29.

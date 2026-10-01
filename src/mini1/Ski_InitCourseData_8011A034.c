@@ -120,4 +120,4 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     D_800BCF70 = (Hdr *)((s16 *)q2 + q2->unk4);
 }
 
-/* END */
+// END

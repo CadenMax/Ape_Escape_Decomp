@@ -2,19 +2,19 @@
 #include "game.h"
 
 typedef struct AnimHdr {
-    /* 0x00 */ s8 pad0[8];
-    /* 0x08 */ s32 unk8;
+    s8 pad0[8]; // 0x00
+    s32 unk8; // 0x08
 } AnimHdr;
 
 typedef struct AnimEntry {
-    /* 0x00 */ s8 pad0[0x18];
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
+    s8 pad0[0x18]; // 0x00
+    s32 unk18; // 0x18
+    s32 unk1C; // 0x1C
 } AnimEntry;
 
 typedef struct AnimTarget {
-    /* 0x00 */ s8 pad0[0x18];
-    /* 0x18 */ u32 *unk18;
+    s8 pad0[0x18]; // 0x00
+    u32 *unk18; // 0x18
 } AnimTarget;
 
 extern Game D_800EC410_game;

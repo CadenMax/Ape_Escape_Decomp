@@ -8,30 +8,30 @@ typedef struct Target {
 } Target;
 
 typedef struct Obj {
-    /* 0x00 */ Target *unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u8 *unk8;
-    /* 0x0C */ u8 unkC;
-    /* 0x0D */ u8 unkD;
-    /* 0x0E */ u8 unkE;
-    /* 0x0F */ u8 unkF;
-    /* 0x10 */ u8 unk10;
-    /* 0x11 */ u8 unk11;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ u8 pad16[6];
-    /* 0x1C */ s16 x;
-    /* 0x1E */ s16 y;
-    /* 0x20 */ s16 z;
-    /* 0x22 */ s16 pad22;
-    /* 0x24 */ s16 vx;
-    /* 0x26 */ s16 vy;
-    /* 0x28 */ s16 vz;
-    /* 0x2A */ s16 ground;
-    /* 0x2C */ s16 pad2C;
-    /* 0x2E */ u16 timer;
+    Target *unk0; // 0x00
+    s32 unk4; // 0x04
+    u8 *unk8; // 0x08
+    u8 unkC; // 0x0C
+    u8 unkD; // 0x0D
+    u8 unkE; // 0x0E
+    u8 unkF; // 0x0F
+    u8 unk10; // 0x10
+    u8 unk11; // 0x11
+    u8 unk12; // 0x12
+    u8 unk13; // 0x13
+    u8 unk14; // 0x14
+    u8 unk15; // 0x15
+    u8 pad16[6]; // 0x16
+    s16 x; // 0x1C
+    s16 y; // 0x1E
+    s16 z; // 0x20
+    s16 pad22; // 0x22
+    s16 vx; // 0x24
+    s16 vy; // 0x26
+    s16 vz; // 0x28
+    s16 ground; // 0x2A
+    s16 pad2C; // 0x2C
+    u16 timer; // 0x2E
 } Obj;
 
 extern Obj D_800B8DF0_weapons[];

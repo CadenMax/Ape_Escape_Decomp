@@ -3,7 +3,7 @@
 
 typedef struct Sub {
     char pad0[0xC];
-    /* 0xC */ s16 unkC;
+    s16 unkC; // 0xC
 } Sub;
 
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);

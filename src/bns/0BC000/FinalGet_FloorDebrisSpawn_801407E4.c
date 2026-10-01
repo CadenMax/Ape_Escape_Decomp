@@ -2,9 +2,9 @@
 #include "finalget.h"
 
 typedef struct UPos {
-    /* 0x0 */ u16 x;
-    /* 0x2 */ u16 y;
-    /* 0x4 */ u16 z;
+    u16 x; // 0x0
+    u16 y; // 0x2
+    u16 z; // 0x4
 } UPos;
 
 extern u16 D_800AE9D0_rand1;

@@ -3,10 +3,10 @@
 #include "zako.h"
 
 typedef struct Sub88 {
-    /* 0x00 */ u8 pad0[4];
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u8 pad6[0x10 - 0x6];
-    /* 0x10 */ u16 unk10;
+    u8 pad0[4]; // 0x00
+    u16 unk4; // 0x04
+    u8 pad6[0x10 - 0x6]; // 0x06
+    u16 unk10; // 0x10
 } Sub88;
 
 extern Player D_800EC2A0_player;

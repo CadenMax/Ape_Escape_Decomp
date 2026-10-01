@@ -5,8 +5,8 @@ extern long long Ski_Sqrt_8011EECC(s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 int abs(int);
 
-/* returned as float bits: an SFmode return copy is a SUBREG, so local-alloc does not
-   rewrite the out[0] store to use v0 (the only caller ignores the result) */
+//  returned as float bits: an SFmode return copy is a SUBREG, so local-alloc does not
+//    rewrite the out[0] store to use v0 (the only caller ignores the result)
 typedef union { s32 i; float f; } ZF;
 float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
     s32 x0;

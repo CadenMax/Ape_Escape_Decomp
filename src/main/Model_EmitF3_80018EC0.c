@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "tag24.h"
 
-/* local, gte_extra.h style */
+// local, gte_extra.h style
 #define gte_ldsxy012( r0, r1, r2 ) __asm__ volatile ( \
         "mtc2   %0, $12;"                             \
         "nop;"                                        \
@@ -105,7 +105,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
         }
         if (my < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
-        t = mx; /* dead: keeps mx/my canonical over mn in cse */
+        t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];

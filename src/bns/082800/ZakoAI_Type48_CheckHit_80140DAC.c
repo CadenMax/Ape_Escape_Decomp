@@ -2,19 +2,19 @@
 #include "zako.h"
 
 typedef struct EntityB {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 unk02;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u8 pad0A[0x24 - 0x0A];
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ u16 unk26;
+    u16 unk00; // 0x00
+    u16 unk02; // 0x02
+    u16 unk04; // 0x04
+    u16 unk06; // 0x06
+    u16 unk08; // 0x08
+    u8 pad0A[0x24 - 0x0A]; // 0x0A
+    s16 unk24; // 0x24
+    u16 unk26; // 0x26
 } EntityB;
 
 typedef struct AnimEntry {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 unk02;
+    u16 unk00; // 0x00
+    u16 unk02; // 0x02
 } AnimEntry;
 
 extern EntityB *Collision_GetShape_800721D0(int);

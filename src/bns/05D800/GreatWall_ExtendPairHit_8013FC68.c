@@ -8,13 +8,13 @@ typedef struct PosXYZ {
 } PosXYZ;
 
 typedef struct Actor8013 {
-    s32 x;      /* 0x00 */
-    s32 y;      /* 0x04 */
-    s32 z;      /* 0x08 */
+    s32 x; // 0x00
+    s32 y; // 0x04
+    s32 z; // 0x08
     s32 unk0C;
     s32 unk10;
     s32 unk14;
-    SVECTOR rot; /* 0x18 */
+    SVECTOR rot; // 0x18
     s16 unk20;
     s16 unk22;
     s16 unk24;

@@ -1,22 +1,22 @@
 #include "ctx.h"
 
 typedef struct Unk80084B98 {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ u8 unk2;
-    /* 0x03 */ u8 unk3;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 unk10[0x16];
-    /* 0x26 */ u8 unk26;
-    /* 0x27 */ u8 unk27;
-    /* 0x28 */ s16 unk28;
-    /* 0x2A */ s16 unk2A;
-    /* 0x2C */ s16 unk2C;
-    /* 0x2E */ s16 unk2E;
-    /* 0x30 */ s16 unk30;
-    /* 0x32 */ s16 unk32;
+    u8 unk0; // 0x00
+    u8 unk1; // 0x01
+    u8 unk2; // 0x02
+    u8 unk3; // 0x03
+    s32 unk4; // 0x04
+    s32 unk8; // 0x08
+    s32 unkC; // 0x0C
+    u8 unk10[0x16]; // 0x10
+    u8 unk26; // 0x26
+    u8 unk27; // 0x27
+    s16 unk28; // 0x28
+    s16 unk2A; // 0x2A
+    s16 unk2C; // 0x2C
+    s16 unk2E; // 0x2E
+    s16 unk30; // 0x30
+    s16 unk32; // 0x32
 } Unk80084B98;
 
 extern Unk80084B98 D_800F5440_projectiles[32];

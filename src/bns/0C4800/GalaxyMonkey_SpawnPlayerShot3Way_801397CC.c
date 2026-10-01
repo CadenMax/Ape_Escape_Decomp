@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-/* VXY0/VZ0 loaded through $t0 with lw + mtc2 (not lwc2) -- local, gte_extra.h style */
+// VXY0/VZ0 loaded through $t0 with lw + mtc2 (not lwc2) -- local, gte_extra.h style
 #define gte_ldv0_t0( r0 ) __asm__ volatile ( \
         "lw     $8, %0;"                      \
         "nop;"                                \
@@ -12,7 +12,7 @@
         : "m"( (r0)->vx ), "m"( (r0)->vz )    \
         : "$8" )
 
-/* IR1-IR3 read into general registers */
+// IR1-IR3 read into general registers
 #define gte_stirv( r0, r1, r2 ) __asm__ volatile ( \
         "mfc2   %0, $9;"                           \
         "mfc2   %1, $10;"                          \

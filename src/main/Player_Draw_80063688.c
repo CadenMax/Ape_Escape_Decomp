@@ -105,7 +105,7 @@ static inline void squash(Player *p) {
 }
 
 static inline void shadow(Player *p, Scratch *sc) {
-    VECTOR pad; /* unused: places tmp/s1 at sp+0x20/0x28 */
+    VECTOR pad; // unused: places tmp/s1 at sp+0x20/0x28
     SVECTOR tmp;
     SVECTOR s1;
     Model_EnvMapUVs_80016BB4(p);

@@ -3,23 +3,23 @@
 #include "game.h"
 
 typedef struct Thing {
-    /* 0x00 */ u8 pad00[0x14];
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ u8 pad18[0x0C];
-    /* 0x24 */ s32 x;
-    /* 0x28 */ s32 y;
-    /* 0x2C */ s32 z;
-    /* 0x30 */ u8 pad30[0x40];
-    /* 0x70 */ s16 vx;
-    /* 0x72 */ s16 vy;
-    /* 0x74 */ s16 vz;
-    /* 0x76 */ s16 unk76;
-    /* 0x78 */ s16 unk78;
-    /* 0x7A */ s16 unk7A;
-    /* 0x7C */ s16 rx;
-    /* 0x7E */ s16 ry;
-    /* 0x80 */ s16 rz;
-    /* 0x82 */ s16 flag;
+    u8 pad00[0x14]; // 0x00
+    s32 unk14; // 0x14
+    u8 pad18[0x0C]; // 0x18
+    s32 x; // 0x24
+    s32 y; // 0x28
+    s32 z; // 0x2C
+    u8 pad30[0x40]; // 0x30
+    s16 vx; // 0x70
+    s16 vy; // 0x72
+    s16 vz; // 0x74
+    s16 unk76; // 0x76
+    s16 unk78; // 0x78
+    s16 unk7A; // 0x7A
+    s16 rx; // 0x7C
+    s16 ry; // 0x7E
+    s16 rz; // 0x80
+    s16 flag; // 0x82
 } Thing;
 
 extern Game D_800EC410_game;

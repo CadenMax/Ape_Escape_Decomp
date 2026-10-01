@@ -7,12 +7,12 @@ typedef struct Entry {
 } Entry;
 
 typedef struct Player {
-    /* 0x00 */ char pad0[0x24];
-    /* 0x24 */ u16 unk24;
-    /* 0x26 */ u16 unk26;
-    /* 0x28 */ u16 unk28;
-    /* 0x2A */ u16 unk2A;
-    /* 0x2C */ u16 unk2C;
+    char pad0[0x24]; // 0x00
+    u16 unk24; // 0x24
+    u16 unk26; // 0x26
+    u16 unk28; // 0x28
+    u16 unk2A; // 0x2A
+    u16 unk2C; // 0x2C
 } Player;
 
 

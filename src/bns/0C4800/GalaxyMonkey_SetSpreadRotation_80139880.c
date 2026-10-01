@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-/* Rotation matrix control registers (ctc2 $0..$4) written one at a time from a
- * general register -- inline_n.h's gte_SetRotMatrix only loads from memory.
- * Local, same style as gte_extra.h. */
+//  Rotation matrix control registers (ctc2 $0..$4) written one at a time from a
+// general register -- inline_n.h's gte_SetRotMatrix only loads from memory.
+// Local, same style as gte_extra.h.
 #define gte_ldR11R12( r0 ) __asm__ volatile ( \
         "ctc2   %0, $0"                       \
         :                                     \

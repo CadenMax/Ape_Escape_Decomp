@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct Unk8013F018 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ u8  unk06[0xC];
-    /* 0x12 */ s8  unk12;
+    s16 unk00; // 0x00
+    s16 unk02; // 0x02
+    s16 unk04; // 0x04
+    u8  unk06[0xC]; // 0x06
+    s8  unk12; // 0x12
 } Unk8013F018;
 
 extern Zako D_800E6A20_zako[];

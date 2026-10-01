@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
+    u16 unk0; // 0x00
+    u16 unk2; // 0x02
 } AnimEntry;
 
 extern void Zako_DisableCollision_80051E54(Zako *);

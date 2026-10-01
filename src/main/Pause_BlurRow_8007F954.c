@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-/* IRGB (data reg 28) written from a general register, IR1-IR3 read back into
- * general registers, and ORGB (data reg 29) read after the IR writes settle.
- * Local, gte_extra.h style. */
+//  IRGB (data reg 28) written from a general register, IR1-IR3 read back into
+// general registers, and ORGB (data reg 29) read after the IR writes settle.
+// Local, gte_extra.h style.
 
 
 typedef struct {

@@ -59,7 +59,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
     Entry *e;
     Obj *o;
     s32 i;
-    s32 da = 0, db = 1; /* dead: flow deletes these; they only raise loop.c's insn count so the jump-table address is not hoisted */
+    s32 da = 0, db = 1; // dead: flow deletes these; they only raise loop.c's insn count so the jump-table address is not hoisted
 
     e = D_800BF3C0_playerShots;
     for (i = 3; i >= 0; i--, e++) {

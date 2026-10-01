@@ -2,12 +2,12 @@
 #include "game.h"
 
 typedef struct Thing {
-    /* 0x00 */ u8 pad0[0x14];
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ u8 pad18[0x0C];
-    /* 0x24 */ u8 unk24[0x3C];
-    /* 0x60 */ u8 unk60[0x10];
-} Thing; /* size 0x70 */
+    u8 pad0[0x14]; // 0x00
+    s32 unk14; // 0x14
+    u8 pad18[0x0C]; // 0x18
+    u8 unk24[0x3C]; // 0x24
+    u8 unk60[0x10]; // 0x60
+} Thing; // size 0x70
 
 extern Thing D_80141240_type28ShotModel[];
 extern Game D_800EC410_game;

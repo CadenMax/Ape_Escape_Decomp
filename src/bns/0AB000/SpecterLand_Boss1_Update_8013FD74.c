@@ -2,10 +2,10 @@
 #include "specterboss1.h"
 #include "player.h"
 
-/* ldv0 / stsxy through $t4 ($12) loaded with a constant scratchpad address.
- * The li is its own statement so the compiler can schedule the preceding
- * load above it; no "$12" clobber, which would keep $t4 out of the later
- * mult result the original allocates there. Local, gte_extra.h style. */
+//  ldv0 / stsxy through $t4 ($12) loaded with a constant scratchpad address.
+// The li is its own statement so the compiler can schedule the preceding
+// load above it; no "$12" clobber, which would keep $t4 out of the later
+// mult result the original allocates there. Local, gte_extra.h style.
 #define gte_li12( a ) __asm__ volatile ( \
         "li     $12, %0"                 \
         : : "i"( a ) )

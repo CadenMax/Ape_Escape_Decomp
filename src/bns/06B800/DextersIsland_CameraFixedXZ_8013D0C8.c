@@ -2,28 +2,28 @@
 #include "player.h"
 
 typedef struct Unk8013D0C8 {
-    /* 0x00 */ u8 unk0[0xA];
-    /* 0x0A */ u16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ u16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
+    u8 unk0[0xA]; // 0x00
+    u16 unkA; // 0x0A
+    s16 unkC; // 0x0C
+    u16 unkE; // 0x0E
+    s16 unk10; // 0x10
+    s16 unk12; // 0x12
+    s16 unk14; // 0x14
+    s16 unk16; // 0x16
 } Unk8013D0C8;
 
 typedef struct Struct800E6E94 {
-    /* 0x00 */ u8 unk0[0x28];
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ u8 unk2C[0xB4];
-    /* 0xE0 */ u32 unkE0;
+    u8 unk0[0x28]; // 0x00
+    s32 unk28; // 0x28
+    u8 unk2C[0xB4]; // 0x2C
+    u32 unkE0; // 0xE0
 } Struct800E6E94;
 
 typedef struct ScratchVec {
-    /* 0x00 */ u8 unk0[0x10];
-    /* 0x10 */ s16 vx;
-    /* 0x12 */ s16 vy;
-    /* 0x14 */ s16 vz;
+    u8 unk0[0x10]; // 0x00
+    s16 vx; // 0x10
+    s16 vy; // 0x12
+    s16 vz; // 0x14
 } ScratchVec;
 
 extern Player D_800EC2A0_player;

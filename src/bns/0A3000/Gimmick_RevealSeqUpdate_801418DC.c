@@ -4,15 +4,15 @@
 #include "roomobj.h"
 
 typedef struct Anim801418DC {
-    /* 0x00 */ u8 pad0[0x06];
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ u16 unkC;
-    /* 0x0E */ u16 unkE;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s16 unk14;
+    u8 pad0[0x06]; // 0x00
+    s16 unk6; // 0x06
+    s16 unk8; // 0x08
+    s16 unkA; // 0x0A
+    u16 unkC; // 0x0C
+    u16 unkE; // 0x0E
+    u16 unk10; // 0x10
+    u16 unk12; // 0x12
+    s16 unk14; // 0x14
 } Anim801418DC;
 
 extern Game D_800EC410_game;

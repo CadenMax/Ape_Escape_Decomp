@@ -2,14 +2,14 @@
 #include "monkey.h"
 
 typedef struct Unk80B4DB8 {
-    /* 0x00 */ u8 unk00[0x24];
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ u8 unk26[0x6];
-    /* 0x2C */ s16 unk2C;
-    /* 0x2E */ u8 unk2E[0x32];
-    /* 0x60 */ s16 unk60;
-    /* 0x62 */ s16 unk62;
-    /* 0x64 */ s16 unk64;
+    u8 unk00[0x24]; // 0x00
+    s16 unk24; // 0x24
+    u8 unk26[0x6]; // 0x26
+    s16 unk2C; // 0x2C
+    u8 unk2E[0x32]; // 0x2E
+    s16 unk60; // 0x60
+    s16 unk62; // 0x62
+    s16 unk64; // 0x64
 } Unk80B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;

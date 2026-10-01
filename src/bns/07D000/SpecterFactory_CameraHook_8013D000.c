@@ -3,38 +3,38 @@
 #include "player.h"
 
 typedef struct Obj {
-    /* 0x000 */ s8 pad0[0xA];
-    /* 0x00A */ s16 unkA;
-    /* 0x00C */ s16 unkC;
-    /* 0x00E */ s16 unkE;
-    /* 0x010 */ s16 unk10;
-    /* 0x012 */ s8 pad12[2];
-    /* 0x014 */ s32 unk14;
-    /* 0x018 */ s32 unk18;
-    /* 0x01C */ s32 unk1C;
-    /* 0x020 */ s32 unk20;
-    /* 0x024 */ s32 unk24;
-    /* 0x028 */ s32 unk28;
-    /* 0x02C */ s32 unk2C;
-    /* 0x030 */ s32 unk30;
+    s8 pad0[0xA]; // 0x000
+    s16 unkA; // 0x00A
+    s16 unkC; // 0x00C
+    s16 unkE; // 0x00E
+    s16 unk10; // 0x010
+    s8 pad12[2]; // 0x012
+    s32 unk14; // 0x014
+    s32 unk18; // 0x018
+    s32 unk1C; // 0x01C
+    s32 unk20; // 0x020
+    s32 unk24; // 0x024
+    s32 unk28; // 0x028
+    s32 unk2C; // 0x02C
+    s32 unk30; // 0x030
 } Obj;
 
 typedef struct ScratchPad {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 unk02;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u8 pad06[2];
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u16 unk0A;
-    /* 0x0C */ u16 unk0C;
-    /* 0x0E */ u8 pad0E[2];
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ u16 unk14;
-    /* 0x16 */ u8 pad16[0x48 - 0x16];
-    /* 0x48 */ u16 unk48;
-    /* 0x4A */ u16 unk4A;
-    /* 0x4C */ u16 unk4C;
+    u16 unk00; // 0x00
+    u16 unk02; // 0x02
+    u16 unk04; // 0x04
+    u8 pad06[2]; // 0x06
+    u16 unk08; // 0x08
+    u16 unk0A; // 0x0A
+    u16 unk0C; // 0x0C
+    u8 pad0E[2]; // 0x0E
+    u16 unk10; // 0x10
+    u16 unk12; // 0x12
+    u16 unk14; // 0x14
+    u8 pad16[0x48 - 0x16]; // 0x16
+    u16 unk48; // 0x48
+    u16 unk4A; // 0x4A
+    u16 unk4C; // 0x4C
 } ScratchPad;
 
 extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);

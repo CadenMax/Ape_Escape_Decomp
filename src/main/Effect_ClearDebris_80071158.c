@@ -1,4 +1,4 @@
-/* Effect_ClearDebris_80071158 - verified byte-identical */
+// Effect_ClearDebris_80071158 - verified byte-identical
 extern char D_800BB9E0_debris;
 
 void Effect_ClearDebris_80071158(void) {

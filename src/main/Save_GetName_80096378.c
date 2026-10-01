@@ -1,4 +1,4 @@
-/* Save_GetName_80096378 - verified byte-identical */
+// Save_GetName_80096378 - verified byte-identical
 #include "ctx.h"
 #include "card.h"
 

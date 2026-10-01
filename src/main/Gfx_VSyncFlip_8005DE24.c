@@ -1,12 +1,12 @@
 #include "ctx.h"
 
 typedef struct Unk800B9880 {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 unk02;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ s32 unk0C;
-    /* 0x10 */ s32 unk10;
+    u16 unk00; // 0x00
+    u16 unk02; // 0x02
+    s32 unk04; // 0x04
+    s32 unk08; // 0x08
+    s32 unk0C; // 0x0C
+    s32 unk10; // 0x10
 } Unk800B9880;
 
 extern Unk800B9880 D_800B9880_vsyncFlip;

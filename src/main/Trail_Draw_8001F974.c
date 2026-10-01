@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "game.h"
 
-/* Memory-operand forms of gte_ldv3 / gte_stsxy3 (offsets folded into the
- * lwc2/swc2), same idea as gte_ldv0_m / gte_stsxy_m in gte_extra.h */
+//  Memory-operand forms of gte_ldv3 / gte_stsxy3 (offsets folded into the
+// lwc2/swc2), same idea as gte_ldv0_m / gte_stsxy_m in gte_extra.h
 #define gte_ldv3_m( r0, r1, r2 ) __asm__ volatile (             \
         "lwc2   $0, %0;"                                        \
         "lwc2   $1, %1;"                                        \

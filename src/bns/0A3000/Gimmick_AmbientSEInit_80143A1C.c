@@ -3,11 +3,11 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    /* 0x00 */ u8 unk00[8];
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
+    u8 unk00[8]; // 0x00
+    s16 unk08; // 0x08
+    s16 unk0A; // 0x0A
+    s16 unk0C; // 0x0C
+    s16 unk0E; // 0x0E
 } Actor;
 
 extern Game D_800EC410_game;

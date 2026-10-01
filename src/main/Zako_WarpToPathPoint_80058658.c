@@ -1,4 +1,4 @@
-/* Zako_WarpToPathPoint_80058658 - verified byte-identical */
+// Zako_WarpToPathPoint_80058658 - verified byte-identical
 void Zako_WarpToPathPoint_80058658(int z, int point)
 {
     int p;

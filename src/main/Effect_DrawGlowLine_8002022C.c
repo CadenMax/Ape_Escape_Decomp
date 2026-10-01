@@ -2,7 +2,7 @@
 #include "tag24.h"
 #include "game.h"
 
-/* H (projection distance, control reg 26) read into a general register */
+// H (projection distance, control reg 26) read into a general register
 #define gte_ReadH( r0 ) __asm__ volatile ( \
         "cfc2   %0, $26"                   \
         : "=r"( r0 ) )

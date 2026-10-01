@@ -2,13 +2,13 @@
 #include "specterboss2.h"
 
 typedef struct UnkMtx {
-    u8 pad0[0x14];      /* 0x00 */
-    u16 tx;             /* 0x14 */
-    u16 txh;            /* 0x16 */
-    u16 ty;             /* 0x18 */
-    u16 tyh;            /* 0x1A */
-    u16 tz;             /* 0x1C */
-    u16 tzh;            /* 0x1E */
+    u8 pad0[0x14]; // 0x00
+    u16 tx; // 0x14
+    u16 txh; // 0x16
+    u16 ty; // 0x18
+    u16 tyh; // 0x1A
+    u16 tz; // 0x1C
+    u16 tzh; // 0x1E
 } UnkMtx;
 
 extern Boss2Ctl D_80144BE8_bossCtl;

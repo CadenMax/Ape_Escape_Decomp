@@ -3,10 +3,10 @@
 #include "stageobj.h"
 
 typedef struct SpadCam {
-    /* 0x00 */ char pad00[0x0A];
-    /* 0x0A */ u16 unk0A;
-    /* 0x0C */ char pad0C[0x04];
-    /* 0x10 */ s16 unk10;
+    char pad00[0x0A]; // 0x00
+    u16 unk0A; // 0x0A
+    char pad0C[0x04]; // 0x0C
+    s16 unk10; // 0x10
 } SpadCam;
 
 extern StageObj *D_800B4E84_stageObj;

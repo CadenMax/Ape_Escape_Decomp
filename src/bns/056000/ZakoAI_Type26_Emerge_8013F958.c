@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct Sub {
-    /* 0x00 */ char pad0[4];
-    /* 0x04 */ u16 unk4;
+    char pad0[4]; // 0x00
+    u16 unk4; // 0x04
 } Sub;
 
 extern Player D_800EC2A0_player;

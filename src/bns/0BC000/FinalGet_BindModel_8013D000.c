@@ -3,14 +3,14 @@
 #include "finalget.h"
 
 typedef struct ModelFile {
-    /* 0x00 */ s8 pad0[8];
-    /* 0x08 */ s32 unk8;
+    s8 pad0[8]; // 0x00
+    s32 unk8; // 0x08
 } ModelFile;
 
 typedef struct ModelEntry {
-    /* 0x00 */ s8 pad0[0x18];
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
+    s8 pad0[0x18]; // 0x00
+    s32 unk18; // 0x18
+    s32 unk1C; // 0x1C
 } ModelEntry;
 
 extern Game D_800EC410_game;

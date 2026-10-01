@@ -1,17 +1,16 @@
-/* Name PROVISIONAL -- the "Spike" half is third-party. The Archipelago
- * randomiser labels the USA addresses 0x800EC204/08/0C as Spike_X/Y/Z_PosAddress;
- * ported to PAL (+0xC0 for that object, measured -- see `ape.py usa-symbols`)
- * those are exactly the D_800EC2C4_playerPosX/C8/CC this function reads. Kept until
- * hand-confirmed.
- *
- * What the body demonstrably does, independent of the name: given an object
- * whose X/Y/Z sit at +0x24/+0x28/+0x2C and a tolerance `range`, it returns 1
- * only when the global position differs from the object's by less than `range`
- * on ALL THREE axes, else 0. That is a per-axis box test, not a radius: the
- * accepted region is a cube of side 2*range, so a corner is further away than
- * an edge. The comparisons are written as explicit two-branch absolute values
- * rather than an abs(), which is what forces the goto chain.
- */
+// Name PROVISIONAL -- the "Spike" half is third-party. The Archipelago
+// randomiser labels the USA addresses 0x800EC204/08/0C as Spike_X/Y/Z_PosAddress;
+// ported to PAL (+0xC0 for that object, measured -- see `ape.py usa-symbols`)
+// those are exactly the D_800EC2C4_playerPosX/C8/CC this function reads. Kept until
+// hand-confirmed.
+//
+// What the body demonstrably does, independent of the name: given an object
+// whose X/Y/Z sit at +0x24/+0x28/+0x2C and a tolerance `range`, it returns 1
+// only when the global position differs from the object's by less than `range`
+// on ALL THREE axes, else 0. That is a per-axis box test, not a radius: the
+// accepted region is a cube of side 2*range, so a corner is further away than
+// an edge. The comparisons are written as explicit two-branch absolute values
+// rather than an abs(), which is what forces the goto chain.
 #include "ctx.h"
 #include "zako.h"
 

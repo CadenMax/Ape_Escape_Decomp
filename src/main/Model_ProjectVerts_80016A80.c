@@ -1,10 +1,10 @@
 #include "ctx.h"
 
-/* VXY0-VXY2 written from general registers (with the hazard nops between the
- * writes), and VZ0-VZ2 loaded from an SVECTOR[3] -- local, gte_extra.h style */
+//  VXY0-VXY2 written from general registers (with the hazard nops between the
+// writes), and VZ0-VZ2 loaded from an SVECTOR[3] -- local, gte_extra.h style
 
 
-/* SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved */
+// SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved
 
 typedef struct {
     u8 pad0[0x4];
@@ -68,8 +68,8 @@ void Model_ProjectVerts_80016A80(Model *mdl) {
             xy0 = v[i + 3].xy;
             xy1 = v[i + 4].xy;
             xy2 = v[i + 5].xy;
-            /* three identical arms on ONE line (line notes would stop jump2
-             * merging them); they raise the out pointer's alloc priority */
+            //  three identical arms on ONE line (line notes would stop jump2
+            // merging them); they raise the out pointer's alloc priority
             if (xy1 != 0) { gte_stsxysz3c(&out[i]); } else if (xy2 != 0) { gte_stsxysz3c(&out[i]); } else { gte_stsxysz3c(&out[i]); }
         }
     }

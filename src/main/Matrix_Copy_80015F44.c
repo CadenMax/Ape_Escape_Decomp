@@ -1,4 +1,4 @@
-/* Matrix_Copy_80015F44 - verified byte-identical */
+// Matrix_Copy_80015F44 - verified byte-identical
 void Matrix_Copy_80015F44(void *a0, void *a1) {
     int v0, v1, a2;
 

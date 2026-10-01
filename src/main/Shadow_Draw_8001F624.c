@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "game.h"
 
-/* Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style */
+// Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style
 #define gte_ldv2_m( r0 ) __asm__ volatile (                     \
         "lwc2   $4, %0;"                                        \
         "lwc2   $5, %1"                                         \

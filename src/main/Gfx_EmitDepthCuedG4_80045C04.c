@@ -3,7 +3,7 @@
 #include "tag24.h"
 #include "game.h"
 
-/* SXY0, SXY2, SXY1 from general registers with hazard nops between */
+// SXY0, SXY2, SXY1 from general registers with hazard nops between
 
 typedef struct {
     s32 sxy;
@@ -35,8 +35,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-/* IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
- * hazard nop between the two when nothing was scheduled there */
+//  IR0 load after the lwc2 $6 of gte_ldrgb3 -- the original's assembler put a
+// hazard nop between the two when nothing was scheduled there
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) >= (hi) + 1 ? (hi) : (x)))
 

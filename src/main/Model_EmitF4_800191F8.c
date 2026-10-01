@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "tag24.h"
 
-/* nclip + "memory" clobber: cse must not forward the sxy word stores into the lw below */
+// nclip + "memory" clobber: cse must not forward the sxy word stores into the lw below
 
 typedef struct {
     u32 sxy;
@@ -65,7 +65,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         gte_nclip_bm();
         do {
         x0 = s->sxy[0].vx;
-        /* word load + shifts (combine -> lh): no HI temp, so the then-branch reload survives cse */
+        // word load + shifts (combine -> lh): no HI temp, so the then-branch reload survives cse
         x1 = (s32)(*(u32 *)&s->sxy[1].vx << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;

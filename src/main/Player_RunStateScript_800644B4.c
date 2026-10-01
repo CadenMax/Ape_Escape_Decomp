@@ -82,8 +82,8 @@ void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
     m = &D_800F47F0_poseMats;
     g = &D_800F4410_gameHi;
     cam = &D_800F51E0_gadgets;
-    /* Keep the address addition wide: GCC 2.8.1 then rematerializes the
-     * high half and uses addiu for D_800F47F0_poseMats in case 3. */
+    //  Keep the address addition wide: GCC 2.8.1 then rematerializes the
+    // high half and uses addiu for D_800F47F0_poseMats in case 3.
     matrixBase = 0x800F0000LL;
     p = script;
     off = 4;

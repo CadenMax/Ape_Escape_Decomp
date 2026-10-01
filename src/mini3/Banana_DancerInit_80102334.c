@@ -71,7 +71,7 @@ static inline void setup_uv(Obj *o, s32 i) {
     {
         s32 w;
 
-        /* the dead reset gives w two sets, so loop.c keeps it in the loop */
+        // the dead reset gives w two sets, so loop.c keeps it in the loop
         w = 0x1E;
         setuv(&b[4], 0, 0x64, w, 0x1E);
         setuv(&b[5], 0, 0x64, w, 0x1E);

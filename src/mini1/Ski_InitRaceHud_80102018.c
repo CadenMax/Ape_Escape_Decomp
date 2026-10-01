@@ -1,20 +1,20 @@
-/* Initializes MINI1 drawing primitives and the associated display state. */
+// Initializes MINI1 drawing primitives and the associated display state.
 #include "ctx.h"
 #include "skiracer.h"
 
 typedef struct {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ u8 unk4;
-    /* 0x05 */ u8 unk5;
-    /* 0x06 */ u8 unk6;
-    /* 0x07 */ u8 unk7;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ u8 unkC;
-    /* 0x0D */ u8 unkD;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
+    s32 unk0; // 0x00
+    u8 unk4; // 0x04
+    u8 unk5; // 0x05
+    u8 unk6; // 0x06
+    u8 unk7; // 0x07
+    s16 unk8; // 0x08
+    s16 unkA; // 0x0A
+    u8 unkC; // 0x0C
+    u8 unkD; // 0x0D
+    s16 unkE; // 0x0E
+    s16 unk10; // 0x10
+    s16 unk12; // 0x12
 } SubA;
 
 typedef struct {
@@ -180,9 +180,9 @@ void Ski_InitRaceHud_80102018(void) {
             func_80128098(q3);
             func_80127FD8(q3, 0);
             func_80128008(q3, 1);
-            /* Both added terms below are zero: c is nonnegative, and each
-             * sprite occupies 20 bytes. Keep the expressions for the original
-             * compiler's register allocation across the three setup calls. */
+            //  Both added terms below are zero: c is nonnegative, and each
+            // sprite occupies 20 bytes. Keep the expressions for the original
+            // compiler's register allocation across the three setup calls.
             q3->unk4 = 0x80 + ((u32)c >> 31);
             q3->unk5 = 0x80;
             q3->unk6 = 0x80;

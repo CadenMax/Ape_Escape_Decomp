@@ -5,20 +5,20 @@ typedef struct {
 } Vec16_3;
 
 typedef struct Struct80072A74 {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u16 unk8;
-    /* 0x0A */ u16 unkA;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
+    u16 unk0; // 0x00
+    u16 unk2; // 0x02
+    u16 unk4; // 0x04
+    u16 unk6; // 0x06
+    u16 unk8; // 0x08
+    u16 unkA; // 0x0A
+    s32 unkC; // 0x0C
+    s32 unk10; // 0x10
+    s32 unk14; // 0x14
 } Struct80072A74;
 
 typedef struct StructB21B0 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
+    s16 unk0; // 0x00
+    s16 unk2; // 0x02
 } StructB21B0;
 
 extern StructB21B0 D_800B21B0_rcCarEngineSe;

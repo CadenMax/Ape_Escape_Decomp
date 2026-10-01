@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "gte_extra.h"
 
-/* rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
- * stored as a u16 -- the clamp is hand-written with $t4/$t5 scratch */
+//  rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
+// stored as a u16 -- the clamp is hand-written with $t4/$t5 scratch
 #define gte_rtps_zst( r0, r1 ) __asm__ volatile (             \
         ".set noreorder;"                                  \
         "mfc2   $12, $19;"                                    \

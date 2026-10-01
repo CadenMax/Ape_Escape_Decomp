@@ -4,7 +4,7 @@
 #include "game.h"
 #include "gadget.h"
 
-/* IR1..IR3 read one at a time -- local, gte_extra.h style */
+// IR1..IR3 read one at a time -- local, gte_extra.h style
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
 #define gte_ReadIR2( r0 ) __asm__ volatile ( "mfc2   %0, $10" : "=r"( r0 ) )
 #define gte_ReadIR3( r0 ) __asm__ volatile ( "mfc2   %0, $11" : "=r"( r0 ) )

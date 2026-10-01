@@ -4,10 +4,10 @@
 #include "roomobj.h"
 
 typedef struct Glob {
-/* 0x000 */ u8 pad0[0x214];
-/* 0x214 */ RoomObj *unk214;
-/* 0x218 */ u8 pad218[0x228 - 0x218];
-/* 0x228 */ SpawnEntry *unk228;
+u8 pad0[0x214]; // 0x000
+RoomObj *unk214; // 0x214
+u8 pad218[0x228 - 0x218]; // 0x218
+SpawnEntry *unk228; // 0x228
 } Glob;
 
 extern Game D_800EC410_game;

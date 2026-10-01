@@ -1,4 +1,4 @@
-/* Projectile_Set_80084C18 - verified byte-identical */
+// Projectile_Set_80084C18 - verified byte-identical
 void Projectile_Set_80084C18(unsigned char *a0, int a1, unsigned short *a2, unsigned char a3) {
     a0[1] = a3;
     *(int *)(a0 + 0x10) = a1;

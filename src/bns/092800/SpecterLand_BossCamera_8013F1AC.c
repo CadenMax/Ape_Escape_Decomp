@@ -3,9 +3,9 @@
 #include "amuseb1boss.h"
 
 typedef struct {
-    /* 0x00 */ SVECTOR unk00;
-    /* 0x08 */ SVECTOR unk08;
-    /* 0x10 */ SVECTOR unk10;
+    SVECTOR unk00; // 0x00
+    SVECTOR unk08; // 0x08
+    SVECTOR unk10; // 0x10
 } CamScratch;
 
 extern B1BossCtl D_80141880_bossCtl;

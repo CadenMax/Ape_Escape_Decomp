@@ -3,10 +3,10 @@
 #include "stageobj.h"
 
 typedef struct HwBlk {
-    /* 0x00 */ u8 pad00[0xA];
-    /* 0x0A */ u16 unkA;
-    /* 0x0C */ u8 pad0C[4];
-    /* 0x10 */ s16 unk10;
+    u8 pad00[0xA]; // 0x00
+    u16 unkA; // 0x0A
+    u8 pad0C[4]; // 0x0C
+    s16 unk10; // 0x10
 } HwBlk;
 
 extern StageObj *D_800B4E84_stageObj;

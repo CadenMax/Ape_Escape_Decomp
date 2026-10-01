@@ -10,8 +10,8 @@ typedef struct {
 
 extern s16 D_800BCE3C_camRot;
 extern s16 D_800BCE3E_camRotY;
-/* the rotation z is written through a struct lvalue: as a plain scalar the store
- * no longer orders before the gp loads (GCC 2.8.1 MEM_IN_STRUCT alias rule) */
+//  the rotation z is written through a struct lvalue: as a plain scalar the store
+// no longer orders before the gp loads (GCC 2.8.1 MEM_IN_STRUCT alias rule)
 typedef struct { s16 v; } RotZ;
 extern RotZ D_800BCE40_camRotZ;
 extern s16 D_800BCEE2_orbitYawStep;

@@ -3,11 +3,11 @@
 
 typedef struct Struct800B4DB8 {
     char pad0[0x24];
-    /* 0x24 */ s16 unk24;
+    s16 unk24; // 0x24
     char pad26[2];
-    /* 0x28 */ s16 unk28;
+    s16 unk28; // 0x28
     char pad2A[2];
-    /* 0x2C */ s16 unk2C;
+    s16 unk2C; // 0x2C
 } Struct800B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;

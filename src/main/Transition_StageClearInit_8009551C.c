@@ -1,4 +1,4 @@
-/* Transition_StageClearInit_8009551C - verified byte-identical */
+// Transition_StageClearInit_8009551C - verified byte-identical
 int Transition_StageClearInit_8009551C(void)
 {
     Camera_StartStageClearShot_8004BC10();

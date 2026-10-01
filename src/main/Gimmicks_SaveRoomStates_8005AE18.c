@@ -31,7 +31,7 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
                 if (D_800EC410_game.spawnEntries[k].unk8 >= 0x37 && D_800EC410_game.spawnEntries[k].unk8 <= 0x3A) {
                     break;
                 }
-                /* fallthrough */
+                // fallthrough
             case 3:
             case 4:
             case 5:

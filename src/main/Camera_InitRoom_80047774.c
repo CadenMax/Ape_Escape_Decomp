@@ -92,8 +92,8 @@ void Camera_InitRoom_80047774(void) {
     } else {
         hdr = &D_800AF200_defaultCameraData;
     }
-    /* Keep the count load before the entries store and publish the count last.
-     * The scopes preserve GCC 2.8.1's register weights and scheduling boundaries. */
+    //  Keep the count load before the entries store and publish the count last.
+    // The scopes preserve GCC 2.8.1's register weights and scheduling boundaries.
     D_800E6990_cameraCtl.zoneCount = ({
         u16 count = hdr->unk4;
         CameraZone *entries = (CameraZone *)(base + 0x10);

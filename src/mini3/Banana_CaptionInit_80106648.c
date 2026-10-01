@@ -46,8 +46,8 @@ typedef struct {
     u8 unk2C5F;
 } Obj;
 
-/* libgpu primitive macros; setlen/setcode must go through the P_TAG
- * bitfield, or the prim pointer's +0x30 folds into the first two stores. */
+//  libgpu primitive macros; setlen/setcode must go through the P_TAG
+// bitfield, or the prim pointer's +0x30 folds into the first two stores.
 #define setlen(p, _len) (((P_TAG *)(p))->len = (u8)(_len))
 #define setcode(p, _code) (((P_TAG *)(p))->code = (u8)(_code))
 #define SetPolyF4(p) setlen(p, 5), setcode(p, 0x28)
@@ -95,7 +95,7 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
             func_8010D830(&o->ft[i][j], 0);
             func_8010D860(&o->ft[i][j], 0);
             setRGB0(&o->ft[i][j], 128, 128, 128);
-            /* a byte offset, not o->ft[i][j]: the target keeps i * 0x2F8 as its own induction variable */
+            // a byte offset, not o->ft[i][j]: the target keeps i * 0x2F8 as its own induction variable
             ((PolyFT4 *)((u8 *)o + (i * 0x2F8 + j * 0x28) + 0x30))->tpage = getTPage(2, 0, tx, ty);
             setUVWH(&o->ft[i][j], bx - tx / 64 * 64 + (j % 4) * 16, by - ty / 256 * 256 + (j / 4) * 16, 16, 16);
             Banana_CaptionLayout_80106920(o);

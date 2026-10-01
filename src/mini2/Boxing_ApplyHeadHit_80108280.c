@@ -2,8 +2,8 @@
 #include "boxer.h"
 
 extern SVECTOR D_800BCEAC;
-extern SVECTOR *func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *); /* ApplyMatrixSV */
-extern s32 func_8011C668(SVECTOR *, SVECTOR *); /* VectorNormalSS */
+extern SVECTOR *func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *); // ApplyMatrixSV
+extern s32 func_8011C668(SVECTOR *, SVECTOR *); // VectorNormalSS
 
 SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 scale) {
     MATRIX m;

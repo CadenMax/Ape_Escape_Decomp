@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-/* The caller supplies one of the four supported scalar types. */
+// The caller supplies one of the four supported scalar types.
 s32 DebugMenu_ReadValue_8007D178(void *ptr, s32 type) {
     switch (type) {
     case 0:

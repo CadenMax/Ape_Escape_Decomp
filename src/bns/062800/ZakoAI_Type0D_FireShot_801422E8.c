@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    /* 0x0 */ u16 unk0;
-    /* 0x2 */ u16 unk2;
+    u16 unk0; // 0x0
+    u16 unk2; // 0x2
 } AnimEntry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);

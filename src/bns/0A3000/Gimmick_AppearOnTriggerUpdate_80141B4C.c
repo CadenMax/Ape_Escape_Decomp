@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct Msg {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
+    s16 unk0; // 0x00
+    s16 unk2; // 0x02
+    s16 unk4; // 0x04
+    s16 unk6; // 0x06
+    s16 unk8; // 0x08
+    s16 unkA; // 0x0A
+    s16 unkC; // 0x0C
+    s16 unkE; // 0x0E
 } Msg;
 
 extern Game D_800EC410_game;

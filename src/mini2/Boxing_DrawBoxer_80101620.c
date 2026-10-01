@@ -2,13 +2,13 @@
 #include "boxer.h"
 #include "gte_extra.h"
 
-/* rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
- * stored as a u16 -- the clamp is hand-written with $t4/$t5 scratch
- * (same block as MINI2 Boxing_DrawModel_80104818; "ri" so a constant bias assembles
- * as addi) */
+//  rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
+// stored as a u16 -- the clamp is hand-written with $t4/$t5 scratch
+// (same block as MINI2 Boxing_DrawModel_80104818; "ri" so a constant bias assembles
+// as addi)
 
-/* rtps with no hazard nops that GNU as must not swap into the next branch's
- * delay slot (the original assembler never did) -- local */
+//  rtps with no hazard nops that GNU as must not swap into the next branch's
+// delay slot (the original assembler never did) -- local
 
 
 typedef struct {

@@ -16,9 +16,9 @@ typedef struct {
 
 extern u8 D_80100010_padVtable[];
 extern void func_801077E0(void *, s32);
-/* C++ constructor: vtable, three bzero'd members, zeroed fields; returns this.
-   The identical if/else arms (merged by cross-jumping) split the cse block so the
-   stores go through the returned copy in v0, as in the original. */
+//  C++ constructor: vtable, three bzero'd members, zeroed fields; returns this.
+//    The identical if/else arms (merged by cross-jumping) split the cse block so the
+//    stores go through the returned copy in v0, as in the original.
 Obj *Banana_PadCreate_80101450(Obj *obj) {
     Obj *r;
 

@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "tag24.h"
 
-/* CPU-side average of the vertex sz words (the `add`s can only come from asm) */
+// CPU-side average of the vertex sz words (the `add`s can only come from asm)
 
 typedef struct {
     u32 sxy;
@@ -106,7 +106,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             }
             if (x0 < 0 || x3 > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz);
-            t = x0; /* dead: keeps x0 canonical over x3 in cse */
+            t = x0; // dead: keeps x0 canonical over x3 in cse
             if (s->opz < 0 || v[(s16)*(volatile u16 *)&s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             {
                 Vert *q0, *q1, *q2;
@@ -143,7 +143,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             prim[7] = 0x30;
             *(u32 *)(prim + 0x14) = t;
             prim += 0x1C;
-            t = x0; /* dead, as above */
+            t = x0; // dead, as above
             p = (Pkt *)((u8 *)p + (p->len << 2));
             continue;
         case 8:
@@ -170,8 +170,8 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             *(u32 *)&s->sxy[3] = w1;
             gte_nclip_b();
             x0 = s->sxy[0].vx;
-            /* high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
-           so the then-branch reload of sxy[1].vx survives cse */
+            //  high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
+            //            so the then-branch reload of sxy[1].vx survives cse
         x1 = *(s32 *)&s->sxy[0].vy >> 16;
             if (x1 < x0) {
                 x1 = x0;

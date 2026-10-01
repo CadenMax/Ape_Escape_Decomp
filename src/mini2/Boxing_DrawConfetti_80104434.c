@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-/* SZ3 read, biased by -0x800 and quartered, stored as a short -- local, in
- * the style of inline_n.h's gte_stszotz */
+//  SZ3 read, biased by -0x800 and quartered, stored as a short -- local, in
+// the style of inline_n.h's gte_stszotz
 #define gte_stszotz_b800( r0 ) __asm__ volatile (               \
         "mfc2   $12, $19;"                                      \
         "nop;"                                                  \

@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct Vec3s {
-    /* 0x00 */ s16 x;
-    /* 0x02 */ s16 y;
-    /* 0x04 */ s16 z;
+    s16 x; // 0x00
+    s16 y; // 0x02
+    s16 z; // 0x04
 } Vec3s;
 
 extern u8 D_801449D8_slamChunks[];

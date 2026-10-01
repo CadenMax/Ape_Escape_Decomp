@@ -2,21 +2,21 @@
 #include "sound.h"
 
 typedef struct SoundEntry {
-    /* 0x0 */ s16 unk0;
-    /* 0x2 */ s16 unk2;
-    /* 0x4 */ s16 unk4;
-    /* 0x6 */ s16 unk6;
+    s16 unk0; // 0x0
+    s16 unk2; // 0x2
+    s16 unk4; // 0x4
+    s16 unk6; // 0x6
 } SoundEntry;
 
 typedef struct UnkStruct8008850C {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s8 pad4[0xC];
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ s32 unk18;
+    s16 unk0; // 0x00
+    s16 unk2; // 0x02
+    s8 pad4[0xC]; // 0x04
+    s16 unk10; // 0x10
+    s16 unk12; // 0x12
+    s16 unk14; // 0x14
+    s16 unk16; // 0x16
+    s32 unk18; // 0x18
 } UnkStruct8008850C;
 
 extern SoundState D_800BF730_sound;

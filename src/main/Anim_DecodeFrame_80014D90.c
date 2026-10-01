@@ -1,17 +1,17 @@
 #include "ctx.h"
 
 typedef struct UnkA {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u16 unk6;
+    s32 unk0; // 0x00
+    u16 unk4; // 0x04
+    u16 unk6; // 0x06
 } UnkA;
 
 typedef struct UnkB {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
+    s32 unk0; // 0x00
+    s16 unk4; // 0x04
+    s16 unk6; // 0x06
+    s16 unk8; // 0x08
+    s16 unkA; // 0x0A
 } UnkB;
 
 typedef struct Packed {
@@ -21,16 +21,16 @@ typedef struct Packed {
 } Packed;
 
 typedef struct MainStruct {
-    /* 0x00 */ UnkA *unk0;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ UnkB *unk0C;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ Packed *unk18;
-    /* 0x1C */ s32 unk1C[16];
-    /* 0x5C */ u16 unk5C;
-    /* 0x5E */ u16 unk5E;
+    UnkA *unk0; // 0x00
+    s32 unk04; // 0x04
+    s32 unk08; // 0x08
+    UnkB *unk0C; // 0x0C
+    s32 unk10; // 0x10
+    s32 unk14; // 0x14
+    Packed *unk18; // 0x18
+    s32 unk1C[16]; // 0x1C
+    u16 unk5C; // 0x5C
+    u16 unk5E; // 0x5E
 } MainStruct;
 
 extern SVECTOR D_800F4BF0_boneAngles[];

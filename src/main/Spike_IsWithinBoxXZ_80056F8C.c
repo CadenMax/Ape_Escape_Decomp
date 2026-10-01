@@ -1,12 +1,12 @@
-/* Name PROVISIONAL -- see Spike_IsWithinBoxXYZ_80056ECC.c for the naming
- * evidence; this function reads the same third-party-labelled globals.
- *
- * What the body demonstrably does: the same per-axis box test as
- * Spike_IsWithinBoxXYZ_80056ECC, minus the Y axis -- it compares only
- * D_800EC2C4_playerPosX (X) and D_800EC2CC_playerPosZ (Z) against the object's +0x24 and +0x2C.
- * Height is ignored, so the accepted region is a square column of side
- * 2*range extending infinitely up and down: a ground-plane proximity test.
- */
+//  Name PROVISIONAL -- see Spike_IsWithinBoxXYZ_80056ECC.c for the naming
+// evidence; this function reads the same third-party-labelled globals.
+//
+// What the body demonstrably does: the same per-axis box test as
+// Spike_IsWithinBoxXYZ_80056ECC, minus the Y axis -- it compares only
+// D_800EC2C4_playerPosX (X) and D_800EC2CC_playerPosZ (Z) against the object's +0x24 and +0x2C.
+// Height is ignored, so the accepted region is a square column of side
+// 2*range extending infinitely up and down: a ground-plane proximity test.
+//
 #include "ctx.h"
 #include "zako.h"
 

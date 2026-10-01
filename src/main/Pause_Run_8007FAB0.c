@@ -123,7 +123,7 @@ extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
 extern void StunClub_DrawModel_8009ACD4(MATRIX *, MATRIX *, s16);
 extern void func_800A3800(u8 *, ...);
 
-/* GAS 2.6 forgot the previous instruction at #NO_APP: no delay-slot fill from an asm block */
+// GAS 2.6 forgot the previous instruction at #NO_APP: no delay-slot fill from an asm block
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 

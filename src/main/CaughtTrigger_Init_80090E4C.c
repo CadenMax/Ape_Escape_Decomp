@@ -1,4 +1,4 @@
-/* CaughtTrigger_Init_80090E4C - verified byte-identical */
+// CaughtTrigger_Init_80090E4C - verified byte-identical
 extern int CaughtTrigger_Update_80090E74(void *);
 
 int CaughtTrigger_Init_80090E4C(char *a0) {

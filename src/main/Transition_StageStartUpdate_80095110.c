@@ -40,7 +40,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
             }
             D_800EC2A0_player.flyTimer = fly;
         }
-        /* fallthrough */
+        // fallthrough
     case 1:
         timer = (s16) D_800B38A6_stageStartTimer;
         if (timer == 0) {

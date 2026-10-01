@@ -1,16 +1,16 @@
 #include "ctx.h"
 
 typedef struct Unk8009824C {
-    /* 0x000 */ u8 unk0[0x28];
-    /* 0x028 */ u8 unk28[0x20];
-    /* 0x048 */ u8 unk48[0x20];
-    /* 0x068 */ u16 unk68[0x80];
-    /* 0x168 */ u8 unk168[0x500];
-    /* 0x668 */ s32 unk668;
-    /* 0x66C */ s32 unk66C[8];
-    /* 0x68C */ s32 unk68C;
-    /* 0x690 */ s32 unk690[0x20];
-    /* 0x710 */ u8 unk710[0x90];
+    u8 unk0[0x28]; // 0x000
+    u8 unk28[0x20]; // 0x028
+    u8 unk48[0x20]; // 0x048
+    u16 unk68[0x80]; // 0x068
+    u8 unk168[0x500]; // 0x168
+    s32 unk668; // 0x668
+    s32 unk66C[8]; // 0x66C
+    s32 unk68C; // 0x68C
+    s32 unk690[0x20]; // 0x690
+    u8 unk710[0x90]; // 0x710
 } Unk8009824C;
 
 extern u16 D_800DFC30_coinTable[];

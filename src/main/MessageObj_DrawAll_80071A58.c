@@ -3,7 +3,7 @@
 #include "gte_extra.h"
 #include "game.h"
 
-/* DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style) */
+// DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style)
 #define gte_SetDQ40( ) __asm__ volatile (  \
         "addiu  $8, $0, 0x40;"             \
         "ctc2   $8, $27;"                  \
@@ -11,7 +11,7 @@
         "ctc2   $8, $28"                   \
         : : : "$8" )
 
-/* MAC0, SZ3, SXY2 read into general registers */
+// MAC0, SZ3, SXY2 read into general registers
 #define gte_ReadMac0SZ3SXY2( r0, r1, r2 ) __asm__ volatile ( \
         "mfc2   %0, $24;"                                    \
         "mfc2   %1, $19;"                                    \

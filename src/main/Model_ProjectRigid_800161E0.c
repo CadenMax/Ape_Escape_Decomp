@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-/* VXY0-VXY2 written from general registers (with the hazard nops between the
- * writes), and VZ0-VZ2 loaded from an SVECTOR[3] -- local, gte_extra.h style */
+//  VXY0-VXY2 written from general registers (with the hazard nops between the
+// writes), and VZ0-VZ2 loaded from an SVECTOR[3] -- local, gte_extra.h style
 #define gte_ldVXY012( r0, r1, r2 ) __asm__ volatile ( \
         "mtc2   %0, $0;"                              \
         "nop;"                                        \
@@ -18,7 +18,7 @@
         :                                     \
         : "r"( r0 ) )
 
-/* SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved */
+// SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved
 #define gte_stsxysz3c( r0 ) __asm__ volatile ( \
         "swc2   $12, 0( %0 );"                 \
         "swc2   $17, 4( %0 );"                 \

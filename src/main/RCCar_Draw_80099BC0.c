@@ -54,7 +54,7 @@ void RCCar_Draw_80099BC0(void) {
     m.t[1] = p->posY;
     m.t[2] = p->posZ;
     func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    /* identical arms: the join stops cse turning o->unk0 into a %hi-based load */
+    // identical arms: the join stops cse turning o->unk0 into a %hi-based load
     if (p) {
         o = &D_800EC1D0_rcCarModel;
     } else {
@@ -64,7 +64,7 @@ void RCCar_Draw_80099BC0(void) {
     Model_ProjectRigid_800161E0(o, &m, w);
     if (p->spawnTimer > 0) {
         s32 k = o->unk0->unk6;
-        /* do{}while(0) nests are global-alloc priority dials (w > p > o) */
+        // do{}while(0) nests are global-alloc priority dials (w > p > o)
         do {
             Model_RainbowColours_8001D4C8(w, k);
             Model_DrawRainbow_8001D550((GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);

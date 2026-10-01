@@ -77,7 +77,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             if (w < 0x100) {
                 w = 0x100 - (w >> 2);
                 t = w;
-                /* Keep the original scheduling boundary for this sum. */
+                // Keep the original scheduling boundary for this sum.
                 do {
                     s0 += w;
                 } while (0);
@@ -164,7 +164,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 t = -t2;
                 sh = -0xA;
             }
-            /* The zero term preserves t2's reference for register allocation. */
+            // The zero term preserves t2's reference for register allocation.
             s1 = o->facing + Boxing_Atan2_80110B90(
                 t + ((u32)(u16)t2 >> 16) + (other->head[0].vx - o->head[0].vx),
                 sh + (other->head[0].vz - o->head[0].vz));
@@ -208,8 +208,8 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     b.vy = other->head[0].vy - other->head[1].vy;
                     b.vz = other->head[0].vz - other->head[1].vz;
                     func_8011CB08(&other->bodyMatInv, &b, &b);
-                    /* Keep the full result for multiplication, but compare
-                     * its signed low halfword, as the original code does. */
+                    //  Keep the full result for multiplication, but compare
+                    // its signed low halfword, as the original code does.
                     eh = (a.vz * 6) / 16 - (u16)b.vz;
                     h = eh;
                     if (h < 2) {

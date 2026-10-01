@@ -95,8 +95,9 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     gte_ldsxy3c((u32 *)0x1F8003CC);
     gte_nclip();
     *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
-    if (prim) x0 = 0; /* dead (flow deletes it), but its label survives until combine
-                                  and starts a new label_tick: the scratch loads below then narrow to lh */
+    // dead (flow deletes it), but its label survives until combine
+    // and starts a new label_tick: the scratch loads below then narrow to lh
+    if (prim) x0 = 0;
     x0 = s->sxy[0].vx;
     x1 = *(s32 *)&s->sxy[0].vy >> 16;
     if (x1 < x0) {
@@ -112,7 +113,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
-    do { /* loop note doubles these refs: x0 outranks x1 in global-alloc */
+    do { // loop note doubles these refs: x0 outranks x1 in global-alloc
         if (x0 < mn) mn = x0;
     } while (0);
     if (mx < 0 || mn > 0x180) return prim;

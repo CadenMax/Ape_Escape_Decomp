@@ -111,10 +111,10 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
     return 0;
 }
 
-/* PAL runtime evidence (Fossil Field, 2026-09-10): a write watchpoint at
- * 0x800EC2C8 reached this function with s0=0x800EC2C4. The idle control hit
- * 0x80072EE0 (the spA->unkC assignment); an R1 jump also hit 0x80072EEC
- * (the y + dy + arg2 assignment). This supports a vertical-position role
- * for this invocation, not a name for the whole function or every caller.
- * See experiments/runtime/README.md and its recorded jump evidence.
- */
+//  PAL runtime evidence (Fossil Field, 2026-09-10): a write watchpoint at
+// 0x800EC2C8 reached this function with s0=0x800EC2C4. The idle control hit
+// 0x80072EE0 (the spA->unkC assignment); an R1 jump also hit 0x80072EEC
+// (the y + dy + arg2 assignment). This supports a vertical-position role
+// for this invocation, not a name for the whole function or every caller.
+// See experiments/runtime/README.md and its recorded jump evidence.
+//

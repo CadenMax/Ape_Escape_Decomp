@@ -1,7 +1,7 @@
-/* D_80135E2A is read through its constant address: the target load is an unsplit
- * macro (lui/lhu in $v0, so the beqz slot is filled from the branch target), which
- * a split-address symbol cannot produce; bytes are identical (tryx shows 2 masked
- * reloc-asymmetry diffs, relchk 0 mismatches). */
+//  D_80135E2A is read through its constant address: the target load is an unsplit
+// macro (lui/lhu in $v0, so the beqz slot is filled from the branch target), which
+// a split-address symbol cannot produce; bytes are identical (tryx shows 2 masked
+// reloc-asymmetry diffs, relchk 0 mismatches).
 #include "ctx.h"
 #include "boxer.h"
 

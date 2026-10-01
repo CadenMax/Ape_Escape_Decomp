@@ -56,7 +56,7 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         scale[0] = temp;
         scale[1] = temp;
         scale[2] = temp;
-        /* fallthrough */
+        // fallthrough
     case 3:
         if (arg3 == -1) {
             temp2 = D_800BF036_pauseTimer * 0x600;

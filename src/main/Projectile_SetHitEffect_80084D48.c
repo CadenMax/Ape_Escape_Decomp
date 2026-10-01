@@ -1,4 +1,4 @@
-/* Projectile_SetHitEffect_80084D48 - verified byte-identical */
+// Projectile_SetHitEffect_80084D48 - verified byte-identical
 extern void Projectile_HitEffect_80084CD4();
 
 void Projectile_SetHitEffect_80084D48(char *a0, short a1, char a2, char a3) {

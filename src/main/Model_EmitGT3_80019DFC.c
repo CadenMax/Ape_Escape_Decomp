@@ -98,7 +98,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             if (x0 < mn) mn = x0;
         }
         if (my < 0 || mn > 0x100) goto skip;
-        t = mx; /* dead: keeps mx/my canonical over mn in cse */
+        t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];
@@ -108,7 +108,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         gte_ldsz3_m(&v[i2].sz);
         gte_avsz3();
         gte_stotz_m(&s->otz);
-        if (s->otz < 0x1B) { p += 0x1C; continue; } /* own copy: p's ref count decides p/prim regs */
+        if (s->otz < 0x1B) { p += 0x1C; continue; } // own copy: p's ref count decides p/prim regs
         {
         u32 w_; u16 tp_;
         w_ = *(u32 *)p;
@@ -187,10 +187,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
-            do {} while (0); /* sched1 barrier */
+            do {} while (0); // sched1 barrier
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
-            do {} while (0); /* sched1 barrier */
+            do {} while (0); // sched1 barrier
             *(u32 *)(prim + 0xC) = j_;
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;
@@ -249,10 +249,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
-            do {} while (0); /* sched1 barrier */
+            do {} while (0); // sched1 barrier
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
-            do {} while (0); /* sched1 barrier */
+            do {} while (0); // sched1 barrier
             *(u32 *)(prim + 0xC) = j_;
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;

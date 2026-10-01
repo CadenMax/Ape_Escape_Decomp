@@ -3,12 +3,12 @@
 #include "roomobj.h"
 
 typedef struct Arg0 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ u8 pad8[0xE];
-    /* 0x16 */ s16 unk16;
+    s16 unk0; // 0x00
+    s16 unk2; // 0x02
+    s16 unk4; // 0x04
+    s16 unk6; // 0x06
+    u8 pad8[0xE]; // 0x08
+    s16 unk16; // 0x16
 } Arg0;
 
 extern Game D_800EC410_game;

@@ -1,4 +1,4 @@
-/* Zako_HoldAnimEnd_80052678 - verified byte-identical */
+// Zako_HoldAnimEnd_80052678 - verified byte-identical
 void Zako_HoldAnimEnd_80052678(void *z) {
     unsigned char *self = (unsigned char *)z;
     unsigned int idx = *(unsigned char *)(self + 0x7F);

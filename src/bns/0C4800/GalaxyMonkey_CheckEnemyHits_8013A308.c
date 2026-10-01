@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-/* IR3, IR1, IR2 written from general registers in that order, hazard nops
- * between -- local, gte_extra.h style (gte_ldirv writes IR1 first) */
+//  IR3, IR1, IR2 written from general registers in that order, hazard nops
+// between -- local, gte_extra.h style (gte_ldirv writes IR1 first)
 #define gte_ldir312( r0, r1, r2 ) __asm__ volatile ( \
         "mtc2   %0, $11;"                           \
         "nop;"                                      \

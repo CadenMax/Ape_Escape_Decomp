@@ -75,7 +75,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
             break;
         }
         if (MonkeyBook_Update_80137470() < 0) {
-            /* Repeated stores preserve GCC loop-invariant scheduling. */
+            // Repeated stores preserve GCC loop-invariant scheduling.
             D_801391B6_fadeState = 2;
             D_801391B6_fadeState = 2;
             D_801391B6_fadeState = 2;

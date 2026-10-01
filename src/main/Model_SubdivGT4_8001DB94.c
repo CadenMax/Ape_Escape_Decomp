@@ -63,9 +63,9 @@ typedef struct {
 
 typedef union { Scratch *p; u32 i; } SP;
 
-/* New GTE macros (not yet in gte_extra.h): SXY0-2 loaded from three memory operands,
- * SXY0-2 stored with the load->store hazard nop in front, and the light-matrix rows
- * L11L12 / L31L32 (ctc2 $8 / $11) that this midpoint code borrows for mvmva sums. */
+//  New GTE macros (not yet in gte_extra.h): SXY0-2 loaded from three memory operands,
+// SXY0-2 stored with the load->store hazard nop in front, and the light-matrix rows
+// L11L12 / L31L32 (ctc2 $8 / $11) that this midpoint code borrows for mvmva sums.
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -81,7 +81,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
     s32 x0, x1, x2, x3, mn, mx;
     s32 a, b;
     s32 t;
-    u32 pk; /* function-scope pack temp: global pseudo, so the andi/sll locals swap regs */
+    u32 pk; // function-scope pack temp: global pseudo, so the andi/sll locals swap regs
     u32 *o;
     PolyGT4 *q;
     u32 w0, w1, w2, w3;
@@ -90,7 +90,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
     gte_stsxy3_nmm(&s->sxy[0], &s->sxy[1], &s->sxy[2]);
     *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
     gte_nclip_b();
-    if (prim) x0 = 0; /* dead; its label gives combine a new label_tick -> lh below */
+    if (prim) x0 = 0; // dead; its label gives combine a new label_tick -> lh below
     x0 = s->sxy[0].vx;
     x1 = *(s32 *)&s->sxy[0].vy >> 16;
     if (x1 < x0) {
@@ -174,7 +174,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             s32 X, Y, c0, c1, d0, d1;
             gte_ldir1(a);
             gte_ldir2(b);
-            gte_ldir3(0); /* reload puts the 0 in a spill reg the ternary inherits */
+            gte_ldir3(0); // reload puts the 0 in a spill reg the ternary inherits
             c0 = p->v[0].sxy.d.x;
             c1 = p->v[1].sxy.d.x;
             gte_ldL11L12((c0 & 0xFFFF) | (c1 << 16));

@@ -1,4 +1,4 @@
-/* Training_IsDone_800979C0 - verified byte-identical */
+// Training_IsDone_800979C0 - verified byte-identical
 extern int D_800DFE8C_trainingDone;
 
 int Training_IsDone_800979C0(int a0) {

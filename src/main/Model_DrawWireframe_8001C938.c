@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "tag24.h"
 
-/* LINE_F4 / LINE_F5 point stores at fixed offsets from the prim pointer --
- * local, in the style of inline_n.h's gte_stsxy3_f3 */
+//  LINE_F4 / LINE_F5 point stores at fixed offsets from the prim pointer --
+// local, in the style of inline_n.h's gte_stsxy3_f3
 #define gte_stsxy3_lf4( r0 ) __asm__ volatile (                 \
         "swc2   $12, 8( %0 );"                                  \
         "swc2   $13, 12( %0 );"                                 \

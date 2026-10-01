@@ -14,38 +14,38 @@ typedef struct Actor {
 } Actor;
 
 typedef struct SndEntry {
-    /* 0x0 */ s16 unk0;
-    /* 0x2 */ s16 unk2;
-    /* 0x4 */ s16 unk4;
-    /* 0x6 */ s16 unk6;
-    /* 0x8 */ s16 unk8;
-    /* 0xA */ s16 unkA;
-    /* 0xC */ s16 unkC;
-    /* 0xE */ s16 unkE;
+    s16 unk0; // 0x0
+    s16 unk2; // 0x2
+    s16 unk4; // 0x4
+    s16 unk6; // 0x6
+    s16 unk8; // 0x8
+    s16 unkA; // 0xA
+    s16 unkC; // 0xC
+    s16 unkE; // 0xE
 } SndEntry;
 
 typedef struct SndHeader {
-    /* 0x0 */ u16 unk0;
-    /* 0x2 */ u8 unk2;
-    /* 0x3 */ u8 unk3;
-    /* 0x4 */ u8 unk4;
-    /* 0x5 */ u8 pad5[3];
-    /* 0x8 */ SndEntry unk8[1];
+    u16 unk0; // 0x0
+    u8 unk2; // 0x2
+    u8 unk3; // 0x3
+    u8 unk4; // 0x4
+    u8 pad5[3]; // 0x5
+    SndEntry unk8[1]; // 0x8
 } SndHeader;
 
 typedef struct SndSlot {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s8 unkE;
-    /* 0x0F */ s8 padF[0x18 - 0xF];
-    /* 0x18 */ s16 unk18;
-    /* 0x1A */ s16 unk1A;
-    /* 0x1C */ s8 pad1C[4];
+    s16 unk0; // 0x00
+    s16 unk2; // 0x02
+    s16 unk4; // 0x04
+    s16 unk6; // 0x06
+    s16 unk8; // 0x08
+    s16 unkA; // 0x0A
+    s16 unkC; // 0x0C
+    s8 unkE; // 0x0E
+    s8 padF[0x18 - 0xF]; // 0x0F
+    s16 unk18; // 0x18
+    s16 unk1A; // 0x1A
+    s8 pad1C[4]; // 0x1C
 } SndSlot;
 
 extern Game D_800EC410_game;

@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "game.h"
 
-/* OFX/OFY (control regs 24/25) written from general registers already shifted
- * by the caller -- local, gte_extra.h style */
+//  OFX/OFY (control regs 24/25) written from general registers already shifted
+// by the caller -- local, gte_extra.h style
 #define gte_ldOFXY( r0, r1 ) __asm__ volatile ( \
         "ctc2   %0, $24;"                        \
         "ctc2   %1, $25"                         \

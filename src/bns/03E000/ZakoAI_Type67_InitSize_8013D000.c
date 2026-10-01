@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct Unk8013D088 {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u8 pad2[6];
-    /* 0x08 */ u16 unk8;
+    u16 unk0; // 0x00
+    u8 pad2[6]; // 0x02
+    u16 unk8; // 0x08
 } Unk8013D088;
 
 extern void Zako_LoadModel_80052058(Zako *, s32);

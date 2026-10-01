@@ -5,15 +5,15 @@
 typedef struct { s16 x, y, z; } Vec3s;
 
 typedef struct {
-    /* 0x00 */ MATRIX mtx;
-    /* 0x20 */ SVECTOR rot;
-    /* 0x28 */ SVECTOR rotVel;
-    /* 0x30 */ Vec3s pos;
-    /* 0x36 */ Vec3s vel;
-    /* 0x3C */ s8 state;
-    /* 0x3D */ u8 timer;
-    /* 0x3E */ s16 groundY;
-    /* 0x40 */ s16 index;
+    MATRIX mtx; // 0x00
+    SVECTOR rot; // 0x20
+    SVECTOR rotVel; // 0x28
+    Vec3s pos; // 0x30
+    Vec3s vel; // 0x36
+    s8 state; // 0x3C
+    u8 timer; // 0x3D
+    s16 groundY; // 0x3E
+    s16 index; // 0x40
 } Debris;
 
 typedef struct { u8 d[0x4078]; } ObjBig;

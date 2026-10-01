@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "roomgrid.h"
 
-/* RFC/GFC/BFC (control regs 21-23) written one at a time from a general
- * register -- local, gte_extra.h style (gte_ldfcdir writes all three at once) */
+//  RFC/GFC/BFC (control regs 21-23) written one at a time from a general
+// register -- local, gte_extra.h style (gte_ldfcdir writes all three at once)
 #define gte_ldRFC( r0 ) __asm__ volatile ( \
         "ctc2   %0, $21"                    \
         :                                   \

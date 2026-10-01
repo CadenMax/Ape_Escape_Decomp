@@ -1,4 +1,4 @@
-/* Weapons_Init_80059300 - verified byte-identical */
+// Weapons_Init_80059300 - verified byte-identical
 extern char D_800B8DF0_weapons;
 
 void Weapons_Init_80059300(void) {

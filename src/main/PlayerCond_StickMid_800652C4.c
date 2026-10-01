@@ -1,4 +1,4 @@
-/* PlayerCond_StickMid_800652C4 - verified byte-identical */
+// PlayerCond_StickMid_800652C4 - verified byte-identical
 // Player condition 13: stick class bit 4, a medium tilt (0 -> 3, 1 -> 4).
 short PlayerCond_StickMid_800652C4(void)
 {

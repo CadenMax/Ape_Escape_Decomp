@@ -22,21 +22,21 @@ typedef struct UnkA {
 } UnkA;
 
 typedef struct MainStruct {
-    /* 0x00 */ UnkA *unk0;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ s32 unk0C;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ UnkB *unk14;
-    /* 0x18 */ s32 unk18[18];
-    /* 0x60 */ s32 unk60[2];
-    /* 0x68 */ s32 unk68[38];
-    /* 0x100 */ s16 unk100;
+    UnkA *unk0; // 0x00
+    s32 unk04; // 0x04
+    s32 unk08; // 0x08
+    s32 unk0C; // 0x0C
+    s32 unk10; // 0x10
+    UnkB *unk14; // 0x14
+    s32 unk18[18]; // 0x18
+    s32 unk60[2]; // 0x60
+    s32 unk68[38]; // 0x68
+    s16 unk100; // 0x100
 } MainStruct;
 
 typedef struct Unk800EC300 {
-    /* 0x00 */ s32 unk0[2];
-    /* 0x08 */ s32 unk8[38];
+    s32 unk0[2]; // 0x00
+    s32 unk8[38]; // 0x08
 } Unk800EC300;
 
 extern Game D_800EC410_game;

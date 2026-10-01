@@ -31,7 +31,7 @@ typedef struct {
 
 extern void Model_EmitPrims_800180D8(void *, u8 *, void *);
 
-/* SWC2 RGB2 through a register operand, no memory clobber */
+// SWC2 RGB2 through a register operand, no memory clobber
 
 void RoomModel_Draw_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
     Scratch *s;

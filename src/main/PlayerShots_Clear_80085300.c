@@ -1,4 +1,4 @@
-/* PlayerShots_Clear_80085300 - verified byte-identical */
+// PlayerShots_Clear_80085300 - verified byte-identical
 extern char D_800BF3C0_playerShots[];
 
 void PlayerShots_Clear_80085300(void) {

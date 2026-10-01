@@ -2,16 +2,16 @@
 #include "galaxymonkey.h"
 
 typedef struct PadBuf {
-    /* 0x00 */ u8 status;
-    /* 0x01 */ u8 type;
-    /* 0x02 */ u8 btn0;
-    /* 0x03 */ u8 btn1;
-    /* 0x04 */ u8 unk04;
-    /* 0x05 */ u8 unk05;
-    /* 0x06 */ u8 anaX;
-    /* 0x07 */ u8 anaY;
-    /* 0x08 */ u8 unk08[0x1A];
-} PadBuf; /* size = 0x22 */
+    u8 status; // 0x00
+    u8 type; // 0x01
+    u8 btn0; // 0x02
+    u8 btn1; // 0x03
+    u8 unk04; // 0x04
+    u8 unk05; // 0x05
+    u8 anaX; // 0x06
+    u8 anaY; // 0x07
+    u8 unk08[0x1A]; // 0x08
+} PadBuf; // size = 0x22
 
 extern GalaxyPlayers D_8013FC38_players;
 extern GalaxyPlayer D_8013FC48[2];

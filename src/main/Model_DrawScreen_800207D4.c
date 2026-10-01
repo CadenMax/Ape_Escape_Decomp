@@ -2,7 +2,7 @@
 #include "roomgrid.h"
 #include "game.h"
 
-/* H (control reg 26) read into a general register -- local, gte_extra.h style */
+// H (control reg 26) read into a general register -- local, gte_extra.h style
 #define gte_ReadGeomScreen_r( r0 ) __asm__ volatile ( \
         "cfc2   %0, $26"                              \
         : "=r"( r0 ) )

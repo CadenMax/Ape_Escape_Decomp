@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct SubB {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u16 unk8;
+    u16 unk0; // 0x00
+    u16 unk2; // 0x02
+    u16 unk4; // 0x04
+    u16 unk6; // 0x06
+    u16 unk8; // 0x08
 } SubB;
 
 extern void Zako_LoadModel_80052058(Zako *, int);

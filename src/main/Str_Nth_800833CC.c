@@ -1,4 +1,4 @@
-/* Str_Nth_800833CC - verified byte-identical */
+// Str_Nth_800833CC - verified byte-identical
 unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
     int count = 0;
 

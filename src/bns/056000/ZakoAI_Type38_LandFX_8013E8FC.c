@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Unk88 {
-    /* 0x0 */ u16 unk0;
-    /* 0x2 */ u16 unk2;
+    u16 unk0; // 0x0
+    u16 unk2; // 0x2
 } Unk88;
 
 extern u32 D_8014117C_type38LandRings;

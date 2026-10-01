@@ -77,8 +77,8 @@ loop:
         gte_nclip_b();
         do {
         x0 = s->sxy[0].vx;
-        /* high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
-           so the then-branch reload of sxy[1].vx survives cse */
+        //  high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
+        //            so the then-branch reload of sxy[1].vx survives cse
         x1 = *(s32 *)&s->sxy[0].vy >> 16;
         if (x1 < x0) {
             x1 = x0;

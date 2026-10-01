@@ -6,14 +6,14 @@ typedef struct Blob8 {
 } Blob8;
 
 typedef struct Entity {
-    /* 0x00 */ u8 unk00[0x24];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
-    /* 0x30 */ u8 unk30[0x2C];
-    /* 0x5C */ s16 unk5C;
-    /* 0x5E */ s16 unk5E;
-    /* 0x60 */ Blob8 unk60;
+    u8 unk00[0x24]; // 0x00
+    s32 unk24; // 0x24
+    s32 unk28; // 0x28
+    s32 unk2C; // 0x2C
+    u8 unk30[0x2C]; // 0x30
+    s16 unk5C; // 0x5C
+    s16 unk5E; // 0x5E
+    Blob8 unk60; // 0x60
 } Entity;
 
 extern void Zako_LoadModel_80052058(Entity *, void *);

@@ -3,24 +3,24 @@
 #include "game.h"
 
 typedef struct Particle {
-    /* 0x00 */ u8 pad00[0x14];
-    /* 0x14 */ void *unk14;
-    /* 0x18 */ u8 pad18[0xC];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
-    /* 0x30 */ u8 pad30[0x40];
-    /* 0x70 */ s16 unk70;
-    /* 0x72 */ s16 unk72;
-    /* 0x74 */ s16 unk74;
-    /* 0x76 */ s16 unk76;
-    /* 0x78 */ s16 unk78;
-    /* 0x7A */ s16 unk7A;
-    /* 0x7C */ s16 unk7C;
-    /* 0x7E */ s16 unk7E;
-    /* 0x80 */ s16 unk80;
-    /* 0x82 */ u8 unk82;
-    /* 0x83 */ u8 unk83;
+    u8 pad00[0x14]; // 0x00
+    void *unk14; // 0x14
+    u8 pad18[0xC]; // 0x18
+    s32 unk24; // 0x24
+    s32 unk28; // 0x28
+    s32 unk2C; // 0x2C
+    u8 pad30[0x40]; // 0x30
+    s16 unk70; // 0x70
+    s16 unk72; // 0x72
+    s16 unk74; // 0x74
+    s16 unk76; // 0x76
+    s16 unk78; // 0x78
+    s16 unk7A; // 0x7A
+    s16 unk7C; // 0x7C
+    s16 unk7E; // 0x7E
+    s16 unk80; // 0x80
+    u8 unk82; // 0x82
+    u8 unk83; // 0x83
 } Particle;
 
 typedef struct BigElem {

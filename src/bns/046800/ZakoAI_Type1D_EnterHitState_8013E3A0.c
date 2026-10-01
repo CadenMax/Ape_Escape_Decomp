@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
+    u16 unk0; // 0x00
+    u16 unk2; // 0x02
 } AnimFrame;
 
 void ZakoAI_Type1D_EnterHitState_8013E3A0(Zako *actor) {

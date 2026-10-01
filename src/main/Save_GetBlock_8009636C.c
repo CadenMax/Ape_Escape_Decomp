@@ -1,4 +1,4 @@
-/* Save_GetBlock_8009636C - verified byte-identical */
+// Save_GetBlock_8009636C - verified byte-identical
 #include "ctx.h"
 #include "card.h"
 
