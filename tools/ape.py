@@ -3913,6 +3913,10 @@ BNS_RUNTIME_LOADS = {
     0x092000: 0x8013D000,  # room 0x45: 1,823 / 1,844 bytes
     0x0A2800: 0x8013D000,  # room 0x4D: all 968 bytes
     0x0C2000: 0x8013D000,  # room 0x13, Buzz Attack race (game mode 0xB): 3,884 / 3,892 bytes
+    # Never loaded by the retail game: seen after pointing D_800AFB10_modeTable entries at their
+    # KKIIDDZZ file in RAM, so Game_Main read the file to its mode-module address
+    0x00C800: 0x80136000,  # file 0x184, mode 7's own entry: all 1,032 bytes ("STAGE0 Demo")
+    0x0D9000: 0x80136000,  # file 0x1B0, in no table: 809 / 812 bytes (one run-time pointer word)
 }
 
 
@@ -3991,7 +3995,8 @@ def cmd_bns_segments(args):
         "hit/miss below; 'likely' = the same test on too few calls to be sure;",
         "'unresolved' = the module makes too few internal calls to place;",
         "'runtime' = too few calls, but the module's bytes were found at that",
-        "address in RAM with its room loaded in PCSX-Redux (BNS_RUNTIME_LOADS).",
+        "address in RAM with its room (or, for two unused modules, a mode table",
+        "entry pointed at its file) loaded in PCSX-Redux (BNS_RUNTIME_LOADS).",
         "",
         "calls_in_ram = hit + miss: calls whose target is an overlay address, so",
         "this module's own (no module ever calls a different resident overlay).",
