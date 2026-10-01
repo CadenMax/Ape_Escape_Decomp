@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"e3d5ca6d23aa618dc41370005a8a8f876dce14f3"}
+{"fmt":"text","flags":[],"rename":{},"sha1":"5d884a77457d1a1375a216b0feb14c124e0836ad"}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -16,6 +16,101 @@
 |
 |dlabel T_80144000 # 0
 @80144000=
-=1642
+=1435
 |enddlabel T_80144000
+|
+|nonmatching func_80145670, 0x14
+|
+|glabel func_80145670 # 1
+=5
+|endlabel func_80145670
+|
+|nonmatching func_80145684, 0xCC
+|
+|glabel func_80145684 # 2
+=46
+|  .L8014573C:
+=5
+|endlabel func_80145684
+|
+|nonmatching func_80145750, 0x10
+|
+|glabel func_80145750 # 3
+=4
+|endlabel func_80145750
+|
+|nonmatching func_80145760, 0x8
+|
+|glabel func_80145760 # 4
+=2
+|endlabel func_80145760
+|
+|nonmatching func_80145768, 0x10
+|
+|glabel func_80145768 # 5
+=4
+|endlabel func_80145768
+|
+|nonmatching func_80145778, 0x14C
+|
+|glabel func_80145778 # 6
+=27
+|  .L801457E4:
+=9
+|  .L80145808:
+=9
+|  .L8014582C:
+=24
+|  .L8014588C:
+=5
+|  .L801458A0:
+=9
+|endlabel func_80145778
+|
+|nonmatching func_801458C4, 0x10
+|
+|glabel func_801458C4 # 7
+=4
+|endlabel func_801458C4
+|
+|nonmatching func_801458D4, 0x84
+|
+|glabel func_801458D4 # 8
+=27
+|  .L80145940:
+=3
+|  .L8014594C:
+=1
+|  .L80145950:
+=2
+|endlabel func_801458D4
+=2
+|
+|nonmatching jtbl_80145960
+|
+|dlabel jtbl_80145960
+@w
+@w
+@w
+@w
+@w
+@w
+|enddlabel jtbl_80145960
+=2
+|
+|nonmatching D_80145980
+|
+|dlabel D_80145980
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+|enddlabel D_80145980
 |

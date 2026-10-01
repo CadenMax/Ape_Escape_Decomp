@@ -27,6 +27,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   disasm --image KEY [--verify]       disassemble a code image to asm/<key>.s
                                       (spimdisasm), --verify proves it
                                       reassembles byte-identical
+                                      (tools/spim_symbols/<key>.txt, when
+                                      present, gives spimdisasm the real
+                                      function starts)
   asm-sync                            make every asm/<key>.s agree with its
                                       tools/asm_layout/<key>.txt (build.sh runs
                                       it): generate missing dumps from orig/,
@@ -2934,7 +2937,7 @@ def cmd_disasm(args):
         subprocess.run(
             [str(exe), "--endian", "little", "--vram", f"0x{t_addr:08X}",
              "--instr-category", "r3000gte", "--no-cop0-named-registers",
-             str(raw), str(tmp / "out")],
+             *_spim_hint_flags(args.image), str(raw), str(tmp / "out")],
             check=True, stdout=subprocess.DEVNULL)
         produced = sorted((tmp / "out").glob("*.text.s"))
         if len(produced) != 1:
@@ -3073,6 +3076,17 @@ def _layout_geometry(key):
     return data, 0x800, t_addr, t_size
 
 
+def _spim_hint_flags(key):
+    """spimdisasm --symbol-addrs for images whose code it cannot split on its
+    own: tools/spim_symbols/<key>.txt (splat symbol_addrs syntax) lists the
+    real function starts. Used by both disasm and the layout regeneration so
+    the first dump and asm-sync agree. bns.0B7000 is the first: one data word
+    there decodes as a far branch, after which spimdisasm's jr-$ra heuristic
+    never ends a function, so the whole segment came out as data."""
+    hint = ROOT / "tools" / "spim_symbols" / f"{key}.txt"
+    return ["--symbol-addrs", str(hint)] if hint.exists() else []
+
+
 def _spim_lines(key, flags):
     """vram -> (indent, text after the comment) from a fresh spimdisasm run."""
     data, t_off, t_addr, t_size = _layout_geometry(key)
@@ -3087,7 +3101,7 @@ def _spim_lines(key, flags):
         subprocess.run(
             [str(exe), "--endian", "little", "--vram", f"0x{t_addr:08X}",
              "--instr-category", "r3000gte", "--no-cop0-named-registers",
-             *flags, str(raw), str(tmp / "out")],
+             *flags, *_spim_hint_flags(key), str(raw), str(tmp / "out")],
             check=True, stdout=subprocess.DEVNULL)
         text = sorted((tmp / "out").glob("*.text.s"))[0].read_text()
     out = {}

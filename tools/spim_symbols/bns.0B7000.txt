@@ -1,0 +1,10 @@
+func_80145670 = 0x80145670; // type:func
+func_80145684 = 0x80145684; // type:func
+func_80145750 = 0x80145750; // type:func
+func_80145760 = 0x80145760; // type:func
+func_80145768 = 0x80145768; // type:func
+func_80145778 = 0x80145778; // type:func
+func_801458C4 = 0x801458C4; // type:func
+func_801458D4 = 0x801458D4; // type:func size:0x84
+jtbl_80145960 = 0x80145960; // type:jtbl size:0x18
+D_80145980 = 0x80145980; // size:0x2C
