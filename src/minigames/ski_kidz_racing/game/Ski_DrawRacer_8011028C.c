@@ -2,18 +2,18 @@
 #include "skiracer.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u16 unk14;
+    s32 x;                              // racer x
+    s32 z;                              // racer z
+    s32 y;                              // racer y << 2
+    s32 unkC;                           // probably the terrain height under the racer (<< 2)
+    s32 unk10;                          // probably the sprung body offset: racer unk38 - y
+    u16 heading;                        // racer heading >> 8
     s16 unk16;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    u16 unk1E;
-    u16 unk20;
+    s16 angleSmooth0;                   // racer angleSmooth0 (wrapped to +-0x200)
+    s16 angleSmooth1;                   // racer angleSmooth1 (wrapped to +-0x200)
+    s16 angleAvg;                       // (angle0 + angle1) / 2
+    u16 push0;                          // racer push0 scaled by 1 + (unk30 & 0x7FFF) / 512 while unk30 & 0x8000, then + itself >> 4 or >> 2 under a $fp flag
+    u16 push1;                          // racer push1, scaled the same way
     u8 pad22[2];
     s16 unk24;
     s16 unk26;
@@ -119,10 +119,10 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
     cur[2].pad = 0;
     cur[0].pad = 0;
     {
-        s32 z4 = obj->unk1C * 4;
-        dz = z4 - obj->unk18 * 4;
-        dx = z4 - obj->unk1A * 4;
-        ang = (s16)(obj->unk14 ^ 0x200) << 2;
+        s32 z4 = obj->angleAvg * 4;
+        dz = z4 - obj->angleSmooth0 * 4;
+        dx = z4 - obj->angleSmooth1 * 4;
+        ang = (s16)(obj->heading ^ 0x200) << 2;
         rel = ang - z4;
     }
     if (slot == 0) {
@@ -130,7 +130,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
         s16 b;
 
         *pose = D_80138678_basePose;
-        pose->v[5] -= obj->unk1C * 2;
+        pose->v[5] -= obj->angleAvg * 2;
         pose->v[0x19] = dz;
         pose->v[0x1D] = dx;
         pose->v[0x11] = dz >> 4;
@@ -176,14 +176,14 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
         pose->v[0x25] -= obj->unk28 >> 4;
         pose->v[0x10] += pose->v[0x21] * 8;
         pose->v[0x14] += pose->v[0x25] * 8;
-        pose->v[0x28] = obj->unk1E * ((D_800BCEAA_raceFrame & 3) + 1);
-        pose->v[0x29] = obj->unk20 * ((D_800BCEAA_raceFrame & 3) + 1);
+        pose->v[0x28] = obj->push0 * ((D_800BCEAA_raceFrame & 3) + 1);
+        pose->v[0x29] = obj->push1 * ((D_800BCEAA_raceFrame & 3) + 1);
         pose->v[0x2A] = obj->unk30;
     }
     func_80125618(work, 0x40);
     func_80128A28(D_800BCE66_geomScreen);
     func_80128A08(D_800BCEDA_geomOffsetX, D_800BCEDC_geomOffsetY);
-    res = Ski_DrawModel_8010F374(D_80141E30_racers[idx].character, obj->unk0, obj->unk8, obj->unk4, rel, pose, work);
+    res = Ski_DrawModel_8010F374(D_80141E30_racers[idx].character, obj->x, obj->y, obj->z, rel, pose, work);
     {
         s32 k = -0x1000;
 
@@ -250,9 +250,9 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             if (D_800BCF28_modelPrimWords > 0x800) {
                 break;
             }
-            hw = (obj->unkC - obj->unk8) / 1024;
-            cx = obj->unk0 / 1024 + hw / 2;
-            cz = hw + obj->unk4 / 1024;
+            hw = (obj->unkC - obj->y) / 1024;
+            cx = obj->x / 1024 + hw / 2;
+            cz = hw + obj->z / 1024;
             r = (s16)(obj->unk16 - 0x40);
             {
                 s16 a = -(rel >> 2);
@@ -308,7 +308,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             ((u8 *)D_800BCF2C_modelPrimCursor)[3] = 9;
             func_80127F58(D_800BCE6C_curOt + (0x41D - sz[0]), D_800BCF2C_modelPrimCursor);
             D_800BCF2C_modelPrimCursor += 0x28;
-            if (obj->unk8 == obj->unkC) {
+            if (obj->y == obj->unkC) {
                 break;
             }
             D_800BCF28_modelPrimWords += 0xC;
@@ -432,9 +432,9 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
         s16 wz;
 
         prev = hist[(D_800BCEAA_raceFrame - 4) & 7];
-        wx = obj->unk0 / 1024;
+        wx = obj->x / 1024;
         bx0 = wx;
-        wz = obj->unk4 / 1024;
+        wz = obj->z / 1024;
         bz0 = wz;
         hh = obj->unk16 >> 1;
         ox0 = (D_8013906C_sinTable[((-rel >> 2) + 0x100) & 0x3FF] * hh) >> 13;
@@ -456,7 +456,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                 if (len < -0x1770) {
                     len = -0x1770;
                 }
-                kb = (ang >> 2) - obj->unk18;
+                kb = (ang >> 2) - obj->angleSmooth0;
                 l4 = len - 0x400;
                 len = abs(len) >> 7;
                 dx0 = -(D_8013906C_sinTable[((-rel >> 2) + 0x100) & 0x3FF] * l4) >> 17;
@@ -559,7 +559,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                 len = abs(len) >> 7;
                 dx0 = -(D_8013906C_sinTable[((-rel >> 2) + 0x100) & 0x3FF] * l4) >> 17;
                 dz0 = -(D_8013906C_sinTable[(-rel >> 2) & 0x3FF] * l4) >> 17;
-                kb = (ang >> 2) - obj->unk1A;
+                kb = (ang >> 2) - obj->angleSmooth1;
                 ux = D_8013906C_sinTable[kb & 0x3FF] >> 5;
                 uz = D_8013906C_sinTable[((s16)kb + 0x100) & 0x3FF] >> 5;
                 wx = bx0 - ox0;

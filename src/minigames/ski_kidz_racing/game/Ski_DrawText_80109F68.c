@@ -2,11 +2,11 @@
 
 typedef struct {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    u8 unkC;
-    u8 unkD;
-    s16 unkE;
+    s16 x0;                             // SPRT_8 x0, pen x
+    s16 y0;                             // SPRT_8 y0, pen y
+    u8 u0;                              // SPRT_8 u0, (c & 0xF) << 3
+    u8 v0;                              // SPRT_8 v0, (c & 0x70) >> 1
+    s16 clut;                           // SPRT_8 clut
 } Glyph;
 
 extern u8 *D_800BCE6C_curOt;
@@ -44,11 +44,11 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
                     return;
                 }
                 g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
-                g->unkC = (c & 0xF) << 3;
-                g->unkE = clut;
-                g->unk8 = x;
-                g->unkA = y;
-                g->unkD = (c & 0x70) >> 1;
+                g->u0 = (c & 0xF) << 3;
+                g->clut = clut;
+                g->x0 = x;
+                g->y0 = y;
+                g->v0 = (c & 0x70) >> 1;
                 func_80127F58(t, g);
             }
             x += 8;

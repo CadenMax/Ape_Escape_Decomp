@@ -67,7 +67,7 @@ extern s16 D_801384D8_charSelectOrder[];
 extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
 extern u16 D_801384B4_menuScrollCurve[];
 extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40;
+extern MATRIX D_80144E40_modelViewTrans;
 extern u8 D_80144E98_modelOts[][2][0x100];
 extern DrawEnv D_80179C80_drawEnvs[];
 extern u8 D_8015F228_textDrawModes[][12];
@@ -354,11 +354,11 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             }
         }
         D_80142C08_viewMatrix.t[0] = 0;
-        D_80144E40.t[0] = 0;
+        D_80144E40_modelViewTrans.t[0] = 0;
         D_80142C08_viewMatrix.t[1] = 0x2C;
-        D_80144E40.t[1] = 0xB0;
+        D_80144E40_modelViewTrans.t[1] = 0xB0;
         D_80142C08_viewMatrix.t[2] = 0x190;
-        D_80144E40.t[2] = 0x640;
+        D_80144E40_modelViewTrans.t[2] = 0x640;
         Ski_ResetModelPrims_80117240();
         base = cur + idx;
         m = D_801384D8_charSelectOrder[(base + 4) % 5];

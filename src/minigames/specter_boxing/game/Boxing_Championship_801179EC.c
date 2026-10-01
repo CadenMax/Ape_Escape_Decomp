@@ -5,7 +5,7 @@ typedef struct {
     u16 id;
     u16 win;
     u16 lose;
-    u16 unk6;
+    u16 kos;                            // KO count
 } Rec;
 
 extern s16 D_800BCF1C_loadedModel;
@@ -68,7 +68,7 @@ s16 Boxing_Championship_801179EC(void) {
             break;
         }
         n = D_800BCF42_ladderPlace;
-        D_80147770_ladder[n].unk6 = D_800BCF2E_championKOs;
+        D_80147770_ladder[n].kos = D_800BCF2E_championKOs;
         switch (D_800BCE84_matchResult) {
         case 0:
             D_80147770_ladder[n].win++;

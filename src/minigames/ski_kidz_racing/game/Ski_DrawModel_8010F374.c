@@ -75,7 +75,7 @@ extern E8 *D_8016F7B0_modelBones[6];
 extern s16 *D_8016F798_modelHeaders[6];
 extern s32 D_80173A88_modelBoneOrigins[6][32];
 extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40;
+extern MATRIX D_80144E40_modelViewTrans;
 extern u16 D_80138658_modelBoneLists[];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE94_camDist;
@@ -160,9 +160,9 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     v20.vz = z * 2;
     func_80128528(&D_80142C08_viewMatrix, &v20, &v20);
     func_80128528(&m158, (VECTOR *)&tab[1], &v10);
-    mats[0].t[0] = t0 = D_80144E40.t[0] + (v10.vx + v20.vx) / 1024;
-    mats[0].t[1] = t1 = D_80144E40.t[1] + (v10.vy + v20.vy) / 1024;
-    mats[0].t[2] = t2 = D_80144E40.t[2] + (v10.vz + v20.vz) / 1024;
+    mats[0].t[0] = t0 = D_80144E40_modelViewTrans.t[0] + (v10.vx + v20.vx) / 1024;
+    mats[0].t[1] = t1 = D_80144E40_modelViewTrans.t[1] + (v10.vy + v20.vy) / 1024;
+    mats[0].t[2] = t2 = D_80144E40_modelViewTrans.t[2] + (v10.vz + v20.vz) / 1024;
     D_800BCF30_modelViewX = t0;
     D_800BCF34_modelViewZ = t2 - D_800BCE66_geomScreen * 2;
     if (t2 < D_800BCE66_geomScreen || (D_800BCE94_camDist + 0x1800) * 4 < t2 ||
@@ -202,9 +202,9 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 mats[k] = m158;
                 func_801286B8(&mats[k], &m138);
                 func_80128528(&m158, vec, &v10);
-                mats[k].t[0] = D_80144E40.t[0] + (v10.vx + v20.vx) / 1024;
-                mats[k].t[1] = D_80144E40.t[1] + (v10.vy + v20.vy) / 1024;
-                mats[k].t[2] = D_80144E40.t[2] + (v10.vz + v20.vz) / 1024;
+                mats[k].t[0] = D_80144E40_modelViewTrans.t[0] + (v10.vx + v20.vx) / 1024;
+                mats[k].t[1] = D_80144E40_modelViewTrans.t[1] + (v10.vy + v20.vy) / 1024;
+                mats[k].t[2] = D_80144E40_modelViewTrans.t[2] + (v10.vz + v20.vz) / 1024;
             } else {
                 mats[k] = *m;
                 func_801286B8(&mats[k], &m138);

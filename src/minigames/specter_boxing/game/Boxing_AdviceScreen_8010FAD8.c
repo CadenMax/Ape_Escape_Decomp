@@ -25,9 +25,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xC];
-    u8 unkC;
+    u8 u0;                              // SPRT u0 of the sprite Boxing_DrawSprite_80101F00 just built
     u8 padD[3];
-    s16 unk10;
+    s16 w;                              // SPRT width
 } Prim;
 
 extern s32 *D_800BCE44_models;
@@ -157,9 +157,9 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         Boxing_PrintText_80104BA4(D_8012D034_adviceText[sel]);
         p = D_800BCE24_primCursor;
         Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x34, 0xA8, 0xE1, 0x20);
-        p->unk10 = 0x12;
+        p->w = 0x12;
         if (D_800BCDFC_frameCount & 0x10) {
-            p->unkC += 0x12;
+            p->u0 += 0x12;
         }
         if (D_800BCDFC_frameCount & 8) {
             box.x = 0xAC;

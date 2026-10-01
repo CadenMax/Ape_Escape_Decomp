@@ -39,7 +39,7 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->unk48 = 0;
     o->wallHitTimer = 0;
     o->bumpTimer = 0;
-    o->unk4E = -1;
+    o->lapLineNet = -1;
     o->lap = 0;
     o->lapTicks = 0;
     o->lapSeconds = 0;
@@ -47,7 +47,7 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->raceTime[0] = 0;
     o->cpuNode = 0;
     o->node = 0;
-    o->unk60 = 0;
+    o->nodeSearchOfs = 0;
     o->wrongWayTimer = 0;
     o->unk74 = 0;
     for (i = 0; i < 2; i++) {

@@ -2,9 +2,9 @@
 #include "sound.h"
 
 typedef struct StructB {
-    u8 unk0;
+    u8 masterVol;                       // sequence master volume (data +0)
     u8 pad1[0xF];
-    SndChannel unk10[1];
+    SndChannel channels[1];             // the 16 channel records (data +0x10)
 } StructB;
 
 extern SndSeq D_8017EBB8_sndSeqs[];
@@ -26,8 +26,8 @@ s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol) {
         a += seq;
         if (a->loaded != 0) {
             D_80180708_sndCurData = (StructB *)a->data;
-            ret = D_80180708_sndCurData->unk0;
-            D_80180708_sndCurData->unk0 = vol;
+            ret = D_80180708_sndCurData->masterVol;
+            D_80180708_sndCurData->masterVol = vol;
             D_8018070C_sndChannel = (SndChannel *)(a->data + 0x10);
             for (i = 0; i < 0x10; i++) {
                 D_8018070C_sndChannel->outVol = (D_8018070C_sndChannel->volume * vol) >> 7;

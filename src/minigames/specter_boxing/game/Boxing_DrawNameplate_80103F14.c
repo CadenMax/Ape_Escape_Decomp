@@ -1,11 +1,11 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    u16 unk2;
-    s16 unk4;
-    u16 unk6;
-    u16 unk8;
+    s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
+    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
+    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
+    u16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
     u8 padA[6];
 } Tex;
 
@@ -62,8 +62,8 @@ extern void func_8011C468(void *, s32, s32, s32, s32);
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     Tex *t = &D_80135FB0_nameplateTex;
     Glyph *p = D_8012C8F0_nameplateGlyphs;
-    u16 u = t->unk8 & 0xFF;
-    u16 v = t->unk8 >> 8;
+    u16 u = t->uv0 & 0xFF;
+    u16 v = t->uv0 >> 8;
 
     while (line != 0) {
         while (*(s16 *)&p->e != 0x202) {
@@ -81,12 +81,12 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         SP->v0 = v + p->v;
         SP->w = p->e.s.w;
         SP->h = p->e.s.h;
-        SP->clut = t->unk2;
+        SP->clut = t->clut;
         func_8011C3C8(ot, SP);
         D_800BCE24_primCursor += 0x14;
         p++;
     }
-    func_8011C468(D_800BCE24_primCursor, 0, 1, t->unk0, 0);
+    func_8011C468(D_800BCE24_primCursor, 0, 1, t->tpage, 0);
     func_8011C3C8(ot, D_800BCE24_primCursor);
     D_800BCE24_primCursor += 0xC;
 }
@@ -94,8 +94,8 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
     Tex *t = &D_80135FB0_nameplateTex;
     Glyph *p = D_8012C8F0_nameplateGlyphs;
-    u16 u = t->unk8 & 0xFF;
-    u16 v = t->unk8 >> 8;
+    u16 u = t->uv0 & 0xFF;
+    u16 v = t->uv0 >> 8;
     s32 a, b, c, d;
 
     while (line != 0) {
@@ -120,8 +120,8 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         FT->u1 = FT->u3 = p->e.s.w + (p->u + u);
         FT->v0 = FT->v1 = p->v + v;
         FT->v2 = FT->v3 = p->e.s.h + (p->v + v);
-        FT->tpage = t->unk0;
-        FT->clut = t->unk2;
+        FT->tpage = t->tpage;
+        FT->clut = t->clut;
         func_8011C3C8(ot, FT);
         D_800BCE24_primCursor += 0x28;
         p++;

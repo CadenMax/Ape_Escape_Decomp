@@ -2,13 +2,13 @@
 
 typedef struct UnkStruct80142BE0 {
     u8 unk0[8];
-    s16 unk8;
-    s16 unkA;
-    s8 unkC;
-    s8 unkD;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 x0;                             // SPRT x0
+    s16 y0;                             // SPRT y0
+    s8 u0;                              // SPRT u0
+    s8 v0;                              // SPRT v0
+    s16 clut;                           // SPRT clut
+    s16 w;                              // SPRT w
+    s16 h;                              // SPRT h
 } UnkStruct80142BE0;
 
 typedef struct UnkStruct80142BC8 {
@@ -32,13 +32,13 @@ void Ski_InitTitleSprite_80104B64(void) {
         func_80128098(p);
         func_80127FD8(p, 0);
         func_80128008(p, 1);
-        p->unkE = 0x7A58;
-        p->unk8 = 0xC;
-        p->unkA = 0xB0;
-        p->unkD = 0x40;
-        p->unk10 = 0x80;
-        p->unkC = 0;
-        p->unk12 = 0x44;
+        p->clut = 0x7A58;
+        p->x0 = 0xC;
+        p->y0 = 0xB0;
+        p->v0 = 0x40;
+        p->w = 0x80;
+        p->u0 = 0;
+        p->h = 0x44;
         func_80128148(&D_80142BC8_titleDrawModes[i], 0, 0, 0x99, 0);
     }
 }

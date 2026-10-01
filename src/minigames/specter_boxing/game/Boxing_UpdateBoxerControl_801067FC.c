@@ -154,7 +154,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         }
         dist = dist * k / 128;
     }
-    o->unk36A += dist >> 12;
+    o->gloveGapSum += dist >> 12;
     if (dist < 0x1800) {
         {
             s32 u = o->leftGloveVelX * 0x77;
@@ -194,7 +194,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         }
         dist = dist * k / 128;
     }
-    o->unk36A += dist >> 12;
+    o->gloveGapSum += dist >> 12;
     if (dist < 0x1000) {
         o->rightGloveVelX = (o->rightGloveVelX * 0xF8 + dx * 10) / 256;
         {
@@ -212,23 +212,23 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         o->rightGloveX -= o->rightGloveX * (dist - 0x6500) / dist;
         o->rightGloveZ -= o->rightGloveZ * (dist - 0x6500) / dist;
     }
-    o->unk36A -= 2;
-    if (o->unk36A < 0) {
-        o->unk36A = 0;
+    o->gloveGapSum -= 2;
+    if (o->gloveGapSum < 0) {
+        o->gloveGapSum = 0;
     }
-    if (o->unk36A > 0x6000) {
-        o->unk36A = 0x6000;
+    if (o->gloveGapSum > 0x6000) {
+        o->gloveGapSum = 0x6000;
     }
-    t = o->unk36A - 0x1000;
+    t = o->gloveGapSum - 0x1000;
     if (t >= 0) {
         t >>= 8;
         if (t > 0x10) {
-            o->unk36C = t * 2 - 0x10;
+            o->gloveGapLevel = t * 2 - 0x10;
         } else {
-            o->unk36C = t;
+            o->gloveGapLevel = t;
         }
     } else {
-        o->unk36C = 0;
+        o->gloveGapLevel = 0;
     }
     o->headSwayVelX -= o->headSwayX / 32;
     o->headSwayVelY -= o->headSwayY / 32;
@@ -249,7 +249,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         }
     }
     if (o->downTimer > 0) {
-        k = ((s16)(0x38 - ((0x4000 - o->health) >> 9)) << 6) / (o->unk36C + 0x40);
+        k = ((s16)(0x38 - ((0x4000 - o->health) >> 9)) << 6) / (o->gloveGapLevel + 0x40);
         k = (o->stickSpin[0] + o->stickSpin[1]) * k / 2048 + 0x12;
         if (k < 0x10) {
             k = 0x10;
@@ -272,11 +272,11 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     }
     *(Blk88 *)o->pose = D_8012CCF0_basePose;
     if (o->maxHealth < 0x1800) {
-        o->unk370 += (0x100 - o->unk370) >> 4;
+        o->phaseStep += (0x100 - o->phaseStep) >> 4;
     } else {
-        o->unk370 += (0x40 - o->unk370) >> 4;
+        o->phaseStep += (0x40 - o->phaseStep) >> 4;
     }
-    o->pose[16].vz = o->unk36E += o->unk370;
+    o->pose[16].vz = o->phase += o->phaseStep;
     a = o->leftGloveX / 256;
     b = o->leftGloveZ / 256;
     c = o->rightGloveX / 256;

@@ -9,22 +9,22 @@ typedef struct Col {
 
 typedef struct Hdr {
     u8 pad0[4];
-    s16 unk4;
-    u16 unk6;
-    s16 unk8;
+    s16 nodesOfs;                       // halfword offset of the course node table
+    u16 unk6;                           // probably the count of the table at unk4 (stored to the never-read D_800BCF6C)
+    s16 nodeCamIdxOfs;                  // halfword offset of the node -> camera index table
     u16 unkA;
-    s16 unkC;
+    s16 camPointsOfs;                   // halfword offset of the camera points
     u16 unkE;
     u8 pad10[0x10];
-    u16 unk20;
-    u16 unk22;
-    u16 unk24;
-    u16 unk26;
+    u16 gridAimX;                       // start-grid aim box x
+    u16 gridAimZ;                       // start-grid aim box z
+    u16 gridAimW;                       // start-grid aim box width
+    u16 gridAimD;                       // start-grid aim box depth
     struct {
         u16 x;
         u16 y;
     } pt[5];
-    u16 unk3C;
+    u16 nodeCount;                      // number of course nodes
 } Hdr;
 
 extern u8 D_80155940_terrainFogColors[128][256];
@@ -100,10 +100,10 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     }
     q1 = (Hdr *)(D_800BCF08_courseData + ((s32 *)D_800BCF08_courseData)[2]);
     D_800BCF70_courseNodes = q1;
-    D_800BCF40_gridAimX = q1->unk20;
-    D_800BCF42_gridAimZ = q1->unk22;
-    D_800BCF4C_gridAimW = q1->unk24;
-    D_800BCF4E_gridAimD = q1->unk26;
+    D_800BCF40_gridAimX = q1->gridAimX;
+    D_800BCF42_gridAimZ = q1->gridAimZ;
+    D_800BCF4C_gridAimW = q1->gridAimW;
+    D_800BCF4E_gridAimD = q1->gridAimD;
     for (i = 0; i < 5; i++) {
         D_80173DD0_gridX[i] = ((Hdr *)((u8 *)D_800BCF70_courseNodes + i * 4))->pt[0].x;
         D_80173DF0_gridZ[i] = ((Hdr *)((u8 *)D_800BCF70_courseNodes + i * 4))->pt[0].y;
@@ -112,12 +112,12 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     }
     q2 = D_800BCF70_courseNodes;
     D_800BCF6C = q2->unk6;
-    D_800BCF3A_courseNodeCount = q2->unk3C;
+    D_800BCF3A_courseNodeCount = q2->nodeCount;
     D_800BCF38 = q2->unkA;
     D_800BCF64 = q2->unkE;
-    D_800BCF68_camPoints = (s16 *)q2 + q2->unkC;
-    D_800BCF3C_nodeCamIdx = (s16 *)q2 + q2->unk8;
-    D_800BCF70_courseNodes = (Hdr *)((s16 *)q2 + q2->unk4);
+    D_800BCF68_camPoints = (s16 *)q2 + q2->camPointsOfs;
+    D_800BCF3C_nodeCamIdx = (s16 *)q2 + q2->nodeCamIdxOfs;
+    D_800BCF70_courseNodes = (Hdr *)((s16 *)q2 + q2->nodesOfs);
 }
 
 // END

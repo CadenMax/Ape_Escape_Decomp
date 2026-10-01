@@ -18,14 +18,14 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
             D_800BCE24_primCursor->x0 = x;
             D_800BCE24_primCursor->y0 = y;
             D_800BCE24_primCursor->h = 0x80;
-            D_800BCE24_primCursor->u0 = t->unk8;
-            D_800BCE24_primCursor->v0 = t->unk8 >> 8;
-            D_800BCE24_primCursor->clut = t->unk2;
+            D_800BCE24_primCursor->u0 = t->uv0;
+            D_800BCE24_primCursor->v0 = t->uv0 >> 8;
+            D_800BCE24_primCursor->clut = t->clut;
             func_8011C3C8(D_800BCE4C_hudOt, D_800BCE24_primCursor);
             D_800BCE24_primCursor++;
         }
     }
-    func_8011C468(D_800BCE24_primCursor, 0, 0, t->unk0, 0);
+    func_8011C468(D_800BCE24_primCursor, 0, 0, t->tpage, 0);
     func_8011C3C8(D_800BCE4C_hudOt, D_800BCE24_primCursor);
     D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
 }

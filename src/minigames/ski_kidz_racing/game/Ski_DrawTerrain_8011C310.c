@@ -45,8 +45,8 @@ typedef struct {
     Tile t0;
     Tile t1;
     Sprt spr;
-    u8 unk34[0xC];
-    u8 unk40[0xC];
+    u8 drawMode[0xC];                   // DR_MODE with a texture window
+    u8 texWindow[0xC];                  // DR_TWIN
     PolyFT4 ft[2];
 } Panel;
 
@@ -248,9 +248,9 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             pn->spr.y0 = y1;
             pn->spr.h = 0x80 - y1;
             pn->spr.u0 = ((ang - 0x400) * 0x140) / span;
-            func_80127F58(ot, pn->unk40);
+            func_80127F58(ot, pn->texWindow);
             func_80127F58(ot, &pn->spr);
-            func_80127F58(ot, pn->unk34);
+            func_80127F58(ot, pn->drawMode);
             pn->t1.y0 = 0x80;
             pn->t1.h = 0x80;
             func_80127F58(ot, &pn->t1);

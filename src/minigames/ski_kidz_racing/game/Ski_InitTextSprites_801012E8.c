@@ -7,7 +7,7 @@ typedef struct {
     s16 unkA;
     u8 unkC;
     u8 unkD;
-    s16 unkE;
+    s16 clut;                           // SPRT_8 clut, D_800BCE2E_textClut at init
 } Glyph;
 
 typedef struct {
@@ -37,7 +37,7 @@ void Ski_InitTextSprites_801012E8(void) {
             func_80128078(g);
             func_80127FD8(g, 0);
             func_80128008(g, 1);
-            D_80140D30_textGlyphs[i][j].unkE = D_800BCE2E_textClut;
+            D_80140D30_textGlyphs[i][j].clut = D_800BCE2E_textClut;
         }
         for (j = 0; j < 0x40; j++) {
             s = &D_801420C8_propTextSprites[i][j];

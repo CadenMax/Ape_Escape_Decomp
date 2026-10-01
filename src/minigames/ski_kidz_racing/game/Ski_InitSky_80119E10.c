@@ -23,7 +23,7 @@ typedef struct {
 typedef struct {
     Sprt spr;
     u8 pad14[2];
-    s16 unk16;
+    s16 tpage;                          // POLY_FT4 tpage
     u8 pad18[0x10];
 } E40;
 
@@ -31,8 +31,8 @@ typedef struct {
     Tile t0;
     Tile t1;
     Sprt spr;
-    u8 unk34[0xC];
-    u8 unk40[0xC];
+    u8 drawMode[0xC];                   // DR_MODE with a texture window
+    u8 texWindow[0xC];                  // DR_TWIN
     E40 e[2];
 } Panel;
 
@@ -87,18 +87,18 @@ void Ski_InitSky_80119E10(void) {
         r.y = 0xC0;
         r.w = 0x40;
         r.h = 0x40;
-        func_80128148(p->unk34, 0, 0, 0x15, &r);
+        func_80128148(p->drawMode, 0, 0, 0x15, &r);
         r.x = 0;
         r.y = 0;
         r.w = 0x100;
         r.h = 0x100;
-        func_801280D8(p->unk40, &r);
+        func_801280D8(p->texWindow, &r);
         for (j = 0; j < 2; j++) {
             e = &p->e[j].spr;
             func_80128038(e);
             func_80128008(e, 1);
             func_80127FD8(e, 0);
-            p->e[j].unk16 = func_80127EF8(1, 0, 0x200, 0);
+            p->e[j].tpage = func_80127EF8(1, 0, 0x200, 0);
             p->e[j].spr.clut = 0x7A18;
         }
     }

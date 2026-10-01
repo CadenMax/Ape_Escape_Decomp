@@ -3,9 +3,9 @@
 
 typedef struct {
     u8 pad0[0x14];
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
+    s32 tx;                             // MATRIX.t[0] (translation) of the camera matrix
+    s32 ty;                             // MATRIX.t[1] (translation) of the camera matrix
+    s32 tz;                             // MATRIX.t[2] (translation) of the camera matrix
 } Cfg;
 
 extern s16 D_800BCE3C_camRot;
@@ -29,9 +29,9 @@ void Boxing_CameraOrbit_8010BC14(void) {
 
     m = D_801360E0_camMatrix;
     D_800BCE40_camRotZ.v = 0;
-    m->unk18 = 0x6C;
-    m->unk1C = 0x1130;
-    m->unk14 = 0;
+    m->ty = 0x6C;
+    m->tz = 0x1130;
+    m->tx = 0;
     D_800BCEE2_orbitYawStep += 3;
     D_800BCE3C_camRot = D_800BCEE4_orbitPitch;
     D_800BCE3E_camRotY = D_800BCEE6_orbitYawBase + D_800BCEE2_orbitYawStep;
@@ -41,7 +41,7 @@ void Boxing_CameraOrbit_8010BC14(void) {
     v.vx = (D_80146380_boxers[0].x + D_80146380_boxers[1].x) / 2;
     v.vz = (D_80146380_boxers[0].z + D_80146380_boxers[1].z) / 2;
     func_8011CB08(m, &v, &v);
-    m->unk14 -= v.vx;
-    m->unk18 -= v.vy;
-    m->unk1C -= v.vz;
+    m->tx -= v.vx;
+    m->ty -= v.vy;
+    m->tz -= v.vz;
 }

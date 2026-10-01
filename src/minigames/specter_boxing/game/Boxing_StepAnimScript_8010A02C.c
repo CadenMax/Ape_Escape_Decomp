@@ -21,7 +21,7 @@ static __inline__ s32 seq_step(Boxer *o) {
             r = 1;
             goto out;
         case 0x8000:
-            o->unk3BC = v & 0xFF;
+            o->altHeadIndex = v & 0xFF;
             break;
         }
         v = *o->animScript++;

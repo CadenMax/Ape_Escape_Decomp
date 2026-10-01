@@ -2,9 +2,9 @@
 #include "sound.h"
 
 typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
+    u32 addr;                           // RAM source of the sample data
+    u32 size;                           // bytes (SndBankHdr.sampleSize)
+    u32 spu;                            // SPU destination address
 } Unk8016F300;
 
 extern SndBank D_8016ED00_sndBanks[];
@@ -23,9 +23,9 @@ s16 Snd_OpenBank_80127710(u32 spuAddr, SndBankHdr *hdr, u32 size) {
         if (hdr->magic == 0x64685353) {
             if (p->dmaBusy != 0) {
                 if (++p->dmaQueued <= 0x20) {
-                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk0 = spuAddr;
-                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk4 = sector;
-                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].unk8 = size;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].addr = spuAddr;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].size = sector;
+                    D_8016F300_sndDmaQueue[p->dmaQueued - 1].spu = size;
                 } else {
                     p->dmaQueued--;
                     ret = -1;

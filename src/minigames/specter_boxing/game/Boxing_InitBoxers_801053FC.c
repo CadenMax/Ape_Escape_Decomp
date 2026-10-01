@@ -51,7 +51,7 @@ void Boxing_InitBoxers_801053FC(void) {
     q[0].downTimer = 0;
     q[0].anim = D_800BCE80_anims + *(s32 *)D_800BCE80_anims;
     q[0].animFrame = 0;
-    q[0].unk3BC = 0;
+    q[0].altHeadIndex = 0;
     Boxing_InitCpuParams_8011311C(&q[0], 0);
     r = &q[1];
     Boxing_InitBoxerPrims_80104FF0(r, 1);
@@ -59,7 +59,7 @@ void Boxing_InitBoxers_801053FC(void) {
     r->downTimer = 0;
     r->anim = D_800BCE80_anims + *(s32 *)D_800BCE80_anims;
     r->animFrame = 0;
-    r->unk3BC = 0;
+    r->altHeadIndex = 0;
     Boxing_InitCpuParams_8011311C(r, 0);
     D_800BCE28_downTimer = D_800BCE2A_downCount = 0;
     if (!(D_800BCE04_gameFlags & 0x1000)) {

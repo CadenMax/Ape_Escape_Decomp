@@ -6,10 +6,10 @@
 // stored as a u16 -- same block as MINI2 Boxing_DrawModel_80104818
 
 typedef struct {
-    u16 unk0;
+    u16 vertCount;                      // vertex count: the rtps loop runs this many times
     u16 unk2;
     s32 unk4;
-    s32 unk8;
+    s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
 
 typedef struct {
@@ -89,8 +89,8 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
     func_8011CCD8(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
-    v = (SVECTOR *)((u8 *)m + m->unk8);
-    n = m->unk0;
+    v = (SVECTOR *)((u8 *)m + m->vertOfs);
+    n = m->vertCount;
     gte_ldv0(v);
     while (n != 0) {
         gte_rtps_b();
@@ -120,8 +120,8 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 arg3) {
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
     bias = (s16)arg3; bias -= 0x800;
-    v = (SVECTOR *)((u8 *)m + m->unk8);
-    n = m->unk0;
+    v = (SVECTOR *)((u8 *)m + m->vertOfs);
+    n = m->vertCount;
     gte_ldv0(v);
     gte_rtps();
     v++;

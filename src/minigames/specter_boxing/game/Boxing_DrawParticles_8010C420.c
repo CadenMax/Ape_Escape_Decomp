@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x21];
-    u8 unk21;
+    u8 life;                            // frames left; nonzero = slot in use, drawn
     u8 pad22[6];
 } Ent;
 
@@ -32,7 +32,7 @@ void Boxing_DrawParticles_8010C420(void) {
     e = D_80168970_particles;
     p = D_800BCE8C_curOt + 0xFFC;
     for (i = 0; i < 8; i++) {
-        if (e->unk21) {
+        if (e->life) {
             Boxing_DrawParticle_8010C1C8(e, p, f);
         }
         e++;
@@ -43,7 +43,7 @@ void Boxing_DrawParticles_8010C420(void) {
         e = D_80168970_particles;
         p = D_800BCE90_curOt2 + 0xFFC;
         for (i = 0; i < 8; i++) {
-            if (e->unk21) {
+            if (e->life) {
                 Boxing_DrawParticle_8010C1C8(e, p, f);
             }
             e++;

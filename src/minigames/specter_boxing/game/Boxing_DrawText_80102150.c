@@ -2,11 +2,11 @@
 #include "mini2_sprt.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u8 unk4;
-    u8 unk5;
+    u8 x;                               // s8 x offset from the pen
+    u8 y;                               // s8 y offset
+    u16 uv;                             // u | v << 8 added to the font uv
+    u8 w;                               // glyph width (pen advances w + 1)
+    u8 h;                               // glyph height
 } Glyph;
 
 typedef struct {
@@ -95,21 +95,21 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             idx = sc - 0x20;
             gl = &g[idx];
             if (sc == 0) {
-                x += gl->unk4 + 1;
+                x += gl->w + 1;
             } else {
-                x0 = x + (s8)gl->unk0;
-                y0 = y + (s8)gl->unk1;
+                x0 = x + (s8)gl->x;
+                y0 = y + (s8)gl->y;
                 D_800BCE24_primCursor->code = 0x65;
                 D_800BCE24_primCursor->len = 4;
                 D_800BCE24_primCursor->x0 = x0;
                 D_800BCE24_primCursor->y0 = y0;
-                *(u16 *)&D_800BCE24_primCursor->u0 = uv + gl->unk2;
-                D_800BCE24_primCursor->w = gl->unk4;
-                D_800BCE24_primCursor->h = gl->unk5;
+                *(u16 *)&D_800BCE24_primCursor->u0 = uv + gl->uv;
+                D_800BCE24_primCursor->w = gl->w;
+                D_800BCE24_primCursor->h = gl->h;
                 D_800BCE24_primCursor->clut = cl;
                 func_8011C3C8(ot, D_800BCE24_primCursor);
                 D_800BCE24_primCursor++;
-                x = gl->unk4 + x0 + 1;
+                x = gl->w + x0 + 1;
             }
             if (D_800BCDF6_textBoxY0 > y - 1) {
                 D_800BCDF6_textBoxY0 = y - 1;

@@ -2,7 +2,7 @@
 
 typedef struct {
     s32 unk0;
-    s32 unk4;
+    s32 timOfs;                         // byte offset of the TIM in the .GRD file
 } Hdr;
 
 extern s16 D_800BCF02_course;
@@ -52,7 +52,7 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
         }
         m = Ski_LoadFile_8011E4E0(&D_80139A64_courseGrdNames[D_800BCF02_course * 16], 0);
         Ski_BuildTerrain_80119268(m, D_800BCF02_course, (s16)off);
-        Ski_LoadTim_8011EC00(m + ((Hdr *)m)->unk4, -1, -1, -1, -1);
+        Ski_LoadTim_8011EC00(m + ((Hdr *)m)->timOfs, -1, -1, -1, -1);
         D_8014039C_courseMapW = D_800BCEB0_timImageW * 4;
         D_80140390_courseMapH = D_800BCEA2_timImageH;
         Ski_FreeIfSet_8011F198(m);

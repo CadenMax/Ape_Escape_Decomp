@@ -2,7 +2,7 @@
 #include "sound.h"
 
 typedef struct SeqHdr {
-    u8 unk0;
+    u8 volume;                          // sequence master volume (byte 0 of the sequence data)
     u8 unk1;
     u8 unk2;
     u8 unk3;
@@ -25,7 +25,7 @@ void Snd_SetChannelVolume_80126CB0(s16 seq, s16 ch, s16 vol) {
     D_80170F48_sndCurData = (SeqHdr *)p->data;
     D_80170F4C_sndChannel = &((SndChannel *)p->data)[ch + 1];
     D_80170F4C_sndChannel->volume = vol;
-    D_80170F4C_sndChannel->outVol = (vol * D_80170F48_sndCurData->unk0) >> 7;
+    D_80170F4C_sndChannel->outVol = (vol * D_80170F48_sndCurData->volume) >> 7;
 
     for (i = 0; i < 0x18; i++) {
         SndVoice *e = &D_8016E370_sndVoices[i];

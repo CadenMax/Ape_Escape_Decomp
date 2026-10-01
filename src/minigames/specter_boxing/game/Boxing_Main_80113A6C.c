@@ -52,11 +52,11 @@ typedef struct {
 typedef struct {
     u8 magic[0xC];
     s16 sum;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 optionsHigh;                    // high half of D_800BCE00_options (bit 0x40000 = champion); scratchpad 0x1F800010
+    s16 bestPunchPower;                 // D_800BCE58_bestPunchPower; scratchpad 0x1F800012
+    s16 bestTrainingHits;               // D_800BCE50_bestTrainingHits; scratchpad 0x1F800014
     u8 pad14[0xA];
-    s16 unk1E;
+    s16 rosterCount;                    // D_800BCE14_rosterCount; scratchpad 0x1F800020
     Pair t[20];
 } Save;
 
@@ -323,14 +323,14 @@ s32 Boxing_Main_80113A6C(void) {
         m += ((u16 *)sv)[i++];
     }
     if (m == 0 && func_80118868(sv, D_8012ED2C_saveMagic, 0xC) == 0) {
-        D_800BCE14_rosterCount = sv->unk1E;
+        D_800BCE14_rosterCount = sv->rosterCount;
         for (i = 0; i < 20; i++) {
             D_80135E78_roster[i] = ((Pair *)sv)[i + 8].a;
             D_80135E50_bestKoTimes[i] = ((Pair *)sv)[i + 8].b;
         }
-        D_800BCE58_bestPunchPower = sv->unk10;
-        D_800BCE50_bestTrainingHits = sv->unk12;
-        flags = (flags & 0xFFFF) | (sv->unkE << 16);
+        D_800BCE58_bestPunchPower = sv->bestPunchPower;
+        D_800BCE50_bestTrainingHits = sv->bestTrainingHits;
+        flags = (flags & 0xFFFF) | (sv->optionsHigh << 16);
     } else {
         m32 = flags & 0xFFFF;
         if (flags & 2) {
@@ -503,10 +503,10 @@ s32 Boxing_Main_80113A6C(void) {
         ((u16 *)sv)[i] = 0;
     }
     func_801188E8(sv, D_8012ED2C_saveMagic, 0xC);
-    sv->unkE = D_800BCE00_options >> 16;
-    sv->unk1E = D_800BCE14_rosterCount;
-    sv->unk10 = D_800BCE58_bestPunchPower;
-    sv->unk12 = D_800BCE50_bestTrainingHits;
+    sv->optionsHigh = D_800BCE00_options >> 16;
+    sv->rosterCount = D_800BCE14_rosterCount;
+    sv->bestPunchPower = D_800BCE58_bestPunchPower;
+    sv->bestTrainingHits = D_800BCE50_bestTrainingHits;
     for (i = 0; i < 20; i++) {
         ((Pair *)sv)[i + 8].a = D_80135E78_roster[i];
         ((Pair *)sv)[i + 8].b = D_80135E50_bestKoTimes[i];

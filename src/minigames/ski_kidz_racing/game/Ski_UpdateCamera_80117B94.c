@@ -6,7 +6,7 @@ typedef struct {
     s16 z;
     s16 dx;
     s16 dz;
-    s16 unk8;
+    s16 heights;                        // low byte: eye height above the terrain (<< 12); high byte: look-at height (mode 4, (& 0xFF00) << 4)
     u16 flags;
 } Pt;
 
@@ -39,7 +39,7 @@ extern s16 D_8014050A __attribute__((section(".data")));
 extern s16 D_801386D0_camRacerNext[];
 extern SkiRacer D_80141E30_racers[];
 extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40;
+extern MATRIX D_80144E40_modelViewTrans;
 extern s16 D_8013906C_sinTable[];
 extern VECTOR D_80173DA0_crossVec;
 extern VECTOR D_80173DB0_crossNormal;
@@ -285,7 +285,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     case 6:
         ex = p->x << 10;
         ez = p->z << 10;
-        ey = Ski_GetTerrainHeight_80117324(p->x, p->z) - ((p->unk8 & 0xFF) << 12);
+        ey = Ski_GetTerrainHeight_80117324(p->x, p->z) - ((p->heights & 0xFF) << 12);
         switch (mode) {
         default:
             x = obj->x;
@@ -318,7 +318,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         case 4:
             x = ex + (p->dx << 10);
             z = ez + (p->dz << 10);
-            y = Ski_GetTerrainHeight_80117324((s16)(x >> 10), (s16)(z >> 10)) - ((p->unk8 & 0xFF00) << 4);
+            y = Ski_GetTerrainHeight_80117324((s16)(x >> 10), (s16)(z >> 10)) - ((p->heights & 0xFF00) << 4);
             break;
         }
         v.vx = x - ex;
@@ -454,9 +454,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     D_80142C08_viewMatrix.t[0] = -xa.vx / 1024;
     D_80142C08_viewMatrix.t[1] = -xa.vy / 1024 + D_800BCE90_camHeight * 2;
     D_80142C08_viewMatrix.t[2] = -xa.vz / 1024 + D_800BCE94_camDist * 2;
-    D_80144E40.t[0] = -xa.vx / 512;
-    D_80144E40.t[1] = -xa.vy / 512 + D_800BCE90_camHeight * 4;
-    D_80144E40.t[2] = -xa.vz / 512 + D_800BCE94_camDist * 4;
+    D_80144E40_modelViewTrans.t[0] = -xa.vx / 512;
+    D_80144E40_modelViewTrans.t[1] = -xa.vy / 512 + D_800BCE90_camHeight * 4;
+    D_80144E40_modelViewTrans.t[2] = -xa.vz / 512 + D_800BCE94_camDist * 4;
     {
     s32 k2 = D_800BCE66_geomScreen + 0xC00;
     s32 k = k2 - D_800BCE94_camDist;

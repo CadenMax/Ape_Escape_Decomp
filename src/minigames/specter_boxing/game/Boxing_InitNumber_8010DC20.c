@@ -1,8 +1,8 @@
 #include "ctx.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
+    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
     u8 pad4[0xC];
 } Tex;
 
@@ -38,7 +38,7 @@ void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
         for (j = 0; j < 8; j++) {
             n->spr[i][j].code = 0x65;
             n->spr[i][j].tag = 0x04000000;
-            n->spr[i][j].clut = D_80135EA0_textures[15].unk2;
+            n->spr[i][j].clut = D_80135EA0_textures[15].clut;
             n->spr[i][j].w = 0xC;
             n->spr[i][j].h = 0x10;
         }

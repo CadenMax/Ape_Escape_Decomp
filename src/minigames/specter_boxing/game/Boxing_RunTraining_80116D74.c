@@ -4,8 +4,8 @@ typedef struct Txt {
     s16 unk0;
     s16 unk2;
     s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 secTensChar;                    // tens digit character of the training clock
+    s16 secOnesChar;                    // ones digit character
 } Txt;
 
 extern s16 D_800BCDFC_frameCount;
@@ -75,8 +75,8 @@ s16 Boxing_RunTraining_80116D74(void) {
                     break;
                 }
                 v = D_800BCF18_clockSeconds;
-                D_8012EED4_trainingTimeText.unk6 = v / 10 + '0';
-                D_8012EED4_trainingTimeText.unk8 = v % 10 + '0';
+                D_8012EED4_trainingTimeText.secTensChar = v / 10 + '0';
+                D_8012EED4_trainingTimeText.secOnesChar = v % 10 + '0';
                 Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
                 if (D_800BCF46_notPaused != 0) {
                     if (D_800BCF40_secondFrames != 0) {

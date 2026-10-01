@@ -2,7 +2,7 @@
 #include "sound.h"
 
 typedef struct SeqHdr {
-    u8 unk0;
+    u8 masterVol;                       // sequence master volume (data +0)
     u8 unk1;
     u8 unk2;
     u8 unk3;
@@ -33,14 +33,14 @@ void Snd_StepFades_80132328(u8 seq) {
 
     if (p->fade.f.mOn[0] != 0) {
         D_80180708_sndCurData = (SeqHdr *)p->data;
-        if (D_80180708_sndCurData->unk0 != p->fade.f.mTarget[0]) {
+        if (D_80180708_sndCurData->masterVol != p->fade.f.mTarget[0]) {
             if (p->fade.f.mLeft[0] != 0) {
-                D_80180708_sndCurData->unk0 = Snd_LerpU8_801322CC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
+                D_80180708_sndCurData->masterVol = Snd_LerpU8_801322CC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
                 p->fade.f.mLeft[0]--;
             } else {
-                D_80180708_sndCurData->unk0 = p->fade.f.mTarget[0];
+                D_80180708_sndCurData->masterVol = p->fade.f.mTarget[0];
             }
-            Snd_SetSeqVolume_80133C00(seq, D_80180708_sndCurData->unk0);
+            Snd_SetSeqVolume_80133C00(seq, D_80180708_sndCurData->masterVol);
             count++;
         }
     }

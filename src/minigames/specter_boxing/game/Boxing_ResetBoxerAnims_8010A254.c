@@ -8,7 +8,7 @@ static inline void init(Boxer *e) {
     e->downTimer = 0;
     e->anim = (u8 *)D_800BCE80_anims + *D_800BCE80_anims;
     e->animFrame = 0;
-    e->unk3BC = 0;
+    e->altHeadIndex = 0;
 }
 
 void Boxing_ResetBoxerAnims_8010A254(void) {

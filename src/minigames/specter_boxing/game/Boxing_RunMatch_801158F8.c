@@ -6,10 +6,10 @@ typedef struct Txt {
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    s16 unk8;
+    s16 roundChar;                      // round number character (round + "1")
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 secTensChar;                    // clock seconds tens character
+    s16 secOnesChar;                    // clock seconds ones character
 } Txt;
 
 extern s16 D_800BCE04_gameFlags;
@@ -178,9 +178,9 @@ s16 Boxing_RunMatch_801158F8(void) {
                 if (ret != 0) {
                     break;
                 }
-                t->unk8 = D_800BCF1A_round + '1';
-                t->unkC = D_800BCF18_clockSeconds / 10 + '0';
-                t->unkE = D_800BCF18_clockSeconds % 10 + '0';
+                t->roundChar = D_800BCF1A_round + '1';
+                t->secTensChar = D_800BCF18_clockSeconds / 10 + '0';
+                t->secOnesChar = D_800BCF18_clockSeconds % 10 + '0';
                 Boxing_PrintText_80104BA4(t);
                 if (D_800BCF46_notPaused != 0) {
                     if (D_800BCF40_secondFrames != 0) {
@@ -310,9 +310,9 @@ s16 Boxing_RunMatch_801158F8(void) {
                 Boxing_PlaySE_80112038(0xD);
             }
             Boxing_FightFrame_8011493C();
-            t2->unk8 = D_800BCF1A_round + '1';
-            t2->unkC = D_800BCF18_clockSeconds / 10 + '0';
-            t2->unkE = D_800BCF18_clockSeconds % 10 + '0';
+            t2->roundChar = D_800BCF1A_round + '1';
+            t2->secTensChar = D_800BCF18_clockSeconds / 10 + '0';
+            t2->secOnesChar = D_800BCF18_clockSeconds % 10 + '0';
             Boxing_PrintText_80104BA4(t2);
             if ((u16)(i - 0x29) < 0x3B && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
                 i = 0x64;
@@ -325,7 +325,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             f = D_800BCE04_gameFlags;
             if (!(f & (0x4000 << k))) {
                 p = D_8012EFA0_koWinScript;
-                m = D_80146380_boxers[k].unk36C;
+                m = D_80146380_boxers[k].gloveGapLevel;
                 if (m != 0) {
                     p = D_8012EFB0;
                 }

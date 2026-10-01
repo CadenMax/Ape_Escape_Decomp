@@ -1,12 +1,12 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
+    u8 x;                               // s8 x offset from the pen
+    u8 y;                               // s8 y offset
+    u8 u;                               // u within the font
+    u8 v;                               // v within the font
+    u8 w;                               // glyph width (pen advances w + 1)
+    u8 h;                               // glyph height
 } Glyph;
 
 typedef struct {
@@ -56,9 +56,9 @@ void Boxing_TextRect_80102540(u16 *s, Rect16 *out, Glyph *g) {
             idx = sc - 0x20;
             gl = &g[idx];
             if (sc == 0) {
-                x += gl->unk4 + 1;
+                x += gl->w + 1;
             } else {
-                x = gl->unk4 + (x + (s8)gl->unk0) + 1;
+                x = gl->w + (x + (s8)gl->x) + 1;
             }
             if (miny > y - 1) {
                 miny = y - 1;

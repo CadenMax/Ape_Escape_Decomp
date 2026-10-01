@@ -36,7 +36,7 @@ void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
     o->downTimer = 0;
     o->damageBuildup = 0;
     o->unk330 = 0;
-    o->unk36E = o->unk370 = 0;
+    o->phase = o->phaseStep = 0;
 
     for (i = 0; i < 2; i++) {
         o->stickSpin[i] = 0;

@@ -3,8 +3,8 @@
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 motor0;                          // PadSetAct buffer byte: [0] on a PadStateStable (6) pad, [1] on a FindCTP1 (2) pad whose 3-byte buffer starts at +1 (Ski_UpdatePads_8011F930); zeroed each frame
+    u8 motor1;                          // PadSetAct buffer byte: [1] on a PadStateStable pad, [2] on a FindCTP1 pad; zeroed each frame
     u8 pad4[4];
 } E8;
 
@@ -81,10 +81,10 @@ void Ski_StartFrame_8011FADC(s16 stick) {
     if (D_800BCEC0_raceFlags & 0x400) {
         func_80125618(D_800BCE08_curOt2, 0x440);
     }
-    D_80179C28_padAct[0].unk2 = 0;
-    D_80179C28_padAct[0].unk3 = 0;
-    D_80179C28_padAct[1].unk2 = 0;
-    D_80179C28_padAct[1].unk3 = 0;
+    D_80179C28_padAct[0].motor0 = 0;
+    D_80179C28_padAct[0].motor1 = 0;
+    D_80179C28_padAct[1].motor0 = 0;
+    D_80179C28_padAct[1].motor1 = 0;
     D_800BCFCA_vsyncFlags &= 0xFFFA;
     for (i = 0; i < 2; i++) {
         if (D_800BCFC0_padState[i] != 2 || (D_80179BD0_padBufs[i].hdr & 0xF0FF) != 0x7000) {

@@ -20,7 +20,7 @@ typedef struct {
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
+    s16 var1;                           // first variable slot (reserved by FF51): ModeSelect writes "1"/"2" (((cur - 3) & 1) + 0x31), but this record has no FF41 code, so it is not drawn
 } Txt;
 
 typedef struct {
@@ -186,7 +186,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             D_800BCE24_primCursor += 0xC;
             func_8011C3C8(D_800BCE4C_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_800BCE94_bufIdx]);
             if (cur >= 3) {
-                D_8012F440_noAnalogText[0].unk2 = ((cur - 3) & 1) + 0x31;
+                D_8012F440_noAnalogText[0].var1 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
                 Boxing_GetTextRect_80104CB4(D_8012F440_noAnalogText, &b1);
                 Boxing_DrawWindow_80118290(&b1);

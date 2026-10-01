@@ -3,7 +3,7 @@
 
 typedef struct StructG {
     u8 unk0[0x10];
-    SndChannel unk10[1];
+    SndChannel channels[1];             // channel records at +0x10
 } StructG;
 
 extern SndVoice D_8017DB30_sndVoices[];
@@ -26,9 +26,9 @@ void Snd_UpdateVoiceVolume_801320C0(u8 voice) {
     b = &b[a->seq];
     if (a->isSE != 0) {
         D_8017EBB0_sndBankHeader = D_8017E4C0_sndBanks[b->bank].hdr;
-        D_8018070C_sndChannel = &((StructG *)((u8 *)D_8017E4C0_sndBanks[b->bank].hdr + D_8017EBB0_sndBankHeader->seProgOff))->unk10[a->midiCh];
+        D_8018070C_sndChannel = &((StructG *)((u8 *)D_8017E4C0_sndBanks[b->bank].hdr + D_8017EBB0_sndBankHeader->seProgOff))->channels[a->midiCh];
     } else {
-        D_8018070C_sndChannel = &((StructG *)b->data)->unk10[a->midiCh];
+        D_8018070C_sndChannel = &((StructG *)b->data)->channels[a->midiCh];
     }
     D_8017DB30_sndVoices[voice].volChan = D_8018070C_sndChannel->outVol;
     off = voice * 16;

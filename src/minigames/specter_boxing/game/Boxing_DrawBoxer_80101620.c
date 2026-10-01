@@ -15,7 +15,7 @@ typedef struct {
     u16 unk0;
     u16 unk2;
     s32 unk4;
-    s32 unk8;
+    s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
 
 typedef struct {
@@ -78,10 +78,10 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     s16 tx;
 
     which = arg4;
-    if (o->unk3BC == 0) {
+    if (o->altHeadIndex == 0) {
         arg5 = 0;
     }
-    alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->unk3BC - 1] + 4;
+    alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->altHeadIndex - 1] + 4;
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
     cnt = *pc;
@@ -90,7 +90,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     zp = (s16 *)0x1F7FFFFE;
     func_8011CCF8(0xA0, 0x80);
     pc++;
-    vb = (SVECTOR *)((u8 *)mdl + mdl->unk8);
+    vb = (SVECTOR *)((u8 *)mdl + mdl->vertOfs);
     flag = arg5;
     {
         for (i = 0; i < cnt; i++) {
@@ -127,7 +127,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     }
     Boxing_DrawModelPrims_80100CC0(mdl, buf, (s16 *)0x1F800000, otz + 0xFFC);
     if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
-        c = ((s16)D_8012E354_sinTable[(o->unk36E >> 2) & 0x3FF] >> 4) + 0x40;
+        c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
         q = (u8 *)&o->lowHealthFx[D_800BCE94_bufIdx][which];
         func_8011CCA8(mat);

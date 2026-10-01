@@ -3,8 +3,8 @@
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &unk2, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_800BCF34_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
+    u8 largeMotor;                      // actuator byte 1 (DualShock; PadSetActAlign table 00 01 FF..): D_800BCF38_vibLevel, which D_800BCF3C_vibLargeTimer raises to timer + 0x80 (max 0xFF)
     u8 pad4[4];
 } E8;
 
@@ -110,10 +110,10 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     }
     old = D_800BCE34_pad2Held;
     D_800BCE34_pad2Held = b;
-    D_8016A468_padAct[0].unk2 = 0;
-    D_8016A468_padAct[0].unk3 = 0;
-    D_8016A468_padAct[1].unk2 = 0;
-    D_8016A468_padAct[1].unk3 = 0;
+    D_8016A468_padAct[0].smallMotor = 0;
+    D_8016A468_padAct[0].largeMotor = 0;
+    D_8016A468_padAct[1].smallMotor = 0;
+    D_8016A468_padAct[1].largeMotor = 0;
     D_800BCEA4_pad2Pressed = b & ~old;
     D_800BCE1C_padHeld = D_800BCE30_pad1Held | b;
     D_800BCE88_padPressed = D_800BCEA0_pad1Pressed | D_800BCEA4_pad2Pressed;

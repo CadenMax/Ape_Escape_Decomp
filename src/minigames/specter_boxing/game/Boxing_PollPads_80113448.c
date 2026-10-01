@@ -3,7 +3,7 @@
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
+    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &unk2, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_800BCF34_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
     u8 pad3[5];
 } E8;
 
@@ -38,7 +38,7 @@ void Boxing_PollPads_80113448(void) {
                 if (func_80129700(k, &D_800BCD50_padActAlign)) {
                     D_800BCF28_padState[i] = 1;
                 }
-                func_80129780(k, &D_8016A468_padAct[i].unk2, 2);
+                func_80129780(k, &D_8016A468_padAct[i].smallMotor, 2);
                 break;
             case 1:
                 if (func_80129738(k, 1, 3)) {

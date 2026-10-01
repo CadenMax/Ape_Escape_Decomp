@@ -102,18 +102,18 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             if (t < 0) {
                 t = 0;
             }
-            lim = 0x40 - cfg->unk8;
+            lim = 0x40 - cfg->guardStickY;
             if (t >= lim) {
                 t = lim;
             }
         } else {
             t = (D_8012E354_sinTable[((o->cpuTimer & 0xFFF) * 6) & 0x3FE] >> 6) - 8;
         }
-        ty = -cfg->unk8 - t;
+        ty = -cfg->guardStickY - t;
     } else {
         tgt[0] = -0x10;
         tgt[1] = 0x10;
-        ty = -cfg->unk8;
+        ty = -cfg->guardStickY;
     }
     for (i = 0; i < 2; i++) {
         if (o->cpuPunchTimer[i] == 0) {

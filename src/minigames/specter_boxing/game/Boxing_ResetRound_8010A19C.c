@@ -31,5 +31,5 @@ void func_8010A20C(Boxer *e) {
     e->downTimer = 0;
     e->anim = (u8 *)D_800BCE80_anims + *D_800BCE80_anims;
     e->animFrame = 0;
-    e->unk3BC = 0;
+    e->altHeadIndex = 0;
 }

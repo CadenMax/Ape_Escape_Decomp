@@ -47,7 +47,7 @@ s32 func_8010A31C(Boxer *o) {
             o->animScript -= 2;
             return 1;
         case 0x8000:
-            o->unk3BC = v & 0xFF;
+            o->altHeadIndex = v & 0xFF;
             break;
         }
         v = *o->animScript++;

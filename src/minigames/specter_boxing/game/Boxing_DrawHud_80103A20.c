@@ -2,9 +2,9 @@
 #include "boxer.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 posCmd;                         // 0xFF03 (-0xFD): text code FF0n = set position from the next two halfwords, then clut + n
+    s16 x;                              // text x (centring flags in bits 14/15)
+    s16 y;                              // text y
     s16 str[17];
 } Msg;
 
@@ -36,14 +36,14 @@ static inline void text(s16 x, s16 y, s16 id) {
         if (c == 0) {
             goto done;
         }
-        (&m.unk0)[i + 3] = c;
+        (&m.posCmd)[i + 3] = c;
         i++;
     } while (i < 15);
 done:
-    (&m.unk0)[i + 3] = -1;
-    m.unk0 = -0xFD;
-    m.unk2 = x;
-    m.unk4 = y;
+    (&m.posCmd)[i + 3] = -1;
+    m.posCmd = -0xFD;
+    m.x = x;
+    m.y = y;
     Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_800BCE2C_textClut, D_800BCE18_textTpage);
 }
 

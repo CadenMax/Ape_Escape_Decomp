@@ -3,17 +3,17 @@
 
 typedef struct {
     s32 unk0; // 0x00
-    u8 unk4; // 0x04
-    u8 unk5; // 0x05
-    u8 unk6; // 0x06
+    u8 r0;                              // SPRT r0
+    u8 g0;                              // SPRT g0
+    u8 b0;                              // SPRT b0
     u8 unk7; // 0x07
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    u8 unkC; // 0x0C
-    u8 unkD; // 0x0D
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
+    s16 x0;                             // SPRT x0
+    s16 y0;                             // SPRT y0
+    u8 u0;                              // SPRT u0
+    u8 v0;                              // SPRT v0
+    s16 clut;                           // SPRT clut
+    s16 w;                              // SPRT w
+    s16 h;                              // SPRT h
 } SubA;
 
 typedef struct {
@@ -23,23 +23,23 @@ typedef struct {
 } SubB;
 
 typedef struct {
-    u16 unk0; // 0x00
-    u16 unk2; // 0x02
-    u16 unk4; // 0x04
-    u16 unk6; // 0x06
-    u16 unk8; // 0x08
-    u16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    u16 unkE; // 0x0E
+    u16 x;                              // screen x
+    u16 y;                              // screen y
+    u16 w;                              // width
+    u16 h;                              // height
+    u16 u;                              // texture u
+    u16 v;                              // texture v
+    s16 tpage;                          // texture page, for SetDrawMode
+    u16 clut;                           // CLUT
 } Entry;
 
 typedef struct {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    u8 unkC;
-    u8 unkD;
-    s16 unkE;
+    s16 x0;                             // SPRT_8 x0, pen x
+    s16 y0;                             // SPRT_8 y0, pen y
+    u8 u0;                              // SPRT_8 u0, (c & 0xF) << 3
+    u8 v0;                              // SPRT_8 v0, (c & 0x70) >> 1
+    s16 clut;                           // SPRT_8 clut
 } Glyph;
 
 typedef struct {
@@ -47,7 +47,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
     u16 unkC;
-    u16 unkE;
+    u16 clut;                           // SPRT clut
     s32 unk10;
 } Box;
 
@@ -70,7 +70,7 @@ extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C_bannerTable[];
 extern SubA D_80141D30_bannerSprites[];
 extern SubB D_80140518_bannerDrawMode[];
-extern SubB D_801420B0[];
+extern SubB D_801420B0_textDrawModesCopy[];
 extern SubB D_8015F228_textDrawModes[];
 extern SubA D_80141D58_courseMapSprites[];
 extern SubB D_80144E28_courseMapDrawModes[];
@@ -135,11 +135,11 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
                     return;
                 }
                 g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
-                g->unkC = (c & 0xF) << 3;
-                g->unkE = clut;
-                g->unk8 = x;
-                g->unkA = y;
-                g->unkD = (c & 0x70) >> 1;
+                g->u0 = (c & 0xF) << 3;
+                g->clut = clut;
+                g->x0 = x;
+                g->y0 = y;
+                g->v0 = (c & 0x70) >> 1;
                 func_80127F58(t, g);
             }
             x += 8;
@@ -186,7 +186,7 @@ void Ski_DrawHud_801028BC(s16 active) {
             if (p[0] == 0x18) {
                 Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
             } else if (p[0] == 0x1F) {
-                func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
+                func_80127F58(ot, &D_801420B0_textDrawModesCopy[D_800BCE98_bufIdx]);
                 func_80127F58(ot, &D_80141D30_bannerSprites[D_800BCE98_bufIdx]);
                 func_80127F58(ot, &D_80140518_bannerDrawMode[D_800BCE98_bufIdx]);
             } else {
@@ -215,33 +215,33 @@ void Ski_DrawHud_801028BC(s16 active) {
         }
 
         e = &D_8013832C_bannerTable[q[1]];
-        D_80144E60_messageX[0] = e->unk0;
-        D_80144E70_messageY[0] = e->unk2;
+        D_80144E60_messageX[0] = e->x;
+        D_80144E70_messageY[0] = e->y;
 
-        t0 = e->unk0;
-        t2 = e->unk2;
-        t4 = e->unk4;
-        t6 = e->unk6;
-        t8 = e->unk8;
-        tA = e->unkA;
-        tE = e->unkE;
+        t0 = e->x;
+        t2 = e->y;
+        t4 = e->w;
+        t6 = e->h;
+        t8 = e->u;
+        tA = e->v;
+        tE = e->clut;
 
         func_80128098(&D_80141D30_bannerSprites[0]);
         func_80127FD8(&D_80141D30_bannerSprites[0], 0);
         func_80128008(&D_80141D30_bannerSprites[0], 1);
 
-        D_80141D30_bannerSprites[0].unk4 = 0x80;
-        D_80141D30_bannerSprites[0].unk5 = 0x80;
-        D_80141D30_bannerSprites[0].unk6 = 0x80;
-        D_80141D30_bannerSprites[0].unk8 = t0;
-        D_80141D30_bannerSprites[0].unkA = t2;
-        D_80141D30_bannerSprites[0].unk10 = t4;
-        D_80141D30_bannerSprites[0].unk12 = t6;
-        D_80141D30_bannerSprites[0].unkC = t8;
-        D_80141D30_bannerSprites[0].unkD = tA;
-        D_80141D30_bannerSprites[0].unkE = tE;
+        D_80141D30_bannerSprites[0].r0 = 0x80;
+        D_80141D30_bannerSprites[0].g0 = 0x80;
+        D_80141D30_bannerSprites[0].b0 = 0x80;
+        D_80141D30_bannerSprites[0].x0 = t0;
+        D_80141D30_bannerSprites[0].y0 = t2;
+        D_80141D30_bannerSprites[0].w = t4;
+        D_80141D30_bannerSprites[0].h = t6;
+        D_80141D30_bannerSprites[0].u0 = t8;
+        D_80141D30_bannerSprites[0].v0 = tA;
+        D_80141D30_bannerSprites[0].clut = tE;
 
-        func_80128148(&D_80140518_bannerDrawMode[0], 0, 0, e->unkC, 0);
+        func_80128148(&D_80140518_bannerDrawMode[0], 0, 0, e->tpage, 0);
 
         D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
         D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
@@ -250,7 +250,7 @@ void Ski_DrawHud_801028BC(s16 active) {
         if (p[0] == 0x18) {
             Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
         } else if (p[0] == 0x1F) {
-            func_80127F58(ot, &D_801420B0[D_800BCE98_bufIdx]);
+            func_80127F58(ot, &D_801420B0_textDrawModesCopy[D_800BCE98_bufIdx]);
             func_80127F58(ot, &D_80141D30_bannerSprites[D_800BCE98_bufIdx]);
             func_80127F58(ot, &D_80140518_bannerDrawMode[D_800BCE98_bufIdx]);
         } else {
@@ -287,7 +287,7 @@ next:
         if (id == D_80140490 && (D_80141E30_racers[id].flags & 0x6000)) {
             Box *pv = D_801558D0_rankSprites;
             *(u16 *)((u8 *)pd + D_800BCE98_bufIdx * 20) = D_8013838C_rankSpriteUV[k];
-            D_801558D0_rankSprites[D_800BCE98_bufIdx].unkE = D_80138398_rankSpriteClut[k];
+            D_801558D0_rankSprites[D_800BCE98_bufIdx].clut = D_80138398_rankSpriteClut[k];
             func_80127F58(ot, &D_801558D0_rankSprites[D_800BCE98_bufIdx]);
         }
         if (active != 0) {
@@ -306,8 +306,8 @@ next:
             y = k * 12 + 4;
             col = D_800BCE2E_textClut;
             sp = (SubA *)((u8 *)D_8015D940_rankIconSprites + (D_800BCE98_bufIdx * 20 + id * 40));
-            sp->unk8 = x + D_801383A4_charIconXOffset[D_80141E30_racers[id].character];
-            sp->unkA = y;
+            sp->x0 = x + D_801383A4_charIconXOffset[D_80141E30_racers[id].character];
+            sp->y0 = y;
             if (id == D_800BCE48_player1Char) {
                 col += 2;
                 func_80128008(SPR2(id, D_800BCE98_bufIdx), 1);

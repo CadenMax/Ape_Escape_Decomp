@@ -2,8 +2,8 @@
 #include "sound.h"
 
 typedef struct Unk0F40 {
-    u8 unk0;
-    u8 unk1;
+    u8 lastTone;                        // low 7 bits = last tone index (tones 0..n); bit 7 clears singleTone; 0xFF = one tone picked by key - program[6] (Snd_EvNoteOn)
+    u8 volume;                          // program volume (SndVoice.volProg)
 } Unk0F40;
 
 extern SndChannel *D_80170F4C_sndChannel;
@@ -21,7 +21,7 @@ u16 Snd_CalcNoteVolume_80124368(u8 seq, u8 arg1, u8 arg2) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq;
-    temp = D_80170F4C_sndChannel->outVol * D_80170F40_sndProgram->unk1 *
+    temp = D_80170F4C_sndChannel->outVol * D_80170F40_sndProgram->volume *
            D_8016F3E0_sndVelocityTable[p->data2 + 2] * D_80170F44_sndTone->volume;
     tmp = ((temp >> 14) * D_801358CC_panTable[arg2 + ((arg1 >> 1) & 0x7E)]) >> 7;
     val = tmp;

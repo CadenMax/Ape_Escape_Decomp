@@ -3,8 +3,8 @@
 
 typedef struct Vib {
     u8 pad0[2];
-    u8 unk2;
-    u8 unk3;
+    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &unk2, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_800BCF34_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
+    u8 largeMotor;                      // actuator byte 1 (DualShock; PadSetActAlign table 00 01 FF..): D_800BCF38_vibLevel, which D_800BCF3C_vibLargeTimer raises to timer + 0x80 (max 0xFF)
     u8 pad4[4];
 } Vib;
 
@@ -34,7 +34,7 @@ void Boxing_UpdateVibration_80113188(void) {
             case 0x100:
                 if (D_800BCF34_vibSmallTimer[n] != 0) {
                     if (on) {
-                        D_8016A468_padAct[n].unk2 = 1;
+                        D_8016A468_padAct[n].smallMotor = 1;
                     }
                     D_800BCF34_vibSmallTimer[n]--;
                 }
@@ -50,7 +50,7 @@ void Boxing_UpdateVibration_80113188(void) {
                     D_800BCF3C_vibLargeTimer[n]--;
                 }
                 if (on) {
-                    D_8016A468_padAct[n].unk3 = D_800BCF38_vibLevel[n];
+                    D_8016A468_padAct[n].largeMotor = D_800BCF38_vibLevel[n];
                 }
                 D_800BCF38_vibLevel[n] = 0;
                 break;
@@ -80,7 +80,7 @@ void Boxing_UpdateVibration_80113188(void) {
                     k = 7;
                 }
                 if (on && k) {
-                    D_8016A468_padAct[n].unk2 = D_8012EE20_vibPatterns[((D_800BCDFC_frameCount >> 1) & 7) + k * 8];
+                    D_8016A468_padAct[n].smallMotor = D_8012EE20_vibPatterns[((D_800BCDFC_frameCount >> 1) & 7) + k * 8];
                 }
                 break;
             }

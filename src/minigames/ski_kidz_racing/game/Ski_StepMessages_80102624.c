@@ -2,22 +2,22 @@
 
 typedef struct {
     s32 unk0; // 0x00
-    u8 unk4; // 0x04
-    u8 unk5; // 0x05
-    u8 unk6; // 0x06
+    u8 r0;                              // SPRT r0
+    u8 g0;                              // SPRT g0
+    u8 b0;                              // SPRT b0
     u8 unk7; // 0x07
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    u8 unkC; // 0x0C
-    u8 unkD; // 0x0D
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
+    s16 x0;                             // SPRT x0
+    s16 y0;                             // SPRT y0
+    u8 u0;                              // SPRT u0
+    u8 v0;                              // SPRT v0
+    s16 clut;                           // SPRT clut
+    s16 w;                              // SPRT w
+    s16 h;                              // SPRT h
 } SubA;
 
 typedef struct {
-    SubA unk0; // 0x00
-    SubA unk14; // 0x14
+    SubA buf0;                          // sprite for buffer 0
+    SubA buf1;                          // sprite for buffer 1 (copy of buf0)
 } StructA;
 
 typedef struct {
@@ -27,19 +27,19 @@ typedef struct {
 } SubB;
 
 typedef struct {
-    SubB unk0; // 0x00
-    SubB unkC; // 0x0C
+    SubB buf0;                          // DR_MODE for buffer 0
+    SubB buf1;                          // DR_MODE for buffer 1 (copy of buf0)
 } StructB;
 
 typedef struct {
-    u16 unk0; // 0x00
-    u16 unk2; // 0x02
-    u16 unk4; // 0x04
-    u16 unk6; // 0x06
-    u16 unk8; // 0x08
-    u16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    u16 unkE; // 0x0E
+    u16 x;                              // screen x
+    u16 y;                              // screen y
+    u16 w;                              // width
+    u16 h;                              // height
+    u16 u;                              // texture u
+    u16 v;                              // texture v
+    s16 tpage;                          // texture page, for SetDrawMode
+    u16 clut;                           // CLUT
 } Entry;
 
 extern s16 D_8015DA08_messageTimers[];
@@ -100,34 +100,34 @@ void Ski_StepMessages_80102624(s16 active) {
     }
 
     e = &D_8013832C_bannerTable[p[1]];
-    D_80144E60_messageX[0] = e->unk0;
-    D_80144E70_messageY[0] = e->unk2;
+    D_80144E60_messageX[0] = e->x;
+    D_80144E70_messageY[0] = e->y;
 
-    t0 = e->unk0;
-    t2 = e->unk2;
-    t4 = e->unk4;
-    t6 = e->unk6;
-    t8 = e->unk8;
-    tA = e->unkA;
-    tE = e->unkE;
+    t0 = e->x;
+    t2 = e->y;
+    t4 = e->w;
+    t6 = e->h;
+    t8 = e->u;
+    tA = e->v;
+    tE = e->clut;
 
     func_80128098(&D_80141D30_bannerSprites);
     func_80127FD8(&D_80141D30_bannerSprites, 0);
     func_80128008(&D_80141D30_bannerSprites, 1);
 
-    D_80141D30_bannerSprites.unk0.unk4 = 0x80;
-    D_80141D30_bannerSprites.unk0.unk5 = 0x80;
-    D_80141D30_bannerSprites.unk0.unk6 = 0x80;
-    D_80141D30_bannerSprites.unk0.unk8 = t0;
-    D_80141D30_bannerSprites.unk0.unkA = t2;
-    D_80141D30_bannerSprites.unk0.unk10 = t4;
-    D_80141D30_bannerSprites.unk0.unk12 = t6;
-    D_80141D30_bannerSprites.unk0.unkC = t8;
-    D_80141D30_bannerSprites.unk0.unkD = tA;
-    D_80141D30_bannerSprites.unk0.unkE = tE;
+    D_80141D30_bannerSprites.buf0.r0 = 0x80;
+    D_80141D30_bannerSprites.buf0.g0 = 0x80;
+    D_80141D30_bannerSprites.buf0.b0 = 0x80;
+    D_80141D30_bannerSprites.buf0.x0 = t0;
+    D_80141D30_bannerSprites.buf0.y0 = t2;
+    D_80141D30_bannerSprites.buf0.w = t4;
+    D_80141D30_bannerSprites.buf0.h = t6;
+    D_80141D30_bannerSprites.buf0.u0 = t8;
+    D_80141D30_bannerSprites.buf0.v0 = tA;
+    D_80141D30_bannerSprites.buf0.clut = tE;
 
-    func_80128148(&D_80140518_bannerDrawMode, 0, 0, e->unkC, 0);
+    func_80128148(&D_80140518_bannerDrawMode, 0, 0, e->tpage, 0);
 
-    D_80141D30_bannerSprites.unk14 = D_80141D30_bannerSprites.unk0;
-    D_80140518_bannerDrawMode.unkC = D_80140518_bannerDrawMode.unk0;
+    D_80141D30_bannerSprites.buf1 = D_80141D30_bannerSprites.buf0;
+    D_80140518_bannerDrawMode.buf1 = D_80140518_bannerDrawMode.buf0;
 }

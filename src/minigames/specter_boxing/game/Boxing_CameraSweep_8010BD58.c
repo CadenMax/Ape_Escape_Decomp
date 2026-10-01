@@ -2,9 +2,9 @@
 
 typedef struct {
     u8 pad0[0x14];
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
+    s32 tx;                             // MATRIX.t[0] (translation) of the camera matrix
+    s32 ty;                             // MATRIX.t[1] (translation) of the camera matrix
+    s32 tz;                             // MATRIX.t[2] (translation) of the camera matrix
 } Cfg;
 
 extern s16 D_800BCE16_sceneTimer;
@@ -33,10 +33,10 @@ void Boxing_CameraSweep_8010BD58(void) {
     func_8011CF98(p, &D_801360E0_camMatrix);
     D_800BCE3E_camRotY = half - 0x7D;
     func_8011CF98(p, &D_80147450_camMatrix2);
-    D_80147450_camMatrix2.unk14 = 0;
-    D_801360E0_camMatrix.unk14 = 0;
-    D_80147450_camMatrix2.unk18 = 0x90;
-    D_801360E0_camMatrix.unk18 = 0x90;
-    D_80147450_camMatrix2.unk1C = 0x11F4 - w * 2;
-    D_801360E0_camMatrix.unk1C = 0x11F4 - w * 2;
+    D_80147450_camMatrix2.tx = 0;
+    D_801360E0_camMatrix.tx = 0;
+    D_80147450_camMatrix2.ty = 0x90;
+    D_801360E0_camMatrix.ty = 0x90;
+    D_80147450_camMatrix2.tz = 0x11F4 - w * 2;
+    D_801360E0_camMatrix.tz = 0x11F4 - w * 2;
 }

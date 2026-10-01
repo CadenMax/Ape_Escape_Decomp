@@ -1,11 +1,11 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    u16 unk2;
-    s16 unk4;
-    u16 unk6;
-    u16 unk8;
+    s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
+    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
+    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
+    u16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
     u8 padA[6];
 } Tex;
 
@@ -95,44 +95,44 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         D_80168C68_bestPowerNeedlePoly[i].b3 = 0;
         zv = 0xE0;
         yv = 0xC4;
-        func_8011C468(&D_80168DF8[i], 0, 0, t[15].unk0, 0);
+        func_8011C468(&D_80168DF8[i], 0, 0, t[15].tpage, 0);
         xv = 0x10;
         tag = 0x04000000;
 
         D_80168E38[i].code = code = 0x65;
         D_80168E38[i].tag = tag;
-        D_80168E38[i].clut = t[16].unk2;
+        D_80168E38[i].clut = t[16].clut;
         D_80168E38[i].x0 = xv;
         D_80168E38[i].y0 = 0x80;
-        *(u16 *)&D_80168E38[i].u0 = t[16].unk8;
+        *(u16 *)&D_80168E38[i].u0 = t[16].uv0;
         D_80168E38[i].w = 0x40;
         D_80168E38[i].h = 0x40;
 
         D_80168E60[i].code = code;
         D_80168E60[i].tag = tag;
-        D_80168E60[i].clut = t[16].unk2 + 1;
+        D_80168E60[i].clut = t[16].clut + 1;
         D_80168E60[i].x0 = xv;
         D_80168E60[i].y0 = yv;
-        *(u16 *)&D_80168E60[i].u0 = t[16].unk8 + 0x40;
+        *(u16 *)&D_80168E60[i].u0 = t[16].uv0 + 0x40;
         D_80168E60[i].w = 0x48;
         D_80168E60[i].h = 0x18;
 
         D_80168E10[i].code = code;
         D_80168E10[i].tag = tag;
-        D_80168E10[i].clut = t[16].unk2 + 2;
+        D_80168E10[i].clut = t[16].clut + 2;
         D_80168E10[i].x0 = xv;
         D_80168E10[i].y0 = zv;
-        *(u16 *)&D_80168E10[i].u0 = t[16].unk8 + 0x1840;
+        *(u16 *)&D_80168E10[i].u0 = t[16].uv0 + 0x1840;
         D_80168E10[i].w = 0x48;
         D_80168E10[i].h = 0x18;
-        func_8011C468(&D_80168908[i], 0, 0, t[16].unk0, 0);
+        func_8011C468(&D_80168908[i], 0, 0, t[16].tpage, 0);
 
         D_80168AB0_newRecordSprites[i].code = code;
         D_80168AB0_newRecordSprites[i].tag = tag;
-        D_80168AB0_newRecordSprites[i].clut = t[16].unk2 + 3;
+        D_80168AB0_newRecordSprites[i].clut = t[16].clut + 3;
         D_80168AB0_newRecordSprites[i].x0 = 0xF4;
         D_80168AB0_newRecordSprites[i].y0 = 0xAC;
-        *(u16 *)&D_80168AB0_newRecordSprites[i].u0 = t[16].unk8 + 0x3040;
+        *(u16 *)&D_80168AB0_newRecordSprites[i].u0 = t[16].uv0 + 0x3040;
         D_80168AB0_newRecordSprites[i].w = 0x3A;
         D_80168AB0_newRecordSprites[i].h = 0x11;
 

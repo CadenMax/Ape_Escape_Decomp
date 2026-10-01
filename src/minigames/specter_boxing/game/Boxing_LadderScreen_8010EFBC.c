@@ -2,38 +2,38 @@
 #include "mini2_sprt.h"
 
 typedef struct {
-    s16 unk0;
-    u16 unk2;
-    s16 unk4;
-    u16 unk6;
-    s16 unk8;
+    s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
+    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
+    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
+    s16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
     u8 padA[6];
 } TexS;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u8 unk4;
+    u16 x;                              // sprite x
+    u16 y;                              // y offset added to the row y
+    u8 u;                               // u offset added to the ladder texture u
     u8 pad5;
-    u8 unk6;
+    u8 v;                               // v offset added to the texture v
     u8 pad7;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
+    u16 w;                              // sprite width
+    u16 h;                              // sprite height
+    u16 clutOfs;                        // added to the ladder texture clut
     u16 padE;
 } Cell;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
+    u16 id;                             // boxer id at this ladder place
+    u16 win;                            // wins
+    u16 lose;                           // losses
+    u16 kos;                            // KOs (the player's place gets D_800BCF2E_championKOs)
 } Row;
 
 typedef struct {
     u16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 var1;                           // first variable slot (FF41): wins digit in D_8012F140_ladderWinLossText, KO digit in D_8012F160_ladderKoText
+    s16 var2;                           // second variable slot (FF42): losses digit in D_8012F140_ladderWinLossText
     u16 unk6;
     s16 unk8;
     s16 unkA;
@@ -118,29 +118,29 @@ loop:
             Boxing_DrawBackdrop_8010CCCC();
             m2 = D_8012F160_ladderKoText;
             for (i = 0; i < 6; i++) {
-                n = D_80147770_ladder[i].unk0;
+                n = D_80147770_ladder[i].id;
                 r = &D_80147770_ladder[i];
                 m2->unk8 = i * 30 + 0x3E;
                 m1->unkA = i * 30 + 0x3E;
                 D_800BCE24_primCursor->code = 0x65;
                 D_800BCE24_primCursor->len = 4;
                 c = &D_8012CF84_ladderPlaceSprites[i];
-                D_800BCE24_primCursor->x0 = c->unk0;
+                D_800BCE24_primCursor->x0 = c->x;
                 y = i * 30 + 0x38;
-                D_800BCE24_primCursor->y0 = y + c->unk2;
-                D_800BCE24_primCursor->w = c->unk8;
-                D_800BCE24_primCursor->h = c->unkA;
-                D_800BCE24_primCursor->u0 = (D_80135FD0_ladderTex.unk8 & 0xFF) + c->unk4;
-                D_800BCE24_primCursor->v0 = c->unk6 + (D_80135FD0_ladderTex.unk8 >> 8);
-                D_800BCE24_primCursor->clut = D_80135FD0_ladderTex.unk2 + c->unkC;
+                D_800BCE24_primCursor->y0 = y + c->y;
+                D_800BCE24_primCursor->w = c->w;
+                D_800BCE24_primCursor->h = c->h;
+                D_800BCE24_primCursor->u0 = (D_80135FD0_ladderTex.uv0 & 0xFF) + c->u;
+                D_800BCE24_primCursor->v0 = c->v + (D_80135FD0_ladderTex.uv0 >> 8);
+                D_800BCE24_primCursor->clut = D_80135FD0_ladderTex.clut + c->clutOfs;
                 func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
                 D_800BCE24_primCursor++;
-                func_8011C468(D_800BCE24_primCursor, 0, 0, D_80135FD0_ladderTex.unk0, 0);
+                func_8011C468(D_800BCE24_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
                 func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-                m1->unk2 = r->unk2 + 0x30;
-                m1->unk4 = r->unk4 + 0x30;
+                m1->var1 = r->win + 0x30;
+                m1->var2 = r->lose + 0x30;
                 D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
-                m2->unk2 = r->unk6 + 0x30;
+                m2->var1 = r->kos + 0x30;
                 Boxing_PrintText_80104BA4(m1);
                 Boxing_PrintText_80104BA4(m2);
                 y2 = y;

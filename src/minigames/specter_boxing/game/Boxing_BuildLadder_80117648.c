@@ -1,10 +1,10 @@
 #include "ctx.h"
 
 typedef struct Slot {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 id;                             // boxer id at this ladder place
+    s16 win;                            // wins
+    s16 lose;                           // losses
+    s16 kos;                            // KOs (the player's place gets D_800BCF2E_championKOs)
 } Slot;
 
 extern s16 D_8012EDF8_strengthTable[];
@@ -45,7 +45,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         if (ids[k] == playerId) {
             k -= (k != 0) ? 1 : -1;
         }
-        D_80147770_ladder[i].unk0 = ids[k];
+        D_80147770_ladder[i].id = ids[k];
     }
     for (i = 0; i < 5; i++) {
         r = Boxing_Rand_80111D38();
@@ -59,7 +59,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
             k = 9;
         }
         p = &D_80147770_ladder[i];
-        p->unk2 = k;
+        p->win = k;
         x = (k * (i + 4)) / 10 + (Boxing_Rand_80111D38() & 3) - 2;
         if (x < 0) {
             x = 0;
@@ -67,7 +67,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         if (k < x) {
             x = k;
         }
-        p->unk6 = k - x;
+        p->kos = k - x;
         r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
         r &= 3;
@@ -77,10 +77,10 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         if (r < 0) {
             k = 0;
         }
-        p->unk4 = k;
+        p->lose = k;
     }
-    D_80147770_ladder[5].unk0 = playerId;
-    D_80147770_ladder[5].unk2 = 0;
-    D_80147770_ladder[5].unk4 = 0;
-    D_80147770_ladder[5].unk6 = 0;
+    D_80147770_ladder[5].id = playerId;
+    D_80147770_ladder[5].win = 0;
+    D_80147770_ladder[5].lose = 0;
+    D_80147770_ladder[5].kos = 0;
 }

@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
+    u8 x;                               // x offset of the nameplate glyph
     u8 pad1[3];
-    union { s16 h; u8 b; } unk4;
+    union { s16 h; u8 b; } e;           // union {term, w/h}: 0x202 ends a line, else byte 0 = w
     s16 unk6;
 } E;
 
@@ -14,16 +14,16 @@ s32 Boxing_NameplateWidth_80104D10(s16 n) {
     s16 max;
 
     while (n != 0) {
-        while (p->unk4.h != 0x202) {
+        while (p->e.h != 0x202) {
             p++;
         }
         n--;
         p++;
     }
     max = 0;
-    while (p->unk4.h != 0x202) {
-        if (max < p->unk0 + p->unk4.b) {
-            max = p->unk0 + p->unk4.b;
+    while (p->e.h != 0x202) {
+        if (max < p->x + p->e.b) {
+            max = p->x + p->e.b;
         }
         p++;
     }

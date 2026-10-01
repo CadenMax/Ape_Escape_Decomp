@@ -370,10 +370,10 @@ void Boxing_UpdateBoxers_80108668(void) {
                                     D_800BCEC0_scoreBalance = -0x4000;
                                 }
                             }
-                            if (q->unk36A * 2 < 0x6000) {
-                                q->unk36A = (u16)q->unk36A << 1;
+                            if (q->gloveGapSum * 2 < 0x6000) {
+                                q->gloveGapSum = (u16)q->gloveGapSum << 1;
                             } else {
-                                q->unk36A = 0x6000;
+                                q->gloveGapSum = 0x6000;
                             }
                             c = (q->damageBuildup >> 10) + 8;
                             if (c >= 0x1D) {
@@ -394,13 +394,13 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
                             q->unk368 = (s16)m * c / 2;
                             an = (q->fallAngle >> 2) + (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk342 = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
-                            q->unk346 = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
-                            q->unk344 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
+                            q->pose12VelX = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->pose12VelY = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
+                            q->pose12VelZ = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
                             an = (q->fallAngle >> 2) - (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
-                            q->unk34A = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
-                            q->unk34E = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
-                            q->unk34C = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
+                            q->pose13VelX = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
+                            q->pose13VelY = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
+                            q->pose13VelZ = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
                             q->unk364 = -(c * 4000) / 256;
                             q->unk366 = -(c * 4400) / 256;
                             {
@@ -408,16 +408,16 @@ void Boxing_UpdateBoxers_80108668(void) {
                                 an = (q->fallAngle >> 2) - rr;
                             }
                             e = c + 4;
-                            q->unk352 = D_8012E354_sinTable[an & 0x3FF] * e / 256;
-                            q->unk356 = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
-                            q->unk354 = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
+                            q->pose8VelX = D_8012E354_sinTable[an & 0x3FF] * e / 256;
+                            q->pose8VelY = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
+                            q->pose8VelZ = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
                             {
                                 s32 rr = (Boxing_Rand_80111D38() & 0x7F) + 0x140;
                                 an = (q->fallAngle >> 2) + rr;
                             }
-                            q->unk35A = D_8012E354_sinTable[an & 0x3FF] * e / 256;
-                            q->unk35E = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
-                            q->unk35C = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
+                            q->pose9VelX = D_8012E354_sinTable[an & 0x3FF] * e / 256;
+                            q->pose9VelY = D_8012E354_sinTable[(an + 0x100) & 0x3FF] * e / 256;
+                            q->pose9VelZ = ((-0xAF0 - (Boxing_Rand_80111D38() & 0xFF)) * c) / 256;
                             {
                                 s32 x1 = g * 2 + 0x400;
                                 s32 x2 = g < 0x400 ? (0x400 - g) * 2 + 0x1000 : 0x1000;
@@ -488,7 +488,7 @@ void Boxing_UpdateBoxers_80108668(void) {
             } else {
                 c = 0x4000 - p->maxHealth;
                 if (c > 0) {
-                    j = (((c >> 10) - 0x14) << 6) / (p->unk36C + 0x40);
+                    j = (((c >> 10) - 0x14) << 6) / (p->gloveGapLevel + 0x40);
                     if (j <= 0) {
                         j = 1;
                     }

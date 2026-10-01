@@ -7,8 +7,8 @@ typedef struct Mode {
 
 typedef struct Spr {
     u8 pad0[0xC];
-    u16 unkC;
-    u16 unkE;
+    u16 uv0;                            // SPRT u0/v0 halfword
+    u16 clut;                           // SPRT clut
     u8 pad10[4];
 } Spr;
 
@@ -23,7 +23,7 @@ typedef struct Buf {
 
 typedef struct Txt {
     s16 unk0;
-    s16 unk2;
+    s16 var1;                           // first variable slot of the text record: DrawText code FF41 prints start[1]; here the KO-count digit in D_8012F0F0_championRecordText ("5W 0L nKO")
     u8 pad4[0x14];
 } Txt;
 
@@ -82,8 +82,8 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     Boxing_InitCrowdNoise_80110490();
     Boxing_InitConfetti_801042F8();
     for (i = 0; i < 4; i++) {
-        (&D_8012EFDC_championSprites[0].unkC)[i * 10] = D_80135EA0_textures[172];
-        D_8012EFDC_championSprites[i].unkE = D_80135EA0_textures[169];
+        (&D_8012EFDC_championSprites[0].uv0)[i * 10] = D_80135EA0_textures[172];
+        D_8012EFDC_championSprites[i].clut = D_80135EA0_textures[169];
         func_8011C468(&buf[i], 0, 0, (s16)D_80135EA0_textures[168] + (i & 1), 0);
     }
     for (j = 0; j < 2; j++) {
@@ -105,7 +105,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     D_800BCF46_notPaused = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
     x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[0].id) / 2;
-    D_8012F0F0_championRecordText.unk2 = digit + 0x30;
+    D_8012F0F0_championRecordText.var1 = digit + 0x30;
     for (j = 0; j < 0x5DC; j++) {
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &D_8012EFDC_championSprites[D_800BCE94_bufIdx * 2 + 1]);
         func_8011C3C8(D_800BCE4C_hudOt + 0x38, &buf[D_800BCE94_bufIdx * 2 + 1]);

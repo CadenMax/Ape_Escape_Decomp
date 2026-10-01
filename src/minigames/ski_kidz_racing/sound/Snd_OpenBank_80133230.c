@@ -2,9 +2,9 @@
 #include "sound.h"
 
 typedef struct {
-    s32 unk0;
-    void *unk4;
-    u32 unk8;
+    s32 addr;                           // SPU DMA queue entry: addr
+    void *size;                         // SPU DMA queue entry: size
+    u32 spu;                            // SPU DMA queue entry: spu
 } SndXfer;
 
 extern SndCtl D_801806C0_sndCtl;
@@ -38,9 +38,9 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
     if (p->dmaBusy != 0) {
         p->dmaQueued++;
         if (p->dmaQueued <= 0x20) {
-            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].unk0 = src;
-            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].unk4 = (void *)size;
-            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].unk8 = spu;
+            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].addr = src;
+            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].size = (void *)size;
+            D_8017EAC0_sndDmaQueue[p->dmaQueued - 1].spu = spu;
         } else {
             p->dmaQueued--;
             goto error;

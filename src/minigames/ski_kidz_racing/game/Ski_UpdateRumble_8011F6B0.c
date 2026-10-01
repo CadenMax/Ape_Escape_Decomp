@@ -2,8 +2,8 @@
 
 typedef struct {
     u8 pad0[2];
-    u8 unk2;
-    u8 unk3;
+    u8 motor0;                          // 0 / 1 from D_80139B38_rumblePatterns; PadSetAct byte [0] on a PadStateStable pad (options 0x100), [1] on a FindCTP1 pad (0x200)
+    u8 motor1;                          // 0, or a level 0x40..0xC0 from D_800BCFBC_rumbleLarge on a PadStateStable pad (options 0x100); 0 on a FindCTP1 pad (0x200)
     u8 pad4[4];
 } Ch;
 
@@ -75,12 +75,12 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][D_800BCEAA_raceFrame & 7];
+                    D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][D_800BCEAA_raceFrame & 7];
                 }
                 if ((u16)(att - 1) < 0x7F) {
                     att = (att >> 1) + 0x40;
                 }
-                D_80179C28_padAct[i].unk3 = att;
+                D_80179C28_padAct[i].motor1 = att;
                 break;
             case 0x200:
                 vol = vol + ((vol + att) >> 1);
@@ -92,9 +92,9 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 }
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].unk2 = D_80139B38_rumblePatterns[idx][(D_800BCEAA_raceFrame >> 1) & 7];
+                    D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][(D_800BCEAA_raceFrame >> 1) & 7];
                 }
-                D_80179C28_padAct[i].unk3 = 0;
+                D_80179C28_padAct[i].motor1 = 0;
                 break;
             }
         }

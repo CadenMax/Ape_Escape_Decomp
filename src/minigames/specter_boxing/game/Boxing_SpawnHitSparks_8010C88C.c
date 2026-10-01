@@ -5,23 +5,23 @@ typedef struct Tex16 {
 } Tex16;
 
 typedef struct Part {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // position x (px >> 8)
+    s16 y;                              // position y
+    s16 z;                              // position z
     s16 pad6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 vx;                             // velocity x, added to px each frame
+    s16 vy;                             // velocity y
+    s16 vz;                             // velocity z
     s16 padE;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
+    s32 px;                             // x << 8 (sub-unit position)
+    s32 py;                             // y << 8
+    s32 pz;                             // z << 8
     s32 pad1C;
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-    u8 unk23;
-    Tex16 *unk24;
+    u8 type;                            // particle type: indexes D_8012CEC4_particleLife and D_8012CED4_particleTex; type 3 grows instead of shrinking
+    u8 life;                            // frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness = life * 16 + 0x20
+    u8 size;                            // base size (spawn arg); drawn size = (scale * size >> 4 << 11) / z
+    u8 scale;                           // size multiplier: life + 1, or 4 - life for type 3
+    Tex16 *tex;                         // D_80135EA0_textures entry for the type
 } Part;
 
 extern Part D_80168970_particles[];
@@ -42,29 +42,29 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
 
     p = D_80168970_particles;
     for (i = 0; i < 8; i++, p++) {
-        if (p->unk21 == 0) {
+        if (p->life == 0) {
             break;
         }
     }
     if (i >= 8) {
         return 0;
     }
-    p->unk10 = x << 8;
-    p->unk14 = y << 8;
-    p->unk18 = z << 8;
-    p->unk0 = x;
-    p->unk2 = y;
-    p->unk4 = z;
-    p->unk8 = 0;
-    p->unkA = 0;
-    p->unkC = 0;
-    p->unk20 = type;
+    p->px = x << 8;
+    p->py = y << 8;
+    p->pz = z << 8;
+    p->x = x;
+    p->y = y;
+    p->z = z;
+    p->vx = 0;
+    p->vy = 0;
+    p->vz = 0;
+    p->type = type;
     tex = &D_80135EA0_textures[D_8012CED4_particleTex[type]];
-    p->unk23 = 0;
-    p->unk24 = tex;
+    p->scale = 0;
+    p->tex = tex;
     c = D_8012CEC4_particleLife[type];
-    p->unk22 = arg4;
-    p->unk21 = c;
+    p->size = arg4;
+    p->life = c;
     return p;
 }
 
@@ -89,7 +89,7 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    *(SVECTOR *)&p->unk8 = v;
+    *(SVECTOR *)&p->vx = v;
     if (n < 0x20) {
         return;
     }
@@ -97,7 +97,7 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CEE4_sparkSpreadMatrixA, &v, &p->unk8);
+    func_8011CB08(D_8012CEE4_sparkSpreadMatrixA, &v, &p->vx);
     if (n < 0x60) {
         return;
     }
@@ -105,5 +105,5 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CF04_sparkSpreadMatrixB, &v, &p->unk8);
+    func_8011CB08(D_8012CF04_sparkSpreadMatrixB, &v, &p->vx);
 }

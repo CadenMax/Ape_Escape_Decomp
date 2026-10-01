@@ -104,8 +104,8 @@ static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
 // by func_80116D74.
 typedef struct {
     u8 pad0[6];
-    s16 unk6;
-    s16 unk8;
+    s16 secTensChar;            // tens digit character of the seconds (n / 10 + 0x30) in D_8012EED4_trainingTimeText
+    s16 secOnesChar;            // ones digit character (n % 10 + 0x30)
     u8 padA[2];
     s16 unkC;
     s16 unkE;
@@ -115,8 +115,8 @@ extern MenuTxt D_8012EED4_trainingTimeText;
 extern void func_80104BA4(MenuTxt *);
 
 static __inline__ void draw_number2(s16 n) {
-    D_8012EED4_trainingTimeText.unk6 = n / 10 + 0x30;
-    D_8012EED4_trainingTimeText.unk8 = n % 10 + 0x30;
+    D_8012EED4_trainingTimeText.secTensChar = n / 10 + 0x30;
+    D_8012EED4_trainingTimeText.secOnesChar = n % 10 + 0x30;
     func_80104BA4(&D_8012EED4_trainingTimeText);
 }
 

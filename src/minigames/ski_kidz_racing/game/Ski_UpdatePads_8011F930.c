@@ -3,7 +3,7 @@
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
+    u8 motor0;                          // PadSetAct(port, &motor0, 2) on a PadStateStable pad; a FindCTP1 pad gets PadSetAct(port, &unk1, 3)
     u8 pad3[5];
 } E8;
 
@@ -40,7 +40,7 @@ void Ski_UpdatePads_8011F930(void) {
                 if (func_80135220(k, &D_800BCDC4_padActAlign)) {
                     D_800BCFC0_padState[i] = 1;
                 }
-                func_801352A0(k, &D_80179C28_padAct[i].unk2, 2);
+                func_801352A0(k, &D_80179C28_padAct[i].motor0, 2);
                 break;
             case 1:
                 if (func_80135258(k, 1, 3)) {

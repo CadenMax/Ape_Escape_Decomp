@@ -37,12 +37,12 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
     obj->hitsTaken = 0;
     obj->maxHealth = 0x4000;
     obj->health = 0x4000;
-    obj->unk36C = 0;
-    obj->unk36A = 0;
+    obj->gloveGapLevel = 0;
+    obj->gloveGapSum = 0;
     obj->knockdowns = 0;
     obj->anim = 0;
     obj->animFrame = 0;
-    obj->unk3BC = 0;
+    obj->altHeadIndex = 0;
     for (i = 0; i < 2; i++) {
         t = &D_80135F20_shadowTexUv;
         for (j = 0; j < 8; j++) {

@@ -2,17 +2,17 @@
 
 typedef struct {
     s32 unk0;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
+    u8 r0;                              // SPRT r0
+    u8 g0;                              // SPRT g0
+    u8 b0;                              // SPRT b0
     u8 unk7;
-    s16 unk8;
-    s16 unkA;
-    s8 unkC;
-    s8 unkD;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 x0;                             // SPRT x0
+    s16 y0;                             // SPRT y0
+    s8 u0;                              // SPRT u0
+    s8 v0;                              // SPRT v0
+    s16 clut;                           // SPRT clut
+    s16 w;                              // SPRT w
+    s16 h;                              // SPRT h
     s16 unk14;
     s16 unk16;
 } StructA;
@@ -27,9 +27,9 @@ typedef struct {
     s16 unk4;
     s16 unk6;
     s16 unk8;
-    s16 unkA;
+    s16 screenY;                        // DISPENV screen.y
     s16 unkC;
-    s16 unkE;
+    s16 screenH;                        // DISPENV screen.h
     s16 unk10;
     s16 unk12;
     s16 unk14;
@@ -86,31 +86,31 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     func_80127FD8(a, 0);
     func_80128008(a, 1);
     b = &right;
-    a->unk4 = 0x80;
-    a->unk5 = 0x80;
-    a->unk6 = 0x80;
-    a->unk8 = 0;
-    a->unkA = 0;
-    a->unk10 = 0x100;
-    a->unk12 = 0xFF;
-    a->unkC = 0;
-    a->unkD = 0;
-    a->unkE = 0x4000;
+    a->r0 = 0x80;
+    a->g0 = 0x80;
+    a->b0 = 0x80;
+    a->x0 = 0;
+    a->y0 = 0;
+    a->w = 0x100;
+    a->h = 0xFF;
+    a->u0 = 0;
+    a->v0 = 0;
+    a->clut = 0x4000;
 
     func_80128098(b);
     func_80127FD8(b, 0);
     func_80128008(b, 1);
     c = &mode0;
-    b->unk4 = 0x80;
-    b->unk5 = 0x80;
-    b->unk6 = 0x80;
-    b->unk8 = 0x100;
-    right.unkA = 0;
-    b->unk10 = 0x40;
-    b->unk12 = 0xFF;
-    right.unkC = 0;
-    right.unkD = 0;
-    b->unkE = 0x4000;
+    b->r0 = 0x80;
+    b->g0 = 0x80;
+    b->b0 = 0x80;
+    b->x0 = 0x100;
+    right.y0 = 0;
+    b->w = 0x40;
+    b->h = 0xFF;
+    right.u0 = 0;
+    right.v0 = 0;
+    b->clut = 0x4000;
 
     func_80128148(c, 0, 0, 0x80, 0);
     d = &mode1;
@@ -119,8 +119,8 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     func_80127DF8(f, 0, 0x100, 0x140, 0x100);
     e = &dispEnv;
     func_80127EB8(e, 0, 0x100, 0x140, 0x100);
-    dispEnv.unkA = 0x10;
-    dispEnv.unkE = 0x100;
+    dispEnv.screenY = 0x10;
+    dispEnv.screenH = 0x100;
     func_80125858(f);
     func_80125A24(e);
     func_8012578C(c);

@@ -4,17 +4,17 @@
 
 typedef struct {
     s32 unk0; // 0x00
-    u8 unk4; // 0x04
-    u8 unk5; // 0x05
-    u8 unk6; // 0x06
+    u8 r0;                              // SPRT r0
+    u8 g0;                              // SPRT g0
+    u8 b0;                              // SPRT b0
     u8 unk7; // 0x07
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    u8 unkC; // 0x0C
-    u8 unkD; // 0x0D
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
+    s16 x0;                             // SPRT x0
+    s16 y0;                             // SPRT y0
+    u8 u0;                              // SPRT u0
+    u8 v0;                              // SPRT v0
+    s16 clut;                           // SPRT clut
+    s16 w;                              // SPRT w
+    s16 h;                              // SPRT h
 } SubA;
 
 typedef struct {
@@ -25,8 +25,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xC];
-    s16 unkC;
-    s16 unkE;
+    s16 w;                              // TILE w
+    s16 h;                              // TILE h
 } Line;
 
 typedef struct {
@@ -49,7 +49,7 @@ extern s16 D_800BCEA0_textGlyphCount;
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern SubB D_80144E28_courseMapDrawModes[];
 extern SubA D_80141D58_courseMapSprites[];
-extern SubB D_801420B0[];
+extern SubB D_801420B0_textDrawModesCopy[];
 extern SubB D_8015F228_textDrawModes[];
 extern Line D_80142B28_courseMapDots[][5];
 extern SubA D_801558D0_rankSprites[];
@@ -75,16 +75,16 @@ extern void func_801280B8(Line *);
 extern void Ski_RenderTextToVram_801011A0(SubA *, s32, s32, u8 *);
 
 static inline void setspr(SubA *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
-    q->unk4 = c;
-    q->unk5 = c;
-    q->unk6 = c;
-    q->unk8 = x;
-    q->unkA = y;
-    q->unk10 = w;
-    q->unk12 = h;
-    q->unkC = u;
-    q->unkD = v;
-    q->unkE = 0;
+    q->r0 = c;
+    q->g0 = c;
+    q->b0 = c;
+    q->x0 = x;
+    q->y0 = y;
+    q->w = w;
+    q->h = h;
+    q->u0 = u;
+    q->v0 = v;
+    q->clut = 0;
 }
 
 void Ski_InitRaceHud_80102018(void) {
@@ -104,7 +104,7 @@ void Ski_InitRaceHud_80102018(void) {
         SubA *q1;
         func_80128148(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
         q1 = &D_80141D58_courseMapSprites[i];
-        D_801420B0[i] = D_8015F228_textDrawModes[i];
+        D_801420B0_textDrawModesCopy[i] = D_8015F228_textDrawModes[i];
         func_80128098(q1);
         func_80128008(q1, 1);
         {
@@ -112,17 +112,17 @@ void Ski_InitRaceHud_80102018(void) {
             if (!(D_800BCEC0_raceFlags & 0x400)) {
                 ua = 0xC;
                 x = 0x130;
-                q1->unkA = ua;
+                q1->y0 = ua;
             } else {
                 ua = 0xC;
                 x = 0x110;
-                q1->unkA = ua;
+                q1->y0 = ua;
             }
         }
         w = D_800BCE64_courseMapW;
         h = D_800BCE58_courseMapH;
         x -= w;
-        q1->unk8 = x;
+        q1->x0 = x;
         D_800BCE82_courseMapCenterX = x + w / 2;
         D_800BCE84_courseMapCenterY = h / 2 + 0xC;
         do {} while (0);
@@ -130,17 +130,17 @@ void Ski_InitRaceHud_80102018(void) {
         {
             s16 ww = *(volatile s16 *)&D_800BCE64_courseMapW;
             s16 hh = *(volatile s16 *)&D_800BCE58_courseMapH;
-            D_80141D58_courseMapSprites[i].unkD = 0xA0;
-            D_80141D58_courseMapSprites[i].unkC = 0;
-            D_80141D58_courseMapSprites[i].unkE = 0x781F;
-            D_80141D58_courseMapSprites[i].unk10 = ww;
-            D_80141D58_courseMapSprites[i].unk12 = hh;
+            D_80141D58_courseMapSprites[i].v0 = 0xA0;
+            D_80141D58_courseMapSprites[i].u0 = 0;
+            D_80141D58_courseMapSprites[i].clut = 0x781F;
+            D_80141D58_courseMapSprites[i].w = ww;
+            D_80141D58_courseMapSprites[i].h = hh;
         }
         for (; j < 5; j++) {
             func_801280B8(&D_80142B28_courseMapDots[i][j]);
             func_80128008(&D_80142B28_courseMapDots[i][j], 1);
-            D_80142B28_courseMapDots[i][j].unkC = 3;
-            D_80142B28_courseMapDots[i][j].unkE = 3;
+            D_80142B28_courseMapDots[i][j].w = 3;
+            D_80142B28_courseMapDots[i][j].h = 3;
         }
     }
     for (i = 0; i < 4; i++) {
@@ -155,15 +155,15 @@ void Ski_InitRaceHud_80102018(void) {
     Ski_RenderTextToVram_801011A0(D_80142AF0_lapTimeLabelSprites, 0x80, 0x70, D_80139930_lapTimeLabel);
     Ski_RenderTextToVram_801011A0(D_80145898_totalTimeLabelSprites, 0x80, 0x60, D_8013993C_totalTimeLabel);
     for (i = 0; i < 2; i++) {
-        D_80142AF0_lapTimeLabelSprites[i].unk8 = 0x14;
-        D_80142AF0_lapTimeLabelSprites[i].unkA = 0x10;
-        D_80142AF0_lapTimeLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
-        D_80142AC8_fastestLapLabelSprites[i].unk8 = 0x14;
-        D_80142AC8_fastestLapLabelSprites[i].unkA = 0x40;
-        D_80142AC8_fastestLapLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
-        D_80145898_totalTimeLabelSprites[i].unk8 = 0x14;
-        D_80145898_totalTimeLabelSprites[i].unkA = 0x58;
-        D_80145898_totalTimeLabelSprites[i].unkE = D_800BCE2E_textClut + 5;
+        D_80142AF0_lapTimeLabelSprites[i].x0 = 0x14;
+        D_80142AF0_lapTimeLabelSprites[i].y0 = 0x10;
+        D_80142AF0_lapTimeLabelSprites[i].clut = D_800BCE2E_textClut + 5;
+        D_80142AC8_fastestLapLabelSprites[i].x0 = 0x14;
+        D_80142AC8_fastestLapLabelSprites[i].y0 = 0x40;
+        D_80142AC8_fastestLapLabelSprites[i].clut = D_800BCE2E_textClut + 5;
+        D_80145898_totalTimeLabelSprites[i].x0 = 0x14;
+        D_80145898_totalTimeLabelSprites[i].y0 = 0x58;
+        D_80145898_totalTimeLabelSprites[i].clut = D_800BCE2E_textClut + 5;
         j = 0;
         ii = i;
     loop3:
@@ -183,19 +183,19 @@ void Ski_InitRaceHud_80102018(void) {
             //  Both added terms below are zero: c is nonnegative, and each
             // sprite occupies 20 bytes. Keep the expressions for the original
             // compiler's register allocation across the three setup calls.
-            q3->unk4 = 0x80 + ((u32)c >> 31);
-            q3->unk5 = 0x80;
-            q3->unk6 = 0x80;
-            q3->unk8 = (ii * 20) & 3;
-            q3->unkA = 0;
-            q3->unk10 = u;
-            q3->unk12 = 0x14;
-            q3->unkC = y;
-            q3->unkD = 0x20;
-            q3->unkE = c;
-            (&D_8015D940_rankIconSprites[j][ii])->unk4 = 0x50;
-            (&D_8015D940_rankIconSprites[j][ii])->unk5 = 0x50;
-            (&D_8015D940_rankIconSprites[j][ii])->unk6 = 0x60;
+            q3->r0 = 0x80 + ((u32)c >> 31);
+            q3->g0 = 0x80;
+            q3->b0 = 0x80;
+            q3->x0 = (ii * 20) & 3;
+            q3->y0 = 0;
+            q3->w = u;
+            q3->h = 0x14;
+            q3->u0 = y;
+            q3->v0 = 0x20;
+            q3->clut = c;
+            (&D_8015D940_rankIconSprites[j][ii])->r0 = 0x50;
+            (&D_8015D940_rankIconSprites[j][ii])->g0 = 0x50;
+            (&D_8015D940_rankIconSprites[j][ii])->b0 = 0x60;
         }
         if (++j < 5) goto loop3;
     }
