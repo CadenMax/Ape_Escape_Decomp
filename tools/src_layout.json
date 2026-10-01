@@ -1,0 +1,272 @@
+{
+  "_doc": [
+    "Where every source file lives under its image's src/ directory. `ape.py src-layout` applies it",
+    "(git mv) and rewrites every path that mentions a moved file. The build does not care: build.sh",
+    "and ape.py read an image's directory recursively.",
+    "",
+    "groups: per image, subfolder -> the name prefixes it holds. A file's prefix is its name up to the",
+    "first '_' (Monkey_Draw_8002C9C0.c -> Monkey). `func_` files go to `unsorted` until they are named.",
+    "`default` takes every prefix not listed (only images whose leftovers are one kind, like MINI3's",
+    "Psy-Q library functions); without one, an unlisted prefix is an error, so a new subsystem gets a",
+    "folder on purpose. The grouping is this project's, by name prefix: the original source files'",
+    "boundaries are not known.",
+    "",
+    "bns_dirs: KKIIDDZZ.BNS segment offset -> src/bns/ folder. The offset stays first (disc order, and",
+    "it is the image key bns.<OFFSET>); a name is added only where the module's identity is proven",
+    "(src/bns/README.md gives the evidence). Unlisted segments use the bare offset."
+  ],
+  "groups": {
+    "main": {
+      "player": [
+        "Player",
+        "PlayerCond",
+        "PlayerAct",
+        "PlayerScript",
+        "PlayerShot",
+        "PlayerShots",
+        "Spike",
+        "Kakeru",
+        "Capture"
+      ],
+      "gadgets": [
+        "Gadget",
+        "Slingshot",
+        "StunClub",
+        "WaterNet",
+        "TimeNet",
+        "RCCar",
+        "MagicPunch",
+        "Radar",
+        "Projectile",
+        "Projectiles",
+        "Tank",
+        "Boat"
+      ],
+      "monkeys": [
+        "Monkey",
+        "Monkeys",
+        "MonkeyAct",
+        "Lamp",
+        "globalLamp"
+      ],
+      "enemies": [
+        "Zako",
+        "ZakoAI",
+        "Weapon",
+        "Weapons"
+      ],
+      "camera": [
+        "Camera",
+        "EventCam",
+        "CameraScript"
+      ],
+      "collision": [
+        "Collision",
+        "Ground"
+      ],
+      "objects": [
+        "Obj",
+        "Target"
+      ],
+      "gimmicks": [
+        "Gimmick",
+        "Gimmicks",
+        "SwingDoor",
+        "GrowBox",
+        "DashHoop",
+        "TiltPanel",
+        "SlideDoor",
+        "Trampoline",
+        "TouchSwitch",
+        "SpinBar",
+        "ReflectWall",
+        "Propeller",
+        "Pendulum",
+        "FloorSwitch",
+        "DropDoor",
+        "CaughtTrigger",
+        "CamOnTrigger",
+        "CamOnCount",
+        "Breakable",
+        "StepLift",
+        "HazardBox",
+        "Bumper",
+        "CountDisplay",
+        "MessageObj"
+      ],
+      "rooms": [
+        "Room",
+        "RoomObj",
+        "RoomObjs",
+        "RoomObjKind00",
+        "RoomObjKind01",
+        "RoomObjKind02",
+        "RoomObjKind03",
+        "RoomObjKind06",
+        "RoomObjKind07",
+        "RoomObjKind08",
+        "RoomObjKind09",
+        "RoomObjKind0A",
+        "RoomObjKind0B",
+        "RoomModel",
+        "RoomModels",
+        "RoomGrid",
+        "StageObj",
+        "StageObjSpawn",
+        "StageActor"
+      ],
+      "items": [
+        "Item",
+        "Items"
+      ],
+      "effects": [
+        "Effect",
+        "Effects",
+        "Trail",
+        "Shadow"
+      ],
+      "graphics": [
+        "Model",
+        "Anim",
+        "Gfx",
+        "Vram",
+        "Tim",
+        "Ot",
+        "Gte",
+        "Light",
+        "Screen"
+      ],
+      "math": [
+        "Vec",
+        "Math",
+        "Matrix"
+      ],
+      "ui": [
+        "Hud",
+        "Pause",
+        "MsgWin",
+        "Text",
+        "Font",
+        "Countdown"
+      ],
+      "game": [
+        "Game",
+        "Transition",
+        "Level",
+        "LevelSelect",
+        "Stage",
+        "StageClock",
+        "TimeAttack",
+        "Training",
+        "Demo",
+        "Minigame",
+        "Cutscene"
+      ],
+      "save": [
+        "Save",
+        "Card"
+      ],
+      "sound": [
+        "Snd",
+        "Sound"
+      ],
+      "system": [
+        "Cd",
+        "Load",
+        "Pad",
+        "Mem",
+        "Str",
+        "Gcc"
+      ],
+      "debug": [
+        "DebugMenu",
+        "DebugMinigameMenu",
+        "DebugText"
+      ]
+    },
+    "mini1": {
+      "game": [
+        "Ski"
+      ],
+      "sound": [
+        "Snd",
+        "Sound"
+      ],
+      "system": [
+        "Gcc"
+      ]
+    },
+    "mini2": {
+      "game": [
+        "Boxing"
+      ],
+      "sound": [
+        "Snd",
+        "Sound"
+      ],
+      "system": [
+        "Gcc"
+      ]
+    },
+    "mini3": {
+      "game": [
+        "Banana"
+      ],
+      "system": [
+        "Gcc"
+      ],
+      "default": "psyq"
+    }
+  },
+  "bns_dirs": {
+    "000000": "000000_cutscene",
+    "007000": "007000_boot",
+    "009800": "009800_title",
+    "00B800": "00B800_sound_test",
+    "00C800": "00C800_stage0_demo",
+    "00D000": "00D000_cutscene_viewer",
+    "00E000": "00E000_memory_card",
+    "01D800": "01D800_results",
+    "021800": "021800_briefing",
+    "027800": "027800_level_select",
+    "02B800": "02B800_game_over",
+    "02D000": "02D000_new_gadget",
+    "030000": "030000_raining_lake",
+    "033000": "033000_dinosaur_valley",
+    "037800": "037800_jungle_river",
+    "03E000": "03E000_dark_ruins",
+    "042800": "042800_cryptic_relics",
+    "044800": "044800_primitive_beach",
+    "046800": "046800_primitive_ocean",
+    "04B800": "04B800_frozen_ocean",
+    "050800": "050800_icicle_cave",
+    "056000": "056000_monkey_hot_springs",
+    "05A800": "05A800_tranquil_temple",
+    "05D800": "05D800_the_great_wall",
+    "062800": "062800_trick_castle",
+    "06B800": "06B800_dexters_island",
+    "073000": "073000_urban_city",
+    "078000": "078000_specters_factory_rooms38_3a",
+    "07D000": "07D000_specters_factory_rooms3b_3e",
+    "082800": "082800_tv_tower_rooms3f_43",
+    "08A800": "08A800_tv_tower_room44",
+    "092000": "092000_specter_land_room45",
+    "092800": "092800_specter_land_room46",
+    "098000": "098000_specter_land_room47",
+    "09C000": "09C000_specter_land_rooms48_4c",
+    "0A2800": "0A2800_specter_land_room4d",
+    "0A3000": "0A3000_specter_land_rooms4e_50_52_54_55",
+    "0AB000": "0AB000_specter_land_room53",
+    "0B0000": "0B0000_specter_land_room56",
+    "0B7000": "0B7000_specter_land_room56_gimmicks",
+    "0B9000": "0B9000_specter_land_room51",
+    "0BC000": "0BC000_final_get",
+    "0C2000": "0C2000_buzz_attack",
+    "0C3000": "0C3000_time_station",
+    "0C4800": "0C4800_galaxy_monkey",
+    "0CF000": "0CF000_fmv_player",
+    "0D2000": "0D2000_monkey_book",
+    "0D5800": "0D5800_credits",
+    "0D9000": "0D9000_demo_room"
+  }
+}

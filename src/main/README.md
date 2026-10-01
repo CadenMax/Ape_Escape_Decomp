@@ -1,9 +1,37 @@
-# `SCES_015.64` — main executable
+# `SCES_015.64`: the main executable
 
-One C file per matched function (`func_XXXXXXXX.c`, or a renamed symbol keeping
-its `_XXXXXXXX` address suffix). Ground truth is `asm/800.s`; `build.sh` links
-these against it and verifies the result is byte-identical to `orig/SCES_015.64`.
+The game's engine and the code every stage shares. It has one C file per function, named after the function and
+ending in its address (`Monkey_Draw_8002C9C0.c`). `build.sh main` compiles them, links them with the Psy-Q SDK
+objects and the remaining assembly, and checks that the result is byte-identical to `orig/SCES_015.64`.
 
-This is the only image the build currently produces. The sibling directories
-hold the overlays, which are not built yet — see `tools/images.json` and the
-progress section of the top-level README.
+## Folders
+
+Files are grouped by the subsystem in their name, the text before the first `_`. The rules are in
+`tools/src_layout.json`, and `ape.py src-layout` applies them. This grouping is the project's own: nothing
+on the disc records the original source files.
+
+| Folder | What is in it |
+|---|---|
+| `player/` | Spike: movement, actions (`PlayerAct`), state checks (`PlayerCond`), shots, monkey capture |
+| `gadgets/` | the gadgets (Stun Club, Time Net, Slingshot, RC car, Magic Punch, radar…) and the tank and boat Spike rides |
+| `monkeys/` | the monkeys' AI and actions, and the monkey lamps |
+| `enemies/` | ZAKO enemies (`Zako`, `ZakoAI_TypeNN`) and their weapons |
+| `camera/` | the follow camera, event cameras, camera scripts |
+| `collision/` | collision shapes and ground checks |
+| `objects/` | generic object helpers and aim targets |
+| `gimmicks/` | the room gimmicks (doors, switches, lifts, bumpers, trampolines…) |
+| `rooms/` | room loading, room objects, room models, stage objects and stage actors |
+| `items/` | room pickups: spawning, drops (life and ammo), collecting |
+| `effects/` | particle effects, trails, shadows |
+| `graphics/` | models, animation, TIMs, VRAM, ordering tables, GTE and lighting |
+| `math/` | vectors and matrices |
+| `ui/` | HUD, pause menu, message windows, text and font |
+| `game/` | the game loop, room and level transitions, stage clock, Time Attack, training, demos, cutscenes |
+| `save/` | save data and the memory card |
+| `sound/` | the sound driver (`Snd`) and the game's sound calls (`Sound`) |
+| `system/` | CD access and file loading, pads, memory, the C runtime |
+| `debug/` | the developers' debug menus and debug text |
+| `unsorted/` | functions not named yet (`func_XXXXXXXX.c`) |
+
+`func_800A3740.s` in `unsorted/` is the crt0 entry point, which is hand-written assembly
+(`tools/handwritten_asm.json`).

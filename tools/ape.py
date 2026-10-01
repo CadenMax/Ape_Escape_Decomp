@@ -42,6 +42,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   asm-layout --image KEY | --all      capture a dump into its layout
   asm-regen --image KEY | --all       rebuild a dump from its layout, dropping
                                       uncaptured edits
+  src-layout [--dry-run]              move every src/ file to the folder
+                                      tools/images.json + tools/src_layout.json
+                                      give it (subsystem folders by name prefix,
+                                      named BNS module folders) and rewrite every
+                                      path and Markdown link that names one
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`, the two nops between an
                                       mflo/mfhi and a directly following mult/div
@@ -1116,7 +1121,7 @@ def src_files():
     order.
 
     src/ has one directory per code image on the disc (src/main for the boot
-    EXE, src/bns and src/mini1..3 for the overlays -- see tools/images.json).
+    EXE, src/bns and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
     Scoping to one image is what keeps a MINI3 unit out of the main EXE's build
     once overlay work starts: every unit's address decides where it links, and
     the overlays load at 0x80100000, inside no main-EXE span.
@@ -4011,13 +4016,24 @@ def cmd_bns_segments(args):
           f"{BNS_SEGMENTS.relative_to(ROOT)}")
 
 
+SRC_LAYOUT = ROOT / "tools" / "src_layout.json"
+
+
+def _src_layout():
+    """tools/src_layout.json: the subfolder groups per image and the BNS folder names."""
+    if not SRC_LAYOUT.exists():
+        return {"groups": {}, "bns_dirs": {}}
+    return json.loads(SRC_LAYOUT.read_text())
+
+
 def bns_segment_image(key):
     """An images.json-shaped entry for one KKIIDDZZ.BNS segment.
 
     Segments are not listed in images.json: there are 50 of them, they are
     discovered rather than declared, and the container itself already has an
     entry there. `bns.<OFFSET>` resolves through tools/bns_segments.json
-    instead, and every segment's work lives under src/bns/<OFFSET>/."""
+    instead, and every segment's work lives under src/bns/<OFFSET>[_name]/
+    (the name from tools/src_layout.json's bns_dirs)."""
     off = key.split(".", 1)[1]
     if not BNS_SEGMENTS.exists():
         sys.exit(f"unknown image '{key}' — run `ape.py bns-segments` first, "
@@ -4030,7 +4046,8 @@ def bns_segment_image(key):
     if seg["load"] is None:
         sys.exit(f"{key}: load address unresolved — the module makes too few "
                  f"internal calls to place it (see tools/bns_segments.json)")
-    return {"key": key, "src": f"src/bns/{off}", "title": "Overlay module",
+    return {"key": key, "src": f"src/bns/{_src_layout()['bns_dirs'].get(off, off)}",
+            "title": "Overlay module",
             "file": f"bns.{off}.bin", "disc_path": "KKIIDDZZ.BNS",
             "blurb": f"KKIIDDZZ.BNS module at file offset 0x{off}.",
             "load": seg["load"], "entry": seg["load"], "size": seg["size"],
@@ -5390,7 +5407,7 @@ def _image_subs():
     # $APE_IMAGE says, but it resolves each name through THIS image's map. The
     # overlays all load at 0x80100000 and a function is named for its address,
     # so one image's synthesized symbol shadows another's real function:
-    # indexing under mini1 found src/mini2/func_80128098.c, resolved the name
+    # indexing under mini1 found src/minigames/specter_boxing/func_80128098.c, resolved the name
     # against build/mini1/mizuchi.map (where gen-undefined had synthesized a
     # bare symbol at that address, no object behind it) and died with
     # 'Symbol "func_80128098" not found in object file', which stales
@@ -5523,7 +5540,7 @@ def _src_dir_to_image():
 
 def _image_of_src_path(rel):
     """Which image owns a repo-relative path, by longest matching src/
-    directory -- src/bns/000000 belongs to bns.000000, not to the bns
+    directory -- src/bns/000000_cutscene belongs to bns.000000, not to the bns
     container that also matches. Returns None for anything outside src/."""
     best = None
     for d, key in _src_dir_to_image().items():
@@ -5533,6 +5550,145 @@ def _image_of_src_path(rel):
         return "main"      # loose unit from a worktree cut before the per-image
                            # split; src_files() still builds those into main
     return best[1] if best else None
+
+
+# Where a src/ file belongs, for `src-layout`. Paths an image used before a move
+# are still recognised, so a renamed directory is found and moved too.
+_LEGACY_SRC_DIRS = {"src/minigames/ski_kidz_racing": "mini1", "src/minigames/specter_boxing": "mini2", "src/minigames/banana": "mini3"}
+_BNS_DIR_RE = re.compile(r"^src/bns/([0-9A-F]{6})(?:_[a-z0-9_]+)?$")
+
+
+def _src_owner(rel_dir):
+    """(image key, image root) for a repo-relative directory under src/, or None."""
+    parts = rel_dir.split("/")
+    for n in range(len(parts), 1, -1):
+        d = "/".join(parts[:n])
+        m = _BNS_DIR_RE.match(d)
+        if m:
+            return f"bns.{m.group(1)}", d
+        for img in images():
+            if img["key"] != "bns" and img["src"] == d:
+                return img["key"], d
+        if d in _LEGACY_SRC_DIRS:
+            return _LEGACY_SRC_DIRS[d], d
+    return None
+
+
+def _src_group(key, stem):
+    """Subfolder of an image's src/ directory that a unit named `stem` goes in."""
+    groups = _src_layout()["groups"].get("bns" if key.startswith("bns.") else key)
+    if not groups:
+        return None
+    prefix = stem.split("_", 1)[0]
+    if prefix == "func":
+        return "unsorted"
+    for folder, prefixes in groups.items():
+        if folder != "default" and prefix in prefixes:
+            return folder
+    return groups.get("default", False)
+
+
+_MD_LINK_RE = re.compile(r"(\]\()([^)\s#]+)((?:#[^)\s]*)?\))")
+
+
+def cmd_src_layout(args):
+    """Move every src/ file to where tools/images.json and tools/src_layout.json
+    say it belongs (git mv), then rewrite every tracked text file that names a
+    moved path: relative Markdown links are re-resolved from each file's own
+    location, and repo-relative mentions (`src/main/Foo.c`, `src/minigames/ski_kidz_racing`) are
+    replaced. Renames never change compiled bytes; build.sh all still checks."""
+    tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout.split()
+    moves, unknown = {}, set()
+    for rel in tracked:
+        p = Path(rel)
+        owner = _src_owner(str(p.parent))
+        if owner is None:
+            continue
+        key, root = owner
+        dest_root = image_by_key(key)["src"]
+        if p.suffix in (".c", ".s"):
+            group = _src_group(key, p.stem)
+            if group is False:
+                unknown.add(f"{key}: {p.stem.split('_', 1)[0]}")
+                continue
+            dest = f"{dest_root}/{group}/{p.name}" if group else f"{dest_root}/{p.name}"
+        else:
+            # READMEs and other notes keep their place relative to the image root
+            dest = f"{dest_root}/{str(p.relative_to(root))}"
+        if dest != rel:
+            moves[rel] = dest
+    if unknown:
+        sys.exit("src-layout: prefixes with no folder in tools/src_layout.json:\n  "
+                 + "\n  ".join(sorted(unknown)))
+    dir_moves = {}
+    for old, new in moves.items():
+        o, n = Path(old), Path(new)
+        ko, kn = _src_owner(str(o.parent)), image_by_key(_src_owner(str(o.parent))[0])["src"]
+        if ko[1] != kn:
+            dir_moves[ko[1]] = kn
+    print(f"src-layout: {len(moves)} file(s) to move"
+          + (f"; directories: " + ", ".join(f"{a} -> {b}" for a, b in sorted(dir_moves.items()))
+             if dir_moves else ""))
+    if args.dry_run or not moves:
+        for old, new in sorted(moves.items())[:40]:
+            print(f"  {old} -> {new}")
+        return
+    for old, new in moves.items():
+        (ROOT / new).parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "mv", old, new], cwd=ROOT, check=True)
+    for old in {str(Path(o).parent) for o in moves}:
+        d = ROOT / old
+        while d != ROOT / "src" and d.exists() and not any(d.iterdir()):
+            d.rmdir()
+            d = d.parent
+
+    # rewrite references in every tracked text file
+    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
+                           text=True, check=True).stdout.split("\n")
+    back = {new: old for old, new in moves.items()}
+    exact = sorted(moves, key=len, reverse=True)
+    exact_re = re.compile(r"(?<![\w])(" + "|".join(map(re.escape, exact)) + r")(?![\w])")
+    dirs_re = (re.compile(r"(?<![\w])(" + "|".join(map(re.escape, sorted(dir_moves, key=len, reverse=True)))
+                          + r")(?![\w])") if dir_moves else None)
+    changed = 0
+    for rel in filter(None, files):
+        path = ROOT / rel
+        if path.suffix not in (".md", ".c", ".h", ".s", ".json", ".py", ".sh", ".txt", ".yaml",
+                               ".yml", ".csv", ".tsv", ".lua") or not path.is_file():
+            continue
+        if rel.startswith("tools/asm_layout/"):
+            continue
+        try:
+            text = path.read_text()
+        except UnicodeDecodeError:
+            continue
+        orig = text
+        if path.suffix == ".md":
+            here_old = Path(back.get(rel, rel)).parent
+
+            def relink(m, here_old=here_old, here_new=Path(rel).parent):
+                target = m.group(2)
+                if "://" in target or target.startswith(("mailto:", "/")):
+                    return m.group(0)
+                resolved = os.path.normpath(here_old / target)
+                if not ((ROOT / resolved).exists() or resolved in moves
+                        or any(resolved == od or resolved.startswith(od + "/") for od in dir_moves)):
+                    return m.group(0)
+                new_target = moves.get(resolved, resolved)
+                for od, nd in dir_moves.items():
+                    if new_target == od or new_target.startswith(od + "/"):
+                        new_target = nd + new_target[len(od):]
+                out = os.path.relpath(new_target, here_new)
+                return m.group(1) + out + m.group(3)
+            text = _MD_LINK_RE.sub(relink, text)
+        text = exact_re.sub(lambda m: moves[m.group(1)], text)
+        if dirs_re:
+            text = dirs_re.sub(lambda m: dir_moves[m.group(1)], text)
+        if text != orig:
+            path.write_text(text)
+            changed += 1
+    print(f"src-layout: moved {len(moves)} file(s), rewrote paths in {changed} file(s)")
 
 
 def _merge_match_branches(branches):
@@ -5687,7 +5843,7 @@ def _assert_matches_are_built(matched):
     byte-identical, and the match "verifies" without having been tested at all.
     Every attempt would pass that way. It happened on the first BNS round:
     Mizuchi derives its own destination from nonMatchingAsmFolders and wrote to
-    src/bns.000000/ while the image reads src/bns/000000/. The five landed
+    src/bns.000000/ while the image reads src/bns/000000_cutscene/. The five landed
     bodies turned out to be correct, which is precisely why it would have gone
     unnoticed -- the picker draws easiest-first, so a run starts with the
     trivial functions an empty stub happens to match.
@@ -6177,7 +6333,7 @@ def _cells_for_row(img):
                 c = "P"
             elif vram in hand:
                 c = "h"
-                hs = sorted((ROOT / image_by_key(key)["src"]).glob(f"*{vram:08X}.s"))
+                hs = sorted((ROOT / image_by_key(key)["src"]).rglob(f"*{vram:08X}.s"))
                 if hs:
                     by_addr[addr] = hs[0]
             elif key == "main" and vram in PSYQ_LIB_RANGE:
@@ -6651,6 +6807,10 @@ def main():
         p.set_defaults(fn=fn)
     p = sub.add_parser("asm-sync")
     p.set_defaults(fn=cmd_asm_sync)
+
+    p = sub.add_parser("src-layout")
+    p.add_argument("--dry-run", action="store_true", help="list the moves only")
+    p.set_defaults(fn=cmd_src_layout)
 
     p = sub.add_parser("expand-macros")
     p.set_defaults(fn=cmd_expand_macros)
