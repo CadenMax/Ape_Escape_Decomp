@@ -1,0 +1,89 @@
+#include "ctx.h"
+#include "game.h"
+#include "cd.h"
+#include "monkey.h"
+#include "player.h"
+#include "camera.h"
+#include "gadget.h"
+
+extern Game D_800EC410_game;
+extern LoadEntry D_80136240[];
+extern LoadEntry D_80136270[];
+extern LoadEntry D_801362A0[];
+extern LoadEntry D_801362D0[];
+extern LoadEntry D_80136300[];
+extern void *func_8008C0E0(s32);
+extern void Mem_ZeroWords_80032728(void *, s32);
+extern void *D_800A8B30_demoInput;
+extern Monkey D_800E55C0_monkeys[];
+extern u8 D_800E6A20_zako[];
+extern CameraCtl D_800E6990_cameraCtl;
+extern CamZoneBox D_800E6980_camZoneBox;
+extern Gadgets D_800F51E0_gadgets;
+extern Player D_800EC2A0_player;
+extern void func_8002E540(s32);
+extern void Load_StartList_80011194(LoadEntry *);
+extern s32 Load_Poll_800116C0(void);
+extern void Cd_Manage_800125B8(void);
+extern s32 Game_InGame_8005BF90(void);
+
+s32 func_80136000(void) {
+    LoadEntry *list;
+    void *buf;
+    s32 i;
+    Monkey *m;
+    u8 *zako;
+
+    func_8002E540(4);
+    switch (D_800EC410_game.cutscene) {
+    case 0:
+        D_800EC410_game.room = 0x63;
+        list = D_80136240;
+        break;
+    case 1:
+        D_800EC410_game.room = 0x64;
+        list = D_80136270;
+        break;
+    case 2:
+        D_800EC410_game.room = 0x65;
+        list = D_801362A0;
+        break;
+    case 3:
+        D_800EC410_game.room = 0x66;
+        list = D_801362D0;
+        break;
+    case 4:
+        D_800EC410_game.room = 0x67;
+        list = D_80136300;
+        break;
+    }
+    buf = func_8008C0E0(0x7800);
+    list[3].dest = (s32)buf;
+    D_800A8B30_demoInput = buf;
+    i = 0;
+    m = D_800E55C0_monkeys;
+    while (i < 8) {
+        Mem_ZeroWords_80032728(m, 0x94);
+        i++;
+        m++;
+    }
+    Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
+    i = 0;
+    zako = D_800E6A20_zako;
+    while (i < 0x10) {
+        Mem_ZeroWords_80032728(zako, 0x39);
+        i++;
+        zako += 0xE4;
+    }
+    Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
+    Mem_ZeroWords_80032728(&D_800E6980_camZoneBox, 4);
+    Mem_ZeroWords_80032728(&D_800F51E0_gadgets, 0x2A);
+    Load_StartList_80011194(list);
+    while (Load_Poll_800116C0() == 0) {
+        Cd_Manage_800125B8();
+        func_8002E540(2);
+    }
+    Game_InGame_8005BF90();
+    D_800EC410_game.gameMode = 3;
+    return 0;
+}
