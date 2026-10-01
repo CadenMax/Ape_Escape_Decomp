@@ -1,0 +1,9 @@
+#include "ctx.h"
+#include "roomobj.h"
+
+// Race finish-line gimmick init (room 0x13 table entry 1, room 0x24 entry 0): zeroes state and count.
+s32 func_8013D000(SpawnEntry *spawn) {
+    spawn->state = 0;
+    spawn->count = 0;
+    return 0;
+}
