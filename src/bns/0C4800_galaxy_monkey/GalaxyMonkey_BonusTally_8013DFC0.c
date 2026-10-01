@@ -6,7 +6,7 @@ extern GalaxyPlayers D_8013FC38_players;
 extern GalaxyTally D_8013FD80_bonusTally;
 extern GalaxyPlayState D_8013F420_playState;
 extern Game D_800EC410_game;
-extern s32 D_8013FCAC;
+extern s32 D_8013FCAC_pl1Level;
 extern u8 D_8013EFE0_strBonus[];
 extern u8 D_8013EFE8_strX[];
 extern u8 D_8013EFEC_strLevel[];
@@ -54,7 +54,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
             buf[0] = n / 10 + '0';
             buf[1] = n % 10 + '0';
         }
-        n = D_8013FCAC;
+        n = D_8013FCAC_pl1Level;
         if (n < 10) {
             buf[5] = n + '0';
             buf[6] = 0;

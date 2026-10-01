@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // first frame of the animation
     u16 unk2;
 } Entry;
 
@@ -13,8 +13,8 @@ typedef struct Obj {
 
 typedef struct Part {
     char pad0[8];
-    s16 unk8;
-    s16 unkA;
+    s16 bone;                           // attach point bone
+    s16 vertex;                         // attach point vertex
 } Part;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -39,10 +39,10 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 1000) != 0) {
                 Part *a = (Part *)z->attach0;
                 Part *b = (Part *)z->attach1;
-                b->unk8 = 0x10;
-                a->unk8 = 0x10;
-                a->unkA = 0xCB;
-                b->unkA = 0xC5;
+                b->bone = 0x10;
+                a->bone = 0x10;
+                a->vertex = 0xCB;
+                b->vertex = 0xC5;
                 z->prevAnim = 5;
             } else {
                 z->prevAnim = 8;
@@ -71,7 +71,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
         } else {
             z->state = 0xC;
             z->anim = 9;
-            z->animFrame = ((Entry *)z->animTable)[9].unk0;
+            z->animFrame = ((Entry *)z->animTable)[9].start;
             Obj_Countdown_800558AC(z, 0x1E);
             z->unkDD = 0;
         }
@@ -82,7 +82,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
             if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
                 z->prevAnim = z->anim;
                 z->anim = z->hitAnim;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 Zako_TakeHit_80052600(z);
                 Zako_PlayHitFX_80052884(z);
                 return 1;

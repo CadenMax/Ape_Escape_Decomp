@@ -25,12 +25,12 @@ extern s32 func_80110F90(s32);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_80111220(s32, void (*)(void));
 extern void func_8010A990(void);
-void D_8010B4AC(void);
+void LibGpu_GPU_dummy_8010B4AC(void);
 
 typedef struct {
     s16 x, y, w, h;
 } RECT16;
-extern void D_8010B4AC(void);
+extern void LibGpu_GPU_dummy_8010B4AC(void);
 static inline void set_alarm(void)
 {
     D_80116584_gpuTimeout = func_80110F90(-1) + 0xF0;
@@ -46,7 +46,7 @@ s32 LoadImage2_8010B094(void *rect, void *p)
             return -1;
         }
     }
-    func_80111220(2, D_8010B4AC);
+    func_80111220(2, LibGpu_GPU_dummy_8010B4AC);
     D_80116440_gpuJtbPtr->dws(rect, p);
     return 0;
 }

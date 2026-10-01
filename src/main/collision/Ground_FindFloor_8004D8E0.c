@@ -44,7 +44,7 @@ extern s16 *D_800B8DB0_groundGrid;
 extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
 extern Result *D_800AF3C4_hitRecord;
-extern Plat *D_800AF3C8;
+extern Plat *D_800AF3C8_areaResult;
 extern s32 (*D_800AF260_groundShapes[])(s32, s16 *, Pos *, s32 *);
 
 extern void Ground_CountQuery_80071D80(void);
@@ -191,7 +191,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         if (D_800EC410_game.areaObj >= 0) {
             w = D_800EC410_game.roomObjs[D_800EC410_game.areaObj].kind & 0xF00;
             if (w == 0x400 || w == 0x500) {
-                d = D_800AF3C8->y - D_800AF3C8->sizeY;
+                d = D_800AF3C8_areaResult->y - D_800AF3C8_areaResult->sizeY;
                 if (d < best) {
                     bestObj = D_800EC410_game.areaObj;
                     best = d;

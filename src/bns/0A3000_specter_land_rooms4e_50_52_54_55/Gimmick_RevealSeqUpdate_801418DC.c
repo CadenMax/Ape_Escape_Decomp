@@ -5,14 +5,14 @@
 
 typedef struct Anim801418DC {
     u8 pad0[0x06]; // 0x00
-    s16 unk6; // 0x06
+    s16 timer;                          // frame counter of the sequence
     s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    u16 unkC; // 0x0C
-    u16 unkE; // 0x0E
-    u16 unk10; // 0x10
-    u16 unk12; // 0x12
-    s16 unk14; // 0x14
+    s16 duration;                       // length of the sequence in 2-frame units
+    u16 objIds01;                       // room objects 0 (high byte) and 1 (low byte) to reveal, 0xFF = none
+    u16 objIds23;                       // room objects 2 and 3 to reveal (high / low byte)
+    u16 objIds45;                       // room objects 4 and 5 to reveal (high / low byte)
+    u16 objIds67;                       // room objects 6 and 7 to reveal (high / low byte)
+    s16 interval;                       // frames between reveals / 2: duration / object count
 } Anim801418DC;
 
 extern Game D_800EC410_game;
@@ -24,19 +24,19 @@ s32 Gimmick_RevealSeqUpdate_801418DC(Anim801418DC *self) {
     s32 den;
     RoomObj *obj;
 
-    self->unk6++;
-    if (self->unk6 < self->unkA * 2) {
-        if (self->unk6 >= (self->unk14 / 2) * 2) {
-            ids[0] = self->unkC >> 8;
-            ids[1] = (u8)self->unkC;
-            ids[2] = self->unkE >> 8;
-            ids[3] = (u8)self->unkE;
-            ids[4] = self->unk10 >> 8;
-            ids[5] = (u8)self->unk10;
-            ids[6] = self->unk12 >> 8;
-            ids[7] = (u8)self->unk12;
-            num = self->unk6 - (self->unk14 / 2) * 2;
-            den = self->unk14 * 2;
+    self->timer++;
+    if (self->timer < self->duration * 2) {
+        if (self->timer >= (self->interval / 2) * 2) {
+            ids[0] = self->objIds01 >> 8;
+            ids[1] = (u8)self->objIds01;
+            ids[2] = self->objIds23 >> 8;
+            ids[3] = (u8)self->objIds23;
+            ids[4] = self->objIds45 >> 8;
+            ids[5] = (u8)self->objIds45;
+            ids[6] = self->objIds67 >> 8;
+            ids[7] = (u8)self->objIds67;
+            num = self->timer - (self->interval / 2) * 2;
+            den = self->interval * 2;
             if ((num % den) == 0) {
                 obj = &D_800EC410_game.roomObjs[ids[num / den]];
                 obj->flags = (obj->flags & 0xFFF0) | 2;

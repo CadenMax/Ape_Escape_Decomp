@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-extern GalaxyPlayer D_8013FC48[];
+extern GalaxyPlayer D_8013FC48_playersPl[];
 extern GalaxyBody D_8013FDB0_ships[];
 
 void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
@@ -10,7 +10,7 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
     GalaxyBody *ship;
 
     ship = &D_8013FDB0_ships[player];
-    st = &D_8013FC48[player];
+    st = &D_8013FC48_playersPl[player];
     if (st->lives <= 0) {
         st->state = 0;
         return;

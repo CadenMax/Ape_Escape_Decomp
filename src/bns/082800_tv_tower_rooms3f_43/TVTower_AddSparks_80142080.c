@@ -1,13 +1,13 @@
 #include "ctx.h"
 
 typedef struct Particle {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s8  unk8;
-    s8  unk9;
-    u8  unkA;
+    s16 x;                              // position
+    s16 y;                              // position
+    s16 z;                              // position
+    s16 vy;                             // y velocity (+3 per frame in the update)
+    s8  vx;                             // x velocity
+    s8  vz;                             // z velocity
+    u8  life;                           // frames left, 0 = free slot
     u8  unkB;
 } Particle;
 
@@ -27,21 +27,21 @@ void TVTower_AddSparks_80142080(u16 *pos, s32 count) {
 
     for (i = 0x3F; i >= 0; i--) {
         p = &D_80144858_shellSparks[i];
-        if (p->unkA == 0) {
+        if (p->life == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unkA = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
+            p->life = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk0 = x + ((D_800AE9D0_rand1 >> 8) - 0x80);
+            p->x = x + ((D_800AE9D0_rand1 >> 8) - 0x80);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk2 = y - ((D_800AE9D0_rand1 >> 8) - 0x80);
+            p->y = y - ((D_800AE9D0_rand1 >> 8) - 0x80);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk4 = z + ((D_800AE9D0_rand1 >> 8) - 0x80);
+            p->z = z + ((D_800AE9D0_rand1 >> 8) - 0x80);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk8 = ((s32)((D_800AE9D0_rand1 >> 8) - 0x80)) / 4;
+            p->vx = ((s32)((D_800AE9D0_rand1 >> 8) - 0x80)) / 4;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk6 = -((D_800AE9D0_rand1 >> 8) & 0x3F) - 8;
+            p->vy = -((D_800AE9D0_rand1 >> 8) & 0x3F) - 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk9 = ((s32)((D_800AE9D0_rand1 >> 8) - 0x80)) / 4;
+            p->vz = ((s32)((D_800AE9D0_rand1 >> 8) - 0x80)) / 4;
             if (--count == 0) {
                 break;
             }

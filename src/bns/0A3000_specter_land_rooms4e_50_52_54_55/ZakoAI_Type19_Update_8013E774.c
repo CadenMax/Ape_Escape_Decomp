@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } AnimEntry;
 
 extern void Zako_DisableCollision_80051E54(Zako *);
@@ -26,7 +26,7 @@ void ZakoAI_Type19_Update_8013E774(Zako *z) {
         z->shadowSize = 0;
         z->anim = 0;
         z->flags.w &= ~0x1000;
-        z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+        z->animFrame = ((AnimEntry *)z->animTable)[0].start;
         Zako_DisableCollision_80051E54(z);
         Zako_LoadModel_80052058(z, 0x84);
         z->scaleX = 0;
@@ -35,7 +35,7 @@ void ZakoAI_Type19_Update_8013E774(Zako *z) {
     if (z->monkeySignal == 1) {
         z->state = 2;
         z->anim = 1;
-        z->animFrame = ((AnimEntry *)z->animTable)[1].unk0;
+        z->animFrame = ((AnimEntry *)z->animTable)[1].start;
         Zako_EnableCollision_80051DEC(z);
         Zako_LoadModel_80052058(z, 0x84);
         Obj_PlaySE_80055424(z, 0x5C);
@@ -58,10 +58,10 @@ void ZakoAI_Type19_Update_8013E774(Zako *z) {
     goto done;
 
 case2:
-    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].unk2) {
+    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
         z->state = 3;
         z->anim = state;
-        z->animFrame = ((AnimEntry *)z->animTable)[2].unk0;
+        z->animFrame = ((AnimEntry *)z->animTable)[2].start;
         z->scaleX = 0x12C;
         ZakoAI_Type19_StartLoopSE_8013E674(z);
         ZakoAI_Type19_StartColumnFX_8013E6F8(z);
@@ -75,16 +75,16 @@ case3:
     }
     z->state = 4;
     z->anim = state;
-    z->animFrame = ((AnimEntry *)z->animTable)[3].unk0;
+    z->animFrame = ((AnimEntry *)z->animTable)[3].start;
     ZakoAI_Type19_StopLoopSE_8013E6B4(z);
     Obj_PlaySE_80055424(z, 0x5E);
     goto done;
 
 case4:
-    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].unk2) {
+    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
         z->state = 1;
         z->anim = 0;
-        z->animFrame = ((AnimEntry *)z->animTable)[0].unk0;
+        z->animFrame = ((AnimEntry *)z->animTable)[0].start;
         Zako_LoadModel_80052058(z, 0x19);
         Zako_DisableCollision_80051E54(z);
     }

@@ -17,7 +17,7 @@ extern s16 D_8013AF8E_fadeState;
 extern s16 D_8013AF90_fadeLevel;
 extern s16 D_8013AF94_pocketEnabled;
 extern s32 D_8013AFA0_carouselAngle;
-extern s16 D_80138388[];
+extern s16 MemCard_MenuPollThread_80138388[];
 
 extern s32 Save_LevelStatus_80096660(s32);
 extern s16 MemCard_TotalMonkeyCount_80137424(void);
@@ -59,6 +59,6 @@ s32 MemCard_MenuInit_8013730C(void) {
     D_8013AF90_fadeLevel = 0x1E;
     D_8013AF94_pocketEnabled = 0;
     MemCard_StartCheck_80137DC0(1);
-    MemCard_ThreadStart_80141A40(D_80138388);
+    MemCard_ThreadStart_80141A40(MemCard_MenuPollThread_80138388);
     return 0;
 }

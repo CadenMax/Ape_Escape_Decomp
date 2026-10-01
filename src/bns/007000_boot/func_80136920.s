@@ -35,18 +35,18 @@ func_80136920:
 	 addiu   $a0, $zero, 0xC
 	jal     func_80138520
 	 nop
-	lui     $a0, %hi(D_800A6D98)
-	lui     $a2, %hi(D_800A6D9C)
-	lw      $v0, %lo(D_800A6D98)($a0)
-	lw      $v1, %lo(D_800A6D9C)($a2)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	lui     $a2, %hi(D_800A6D9C_CD_cbready)
+	lw      $v0, %lo(D_800A6D98_CD_cbsync)($a0)
+	lw      $v1, %lo(D_800A6D9C_CD_cbready)($a2)
 	nop
 	or      $v0, $v0, $v1
 	beqz    $v0, .L801369A4
 	 addu    $a1, $a0, $zero
 	addu    $a0, $a2, $zero
 .L8013698C:
-	lw      $v0, %lo(D_800A6D98)($a1)
-	lw      $v1, %lo(D_800A6D9C)($a0)
+	lw      $v0, %lo(D_800A6D98_CD_cbsync)($a1)
+	lw      $v1, %lo(D_800A6D9C_CD_cbready)($a0)
 	nop
 	or      $v0, $v0, $v1
 	bnez    $v0, .L8013698C
@@ -71,8 +71,8 @@ func_80136920:
 	bnez    $t6, .L801369CC
 	 nop
 	addu    $a2, $zero, $zero
-	lui     $v0, %hi(D_800F4410)
-	addiu   $t1, $v0, %lo(D_800F4410)
+	lui     $v0, %hi(D_800F4410_gameHi)
+	addiu   $t1, $v0, %lo(D_800F4410_gameHi)
 	addiu   $t0, $zero, 0x1
 	lui     $v0, %hi(D_80136B70)
 	addiu   $a3, $v0, %lo(D_80136B70)

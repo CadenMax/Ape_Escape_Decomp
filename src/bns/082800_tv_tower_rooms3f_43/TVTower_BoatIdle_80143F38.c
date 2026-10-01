@@ -4,9 +4,9 @@
 
 typedef struct HwStruct {
     u16 unk00[5];
-    u16 unk0A;
+    u16 y;                              // area box y (Room_AreaAt output +0xA)
     s16 unk0C[2];
-    s16 unk10;
+    s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwStruct;
 
 extern StageObj *D_800B4E84_stageObj;
@@ -34,7 +34,7 @@ void TVTower_BoatIdle_80143F38(void) {
     ground = (s16) Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
     if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;
-        base = (s16) hw->unk0A - hw->unk10;
+        base = (s16) hw->y - hw->sizeY;
         if ((actor->posY - base) < 0x21) {
             newY = base + 0x20;
         } else {

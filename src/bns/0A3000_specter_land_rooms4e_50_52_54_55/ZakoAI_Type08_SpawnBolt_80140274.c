@@ -5,9 +5,9 @@ typedef struct Blk8 {
 } Blk8;
 
 typedef struct Ent {
-    Blk8 unk0;
-    Blk8 unk8;
-    s32 unk10;
+    Blk8 start;                         // bolt start point
+    Blk8 end;                           // bolt end point
+    s32 timer;                          // frames left to draw
 } Ent;
 
 extern Ent D_80144AD0_type08Bolts[];
@@ -20,8 +20,8 @@ void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *vel) {
     idx = ZakoAI_Type08_FindFreeBolt_80140238();
     if (idx != -1) {
         bolt = (Ent *)((u8 *)D_80144AD0_type08Bolts + idx * sizeof(Ent));
-        bolt->unk0 = *pos;
-        bolt->unk8 = *vel;
-        bolt->unk10 = 3;
+        bolt->start = *pos;
+        bolt->end = *vel;
+        bolt->timer = 3;
     }
 }

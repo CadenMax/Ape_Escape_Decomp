@@ -3,7 +3,7 @@
 #include "roomobj.h"
 
 typedef struct {
-    short field0, state, object, counter;
+    short type, state, object, counter; // 0x00 SpawnEntry.type
     short entries[4];
 } Task;
 

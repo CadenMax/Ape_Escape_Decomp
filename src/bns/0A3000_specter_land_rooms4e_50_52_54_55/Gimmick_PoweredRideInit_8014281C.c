@@ -5,14 +5,14 @@
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 state;                          // 0x02 SpawnEntry.state; 3 when the watched entry is already 1, else 0
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 powers the ride and sets D_800AFB04_poweredRideFlag
     s16 unkA;
     s16 unkC;
     s16 unkE;
-    s16 unk10;
+    s16 hideEntry;                      // spawn entry whose room object is hidden (flag 0x8000, model areaMask 0) at init when already powered
 } Arg;
 
 extern Game D_800EC410_game;
@@ -26,14 +26,14 @@ s32 Gimmick_PoweredRideInit_8014281C(Arg *self) {
     s32 state;
     s32 idx;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e = &D_800EC410_game.spawnEntries[self->unk8];
+    e = &D_800EC410_game.spawnEntries[self->watchEntry];
     state = e->state;
     if (state == 1) {
-        self->unk2 = 3;
+        self->state = 3;
         D_800AFB04_poweredRideFlag = state;
-        e = &D_800EC410_game.spawnEntries[self->unk10];
+        e = &D_800EC410_game.spawnEntries[self->hideEntry];
         switchObj = &D_800EC410_game.roomObjs[e->roomObj];
         idx = switchObj->model;
         switchObj->flags |= 0x8000;
@@ -41,7 +41,7 @@ s32 Gimmick_PoweredRideInit_8014281C(Arg *self) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
     } else {
-        self->unk2 = 0;
+        self->state = 0;
         D_800AFB04_poweredRideFlag = 0;
     }
     self->unk6 = 0;

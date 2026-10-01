@@ -41,7 +41,7 @@ extern Game D_800EC410_game;
 extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B090_script[];
 extern u8 D_8013B1D0_scriptRace[];
-extern u8 D_8013B130[];
+extern u8 D_8013B130_scriptNotCleared[];
 extern Unk8013AEE4 D_8013AEE4_screenLoadList;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
@@ -115,7 +115,7 @@ s32 Briefing_Screen_801375B4(void) {
             D_8013B9D8_textCursor.pc = (u16 *)D_8013B090_script;
         } else {
             D_8013AEE4_screenLoadList.unk10 = 0x27;
-            D_8013B9D8_textCursor.pc = (u16 *)D_8013B130;
+            D_8013B9D8_textCursor.pc = (u16 *)D_8013B130_scriptNotCleared;
         }
         break;
     default:

@@ -2,18 +2,18 @@
 #include "zako.h"
 
 typedef struct EntityB {
-    u16 unk00; // 0x00
+    u16 x;                              // CollisionShape.x (low half)
     u16 unk02; // 0x02
-    u16 unk04; // 0x04
+    u16 y;                              // CollisionShape.y (low half)
     u16 unk06; // 0x06
-    u16 unk08; // 0x08
+    u16 z;                              // CollisionShape.z (low half)
     u8 pad0A[0x24 - 0x0A]; // 0x0A
     s16 unk24; // 0x24
     u16 unk26; // 0x26
 } EntityB;
 
 typedef struct AnimEntry {
-    u16 unk00; // 0x00
+    u16 start;                          // first frame of the animation
     u16 unk02; // 0x02
 } AnimEntry;
 
@@ -31,12 +31,12 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
         if ((shape->unk24 & 0xFF00) == 0x800) {
             z->prevAnim = z->anim;
             z->anim = z->hitAnim;
-            z->animFrame = ((AnimEntry *)z->animTable)[z->anim].unk00;
+            z->animFrame = ((AnimEntry *)z->animTable)[z->anim].start;
             Zako_TakeHit_80052600(z);
             Zako_PlayHitFX_80052884(z);
             return;
         }
         Obj_PlaySE_80055424(z, 0x67);
-        Zako_SpawnDeflectSparks_8005746C(z, (s16) (shape->unk00 - z->posX), (s16) (z->posY - shape->unk04), (s16) (shape->unk08 - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (s16) (shape->x - z->posX), (s16) (z->posY - shape->y), (s16) (shape->z - z->posZ));
     }
 }

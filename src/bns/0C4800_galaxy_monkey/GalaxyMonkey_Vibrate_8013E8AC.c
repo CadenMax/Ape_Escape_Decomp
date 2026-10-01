@@ -1,10 +1,10 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-extern GalaxyPlayer D_8013FC48[];
+extern GalaxyPlayer D_8013FC48_playersPl[];
 
 void GalaxyMonkey_Vibrate_8013E8AC(s32 player, s32 motor, u8 power, s16 time) {
-    GalaxyPlayer *entry = &D_8013FC48[player];
+    GalaxyPlayer *entry = &D_8013FC48_playersPl[player];
 
     if (entry->vibration != 0) {
         switch (motor) {

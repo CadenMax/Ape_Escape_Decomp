@@ -3,15 +3,15 @@
 #include "roomobj.h"
 
 typedef struct Entity {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 watchEntry;                     // spawn entry whose count is compared with threshold
+    s16 threshold;                      // the count must exceed this
+    s16 eventCam;                       // event camera number + 1 (0 = none)
+    s16 target1;                        // first spawn entry triggered
+    s16 target2;                        // second spawn entry triggered
 } Entity;
 
 extern Game D_800EC410_game;
@@ -27,8 +27,8 @@ s32 Gimmick_TriggerOnCountUpdate_8013EE2C(Entity *g) {
             if (t == 0) {
                 SpawnEntry *e;
 
-                e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + g->unk8 * sizeof(SpawnEntry));
-                if (e->count > g->unkA) {
+                e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + g->watchEntry * sizeof(SpawnEntry));
+                if (e->count > g->threshold) {
                     if (D_800EC410_game.playerMode == 8) {
                         g->state = 1;
                     }
@@ -37,10 +37,10 @@ s32 Gimmick_TriggerOnCountUpdate_8013EE2C(Entity *g) {
         }
     } else {
         if (D_800EC410_game.playerMode == 0) {
-            Gimmick_Trigger_8008FD10(g->unkE, g);
-            Gimmick_Trigger_8008FD10(g->unk10, g);
-            if (g->unkC > 0) {
-                EventCam_Start_8004D3BC(g->unkC - 1);
+            Gimmick_Trigger_8008FD10(g->target1, g);
+            Gimmick_Trigger_8008FD10(g->target2, g);
+            if (g->eventCam > 0) {
+                EventCam_Start_8004D3BC(g->eventCam - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
             g->state = 2;

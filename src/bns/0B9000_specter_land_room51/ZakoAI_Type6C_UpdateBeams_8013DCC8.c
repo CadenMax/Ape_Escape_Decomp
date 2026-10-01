@@ -23,7 +23,7 @@ typedef struct {
 } Spark;
 
 extern Spark D_8013FB90_beams[];
-extern u8 D_800B1D08[];
+extern u8 D_800B1D08_ringTemplate1[];
 extern u8 D_8013F990_beamTexture[];
 
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
@@ -57,7 +57,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->unk1E = 0;
             e->unk1A = 0xC;
             Effect_Spawn_80069918(0x114, &e->b);
-            Effect_SpawnRings_800702E4(&e->b, D_800B1D08, 1, 0, e->vel);
+            Effect_SpawnRings_800702E4(&e->b, D_800B1D08_ringTemplate1, 1, 0, e->vel);
             Camera_Shake_80048A20(0);
             Obj_PlaySE_80055424(e->unk14, e->unk2C);
             break;
@@ -77,7 +77,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 e->state = 3;
                 e->timer = e->unk1E;
                 Effect_Spawn_80069918(0x114, &e->a);
-                Effect_SpawnRings_800702E4(&e->a, D_800B1D08, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&e->a, D_800B1D08_ringTemplate1, 1, 0, 0);
             } else {
                 ZakoAI_Type6C_BeamHitSphere_8013DB34(e, e->unk14, 0x80, 0x200);
             }

@@ -4,15 +4,15 @@
 
 typedef struct UnkB {
     u8 unk00[0x16];
-    s16 unk16;
+    s16 count;                          // 0x16 SpawnEntry.count
 } UnkB;
 
 typedef struct Actor {
     u8 unk00[2];
-    s16 unk02;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 count reached, 2 done
     u8 unk04[4];
-    s16 unk08;
-    s16 unk0A;
+    s16 watchEntry;                     // spawn entry whose count is compared with threshold
+    s16 threshold;                      // count at which the camera zones are disabled
 } Actor;
 
 extern Game D_800EC410_game;
@@ -21,18 +21,18 @@ extern void Camera_DisableAllZones_8004BD2C(void);
 s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
     UnkB *e;
 
-    switch (p->unk02) {
+    switch (p->state) {
     case 0:
-        e = (UnkB *)((u8 *)D_800EC410_game.spawnEntries + p->unk08 * 0x18);
-        if (e->unk16 >= p->unk0A) {
+        e = (UnkB *)((u8 *)D_800EC410_game.spawnEntries + p->watchEntry * 0x18);
+        if (e->count >= p->threshold) {
             if (D_800EC410_game.playerMode == 8) {
-                p->unk02 = 1;
+                p->state = 1;
             }
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            p->unk02 = 2;
+            p->state = 2;
             Camera_DisableAllZones_8004BD2C();
         }
         break;

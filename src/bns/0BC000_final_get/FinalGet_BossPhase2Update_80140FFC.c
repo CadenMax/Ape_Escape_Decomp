@@ -7,7 +7,7 @@ extern FinalGetBoss D_80142338_boss;
 extern FinalGetCtl D_80142320_bossCtl;
 extern u8 D_80142321_bossState;
 extern u8 D_80142322_orbLaunchSE;
-extern u8 D_80142323;
+extern u8 D_80142323_drawDefeated;
 extern SVECTOR D_80142318_bossCenterP2;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
@@ -88,7 +88,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         }
     }
     if (o->undefeated == 0) {
-        if (D_80142323 != 0) {
+        if (D_80142323_drawDefeated != 0) {
             if ((*(u32 *)&o->anim & 0xFFFFFF) == 5) {
                 FinalGet_SetBossAnim_8013F3A4(o, 6);
             }

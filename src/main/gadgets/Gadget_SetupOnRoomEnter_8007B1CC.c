@@ -7,7 +7,7 @@ extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern SwimState D_800F5290_swim;
 extern s8 D_800EC392_heldGadget;
-extern u8 D_800F5283;
+extern u8 D_800F5283_gadgetShown;
 extern void Gadget_SaveLoadout_8007CA38(void);
 extern void Gadget_RestoreLoadout_8007CA70(void);
 extern s32 Gadget_PresetForRoom_8007B024(s32);
@@ -70,7 +70,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     D_800EC392_heldGadget = 9;
     D_800F5290_swim.voice = -1;
     D_800F5290_swim.voiceSe = -1;
-    D_800F5283 = 1;
+    D_800F5283_gadgetShown = 1;
     Gadget_Switch_8007ACC4(r, -1);
     Hud_ResetGadgetCursor_80081A10();
 }

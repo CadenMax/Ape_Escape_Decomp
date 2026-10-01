@@ -8,10 +8,10 @@ typedef struct Eff {
     VECTOR pos;
     u8 pad10[8];
     SVECTOR rot;
-    s16 unk20;
+    s16 radius;                         // 0x20 CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 CollisionShape.flags
 } Eff;
 
 extern Game D_800EC410_game;
@@ -84,9 +84,9 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *self) {
                             e->pos.vx = pos.vx;
                             e->pos.vy = pos.vy;
                             e->pos.vz = pos.vz;
-                            e->unk20 = 0x80;
+                            e->radius = 0x80;
                             e->unk24 = 0x401;
-                            e->unk26 = 0x202;
+                            e->flags = 0x202;
                             Collision_Set_80071EA4(6, e, 0);
                         }
                     }

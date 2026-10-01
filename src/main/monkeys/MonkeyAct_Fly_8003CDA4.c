@@ -19,8 +19,8 @@ extern u32 D_800AEC40_monkeyClock;
 extern s8 D_800AECE8_flyChaseMode[];
 extern s8 D_800AECEC_flyOrbitDir[];
 extern s16 D_800AECE0_monkeyFlyAttack[];
-extern s16 D_800B8D60;
-extern s16 D_800B8D62;
+extern s16 D_800B8D60_flyMonkeyLastX;
+extern s16 D_800B8D62_flyMonkeyLastZ;
 
 extern void Monkey_SpawnSpark_80039118(void);
 extern u16 Monkey_Rand_80032E50(void);
@@ -204,6 +204,6 @@ void MonkeyAct_Fly_8003CDA4(void) {
         }
     }
 end:
-    D_800B8D60 = D_800B4DC8_curMonkey->posX;
-    D_800B8D62 = D_800B4DC8_curMonkey->posZ;
+    D_800B8D60_flyMonkeyLastX = D_800B4DC8_curMonkey->posX;
+    D_800B8D62_flyMonkeyLastZ = D_800B4DC8_curMonkey->posZ;
 }

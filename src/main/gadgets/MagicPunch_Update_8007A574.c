@@ -30,7 +30,7 @@ typedef struct Scratch {
 
 extern SVECTOR D_800A5FD0;
 extern Gadgets D_800F51E0_gadgets;
-extern s16 D_800F51E6;
+extern s16 D_800F51E6_punchReach;
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
 extern u16 D_800E555A_padRightState;
@@ -38,7 +38,7 @@ extern u16 D_800E5562_padRightMag;
 extern u16 D_800EC2FE_playerState;
 extern s32 D_800EC310_playerStateFlags;
 extern s32 D_800F4EF4;
-extern MATRIX D_800F4810;
+extern MATRIX D_800F4810_poseMat1;
 
 extern void Player_SetState_80064268(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -173,10 +173,10 @@ void MagicPunch_Update_8007A574(void) {
         Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
         sc->m.t[1] = 0x20;
-        func_8002FF70(&D_800F4810, mm, mm);
-        MagicPunch_Draw_8007CB40(mm, D_800F51E6, 1);
+        func_8002FF70(&D_800F4810_poseMat1, mm, mm);
+        MagicPunch_Draw_8007CB40(mm, D_800F51E6_punchReach, 1);
     } else {
-        MagicPunch_Draw_8007CB40(&D_800F4810, D_800F51E6, 1);
+        MagicPunch_Draw_8007CB40(&D_800F4810_poseMat1, D_800F51E6_punchReach, 1);
     }
     p = &D_800F51E0_gadgets;
     if (p->u.magicPunch.state == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {

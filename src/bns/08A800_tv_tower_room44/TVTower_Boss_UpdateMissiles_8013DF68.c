@@ -9,7 +9,7 @@ extern TVBossCtl D_80143EF8_bossCtl;
 extern u16 D_800AE9D0_rand1;
 extern VECTOR T_80143250;
 extern u8 D_800E7980_viewMatrix[];
-extern u8 D_800F4D00[];
+extern u8 D_800F4D00_itemModel1[];
 extern u8 D_800E7DC0_projVerts[];
 extern Game D_800EC410_game;
 
@@ -111,8 +111,8 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
             m.t[1] = p->pos.vy;
             m.t[2] = p->pos.vz;
             func_8002FF70(D_800E7980_viewMatrix, &m, &m);
-            Model_ProjectRigid_800161E0(D_800F4D00, &m, D_800E7DC0_projVerts);
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D00);
+            Model_ProjectRigid_800161E0(D_800F4D00_itemModel1, &m, D_800E7DC0_projVerts);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D00_itemModel1);
         }
     }
 }

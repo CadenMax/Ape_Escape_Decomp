@@ -5,12 +5,12 @@
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // fade frame counter in state 1
+    s16 watchEntry;                     // spawn entry whose state 1 starts the fade (event camera 0, loop SE 0x66 stopped)
     u8 padA[0xC];
-    s16 unk16;
+    s16 loopSE;                         // handle of loop SE 0x66
 } Ctrl;
 
 typedef struct {
@@ -22,10 +22,10 @@ typedef struct {
     s32 x, y, z;
     u8 padC[0xC];
     SVECTOR rot;
-    s16 unk20;
+    s16 radius;                         // 0x20 CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 CollisionShape.flags
 } Eff;
 
 extern Game D_800EC410_game;
@@ -51,16 +51,16 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
     SpawnEntry *u;
     s32 i;
 
-    sp = &D_800EC410_game.roomObjs[p->unk4];
-    switch (p->unk2) {
+    sp = &D_800EC410_game.roomObjs[p->roomObj];
+    switch (p->state) {
     case 0:
-        u = &D_800EC410_game.spawnEntries[p->unk8];
+        u = &D_800EC410_game.spawnEntries[p->watchEntry];
         if (u->state == 1) {
-            p->unk2 = 1;
-            p->unk6 = 0;
+            p->state = 1;
+            p->timer = 0;
             EventCam_Start_8004D3BC(0);
             D_800EC410_game.freezeFlags = 7;
-            Sound_StopSE_80088144(0x66, p->unk16);
+            Sound_StopSE_80088144(0x66, p->loopSE);
         }
         a.vz = b.vz = sp->z;
         a.vy = b.vy = sp->y - sp->sizeY + 0x80;
@@ -71,7 +71,7 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
-        Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1800, &s);
+        Sound_SetSEPosVolume_80087C0C(0x66, p->loopSE, 0x1800, &s);
         if (((D_800EC2C4_playerPosX - sp->x) < 0 ? -(D_800EC2C4_playerPosX - sp->x) : (D_800EC2C4_playerPosX - sp->x)) <= sp->sizeX &&
             ((D_800EC2CC_playerPosZ - sp->z) < 0 ? -(D_800EC2CC_playerPosZ - sp->z) : (D_800EC2CC_playerPosZ - sp->z)) <= sp->sizeZ) {
             s.rot.vy = 0;
@@ -86,23 +86,23 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
                 e->x = s.x;
                 e->y = s.y;
                 e->z = s.z;
-                e->unk20 = 0x80;
+                e->radius = 0x80;
                 e->unk24 = 0x401;
-                e->unk26 = 0x202;
+                e->flags = 0x202;
                 Collision_Set_80071EA4(6, e, 0);
             }
         }
         break;
     case 1:
-        if (++p->unk6 > 0x48) {
-            p->unk6 = 0;
-            p->unk2 = 2;
+        if (++p->timer > 0x48) {
+            p->timer = 0;
+            p->state = 2;
             break;
         }
-        if (p->unk6 % 9 == 0) {
+        if (p->timer % 9 == 0) {
             Sound_PlaySE_800878D0(0x75);
         }
-        for (i = 0; i < 8 - p->unk6 / 9; i++) {
+        for (i = 0; i < 8 - p->timer / 9; i++) {
             a.vx = b.vx = 0x800;
             a.vz = -0x600;
             b.vz = -0xA00;

@@ -21,12 +21,12 @@ func_80138520:
 	jal     func_8002431C
 	 move    $a2, $zero
 	lw      $ra, 0x0($sp)
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	sw      $zero, 0x0($a0)
 .L80138544:
-	lui     $a0, %hi(D_800A6D9C)
-	addiu   $a0, $a0, %lo(D_800A6D9C)
+	lui     $a0, %hi(D_800A6D9C_CD_cbready)
+	addiu   $a0, $a0, %lo(D_800A6D9C_CD_cbready)
 	lui     $a1, %hi(D_80138568)
 	addiu   $a1, $a1, %lo(D_80138568)
 	sw      $a1, 0x0($a0)
@@ -36,8 +36,8 @@ func_80138520:
 	 nop
 .globl	T_80138568
 T_80138568:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	lui     $a1, %hi(D_801385D4)
 	addiu   $a1, $a1, %lo(D_801385D4)
 	sw      $a1, 0x0($a0)
@@ -47,8 +47,8 @@ T_80138568:
 	 nop
 .globl	T_8013858C
 T_8013858C:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	lui     $a1, %hi(D_80138654)
 	addiu   $a1, $a1, %lo(D_80138654)
 	sw      $a1, 0x0($a0)
@@ -58,8 +58,8 @@ T_8013858C:
 	 nop
 .globl	T_801385B0
 T_801385B0:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	lui     $a1, %hi(D_801386C0)
 	addiu   $a1, $a1, %lo(D_801386C0)
 	sw      $a1, 0x0($a0)
@@ -69,8 +69,8 @@ T_801385B0:
 	 nop
 .globl	T_801385D4
 T_801385D4:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	sw      $zero, 0x0($a0)
 	mfc0    $a0, $9
 	lw      $a2, 0x4($a1)
@@ -97,16 +97,16 @@ T_801385D4:
 	lui     $a0, %hi(T_8013858C)
 	addiu   $a0, $a0, %lo(T_8013858C)
 .L80138640:
-	lui     $a1, %hi(D_800A6D9C)
-	addiu   $a1, $a1, %lo(D_800A6D9C)
+	lui     $a1, %hi(D_800A6D9C_CD_cbready)
+	addiu   $a1, $a1, %lo(D_800A6D9C_CD_cbready)
 	sw      $a0, 0x0($a1)
 .L8013864C:
 	jr      $ra
 	 nop
 .globl	T_80138654
 T_80138654:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	sw      $zero, 0x0($a0)
 	mfc0    $a0, $9
 	lw      $a2, 0x4($a1)
@@ -128,15 +128,15 @@ T_80138654:
 	nop
 	lui     $a0, %hi(T_801385B0)
 	addiu   $a0, $a0, %lo(T_801385B0)
-	lui     $a1, %hi(D_800A6D9C)
-	addiu   $a1, $a1, %lo(D_800A6D9C)
+	lui     $a1, %hi(D_800A6D9C_CD_cbready)
+	addiu   $a1, $a1, %lo(D_800A6D9C_CD_cbready)
 	sw      $a0, 0x0($a1)
 	jr      $ra
 	 nop
 .globl	T_801386C0
 T_801386C0:
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	sw      $zero, 0x0($a0)
 	mfc0    $a0, $9
 	lw      $a2, 0x4($a1)
@@ -169,13 +169,13 @@ T_801386C0:
 	nop
 	bnez    $a2, .L80138544
 	 nop
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	lui     $a1, %hi(D_80138770)
 	addiu   $a1, $a1, %lo(D_80138770)
 	sw      $a1, 0x0($a0)
-	lui     $a0, %hi(D_800A6D9C)
-	addiu   $a0, $a0, %lo(D_800A6D9C)
+	lui     $a0, %hi(D_800A6D9C_CD_cbready)
+	addiu   $a0, $a0, %lo(D_800A6D9C_CD_cbready)
 	sw      $zero, 0x0($a0)
 	ori     $a0, $zero, 0x1A
 	move    $a1, $zero
@@ -184,8 +184,8 @@ T_801386C0:
 .globl	T_80138770
 T_80138770:
 	lb      $a3, 0x0($a1)
-	lui     $a0, %hi(D_800A6D98)
-	addiu   $a0, $a0, %lo(D_800A6D98)
+	lui     $a0, %hi(D_800A6D98_CD_cbsync)
+	addiu   $a0, $a0, %lo(D_800A6D98_CD_cbsync)
 	sw      $zero, 0x0($a0)
 	mfc0    $a2, $3
 	lb      $a0, 0x4($a1)

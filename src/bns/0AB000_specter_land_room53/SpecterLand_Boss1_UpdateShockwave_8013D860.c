@@ -13,7 +13,7 @@ typedef struct {
 extern Boss1Shockwave D_80140900_shockwave;
 extern MATRIX D_800B1C90_rotX90Matrix;
 extern u16 D_800AE9D0_rand1;
-extern s32 D_801408C4;
+extern s32 D_801408C4_lockOnWait;
 extern u8 D_80140394_fxScripts[];
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -61,7 +61,7 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
             b->m = D_800B1C90_rotX90Matrix;
             Camera_Shake_80048A20(1);
             SpecterLand_Boss1_ClearLockOns_8013E8C0();
-            D_801408C4 = 0x3C;
+            D_801408C4_lockOnWait = 0x3C;
             Sound_PlaySE_800878D0(0x94);
             Sound_PlaySE_800878D0(0x95);
         } else {

@@ -6,11 +6,11 @@
 // new gadget, so the per-gadget views overlap in `u`. Gadget ids: 0 Stun Club, 1 Time Net,
 // 2 Monkey Radar, 3 Slingshot, 4 Dash Hoop, 5 Magic Punch, 6 Propeller, 7 RC Car.
 // Several fields are also reached through absolute aliases, which stay as they are:
-// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkL, u.stunClub.mat), D_800F51E6 = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
-// D_800F51EC/F4 = u.slingshot.forkR/pouch, D_800F5204 = u.slingshot.pouchSet,
-// D_800F5224 = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240 = netPos.vx,
-// D_800F526B = buttons[3], D_800F527C = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,
-// D_800F5283 = shown, D_800F5284 = owned. Evidence: docs/gadgets.md.
+// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkL, u.stunClub.mat), D_800F51E6_punchReach = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
+// D_800F51EC_slingForkR/F4 = u.slingshot.forkR/pouch, D_800F5204_slingPouchSet = u.slingshot.pouchSet,
+// D_800F5224_clubSpinHold = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240_netPosX = netPos.vx,
+// D_800F526B_gadgetButtonCross = buttons[3], D_800F527C_ammoPanelIn = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,
+// D_800F5283_gadgetShown = shown, D_800F5284_gadgetsOwned = owned. Evidence: docs/gadgets.md.
 
 struct Monkey;
 
@@ -113,7 +113,7 @@ typedef struct RigidModelHdr {
 // 8 D_800EC1A0_waterNetModel, 9 the Stun Club's stretched part (StunClub_DrawModel), 10 D_800EC1C0_magicPunchFistModel,
 // 11 D_800EC1D0_rcCarModel, 12 the dash shield (the help text's name, PAL .bin 0x298F8E / 0xC9E44: drawn by
 // DashHoop_Draw_80098EAC only while u.dashHoop.dashing = 1, spun by the frame counter and scaled by
-// (charge << 2) + 0x1000), 13 D_800EC1F0_waterNetShotModel. Also D_800EC130 / D_800EC13C = [1] / [1].verts,
+// (charge << 2) + 0x1000), 13 D_800EC1F0_waterNetShotModel. Also D_800EC130_timeNetModel / D_800EC13C_timeNetVerts = [1] / [1].verts,
 // D_800EC140_radarModel, D_800EC150_slingshotModel, D_800EC160_dashHoopModel, D_800EC170_magicPunchArmModel,
 // D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
 typedef struct GadgetModel {

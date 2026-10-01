@@ -52,7 +52,7 @@ typedef struct {
 
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
-extern u32 D_80159940[];
+extern u32 D_80159940_terrainFogRow64[];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE60_terrainPrimIdx;
 extern u32 *D_800BCE50_terrainPrims;
@@ -140,10 +140,10 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pk->xy1 = *(u32 *)&e[1].sx;
                 pk->xy2 = *(u32 *)&e[3].sx;
                 pk->xy3 = *(u32 *)&e[4].sx;
-                pk->rgb0 = D_80159940[row0[xi & 0xFF]];
-                pk->rgb1 = D_80159940[row0[(xi + 4) & 0xFF]];
-                pk->rgb2 = D_80159940[row1[xi & 0xFF]];
-                pk->rgb3 = D_80159940[row1[(xi + 4) & 0xFF]];
+                pk->rgb0 = D_80159940_terrainFogRow64[row0[xi & 0xFF]];
+                pk->rgb1 = D_80159940_terrainFogRow64[row0[(xi + 4) & 0xFF]];
+                pk->rgb2 = D_80159940_terrainFogRow64[row1[xi & 0xFF]];
+                pk->rgb3 = D_80159940_terrainFogRow64[row1[(xi + 4) & 0xFF]];
                 pk->clut = 0x7827;
                 pk->tpage = 0x15;
                 uv = (i << 3) | ((j << 11) + 0x88);
@@ -179,9 +179,9 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->xy0 = *(u32 *)&e[0].sx;
             pt->xy1 = *(u32 *)&e[1].sx;
             pt->xy2 = *(u32 *)&e[2].sx;
-            *(u32 *)&pt->r0 = D_80159940[row0[(x + 0x80) & 0xFF]];
-            pt->rgb1 = D_80159940[row0[(x + 0x84) & 0xFF]];
-            pt->rgb2 = D_80159940[row0[(x + 0x88) & 0xFF]];
+            *(u32 *)&pt->r0 = D_80159940_terrainFogRow64[row0[(x + 0x80) & 0xFF]];
+            pt->rgb1 = D_80159940_terrainFogRow64[row0[(x + 0x84) & 0xFF]];
+            pt->rgb2 = D_80159940_terrainFogRow64[row0[(x + 0x88) & 0xFF]];
             pt->clut = 0x7827;
             pt->tpage = 0x15;
             pt->uv0 = 0x88;
@@ -211,9 +211,9 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->xy0 = *(u32 *)&e[0].sx;
             pt->xy1 = *(u32 *)&e[3].sx;
             pt->xy2 = *(u32 *)&e[6].sx;
-            *(u32 *)&pt->r0 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x80) & 0xFF) << 8))];
-            pt->rgb1 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x84) & 0xFF) << 8))];
-            pt->rgb2 = D_80159940[*(u8 *)((u32)row0 + (((y + 0x88) & 0xFF) << 8))];
+            *(u32 *)&pt->r0 = D_80159940_terrainFogRow64[*(u8 *)((u32)row0 + (((y + 0x80) & 0xFF) << 8))];
+            pt->rgb1 = D_80159940_terrainFogRow64[*(u8 *)((u32)row0 + (((y + 0x84) & 0xFF) << 8))];
+            pt->rgb2 = D_80159940_terrainFogRow64[*(u8 *)((u32)row0 + (((y + 0x88) & 0xFF) << 8))];
             pt->clut = 0x7827;
             pt->tpage = 0x15;
             pt->uv0 = 0x88;

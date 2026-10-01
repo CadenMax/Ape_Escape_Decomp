@@ -14,7 +14,7 @@ typedef struct Unk20 {
 } Unk20;
 
 extern Unk20 D_800E7980_viewMatrix;
-extern Unk20 D_800E9D40[];
+extern Unk20 D_800E9D40_boneMat1[];
 
 extern void Cutscene_BuildMatrix_801396E4(Unk20 *, s16 *, s32);
 extern void func_8002FF70(Unk20 *, Unk20 *, Unk20 *);
@@ -25,8 +25,8 @@ void Cutscene_SetBoneMatrices_801397B8(s16 *bones, Arg1 *obj, s32 hasScale) {
     s32 n = hasScale * 3 + 6;
 
     for (i = 0; i < obj->unk0->unk4; i++, bones += n) {
-        Cutscene_BuildMatrix_801396E4(&D_800E9D40[i], bones, hasScale);
-        func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D40[i], &D_800E9D40[i]);
+        Cutscene_BuildMatrix_801396E4(&D_800E9D40_boneMat1[i], bones, hasScale);
+        func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D40_boneMat1[i], &D_800E9D40_boneMat1[i]);
     }
     Model_ProjectVerts_80016A80(obj);
 }

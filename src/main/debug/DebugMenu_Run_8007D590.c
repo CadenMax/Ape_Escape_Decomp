@@ -99,7 +99,7 @@ extern s8 D_800A6194_strFmtColour3SNl[];
 extern s8 D_800A619C_strFmtSNl[];
 extern s8 D_800A61A0_strFmtS5DNl[];
 extern Item D_800B22B0[];
-extern s32 D_800F4D10[];
+extern s32 D_800F4D10_itemModel2[];
 extern s32 D_800E7DC0_projVerts[];
 
 extern void Pad_Update_80013254(s32);
@@ -569,8 +569,8 @@ void DebugMenu_Run_8007D590(void) {
                 m.t[2] = 0x180;
                 vv.vx = vv.vy = vv.vz = win->unk1C;
                 func_80030E80(&m, &vv);
-                Model_ProjectRigid_800161E0(D_800F4D10, &m, D_800E7DC0_projVerts);
-                Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10);
+                Model_ProjectRigid_800161E0(D_800F4D10_itemModel2, &m, D_800E7DC0_projVerts);
+                Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10_itemModel2);
             }
             G4->len = 8;
             G4->code = 0x38;

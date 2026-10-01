@@ -10,7 +10,7 @@ typedef struct Entry {
 
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern s32 D_800EC2D8;
+extern s32 D_800EC2D8_playerMoveZ;
 extern s32 D_80143168_type4EHitCooldown;
 extern s32 D_80143164_type4EAttackSide;
 extern s32 D_80143160_type4EPartHits;
@@ -46,7 +46,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             D_800EC2A0_player.moveX = -z->unkA8 / 2;
             D_800EC2A0_player.moveZ = -z->unkA8 / 2 - 10;
         } else {
-            D_800EC2D8 = z->unkA8;
+            D_800EC2D8_playerMoveZ = z->unkA8;
         }
         if (z->unkA8 == 0) {
             if (z->loopSE != -1) {

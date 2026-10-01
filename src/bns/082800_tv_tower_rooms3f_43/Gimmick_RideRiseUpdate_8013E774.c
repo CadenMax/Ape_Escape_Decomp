@@ -5,16 +5,16 @@
 #include "roomobj.h"
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10[3];
-    s16 unk16;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames before it returns after Spike leaves
+    s16 linked;                         // linked spawn entry (-1 = none): ridden chain test and carried entry
+    s16 rideLimit;                      // largest y offset from baseY while ridden
+    s16 returnStep;                     // subtracted from y per frame on the way back (half in state 4)
+    s16 rideStep;                       // added to y (and Spike's moveY) per frame while ridden
+    s16 prevPos[3];                     // room object position last carried (Gimmick_CarryLinked prevPos)
+    s16 watchEntry;                     // spawn entry whose state 1 sends it back to baseY
 } Arg;
 
 extern Game D_800EC410_game;
@@ -38,31 +38,31 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
     if (D_800EC410_game.spawnEntries[18].state == 1) {
         return 0;
     }
-    obj = &D_800EC410_game.roomObjs[g->unk4];
-    e = &D_800EC410_game.spawnEntries[g->unk16];
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
+    e = &D_800EC410_game.spawnEntries[g->watchEntry];
     if (e->state == 1) {
-        g->unk2 = 1;
+        g->state = 1;
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (D_800EC2F8_playerFloorObj == g->unk4 || Gimmick_ChainRidden_80094B28(g->unk8) != 0) {
-        g->unk2 = 2;
+    } else if (D_800EC2F8_playerFloorObj == g->roomObj || Gimmick_ChainRidden_80094B28(g->linked) != 0) {
+        g->state = 2;
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (g->unk2 != 4) {
-        g->unk2 = 3;
+    } else if (g->state != 4) {
+        g->state = 3;
         if (D_80144630_liftLoopSE >= 0) {
             Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
             D_80144630_liftLoopSE = -1;
         }
     }
-    switch (g->unk2) {
+    switch (g->state) {
     case 0:
         break;
     case 1:
-        g->unk6 = 0x1E;
-        obj->y -= g->unkC;
+        g->timer = 0x1E;
+        obj->y -= g->returnStep;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
             if (D_80144630_liftLoopSE >= 0) {
@@ -72,11 +72,11 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
         }
         break;
     case 2:
-        g->unk6 = 0x1E;
-        D_800EC2A0_player.moveY += g->unkE;
-        obj->y += g->unkE;
-        if (obj->baseY + g->unkA < obj->y) {
-            obj->y = obj->baseY + g->unkA;
+        g->timer = 0x1E;
+        D_800EC2A0_player.moveY += g->rideStep;
+        obj->y += g->rideStep;
+        if (obj->baseY + g->rideLimit < obj->y) {
+            obj->y = obj->baseY + g->rideLimit;
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -84,13 +84,13 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
         }
         break;
     case 3:
-        g->unk6--;
-        if (g->unk6 < 0) {
-            g->unk2 = 4;
+        g->timer--;
+        if (g->timer < 0) {
+            g->state = 4;
         }
         break;
     case 4:
-        obj->y -= g->unkC / 2;
+        obj->y -= g->returnStep / 2;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
             if (D_80144630_liftLoopSE >= 0) {
@@ -100,14 +100,14 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
         }
         break;
     }
-    if (g->unk2 == 0) {
+    if (g->state == 0) {
         return 0;
     }
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posY = obj->y;
     }
-    if (g->unk8 >= 0) {
-        Gimmick_CarryLinked_80094C4C(g->unk8, obj, g->unk10);
+    if (g->linked >= 0) {
+        Gimmick_CarryLinked_80094C4C(g->linked, obj, g->prevPos);
     }
     return 0;
 }

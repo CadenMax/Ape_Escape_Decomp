@@ -17,7 +17,7 @@ extern ModeSprite *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800E798E;
+extern s16 D_800E798E_viewMatrixM21;
 extern u32 D_80137868_groundScroll;
 extern u8 D_80137980_groundModel[];
 extern u8 D_800E7DC0_projVerts[];
@@ -54,7 +54,7 @@ void Title_DrawBackground_8013654C(void) {
         }
     }
     p = D_800EC414_gamePrim;
-    y = 8 - (s16)(D_800E798E / 18);
+    y = 8 - (s16)(D_800E798E_viewMatrixM21 / 18);
     if (y >= -0x80) {
         if (y > 0) t = 0; else t = y;
     } else {

@@ -13,7 +13,7 @@ extern s32 D_800E7DC0_projVerts;
 extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
 extern u8 D_800AECD8_variantAttachModel[];
 extern Snd D_800F46F0_monkeyAttachModels[];
-extern Snd D_800F4770;
+extern Snd D_800F4770_monkeyAttachModel8;
 extern Snd D_800EC240_propellerFlyModel; // gadgetModels[18], the model Propeller_Update draws in player states 0x83-0x84; here for action 0x1A in room 0x24
 extern Snd D_800EC180_propellerModel;
 
@@ -76,7 +76,7 @@ void Monkey_Draw_80039EF4(void) {
                           D_800B4DC8_curMonkey->lampTex + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
         if (D_800EC410_game.room == 0x46) {
-            Monkey_DrawAttached_80039E70(&D_800F4770);
+            Monkey_DrawAttached_80039E70(&D_800F4770_monkeyAttachModel8);
         }
         if (D_800EC410_game.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {

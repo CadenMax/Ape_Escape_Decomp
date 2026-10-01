@@ -3,15 +3,15 @@
 
 typedef struct Thing {
     char pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 Zako.posX (low half)
     u16 unk26;
-    u16 unk28;
+    u16 posY;                           // 0x28 Zako.posY (low half)
     u16 unk2A;
-    u16 unk2C;
+    u16 posZ;                           // 0x2C Zako.posZ (low half)
     char pad2E[0x60 - 0x2E];
-    s16 unk60;
+    s16 dirX;                           // 0x60 Zako.dir.vx
     s16 unk62;
-    s16 unk64;
+    s16 dirZ;                           // 0x64 Zako.dir.vz
 } Thing;
 
 extern s8 D_800E78AC_zakoValue2;
@@ -32,18 +32,18 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     if (D_800E78AC_zakoValue2 != 0) {
         speed = D_800E78AC_zakoValue2;
     }
-    dir.vx = D_800EC2A0_player.posX - z->unk24;
+    dir.vx = D_800EC2A0_player.posX - z->posX;
     p = &dir;
-    dir.vy = yOfs + (D_800EC2A0_player.posY - (z->unk28 + 0x80));
-    dir.vz = D_800EC2A0_player.posZ - z->unk2C;
+    dir.vy = yOfs + (D_800EC2A0_player.posY - (z->posY + 0x80));
+    dir.vz = D_800EC2A0_player.posZ - z->posZ;
     func_80030200(p, p);
     dir.vx = dir.vx / speed;
     dir.vy = dir.vy / speed;
     dir.vz = dir.vz / speed;
-    dx = z->unk60 * (s16)fwd;
-    dz = z->unk64 * (s16)fwd;
-    pos.vx = z->unk24 + (dx >> 12);
-    pos.vy = z->unk28 - yOfs;
-    pos.vz = z->unk2C + (dz >> 12);
+    dx = z->dirX * (s16)fwd;
+    dz = z->dirZ * (s16)fwd;
+    pos.vx = z->posX + (dx >> 12);
+    pos.vy = z->posY - yOfs;
+    pos.vz = z->posZ + (dz >> 12);
     Weapon_Spawn_80059324(&pos, z, 2, p);
 }

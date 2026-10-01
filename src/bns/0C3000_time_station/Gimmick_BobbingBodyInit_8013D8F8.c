@@ -14,14 +14,14 @@ typedef struct {
     s16 unk64;
 } Unk8013DCE0;
 
-extern Unk8013DCE0 D_8013DCE0;
+extern Unk8013DCE0 D_8013DCE0_bobbingBody;
 extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 Collision_Set_80071EA4(s32, CollisionShape *, Unk8013DCE0 *);
 
 // Init: puts a type-3 body (radius 0x40, height 0x100) on room model unkC and keeps its y in unkE.
 s32 Gimmick_BobbingBodyInit_8013D8F8(SpawnEntry *spawn) {
-    Unk8013DCE0 *d = &D_8013DCE0;
+    Unk8013DCE0 *d = &D_8013DCE0_bobbingBody;
 
     d->shape.radius = 0x40;
     d->shape.height = 0x100;

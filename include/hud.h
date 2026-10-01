@@ -7,7 +7,7 @@
 // the Hud_Show* functions start a panel and its Hud_Draw* function slides it in,
 // holds it and slides it out, then clears its bit. Several fields are also
 // reached through absolute aliases, which stay as they are:
-// D_800F4E72 = chipPending, D_800F4E84 = cookieLoss, D_800F4E88_hudOxygen = oxygen,
+// D_800F4E72_hudChipPending = chipPending, D_800F4E84_hudCookieLoss = cookieLoss, D_800F4E88_hudOxygen = oxygen,
 // D_800F4E8C = unk1C, D_800F4E8E_playerBlink = playerBlink,
 // D_800F4E90_hudPanelFlags = flags. Evidence: docs/hud.md.
 
@@ -21,7 +21,7 @@
 
 typedef struct HudPanels {
     s16 chipTimer;          // 0x00 chip-counter frame count: 0x4B on show, done at 0x5B (Hud_DrawChipCount_8005FDA0)
-    u8 chipPending;         // 0x02 chips not yet counted up; the counter shows Game.energyChips minus this (alias D_800F4E72)
+    u8 chipPending;         // 0x02 chips not yet counted up; the counter shows Game.energyChips minus this (alias D_800F4E72_hudChipPending)
     u8 chipTickDelay;       // 0x03 frames to the next count-up tick (reset to 3)
     s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0 or vol - 0x1C)
     u8 pad06[2];
@@ -31,7 +31,7 @@ typedef struct HudPanels {
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 arg1)
     u8 pad12[2];
-    s16 cookieLoss;         // 0x14 cookies just lost (Player_Damage_8005E720 stores n; alias D_800F4E84); in PCSX-Redux nothing reads it (2026-10-01)
+    s16 cookieLoss;         // 0x14 cookies just lost (Player_Damage_8005E720 stores n; alias D_800F4E84_hudCookieLoss); in PCSX-Redux nothing reads it (2026-10-01)
     s16 cookieLossTimer;    // 0x16 set to 12 by Player_Damage_8005E720; never read or counted down in PCSX-Redux (2026-10-01)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills

@@ -4,13 +4,13 @@
 
 typedef struct Actor {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 swaps the model
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 model;                          // index into D_800B4E24_roomModels
+    s16 mesh;                           // mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
 } Actor;
 
 extern Game D_800EC410_game;
@@ -21,12 +21,12 @@ extern void RoomModel_BindFromTable_80015CE8(void *, s32);
 s32 Gimmick_SwapModelInit_80143600(Actor *self) {
     SpawnEntry *e;
 
-    e = &D_800EC410_game.spawnEntries[self->unk8];
+    e = &D_800EC410_game.spawnEntries[self->watchEntry];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
-        self->unk2 = 2;
-        RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->unkC << 5), self->unkE);
+        self->state = 2;
+        RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh);
     } else {
-        self->unk2 = 0;
+        self->state = 0;
     }
     return 0;
 }

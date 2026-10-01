@@ -7,8 +7,8 @@
 // CdControl, and Cd_ReadyCallback_800128C8 copies the sectors of a data read.
 // The Load_* functions keep their file-list cursor in the same block.
 // Several fields are also reached through absolute aliases, which stay as they are:
-// D_800E3958 = loadPhase, D_800E3960_cdSeekSector = seekSector, D_800E3974_cdLoadRoom = room,
-// D_800E3978 = unk28, D_800E3994 = result, D_800E39A4 = loadEnd.
+// D_800E3958_cdLoadPhase = loadPhase, D_800E3960_cdSeekSector = seekSector, D_800E3974_cdLoadRoom = room,
+// D_800E3978 = unk28, D_800E3994_cdResult = result, D_800E39A4_cdLoadEnd = loadEnd.
 // Evidence: docs/engine.md.
 
 // One entry of a load list (D_800A7200_loadTables, D_800A8290_rooms[n].files):
@@ -34,7 +34,7 @@ typedef struct CdManager {
     u32 state;              // 0x00 0 idle, 0x10000 XA streaming, 0x20000 seek, 0x40000 data read,
                             //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
     s32 exitStep;           // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started
-    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0/1 loading, 2 done (alias D_800E3958)
+    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0/1 loading, 2 done (alias D_800E3958_cdLoadPhase)
     s32 exitDest;           // 0x0C Game_UpdateExit: trigger zone (room << 8 | entrance) of transition 6
     s32 seekSector;         // 0x10 Load_RoomStartSector_80010D04 of the room last sought; -1 = none (alias D_800E3960_cdSeekSector)
     s32 exitZone;           // 0x14 Game_UpdateExit: trigger zone of the pending exit
@@ -50,10 +50,10 @@ typedef struct CdManager {
     s32 issueTime;          // 0x3C VSync(-1) at the last issue; a read times out after 0x259
     u16 xaTrack;            // 0x40 XA track playing (D_800A8610_xaTracks index)
     u16 pad42;
-    u8 result[8];           // 0x44 CdControl result buffer (alias D_800E3994)
+    u8 result[8];           // 0x44 CdControl result buffer (alias D_800E3994_cdResult)
     s32 readPtr;            // 0x4C where the next sector goes (+0x800 per sector)
     s32 readDst;            // 0x50 read destination, kept for a retry
-    s32 loadEnd;            // 0x54 readPtr when the load list ended: the heap bump pointer (alias D_800E39A4)
+    s32 loadEnd;            // 0x54 readPtr when the load list ended: the heap bump pointer (alias D_800E39A4_cdLoadEnd)
     u8 *readFlag;           // 0x58 set to 1 when the read is done
     s32 readCount;          // 0x5C sectors to read, kept for a retry
     s32 readLeft;           // 0x60 sectors left

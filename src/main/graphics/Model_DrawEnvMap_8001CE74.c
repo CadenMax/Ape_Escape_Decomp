@@ -54,7 +54,7 @@ typedef struct {
 } PolyFT4;
 
 extern u8 *D_800EC414_gamePrim;
-extern UvEnt D_800EA126[];
+extern UvEnt D_800EA126_vertWorkUV[];
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -121,9 +121,9 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, Vert *v, Model *m) {
             prim->code = 0x25;
             prim->tpage = tp;
             prim->clut = cl;
-            prim->uv0 = D_800EA126[s->idx[0]].uv;
-            prim->uv1 = D_800EA126[s->idx[1]].uv;
-            prim->uv2 = D_800EA126[s->idx[2]].uv;
+            prim->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
+            prim->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
+            prim->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
             prim = (PolyFT4 *)((u8 *)prim + 0x20);
             p += p[1] * 4;
             continue;
@@ -181,10 +181,10 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, Vert *v, Model *m) {
             prim->code = 0x2D;
             prim->tpage = tp;
             prim->clut = cl;
-            prim->uv0 = D_800EA126[s->idx[0]].uv;
-            prim->uv1 = D_800EA126[s->idx[1]].uv;
-            prim->uv2 = D_800EA126[s->idx[2]].uv;
-            prim->uv3 = D_800EA126[s->idx[3]].uv;
+            prim->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
+            prim->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
+            prim->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
+            prim->uv3 = D_800EA126_vertWorkUV[s->idx[3]].uv;
             prim++;
             p += p[1] * 4;
             continue;

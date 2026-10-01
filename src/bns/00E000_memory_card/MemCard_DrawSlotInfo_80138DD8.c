@@ -33,7 +33,7 @@ extern s16 D_8013AF86_infoPage;
 extern Entry D_8013B238_slotInfo[];
 extern s8 D_8013AF50_levelNameIndex[];
 extern u8 D_8013AE10_levelNames[];
-extern Save D_800E1AD8[];
+extern Save D_800E1AD8_cardSlotNames[];
 
 extern s32 MemCard_DrawIcon_80139484(s32, s32, s32);
 extern void MemCard_DrawText_80136000(u8 *, s32, s32, s32);
@@ -110,7 +110,7 @@ s32 MemCard_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
         MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name3, x - 0x10, y + 0x10, 1);
     } else {
         s = MemCard_NthString_80136A88(D_8013AE10_levelNames, D_8013AF50_levelNameIndex[MemCard_SlotLastLevel_801399FC(idx)]);
-        MemCard_DrawText_80136000(D_800E1AD8[idx].name, x - 0x2E, y, 1);
+        MemCard_DrawText_80136000(D_800E1AD8_cardSlotNames[idx].name, x - 0x2E, y, 1);
         MemCard_DrawText_80136000(s, x - 0x1E, y + 0x10, 0);
         w = MemCard_TextWidth_80136120(D_8013B238_slotInfo[idx].name4) - 0x7E;
         MemCard_DrawText_80136000(D_8013B238_slotInfo[idx].name4, x - w, y, 0);

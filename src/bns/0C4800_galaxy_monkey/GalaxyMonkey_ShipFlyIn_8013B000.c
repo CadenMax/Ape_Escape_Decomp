@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-extern GalaxyPlayer D_8013FC48[];
+extern GalaxyPlayer D_8013FC48_playersPl[];
 extern GalaxyBody D_8013FDB0_ships[];
 
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
@@ -14,7 +14,7 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
     s32 next;
     s32 delta;
 
-    st = &D_8013FC48[player];
+    st = &D_8013FC48_playersPl[player];
     ship = &D_8013FDB0_ships[player];
 
     switch (st->flyIn) {

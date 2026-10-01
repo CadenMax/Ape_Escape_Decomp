@@ -68,7 +68,7 @@ typedef struct {
     u8 pad[0x78];
 } DrawBuf;
 extern GalaxyBody D_8013FDB0_ships[2];
-extern Model D_8013FE10[];
+extern Model D_8013FE10_shipDir[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_8013F020_bgScroll;
 extern MATRIX D_800E7980_viewMatrix;
@@ -91,7 +91,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
     Model *q;
     s32 f;
     Model *m;
-    Model *mb = D_8013FE10;
+    Model *mb = D_8013FE10_shipDir;
 
     while (1) {
         f = 1; f = 2; f = 3; f = 4; f = 5; f = 6; f = 7; f = 8; f = 9; f = 10; f = 11;

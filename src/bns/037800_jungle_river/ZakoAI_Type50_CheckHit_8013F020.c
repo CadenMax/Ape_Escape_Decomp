@@ -4,7 +4,7 @@
 extern s32 D_80143168_type4EHitCooldown;
 extern s32 D_80143160_type4EPartHits;
 extern Zako D_800E6A20_zako[];
-extern u8 D_800B1D08[];
+extern u8 D_800B1D08_ringTemplate1[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
             t = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = t;
             r.vz = (t >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, i, &r);
+            Effect_SpawnRings_800702E4(&pos, D_800B1D08_ringTemplate1, 1, i, &r);
         }
     }
 }

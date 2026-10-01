@@ -46,7 +46,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 D_80137990_staffText[];
-extern Credits D_801380C0;
+extern Credits D_801380C0_creditsState;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_80137988_pictureTpages[];
 extern u16 D_8013798C_pictureCluts[];
@@ -79,11 +79,11 @@ s32 Credits_Update_80136730(void) {
     Credits_UpdateParticles_80136E7C();
     Credits_DrawMesh_801376EC();
     s = D_80137990_staffText;
-    y = 0xF0 - D_801380C0.unk2;
+    y = 0xF0 - D_801380C0_creditsState.unk2;
     while (1) {
         if (*s == 0) {
             if (y < 0x99) {
-                D_801380C0.unk0 = 1;
+                D_801380C0_creditsState.unk0 = 1;
             }
             break;
         }
@@ -125,27 +125,27 @@ s32 Credits_Update_80136730(void) {
             break;
         }
     }
-    if (--D_801380C0.unk8 == 0) {
-        D_801380C0.unk8 = 0x26C;
-        if (D_801380C0.unk14 == 6) {
-            D_801380C0.unk10 = 0x10;
-            D_801380C0.unk8 = 0x249F00;
-            D_801380C0.unk14 = 7;
-        } else if (D_801380C0.unk14 < 6) {
-            D_801380C0.unk18 ^= 1;
-            Credits_LoadPicture_80136494(D_801380C0.unk14, D_801380C0.unk18);
-            D_801380C0.unk10 = 0x10;
-            D_801380C0.unk14++;
+    if (--D_801380C0_creditsState.unk8 == 0) {
+        D_801380C0_creditsState.unk8 = 0x26C;
+        if (D_801380C0_creditsState.unk14 == 6) {
+            D_801380C0_creditsState.unk10 = 0x10;
+            D_801380C0_creditsState.unk8 = 0x249F00;
+            D_801380C0_creditsState.unk14 = 7;
+        } else if (D_801380C0_creditsState.unk14 < 6) {
+            D_801380C0_creditsState.unk18 ^= 1;
+            Credits_LoadPicture_80136494(D_801380C0_creditsState.unk14, D_801380C0_creditsState.unk18);
+            D_801380C0_creditsState.unk10 = 0x10;
+            D_801380C0_creditsState.unk14++;
         }
     }
-    if (D_801380C0.unk10 != 0) {
-        D_801380C0.unk10--;
+    if (D_801380C0_creditsState.unk10 != 0) {
+        D_801380C0_creditsState.unk10--;
     }
     p = D_800EC410_game.prim;
     ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    t6 = D_801380C0.unk18;
-    t4 = D_801380C0.unk10;
-    if (t4 != 0 && D_801380C0.unk14 == 7) {
+    t6 = D_801380C0_creditsState.unk18;
+    t4 = D_801380C0_creditsState.unk10;
+    if (t4 != 0 && D_801380C0_creditsState.unk14 == 7) {
         c = t4 << 2;
         p->len = 5;
         p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
@@ -157,7 +157,7 @@ s32 Credits_Update_80136730(void) {
         ot[2].addr = (u32)p;
         p++;
     } else if (t4 == 0) {
-        if ((u32)(D_801380C0.unk14 - 1) < 6) {
+        if ((u32)(D_801380C0_creditsState.unk14 - 1) < 6) {
             p->len = 5;
             p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
             p->code = 0x65000000;
@@ -171,7 +171,7 @@ s32 Credits_Update_80136730(void) {
     } else {
         a2 = (t4 << 3) ^ 0x7F;
         m = 2;
-        if (D_801380C0.unk14 == 1) {
+        if (D_801380C0_creditsState.unk14 == 1) {
             m = 1;
         }
         while (m > 0) {
@@ -198,25 +198,25 @@ s32 Credits_Update_80136730(void) {
         p = (SprPrim *)((TilePrim *)p + 1);
     }
     D_800EC410_game.prim = p;
-    if (D_801380C0.unk0 == 1) {
-        if (++D_801380C0.unk1C >= 0x30D) {
+    if (D_801380C0_creditsState.unk0 == 1) {
+        if (++D_801380C0_creditsState.unk1C >= 0x30D) {
             return 1;
         }
-        if (D_801380C0.unk1C == 0x258) {
+        if (D_801380C0_creditsState.unk1C == 0x258) {
             Sound_FadeOutBGM_800876E4();
         }
-        if (D_801380C0.unk1C == 0x21C) {
-            D_801380C0.unk20 = 0x3C;
+        if (D_801380C0_creditsState.unk1C == 0x21C) {
+            D_801380C0_creditsState.unk20 = 0x3C;
         }
-        if (D_801380C0.unk20 != 0) {
+        if (D_801380C0_creditsState.unk20 != 0) {
             TilePrim *q;
             P_TAG *o;
             s32 v;
-            if (D_801380C0.unk20 >= 2) {
-                D_801380C0.unk20--;
+            if (D_801380C0_creditsState.unk20 >= 2) {
+                D_801380C0_creditsState.unk20--;
             }
             q = D_800EC410_game.prim;
-            v = 0xFF - D_801380C0.unk20 * 4;
+            v = 0xFF - D_801380C0_creditsState.unk20 * 4;
             o = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             q->len = 3;
             q->code = (v << 16) | (v << 8) | v | 0x62000000;
@@ -234,7 +234,7 @@ s32 Credits_Update_80136730(void) {
         }
         return 0;
     }
-    D_801380C0.unk4++;
-    D_801380C0.unk2++;
+    D_801380C0_creditsState.unk4++;
+    D_801380C0_creditsState.unk2++;
     return 0;
 }

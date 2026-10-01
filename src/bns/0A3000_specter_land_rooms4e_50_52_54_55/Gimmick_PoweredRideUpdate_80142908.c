@@ -4,17 +4,17 @@
 
 typedef struct Anim {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frame counter in states 1, 2 and 4
+    s16 watchEntry;                     // spawn entry whose state 1 starts state 1 (event camera 0, target triggered, loop SE 0xC0)
+    s16 powerFrames;                    // frames of state 1 (loop SE 0xC0) before state 3
+    s16 target;                         // spawn entry triggered when powered
+    s16 runFrames;                      // frames the object runs (flags mode 2) after Spike steps on, then back to mode 1
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 unk16;
+    s16 loopSE;                         // handle of loop SE 0xC0 (the SpawnEntry.count slot)
 } Anim;
 
 extern Game D_800EC410_game;
@@ -32,33 +32,33 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *self) {
     SpawnEntry *e;
     s32 state;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    switch (self->unk2) {
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    switch (self->state) {
     case 0:
-        e = &D_800EC410_game.spawnEntries[self->unk8];
+        e = &D_800EC410_game.spawnEntries[self->watchEntry];
         state = e->state;
         if (state == 1) {
-            self->unk2 = state;
-            self->unk6 = 0;
+            self->state = state;
+            self->timer = 0;
             D_800AFB04_poweredRideFlag = state;
             EventCam_Start_8004D3BC(0);
-            Gimmick_Trigger_8008FD10(self->unkC, self);
-            self->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
+            Gimmick_Trigger_8008FD10(self->target, self);
+            self->loopSE = Sound_PlayLooped_800879B8(0, 0xC0);
             D_800EC410_game.freezeFlags = 7;
         }
         break;
     case 1:
-        self->unk6++;
-        if (self->unkA < self->unk6) {
-            self->unk2 = 3;
-            self->unk6 = 0;
-            Sound_StopSE_80088144(0xC0, self->unk16);
+        self->timer++;
+        if (self->powerFrames < self->timer) {
+            self->state = 3;
+            self->timer = 0;
+            Sound_StopSE_80088144(0xC0, self->loopSE);
         }
         break;
     case 3:
-        if (D_800EC2F8_playerFloorObj == self->unk4) {
-            self->unk2 = 4;
-            self->unk6 = 0;
+        if (D_800EC2F8_playerFloorObj == self->roomObj) {
+            self->state = 4;
+            self->timer = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
             Player_SetMode_8007B3D4(0xB);
@@ -67,8 +67,8 @@ s32 Gimmick_PoweredRideUpdate_80142908(Anim *self) {
         break;
     case 2:
     case 4:
-        self->unk6++;
-        if (self->unk6 >= self->unkE) {
+        self->timer++;
+        if (self->timer >= self->runFrames) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
         break;

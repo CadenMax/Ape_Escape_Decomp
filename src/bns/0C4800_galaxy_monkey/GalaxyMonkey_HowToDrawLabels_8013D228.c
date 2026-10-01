@@ -29,8 +29,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern GalaxyPointer D_8013FD70_howToPointer;
 extern GalaxyPowerUp D_8013FD30_powerUps[5];
-extern s32 D_8013FD74;
-extern s16 D_8013FD36;
+extern s32 D_8013FD74_howToPointerState;
+extern s16 D_8013FD36_powerUp0Kind;
 extern u8 D_8013EF30_strMove[];
 extern u8 D_8013EF38_strLeftStick[];
 extern u8 D_8013EF44_strShoot[];
@@ -116,7 +116,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
         GalaxyMonkey_DrawText_801383A8(0x1C, 0x88, D_8013EF38_strLeftStick, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013EF44_strShoot, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0xEA, 0x88, D_8013EF4C_strRightStick, 0x808080);
-        if (D_8013FD74 == 3 && D_8013FD36 != 0) {
+        if (D_8013FD74_howToPointerState == 3 && D_8013FD36_powerUp0Kind != 0) {
             GalaxyMonkey_DrawText_801383A8(x - 0x40, y - 0x2C, D_8013EF58_strPowerUp, 0x808080);
         }
     }

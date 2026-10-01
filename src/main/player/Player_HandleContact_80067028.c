@@ -30,7 +30,7 @@ extern s16 D_800F4E8E_playerBlink;
 extern u8 D_800EC390_playerHurtLatch;
 extern Game D_800EC410_game;
 extern CameraCtl D_800E6990_cameraCtl;
-extern u8 D_800EC38F;
+extern u8 D_800EC38F_playerKnockbackHits;
 extern s16 D_800EC388_playerCookies;
 extern s32 D_800B0344_contactVelScale[];
 extern Pair D_800B0330_contactKnockback[];
@@ -210,10 +210,10 @@ s32 Player_HandleContact_80067028(void) {
                 s5 = 0x202;
             }
         } else {
-            D_800EC38F = 0;
+            D_800EC38F_playerKnockbackHits = 0;
         }
     } else {
-        D_800EC38F = 0;
+        D_800EC38F_playerKnockbackHits = 0;
     }
     switch (s6 & 0xFF00) {
     case 0x300:

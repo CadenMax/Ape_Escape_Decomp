@@ -14,7 +14,7 @@ typedef struct {
 } Link;
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
     unsigned char pad4[0x14];
 } Entry;
@@ -29,7 +29,7 @@ typedef struct {
 } Engine;
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
     short object;
     short counter;

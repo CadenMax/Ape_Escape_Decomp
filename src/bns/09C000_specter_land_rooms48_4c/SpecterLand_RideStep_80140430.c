@@ -30,7 +30,7 @@ extern s16 D_80142C3C_vibeStrength;
 extern s16 D_80142C3E_vibeLength;
 extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
-extern Vol D_800B4E70;
+extern Vol D_800B4E70_rideSEPitch;
 extern s32 D_800EC2D4_playerMoveY;
 extern s16 D_801434D2_noHop;
 
@@ -85,18 +85,18 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
         n = func_800303E0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
                           (cur->z - nxt->z) * (cur->z - nxt->z));
         D_800E7940_rideCar.dist = n;
-        D_800B4E70.b = D_800B4E70.a + (n - D_800E7940_rideCar.prevDist) * 12;
-        if (D_800B4E70.b >= 0x2000) {
-            D_800B4E70.b = 0x1FFF;
+        D_800B4E70_rideSEPitch.b = D_800B4E70_rideSEPitch.a + (n - D_800E7940_rideCar.prevDist) * 12;
+        if (D_800B4E70_rideSEPitch.b >= 0x2000) {
+            D_800B4E70_rideSEPitch.b = 0x1FFF;
         }
-        if (D_800B4E70.b < 0) {
-            D_800B4E70.b = 0;
+        if (D_800B4E70_rideSEPitch.b < 0) {
+            D_800B4E70_rideSEPitch.b = 0;
         }
-        if (D_800B4E70.a != D_800B4E70.b) {
-            Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70.b);
+        if (D_800B4E70_rideSEPitch.a != D_800B4E70_rideSEPitch.b) {
+            Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70_rideSEPitch.b);
         }
         D_800E7940_rideCar.prevDist = D_800E7940_rideCar.dist;
-        D_800B4E70.a = D_800B4E70.b;
+        D_800B4E70_rideSEPitch.a = D_800B4E70_rideSEPitch.b;
     }
     if (D_800E7940_rideCar.offY < 0) {
         D_80142C3C_vibeStrength = 0;
@@ -107,10 +107,10 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_800E7940_rideCar.velY = 0;
             if (D_801434C0_rideLoopSE_50AD.active == 0) {
                 D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
-                Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70.b);
+                Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70_rideSEPitch.b);
                 D_801434C0_rideLoopSE_50AD.active = 1;
-                D_800B4E70.a = 0x1000;
-                D_800B4E70.b = 0x1000;
+                D_800B4E70_rideSEPitch.a = 0x1000;
+                D_800B4E70_rideSEPitch.b = 0x1000;
                 D_800E7940_rideCar.prevDist = 0;
             }
             if (D_801434C4_rideLoopSE_50AE.active == 0) {

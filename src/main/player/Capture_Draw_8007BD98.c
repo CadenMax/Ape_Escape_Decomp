@@ -56,16 +56,16 @@ extern SwimState D_800F5290_swim;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800F49D0_gadgetPoseMat;
 extern MATRIX D_800E9D20_boneMats[];
-extern SVECTOR *D_800EC13C;
+extern SVECTOR *D_800EC13C_timeNetVerts;
 extern Main D_800F5170_captureModel;
 extern Range *D_800B4E60_captureAnims;
 extern s16 D_800F5234_captureTimer;
 extern u8 D_800AECD8_variantAttachModel[];
 extern Model D_800F46F0_monkeyAttachModels[];
-extern Model D_800EC200;
-extern Model D_800EC130;
-extern Joint D_800B2268[];
-extern Joint D_800B2220[];
+extern Model D_800EC200_captureNetSwimModel;
+extern Model D_800EC130_timeNetModel;
+extern Joint D_800B2268_captureNetJointsSwim[];
+extern Joint D_800B2220_captureNetJoints[];
 
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
@@ -130,7 +130,7 @@ void Capture_Draw_8007BD98(void) {
         i0 = 0;
         i1 = 0x51;
         i2 = 8;
-        pts = D_800EC13C;
+        pts = D_800EC13C_timeNetVerts;
     }
     if (D_800EC410_game.level == 0x20) {
         return;
@@ -177,11 +177,11 @@ void Capture_Draw_8007BD98(void) {
         Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl2);
     }
     if (Player_IsSwimming_80068BDC() != 0) {
-        mdl = &D_800EC200;
-        j = D_800B2268;
+        mdl = &D_800EC200_captureNetSwimModel;
+        j = D_800B2268_captureNetJointsSwim;
     } else {
-        mdl = &D_800EC130;
-        j = D_800B2220;
+        mdl = &D_800EC130_timeNetModel;
+        j = D_800B2220_captureNetJoints;
     }
     if (D_800F5234_captureTimer < 9) {
         Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);

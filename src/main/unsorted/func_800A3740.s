@@ -13,10 +13,10 @@
 .globl	func_800A3740
 .ent	func_800A3740
 func_800A3740:
-	lui     $t0, %hi(D_800B4D20)
-	addiu   $t0, $t0, %lo(D_800B4D20)
-	lui     $t1, %hi(D_800F76CC)
-	addiu   $t1, $t1, %lo(D_800F76CC)
+	lui     $t0, %hi(D_800B4D20_bssStart)
+	addiu   $t0, $t0, %lo(D_800B4D20_bssStart)
+	lui     $t1, %hi(D_800F76CC_bssEnd)
+	addiu   $t1, $t1, %lo(D_800F76CC_bssEnd)
 .L800A3750:
 	sw      $zero, 0x0($t0)
 	addi    $t0, $t0, 0x4

@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct Ent80140730 {
-    u16 unk0;
+    u16 x;                              // 0x00 CollisionShape.x (low half)
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // 0x04 CollisionShape.y (low half)
     u16 unk6;
-    u16 unk8;
+    u16 z;                              // 0x08 CollisionShape.z (low half)
     u8 padA[0x24 - 0xA];
     s16 unk24;
 } Ent80140730;
@@ -27,7 +27,7 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
             Zako_PlayHitFX_80052884(z);
             return 1;
         }
-        Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->unk0 - z->posX), (s16)(z->posY - shape->unk4), (s16)(shape->unk8 - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->x - z->posX), (s16)(z->posY - shape->y), (s16)(shape->z - z->posZ));
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }

@@ -6,9 +6,9 @@
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
-    u16 unkA; // 0x0A
+    u16 y;                              // area box y (Room_AreaAt output +0xA)
     u8 pad0C[4]; // 0x0C
-    u16 unk10; // 0x10
+    u16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwBlk;
 
 extern StageObj *D_800B4E84_stageObj;
@@ -65,8 +65,8 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.stateFlags = 1;
     if ((D_800EC2A0_player.area >> 12) == 1) {
-        D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->unkA;
-        D_800EC2A0_player.waterY = ((HwBlk *)0x1F8003D4)->unkA - ((HwBlk *)0x1F8003D4)->unk10;
+        D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->y;
+        D_800EC2A0_player.waterY = ((HwBlk *)0x1F8003D4)->y - ((HwBlk *)0x1F8003D4)->sizeY;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY > 0x20) {
             D_800EC2A0_player.accelY -= 0x3000;
         } else if (D_800EC2A0_player.moveY < 0) {

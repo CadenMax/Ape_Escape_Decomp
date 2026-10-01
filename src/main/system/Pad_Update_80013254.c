@@ -13,7 +13,7 @@ extern s32 D_800A8B38_demoPlaying;
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_800E5564[];
+extern u8 D_800E5564_padLeftDir[];
 
 extern s32 func_8002B54C(s32);
 extern s32 func_8002B618(s32, s32, s32);

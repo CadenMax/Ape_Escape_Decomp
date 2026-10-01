@@ -8,7 +8,7 @@ typedef struct {
 } Struct80066900;
 
 extern Player D_800EC2A0_player;
-extern u8 D_800EC38E;
+extern u8 D_800EC38E_playerVelSettled;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetState_80064268(s32 arg0);
@@ -32,6 +32,6 @@ void Player_StartSlide_80066900(Struct80066900 *normal) {
             D_800EC2A0_player.velX = D_800EC2A0_player.velX / 2;
             D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 2;
         }
-        D_800EC38E = 0;
+        D_800EC38E_playerVelSettled = 0;
     }
 }

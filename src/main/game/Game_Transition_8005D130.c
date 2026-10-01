@@ -10,7 +10,7 @@ typedef struct Rect8 {
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern CdManager D_800E3950_cd;
-extern s32 D_800E3958;
+extern s32 D_800E3958_cdLoadPhase;
 extern s32 D_800E3960_cdSeekSector;
 extern s16 D_800EC388_playerCookies;
 extern s16 D_800B02A2_clockHold;
@@ -241,7 +241,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             Game_Transition_8005D130(9, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
-        D_800E3958 = 0;
+        D_800E3958_cdLoadPhase = 0;
         Game_Transition_8005D130(0xB, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     case 11:

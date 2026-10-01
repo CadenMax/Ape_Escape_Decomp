@@ -40,7 +40,7 @@ extern s32 D_800A8B38_demoPlaying;
 extern s16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern Game D_800EC410_game;
-extern s32 D_800E39A4;
+extern s32 D_800E39A4_cdLoadEnd;
 extern s32 D_800F4E90_hudPanelFlags[];
 extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
@@ -148,7 +148,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Mem_Init_8008C0FC();
     tbl = (s32 *)0x801544C4;
     tbl2 = (s32 *)0x80154504;
-    Mem_SetBumpPtr_8008C138(D_800E39A4);
+    Mem_SetBumpPtr_8008C138(D_800E39A4_cdLoadEnd);
     old = D_800EC410_game.room;
     p = (LvlHdr *)(D_800EC410_game.levelHeader = (void *)(tbl[3] + 0x80154000));
     D_800EC410_game.stageKind = Room_Kind_80010CA4(level);

@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
     s16 index;
-    s16 unk6;
+    s16 steppedOn;                      // 1 once the player has stood on it (playerFloorObj == the room object); cleared when he stands on no room object; a run starts only from 0
     s16 unk8;
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 endStep;                        // the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C at the halfway step)
+    s16 targetEntry;                    // spawn entry whose state this sets: 2 when a run starts (its room object's model is shown), 5 when it ends
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -27,32 +27,32 @@ s32 Gimmick_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
     case 0:
         break;
     case 1:
-        if (c->unk6 == 0 && D_800EC2F8_playerFloorObj == c->index) {
+        if (c->steppedOn == 0 && D_800EC2F8_playerFloorObj == c->index) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            c->unk6 = 1;
+            c->steppedOn = 1;
             c->state = 2;
-            e = &D_800EC410_game.spawnEntries[c->unkE];
+            e = &D_800EC410_game.spawnEntries[c->targetEntry];
             e->state = 2;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-        } else if (D_800EC2F8_playerFloorObj < 0 && c->unk6 != 0) {
-            c->unk6 = 0;
+        } else if (D_800EC2F8_playerFloorObj < 0 && c->steppedOn != 0) {
+            c->steppedOn = 0;
         }
         break;
     case 2:
-        if (obj->unk32 == ((c->unkC / 2) * 2 | 1)) {
+        if (obj->unk32 == ((c->endStep / 2) * 2 | 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
-        if (obj->unk32 >= c->unkC * 2 + 1) {
+        if (obj->unk32 >= c->endStep * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            e = &D_800EC410_game.spawnEntries[c->unkE];
+            e = &D_800EC410_game.spawnEntries[c->targetEntry];
             e->state = 5;
             c->state = 1;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-            c->unk6 = (D_800EC2F8_playerFloorObj == c->index);
+            c->steppedOn = (D_800EC2F8_playerFloorObj == c->index);
         }
         break;
     }

@@ -100,7 +100,8 @@ extern void func_80128A28(s32);
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((s16)(a) + 0x100) & 0x3FF]
 
-void func_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Pose *pose) {
+// Draws racer idx: poses it from D_80138678_basePose and the racer's motion, draws its character model (Ski_DrawModel), sets its loop-SE listener panAngle/camDist from the model's view position, then adds the terrain-hugging FT4 quads under it
+void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Pose *pose) {
     SVECTOR v;
     SVECTOR w;
     s32 sz[2];

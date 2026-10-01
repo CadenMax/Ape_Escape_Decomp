@@ -12,7 +12,7 @@ typedef struct UnkMtx {
 } UnkMtx;
 
 extern Boss2Ctl D_80144BE8_bossCtl;
-extern UnkMtx D_800F48B0;
+extern UnkMtx D_800F48B0_poseMat6;
 extern u8 D_80144394_coreScale[];
 
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Boss2Part *, u8 *, s32);
@@ -71,12 +71,12 @@ void SpecterLand_Boss2_DrawCore_801420BC(Boss2Part *self) {
         return;
     }
 
-    func_800300D0(&D_800F48B0, self->verts + 0x800, &self->base);
-    self->base.vx += D_800F48B0.tx;
-    self->base.vy += D_800F48B0.ty;
-    self->base.vz += D_800F48B0.tz;
-    func_800300D0(&D_800F48B0, self->verts + 0x750, &self->tip);
-    self->tip.vx += D_800F48B0.tx;
-    self->tip.vy += D_800F48B0.ty;
-    self->tip.vz += D_800F48B0.tz;
+    func_800300D0(&D_800F48B0_poseMat6, self->verts + 0x800, &self->base);
+    self->base.vx += D_800F48B0_poseMat6.tx;
+    self->base.vy += D_800F48B0_poseMat6.ty;
+    self->base.vz += D_800F48B0_poseMat6.tz;
+    func_800300D0(&D_800F48B0_poseMat6, self->verts + 0x750, &self->tip);
+    self->tip.vx += D_800F48B0_poseMat6.tx;
+    self->tip.vy += D_800F48B0_poseMat6.ty;
+    self->tip.vz += D_800F48B0_poseMat6.tz;
 }

@@ -2,7 +2,7 @@
 #include "boxer.h"
 
 extern Boxer D_80146380_boxers[];
-extern s16 D_80146BB0[];
+extern s16 D_80146BB0_boxer2Facing[];
 extern u8 *D_800BCE80_anims;
 
 void Boxing_ResetBoxerPositions_8010A298(void) {
@@ -19,7 +19,7 @@ void Boxing_ResetBoxerPositions_8010A298(void) {
     } else {
         D_80146380_boxers[1].z = 0x80;
     }
-    D_80146BB0[0] = 0x800;
+    D_80146BB0_boxer2Facing[0] = 0x800;
 }
 
 s16 func_8010A2F4(s32 a, s32 b) {

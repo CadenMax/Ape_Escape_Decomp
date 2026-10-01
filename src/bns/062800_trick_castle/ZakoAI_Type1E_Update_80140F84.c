@@ -17,7 +17,7 @@ extern s32 D_80145D20_type1EPhase;
 extern s32 D_80145D24_type1EPowerTimer;
 extern s32 D_80145D28_type1EFlinch;
 extern s32 D_80145D38_type1ECharged;
-extern u8 D_800B1DB0[];
+extern u8 D_800B1DB0_ringTemplate3[];
 
 extern void ZakoAI_Type1E_Init_80140A18(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -243,7 +243,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             pos.x = z->posX;
             pos.y = z->posY - 0x20;
             pos.z = z->posZ;
-            Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, D_800B1DB0_ringTemplate3, 1, 0, 0);
         }
         if (z->animFrame >= ((Entry *) z->animTable)[z->anim].unk2) {
             ZakoAI_Type1E_SignalDefeat_80140F5C();

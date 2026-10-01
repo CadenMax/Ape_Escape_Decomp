@@ -4,8 +4,8 @@
 #include "game.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
@@ -36,8 +36,8 @@ void ZakoAI_Type12_Update_80141CFC(Zako *z) {
         z->unkA8 = 0;
         z->anim = 0;
         z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;
-        z->animFrame = ((Entry *)z->animTable)[0].unk0;
-        z->animFrame = (((Entry *)z->animTable)[z->anim].unk2 * (RND() >> 8)) / 255;
+        z->animFrame = ((Entry *)z->animTable)[0].start;
+        z->animFrame = (((Entry *)z->animTable)[z->anim].end * (RND() >> 8)) / 255;
         Zako_LoadModel_80052058(z, 0xA9);
         Obj_Countdown_800558AC(z, (RND() >> 9) + 0x40);
         z->flags.w |= 8;
@@ -52,7 +52,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 2;
             z->anim = 1;
-            z->animFrame = ((Entry *)z->animTable)[1].unk0;
+            z->animFrame = ((Entry *)z->animTable)[1].start;
             Obj_Countdown_800558AC(z, 0xF);
         }
         break;
@@ -78,7 +78,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *z) {
             if (ZakoAI_Type12_PlayerInBox_801418D8(z, 0x96) != 0) {
                 z->state = 4;
                 z->anim = 1;
-                z->animFrame = ((Entry *)z->animTable)[1].unk0;
+                z->animFrame = ((Entry *)z->animTable)[1].start;
                 z->flags.w &= ~1;
                 Obj_Countdown_800558AC(z, 0x1E);
                 z->unkA8 = 0;
@@ -91,7 +91,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 5;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            z->animFrame = ((Entry *)z->animTable)[0].start;
             ZakoAI_Type12_Spark_8014173C(z, 2);
             Obj_Countdown_800558AC(z, 0x3C);
         }

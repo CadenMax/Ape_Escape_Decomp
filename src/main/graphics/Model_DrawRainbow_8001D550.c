@@ -36,7 +36,7 @@ typedef struct {
 } Scratch;
 
 extern u8 *D_800EC414_gamePrim;
-extern u32 D_800EA120[];
+extern u32 D_800EA120_vertWork[];
 
 typedef union { Scratch *p; u32 i; } SP;
 
@@ -136,9 +136,9 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             gte_stsxy_mm(12, prim + 0x8);
             gte_stsxy_mm(13, prim + 0x10);
             gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0x4) = D_800EA120[(s16)*(volatile u16 *)&s->idx[0]];
-            *(u32 *)(prim + 0xC) = D_800EA120[(s16)*(volatile u16 *)&s->idx[1]];
-            t = D_800EA120[(s16)*(volatile u16 *)&s->idx[2]];
+            *(u32 *)(prim + 0x4) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[0]];
+            *(u32 *)(prim + 0xC) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[1]];
+            t = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[2]];
             prim[3] = 6;
             prim[7] = 0x30;
             *(u32 *)(prim + 0x14) = t;
@@ -243,10 +243,10 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             gte_stsxy_mm(12, prim + 0x20);
             gte_stsxy_mm(13, prim + 0x10);
             gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0x4) = D_800EA120[(s16)*(volatile u16 *)&s->idx[0]];
-            *(u32 *)(prim + 0xC) = D_800EA120[(s16)*(volatile u16 *)&s->idx[1]];
-            *(u32 *)(prim + 0x14) = D_800EA120[(s16)*(volatile u16 *)&s->idx[2]];
-            t = D_800EA120[(s16)*(volatile u16 *)&s->idx[3]];
+            *(u32 *)(prim + 0x4) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[0]];
+            *(u32 *)(prim + 0xC) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[1]];
+            *(u32 *)(prim + 0x14) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[2]];
+            t = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[3]];
             prim[3] = 8;
             *(u32 *)(prim + 0x1C) = t;
             prim[7] = 0x38;

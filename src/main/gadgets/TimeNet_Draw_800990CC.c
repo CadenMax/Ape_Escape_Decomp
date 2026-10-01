@@ -27,7 +27,7 @@ extern MATRIX D_800F49D0_gadgetPoseMat;
 extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800A6910_timeNetHeadOffset;
 extern SVECTOR D_800A6918_timeNetModelRot;
-extern s16 D_800F5240;
+extern s16 D_800F5240_netPosX;
 extern Gadgets D_800F51E0_gadgets;
 extern Unk800E9D20 D_800E9D20_boneMats;
 extern MainStruct D_800E0890_timeNetModel;
@@ -57,7 +57,7 @@ void TimeNet_Draw_800990CC(void) {
     func_8002FB50(&D_800F49D0_gadgetPoseMat);
     func_80031250(&pos, &pos, &sp20);
 
-    x = (D_800F5240 - pos.vx) << 6;
+    x = (D_800F5240_netPosX - pos.vx) << 6;
     if (x < -0x1000) {
         x = -0x1000;
     } else if (x > 0x1000) {

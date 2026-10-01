@@ -4,14 +4,14 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 watchEntry;                     // spawn entry whose state 1 starts the object (< 0 = none)
+    s16 endStep;                        // RoomObj.unk32 step count at which the path run stops (Init fast-forwards to it with Gimmick_PathSkipNode)
+    s16 useSE;                          // > 0 plays loop SE 0xB1 and SE 0x9B while it runs
 } Arg8013EA44;
 
 extern Game D_800EC410_game;
@@ -27,13 +27,13 @@ s32 Gimmick_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     s32 idx;
     s32 slot;
 
-    obj = &D_800EC410_game.roomObjs[g->unk4];
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
     idx = obj->model;
     obj->flags = (obj->flags & 0xFFF0) | 1;
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0;
     }
-    slot = g->unkA;
+    slot = g->watchEntry;
     g->unk6 = 0;
     if (slot < 0) {
         goto fail;
@@ -46,9 +46,9 @@ s32 Gimmick_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
     }
-    g->unk2 = 3;
+    g->state = 3;
 loop:
-    if (obj->unk32 < g->unkC) {
+    if (obj->unk32 < g->endStep) {
         Gimmick_PathSkipNode_8013ED24(obj);
         goto loop;
     }
@@ -60,6 +60,6 @@ loop:
     }
     return 0;
 fail:
-    g->unk2 = 0;
+    g->state = 0;
     return 0;
 }

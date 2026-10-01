@@ -18,7 +18,7 @@ extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern s32 D_80140D50_regroupFlag;
 extern s32 D_80140D40_hittable;
-extern u8 D_800B1DB0[];
+extern u8 D_800B1DB0_ringTemplate3[];
 
 extern void ZakoAI_Type39_Init_8013F528(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -124,7 +124,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             v.x = z->posX + z->dir.vx / 16;
             v.y = z->posY - 0x100;
             v.z = z->posZ + z->dir.vz / 16;
-            Effect_SpawnRings_800702E4(&v, D_800B1DB0, 1, 0, &z->dir.vx);
+            Effect_SpawnRings_800702E4(&v, D_800B1DB0_ringTemplate3, 1, 0, &z->dir.vx);
         } else {
             if (z->anim == 1) {
                 ZakoAI_Type39_Dust_8013F450(z);
@@ -164,7 +164,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             v.x = z->posX;
             v.y = z->posY - 0x20;
             v.z = z->posZ;
-            Effect_SpawnRings_800702E4(&v, D_800B1DB0, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v, D_800B1DB0_ringTemplate3, 1, 0, 0);
             Sound_PlaySE_800878D0(0x79);
         }
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {

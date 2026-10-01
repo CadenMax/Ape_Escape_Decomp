@@ -3,7 +3,7 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // first frame of the animation
     u16 unk2;
 } Entry;
 
@@ -55,7 +55,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         Zako_WarpToPathPoint_80058658(self, 0);
         self->anim = 0;
         self->posY = self->homeY - 0x1A4;
-        self->animFrame = ((Entry *)self->animTable)[0].unk0;
+        self->animFrame = ((Entry *)self->animTable)[0].start;
         self->flags.w |= 8;
     }
     func_80058154(self, self->radius);

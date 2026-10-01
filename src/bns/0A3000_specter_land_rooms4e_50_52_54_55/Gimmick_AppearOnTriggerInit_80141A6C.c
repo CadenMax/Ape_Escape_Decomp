@@ -5,17 +5,17 @@
 
 typedef struct Ctrl {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
-    s16 unkA;
+    s16 watchEntry;                     // spawn entry whose state 1 makes the object appear (-1 = none)
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 unk16;
+    s16 count;                          // 0x16 SpawnEntry.count; set -1 here when the watched entry is not on, not read by this gimmick
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -28,13 +28,13 @@ s32 Gimmick_AppearOnTriggerInit_80141A6C(Ctrl *self) {
     RoomObj *obj;
     SpawnEntry *trig;
 
-    obj = D_800EC410_game.roomObjs + self->unk4;
+    obj = D_800EC410_game.roomObjs + self->roomObj;
     mdl = obj->model;
     obj->flags = (obj->flags & 0xFFF0) | 1;
     if (mdl >= 0) {
         D_800B4E24_roomModels[mdl].areaMask = 0;
     }
-    idx = self->unkA;
+    idx = self->watchEntry;
     self->unk6 = 0;
     if (idx >= 0) {
         trig = D_800EC410_game.spawnEntries + idx;
@@ -45,11 +45,11 @@ s32 Gimmick_AppearOnTriggerInit_80141A6C(Ctrl *self) {
                 D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->unk2 = st;
+            self->state = st;
             return 0;
         }
     }
-    self->unk2 = 0;
-    self->unk16 = -1;
+    self->state = 0;
+    self->count = -1;
     return 0;
 }

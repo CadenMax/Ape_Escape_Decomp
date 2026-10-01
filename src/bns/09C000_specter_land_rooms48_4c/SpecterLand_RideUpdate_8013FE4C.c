@@ -32,7 +32,7 @@ extern Player D_800EC2A0_player;
 extern s16 D_801434CC_crashed;
 extern s16 D_801434CE_crashPitch;
 extern s16 D_801434D0_crashRoll;
-extern s32 D_800E7958;
+extern s32 D_800E7958_rideCarPitch;
 
 extern void func_8002FCE0(SVECTOR *, MATRIX *);
 extern void func_80031380(MATRIX *, MATRIX *);
@@ -101,8 +101,8 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             m2.m[0][2] = 0;
             m2.m[1][0] = 0;
             m2.m[1][2] = 0;
-            m2.m[2][1] = D_800E7958 * 6;
-            m2.m[1][1] = 0x1000 - abs(D_800E7958 * 2);
+            m2.m[2][1] = D_800E7958_rideCarPitch * 6;
+            m2.m[1][1] = 0x1000 - abs(D_800E7958_rideCarPitch * 2);
             func_80031490(&m1, &m2);
             *m = m1;
             if (o->unk36 != 4) {

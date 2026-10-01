@@ -7,7 +7,7 @@ typedef struct {
 } Buffer;
 
 extern TVBossActor D_80143D70_bossActors;
-extern MATRIX D_800E9F80[2];
+extern MATRIX D_800E9F80_boneMat19[2];
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void func_80030710(s32, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
@@ -56,8 +56,8 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *arg1, s32 tint, s3
         func_8002FF70(actor->boneMats, (MATRIX *)0x1F800018, actor->boneMats);
         func_80030E80(actor->boneMats, arg1);
         Model_PoseBones_800157A0(other, 3);
-        Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80[0]);
-        Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80[1]);
+        Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[0]);
+        Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[1]);
     }
     Model_ProjectVerts_80016A80(actor);
     TVTower_EmitModelTinted_8013D290((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, actor, tint);

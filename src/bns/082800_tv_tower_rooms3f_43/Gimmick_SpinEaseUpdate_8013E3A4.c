@@ -3,18 +3,18 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames into the 30-frame ease
+    s16 watchEntry;                     // spawn entry whose nonzero state starts the ease
+    s16 easeTarget;                     // value both room objects' unk2A are eased to over 30 frames (probably their spin period: roomobj.h unk2A for spin shapes)
     s16 unkC;
     s16 unkE;
     s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
+    s16 loopSE;                         // loop SE 0xB4 handle
+    s16 easeStart0;                     // roomObjs[roomObj].unk2A at room start, the start of the ease
+    s16 easeStart1;                     // roomObjs[roomObj + 1].unk2A at room start, the start of the ease
 } StructA;
 
 extern Game D_800EC410_game;
@@ -27,33 +27,33 @@ s32 Gimmick_SpinEaseUpdate_8013E3A4(StructA *g) {
     SpawnEntry *e;
     s16 slot;
 
-    if (g->unk2 != 1) {
-        if (g->unk2 < 2) {
-            if (g->unk2 == 0) {
-                slot = g->unk8;
+    if (g->state != 1) {
+        if (g->state < 2) {
+            if (g->state == 0) {
+                slot = g->watchEntry;
                 e = D_800EC410_game.spawnEntries + slot;
                 if (e->state != 0) {
-                    g->unk2 = 1;
-                    g->unk6 = 0;
+                    g->state = 1;
+                    g->timer = 0;
                 }
                 Gimmick_SpinEaseEffects_801426B0(slot);
             }
         }
     } else {
-        g->unk6++;
-        if (g->unk6 >= 30) {
-            g->unk2 = 2;
-            Sound_StopSE_80088144(0xB4, g->unk12);
-            obj = D_800EC410_game.roomObjs + g->unk4;
-            obj->unk2A = g->unkA;
-            obj = &D_800EC410_game.roomObjs[g->unk4 + 1];
-            obj->unk2A = g->unkA;
+        g->timer++;
+        if (g->timer >= 30) {
+            g->state = 2;
+            Sound_StopSE_80088144(0xB4, g->loopSE);
+            obj = D_800EC410_game.roomObjs + g->roomObj;
+            obj->unk2A = g->easeTarget;
+            obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
+            obj->unk2A = g->easeTarget;
         } else {
-            Sound_ScaleSEVolume_80087C7C(0xB4, g->unk12, 30 - g->unk6, 30);
-            obj = D_800EC410_game.roomObjs + g->unk4;
-            obj->unk2A = g->unk14 + (g->unkA - g->unk14) * g->unk6 / 30;
-            obj = &D_800EC410_game.roomObjs[g->unk4 + 1];
-            obj->unk2A = g->unk16 + (g->unkA - g->unk16) * g->unk6 / 30;
+            Sound_ScaleSEVolume_80087C7C(0xB4, g->loopSE, 30 - g->timer, 30);
+            obj = D_800EC410_game.roomObjs + g->roomObj;
+            obj->unk2A = g->easeStart0 + (g->easeTarget - g->easeStart0) * g->timer / 30;
+            obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
+            obj->unk2A = g->easeStart1 + (g->easeTarget - g->easeStart1) * g->timer / 30;
         }
     }
     return 0;

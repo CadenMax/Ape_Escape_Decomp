@@ -24,7 +24,7 @@ extern GalaxyPlayState D_8013F420_playState;
 extern s32 D_8013F020_bgScroll;
 extern SVECTOR D_800F4BF0_boneAngles[];
 extern GalaxyBody D_8013FDB0_ships[2];
-extern Obj2 D_8013FE10[];
+extern Obj2 D_8013FE10_shipDir[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern s32 D_800E7DC0_projVerts;
@@ -116,7 +116,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             D_8013FDB0_ships[i].dir.vx = 0;
             D_8013FDB0_ships[i].dir.vy = 0;
             D_8013FDB0_ships[i].dir.vz = -0x1000;
-            Matrix_FromDirXZ_80014824(&D_8013FE10[i], (s32)D_8013FDB0_ships[i].boneMats);
+            Matrix_FromDirXZ_80014824(&D_8013FE10_shipDir[i], (s32)D_8013FDB0_ships[i].boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             D_800F4BF0_boneAngles[0].vy = D_800EC410_game.frame * 8;
             D_800F4BF0_boneAngles[0].vz = 0;

@@ -14,7 +14,7 @@ typedef struct PadBuf {
 } PadBuf; // size = 0x22
 
 extern GalaxyPlayers D_8013FC38_players;
-extern GalaxyPlayer D_8013FC48[2];
+extern GalaxyPlayer D_8013FC48_playersPl[2];
 extern PadBuf D_800E5390_padBufs[2];
 
 extern void GalaxyMonkey_UpdateVibration_8013E908(void);
@@ -39,7 +39,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
         }
     }
 
-    p0 = (PadBuf *)D_8013FC48[0].recv;
+    p0 = (PadBuf *)D_8013FC48_playersPl[0].recv;
     val0 = ~((p0->btn0 << 8) | p0->btn1);
     if (p0->status != 0xFF) {
         t0 = p0->anaX - 0x80;

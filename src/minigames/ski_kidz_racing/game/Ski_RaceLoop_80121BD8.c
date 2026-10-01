@@ -123,7 +123,7 @@ extern Pair8 D_80179C28_padAct[];
 extern u8 D_80142C28_otBufs[];
 extern s16 D_80139AB4_rivalOrderHard[];
 extern s16 D_80139A94_rivalOrder[][5];
-extern s16 D_80139AA8[];
+extern s16 D_80139AA8_rivalOrder2[];
 extern s16 D_80179D48_racerRivalOrder[];
 extern u16 D_80139BF0_menuActions[][6];
 extern s16 D_80139C74_menuStartCursor[];
@@ -281,7 +281,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         if (D_800BCED4_options & 0x4000) {
             src = D_80139AB4_rivalOrderHard;
         } else {
-            src = D_80139AA8;
+            src = D_80139AA8_rivalOrder2;
         }
         for (i = 0; i < 5; i++) {
             D_80179D48_racerRivalOrder[i] = src[i];

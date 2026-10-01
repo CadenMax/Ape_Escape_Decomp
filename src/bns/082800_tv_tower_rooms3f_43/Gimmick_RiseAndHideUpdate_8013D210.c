@@ -4,15 +4,15 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u16 unk6;
-    s16 unk8;
-    u16 unkA;
-    s16 unkC;
-    u16 unkE;
-    s16 unk10;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    u16 offsetY;                        // y offset added to startY
+    s16 watchEntry;                     // spawn entry whose state 1 starts the move
+    u16 startY;                         // the model's posY when the move started
+    s16 model;                          // room model moved and hidden (D_800B4E24_roomModels index)
+    u16 stepY;                          // added to offsetY per frame
+    s16 maxOffsetY;                     // once offsetY passes it the model is hidden
 } Actor;
 
 extern RoomModel *D_800B4E24_roomModels;
@@ -24,28 +24,28 @@ s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
     s32 next;
     s32 unused[2];
 
-    entry = &D_800EC410_game.spawnEntries[actor->unk8];
-    state = actor->unk2;
+    entry = &D_800EC410_game.spawnEntries[actor->watchEntry];
+    state = actor->state;
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
                 next = entry->state;
                 if (next == 1) {
-                    actor->unk2 = next;
-                    actor->unk6 = 0;
-                    actor->unkA = (u16)D_800B4E24_roomModels[actor->unkC].posY;
+                    actor->state = next;
+                    actor->offsetY = 0;
+                    actor->startY = (u16)D_800B4E24_roomModels[actor->model].posY;
                 }
             }
         }
     } else {
-        actor->unk6 = actor->unk6 + actor->unkE;
-        if (actor->unk10 < (s16)actor->unk6) {
-            actor->unk2 = 2;
-            if (actor->unkC >= 0) {
-                D_800B4E24_roomModels[actor->unkC].areaMask = 0;
+        actor->offsetY = actor->offsetY + actor->stepY;
+        if (actor->maxOffsetY < (s16)actor->offsetY) {
+            actor->state = 2;
+            if (actor->model >= 0) {
+                D_800B4E24_roomModels[actor->model].areaMask = 0;
             }
         }
-        D_800B4E24_roomModels[actor->unkC].posY = actor->unkA + actor->unk6;
+        D_800B4E24_roomModels[actor->model].posY = actor->startY + actor->offsetY;
     }
     return 0;
 }

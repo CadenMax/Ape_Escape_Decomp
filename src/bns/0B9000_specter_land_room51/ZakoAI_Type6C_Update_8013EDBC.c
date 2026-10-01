@@ -14,7 +14,7 @@ typedef struct Vec3s {
 
 extern s32 D_800EC2C8_playerPosY;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1D08[];
+extern u8 D_800B1D08_ringTemplate1[];
 
 extern void ZakoAI_Type6C_Init_8013ECE8(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -171,7 +171,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             pos.z = z->posZ;
             Effect_SpawnGlow_8006EDD8(&pos, 0, 800, 8);
             pos.y -= 0x80;
-            Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, 8, 0);
+            Effect_SpawnRings_800702E4(&pos, D_800B1D08_ringTemplate1, 1, 8, 0);
         }
         break;
     }

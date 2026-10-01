@@ -3,7 +3,7 @@
 
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141064_type04SmashChunks[];
-extern u8 D_800B1DB0[];
+extern u8 D_800B1DB0_ringTemplate3[];
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, u8 *);
 extern void Camera_Shake_80048A20(int);
@@ -28,5 +28,5 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
         Effect_Spawn_80069918(6, &p2);
     }
     Effect_Spawn_80069918(0x113, &pos);
-    Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 2, 0, &e->dir.vx);
+    Effect_SpawnRings_800702E4(&pos, D_800B1DB0_ringTemplate3, 2, 0, &e->dir.vx);
 }

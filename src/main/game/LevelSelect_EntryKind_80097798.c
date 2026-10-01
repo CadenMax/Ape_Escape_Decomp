@@ -4,7 +4,7 @@
 extern Game D_800EC410_game;
 extern s16 D_800B397A_trainingReturnPadRepeat;
 extern s16 D_800B397C_trainingReturnRoom;
-extern s16 D_800B38B0[];
+extern s16 D_800B38B0_briefingLevelByKind[];
 
 extern s32 Training_IsDone_800979C0(s32);
 extern s32 Save_LevelStatus_80096660(s32);
@@ -28,7 +28,7 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 arg1) {
     if (Training_Pending_8009789C(room) != 0) {
         return 2;
     }
-    level = D_800B38B0[Room_Kind_80010CA4(room)];
+    level = D_800B38B0_briefingLevelByKind[Room_Kind_80010CA4(room)];
     if (level == Room_Level_80010CC0(room)) {
         if (Save_EraBriefed_800965F4(room) == 0) {
             return 0;

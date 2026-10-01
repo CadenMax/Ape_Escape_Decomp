@@ -17,7 +17,7 @@ typedef struct {
 } Ctl;
 
 extern Entry D_800A8610_xaTracks[];
-extern u8 D_800E3994[];
+extern u8 D_800E3994_cdResult[];
 
 extern s32 Sound_SetCDVolume_80086320(s32);
 extern void Cd_Queue_80012360(s32, u8 *, u8 *, s32);
@@ -43,22 +43,22 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
         break;
     }
     Sound_SetCDVolume_80086320(vol);
-    Cd_Queue_80012360(0xB, 0, D_800E3994, 0);
+    Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
     filter[0] = D_800A8610_xaTracks[track].unk8;
     filter[1] = D_800A8610_xaTracks[track].unk9;
-    Cd_Queue_80012360(0xD, filter, D_800E3994, 0);
+    Cd_Queue_80012360(0xD, filter, D_800E3994_cdResult, 0);
     mode[0] = 0x48;
     if (D_800A8610_xaTracks[track].unkA & 1) {
         mode[0] = 0xC8;
     }
-    Cd_Queue_80012360(0xE, mode, D_800E3994, 0);
+    Cd_Queue_80012360(0xE, mode, D_800E3994_cdResult, 0);
     func_80025C80(D_800A8610_xaTracks[track].unk0, pos);
-    Cd_Queue_80012360(0xC, 0, D_800E3994, 0);
-    Cd_Queue_80012360(1, 0, D_800E3994, 0);
-    Cd_Queue_80012360(0x1B, pos, D_800E3994, 0);
-    Cd_Queue_80012360(0xB, 0, D_800E3994, 0);
-    Cd_Queue_80012360(9, 0, D_800E3994, 0);
-    c = (Ctl *)(D_800E3994 - 0x44);
+    Cd_Queue_80012360(0xC, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(1, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(0x1B, pos, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(9, 0, D_800E3994_cdResult, 0);
+    c = (Ctl *)(D_800E3994_cdResult - 0x44);
     c->unk40 = track;
     c->unk30 = D_800A8610_xaTracks[track].unk0;
     return 0;

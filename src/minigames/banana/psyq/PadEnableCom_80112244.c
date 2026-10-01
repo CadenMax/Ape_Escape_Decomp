@@ -8,7 +8,7 @@ extern s32 D_80118C54_padChanStop;
 extern s32 D_80118C50_padChanStart;
 extern s32 D_80118C38_padIntExec;
 extern s32 D_8011CAF0_padRestPeriod[];
-extern s32 D_8011CAF4[];
+extern s32 D_8011CAF4_padRestPeriod1[];
 extern Pad *D_80118C34_padPorts;
 extern void (*D_80118C04_padFuncClrInfo)(Pad *);
 
@@ -35,10 +35,10 @@ s32 PadEnableCom_80112244(s32 mode) {
     }
     if (mode & 2) {
         D_80118C54_padChanStop = 1;
-        if (D_8011CAF4[0] >= 0x96) {
+        if (D_8011CAF4_padRestPeriod1[0] >= 0x96) {
             D_80118C04_padFuncClrInfo(D_80118C34_padPorts + 1);
         }
-        D_8011CAF4[0] = 0;
+        D_8011CAF4_padRestPeriod1[0] = 0;
     } else {
         D_80118C54_padChanStop = 0;
     }

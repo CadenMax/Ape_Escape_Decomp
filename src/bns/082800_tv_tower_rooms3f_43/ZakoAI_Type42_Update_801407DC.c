@@ -4,8 +4,8 @@
 #include "game.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 
@@ -68,7 +68,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         a->anim = 2;
         a->posY = a->homeY;
         a->homeY -= 0x68;
-        a->animFrame = ((Entry *)a->animTable)[2].unk0;
+        a->animFrame = ((Entry *)a->animTable)[2].start;
         ZakoAI_Type42_LoadParts_8013FD8C(a);
         a->flags.w |= 8;
     }
@@ -78,10 +78,10 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         a->monkeySignal = 0;
         switch (a->state) {
         case 5:
-            if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
+            if (a->animFrame >= ((Entry *)a->animTable)[a->anim].end) {
                 a->state = 3;
                 a->anim = 0;
-                a->animFrame = ((Entry *)a->animTable)[0].unk0;
+                a->animFrame = ((Entry *)a->animTable)[0].start;
                 Obj_Countdown_800558AC(a, 0);
             }
             break;
@@ -92,7 +92,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
             a->rotX += 5;
             a->rotZ += 5;
             ZakoAI_Type42_DeathBursts_80140670(a);
-            Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
+            Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].end);
             if (a->homeY + 100 < a->posY) {
                 a->posY = a->homeY + 100;
                 a->state = 7;
@@ -102,7 +102,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
             break;
         case 7:
             a->status = 2;
-            Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
+            Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].end);
             if (D_800EC410_game.frame % 20 < 5) {
                 v.x = a->posX + ((((u16)(D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x80) * 2;
                 v.y = a->posY - (((u16)(D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x12C;
@@ -128,7 +128,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
             } else if (ZakoAI_Type42_Emerge_8013FEE8(a) != 0) {
                 a->state = 3;
                 a->anim = 0;
-                a->animFrame = ((Entry *)a->animTable)[0].unk0;
+                a->animFrame = ((Entry *)a->animTable)[0].start;
                 Obj_Countdown_800558AC(a, 0xF);
             }
             break;
@@ -139,20 +139,20 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
                 if (Zako_SeesPlayer_800567D8(a, 0x5A, 0xB50, 0x1200) != 0) {
                     a->state = 4;
                     a->anim = 3;
-                    a->animFrame = ((Entry *)a->animTable)[3].unk0;
+                    a->animFrame = ((Entry *)a->animTable)[3].start;
                 }
             }
             break;
         case 4:
             Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->posX, D_800EC2A0_player.posZ - a->posZ, 0, a->turnSpeed);
-            if (a->animFrame == ((Entry *)a->animTable)[a->anim].unk0 + 15) {
+            if (a->animFrame == ((Entry *)a->animTable)[a->anim].start + 15) {
                 ZakoAI_Type42_FireShot_8013F630(a, 0, 0xC8, 0x1C2, 0);
             }
             ZakoAI_Type42_DrawGlow_801404A4(a, 1);
-            if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
+            if (a->animFrame >= ((Entry *)a->animTable)[a->anim].end) {
                 a->state = 3;
                 a->anim = 0;
-                a->animFrame = ((Entry *)a->animTable)[0].unk0;
+                a->animFrame = ((Entry *)a->animTable)[0].start;
                 Obj_Countdown_800558AC(a, ZakoAI_Type42_ReloadTime_801404EC(a));
             }
             break;

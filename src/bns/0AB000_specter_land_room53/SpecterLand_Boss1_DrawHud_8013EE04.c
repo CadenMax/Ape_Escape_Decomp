@@ -72,7 +72,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern Boss1Ctl D_801408C0_bossCtl;
-extern s32 D_801408CC;
+extern s32 D_801408CC_hitTimer;
 extern Boss1Shockwave D_80140900_shockwave;
 extern Icon D_80140450_hudSprites[];
 extern SVECTOR D_801408E4_muzzlePoint;
@@ -157,7 +157,7 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(PolyFT4);
     }
-    col = D_801408CC;
+    col = D_801408CC_hitTimer;
     col = ((0xAA - col * 4) << 16) | ((0x3C - col * 2) << 8) | (col * 6 + 0x28);
     if (D_80140900_shockwave.state == 2) {
         col = D_80140900_shockwave.timer & 0xF;

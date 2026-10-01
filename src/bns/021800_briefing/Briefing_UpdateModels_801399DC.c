@@ -42,8 +42,8 @@ typedef struct Item {
 
 extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B090_script[];
-extern s32 D_800EA120;
-extern s32 D_800E9D40;
+extern s32 D_800EA120_vertWork;
+extern s32 D_800E9D40_boneMat1;
 extern u8 *D_800B4E24_roomModels;
 extern s32 func_8002FB70(s32);
 extern void Briefing_ClampVertsY_80139F18(s32, s32, s32);
@@ -115,14 +115,14 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
                 k = func_8002FB70(D_800EC410_game.frame << 4) / 50 + 0x8C;
             }
             Briefing_ClampVertsY_80139F18(1, p->unk0->unk6, k);
-            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120, p);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120_vertWork, p);
             Briefing_ClampVertsY_80139F18(0, p->unk0->unk6, k);
-            Model_DrawWireframe_8001C938(D_800EC410_game.ot, &D_800EA120, p);
+            Model_DrawWireframe_8001C938(D_800EC410_game.ot, &D_800EA120_vertWork, p);
             Briefing_CopySplitRow_80139E44(k);
         } else {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
             if (D_8013B9D8_textCursor.unk48 != 0) {
-                RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x80, &D_800E9D40, &D_800E7DC0_projVerts);
+                RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x80, &D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
                 RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x80, 0);
             }
         }

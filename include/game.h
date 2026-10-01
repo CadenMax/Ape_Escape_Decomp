@@ -215,12 +215,12 @@ typedef struct RoomDef {
 // D_800F5B60_cutsceneReq: a story-cutscene request during play (0x14 bytes; D_800F5B80_sndSeqs follows at +0x20).
 // The setter inside Cutscene_IsActive_8009B880 starts one, Cutscene_UpdateInGame_8009B8DC loads the module and runs
 // Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
-// D_800F5B63 = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
+// D_800F5B63_cutsceneScene = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
 typedef struct CutsceneReq {
     u8 state;               // 0x00 0 none, 1 loading / fading in, 2 fading out (Cutscene_IsActive_8009B880 returns it)
     u8 loading;             // 0x01 the module read is queued
     u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
-    u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63)
+    u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63_cutsceneScene)
     s16 barShade;           // 0x04 subtractive shade of the fixed 0x1E-pixel letterbox bars, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8 colour)
     u8 pad06[2];
     void *objects;          // 0x08 room-file chunk 48 (Cutscene_SetRoomData_8009B8A8): the scene's object table; 0 = "Demo Error"

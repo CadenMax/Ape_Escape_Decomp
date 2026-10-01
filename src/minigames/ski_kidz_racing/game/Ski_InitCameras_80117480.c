@@ -2,7 +2,7 @@
 #include "skiracer.h"
 
 extern u16 D_800BCEC0_raceFlags;
-extern s32 D_800BCE34;
+extern s32 D_800BCE34_camPitchP2;
 extern s32 D_800BCE30_camPitch;
 extern s32 D_800BCF10_camHeading[2];
 extern s16 D_80179D58_gridOrder[];
@@ -19,7 +19,7 @@ void Ski_InitCameras_80117480(void) {
     s16 i;
     s16 r;
 
-    D_800BCE34 = 0x2000;
+    D_800BCE34_camPitchP2 = 0x2000;
     D_800BCE30_camPitch = 0x2000;
     if (D_800BCEC0_raceFlags & 0x400) {
         for (i = 0; i < 2; i++) {

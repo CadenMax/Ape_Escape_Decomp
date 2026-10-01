@@ -27,12 +27,12 @@ typedef struct ScratchVec {
 } ScratchVec;
 
 extern Player D_800EC2A0_player;
-extern Struct800E6E94 D_800E6E94;
+extern Struct800E6E94 D_800E6E94_zako5;
 extern s32 D_80142A60_type71CamFlag;
 
 extern void func_80030200(s16 *, s16 *);
 
-// 062800 also has a function at 0x8013D0C8. This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. It assumes the type-0x71 zako is in slot 5 (D_800E6E94).
+// 062800 also has a function at 0x8013D0C8. This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. It assumes the type-0x71 zako is in slot 5 (D_800E6E94_zako5).
 void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
     s16 rel[3];
     Struct800E6E94 *p;
@@ -41,7 +41,7 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
     s32 base;
     s32 val2;
 
-    p = &D_800E6E94;
+    p = &D_800E6E94_zako5;
 
     ((ScratchVec *)0x1F800000)->vx = D_800EC2A0_player.posX;
     ((ScratchVec *)0x1F800000)->vy = D_800EC2A0_player.posY;

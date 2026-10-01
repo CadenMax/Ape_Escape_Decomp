@@ -22,7 +22,7 @@ typedef struct {
 } DrawBuf;
 
 extern Game D_800EC410_game;
-extern Rect D_800A5AE8;
+extern Rect D_800A5AE8_fadeTexMoveRect;
 extern u8 *D_800EC414_gamePrim;
 extern Pos D_800B9990_fadeTexRects[];
 extern void func_8002B3A0(void *, Rect *, s32, s32);
@@ -36,7 +36,7 @@ static inline void addpu(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(o
 // Draws the 7 faded copies made by Room_BuildFadeTextures_8005E81C for rect n into the OT at depths spread between the level header's unk30 and unk32 (depth fog layers). Called by Hud_Draw when levelHeader->unk2A != 0.
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
     u8 *p = D_800EC410_game.prim;
-    Rect r = D_800A5AE8;
+    Rect r = D_800A5AE8_fadeTexMoveRect;
     u32 a = ((Info *)D_800EC410_game.levelHeader)->fadeDepthStart;
     u32 b = ((Info *)D_800EC410_game.levelHeader)->fadeDepthEnd;
     s32 i;

@@ -63,7 +63,7 @@ typedef struct {
 } Vec3s;
 
 extern StructBBDF4 D_800BBDF4_messageEntries[];
-extern u8 D_800E3994[];
+extern u8 D_800E3994_cdResult[];
 extern HudPanels D_800F4E70_hudPanels;
 
 extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
@@ -109,14 +109,14 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         Cd_FilePos_80012C0C(&file, 0x14);
         func_80025C80(func_80025D84(&file) + msgNo, &sp18);
         sp10.mode = 0x80;
-        Cd_Queue_80012360(0xE, &sp10, D_800E3994, 0);
+        Cd_Queue_80012360(0xE, &sp10, D_800E3994_cdResult, 0);
         sp18.dest = g->text;
         sp18.count = 1;
-        Cd_Queue_80012360(2, &sp18, D_800E3994, 0);
-        Cd_Queue_80012360(0x20, &sp18, D_800E3994, (u8 *)D_800BBDF4_messageEntries + 0x66);
+        Cd_Queue_80012360(2, &sp18, D_800E3994_cdResult, 0);
+        Cd_Queue_80012360(0x20, &sp18, D_800E3994_cdResult, (u8 *)D_800BBDF4_messageEntries + 0x66);
         g->readState = 1;
         Game_Transition_8005D130(3, 0, 0);
-        h = (StructE3950 *)((u8 *)D_800E3994 - 0x44);
+        h = (StructE3950 *)((u8 *)D_800E3994_cdResult - 0x44);
         h->loadPhase = 0;
         h->seekSector = -1;
         Player_SetMode_8007B3D4(0xB);

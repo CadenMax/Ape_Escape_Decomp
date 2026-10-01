@@ -4,7 +4,7 @@
 
 typedef struct Thing {
     u8 pad00[0x14]; // 0x00
-    s32 unk14; // 0x14
+    s32 boneMats;                       // 0x14 object header boneMats; passed with &rx to func_80030FC0 before Model_PoseBones_800157A0
     u8 pad18[0x0C]; // 0x18
     s32 x; // 0x24
     s32 y; // 0x28
@@ -13,9 +13,9 @@ typedef struct Thing {
     s16 vx; // 0x70
     s16 vy; // 0x72
     s16 vz; // 0x74
-    s16 unk76; // 0x76
-    s16 unk78; // 0x78
-    s16 unk7A; // 0x7A
+    s16 spinX;                          // added to rx each frame (mod 4096)
+    s16 spinY;                          // added to ry each frame
+    s16 spinZ;                          // added to rz each frame
     s16 rx; // 0x7C
     s16 ry; // 0x7E
     s16 rz; // 0x80
@@ -61,11 +61,11 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
             Obj_PlaySE_80055424(z, 0x6E);
             continue;
         }
-        p->rx = (p->rx + p->unk76) % 4096;
-        p->ry = (p->ry + p->unk78) % 4096;
-        p->rz = (p->rz + p->unk7A) % 4096;
+        p->rx = (p->rx + p->spinX) % 4096;
+        p->ry = (p->ry + p->spinY) % 4096;
+        p->rz = (p->rz + p->spinZ) % 4096;
         if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
-            func_80030FC0(&p->rx, p->unk14);
+            func_80030FC0(&p->rx, p->boneMats);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

@@ -84,7 +84,7 @@ extern SubA D_8015D940_rankIconSprites[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern SkiRacer D_80141E30_racers[];
-extern u8 D_80141E86[][0x80];
+extern u8 D_80141E86_racerRaceTimes[][0x80];
 extern u8 D_80179D68_fastestLapTimes[][4];
 extern u8 D_80142B18_lapTimes[][4];
 extern u8 D_80179BB8_racerTimes[][4];
@@ -262,7 +262,7 @@ next:
     text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[D_800BCF02_course]), D_800BCE2E_textClut);
     if (!(D_800BCEC0_raceFlags & 0x80)) {
         func_80127F58(ot, &D_80145898_totalTimeLabelSprites[D_800BCE98_bufIdx]);
-        text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86[D_800BCE48_player1Char]), D_800BCE2E_textClut);
+        text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86_racerRaceTimes[D_800BCE48_player1Char]), D_800BCE2E_textClut);
     }
     func_80127F58(ot, &D_80142AF0_lapTimeLabelSprites[D_800BCE98_bufIdx]);
     for (k = 0; k < D_800BCE80_lapCount; k++) {
@@ -294,7 +294,7 @@ next:
             s16 *b = D_80179C48_timeFlash;
             s16 *c = (s16 *)((id << 1) + (u32)b);
             if (*c != 0) {
-                pn = D_80141E86;
+                pn = D_80141E86_racerRaceTimes;
                 (*c)--;
             }
             v = *c;

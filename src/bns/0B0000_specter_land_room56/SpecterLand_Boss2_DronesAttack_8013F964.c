@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "specterboss2.h"
 
-extern u8 D_80144BF7;
+extern u8 D_80144BF7_bossPhase;
 extern s32 D_800EC2C4_playerPosX;
 extern Boss2Drone D_80144AA8_drones[];
 
@@ -10,7 +10,7 @@ void SpecterLand_Boss2_DronesAttack_8013F964(void) {
     s32 i;
     u8 mode;
 
-    mode = D_80144BF7;
+    mode = D_80144BF7_bossPhase;
     if (mode == 1) {
         p = &D_80144AA8_drones[0];
         if (D_800EC2C4_playerPosX > 0) {

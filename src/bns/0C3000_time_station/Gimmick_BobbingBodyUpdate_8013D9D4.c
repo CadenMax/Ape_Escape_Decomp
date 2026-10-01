@@ -23,7 +23,7 @@ typedef struct {
     Pos pos;
 } StructF5170;
 
-extern Unk8013DCE0 D_8013DCE0;
+extern Unk8013DCE0 D_8013DCE0_bobbingBody;
 extern StructF5170 D_800F5170_captureModel;
 extern RoomModel *D_800B4E24_roomModels;
 
@@ -34,7 +34,7 @@ extern void Collision_Remove_80072078(CollisionShape *);
 // (contact >> 28), triggers entry unk8, removes the body and hides the model. The capture model follows it.
 s32 Gimmick_BobbingBodyUpdate_8013D9D4(SpawnEntry *spawn) {
     StructF5170 *c = &D_800F5170_captureModel;
-    Unk8013DCE0 *d = &D_8013DCE0;
+    Unk8013DCE0 *d = &D_8013DCE0_bobbingBody;
 
     c->pos.x = d->shape.x;
     c->pos.y = d->shape.y;
@@ -59,8 +59,8 @@ s32 Gimmick_BobbingBodyUpdate_8013D9D4(SpawnEntry *spawn) {
                     spawn->unkA = 0;
                 }
             }
-            D_8013DCE0.shape.y = spawn->unkE + spawn->unk6;
-            D_800B4E24_roomModels[spawn->unkC].posY = D_8013DCE0.shape.y;
+            D_8013DCE0_bobbingBody.shape.y = spawn->unkE + spawn->unk6;
+            D_800B4E24_roomModels[spawn->unkC].posY = D_8013DCE0_bobbingBody.shape.y;
         }
     }
     return 0;

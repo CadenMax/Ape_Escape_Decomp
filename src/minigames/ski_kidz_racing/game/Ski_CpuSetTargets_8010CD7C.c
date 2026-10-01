@@ -23,7 +23,7 @@ extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern u16 D_801404A4 __attribute__((section(".data")));
 extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCF20;
+extern s16 D_800BCF20_cpuLookaheadBonus;
 extern s16 D_8013906C_sinTable[];
 extern Tbl10 D_8010000C_cpuLookahead;
 
@@ -135,7 +135,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         v = ((px - cx1) * (cx0 - cx1) + (pz - cz1) * (cz0 - cz1)) / len;
         tbl = D_8010000C_cpuLookahead;
-        dist = D_800BCF20 + (tbl.v[type] + v + (spd >> 2));
+        dist = D_800BCF20_cpuLookaheadBonus + (tbl.v[type] + v + (spd >> 2));
         for (;;) {
             s16 ox;
             s16 oz;

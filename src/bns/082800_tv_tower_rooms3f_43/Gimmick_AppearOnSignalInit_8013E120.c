@@ -4,11 +4,11 @@
 #include "roomobj.h"
 
 typedef struct ArgStruct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose nonzero state shows the object
 } ArgStruct;
 
 extern Game D_800EC410_game;
@@ -21,10 +21,10 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *g) {
     int j;
     int k;
 
-    obj = &D_800EC410_game.roomObjs[g->unk4];
-    ent = &D_800EC410_game.spawnEntries[g->unk8];
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
+    ent = &D_800EC410_game.spawnEntries[g->watchEntry];
     if (ent->state != 0) {
-        g->unk2 = 1;
+        g->state = 1;
         if (obj->flags & 0x8000) {
             i = obj->model;
             if (i >= 0) {
@@ -38,7 +38,7 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *g) {
             }
         }
     } else {
-        g->unk2 = 0;
+        g->state = 0;
         obj->flags |= 0x8000;
         k = obj->model;
         if (k >= 0) {

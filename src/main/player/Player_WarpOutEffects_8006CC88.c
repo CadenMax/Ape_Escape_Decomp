@@ -12,7 +12,7 @@ extern s16 D_800EC3A0_playerFlyTimer;
 extern Vec8 D_800B4E48_playerBodyPoint;
 extern s32 D_800B1B6C;
 extern s32 D_800B1B18;
-extern s32 D_800B1D08;
+extern s32 D_800B1D08_ringTemplate1;
 extern s32 D_800B1A70_warpOutRing;
 extern s32 D_800EC300_playerDir;
 
@@ -45,7 +45,7 @@ void Player_WarpOutEffects_8006CC88(void) {
         }
         Effect_SpawnGlow_8006EDD8(p, 1, 0xE0, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1B18, 2, 4, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1D08, 1, 0, &D_800EC300_playerDir);
+        Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
         Sound_PlaySE_800878D0(0xC);
     }
     if (t == 7) {

@@ -3,15 +3,15 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 starts the camera
     s16 unkA;
     s32 unkC;
     s32 unk10;
-    s16 unk14;
+    s16 unk14;                          // probably a saved 'already shown' state: nonzero starts in state 2 (done); Gimmick_SaveState_8005B150 keeps saved states in unk14 for several types
     s16 unk16;
 } Actor;
 
@@ -23,15 +23,15 @@ s32 Gimmick_TriggerCamSEInit_8013DBF0(Actor *g) {
 
     g->unk6 = 0;
     if (g->unk14 == 0) {
-        e = &D_800EC410_game.spawnEntries[g->unk8];
+        e = &D_800EC410_game.spawnEntries[g->watchEntry];
         state = e->state;
         if (state == 1) {
-            g->unk2 = state;
+            g->state = state;
         } else {
-            g->unk2 = 0;
+            g->state = 0;
         }
     } else {
-        g->unk2 = 2;
+        g->state = 2;
     }
     return 0;
 }

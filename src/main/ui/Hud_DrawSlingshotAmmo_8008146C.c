@@ -17,7 +17,7 @@ extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern u32 D_800B27F4_slingAmmoIconUVs[];
 extern s8 D_800EC392_heldGadget;
-extern s16 D_800F527C;
+extern s16 D_800F527C_ammoPanelIn;
 extern Sprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, Sprt *p);
 
 void Hud_DrawSlingshotAmmo_8008146C(void) {
@@ -90,7 +90,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
         }
     }
     if (D_800EC392_heldGadget != 3) {
-        D_800F527C = -1;
+        D_800F527C_ammoPanelIn = -1;
     }
     if (D_800F51E0_gadgets.ammoBlink > 0) {
         D_800F51E0_gadgets.ammoBlink--;

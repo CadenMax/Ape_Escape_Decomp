@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Entry88 {
-    u16 unk0;
+    u16 start;                          // first frame of the animation
     u16 unk2;
 } Entry88;
 
@@ -14,7 +14,7 @@ s32 ZakoAI_Type10_CheckHit_8013DFA8(Zako *z) {
         z->flags.w &= 0xFF3FFFFF;
         z->prevAnim = z->anim;
         z->anim = z->hitAnim;
-        z->animFrame = ((Entry88 *)z->animTable)[z->anim].unk0;
+        z->animFrame = ((Entry88 *)z->animTable)[z->anim].start;
         Zako_TakeHit_80052600(z);
         Zako_PlayHitFX_80052884(z);
         return 1;

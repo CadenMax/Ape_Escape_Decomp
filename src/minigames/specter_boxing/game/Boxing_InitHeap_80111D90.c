@@ -7,7 +7,7 @@ typedef struct Block {
 
 extern Block *D_800BCF08_heapHead;
 extern u8 *D_800BCF0C_heapEnd;
-extern Block **D_800BCF10;
+extern Block **D_800BCF10_heapHeadPtr;
 typedef struct {
     s16 flag;
     s16 pad[5];
@@ -23,7 +23,7 @@ void Boxing_InitHeap_80111D90(void) {
     D_800BCF0C_heapEnd = (u8 *)0x801E4000;
     ((s32 *)b)[0] = 0;
     ((s32 *)b)[1] = 0;
-    D_800BCF10 = &D_800BCF08_heapHead;
+    D_800BCF10_heapHeadPtr = &D_800BCF08_heapHead;
 }
 
 void *func_80111DC0(s32 size) {

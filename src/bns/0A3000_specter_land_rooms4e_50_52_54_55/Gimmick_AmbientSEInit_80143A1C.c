@@ -4,10 +4,10 @@
 
 typedef struct Actor {
     u8 unk00[8]; // 0x00
-    s16 unk08; // 0x08
-    s16 unk0A; // 0x0A
-    s16 unk0C; // 0x0C
-    s16 unk0E; // 0x0E
+    s16 loopSE91;                       // handle of loop SE 0x91, -1 = none
+    s16 loopSEB7;                       // handle of loop SE 0xB7
+    s16 loopSEB8;                       // handle of loop SE 0xB8
+    s16 watchEntry;                     // spawn entry whose state gates SE 0x91 in room 0x4E
 } Actor;
 
 extern Game D_800EC410_game;
@@ -21,18 +21,18 @@ s32 Gimmick_AmbientSEInit_80143A1C(Actor *self) {
     SpawnEntry *p;
 
     if ((D_800EC410_game.room != 0x4E) ||
-        (self->unk08 = -1,
-         p = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + self->unk0E * sizeof(SpawnEntry)),
+        (self->loopSE91 = -1,
+         p = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + self->watchEntry * sizeof(SpawnEntry)),
          p->state != 0)) {
-        self->unk08 = Sound_PlayLooped_800879B8(1, 0x91);
+        self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
     }
     if (Save_ProgressByte_8009648C(0xD) == 5) {
         if (Sound_GetStartedBGMSeq_800864F0() < 0) {
             Sound_StartBGM_80087534();
         }
     } else {
-        self->unk0A = Sound_PlayLooped_800879B8(1, 0xB7);
-        self->unk0C = Sound_PlayLooped_800879B8(1, 0xB8);
+        self->loopSEB7 = Sound_PlayLooped_800879B8(1, 0xB7);
+        self->loopSEB8 = Sound_PlayLooped_800879B8(1, 0xB8);
     }
     return 0;
 }

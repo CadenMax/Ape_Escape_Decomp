@@ -4,14 +4,14 @@
 
 typedef struct Actor {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting for count > threshold with playerMode 8, 1 waiting for playerMode 0, 2 done
     s16 unk4;
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 countEntry;                     // spawn entry whose count is tested
+    s16 threshold;                      // count that must be exceeded
+    s16 eventCam;                       // event camera number + 1, 0 = none
+    s16 target;                         // first spawn entry triggered
+    s16 target2;                        // second spawn entry triggered
 } Actor;
 
 extern Game D_800EC410_game;
@@ -23,27 +23,27 @@ s32 Gimmick_TriggerOnCountUpdate_80142C9C(Actor *self) {
     SpawnEntry *e;
     s16 cam;
 
-    if (self->unk2 != 1) {
-        if (self->unk2 < 2) {
-            if (self->unk2 == 0) {
-                e = &D_800EC410_game.spawnEntries[self->unk8];
-                if (e->count > self->unkA) {
+    if (self->state != 1) {
+        if (self->state < 2) {
+            if (self->state == 0) {
+                e = &D_800EC410_game.spawnEntries[self->countEntry];
+                if (e->count > self->threshold) {
                     if (D_800EC410_game.playerMode == 8) {
-                        self->unk2 = 1;
+                        self->state = 1;
                     }
                 }
             }
         }
     } else {
         if (D_800EC410_game.playerMode == 0) {
-            Gimmick_Trigger_8008FD10(self->unkE, self);
-            Gimmick_Trigger_8008FD10(self->unk10, self);
-            cam = self->unkC;
+            Gimmick_Trigger_8008FD10(self->target, self);
+            Gimmick_Trigger_8008FD10(self->target2, self);
+            cam = self->eventCam;
             if (cam > 0) {
                 EventCam_Start_8004D3BC(cam - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
-            self->unk2 = 2;
+            self->state = 2;
         }
     }
     return 0;

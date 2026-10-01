@@ -35,7 +35,7 @@ extern Pad D_800E53E0_pad;
 extern HudPanels D_800F4E70_hudPanels;
 extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
-extern u32 D_800F5284[];
+extern u32 D_800F5284_gadgetsOwned[];
 extern Help D_800B2678_gadgetHelp[];
 extern u8 D_800B2754_exitStagePrompt[];
 extern u8 D_800B2768_strEmpty[];
@@ -424,7 +424,7 @@ s32 Pause_Run_8007FAB0(void) {
                         y += f + 16 + f;
                     }
                     D_800EC410_game.prim = (u8 *)d;
-                    if ((1 << i) & D_800F5284[0]) {
+                    if ((1 << i) & D_800F5284_gadgetsOwned[0]) {
                         s32 t;
                         s32 ww;
                         hp = &D_800B2678_gadgetHelp[i];
@@ -454,7 +454,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
                 m2 = m;
                 func_8002FF70(&D_800AF180_aspectMatrix, &m, &m);
-                if ((1 << i) & D_800F5284[0]) {
+                if ((1 << i) & D_800F5284_gadgetsOwned[0]) {
                     switch (i) {
                     case 0:
                         StunClub_DrawModel_8009ACD4(&m, 0, 0x800);

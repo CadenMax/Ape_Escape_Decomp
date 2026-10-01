@@ -67,7 +67,7 @@ typedef struct {
 
 extern volatile u16 D_800BCF2C_vsyncFlags;
 extern void *D_800BCF20_prevVSyncCallback;
-extern s16 D_800BCF2A;
+extern s16 D_800BCF2A_padStateP2;
 extern s16 D_800BCF28_padState;
 extern s16 D_800BCE94_bufIdx;
 extern volatile u16 D_800BCF24_vsyncCount;
@@ -251,7 +251,7 @@ s32 Boxing_Main_80113A6C(void) {
     func_80129780(0x10, D_8016A46A + 8, 2);
     func_80129334();
     func_801184B8(0);
-    D_800BCF2A = 0;
+    D_800BCF2A_padStateP2 = 0;
     D_800BCF28_padState = 0;
     func_8011C368(&D_8016A478_dispEnvs[0], 0, 0, 0x140, 0x100);
     func_8011C368(&D_8016A478_dispEnvs[1], 0, 0x100, 0x140, 0x100);
@@ -448,7 +448,7 @@ s32 Boxing_Main_80113A6C(void) {
                     }
                     break;
                 case 1:
-                    if (D_800BCF2A == 2) {
+                    if (D_800BCF2A_padStateP2 == 2) {
                         Boxing_VsMode_80117D7C();
                         st = 0;
                     }

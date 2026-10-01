@@ -20,7 +20,7 @@ typedef struct {
 } Env;
 
 extern Game D_800EC410_game;
-extern s16 D_800E798E;
+extern s16 D_800E798E_viewMatrixM21;
 extern u8 D_800E69C8_camRadarView;
 extern HudPanels D_800F4E70_hudPanels;
 extern s32 Cutscene_IsActive_8009B880(void);
@@ -53,7 +53,7 @@ void Hud_Draw_8005E120(void) {
     if (k == 0xB || k == 7 || k == 9) {
         return;
     }
-    a = 0x80 - D_800E798E / 16;
+    a = 0x80 - D_800E798E_viewMatrixM21 / 16;
     b = (a < 0) ? 0 : (a >= 0x100 ? 0xFF : a);
     a = b;
     p = D_800EC410_game.prim;

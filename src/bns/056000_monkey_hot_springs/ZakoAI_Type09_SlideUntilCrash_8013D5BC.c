@@ -3,7 +3,7 @@
 
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141164_type09CrashChunks[];
-extern u8 D_800B1DB0[];
+extern u8 D_800B1DB0_ringTemplate3[];
 extern s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *);
 extern void Zako_AddHitSphereAttack800_8005838C(Zako *, SVECTOR *, s32, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
@@ -36,7 +36,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
         p2.vz = pos.vz + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 2;
         Effect_Spawn_80069918(6, &p2);
     }
-    Effect_SpawnRings_800702E4(&pos, D_800B1DB0, 1, 0, &e->dir.vx);
+    Effect_SpawnRings_800702E4(&pos, D_800B1DB0_ringTemplate3, 1, 0, &e->dir.vx);
     Effect_SpawnChunks_80070310(&pos, D_80141164_type09CrashChunks);
     Effect_SpawnChunks_80070310(&pos, D_80141164_type09CrashChunks + 0xC);
     e->state = 8;

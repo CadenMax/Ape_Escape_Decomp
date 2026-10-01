@@ -1,20 +1,20 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    u8 unkB;
+    s16 x;                              // debris position
+    s16 y;                              // debris position y
+    s16 z;                              // debris position z
+    s16 floor;                          // ground height the piece bounces on
+    s8 vx;                              // x velocity (s8)
+    s8 vy;                              // y velocity (s8)
+    s8 vz;                              // z velocity (s8)
+    u8 life;                            // frames left, 0 = free slot
 } Struct80144590;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // spawn position x
+    s16 y;                              // spawn position y
+    s16 z;                              // spawn position z
     s16 unk6;
 } Struct8013D6B8;
 
@@ -31,21 +31,21 @@ void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *pos, s32 n) {
     s16 groundY;
 
     count = n;
-    x = pos->unk0;
-    y = pos->unk2;
-    z = pos->unk4;
-    groundY = Ground_GetHeight_80043420(pos->unk0, pos->unk2, pos->unk4);
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
 
     for (i = 15; i >= 0; i--) {
-        if (D_80144590_debris[i].unkB == 0) {
-            D_80144590_debris[i].unkB = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) + 0x28;
-            D_80144590_debris[i].unk6 = groundY;
-            D_80144590_debris[i].unk0 = x + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590_debris[i].unk2 = y - ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590_debris[i].unk4 = z + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
-            D_80144590_debris[i].unk8 = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
-            D_80144590_debris[i].unk9 = -((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F)) - 0x18;
-            D_80144590_debris[i].unkA = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
+        if (D_80144590_debris[i].life == 0) {
+            D_80144590_debris[i].life = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) + 0x28;
+            D_80144590_debris[i].floor = groundY;
+            D_80144590_debris[i].x = x + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590_debris[i].y = y - ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590_debris[i].z = z + ((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 4);
+            D_80144590_debris[i].vx = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
+            D_80144590_debris[i].vy = -((s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F)) - 0x18;
+            D_80144590_debris[i].vz = (s32) (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 8;
             count--;
             if (count == 0) {
                 break;

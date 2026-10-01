@@ -8,7 +8,7 @@
 extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
 extern RideCar D_800E7940_rideCar;
-extern s32 D_800E7948;
+extern s32 D_800E7948_rideCarOffY;
 extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern s16 D_801434CC_crashed;
@@ -34,7 +34,7 @@ s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     switch (self->state) {
     case 0:
-        if ((obj->unk32 == self->unk8) && (D_800E7948 >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
+        if ((obj->unk32 == self->unk8) && (D_800E7948_rideCarOffY >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);

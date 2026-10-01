@@ -23,13 +23,13 @@ typedef struct {
 extern Game D_800EC410_game;
 extern SVECTOR D_800A5B00_freezeGaugeModelPos;
 extern VECTOR D_800A5B08_freezeGaugeModelScale;
-extern u8 D_800F4DE0[];
+extern u8 D_800F4DE0_itemModel15[];
 extern void func_800A3820(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Stage-clock freeze gauge: bar of t * 42 / 60 (max 96, yellow when full) plus the spinning model D_800F4DE0; t = StageClock_GetFreeze_8005DD64(). Hud_Draw and Pause_Run, timed stages only.
+// Stage-clock freeze gauge: bar of t * 42 / 60 (max 96, yellow when full) plus the spinning model D_800F4DE0_itemModel15; t = StageClock_GetFreeze_8005DD64(). Hud_Draw and Pause_Run, timed stages only.
 void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     SVECTOR a;
     SVECTOR b;
@@ -91,5 +91,5 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     c.vy = D_800EC410_game.frame << 6;
     b = c;
     d = D_800A5B08_freezeGaugeModelScale;
-    Model_DrawScreen_800207D4(D_800F4DE0, &a, &b, &d);
+    Model_DrawScreen_800207D4(D_800F4DE0_itemModel15, &a, &b, &d);
 }

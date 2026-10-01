@@ -18,7 +18,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern Zako D_800E6A20_zako[];
-extern Unk4810 D_800F4810[];
+extern Unk4810 D_800F4810_poseMat1[];
 
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
@@ -29,7 +29,7 @@ s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
     Unk4810 *mtx;
 
     z = &D_800E6A20_zako[slot];
-    mtx = &D_800F4810[mtxIdx];
+    mtx = &D_800F4810_poseMat1[mtxIdx];
     if ((z == 0) || (((u32) z->flags.w >> 4) & 1) == 0) {
         return 0;
     }

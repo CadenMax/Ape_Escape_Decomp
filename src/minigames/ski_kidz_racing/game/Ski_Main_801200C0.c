@@ -138,9 +138,9 @@ extern s32 D_800BCE10_ot2Alloc;
 extern s16 D_800BCE0C_textTpage;
 extern u16 D_800BCE2E_textClut;
 
-extern s32 D_80140354 __attribute__((section(".data")));
-extern s32 D_8014038C __attribute__((section(".data")));
-extern s32 D_8014037C __attribute__((section(".data")));
+extern s32 D_80140354_skfixSection3 __attribute__((section(".data")));
+extern s32 D_8014038C_skfixSection2 __attribute__((section(".data")));
+extern s32 D_8014037C_skfixSection1 __attribute__((section(".data")));
 
 extern Pair8 D_80179C28_padAct[];
 extern u8 D_80179BD0_padBufs[];
@@ -252,9 +252,9 @@ s32 Ski_Main_801200C0(void) {
     D_800BCE88_models = 0;
     D_800BCF08_courseData = 0;
     D_800BCEC4_skyBuf = 0;
-    D_80140354 = 0;
-    D_8014038C = 0;
-    D_8014037C = 0;
+    D_80140354_skfixSection3 = 0;
+    D_8014038C_skfixSection2 = 0;
+    D_8014037C_skfixSection1 = 0;
     D_800BCF02_course = 0;
     D_800BCFD0_loadedCourse = -1;
     D_800BCE68_player2Char = 0;
@@ -336,9 +336,9 @@ s32 Ski_Main_801200C0(void) {
     q = Ski_LoadFile_8011E4E0(D_80100468_skfixName, 0);
     D_800BCFD8_skfix = q;
     D_800BCE88_models = (s32)q + q[0];
-    D_8014037C = (s32)q + q[1];
-    D_8014038C = (s32)q + q[2];
-    D_80140354 = (s32)q + q[3];
+    D_8014037C_skfixSection1 = (s32)q + q[1];
+    D_8014038C_skfixSection2 = (s32)q + q[2];
+    D_80140354_skfixSection3 = (s32)q + q[3];
     D_800BCF04_sndTables = (s32 *)((s32)q + q[4]);
     p = Ski_LoadFile_8011E4E0(D_80100474_sksndName, 0);
     size = 0x1010;

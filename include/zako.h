@@ -180,7 +180,7 @@ typedef struct ZakoSpawn {
 // D_800E78A2_zakoGenTrigger = genTrigger, D_800E78A3 = unk13, D_800E78A4_zakoMask = mask,
 // D_800E78A5_zakoAreaDisp = areaDisp, D_800E78A8_zakoLife = life, D_800E78AB_zakoSearchLen = searchLen,
 // D_800E78AC_zakoValue = value2, D_800E78AD_zakoValue = value3, D_800E78AE_zakoSize = size,
-// D_800E78AF_zakoWeight = weight, D_800E78B0 = time, D_800E78B1_zakoHoming = homing.
+// D_800E78AF_zakoWeight = weight, D_800E78B0_zakoTime = time, D_800E78B1_zakoHoming = homing.
 // Evidence: docs/zako.md.
 typedef struct ZakoCtl {
     void *file;             // 0x00 the room's .ZED file (D_800EC410_game.zakoData, magic ".ZED")

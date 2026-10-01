@@ -5,18 +5,18 @@ typedef struct Frame {
     s16 unk0;
     s16 unk2;
     s16 unk4;
-    s16 unk6;
+    s16 unk6;                           // probably the box size at this node (sizeX, with unk8/unkA for y/z): copied into RoomObj.sizeX/Y/Z here and in RoomObjKind08_PathStep_80089E4C.c:160-162, but that kind also reads them as rotations in degrees*100 (:119-121) and scale numerators (:139-141), so the role depends on the kind
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    s16 unkE;
+    s16 next;                           // index of the next path node
 } Frame;
 
 typedef struct Entity {
     u8 unk00[0x6];
-    s16 unk06;
-    s16 unk08;
-    s16 unk0A;
+    s16 sizeX;                          // 0x06 RoomObj.sizeX
+    s16 sizeY;                          // 0x08 RoomObj.sizeY
+    s16 sizeZ;                          // 0x0A RoomObj.sizeZ
     u8 unk0C[0x16];
     s16 unk22;
     u8 unk24[0xE];
@@ -33,10 +33,10 @@ s32 Gimmick_PathSkipNode_8013ED24(Entity *obj) {
         return 0;
     }
     frame = &((Frame *)D_800EC410_game.pathNodes)[obj->unk22];
-    obj->unk06 = frame->unk6;
-    obj->unk08 = frame->unk8;
-    obj->unk0A = frame->unkA;
-    next = ((Frame *)D_800EC410_game.pathNodes)[obj->unk22].unkE;
+    obj->sizeX = frame->unk6;
+    obj->sizeY = frame->unk8;
+    obj->sizeZ = frame->unkA;
+    next = ((Frame *)D_800EC410_game.pathNodes)[obj->unk22].next;
     obj->unk32 = obj->unk32 + 1;
     obj->unk22 = next;
     return 0;

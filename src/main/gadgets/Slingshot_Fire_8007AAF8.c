@@ -24,7 +24,7 @@ typedef struct Struct800EC2A0 {
 } Struct800EC2A0;
 
 extern Struct800EC2C4 D_800EC2C4_playerPosX;
-extern u8 D_800EC2BC;
+extern u8 D_800EC2BC_playerRootTrans;
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
@@ -64,7 +64,7 @@ void Slingshot_Fire_8007AAF8(void) {
         aimDir.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
         aimDir.z = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
         func_80030200(&aimDir, &aimDir);
-        PlayerShot_Fire_80085700(&D_800EC2BC, &aimDir, mode);
+        PlayerShot_Fire_80085700(&D_800EC2BC_playerRootTrans, &aimDir, mode);
     } else {
         target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.unk3C, 0x190);
         if (target != 0) {

@@ -8,7 +8,7 @@ typedef struct Unk8 {
 } Unk8;
 
 extern void GalaxyMonkey_VSyncCallback_801365E8(void);
-extern void D_8005CF54(void);
+extern void Game_VSyncCallback_8005CF54(void);
 extern Game D_800EC410_game;
 extern GalaxyPlayState D_8013F420_playState;
 extern u8 D_8013F024_loadList[];
@@ -97,7 +97,7 @@ void GalaxyMonkey_Main_80137694(void) {
     func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     Sound_StopAndUnload_800870A8(0);
-    func_8002E7E0(D_8005CF54);
+    func_8002E7E0(Game_VSyncCallback_8005CF54);
     Pad_Setup_80012CA0(0);
     D_800EC410_game.gameMode = 0xD;
     Load_NowLoading_80011754();

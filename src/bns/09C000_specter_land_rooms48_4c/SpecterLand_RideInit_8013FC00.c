@@ -11,7 +11,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern RideCar D_800E7940_rideCar;
-extern Pair D_800B4E70;
+extern Pair D_800B4E70_rideSEPitch;
 extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern RideSndLoop D_801434C8_boardSE;
@@ -33,8 +33,8 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;
         D_801434C4_rideLoopSE_50AE.active = 0;
-        D_800B4E70.unk0 = 0x1000;
-        D_800B4E70.unk2 = 0x1000;
+        D_800B4E70_rideSEPitch.unk0 = 0x1000;
+        D_800B4E70_rideSEPitch.unk2 = 0x1000;
         D_800E7940_rideCar.prevDist = 0;
         D_800E7940_rideCar.dist = 0;
     } else {

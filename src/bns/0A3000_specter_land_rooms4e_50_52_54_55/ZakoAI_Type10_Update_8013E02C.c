@@ -4,7 +4,7 @@
 
 typedef struct Entry {
     u16 unk0;
-    u16 unk2;
+    u16 end;                            // last frame of the animation
 } Entry;
 
 
@@ -71,7 +71,7 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
         }
         break;
     case 2:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
         ZakoAI_Type10_DrawGlow_8013DC3C(z);
         ZakoAI_Type10_Sparks_8013DBBC(z);
@@ -87,7 +87,7 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
         }
         break;
     case 3:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         if (z->unk8F < 3) {
             z->unk8F++;
             if (z->unk8F == 3) {

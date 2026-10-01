@@ -3,13 +3,13 @@
 #include "roomobj.h"
 
 typedef struct Arg8013E004 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 2 starts the path
     s16 unkA;
-    s16 unkC;
+    s16 endStep;                        // the path run stops when RoomObj.unk32 reaches endStep * 2
     u8 padE[8];
     s16 sound;
 } Arg8013E004;
@@ -24,13 +24,13 @@ s32 Gimmick_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
     SpawnEntry *e;
     int state;
 
-    obj = &D_800EC410_game.roomObjs[g->unk4];
-    switch (g->unk2) {
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
+    switch (g->state) {
     case 0:
-        e = &D_800EC410_game.spawnEntries[g->unk8];
+        e = &D_800EC410_game.spawnEntries[g->watchEntry];
         state = e->state;
         if (state == 2) {
-            g->unk2 = 1;
+            g->state = 1;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             EventCam_Start_8004D3BC(2);
             g->unk6 = 0;
@@ -39,9 +39,9 @@ s32 Gimmick_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
         }
         break;
     case 1:
-        if (obj->unk32 >= g->unkC * 2) {
+        if (obj->unk32 >= g->endStep * 2) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            g->unk2 = 2;
+            g->state = 2;
             Sound_StopSE_80088144(0xB1, g->sound);
             D_800EC410_game.freezeFlags = 0;
         }

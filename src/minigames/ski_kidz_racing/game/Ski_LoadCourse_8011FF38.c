@@ -8,7 +8,7 @@ typedef struct {
 extern s16 D_800BCF02_course;
 extern u8 *D_800BCEC4_skyBuf;
 extern u16 D_800BCDD4_courseLapCounts[4];
-extern s16 D_800BCFD4;
+extern s16 D_800BCFD4_courseLaps;
 extern s16 D_800BCFD0_loadedCourse;
 extern u8 *D_800BCF08_courseData;
 extern s16 D_800BCEB0_timImageW;
@@ -44,7 +44,7 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
         Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
         D_800BCEC4_skyBuf = 0;
     }
-    D_800BCFD4 = D_800BCDD4_courseLapCounts[D_800BCF02_course];
+    D_800BCFD4_courseLaps = D_800BCDD4_courseLapCounts[D_800BCF02_course];
     if (D_800BCFD0_loadedCourse != D_800BCF02_course + (s16)off || D_800BCF08_courseData == 0) {
         D_800BCFD0_loadedCourse = D_800BCF02_course + off;
         if (D_800BCF08_courseData != 0) {

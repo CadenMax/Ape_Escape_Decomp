@@ -2,27 +2,27 @@
 #include "roommodel.h"
 
 typedef struct Unk38 {
-    u16 unk0;
+    u16 x;                              // 0x00 RoomObj.x
     u8 pad2[0xC];
-    s16 unkE;
+    s16 model;                          // 0x0E RoomObj.model
     u8 pad10[8];
-    u16 unk18;
+    u16 flags;                          // 0x18 RoomObj.flags
     u8 pad1A[0x1E];
 } Unk38;
 
 typedef struct Arg0 {
     u8 pad0[4];
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     u8 pad6[2];
-    s16 unk8;
-    s16 unkA;
+    s16 mode;                           // 0 hidden unless the flag is 1, 1 hidden when the flag is set, else moved by shiftX when the flag is 1
+    s16 shiftX;                         // x offset added to the object and its model when the flag is 1 (mode 2+)
 } Arg0;
 
 extern struct UnkBig {
     u8 pad0[0x812E];
-    u16 unk812E;
+    u16 room;                           // Game.room (0x812E)
     u8 pad8130[0xE4];
-    Unk38 *unk8214;
+    Unk38 *roomObjs;                    // Game.roomObjs (0x8214)
 } D_800EC410_game;
 
 extern u16 D_800AFB04_poweredRideFlag;
@@ -34,32 +34,32 @@ s32 Gimmick_ShowByFlagInit_80142ACC(Arg0 *self) {
     s16 flag;
     Unk38 *obj;
 
-    if (D_800EC410_game.unk812E == 0x50) {
+    if (D_800EC410_game.room == 0x50) {
         flag = D_800AFB04_poweredRideFlag;
     } else {
         flag = Save_ProgressByte_8009648C(13) == 5;
     }
-    obj = &D_800EC410_game.unk8214[self->unk4];
-    if (self->unk8 == 0) {
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    if (self->mode == 0) {
         if (flag != 1) {
-            obj->unk18 |= 0x8000;
-            if (obj->unkE >= 0) {
-                D_800B4E24_roomModels[obj->unkE].areaMask = 0;
+            obj->flags |= 0x8000;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         }
         return 0;
-    } else if (self->unk8 == 1) {
+    } else if (self->mode == 1) {
         if (flag != 0) {
-            obj->unk18 |= 0x8000;
-            if (obj->unkE >= 0) {
-                D_800B4E24_roomModels[obj->unkE].areaMask = 0;
+            obj->flags |= 0x8000;
+            if (obj->model >= 0) {
+                D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         }
         return 0;
     } else if (flag == 1) {
-        if (self->unkA != 0) {
-            obj->unk0 += (u16)self->unkA;
-            D_800B4E24_roomModels[obj->unkE].posX += (u16)self->unkA;
+        if (self->shiftX != 0) {
+            obj->x += (u16)self->shiftX;
+            D_800B4E24_roomModels[obj->model].posX += (u16)self->shiftX;
         }
     }
     return 0;

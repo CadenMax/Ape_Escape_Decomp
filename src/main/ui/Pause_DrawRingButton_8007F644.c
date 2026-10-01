@@ -22,7 +22,7 @@ extern Struct800BF034 D_800BF034_pause;
 extern s16 D_800BF036_pauseTimer;
 extern Game D_800EC410_game;
 extern s32 D_800EC414_gamePrim;
-extern u8 D_800F4D60[];
+extern u8 D_800F4D60_itemModel7[];
 
 extern s32 func_8002FC40(s32);
 extern s32 func_8002FB70(s32);
@@ -108,6 +108,6 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         rot.y = 0;
         rot.z = 0;
     }
-    Model_DrawScreen_800207D4(&D_800F4D60[button * 16], &pos, &rot, scale);
+    Model_DrawScreen_800207D4(&D_800F4D60_itemModel7[button * 16], &pos, &rot, scale);
     return D_800EC414_gamePrim;
 }

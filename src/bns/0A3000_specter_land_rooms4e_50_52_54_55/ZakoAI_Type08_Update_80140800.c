@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 extern void ZakoAI_Type08_ClearBolts_801401F4();
@@ -31,7 +31,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         ZakoAI_Type08_ClearBolts_801401F4();
         obj->state = 1;
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     func_80058154(obj, obj->radius);
@@ -44,15 +44,15 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         if (ZakoAI_Type08_PlayerNearHome_801406FC(obj) != 0) {
             obj->state = 2;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
             Obj_PlaySE_80055424(obj, 0x5C);
         }
         break;
     case 2:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 3;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
             Obj_Countdown_800558AC(obj, 0x90);
         }
         break;
@@ -73,16 +73,16 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
             } else {
                 obj->state = 5;
                 obj->anim = 3;
-                obj->animFrame = ((Entry *)obj->animTable)[3].unk0;
+                obj->animFrame = ((Entry *)obj->animTable)[3].start;
                 Obj_PlaySE_80055424(obj, 0x5C);
             }
         }
         break;
     case 5:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     }

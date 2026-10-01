@@ -15,7 +15,7 @@ typedef struct {
     u16 uv;
 } UvOut;
 
-extern UvOut D_800EA120[];
+extern UvOut D_800EA120_vertWork[];
 extern int abs(int);
 
 static inline s32 clamp(s32 t) {
@@ -37,7 +37,7 @@ void Model_EnvMapUVsRigid_80016D80(Model *mdl) {
     s32 u, w, t;
 
     i = 0;
-    out = D_800EA120;
+    out = D_800EA120_vertWork;
     v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
     for (; i < mdl->hdr->unk6; i++) {
         gte_ldv0(&v[i]);

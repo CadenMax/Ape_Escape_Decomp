@@ -14,7 +14,7 @@ extern Boss2Part D_80144460_bossParts[];
 extern Boss2TipBox D_80144888_armTipBoxes[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern s16 D_801444A4;
+extern s16 D_801444A4_bodyRadius;
 extern u8 D_80144378_armSparkChunks[];
 extern u8 D_80144164_slamRing[];
 extern u8 D_8014436C_slamChunks[];
@@ -354,7 +354,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
             Effect_SpawnRings_800702E4(&s28, D_80144014_blastRing, 1, 0, &s30);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0xBA);
-            D_801444A4 = 0xC8;
+            D_801444A4_bodyRadius = 0xC8;
             SpecterLand_Boss2_StartPhase2_80141F70();
         }
         break;

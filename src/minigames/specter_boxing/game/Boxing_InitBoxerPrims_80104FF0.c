@@ -20,8 +20,8 @@ typedef struct TexUV {
 
 #define setRGB0(p, r, g, b) ((p)->r0 = (r), (p)->g0 = (g), (p)->b0 = (b))
 
-extern TexUV D_80135F20;
-extern TexUV D_80135F00;
+extern TexUV D_80135F20_shadowTexUv;
+extern TexUV D_80135F00_lowHealthFxTexUv;
 extern void func_8011C468(BoxerDrMode *, s32, s32, s32, s32);
 
 #define setlen(p, l) ((p)->len = (l))
@@ -44,7 +44,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
     obj->animFrame = 0;
     obj->unk3BC = 0;
     for (i = 0; i < 2; i++) {
-        t = &D_80135F20;
+        t = &D_80135F20_shadowTexUv;
         for (j = 0; j < 8; j++) {
             obj->shadow[i][j].code = 0x2E;
             obj->shadow[i][j].tag = 0x09000000;
@@ -65,7 +65,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
         for (j = 0; j < 4; j++) {
             func_8011C468(&obj->shadowMode[i][j], 0, 1, 0x15, 0);
         }
-        t = &D_80135F00;
+        t = &D_80135F00_lowHealthFxTexUv;
         for (j = 0; j < 2; j++) {
             ((u8 *)&obj->lowHealthFx[i][j].tag)[3] = 9;
             *(u16 *)&obj->lowHealthFx[i][j].u0 = t->uv[0].w;

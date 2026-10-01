@@ -12,9 +12,9 @@ typedef struct UnkMtx {
 } UnkMtx;
 
 extern Boss2Ctl D_80144BE8_bossCtl;
-extern u16 D_80144BFA;
-extern UnkMtx D_800F48B0[];
-extern UnkMtx D_800F4810;
+extern u16 D_80144BFA_frameCount;
+extern UnkMtx D_800F48B0_poseMat6[];
+extern UnkMtx D_800F4810_poseMat1;
 extern u8 D_80143D00_partScale[];
 extern Boss2Part D_801444F8_bossParts1[];
 
@@ -61,7 +61,7 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
         }
         color = (x << 4) | 0x10000;
     } else if (self->hp < 2) {
-        x = D_80144BFA & 7;
+        x = D_80144BFA_frameCount & 7;
         if (x >= 4) {
             x = 7 - x;
         }
@@ -73,13 +73,13 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
     }
 
     if (self == &D_801444F8_bossParts1[0] || self == &D_801444F8_bossParts1[1] || self == &D_801444F8_bossParts1[4] || self == &D_801444F8_bossParts1[5]) {
-        func_800300D0(&D_800F4810, self->verts + 0x50, &self->base);
-        self->base.vx += D_800F4810.tx;
-        self->base.vy += D_800F4810.ty;
-        self->base.vz += D_800F4810.tz;
+        func_800300D0(&D_800F4810_poseMat1, self->verts + 0x50, &self->base);
+        self->base.vx += D_800F4810_poseMat1.tx;
+        self->base.vy += D_800F4810_poseMat1.ty;
+        self->base.vz += D_800F4810_poseMat1.tz;
         self->tip = self->base;
     } else if (self == &D_801444F8_bossParts1[2] || self == &D_801444F8_bossParts1[3]) {
-        m = D_800F48B0;
+        m = D_800F48B0_poseMat6;
         base = self->verts;
         func_800300D0(m, base + 0x340, &self->base);
         self->base.vx += m->tx;

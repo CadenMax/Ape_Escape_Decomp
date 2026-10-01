@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // burst position x
+    s16 y;                              // burst position y
+    s16 z;                              // burst position z
     s16 unk6;
 } Struct8013D6B8;
 
@@ -17,9 +17,9 @@ void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
     Struct8013D6B8 pos;
 
     func_800A3820(&pos, 0, 8);
-    pos.unk0 = x;
-    pos.unk2 = y - 0x60;
-    pos.unk4 = z;
+    pos.x = x;
+    pos.y = y - 0x60;
+    pos.z = z;
     SpecterLand_AddDebris_8013D028(&pos, 0x10);
     Effect_Spawn_80069918(0x112, &pos);
     Effect_SpawnGlow_8006EDD8(&pos, 5, 0x80, 0);

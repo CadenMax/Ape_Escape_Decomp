@@ -3,15 +3,15 @@
 #include "roomobj.h"
 
 typedef struct UnkArg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 watchEntry;                     // spawn entry whose count is compared with threshold
+    s16 threshold;                      // the count must exceed this
+    s16 eventCam;                       // event camera number + 1 (0 = none); started by the Update
+    s16 target1;                        // first spawn entry triggered
+    s16 target2;                        // second spawn entry triggered
 } UnkArg;
 
 extern Game D_800EC410_game;
@@ -20,13 +20,13 @@ extern s32 Gimmick_Trigger_8008FD10(s16, UnkArg *);
 s32 Gimmick_TriggerOnCountInit_8013EDA0(UnkArg *g) {
     SpawnEntry *e;
 
-    e = D_800EC410_game.spawnEntries + g->unk8;
-    if (e->count > g->unkA) {
-        Gimmick_Trigger_8008FD10(g->unkE, g);
-        Gimmick_Trigger_8008FD10(g->unk10, g);
-        g->unk2 = 2;
+    e = D_800EC410_game.spawnEntries + g->watchEntry;
+    if (e->count > g->threshold) {
+        Gimmick_Trigger_8008FD10(g->target1, g);
+        Gimmick_Trigger_8008FD10(g->target2, g);
+        g->state = 2;
     } else {
-        g->unk2 = 0;
+        g->state = 0;
     }
     return 0;
 }

@@ -80,7 +80,7 @@ typedef struct CardFile {
 // sets `op` and `status` = 1, Card_Callback_800104E0 turns the libmcrd result into `status`, and
 // Card_Retry_800106C4 counts `retries`. The memory card module (bns.00E000) polls `status` every frame.
 // Absolute aliases stay as they are: D_800E3944_cardOp = op, D_800E3946_cardSlot = slot,
-// D_800E3948 = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
+// D_800E3948_cardRetries = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
 typedef struct CardState {
     s16 status;             // 0x00 1 busy, 0 done; -1 retries exhausted, -2 failed, -4 full, -5 no file, -6 file exists (create), -7 no card, -8 unformatted
     u16 pad02;

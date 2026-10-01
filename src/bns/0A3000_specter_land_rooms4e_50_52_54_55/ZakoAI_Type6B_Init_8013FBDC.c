@@ -3,13 +3,13 @@
 
 typedef struct SubThing {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
+    s16 bone;                           // attach point bone
+    s16 vertex;                         // attach point vertex
 } SubThing;
 
 typedef struct Thing {
-    SubThing unk0;
-    SubThing unkC;
+    SubThing attach0;                   // record the zako's attach0 points at
+    SubThing attach1;                   // record the zako's attach1 points at
 } Thing;
 
 extern ZakoGen D_800E7860_zakoGen;
@@ -39,15 +39,15 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     a->life = 0x14;
     a->flags.w |= 0x2000;
 
-    p = &D_80144658_type6BHands[D_800E7860_zakoGen.live].unk0;
+    p = &D_80144658_type6BHands[D_800E7860_zakoGen.live].attach0;
     a->attach0 = (s32)p;
-    p->unk8 = 7;
-    ((SubThing *)a->attach0)->unkA = 0x5D;
+    p->bone = 7;
+    ((SubThing *)a->attach0)->vertex = 0x5D;
 
-    p = &D_80144658_type6BHands[D_800E7860_zakoGen.live].unkC;
+    p = &D_80144658_type6BHands[D_800E7860_zakoGen.live].attach1;
     a->attach1 = (s32)p;
-    p->unk8 = 7;
-    ((SubThing *)a->attach1)->unkA = 0x5E;
+    p->bone = 7;
+    ((SubThing *)a->attach1)->vertex = 0x5E;
 
     ZakoAI_Type6B_ClearPuffs_8013EEDC();
 

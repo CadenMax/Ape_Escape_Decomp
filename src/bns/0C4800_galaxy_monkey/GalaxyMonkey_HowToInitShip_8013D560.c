@@ -1,12 +1,12 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-extern u8 D_8013FC55;
+extern u8 D_8013FC55_pl0State;
 extern GalaxyBody D_8013FDB0_ships[2];
 extern s16 D_8013F442_mode;
 
 void GalaxyMonkey_HowToInitShip_8013D560(void) {
-    D_8013FC55 = 3;
+    D_8013FC55_pl0State = 3;
     D_8013FDB0_ships[0].posZ = 0xA40;
     D_8013FDB0_ships[0].dir.vy = 0x1000;
     D_8013FDB0_ships[0].up.vz = 0x1000;

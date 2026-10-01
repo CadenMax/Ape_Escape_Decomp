@@ -44,9 +44,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern u32 D_800AF0C0[];
-extern u32 D_800AF100[];
-extern u32 D_800AF140[];
+extern u32 D_800AF0C0_gridNearUVs0[];
+extern u32 D_800AF100_gridNearUVs1[];
+extern u32 D_800AF140_gridFarUVs[];
 
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -242,8 +242,8 @@ void RoomGrid_Draw_80043AAC(void) {
                         }
                         s->ci = D_800EC060_roomGrid.unk10[(s->w * (y * 2 + r) + x * 2 + c) * 2];
                         if ((s->cell >> 1) & 1) {
-                            *(u32 *)&s->uv[0] = D_800AF0C0[((s->cell >> 7) & 0xF) * 2];
-                            *(u32 *)&s->uv[2] = D_800AF0C0[((s->cell >> 7) & 0xF) * 2 + 1];
+                            *(u32 *)&s->uv[0] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2];
+                            *(u32 *)&s->uv[2] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2 + 1];
                             // block-local t keeps the texture offset out of x0's register
                             { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
                             t |= t << 16;
@@ -311,8 +311,8 @@ void RoomGrid_Draw_80043AAC(void) {
                         }
                         s->ci = D_800EC060_roomGrid.unk10[(s->w * (y * 2 + r) + x * 2 + c) * 2 + 1];
                         if ((s->cell >> 1) & 1) {
-                            *(u32 *)&s->uv[0] = D_800AF100[((s->cell >> 7) & 0xF) * 2];
-                            *(u32 *)&s->uv[2] = D_800AF100[((s->cell >> 7) & 0xF) * 2 + 1];
+                            *(u32 *)&s->uv[0] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2];
+                            *(u32 *)&s->uv[2] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2 + 1];
                             { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
                             t |= t << 16;
                             *(u32 *)&s->uv[0] += t;
@@ -437,8 +437,8 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
-                        *(u32 *)&s->uv[0] = D_800AF140[((s->cell >> 7) & 0xF) * 2];
-                        *(u32 *)&s->uv[2] = D_800AF140[((s->cell >> 7) & 0xF) * 2 + 1];
+                        *(u32 *)&s->uv[0] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2];
+                        *(u32 *)&s->uv[2] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2 + 1];
                         { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
                         t |= t << 16;
                         *(u32 *)&s->uv[0] += t;

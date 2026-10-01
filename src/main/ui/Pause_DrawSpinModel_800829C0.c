@@ -14,7 +14,7 @@
 
 extern Game D_800EC410_game;
 extern SVECTOR D_800E7DC0_projVerts;
-extern s32 D_800F4DC0;
+extern s32 D_800F4DC0_itemModel13;
 extern s32 D_800AF180_aspectMatrix;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -32,7 +32,7 @@ void Pause_DrawSpinModel_800829C0(s32 x, s32 y) {
     MATRIX m;
 
     r = &D_800E7DC0_projVerts;
-    mdl = &D_800F4DC0;
+    mdl = &D_800F4DC0_itemModel13;
 
     gte_ldOFXY(x << 16, y << 16);
     Matrix_Identity_8004639C(&m);

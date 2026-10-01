@@ -14,7 +14,7 @@ typedef struct Vec3u {
 } Vec3u;
 
 extern Player D_800EC2A0_player;
-extern u8 D_800B1D08[];
+extern u8 D_800B1D08_ringTemplate1[];
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Effect_SpawnGlow_8006EDD8(Vec3u *, s32, s32, s32);
@@ -38,5 +38,5 @@ void ZakoAI_Type14_StartExplode_8013EEF0(Zako *z) {
     pos.z = z->posZ;
     Effect_SpawnGlow_8006EDD8(&pos, 0, 0x1B0, 0xC);
     pos.y -= 0x80;
-    Effect_SpawnRings_800702E4(&pos, D_800B1D08, 1, 0xC, 0);
+    Effect_SpawnRings_800702E4(&pos, D_800B1D08_ringTemplate1, 1, 0xC, 0);
 }

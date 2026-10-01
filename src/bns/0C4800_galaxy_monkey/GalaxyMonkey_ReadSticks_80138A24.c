@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "galaxymonkey.h"
 
-extern GalaxyPlayer D_8013FC48[2];
+extern GalaxyPlayer D_8013FC48_playersPl[2];
 extern s32 func_80030200(SVECTOR *, SVECTOR *);
 
 void GalaxyMonkey_ReadSticks_80138A24(void) {
@@ -13,7 +13,7 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
         PadRecv *d;
         s32 m;
 
-        p = &D_8013FC48[i];
+        p = &D_8013FC48_playersPl[i];
         d = p->recv;
         if (d->status != 0xFF) {
             p->stick[0] = d->rx + 0x80;
