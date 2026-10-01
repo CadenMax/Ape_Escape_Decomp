@@ -9,7 +9,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern s32 D_800BCD20[2];
 extern s16 D_8012CDC8_ikChain[];
 extern s16 D_8012CDF4_targetIkChain[];
-extern MATRIX D_8012CE14;
+extern MATRIX D_8012CE14_rotX90Matrix;
 extern void func_8011CF98(SVECTOR *, MATRIX *);
 extern void func_8011C9A8(MATRIX *, MATRIX *);
 extern void func_8011CAB8(MATRIX *, SVECTOR *, VECTOR *);
@@ -64,7 +64,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     obj->bones[0].t[0] = obj->x + v.vx;
     obj->bones[0].t[1] = obj->y + v.vy;
     obj->bones[0].t[2] = obj->z + v.vz;
-    func_8011C9A8(&m2, &D_8012CE14);
+    func_8011C9A8(&m2, &D_8012CE14_rotX90Matrix);
     if (obj->id >= 0x14) {
         s = D_8012CDF4_targetIkChain;
     } else {

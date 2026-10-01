@@ -21,8 +21,8 @@ extern s16 D_800BCE40_racerCount;
 extern s16 D_800BCEAC;
 extern s16 D_800BCE9E;
 extern SkiRacer D_80141E30_racers[];
-extern void *D_80173D88[];
-extern u8 D_8016F7C8[][0x58];
+extern void *D_80173D88_racerPoses[];
+extern u8 D_8016F7C8_racerPoseBufs[][0x58];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
@@ -65,14 +65,14 @@ void Ski_InitRacers_80111CC4(void) {
         p = &D_80141E30_racers[i];
         Ski_ResetRacer_80111B78(p, i);
         if (!(D_800BCEC0_raceFlags & 0x400)) {
-            D_80173D88[i] = (void *)0x1F800000;
+            D_80173D88_racerPoses[i] = (void *)0x1F800000;
             if (D_800BCE7E_sameCharMode == 0) {
                 if (i) p->character = i; else p->character = i;
             } else {
                 p->character = D_800BCE48_player1Char;
             }
         } else {
-            D_80173D88[i] = D_8016F7C8[i];
+            D_80173D88_racerPoses[i] = D_8016F7C8_racerPoseBufs[i];
             p->character = i;
             if (i == D_80179D58_gridOrder[0]) {
                 p->character = D_800BCE48_player1Char;

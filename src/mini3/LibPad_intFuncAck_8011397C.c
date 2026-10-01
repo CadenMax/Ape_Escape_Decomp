@@ -12,16 +12,16 @@ typedef struct {
     u8 *unk3C;
 } Port;
 
-extern s32 (*D_80118C18)();
-extern s32 D_80118C80;
-extern s32 D_80118C40;
-extern s32 D_80118C50;
-extern s32 D_80118C3C;
-extern void (*D_80118C30)(void);
-extern void (*D_80118C2C)(void);
-extern s32 D_80118C4C;
-extern s32 D_80118C78;
-extern s32 (*D_80118C08)(Port *, s32);
+extern s32 (*D_80118C18_padFuncSendAuto)();
+extern s32 D_80118C80_sendAuto;
+extern s32 D_80118C40_padSioChan;
+extern s32 D_80118C50_padChanStart;
+extern s32 D_80118C3C_padGunExec;
+extern void (*D_80118C30_padFuncGetGunPos)(void);
+extern void (*D_80118C2C_padFuncSetGunPort)(void);
+extern s32 D_80118C4C_padModeMtap;
+extern s32 D_80118C78_sioReadSize;
+extern s32 (*D_80118C08_padFuncGetTxd)(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
@@ -34,7 +34,7 @@ s32 LibPad_intFuncAck_8011397C(Port *p) {
     if ((*p->unk3C >> 4) == 8) {
         a = p->unk36 == 0;
     }
-    r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08(p, a));
+    r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08_padFuncGetTxd(p, a));
     if (r == 0x5A || r == 0 || r < 0) {
         return r;
     }

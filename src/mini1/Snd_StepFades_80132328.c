@@ -10,7 +10,7 @@ typedef struct SeqHdr {
 } SeqHdr;
 
 extern SndSeq D_8017EBB8_sndSeqs[];
-extern SeqHdr *D_80180708;
+extern SeqHdr *D_80180708_sndCurData;
 extern SndChannel *D_8018070C_sndChannel;
 
 extern u8 Snd_LerpU8_801322CC(u8, u8, u8, u8);
@@ -32,15 +32,15 @@ void Snd_StepFades_80132328(u8 seq) {
     }
 
     if (p->fade.f.mOn[0] != 0) {
-        D_80180708 = (SeqHdr *)p->data;
-        if (D_80180708->unk0 != p->fade.f.mTarget[0]) {
+        D_80180708_sndCurData = (SeqHdr *)p->data;
+        if (D_80180708_sndCurData->unk0 != p->fade.f.mTarget[0]) {
             if (p->fade.f.mLeft[0] != 0) {
-                D_80180708->unk0 = Snd_LerpU8_801322CC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
+                D_80180708_sndCurData->unk0 = Snd_LerpU8_801322CC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
                 p->fade.f.mLeft[0]--;
             } else {
-                D_80180708->unk0 = p->fade.f.mTarget[0];
+                D_80180708_sndCurData->unk0 = p->fade.f.mTarget[0];
             }
-            Snd_SetSeqVolume_80133C00(seq, D_80180708->unk0);
+            Snd_SetSeqVolume_80133C00(seq, D_80180708_sndCurData->unk0);
             count++;
         }
     }

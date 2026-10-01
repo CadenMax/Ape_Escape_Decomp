@@ -14,7 +14,7 @@ typedef struct {
 } S;
 
 extern S D_8016A3A0_padBufs;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern s16 D_800BCDFC_frameCount;
 extern u16 D_800BCE04_gameFlags;
 extern s16 D_800BCE16_sceneTimer;
@@ -36,7 +36,7 @@ extern void Boxing_UpdateTrainingMeter_8010E4B4(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 
 void Boxing_UpdateFight_80114818(void) {
-    if (D_800BCF46 != 0) {
+    if (D_800BCF46_notPaused != 0) {
         D_800BCDFC_frameCount++;
         D_800BCE16_sceneTimer++;
         D_800BCE04_gameFlags &= 0xFFDF;

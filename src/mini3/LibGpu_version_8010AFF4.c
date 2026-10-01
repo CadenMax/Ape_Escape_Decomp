@@ -15,7 +15,7 @@ extern volatile u32 *D_80116550_gpuStatus;
 extern volatile u32 *D_8011655C_gpuDmaChcr;
 extern s32 D_80116584_gpuTimeout;
 extern volatile s32 D_80116588_gpuTimeoutCount;
-extern u32 D_801164E0[];
+extern u32 D_801164E0_com[];
 extern char D_801004A8_loadImage2Str[];
 extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];

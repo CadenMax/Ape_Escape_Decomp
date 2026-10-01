@@ -79,8 +79,8 @@ extern MATRIX D_80144E40;
 extern u16 D_80138658_modelBoneLists[];
 extern s16 D_800BCE66_geomScreen;
 extern s32 D_800BCE94_camDist;
-extern s32 D_800BCF30;
-extern s32 D_800BCF34;
+extern s32 D_800BCF30_modelViewX;
+extern s32 D_800BCF34_modelViewZ;
 extern s16 D_800BCF28_modelPrimWords;
 extern u8 *D_800BCF2C_modelPrimCursor;
 
@@ -163,8 +163,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     mats[0].t[0] = t0 = D_80144E40.t[0] + (v10.vx + v20.vx) / 1024;
     mats[0].t[1] = t1 = D_80144E40.t[1] + (v10.vy + v20.vy) / 1024;
     mats[0].t[2] = t2 = D_80144E40.t[2] + (v10.vz + v20.vz) / 1024;
-    D_800BCF30 = t0;
-    D_800BCF34 = t2 - D_800BCE66_geomScreen * 2;
+    D_800BCF30_modelViewX = t0;
+    D_800BCF34_modelViewZ = t2 - D_800BCE66_geomScreen * 2;
     if (t2 < D_800BCE66_geomScreen || (D_800BCE94_camDist + 0x1800) * 4 < t2 ||
         (s = t2 * 160 / D_800BCE66_geomScreen, ret = t2 >> 2, ABS(t0) - 0x20 > s) || s < ABS(t1) - 0x30) {
         return 0;

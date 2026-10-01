@@ -55,8 +55,8 @@ extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCE2E_textClut;
 extern s16 D_800BCEA0_textGlyphCount;
 extern s16 D_800BCE98_bufIdx;
-extern u16 D_800BCD40[4];
-extern u16 D_800BCD48[4];
+extern u16 D_800BCD40_rankSpriteUV2P[4];
+extern u16 D_800BCD48_rankSpriteClut2P[4];
 extern s16 D_800BCE14[4];
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern s16 D_8015DA08_messageTimers[];
@@ -67,10 +67,10 @@ extern Entry D_8013832C_bannerTable[];
 extern SubA D_80141D30_bannerSprites[];
 extern SubB D_80140518_bannerDrawMode[];
 extern SubB D_801420B0[];
-extern SubB D_8015F228[];
-extern SubA D_80141D58[];
-extern SubB D_80144E28[];
-extern Box D_801558D0[];
+extern SubB D_8015F228_textDrawModes[];
+extern SubA D_80141D58_courseMapSprites[];
+extern SubB D_80144E28_courseMapDrawModes[];
+extern Box D_801558D0_rankSprites[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
 extern SkiRacer D_80141E30_racers[];
@@ -226,20 +226,20 @@ void Ski_DrawHud2P_80103A88(s16 active) {
         y2 = y;
         pl = &D_80141E30_racers[D_80179D58_gridOrder[j]];
         f = D_80179D38_rankOrder[j] != D_80179D58_gridOrder[0];
-        b = &D_801558D0[D_800BCE98_bufIdx + j * 2];
+        b = &D_801558D0_rankSprites[D_800BCE98_bufIdx + j * 2];
         if (pl->flags & 0x6000) {
             b->unk8 = 0x80;
             b->unkA = y + 0x30;
-            b->unkC = D_800BCD40[f];
+            b->unkC = D_800BCD40_rankSpriteUV2P[f];
             b->unk10 = 0x200040;
-            b->unkE = D_800BCD48[f];
+            b->unkE = D_800BCD48_rankSpriteClut2P[f];
             func_80127F58(ot, b);
         } else {
             b->unk8 = 0x34;
             b->unkA = y + 0x48;
-            b->unkC = D_800BCD40[f + 2];
+            b->unkC = D_800BCD40_rankSpriteUV2P[f + 2];
             b->unk10 = 0x140020;
-            b->unkE = D_800BCD48[f];
+            b->unkE = D_800BCD48_rankSpriteClut2P[f];
             func_80127F58(ot, b);
             func_80124588(buf, D_80140270_strLapCountFmt, pl->lap + 1, D_8014050C_courseLaps);
             text(0x38, y + 0x5E, buf, D_800BCE2E_textClut);
@@ -247,7 +247,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
         func_80124588(buf, D_80140268, D_800BCE14[j]);
         text(0x30, y2 + 0x68, buf, D_800BCE2E_textClut);
     }
-    func_80127F58(ot, &D_8015F228[D_800BCE98_bufIdx]);
-    func_80127F58(ot, &D_80141D58[D_800BCE98_bufIdx]);
-    func_80127F58(ot, &D_80144E28[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80141D58_courseMapSprites[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80144E28_courseMapDrawModes[D_800BCE98_bufIdx]);
 }

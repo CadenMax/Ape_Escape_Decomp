@@ -7,7 +7,7 @@ extern s16 D_800BCE16_sceneTimer;
 extern u8 *D_800BCE8C_curOt;
 extern u8 *D_800BCE90_curOt2;
 extern u8 *D_800BCE4C_hudOt;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern Boxer D_80146380_boxers[];
 extern void Boxing_BeginFrame_801135E8(s32);
 extern void func_80119B08(u8 *, s32);
@@ -43,9 +43,9 @@ s32 Boxing_ResultFrame_80114E44(void) {
     Boxing_UpdateVibration_80113188();
     Boxing_UpdateCrowdNoise_8010D8FC();
     Boxing_CameraOrbit_8010BC14();
-    Boxing_DrawScene_801027E0(D_800BCF46, 2);
-    func_80104D08(D_800BCF46);
-    Boxing_DrawHud_80103A20(D_800BCF46);
+    Boxing_DrawScene_801027E0(D_800BCF46_notPaused, 2);
+    func_80104D08(D_800BCF46_notPaused);
+    Boxing_DrawHud_80103A20(D_800BCF46_notPaused);
     func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xBFC);
     return 0;
 }

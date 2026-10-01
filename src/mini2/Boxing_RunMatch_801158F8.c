@@ -13,7 +13,7 @@ typedef struct Txt {
 } Txt;
 
 extern s16 D_800BCE04_gameFlags;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern s16 D_800BCF30_menuCursor;
 extern s16 D_800BCF32_menuTimer;
 extern u8 *D_800BCE4C_hudOt;
@@ -86,7 +86,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     s32 m;
 
     Boxing_FadeOutBgm_801121B4(0x32);
-    D_800BCF46 = 1;
+    D_800BCF46_notPaused = 1;
     D_800BCF30_menuCursor = 0;
     D_800BCF32_menuTimer = 0;
     D_800BCE04_gameFlags = (D_800BCE04_gameFlags & 0x10FF) | 0x500;
@@ -120,7 +120,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     t = &D_8012EEC0_roundClockText;
     D_800BCF1A_round = 0;
     do {
-        D_800BCF46 = 1;
+        D_800BCF46_notPaused = 1;
         D_800BCF30_menuCursor = 0;
         D_800BCF32_menuTimer = 0;
         if (D_800BCF1A_round != 0) {
@@ -137,7 +137,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                 if ((ret = Boxing_PauseMenu_80115728()) != 0) {
                     break;
                 }
-                if (D_800BCF46 != 0) {
+                if (D_800BCF46_notPaused != 0) {
                     i++;
                 }
             } while (i < 0x1F4);
@@ -156,7 +156,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             if (ret != 0) {
                 break;
             }
-            if (D_800BCF46 != 0) {
+            if (D_800BCF46_notPaused != 0) {
                 if (i == 0x5C) {
                     Boxing_ShowBanner_80104A04(0, 0x25);
                 }
@@ -174,7 +174,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_800BCE04_gameFlags = (D_800BCE04_gameFlags & 0x10FF) | 0x200;
         for (;;) {
             if (Boxing_FightFrame_8011493C() == 0) {
-                ret = Boxing_PauseMenu_80115728(D_800BCF46);
+                ret = Boxing_PauseMenu_80115728(D_800BCF46_notPaused);
                 if (ret != 0) {
                     break;
                 }
@@ -182,7 +182,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                 t->unkC = D_800BCF18_clockSeconds / 10 + '0';
                 t->unkE = D_800BCF18_clockSeconds % 10 + '0';
                 Boxing_PrintText_80104BA4(t);
-                if (D_800BCF46 != 0) {
+                if (D_800BCF46_notPaused != 0) {
                     if (D_800BCF40_secondFrames != 0) {
                         D_800BCF40_secondFrames--;
                     } else {
@@ -201,7 +201,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         if (D_800BCE04_gameFlags & 0xC000) {
             break;
         }
-        m = D_800BCF18_clockSeconds * 3 + D_800BCF40_secondFrames; m = D_800BCF30_menuCursor * 5 + D_800BCF32_menuTimer; m = D_800BCE16_sceneTimer * 7 + D_800BCF2E_championKOs; m = D_800BCF42_ladderPlace * 9 + D_800BCE84_matchResult; m = D_800BCF46 * 11 + D_800BCF1A_round; m = D_800BCE04_gameFlags * 13 + D_800BCF30_menuCursor; m = D_800BCF32_menuTimer * 15 + D_800BCF18_clockSeconds; m = D_800BCF40_secondFrames * 17 + D_800BCF2E_championKOs;
+        m = D_800BCF18_clockSeconds * 3 + D_800BCF40_secondFrames; m = D_800BCF30_menuCursor * 5 + D_800BCF32_menuTimer; m = D_800BCE16_sceneTimer * 7 + D_800BCF2E_championKOs; m = D_800BCF42_ladderPlace * 9 + D_800BCE84_matchResult; m = D_800BCF46_notPaused * 11 + D_800BCF1A_round; m = D_800BCE04_gameFlags * 13 + D_800BCF30_menuCursor; m = D_800BCF32_menuTimer * 15 + D_800BCF18_clockSeconds; m = D_800BCF40_secondFrames * 17 + D_800BCF2E_championKOs;
         i = 0;
         D_800BCE04_gameFlags = (D_800BCE04_gameFlags & 0x10FF) | 0x600;
         D_800BCE98_roundScores[D_800BCF1A_round] = D_80135DC4;
@@ -212,7 +212,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             if (ret != 0) {
                 break;
             }
-            if (D_800BCF46 != 0) {
+            if (D_800BCF46_notPaused != 0) {
                 if (i == 1 || i == 0xC || i == 0x16 || i == 0x21) {
                     Boxing_PlaySE_80112038(0xD);
                 }

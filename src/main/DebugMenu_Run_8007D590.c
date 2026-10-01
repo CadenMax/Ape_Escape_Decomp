@@ -95,9 +95,9 @@ extern Win D_800F5330_debugWindows[];
 extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022_debugFocusWindow;
 extern u16 D_800BF024_debugRepeatTimer;
-extern s8 D_800A6194[];
-extern s8 D_800A619C[];
-extern s8 D_800A61A0[];
+extern s8 D_800A6194_strFmtColour3SNl[];
+extern s8 D_800A619C_strFmtSNl[];
+extern s8 D_800A61A0_strFmtS5DNl[];
 extern Item D_800B22B0[];
 extern s32 D_800F4D10[];
 extern s32 D_800E7DC0_projVerts[];
@@ -359,9 +359,9 @@ void DebugMenu_Run_8007D590(void) {
                     DebugText_SetPos_8008C4A0(win->x + win->unk18,
                                   win->y + (win->unk1A + j * 10) * win->unk14 / win->h);
                     if (win->items[j].value == 0 && (win->items[j].flags & 0x8000)) {
-                        DebugText_Printf_8008C7D0(D_800A6194, win->items[j].name);
+                        DebugText_Printf_8008C7D0(D_800A6194_strFmtColour3SNl, win->items[j].name);
                     } else {
-                        DebugText_Printf_8008C7D0(D_800A619C, win->items[j].name);
+                        DebugText_Printf_8008C7D0(D_800A619C_strFmtSNl, win->items[j].name);
                     }
                 }
             }
@@ -415,17 +415,17 @@ void DebugMenu_Run_8007D590(void) {
                 switch (it->flags) {
                 case 0xC005:
                 case 0xC008:
-                    DebugText_Printf_8008C7D0(D_800A61A0, it->name,
+                    DebugText_Printf_8008C7D0(D_800A61A0_strFmtS5DNl, it->name,
                                   DebugMenu_ReadValue_8007D178(it->value, it->type));
                     break;
                 case 0x2006:
-                    DebugText_Printf_8008C7D0(D_800A61A0, it->name, win->unk28);
+                    DebugText_Printf_8008C7D0(D_800A61A0_strFmtS5DNl, it->name, win->unk28);
                     break;
                 default:
                     if (it->value == 0 && (it->flags & 0x8000)) {
-                        DebugText_Printf_8008C7D0(D_800A6194, it->name);
+                        DebugText_Printf_8008C7D0(D_800A6194_strFmtColour3SNl, it->name);
                     } else {
-                        DebugText_Printf_8008C7D0(D_800A619C, it->name);
+                        DebugText_Printf_8008C7D0(D_800A619C_strFmtSNl, it->name);
                     }
                     break;
                 }

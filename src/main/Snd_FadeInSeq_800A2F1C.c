@@ -2,7 +2,7 @@
 #include "sound.h"
 
 extern SndSeq D_800F5B80_sndSeqs[];
-extern u8 *D_800B4EA4;
+extern u8 *D_800B4EA4_sndCurData;
 
 extern void Snd_SetSeqVolume_800A2508(s32, s32);
 extern void Snd_PlaySeq_800A2BAC(s32);
@@ -18,7 +18,7 @@ s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target) {
     idx = seq;
     p = &p[idx];
     ptr = p->data;
-    D_800B4EA4 = ptr;
+    D_800B4EA4_sndCurData = ptr;
     if (frames < 0x100) {
         if (target < 0x80) {
             if (p->playing != 0) {

@@ -64,13 +64,13 @@ extern s16 D_800BCEA0_textGlyphCount;
 extern s32 D_800BCF18_pad1Pressed;
 extern s32 D_800BCF1C_pad2Pressed;
 extern s16 D_801384D8_charSelectOrder[];
-extern SVECTOR D_801384E4[2][11];
+extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
 extern u16 D_801384B4_menuScrollCurve[];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
-extern u8 D_80144E98[][2][0x100];
+extern u8 D_80144E98_modelOts[][2][0x100];
 extern DrawEnv D_80179C80_drawEnvs[];
-extern u8 D_8015F228[][12];
+extern u8 D_8015F228_textDrawModes[][12];
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
 
@@ -291,8 +291,8 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             anim = 0;
         }
         a = anim / 24;
-        p0 = D_801384E4[a & 1];
-        p1 = D_801384E4[(a + 1) & 1];
+        p0 = D_801384E4_charSelectPoseKeys[a & 1];
+        p1 = D_801384E4_charSelectPoseKeys[(a + 1) & 1];
         f = anim - a * 24;
         for (i = 0; i < 11; i++) {
             pose[i].vx = p0[i].vx + ((p1[i].vx - p0[i].vx) * f) / 24;
@@ -369,7 +369,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[0] + 0x3C);
-        w = D_80144E98[m][D_800BCE98_bufIdx];
+        w = D_80144E98_modelOts[m][D_800BCE98_bufIdx];
         func_80125618(w, 0x40);
         Ski_DrawModel_8010F374(m, 0, 0, 0, 0, pose, w);
         func_80127F98(D_800BCE6C_curOt + 0x1070, w, w + 0xFC);
@@ -382,7 +382,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[1] + 0x3C);
-        w = D_80144E98[base2][D_800BCE98_bufIdx];
+        w = D_80144E98_modelOts[base2][D_800BCE98_bufIdx];
         func_80125618(w, 0x40);
         Ski_DrawModel_8010F374(base2, 0, 0, 0, 0, pose, w);
         func_80127F98(D_800BCE6C_curOt + 0x106C, w, w + 0xFC);
@@ -395,7 +395,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         func_80128878(&D_80142C08_viewMatrix, &scale);
         func_80128A28(D_800BCE66_geomScreen[0]);
         func_80128A08(0x50, ya[2] + 0x3C);
-        w = D_80144E98[pad][D_800BCE98_bufIdx];
+        w = D_80144E98_modelOts[pad][D_800BCE98_bufIdx];
         func_80125618(w, 0x40);
         Ski_DrawModel_8010F374(pad, 0, 0, 0, 0, pose, w);
         func_80127F98(D_800BCE6C_curOt + 0x1068, w, w + 0xFC);
@@ -411,7 +411,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         if (players & 8) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402B4_player2Str, 2);
         }
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
         pad = 0;
         if (players & 1) {
             pad = D_800BCF18_pad1Pressed;

@@ -24,10 +24,10 @@ extern Game D_800EC410_game;
 extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern u8 D_800E7980_viewMatrix[];
-extern char D_800A53D8[];
-extern char D_800A53E0[];
-extern char D_800A53E4[];
-extern char D_800A53E8[];
+extern char D_800A53D8_strFmtBracketD[];
+extern char D_800A53E0_strO[];
+extern char D_800A53E4_strDash[];
+extern char D_800A53E8_strFmtD[];
 
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(void *, ...);
@@ -71,17 +71,17 @@ void Zako_DebugDrawAreas_80058974(void) {
         y = i * 10 + 100;
         e = &ent[i];
         DebugText_SetPos_8008C4A0(0x10, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53D8, i);
+        DebugText_PrintfForced_8008CCDC(D_800A53D8_strFmtBracketD, i);
         DebugText_SetPos_8008C4A0(0x3C, y);
         if (e->spawned == 1) {
-            DebugText_PrintfForced_8008CCDC(D_800A53E0);
+            DebugText_PrintfForced_8008CCDC(D_800A53E0_strO);
         } else {
-            DebugText_PrintfForced_8008CCDC(D_800A53E4);
+            DebugText_PrintfForced_8008CCDC(D_800A53E4_strDash);
         }
         DebugText_SetPos_8008C4A0(0x4C, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->spawnCount);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnCount);
         DebugText_SetPos_8008C4A0(0x64, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8, e->spawnRadius);
+        DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnRadius);
         t = i; k = i;
     }
     func_8002FB20(D_800E7980_viewMatrix);

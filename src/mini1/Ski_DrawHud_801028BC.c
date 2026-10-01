@@ -71,13 +71,13 @@ extern Entry D_8013832C_bannerTable[];
 extern SubA D_80141D30_bannerSprites[];
 extern SubB D_80140518_bannerDrawMode[];
 extern SubB D_801420B0[];
-extern SubB D_8015F228[];
-extern SubA D_80141D58[];
-extern SubB D_80144E28[];
+extern SubB D_8015F228_textDrawModes[];
+extern SubA D_80141D58_courseMapSprites[];
+extern SubB D_80144E28_courseMapDrawModes[];
 extern SubA D_80142AC8_fastestLapLabelSprites[];
 extern SubA D_80145898_totalTimeLabelSprites[];
 extern SubA D_80142AF0_lapTimeLabelSprites[];
-extern Box D_801558D0[];
+extern Box D_801558D0_rankSprites[];
 extern u16 D_801558DC[];
 extern SubA D_8015D940_rankIconSprites[];
 #define SPR2(i, b) (&((SubA (*)[2])D_8015D940_rankIconSprites)[i][b])
@@ -89,9 +89,9 @@ extern u8 D_80179D68_fastestLapTimes[][4];
 extern u8 D_80142B18_lapTimes[][4];
 extern u8 D_80179BB8_racerTimes[][4];
 extern u8 D_801383B0_rankLabels[][4];
-extern u16 D_8013838C[];
-extern u16 D_80138398[];
-extern u16 D_801383A4[];
+extern u16 D_8013838C_rankSpriteUV[];
+extern u16 D_80138398_rankSpriteClut[];
+extern u16 D_801383A4_charIconXOffset[];
 extern u8 D_80140270_strLapCountFmt[];
 extern u8 D_80140268[];
 extern u8 D_80140260_strLapTimeRowFmt[];
@@ -285,10 +285,10 @@ next:
         id = D_80179D38_rankOrder[k];
         pd = D_801558DC;
         if (id == D_80140490 && (D_80141E30_racers[id].flags & 0x6000)) {
-            Box *pv = D_801558D0;
-            *(u16 *)((u8 *)pd + D_800BCE98_bufIdx * 20) = D_8013838C[k];
-            D_801558D0[D_800BCE98_bufIdx].unkE = D_80138398[k];
-            func_80127F58(ot, &D_801558D0[D_800BCE98_bufIdx]);
+            Box *pv = D_801558D0_rankSprites;
+            *(u16 *)((u8 *)pd + D_800BCE98_bufIdx * 20) = D_8013838C_rankSpriteUV[k];
+            D_801558D0_rankSprites[D_800BCE98_bufIdx].unkE = D_80138398_rankSpriteClut[k];
+            func_80127F58(ot, &D_801558D0_rankSprites[D_800BCE98_bufIdx]);
         }
         if (active != 0) {
             s16 *b = D_80179C48_timeFlash;
@@ -306,7 +306,7 @@ next:
             y = k * 12 + 4;
             col = D_800BCE2E_textClut;
             sp = (SubA *)((u8 *)D_8015D940_rankIconSprites + (D_800BCE98_bufIdx * 20 + id * 40));
-            sp->unk8 = x + D_801383A4[D_80141E30_racers[id].character];
+            sp->unk8 = x + D_801383A4_charIconXOffset[D_80141E30_racers[id].character];
             sp->unkA = y;
             if (id == D_800BCE48_player1Char) {
                 col += 2;
@@ -333,7 +333,7 @@ next:
             }
         }
     }
-    func_80127F58(ot, &D_8015F228[D_800BCE98_bufIdx]);
-    func_80127F58(ot, &D_80141D58[D_800BCE98_bufIdx]);
-    func_80127F58(ot, &D_80144E28[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80141D58_courseMapSprites[D_800BCE98_bufIdx]);
+    func_80127F58(ot, &D_80144E28_courseMapDrawModes[D_800BCE98_bufIdx]);
 }

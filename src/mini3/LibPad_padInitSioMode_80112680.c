@@ -26,10 +26,10 @@ typedef struct Pad {
 
 extern SioRegs *D_80118C64_sioRegs;
 extern volatile s32 *D_80118C60_intrStat;
-extern s32 D_80118C40;
-extern s32 D_80118C58[];
-extern void (*D_80118C20)(void *);
-extern void (*D_80118C24)(void *);
+extern s32 D_80118C40_padSioChan;
+extern s32 D_80118C58_padFixResult[];
+extern void (*D_80118C20_padFuncRecvAuto)(void *);
+extern void (*D_80118C24_padFuncClrCmdNo)(void *);
 extern void func_80114864(s32);
 extern void LibPad_padWaitRXready_80112DF8(void);
 
@@ -42,16 +42,16 @@ s32 LibPad_padInitSioMode_80112680(Pad *p) {
     D_80118C64_sioRegs->mode = 0xD;
     D_80118C64_sioRegs->baud = 0x88;
     func_80114864(p->unkE8 == 8 ? 0x50 : 0x91);
-    D_80118C64_sioRegs->ctrl = D_80118C40 ? 0x3003 : 0x1003;
-    if (D_80118C58[D_80118C40] >= 0) {
-        while (D_80118C58[D_80118C40] > 0) {
-            n = --D_80118C58[D_80118C40];
-            D_80118C20(p->unkC + n * 240);
+    D_80118C64_sioRegs->ctrl = D_80118C40_padSioChan ? 0x3003 : 0x1003;
+    if (D_80118C58_padFixResult[D_80118C40_padSioChan] >= 0) {
+        while (D_80118C58_padFixResult[D_80118C40_padSioChan] > 0) {
+            n = --D_80118C58_padFixResult[D_80118C40_padSioChan];
+            D_80118C20_padFuncRecvAuto(p->unkC + n * 240);
         }
-        if (D_80118C58[D_80118C40] == 0) {
-            D_80118C58[D_80118C40] = -1;
-            D_80118C20(p);
-            D_80118C24(p);
+        if (D_80118C58_padFixResult[D_80118C40_padSioChan] == 0) {
+            D_80118C58_padFixResult[D_80118C40_padSioChan] = -1;
+            D_80118C20_padFuncRecvAuto(p);
+            D_80118C24_padFuncClrCmdNo(p);
         }
     }
     if (D_80118C64_sioRegs->stat & 0x200) {

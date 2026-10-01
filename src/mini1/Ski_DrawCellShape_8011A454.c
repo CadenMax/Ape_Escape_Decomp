@@ -103,12 +103,12 @@ extern s16 D_800BCF28_modelPrimWords;
 extern u8 *D_800BCF2C_modelPrimCursor;
 extern s32 *D_800BCF44_cellIndex;
 extern s16 *D_800BCF48_cellShapes;
-extern u32 *D_800BCF60;
+extern u32 *D_800BCF60_cellOtBase;
 extern SVECTOR D_800BCD54;
-extern TexQ D_801000F0[][2];
+extern TexQ D_801000F0_cellShapeTex[][2];
 extern s16 D_8013906C_sinTable[];
 extern MATRIX D_80142C08_viewMatrix;
-extern u8 D_80177E00[64][4];
+extern u8 D_80177E00_cellShadeColors[64][4];
 
 extern s16 Ski_Atan2_8011DD7C(s32, s32);
 extern void func_80127F58(u32 *, void *);
@@ -240,7 +240,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
         i -= 3;
         gte_stsxy3_sz3(e, sz);
     }
-    D_800BCF60 = (u32 *)(D_800BCE6C_curOt + 0x1074);
+    D_800BCF60_cellOtBase = (u32 *)(D_800BCE6C_curOt + 0x1074);
     pr = D_800BCF2C_modelPrimCursor;
     n = hdr[1];
     cmd = (s16 *)((u8 *)hdr + (hdr[0] * 8 + 4));
@@ -275,7 +275,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 if (D_800BCF28_modelPrimWords > 0x800) {
                     break;
                 }
-                t = D_801000F0[(tx >> 8) & 0xFF];
+                t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
                 if (a->sx >= b->sx) {
                     col = col2;
                     t++;
@@ -284,7 +284,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
                 ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
                 ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-                *(u32 *)&((PolyFT4 *)pr)->r0 = *(u32 *)D_80177E00[(s16)col];
+                *(u32 *)&((PolyFT4 *)pr)->r0 = *(u32 *)D_80177E00_cellShadeColors[(s16)col];
                 *(u32 *)&((PolyFT4 *)pr)->uv0 = *(u32 *)&t->uv0;
                 *(u32 *)&((PolyFT4 *)pr)->uv1 = *(u32 *)&t->uv1;
                 ((PolyFT4 *)pr)->uv2 = t->uv2;
@@ -296,7 +296,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 {
                     u8 *p = pr;
                     pr += sizeof(PolyFT4);
-                    func_80127F58(D_800BCF60 - zz, p);
+                    func_80127F58(D_800BCF60_cellOtBase - zz, p);
                 }
             } else {
                 s32 mab;
@@ -309,7 +309,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 }
                 mab = ((*(s32 *)a + *(s32 *)b) >> 1) & 0x7FFF7FFF;
                 mcd = ((*(s32 *)cc + *(s32 *)d) >> 1) & 0x7FFF7FFF;
-                t = D_801000F0[(tx >> 8) & 0xFF];
+                t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
                 if (a->sx >= b->sx) {
                     col = col2;
                     t++;
@@ -318,7 +318,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->xy1 = mab;
                 ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
                 ((PolyFT4 *)pr)->xy3 = mcd;
-                rgb = *(u32 *)D_80177E00[(s16)col];
+                rgb = *(u32 *)D_80177E00_cellShadeColors[(s16)col];
                 *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
                 ((PolyFT4 *)pr)->clut = t->clut;
                 ((PolyFT4 *)pr)->tpage = t->tpage;
@@ -328,7 +328,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->uv3 = t->uv5;
                 ((PolyFT4 *)pr)->code = 0x2C;
                 ((PolyFT4 *)pr)->len = 9;
-                func_80127F58(D_800BCF60 - ((a->z + a->z + a->z + b->z) >> 6), pr);
+                func_80127F58(D_800BCF60_cellOtBase - ((a->z + a->z + a->z + b->z) >> 6), pr);
                 pr += sizeof(PolyFT4);
                 ((PolyFT4 *)pr)->xy0 = mab;
                 ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
@@ -343,7 +343,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->uv3 = t->uv3;
                 ((PolyFT4 *)pr)->code = 0x2C;
                 ((PolyFT4 *)pr)->len = 9;
-                func_80127F58(D_800BCF60 - ((a->z + b->z + b->z + b->z) >> 6), pr);
+                func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + b->z + b->z) >> 6), pr);
                 pr += sizeof(PolyFT4);
             }
             break;
@@ -422,7 +422,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uvb = -0x5000;
             k = 0;
             th = (ang + 0x400) >> 2;
-            ot = D_800BCF60 - (a->z >> 4);
+            ot = D_800BCF60_cellOtBase - (a->z >> 4);
             cx = a->sx + ((((SVECTOR *)sz)->vx * r) >> 10);
             cy = a->sy + ((((SVECTOR *)sz)->vy * r) >> 10);
             // cxy rebuilt from the sums rather than from cx / cy: cx and cy then
@@ -488,7 +488,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
             ((PolyF3 *)pr)->rgbc = col | 0x20000000;
             ((PolyF3 *)pr)->len = 4;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyF3);
             break;
         }
@@ -529,7 +529,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -574,7 +574,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -608,7 +608,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF4 *)pr)->xy3 = *(u32 *)d;
             ((PolyF4 *)pr)->rgbc = col | 0x28000000;
             ((PolyF4 *)pr)->len = 5;
-            func_80127F58(D_800BCF60 - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyF4);
             break;
         }
@@ -652,7 +652,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             ((PolyFT4 *)pr)->code = 0x2D;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60 - ((a->z + d->z) >> 5), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + d->z) >> 5), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -700,7 +700,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60 - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -731,7 +731,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
             ((PolyF3 *)pr)->rgbc = col | 0x20000000;
             ((PolyF3 *)pr)->len = 4;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyF3);
             break;
         }
@@ -764,7 +764,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF4 *)pr)->xy3 = *(u32 *)d;
             ((PolyF4 *)pr)->rgbc = col | 0x28000000;
             ((PolyF4 *)pr)->len = 5;
-            func_80127F58(D_800BCF60 - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyF4);
             break;
         }
@@ -804,7 +804,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -847,7 +847,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60 - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -907,7 +907,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
             }
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60 - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -953,7 +953,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60 - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -975,7 +975,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((LineF2 *)pr)->xy1 = *(u32 *)b;
             ((LineF2 *)pr)->rgbc = col | 0x40000000;
             ((LineF2 *)pr)->len = 3;
-            func_80127F58(D_800BCF60 - ((a->z + b->z) >> 5), pr);
+            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z) >> 5), pr);
             pr += sizeof(LineF2);
             break;
         }

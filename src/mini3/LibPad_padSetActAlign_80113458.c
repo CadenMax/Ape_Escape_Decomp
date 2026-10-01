@@ -29,30 +29,30 @@ typedef struct Pad {
     u8 unkE9;
 } Pad;
 
-extern s32 (*D_80118C1C)(Pad *);
+extern s32 (*D_80118C1C_padFuncChkEng)(Pad *);
 
-static void D_801134C0(Pad *p);
-static s32 D_801134DC(Pad *p);
+static void LibPad_sendAtActAlign_801134C0(Pad *p);
+static s32 LibPad_recvAtActAlign_801134DC(Pad *p);
 
 // Psy-Q LIBPAD _padSetActAlign, op-for-op twin of mini1/mini2.
 s32 LibPad_padSetActAlign_80113458(Pad *p, u8 *data) {
-    if (D_80118C1C(p) != 0) {
+    if (D_80118C1C_padFuncChkEng(p) != 0) {
         return 0;
     }
     p->unk46 = 1;
-    p->unk14 = D_801134C0;
+    p->unk14 = LibPad_sendAtActAlign_801134C0;
     p->unk20 = data;
-    p->unk18 = D_801134DC;
+    p->unk18 = LibPad_recvAtActAlign_801134DC;
     return 1;
 }
 
-static void D_801134C0(Pad *p) {
+static void LibPad_sendAtActAlign_801134C0(Pad *p) {
     p->unk36 = 0x4D;
     p->unk35 = 6;
     p->unk2C = p->unk20;
 }
 
-static s32 D_801134DC(Pad *p) {
+static s32 LibPad_recvAtActAlign_801134DC(Pad *p) {
     s32 i, j, n, lim;
     u8 *s;
 

@@ -47,9 +47,9 @@ extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800EC3F0_cameraRot;
 extern Gadgets D_800F51E0_gadgets;
-extern s32 D_80154240;
-extern s32 D_80154000;
-extern Word4 D_800AE9F4[];
+extern s32 D_80154240_stageTriggerZoneCount;
+extern s32 D_80154000_loadBuf;
+extern Word4 D_800AE9F4_monColorByRoom[];
 extern Word8 D_800A48D0_fadeTexSrcRect;
 
 extern void Mem_Init_8008C0FC(void);
@@ -265,7 +265,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     z = *(s32 *)(tbl[4] + 0x80154000);
     D_800EC410_game.spawnGroupCount = z;
     D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
-    D_800EC410_game.monColor = D_800AE9F4[level % 9];
+    D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[level % 9];
     D_800EC060_roomGrid.fogColour = p->unk20;
     if (p->unk28 != 0) {
         i = p->unk2E - p->unk2C;

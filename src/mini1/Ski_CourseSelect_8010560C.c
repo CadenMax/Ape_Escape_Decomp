@@ -78,13 +78,13 @@ extern u16 D_801384B4_menuScrollCurve[];
 extern s16 D_801404D0[];
 extern MATRIX D_80142C08_viewMatrix;
 extern DrawEnv D_80179C80_drawEnvs[];
-extern u8 D_8015F228[][12];
+extern u8 D_8015F228_textDrawModes[][12];
 extern Spr8 D_80140D30_textGlyphs[][0x80];
 extern u8 D_80139904_recordTimeStr[];
 extern u8 D_80139914_fastestLapStr[];
 // A second lap-time slot, meaning not settled: the course select prints it under FASTEST LAP (another CLUT) when
 // it beats fastestLapTimes; func_80112690 (still asm) stores a better lap here when the racer's flags & 0x200 and
-// may then show the "REFERENCE RECORD" banner D_801398F0. Probably a reference-run lap record.
+// may then show the "REFERENCE RECORD" banner D_801398F0_strReferenceRecord. Probably a reference-run lap record.
 extern u8 D_80179C18_record2Times[][4];
 extern u8 D_80179C38_recordTimes[][4];
 extern u8 D_80179D68_fastestLapTimes[][4];
@@ -494,7 +494,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18_record2Times[cur]), D_800BCE2E_textClut + 5);
             }
         }
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
         if (timer == 0) {
             if (D_800BCEFC_padPressed & 0x860) {
                 timer = 1;

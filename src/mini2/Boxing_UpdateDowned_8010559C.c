@@ -3,7 +3,7 @@
 
 extern u8 *D_800BCE80_anims;
 extern u16 D_800BCE04_gameFlags;
-extern s16 D_8012CCF0[];
+extern s16 D_8012CCF0_basePose[];
 extern s16 D_8012CD10[];
 extern s16 D_8012CD12[];
 extern s16 Boxing_Length3_801109D0(s16, s16, s16);
@@ -205,9 +205,9 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             s = 0x80;
         }
         mm = o->headSwayY * s;
-        o->pose[5].vx = D_8012CCF0[0x10] + o->headSwayX;
-        o->pose[5].vy = D_8012CCF0[0x11] + mm / 128;
-        o->pose[5].vz = D_8012CCF0[0x12] + (o->headSwayZ >> 3) - (Boxing_Hypot_80111B30(o->headSwayX, o->headSwayY) >> 3);
+        o->pose[5].vx = D_8012CCF0_basePose[0x10] + o->headSwayX;
+        o->pose[5].vy = D_8012CCF0_basePose[0x11] + mm / 128;
+        o->pose[5].vz = D_8012CCF0_basePose[0x12] + (o->headSwayZ >> 3) - (Boxing_Hypot_80111B30(o->headSwayX, o->headSwayY) >> 3);
         o->unk354 += 0x10;
         o->unk35C += 0x10;
         o->unk352 -= o->unk352 / 16;

@@ -12,16 +12,16 @@ typedef struct {
     u8 pad45[0xF0 - 0x45];
 } Port;
 
-extern s32 (*D_80118C0C)();
-extern s32 D_80118C4C;
-extern s32 D_80118C78;
-extern s32 D_80118C40;
-extern s32 D_80118C58[];
+extern s32 (*D_80118C0C_padFuncCurrLimit)();
+extern s32 D_80118C4C_padModeMtap;
+extern s32 D_80118C78_sioReadSize;
+extern s32 D_80118C40_padSioChan;
+extern s32 D_80118C58_padFixResult[];
 extern Port *D_80118C34_padPorts;
-extern s32 (*D_80118C20)();
-extern s32 (*D_80118C24)();
-extern s32 (*D_80118C08)(Port *, s32);
-extern void (*D_80118C00)(s32);
+extern s32 (*D_80118C20_padFuncRecvAuto)();
+extern s32 (*D_80118C24_padFuncClrCmdNo)();
+extern s32 (*D_80118C08_padFuncGetTxd)(Port *, s32);
+extern void (*D_80118C00_padFuncNextPort)(s32);
 extern u8 *D_80118C7C_sioData;
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
@@ -40,20 +40,20 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
     s32 t;
     s32 *tb;
 
-    D_80118C0C(p);
+    D_80118C0C_padFuncCurrLimit(p);
     flag = 0;
-    if (D_80118C4C != 0 && (t = *p->unk3C, (t >> 4) == 8)) {
+    if (D_80118C4C_padModeMtap != 0 && (t = *p->unk3C, (t >> 4) == 8)) {
         flag = p->unk36 == 0;
     }
     if (flag) {
         for (i = -1; i < 4; i++) {
-            if (--D_80118C78 <= 0) {
+            if (--D_80118C78_sioReadSize <= 0) {
                 break;
             }
             if (i >= 0) {
-                D_80118C0C(p->unkC + i * 0xF0);
+                D_80118C0C_padFuncCurrLimit(p->unkC + i * 0xF0);
             }
-            r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08(p, 1));
+            r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08_padFuncGetTxd(p, 1));
             if (r < 0) {
                 return r;
             }
@@ -63,9 +63,9 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             }
         }
     }
-    idx = D_80118C40 == 0;
-    if (D_80118C78 >= 2) {
-        tb = D_80118C58;
+    idx = D_80118C40_padSioChan == 0;
+    if (D_80118C78_sioReadSize >= 2) {
+        tb = D_80118C58_padFixResult;
         st = &tb[idx];
 
         while (1) {
@@ -74,25 +74,25 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             }
             if (*st > 0) {
                 addr = D_80118C34_padPorts[idx].unkC + *st * 0xF0 - 0xF0;
-                D_80118C20(addr);
+                D_80118C20_padFuncRecvAuto(addr);
             }
             switch (*st) {
             case 4:
                 *st = 3;
                 break;
             case 3:
-                D_80118C20(addr - 0xF0);
+                D_80118C20_padFuncRecvAuto(addr - 0xF0);
                 *st = 1;
                 break;
             case 0:
             case 1:
                 addr = (s32)&D_80118C34_padPorts[idx];
-                D_80118C20(addr);
-                D_80118C24(addr);
+                D_80118C20_padFuncRecvAuto(addr);
+                D_80118C24_padFuncClrCmdNo(addr);
                 *st = -1;
                 break;
             }
-            r = LibPad_padSioRW_8011295C(p, (u8)D_80118C08(p, flag));
+            r = LibPad_padSioRW_8011295C(p, (u8)D_80118C08_padFuncGetTxd(p, flag));
             if (r < 0) {
                 return r;
             }
@@ -100,14 +100,14 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             if (!func_80112D68()) {
                 return -3;
             }
-            if (--D_80118C78 < 2) {
+            if (--D_80118C78_sioReadSize < 2) {
                 break;
             }
         }
     }
 out:
-    while (--D_80118C78 > 0) {
-        r = LibPad_padSioRW_8011295C(p, (u8)D_80118C08(p, flag));
+    while (--D_80118C78_sioReadSize > 0) {
+        r = LibPad_padSioRW_8011295C(p, (u8)D_80118C08_padFuncGetTxd(p, flag));
         if (r < 0) {
             return r;
         }
@@ -121,6 +121,6 @@ out:
     p->unk3C[p->unk44++] = *D_80118C7C_sioData;
     } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
 
-    D_80118C00(0);
+    D_80118C00_padFuncNextPort(0);
     return 0;
 }

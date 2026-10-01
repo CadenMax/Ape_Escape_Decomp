@@ -15,17 +15,17 @@ typedef struct Entity {
     s16 unkB0;
 } Entity;
 
-extern GalaxyBody D_8013FEA0[5];
+extern GalaxyBody D_8013FEA0_enemyTemplates[5];
 
 void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *arg0, s32 arg1) {
-    D_8013FEA0[0].posX = 0x600;
-    D_8013FEA0[0].posY = -0x300;
-    D_8013FEA0[1].posX = 0x780;
-    D_8013FEA0[1].posY = -0x180;
-    D_8013FEA0[2].posX = 0x900;
-    D_8013FEA0[2].posY = 0;
-    D_8013FEA0[3].posX = 0xA80;
-    D_8013FEA0[3].posY = 0x180;
-    D_8013FEA0[4].posX = 0xC00;
-    D_8013FEA0[4].posY = 0x300;
+    D_8013FEA0_enemyTemplates[0].posX = 0x600;
+    D_8013FEA0_enemyTemplates[0].posY = -0x300;
+    D_8013FEA0_enemyTemplates[1].posX = 0x780;
+    D_8013FEA0_enemyTemplates[1].posY = -0x180;
+    D_8013FEA0_enemyTemplates[2].posX = 0x900;
+    D_8013FEA0_enemyTemplates[2].posY = 0;
+    D_8013FEA0_enemyTemplates[3].posX = 0xA80;
+    D_8013FEA0_enemyTemplates[3].posY = 0x180;
+    D_8013FEA0_enemyTemplates[4].posX = 0xC00;
+    D_8013FEA0_enemyTemplates[4].posY = 0x300;
 }

@@ -13,7 +13,7 @@ typedef struct SeqHdr {
 
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
-extern SeqHdr *D_80170F48;
+extern SeqHdr *D_80170F48_sndCurData;
 extern SndChannel *D_80170F4C_sndChannel;
 extern void Snd_UpdateVoiceVolume_801265A0(u8, SndVoice *);
 
@@ -22,10 +22,10 @@ void Snd_SetChannelVolume_80126CB0(s16 seq, s16 ch, s16 vol) {
     u8 i;
 
     p += seq;
-    D_80170F48 = (SeqHdr *)p->data;
+    D_80170F48_sndCurData = (SeqHdr *)p->data;
     D_80170F4C_sndChannel = &((SndChannel *)p->data)[ch + 1];
     D_80170F4C_sndChannel->volume = vol;
-    D_80170F4C_sndChannel->outVol = (vol * D_80170F48->unk0) >> 7;
+    D_80170F4C_sndChannel->outVol = (vol * D_80170F48_sndCurData->unk0) >> 7;
 
     for (i = 0; i < 0x18; i++) {
         SndVoice *e = &D_8016E370_sndVoices[i];

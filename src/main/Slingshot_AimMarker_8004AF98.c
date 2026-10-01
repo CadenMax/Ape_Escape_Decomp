@@ -131,7 +131,7 @@ extern s8 D_800E5483_padStickLeftY;
 extern Cam D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern Gfx D_800EC410_game;
-extern u8 D_800B8D70; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
+extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern s32 StageActor_RoomId_8005AB20(void);
 extern void func_8002FB20(MATRIX *);
@@ -289,7 +289,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
   {
     if (mode == 2)
     {
-      t = D_800B8D70 & 0x1F;
+      t = D_800B8D70_aimMarkerTimer & 0x1F;
       if (t >= 0x10)
       {
         t = 0x1F - t;
@@ -299,7 +299,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
     }
     else
     {
-      D_800B8D70 = 0x13;
+      D_800B8D70_aimMarkerTimer = 0x13;
       w = 0x18;
       h = w;
     }
@@ -326,5 +326,5 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
     D_800EC410_game.prim = (u8 *) p;
   }
 
-  D_800B8D70++;
+  D_800B8D70_aimMarkerTimer++;
 }

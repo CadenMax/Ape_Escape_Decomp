@@ -36,7 +36,7 @@ extern s32 D_80139BA8_selRoom;
 extern s32 D_80139BAC_selLevel;
 extern s32 D_80139BB4_slideX;
 extern s32 D_80139BB8_slidePhase;
-extern s32 D_80139BC0;
+extern s32 D_80139BC0_statusBlinkTimer;
 extern u8 D_80139BC4_cursorFlash;
 extern s32 D_80139BC8_lastRoom;
 extern Pad D_800E53E0_pad;
@@ -254,7 +254,7 @@ draw:
             return -4;
         case 0x2000:
             if (D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selLevel + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selLevel + 1) != 0) {
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 D_80139BAC_selLevel++;
                 Sound_PlaySE_800878D0(0);
                 break;
@@ -262,19 +262,19 @@ draw:
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
                 D_80139BB8_slidePhase = -1;
                 D_80139BB4_slideX = 0;
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
         case 0x8000:
             if (D_80139BAC_selLevel > 0) {
                 D_80139BAC_selLevel--;
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0);
             } else if (D_80139BA4_selEra != 0) {
                 D_80139BB4_slideX = 0;
                 D_80139BB8_slidePhase = 1;
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
@@ -282,7 +282,7 @@ draw:
             if (D_80139BA4_selEra != 0) {
                 D_80139BB4_slideX = 0;
                 D_80139BB8_slidePhase = 1;
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
@@ -290,7 +290,7 @@ draw:
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
                 D_80139BB8_slidePhase = -1;
                 D_80139BB4_slideX = 0;
-                D_80139BC0 = 0;
+                D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0xB);
             }
             break;

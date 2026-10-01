@@ -37,7 +37,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern u16 D_800B1970[];
+extern u16 D_800B1970_glowCluts[];
 extern MATRIX D_800E7980_viewMatrix;
 extern void func_8002FB20(MATRIX *);
 extern void func_8002FB50(MATRIX *);
@@ -137,7 +137,7 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
                 p->xy1 = xy1;
                 p->xy2 = xy2;
                 p->xy3 = xy3;
-                p->uv0 = D_800B1970[(i & 3) == 2] << 16;
+                p->uv0 = D_800B1970_glowCluts[(i & 3) == 2] << 16;
                 p->uv1 = 0x3B003F;
                 p->uv2 = 0x3F00;
                 p->uv3 = 0x3F3F;

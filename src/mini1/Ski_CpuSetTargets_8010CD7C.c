@@ -25,7 +25,7 @@ extern u16 D_801404A4 __attribute__((section(".data")));
 extern u16 D_800BCEC0_raceFlags;
 extern s16 D_800BCF20;
 extern s16 D_8013906C_sinTable[];
-extern Tbl10 D_8010000C;
+extern Tbl10 D_8010000C_cpuLookahead;
 
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
@@ -134,7 +134,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             len = 1;
         }
         v = ((px - cx1) * (cx0 - cx1) + (pz - cz1) * (cz0 - cz1)) / len;
-        tbl = D_8010000C;
+        tbl = D_8010000C_cpuLookahead;
         dist = D_800BCF20 + (tbl.v[type] + v + (spd >> 2));
         for (;;) {
             s16 ox;

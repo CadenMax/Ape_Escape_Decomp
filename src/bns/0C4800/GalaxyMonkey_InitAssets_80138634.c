@@ -12,9 +12,9 @@ typedef struct {
 } Pair;
 
 extern GalaxyBody D_8013FDB0_ships[2];
-extern GalaxyBody D_8013FEA0[5];
+extern GalaxyBody D_8013FEA0_enemyTemplates[5];
 extern Obj20 D_80140240_stickModels[];
-extern Pair D_8013F188[];
+extern Pair D_8013F188_enemyHitsAndRadius[];
 extern s32 *D_8013FDA0_highScores;
 extern u8 D_8013EE24_strDataInit[];
 extern Game D_800EC410_game;
@@ -41,21 +41,21 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         D_8013FDB0_ships[i].anim = 0;
     }
     for (i = 0; i < 3; i++) {
-        Model_Bind_80015AE0(&D_8013FEA0[i], base + (u16)base[i * 2 + 3]);
+        Model_Bind_80015AE0(&D_8013FEA0_enemyTemplates[i], base + (u16)base[i * 2 + 3]);
         q = (u32 *)(((u16)base[i * 2 + 4] << 2) + (u32)base);
-        D_8013FEA0[i].animData = q + *q + 1;
-        D_8013FEA0[i].ranges = (GalaxyAnimRange *)(base + (u16)base[i * 2 + 4] + 1);
-        D_8013FEA0[i].animFrame = 0;
-        D_8013FEA0[i].anim = 0;
-        D_8013FEA0[i].hits = D_8013F188[i].a;
-        D_8013FEA0[i].radius = D_8013F188[i].b;
-        D_8013FEA0[i].drawKind = 0;
+        D_8013FEA0_enemyTemplates[i].animData = q + *q + 1;
+        D_8013FEA0_enemyTemplates[i].ranges = (GalaxyAnimRange *)(base + (u16)base[i * 2 + 4] + 1);
+        D_8013FEA0_enemyTemplates[i].animFrame = 0;
+        D_8013FEA0_enemyTemplates[i].anim = 0;
+        D_8013FEA0_enemyTemplates[i].hits = D_8013F188_enemyHitsAndRadius[i].a;
+        D_8013FEA0_enemyTemplates[i].radius = D_8013F188_enemyHitsAndRadius[i].b;
+        D_8013FEA0_enemyTemplates[i].drawKind = 0;
     }
     for (; i < 5; i++) {
-        GalaxyMonkey_BindStaticModel_801385F8(&D_8013FEA0[i], base + (u16)base[i + 6]);
-        D_8013FEA0[i].hits = D_8013F188[i].a;
-        D_8013FEA0[i].radius = D_8013F188[i].b;
-        D_8013FEA0[i].drawKind = 1;
+        GalaxyMonkey_BindStaticModel_801385F8(&D_8013FEA0_enemyTemplates[i], base + (u16)base[i + 6]);
+        D_8013FEA0_enemyTemplates[i].hits = D_8013F188_enemyHitsAndRadius[i].a;
+        D_8013FEA0_enemyTemplates[i].radius = D_8013F188_enemyHitsAndRadius[i].b;
+        D_8013FEA0_enemyTemplates[i].drawKind = 1;
     }
     for (i = 0; i < 2; i++) {
         RoomModel_Bind_80015C54(&D_80140240_stickModels[i], base + (u16)base[i + 11]);

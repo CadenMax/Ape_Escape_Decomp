@@ -27,7 +27,7 @@ extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
 extern RoomModel *D_800B4E24_roomModels;
-extern MATRIX D_800AE920;
+extern MATRIX D_800AE920_identityMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800EC090;
 extern St4410 D_800F4410_gameHi;
@@ -94,7 +94,7 @@ void RoomModels_Draw_80016F54(void) {
             // the empty do/while(0) nests only shift loop.c's hoisting thresholds
             do { do { do { do { do { do { do { do { cam45 = (u8 *)&D_800E7980_viewMatrix + 0x440; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
             do {
-                gte_SetTransMatrix(&D_800AE920);
+                gte_SetTransMatrix(&D_800AE920_identityMatrix);
                 sc->v.vz = 0;
                 sc->v.vy = 0;
                 sc->v.vx = 0;

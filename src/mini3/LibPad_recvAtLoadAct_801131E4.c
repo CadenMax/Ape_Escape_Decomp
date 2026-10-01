@@ -6,7 +6,7 @@ typedef struct {
     u8 pad40[0x46 - 0x40]; u8 unk46; u8 unk47; u8 unk48; u8 unk49;
     u8 pad4A[0xE3 - 0x4A]; u8 unkE3; u8 padE4[0xE9 - 0xE4]; u8 unkE9; u8 unkEA;
 } Port;
-extern u8 *D_8011CB00[];
+extern u8 *D_8011CB00_dst[];
 // Psy-Q LIBPAD padcmd.obj, main's LIBPAD_PADCMD_4C4 slot (after PADCMD_41C, before _padLoadActInfo/_padSetActAlign): command-sequence step.
 s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
     Mode *m;
@@ -43,9 +43,9 @@ s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
             n = 3;
             src = p->unk3C + 5;
             if (p->unk47 == 0) {
-                D_8011CB00[0] = a->data = (u8 *)p->unk8 + p->unkEA * 8;
+                D_8011CB00_dst[0] = a->data = (u8 *)p->unk8 + p->unkEA * 8;
             } else {
-                D_8011CB00[0] = a->data = a[-1].data + ((a[-1].n + 3) & ~3);
+                D_8011CB00_dst[0] = a->data = a[-1].data + ((a[-1].n + 3) & ~3);
             }
         } else {
             n = 6;
@@ -56,9 +56,9 @@ s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
             if (p->unk48 == 0) {
                 break;
             }
-            d = D_8011CB00[0];
+            d = D_8011CB00_dst[0];
             *d = *src++;
-            D_8011CB00[0] = d + 1;
+            D_8011CB00_dst[0] = d + 1;
             p->unk48--;
             n--;
         }

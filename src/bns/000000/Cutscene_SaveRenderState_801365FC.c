@@ -6,7 +6,7 @@ extern s32 D_8013C4FC_savedGeomScreen;
 extern s32 D_8013C500_savedDepthCue24;
 extern s32 D_8013C504_savedDepthCue28;
 extern RoomColour D_8013C508_savedBackColor;
-extern RoomColour D_8013C50C;
+extern RoomColour D_8013C50C_savedFogColor;
 
 extern s32 func_8002E7E0(s32);
 extern s32 func_800315F0(void);
@@ -18,7 +18,7 @@ void Cutscene_SaveRenderState_801365FC(void) {
     D_8013C4FC_savedGeomScreen = func_800315F0();
     p = &D_800EC060_roomGrid;
     D_8013C508_savedBackColor = p->backColour;
-    D_8013C50C = p->fogColour;
+    D_8013C50C_savedFogColor = p->fogColour;
     D_8013C500_savedDepthCue24 = p->fogScale;
     D_8013C504_savedDepthCue28 = p->fogStart;
 }

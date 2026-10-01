@@ -24,7 +24,7 @@ extern s32 D_800BCE00_options;
 extern u8 *D_800BCE8C_curOt;
 extern u8 *D_800BCE90_curOt2;
 extern u16 D_800BCE04_gameFlags;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern u8 *D_800BCE4C_hudOt;
 extern u16 D_800BCDFC_frameCount;
 extern u16 D_800BCE16_sceneTimer;
@@ -88,9 +88,9 @@ s32 func_80118140(void) {
     D_800BCE04_gameFlags &= 0xDFFF;
     Boxing_UpdateFight_80114818();
     Boxing_CameraOrbit_8010BC14();
-    Boxing_DrawScene_801027E0(D_800BCF46, 2);
-    Boxing_DrawParticles_8010C420(D_800BCF46);
-    func_80104D08(D_800BCF46);
+    Boxing_DrawScene_801027E0(D_800BCF46_notPaused, 2);
+    Boxing_DrawParticles_8010C420(D_800BCF46_notPaused);
+    func_80104D08(D_800BCF46_notPaused);
     func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xBFC);
     return 0;
 }

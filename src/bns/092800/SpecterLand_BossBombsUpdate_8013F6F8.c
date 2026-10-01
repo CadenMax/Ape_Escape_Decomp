@@ -6,7 +6,7 @@ typedef struct {
     s32 w[4];
 } Tbl;
 
-extern Tbl D_80141394;
+extern Tbl D_80141394_bombScale;
 extern B1BossBomb D_801418A0_bombs[8];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
@@ -29,7 +29,7 @@ void SpecterLand_BossBombsUpdate_8013F6F8(void) {
     u16 r;
     B1BossBomb *p;
 
-    t = D_80141394;
+    t = D_80141394_bombScale;
     i = 0;
     p = D_801418A0_bombs;
     for (; i < 8; i++, p++) {

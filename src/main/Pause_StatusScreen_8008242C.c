@@ -16,7 +16,7 @@ typedef struct DrTpage {
 } DrTpage;
 
 extern Game D_800EC410_game;
-extern u8 D_800B2718[];
+extern u8 D_800B2718_digitChars[];
 extern u8 D_800B2774_returnLabel[];
 extern u8 D_800B2780_stageLabel[];
 extern u8 D_800B2788_bestTimeLabel[];
@@ -130,9 +130,9 @@ void Pause_StatusScreen_8008242C(void) {
     Font_DrawString_8008231C(D_800B2780_stageLabel, 0x36, 0x40, 2);
     Font_DrawString_8008231C(D_800B2788_bestTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B2788_bestTimeLabel) >> 1), 0x40, 2);
     b2 = (u8 *)0x1F800000;
-    b2[0] = D_800B2718[(g = &D_800EC410_game)->selEra + 1];
+    b2[0] = D_800B2718_digitChars[(g = &D_800EC410_game)->selEra + 1];
     b2[1] = 0x8B;
-    b2[2] = D_800B2718[g->selLevel + 1];
+    b2[2] = D_800B2718_digitChars[g->selLevel + 1];
     b2[3] = 0;
     Font_DrawString_8008231C(b2, 0x7C, 0x40, 2);
     b2[0] = 0xA;

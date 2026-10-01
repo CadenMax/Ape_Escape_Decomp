@@ -16,7 +16,7 @@ typedef struct {
 
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern Sprt D_801420C8_propTextSprites[][0x40];
-extern E12 D_8015F228[];
+extern E12 D_8015F228_textDrawModes[];
 extern s16 D_800BCE2E_textClut;
 extern s16 D_800BCE0C_textTpage;
 extern void func_80128078(Glyph *);
@@ -46,6 +46,6 @@ void Ski_InitTextSprites_801012E8(void) {
             func_80128008(s, 1);
             D_801420C8_propTextSprites[i][j].clut = 0x78E4;
         }
-        func_80128148(&D_8015F228[i], 0, 0, D_800BCE0C_textTpage, 0);
+        func_80128148(&D_8015F228_textDrawModes[i], 0, 0, D_800BCE0C_textTpage, 0);
     }
 }

@@ -24,7 +24,7 @@ extern SioRegs *D_80118C64_sioRegs;
 extern volatile s32 *D_80118C60_intrStat;
 extern u32 D_8011CD80_sioTimerStart;
 extern u32 D_8011CD84_sioTimeout;
-extern s32 D_80118C44;
+extern s32 D_80118C44_padSioState;
 extern void func_80114864(s32);
 extern s32 func_80114884(void);
 
@@ -70,7 +70,7 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
             }
         } while (!(*D_80118C60_intrStat & 0x80));
     }
-    if (p->unkE8 != 8 && D_80118C44 == 2) {
+    if (p->unkE8 != 8 && D_80118C44_padSioState == 2) {
         func_80114864(0x3C);
         while (!func_80114884()) {
         }

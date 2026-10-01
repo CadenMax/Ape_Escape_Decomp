@@ -1,9 +1,9 @@
 #include "ctx.h"
 typedef struct { u8 b[5]; } Mode;
 typedef struct { u8 pad[4]; Mode *unk4; void *unk8; u8 padC[0xE9 - 0xC]; u8 unkE9; u8 unkEA; } Port;
-extern Port *(*D_80118C14)();
+extern Port *(*D_80118C14_padFuncPort2Info)();
 s32 PadInfoAct_80111FF8(s32 port, s32 a, s32 b) {
-    Port *p = D_80118C14(port);
+    Port *p = D_80118C14_padFuncPort2Info(port);
     Mode *m;
     if (a < 0) {
         return p->unkE9;

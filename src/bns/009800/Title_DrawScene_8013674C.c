@@ -35,7 +35,7 @@ typedef struct {
 } Obj;
 
 extern Actor D_80137870_actors[2];
-extern Obj D_801379C0[2];
+extern Obj D_801379C0_attachModels[2];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
 extern MATRIX D_800E9D20_boneMats[];
@@ -97,9 +97,9 @@ void Title_DrawScene_8013674C(void) {
     m.t[0] = 0;
     m.t[1] = 0;
     m.t[2] = 0;
-    func_8002FF70(&D_800E9D20_boneMats[D_801379C0[0].unk0->unk4], &m, &m);
-    Model_ProjectRigid_800161E0(&D_801379C0[0], &m, &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0[0]);
+    func_8002FF70(&D_800E9D20_boneMats[D_801379C0_attachModels[0].unk0->unk4], &m, &m);
+    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[0], &m, &D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[0]);
 
     a->unk24 = 0;
     a->unk28 = 0;
@@ -113,8 +113,8 @@ void Title_DrawScene_8013674C(void) {
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_DrawWithClut_80017DB4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a, 0x400);
-    Model_ProjectRigid_800161E0(&D_801379C0[1], &D_800E9D20_boneMats[D_801379C0[1].unk0->unk4], &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0[1]);
+    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[1], &D_800E9D20_boneMats[D_801379C0_attachModels[1].unk0->unk4], &D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[1]);
     Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x40, 0);
 
     v.vx = 0;

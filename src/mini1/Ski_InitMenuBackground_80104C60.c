@@ -47,8 +47,8 @@ typedef struct {
 
 extern DispEnv D_80179C58_dispEnvs[2];
 extern DrawEnv D_80179C80_drawEnvs[2];
-extern Tile D_8016F268[2];
-extern Tile D_80141E10[2];
+extern Tile D_8016F268_menuBgPanelTiles[2];
+extern Tile D_80141E10_menuBgEdgeTiles[2];
 extern SprtSet D_8015EE68_menuBgSprites[2];
 extern DrMode D_8016F240_menuBgDrawModes[2];
 extern s32 D_801383C4_menuBgColors[];
@@ -94,9 +94,9 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
     D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
     for (i = 0; i < 2; i++) {
-        t = &D_8016F268[i];
+        t = &D_8016F268_menuBgPanelTiles[i];
         func_801280B8(t);
-        t2 = &D_80141E10[i];
+        t2 = &D_80141E10_menuBgEdgeTiles[i];
         t->x0 = 0xC;
         t->w = 0xB8;
         t->y0 = 0;

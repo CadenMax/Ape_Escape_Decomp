@@ -32,7 +32,7 @@ extern Game D_800EC410_game;
 extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800EC38F;
 extern s16 D_800EC388_playerCookies;
-extern s32 D_800B0344[];
+extern s32 D_800B0344_contactVelScale[];
 extern Pair D_800B0330_contactKnockback[];
 
 extern void Player_SetState_80064268(s32);
@@ -259,7 +259,7 @@ s32 Player_HandleContact_80067028(void) {
         switch (s5 & 0x3F00) {
         case 0x100: {
             Player *cc;
-            { s32 *t = D_800B0344;
+            { s32 *t = D_800B0344_contactVelScale;
             k2 = s5 & 0xFF;
             s3 = t[k2]; }
             cc = &D_800EC2A0_player;

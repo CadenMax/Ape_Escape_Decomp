@@ -6,7 +6,7 @@ extern SndVoice D_8017DB30_sndVoices[];
 extern SpuRegs *D_8017EBB4_spuRegs;
 extern SndCtl D_801806C0_sndCtl;
 extern SndChannel *D_8018070C_sndChannel;
-extern u8 *D_80180708;
+extern u8 *D_80180708_sndCurData;
 extern u8 *D_8017EB94_sndSeqData;
 
 extern s32 Snd_CalcPan_8012FF58(s32, s32);
@@ -43,7 +43,7 @@ void Snd_CtlVolume_801309E8(u8 seq) {
         p->pos += 6;
     } else {
         D_8018070C_sndChannel->volume = D_8017EB94_sndSeqData[p->pos + 2];
-        D_8018070C_sndChannel->outVol = (*D_80180708 * D_8018070C_sndChannel->volume) >> 7;
+        D_8018070C_sndChannel->outVol = (*D_80180708_sndCurData * D_8018070C_sndChannel->volume) >> 7;
         for (i = 0; (u8)i < 0x18; i++) {
             f = &D_8017DB30_sndVoices[(u8)i];
             t = f->active;

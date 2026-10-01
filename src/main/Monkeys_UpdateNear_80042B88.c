@@ -12,7 +12,7 @@ extern Unk800F4410 D_800F4410_gameHi;
 extern u8 D_800AEC38_monkeyIdDebug;
 extern u32 D_800AEC40_monkeyClock;
 extern SVECTOR D_800F4BF0_boneAngles[];
-extern u8 D_800A4C9C[];
+extern u8 D_800A4C9C_strFmtD[];
 
 extern s32 Monkey_IsOffscreen_80039404(void);
 extern void Sound_StopLoop_800881A8(s32, s32);
@@ -43,7 +43,7 @@ void Monkeys_UpdateNear_80042B88(void) {
         } else {
             if (D_800AEC38_monkeyIdDebug == 2) {
                 DebugText_SetPos_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
-                DebugText_PrintfForced_8008CCDC(D_800A4C9C, D_800B4DC8_curMonkey->id);
+                DebugText_PrintfForced_8008CCDC(D_800A4C9C_strFmtD, D_800B4DC8_curMonkey->id);
             }
             if ((D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->nearSlot) % 3 == 0) {
                 Monkey_SelectLOD_8003A35C();

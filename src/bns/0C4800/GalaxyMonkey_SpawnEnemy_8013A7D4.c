@@ -4,7 +4,7 @@
 extern s32 D_8013F424;
 extern s32 D_8013F430_level;
 extern GalaxyEnemy D_8013F458_enemies[];
-extern GalaxyBody D_8013FEA0[];
+extern GalaxyBody D_8013FEA0_enemyTemplates[];
 extern void GalaxyMonkey_CopyWords_8013A7A0(void *dst, void *src, s32 len);
 
 s32 GalaxyMonkey_SpawnEnemy_8013A7D4(s32 type, s16 *pos) {
@@ -20,7 +20,7 @@ s32 GalaxyMonkey_SpawnEnemy_8013A7D4(s32 type, s16 *pos) {
     }
     for (i = 0; i < n; i++, e++) {
         if (e->type == 0) {
-            GalaxyMonkey_CopyWords_8013A7A0(&e->body, &D_8013FEA0[type], 0x74);
+            GalaxyMonkey_CopyWords_8013A7A0(&e->body, &D_8013FEA0_enemyTemplates[type], 0x74);
             speed = 0xA40;
             e->body.posX = pos[0];
             e->body.posY = pos[1];

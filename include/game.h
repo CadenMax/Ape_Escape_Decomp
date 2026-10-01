@@ -193,7 +193,7 @@ typedef struct Game {
     u16 unk82C0;                    // 0x82C0
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
     s32 pad82C4;
-    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4[level % 9] into it; no gameplay reader (backlog #22)
+    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[level % 9] into it; no gameplay reader (backlog #22)
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
     u8 pad82D2[2];
     s8 selEra;                      // 0x82D4 level-select cursor

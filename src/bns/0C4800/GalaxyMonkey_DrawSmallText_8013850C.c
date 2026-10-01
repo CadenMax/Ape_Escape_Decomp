@@ -13,7 +13,7 @@ typedef struct {
 } Packet;
 
 extern Game D_800EC410_game;
-extern GalaxyText D_8013FCC0;
+extern GalaxyText D_8013FCC0_text;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -55,7 +55,7 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
         p->v = ((c >> 4) << 3) + 0x70;
         p->w = 8;
         p->h = 8;
-        p->clut = D_8013FCC0.clut;
+        p->clut = D_8013FCC0_text.clut;
         addp(ot, p);
         p++;
         text++;

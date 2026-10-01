@@ -28,7 +28,7 @@ typedef struct Hdr {
 } Hdr;
 
 extern u8 D_80155940_terrainFogColors[128][256];
-extern u8 D_80177E00[64][4];
+extern u8 D_80177E00_cellShadeColors[64][4];
 extern Col D_801386DC[];
 extern u32 D_800BCF50;
 extern u8 *D_800BCF08_courseData;
@@ -79,7 +79,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     }
     D_800BCF50 = 0x40000000 | (D_801386DC[idx].b << 16) | (D_801386DC[idx].g << 8) | D_801386DC[idx].r;
     for (i = 0; i < 64; i++) {
-        u8 *d = D_80177E00[i];
+        u8 *d = D_80177E00_cellShadeColors[i];
         v = i * 48 / 63 + 0x70;
         d[3] = 0x2C;
         d[0] = v;

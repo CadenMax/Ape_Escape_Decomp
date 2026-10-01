@@ -327,7 +327,7 @@ typedef struct SoundState {
     s16 bank[3];            // 0x00 bank handles, -1 = none: [0] common SEs (Sound_LoadBank_80086D84 1), [1] stage bank with the BGM (2), [2] stage SEs (3, or the stage file's second bank); SE ids pick one by their first byte
     s16 bgmSeq;             // 0x06 BGM sequence handle (Sound_OpenBGM_80087460), -1 = none
     s16 layered;            // 0x08 the BGM crossfade layer is on (Sound_UpdateBGMLayers_8008772C)
-    s16 unkA;               // 0x0A 0x7F at init (Sound_Init_80086110), not read
+    s16 masterVol;          // 0x0A 0x7F at init; Sound_Init_80086110 passes it (alias D_800BF73A_soundMasterVol) to Snd_SetMasterVolume_800A24C0, which writes the SPU main-volume register (SpuRegs.mainVolL/R)
     s16 layerVol;           // 0x0C volume of the faded-in layer channels
     s16 bgmVol;             // 0x0E BGM volume 0..0x7F, default 0x4B (Sound_ResetVolume_80086500)
     s16 seVol;              // 0x10 SE volume 0..0x7F, default 0x7F

@@ -25,7 +25,7 @@ typedef struct Pad {
     u8 unkE8;
 } Pad;
 
-extern void (*D_80118C04)(Pad *);
+extern void (*D_80118C04_padFuncClrInfo)(Pad *);
 extern s32 LibPad_dirChkEngCmd_8011482C(Pad *);
 extern s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *);
 
@@ -47,11 +47,11 @@ void LibPad_dirRecvAuto_801144EC(Pad *p) {
     }
     if ((p->unk3C[1] == 0 && (p->unk46 != 1 || p->unk14 != 0) && p->unk50 == 0) ||
         (LibPad_dirChkEngCmd_8011482C(p) == 0 && p->unk37 == 0 && p->unk4A == 0 && p->unkE8 != old)) {
-        D_80118C04(p);
+        D_80118C04_padFuncClrInfo(p);
     }
     p->unk4A = 0;
     if ((u8)(p->unk46 - 2) < 0xFC && p->unk3C[0] != 0xF3) {
-        D_80118C04(p);
+        D_80118C04_padFuncClrInfo(p);
     }
     if (p->unk46 == 0 || p->unk46 == 0xFF || p->unk36 != 0) {
         switch (p->unk46) {

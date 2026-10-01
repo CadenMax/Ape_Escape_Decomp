@@ -45,7 +45,7 @@ extern s32 D_800BCE88_padPressed;
 extern s32 D_800BCEA0_pad1Pressed;
 extern s16 D_800BCED0_modeSelectCursor;
 extern s16 D_800BCE08_menuPadPort;
-extern u8 *D_800BCD48[2];
+extern u8 *D_800BCD48_strAdviceReturn[2];
 
 extern u8 D_80159FA0_boxerModelCopies[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
@@ -193,7 +193,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             }
             for (i = 0; i < 3; i++) {
                 if (i != 0) {
-                    txt = D_800BCD48[i - 1];
+                    txt = D_800BCD48_strAdviceReturn[i - 1];
                 } else {
                     txt = D_8012D020_modeNames[sel];
                 }

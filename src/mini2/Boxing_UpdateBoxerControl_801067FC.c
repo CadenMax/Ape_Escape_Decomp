@@ -13,7 +13,7 @@ extern s16 D_800BCEB4_getUpInputLock;
 extern u16 D_800BCE04_gameFlags;
 extern u16 D_800BCDFC_frameCount;
 extern s16 D_80100020_stickHistoryWeights[];
-extern Blk88 D_8012CCF0;
+extern Blk88 D_8012CCF0_basePose;
 extern s16 Boxing_Atan2_80110B90(s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void Boxing_SetVibLevel_80117FE8(s16, s16);
@@ -270,7 +270,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         Boxing_UpdateDowned_8010559C(o);
         return;
     }
-    *(Blk88 *)o->pose = D_8012CCF0;
+    *(Blk88 *)o->pose = D_8012CCF0_basePose;
     if (o->maxHealth < 0x1800) {
         o->unk370 += (0x100 - o->unk370) >> 4;
     } else {

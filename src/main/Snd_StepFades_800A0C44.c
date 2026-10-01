@@ -3,7 +3,7 @@
 
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndChannel *D_800B4EA0_sndChannel;
-extern u8 *D_800B4EA4;
+extern u8 *D_800B4EA4_sndCurData;
 
 extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 extern void Snd_SetChannelVolume_800A10F8(s16, u8, u8);
@@ -21,15 +21,15 @@ void Snd_StepFades_800A0C44(u8 seq) {
     count = 0;
     if (p->fading != 0) {
         if (p->fade.f.mOn[0] != 0) {
-            D_800B4EA4 = p->data;
-            if (*D_800B4EA4 != p->fade.f.mTarget[0]) {
+            D_800B4EA4_sndCurData = p->data;
+            if (*D_800B4EA4_sndCurData != p->fade.f.mTarget[0]) {
                 if (p->fade.f.mLeft[0] != 0) {
-                    *D_800B4EA4 = Snd_LerpU8_800A0BEC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
+                    *D_800B4EA4_sndCurData = Snd_LerpU8_800A0BEC(p->fade.f.mTarget[0], p->fade.f.mFrom[0], p->fade.f.mLen[0], p->fade.f.mLeft[0]);
                     p->fade.f.mLeft[0]--;
                 } else {
-                    *D_800B4EA4 = p->fade.f.mTarget[0];
+                    *D_800B4EA4_sndCurData = p->fade.f.mTarget[0];
                 }
-                Snd_SetSeqVolume_800A2508(seq, *D_800B4EA4);
+                Snd_SetSeqVolume_800A2508(seq, *D_800B4EA4_sndCurData);
                 count++;
             }
         }

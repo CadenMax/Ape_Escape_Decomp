@@ -6,7 +6,7 @@ extern volatile u8 *D_801179C0_cdReg2;
 extern volatile u8 *D_801179C4_cdReg3;
 extern u8 D_80117711_cdLastCom;
 extern s32 D_801178B8[];
-extern s32 D_801177B8[];
+extern s32 D_801177B8_ComAttr[];
 extern s32 D_80117700_cdStatus;
 extern s32 D_80117704_cdStatus1; // result byte 1 of every CD interrupt, not only errors (libcd CD_status1)
 extern s32 D_80117708_cdShellOpenCount;
@@ -84,7 +84,7 @@ s32 LibCd_getintr_8010E5C0(void)
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 2;
         }
-        if (D_801177B8[D_80117711_cdLastCom]) {
+        if (D_801177B8_ComAttr[D_80117711_cdLastCom]) {
             D_801179D0_cdIntrStatus->s0 = 3;
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 1;

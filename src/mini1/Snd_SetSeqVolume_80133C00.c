@@ -9,7 +9,7 @@ typedef struct StructB {
 
 extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndVoice D_8017DB30_sndVoices[];
-extern StructB *D_80180708;
+extern StructB *D_80180708_sndCurData;
 extern SndChannel *D_8018070C_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_801320C0(u8);
@@ -25,9 +25,9 @@ s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol) {
     if (seq < 0x18 && vol < 0x80) {
         a += seq;
         if (a->loaded != 0) {
-            D_80180708 = (StructB *)a->data;
-            ret = D_80180708->unk0;
-            D_80180708->unk0 = vol;
+            D_80180708_sndCurData = (StructB *)a->data;
+            ret = D_80180708_sndCurData->unk0;
+            D_80180708_sndCurData->unk0 = vol;
             D_8018070C_sndChannel = (SndChannel *)(a->data + 0x10);
             for (i = 0; i < 0x10; i++) {
                 D_8018070C_sndChannel->outVol = (D_8018070C_sndChannel->volume * vol) >> 7;

@@ -140,7 +140,7 @@ extern s16 D_8016F258_loopSEVoices[][2];
 extern u8 D_801402A4_pauseStr[];
 extern u8 *D_80139968_pauseMenuItems[];
 extern u8 D_801402C0_replayStr[];
-extern u8 D_8015F228[][12];
+extern u8 D_8015F228_textDrawModes[][12];
 
 // Mode flags (D_800BCEC0_raceFlags): 0x10 replay (seed D_800BCE18_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_800BCFD2_countdown), 0x80 time trial, 0x400 split screen; 0x100 / 0x800 are replay HUD toggles.
 s16 Ski_RaceLoop_80121BD8(u16 mode) {
@@ -577,7 +577,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 if (D_800BCEAA_raceFrame & 0x10) {
                     Ski_DrawText_80109F68(0x10, 0x10, D_801402C0_replayStr, D_800BCE2E_textClut);
                 }
-                func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
+                func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
             }
             if (D_800BCEFC_padPressed & 2) {
                 D_800BCEC0_raceFlags ^= 0x100;
@@ -599,7 +599,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         case 0xA0:
             Ski_UpdateCamera_80117B94(active);
             func_80115D3C(active, 0);
-            func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
+            func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
             if (menu == 0) {
                 Ski_DrawTitleSprite_8010A2A0();
             }

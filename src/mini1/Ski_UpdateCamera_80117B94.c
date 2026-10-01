@@ -41,8 +41,8 @@ extern SkiRacer D_80141E30_racers[];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40;
 extern s16 D_8013906C_sinTable[];
-extern VECTOR D_80173DA0;
-extern VECTOR D_80173DB0;
+extern VECTOR D_80173DA0_crossVec;
+extern VECTOR D_80173DB0_crossNormal;
 
 extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
@@ -56,18 +56,18 @@ extern void func_80128CD8(SVECTOR *, MATRIX *);
 #define ABS(x) abs(x)
 
 static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
-    D_80173DA0.vx = ay * bz - by * az;
-    D_80173DA0.vy = az * bx - bz * ax;
-    D_80173DA0.vz = ax * by - bx * ay;
-    while (ABS(D_80173DA0.vx) > 0x4000 || ABS(D_80173DA0.vy) > 0x4000 || ABS(D_80173DA0.vz) > 0x4000) {
-        D_80173DA0.vx >>= 1;
-        D_80173DA0.vy >>= 1;
-        D_80173DA0.vz >>= 1;
+    D_80173DA0_crossVec.vx = ay * bz - by * az;
+    D_80173DA0_crossVec.vy = az * bx - bz * ax;
+    D_80173DA0_crossVec.vz = ax * by - bx * ay;
+    while (ABS(D_80173DA0_crossVec.vx) > 0x4000 || ABS(D_80173DA0_crossVec.vy) > 0x4000 || ABS(D_80173DA0_crossVec.vz) > 0x4000) {
+        D_80173DA0_crossVec.vx >>= 1;
+        D_80173DA0_crossVec.vy >>= 1;
+        D_80173DA0_crossVec.vz >>= 1;
     }
-    if (D_80173DA0.vx | D_80173DA0.vy | D_80173DA0.vz) {
-        func_80128318(&D_80173DA0, &D_80173DB0);
+    if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
+        func_80128318(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
-        D_80173DB0 = D_80173DA0;
+        D_80173DB0_crossNormal = D_80173DA0_crossVec;
     }
 }
 
@@ -335,9 +335,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         vn = v;
         nrm(0, 0, v.vx, v.vy, v.vz, 0x400);
-        xa = D_80173DB0;
+        xa = D_80173DB0_crossNormal;
         nrm(-xa.vx, -xa.vz, v.vx, v.vy, v.vz, xa.vy);
-        ya = D_80173DB0;
+        ya = D_80173DB0_crossNormal;
         D_80142C08_viewMatrix.m[0][0] = xa.vx;
         D_80142C08_viewMatrix.m[0][1] = xa.vy;
         D_80142C08_viewMatrix.m[0][2] = xa.vz;
@@ -423,9 +423,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             func_80128318(&v, &v);
         }
         nrm(0, -0x400, v.vx, v.vy, v.vz, 0);
-        xa = D_80173DB0;
+        xa = D_80173DB0_crossNormal;
         nrm(-xa.vx, -xa.vz, v.vx, v.vy, v.vz, xa.vy);
-        ya = D_80173DB0;
+        ya = D_80173DB0_crossNormal;
         D_80142C08_viewMatrix.m[0][0] = xa.vx;
         D_80142C08_viewMatrix.m[0][1] = xa.vy;
         D_80142C08_viewMatrix.m[0][2] = xa.vz;

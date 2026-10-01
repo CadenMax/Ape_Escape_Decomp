@@ -36,8 +36,8 @@ typedef struct {
 extern CutObjEntry *D_8013C5D0_objectEntries;
 extern Obj **D_8013C5D4_objects;
 extern u32 D_8013C5D8_objectCount;
-extern u32 D_8013C5DC;
-extern u32 D_8013C5E0;
+extern u32 D_8013C5DC_maxVertCount;
+extern u32 D_8013C5E0_maxColourCount;
 
 extern Obj **Mem_Smalloc_8008C17C(s32);
 extern void Cutscene_BindRoomModel_80139EC4(Obj *, void *);
@@ -90,24 +90,24 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
             Cutscene_BindRoomModel_80139EC4(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
             v = D_8013C5D4_objects[i]->unk0->unk12;
-            if (D_8013C5DC < v) {
-                D_8013C5DC = v;
+            if (D_8013C5DC_maxVertCount < v) {
+                D_8013C5DC_maxVertCount = v;
             }
             v = D_8013C5D4_objects[i]->unk0->unkE;
-            if (D_8013C5E0 < v) {
-                D_8013C5E0 = v;
+            if (D_8013C5E0_maxColourCount < v) {
+                D_8013C5E0_maxColourCount = v;
             }
             break;
         case 3:
             Cutscene_BindModel_80139F08(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
             v = D_8013C5D4_objects[i]->unk0->unk6;
-            if (D_8013C5DC < v) {
-                D_8013C5DC = v;
+            if (D_8013C5DC_maxVertCount < v) {
+                D_8013C5DC_maxVertCount = v;
             }
             v = D_8013C5D4_objects[i]->unk0->unk8;
-            if (D_8013C5E0 < v) {
-                D_8013C5E0 = v;
+            if (D_8013C5E0_maxColourCount < v) {
+                D_8013C5E0_maxColourCount = v;
             }
             break;
         case 4: {

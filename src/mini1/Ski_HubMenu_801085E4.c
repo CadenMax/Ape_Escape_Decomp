@@ -84,7 +84,7 @@ extern u8 *D_80139948_gridLabels[];
 extern u8 *D_8013995C_courseNames[];
 extern u8 D_801402BC_vsStr[];
 extern Glyph D_80140D30_textGlyphs[][0x80];
-extern u8 D_8015F228[][12];
+extern u8 D_8015F228_textDrawModes[][12];
 extern s16 D_80138594_hubMenuSE[];
 extern s16 D_801385C4_hubMenuActions[];
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
@@ -428,7 +428,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             text(0xEE, 0xD6, D_801402BC_vsStr, D_800BCE2E_textClut);
             text(0xD4, 0xEC, D_8013995C_courseNames[D_800BCF02_course], D_800BCE2E_textClut + 5);
         }
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228[D_800BCE98_bufIdx]);
+        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
         if (timer == 0) {
             if (D_800BCEFC_padPressed & 0x860) {
                 if (D_800BCF18_pad1Pressed & 0x860) {

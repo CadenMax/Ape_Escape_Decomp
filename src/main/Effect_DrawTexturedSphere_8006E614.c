@@ -47,8 +47,8 @@ extern Game D_800EC410_game;
 extern PolyFT4 *D_800EC414_gamePrim;
 extern s32 D_800EC41C_gameBufIdx;
 extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AE920;
-extern GlowTex D_800B1C24[];
+extern MATRIX D_800AE920_identityMatrix;
+extern GlowTex D_800B1C24_sphereTextures[];
 extern void func_800308B0(s32, MATRIX *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void func_8002FB20(MATRIX *);
@@ -58,7 +58,7 @@ extern s32 func_8002FB70(s32);
 
 // Draws a D_800F50D0_glows glow: a 12x12 lat/long sphere of scale around pos, projected through the GTE,
 // then (kind & 0x100 clear) a textured shell of FT4s at its depth and (kind & 0x200) a back-facing
-// shell between two GPU 0xE6 (mask-bit) command packets. kind & 0xFF indexes D_800B1C24 for the texture.
+// shell between two GPU 0xE6 (mask-bit) command packets. kind & 0xFF indexes D_800B1C24_sphereTextures for the texture.
 void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color) {
     Scr *scr = (Scr *)0x1F800000;
     s32 *sxy;
@@ -75,7 +75,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     u8 nu;
     s32 k, m;
 
-    scr->m = D_800AE920;
+    scr->m = D_800AE920_identityMatrix;
     scr->m.m[2][2] = scale;
     scr->m.m[1][1] = scale;
     scr->m.m[0][0] = scale;
@@ -109,11 +109,11 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     if (scr->otz >= 0x800) {
         return;
     }
-    clut = D_800B1C24[kind & 0xFF].clut;
-    u0 = D_800B1C24[kind & 0xFF].u0;
-    v0 = D_800B1C24[kind & 0xFF].v0;
-    du = D_800B1C24[kind & 0xFF].du;
-    dv = D_800B1C24[kind & 0xFF].dv;
+    clut = D_800B1C24_sphereTextures[kind & 0xFF].clut;
+    u0 = D_800B1C24_sphereTextures[kind & 0xFF].u0;
+    v0 = D_800B1C24_sphereTextures[kind & 0xFF].v0;
+    du = D_800B1C24_sphereTextures[kind & 0xFF].du;
+    dv = D_800B1C24_sphereTextures[kind & 0xFF].dv;
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     if (!(kind & 0x100)) {

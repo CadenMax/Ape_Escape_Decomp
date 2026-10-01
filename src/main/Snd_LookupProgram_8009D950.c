@@ -7,7 +7,7 @@ extern SndBankHdr *D_800E1930_sndBankHeader;
 extern u8 *D_800E1914_sndSeqData;
 extern u16 *D_800E1918_sndProgramTable;
 extern SndChannel *D_800B4EA0_sndChannel;
-extern u8 *D_800B4EA4;
+extern u8 *D_800B4EA4_sndCurData;
 extern u8 *D_800B4EA8_sndProgram;
 extern SndTone *D_800B4EB0_sndTone;
 
@@ -28,7 +28,7 @@ u8 Snd_LookupProgram_8009D950(u8 ch) {
             base = ctrl->bank;
             D_800B4EA8_sndProgram = base + *h + (D_800E1918_sndProgramTable[D_800E1914_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
             { u16 *q = &D_800E1918_sndProgramTable[D_800E1914_sndSeqData[p->pos + 3] + 0xC9];
-            D_800B4EA4 = base + *h;
+            D_800B4EA4_sndCurData = base + *h;
             D_800B4EA0_sndChannel = (SndChannel *)(base + *h + (ch * 16 + 16));
             D_800B4EB0_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
             ch = 1;
@@ -51,7 +51,7 @@ u8 Snd_LookupProgram_8009D950(u8 ch) {
     { u8 *e2;
     D_800B4EA8_sndProgram = (u8 *)(D_800E1930_sndBankHeader->progOff + (s32)ctrl->bank + D_800E1918_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_800E1914_sndSeqData))[0x12] + 1]);
     { u16 *q = &D_800E1918_sndProgramTable[e2[0x12] + 1];
-    D_800B4EA4 = p->data;
+    D_800B4EA4_sndCurData = p->data;
     D_800B4EA0_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
     D_800B4EB0_sndTone = (SndTone *)(u8 *)(D_800E1930_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
 end:

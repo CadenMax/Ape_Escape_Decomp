@@ -68,7 +68,7 @@ typedef struct {
     u16 pad3;
 } GT4;
 
-extern Pose D_80138678;
+extern Pose D_80138678_basePose;
 extern s16 D_8013906C_sinTable[];
 extern SkiRacer D_80141E30_racers[];
 extern MATRIX D_80142C08_viewMatrix;
@@ -81,8 +81,8 @@ extern s16 D_800BCEDA_geomOffsetX;
 extern s16 D_800BCEDC_geomOffsetY;
 extern s16 D_800BCF28_modelPrimWords;
 extern u8 *D_800BCF2C_modelPrimCursor;
-extern s32 D_800BCF30;
-extern s32 D_800BCF34;
+extern s32 D_800BCF30_modelViewX;
+extern s32 D_800BCF34_modelViewZ;
 
 extern s16 Ski_DrawModel_8010F374(s16, s32, s32, s32, s32, Pose *, u8 *);
 extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
@@ -128,7 +128,7 @@ void func_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Po
         s16 a;
         s16 b;
 
-        *pose = D_80138678;
+        *pose = D_80138678_basePose;
         pose->v[5] -= obj->unk1C * 2;
         pose->v[0x19] = dz;
         pose->v[0x1D] = dx;
@@ -186,9 +186,9 @@ void func_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Po
     {
         s32 k = -0x1000;
 
-        // loading D_800BCF34 first gives the target's load order
-        t = D_800BCF34;
-        t = Ski_Atan2_8011DD7C(D_800BCF30, k - abs(t));
+        // loading D_800BCF34_modelViewZ first gives the target's load order
+        t = D_800BCF34_modelViewZ;
+        t = Ski_Atan2_8011DD7C(D_800BCF30_modelViewX, k - abs(t));
         if (t & 0x800) {
             t |= k;
         } else {
@@ -198,7 +198,7 @@ void func_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16 slot, Po
         if (D_800BCEC0_raceFlags & 0x200) {
             D_80141E30_racers[idx].listeners[slot]->camDist = -1;
         } else {
-            D_80141E30_racers[idx].listeners[slot]->camDist = Ski_Dist2D_8011EDE0(D_800BCF30, D_800BCF34);
+            D_80141E30_racers[idx].listeners[slot]->camDist = Ski_Dist2D_8011EDE0(D_800BCF30_modelViewX, D_800BCF34_modelViewZ);
         }
     }
     if (res == 0) {

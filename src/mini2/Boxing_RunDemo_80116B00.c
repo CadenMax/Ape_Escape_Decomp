@@ -28,7 +28,7 @@ s16 Boxing_RunDemo_80116B00(void) {
     func_801196E4(0);
     func_801209D8(0);
     sel = r;
-    D_800BCF46 = 1;
+    D_800BCF46_notPaused = 1;
     D_800BCF30_menuCursor = 0;
     D_800BCF32_menuTimer = 0;
     Boxing_StartCameraOrbit_80110364(0x80);

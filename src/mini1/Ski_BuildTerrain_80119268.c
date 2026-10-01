@@ -7,25 +7,25 @@ typedef struct {
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
 extern s16 D_80140530_terrainBlockAvg[32][32];
-extern Vec D_80173DA0;
-extern Vec D_80173DB0;
+extern Vec D_80173DA0_crossVec;
+extern Vec D_80173DB0_crossNormal;
 extern void func_80128318(Vec *, Vec *);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
-    D_80173DA0.vx = ay * bz - az * by;
-    D_80173DA0.vy = az * bx - ax * bz;
-    D_80173DA0.vz = ax * by - ay * bx;
-    while (ABS(D_80173DA0.vx) > 0x4000 || ABS(D_80173DA0.vy) > 0x4000 || ABS(D_80173DA0.vz) > 0x4000) {
-        D_80173DA0.vx >>= 1;
-        D_80173DA0.vy >>= 1;
-        D_80173DA0.vz >>= 1;
+    D_80173DA0_crossVec.vx = ay * bz - az * by;
+    D_80173DA0_crossVec.vy = az * bx - ax * bz;
+    D_80173DA0_crossVec.vz = ax * by - ay * bx;
+    while (ABS(D_80173DA0_crossVec.vx) > 0x4000 || ABS(D_80173DA0_crossVec.vy) > 0x4000 || ABS(D_80173DA0_crossVec.vz) > 0x4000) {
+        D_80173DA0_crossVec.vx >>= 1;
+        D_80173DA0_crossVec.vy >>= 1;
+        D_80173DA0_crossVec.vz >>= 1;
     }
-    if (D_80173DA0.vx | D_80173DA0.vy | D_80173DA0.vz) {
-        func_80128318(&D_80173DA0, &D_80173DB0);
+    if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
+        func_80128318(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
-        D_80173DB0 = D_80173DA0;
+        D_80173DB0_crossNormal = D_80173DA0_crossVec;
     }
 }
 
@@ -89,13 +89,13 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     for (i = 0; i < 256; i++) {
         for (j = 0; j < 256; j++) {
             nrm(0, -0x40, -0x40, D_8015F240_heightMap[i][(j - 1) & 0xFF] - D_8015F240_heightMap[i][j], 0, D_8015F240_heightMap[(i - 1) & 0xFF][j] - D_8015F240_heightMap[i][j]);
-            n[0] = D_80173DB0;
+            n[0] = D_80173DB0_crossNormal;
             nrm(0x40, 0, 0, D_8015F240_heightMap[(i - 1) & 0xFF][j] - D_8015F240_heightMap[i][j], -0x40, D_8015F240_heightMap[i][(j + 1) & 0xFF] - D_8015F240_heightMap[i][j]);
-            n[1] = D_80173DB0;
+            n[1] = D_80173DB0_crossNormal;
             nrm(0, 0x40, 0x40, D_8015F240_heightMap[i][(j + 1) & 0xFF] - D_8015F240_heightMap[i][j], 0, D_8015F240_heightMap[(i + 1) & 0xFF][j] - D_8015F240_heightMap[i][j]);
-            n[3] = D_80173DB0;
+            n[3] = D_80173DB0_crossNormal;
             nrm(-0x40, 0, 0, D_8015F240_heightMap[(i + 1) & 0xFF][j] - D_8015F240_heightMap[i][j], 0x40, D_8015F240_heightMap[i][(j - 1) & 0xFF] - D_8015F240_heightMap[i][j]);
-            n[2] = D_80173DB0;
+            n[2] = D_80173DB0_crossNormal;
             n[0].vx = (n[0].vx + n[1].vx + n[2].vx + n[3].vx) / 4;
             n[0].vy = (n[0].vy + n[1].vy + n[2].vy + n[3].vy) / 4;
             n[0].vz = (n[0].vz + n[1].vz + n[2].vz + n[3].vz) / 4;

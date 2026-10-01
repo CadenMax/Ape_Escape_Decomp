@@ -10,10 +10,10 @@ extern SVECTOR D_800B4E48_playerBodyPoint;
 extern s16 D_800B4E50_waterSurfaceY;
 extern EffectParticle D_800B99C0_effects[100];
 extern char D_800A5CD0_strEffectIllegalCmd[];
-extern char D_800A5CF0[];
-extern char D_800A5CF4[];
+extern char D_800A5CF0_strFmtDSpace[];
+extern char D_800A5CF4_strNewline[];
 extern char D_800A5CF8_strEffectLoopDepth[];
-extern u8 D_800B1F00[];
+extern u8 D_800B1F00_waterSurfaceRing[];
 extern u8 D_800B1C58_stripTextures[];
 
 extern void Effects_Draw_80069980(void);
@@ -76,9 +76,9 @@ void Effects_Update_80069C4C(void) {
             default:
                 func_800A3800(D_800A5CD0_strEffectIllegalCmd, p->type);
                 for (k = -1; k < 5; k++) {
-                    func_800A3800(D_800A5CF0, pc[k]);
+                    func_800A3800(D_800A5CF0_strFmtDSpace, pc[k]);
                 }
-                func_800A3800(D_800A5CF4);
+                func_800A3800(D_800A5CF4_strNewline);
                 run = 0;
                 break;
             case 12:
@@ -322,7 +322,7 @@ void Effects_Update_80069C4C(void) {
                     s28.vy = D_800B4E50_waterSurfaceY;
                     s28.vz = p->pos.vz;
                     s20 = s28;
-                    Effect_SpawnRings_800702E4(&s20, D_800B1F00, 1, 0, 0);
+                    Effect_SpawnRings_800702E4(&s20, D_800B1F00_waterSurfaceRing, 1, 0, 0);
                     p->type = 0;
                 }
                 break;

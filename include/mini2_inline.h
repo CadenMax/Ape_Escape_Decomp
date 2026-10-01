@@ -188,7 +188,7 @@ static __inline__ void draw_number2(s16 n) {
 #ifdef MINI2_FRAME_STEP_A
 extern u8 *D_800BCE8C_curOt;
 extern u8 *D_800BCE90_curOt2;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern void func_801135E8(s32);
 extern void func_80119B08(u8 *, s32);
 extern void func_80114818(void);
@@ -205,9 +205,9 @@ static __inline__ s32 frame_step_a(void) {
     D_800BCE04_gameFlags &= 0xDFFF;
     func_80114818();
     func_8010BC14();
-    func_801027E0(D_800BCF46, 2);
-    func_8010C420(D_800BCF46);
-    func_80104D08(D_800BCF46);
+    func_801027E0(D_800BCF46_notPaused, 2);
+    func_8010C420(D_800BCF46_notPaused);
+    func_80104D08(D_800BCF46_notPaused);
     func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xBFC);
     return 0;
 }

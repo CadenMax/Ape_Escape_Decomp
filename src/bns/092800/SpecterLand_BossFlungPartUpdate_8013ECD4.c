@@ -8,7 +8,7 @@ typedef struct {
     s32 unkC;
 } Struct16;
 
-extern Struct16 D_80141384;
+extern Struct16 D_80141384_flungPartScale;
 extern B1BossFlung D_801421C0_flungPart;
 
 extern s16 func_8002FC40(s32);
@@ -24,7 +24,7 @@ void SpecterLand_BossFlungPartUpdate_8013ECD4(void) {
     s32 angle;
     u16 frame;
 
-    sp10 = D_80141384;
+    sp10 = D_80141384_flungPartScale;
     if (D_801421C0_flungPart.timer != 0) {
         frame = D_801421C0_flungPart.animFrame + 1;
         D_801421C0_flungPart.animFrame = frame;

@@ -15,7 +15,7 @@ extern volatile u32 *D_80116550_gpuStatus;
 extern volatile u32 *D_8011655C_gpuDmaChcr;
 extern s32 D_80116584_gpuTimeout;
 extern volatile s32 D_80116588_gpuTimeoutCount;
-extern u32 D_801164E0[];
+extern u32 D_801164E0_com[];
 extern char D_801004A8_loadImage2Str[];
 extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
@@ -50,9 +50,9 @@ s32 MoveImage2_8010B26C(RECT16 *rect, s32 x, s32 y)
     if (rect->w == 0 || rect->h == 0) {
         return -1;
     }
-    D_801164E0[2] = *(u32 *)&rect->x;
-    D_801164E0[3] = (y << 16) | (x & 0xFFFF);
-    D_801164E0[4] = *(u32 *)&rect->w;
-    D_80116440_gpuJtbPtr->unk18(D_801164E0);
+    D_801164E0_com[2] = *(u32 *)&rect->x;
+    D_801164E0_com[3] = (y << 16) | (x & 0xFFFF);
+    D_801164E0_com[4] = *(u32 *)&rect->w;
+    D_80116440_gpuJtbPtr->unk18(D_801164E0_com);
     return 0;
 }

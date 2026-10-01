@@ -38,7 +38,7 @@ extern s16 D_800BCE94_bufIdx;
 extern u16 D_800BCE16_sceneTimer;
 extern u16 D_800BCDFC_frameCount;
 extern s32 D_800BCE1C_padHeld;
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern u16 D_800BCE04_gameFlags;
 extern u32 D_800BCE88_padPressed;
 extern Boxer D_80146380_boxers[];
@@ -102,7 +102,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     func_801209D8(0);
     func_8011964C(1);
     Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[0], D_8012F02C_championEndingScript);
-    D_800BCF46 = 1;
+    D_800BCF46_notPaused = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
     x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[0].id) / 2;
     D_8012F0F0_championRecordText.unk2 = digit + 0x30;

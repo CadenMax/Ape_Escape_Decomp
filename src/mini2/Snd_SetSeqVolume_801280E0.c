@@ -3,7 +3,7 @@
 
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndVoice D_8016E370_sndVoices[];
-extern u8 *D_80170F48;
+extern u8 *D_80170F48_sndCurData;
 extern SndChannel *D_80170F4C_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_801265A0(u8);
@@ -17,9 +17,9 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
     if (seq < 0x18 && vol < 0x80) {
         p += seq;
         if (p->loaded != 0) {
-            D_80170F48 = p->data;
-            ret = *D_80170F48;
-            *D_80170F48 = vol;
+            D_80170F48_sndCurData = p->data;
+            ret = *D_80170F48_sndCurData;
+            *D_80170F48_sndCurData = vol;
             D_80170F4C_sndChannel = (SndChannel *)(p->data + 0x10);
             for (i = 0; i < 0x10; i++) {
                 D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;

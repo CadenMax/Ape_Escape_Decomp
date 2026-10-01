@@ -3,7 +3,7 @@
 
 extern SndSeq D_800F5B80_sndSeqs[];
 extern SndVoice D_800E08B0_sndVoices[];
-extern u8 *D_800B4EA4;
+extern u8 *D_800B4EA4_sndCurData;
 extern SndChannel *D_800B4EA0_sndChannel;
 
 extern void Snd_UpdateVoiceVolume_800A09E0(u16, SndVoice *);
@@ -22,9 +22,9 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
         if (vol < 0x80) {
             p += seq;
             if (p->loaded != 0) {
-                D_800B4EA4 = p->data;
-                ret = *D_800B4EA4;
-                *D_800B4EA4 = vol;
+                D_800B4EA4_sndCurData = p->data;
+                ret = *D_800B4EA4_sndCurData;
+                *D_800B4EA4_sndCurData = vol;
                 D_800B4EA0_sndChannel = (SndChannel *) (p->data + 0x10);
                 for (i = 0; i < 0x10; i++) {
                     D_800B4EA0_sndChannel->outVol = (D_800B4EA0_sndChannel->volume * vol) >> 7;

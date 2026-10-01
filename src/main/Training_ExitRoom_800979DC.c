@@ -3,7 +3,7 @@
 
 extern Game D_800EC410_game;
 extern u16 D_800B397C_trainingReturnRoom;
-extern s16 D_800B397A;
+extern s16 D_800B397A_trainingReturnPadRepeat;
 
 extern s32 LevelSelect_EntryKind_80097798(s16, s16);
 
@@ -27,7 +27,7 @@ s32 Training_ExitRoom_800979DC(void) {
         break;
     case 95:
         D_800EC410_game.room = D_800B397C_trainingReturnRoom;
-        if (LevelSelect_EntryKind_80097798(D_800B397C_trainingReturnRoom, D_800B397A) == 3) {
+        if (LevelSelect_EntryKind_80097798(D_800B397C_trainingReturnRoom, D_800B397A_trainingReturnPadRepeat) == 3) {
             D_800EC410_game.gameMode = 0x12;
         } else {
             D_800EC410_game.gameMode = 0xA;

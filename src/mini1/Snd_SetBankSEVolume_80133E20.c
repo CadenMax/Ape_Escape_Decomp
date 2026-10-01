@@ -3,7 +3,7 @@
 
 extern SndBank D_8017E4C0_sndBanks[];
 extern SndBankHdr *D_8017EBB0_sndBankHeader;
-extern u8 *D_80180708;
+extern u8 *D_80180708_sndCurData;
 extern SndChannel *D_8018070C_sndChannel;
 extern SndVoice D_8017DB30_sndVoices[];
 extern SndCtl D_801806C0_sndCtl;
@@ -39,9 +39,9 @@ s16 Snd_SetBankSEVolume_80133E20(s16 id, s16 vol) {
     if (vol >= 0x80) {
         goto fail;
     }
-    D_80180708 = (u8 *)e->hdr + off;
-    ret = *D_80180708;
-    *D_80180708 = vol;
+    D_80180708_sndCurData = (u8 *)e->hdr + off;
+    ret = *D_80180708_sndCurData;
+    *D_80180708_sndCurData = vol;
     D_8018070C_sndChannel = (SndChannel *)((u8 *)e->hdr + D_8017EBB0_sndBankHeader->seProgOff + 0x10);
     for (i = 0; i < 0x18; i++) {
         D_8018070C_sndChannel->outVol = (D_8018070C_sndChannel->volume * vol) >> 7;

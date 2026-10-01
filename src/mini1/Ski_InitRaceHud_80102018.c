@@ -35,10 +35,10 @@ typedef struct {
 } P2;
 
 extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE64;
-extern s16 D_800BCE58;
-extern s16 D_800BCE82;
-extern s16 D_800BCE84;
+extern s16 D_800BCE64_courseMapW;
+extern s16 D_800BCE58_courseMapH;
+extern s16 D_800BCE82_courseMapCenterX;
+extern s16 D_800BCE84_courseMapCenterY;
 extern s16 D_800BCE2E_textClut;
 extern s16 D_800BCE80_lapCount;
 extern s16 D_800BCE0E_curLap;
@@ -47,12 +47,12 @@ extern s16 D_800BCEF0_lapFlash[4];
 extern s16 D_800BCED6_propTextCount;
 extern s16 D_800BCEA0_textGlyphCount;
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern SubB D_80144E28[];
-extern SubA D_80141D58[];
+extern SubB D_80144E28_courseMapDrawModes[];
+extern SubA D_80141D58_courseMapSprites[];
 extern SubB D_801420B0[];
-extern SubB D_8015F228[];
-extern Line D_80142B28[][5];
-extern SubA D_801558D0[];
+extern SubB D_8015F228_textDrawModes[];
+extern Line D_80142B28_courseMapDots[][5];
+extern SubA D_801558D0_rankSprites[];
 extern SubA D_80142AC8_fastestLapLabelSprites[];
 extern SubA D_80142AF0_lapTimeLabelSprites[];
 extern SubA D_80145898_totalTimeLabelSprites[];
@@ -64,7 +64,7 @@ extern u8 D_80139930_lapTimeLabel[];
 extern u8 D_8013993C_totalTimeLabel[];
 extern P2 D_80142B18_lapTimes[];
 extern s16 D_80179C48_timeFlash[];
-extern P2 D_80144E80[];
+extern P2 D_80144E80_prevRacerTimes[];
 extern P2 D_80179BB8_racerTimes[];
 extern s16 D_8015DA08_messageTimers[];
 extern void func_80128148(SubB *, s32, s32, s32, s32);
@@ -102,9 +102,9 @@ void Ski_InitRaceHud_80102018(void) {
 
     for (i = 0; i < 2; i++) {
         SubA *q1;
-        func_80128148(&D_80144E28[i], 0, 0, 6, 0);
-        q1 = &D_80141D58[i];
-        D_801420B0[i] = D_8015F228[i];
+        func_80128148(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
+        q1 = &D_80141D58_courseMapSprites[i];
+        D_801420B0[i] = D_8015F228_textDrawModes[i];
         func_80128098(q1);
         func_80128008(q1, 1);
         {
@@ -119,32 +119,32 @@ void Ski_InitRaceHud_80102018(void) {
                 q1->unkA = ua;
             }
         }
-        w = D_800BCE64;
-        h = D_800BCE58;
+        w = D_800BCE64_courseMapW;
+        h = D_800BCE58_courseMapH;
         x -= w;
         q1->unk8 = x;
-        D_800BCE82 = x + w / 2;
-        D_800BCE84 = h / 2 + 0xC;
+        D_800BCE82_courseMapCenterX = x + w / 2;
+        D_800BCE84_courseMapCenterY = h / 2 + 0xC;
         do {} while (0);
         j = 0;
         {
-            s16 ww = *(volatile s16 *)&D_800BCE64;
-            s16 hh = *(volatile s16 *)&D_800BCE58;
-            D_80141D58[i].unkD = 0xA0;
-            D_80141D58[i].unkC = 0;
-            D_80141D58[i].unkE = 0x781F;
-            D_80141D58[i].unk10 = ww;
-            D_80141D58[i].unk12 = hh;
+            s16 ww = *(volatile s16 *)&D_800BCE64_courseMapW;
+            s16 hh = *(volatile s16 *)&D_800BCE58_courseMapH;
+            D_80141D58_courseMapSprites[i].unkD = 0xA0;
+            D_80141D58_courseMapSprites[i].unkC = 0;
+            D_80141D58_courseMapSprites[i].unkE = 0x781F;
+            D_80141D58_courseMapSprites[i].unk10 = ww;
+            D_80141D58_courseMapSprites[i].unk12 = hh;
         }
         for (; j < 5; j++) {
-            func_801280B8(&D_80142B28[i][j]);
-            func_80128008(&D_80142B28[i][j], 1);
-            D_80142B28[i][j].unkC = 3;
-            D_80142B28[i][j].unkE = 3;
+            func_801280B8(&D_80142B28_courseMapDots[i][j]);
+            func_80128008(&D_80142B28_courseMapDots[i][j], 1);
+            D_80142B28_courseMapDots[i][j].unkC = 3;
+            D_80142B28_courseMapDots[i][j].unkE = 3;
         }
     }
     for (i = 0; i < 4; i++) {
-        SubA *q2 = &D_801558D0[i];
+        SubA *q2 = &D_801558D0_rankSprites[i];
         func_80128098(q2);
         func_80127FD8(q2, 0);
         func_80128008(q2, 1);
@@ -215,7 +215,7 @@ void Ski_InitRaceHud_80102018(void) {
         D_80179C48_timeFlash[i] = 0;
     }
     for (i = 0; i < 5; i++) {
-        D_80144E80[i] = D_80179BB8_racerTimes[i];
+        D_80144E80_prevRacerTimes[i] = D_80179BB8_racerTimes[i];
     }
     for (i = 0; i < 8; i++) {
         D_8015DA08_messageTimers[i] = 0;

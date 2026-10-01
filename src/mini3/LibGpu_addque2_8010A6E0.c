@@ -19,7 +19,7 @@ typedef struct {
 extern GEnv D_80116448_gpuEnv;
 extern volatile s32 D_80116570_queueIn;
 extern volatile s32 D_80116574_queueOut;
-extern s32 D_80116578;
+extern s32 D_80116578_i_mask_save;
 extern volatile u32 *D_8011655C_gpuDmaChcr;
 extern volatile u32 *D_80116550_gpuStatus;
 extern volatile Que D_80118E58_gpuQueue[];
@@ -41,7 +41,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
         }
         func_8010A990();
     }
-    D_80116578 = func_8011133C(0);
+    D_80116578_i_mask_save = func_8011133C(0);
     s = &D_80116448_gpuEnv;
     s->unk8 = 1;
     if (s->intr == 0 ||
@@ -49,7 +49,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
         while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
         exec(param, mode);
-        func_8011133C(D_80116578);
+        func_8011133C(D_80116578_i_mask_save);
         return 0;
     }
     func_80111220(2, func_8010A990);
@@ -65,7 +65,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     D_80118E58_gpuQueue[D_80116570_queueIn].mode = mode;
     D_80118E58_gpuQueue[D_80116570_queueIn].exec = exec;
     D_80116570_queueIn = (D_80116570_queueIn + 1) & 0x3F;
-    func_8011133C(D_80116578);
+    func_8011133C(D_80116578_i_mask_save);
     func_8010A990();
     return (D_80116570_queueIn - D_80116574_queueOut) & 0x3F;
 }

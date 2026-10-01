@@ -5,7 +5,7 @@ typedef struct UnkAF670 {
 } UnkAF670;
 
 extern UnkAF670 D_800AF670_zakoMenuItems[];
-extern UnkAF670 *D_800B0184;
+extern UnkAF670 *D_800B0184_debugMenuZakoValue;
 extern u8 D_800E78A4_zakoMask[];
 
 extern void DebugMenu_BindToggle_8007D29C(void *, void *, s32);
@@ -19,7 +19,7 @@ void Zako_InitDebugMenu_8005880C(void) {
 
     p = D_800AF670_zakoMenuItems;
     t = D_800E78A4_zakoMask;
-    D_800B0184 = p;
+    D_800B0184_debugMenuZakoValue = p;
     DebugMenu_BindToggle_8007D29C(p++, &t[0], 0);
     DebugMenu_BindValue_8007D240(p++, &t[1], 0);
     p++;

@@ -2,7 +2,7 @@
 #include "sound.h"
 
 extern SoundState D_800BF730_sound;
-extern s16 D_800BF73A;
+extern s16 D_800BF73A_soundMasterVol;
 
 extern void Snd_SetTickRate_800A2380(s32);
 extern void Snd_SetMasterVolume_800A24C0(s32, s32);
@@ -23,7 +23,7 @@ s32 Sound_Init_80086110(void) {
 
     Snd_SetTickRate_800A2380(1);
     Snd_SetMasterVolume_800A24C0(0, 0);
-    D_800BF730_sound.unkA = 0x7F;
+    D_800BF730_sound.masterVol = 0x7F;
     D_800BF730_sound.layerVol = 0x7F;
     D_800BF730_sound.layered = 0;
     D_800BF730_sound.bank[0] = -1;
@@ -50,6 +50,6 @@ s32 Sound_Init_80086110(void) {
     Snd_SetInputEnable_800A29DC(0, 0);
     Snd_SetCDVolume_800A2AF4(0x7F, 0x7F);
     Snd_SetExtVolume_800A2B50(0, 0);
-    Snd_SetMasterVolume_800A24C0(D_800BF73A, D_800BF73A);
+    Snd_SetMasterVolume_800A24C0(D_800BF73A_soundMasterVol, D_800BF73A_soundMasterVol);
     return 0;
 }

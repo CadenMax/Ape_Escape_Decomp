@@ -4,7 +4,7 @@ extern s32 D_801176F4_cdReadyCallback;
 extern s32 D_801176F0_cdSyncCallback;
 extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt (libcd CD_status1)
 extern s32 D_80117700_cdStatus;
-extern u8 D_8010FC48[];
+extern u8 D_8010FC48_callback[];
 extern void func_801111C0(void);
 extern void func_801111F0(s32, u8 *);
 
@@ -14,5 +14,5 @@ void CD_initintr_8010F6BC(void) {
     D_80117704_cdStatus1 = 0;
     D_80117700_cdStatus = 0;
     func_801111C0();
-    func_801111F0(2, D_8010FC48);
+    func_801111F0(2, D_8010FC48_callback);
 }

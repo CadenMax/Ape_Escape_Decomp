@@ -9,9 +9,9 @@ extern void func_8010B550(char *);
 extern void func_8010DE20(u32, s32);
 extern char D_80100818_cdInitFailedStr[];
 
-static void D_8010DDA4(u8 intr, u8 *result);
-static void D_8010DDCC(u8 intr, u8 *result);
-static void D_8010DDF4(u8 intr, u8 *result);
+static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result);
+static void LibCd_def_cbready_8010DDCC(u8 intr, u8 *result);
+static void LibCd_def_cbread_8010DDF4(u8 intr, u8 *result);
 
 s32 CdInit_8010DD20(void) {
     s32 i;
@@ -23,21 +23,21 @@ loop:
         func_8010B550(D_80100818_cdInitFailedStr);
         return 0;
     }
-    CdSyncCallback_8010DFB4(D_8010DDA4);
-    CdReadyCallback_8010DFC8(D_8010DDCC);
-    CdReadCallback_80110F58(D_8010DDF4);
+    CdSyncCallback_8010DFB4(LibCd_def_cbsync_8010DDA4);
+    CdReadyCallback_8010DFC8(LibCd_def_cbready_8010DDCC);
+    CdReadCallback_80110F58(LibCd_def_cbread_8010DDF4);
     CdReadMode_80110F6C(0);
     return 1;
 }
 
-static void D_8010DDA4(u8 intr, u8 *result) {
+static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result) {
     func_8010DE20(0xF0000003, 0x20);
 }
 
-static void D_8010DDCC(u8 intr, u8 *result) {
+static void LibCd_def_cbready_8010DDCC(u8 intr, u8 *result) {
     func_8010DE20(0xF0000003, 0x40);
 }
 
-static void D_8010DDF4(u8 intr, u8 *result) {
+static void LibCd_def_cbread_8010DDF4(u8 intr, u8 *result) {
     func_8010DE20(0xF0000003, 0x40);
 }

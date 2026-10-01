@@ -16,7 +16,7 @@ typedef struct Pad {
     u8 unkE8;
 } Pad;
 
-extern void (*D_80118C04)(Pad *);
+extern void (*D_80118C04_padFuncClrInfo)(Pad *);
 
 // Psy-Q LIBPAD _dirFailAuto (0.99 op match to main 0x8002DD38).
 void LibPad_dirFailAuto_80114750(Pad *p) {
@@ -36,7 +36,7 @@ void LibPad_dirFailAuto_80114750(Pad *p) {
             return;
         }
         if (p->unk49 != 0) {
-            D_80118C04(p);
+            D_80118C04_padFuncClrInfo(p);
         }
     }
     if (*p->unk3C != 0xF3) {

@@ -9,7 +9,7 @@ typedef struct BigElem {
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800AE920;
+extern MATRIX D_800AE920_identityMatrix;
 extern s32 D_80138D28;
 extern GadgetModel D_800EC120_gadgetModels[];
 extern GadgetModel D_800EC190_rcRemoteModel[];
@@ -40,7 +40,7 @@ void NewGadget_DrawGadget_801380D4(void) {
     s32 f;
 
     D_800E7980_viewMatrix = D_800AF180_aspectMatrix;
-    m = D_800AE920;
+    m = D_800AE920_identityMatrix;
     m.t[0] = 0x40;
     m.t[1] = 0x10;
     m.t[2] = 0x148;

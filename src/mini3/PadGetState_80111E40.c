@@ -11,10 +11,10 @@ typedef struct Pad {
     u8 unk49;
 } Pad;
 
-extern Pad *(*D_80118C14)(s32);
+extern Pad *(*D_80118C14_padFuncPort2Info)(s32);
 
 s32 PadGetState_80111E40(s32 port) {
-    Pad *p = D_80118C14(port);
+    Pad *p = D_80118C14_padFuncPort2Info(port);
 
     if ((p->unk34 & 0xFFFF0000) || (p != p->unk10 && p->unk38 != 0) || *p->unk30 != 0) {
         switch (p->unk49) {

@@ -23,7 +23,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern u8 D_800A654C_strMiniGameTitle[];
-extern u8 D_800A655C[];
+extern u8 D_800A655C_strFmtS[];
 extern s32 D_800B36E0_debugMinigameRows[];
 extern s32 D_800B3690_debugMinigameCursor;
 extern s32 D_800B3694_debugSceneNames[];
@@ -49,7 +49,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     DebugText_PrintfForced_8008CCDC(D_800A654C_strMiniGameTitle);
     for (i = 0; i < 2; i++) {
         DebugText_SetPosForced_8008CD40(0xA0, 0x6C + i * 15);
-        DebugText_PrintfForced_8008CCDC(D_800A655C, D_800B36E0_debugMinigameRows[i]);
+        DebugText_PrintfForced_8008CCDC(D_800A655C_strFmtS, D_800B36E0_debugMinigameRows[i]);
     }
     ((PolyG4 *)D_800EC410_game.prim)->len = 8;
     ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;

@@ -2,7 +2,7 @@
 #include "galaxymonkey.h"
 #include "game.h"
 
-extern GalaxyBody D_8013FEA0[5];
+extern GalaxyBody D_8013FEA0_enemyTemplates[5];
 extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
 extern u8 D_8013EF64_str200Points[];
@@ -27,7 +27,7 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
 
     for (i = 0; i < 5; i++) {
         s32 x, v;
-        it = &D_8013FEA0[i];
+        it = &D_8013FEA0_enemyTemplates[i];
         it->posX -= 0x20;
         x = it->posX;
         if (D_800EC410_game.frame < 0x980) {

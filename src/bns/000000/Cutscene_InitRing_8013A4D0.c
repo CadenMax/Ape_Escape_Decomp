@@ -5,7 +5,7 @@ extern CutRing D_8013C600_ring;
 extern s32 D_8013C76C_ringInited;
 extern s16 D_800AF1A8;
 extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800AE920;
+extern MATRIX D_800AE920_identityMatrix;
 
 extern void func_800A3820(void *, s32, s32);
 extern s32 func_800303E0(s32);
@@ -29,7 +29,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     func_800A3820(&outer, 0, 8);
     p = &D_8013C600_ring;
     rot = D_800AF180_aspectMatrix;
-    step = D_800AE920;
+    step = D_800AE920_identityMatrix;
     *(CVECTOR *)&p->rgbc = *color;
     inner.vx = (h * D_800AF1A8) >> 13;
     outer.vx = h + (func_800303E0(w * w + h * h) >> 1);

@@ -20,16 +20,16 @@ extern void *D_800B4E88_tankRiddenCb;
 extern void *D_800B4E8C_boatIdleCb;
 extern void *D_800B4E90_tankIdleCb;
 extern u8 D_800E9D20_boneMats[];
-extern u8 D_80141128[];
-extern u8 D_8014085C[];
-extern u8 D_801431B0[];
-extern u8 D_801428E4[];
-extern u8 D_80143F38[];
-extern u8 D_801433F0[];
-extern u8 D_801423AC[];
-extern u8 D_8014186C[];
-extern u8 D_8014163C[];
-extern u8 D_80140AFC[];
+extern u8 D_80141128_specterFactoryTankIdle[];
+extern u8 D_8014085C_specterFactoryTankRidden[];
+extern u8 D_801431B0_tvTowerTankIdle[];
+extern u8 D_801428E4_tvTowerTankRidden[];
+extern u8 D_80143F38_tvTowerBoatIdle[];
+extern u8 D_801433F0_tvTowerBoatRidden[];
+extern u8 D_801423AC_jungleRiverBoatIdle[];
+extern u8 D_8014186C_jungleRiverBoatRidden[];
+extern u8 D_8014163C_icicleCaveBoatIdle[];
+extern u8 D_80140AFC_icicleCaveBoatRidden[];
 
 extern StageObj *Mem_BumpAlloc_8008C298(s32);
 extern void Model_Bind_80015AE0(void *, void *);
@@ -53,23 +53,23 @@ void StageObj_Init_8009B4AC(void *data, s32 arg1) {
     o->remountDelay = 0;
     switch (D_800EC410_game.level) {
     case 21:
-        D_800B4E90_tankIdleCb = D_80141128;
-        D_800B4E88_tankRiddenCb = D_8014085C;
+        D_800B4E90_tankIdleCb = D_80141128_specterFactoryTankIdle;
+        D_800B4E88_tankRiddenCb = D_8014085C_specterFactoryTankRidden;
         break;
     case 22:
-        D_800B4E90_tankIdleCb = D_801431B0;
-        D_800B4E88_tankRiddenCb = D_801428E4;
-        D_800B4E8C_boatIdleCb = D_80143F38;
-        D_800B4E80_boatRiddenCb = D_801433F0;
+        D_800B4E90_tankIdleCb = D_801431B0_tvTowerTankIdle;
+        D_800B4E88_tankRiddenCb = D_801428E4_tvTowerTankRidden;
+        D_800B4E8C_boatIdleCb = D_80143F38_tvTowerBoatIdle;
+        D_800B4E80_boatRiddenCb = D_801433F0_tvTowerBoatRidden;
         break;
     case 4:
     case 33:
-        D_800B4E8C_boatIdleCb = D_801423AC;
-        D_800B4E80_boatRiddenCb = D_8014186C;
+        D_800B4E8C_boatIdleCb = D_801423AC_jungleRiverBoatIdle;
+        D_800B4E80_boatRiddenCb = D_8014186C_jungleRiverBoatRidden;
         break;
     case 12:
-        D_800B4E8C_boatIdleCb = D_8014163C;
-        D_800B4E80_boatRiddenCb = D_80140AFC;
+        D_800B4E8C_boatIdleCb = D_8014163C_icicleCaveBoatIdle;
+        D_800B4E80_boatRiddenCb = D_80140AFC_icicleCaveBoatRidden;
         break;
     }
     if (arg1 == 1) {

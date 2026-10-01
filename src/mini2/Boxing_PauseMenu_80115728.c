@@ -7,7 +7,7 @@ typedef struct {
     s16 h;
 } Rect;
 
-extern s16 D_800BCF46;
+extern s16 D_800BCF46_notPaused;
 extern s32 D_800BCE88_padPressed;
 extern s16 D_800BCF30_menuCursor;
 extern s16 D_800BCF32_menuTimer;
@@ -28,12 +28,12 @@ s32 Boxing_PauseMenu_80115728(void) {
     s16 old;
     s16 n;
 
-    if (D_800BCF46 != 0) {
+    if (D_800BCF46_notPaused != 0) {
         if (D_800BCE88_padPressed & 0x800) {
             D_800BCF30_menuCursor = 0;
             D_800BCF32_menuTimer = 0;
             Boxing_PlaySE_80112038(2);
-            D_800BCF46 ^= 1;
+            D_800BCF46_notPaused ^= 1;
         }
     } else {
         if (D_800BCE88_padPressed & 0x860) {
@@ -42,10 +42,10 @@ s32 Boxing_PauseMenu_80115728(void) {
                 D_800BCE04_gameFlags |= 0xC800;
                 return 1;
             }
-            D_800BCF46 ^= 1;
+            D_800BCF46_notPaused ^= 1;
         }
     }
-    if (D_800BCF46 != 0) {
+    if (D_800BCF46_notPaused != 0) {
         return 0;
     }
     D_800BCF32_menuTimer++;

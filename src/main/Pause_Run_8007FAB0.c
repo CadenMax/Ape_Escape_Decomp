@@ -38,7 +38,7 @@ extern s8 D_800EC392_heldGadget;
 extern u32 D_800F5284[];
 extern Help D_800B2678_gadgetHelp[];
 extern u8 D_800B2754_exitStagePrompt[];
-extern u8 D_800B2768[];
+extern u8 D_800B2768_strEmpty[];
 extern u8 D_800B276C_yesLabel[];
 extern u8 D_800B2770_noLabel[];
 extern u8 D_800B2774_returnLabel[];
@@ -312,7 +312,7 @@ s32 Pause_Run_8007FAB0(void) {
         case 4:
             D_800EC410_game.prim = p;
             Font_DrawString_8008231C(D_800B2754_exitStagePrompt, (0x180 - Font_StringWidth_800822C4(D_800B2754_exitStagePrompt)) >> 1, 0x64, 2);
-            Font_DrawString_8008231C(D_800B2768, (0x180 - Font_StringWidth_800822C4(D_800B2768)) >> 1, 0x78, 2);
+            Font_DrawString_8008231C(D_800B2768_strEmpty, (0x180 - Font_StringWidth_800822C4(D_800B2768_strEmpty)) >> 1, 0x78, 2);
             Font_DrawString_8008231C(D_800B276C_yesLabel, (0x180 - Font_StringWidth_800822C4(D_800B276C_yesLabel)) >> 1, 0x8C, 2);
             Font_DrawString_8008231C(D_800B2770_noLabel, (0x180 - Font_StringWidth_800822C4(D_800B2770_noLabel)) >> 1, 0xA0, 2);
             if (Stage_IsTimed_80097758() != 0) {

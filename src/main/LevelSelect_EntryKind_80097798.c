@@ -2,7 +2,7 @@
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern s16 D_800B397A;
+extern s16 D_800B397A_trainingReturnPadRepeat;
 extern s16 D_800B397C_trainingReturnRoom;
 extern s16 D_800B38B0[];
 
@@ -18,7 +18,7 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 arg1) {
 
     if ((Training_IsDone_800979C0(6) == 0) && (Save_LevelStatus_80096660(0x18) > 0) && (Room_Kind_80010CA4(room) != 3)) {
         D_800EC410_game.room = 0xFFFF;
-        D_800B397A = arg1;
+        D_800B397A_trainingReturnPadRepeat = arg1;
         D_800B397C_trainingReturnRoom = room;
         return 2;
     }

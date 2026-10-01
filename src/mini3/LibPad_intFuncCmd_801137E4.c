@@ -12,24 +12,24 @@ typedef struct {
     u8 *unk3C;
 } Port;
 
-extern s32 (*D_80118C18)();
-extern s32 D_80118C80;
-extern s32 D_80118C40;
-extern s32 D_80118C50;
-extern s32 D_80118C3C;
-extern void (*D_80118C30)(void);
-extern void (*D_80118C2C)(void);
+extern s32 (*D_80118C18_padFuncSendAuto)();
+extern s32 D_80118C80_sendAuto;
+extern s32 D_80118C40_padSioChan;
+extern s32 D_80118C50_padChanStart;
+extern s32 D_80118C3C_padGunExec;
+extern void (*D_80118C30_padFuncGetGunPos)(void);
+extern void (*D_80118C2C_padFuncSetGunPort)(void);
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
 // Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_48 (0x8002DF58): port-interface helper.
 s32 LibPad_intFuncCmd_801137E4(Port *p) {
-    if (D_80118C40 == D_80118C50 && D_80118C3C) {
-        D_80118C30();
-        D_80118C2C();
+    if (D_80118C40_padSioChan == D_80118C50_padChanStart && D_80118C3C_padGunExec) {
+        D_80118C30_padFuncGetGunPos();
+        D_80118C2C_padFuncSetGunPort();
     }
-    if (D_80118C80) {
-        D_80118C18(p->unkC);
-        D_80118C18(p->unkC + 0xF0);
+    if (D_80118C80_sendAuto) {
+        D_80118C18_padFuncSendAuto(p->unkC);
+        D_80118C18_padFuncSendAuto(p->unkC + 0xF0);
     }
     if (p->unk36 != 0) {
         return LibPad_padSioRW2_80112B34(p, p->unk36);

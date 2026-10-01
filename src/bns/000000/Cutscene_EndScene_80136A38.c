@@ -11,7 +11,7 @@ extern s32 D_8013C4FC_savedGeomScreen;
 extern s32 D_8013C500_savedDepthCue24;
 extern s32 D_8013C504_savedDepthCue28;
 extern RoomColour D_8013C508_savedBackColor;
-extern RoomColour D_8013C50C;
+extern RoomColour D_8013C50C_savedFogColor;
 
 extern void func_80026A70(void);
 extern s32 func_80025D84(CdlLOC *);
@@ -67,7 +67,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     p->fogScale = D_8013C500_savedDepthCue24;
     p->fogStart = D_8013C504_savedDepthCue28;
     p->backColour = D_8013C508_savedBackColor;
-    p->fogColour = D_8013C50C;
+    p->fogColour = D_8013C50C_savedFogColor;
     Cutscene_RestoreTextClut_8013AAE0();
     Cutscene_SaveVram_8013BAF0(1);
     func_800286EC(0);
