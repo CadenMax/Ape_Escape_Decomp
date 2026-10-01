@@ -3912,6 +3912,7 @@ BNS_RUNTIME_LOADS = {
     0x0C3000: 0x8013D000,  # Time Station rooms 0x58 / 0x5A / 0x5B: its handler starts mode 0x15
     0x092000: 0x8013D000,  # room 0x45: 1,823 / 1,844 bytes
     0x0A2800: 0x8013D000,  # room 0x4D: all 968 bytes
+    0x0C2000: 0x8013D000,  # room 0x13, Buzz Attack race (game mode 0xB): 3,884 / 3,892 bytes
 }
 
 

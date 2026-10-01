@@ -528,8 +528,8 @@
   "0x0C2000": {
    "end": "0x0C3000",
    "size": 3892,
-   "load": null,
-   "confidence": "unresolved",
+   "load": "0x8013D000",
+   "confidence": "runtime",
    "funcs": 9,
    "todo_small": 2,
    "calls_in_ram": 3,
