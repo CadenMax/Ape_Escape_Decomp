@@ -1,8 +1,7 @@
-/*
- * sprt.h — GPU packet layouts the minigame overlays build by hand (byte
- * fields, no P_TAG bitfields): the 20-byte sprite and the 12-byte
- * two-word mode packet. Keep C89 and GCC 2.7.2-clean, like ctx.h.
- */
+// sprt.h — GPU packet layouts the minigame overlays build by hand (byte
+// fields, no P_TAG bitfields): the 20-byte sprite and the 12-byte
+// two-word mode packet. Keep C89 and GCC 2.7.2-clean, like ctx.h.
+//
 #ifndef SPRT_H
 #define SPRT_H
 
