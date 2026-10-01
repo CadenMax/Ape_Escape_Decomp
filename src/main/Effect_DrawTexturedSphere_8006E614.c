@@ -63,7 +63,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     Scr *scr = (Scr *)0x1F800000;
     s32 *sxy;
     s32 i, j, n;
-    s32 a, c;
+    s32 angle, cosA;
     PolyFT4 *p;
     Tag *ot;
     u16 clut;
@@ -88,13 +88,13 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     func_8002FB50(&scr->m);
     sxy = scr->sxy;
     for (i = 0; i < 12; i++) {
-        a = (i << 11) / 11 - 0x400;
-        c = func_8002FC40(a);
-        scr->v.vy = func_8002FB70(a);
+        angle = (i << 11) / 11 - 0x400;
+        cosA = func_8002FC40(angle);
+        scr->v.vy = func_8002FB70(angle);
         for (j = 0; j < 12; j++) {
-            a = (j << 12) / 11;
-            scr->v.vx = func_8002FC40(a) * c / 4096;
-            scr->v.vz = func_8002FB70(a) * c / 4096;
+            angle = (j << 12) / 11;
+            scr->v.vx = func_8002FC40(angle) * cosA / 4096;
+            scr->v.vz = func_8002FB70(angle) * cosA / 4096;
             gte_ldv0(&scr->v);
             gte_rtps();
             gte_stsxy(sxy);
@@ -155,11 +155,11 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     if (kind & 0x200) {
         DrMode *d;
         u8 r2;
-        u16 tq;
+        u16 tpage;
         if (D_800EC41C_gameBufIdx != 0) {
-            tq = 0x112;
+            tpage = 0x112;
         } else {
-            tq = 0x102;
+            tpage = 0x102;
         }
         r2 = 0;
         d = (DrMode *)p;
@@ -186,7 +186,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                     p->xy2 = scr->sxy[j + 12];
                     p->xy3 = scr->sxy[n + 12];
                     p->uv0 = (r2 << 8) | (u8)m;
-                    p->uv1 = (r2 << 8) | ((u8)m + 0x14) | (tq << 16);
+                    p->uv1 = (r2 << 8) | ((u8)m + 0x14) | (tpage << 16);
                     p->uv2 = (u8)m | ((r2 + 0x14) << 8);
                     p->uv3 = ((r2 + 0x14) << 8) | ((u8)m + 0x14);
                     p->tag.addr = ot[1].addr;

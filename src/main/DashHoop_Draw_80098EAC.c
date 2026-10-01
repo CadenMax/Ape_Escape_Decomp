@@ -30,7 +30,7 @@ void DashHoop_Draw_80098EAC(void) {
     Scr *sc = (Scr *)0x1F800000;
     Gadgets *g = &D_800F51E0_gadgets;
     GadgetModel *m;
-    s32 v;
+    s32 scale;
 
     switch (g->u.dashHoop.dashing) {
     case 0:
@@ -45,11 +45,11 @@ void DashHoop_Draw_80098EAC(void) {
     case 1:
         sc->m = D_800E9D20_boneMats[D_800EC120_gadgetModels[4].model->bone];
         Matrix_RotateY_80014770(D_800EC410_game.frame * 250, &sc->m);
-        v = (g->u.dashHoop.charge << 2) + 0x1000;
+        scale = (g->u.dashHoop.charge << 2) + 0x1000;
         m = &D_800EC120_gadgetModels[12];
-        sc->v.vx = v;
-        sc->v.vy = v;
-        sc->v.vz = v;
+        sc->v.vx = scale;
+        sc->v.vy = scale;
+        sc->v.vz = scale;
         func_800305D0(&sc->m, &sc->v);
         break;
     }

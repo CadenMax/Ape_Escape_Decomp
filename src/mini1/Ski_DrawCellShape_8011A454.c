@@ -95,7 +95,7 @@ typedef struct {
 
 extern s16 D_800BCE66_geomScreen;
 extern u8 *D_800BCE6C_curOt;
-extern s16 D_800BCE98;
+extern s16 D_800BCE98_bufIdx;
 extern u16 D_800BCEC0_raceFlags;
 extern u16 D_800BCEC8_viewHeight;
 extern u16 D_800BCED8_viewWidth;
@@ -893,7 +893,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else {
                 u32 rgb;
 
-                if (D_800BCE98 == 0) {
+                if (D_800BCE98_bufIdx == 0) {
                     rgb = 0x2C505858;
                     ((PolyFT4 *)pr)->tpage = 0x101;
                 } else {

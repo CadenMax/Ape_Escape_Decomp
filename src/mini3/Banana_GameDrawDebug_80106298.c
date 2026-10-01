@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// Field names are the labels of the debug overlay's own format strings (MINI3.EXE D_801000DC...D_80100164).
+// Field names are the labels of the debug overlay's own format strings (MINI3.EXE D_801000DC_elapsedFmt...D_80100164_sumFmt).
 typedef struct {
     u8 pad0[0x85D8];
     s16 elapsed;                // 0x85D8 "ELAPSED"

@@ -154,11 +154,11 @@ extern u8 D_80100474_sksndName[];
 extern PRIM14 D_80139B78_loadScreenSprites[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
-// Printed under "FASTEST LAP" (MINI1.EXE D_80139914); save words 0/1.
+// Printed under "FASTEST LAP" (MINI1.EXE D_80139914_fastestLapStr); save words 0/1.
 extern XY D_80179D68_fastestLapTimes[];
 // Second lap-time slot (save words 2/3), meaning not settled: see Ski_CourseSelect_8010560C.
 extern XY D_80179C18_record2Times[];
-// Printed under "RECORD TIME" (MINI1.EXE D_80139904): the whole-race record; save words 4/5.
+// Printed under "RECORD TIME" (MINI1.EXE D_80139904_recordTimeStr): the whole-race record; save words 4/5.
 extern XY D_80179C38_recordTimes[];
 extern s16 D_80139BB4[];
 
