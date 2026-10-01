@@ -9,8 +9,6 @@
 // The training target is a boxer too, with id 0x14 or more.
 // Absolute aliases that stay as they are: D_80146BA8_boxer2 = D_80146380_boxers[1],
 // D_80146722_boxer1Id = D_80146380_boxers[0].id, D_80146BB0 = D_80146380_boxers[1].facing.
-// include/mini2_inline.h still has an older partial copy of this layout (SeqObj, for
-// seq_next); no C file uses it any more.
 // Fields are named only where a caller or docs/boxing.md shows the meaning; the
 // rest keep their offset name. Evidence: docs/boxer.md.
 

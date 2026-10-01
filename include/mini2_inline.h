@@ -40,64 +40,6 @@ static __inline__ s32 dist2d(s32 x, s32 y) {
     return (D_8012D108_hypotTable[(y << 10) / x] * x) >> 10;
 }
 
-// The sequencer object's command stream (func_8010A3CC parses its header) and
-// the `read until a non-negative word` step, inlined by func_8010A02C and also
-// shipped standalone as func_8010A31C: the 0x8100 command ends the stream
-// (returns 1), 0x80xx sets unk3BC, any other negative word skips forward.
-//
-typedef struct {
-    u8 pad0[2];
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u8 padA[0x42];
-    s32 unk4C;
-    u8 pad50[0x1CC];
-    s16 unk21C;
-    s16 unk21E;
-    s16 unk220;
-    u8 pad222[0x106];
-    s16 unk328;
-    s16 unk32A;
-    u8 pad32C[8];
-    s32 unk334;
-    u8 pad338[0x2A];
-    s16 unk362;
-    u8 pad364[0x3C];
-    s16 unk3A0;
-    s16 unk3A2;
-    u8 pad3A4[0xC];
-    u8 *unk3B0;
-    s16 unk3B4;
-    u8 pad3B6[2];
-    u16 *unk3B8;
-    s16 unk3BC;
-} SeqObj;
-
-extern u8 *D_800BCE80_anims;
-
-static __inline__ s32 seq_next(SeqObj *o) {
-    s16 v;
-
-    v = *o->unk3B8++;
-    while (v < 0) {
-        switch (v & 0xFF00) {
-        default:
-            o->unk3B8 += v;
-            break;
-        case 0x8100:
-            o->unk3B8 -= 2;
-            return 1;
-        case 0x8000:
-            o->unk3BC = v & 0xFF;
-            break;
-        }
-        v = *o->unk3B8++;
-    }
-    o->unk3B0 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
-    return 0;
-}
 
 // The menu cursor step shipped standalone as func_801182B8 and inlined by
 // func_801168C0 (the game's header declared it inline): advance the frame
