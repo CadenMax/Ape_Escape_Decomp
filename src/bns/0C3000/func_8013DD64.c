@@ -4,7 +4,8 @@
 extern s32 func_8009800C(void);
 extern s32 Cutscene_IsActive_8009B880(void);
 
-// Waits until every level is COMPLETED (func_8009800C), then for the cutscene to end (state 1 -> 5).
+// Waits for func_8009800C (levelStatus == 2 on 19 of the 25 level slots, skipping 0, 7, 14, 18, 19, 23),
+// then for the cutscene to end (state 1 -> 5). Probably a "stages completed" gate; no gimmick table lists it.
 s32 func_8013DD64(SpawnEntry *spawn) {
     switch (spawn->state) {
     case 0:
