@@ -7,11 +7,13 @@
 #include "gadget.h"
 
 extern Game D_800EC410_game;
-extern LoadEntry D_80136240[];
-extern LoadEntry D_80136270[];
-extern LoadEntry D_801362A0[];
-extern LoadEntry D_801362D0[];
-extern LoadEntry D_80136300[];
+// File lists for rooms 0x63..0x67 (switch cases 0..4); entry [3] (dest 0x801A0800) is redirected to the
+// recorded-input buffer.
+extern LoadEntry D_80136240_room63LoadList[];
+extern LoadEntry D_80136270_room64LoadList[];
+extern LoadEntry D_801362A0_room65LoadList[];
+extern LoadEntry D_801362D0_room66LoadList[];
+extern LoadEntry D_80136300_room67LoadList[];
 extern void *func_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern void *D_800A8B30_demoInput;
@@ -27,7 +29,11 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern s32 Game_InGame_8005BF90(void);
 
-s32 func_80136000(void) {
+// Entry of module file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays
+// demo room 0x63 + game.cutscene (+0x8162, not demoIdx) with this module's own load lists, allocating the
+// recorded-input buffer like Game_ResetActors; Room_Enter starts input replay for rooms 0x63-0x67. Returns to
+// the title (mode 3). Probably an older entry to the title's demo rooms.
+s32 DemoRoom_Main_80136000(void) {
     LoadEntry *list;
     void *buf;
     s32 i;
@@ -38,23 +44,23 @@ s32 func_80136000(void) {
     switch (D_800EC410_game.cutscene) {
     case 0:
         D_800EC410_game.room = 0x63;
-        list = D_80136240;
+        list = D_80136240_room63LoadList;
         break;
     case 1:
         D_800EC410_game.room = 0x64;
-        list = D_80136270;
+        list = D_80136270_room64LoadList;
         break;
     case 2:
         D_800EC410_game.room = 0x65;
-        list = D_801362A0;
+        list = D_801362A0_room65LoadList;
         break;
     case 3:
         D_800EC410_game.room = 0x66;
-        list = D_801362D0;
+        list = D_801362D0_room66LoadList;
         break;
     case 4:
         D_800EC410_game.room = 0x67;
-        list = D_80136300;
+        list = D_80136300_room67LoadList;
         break;
     }
     buf = func_8008C0E0(0x7800);
