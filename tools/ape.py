@@ -17,6 +17,9 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
   bns-segments                        split KKIIDDZZ.BNS into its ~50 modules
                                       and recover each one's load address from
                                       its own jal targets -> tools/bns_segments.json
+                                      (modules too small for that test take an
+                                      address measured in PCSX-Redux, listed in
+                                      BNS_RUNTIME_LOADS: confidence 'runtime')
   bns-carve --image bns.<OFFSET>      carve one of those modules out of the
                                       container into orig/, where it is an
                                       ordinary header-less image the rest of
@@ -3885,6 +3888,19 @@ def _bns_recover(data, segs, main_lo, main_hi):
                "relink": pinned.get(start)}
 
 
+# Load addresses observed in the running game for modules too small for the
+# call test to place: with the room loaded in PCSX-Redux, the segment's bytes
+# sit in RAM at this address (docs/backlog.md, "Unplaced BNS segments").
+# Applied only where the call test returns 'unresolved'; a call-test verdict
+# that disagrees stops bns-segments, as a relink proof does.
+BNS_RUNTIME_LOADS = {
+    0x0B7000: 0x80144000,  # room 0x56: 6,560 / 6,572 bytes (3 run-time pointer words differ)
+    0x0C3000: 0x8013D000,  # Time Station rooms 0x58 / 0x5A / 0x5B: its handler starts mode 0x15
+    0x092000: 0x8013D000,  # room 0x45: 1,823 / 1,844 bytes
+    0x0A2800: 0x8013D000,  # room 0x4D: all 968 bytes
+}
+
+
 def cmd_bns_segments(args):
     """Split KKIIDDZZ.BNS into its modules and recover each one's load address,
     writing tools/bns_segments.json. That file is what makes a segment
@@ -3923,6 +3939,12 @@ def cmd_bns_segments(args):
             conflicts.append((r["start"], r["base"], r["relink"]))
         base = r["relink"] if r["relink"] is not None else r["base"]
         verdict = "relink" if r["relink"] is not None else r["verdict"]
+        seen = BNS_RUNTIME_LOADS.get(r["start"])
+        if seen is not None and r["relink"] is None:
+            if r["base"] is not None and r["base"] != seen:
+                conflicts.append((r["start"], r["base"], seen))
+            elif verdict == "unresolved":
+                base, verdict = seen, "runtime"
         print(f"  0x{r['start']:06X} {r['end'] - r['start']:7d} "
               f"{len(r['starts']):5d} {r['calls']:5d} {r['hit']:5d} "
               f"{r['miss']:4d} {base and f'0x{base:08X}' or '—':>10} "
@@ -3952,7 +3974,9 @@ def cmd_bns_segments(args):
         "that address (psyq-match, the strongest proof available); 'proven' =",
         "every call staying inside the module lands on a function start, with",
         "hit/miss below; 'likely' = the same test on too few calls to be sure;",
-        "'unresolved' = the module makes too few internal calls to place.",
+        "'unresolved' = the module makes too few internal calls to place;",
+        "'runtime' = too few calls, but the module's bytes were found at that",
+        "address in RAM with its room loaded in PCSX-Redux (BNS_RUNTIME_LOADS).",
         "",
         "calls_in_ram = hit + miss: calls whose target is an overlay address, so",
         "this module's own (no module ever calls a different resident overlay).",
