@@ -8,7 +8,7 @@ s32 Monkey_AttackChance_80037088(s16 attack) {
     Monkey *m;
 
     m = D_800B4DC8_curMonkey;
-    if (m->unkD4 <= 0) {
+    if (m->ignoreTargetCount <= 0) {
         return D_800B4DB0_monParams[m->id].attacks[attack].chance;
     }
     if (attack == 7) {

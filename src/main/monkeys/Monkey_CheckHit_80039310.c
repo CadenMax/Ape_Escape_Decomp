@@ -25,7 +25,7 @@ s32 Monkey_CheckHit_80039310(void) {
     if ((D_800B4DC8_curMonkey->action != 2) && (Monkey_IsIdleOrLooking_80033B30() == 0) && !(D_800B4DC8_curMonkey->edgeFlags & 0x8000)) {
         goto ret0;
     }
-    if (D_800B4DC8_curMonkey->unk124 <= 0) {
+    if (D_800B4DC8_curMonkey->bodyHitCooldown <= 0) {
         return 1;
     }
 ret0:

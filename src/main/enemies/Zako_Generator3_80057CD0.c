@@ -30,7 +30,7 @@ void Zako_Generator3_80057CD0(void) {
             D_800E7860_zakoGen.timer = 0;
             D_800E7860_zakoGen.burstLeft = 2;
             D_800AE9D0_rand1 = rnd;
-            D_800E7860_zakoGen.unk3 = (rnd >> 8) % D_800E7860_zakoGen.burstLeft;
+            D_800E7860_zakoGen.altPlaceBurstLeft = (rnd >> 8) % D_800E7860_zakoGen.burstLeft;
         }
         D_800E7890_zakoCtl.genTrigger = 0;
     }
@@ -43,7 +43,7 @@ void Zako_Generator3_80057CD0(void) {
             z = &D_800E6A20_zako[D_800E7860_zakoGen.slot];
             cx = z->homeX;
             cz = z->homeZ;
-            if (D_800E7860_zakoGen.burstLeft != D_800E7860_zakoGen.unk3) {
+            if (D_800E7860_zakoGen.burstLeft != D_800E7860_zakoGen.altPlaceBurstLeft) {
                 rnd = D_800AE9D2_rand2 * 5 + 1;
                 dist = (rnd >> 8) + 0x320;
                 D_800AE9D2_rand2 = rnd;

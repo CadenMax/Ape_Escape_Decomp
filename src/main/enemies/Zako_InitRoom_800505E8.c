@@ -57,13 +57,13 @@ void Zako_InitRoom_800505E8(void) {
     D_800E7890_zakoCtl.genTrigger = 0;
     D_800E7890_zakoCtl.unk13 = 0;
     D_800E7890_zakoCtl.spawnCount = 0;
-    D_800E7890_zakoCtl.unkE = 0;
+    D_800E7890_zakoCtl.pathCount = 0;
     D_800E7890_zakoCtl.count = 0;
     D_800E7890_zakoCtl.attachCount = 0;
     D_800E7860_zakoGen.mode = 0;
     D_800E7860_zakoGen.live = 0;
     D_800E7860_zakoGen.burstLeft = 0;
-    D_800E7860_zakoGen.unk3 = 0;
+    D_800E7860_zakoGen.altPlaceBurstLeft = 0;
     D_800E7860_zakoGen.timer = 0;
     Zako_ClearFrameHooks_80057578();
     for (i = 0; i < 16; i++) {
@@ -78,7 +78,7 @@ void Zako_InitRoom_800505E8(void) {
     }
     e = (ZakoSpawn *)((u8 *)hdr + hdr->unk8);
     D_800E7890_zakoCtl.spawnCount = hdr->unk4;
-    D_800E7890_zakoCtl.unkE = hdr->unk6;
+    D_800E7890_zakoCtl.pathCount = hdr->unk6;
     D_800E7890_zakoCtl.file = (s32 *)hdr;
     D_800E7890_zakoCtl.spawns = e;
     D_800E7890_zakoCtl.paths = (u8 *)hdr + hdr->unkC;

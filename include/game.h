@@ -123,7 +123,7 @@ typedef struct Game {
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (no reader found)
-    s16 unk816A;                // 0x816A Monkey Book level cursor on exit (D_801391BA); no reader found
+    s16 monkeyBookLevelIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_levelOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
@@ -134,7 +134,7 @@ typedef struct Game {
     s16 levelMonkeys;           // 0x818E monkeys in the level (Level_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
     s16 levelCoins;             // 0x8192 Specter Coins in the level (level table byte 3; summed over levels 0x18-0x1D)
-    u8 *unk8194;                // 0x8194 stage-file section at 0x80154000 + [0x801544CC] (u16 pairs per room copied to D_800E00A0_roomMonkeyCounts); no reader found
+    u8 *unk8194;                // 0x8194 probably the stage-file section holding the per-room monkey counts (0x80154000 + [0x801544CC]); no reader
     s32 unk8198;                    // 0x8198
     void *levelHeader;              // 0x819C 0x80154000 + level table entry
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)
@@ -188,7 +188,7 @@ typedef struct Game {
     s32 gridH;                      // 0x82AC
     s32 gridHalfX;                  // 0x82B0 << 8
     s32 gridHalfZ;                  // 0x82B4 << 8
-    s32 unk82B8;                    // 0x82B8
+    s32 unk82B8;                // 0x82B8 probably a VSync count base for D_800B9870_frameTime that nothing writes (reads 0 in play)
     s32 pad82BC;
     u16 unk82C0;                    // 0x82C0
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2

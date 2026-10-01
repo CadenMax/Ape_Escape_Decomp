@@ -65,7 +65,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
     s16 t;
 
     D_800B4DC8_curMonkey->flyTime++;
-    D_800B4DC8_curMonkey->unk24C &= ~4;
+    D_800B4DC8_curMonkey->flags2 &= ~4;
     if (D_800B4DC8_curMonkey->flyTime < 30) {
         D_800B4DC8_curMonkey->flags.w |= 0x80000000;
         return;
@@ -160,7 +160,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
                 D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->flyCenterZ + sB * func_8002FC40((D_800AEC40_monkeyClock * 30) & 0xFFE) / 4096;
             }
         } else {
-            D_800B4DC8_curMonkey->unk24C |= 4;
+            D_800B4DC8_curMonkey->flags2 |= 4;
             if (D_800B4DC8_curMonkey->destDist < 200) {
                 m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
                 a = m % 4096;

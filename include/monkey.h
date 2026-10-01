@@ -31,10 +31,10 @@ typedef struct Monkey {
     SVECTOR prevDir;        // 0x3C facing direction last frame
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
-    s16 unk48;              // 0x48
+    s16 unk48;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24; Zako names it attack); a monkey only zeroes it
     s16 collFlags;          // 0x4A collision-shape flags (0x8000 = registered)
     s16 collNode;           // 0x4C collision node index (Collision_Set)
-    s16 unk4E;              // 0x4E
+    s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for this type-3 body; Monkey_Init zeroes it
     s32 contact;            // 0x50 bits 28-31 kind of object touching, low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
@@ -55,7 +55,7 @@ typedef struct Monkey {
     s16 unk8C;              // 0x8C
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 capture-flash countdown
-    s16 unk92;                  // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
+    s16 actionTimer;            // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 moveTime;           // 0x96 frames spent in the current move
     s16 lookTime;               // 0x98 frames left in a look hold (10-29); target checked every 8 frames
@@ -63,7 +63,7 @@ typedef struct Monkey {
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
     VECTOR dest;            // 0xBC destination position
     u8 padCC[8];
-    s8 unkD4;                   // 0xD4 probably a short random-roam countdown (4 calls, set at a 3% roll or node flag 0x100000): while > 0 Monkey_IgnoreTargetDir_80032F44 ignores the target direction and Monkey_AttackChance_80037088 gives only attack 7 (Scratch) a chance (*100)
+    s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
     u8 routeLen;            // 0xD7
@@ -85,7 +85,7 @@ typedef struct Monkey {
     VECTOR turnTo;          // 0x110
     s16 turnLeft;           // 0x120 turn steps left
     s16 turnTotal;          // 0x122
-    s16 unk124;                 // 0x124 120 frames after a hit or fall in which contact kind 3 does not count as a hit
+    s16 bodyHitCooldown;        // 0x124 frames (120 after a hit or a fall) in which a contact of kind 3 (a type-3 pushing body) does not count as a hit; Monkey_CheckHit tests it only in action 2, idle/looking, or on a 0x8000 edge
     u16 hitKind;            // 0x126 last hit (8 = net -> caught, 0xB = attack)
     u16 moveLen;            // 0x128 length of the current move
     u16 pad12A;
@@ -94,7 +94,7 @@ typedef struct Monkey {
     s32 lampTex;                // 0x14C helmet-lamp colour as a texture offset: LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
-    s32 unk154;             // 0x154
+    s32 unk154;                 // 0x154 probably a sound handle: reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value
     s16 unk158;                 // 0x158 50-frame countdown started with the hit sound 0x4E (flags bit 21); only counted down
     u16 pad15A;
     s32 loopSnd0;           // 0x15C looping-sound handle (sound 0x6050)
@@ -129,14 +129,14 @@ typedef struct Monkey {
     s32 flyCenterZ;             // 0x23C
     s16 flyRadius;              // 0x240 fly circle radius, from the edge parameter
     s16 nodeAnim;               // 0x242 animation id for the node animation (actions 0x32-0x34), +1 per phase
-    s16 unk244;                 // 0x244 node +0x12 / 100; >= unk246 keeps the node-anim loop going while the target is far
+    s16 unk244;                 // 0x244 probably a loop-forever switch for the node animation: node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
     s16 nodeAnimLoops;          // 0x246 loops of the node animation (node +0x12 % 100), counted in flags.b[0]
     union {
         u32 w;              // bit 30 collision off, bit 31 hidden
         u16 h[2];
         u8 b[4];            // b[0], b[1] counters; b[1] also a frame stamp
     } flags;                // 0x248
-    u32 unk24C;                 // 0x24C bit 0 speed burst (flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly: circling the target
+    u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
 } Monkey;
 
 // One node of the monkey route graph: an entry of D_800B4DC0_monkeyNodes

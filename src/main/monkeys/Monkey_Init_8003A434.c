@@ -66,7 +66,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->unk158 = 0;
     D_800B4DC8_curMonkey->loopSnd1 = -1;
     D_800B4DC8_curMonkey->speed = 0xC8;
-    D_800B4DC8_curMonkey->unk4E = 0;
+    D_800B4DC8_curMonkey->collLife = 0;
     D_800B4DC8_curMonkey->alerted = 0;
     D_800B4DC8_curMonkey->unk8C = 0x64;
     D_800B4DC8_curMonkey->hp = 0x3E8;
@@ -136,7 +136,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
         D_800B4DC8_curMonkey->collFlags = -0x8000;
     }
     D_800B4DC8_curMonkey->unk48 = 0;
-    D_800B4DC8_curMonkey->unk92 = 0;
+    D_800B4DC8_curMonkey->actionTimer = 0;
     D_800B4DC8_curMonkey->goalAge = 0;
     D_800B4DC8_curMonkey->spreadCount = 0;
     D_800B4DC8_curMonkey->popStep = 0;

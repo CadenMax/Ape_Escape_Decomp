@@ -30,7 +30,7 @@ typedef struct RCCar {
     s16 unk48;              // 0x48
     s16 collFlags;          // 0x4A collision-shape flags
     s16 collNode;           // 0x4C collision node index (Collision_Set)
-    s16 unk4E;                  // 0x4E collision-shape life (Collision_Set: 0 for a body); unused by the car
+    s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for the type-2 car shape; unused by the car
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit: the car blows up)
     u8 pad54[4];
     s16 floorObj;               // 0x58 room object under the car (-1 = none; Collision_FindObjUnder, alias D_800F5B38_rcCarFloorObj)

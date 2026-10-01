@@ -29,7 +29,7 @@ void Camera_FocusRadarTarget_80047F00(void) {
     Obj *o = D_800B4E04_radarTarget;
 
     if (o != 0) {
-        D_800E6990_cameraCtl.unk48 = 0;
+        D_800E6990_cameraCtl.radarHeightNeg = 0;
         sp->c.vx = -o->rot.vx;
         sp->c.vy = o->rot.vy;
         sp->c.vz = -o->rot.vz;
@@ -37,7 +37,7 @@ void Camera_FocusRadarTarget_80047F00(void) {
         sp->b.vy = o->py;
         if (o->unk46 < 0) {
             sp->b.vy += 0x180;
-            D_800E6990_cameraCtl.unk48 = 1;
+            D_800E6990_cameraCtl.radarHeightNeg = 1;
         }
         sp->b.vz = o->pz;
         sp->a.vx = sp->b.vx;

@@ -24,7 +24,7 @@ typedef struct Zako {
     s16 attack;                 // 0x48 attack word (shape+0x24, passed to hit spheres): low nibble = Spike damage, bits 8-15 hit reaction (0x200/0x300/0x400 SE+flash, 0x600 stun, 0xA00, 0xB00), 0xC00 also breaks surfaces
     s16 collFlags;              // 0x4A collision flags / knockback given (shape+0x26): 0x8000 solid (pushes Spike out), 0x4000 skipped by type-8 attacks, bits 8-13 knockback kind (0x100 push, 0x200 launch, 0x400 throw), low byte its table index
     s16 collNode;               // 0x4C collision node index (Collision_Set)
-    s16 unk4E;                  // 0x4E collision shape life counter (shape+0x2A: Collision_Set sets 0, or 1 for sphere types; Collision_Update frees transient shapes at 0); never touched by zako code
+    s16 collLife;               // 0x4E collision shape life (shape+0x2A, CollisionShape.life): Collision_Set sets 0 for this type-4 body shape; zako code never touches it
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
@@ -50,7 +50,7 @@ typedef struct Zako {
     u16 *animTable;         // 0x88 {start, end} frames per animation
     u16 pathLen;            // 0x8C patrol point count
     u8 pathIdx;             // 0x8E current patrol point
-    u8 unk8F;               // 0x8F per-type sub-state counter
+    u8 unk8F;                   // 0x8F probably a per-type scratch byte: mostly a repeat counter (Type10/13/28 count to 3, Type11 to 5, Type57 2/5), also a hit cooldown (Type0B reload 0xA, Type39/56 0x1E, Type4A/6C 0x3C), an index (Type24 pylon point and Type50 side from zakoGen.live, Type1A segment number), and for Type06/6B a toggle
     void *path;             // 0x90 patrol points
     s16 velX;               // 0x94 added to the position (Obj_ApplyVelocity)
     s16 velY;               // 0x96
@@ -90,8 +90,8 @@ typedef struct Zako {
     u8 kbSlideDecel;            // 0xDA slide knockback deceleration per frame
     u8 kbForce;                 // 0xDB forced knockback mode (nonzero overrides the kind from the hit)
     u8 drops;               // 0xDC drop table index (D_800AF3E0_zakoDropTables)
-    u8 unkDD;               // 0xDD
-    u8 unkDE;               // 0xDE
+    u8 unkDD;                   // 0xDD probably a per-type scratch byte: Type38 hop flag (Leap clears, Hop sets 1), Type57 random 0/1 mode, Type6A/6B a flag cleared on a hit, Type09 the current model (0xFF at init, compared with anim)
+    u8 unkDE;                   // 0xDE probably a per-type scratch byte: Type36/42/6B a body hit-sphere cooldown (counts down, reloads 0xA), Type1E/3C the handle returned by TrickCastle_AddFx_8013D54C
     u8 orbitStep;               // 0xDF orbit angle step (from speed / areaRadius)
     union {
         u32 w;              // bit 3 initialised, bit 4 active, bits 22-23 rotation mode
@@ -141,7 +141,7 @@ typedef struct ZakoGen {
     u8 mode;                // 0x00 generator mode, indexes D_800AF654_zakoGenHandlers (0 none, 1-4 = Zako_Generator1..4; set by Zako_InitGenerator)
     u8 live;                // 0x01 live count of generated zako (++ on spawn, -- when one dies); some stage types use it as a running index instead (0x24, 0x50, 0x6B, 0x20 segment count). Alias D_800E7861_zakoGenLive
     u8 slot;                // 0x02 D_800E6A20_zako slot of the generator zako (its home/searchRadius/areaRadius set the spawn area)
-    u8 unk3;                // 0x03 probably a near-spawn pick: Zako_Generator3 sets rand % 2 and compares it with burstLeft (2, then 1), so half the time the burst's second spawn is placed near home/Spike; otherwise both go 0x320+ out
+    u8 altPlaceBurstLeft;       // 0x03 burstLeft value whose spawn uses the alternative placement (Zako_Generator3: rand % 2 at burst start, so 1 = the 2nd spawn, 0 = none). That placement is areaRadius from home if Spike is inside areaRadius, else 0x64+rand from Spike if inside searchRadius, else searchRadius/2 from home; other spawns go 0x320+rand from home
     u8 burstLeft;           // 0x04 Generator3: spawns left in the current burst (2 when zakoCtl+0x12 triggers, -1 per spawn)
     u8 hookCount;           // 0x05 number of D_800B8DE0_zakoFrameHooks registered (max 2). Alias D_800E7865_zakoFrameHookCount
     u16 timer;              // 0x06 generator frames until the next spawn
@@ -187,7 +187,7 @@ typedef struct ZakoCtl {
     ZakoSpawn *spawns;      // 0x04 spawn entries (file + header +8)
     void *paths;            // 0x08 patrol paths (file + header +0xC; Zako_SetPath_800583DC)
     s16 spawnCount;         // 0x0C number of spawn entries (header +4)
-    s16 unkE;               // 0x0E header +6 (probably the path count)
+    s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it
     s16 count;              // 0x10 zako slots in use: one per placed entry (Zako_UpdateAll / Zako_DrawAll loop bound)
     u8 genTrigger;          // 0x12 1 arms generator mode 3 (Zako_TriggerGenerator_80052D0C); Zako_Generator3_80057CD0 clears it
     u8 unk13;               // 0x13 set by func_80052D18 (no callers), cleared per room

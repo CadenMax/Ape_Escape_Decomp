@@ -88,7 +88,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
         func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.unk816A = D_801391BA_levelIdx;
+    D_800EC410_game.monkeyBookLevelIdx = D_801391BA_levelIdx;
     func_80028870(&rect, 0, 0, 0);
     func_800286EC(0);
     D_800EC410_game.gameMode = 0x15;

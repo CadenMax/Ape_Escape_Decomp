@@ -18,8 +18,8 @@ void Monkey_StartFall_80035D38(void) {
     m = D_800B4DC8_curMonkey;
     Monkey_SetAction_80033240(0x2F);
     m->hitCooldown = 0x1E;
-    m->unk92 = 0;
-    m->unk124 = 0x78;
+    m->actionTimer = 0;
+    m->bodyHitCooldown = 0x78;
     m->hopBaseY = m->posY + 0x80;
     Monkey_QueueVoice_80033764(0x47, 3);
     if (!((m->flags.w >> 0x15) & 1)) {

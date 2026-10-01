@@ -35,14 +35,14 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         return;
     }
     m1 = D_800B4DC8_curMonkey;
-    if (m1->unk24C & 1) {
+    if (m1->flags2 & 1) {
         m1->moveTime++;
         n1 = m1->moveLen;
         if (m1->moveTime >= n1) {
             spd = D_800B4DB0_monParams[m1->id].speed2;
             m1->moveLen = 0;
             m1->moveTime = 0;
-            m1->unk24C &= ~1;
+            m1->flags2 &= ~1;
         } else {
             d = n1 - m1->moveTime;
             d = d * d;
@@ -80,7 +80,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         m2 = D_800B4DC8_curMonkey;
         if (m2->action == 0x1E) {
             spd = 0x168;
-            if ((m2->unk24C >> 2) & 1) {
+            if ((m2->flags2 >> 2) & 1) {
                 goto post;
             }
             if (m2->flags.b[3] & 1) {

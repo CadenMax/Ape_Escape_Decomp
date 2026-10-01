@@ -129,7 +129,7 @@ typedef struct SndVoice {
     u16 vibDepth;           // 0x16 modulation value
     u16 damperHeld;         // 0x18 note off arrived while the damper pedal was down
     u16 isSE;               // 0x1A voice belongs to a sound effect
-    u16 unk1C;              // 0x1C 4 for an SE voice, else 0; nonzero skips bend-into-vibrato (Snd_UpdateVoices_8009CEF8)
+    u16 unk1C;                  // 0x1C probably a voice-kind code (4 = SE, 0 = sequence note); nonzero skips the bend term in vibrato
     u16 sePriority;         // 0x1E tone byte 1; a new SE may steal a voice of lower or equal priority
     u16 seGroup;            // 0x20 tone byte 0; a new SE of the same nonzero group replaces it
     u16 bank;               // 0x22 SndSeq.bank at note on
@@ -141,7 +141,7 @@ typedef struct SndVoice {
     u16 volTone;            // 0x2E tone volume (tone +0xB)
     u16 panL;               // 0x30 pan law left (D_800B4250_panTable)
     u16 panR;               // 0x32 pan law right
-    u16 unk34;              // 0x34 channel volume byte at note on (not read back)
+    u16 chanVolume;             // 0x34 SndChannel.volume (controller 7) copied at note on; never read. Not volChan (= outVol, volume x master)
     u16 fine;               // 0x36 tone fine tune, used as s8 (tone +3)
     u16 bend;               // 0x38 pitch bend, 0x40 = centre (0xE0 events)
     u16 bendRange;          // 0x3A tone +0xD

@@ -13,7 +13,7 @@ void Camera_InitActor_80047124(CameraActor *cam, s32 kind) {
     cam->eye = D_800EC410_game.cameraEye;
     cam->at = D_800EC410_game.cameraAt;
     cam->dist = 0x460;
-    cam->unk2C = 0;
+    cam->roll = 0;
     cam->padEyeY = 0;
     switch (kind) {
     case 1:

@@ -41,7 +41,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     if (m2->alerted == 1 && (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x1000)) {
         m2->moveTime = 0;
         m2->moveLen = 0x1E;
-        m2->unk24C |= 1;
+        m2->flags2 |= 1;
         Monkey_QueueVoice_80033764(0x27, 0);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x4000) {

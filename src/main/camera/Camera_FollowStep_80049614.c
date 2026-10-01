@@ -129,7 +129,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
                 ofsB = -(q << 3);
             }
         }
-    } else if (D_800E6990_cameraCtl.unk48 == 1) {
+    } else if (D_800E6990_cameraCtl.radarHeightNeg == 1) {
         ofsB = 0;
         ofsA = -0x8C;
     }

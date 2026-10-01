@@ -253,25 +253,25 @@ void Monkey_Think_800412D0(void) {
         case 5:
         case 65:
             if (Monkey_ActionRunning_80033A5C()) {
-                D_800B4DC8_curMonkey->unk92++;
+                D_800B4DC8_curMonkey->actionTimer++;
                 D_800B4DC8_curMonkey->vel.vx = D_800B4DC8_curMonkey->vel.vx * D_800B4DC8_curMonkey->velDamp / 0x8000;
                 D_800B4DC8_curMonkey->vel.vy = D_800B4DC8_curMonkey->vel.vy * D_800B4DC8_curMonkey->velDamp / 0x8000;
                 D_800B4DC8_curMonkey->vel.vz = D_800B4DC8_curMonkey->vel.vz * D_800B4DC8_curMonkey->velDamp / 0x8000;
-                q = (400 - D_800B4DC8_curMonkey->unk92 * D_800B4DC8_curMonkey->unk92) / 250;
+                q = (400 - D_800B4DC8_curMonkey->actionTimer * D_800B4DC8_curMonkey->actionTimer) / 250;
                 k = (q < 0) ? 0 : q;
                 D_800B4DC8_curMonkey->moveX = -D_800B4DC8_curMonkey->vel.vx * k;
                 D_800B4DC8_curMonkey->moveZ = -D_800B4DC8_curMonkey->vel.vz * k;
                 break;
             }
             if (D_800B4DC8_curMonkey->action == 5) {
-                D_800B4DC8_curMonkey->unk92 = 5;
+                D_800B4DC8_curMonkey->actionTimer = 5;
             } else {
-                D_800B4DC8_curMonkey->unk92 = 0x28;
+                D_800B4DC8_curMonkey->actionTimer = 0x28;
             }
             Monkey_SetAction_80033240(0x25);
             break;
         case 37:
-            if (D_800B4DC8_curMonkey->unk92-- > 0) {
+            if (D_800B4DC8_curMonkey->actionTimer-- > 0) {
                 break;
             }
             if (D_800B4DC8_curMonkey->edgeFlags & 0x8000) {
@@ -334,8 +334,8 @@ void Monkey_Think_800412D0(void) {
     } else if ((D_800B4DC8_curMonkey->flags.w >> 30) & 1) {
         Monkey_Show_80036B98();
     }
-    if (D_800B4DC8_curMonkey->unk124 > 0) {
-        D_800B4DC8_curMonkey->unk124--;
+    if (D_800B4DC8_curMonkey->bodyHitCooldown > 0) {
+        D_800B4DC8_curMonkey->bodyHitCooldown--;
     }
     if (!Monkey_ActionRunning_80033A5C()) {
         Monkey_RestartAnim_800331D0();
@@ -361,7 +361,7 @@ void Monkey_Think_800412D0(void) {
     if (D_800B4DC8_curMonkey->nodeWait != 0) {
         D_800B4DC8_curMonkey->nodeWait--;
     }
-    if (!flag && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5) & 1) && !((D_800B4DC8_curMonkey->unk24C >> 1) & 1) &&
+    if (!flag && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5) & 1) && !((D_800B4DC8_curMonkey->flags2 >> 1) & 1) &&
         !((D_800B4DC8_curMonkey->flags.w >> 30) & 1)) {
         Monkey_CollisionOn_80033028();
     } else if (flag && !((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 5) & 1)) {

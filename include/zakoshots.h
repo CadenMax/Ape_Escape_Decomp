@@ -106,7 +106,7 @@ typedef struct ZakoType57Debris {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];
-    s16 unk5C;              // 0x5C cleared at init (Zako's animFrame offset); no reader
+    s16 animFrame;              // 0x5C animation frame posed by Model_PoseBones_800157A0 (InitDebris sets 0); the offset of Zako.animFrame
     u8 pad5E[2];
     SVECTOR unk60;          // 0x60 InitDebris sets (0, 0, 0x1000, 3) (Zako's dir offset); no reader
     u8 pad68[8];

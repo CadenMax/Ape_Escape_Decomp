@@ -11,11 +11,11 @@ s32 Monkey_CollisionOff_80033088(void) {
     s32 ret;
 
     sp = D_800B4DC8_curMonkey;
-    flags = sp->unk24C;
+    flags = sp->flags2;
     if (((flags >> 1) & 1) == 0) {
         ret = 0;
     } else {
-        sp->unk24C = flags & ~2;
+        sp->flags2 = flags & ~2;
         Collision_Remove_80072078(&sp->posX);
         Target_Remove_8007CE24(sp->rootTrans);
         ret = 1;

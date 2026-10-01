@@ -23,10 +23,10 @@ typedef struct Player {
     SVECTOR prevDir;        // 0x3C facing direction last frame
     s16 radius;                 // 0x44 collision radius (0x40): summed with the other body's in the push-out tests
     s16 height;             // 0x46 collision height (0x100)
-    s16 unk48;              // 0x48
+    s16 unk48;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24); Player_PlaceAtEntrance sets it to 1
     s16 collFlags;          // 0x4A collision-shape flags
     s16 collNode;           // 0x4C collision node index (Collision_Set)
-    s16 unk4E;                  // 0x4E collision-shape life: Collision_Set writes 1 for attack shapes (types 6-8, 12-17) and 0 otherwise; Collision_Update decrements it and frees attack shapes at 0. Always 0 for Spike
+    s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for the type-1 player shape; nothing else touches it
     u32 contact;            // 0x50 bits 28-31 kind of object touching (8 = a monkey in the net)
     u8 pad54[4];
     s16 floorObj;               // 0x58 room object under Spike (-1 = none; Collision_FindObjUnder), or the pole / segment he holds (alias D_800EC2F8_playerFloorObj)

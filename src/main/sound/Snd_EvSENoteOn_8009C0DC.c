@@ -98,7 +98,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     v->panR = D_800B4250_panTable[Snd_CalcPan_8009E864(4, 0) >> 2][1];
     q = D_800B4EA0_sndChannel;
     p = D_800B4EB0_sndTone;
-    v->unk34 = q->volume;
+    v->chanVolume = q->volume;
     v->fine = p->fine;
     v->bend = q->bend;
     v->bendRange = p->bendRange;

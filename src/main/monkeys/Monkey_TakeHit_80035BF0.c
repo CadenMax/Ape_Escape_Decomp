@@ -42,7 +42,7 @@ void Monkey_TakeHit_80035BF0(s16 act) {
     } else {
         D_800B4DC8_curMonkey->hitCooldown = 0x1E;
     }
-    D_800B4DC8_curMonkey->unk124 = 0x78;
+    D_800B4DC8_curMonkey->bodyHitCooldown = 0x78;
     D_800B4DC8_curMonkey->contact = 0;
     Monkey_QueueVoice_80033764(0x47, 3);
     if (((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 0) {
