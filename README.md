@@ -17,11 +17,11 @@ game to build it.
 | file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,902 | 1,467 | 432 | 1 | **99.8%** |
-| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Menus, title screen and FMV player | 2,170 | 2,103 | 23 | 2 | **98.0%** |
+| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Menus, title screen and FMV player | 2,167 | 2,113 | 23 | 2 | **98.6%** |
 | [`MINI1.EXE`](docs/progress/mini1.md) | Ski racing minigame | 392 | 200 | 190 | 0 | **99.4%** |
 | [`MINI2.EXE`](docs/progress/mini2.md) | Boxing minigame | 396 | 213 | 183 | 0 | **100.0%** |
 | [`MINI3.EXE`](docs/progress/mini3.md) | Banana timing minigame | 304 | 218 | 85 | 1 | **100.0%** |
-| **whole disc** | | **5,164** | **4,201** | **913** | **4** | **99.1%** |
+| **whole disc** | | **5,161** | **4,211** | **913** | **4** | **99.3%** |
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
