@@ -22,7 +22,9 @@ extern void Collision_Set_80071EA4(s32, void *, void *);
 
 // Adds a collision shape of `kind` (0xE/0xF) at monkey idx, or at every active monkey when idx < 0,
 // hit-tested against Spike. The else branch indexes the array directly: an `m` local flips v0/v1.
-s32 func_8013D290(s32 kind, s32 idx) {
+// Collision_UpdateAttack runs kinds 0xE/0xF without damage: it only stamps contact 0xE0000000 / 0xF0000000 on the
+// body they touch (0xF after Spike wins, 0xE on the monkey that won). Probably tells the bodies the race result.
+s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
     SVECTOR dir;
     Eff *e;
     Monkey *m;

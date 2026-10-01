@@ -28,7 +28,7 @@ extern Monkey D_800E55C0_monkeys[8];
 
 // Race minimap: Spike's and monkey 0's markers over a map sprite, at two layouts (mode 0 / other).
 // addp is the Briefing_DrawBlinkSprite idiom (setaddr24m on the OT): addPrim24 swaps t2/t4.
-void func_8013D424(s32 mode) {
+void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     MapSprt *p;
     u32 *ot;
     s32 bx, by, mx, my;

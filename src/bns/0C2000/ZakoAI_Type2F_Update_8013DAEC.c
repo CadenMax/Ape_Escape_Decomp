@@ -17,9 +17,9 @@ extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_8013DAA0(Zako *, s32);
+extern void ZakoAI_Type2F_PlaySENear_8013DAA0(Zako *, s32);
 
-void func_8013DAEC(Zako *z) {
+void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
     SVECTOR pos;
     s32 i;
 
@@ -66,8 +66,8 @@ void func_8013DAEC(Zako *z) {
             z->posY = z->homeY;
             z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
             Obj_Countdown_800558AC(z, 0x1E);
-            func_8013DAA0(z, 0x94);
-            func_8013DAA0(z, 0x43);
+            ZakoAI_Type2F_PlaySENear_8013DAA0(z, 0x94);
+            ZakoAI_Type2F_PlaySENear_8013DAA0(z, 0x43);
         }
     } else {
         z->countdown--;

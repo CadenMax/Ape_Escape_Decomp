@@ -46,8 +46,9 @@ extern CamZoneBox D_800E6980_camZoneBox;
 
 #define SP ((ScratchPad *)0x1F800000)
 
-// Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): a follow-camera step, at = Spike - 0x100 in y, eye eased toward the Camera_GetAimPoint aim point 2.
-void func_8013D5C4(Obj *cam) {
+// Camera motion hook D_800AF220_camMotionHooks[7]: the same follow-camera step as PrimitiveBeach_CameraHook_8013D000,
+// at = Spike - 0x100 in y, eye eased toward the Camera_GetAimPoint aim point 2.
+void BuzzAttack_CameraHook_8013D5C4(Obj *cam) {
     SVECTOR aim;
 
     SP->unk10 = D_800EC2A0_player.posX;

@@ -35,7 +35,7 @@ extern void Hud_DrawLivesPanel_80095770(void);
 extern void Hud_DrawButtonHints_80046BE4(void);
 extern void Hud_DrawMonkeyPanel_8009537C(void);
 extern void Hud_DrawChipCounter_80095A04(void);
-extern void func_8013D424(s32);
+extern void BuzzAttack_DrawMinimap_8013D424(s32);
 extern void Room_DrawFadeTextures_8005EAE0(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
@@ -123,9 +123,9 @@ void Hud_Draw_8005E120(void) {
         Hud_DrawChipCounter_80095A04();
     }
     if (D_800EC410_game.level == 7) {
-        func_8013D424(0);
+        BuzzAttack_DrawMinimap_8013D424(0);
     } else if (D_800EC410_game.level == 0xE) {
-        func_8013D424(1);
+        BuzzAttack_DrawMinimap_8013D424(1);
     }
     if (env->unk2A != 0) {
         Room_DrawFadeTextures_8005EAE0(0);
