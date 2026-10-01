@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"af7aac6846efca8f0f7f31ac8f68f1faaeeab5b1"}
+{"fmt":"text","flags":[],"rename":{},"sha1":"6b453514fb2b09f66eebee0c3d8437bc353b8fbe"}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -110,10 +110,36 @@
 |endlabel func_8013D5C4
 =1
 |
-|nonmatching func_8013D730, 0x370
+|nonmatching D_8013D730
 |
-|glabel func_8013D730 # 5
-=69
+|dlabel D_8013D730
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+|enddlabel D_8013D730
+|
+|nonmatching D_8013D754
+|
+|dlabel D_8013D754
+@w
+@w
+@w
+@w
+@w
+@w
+@w
+|enddlabel D_8013D754
+|
+|nonmatching func_8013D770, 0x330
+|
+|glabel func_8013D770
+=53
 |  .L8013D844:
 =5
 |  .L8013D858:
@@ -136,7 +162,8 @@
 =60
 |  .L8013DA88:
 =6
-|endlabel func_8013D730
+|endlabel func_8013D770
+|
 |
 |nonmatching func_8013DAA0, 0x4C
 |
@@ -162,17 +189,18 @@
 =6
 |endlabel func_8013DAEC
 =3
-|  alabel T_8013DDE0
-=3
 |
-|nonmatching T_8013DDEC
+|nonmatching D_8013DDE0
 |
-|dlabel T_8013DDEC # 8
+|dlabel D_8013DDE0
+@w
+@w
+@w
 =79
 |
 |nonmatching D_8013DF28
 |
 |dlabel D_8013DF28
 =3
-|enddlabel T_8013DDEC
+|enddlabel D_8013DDE0
 |
