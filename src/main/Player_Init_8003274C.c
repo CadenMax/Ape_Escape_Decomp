@@ -30,8 +30,8 @@ s32 Player_Init_8003274C(void) {
 
     D_800EC410_game.playerModel = (u8 *)hdr + hdr[2] * 4;
     D_800EC410_game.gadgetModels = (u16 *)((u8 *)hdr + hdr[4] * 4);
-    D_800EC410_game.unk8208 = (s32 *)((u8 *)hdr + hdr[6] * 4);
-    D_800EC410_game.unk820C = (s32 *)((u8 *)hdr + hdr[8] * 4);
+    D_800EC410_game.itemModelTable = (s32 *)((u8 *)hdr + hdr[6] * 4);
+    D_800EC410_game.monkeyAttachModelTable = (s32 *)((u8 *)hdr + hdr[8] * 4);
     D_800EC410_game.playerAnim = (s32)((u8 *)hdr + hdr[10] * 4);
 
     do {
@@ -101,15 +101,15 @@ s32 Player_Init_8003274C(void) {
     tbl = D_800EC410_game.gadgetModels;
     TimeNet_InitModel_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
 
-    n = D_800EC410_game.unk8208[0];
+    n = D_800EC410_game.itemModelTable[0];
     for (i = 0; i < n; i++) {
-        tbl = (u16 *)D_800EC410_game.unk8208;
+        tbl = (u16 *)D_800EC410_game.itemModelTable;
         Model_BindRigid_80015D30(&D_800F4CF0_itemModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 
-    n = D_800EC410_game.unk820C[0];
+    n = D_800EC410_game.monkeyAttachModelTable[0];
     for (i = 0; i < n; i++) {
-        tbl = (u16 *)D_800EC410_game.unk820C;
+        tbl = (u16 *)D_800EC410_game.monkeyAttachModelTable;
         Model_BindRigid_80015D30(&D_800F46F0_monkeyAttachModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }
 

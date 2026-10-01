@@ -265,7 +265,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     z = *(s32 *)(tbl[4] + 0x80154000);
     D_800EC410_game.spawnGroupCount = z;
     D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
-    D_800EC410_game.unk82C8 = D_800AE9F4[level % 9];
+    D_800EC410_game.monColor = D_800AE9F4[level % 9];
     D_800EC060_roomGrid.fogColour = p->unk20;
     if (p->unk28 != 0) {
         i = p->unk2E - p->unk2C;

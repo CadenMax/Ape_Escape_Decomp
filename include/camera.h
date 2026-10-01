@@ -73,7 +73,7 @@ typedef struct CameraCtl {
     u8 pad45;
     u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6_camSlingshotAim), toggled by L2 with the Slingshot held (Camera_UpdateLook_80048474); the game calls it the "target view" (PAL .bin 0x297D4E, "Press L2 button for targeting" 0xC9DF4)
     u8 followDone;              // 0x47 the follow camera already ran this frame (Camera_FollowStep_80049614; Camera_Update clears)
-    u8 unk48;                   // 0x48 1 = the radar target's height (+0x46) is negative: its focus is 0x180 lower, and the radar follow step uses eye offset 0 / look-at offset -0x8C (Camera_FocusRadarTarget, Camera_FollowStep)
+    u8 unk48;                   // 0x48 probably "radar target is a hanging monkey": 1 = the radar target's height (+0x46) is negative: its focus is 0x180 lower, and the radar follow step uses eye offset 0 / look-at offset -0x8C (Camera_FocusRadarTarget, Camera_FollowStep)
     u8 pad49[3];
     CameraZone *zones;      // 0x4C
     s32 tblBase;            // 0x50 Game.cameraTable: base of the table scripts
@@ -106,7 +106,7 @@ typedef struct CameraActor {
     s16 lastFocusY;             // 0x1C Spike's (or the radar target's) y at the last follow step
     s16 lastFocusZ;             // 0x1E focus z at the last follow step
     u8 pad20[0xC];
-    s32 unk2C;              // 0x2C
+    s32 unk2C;              // 0x2C probably the camera roll: Camera_Update passes it (read as s16) to Camera_LookAt_80046690 as the roll every frame; only Camera_InitActor writes it (0)
     u8 stillFrames;             // 0x30 frames the focus hasn't moved (Camera_TrackFocus vs lastFocus; radar: target velocity zero)
     u8 moveFrames;              // 0x31 frames the focus is moving (follow: left stick leftMag > 0x64; radar: target velocity nonzero); gates the auto swing-behind
     u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter on an L1 press; the game's help text calls it the "Back Camera", PAL .bin 0x2A10A9); ends early when within 0xB of the target

@@ -206,7 +206,7 @@ s32 Player_HandleContact_80067028(void) {
     }
     if ((k = c->state) < 0x1D) {
         if (k >= 0x1B) {
-            if (c->unkEF++ >= 6) {
+            if (c->knockbackHits++ >= 6) {
                 s5 = 0x202;
             }
         } else {

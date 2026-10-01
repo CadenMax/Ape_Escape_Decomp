@@ -100,11 +100,11 @@ typedef struct Gadgets {
 
 // Model header of a rigid model (Model_BindRigid_80015D30).
 typedef struct RigidModelHdr {
-    u32 unk0;                   // 0x00
+    u32 unk0;                   // 0x00 probably per-vertex normals: read as a u16 word offset from the header to vertCount SVECTORs (Model_EnvMapUVsRigid_80016D80); env-mapped models only
     u16 bone;                   // 0x04 bone the model hangs on (D_800E9D20_boneMats / D_800F47F0_poseMats index)
-    u16 unk6;                   // 0x06 8-byte units between the vertex array and unk8 (probably the vertex count)
-    u16 unk8;                   // 0x08 words between the header (+0xC) and the vertex array
-    u16 unkA;                   // 0x0A
+    u16 vertCount;              // 0x06 vertex count (Model_ProjectRigid_800161E0); verts are 8 bytes, so it also spaces the prim data in Model_BindRigid
+    u16 colourCount;            // 0x08 CVECTOR colours lit by Model_Draw_80017CF4; also the words between the header (+0xC) and the vertex array
+    u16 unkA;                   // 0x0A nonzero: Items_DrawModel / Items_DrawEnvModel project into the scratchpad (0x1F800080), but Model_DrawEnvOrLit picks the env-map path; no single meaning
 } RigidModelHdr;
 
 // The gadget models: D_800EC120_gadgetModels[D_800EC410_game.gadgetModelCount], 0x10 bytes each,
@@ -118,9 +118,9 @@ typedef struct RigidModelHdr {
 // D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
 typedef struct GadgetModel {
     RigidModelHdr *model;       // 0x00 model header
-    u8 *unk4;                   // 0x04 header + 0xC
-    u8 *unk8;                   // 0x08 data after the vertex array
-    SVECTOR *verts;             // 0x0C vertex array (header + 0xC + unk8 words), 8 bytes per vertex
+    u8 *colours;                // 0x04 header + 0xC: the CVECTOR colours Model_Draw lights
+    u8 *prims;                  // 0x08 data after the vertex array: polygon packets walked by Model_EmitPrims_800180D8
+    SVECTOR *verts;             // 0x0C vertex array (header + 0xC + colourCount words), 8 bytes per vertex
 } GadgetModel;
 
 // Shot kinds: PlayerShot_Fire_80085700 / PlayerShot_Spawn_80085324's kind argument. Slingshot_Fire_8007AAF8

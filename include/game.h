@@ -104,7 +104,7 @@ typedef struct Game {
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
-    u16 unk813E;                    // 0x813E keep-last-frame flag during a transition
+    u16 unk813E;                    // 0x813E probably the first frame of the room-change hold: Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
     u8 vibration;               // 0x8140 vibration option (1 = on)
     u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
     u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
@@ -115,7 +115,7 @@ typedef struct Game {
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
     s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
     u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 flying
-    u16 unk815A;                    // 0x815A
+    u16 unk815A;                    // 0x815A probably an input/event lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
     u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
@@ -145,8 +145,8 @@ typedef struct Game {
     s32 monkeyAnimB;                // 0x81C0
     u8 pad81C4[0x40];
     u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120_gadgetModels[], the last to the Time Net
-    s32 *unk8208;                   // 0x8208
-    s32 *unk820C;                   // 0x820C
+    s32 *itemModelTable;            // 0x8208 item model offset table in the player data file (count, then offsets; Player_Init hdr[6]); bound to D_800F4CF0_itemModels[]
+    s32 *monkeyAttachModelTable;    // 0x820C monkey-attach model offset table in the player data file (count, then offsets; Player_Init hdr[8]); bound to D_800F46F0_monkeyAttachModels[]
     void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from areaGrid cells
     struct RoomObj *roomObjs;       // 0x8214 roomObjCount entries
     s16 *areaGrid;                  // 0x8218 collision / area grid
@@ -193,9 +193,9 @@ typedef struct Game {
     u16 unk82C0;                    // 0x82C0
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
     s32 pad82C4;
-    Bytes4 unk82C8;                 // 0x82C8 per-level word, struct-copied from D_800AE9F4 (Room_Enter)
-    s32 unk82CC;                    // 0x82CC
-    s32 pad82D0;
+    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4[level % 9] into it; no gameplay reader (backlog #22)
+    u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
+    u8 pad82D2[2];
     s8 selEra;                      // 0x82D4 level-select cursor
     s8 selLevel;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen

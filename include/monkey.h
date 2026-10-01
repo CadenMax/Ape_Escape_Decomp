@@ -63,7 +63,7 @@ typedef struct Monkey {
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
     VECTOR dest;            // 0xBC destination position
     u8 padCC[8];
-    s8 unkD4;                   // 0xD4 countdown: while > 0 func_80032F44 lets routing ignore the target direction (set to 4 at 3% per call); Monkey_AttackChance_80037088 also branches on it
+    s8 unkD4;                   // 0xD4 probably a short random-roam countdown (4 calls, set at a 3% roll or node flag 0x100000): while > 0 Monkey_IgnoreTargetDir_80032F44 ignores the target direction and Monkey_AttackChance_80037088 gives only attack 7 (Scratch) a chance (*100)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
     u8 routeLen;            // 0xD7

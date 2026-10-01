@@ -62,16 +62,16 @@ typedef struct Zako {
     s16 viewAngle;              // 0xA2 view-cone angle (4096 = 360 deg) for the sight tests
     s16 searchRadius;           // 0xA4 detection radius around home (player-in-range tests), from the spawn entry
     s16 areaRadius;             // 0xA6 territory radius around home (area limit, orbit radius), from the spawn entry
-    s16 unkA8;              // 0xA8 per-type timer / speed
+    s16 unkA8;              // 0xA8 probably a speed in 1/8 units for most types (Zako_StepSpeedRamp_80056DE4 caps it at maxSpeed*8; callers pass >>3 to the move helpers); mixed use: Type38 a 0/1 hop value, Type1D an unshifted speed. Type 3 reads it only in states 3 (chase), 6 and 12 (knockback slides) (backlog #17)
     s16 orbitAngle;             // 0xAA orbit angle around home (per type also a bob/sway phase)
     s16 heading;            // 0xAC Obj_TurnToward
     s16 turnLeft;           // 0xAE turn steps remaining
     s16 turnSpeed;          // 0xB0 max turn step
     s16 turnStep;           // 0xB2 signed step per frame
     s32 hit[2];             // 0xB4 hit-sphere records (SLOT())
-    s16 unkBC;                  // 0xBC per type: usually a target point (dive/walk target), sometimes a shot or previous position
-    s16 unkBE;                  // 0xBE per type: target point Y (see unkBC)
-    s16 unkC0;                  // 0xC0 per type: target point Z (see unkBC)
+    s16 unkBC;                  // 0xBC probably a target point X (Type10/13 dive, Type0A patrol, Type6C aim); mixed use: Type0D shot position, Type12/07 previous position
+    s16 unkBE;                  // 0xBE probably target point Y (Type10/13: Spike posY - 0xC8); mixed use as unkBC (Type0D shot Y, Type07 previous Y)
+    s16 unkC0;                  // 0xC0 probably target point Z; mixed use as unkBC
     s16 scaleX;             // 0xC2 per-axis scale when size == 0xFF
     s16 scaleY;             // 0xC4
     s16 scaleZ;             // 0xC6
@@ -141,7 +141,7 @@ typedef struct ZakoGen {
     u8 mode;                // 0x00 generator mode, indexes D_800AF654_zakoGenHandlers (0 none, 1-4 = Zako_Generator1..4; set by Zako_InitGenerator)
     u8 live;                // 0x01 live count of generated zako (++ on spawn, -- when one dies); some stage types use it as a running index instead (0x24, 0x50, 0x6B, 0x20 segment count). Alias D_800E7861_zakoGenLive
     u8 slot;                // 0x02 D_800E6A20_zako slot of the generator zako (its home/searchRadius/areaRadius set the spawn area)
-    u8 unk3;                // 0x03 Generator3: which burst spawn (compared with burstLeft) is placed near Spike instead of far out
+    u8 unk3;                // 0x03 probably a near-spawn pick: Zako_Generator3 sets rand % 2 and compares it with burstLeft (2, then 1), so half the time the burst's second spawn is placed near home/Spike; otherwise both go 0x320+ out
     u8 burstLeft;           // 0x04 Generator3: spawns left in the current burst (2 when zakoCtl+0x12 triggers, -1 per spawn)
     u8 hookCount;           // 0x05 number of D_800B8DE0_zakoFrameHooks registered (max 2). Alias D_800E7865_zakoFrameHookCount
     u16 timer;              // 0x06 generator frames until the next spawn
