@@ -18,15 +18,16 @@ typedef struct Gadgets {
     u32 stageObjFlags;          // 0x00 1/2: the room has a stage object of kind 1/2 (Room_Enter); 4/8: one was placed (StageObj_Place); Player_Update mounts on 8 -> mode 3, 4 -> mode 1
     union {
         struct {                // gadget 0
-            MATRIX mat;             // 0x04 club matrix; its points are transformed into base/tip
+            MATRIX mat;             // 0x04 club matrix; its points are transformed into outer/inner
             s32 unk24;              // 0x24 zeroed by StunClub_ResetState (probably spin state)
             s16 angle;              // 0x28 spin angle (0..0x960), StunClub_InitSpin sets 0
             s16 speed;              // 0x2A added to angle each frame
             s16 accel;              // 0x2C added to speed each frame
             s16 pad2E;
             u8 pad30[4];
-            SVECTOR base;           // 0x34 club points for the trail and hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
-            SVECTOR tip;            // 0x3C
+            SVECTOR outer;          // 0x34 club point from model 9 vertex 8: the end farther from Spike, sweeping ~1.8x wider in a swing
+                                    //      (runtime evidence/exp-stunclub-ends.json); trail lo point, hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
+            SVECTOR inner;          // 0x3C club point from model 9 vertex 9: the end nearer Spike (same evidence); trail hi point
             s16 spinHold;           // 0x44 5 at spin start (PlayerAct_ClubSpinStart), counts down; the spin continues while nonzero
             s16 unk46;
             s16 voice;              // 0x48 SE 0x3D voice while spinning (-1 = none)

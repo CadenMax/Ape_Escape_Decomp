@@ -27,9 +27,9 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFla
 
     shape = Collision_AllocShape_80072280();
     if (shape != 0) {
-        shape->x = (D_800F51E0_gadgets.u.stunClub.base.vx + D_800F51E0_gadgets.u.stunClub.tip.vx * 7) >> 3;
-        shape->y = (D_800F51E0_gadgets.u.stunClub.base.vy + D_800F51E0_gadgets.u.stunClub.tip.vy * 7) >> 3;
-        shape->z = (D_800F51E0_gadgets.u.stunClub.base.vz + D_800F51E0_gadgets.u.stunClub.tip.vz * 7) >> 3;
+        shape->x = (D_800F51E0_gadgets.u.stunClub.outer.vx + D_800F51E0_gadgets.u.stunClub.inner.vx * 7) >> 3;
+        shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy + D_800F51E0_gadgets.u.stunClub.inner.vy * 7) >> 3;
+        shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz + D_800F51E0_gadgets.u.stunClub.inner.vz * 7) >> 3;
         shape->radius = radius + 0x20;
         shape->unk18 = D_800EC2A0_player.dir;
         shape->unk24 = arg2;
@@ -39,9 +39,9 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFla
     }
     shape = Collision_AllocShape_80072280();
     if (shape != 0) {
-        shape->x = (D_800F51E0_gadgets.u.stunClub.base.vx * 5 + D_800F51E0_gadgets.u.stunClub.tip.vx * 3) >> 3;
-        shape->y = (D_800F51E0_gadgets.u.stunClub.base.vy * 5 + D_800F51E0_gadgets.u.stunClub.tip.vy * 3) >> 3;
-        shape->z = (D_800F51E0_gadgets.u.stunClub.base.vz * 5 + D_800F51E0_gadgets.u.stunClub.tip.vz * 3) >> 3;
+        shape->x = (D_800F51E0_gadgets.u.stunClub.outer.vx * 5 + D_800F51E0_gadgets.u.stunClub.inner.vx * 3) >> 3;
+        shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy * 5 + D_800F51E0_gadgets.u.stunClub.inner.vy * 3) >> 3;
+        shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz * 5 + D_800F51E0_gadgets.u.stunClub.inner.vz * 3) >> 3;
         shape->radius = radius;
         shape->unk18 = D_800EC2A0_player.dir;
         shape->unk24 = arg2;

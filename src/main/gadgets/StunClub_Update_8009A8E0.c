@@ -60,8 +60,8 @@ void StunClub_Update_8009A8E0(void) {
     StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
     func_8002FB20(&f->u.stunClub.mat);
     func_8002FB50(&f->u.stunClub.mat);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.base, pv = &sv);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.tip, pv);
+    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
+    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     v = D_800EC2FE_playerState;
     if (v < 0x8E) {
         if (v >= 0x8A) {
@@ -119,7 +119,7 @@ void func_8009AB08(void) {
     f = &D_800F51E0_gadgets;
     func_8002FB20(&f->u.stunClub.mat);
     func_8002FB50(&f->u.stunClub.mat);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.base, pv = &sv);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.tip, pv);
+    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
+    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     Trail_Draw_8001F974();
 }

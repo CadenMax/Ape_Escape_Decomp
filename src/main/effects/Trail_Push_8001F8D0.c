@@ -16,11 +16,11 @@ typedef struct {
     Item items[12];
 } Pool;
 
-// the Stun Club points u.stunClub.base / tip, copied as unaligned bytes
+// the Stun Club points u.stunClub.outer / inner, copied as unaligned bytes
 typedef struct {
     u8 pad[0x34];
-    Buf8 base;
-    Buf8 tip;
+    Buf8 outer;
+    Buf8 inner;
 } ClubPts;
 
 extern Pool D_800B8B70_trail;
@@ -30,8 +30,8 @@ void Trail_Push_8001F8D0(void) {
     s32 idx;
 
     idx = (D_800B8B70_trail.count + 1) % 12;
-    D_800B8B70_trail.items[idx].lo = ((ClubPts *)&D_800F51E0_gadgets)->base;
-    D_800B8B70_trail.items[idx].hi = ((ClubPts *)&D_800F51E0_gadgets)->tip;
+    D_800B8B70_trail.items[idx].lo = ((ClubPts *)&D_800F51E0_gadgets)->outer;
+    D_800B8B70_trail.items[idx].hi = ((ClubPts *)&D_800F51E0_gadgets)->inner;
     D_800B8B70_trail.items[idx].life = 0xFF;
     D_800B8B70_trail.count = idx;
 }
