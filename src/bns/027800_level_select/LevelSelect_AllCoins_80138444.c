@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0xE];
-    volatile u16 unkE;
+    volatile u16 coinTotal;             // Info.coinTotal of Level_GetInfo_80097DEC: coins in the level (level table byte 3; levels 0x18-0x1D summed)
 } Pad;
 
 extern u8 D_801398F4_eraLevels[];
@@ -37,6 +37,6 @@ s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
     case 30:
         return 0;
     default:
-        return Save_LevelCoins_80098090(id) == (s16)((Pad *)0x1F800000)->unkE;
+        return Save_LevelCoins_80098090(id) == (s16)((Pad *)0x1F800000)->coinTotal;
     }
 }

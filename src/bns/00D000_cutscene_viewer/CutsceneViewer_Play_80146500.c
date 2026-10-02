@@ -2,9 +2,9 @@
 #include "game.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 room;                           // room id for Room_Enter_80031B80
+    s32 scene;                          // in-stage cutscene id for the setter func_8009B890
+    s32 loadList;                       // file list for Load_StartList_80011194
 } Entry;
 
 extern Entry D_80146878_entries[];
@@ -31,13 +31,13 @@ s32 CutsceneViewer_Play_80146500(void) {
     u8 *p2;
     u8 *p3;
 
-    Load_StartList_80011194(D_80146878_entries[D_80146774_cursor].unk8);
+    Load_StartList_80011194(D_80146878_entries[D_80146774_cursor].loadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
     Gfx_ResetScreen_8005BF10();
-    Room_Enter_80031B80(D_80146878_entries[D_80146774_cursor].unk0, 0);
-    func_8009B890(D_80146878_entries[D_80146774_cursor].unk4);
+    Room_Enter_80031B80(D_80146878_entries[D_80146774_cursor].room, 0);
+    func_8009B890(D_80146878_entries[D_80146774_cursor].scene);
     while (1) {
         Pad_Update_80013254(1);
         Cutscene_UpdateInGame_8009B8DC();

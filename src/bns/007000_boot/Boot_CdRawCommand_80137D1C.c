@@ -1,10 +1,10 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 command;                         // byte written to the CD command register (0x1F801801 with index 0)
+    u8 paramCount;                      // parameter bytes written before the command
+    u8 responseCount;                   // response bytes read after the command
+    u8 unk3;                            // probably the interrupt total to wait for: the loop adds each IRQ type (0x1F801803 & 7) until the sum reaches unk3 (3 or 5 in the table); an IRQ type of 5 returns -1
 } CdCmd;
 
 extern volatile u8 *D_80138450_cdIndexReg;
@@ -36,12 +36,12 @@ s32 Boot_CdRawCommand_80137D1C(s32 arg0) {
     *D_80138450_cdIndexReg = 1;
     *D_80138458_cdParamReg = 0x18;
     *D_80138450_cdIndexReg = 0;
-    for (i = 0; i < D_80138428_cdCmdTable[cmd].unk1; i++) {
+    for (i = 0; i < D_80138428_cdCmdTable[cmd].paramCount; i++) {
         *D_80138458_cdParamReg = D_80138460_cdParams[i];
     }
     *D_80138450_cdIndexReg = 0;
     st = 0;
-    *D_80138454_cdCmdReg = D_80138428_cdCmdTable[cmd].unk0;
+    *D_80138454_cdCmdReg = D_80138428_cdCmdTable[cmd].command;
     n = 0;
     cnt = D_80138428_cdCmdTable[cmd].unk3;
     if (cnt != 0) {
@@ -70,7 +70,7 @@ s32 Boot_CdRawCommand_80137D1C(s32 arg0) {
         *D_80138458_cdParamReg = 0x1F;
         return -1;
     }
-    for (i = 0; i < D_80138428_cdCmdTable[cmd].unk2; i++) {
+    for (i = 0; i < D_80138428_cdCmdTable[cmd].responseCount; i++) {
         D_80138468_cdResponse[i] = *D_80138454_cdCmdReg;
     }
     *D_80138450_cdIndexReg = 1;

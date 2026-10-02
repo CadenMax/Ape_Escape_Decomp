@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-typedef struct { u8 unk0; u8 unk1; } StructPair;
+typedef struct { u8 unk0; u8 firstRoom; } StructPair; // index into the era table's roomIds of the level's first room: LevelSelect_Update enters it (game.room = roomIds[firstRoom])
 typedef struct { StructPair pairs[4]; u8 pad; } StructA;
 typedef struct { s16 pad[150]; s16 roomIds[24]; } StructB;
 
@@ -23,7 +23,7 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
     s32 ret;
     s32 i;
 
-    if (Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].unk1]) == 1) {
+    if (Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].firstRoom]) == 1) {
         return 1;
     }
     // D_80139988_unlockLevels[era][level] / D_801399B4_finalGetLevels hold ids passed to main's

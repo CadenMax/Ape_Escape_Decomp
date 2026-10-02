@@ -2,7 +2,7 @@
 #include "game.h"
 
 typedef struct Cell {
-    s32 unk0;
+    s32 xy;                             // packed screen x/y (Credits_InitMesh_80137374)
     union {
         u32 w;
         u8 b[4];

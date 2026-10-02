@@ -18,8 +18,8 @@ typedef struct Model {
 
 typedef struct {
     u8 pad[0x2D4];
-    s8 unk2D4;
-    s8 unk2D5;
+    s8 selEra;                          // Game.selEra (level-select cursor)
+    s8 selLevel;                        // Game.selLevel
 } Save;
 
 extern s16 D_801391AA_showTotal;
@@ -92,7 +92,7 @@ s32 MonkeyBook_Init_80136CC4(void) {
     D_801391BE_levelSlide = 0;
     D_801391BA_levelIdx = 0;
     for (i = 0; D_80139200_levelOrder[i] < 25; i++) {
-        if (D_80139214_selToLevel[D_800F4410_gameHi.unk2D5 + D_800F4410_gameHi.unk2D4 * 3] == D_80139200_levelOrder[i]) {
+        if (D_80139214_selToLevel[D_800F4410_gameHi.selLevel + D_800F4410_gameHi.selEra * 3] == D_80139200_levelOrder[i]) {
             D_801391BA_levelIdx = i;
             break;
         }

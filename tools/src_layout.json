@@ -90,6 +90,7 @@
         "Breakable",
         "StepLift",
         "HazardBox",
+        "HazardSphere",
         "Bumper",
         "CountDisplay",
         "MessageObj"

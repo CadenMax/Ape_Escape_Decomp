@@ -6,8 +6,8 @@ typedef struct {
 } Vec2i;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 vx;                             // shot direction x (the player aimDir SVECTOR)
+    u16 vy;                             // shot direction y
 } Extent;
 
 typedef struct {
@@ -29,11 +29,11 @@ void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *pos, Extent *dir, void *pl
     s32 y;
 
     scr = (Scratch *)0x1F800000;
-    h = (s32)(dir->unk2 << 16) >> 22;
+    h = (s32)(dir->vy << 16) >> 22;
     x = pos->x;
     scr->aX = x - h;
     scr->bX = x + h;
-    v = (s32)(dir->unk0 << 16) >> 22;
+    v = (s32)(dir->vx << 16) >> 22;
     y = pos->y;
     scr->aY = y + v;
     scr->bY = y - v;

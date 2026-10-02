@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x142];
-    u16 unk142;
+    u16 stereo;                         // Game.stereo (1 = stereo, 0 = mono)
 } Opt;
 
 extern GalaxyPlayers D_8013FC38_players;
@@ -117,7 +117,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
             if (sel == 2) {
                 col = 0x808080;
             }
-            GalaxyMonkey_DrawText_801383A8(0x9C, 0xB0, D_800F4410_gameHi.unk142 ? D_8013EB40_strStereo : D_8013EB48_strMono, col);
+            GalaxyMonkey_DrawText_801383A8(0x9C, 0xB0, D_800F4410_gameHi.stereo ? D_8013EB40_strStereo : D_8013EB48_strMono, col);
             GalaxyMonkey_DrawText_801383A8(0x7E, 0xBE, D_8013EB04_strScoreReset, sel == 3 ? 0x808080 : 0x202020);
             {
                 s32 c = 0x202020;
@@ -148,8 +148,8 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
             break;
         case 2:
             if (pad & 0xA860) {
-                D_800F4410_gameHi.unk142 ^= 1;
-                Sound_SetStereo_80087D3C(D_800F4410_gameHi.unk142);
+                D_800F4410_gameHi.stereo ^= 1;
+                Sound_SetStereo_80087D3C(D_800F4410_gameHi.stereo);
                 Sound_PlaySE_800878D0(0);
             }
             break;

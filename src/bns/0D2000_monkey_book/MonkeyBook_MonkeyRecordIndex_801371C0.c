@@ -1,12 +1,12 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
+    u8 roomCount;                       // rooms in the level (level info table at 0x80102400)
     u8 pad[15];
 } UnkA;
 
 typedef struct {
-    u16 unk0;
+    u16 variant;                        // MonParams.variant; 0x7B ends a room's list
     u8 pad[134];
 } UnkB;
 
@@ -28,16 +28,16 @@ s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 monkey) {
     count = 0;
     for (i = 0; i < D_801391BA_levelIdx; i++) {
         idx = D_80139200_levelOrder[i];
-        total = tblA[idx].unk0;
+        total = tblA[idx].roomCount;
         if (idx == 0x18) {
             for (j = 0x19; j < 0x1E; j++) {
-                total += tblA[j].unk0;
+                total += tblA[j].roomCount;
             }
         }
         base = Level_FirstRoom_8009772C(D_80139200_levelOrder[i]);
         for (j = 0; j < total; j++) {
             for (k = 0; k < 8; k++) {
-                if (tblB[(base + j) * 8 + k].unk0 == 0x7B) {
+                if (tblB[(base + j) * 8 + k].variant == 0x7B) {
                     break;
                 }
                 count++;

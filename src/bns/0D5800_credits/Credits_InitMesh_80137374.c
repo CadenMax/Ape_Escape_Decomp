@@ -3,7 +3,7 @@
 typedef struct {
     s16 x;
     s16 y;
-    s32 unk4;
+    s32 rgb;                            // vertex colour word (Credits_UpdateMeshColours_8013748C)
 } Foo;
 
 extern void *Mem_Smalloc_8008C17C(s32);
@@ -30,7 +30,7 @@ void Credits_InitMesh_80137374(void) {
             r = (i * i * 300) / 144;
             p->x = ((func_8002FC40(ang) * r) >> 12) + 0xC0;
             p->y = ((func_8002FB70(ang) * r) >> 12) + 0x78;
-            p->unk4 = 0;
+            p->rgb = 0;
             ang += 0x100;
             j++;
             p++;

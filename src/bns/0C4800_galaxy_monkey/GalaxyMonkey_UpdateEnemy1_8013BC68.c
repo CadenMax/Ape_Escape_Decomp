@@ -2,7 +2,7 @@
 #include "galaxymonkey.h"
 
 typedef struct {
-    s16 unk0;
+    s16 mode;                           // GalaxyPlayState.mode: 1 = how-to demo
 } State;
 extern State D_8013F442_mode;
 extern GalaxyTargets D_8013FC18_enemyTargets;
@@ -33,7 +33,7 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     it->dir.vy = 0;
     it->up.vx = 0;
     it->up.vz = 0;
-    if (D_8013F442_mode.unk0 != 1) {
+    if (D_8013F442_mode.mode != 1) {
         if (GalaxyMonkey_ClaimGridCell_80138998(it->posX + it->moveX, it->posY + it->moveY)) {
             t = D_8013FC18_enemyTargets.target[it->target];
             it->posX += it->moveX;
@@ -53,7 +53,7 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     }
     it->posZ = 0xA40;
     Matrix_FromDirUp_80014AA4(&it->dir, &it->up, it->boneMats, 0);
-    if (D_8013F442_mode.unk0 != 1) {
+    if (D_8013F442_mode.mode != 1) {
         s = ((0x10 - it->hits) << 12) / 3 + 0x1000;
     } else {
         s = 0x1800;

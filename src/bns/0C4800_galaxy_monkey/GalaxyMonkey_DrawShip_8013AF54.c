@@ -3,10 +3,10 @@
 
 typedef struct Thing {
     char pad0[0x14];
-    s32 unk14;
+    s32 boneMats;                       // GalaxyBody.boneMats (include/galaxymonkey.h:32)
     char pad18[0x48];
-    SVECTOR unk60;
-    SVECTOR unk68;
+    SVECTOR dir;                        // GalaxyBody.dir (include/galaxymonkey.h:54)
+    SVECTOR up;                         // GalaxyBody.up (include/galaxymonkey.h:55)
 } Thing;
 
 extern SVECTOR D_800F4BF0_boneAngles[3];
@@ -21,7 +21,7 @@ extern void Model_Draw_80017CF4(void *, u8 *, Thing *);
 void GalaxyMonkey_DrawShip_8013AF54(Thing *ship) {
     s32 frame;
 
-    Matrix_FromDirUp_80014AA4(&ship->unk60, &ship->unk68, ship->unk14, 0);
+    Matrix_FromDirUp_80014AA4(&ship->dir, &ship->up, ship->boneMats, 0);
     frame = D_800EC410_game.frame;
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = frame * 8;

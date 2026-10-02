@@ -2,8 +2,8 @@
 #include "galaxymonkey.h"
 
 typedef struct {
-    u8 unk00;
-    u8 unk01;
+    u8 status;                          // PadRecv.status: 0xFF = no controller
+    u8 id;                              // PadRecv.id: terminal type, 0x73 = analog
     u8 pad[0x20];
 } Struct22;
 
@@ -25,9 +25,9 @@ void GalaxyMonkey_PollPadState_801364EC(void) {
             GalaxyMonkey_SetupPadActuators_8013628C(0, i, idx);
             break;
         case 2:
-            if (D_800E5390_padBufs[i].unk01 != 0x73) {
-                D_800E5390_padBufs[i].unk00 = 0xFF;
-                D_800E5390_padBufs[i].unk01 = 0;
+            if (D_800E5390_padBufs[i].id != 0x73) {
+                D_800E5390_padBufs[i].status = 0xFF;
+                D_800E5390_padBufs[i].id = 0;
             }
             break;
         case 1:

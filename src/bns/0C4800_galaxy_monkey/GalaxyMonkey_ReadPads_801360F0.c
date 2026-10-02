@@ -6,8 +6,8 @@ typedef struct PadBuf {
     u8 type; // 0x01
     u8 btn0; // 0x02
     u8 btn1; // 0x03
-    u8 unk04; // 0x04
-    u8 unk05; // 0x05
+    u8 rx;                              // right stick x (PadRecv.rx)
+    u8 ry;                              // right stick y (PadRecv.ry)
     u8 anaX; // 0x06
     u8 anaY; // 0x07
     u8 unk08[0x1A]; // 0x08

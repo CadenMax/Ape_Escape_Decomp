@@ -3,7 +3,7 @@
 #include "roomobj.h"
 
 typedef struct Zone {
-    s32 unk0;
+    s32 type;                           // trigger zone type
     u8 pad4[0x24];
 } Zone;
 
@@ -16,7 +16,7 @@ s32 Gimmick_ZoneTypeByProgressInit_8013D2A0(SpawnEntry *self) {
         return 0;
     }
     if (Save_ProgressByte_8009648C(10) != 5) {
-        ((Zone *)D_800EC410_game.triggerZones)[4].unk0 = 4;
+        ((Zone *)D_800EC410_game.triggerZones)[4].type = 4;
     }
     return 0;
 }

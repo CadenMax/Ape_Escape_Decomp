@@ -2,7 +2,7 @@
 #include "pad.h"
 #include "game.h"
 
-typedef struct { u8 unk0; u8 unk1; } StructPair;
+typedef struct { u8 unk0; u8 firstRoom; } StructPair; // index into the era table's roomIds of the level's first room: LevelSelect_Update enters it (game.room = roomIds[firstRoom])
 typedef struct { StructPair pairs[4]; u8 pad; } StructA;
 typedef struct { s16 pad[150]; s16 roomIds[24]; } StructB;
 
@@ -220,7 +220,7 @@ draw:
             if (D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel] == -1) {
                 break;
             }
-            idx = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1;
+            idx = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].firstRoom;
             // room id of the chosen level's first room
             D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8_selRoom = idx;

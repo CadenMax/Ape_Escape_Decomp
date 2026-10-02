@@ -12,8 +12,8 @@ typedef struct {
 
 typedef struct {
     Name name;
-    void *unk4;
-    s32 unk8;
+    void *dest;                         // read destination (D_80136B70_keySectors)
+    s32 count;                          // sectors to read (2)
 } Entry;
 
 extern CdManager D_800E3950_cd;
@@ -37,8 +37,8 @@ s32 Boot_ReadKeySectors_80136A50(void) {
     func_80025C80(0x18, &buf);
     p = D_800E3950_cd.result;
     entry.name = buf.name;
-    entry.unk4 = (void *)D_80136B70_keySectors;
-    entry.unk8 = 2;
+    entry.dest = (void *)D_80136B70_keySectors;
+    entry.count = 2;
     Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, p, 0);
     Cd_Queue_80012360(2, &entry, p, 0);
     Cd_Queue_80012360(1, 0, p, 0);

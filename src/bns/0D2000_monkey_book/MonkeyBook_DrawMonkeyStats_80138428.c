@@ -16,10 +16,10 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x1C];
-    u16 unk1C;
+    u16 radarStats;                     // level*1000 + speed*100 + attack*10 + alert
     u8 pad1E[0x5E - 0x1E];
-    u8 unk5E[0xC];
-    u8 unk6A[0x10];
+    u8 radarName[0xC];                  // MonParams.radarName: drawn centred at y 0x50
+    u8 radarText[0x10];                 // MonParams.radarText: drawn centred at y 0xD8
 } Obj;
 
 typedef struct {
@@ -61,10 +61,10 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s32 c2;
 
     obj = D_80139368_monkeyList[D_801391B0_cursor].ptr;
-    v = (s16)obj->unk1C;
+    v = (s16)obj->radarStats;
     k = v / 1000;
-    MonkeyBook_DrawText_80136000(obj->unk5E, 0x10B - MonkeyBook_TextWidth_80136120(obj->unk5E) / 2, 0x50, 0);
-    MonkeyBook_DrawText_80136000(obj->unk6A, 0xC6 - MonkeyBook_TextWidth_80136120(obj->unk6A) / 2, 0xD8, 0);
+    MonkeyBook_DrawText_80136000(obj->radarName, 0x10B - MonkeyBook_TextWidth_80136120(obj->radarName) / 2, 0x50, 0);
+    MonkeyBook_DrawText_80136000(obj->radarText, 0xC6 - MonkeyBook_TextWidth_80136120(obj->radarText) / 2, 0xD8, 0);
     MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[0].text, D_80138EF0_statLabels[0].x, D_80138EF0_statLabels[0].y, 0);
     MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[1].text, D_80138EF0_statLabels[1].x, D_80138EF0_statLabels[1].y, 0);
     MonkeyBook_DrawText_80136000(D_80138EF0_statLabels[2].text, D_80138EF0_statLabels[2].x, D_80138EF0_statLabels[2].y, 0);

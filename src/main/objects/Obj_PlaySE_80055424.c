@@ -6,11 +6,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // object position (low half)
     u8 pad26[2];
-    u16 unk28;
+    u16 posY;                           // object position (low half)
     u8 pad2A[2];
-    u16 unk2C;
+    u16 posZ;                           // object position (low half)
 } Struct80055424;
 
 extern void Sound_PlaySEAt_80087AF8(s32, Vec16_3 *);
@@ -21,9 +21,9 @@ void Obj_PlaySE_80055424(Struct80055424 *obj, s32 se) {
     Vec16_3 local;
     Vec16_3 temp;
 
-    temp.x = obj->unk24;
-    temp.y = obj->unk28;
-    temp.z = obj->unk2C;
+    temp.x = obj->posX;
+    temp.y = obj->posY;
+    temp.z = obj->posZ;
     local = temp;
     Sound_PlaySEAt_80087AF8(se, &local);
 }

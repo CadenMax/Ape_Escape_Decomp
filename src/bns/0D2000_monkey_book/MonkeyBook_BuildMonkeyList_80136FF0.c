@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    u16 unk0;
+    u16 variant;                        // MonParams.variant; 0x7B ends a room's list
     u8 pad[0x86];
 } Obj;
 
@@ -56,13 +56,13 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
     for (i = 0; i < n; i++) {
         for (j = 0; j < 8; j++) {
             k = (first + i) * 8 + j;
-            if (base[k].unk0 == 0x7B) {
+            if (base[k].variant == 0x7B) {
                 break;
             }
             if ((u8)(types[k] - 2) < 2) {
                 D_80139368_monkeyList[D_801391B4_monkeyCount].active = 1;
             }
-            D_80139368_monkeyList[D_801391B4_monkeyCount].id = base[k].unk0;
+            D_80139368_monkeyList[D_801391B4_monkeyCount].id = base[k].variant;
             D_80139368_monkeyList[D_801391B4_monkeyCount].ptr = &base[k];
             if (++D_801391B4_monkeyCount >= 0x19) {
                 D_801391B4_monkeyCount = 0x18;

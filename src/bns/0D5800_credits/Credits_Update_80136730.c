@@ -31,17 +31,17 @@ typedef struct {
 } ModePrim;
 
 typedef struct {
-    u8 unk0;
+    u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
     u8 pad1;
-    u16 unk2;
+    u16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until phase 1
     s32 unk4;
-    s32 unk8;
+    s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (docs/credits.md "cross-faded every 0x26C frames"), 0x3C at init, 0x249F00 after the last
     s32 padC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
+    s32 pictureFade;                    // cross-fade counter: 0x10 when a picture changes, counted down to 0; sets the sprite brightness
+    s32 nextPicture;                    // index of the next picture for Credits_LoadPicture_80136494 (0-5), +1 after each; 6 starts the last fade, 7 = done
+    s32 pictureSlot;                    // VRAM slot 0/1 of the picture shown: toggled before each load, passed as LoadPicture slot, indexes D_80137988_pictureTpages / D_8013798C_pictureCluts
+    s32 endTimer;                       // frames since phase 1: 0x21C starts fadeOut, 0x258 fades the BGM, 0x30D ends the module
+    s32 fadeOut;                        // screen fade to black: 0x3C at endTimer 0x21C, counted down to 1; a subtractive full-screen tile of 0xFF - fadeOut*4
 } Credits;
 
 extern Game D_800EC410_game;
@@ -79,11 +79,11 @@ s32 Credits_Update_80136730(void) {
     Credits_UpdateParticles_80136E7C();
     Credits_DrawMesh_801376EC();
     s = D_80137990_staffText;
-    y = 0xF0 - D_801380C0_creditsState.unk2;
+    y = 0xF0 - D_801380C0_creditsState.scroll;
     while (1) {
         if (*s == 0) {
             if (y < 0x99) {
-                D_801380C0_creditsState.unk0 = 1;
+                D_801380C0_creditsState.phase = 1;
             }
             break;
         }
@@ -125,27 +125,27 @@ s32 Credits_Update_80136730(void) {
             break;
         }
     }
-    if (--D_801380C0_creditsState.unk8 == 0) {
-        D_801380C0_creditsState.unk8 = 0x26C;
-        if (D_801380C0_creditsState.unk14 == 6) {
-            D_801380C0_creditsState.unk10 = 0x10;
-            D_801380C0_creditsState.unk8 = 0x249F00;
-            D_801380C0_creditsState.unk14 = 7;
-        } else if (D_801380C0_creditsState.unk14 < 6) {
-            D_801380C0_creditsState.unk18 ^= 1;
-            Credits_LoadPicture_80136494(D_801380C0_creditsState.unk14, D_801380C0_creditsState.unk18);
-            D_801380C0_creditsState.unk10 = 0x10;
-            D_801380C0_creditsState.unk14++;
+    if (--D_801380C0_creditsState.pictureTimer == 0) {
+        D_801380C0_creditsState.pictureTimer = 0x26C;
+        if (D_801380C0_creditsState.nextPicture == 6) {
+            D_801380C0_creditsState.pictureFade = 0x10;
+            D_801380C0_creditsState.pictureTimer = 0x249F00;
+            D_801380C0_creditsState.nextPicture = 7;
+        } else if (D_801380C0_creditsState.nextPicture < 6) {
+            D_801380C0_creditsState.pictureSlot ^= 1;
+            Credits_LoadPicture_80136494(D_801380C0_creditsState.nextPicture, D_801380C0_creditsState.pictureSlot);
+            D_801380C0_creditsState.pictureFade = 0x10;
+            D_801380C0_creditsState.nextPicture++;
         }
     }
-    if (D_801380C0_creditsState.unk10 != 0) {
-        D_801380C0_creditsState.unk10--;
+    if (D_801380C0_creditsState.pictureFade != 0) {
+        D_801380C0_creditsState.pictureFade--;
     }
     p = D_800EC410_game.prim;
     ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    t6 = D_801380C0_creditsState.unk18;
-    t4 = D_801380C0_creditsState.unk10;
-    if (t4 != 0 && D_801380C0_creditsState.unk14 == 7) {
+    t6 = D_801380C0_creditsState.pictureSlot;
+    t4 = D_801380C0_creditsState.pictureFade;
+    if (t4 != 0 && D_801380C0_creditsState.nextPicture == 7) {
         c = t4 << 2;
         p->len = 5;
         p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
@@ -157,7 +157,7 @@ s32 Credits_Update_80136730(void) {
         ot[2].addr = (u32)p;
         p++;
     } else if (t4 == 0) {
-        if ((u32)(D_801380C0_creditsState.unk14 - 1) < 6) {
+        if ((u32)(D_801380C0_creditsState.nextPicture - 1) < 6) {
             p->len = 5;
             p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
             p->code = 0x65000000;
@@ -171,7 +171,7 @@ s32 Credits_Update_80136730(void) {
     } else {
         a2 = (t4 << 3) ^ 0x7F;
         m = 2;
-        if (D_801380C0_creditsState.unk14 == 1) {
+        if (D_801380C0_creditsState.nextPicture == 1) {
             m = 1;
         }
         while (m > 0) {
@@ -198,25 +198,25 @@ s32 Credits_Update_80136730(void) {
         p = (SprPrim *)((TilePrim *)p + 1);
     }
     D_800EC410_game.prim = p;
-    if (D_801380C0_creditsState.unk0 == 1) {
-        if (++D_801380C0_creditsState.unk1C >= 0x30D) {
+    if (D_801380C0_creditsState.phase == 1) {
+        if (++D_801380C0_creditsState.endTimer >= 0x30D) {
             return 1;
         }
-        if (D_801380C0_creditsState.unk1C == 0x258) {
+        if (D_801380C0_creditsState.endTimer == 0x258) {
             Sound_FadeOutBGM_800876E4();
         }
-        if (D_801380C0_creditsState.unk1C == 0x21C) {
-            D_801380C0_creditsState.unk20 = 0x3C;
+        if (D_801380C0_creditsState.endTimer == 0x21C) {
+            D_801380C0_creditsState.fadeOut = 0x3C;
         }
-        if (D_801380C0_creditsState.unk20 != 0) {
+        if (D_801380C0_creditsState.fadeOut != 0) {
             TilePrim *q;
             P_TAG *o;
             s32 v;
-            if (D_801380C0_creditsState.unk20 >= 2) {
-                D_801380C0_creditsState.unk20--;
+            if (D_801380C0_creditsState.fadeOut >= 2) {
+                D_801380C0_creditsState.fadeOut--;
             }
             q = D_800EC410_game.prim;
-            v = 0xFF - D_801380C0_creditsState.unk20 * 4;
+            v = 0xFF - D_801380C0_creditsState.fadeOut * 4;
             o = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             q->len = 3;
             q->code = (v << 16) | (v << 8) | v | 0x62000000;
@@ -235,6 +235,6 @@ s32 Credits_Update_80136730(void) {
         return 0;
     }
     D_801380C0_creditsState.unk4++;
-    D_801380C0_creditsState.unk2++;
+    D_801380C0_creditsState.scroll++;
     return 0;
 }

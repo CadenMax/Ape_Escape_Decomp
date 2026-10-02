@@ -5,11 +5,11 @@ extern void Save_LevelStatus_80096660(s32);
 
 typedef struct Pair {
     u8 unk0;
-    u8 unk1;
+    u8 firstRoom;                       // index into the era table's roomIds of the level's first room: LevelSelect_Update enters it (game.room = roomIds[firstRoom])
 } Pair;
 
 typedef struct EntryA {
-    Pair unk0[4];
+    Pair pairs[4];                      // per-level pairs
     u8 unk8;
 } EntryA;
 
@@ -28,5 +28,5 @@ extern EntryB D_80138A00_eraTable[];
 // 1 draws the other half of the badge texture (v 0..0xF), probably "Clear"
 // without all monkeys; not observed yet.
 void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
-    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].unk0[level].unk1]));
+    Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].firstRoom]));
 }

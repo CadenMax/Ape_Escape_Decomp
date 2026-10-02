@@ -10,23 +10,23 @@ typedef struct P2 {
 
 typedef struct Trig {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 x;                              // sphere centre
+    s16 y;                              // sphere centre
+    s16 z;                              // sphere centre
+    s16 radius;                         // sphere radius: nothing happens while Spike is farther than this from (x, y, z); also the hit shape's radius
+    s16 unk10;                          // probably the hurt kind: 1 -> hit word 0x301 (Player_StartHurtEffect kind 1, SE 0x34), 2 -> 0x401 (kind 3, SE 0x35), else 0x201 (kind 2, SE 0x33); damage is 1 in every case
 } Trig;
 
 typedef struct Eff {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // CollisionShape.x (include/collision.h:16)
+    s32 y;                              // CollisionShape.y (include/collision.h:17)
+    s32 z;                              // CollisionShape.z (include/collision.h:18)
     u8 padC[0xC];
     SVECTOR unk18;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius (include/collision.h:23)
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (include/collision.h:30)
 } Eff;
 
 typedef struct Obj {
@@ -65,7 +65,8 @@ s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     return r;
 }
 
-s32 func_800936D0(Trig *t) {
+// // Gimmick update: while Spike is within `radius` of the entry's point (x, y, z), registers a type-6 attack shape there (flags 0x202, hit word 0x201/0x301/0x401 by unk10); Player_HandleContact turns it into 1 damage and a knockback away from the centre. The sphere twin of Gimmick_HazardBox_80091E04
+s32 HazardSphere_Update_800936D0(Trig *t) {
     Player *c;
     SVECTOR v;
     Eff *e;
@@ -73,13 +74,13 @@ s32 func_800936D0(Trig *t) {
     s32 d;
 
     c = &D_800EC2A0_player;
-    d = Vec_Length_80046638(c->posX - t->unk8, c->posY - t->unkA, c->posZ - t->unkC);
-    if (t->unkE < d) {
+    d = Vec_Length_80046638(c->posX - t->x, c->posY - t->y, c->posZ - t->z);
+    if (t->radius < d) {
         return 0;
     }
-    v.vx = c->posX - t->unk8;
-    v.vy = c->posY - t->unkA;
-    v.vz = c->posZ - t->unkC;
+    v.vx = c->posX - t->x;
+    v.vy = c->posY - t->y;
+    v.vz = c->posZ - t->z;
     func_80030200(&v, &v);
     switch (t->unk10) {
     case 1:
@@ -95,12 +96,12 @@ s32 func_800936D0(Trig *t) {
     e = Collision_AllocShape_80072280();
     if (e != 0) {
         e->unk18 = v;
-        e->unk0 = t->unk8;
-        e->unk4 = t->unkA;
-        e->unk8 = t->unkC;
-        e->unk20 = t->unkE;
+        e->x = t->x;
+        e->y = t->y;
+        e->z = t->z;
+        e->radius = t->radius;
         e->unk24 = k;
-        e->unk26 = 0x202;
+        e->flags = 0x202;
         Collision_Set_80071EA4(6, e, 0);
     }
     return 0;

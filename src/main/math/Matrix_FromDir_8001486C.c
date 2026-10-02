@@ -1,10 +1,10 @@
 #include "ctx.h"
 
 typedef struct Vec8 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 vx;                             // SVECTOR.vx
+    s16 vy;                             // SVECTOR.vy
+    s16 vz;                             // SVECTOR.vz
+    s16 pad;                            // SVECTOR.pad
 } Vec8;
 
 extern void *func_80030200(void *, void *);

@@ -2,35 +2,35 @@
 #include "game.h"
 
 typedef struct {
-    u16 unk0;
-    s16 unk2;
+    u16 start;                          // first frame of the animation
+    s16 end;                            // last frame of the animation
 } AnimEntry;
 
 typedef struct {
     s8 pad0[0x14];
-    MATRIX *unk14;
+    MATRIX *boneMats;                   // MATRIX * per bone
     s8 pad18[0xC];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // position
+    s32 posY;                           // position
+    s32 posZ;                           // position
     s8 pad30[0x2C];
-    u16 unk5C;
-    u16 unk5E;
-    SVECTOR unk60;
+    u16 animFrame;                      // current animation frame
+    u16 anim;                           // current animation: index into animTable
+    SVECTOR dir;                        // facing direction (Matrix_FromDirXZ_80014824)
     s8 pad68[0x8];
-    u16 unk70;
+    u16 nextAnim;                       // animation switched to when the current one passes its end frame
     s8 pad72[2];
-    AnimEntry *unk74;
+    AnimEntry *animTable;               // {start, end} frames per animation
     s8 pad78[0x10];
 } Actor;
 
 typedef struct {
     u8 pad0[4];
-    u16 unk4;
+    u16 bone;                           // bone the model hangs on (D_800E9D20_boneMats index)
 } Model;
 
 typedef struct {
-    Model *unk0;
+    Model *model;                       // rigid model header (GadgetModel.model)
     u8 pad4[0xC];
 } Obj;
 
@@ -75,19 +75,19 @@ void Title_DrawScene_8013674C(void) {
     D_800EC410_game.cameraEye.vz = func_8002FC40(D_800EC410_game.frame << 3) / 5;
     Camera_LookAt_80046690(&D_800F4670_cameraEye, &D_800F4678_cameraAt, &D_800E7980_viewMatrix, &D_800EC3F0_cameraRot, 0);
 
-    a->unk24 = 0;
-    a->unk28 = 0;
-    a->unk2C = 0x200;
-    Matrix_FromDirXZ_80014824(&a->unk60, a->unk14);
-    a->unk5C++;
-    if (a->unk74[a->unk5E].unk2 < a->unk5C) {
-        a->unk5C = a->unk74[(s16)a->unk70].unk0;
-        a->unk5E = a->unk70;
+    a->posX = 0;
+    a->posY = 0;
+    a->posZ = 0x200;
+    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
+    a->animFrame++;
+    if (a->animTable[a->anim].end < a->animFrame) {
+        a->animFrame = a->animTable[(s16)a->nextAnim].start;
+        a->anim = a->nextAnim;
     }
     Model_PoseBones_800157A0(a, 1);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a);
-    Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x60, 0);
+    Shadow_Draw_8001F624(&a->posX, a->posY, 0x60, 0);
     a++;
 
     r.vx = 0x400;
@@ -97,25 +97,25 @@ void Title_DrawScene_8013674C(void) {
     m.t[0] = 0;
     m.t[1] = 0;
     m.t[2] = 0;
-    func_8002FF70(&D_800E9D20_boneMats[D_801379C0_attachModels[0].unk0->unk4], &m, &m);
+    func_8002FF70(&D_800E9D20_boneMats[D_801379C0_attachModels[0].model->bone], &m, &m);
     Model_ProjectRigid_800161E0(&D_801379C0_attachModels[0], &m, &D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[0]);
 
-    a->unk24 = 0;
-    a->unk28 = 0;
-    a->unk2C = -0x200;
-    Matrix_FromDirXZ_80014824(&a->unk60, a->unk14);
-    a->unk5C++;
-    if (a->unk74[a->unk5E].unk2 < a->unk5C) {
-        a->unk5C = a->unk74[(s16)a->unk70].unk0;
-        a->unk5E = a->unk70;
+    a->posX = 0;
+    a->posY = 0;
+    a->posZ = -0x200;
+    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
+    a->animFrame++;
+    if (a->animTable[a->anim].end < a->animFrame) {
+        a->animFrame = a->animTable[(s16)a->nextAnim].start;
+        a->anim = a->nextAnim;
     }
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_DrawWithClut_80017DB4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a, 0x400);
-    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[1], &D_800E9D20_boneMats[D_801379C0_attachModels[1].unk0->unk4], &D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[1], &D_800E9D20_boneMats[D_801379C0_attachModels[1].model->bone], &D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[1]);
-    Shadow_Draw_8001F624(&a->unk24, a->unk28, 0x40, 0);
+    Shadow_Draw_8001F624(&a->posX, a->posY, 0x40, 0);
 
     v.vx = 0;
     v.vy = 0x64;

@@ -3,7 +3,7 @@
 
 typedef struct Arg {
     u8 pad0[0x2];
-    s16 unk2;
+    s16 state;                          // SpawnEntry.state
 } Arg;
 
 extern Game D_800EC410_game;
@@ -17,22 +17,22 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 
 // Room 0x56 event: starts the Boss2 fight at once, then cutscene 0xB once D_800E6A7E_zako0Status is 1, then Game_Transition(0x12).
 s32 Gimmick_Boss2EventUpdate_80145684(Arg *ev) {
-    switch (ev->unk2) {
+    switch (ev->state) {
     case 0:
     case 2:
-        ev->unk2 = 3;
+        ev->state = 3;
         SpecterLand_Boss2_StartFight_80140A20();
         break;
     case 3:
         if (D_800E6A7E_zako0Status == 1) {
-            ev->unk2 = 4;
+            ev->state = 4;
             Sound_StopAndUnload_800870A8(2);
             func_8009B890(0xB);
         }
         break;
     case 4:
         if (Cutscene_IsActive_8009B880() == 0) {
-            ev->unk2 = 5;
+            ev->state = 5;
             Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;

@@ -7,10 +7,10 @@ typedef struct Eff {
     s32 x, y, z;
     u8 padC[0xC];
     SVECTOR rot;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Eff;
 
 extern RoomModel *D_800B4E24_roomModels;
@@ -56,9 +56,9 @@ s32 Gimmick_SwingPairApply_8013D1C4(SpawnEntry *self) {
     e->x = x + (D_800B4E24_roomModels[self->unkC].posX - x) / 2;
     e->y = D_800B4E24_roomModels[self->unkA].posY;
     e->z = D_800B4E24_roomModels[self->unkA].posZ;
-    e->unk20 = 0x100;
+    e->radius = 0x100;
     e->unk24 = 1;
-    e->unk26 = 0x203;
+    e->flags = 0x203;
     Collision_Set_80071EA4(6, e, 0);
     return 0;
 }

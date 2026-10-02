@@ -3,10 +3,10 @@
 
 typedef struct {
     u8  pad_00[0x3C4];
-    s16 unk_3C4;
-    s16 unk_3C6;
+    s16 clutOffset;                     // scratchpad draw block 0x1F8003C4
+    s16 uvOffset;                       // scratchpad draw block 0x1F8003C6
     u8  pad_3C8[0x2C];
-    u8  unk_3F4;
+    u8  emitFlags;                      // scratchpad draw block 0x1F8003F4
 } Scratch;
 
 extern Game D_800EC410_game;
@@ -34,9 +34,9 @@ void LevelSelect_DrawLevelModel_8013759C(SVECTOR *pos, void *rot, Model *model, 
     CVECTOR *colors;
     CVECTOR *dst = (CVECTOR *)0x1F800000;
 
-    sp->unk_3F4 = 0;
-    sp->unk_3C6 = 0;
-    sp->unk_3C4 = 0;
+    sp->emitFlags = 0;
+    sp->uvOffset = 0;
+    sp->clutOffset = 0;
     Matrix_Identity_8004639C(&m);
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;

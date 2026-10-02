@@ -12,17 +12,17 @@ typedef struct Hdr {
 
 typedef struct ObjA {
     u8 pad0[0x18];
-    u32 *unk18;
+    u32 *animData;                      // animation data (the object header name, include/player.h:14)
     u8 pad1C[0x40];
-    s16 unk5C;
-    s16 unk5E;
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
+    s16 animFrame;                      // current animation frame
+    s16 anim;                           // current animation: index into animTable
+    s16 dirX;                           // facing direction (SVECTOR at 0x60, Matrix_FromDirXZ_80014824)
+    s16 dirY;                           // facing direction (SVECTOR at 0x60, Matrix_FromDirXZ_80014824)
+    s16 dirZ;                           // facing direction (SVECTOR at 0x60, Matrix_FromDirXZ_80014824)
     u8 pad66[0xA];
-    s16 unk70;
+    s16 nextAnim;                       // animation switched to when the current one passes its end frame
     s16 unk72;
-    u32 *unk74;
+    u32 *animTable;                     // {start, end} frames per animation
     u8 pad78[0x10];
 } ObjA;
 
@@ -32,7 +32,7 @@ typedef struct ObjB {
 
 typedef struct ObjC {
     u8 pad0[0x1C];
-    s32 unk1C;
+    s32 mtx;                            // RoomModel.mtx (include/roommodel.h:19)
 } ObjC;
 
 extern ObjA D_80137870_actors[];
@@ -62,21 +62,21 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
             Model_Bind_80015AE0(o, (u32 *)h + h->e[i].ofs);
         }
         p = (u32 *)((&h->e[i])[1].ofs * 4 + (s32)h);
-        o->unk18 = p + *p + 1;
-        o->unk74 = (u32 *)h + (&h->e[i])[1].ofs + 1;
-        o->unk5C = 0;
-        o->unk5E = 0;
-        o->unk70 = 0;
+        o->animData = p + *p + 1;
+        o->animTable = (u32 *)h + (&h->e[i])[1].ofs + 1;
+        o->animFrame = 0;
+        o->anim = 0;
+        o->nextAnim = 0;
         o->unk72 = 0;
-        o->unk60 = 0;
-        o->unk62 = 0;
-        o->unk64 = -0x1000;
+        o->dirX = 0;
+        o->dirY = 0;
+        o->dirZ = -0x1000;
     }
     for (i = 4; i < 6; i++) {
         Model_BindRigid_80015D30(&D_80137980_groundModel[i], (u32 *)h + h->e[i].ofs);
     }
     for (i = 6; i < 7; i++) {
         RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
-        ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->unk1C = 0;
+        ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->mtx = 0;
     }
 }

@@ -2,7 +2,7 @@
 
 typedef struct Unk801380E8 {
     u8 unk0[4];
-    u8 unk4;
+    u8 active;                          // 0 = free particle slot
     u8 unk5[7];
 } Unk801380E8;
 
@@ -15,7 +15,7 @@ void Credits_ClearParticles_80136E58(void) {
     i = 0x5F;
     p = D_801380E8_particles;
     do {
-        p->unk4 = 0;
+        p->active = 0;
         i--;
         p++;
     } while (i >= 0);
