@@ -339,7 +339,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     q7 = D_800B4DC8_curMonkey;
     if (q7->action == 0x37) {
         q7->shotsLeft--;
-        q7->moveTime++;
+        q7->actionTime++;
         if (D_800B4DC8_curMonkey->shotsLeft <= 0) {
             Monkey_SpawnWeapon_80033CEC(4);
         }

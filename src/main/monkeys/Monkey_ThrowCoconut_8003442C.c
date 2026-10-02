@@ -20,7 +20,7 @@ void Monkey_ThrowCoconut_8003442C(void) {
     SVECTOR pos;
     SVECTOR dir;
 
-    D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
+    D_800B4DC8_curMonkey->actionTime = D_800B4DC8_curMonkey->actionTime + 1;
     pos.vx = D_800B4DC8_curMonkey->posX;
     pos.vy = D_800B4DC8_curMonkey->posY + 0xC8;
     pos.vz = D_800B4DC8_curMonkey->posZ;

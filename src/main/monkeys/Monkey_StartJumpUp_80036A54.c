@@ -22,7 +22,7 @@ void Monkey_StartJumpUp_80036A54(void) {
     D_800B4DC8_curMonkey->action = 0x31;
     Monkey_RestartAnim_800331D0();
 
-    D_800B4DC8_curMonkey->moveTime = 0;
+    D_800B4DC8_curMonkey->actionTime = 0;
     D_800B4DC8_curMonkey->animOfs = 7;
     D_800B4DC8_curMonkey->jumpStart.vx = D_800B4DC8_curMonkey->posX;
     D_800B4DC8_curMonkey->jumpStart.vy = D_800B4DC8_curMonkey->posY;
@@ -34,8 +34,8 @@ void Monkey_StartJumpUp_80036A54(void) {
     temp = func_800303E0(40000);
     D_800B4DC8_curMonkey->jumpVel.vz = 0;
     D_800B4DC8_curMonkey->jumpVel.vx = 0;
-    D_800B4DC8_curMonkey->moveLen = temp / 10;
-    D_800B4DC8_curMonkey->jumpVel.vy = D_800B4DC8_curMonkey->moveLen * 4;
+    D_800B4DC8_curMonkey->actionLen = temp / 10;
+    D_800B4DC8_curMonkey->jumpVel.vy = D_800B4DC8_curMonkey->actionLen * 4;
     Monkey_QueueVoice_80033764(0x47, 3);
     Monkey_SpawnFootEffect_80038F20();
 }

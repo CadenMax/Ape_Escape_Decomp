@@ -23,7 +23,7 @@ void Monkey_ThrowRunning_800342BC(s16 kind) {
     Monkey *m;
 
     m = D_800B4DC8_curMonkey;
-    m->moveTime++;
+    m->actionTime++;
     pos.vx = m->posX;
     pos.vy = m->posY - 200;
     pos.vz = m->posZ;

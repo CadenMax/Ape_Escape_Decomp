@@ -9,7 +9,7 @@ void Monkey_FireMissile_80033E10(void) {
     Monkey *m;
 
     m = D_800B4DC8_curMonkey;
-    m->moveTime = m->moveTime + 1;
+    m->actionTime = m->actionTime + 1;
     Monkey_SpawnWeapon_80033CEC(6);
     Monkey_QueueVoice_80033764(0x4B, 5);
     m = D_800B4DC8_curMonkey;

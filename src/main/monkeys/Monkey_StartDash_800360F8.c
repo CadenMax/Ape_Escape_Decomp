@@ -10,7 +10,7 @@ void Monkey_StartDash_800360F8(void) {
 
     p->avoidNode = p->nodeHistory[1];
     if (p->action != 0x3D) {
-        p->moveTime = 0;
+        p->actionTime = 0;
         p->action = 0x3D;
         Monkey_RestartAnim_800331D0();
         Monkey_QueueVoice_80033764(0x2B, 0);

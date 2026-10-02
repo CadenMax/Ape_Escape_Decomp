@@ -17,7 +17,7 @@ s32 MonkeyAct_Dash_8003FB64(void) {
         D_800B4DC8_curMonkey->posX += D_800B4DC8_curMonkey->vel.vx;
         D_800B4DC8_curMonkey->posZ += D_800B4DC8_curMonkey->vel.vz;
     }
-    if (D_800B4DC8_curMonkey->moveTime < 0x1E) {
-        D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
+    if (D_800B4DC8_curMonkey->actionTime < 0x1E) {
+        D_800B4DC8_curMonkey->actionTime = D_800B4DC8_curMonkey->actionTime + 1;
     }
 }

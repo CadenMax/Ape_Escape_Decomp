@@ -27,7 +27,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
     u8 c;
 
     c = D_800B4DC8_curMonkey->action;
-    t = D_800B4DC8_curMonkey->moveTime;
+    t = D_800B4DC8_curMonkey->actionTime;
     switch (c) {
     case 0x2C:
         if (Monkey_ActionRunning_80033A5C() == 0) {
@@ -36,7 +36,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
         break;
     case 0x2D:
     default:
-        if ((s16) t >= (s32) D_800B4DC8_curMonkey->moveLen) {
+        if ((s16) t >= (s32) D_800B4DC8_curMonkey->actionLen) {
             D_800B4DC8_curMonkey->action = 0x2E;
             Monkey_RestartAnim_800331D0();
             Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
@@ -57,7 +57,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
                     ? Monkey_EdgeY_80040D1C(1)
                     : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) t) / 4096 +
                           ((s16) t * 300) * (s16) t / 100;
-            D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
+            D_800B4DC8_curMonkey->actionTime = D_800B4DC8_curMonkey->actionTime + 1;
         }
         break;
     case 0x2E:

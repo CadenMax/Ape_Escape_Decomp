@@ -25,14 +25,14 @@ s32 MonkeyAct_Jump_8003F550(void) {
     u16 t;
     u8 c;
 
-    t = D_800B4DC8_curMonkey->moveTime;
-    if (D_800B4DC8_curMonkey->moveTime < (s32) D_800B4DC8_curMonkey->moveLen) {
+    t = D_800B4DC8_curMonkey->actionTime;
+    if (D_800B4DC8_curMonkey->actionTime < (s32) D_800B4DC8_curMonkey->actionLen) {
         if (D_800B4DC8_curMonkey->action != 0x1D) {
-            if (D_800B4DC8_curMonkey->moveTime < (s32) (D_800B4DC8_curMonkey->moveLen >> 1)) {
+            if (D_800B4DC8_curMonkey->actionTime < (s32) (D_800B4DC8_curMonkey->actionLen >> 1)) {
                 if (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start + (u16)D_800B4DC8_curMonkey->animOfs) {
                     D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animFrame + 1;
                 }
-            } else if (D_800B4DC8_curMonkey->moveTime >= (s32) (D_800B4DC8_curMonkey->moveLen - ((u16)D_800B4DC8_curMonkey->animSpan >> 1))) {
+            } else if (D_800B4DC8_curMonkey->actionTime >= (s32) (D_800B4DC8_curMonkey->actionLen - ((u16)D_800B4DC8_curMonkey->animSpan >> 1))) {
                 if (Monkey_ActionRunning_80033A5C() != 0) {
                     D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animFrame + 1;
                 }
@@ -49,7 +49,7 @@ s32 MonkeyAct_Jump_8003F550(void) {
                     : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) t) / 4096 +
                           ((s16) t * 300) * (s16) t / 100;
         }
-        D_800B4DC8_curMonkey->moveTime = D_800B4DC8_curMonkey->moveTime + 1;
+        D_800B4DC8_curMonkey->actionTime = D_800B4DC8_curMonkey->actionTime + 1;
     } else {
         Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
         if (D_800B4DC8_curMonkey->action == 0x1D) {

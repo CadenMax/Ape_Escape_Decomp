@@ -32,7 +32,7 @@ void Monkey_SolveJump_800364DC(void) {
     D_800B4DC8_curMonkey->dir.vx = -v.vx + D_800B4DC8_curMonkey->dest.vx;
     D_800B4DC8_curMonkey->dir.vy = 0;
     D_800B4DC8_curMonkey->dir.vz = D_800B4DC8_curMonkey->dest.vz - v.vz;
-    D_800B4DC8_curMonkey->moveTime = 0;
+    D_800B4DC8_curMonkey->actionTime = 0;
     Monkey_RestartAnim_800331D0();
     D_800B4DC8_curMonkey->jumpStart.vx = D_800B4DC8_curMonkey->posX;
     D_800B4DC8_curMonkey->jumpStart.vy = D_800B4DC8_curMonkey->posY;
@@ -64,7 +64,7 @@ void Monkey_SolveJump_800364DC(void) {
         }
     }
     if (a >= 0x3EA) {
-        D_800B4DC8_curMonkey->moveLen = 30;
+        D_800B4DC8_curMonkey->actionLen = 30;
         D_800B4DC8_curMonkey->jumpVel.vz = 0;
         D_800B4DC8_curMonkey->jumpVel.vx = 0;
         D_800B4DC8_curMonkey->jumpVel.vy = -((dy + 0xA8C) << 12) / 30;
@@ -88,7 +88,7 @@ void Monkey_SolveJump_800364DC(void) {
             D_800B4DC8_curMonkey->jumpVel.vx *= k;
             D_800B4DC8_curMonkey->jumpVel.vz *= k;
             D_800B4DC8_curMonkey->jumpVel.vy = -(func_800303E0(p * q) << 12);
-            D_800B4DC8_curMonkey->moveLen = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
+            D_800B4DC8_curMonkey->actionLen = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
         }
     }
     Monkey_SpawnFootEffect_80038F20();

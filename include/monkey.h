@@ -57,7 +57,8 @@ typedef struct Monkey {
     u16 catchFlash;         // 0x90 capture-flash countdown
     s16 actionTimer;            // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
-    s16 moveTime;           // 0x96 frames spent in the current move
+    s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
+                            //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json)
     s16 lookTime;               // 0x98 frames left in a look hold (10-29); target checked every 8 frames
     s16 idleWait;               // 0x9A frames of idle (action 1) before the next look
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
@@ -87,7 +88,7 @@ typedef struct Monkey {
     s16 turnTotal;          // 0x122
     s16 bodyHitCooldown;        // 0x124 frames (120 after a hit or a fall) in which a contact of kind 3 (a type-3 pushing body) does not count as a hit; Monkey_CheckHit tests it only in action 2, idle/looking, or on a 0x8000 edge
     u16 hitKind;            // 0x126 last hit (8 = net -> caught, 0xB = attack)
-    u16 moveLen;            // 0x128 length of the current move
+    u16 actionLen;          // 0x128 length of the current action in frames (jump duration, 0xC for attacks; see actionTime)
     u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
@@ -138,7 +139,7 @@ typedef struct Monkey {
                             // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json).
                             // One union because the flag bits (>= 0x10000) are read and written as the whole word
     } flags;                // 0x248
-    u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
+    u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over actionLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
 } Monkey;
 
 // One node of the monkey route graph: an entry of D_800B4DC0_monkeyNodes

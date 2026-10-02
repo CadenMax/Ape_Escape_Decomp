@@ -5,8 +5,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_StartDashStop_80036194(void);
 
 void MonkeyAct_DashBrake_8003FC28(void) {
-    D_800B4DC8_curMonkey->moveTime++;
-    if (D_800B4DC8_curMonkey->moveTime < D_800B4DC8_curMonkey->moveLen) {
+    D_800B4DC8_curMonkey->actionTime++;
+    if (D_800B4DC8_curMonkey->actionTime < D_800B4DC8_curMonkey->actionLen) {
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }

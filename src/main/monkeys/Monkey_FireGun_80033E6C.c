@@ -90,7 +90,7 @@ void Monkey_FireGun_80033E6C(s16 kind) {
         func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
     if ((kind == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (kind == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
-        D_800B4DC8_curMonkey->moveTime++;
+        D_800B4DC8_curMonkey->actionTime++;
         if (kind == 5) {
             j = 2;
             vel.vx = vel.vx * 180 / 100;

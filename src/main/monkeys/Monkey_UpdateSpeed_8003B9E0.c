@@ -36,15 +36,15 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
     }
     m1 = D_800B4DC8_curMonkey;
     if (m1->flags2 & 1) {
-        m1->moveTime++;
-        n1 = m1->moveLen;
-        if (m1->moveTime >= n1) {
+        m1->actionTime++;
+        n1 = m1->actionLen;
+        if (m1->actionTime >= n1) {
             spd = D_800B4DB0_monParams[m1->id].speed2;
-            m1->moveLen = 0;
-            m1->moveTime = 0;
+            m1->actionLen = 0;
+            m1->actionTime = 0;
             m1->flags2 &= ~1;
         } else {
-            d = n1 - m1->moveTime;
+            d = n1 - m1->actionTime;
             d = d * d;
             nn = n1 * n1;
             spd = D_800B4DB0_monParams[m1->id].speed2 + D_800B4DB0_monParams[m1->id].speed2 * (d << 2) / nn;
@@ -63,15 +63,15 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
     }
     if (m1->action == 0x3D) {
         spd = D_800B4DB0_monParams[m1->id].speed2 * 6;
-        x = D_800B4DB0_monParams[m1->id].speed2 * 2 + m1->moveTime * 3;
+        x = D_800B4DB0_monParams[m1->id].speed2 * 2 + m1->actionTime * 3;
         if (x < spd) {
             spd = x;
         }
         goto apply;
     }
     if (m1->action == 0x3E) {
-        n2 = m1->moveTime - 10;
-        spd = (m1->moveLen - n2) * D_800B4DB0_monParams[m1->id].speed2 / m1->moveLen;
+        n2 = m1->actionTime - 10;
+        spd = (m1->actionLen - n2) * D_800B4DB0_monParams[m1->id].speed2 / m1->actionLen;
         goto apply;
     }
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {

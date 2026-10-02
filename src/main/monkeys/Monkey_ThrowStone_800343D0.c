@@ -9,7 +9,7 @@ void Monkey_ThrowStone_800343D0(void) {
     Monkey *m;
 
     m = D_800B4DC8_curMonkey;
-    m->moveTime = (u16) (m->moveTime + 1);
+    m->actionTime = (u16) (m->actionTime + 1);
     Monkey_SpawnWeapon_80033CEC(7);
     Monkey_QueueVoice_80033764(0x48, 2);
     m = D_800B4DC8_curMonkey;

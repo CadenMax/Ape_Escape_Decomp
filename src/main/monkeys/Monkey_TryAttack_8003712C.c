@@ -53,8 +53,8 @@ s32 Monkey_TryAttack_8003712C(s16 slot) {
         if (Monkey_IsFlying_800339EC() == 0) {
             D_800B4DC8_curMonkey->action = cfg->action;
             if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) == 0) {
-                D_800B4DC8_curMonkey->moveTime = 0;
-                D_800B4DC8_curMonkey->moveLen = 0xC;
+                D_800B4DC8_curMonkey->actionTime = 0;
+                D_800B4DC8_curMonkey->actionLen = 0xC;
             }
             Monkey_RestartAnim_800331D0();
             if (slot == 0 || slot == 5) {
