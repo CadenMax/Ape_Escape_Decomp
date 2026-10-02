@@ -2,9 +2,9 @@
 #include "textcursor.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 message;                        // index into D_8013B4CC_messages; negative ends the list
+    s16 x;                              // line x
+    s16 y;                              // line y
 } TriEntry;
 
 extern TextCursor D_8013B9D8_textCursor;
@@ -19,18 +19,18 @@ extern void Briefing_DrawText_80139660(void *);
 // 7 "COMPLETED", 8 "Beat the best time.", 9 "-RULE-", 10 "First to goal wins,",
 // 11 "Go catch Specter.", 12 "Monkey", 13 "Specter Coin".
 void Briefing_DrawLines_8013912C(TriEntry *lines, s32 n) {
-    if ((n > 0) && (lines[0].unk0 >= 0)) {
-        D_8013B9D8_textCursor.x = lines[0].unk2;
-        D_8013B9D8_textCursor.y = lines[0].unk4;
-        Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[0].unk0));
-        if ((n >= 2) && (lines[1].unk0 >= 0)) {
-            D_8013B9D8_textCursor.x = lines[1].unk2;
-            D_8013B9D8_textCursor.y = lines[1].unk4;
-            Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[1].unk0));
-            if ((n >= 3) && (lines[2].unk0 >= 0)) {
-                D_8013B9D8_textCursor.x = lines[2].unk2;
-                D_8013B9D8_textCursor.y = lines[2].unk4;
-                Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[2].unk0));
+    if ((n > 0) && (lines[0].message >= 0)) {
+        D_8013B9D8_textCursor.x = lines[0].x;
+        D_8013B9D8_textCursor.y = lines[0].y;
+        Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[0].message));
+        if ((n >= 2) && (lines[1].message >= 0)) {
+            D_8013B9D8_textCursor.x = lines[1].x;
+            D_8013B9D8_textCursor.y = lines[1].y;
+            Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[1].message));
+            if ((n >= 3) && (lines[2].message >= 0)) {
+                D_8013B9D8_textCursor.x = lines[2].x;
+                D_8013B9D8_textCursor.y = lines[2].y;
+                Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[2].message));
             }
         }
     }

@@ -40,7 +40,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0xA];
-    s16 unkA;
+    s16 lastLevel;                      // MemCard_SlotLastLevel_801399FC(slot); -1 = empty slot
     u8 unkC[0x78 - 0xC];
 } Entry;
 
@@ -100,7 +100,7 @@ s32 MemCard_DrawFileScreen_801388A4(void) {
         MemCard_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
     }
     for (i = 0; i < 4; i++) {
-        if (D_8013B238_slotInfo[i].unkA >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
+        if (D_8013B238_slotInfo[i].lastLevel >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
             P->len = 9;
             P->code = 0x2D;
             P->clut = D_8013AFD4_fileScreenTex[i + 0xB].clut;

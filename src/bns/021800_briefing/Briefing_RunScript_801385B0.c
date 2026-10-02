@@ -3,39 +3,39 @@
 #include "game.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // first frame of the animation
     u16 unk2;
 } Entry;
 
 typedef struct Obj {
     u8 pad0[0x5C];
-    u16 unk5C;
-    s16 unk5E;
+    u16 animFrame;                      // current animation frame
+    s16 anim;                           // current animation (index into anims)
     u8 pad60[0x70 - 0x60];
-    u16 unk70;
-    u16 unk72;
-    Entry *unk74;
-    u16 unk78;
-    u16 unk7A;
-    u16 unk7C;
-    u16 unk7E;
-    u16 unk80;
-    u16 unk82;
-    u16 unk84;
-    u16 unk86;
+    u16 loopAnim;                       // animation started when the current one ends; -1 holds
+    u16 flags;                          // bit 0 = active, bit 1 = half wireframe
+    Entry *anims;                       // {start, end} per animation
+    u16 dirToX;                         // facing lerp destination
+    u16 dirToY;                         // facing lerp destination y
+    u16 dirToZ;                         // facing lerp destination z
+    u16 dirSteps;                       // frames left in the facing lerp
+    u16 posToX;                         // position lerp destination
+    u16 posToY;                         // position lerp destination y
+    u16 posToZ;                         // position lerp destination z
+    u16 posSteps;                       // frames left in the position lerp
 } Obj;
 
 typedef struct Event {
-    u16 unk0;
-    u16 unk2;
+    u16 x;                              // text event x
+    u16 y;                              // text event y
     u16 unk4;
-    s8 unk6;
-    s8 unk7;
+    s8 type;                            // 0 = Briefing_DrawStageInfo, 2 = Briefing_DrawBanner (blinking), 1 = nothing
+    s8 enabled;                         // 1 = drawn (script op 0xC0), 0 = skipped, negative ends the list
 } Event;
 
 typedef struct Sys {
     u8 pad0[0x12E];
-    u16 unk12E;
+    u16 room;                           // Game.room seen through the +0x8000 alias
 } Sys;
 
 extern TextCursor D_8013B9D8_textCursor;
@@ -89,10 +89,10 @@ void Briefing_RunScript_801385B0(void) {
             case 3:
             case 4:
                 pc++;
-                D_8013B730_models[n].unk80 = *pc++;
-                D_8013B730_models[n].unk82 = *pc++;
-                D_8013B730_models[n].unk84 = *pc++;
-                D_8013B730_models[n].unk86 = *pc;
+                D_8013B730_models[n].posToX = *pc++;
+                D_8013B730_models[n].posToY = *pc++;
+                D_8013B730_models[n].posToZ = *pc++;
+                D_8013B730_models[n].posSteps = *pc;
                 break;
             case 17:
                 pc++;
@@ -126,24 +126,24 @@ void Briefing_RunScript_801385B0(void) {
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730_models[n].unk78 = *pc++;
-                D_8013B730_models[n].unk7A = *pc++;
-                D_8013B730_models[n].unk7C = *pc++;
-                D_8013B730_models[n].unk7E = *pc;
+                D_8013B730_models[n].dirToX = *pc++;
+                D_8013B730_models[n].dirToY = *pc++;
+                D_8013B730_models[n].dirToZ = *pc++;
+                D_8013B730_models[n].dirSteps = *pc;
             }
             break;
         case 0x0:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730_models[n].unk72 = *pc;
+                D_8013B730_models[n].flags = *pc;
             }
             break;
         case 0x140:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_8013B730_models[n].unk70 = *pc;
+                D_8013B730_models[n].loopAnim = *pc;
             }
             break;
         case 0x180:
@@ -151,9 +151,9 @@ void Briefing_RunScript_801385B0(void) {
             if (n < 5) if (n >= 0) {
                 pc++;
                 k = (s16)*pc;
-                D_8013B730_models[n].unk5E = k;
-                D_8013B730_models[n].unk5C = D_8013B730_models[n].unk74[k].unk0;
-                D_8013B730_models[n].unk70 = k;
+                D_8013B730_models[n].anim = k;
+                D_8013B730_models[n].animFrame = D_8013B730_models[n].anims[k].start;
+                D_8013B730_models[n].loopAnim = k;
             }
             break;
         case 0x1C0:
@@ -168,7 +168,7 @@ void Briefing_RunScript_801385B0(void) {
             break;
         case 0xC0:
             pc++;
-            D_8013AF24_textEvents[(s16)*pc].unk7 = 1;
+            D_8013AF24_textEvents[(s16)*pc].enabled = 1;
             break;
         case 0x240:
             D_8013B9D8_textCursor.loopPc = pc + 1;
@@ -247,13 +247,13 @@ done:
         D_8013B9D8_textCursor.target.vy += dy;
         D_8013B9D8_textCursor.target.vz += dz;
     }
-    for (e = D_8013AF24_textEvents; e->unk7 >= 0; e++) {
-        if ((u8)e->unk7 == 0) {
+    for (e = D_8013AF24_textEvents; e->enabled >= 0; e++) {
+        if ((u8)e->enabled == 0) {
             continue;
         }
-        D_8013B9D8_textCursor.x = e->unk0;
-        D_8013B9D8_textCursor.y = e->unk2;
-        switch (e->unk6) {
+        D_8013B9D8_textCursor.x = e->x;
+        D_8013B9D8_textCursor.y = e->y;
+        switch (e->type) {
         case 0:
             Briefing_DrawStageInfo_80139248();
             break;
@@ -262,7 +262,7 @@ done:
         case 2:
             if (D_800EC410_game.frame % 30 < 15) {
                 Briefing_DrawBanner_80139508();
-                if (D_800F4410_gameHi.unk12E != 0x13 && D_800F4410_gameHi.unk12E != 0x24 && D_800EC410_game.frame % 30 == 0) {
+                if (D_800F4410_gameHi.room != 0x13 && D_800F4410_gameHi.room != 0x24 && D_800EC410_game.frame % 30 == 0) {
                     Sound_PlaySE_800878D0(0xAF);
                 }
             }

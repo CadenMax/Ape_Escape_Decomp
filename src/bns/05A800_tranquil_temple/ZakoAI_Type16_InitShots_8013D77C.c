@@ -2,18 +2,18 @@
 
 typedef struct Thing {
     u8 unk00[0x10];
-    s8 unk10;
+    s8 timer;                           // frames left; 0 = free slot
     s8 unk11;
-    s8 unk12;
+    s8 owner;                           // D_800E6A20_zako slot of the throwing zako (-1 = none)
     s8 unk13;
 } Thing;
 
 typedef struct Obj {
     u8 unk00[0x5C];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C object header animFrame
     s16 unk5E;
     s16 unk60;
-    s16 unk62;
+    s16 dirY;                           // 0x62 object header dir.vy (zako.h:32 SVECTOR dir); zeroed here, Matrix_FromDirXZ_80014824 reads only dir[0]/dir[2]
     s16 unk64;
     s16 unk66;
 } Obj;
@@ -39,14 +39,14 @@ void ZakoAI_Type16_InitShots_8013D77C(void) {
         D_8013F8B0_type16ShotCount = 0x20;
     }
     for (i = D_8013F8B0_type16ShotCount - 1; i >= 0; i--) {
-        D_8013F8B4_type16Shots[i].unk10 = 0;
+        D_8013F8B4_type16Shots[i].timer = 0;
         D_8013F8B4_type16Shots[i].unk11 = 0;
-        D_8013F8B4_type16Shots[i].unk12 = -1;
+        D_8013F8B4_type16Shots[i].owner = -1;
     }
     Zako_LoadModel_80052058(&D_8013F8B8_type16ShotModel, 0x6D);
     Zako_LoadAnims_800520C8(&D_8013F8B8_type16ShotModel, 0x6D);
-    D_8013F8B8_type16ShotModel.unk5C = 0;
+    D_8013F8B8_type16ShotModel.animFrame = 0;
     D_8013F8B8_type16ShotModel.unk66 = 3;
-    D_8013F8B8_type16ShotModel.unk62 = 0;
+    D_8013F8B8_type16ShotModel.dirY = 0;
     Zako_AddFrameHook_800575A8(ZakoAI_Type16_UpdateShots_8013DAFC);
 }

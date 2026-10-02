@@ -3,7 +3,7 @@
 
 typedef struct SubEntry {
     s16 unk0;
-    u16 unk2;
+    u16 end;                            // Zako.animTable entry: last frame
 } SubEntry;
 
 extern void ZakoAI_Type14_Init_8013EE80();
@@ -38,7 +38,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
         ZakoAI_Type14_Orbit_8013EFE4(z);
         return;
     case 2:
-        end = ((SubEntry *)z->animTable)[z->anim].unk2;
+        end = ((SubEntry *)z->animTable)[z->anim].end;
         if (z->animFrame == end) {
             z->unk8F = z->unk8F + 1;
             z->animFrame = end - 1;

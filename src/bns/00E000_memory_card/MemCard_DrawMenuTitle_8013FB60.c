@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u8  unk4[0x20];
+    s16 x;                              // row x (MemCard_DrawText_80136000 x; -1 centres)
+    s16 y;                              // row y (MemCard_DrawText_80136000 y)
+    u8  text[0x20];                     // row text in the module glyph encoding
 } Elem;
 
 extern void MemCard_DrawText_80136000(void *, s16, s16, s32);
@@ -17,15 +17,15 @@ s32 MemCard_DrawMenuTitle_8013FB60(s32 menu) {
     Elem *e;
 
     MemCard_DrawText_80136000(&D_801414AC_menuTitles[menu * 0x24],
-                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].unk0,
-                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].unk2, 1);
+                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].x,
+                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].y, 1);
 
     switch (menu) {
     case 0:
         p = D_80141518_pocketSubtitle;
         e = (Elem *)(p - 4);
-        MemCard_DrawText_80136000(p, e->unk0, e->unk2, 0);
-        MemCard_DrawText_80136000(p + 0x24, e[1].unk0, e[1].unk2, 0);
+        MemCard_DrawText_80136000(p, e->x, e->y, 0);
+        MemCard_DrawText_80136000(p + 0x24, e[1].x, e[1].y, 0);
         break;
     case 1: {
         u8 *q;
@@ -33,7 +33,7 @@ s32 MemCard_DrawMenuTitle_8013FB60(s32 menu) {
 
         q = D_80141560_cardSubtitle;
         f = (Elem *)(q - 0x4C);
-        MemCard_DrawText_80136000(q, f[2].unk0, f[2].unk2, 0);
+        MemCard_DrawText_80136000(q, f[2].x, f[2].y, 0);
         break;
     }
     case 2: {
@@ -42,7 +42,7 @@ s32 MemCard_DrawMenuTitle_8013FB60(s32 menu) {
 
         r = D_80141584_monkeyBookSubtitle;
         g = (Elem *)(r - 0x70);
-        MemCard_DrawText_80136000(r, g[3].unk0, g[3].unk2, 0);
+        MemCard_DrawText_80136000(r, g[3].x, g[3].y, 0);
         break;
     }
     }

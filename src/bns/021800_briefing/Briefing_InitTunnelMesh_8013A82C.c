@@ -3,7 +3,7 @@
 typedef struct {
     s16 x;
     s16 y;
-    s32 unk4;
+    s32 rgb;                            // point colour (PolyG4 colour word)
 } Particle;
 
 extern void *Mem_Smalloc_8008C17C(int);
@@ -27,7 +27,7 @@ void Briefing_InitTunnelMesh_8013A82C(void) {
             r = (i * i * 300) / 144;
             p->x = ((func_8002FC40(ang) * r) >> 12) + 0xC0;
             p->y = ((func_8002FB70(ang) * r) >> 12) + 0x78;
-            p->unk4 = 0;
+            p->rgb = 0;
             ang += 0x100;
             p++;
         }

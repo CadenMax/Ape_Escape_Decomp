@@ -1,10 +1,10 @@
 #include "ctx.h"
 
 typedef struct Unk800F5AC0 {
-    u16 unk0;
-    u16 unk2;
-    void *unk4;
-    void *unk8;
+    u16 state;                          // 0 closed, 1 sliding in, 2 text shown (Step jumps cursor to the next 0x00/0x0F glyph in one call), 3 waiting at a 0x0F page break, 4 end of text, 5 sliding out
+    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of func_8008DAB0)
+    void *cursor;                       // text pointer: Step's read position, the end of the text DrawText draws
+    void *pageStart;                    // text pointer: first glyph of the current page
 } Unk800F5AC0;
 
 extern Unk800F5AC0 D_800F5AC0_msgWin;
@@ -19,9 +19,9 @@ void MsgWin_DrawText_8008E060(void) {
     s32 val;
 
     Text_SetPos_8008DE90(0x20, 0x28);
-    p = D_800F5AC0_msgWin.unk8;
-    end = D_800F5AC0_msgWin.unk4;
-    val = D_800F5AC0_msgWin.unk2;
+    p = D_800F5AC0_msgWin.pageStart;
+    end = D_800F5AC0_msgWin.cursor;
+    val = D_800F5AC0_msgWin.clutY;
     for (;;) {
         if (p >= end) {
             return;

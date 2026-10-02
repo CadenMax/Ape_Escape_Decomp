@@ -13,16 +13,16 @@ typedef struct {
 } Prim;
 
 typedef struct Unk800F5AC0 {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u8 *unk4;
-    u8 *unk8;
+    u8 state;                           // 0 closed, 1 sliding in, 2 text shown (Step jumps cursor to the next 0x00/0x0F glyph in one call), 3 waiting at a 0x0F page break, 4 end of text, 5 sliding out
+    u8 blink;                           // frame counter in state 3; the page-break prompt glyph 0x104 is drawn while bit 3 is clear
+    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of func_8008DAB0)
+    u8 *cursor;                         // text pointer: Step's read position, the end of the text DrawText draws
+    u8 *pageStart;                      // text pointer: first glyph of the current page
     u8 padC[4];
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u8 unk16;
+    u16 slide;                          // slide-in/out amount: 0x80, halved every frame; shifts the frame x
+    u16 delay;                          // countdown gating Step's glyph read after the page is revealed: --delay != 0 returns; reset to 1 (0xD after two 0x0D glyphs in a row, which the skip-to-page-end loop probably never lets happen)
+    u16 lastGlyph;                      // the glyph processed last
+    u8 hasText;                         // 1 once MsgWin_SetText gave it text; sliding in only finishes into state 2 when set
 } Unk800F5AC0;
 
 extern Unk800F5AC0 D_800F5AC0_msgWin;
@@ -43,19 +43,19 @@ void MsgWin_DrawFrame_8008E31C(void) {
     u32 v;
 
     x = 0x10;
-    if ((D_800F5AC0_msgWin.unk10 >>= 1), D_800F5AC0_msgWin.unk0 == 1) {
-        if (D_800F5AC0_msgWin.unk10 < 2) {
-            if (D_800F5AC0_msgWin.unk16 != 0) {
-                D_800F5AC0_msgWin.unk0 = 2;
+    if ((D_800F5AC0_msgWin.slide >>= 1), D_800F5AC0_msgWin.state == 1) {
+        if (D_800F5AC0_msgWin.slide < 2) {
+            if (D_800F5AC0_msgWin.hasText != 0) {
+                D_800F5AC0_msgWin.state = 2;
             }
         }
-        x -= D_800F5AC0_msgWin.unk10 * 2;
+        x -= D_800F5AC0_msgWin.slide * 2;
     }
-    if (D_800F5AC0_msgWin.unk0 == 5) {
-        if (D_800F5AC0_msgWin.unk10 < 2) {
-            D_800F5AC0_msgWin.unk0 = 0;
+    if (D_800F5AC0_msgWin.state == 5) {
+        if (D_800F5AC0_msgWin.slide < 2) {
+            D_800F5AC0_msgWin.state = 0;
         }
-        x -= 0x80 / (D_800F5AC0_msgWin.unk10 + 1);
+        x -= 0x80 / (D_800F5AC0_msgWin.slide + 1);
     }
     y = 0x18;
     v = D_800EC410_game.frame;

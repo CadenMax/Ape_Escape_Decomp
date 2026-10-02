@@ -24,16 +24,16 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    s16 unk0;
+    s16 file0;                          // file id of load-list entry 0
     u8 pad2[0xE];
-    s16 unk10;
+    s16 file2;                          // file id of load-list entry 2
 } Unk8013AEE4;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 bronzeTime;                     // rank time [0] (Bronze)
+    s16 silverTime;                     // rank time [1] (Silver)
+    s16 goldTime;                       // rank time [2] (Gold)
+    s16 ultraTime;                      // fourth time, the 'Ultra time'
 } Range;
 
 extern Unk8 D_8013AE30_clearRect;
@@ -103,8 +103,8 @@ s32 Briefing_Screen_801375B4(void) {
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
-        D_8013AEE4_screenLoadList.unk0 = 0x1B;
-        D_8013AEE4_screenLoadList.unk10 = 0x26;
+        D_8013AEE4_screenLoadList.file0 = 0x1B;
+        D_8013AEE4_screenLoadList.file2 = 0x26;
         D_8013B9D8_textCursor.pc = (u16 *)D_8013B1D0_scriptRace;
         break;
     case 0x2D:
@@ -114,7 +114,7 @@ s32 Briefing_Screen_801375B4(void) {
         if (D_800EC410_game.gameMode == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_textCursor.pc = (u16 *)D_8013B090_script;
         } else {
-            D_8013AEE4_screenLoadList.unk10 = 0x27;
+            D_8013AEE4_screenLoadList.file2 = 0x27;
             D_8013B9D8_textCursor.pc = (u16 *)D_8013B130_scriptNotCleared;
         }
         break;
@@ -142,16 +142,16 @@ s32 Briefing_Screen_801375B4(void) {
         a = Room_Level_80010CC0(D_800EC410_game.room);
         r = TimeAttack_RankTimes_80097F40(a);
         func_80097DEC(a, (void *)0x1F800000);
-        D_800EC410_game.nextRankTime = r->unk0;
+        D_800EC410_game.nextRankTime = r->bronzeTime;
         v = *(s32 *)0x1F800000;
         if (v != -1) {
-            if (r->unk4 >= v) {
+            if (r->goldTime >= v) {
                 D_800EC410_game.nextRankTime = -1;
-                D_800EC410_game.ultraTime = r->unk6;
-            } else if (r->unk2 >= v) {
-                D_800EC410_game.nextRankTime = r->unk4;
-            } else if (r->unk0 >= v) {
-                D_800EC410_game.nextRankTime = r->unk2;
+                D_800EC410_game.ultraTime = r->ultraTime;
+            } else if (r->silverTime >= v) {
+                D_800EC410_game.nextRankTime = r->goldTime;
+            } else if (r->bronzeTime >= v) {
+                D_800EC410_game.nextRankTime = r->silverTime;
             }
         }
     } else {

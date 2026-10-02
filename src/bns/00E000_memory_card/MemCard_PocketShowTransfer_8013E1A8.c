@@ -2,13 +2,13 @@
 
 typedef struct UnkStruct8013E1A8 {
     char unk0[0x110];
-    s32 unk110;
-    s32 unk114;
-    s32 unk118;
-    s32 unk11C;
-    s32 unk120;
+    s32 lives;                          // PKT count added to Game.lives on item transfer
+    s32 slingAmmoGuided;                // PocketStation count moved into Gadgets.slingAmmoGuided
+    s32 slingAmmoFlash;                 // PocketStation count moved into Gadgets.slingAmmoFlash
+    s32 slingGuidedMax;                 // PocketStation count moved into Game.slingGuidedMax
+    s32 slingFlashMax;                  // PocketStation count moved into Game.slingFlashMax; the reset loop zeroes +0x110..+0x120 from here down
     s32 unk124;
-    s32 unk128;
+    s32 monkeysCaught;                  // total monkeys caught (D_8013F614_counts[0] = Save_TotalMonkeysCaught_80096390(0)), sent to the PocketStation
 } UnkStruct8013E1A8;
 
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
@@ -26,8 +26,8 @@ s32 MemCard_PocketShowTransfer_8013E1A8(s32 reset) {
     s32 i;
 
     if (reset != 0) {
-        p = &D_800E394C_cardPocketImage->unk120;
-        D_800E394C_cardPocketImage->unk128 = D_8013F614_counts;
+        p = &D_800E394C_cardPocketImage->slingFlashMax;
+        D_800E394C_cardPocketImage->monkeysCaught = D_8013F614_counts;
         for (i = 4; i >= 0; i--) {
             *p-- = 0;
         }

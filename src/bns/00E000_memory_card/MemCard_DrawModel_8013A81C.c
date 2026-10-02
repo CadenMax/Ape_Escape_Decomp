@@ -3,10 +3,10 @@
 
 typedef struct {
     u8  pad_00[0x3C4];
-    s16 unk_3C4;
-    s16 unk_3C6;
+    s16 clutOffset;                     // scratchpad draw block +0x3C4
+    s16 uvOffset;                       // scratchpad draw block +0x3C6
     u8  pad_3C8[0x2C];
-    u8  unk_3F4;
+    u8  emitFlags;                      // scratchpad draw block +0x3F4
 } Scratch;
 
 extern VECTOR D_8013ADF8_modelScale;
@@ -33,9 +33,9 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *rot, Model *model, s32 light
     CVECTOR *colors;
     CVECTOR *dst = (CVECTOR *)0x1F800000;
 
-    sp->unk_3F4 = 0;
-    sp->unk_3C6 = 0;
-    sp->unk_3C4 = 0;
+    sp->emitFlags = 0;
+    sp->uvOffset = 0;
+    sp->clutOffset = 0;
     Matrix_Identity_8004639C(&m);
     func_80030BF0(rot, &m);
     scale = D_8013ADF8_modelScale;

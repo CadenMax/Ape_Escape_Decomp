@@ -15,7 +15,7 @@ typedef struct {
 
 typedef struct {
     s32 pad[242];
-    s32 unk3C8;
+    s32 drawMode;                       // Model_DrawScreen mode: 0 model colours, 1 colours / 4 (greyed out)
 } ScratchPad7F644;
 
 extern Struct800BF034 D_800BF034_pause;
@@ -101,9 +101,9 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
     }
 
     if (Pause_ButtonEnabled_800820C4(button) != 0) {
-        scr->unk3C8 = 0;
+        scr->drawMode = 0;
     } else {
-        scr->unk3C8 = 1;
+        scr->drawMode = 1;
         rot.x = 0;
         rot.y = 0;
         rot.z = 0;

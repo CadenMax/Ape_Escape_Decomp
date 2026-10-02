@@ -2,8 +2,8 @@
 #include "gadget.h"
 
 typedef struct Unk800B2314 {
-    s16 unk0;
-    s16 unk2;
+    s16 x;                              // centre x of gadget button slot i (the 32x32 button sprites are drawn at x - 0x10)
+    s16 y;                              // centre y of gadget button slot i (sprites drawn at y - 0x10)
 } Unk800B2314;
 
 extern s8 D_800EC392_heldGadget;
@@ -21,8 +21,8 @@ void Hud_ResetGadgetCursor_80081A10(void) {
     y = 0x48;
     for (i = 0; i < 4; i++) {
         if (D_800F51E0_gadgets.buttons[i] == id) {
-            x = D_800B2314_hudGadgetPos[i].unk0 - 0x18;
-            y = D_800B2314_hudGadgetPos[i].unk2 - 0x17;
+            x = D_800B2314_hudGadgetPos[i].x - 0x18;
+            y = D_800B2314_hudGadgetPos[i].y - 0x17;
             break;
         }
     }

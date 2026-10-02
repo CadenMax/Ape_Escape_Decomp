@@ -9,9 +9,9 @@ typedef struct Unk8 {
 
 typedef struct {
     u8 pad0[8];
-    u16 unk8;
+    u16 file1;                          // file id of load-list entry 1 (plus the era offset)
     u8 padA[6];
-    u16 unk10;
+    u16 file2;                          // file id of load-list entry 2 (plus the era offset)
 } Unk8013AF04;
 
 extern Unk8 D_8013AE30_clearRect;
@@ -95,8 +95,8 @@ s32 Briefing_Intro_80136A1C(void) {
         D_8013B9D8_textCursor.unk48 = 1;
         break;
     }
-    D_8013AF04_introLoadList.unk8 += n;
-    D_8013AF04_introLoadList.unk10 += n;
+    D_8013AF04_introLoadList.file1 += n;
+    D_8013AF04_introLoadList.file2 += n;
     Load_StartList_80011194(&D_8013AF04_introLoadList);
     D_8013B9D8_textCursor.clut = 0x3FDF;
     D_8013B9D8_textCursor.tpage = 6;

@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
@@ -44,7 +44,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         z->collFlags = -0x7DFD;
         z->state = 1;
         z->anim = 0;
-        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        z->animFrame = ((Entry *)z->animTable)[0].start;
         Zako_DisableCollision_80051E54(z);
         Zako_WarpToPathPoint_80058658(z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
@@ -73,7 +73,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         }
         break;
     case 3:
-        if (z->animFrame == ((Entry *)z->animTable)[z->anim].unk0) {
+        if (z->animFrame == ((Entry *)z->animTable)[z->anim].start) {
             Obj_PlaySE_80055424(z, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
         }
         Zako_SetForwardVel_80056220(z, 0x28);
@@ -81,7 +81,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_IsOutsideArea_80055390(z, -0x1F4) != 0) {
             z->state = 4;
             z->anim = 1;
-            z->animFrame = ((Entry *)z->animTable)[1].unk0;
+            z->animFrame = ((Entry *)z->animTable)[1].start;
             Obj_PlaySE_80055424(z, 0x98);
             z->unkA8 = 0x140;
         }
@@ -95,10 +95,10 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
             Zako_SetForwardVel_80056220(z, z->unkA8 >> 3);
             Zako_WalkOnGround_80056364(z, 0x64);
         }
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            z->animFrame = ((Entry *)z->animTable)[0].start;
             ZakoAI_Type4A_AimHeading_8013D2B0(z);
             z->dir.vx = func_8002FC40(z->heading);
             z->dir.vz = func_8002FB70(z->heading);

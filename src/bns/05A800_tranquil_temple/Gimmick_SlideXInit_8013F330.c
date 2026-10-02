@@ -5,13 +5,13 @@
 
 typedef struct Cmd {
     s16 unk00; // 0x00
-    s16 unk02; // 0x02
-    s16 unk04; // 0x04
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 sliding, 2 done
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk06; // 0x06
-    s16 unk08; // 0x08
-    u16 unk0A; // 0x0A
-    s16 unk0C; // 0x0C
-    u16 unk0E; // 0x0E
+    s16 watchEntry;                     // spawn entry whose state 1 starts the slide
+    u16 scale;                          // x per unit of the slide counter
+    s16 step;                           // slide counter increase per frame
+    u16 limit;                          // slide counter end value
 } Cmd;
 
 extern Game D_800EC410_game;
@@ -23,17 +23,17 @@ s32 Gimmick_SlideXInit_8013F330(Cmd *g) {
     s32 idx;
     u16 x;
 
-    obj = &D_800EC410_game.roomObjs[g->unk04];
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    trigger = &D_800EC410_game.spawnEntries[g->unk08];
+    trigger = &D_800EC410_game.spawnEntries[g->watchEntry];
     if (trigger->state == 0) {
-        g->unk02 = 0;
+        g->state = 0;
         g->unk06 = 0;
         obj->baseX = obj->x;
     } else {
         g->unk06 = 0;
-        g->unk02 = 2;
-        x = obj->x + (g->unk0A * g->unk0E);
+        g->state = 2;
+        x = obj->x + (g->scale * g->limit);
         idx = obj->model;
         obj->x = x;
         if (idx >= 0) {

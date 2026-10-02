@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad[0x110];
-    s32 unk110[7];
+    s32 counts[7];                      // PocketStation counts (same layout as D_800E1A50 = card buffer +0x110): [0] lives, [1] slingAmmoGuided, [2] slingAmmoFlash, [3] slingGuidedMax, [4] slingFlashMax, [5] unknown (copied through), [6] monkeys caught
 } Unk394C;
 
 extern s16 D_8013AF7E_state;
@@ -40,7 +40,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
     case 32:
         q = D_800E1A50;
         u = D_800E394C_cardPocketImage;
-        p = u->unk110;
+        p = u->counts;
         if (D_8013F2B8_transferRow == 0) {
             D_8013F620 = 0;
             for (i = 0; i < 6; i++) {
@@ -100,7 +100,7 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614_counts[6] = q[6]; D_8013F614_counts[
             D_800F51E0_gadgets.slingAmmoGuided += D_8013F62C_countDeltas[5];
         }
         u = D_800E394C_cardPocketImage;
-        p = u->unk110;
+        p = u->counts;
         do {
         for (i = 0; i < 7; i++) {
             D_800E1A50[i] = p[i];

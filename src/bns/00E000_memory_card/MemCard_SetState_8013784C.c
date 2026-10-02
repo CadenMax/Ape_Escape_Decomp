@@ -2,22 +2,22 @@
 #include "card.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    u8 unk10[0x10];
-    u8 unk20[0x10];
-    u8 unk30[0x10];
-    u8 unk40[0x10];
-    u8 unk50[8];
-    u8 unk58[8];
-    u8 unk60[8];
-    u8 unk68[8];
-    u8 unk70[8];
+    s16 monkeysCaught;                  // sum of the slot's monkeysCaught[0..24]
+    s16 coins;                          // slot coin count (MemCard_SlotCoinCount_801377F8)
+    s16 monkeyTotal;                    // 0xCC = 204, the total drawn after the caught count
+    s16 coinTotal;                      // 0x3C = 60, the total drawn after the coin count
+    s16 completion;                     // Save_CompletionScore_8009824C result in tenths of a percent (1000 = 100%)
+    s16 lastLevel;                      // MemCard_SlotLastLevel_801399FC(slot); -1 = empty slot
+    s32 gadgetsOwned;                   // copy of CardSlot.gadgetsOwned
+    u8 monkeysLine[0x10];               // text 'caught/204'; the total shows as 0x7F x3 ('???') while slot.levelStatus[0x18] is 0
+    u8 coinsLine[0x10];                 // text 'coins/60'; the total shows as 0x7F x3 ('???') while slot.levelStatus[0x18] is 0
+    u8 energyChipsText[0x10];           // 0x8C + two digits of the slot's energy chips
+    u8 livesText[0x10];                 // 0x8C + two digits of the slot's lives - 1
+    u8 monkeysCaughtText[8];            // digits of monkeysCaught
+    u8 coinsText[8];                    // digits of coins
+    u8 monkeyTotalText[8];              // digits of monkeyTotal ('204')
+    u8 coinTotalText[8];                // digits of coinTotal (' 60')
+    u8 completionText[8];               // completion as 'dd.d%' or '100%'
 } Entry;
 
 extern s16 D_8013AF7E_state;
@@ -69,76 +69,76 @@ s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
     case 11:
         D_8013AF82_yesNoCursor = 0;
         for (i = 0; i < 4; i++) {
-            D_8013B238_slotInfo[i].unk4 = 0xCC;
-            D_8013B238_slotInfo[i].unk6 = 0x3C;
-            D_8013B238_slotInfo[i].unk0 = 0;
-            D_8013B238_slotInfo[i].unkA = -1;
+            D_8013B238_slotInfo[i].monkeyTotal = 0xCC;
+            D_8013B238_slotInfo[i].coinTotal = 0x3C;
+            D_8013B238_slotInfo[i].monkeysCaught = 0;
+            D_8013B238_slotInfo[i].lastLevel = -1;
             if (D_800E1940_cardFile.slot[i].room >= 0) {
-                D_8013B238_slotInfo[i].unkA = MemCard_SlotLastLevel_801399FC(i);
+                D_8013B238_slotInfo[i].lastLevel = MemCard_SlotLastLevel_801399FC(i);
                 MemCard_LoadSlotPicture_8013A490(i, D_800E1940_cardFile.slot[i].room);
             }
             for (j = 0; j < 25; j++) {
-                D_8013B238_slotInfo[i].unk0 += D_800E1940_cardFile.slot[i].monkeysCaught[j];
+                D_8013B238_slotInfo[i].monkeysCaught += D_800E1940_cardFile.slot[i].monkeysCaught[j];
             }
-            D_8013B238_slotInfo[i].unk2 = MemCard_SlotCoinCount_801377F8(D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
+            D_8013B238_slotInfo[i].coins = MemCard_SlotCoinCount_801377F8(D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
             v = Save_CompletionScore_8009824C(&D_800E1940_cardFile.slot[i].room);
-            D_8013B238_slotInfo[i].unk8 = v;
+            D_8013B238_slotInfo[i].completion = v;
             if (v == 1000) {
-                D_8013B238_slotInfo[i].unk70[0] = 0x6B;
-                D_8013B238_slotInfo[i].unk70[1] = 0x6A;
-                D_8013B238_slotInfo[i].unk70[2] = 0x6A;
-                D_8013B238_slotInfo[i].unk70[3] = 0xBC;
-                D_8013B238_slotInfo[i].unk70[4] = 0;
+                D_8013B238_slotInfo[i].completionText[0] = 0x6B;
+                D_8013B238_slotInfo[i].completionText[1] = 0x6A;
+                D_8013B238_slotInfo[i].completionText[2] = 0x6A;
+                D_8013B238_slotInfo[i].completionText[3] = 0xBC;
+                D_8013B238_slotInfo[i].completionText[4] = 0;
             } else {
-                MemCard_FormatNumber_80137C9C(v, D_8013B238_slotInfo[i].unk70);
-                if (D_8013B238_slotInfo[i].unk70[0] == 0xEF && D_8013B238_slotInfo[i].unk70[1] == D_8013B238_slotInfo[i].unk70[0]) {
-                    D_8013B238_slotInfo[i].unk70[1] = 0x6A;
+                MemCard_FormatNumber_80137C9C(v, D_8013B238_slotInfo[i].completionText);
+                if (D_8013B238_slotInfo[i].completionText[0] == 0xEF && D_8013B238_slotInfo[i].completionText[1] == D_8013B238_slotInfo[i].completionText[0]) {
+                    D_8013B238_slotInfo[i].completionText[1] = 0x6A;
                 }
-                { u8 t = D_8013B238_slotInfo[i].unk70[2];
-                D_8013B238_slotInfo[i].unk70[2] = 0xAC;
-                D_8013B238_slotInfo[i].unk70[4] = 0xBC;
-                D_8013B238_slotInfo[i].unk70[5] = 0;
-                D_8013B238_slotInfo[i].unk70[3] = t; }
+                { u8 t = D_8013B238_slotInfo[i].completionText[2];
+                D_8013B238_slotInfo[i].completionText[2] = 0xAC;
+                D_8013B238_slotInfo[i].completionText[4] = 0xBC;
+                D_8013B238_slotInfo[i].completionText[5] = 0;
+                D_8013B238_slotInfo[i].completionText[3] = t; }
             }
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk0, D_8013B238_slotInfo[i].unk50);
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk4, D_8013B238_slotInfo[i].unk60);
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk2, D_8013B238_slotInfo[i].unk58);
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk6, D_8013B238_slotInfo[i].unk68);
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk0, D_8013B238_slotInfo[i].unk10);
-            D_8013B238_slotInfo[i].unk10[3] = 0x8D;
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysCaughtText);
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeyTotal, D_8013B238_slotInfo[i].monkeyTotalText);
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsText);
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coinTotal, D_8013B238_slotInfo[i].coinTotalText);
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysLine);
+            D_8013B238_slotInfo[i].monkeysLine[3] = 0x8D;
             if (D_800E1940_cardFile.slot[i].levelStatus[0x18] != 0) {
-                D_8013B238_slotInfo[i].unk10[4] = D_8013B238_slotInfo[i].unk60[0];
-                D_8013B238_slotInfo[i].unk10[5] = D_8013B238_slotInfo[i].unk60[1];
-                D_8013B238_slotInfo[i].unk10[6] = D_8013B238_slotInfo[i].unk60[2];
+                D_8013B238_slotInfo[i].monkeysLine[4] = D_8013B238_slotInfo[i].monkeyTotalText[0];
+                D_8013B238_slotInfo[i].monkeysLine[5] = D_8013B238_slotInfo[i].monkeyTotalText[1];
+                D_8013B238_slotInfo[i].monkeysLine[6] = D_8013B238_slotInfo[i].monkeyTotalText[2];
             } else {
-                D_8013B238_slotInfo[i].unk10[4] = 0x7F;
-                D_8013B238_slotInfo[i].unk10[5] = 0x7F;
-                D_8013B238_slotInfo[i].unk10[6] = 0x7F;
+                D_8013B238_slotInfo[i].monkeysLine[4] = 0x7F;
+                D_8013B238_slotInfo[i].monkeysLine[5] = 0x7F;
+                D_8013B238_slotInfo[i].monkeysLine[6] = 0x7F;
             }
-            D_8013B238_slotInfo[i].unk10[7] = 0;
-            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].unk2, D_8013B238_slotInfo[i].unk20);
-            D_8013B238_slotInfo[i].unk20[3] = 0x8D;
+            D_8013B238_slotInfo[i].monkeysLine[7] = 0;
+            MemCard_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsLine);
+            D_8013B238_slotInfo[i].coinsLine[3] = 0x8D;
             if (D_800E1940_cardFile.slot[i].levelStatus[0x18] != 0) {
-                D_8013B238_slotInfo[i].unk20[4] = D_8013B238_slotInfo[i].unk68[0];
-                D_8013B238_slotInfo[i].unk20[5] = D_8013B238_slotInfo[i].unk68[1];
-                D_8013B238_slotInfo[i].unk20[6] = D_8013B238_slotInfo[i].unk68[2];
+                D_8013B238_slotInfo[i].coinsLine[4] = D_8013B238_slotInfo[i].coinTotalText[0];
+                D_8013B238_slotInfo[i].coinsLine[5] = D_8013B238_slotInfo[i].coinTotalText[1];
+                D_8013B238_slotInfo[i].coinsLine[6] = D_8013B238_slotInfo[i].coinTotalText[2];
             } else {
-                D_8013B238_slotInfo[i].unk20[4] = 0x7F;
-                D_8013B238_slotInfo[i].unk20[5] = 0x7F;
-                D_8013B238_slotInfo[i].unk20[6] = 0x7F;
+                D_8013B238_slotInfo[i].coinsLine[4] = 0x7F;
+                D_8013B238_slotInfo[i].coinsLine[5] = 0x7F;
+                D_8013B238_slotInfo[i].coinsLine[6] = 0x7F;
             }
-            D_8013B238_slotInfo[i].unk20[7] = 0;
-            D_8013B238_slotInfo[i].unk30[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C(D_800E1940_cardFile.slot[i].livesPacked >> 8, &D_8013B238_slotInfo[i].unk30[1]);
-            D_8013B238_slotInfo[i].unk30[1] = D_8013B238_slotInfo[i].unk30[2];
-            D_8013B238_slotInfo[i].unk30[2] = D_8013B238_slotInfo[i].unk30[3];
-            D_8013B238_slotInfo[i].unk30[3] = 0;
-            D_8013B238_slotInfo[i].unk40[0] = 0x8C;
-            MemCard_FormatNumber_80137C9C((D_800E1940_cardFile.slot[i].livesPacked - 1) & 0xFF, &D_8013B238_slotInfo[i].unk40[1]);
-            D_8013B238_slotInfo[i].unk40[1] = D_8013B238_slotInfo[i].unk40[2];
-            D_8013B238_slotInfo[i].unk40[2] = D_8013B238_slotInfo[i].unk40[3];
-            D_8013B238_slotInfo[i].unk40[3] = 0;
-            D_8013B238_slotInfo[i].unkC = D_800E1940_cardFile.slot[i].gadgetsOwned;
+            D_8013B238_slotInfo[i].coinsLine[7] = 0;
+            D_8013B238_slotInfo[i].energyChipsText[0] = 0x8C;
+            MemCard_FormatNumber_80137C9C(D_800E1940_cardFile.slot[i].livesPacked >> 8, &D_8013B238_slotInfo[i].energyChipsText[1]);
+            D_8013B238_slotInfo[i].energyChipsText[1] = D_8013B238_slotInfo[i].energyChipsText[2];
+            D_8013B238_slotInfo[i].energyChipsText[2] = D_8013B238_slotInfo[i].energyChipsText[3];
+            D_8013B238_slotInfo[i].energyChipsText[3] = 0;
+            D_8013B238_slotInfo[i].livesText[0] = 0x8C;
+            MemCard_FormatNumber_80137C9C((D_800E1940_cardFile.slot[i].livesPacked - 1) & 0xFF, &D_8013B238_slotInfo[i].livesText[1]);
+            D_8013B238_slotInfo[i].livesText[1] = D_8013B238_slotInfo[i].livesText[2];
+            D_8013B238_slotInfo[i].livesText[2] = D_8013B238_slotInfo[i].livesText[3];
+            D_8013B238_slotInfo[i].livesText[3] = 0;
+            D_8013B238_slotInfo[i].gadgetsOwned = D_800E1940_cardFile.slot[i].gadgetsOwned;
         }
         D_8013AF7A_actionCursor = 0;
         break;

@@ -25,8 +25,8 @@ typedef struct {
 
 typedef struct {
     s32 sel;
-    s32 unk4;
-    s32 unk8;
+    s32 seVol;                          // SFX volume (SoundState.seVol), 0..0x7F
+    s32 bgmVol;                         // music volume (SoundState.bgmVol), 0..0x7F
 } Menu;
 
 extern Game D_800EC410_game;
@@ -89,8 +89,8 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         p += 0x10;
     }
     D_800EC410_game.prim = p;
-    Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.unk8);
-    Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.unk4);
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
     p = D_800EC410_game.prim;
     ((Mode *)p)->len = 1;
     ((Mode *)p)->mode = 0xE100023A;
@@ -126,7 +126,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         }
         break;
     case 2:
-        v = D_800BF050_pauseOptions.unk8;
+        v = D_800BF050_pauseOptions.bgmVol;
         if (btn & 0x2000) {
             v += 8;
         }
@@ -146,11 +146,11 @@ s32 Pause_OptionsScreen_80082E3C(void) {
             t2 = 0;
         }
         v = t2;
-        D_800BF050_pauseOptions.unk8 = v;
-        Sound_SetVolume_800863BC(D_800BF050_pauseOptions.unk4, v);
+        D_800BF050_pauseOptions.bgmVol = v;
+        Sound_SetVolume_800863BC(D_800BF050_pauseOptions.seVol, v);
         break;
     case 3:
-        v = D_800BF050_pauseOptions.unk4;
+        v = D_800BF050_pauseOptions.seVol;
         if (btn & 0x2000) {
             v += 8;
         }
@@ -170,13 +170,13 @@ s32 Pause_OptionsScreen_80082E3C(void) {
             t2 = 0;
         }
         v = t2;
-        D_800BF050_pauseOptions.unk4 = v;
-        Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.unk8);
+        D_800BF050_pauseOptions.seVol = v;
+        Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.bgmVol);
         break;
     case 4:
         if (btn & 0xF0) {
             Sound_ResetVolume_80086500(1);
-            Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.unk4);
+            Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.seVol);
             D_800EC410_game.vibration = 1;
             D_800EC410_game.stereo = 1;
             Sound_SetStereo_80087D3C(1);

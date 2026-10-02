@@ -4,7 +4,7 @@
 
 typedef struct Sub88 {
     char pad0[0xC];
-    u16 unkC;
+    u16 anim3Start;                     // animTable[3].start
 } Sub88;
 
 typedef struct Vec3u {
@@ -26,7 +26,7 @@ void ZakoAI_Type14_StartExplode_8013EEF0(Zako *z) {
 
     z->state = 2;
     z->anim = 3;
-    frame = ((Sub88 *)z->animTable)->unkC;
+    frame = ((Sub88 *)z->animTable)->anim3Start;
     z->kbMode = 0;
     z->flags.w &= 0xFFEFFFFF;
     z->flags.w &= ~0x1000;

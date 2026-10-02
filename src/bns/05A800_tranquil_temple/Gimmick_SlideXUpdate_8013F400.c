@@ -6,9 +6,9 @@
 typedef struct EntityA {
     s16 unk0;
     s16 state;
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 starts the slide
     u16 scale;
     s16 step;
     s16 limit;
@@ -23,10 +23,10 @@ s32 Gimmick_SlideXUpdate_8013F400(EntityA *g) {
     SpawnEntry *trigger;
     s16 x;
 
-    obj = &D_800EC410_game.roomObjs[g->unk4];
+    obj = &D_800EC410_game.roomObjs[g->roomObj];
     switch (g->state) {
     case 0:
-        trigger = &D_800EC410_game.spawnEntries[g->unk8];
+        trigger = &D_800EC410_game.spawnEntries[g->watchEntry];
         if (trigger->state == 1) {
             g->state = 1;
             g->unk6 = 0;

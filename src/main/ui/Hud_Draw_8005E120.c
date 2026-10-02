@@ -16,7 +16,7 @@ typedef struct {
     CVECTOR c18;
     CVECTOR c1C;
     u8 pad20[0xA];
-    u16 unk2A;
+    u16 fadeTex;                        // LvlHdr.fadeTex: non-zero = build the fade textures; Hud_Draw then calls Room_DrawFadeTextures
 } Env;
 
 extern Game D_800EC410_game;
@@ -127,7 +127,7 @@ void Hud_Draw_8005E120(void) {
     } else if (D_800EC410_game.level == 0xE) {
         BuzzAttack_DrawMinimap_8013D424(1);
     }
-    if (env->unk2A != 0) {
+    if (env->fadeTex != 0) {
         Room_DrawFadeTextures_8005EAE0(0);
     }
 }

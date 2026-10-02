@@ -16,11 +16,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[4];
-    s16 unk4;
+    s16 monkeysCaught;                  // monkeys caught in the level
     u8 pad6[2];
-    s16 unk8;
+    s16 levelMonkeys;                   // monkeys in the level
     u8 padA[4];
-    s16 unkE;
+    s16 coinTotal;                      // coins in the level (level table byte 3; Specter Land sums 0x18-0x1D)
     u8 buf[8];
 } Scratch;
 
@@ -81,13 +81,13 @@ void Briefing_DrawCounts_80138E04(void) {
     u8 *buf;
     s16 n;
 
-    n = sc->unk4;
+    n = sc->monkeysCaught;
     buf = sc->buf;
-    FMT2(buf, n, sc->unk8);
+    FMT2(buf, n, sc->levelMonkeys);
     D_8013B9D8_textCursor.x = 0x40;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410_game.room)), sc->unkE);
+    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410_game.room)), sc->coinTotal);
     D_8013B9D8_textCursor.x = 0xB4;
     D_8013B9D8_textCursor.y = 0xC8;
     Briefing_DrawText_80139660(buf);

@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct Thing {
-    s16 unk0;
-    s16 unk2;
-    u8 unk4[0x20];
+    s16 x;                              // row x (MemCard_DrawText_80136000 x; -1 centres)
+    s16 y;                              // row y (MemCard_DrawText_80136000 y)
+    u8 text[0x20];                      // row text in the module glyph encoding
 } Thing;
 
 extern u8 D_80141464_yesNoLabels[];
@@ -16,8 +16,8 @@ s32 MemCard_DrawYesNo_8014001C(s32 sel) {
 
     base = D_80141464_yesNoLabels;
     p = (Thing *)(base - 4);
-    MemCard_DrawText_80136000(base, p[0].unk0, p[0].unk2, sel == 0);
-    MemCard_DrawText_80136000(base + 0x24, p[1].unk0, p[1].unk2, sel);
-    Pause_DrawCursor_800821B0(0xC0, p[0].unk2 + sel * 20, 0x4C);
+    MemCard_DrawText_80136000(base, p[0].x, p[0].y, sel == 0);
+    MemCard_DrawText_80136000(base + 0x24, p[1].x, p[1].y, sel);
+    Pause_DrawCursor_800821B0(0xC0, p[0].y + sel * 20, 0x4C);
     return 0;
 }

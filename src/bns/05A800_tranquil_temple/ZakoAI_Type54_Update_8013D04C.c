@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    u16 unk0; // 0x0
-    u16 unk2; // 0x2
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } AnimFrame;
 
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
@@ -22,7 +22,7 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         obj->flags.w = (obj->flags.w & 0xFCFFFFFF) | 0x01000000;
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->anim = 0;
-        obj->animFrame = ((AnimFrame *)obj->animTable)->unk0;
+        obj->animFrame = ((AnimFrame *)obj->animTable)->start;
         if (obj->pathLen != 0) {
             Zako_FacePathPoint_8005868C(obj, 1);
         }
@@ -35,13 +35,13 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         break;
     case 2:
         obj->status = 1;
-        if (((AnimFrame *)obj->animTable)[obj->anim].unk0 + 0x14 < obj->animFrame) {
+        if (((AnimFrame *)obj->animTable)[obj->anim].start + 0x14 < obj->animFrame) {
             ZakoAI_Type54_CheckHit_8013D000(obj);
         }
-        if (obj->animFrame >= ((AnimFrame *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((AnimFrame *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((AnimFrame *)obj->animTable)->unk0;
+            obj->animFrame = ((AnimFrame *)obj->animTable)->start;
         }
         break;
     }

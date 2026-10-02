@@ -35,7 +35,7 @@ typedef struct HudPanels {
     s16 cookieLossTimer;    // 0x16 set to 12 by Player_Damage_8005E720; never read or counted down in PCSX-Redux (2026-10-01)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills
-    s16 unk1C;              // 0x1C cookie panel: capped at 0x14 by Hud_ShowCookies_8005E45C(1), 0x14 in the pause menu (alias D_800F4E8C)
+    s16 unk1C;                  // 0x1C probably a slide timer for the cookie arc; set 0/capped at 0x14 but no C reader
     s16 playerBlink;        // 0x1E Spike's blink frames after a hit (alias D_800F4E8E_playerBlink)
     s32 flags;              // 0x20 HUD_* panel bits; 0x32 on room entry (alias D_800F4E90_hudPanelFlags)
 } HudPanels;

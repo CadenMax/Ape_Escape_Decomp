@@ -13,13 +13,13 @@ typedef struct {
 
 typedef struct {
     u8 pad0[4];
-    s16 unk4;
+    s16 unk4;                           // probably text event 0's string index (+4 of the 8-byte record); nothing in the briefing reads it
     u8 pad6[6];
-    s16 unkC;
+    s16 unkC;                           // probably text event 1's string index (+4 of the 8-byte record); nothing in the briefing reads it
     u8 padE[6];
-    s16 unk14;
+    s16 unk14;                          // probably text event 2's string index (+4 of the 8-byte record); nothing in the briefing reads it
     u8 pad16[8];
-    s8 unk1E;
+    s8 event3Type;                      // type of text event 3 (-1 = draw nothing)
 } Cfg;
 
 
@@ -82,7 +82,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             D_8013AF24_textEvents.unk4 = 4;
             D_8013AF24_textEvents.unkC = 5;
             D_8013AF24_textEvents.unk14 = 6;
-            D_8013AF24_textEvents.unk1E = -1;
+            D_8013AF24_textEvents.event3Type = -1;
             switch (D_800EC410_game.level) {
             case 7:
                 D_800EC410_game.selEra = 2;

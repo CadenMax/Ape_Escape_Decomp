@@ -2,15 +2,15 @@
 #include "game.h"
 
 typedef struct Fade {
-    u8 unk0;
-    u8 unk1;
-    s16 unk2;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    u16 unk8;
-    u16 unkA;
+    u8 state;                           // 0 = hidden, 5 = closing (shrinks and fades for 8 frames), else showing: the digit from Countdown_SetDigit or 1 (GO / coin)
+    u8 timer;                           // frames left in the current state; 0x10 for a digit, 0x18 for the coin, 8 when closing
+    s16 extraSize;                      // size term: 0xFA at start, halved each frame and per copy; showing: added to the quad w/h; closing (state 5): reset to 0xFF and width = (0xFF - it) * 2 + 0x100
+    u8 u;                               // texture u of the image
+    u8 v;                               // texture v of the image
+    u8 w;                               // image width in texels (also the base quad width)
+    u8 h;                               // image height in texels (also the base quad height)
+    u16 clut;                           // CLUT word of the POLY_FT4
+    u16 tpage;                          // tpage word of the POLY_FT4
 } Fade;
 
 typedef struct OTag {
@@ -58,37 +58,37 @@ void Countdown_Draw_800984C8(void) {
     } else if (Stage_IsTimed_80097758() == 0) {
         return;
     }
-    if (D_800E0880_countdown.unk0 == 0) {
+    if (D_800E0880_countdown.state == 0) {
         return;
     }
-    if (--D_800E0880_countdown.unk1 == 0) {
-        if (D_800E0880_countdown.unk0 == 5) {
-            D_800E0880_countdown.unk0 = 0;
+    if (--D_800E0880_countdown.timer == 0) {
+        if (D_800E0880_countdown.state == 5) {
+            D_800E0880_countdown.state = 0;
             return;
         }
-        D_800E0880_countdown.unk0 = 5;
-        D_800E0880_countdown.unk1 = 8;
-        D_800E0880_countdown.unk2 = 0xFF;
+        D_800E0880_countdown.state = 5;
+        D_800E0880_countdown.timer = 8;
+        D_800E0880_countdown.extraSize = 0xFF;
     }
     n = 4;
-    sz = D_800E0880_countdown.unk2;
+    sz = D_800E0880_countdown.extraSize;
     p = D_800EC410_game.prim;
     ot = (OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     do {
         f = &D_800E0880_countdown;
-        if (D_800E0880_countdown.unk0 == 5) {
+        if (D_800E0880_countdown.state == 5) {
             w = (0xFF - sz) * 2 + 0x100;
-            col = f->unk1 * 8 + 0x40;
+            col = f->timer * 8 + 0x40;
             n = 0;
-            h = (f->unk1 >> 1) + 1;
+            h = (f->timer >> 1) + 1;
         } else {
-            col = 0x80 - f->unk1 * 8;
+            col = 0x80 - f->timer * 8;
             if (!flag) {
-                w = f->unk6 + sz;
-                h = f->unk7 + sz;
+                w = f->w + sz;
+                h = f->h + sz;
             } else {
-                w = f->unk6 * 2 + sz;
-                h = ((f->unk7 * 3) >> 1) + sz;
+                w = f->w * 2 + sz;
+                h = ((f->h * 3) >> 1) + sz;
             }
         }
         if (flag) {
@@ -102,10 +102,10 @@ void Countdown_Draw_800984C8(void) {
         p->xy1 = (y << 16) | ((x + w) & 0xFFFF);
         p->xy2 = ((y + h) << 16) | (x & 0xFFFF);
         p->xy3 = ((y + h) << 16) | ((x + w) & 0xFFFF);
-        p->uv0 = (D_800E0880_countdown.unk5 << 8) | D_800E0880_countdown.unk4 | (D_800E0880_countdown.unk8 << 16);
-        p->uv1 = (D_800E0880_countdown.unk5 << 8) | (D_800E0880_countdown.unk4 + D_800E0880_countdown.unk6) | (D_800E0880_countdown.unkA << 16);
-        p->uv2 = D_800E0880_countdown.unk4 | ((D_800E0880_countdown.unk5 + D_800E0880_countdown.unk7) << 8);
-        p->uv3 = ((D_800E0880_countdown.unk5 + D_800E0880_countdown.unk7) << 8) | (D_800E0880_countdown.unk4 + D_800E0880_countdown.unk6);
+        p->uv0 = (D_800E0880_countdown.v << 8) | D_800E0880_countdown.u | (D_800E0880_countdown.clut << 16);
+        p->uv1 = (D_800E0880_countdown.v << 8) | (D_800E0880_countdown.u + D_800E0880_countdown.w) | (D_800E0880_countdown.tpage << 16);
+        p->uv2 = D_800E0880_countdown.u | ((D_800E0880_countdown.v + D_800E0880_countdown.h) << 8);
+        p->uv3 = ((D_800E0880_countdown.v + D_800E0880_countdown.h) << 8) | (D_800E0880_countdown.u + D_800E0880_countdown.w);
         sz >>= 1;
         p->addr = ot->addr;
         ot->addr = (u32)p;
@@ -115,5 +115,5 @@ void Countdown_Draw_800984C8(void) {
         }
     } while (--n > 0);
     D_800EC410_game.prim = p;
-    D_800E0880_countdown.unk2 >>= 1;
+    D_800E0880_countdown.extraSize >>= 1;
 }

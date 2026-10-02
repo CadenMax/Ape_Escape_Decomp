@@ -4,16 +4,16 @@
 
 typedef struct Entity {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 fired
     s16 unk4;
     s16 unk6;
-    s16 unk8;
+    s16 target;                         // spawn entry set to state 5 when it fires
     s16 unkA;
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;
+    s16 unk14;                          // probably the restored saved state: nonzero starts in state 1 with the target already set to 5
 } Entity;
 
 extern Game D_800EC410_game;
@@ -24,11 +24,11 @@ s32 Gimmick_AndGateInit_8013F574(Entity *g) {
     SpawnEntry *p;
 
     if (e->unk14 == 0) {
-        e->unk2 = 0;
+        e->state = 0;
         e->unk14 = 0;
     } else {
-        e->unk2 = 1;
-        p = &D_800EC410_game.spawnEntries[e->unk8];
+        e->state = 1;
+        p = &D_800EC410_game.spawnEntries[e->target];
         p->state = 5;
     }
     e->unk6 = 0;

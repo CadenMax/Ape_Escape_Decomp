@@ -5,7 +5,7 @@ typedef struct {
     s16 y;
     s16 tx;
     s16 ty;
-    u32 unk8;
+    u32 uvclut;                         // the label sprite's u0/v0/clut word
 } Unk800B2724;
 
 extern Unk800B2724 D_800B2724_pauseLabels[];

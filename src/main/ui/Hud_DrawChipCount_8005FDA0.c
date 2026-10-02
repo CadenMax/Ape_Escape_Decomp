@@ -3,9 +3,9 @@
 #include "game.h"
 
 typedef struct Vec4h {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 vx;                             // SVECTOR.vx
+    s16 vy;                             // SVECTOR.vy
+    s16 vz;                             // SVECTOR.vz
     s16 unk6;
 } Vec4h;
 
@@ -78,12 +78,12 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     Hud_DrawDigit_8005F7A0(0xBA, y1 + 8, sec - (tens * 10));
 
     func_800A3820(&pos, 0, 8);
-    pos.unk0 = 0x96;
-    pos.unk2 = y0 + 0x16;
-    pos.unk4 = 0x148;
+    pos.vx = 0x96;
+    pos.vy = y0 + 0x16;
+    pos.vz = 0x148;
     func_800A3820(&rot, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
-    rot.unk2 = D_800EC410_game.frame << 5;
+    rot.vy = D_800EC410_game.frame << 5;
     sp18 = rot;
     sp28 = D_800A5AF0_itemCountModelScale;
     Model_DrawScreen_800207D4(&D_800F4DE0_itemModel15, &pos, &sp18, &sp28);

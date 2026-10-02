@@ -3,15 +3,15 @@
 
 typedef struct {
     u8 unk00[0x14];
-    s32 unk14;
+    s32 boneMats;                       // 0x14 object header boneMats
     u8 unk18[0xC];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 position
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 unk30[0x30];
-    s16 unk60;
+    s16 dirX;                           // 0x60 dir.vx
     s16 unk62;
-    s16 unk64;
+    s16 dirZ;                           // 0x64 dir.vz
 } UnkA;
 
 typedef struct {
@@ -35,17 +35,17 @@ void ZakoAI_Type16_DrawShot_8013D9C4(s32 owner, SVECTOR *pos, s16 timer) {
     s16 spin;
     s32 angle;
 
-    D_8013F8B8_type16ShotModel.unk24 = pos->vx;
-    D_8013F8B8_type16ShotModel.unk28 = pos->vy;
-    D_8013F8B8_type16ShotModel.unk2C = pos->vz;
-    if (Obj_IsOffscreen_80051430(&D_8013F8B8_type16ShotModel.unk24, 0, 0) != 0) {
+    D_8013F8B8_type16ShotModel.posX = pos->vx;
+    D_8013F8B8_type16ShotModel.posY = pos->vy;
+    D_8013F8B8_type16ShotModel.posZ = pos->vz;
+    if (Obj_IsOffscreen_80051430(&D_8013F8B8_type16ShotModel.posX, 0, 0) != 0) {
         return;
     }
     spin = timer % 8;
     angle = spin << 9;
-    D_8013F8B8_type16ShotModel.unk60 = func_8002FC40(angle);
-    D_8013F8B8_type16ShotModel.unk64 = func_8002FB70(angle);
-    Matrix_FromDirXZ_80014824(&D_8013F8B8_type16ShotModel.unk60, D_8013F8B8_type16ShotModel.unk14);
+    D_8013F8B8_type16ShotModel.dirX = func_8002FC40(angle);
+    D_8013F8B8_type16ShotModel.dirZ = func_8002FB70(angle);
+    Matrix_FromDirXZ_80014824(&D_8013F8B8_type16ShotModel.dirX, D_8013F8B8_type16ShotModel.boneMats);
     Model_PoseBones_800157A0(&D_8013F8B8_type16ShotModel, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8_type16ShotModel);
     Model_DrawEnvOrLit_80016EDC((UnkElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_8013F8B8_type16ShotModel);
