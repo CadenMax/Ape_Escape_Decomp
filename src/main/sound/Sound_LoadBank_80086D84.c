@@ -71,7 +71,7 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         D_800BF730_sound.bank[1] = -1;
         D_800BF730_sound.bank[2] = -1;
         D_800BF730_sound.bgmSeq = -1;
-        D_800BF730_sound.bgmPlaying = -1;
+        D_800BF730_sound.startedBgmSeq = -1;
         D_800EC410_game.soundFile = ov;
         ov->bgmBankHdr += (s32)ov;
         ov->stageBankHdr += (s32)ov;

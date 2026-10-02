@@ -30,7 +30,7 @@ s32 Sound_Init_80086110(void) {
     D_800BF730_sound.bank[1] = -1;
     D_800BF730_sound.bank[2] = -1;
     D_800BF730_sound.bgmSeq = -1;
-    D_800BF730_sound.bgmPlaying = -1;
+    D_800BF730_sound.startedBgmSeq = -1;
     Sound_ResetVolume_80086500(0);
     Sound_ClearFrameSE_80088650();
 

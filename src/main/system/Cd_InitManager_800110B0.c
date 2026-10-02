@@ -5,7 +5,7 @@ extern CdManager D_800E3950_cd;
 
 s32 Cd_InitManager_800110B0(void) {
     D_800E3950_cd.state = 0x50000;
-    D_800E3950_cd.exitStep = -1;
+    D_800E3950_cd.exitPending = -1;
     D_800E3950_cd.seekSector = -1;
     D_800E3950_cd.exitZone = -1;
     D_800E3950_cd.room = -1;

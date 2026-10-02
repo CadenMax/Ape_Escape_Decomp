@@ -33,7 +33,8 @@ typedef struct CdCommand {
 typedef struct CdManager {
     u32 state;              // 0x00 0 idle, 0x10000 XA streaming, 0x20000 seek, 0x40000 data read,
                             //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
-    s32 exitStep;           // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started
+    s32 exitPending;        // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started; only ever -1 or 0
+                            //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json)
     s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0/1 loading, 2 done (alias D_800E3958_cdLoadPhase)
     s32 exitDest;           // 0x0C Game_UpdateExit: trigger zone (room << 8 | entrance) of transition 6
     s32 seekSector;         // 0x10 Load_RoomStartSector_80010D04 of the room last sought; -1 = none (alias D_800E3960_cdSeekSector)

@@ -72,7 +72,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     D_800EC410_game.transitionReq.h = mode;
     switch (mode & 0xFF) {
     case 1:
-        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.loadPhase = 0;
         D_800E3950_cd.seekSector = -1;
         StageClock_Stop_8005DD58();
@@ -196,7 +196,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         break;
     case 3:
     case 12:
-        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.seekSector = -1;
         break;
     case 4:
@@ -246,7 +246,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         break;
     case 11:
         StageClock_Stop_8005DD58();
-        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.loadPhase = 0;
         D_800E3950_cd.seekSector = -1;
         Room_StoreStateOnExit_8009708C(room);

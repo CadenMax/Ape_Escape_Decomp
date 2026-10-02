@@ -23,7 +23,7 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
                 ;
             }
             D_800BF730_sound.bgmSeq = -1;
-            D_800BF730_sound.bgmPlaying = -1;
+            D_800BF730_sound.startedBgmSeq = -1;
         }
         Sound_ClearLoops_8008826C();
         Sound_StopAllSE_800A350C(1);
@@ -47,7 +47,7 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
                 ;
             }
             D_800BF730_sound.bgmSeq = -1;
-            D_800BF730_sound.bgmPlaying = -1;
+            D_800BF730_sound.startedBgmSeq = -1;
         }
         Sound_ClearLoops_8008826C();
         Sound_StopAllSE_800A350C(1);
@@ -79,7 +79,7 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
                 ;
             }
             D_800BF730_sound.bgmSeq = -1;
-            D_800BF730_sound.bgmPlaying = -1;
+            D_800BF730_sound.startedBgmSeq = -1;
         }
         break;
     }

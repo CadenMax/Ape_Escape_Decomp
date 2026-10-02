@@ -34,7 +34,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
     Cd_Manage_800125B8();
     st = D_800EC410_game.transitionReq.h;
     if ((st & 0xC000) && D_800E3950_cd.state == 0) {
-        D_800E3950_cd.exitStep = -1;
+        D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.seekSector = -1;
         D_800E3950_cd.loadPhase = 0;
         D_800EC410_game.transitionReq.h = st & 0x7FFF;
@@ -44,8 +44,8 @@ s32 Game_UpdateExit_8005D8C0(void) {
     case 3:
         r = Room_CheckTriggerZones_80010D80(0);
         if (r >= 0) {
-            if (D_800E3950_cd.exitStep < 0) {
-                D_800E3950_cd.exitStep = 0;
+            if (D_800E3950_cd.exitPending < 0) {
+                D_800E3950_cd.exitPending = 0;
                 D_800E3950_cd.exitZone = r;
                 if (D_800E3950_cd.seekSector == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
@@ -53,7 +53,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
             }
         } else {
-            D_800E3950_cd.exitStep = -1;
+            D_800E3950_cd.exitPending = -1;
         }
         break;
     case 4:
@@ -73,7 +73,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
-            D_800E3950_cd.exitStep = 0;
+            D_800E3950_cd.exitPending = 0;
             Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
         }
         break;
@@ -81,7 +81,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         r = Room_CheckTriggerZones_80010D80(0);
         if (r < 0 || D_800E3950_cd.exitZone != r) {
         fail:
-            D_800E3950_cd.exitStep = -1;
+            D_800E3950_cd.exitPending = -1;
             Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
@@ -103,7 +103,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         case 2:
             t = D_800E3950_cd.exitDest;
             Game_Transition_8005D130(2, t >> 8, t & 0xFF);
-            D_800E3950_cd.exitStep = -1;
+            D_800E3950_cd.exitPending = -1;
             D_800E3950_cd.loadPhase = 0;
             D_800E3950_cd.seekSector = -1;
             break;

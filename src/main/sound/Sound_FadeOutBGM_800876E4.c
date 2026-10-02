@@ -9,7 +9,7 @@ extern void Snd_FadeSeqTo_800A3034(s32 arg0, s32 arg1, s32 arg2);
 s32 Sound_FadeOutBGM_800876E4(void) {
     if (D_800BF730_sound.bgmSeq >= 0) {
         Snd_FadeSeqTo_800A3034(D_800BF730_sound.bgmSeq, 0x5A, 0);
-        D_800BF730_sound.bgmPlaying = -1;
+        D_800BF730_sound.startedBgmSeq = -1;
     }
     return 0;
 }

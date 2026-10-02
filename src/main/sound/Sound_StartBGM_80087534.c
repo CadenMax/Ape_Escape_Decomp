@@ -43,6 +43,6 @@ s32 Sound_StartBGM_80087534(void) {
             Snd_FadeInSeq_800A2F1C(p->bgmSeq, 0x5A, 0x4B);
         }
     }
-    D_800BF730_sound.bgmPlaying = D_800BF730_sound.bgmSeq;
+    D_800BF730_sound.startedBgmSeq = D_800BF730_sound.bgmSeq;
     return 0;
 }

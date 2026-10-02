@@ -19,7 +19,7 @@ s32 Sound_Shutdown_80087334(void) {
         while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
         }
         D_800BF730_sound.bgmSeq = -1;
-        D_800BF730_sound.bgmPlaying = -1;
+        D_800BF730_sound.startedBgmSeq = -1;
     }
     Sound_StopAllSE_800A350C(1);
     func_8002E540(0);
