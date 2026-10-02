@@ -76,7 +76,9 @@ typedef struct Player {
     u8 colourTarget[4];     // 0xF8
     u16 fallFrames;             // 0xFC frames falling at the terminal speed (velY clamped at 0x80000); >= 6 on landing costs a cookie
     s16 squashTimer;            // 0xFE 0x3C after a hard landing or a crush hit (0xA00); while > 0 the model is squashed vertically
-    s16 flyTimer;           // 0x100 compared with the KAKERU fly time
+    s16 flyWarpTimer;       // 0x100 frame counter shared by flying (compared with the KAKERU FLY_T) and the warp-in / warp-out modes
+                            //       12 / 13 (runtime: 0x1E at a stage arrival, counting down to 0 as play starts;
+                            //       evidence/exp-player-flywarptimer.json)
     s16 unk102;                 // 0x102 probably a draw-mode flag: nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
     s16 slopeX;                 // 0x104 ground slope along x (height change per 0x200; Ground_GetHeight nrm[0])
     s16 slopeZ;                 // 0x106 ground slope along z (Ground_GetHeight nrm[1])
@@ -154,7 +156,7 @@ typedef struct KakeruParams {
     s32 jump2;                  // 0x0C JUMP2 -670: added while the jump is held (PlayerAct_JumpBoost)
     s32 jump3;                  // 0x10 JUMP3 -1680: velocity of the jusp2 / jusp3 jumps and the 2-step jump
     s32 jump4;                  // 0x14 JUMP4 1280: hip-drop fall velocity (PlayerAct_HipDrop_80065E4C)
-    s32 flyT;                   // 0x18 FLY_T 1: rising frames of a fly (Player_FlyStep compares flyTimer with it); the fly-start actions copy it into flyTimer
+    s32 flyT;                   // 0x18 FLY_T 1: rising frames of a fly (Player_FlyStep compares flyWarpTimer with it); the fly-start actions copy it into flyWarpTimer
     s32 tobim;                  // 0x1C TOBIM 200: fly steering, velocity = stick * tobim
     s32 jumpm;                  // 0x20 JUMPM 1920 (no reader known)
     s32 runsp;                  // 0x24 RUNSP 1010: run speed

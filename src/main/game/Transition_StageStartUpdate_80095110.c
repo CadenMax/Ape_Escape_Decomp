@@ -24,21 +24,21 @@ s32 Transition_StageStartUpdate_80095110(void) {
 
     switch (D_800B38A4_stageStartState) {
     case 0:
-        flyT = D_800EC2A0_player.flyTimer - 1;
-        D_800EC2A0_player.flyTimer = flyT;
+        flyT = D_800EC2A0_player.flyWarpTimer - 1;
+        D_800EC2A0_player.flyWarpTimer = flyT;
         if ((s16) flyT <= 0) {
             D_800B38A4_stageStartState = 3;
         }
         break;
     case 2:
-        fly = D_800EC2A0_player.flyTimer;
+        fly = D_800EC2A0_player.flyWarpTimer;
         if (fly > 0) {
             fly--;
             if (fly == 0) {
                 Player_SetMode_8007B3D4(0);
                 Player_SetMode_8007B3D4(0xB);
             }
-            D_800EC2A0_player.flyTimer = fly;
+            D_800EC2A0_player.flyWarpTimer = fly;
         }
         // fallthrough
     case 1:

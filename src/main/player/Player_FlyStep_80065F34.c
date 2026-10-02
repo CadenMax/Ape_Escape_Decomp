@@ -14,7 +14,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 void Player_FlyStep_80065F34(void) {
     s32 temp;
 
-    if ((s16) D_800EC2A0_player.flyTimer++ < D_800EC0D0_kakeruParams.flyT) {
+    if ((s16) D_800EC2A0_player.flyWarpTimer++ < D_800EC0D0_kakeruParams.flyT) {
         D_800EC2A0_player.velY += D_800EC0D0_kakeruParams.tobup << 7;
         Pad_Vibrate_8001418C(1, 0x8C, 5);
     } else {

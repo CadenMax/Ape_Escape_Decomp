@@ -174,7 +174,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         case 12:
             D_800EC410_game.playerMode = mode;
             c11 = &D_800EC2A0_player;
-            c11->flyTimer = 0x1E;
+            c11->flyWarpTimer = 0x1E;
             c11->posY -= 0x200;
             Player_SetState_80064268(0x24);
             c11->blendTimer = 0;

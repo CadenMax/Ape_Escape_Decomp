@@ -37,13 +37,13 @@ extern void Model_ProjectVerts_80016A80(Player *);
 extern void Model_RainbowColours_8001D4C8(s32 *, u16);
 extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 
-// Player modes 12/13: while flyTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyTimer) before drawing. Called by Player_UpdateWarpIn_80068B3C and Player_UpdateWarpOut_80068B7C.
+// Player modes 12/13: while flyWarpTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyWarpTimer) before drawing. Called by Player_UpdateWarpIn_80068B3C and Player_UpdateWarpOut_80068B7C.
 void Player_DrawWarp_80068A50(void) {
     Vec3 scale;
     s16 timer;
     s32 t;
 
-    timer = D_800EC2A0_player.flyTimer;
+    timer = D_800EC2A0_player.flyWarpTimer;
     if (timer < 8) {
         Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
         Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, (UnkB *)D_800EC2A0_player.boneMats, 0);
