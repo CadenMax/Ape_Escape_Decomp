@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
 } Entry;
 
 typedef struct Player {
@@ -56,10 +56,10 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
         ZakoAI_Type1D_Strafe_8013D4AC(z);
         break;
     case 3:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 4;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[2].unk0;
+            z->animFrame = ((Entry *)z->animTable)[2].start;
         }
         break;
     case 4:
@@ -67,16 +67,16 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
             z->state = 5;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[3].unk0;
+            z->animFrame = ((Entry *)z->animTable)[3].start;
             z->flags.w &= ~0x80;
             z->viewRadius = 0x3C;
         }
         break;
     case 5:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 1;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            z->animFrame = ((Entry *)z->animTable)[0].start;
             Zako_MoveTowardHome_80055694(z, z->unkA8, 0x400);
         }
         break;

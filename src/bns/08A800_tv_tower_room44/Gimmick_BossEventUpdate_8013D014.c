@@ -3,7 +3,7 @@
 
 typedef struct Arg {
     u8 pad0[0x2];
-    s16 unk2;
+    s16 state;                          // SpawnEntry.state: 0 and 2 wait for Spike z >= -0x7FF (0 calls func_8009B890(0) -> 1, 2 starts the boss -> 3); 1 waits for Cutscene_IsActive 0, starts the boss -> 3; 3 until zako 0 status 1 -> func_8009B890(1), 4; 4 waits for the cutscene, Game_Transition 0x12 -> 5
 } Arg;
 
 extern Game D_800EC410_game;
@@ -22,37 +22,37 @@ s32 Gimmick_BossEventUpdate_8013D014(Arg *ev) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
-    switch (ev->unk2) {
+    switch (ev->state) {
     case 0:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
             func_8009B890(0);
-            ev->unk2 = 1;
+            ev->state = 1;
             Sound_StopAndUnload_800870A8(2);
         }
         break;
     case 1:
         if (Cutscene_IsActive_8009B880() == 0) {
-            ev->unk2 = 3;
+            ev->state = 3;
             TVTower_Boss_Start_80140760();
             Sound_StartBGM_80087534();
         }
         break;
     case 2:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            ev->unk2 = 3;
+            ev->state = 3;
             TVTower_Boss_Start_80140760();
         }
         break;
     case 3:
         if (D_800E6A7E_zako0Status == 1) {
             func_8009B890(1);
-            ev->unk2 = 4;
+            ev->state = 4;
             Sound_StopAndUnload_800870A8(2);
         }
         break;
     case 4:
         if (Cutscene_IsActive_8009B880() == 0) {
-            ev->unk2 = 5;
+            ev->state = 5;
             Sound_StartBGM_80087534();
             Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
         }

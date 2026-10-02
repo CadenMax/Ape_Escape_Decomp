@@ -4,9 +4,9 @@
 
 typedef struct {
     char pad0[0xC];
-    s32 unkC;
+    s32 eyeY;                           // CameraActor.eye.vy (read as a word; only the low half reaches the s16 eyeOfs)
     char pad10[0x1C];
-    s32 unk2C;
+    s32 roll;                           // CameraActor.roll (bossCtl.roll degrees * 4096 / 360)
 } Actor;
 
 extern Boss1Ctl D_801408C0_bossCtl;
@@ -29,7 +29,7 @@ s32 SpecterLand_Boss1_CameraHook_8013D57C(Actor *cam) {
         return 0;
     }
 
-    cam->unk2C = (D_801408C0_bossCtl.roll << 12) / 360;
+    cam->roll = (D_801408C0_bossCtl.roll << 12) / 360;
 
     p[2].vx = D_800EC2A0_player.posX;
     p[2].vy = D_800EC2A0_player.posY - 0x80;
@@ -54,6 +54,6 @@ s32 SpecterLand_Boss1_CameraHook_8013D57C(Actor *cam) {
 
     Camera_EaseAt_80047578(cam, 0x10, 0x10, 0x10);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);
-    D_801408C0_bossCtl.eyeOfs = cam->unkC + 0x3690;
+    D_801408C0_bossCtl.eyeOfs = cam->eyeY + 0x3690;
     return 1;
 }

@@ -4,18 +4,18 @@
 #include "roomobj.h"
 
 typedef struct Arg0 {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    s16 unkE; // 0x0E
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 0 falls, 1 holds at 0, 2 rises
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 holdTimer;                      // frames held at angle 0 (state 1)
+    s16 dir;                            // TiltPanel_UpdateBox_80092404 dir (it tests 4-7 and 6-7); not read in this file, which always rotates with RotateByDir dir 3
+    s16 angleMax;                       // largest tilt angle
+    s16 model;                          // room model rotated (RoomModel_RotateByDir idx)
+    s16 angleUpStep;                    // added to angle per frame while it rises
     s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 unk16; // 0x16
+    s16 holdFrames;                     // frames held at angle 0
+    s16 angleDownStep;                  // subtracted from angle per frame while it falls
+    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir angle)
 } Arg0;
 
 extern Player D_800EC2A0_player;
@@ -28,41 +28,41 @@ s32 Gimmick_AutoTiltUpdate_8013E278(Arg0 *e) {
     RoomObj *obj;
     s32 state;
 
-    obj = D_800EC410_game.roomObjs + e->unk4;
-    switch (e->unk2) {
+    obj = D_800EC410_game.roomObjs + e->roomObj;
+    switch (e->state) {
     case 0:
-        e->unk16 -= e->unk14;
-        if (e->unk16 < 0) {
-            e->unk16 = 0;
-            e->unk2 = 1;
-            e->unk6 = 0;
+        e->angle -= e->angleDownStep;
+        if (e->angle < 0) {
+            e->angle = 0;
+            e->state = 1;
+            e->holdTimer = 0;
         }
         break;
     case 1:
-        e->unk6++;
-        if (e->unk12 < e->unk6) {
-            e->unk2 = 2;
+        e->holdTimer++;
+        if (e->holdFrames < e->holdTimer) {
+            e->state = 2;
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
                 Sound_PlaySEAt_80087AF8(0xB2, obj);
             }
         }
         break;
     case 2:
-        e->unk16 += e->unkE;
-        if (e->unkA < e->unk16) {
-            e->unk16 = e->unkA;
-            e->unk2 = 0;
+        e->angle += e->angleUpStep;
+        if (e->angleMax < e->angle) {
+            e->angle = e->angleMax;
+            e->state = 0;
         }
         break;
     }
 
 done:
     obj->shape = TiltPanel_UpdateBox_80092404(e, obj);
-    if (e->unkA / 2 < e->unk16) {
+    if (e->angleMax / 2 < e->angle) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
-    RoomModel_RotateByDir_80091CE4(3, e->unkC, e->unk16);
+    RoomModel_RotateByDir_80091CE4(3, e->model, e->angle);
     return 0;
 }

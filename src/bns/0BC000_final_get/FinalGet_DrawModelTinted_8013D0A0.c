@@ -3,25 +3,25 @@
 
 typedef struct Model {
     u8 pad0[8];
-    u16 unk8;
+    u16 colourCount;                    // colour count (Model_BindAuto Hdr.colourCount): CVECTOR words lit into the scratchpad
     u16 unkA;
-    u32 unkC[1];
+    u32 colours[1];                     // CVECTOR colour words after the header (+0xC), lit by the GTE
 } Model;
 
 typedef struct Actor {
-    Model *unk0;
+    Model *model;                       // 0x00 FinalGetBoss.model (model header)
     s32 unk4;
     s32 unk8;
 } Actor;
 
 typedef struct Scratch {
-    u32 unk0[240];
-    s16 unk3C0;
-    s16 unk3C2;
-    s16 unk3C4;
-    s16 unk3C6;
+    u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): GTE-lit model colours, plus the tint when nonzero
+    s16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale
+    s16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
+    s16 clutOffset;                     // clut offset (0 here)
+    s16 uvOffset;                       // uv offset (0 here)
     u8 pad3C8[0x2C];
-    u8 unk3F4;
+    u8 emitFlags;                       // Model_EmitPrims emit flags (6 here)
 } Scratch;
 
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
@@ -34,18 +34,18 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
     u32 *dst;
 
     if (tint == 0) {
-        dst = sp->unk0;
-        src = actor->unk0->unkC;
-        for (i = 0; i < actor->unk0->unk8; i++) {
+        dst = sp->cols;
+        src = actor->model->colours;
+        for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
             gte_cc();
             gte_strgb(&dst[i]);
         }
     } else {
-        dst = sp->unk0;
-        src = actor->unk0->unkC;
-        for (i = 0; i < actor->unk0->unk8; i++) {
+        dst = sp->cols;
+        src = actor->model->colours;
+        for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x800, 0, 0);
             gte_ldrgb(&src[i]);
             gte_cc();
@@ -53,10 +53,10 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
             dst[i] += tint;
         }
     }
-    sp->unk3C6 = 0;
-    sp->unk3C4 = 0;
-    sp->unk3F4 = 6;
-    sp->unk3C0 = D_800EC060_roomGrid.fogScale;
-    sp->unk3C2 = D_800EC060_roomGrid.fogStart;
+    sp->uvOffset = 0;
+    sp->clutOffset = 0;
+    sp->emitFlags = 6;
+    sp->fogScale = D_800EC060_roomGrid.fogScale;
+    sp->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, model, out);
 }

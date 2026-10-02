@@ -5,15 +5,15 @@ typedef struct Obj {
     s32 x;
     s32 y;
     s32 z;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
+    s32 moveX;                          // CollisionShape.moveX (not used here)
+    s32 moveY;                          // CollisionShape.moveY (not used here)
+    s32 moveZ;                          // CollisionShape.moveZ (not used here)
     s32 unk18;
     s32 unk1C;
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // CollisionShape.radius (the arg2 radius)
+    s16 height;                         // CollisionShape.height (not written here)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (arg4)
 } Obj;
 
 typedef struct Emitter {
@@ -44,9 +44,9 @@ void SpecterLand_Boss2_AddHitSphere_8013D33C(Emitter *em, s32 arg1, s32 arg2, s1
         obj->x = em->x;
         em->obj->y = em->y;
         em->obj->z = em->z;
-        em->obj->unk20 = arg2;
+        em->obj->radius = arg2;
         em->obj->unk24 = arg3 | 1;
-        em->obj->unk26 = arg4;
+        em->obj->flags = arg4;
         Collision_Set_80071EA4(7, em->obj, arg1);
     }
 }

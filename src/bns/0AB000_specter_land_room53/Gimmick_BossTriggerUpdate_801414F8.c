@@ -3,7 +3,7 @@
 #include "game.h"
 
 typedef struct Obj {
-    s16 unk0;
+    s16 type;                           // SpawnEntry.type
     s16 state;
     s16 index;
 } Obj;
@@ -13,12 +13,12 @@ typedef struct Effect {
     s32 x;
     s32 y;
     s32 z;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
+    s32 r;                              // trigger zone r (Room_CheckTriggerZones Zone.r): distance limit when checked with mode 0; 0x800 here
+    s32 hx;                             // trigger zone hx (Zone.hx): half size x of box zones; type-0 zones (this one, 0x200) use it as the distance limit when checked with mode != 0
+    s32 hy;                             // trigger zone hy (Zone.hy): half size y of box zones; unread for the type-0 zone set here
+    s32 hz;                             // trigger zone hz (Zone.hz): half size z of box zones; unread for the type-0 zone set here
+    s32 room;                           // destination room (0x56)
+    s32 entrance;                       // entrance in the destination room (0)
 } Effect;
 
 extern Game D_800EC410_game;
@@ -81,12 +81,12 @@ s32 Gimmick_BossTriggerUpdate_801414F8(Obj *self) {
                     e->x = D_800EC2A0_player.posX;
                     e->y = D_800EC2A0_player.posY;
                     e->z = D_800EC2A0_player.posZ;
-                    e->unk10 = 0x800;
-                    e->unk14 = 0x200;
-                    e->unk18 = 0x200;
-                    e->unk1C = 0x200;
-                    e->unk20 = 0x56;
-                    e->unk24 = 0;
+                    e->r = 0x800;
+                    e->hx = 0x200;
+                    e->hy = 0x200;
+                    e->hz = 0x200;
+                    e->room = 0x56;
+                    e->entrance = 0;
                     break;
                 }
             }

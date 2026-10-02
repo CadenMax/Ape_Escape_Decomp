@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame (not read in this file)
 } Entry;
 
 extern u16 D_800AE9D0_rand1, D_800AE9D2_rand2;
@@ -34,7 +34,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
         z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
         z->posY += 100;
         z->anim = 0;
-        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        z->animFrame = ((Entry *)z->animTable)[0].start;
         z->flags.w |= 8;
     }
     z->velY += 4;

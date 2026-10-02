@@ -9,7 +9,7 @@ typedef struct {
     u8 pad0[0x24];
     CollisionShape shape;   // 0x24
     u8 pad5C[4];
-    s16 unk60;
+    s16 unk60;                          // probably a facing vector like Player.dir at owner +0x60 (set 0x1000/0/0 by the init); not read here
     s16 unk62;
     s16 unk64;
 } Unk8013DCE0;

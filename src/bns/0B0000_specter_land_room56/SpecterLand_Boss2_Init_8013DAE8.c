@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad0[8];
-    s32 unk8;
+    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries
 } MapHdr;
 
 extern s16 D_800E6A7E_zako0Status;
@@ -40,7 +40,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         D_800AF920_stageActorOff = 1;
         return;
     }
-    e = (u16 *)((u8 *)D_800EC410_game.zakoData + hdr->unk8);
+    e = (u16 *)((u8 *)D_800EC410_game.zakoData + hdr->spawnsOfs);
     for (i = 0, p = D_80144460_bossParts; i < 7; i++, p++) {
         SpecterLand_Boss2_BindPartModel_8013D000(i, p, (u8 *)&p->animTable);
         p->attach = 1;

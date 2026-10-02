@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad[6];
-    u16 unk6;
+    u16 vertCount;                      // model header vertex count (rainbow colour count)
 } CamInfo;
 
 extern MATRIX D_800E7980_viewMatrix;
@@ -69,7 +69,7 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
     Model_PoseBones_800157A0(self, 3);
     Model_ProjectVerts_80016A80(self);
     if ((u8)(D_80142320_bossCtl.state - 2) < 3 || D_80142320_bossCtl.capture != 0) {
-        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->unk6);
+        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->vertCount);
         Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, self);
         return 0;
     }

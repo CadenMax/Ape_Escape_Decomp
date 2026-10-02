@@ -4,10 +4,10 @@
 typedef struct {
     s32 x, y, z;
     u8 padC[0x20 - 0xC];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // CollisionShape.radius: the ring radius (r1)
+    s16 height;                         // CollisionShape.height: the ring half width (|r1 - r2|)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (0x200)
 } Eff;
 
 extern Boss1Shockwave D_80140900_shockwave;
@@ -90,10 +90,10 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
                 ((Eff *)b->shape)->x = p->pos.vx;
                 ((Eff *)b->shape)->y = p->pos.vy - 0x80;
                 ((Eff *)b->shape)->z = p->pos.vz;
-                ((Eff *)b->shape)->unk20 = p->r1;
-                ((Eff *)b->shape)->unk22 = abs(d);
+                ((Eff *)b->shape)->radius = p->r1;
+                ((Eff *)b->shape)->height = abs(d);
                 ((Eff *)b->shape)->unk24 = 0x201;
-                ((Eff *)b->shape)->unk26 = 0x200;
+                ((Eff *)b->shape)->flags = 0x200;
                 Collision_Set_80071EA4(0x10, (Eff *)b->shape, 0);
             }
         }

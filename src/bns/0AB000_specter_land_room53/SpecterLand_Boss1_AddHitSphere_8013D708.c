@@ -6,10 +6,10 @@ typedef struct Obj {
     s32 y;
     s32 z;
     s32 pad[5];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // CollisionShape.radius (arg2)
+    s16 height;                         // CollisionShape.height (not written here)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (0x200)
 } Obj;
 
 typedef struct Thing {
@@ -41,9 +41,9 @@ void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *part, s32 arg1, s16 arg2) {
         part->obj->x = part->x;
         part->obj->y = part->y;
         part->obj->z = part->z;
-        part->obj->unk20 = arg2;
+        part->obj->radius = arg2;
         part->obj->unk24 = 1;
-        part->obj->unk26 = 0x200;
+        part->obj->flags = 0x200;
         Collision_Set_80071EA4(7, part->obj, arg1);
     }
 }

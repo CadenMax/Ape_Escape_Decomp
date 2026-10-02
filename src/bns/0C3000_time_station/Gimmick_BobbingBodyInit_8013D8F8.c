@@ -9,7 +9,7 @@ typedef struct {
     u8 pad0[0x24];
     CollisionShape shape;   // 0x24
     u8 pad5C[4];
-    s16 unk60;
+    s16 unk60;                          // probably a facing vector like Player.dir / FinalGetBoss.dir at owner +0x60 (vx 0x1000, vy/vz 0); nothing in this module or the collision code reads it
     s16 unk62;
     s16 unk64;
 } Unk8013DCE0;

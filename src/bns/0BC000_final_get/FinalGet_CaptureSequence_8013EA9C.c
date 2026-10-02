@@ -5,13 +5,13 @@
 
 typedef struct {
     u8 pad0[0xA];
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 eyeX;                           // 0x0A CameraActor.eye.vx
+    s16 eyeY;                           // 0x0C CameraActor.eye.vy
+    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
     u8 pad10[2];
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
+    s16 atX;                            // 0x12 CameraActor.at.vx
+    s16 atY;                            // 0x14 CameraActor.at.vy
+    s16 atZ;                            // 0x16 CameraActor.at.vz
 } Cam;
 
 typedef struct {
@@ -57,17 +57,17 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         Sound_PlaySE_800878D0(0x39);
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x6C);
-        c->unkA = o->posX + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].x;
-        c->unkC = o->posY + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].y;
-        c->unkE = o->posZ + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].z;
-        c->unk12 = o->posX;
-        c->unk14 = o->posY - 0x80;
-        c->unk16 = o->posZ;
+        c->eyeX = o->posX + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].x;
+        c->eyeY = o->posY + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].y;
+        c->eyeZ = o->posZ + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].z;
+        c->atX = o->posX;
+        c->atY = o->posY - 0x80;
+        c->atZ = o->posZ;
     }
     if (D_80142320_bossCtl.captureRounds != 0) {
-        c->unkA = (c->unkA * 7 + c->unk12) / 8;
-        c->unkC = (c->unkC * 7 + c->unk14) / 8;
-        c->unkE = (c->unkE * 7 + c->unk16) / 8;
+        c->eyeX = (c->eyeX * 7 + c->atX) / 8;
+        c->eyeY = (c->eyeY * 7 + c->atY) / 8;
+        c->eyeZ = (c->eyeZ * 7 + c->atZ) / 8;
     }
     if (D_80142320_bossCtl.captureCount < 0x32 && D_80142320_bossCtl.captureFrames % 5 == 4) {
         Pad_Vibrate_8001418C(1, 0xC8, 3);

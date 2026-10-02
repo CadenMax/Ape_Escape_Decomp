@@ -3,11 +3,11 @@
 #include "tvtowerboss.h"
 
 typedef struct Src {
-    u16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
+    u16 type;                           // ZakoSpawn.type (0xC8 = the boss)
+    s16 x;                              // ZakoSpawn.x: spawn position
+    s16 y;                              // ZakoSpawn.y
+    s16 z;                              // ZakoSpawn.z
+    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries; read only through hdr (Src doubles as the header view); in a spawn entry this offset is ZakoSpawn.searchRadius, unused here
     u8 padC[0x14];
 } Src;
 
@@ -49,12 +49,12 @@ void TVTower_Boss_Init_8013DC68(void) {
     st->pushTime = 0;
     st->timer = 0;
     st->itemDropped = 0;
-    src = (Src *)((u8 *)D_800EC410_game.zakoData + hdr->unk8);
+    src = (Src *)((u8 *)D_800EC410_game.zakoData + hdr->spawnsOfs);
     for (; i < 2; i++, o++) {
         TVTower_BindActorModel_8013D1F0(i, o, &o->anims);
-        o->posX = src[i].unk2;
-        o->posY = src[i].unk4;
-        o->posZ = src[i].unk6;
+        o->posX = src[i].x;
+        o->posY = src[i].y;
+        o->posZ = src[i].z;
         o->animIdx = 0;
         o->pitch = 0;
         o->roll = 0;
@@ -66,7 +66,7 @@ void TVTower_Boss_Init_8013DC68(void) {
         o->dir.vx = 0x1000;
         o->dir.vy = 0;
         o->dir.vz = 0;
-        if (src[i].unk0 == 0xC8) {
+        if (src[i].type == 0xC8) {
             o->state = 0;
             TVTower_SetActorAnim_80140948(o, 2);
             o->dead = 0;

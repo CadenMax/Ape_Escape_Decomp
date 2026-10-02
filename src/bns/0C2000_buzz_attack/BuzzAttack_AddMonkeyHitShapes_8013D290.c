@@ -3,15 +3,15 @@
 #include "monkey.h"
 
 typedef struct Eff {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 CollisionShape.x
+    s32 y;                              // 0x04 CollisionShape.y
+    s32 z;                              // 0x08 CollisionShape.z
     u8 padC[0xC];
     SVECTOR unk18;
-    s16 unk20;
+    s16 radius;                         // 0x20 CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 CollisionShape.flags
 } Eff;
 
 extern Player D_800EC2A0_player;
@@ -40,12 +40,12 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
                 e = Collision_AllocShape_80072280();
                 if (e != 0) {
                     e->unk18 = dir;
-                    e->unk0 = m->posX;
-                    e->unk4 = m->posY;
-                    e->unk8 = m->posZ;
-                    e->unk20 = 0x200;
+                    e->x = m->posX;
+                    e->y = m->posY;
+                    e->z = m->posZ;
+                    e->radius = 0x200;
                     e->unk24 = 0;
-                    e->unk26 = 0;
+                    e->flags = 0;
                     Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
                 }
             }
@@ -54,12 +54,12 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
         e = Collision_AllocShape_80072280();
         if (e != 0) {
             e->unk18 = dir;
-            e->unk0 = D_800E55C0_monkeys[idx].posX;
-            e->unk4 = D_800E55C0_monkeys[idx].posY;
-            e->unk8 = D_800E55C0_monkeys[idx].posZ;
-            e->unk20 = 0x200;
+            e->x = D_800E55C0_monkeys[idx].posX;
+            e->y = D_800E55C0_monkeys[idx].posY;
+            e->z = D_800E55C0_monkeys[idx].posZ;
+            e->radius = 0x200;
             e->unk24 = 0;
-            e->unk26 = 0;
+            e->flags = 0;
             Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
         }
     }

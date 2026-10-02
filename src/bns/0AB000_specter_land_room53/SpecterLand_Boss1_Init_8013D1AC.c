@@ -5,11 +5,11 @@
 typedef struct Header {
     s32 unk0;
     s32 unk4;
-    s32 unk8;
+    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries
 } Header;
 
 typedef struct Entry {
-    u16 unk0;
+    u16 type;                           // ZakoSpawn.type (0xD4 = registered as a collision body)
     u8 pad2[0x1E];
 } Entry;
 
@@ -37,7 +37,7 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
     a = D_80140470_bossParts;
     h = D_800EC410_game.zakoData;
     D_800E6A7E_zako0Status[0] = 0;
-    e = (Entry *)((u8 *)h + h->unk8);
+    e = (Entry *)((u8 *)h + h->spawnsOfs);
     for (; i < 8; i++, a++) {
         SpecterLand_Boss1_BindPartModel_8013D10C(i, a, &a->anims);
         a->posY = -0x3600;
@@ -47,7 +47,7 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
         a->dir.vx = 0;
         a->dir.vy = 0;
         a->dir.vz = -0x1000;
-        if (e[i].unk0 == 0xD4) {
+        if (e[i].type == 0xD4) {
             Collision_Set_80071EA4(5, &a->posX, a);
             a->attack = 0;
             a->collFlags = -0x4000;

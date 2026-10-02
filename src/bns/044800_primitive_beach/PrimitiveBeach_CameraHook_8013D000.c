@@ -4,27 +4,27 @@
 
 typedef struct Actor {
     s8 pad0[0xA];
-    s16 unkA;
+    s16 eyeX;                           // 0x0A CameraActor.eye.vx
     s16 unkC;
-    s16 unkE;
+    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
 } Actor;
 
 typedef struct Scratch {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
+    s16 eyeTargetY;                     // eye target y
+    s16 eyeTargetZ;                     // eye target z
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 atTargetX;                      // look-at target x (Camera_EaseAt_80047578)
+    s16 atTargetY;                      // look-at target y
+    s16 atTargetZ;                      // look-at target z
     s16 unkE;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
+    u16 focusX;                         // focus x
+    u16 focusY;                         // focus y
+    u16 focusZ;                         // focus z
     s8 pad16[0x48 - 0x16];
-    s16 unk48;
-    s16 unk4A;
-    u16 unk4C;
+    s16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by func_80030200
+    s16 eyeToFocusY;                    // see eyeToFocusX (set 0)
+    u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } Scratch;
 
 extern Player D_800EC2A0_player;
@@ -40,22 +40,22 @@ void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
     DVECTOR aim;
     u16 px;
 
-    sc->unk10 = D_800EC2A0_player.posX;
-    sc->unk12 = D_800EC2A0_player.posY;
-    sc->unk14 = D_800EC2A0_player.posZ;
+    sc->focusX = D_800EC2A0_player.posX;
+    sc->focusY = D_800EC2A0_player.posY;
+    sc->focusZ = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(actor, 2, &aim);
     aim.vy += D_800E6980_camZoneBox.half.vy;
-    sc->unk8 = sc->unk10;
-    sc->unkA = D_800EC2A0_player.posY - 0x100;
-    sc->unkC = sc->unk14;
+    sc->atTargetX = sc->focusX;
+    sc->atTargetY = D_800EC2A0_player.posY - 0x100;
+    sc->atTargetZ = sc->focusZ;
     Camera_EaseAt_80047578(actor, 6, 6, 6);
-    px = sc->unk10;
-    sc->unk0 = (aim.vx * 7 + (s16) px) / 8;
-    sc->unk2 = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
-    sc->unk48 = px - actor->unkA;
-    sc->unk4A = 0;
-    sc->unk4C = sc->unk14 - actor->unkE;
+    px = sc->focusX;
+    sc->eyeTargetX = (aim.vx * 7 + (s16) px) / 8;
+    sc->eyeTargetY = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
+    sc->eyeToFocusX = px - actor->eyeX;
+    sc->eyeToFocusY = 0;
+    sc->eyeToFocusZ = sc->focusZ - actor->eyeZ;
     func_80030200((void *) 0x1F800048, (void *) 0x1F800048);
-    sc->unk4 = sc->unk14 - (s16) sc->unk4C / 3;
+    sc->eyeTargetZ = sc->focusZ - (s16) sc->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(actor, 6, 6, 6);
 }

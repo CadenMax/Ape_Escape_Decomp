@@ -46,7 +46,7 @@ typedef struct
 typedef struct 
 {
   u8 pad0[0x2C];
-  u32 unk2C;
+  u32 contact;                          // CollisionShape.contact: hitter type in bits 28-31 (6 ends the beam)
 } HitShape;
 extern Boss2Beam D_801452E0_beams[];
 extern Boss2Ctl D_80144BE8_bossCtl;
@@ -153,7 +153,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->pos.vy += s->vel.vy;
         s->pos.vz += s->vel.vz;
         Effect_SpawnFrom_8006974C(s->kind + 0xC8, &s->pos, D_80143F00_fxScripts, 0);
-        if (((s->pos.vy >= (-0x3000)) || (s->flight >= 0x20)) || ((s->shape != 0) && ((((HitShape *)s->shape)->unk2C >> 28) == 6)))
+        if (((s->pos.vy >= (-0x3000)) || (s->flight >= 0x20)) || ((s->shape != 0) && ((((HitShape *)s->shape)->contact >> 28) == 6)))
       {
         if ((((s->pos.vy - (-0x3020)) < 0) ? (-(s->pos.vy - (-0x3020))) : (s->pos.vy - (-0x3020))) < 0x100)
         {
