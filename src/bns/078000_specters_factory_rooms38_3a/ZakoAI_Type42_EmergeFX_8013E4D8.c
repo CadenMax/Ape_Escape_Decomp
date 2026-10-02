@@ -3,8 +3,8 @@
 #include "game.h"
 
 typedef struct {
-    u8 unk0[0x54];
-    u8 unk54[0x54];
+    u8 ring0[0x54];                     // first ring template (0x54 bytes)
+    u8 ring1[0x54];                     // second ring template (0x54 bytes)
 } Thing;
 
 extern Game D_800EC410_game;
@@ -23,7 +23,7 @@ void ZakoAI_Type42_EmergeFX_8013E4D8(Zako *z, s32 i) {
         v.vy = z->homeY;
         v.vz = z->homeZ;
         pos = v;
-        Effect_SpawnRings_800702E4(&pos, D_80141444_emergeRings[i].unk0, 1, 0, 0);
-        Effect_SpawnRings_800702E4(&pos, D_80141444_emergeRings[i].unk54, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, D_80141444_emergeRings[i].ring0, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, D_80141444_emergeRings[i].ring1, 1, 0, 0);
     }
 }

@@ -6,9 +6,9 @@
 
 typedef struct Unk4DB8 {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 target posX (Player/RCCar posX)
+    s32 posY;                           // 0x28 target posY (Player/RCCar posY)
+    s32 posZ;                           // 0x2C target posZ (Player/RCCar posZ)
 } Unk4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -134,28 +134,28 @@ void MonkeyAct_Fly_8003CDA4(void) {
                 if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == -1) {
                     sA = D_800B4DC8_curMonkey->flyRadius * (func_8002FB70((D_800AEC40_monkeyClock * 5) & 0xFFF) + 0x1000) / 8192;
                     D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sA * func_8002FB70((D_800AEC40_monkeyClock * 5) & 0xFFF) / 4096;
-                    D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->unk28 - 500;
+                    D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->posY - 500;
                     D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->flyCenterZ + sA * func_8002FC40((D_800AEC40_monkeyClock * 5) & 0xFFF) / 4096;
                 }
             }
         }
         if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == 1) {
-            if (D_800B4DC8_curMonkey->flyRadius > Vec_DistanceXZV_8003475C(&D_800B4DC8_curMonkey->flyCenterX, &D_800B4DB8_monkeyTarget->unk24)) {
+            if (D_800B4DC8_curMonkey->flyRadius > Vec_DistanceXZV_8003475C(&D_800B4DC8_curMonkey->flyCenterX, &D_800B4DB8_monkeyTarget->posX)) {
                 m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
                 if (m % 600 == 0) {
                     D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] = -D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot];
                 }
-                D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->unk24 +
+                D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->posX +
                     func_8002FB70(D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
-                D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->unk28,
+                D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->posY,
                     Ground_GetHeight_80043420(D_800B4DC8_curMonkey->dest.vx, D_800B4DC8_curMonkey->dest.vy, D_800B4DC8_curMonkey->dest.vz)) - 500;
-                D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C +
+                D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->posZ +
                     func_8002FC40(D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
             } else {
                 sB = D_800B4DC8_curMonkey->flyRadius / 2 +
                     D_800B4DC8_curMonkey->flyRadius * (func_8002FB70(D_800AEC40_monkeyClock & 0xFFF) + 0x1000) / 16384;
                 D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sB * func_8002FB70((D_800AEC40_monkeyClock * 30) & 0xFFE) / 4096;
-                D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->unk28,
+                D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->posY,
                     Ground_GetHeight_80043420(D_800B4DC8_curMonkey->dest.vx, D_800B4DC8_curMonkey->dest.vy, D_800B4DC8_curMonkey->dest.vz)) - 300;
                 D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->flyCenterZ + sB * func_8002FC40((D_800AEC40_monkeyClock * 30) & 0xFFE) / 4096;
             }
@@ -168,7 +168,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
                 h = D_800B4DC8_curMonkey->flyRadius;
                 sC = h / 2 + h * (cc % 4096 + 0x1000) / 16384;
                 D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sC * func_8002FB70(a) / 4096;
-                D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->unk28 - 500;
+                D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->posY - 500;
                 D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->flyCenterZ + sC * func_8002FC40(a) / 4096;
             }
         }

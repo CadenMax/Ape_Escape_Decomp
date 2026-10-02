@@ -7,8 +7,8 @@ typedef struct {
 
 typedef struct {
     u8 pad[0xC];
-    s32 unkC;
-    s32 unk10;
+    s32 sceneRow;                       // row 3 text: the selected cutscene scene name
+    s32 demoRow;                        // row 4 text: the selected attract demo name
 } Unk800B36E0;
 
 extern Game D_800EC410_game;
@@ -60,8 +60,8 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    D_800B36E0_debugMinigameRows.unkC = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
-    D_800B36E0_debugMinigameRows.unk10 = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
+    D_800B36E0_debugMinigameRows.sceneRow = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
+    D_800B36E0_debugMinigameRows.demoRow = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
     D_800B3690_debugMinigameCursor = 0;
     for (;;) {
         Pad_Update_80013254(0);

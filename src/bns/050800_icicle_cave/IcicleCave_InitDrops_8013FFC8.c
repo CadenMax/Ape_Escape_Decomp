@@ -3,7 +3,7 @@
 
 typedef struct {
     u16 magic;
-    u8  unk2;
+    u8  unk2;                           // probably the third magic byte: must be 0x46 'F' (".EF" with magic 0x452E)
     u8  unk3;
     u8  count;
     u8  unk5;
@@ -13,31 +13,31 @@ typedef struct {
 
 typedef struct {
     u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
+    u16 x;                              // 0x02 drop source position
+    u16 y;                              // 0x04
+    u16 z;                              // 0x06
     u16 unk8;
-    u16 unkA;
+    u16 reload;                         // 0x0A frames between drops (copied to the slot's reload)
     u16 unkC;
     u16 unkE;
 } SndEntry;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    s16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u8  unkE;
+    u16 x;                              // 0x00 current position (UpdateDrops Puff.x)
+    u16 y;                              // 0x02 (Puff.y)
+    u16 z;                              // 0x04 (Puff.z)
+    s16 gy;                             // 0x06 ground height under the source (Ground_GetHeight); the drop lands there (Puff.gy)
+    u16 sx;                             // 0x08 start position (Puff.sx)
+    u16 sy;                             // 0x0A (Puff.sy)
+    u16 sz;                             // 0x0C (Puff.sz)
+    u8  active;                         // 0x0E 0 = waiting for timer (Puff.active)
     u8  unkF;
     u16 unk10;
     u16 unk12;
     u16 unk14;
     u16 unk16;
-    s16 unk18;
-    u16 unk1A;
+    s16 timer;                          // 0x18 frames until the next drop (Puff.timer)
+    u16 reload;                         // 0x1A timer reload (Puff.reload)
     u16 unk1C;
     u16 unk1E;
 } SndDst;
@@ -70,23 +70,23 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     for (i = 0; i < (s32)D_801426E8_dripCount; i++) {
         d = &D_801422E8_dripSources[i];
         e = &entries[i];
-        d->unkE = 0;
-        t = e->unk2;
-        d->unk0 = t;
-        d->unk8 = t;
-        t = e->unk4;
-        d->unk2 = t;
-        d->unkA = t;
-        t = e->unk6;
-        d->unk4 = t;
-        d->unkC = t;
-        groundY = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x200, (s16)e->unk6);
-        d->unk6 = groundY;
-        if (groundY < (s16)e->unk4) {
-            d->unk6 = Ground_GetHeight_80043420((s16)e->unk2, (s16)e->unk4 + 0x1000, (s16)e->unk6);
+        d->active = 0;
+        t = e->x;
+        d->x = t;
+        d->sx = t;
+        t = e->y;
+        d->y = t;
+        d->sy = t;
+        t = e->z;
+        d->z = t;
+        d->sz = t;
+        groundY = Ground_GetHeight_80043420((s16)e->x, (s16)e->y + 0x200, (s16)e->z);
+        d->gy = groundY;
+        if (groundY < (s16)e->y) {
+            d->gy = Ground_GetHeight_80043420((s16)e->x, (s16)e->y + 0x1000, (s16)e->z);
         }
-        d->unk18 = 1;
-        d->unk1A = e->unkA;
+        d->timer = 1;
+        d->reload = e->reload;
     }
     return 0;
 }

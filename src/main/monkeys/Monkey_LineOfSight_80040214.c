@@ -3,9 +3,9 @@
 
 typedef struct Obj {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 target posX (Player/RCCar posX)
+    s32 posY;                           // 0x28 target posY (Player/RCCar posY)
+    s32 posZ;                           // 0x2C target posZ (Player/RCCar posZ)
 } Obj;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -54,9 +54,9 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         Model_GetRootTrans_800154FC(D_800B4DB8_monkeyTarget, &tp);
     } else {
-        tp.vx = D_800B4DB8_monkeyTarget->unk24;
-        tp.vy = D_800B4DB8_monkeyTarget->unk28;
-        tp.vz = D_800B4DB8_monkeyTarget->unk2C;
+        tp.vx = D_800B4DB8_monkeyTarget->posX;
+        tp.vy = D_800B4DB8_monkeyTarget->posY;
+        tp.vz = D_800B4DB8_monkeyTarget->posZ;
     }
     func_8002FB20(&D_800E7980_viewMatrix);
     func_8002FB50(&D_800E7980_viewMatrix);

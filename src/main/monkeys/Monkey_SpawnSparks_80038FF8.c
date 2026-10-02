@@ -11,7 +11,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern u16 Monkey_Rand_80032E50(void);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Spawns 6 sparks (effect 7) at random offsets (+-100) around the monkey; MonkeyAct_Fly while damaged (unk8E <= 400) and in action 0x20.
+// Spawns 6 sparks (effect 7) at random offsets (+-100) around the monkey; MonkeyAct_Fly while damaged (hp <= 400) and in action 0x20.
 void Monkey_SpawnSparks_80038FF8(void) {
     Vec3sL pos;
     Vec3sL at;

@@ -3,15 +3,15 @@
 #include "roomobj.h"
 
 typedef struct Arg0 {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6; // 0x06
     s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
+    s16 startState;                     // start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); probably the restored saved state (roomobj.h: Gimmick_SaveState keeps it in unkA for most stateful types)
+    s16 target;                         // entry triggered by the first touch
+    s16 mesh0;                          // mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0
+    s16 mesh1;                          // mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0
 } Arg0;
 
 extern Game D_800EC410_game;
@@ -24,16 +24,16 @@ s32 Gimmick_ShiftSwitchInit_801402A0(Arg0 *e) {
     RoomObj *obj;
     s32 idx;
 
-    obj = D_800EC410_game.roomObjs + e->unk4;
-    if (e->unkA == 0) {
-        idx = e->unkE;
-        e->unk2 = 0;
+    obj = D_800EC410_game.roomObjs + e->roomObj;
+    if (e->startState == 0) {
+        idx = e->mesh0;
+        e->state = 0;
     } else {
-        idx = e->unk10;
-        Gimmick_Trigger_8008FD10(e->unkC, e);
-        e->unk2 = 1;
+        idx = e->mesh1;
+        Gimmick_Trigger_8008FD10(e->target, e);
+        e->state = 1;
     }
-    Gimmick_SwitchSetModel_80140404(obj->model, idx, e->unkE, e->unk10);
+    Gimmick_SwitchSetModel_80140404(obj->model, idx, e->mesh0, e->mesh1);
     Gimmick_SwitchOffsetPos_80140454(e, obj, 0x80);
     return 0;
 }

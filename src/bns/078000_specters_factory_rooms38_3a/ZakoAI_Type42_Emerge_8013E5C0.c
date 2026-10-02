@@ -3,7 +3,7 @@
 
 typedef struct Unk80141788 {
     u8 pad00[0x5C];
-    u16 unk5C;
+    u16 animFrame;                      // 0x5C animation frame of part 0 (stepped here as the emerge frame count)
 } Unk80141788;
 
 extern Unk80141788 D_80141788_type42Parts;
@@ -21,20 +21,20 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *z) {
 
     switch (z->unk8F) {
     case 0:
-        count = p->unk5C + 1;
-        p->unk5C = count;
+        count = p->animFrame + 1;
+        p->animFrame = count;
         if (count == 1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &z->posX);
         } else if (count == 0x18) {
             Sound_FreeLoopSlot_800881F8(z->loopSE);
             Obj_PlaySE_80055424(z, 0x5C);
         }
-        if (p->unk5C < 0x14) {
+        if (p->animFrame < 0x14) {
             ZakoAI_Type42_EmergeFX_8013E4D8(z, 0);
         } else {
             ZakoAI_Type42_EmergeFX_8013E4D8(z, 1);
         }
-        if (p->unk5C >= 0x27) {
+        if (p->animFrame >= 0x27) {
             z->size = 0xA;
             z->unk8F = 1;
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &z->posX);
@@ -51,11 +51,11 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *z) {
         }
         return 0;
     case 2:
-        if (p->unk5C >= 0x37) {
+        if (p->animFrame >= 0x37) {
             return 1;
         }
-        count = p->unk5C + 1;
-        p->unk5C = count;
+        count = p->animFrame + 1;
+        p->animFrame = count;
         if (count == 0x18) {
             Obj_PlaySE_80055424(z, 0x5E);
         }

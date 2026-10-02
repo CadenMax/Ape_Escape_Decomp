@@ -4,9 +4,9 @@
 
 typedef struct Sub88 {
     u8 pad0[4]; // 0x00
-    u16 unk4; // 0x04
+    u16 anim1Start;                     // animTable[1].start
     u8 pad6[0x10 - 0x6]; // 0x06
-    u16 unk10; // 0x10
+    u16 anim4Start;                     // animTable[4].start
 } Sub88;
 
 extern Player D_800EC2A0_player;
@@ -38,7 +38,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
             if (e->life != 0 && (e->flags.w & 1)) {
                 e->state = 5;
                 e->anim = 4;
-                e->animFrame = ((Sub88 *)e->animTable)->unk10;
+                e->animFrame = ((Sub88 *)e->animTable)->anim4Start;
                 Obj_PlaySE_80055424(e, 0x78);
             } else {
                 e->life = 0;
@@ -52,7 +52,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
                 e->flags.w &= ~1;
                 e->anim = 1;
                 e->flags.w = (e->flags.w & 0xFF3FFFFF) | 0x400000;
-                e->animFrame = ((Sub88 *)e->animTable)->unk4;
+                e->animFrame = ((Sub88 *)e->animTable)->anim1Start;
                 Zako_LoadModel_80052058(e, 0x8D);
             }
             Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.posX - e->posX), (s16)(D_800EC2A0_player.posZ - e->posZ), 0, 0x1000);

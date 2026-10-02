@@ -53,14 +53,14 @@ typedef struct Sprt {
 } Sprt;
 
 typedef struct Unk800DF898 {
-    u16 unk0;
+    u16 x;                              // print origin x
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // print origin y
     u16 unk6;
-    s32 unk8;
-    s32 unkC;
+    s32 offsetX;                        // pixels printed on the current line
+    s32 line;                           // line number; glyph y = y + line*8
     s32 pad10[4];
-    CVec unk20;
+    CVec rgb;                           // glyph colour (0x80 grey after DebugText_Reset)
 } Unk800DF898;
 
 typedef struct Glyph {
@@ -90,13 +90,13 @@ void DebugText_PutChar_8008C514(s32 ch) {
         s = D_800EC410_game.prim;
         if (ch != 0) {
             CVec cc; CVec *col;
-            col = &D_800DF898_debugText.unk20;
+            col = &D_800DF898_debugText.rgb;
             cc = *col;
             s->len = 4;
             s->c = cc;
             s->c.cd = 0x64;
-            s->x0 = D_800DF898_debugText.unk0 + D_800DF898_debugText.unk8;
-            s->y0 = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
+            s->x0 = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
+            s->y0 = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
             s->u0 = (ch % 32) * 8;
             s->v0 = (ch / 32) * 8;
             s->clut = ((D_800DF8BC_debugTextColour + 0x1F1) << 6) | 0x3F;
@@ -105,15 +105,15 @@ void DebugText_PutChar_8008C514(s32 ch) {
             s->addr = ot->addr;
             ot->addr = (u32)s;
             s++;
-            D_800DF898_debugText.unk8 += 8;
+            D_800DF898_debugText.offsetX += 8;
         } else {
-            D_800DF898_debugText.unk8 += 8;
+            D_800DF898_debugText.offsetX += 8;
         }
         D_800EC410_game.prim = s;
     } else {
-        x = D_800DF898_debugText.unk0 + D_800DF898_debugText.unk8;
+        x = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
         p = D_800EC410_game.prim;
-        y = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
+        y = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
         w = D_800B3450_debugGlyphs[ch].w;
         row = (ch >= 0x4F) + (ch >= 0x34);
         h = 16;
@@ -122,7 +122,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
         } else {
             v = (row * 16) | 0x40;
         }
-        { CVec *col = &D_800DF898_debugText.unk20;
+        { CVec *col = &D_800DF898_debugText.rgb;
         p->c = *col; }
         p->len = 9;
         p->c.cd = 0x2C;
@@ -146,7 +146,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
         p->tpage = D_800DF8C0_debugTextTpage;
         p->addr = ot->addr;
         ot->addr = (u32)p;
-        D_800DF898_debugText.unk8 += D_800B3450_debugGlyphs[ch].w;
+        D_800DF898_debugText.offsetX += D_800B3450_debugGlyphs[ch].w;
         p++;
         D_800EC410_game.prim = p;
     }

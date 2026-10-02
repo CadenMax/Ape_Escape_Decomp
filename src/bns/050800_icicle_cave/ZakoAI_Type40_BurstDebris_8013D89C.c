@@ -7,19 +7,19 @@ typedef struct Deb {
     s32 y;
     s32 z;
     u8 pad30[0x40];
-    s16 unk70;
-    s16 unk72;
-    s16 unk74;
-    s16 unk76;
-    s16 unk78;
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-    s16 unk80;
-    u8 unk82;
-    u8 unk83;
-    s16 unk84;
-    s16 unk86;
+    s16 velX;                           // added to x each frame
+    s16 velY;                           // added to y; +7 per frame, halved and negated on hitting the floor
+    s16 velZ;                           // added to z each frame
+    s16 spinX;                          // added to rotX each frame (mod 4096)
+    s16 spinY;                          // added to rotY each frame
+    s16 spinZ;                          // added to rotZ each frame
+    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for func_80030FC0)
+    s16 rotY;                           // rotY
+    s16 rotZ;                           // rotZ
+    u8 owner;                           // the bursting zako's slot (Zako.slot); no reader found
+    u8 life;                            // frames left: 0x1E at the burst, -1 per frame; 0 = inactive
+    s16 scale;                          // uniform ScaleMatrix factor (0x1000 = 1.0): 0x1000/(i%3+4)
+    s16 floorY;                         // y the piece bounces on: the bursting zako's posY - 0x32
     u8 pad88[0];
 } Deb;
 
@@ -45,19 +45,19 @@ void ZakoAI_Type40_BurstDebris_8013D89C(Zako *obj) {
         b = RAND0();
         c = RAND0();
         p->z = obj->posZ + RAND1() - 0x80;
-        p->unk80 = 0;
-        p->unk7E = 0;
-        p->unk7C = 0;
-        p->unk70 = (a - 0x80) / 3;
+        p->rotZ = 0;
+        p->rotY = 0;
+        p->rotX = 0;
+        p->velX = (a - 0x80) / 3;
         w = 0x1000 / (i % 3 + 4);
-        p->unk74 = (b - 0x80) / 3;
-        p->unk72 = -c / 3 - 0x20;
-        p->unk76 = ((u16)(RAND0() % 4U) << 12) / 360;
-        p->unk78 = ((u16)(RAND0() % 4U) << 12) / 360;
-        p->unk7A = ((u16)(RAND0() % 4U) << 12) / 360;
-        p->unk83 = 0x1E;
-        p->unk82 = obj->slot;
-        p->unk86 = obj->posY - 0x32;
-        p->unk84 = w;
+        p->velZ = (b - 0x80) / 3;
+        p->velY = -c / 3 - 0x20;
+        p->spinX = ((u16)(RAND0() % 4U) << 12) / 360;
+        p->spinY = ((u16)(RAND0() % 4U) << 12) / 360;
+        p->spinZ = ((u16)(RAND0() % 4U) << 12) / 360;
+        p->life = 0x1E;
+        p->owner = obj->slot;
+        p->floorY = obj->posY - 0x32;
+        p->scale = w;
     }
 }

@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 pad0[0x70];
-    s32 unk70;
+    s32 stateFlags;                     // 0x70 Player.stateFlags; low nibble indexes MonParams.sight[] (read only when the target is the player)
 } Struct4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -27,7 +27,7 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
     }
     k = 1;
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
-        k = D_800B4DB8_monkeyTarget->unk70 & 0xF;
+        k = D_800B4DB8_monkeyTarget->stateFlags & 0xF;
     }
     if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] > D_800B4DC8_curMonkey->targetDist) {
         if (D_800B4DC8_curMonkey->action == 3 || D_800B4DC8_curMonkey->action == 8) {

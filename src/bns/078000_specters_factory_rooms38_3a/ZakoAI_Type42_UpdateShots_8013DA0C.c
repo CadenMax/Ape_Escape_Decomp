@@ -10,11 +10,11 @@ typedef struct Vec3s {
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 shell model position
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 pad30[0x30];
-    SVECTOR unk60;
+    SVECTOR dir;                        // 0x60 facing: the shot velocity normalized
 } ShotTarget;
 
 extern ZakoType42Shot D_80141738_type42Shots[];
@@ -59,13 +59,13 @@ void ZakoAI_Type42_UpdateShots_8013DA0C(void) {
                 p->timer = 0;
                 ZakoAI_Type42_ShotBurst_8013D9CC(p);
             } else {
-                g->unk24 = p->x;
-                g->unk28 = p->y;
-                g->unk2C = p->z;
-                g->unk60.vx = p->vx;
-                g->unk60.vy = p->vy;
-                g->unk60.vz = p->vz;
-                func_80030200(&g->unk60, &g->unk60);
+                g->posX = p->x;
+                g->posY = p->y;
+                g->posZ = p->z;
+                g->dir.vx = p->vx;
+                g->dir.vy = p->vy;
+                g->dir.vz = p->vz;
+                func_80030200(&g->dir, &g->dir);
                 ZakoAI_Type42_DrawPart_8013D41C(3);
                 owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
             }

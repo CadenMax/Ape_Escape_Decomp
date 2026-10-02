@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     u16 unk4;
     u16 unk6;
 } UnkEntry;
@@ -28,8 +28,8 @@ void Monkey_StartJumpUp_80036A54(void) {
     D_800B4DC8_curMonkey->jumpStart.vy = D_800B4DC8_curMonkey->posY;
     D_800B4DC8_curMonkey->jumpStart.vz = D_800B4DC8_curMonkey->posZ;
 
-    D_800B4DC8_curMonkey->animSpan = (((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2 -
-                          ((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0) + 1;
+    D_800B4DC8_curMonkey->animSpan = (((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end -
+                          ((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) + 1;
 
     temp = func_800303E0(40000);
     D_800B4DC8_curMonkey->jumpVel.vz = 0;

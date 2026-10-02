@@ -2,12 +2,12 @@
 #include "monkey.h"
 
 typedef struct Struct800E6840 {
-    s32 unk0;
-    s16 unk4;
+    s32 sound;                          // sound id passed to Sound_PlaySEAt
+    s16 delay;                          // frames until the sound plays (counts down; < 0 = slot free)
     s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    s32 x;                              // position the sound plays at (the monkey posX when queued)
+    s32 y;                              // 0xC position (monkey posY when queued)
+    s32 z;                              // 0x10 position (monkey posZ when queued)
 } Struct800E6840;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -24,12 +24,12 @@ void Monkey_QueueVoice_80033764(s32 sound, s16 param) {
     i = 0;
     m = D_800B4DC8_curMonkey;
     while (i < 0x10) {
-        if (D_800E6840_monkeyVoiceQueue[i].unk4 < 0) {
-            D_800E6840_monkeyVoiceQueue[i].unk0 = sound;
-            D_800E6840_monkeyVoiceQueue[i].unk4 = param;
-            D_800E6840_monkeyVoiceQueue[i].unk8 = m->posX;
-            D_800E6840_monkeyVoiceQueue[i].unkC = m->posY;
-            D_800E6840_monkeyVoiceQueue[i].unk10 = m->posZ;
+        if (D_800E6840_monkeyVoiceQueue[i].delay < 0) {
+            D_800E6840_monkeyVoiceQueue[i].sound = sound;
+            D_800E6840_monkeyVoiceQueue[i].delay = param;
+            D_800E6840_monkeyVoiceQueue[i].x = m->posX;
+            D_800E6840_monkeyVoiceQueue[i].y = m->posY;
+            D_800E6840_monkeyVoiceQueue[i].z = m->posZ;
             return;
         }
         i++;

@@ -3,11 +3,11 @@
 
 typedef struct Target {
     char pad[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     u16 unk26;
-    u16 unk28;
+    u16 posY;                           // 0x28 target posY (low 16 bits of Player/RCCar posY)
     u16 unk2A;
-    u16 unk2C;
+    u16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
 } Target;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -29,9 +29,9 @@ void Monkey_SpawnWeapon_80033CEC(s32 kind) {
         pos.vy = D_800B4DC8_curMonkey->posY - 0xC8;
         pos.vz = D_800B4DC8_curMonkey->posZ;
     }
-    dir.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    dir.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    dir.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    dir.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
+    dir.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
+    dir.vz = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
     if (kind == 6) {
         Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (void *) (u8) (D_800AECD4_missileLaunchIdx++ % 5));
     } else {

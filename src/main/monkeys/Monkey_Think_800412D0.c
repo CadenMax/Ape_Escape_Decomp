@@ -4,8 +4,8 @@
 
 typedef struct {
     u8 pad0[0x18];
-    s32 unk18;
-    s32 unk1C;
+    s32 animTableAOfs;                  // offset of the bank-A animTable ({start,end} per anim id; with Game.monkeyAnimA)
+    s32 animTableBOfs;                  // offset of the bank-B animTable (node animations, actions 0x32-0x34; with Game.monkeyAnimB)
 } Hdr;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -317,10 +317,10 @@ void Monkey_Think_800412D0(void) {
     }
     if (D_800B4DC8_curMonkey->action == 50 || D_800B4DC8_curMonkey->action == 51 || D_800B4DC8_curMonkey->action == 52) {
         D_800B4DC8_curMonkey->animData = D_800EC410_game.monkeyAnimB;
-        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk1C);
+        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableBOfs);
     } else if (D_800B4DC8_curMonkey->animData != D_800EC410_game.monkeyAnimA) {
         D_800B4DC8_curMonkey->animData = D_800EC410_game.monkeyAnimA;
-        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk18);
+        D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableAOfs);
         Monkey_RestartAnim_800331D0();
     }
     if (D_800B4DC8_curMonkey->alerted == 1 && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2 == 0) {

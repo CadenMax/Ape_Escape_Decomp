@@ -2,35 +2,35 @@
 
 typedef struct {
     u8 pad0[0x2];
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state: 0 moves -delta, else +delta
     u8 pad4[0x4];
-    s16 unk8;
+    s16 subType;                        // 0x08 SpawnEntry sub-type: 0x28 moves z, 0x29 x, 0x33 y
 } Input;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 x;                              // 0x00 RoomObj.x
+    u16 y;                              // 0x02 RoomObj.y
+    u16 z;                              // 0x04 RoomObj.z
 } Pos;
 
 s32 Gimmick_SwitchOffsetPos_80140454(Input *e, Pos *pos, s32 delta) {
-    switch (e->unk8) {
+    switch (e->subType) {
     case 0x28:
-        if (e->unk2 == 0) {
-            pos->unk4 -= delta;
+        if (e->state == 0) {
+            pos->z -= delta;
         } else {
-            pos->unk4 += delta;
+            pos->z += delta;
         }
         break;
     case 0x29:
-        if (e->unk2 == 0) {
-            pos->unk0 -= delta;
+        if (e->state == 0) {
+            pos->x -= delta;
         } else {
-            pos->unk0 += delta;
+            pos->x += delta;
         }
         break;
     case 0x33:
-        pos->unk2 = (e->unk2 == 0) ? pos->unk2 - delta : pos->unk2 + delta;
+        pos->y = (e->state == 0) ? pos->y - delta : pos->y + delta;
         break;
     default:
         return 0;

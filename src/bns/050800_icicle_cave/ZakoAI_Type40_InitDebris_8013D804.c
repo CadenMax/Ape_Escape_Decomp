@@ -2,12 +2,12 @@
 
 typedef struct Unk88 {
     u8 pad[0x5C];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C animation frame posed by Model_PoseBones_800157A0 (zeroed)
     s16 unk5E;
-    s16 unk60;
+    s16 unk60;                          // probably dir.vx of the object header (zako.h 0x60 SVECTOR dir): InitDebris sets dir = (0, 0, 0x1000), pad 3
     s16 unk62;
-    s16 unk64;
-    s16 unk66;
+    s16 unk64;                          // probably dir.vz (0x1000, a unit vector); the local passed is called scale but nothing reads it as one
+    s16 unk66;                          // probably SVECTOR dir.pad; 3 here and in Type26 BindShotModel (u60.h.d = 3)
     u8 pad68[0x20];
 } Unk88;
 
@@ -29,7 +29,7 @@ void ZakoAI_Type40_InitDebris_8013D804(void) {
         do {
             Zako_LoadModel_80052058(&D_80141950_type40Debris[i], 0x40);
             Zako_LoadAnims_800520C8(&D_80141950_type40Debris[i], 0x40);
-            D_80141950_type40Debris[i].unk5C = 0;
+            D_80141950_type40Debris[i].animFrame = 0;
             D_80141950_type40Debris[i].unk62 = 0;
             D_80141950_type40Debris[i].unk60 = 0;
             D_80141950_type40Debris[i].unk64 = scale;

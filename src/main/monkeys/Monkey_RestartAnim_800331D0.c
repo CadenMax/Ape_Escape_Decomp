@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     u32 unk4;
 } AnimEntry;
 
@@ -17,7 +17,7 @@ void Monkey_RestartAnim_800331D0(void) {
 
     idx = Monkey_AnimId_80032EA4();
     p = D_800B4DC8_curMonkey;
-    p->animFrame = ((AnimEntry *)p->animTable)[idx].unk0;
+    p->animFrame = ((AnimEntry *)p->animTable)[idx].start;
     if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 2) & 1) == 0) {
         p->moveTime = 0;
     }

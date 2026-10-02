@@ -3,7 +3,7 @@
 
 typedef struct Unk800B4DB8 {
     u8 pad0[0x70];
-    u32 unk70;
+    u32 stateFlags;                     // 0x70 Player.stateFlags when the target is the player (with the RC car as target this reads RCCar.active); (low nibble < 2) picks sight[1]
 } Unk800B4DB8;
 
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
@@ -24,7 +24,7 @@ s32 Monkey_TargetNear_800361D4(void) {
             return 0;
         }
     }
-    flag = (D_800B4DB8_monkeyTarget->unk70 & 0xF) < 2U;
+    flag = (D_800B4DB8_monkeyTarget->stateFlags & 0xF) < 2U;
     if (flag != 0) {
         if (D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[flag]) {
             return 1;

@@ -29,9 +29,9 @@ typedef struct Mode {
 } Mode;
 
 typedef struct Unk800DF898 {
-    u16 unk0;
+    u16 x;                              // print origin x
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // print origin y
 } Unk800DF898;
 
 extern Game D_800EC410_game;
@@ -52,8 +52,8 @@ void DebugText_DrawIcon_8008CFE4(s16 n) {
     p->h = 0x18;
     p->u0 = (s16)(n % 5) * 24;
     p->v0 = (s16)(n / 5) * 24 - 0x80;
-    p->x0 = D_800DF898_debugText.unk0;
-    p->y0 = D_800DF898_debugText.unk4;
+    p->x0 = D_800DF898_debugText.x;
+    p->y0 = D_800DF898_debugText.y;
     p->addr = ot->addr;
     ot->addr = (u32)p;
     p = (Sprt *)((u8 *)p + 0x14);

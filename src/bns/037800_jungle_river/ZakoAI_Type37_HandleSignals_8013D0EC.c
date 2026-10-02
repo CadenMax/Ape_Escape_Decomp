@@ -5,7 +5,7 @@ extern u16 D_800AE9D2_rand2;
 extern void ZakoAI_Type37_SetAnim_8013D080(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-// Reacts to unk5E == 2 (SE 0xB9), contact kind 1, and unkCF monkey signals 1 (toggle) and 3 (random anim 3/4); always clears unkCF.
+// Reacts to unk5E == 2 (SE 0xB9), contact kind 1, and monkeySignal monkey signals 1 (toggle) and 3 (random anim 3/4); always clears monkeySignal.
 void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
     s32 flags;
     s32 sel;

@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 pad0[0x12E];
-    u16 unk12E;
+    u16 room;                           // Game.room (D_800F4410_gameHi = D_800EC410_game + 0x8000, so +0x812E)
 } Unk800F4410;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -36,7 +36,7 @@ void Monkeys_UpdateNear_80042B88(void) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->popStep > 0 || m->popStep >= m->moveLen)) ||
             (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
-            if (D_800F4410_gameHi.unk12E == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
+            if (D_800F4410_gameHi.room == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
             }

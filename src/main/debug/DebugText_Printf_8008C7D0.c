@@ -20,8 +20,8 @@ typedef struct {
 typedef struct {
     s32 unk0;
     s32 unk4;
-    s32 unk8;
-    s32 unkC;
+    s32 offsetX;                        // pixels printed on the current line
+    s32 line;                           // line number; glyph y = y + line*8
 } D_800DF898_t;
 
 extern Game D_800EC410_game;
@@ -58,8 +58,8 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     for (c = fmt[0]; c != 0; c = fmt[i++]) {
         switch (c) {
         case '\n':
-            D_800DF898_debugText.unk8 = 0;
-            D_800DF898_debugText.unkC++;
+            D_800DF898_debugText.offsetX = 0;
+            D_800DF898_debugText.line++;
             break;
         case '`':
             D_800DF8BC_debugTextColour = fmt[i++] - '0';
@@ -87,7 +87,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                     buf[n++] = 0xD;
                 }
                 if (width) {
-                    D_800DF898_debugText.unk8 += (width - n) * 8;
+                    D_800DF898_debugText.offsetX += (width - n) * 8;
                 }
                 for (n--; n >= 0; n--) {
                     DebugText_PutChar_8008C514(buf[n]);

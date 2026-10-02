@@ -2,7 +2,7 @@
 
 typedef struct Unk8014 {
     u8 unk0[10];
-    u8 unkA;
+    u8 life;                            // frames left; 0 = free slot
     u8 unkB;
 } Unk8014;
 
@@ -12,7 +12,7 @@ s32 Gimmick_ShellSparksInit_8013FC48(void) {
     s32 i;
 
     for (i = 0x3F; i >= 0; i--) {
-        D_80141948_shellSparks[i].unkA = 0;
+        D_80141948_shellSparks[i].life = 0;
     }
     return 0;
 }

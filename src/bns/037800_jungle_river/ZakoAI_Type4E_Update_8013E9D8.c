@@ -28,7 +28,7 @@ extern void ZakoAI_Type4E_CheckHit_8013E688(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *);
 
-// ZAKO type 0x4E (D_800AF430_zakoHandlers[0x4E]): large enemy woken by a monkey signal (unkCF == 1); it blows Spike back (unkA8) and attacks with its two type-0x50 parts, flinching when a part is hit.
+// ZAKO type 0x4E (D_800AF430_zakoHandlers[0x4E]): large enemy woken by a monkey signal (monkeySignal == 1); it blows Spike back (unkA8) and attacks with its two type-0x50 parts, flinching when a part is hit.
 void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
     s32 d;
 

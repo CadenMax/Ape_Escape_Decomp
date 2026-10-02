@@ -36,13 +36,13 @@ typedef struct PolyFT4 {
 } PolyFT4;
 
 typedef struct Unk800DF898 {
-    u16 unk0;
+    u16 x;                              // print origin x
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // print origin y
     u16 unk6;
-    u16 unk8;
+    u16 offsetX;                        // pixels printed on the current line
     u16 unkA;
-    s32 unkC;
+    s32 line;                           // line number; glyph y = y + line*8
 } Unk800DF898;
 
 extern Game D_800EC410_game;
@@ -58,8 +58,8 @@ void DebugText_DrawQuad_8008CBB4(s32 w, s32 h) {
     *(u32 *)&p->r0 = 0x808080;
     p->len = 9;
     p->code = 0x2C;
-    p->x0 = D_800DF898_debugText.unk0 + D_800DF898_debugText.unk8;
-    p->y0 = D_800DF898_debugText.unk4 + D_800DF898_debugText.unkC * 8;
+    p->x0 = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
+    p->y0 = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
     p->x1 = p->x0 + w;
     p->y1 = p->y0;
     p->x2 = p->x0;

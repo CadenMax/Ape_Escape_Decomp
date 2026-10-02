@@ -3,12 +3,12 @@
 #include "roomobj.h"
 
 typedef struct Box {
-    s16 x0;
-    s16 y0;
-    s16 z0;
-    s16 x1;
-    s16 y1;
-    s16 z1;
+    s16 x;                              // box centre x = room object x
+    s16 y;                              // box base y = room object y + 0x20 (y grows down: the box spans y - sizeY .. y)
+    s16 z;                              // box centre z = room object z
+    s16 sizeX;                          // half-width = room object sizeX + 0x60
+    s16 sizeY;                          // height above y = room object sizeY + 0x40
+    s16 sizeZ;                          // half-depth = room object sizeZ + 0x60
 } Box;
 
 extern Game D_800EC410_game;
@@ -38,12 +38,12 @@ s32 Gimmick_HazardUpdate_80140738(SpawnEntry *e) {
             }
         }
     }
-    box.x0 = obj->x;
-    box.y0 = obj->y + 0x20;
-    box.z0 = obj->z;
-    box.x1 = obj->sizeX + 0x60;
-    box.y1 = obj->sizeY + 0x40;
-    box.z1 = obj->sizeZ + 0x60;
+    box.x = obj->x;
+    box.y = obj->y + 0x20;
+    box.z = obj->z;
+    box.sizeX = obj->sizeX + 0x60;
+    box.sizeY = obj->sizeY + 0x40;
+    box.sizeZ = obj->sizeZ + 0x60;
     Gimmick_HazardBox_80091E04(e->unk8, &box, 0x80);
     return 0;
 }

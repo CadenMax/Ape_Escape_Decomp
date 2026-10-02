@@ -3,11 +3,11 @@
 
 typedef struct Target {
     u8 pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     u16 unk26;
-    u16 unk28;
+    u16 posY;                           // 0x28 target posY (low 16 bits of Player/RCCar posY)
     u16 unk2A;
-    u16 unk2C;
+    u16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
     u8 pad2E[0x5C - 0x2E];
     u16 unk5C;
     u8 pad5E[2];
@@ -48,12 +48,12 @@ void Monkey_FireGun_80033E6C(s16 kind) {
     s16 t;
     Monkey *p;
 
-    vel.vx = D_800B4DB8_monkeyTarget->unk24 + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
-    vel.vz = D_800B4DB8_monkeyTarget->unk2C + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
+    vel.vx = D_800B4DB8_monkeyTarget->posX + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
+    vel.vz = D_800B4DB8_monkeyTarget->posZ + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
     if (kind == 0) {
-        vel.vy = D_800B4DB8_monkeyTarget->unk28 + 0x7D - D_800B4DC8_curMonkey->posY;
+        vel.vy = D_800B4DB8_monkeyTarget->posY + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
-        vel.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
+        vel.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     }
     func_80030200(&vel, &vel);
     do {

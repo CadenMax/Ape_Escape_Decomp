@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Unk88Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Unk88Entry;
 
 typedef struct Vec3s {
@@ -20,7 +20,7 @@ extern u8 D_80141850_type38LandRings[];
 void ZakoAI_Type38_LandFX_8013D144(Zako *z) {
     Vec3s pos;
 
-    if (z->anim == 3 && z->animFrame == ((Unk88Entry *)z->animTable)[z->anim].unk0 + 0x1F) {
+    if (z->anim == 3 && z->animFrame == ((Unk88Entry *)z->animTable)[z->anim].start + 0x1F) {
         pos.x = z->posX;
         pos.y = Zako_GetGroundY_80056C78(z, 0, 0, 0);
         pos.z = z->posZ;

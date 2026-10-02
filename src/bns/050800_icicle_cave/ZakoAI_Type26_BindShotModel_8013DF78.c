@@ -6,11 +6,11 @@ typedef struct Blk8 {
 
 typedef struct Obj {
     u8 pad00[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 Zako.posX
+    s32 posY;                           // 0x28 Zako.posY
+    s32 posZ;                           // 0x2C Zako.posZ
     u8 pad30[0x2C];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C Zako.animFrame
     s16 unk5E;
     union {
         Blk8 blk;
@@ -29,10 +29,10 @@ extern void Zako_LoadAnims_800520C8(Obj *, void *);
 void ZakoAI_Type26_BindShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
     Zako_LoadModel_80052058(dst, modelId);
     Zako_LoadAnims_800520C8(dst, modelId);
-    dst->unk5C = 0;
+    dst->animFrame = 0;
     dst->u60.h.d = 3;
     dst->u60.blk = src->u60.blk;
-    dst->unk24 = src->unk24;
-    dst->unk28 = src->unk28;
-    dst->unk2C = src->unk2C;
+    dst->posX = src->posX;
+    dst->posY = src->posY;
+    dst->posZ = src->posZ;
 }

@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     u32 unk4;
 } Sub16C;
 
@@ -46,7 +46,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
                 D_800B4DC8_curMonkey->posZ = nodePos.vz;
             }
         } else {
-            if (D_800B4DC8_curMonkey->animFrame < ((Sub16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2) {
+            if (D_800B4DC8_curMonkey->animFrame < ((Sub16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end) {
                 Monkey_StepAnim_800330E8();
             }
             D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) t;

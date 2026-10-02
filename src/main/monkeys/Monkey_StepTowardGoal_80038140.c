@@ -4,11 +4,11 @@
 // the chase target: only its position is read here
 typedef struct Struct800B4DB8 {
     u8 pad0[0x24];
-    s16 unk24;
+    s16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     s16 pad26;
-    s16 unk28;
+    s16 posY;                           // 0x28 target posY (low 16 bits of Player/RCCar posY)
     s16 pad2A;
-    s16 unk2C;
+    s16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
 } Struct800B4DB8;
 
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
@@ -55,9 +55,9 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     if (Monkey_IsSwimming_80033C20()) {
         speed <<= 1;
     }
-    toTarget.vx = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    toTarget.vy = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    toTarget.vz = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    toTarget.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
+    toTarget.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
+    toTarget.vz = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
     best = -10000;
     bestIdx = -1;
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);

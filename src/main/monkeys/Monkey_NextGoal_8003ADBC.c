@@ -3,7 +3,7 @@
 
 typedef struct UnkB4DCC {
     u8 unk0[0x88];
-    s16 unk88[8][8][8];
+    s16 goalNodes[8][8][8];             // [monkey][route step][8] goal-node candidates
 } UnkB4DCC;
 
 extern u8 D_800AEC39_monkeyGoalDebug;
@@ -62,7 +62,7 @@ void Monkey_NextGoal_8003ADBC(void) {
                 }
             }
             p = D_800B4DC8_curMonkey;
-            temp = D_800B4DCC_monkeyRoutes->unk88[p->id][p->routeStep][idx];
+            temp = D_800B4DCC_monkeyRoutes->goalNodes[p->id][p->routeStep][idx];
             p->visitedNodes |= 1 << idx;
             p->goalNode = temp;
         } else {

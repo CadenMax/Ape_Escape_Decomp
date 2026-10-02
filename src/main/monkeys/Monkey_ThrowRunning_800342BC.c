@@ -3,11 +3,11 @@
 
 typedef struct Struct800B4DB8 {
     char pad0[0x24];
-    s16 unk24;
+    s16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     char pad26[2];
-    s16 unk28;
+    s16 posY;                           // 0x28 target posY (low 16 bits of Player/RCCar posY)
     char pad2A[2];
-    s16 unk2C;
+    s16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
 } Struct800B4DB8;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -30,9 +30,9 @@ void Monkey_ThrowRunning_800342BC(s16 kind) {
     if (kind == 6) {
         Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 10, Monkey_Rand_80032E50() % 3);
     } else {
-        dir.vx = D_800B4DB8_monkeyTarget->unk24 - m->posX;
-        dir.vx = D_800B4DB8_monkeyTarget->unk28 - m->posY;
-        dir.vx = D_800B4DB8_monkeyTarget->unk2C - m->posZ;
+        dir.vx = D_800B4DB8_monkeyTarget->posX - m->posX;
+        dir.vx = D_800B4DB8_monkeyTarget->posY - m->posY;
+        dir.vx = D_800B4DB8_monkeyTarget->posZ - m->posZ;
         Weapon_Spawn_80059324(&pos, m, 5, (s32)&dir);
     }
     Monkey_QueueVoice_80033764(0x49, 0);

@@ -4,7 +4,7 @@
 
 typedef struct UnkB4DD4 {
     char pad0[0x1C];
-    s32 unk1C;
+    s32 animTableBOfs;                  // offset of the bank-B animTable (node animations, actions 0x32-0x34; with Game.monkeyAnimB)
 } UnkB4DD4;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -23,7 +23,7 @@ void Monkey_StartNodeAnim_80035938(s16 node) {
     Monkey_NodeAnimParams_80034C28(node, &D_800B4DC8_curMonkey->nodeAnim, &dir8, &D_800B4DC8_curMonkey->unk244, &D_800B4DC8_curMonkey->nodeAnimLoops);
     m = D_800B4DC8_curMonkey;
     m->animData = D_800EC410_game.monkeyAnimB;
-    m->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk1C);
+    m->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableBOfs);
     m->flags.b[0] = 0;
     Monkey_SetDir8_80036BF0(dir8);
     Monkey_RestartAnim_800331D0();

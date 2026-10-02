@@ -8,7 +8,7 @@ typedef struct Out {
     s16 colFlags;                       // box colFlags of the area box found
     s16 surface;                        // box surface of the area box found
     s16 x;                              // box x of the area box found
-    s16 y;                              // box y (top) of the area box found
+    s16 y;                              // box y (its base: y grows down, the box spans y - sizeY .. y) of the area box found
     s16 z;                              // box z of the area box found
     s16 sizeX;                          // box sizeX of the area box found
     s16 sizeY;                          // box sizeY of the area box found
@@ -27,7 +27,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     s32 ret;
     s16 f;
     s16 d;
-    s16 top;
+    s16 baseY;
     s16 h;
     s16 v;
     s32 fl;
@@ -59,12 +59,12 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         if (z < box->z - box->sizeZ) continue;
         if (box->z + box->sizeZ < z) continue;
         if (y < box->y - box->sizeY) continue;
-        top = box->y;
+        baseY = box->y;
         h = box->sizeY;
         if (box->y < y) continue;
         f = (f & 0xF00) << 4;
         out->sizeY = h;
-        fd = top - h;
+        fd = baseY - h;
         d = fd;
         if (d <= y && y - 0x40 < d) {
             v = 2;

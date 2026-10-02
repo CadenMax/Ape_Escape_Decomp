@@ -3,9 +3,9 @@
 
 typedef struct Unk80B4DB8 {
     u8 unk00[0x24]; // 0x00
-    s16 unk24; // 0x24
+    s16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     u8 unk26[0x6]; // 0x26
-    s16 unk2C; // 0x2C
+    s16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
     u8 unk2E[0x32]; // 0x2E
     s16 unk60; // 0x60
     s16 unk62; // 0x62
@@ -28,9 +28,9 @@ void MonkeyAct_Notice_80040190(void) {
     if (Monkey_AnimJustStarted_80033AEC() != 0) {
         self = D_800B4DC8_curMonkey;
         other = D_800B4DB8_monkeyTarget;
-        self->dir.vx = other->unk24 - self->posX;
+        self->dir.vx = other->posX - self->posX;
         self->dir.vy = 0;
-        self->dir.vz = other->unk2C - self->posZ;
+        self->dir.vz = other->posZ - self->posZ;
         func_80030200((s16 *)&self->dir, (s16 *)&self->dir);
     }
     if (Monkey_ActionRunning_80033A5C() == 0) {

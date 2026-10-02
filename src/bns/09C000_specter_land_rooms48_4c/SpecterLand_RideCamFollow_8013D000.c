@@ -33,7 +33,7 @@ extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
 
-// Follow camera while riding (Game.unk8158 == 2, rooms 0x48-0x4C): eye and target behind the ride's current path node, with a roll (cam unk2C) that follows the turn.
+// Follow camera while riding (Game.unk8158 == 2, rooms 0x48-0x4C): eye and target behind the ride's current path node, with a roll (camera roll) that follows the turn.
 void SpecterLand_RideCamFollow_8013D000(Cam *cam) {
     Scr *sc = (Scr *)0x1F800000;
     SVECTOR v;

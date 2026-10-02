@@ -19,9 +19,9 @@ typedef struct Vec3s2 {
 
 typedef struct Struct386E8 {
     u8 pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     u8 pad26[0x2C - 0x26];
-    u16 unk2C;
+    u16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
     u8 pad2E[0x7B - 0x2E];
     u8 unk7B;
     u8 pad7C[0xEC - 0x7C];
@@ -78,9 +78,9 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     } else {
         cone = Monkey_AvoidConeAngle_80037E0C();
     }
-    toTarget.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
+    toTarget.x = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     toTarget.y = 0;
-    toTarget.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    toTarget.z = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
     node0 = D_800B4DC8_curMonkey->nodeHistory[0];
     slot = D_800B4DC8_curMonkey->nearSlot;
     node1 = D_800B4DC8_curMonkey->nodeHistory[1];

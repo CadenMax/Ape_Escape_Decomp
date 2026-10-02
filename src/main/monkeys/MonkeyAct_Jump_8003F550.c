@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     u16 unk4;
     u16 unk6;
 } UnkAnim;
@@ -29,7 +29,7 @@ s32 MonkeyAct_Jump_8003F550(void) {
     if (D_800B4DC8_curMonkey->moveTime < (s32) D_800B4DC8_curMonkey->moveLen) {
         if (D_800B4DC8_curMonkey->action != 0x1D) {
             if (D_800B4DC8_curMonkey->moveTime < (s32) (D_800B4DC8_curMonkey->moveLen >> 1)) {
-                if (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 + (u16)D_800B4DC8_curMonkey->animOfs) {
+                if (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start + (u16)D_800B4DC8_curMonkey->animOfs) {
                     D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animFrame + 1;
                 }
             } else if (D_800B4DC8_curMonkey->moveTime >= (s32) (D_800B4DC8_curMonkey->moveLen - ((u16)D_800B4DC8_curMonkey->animSpan >> 1))) {
@@ -37,9 +37,9 @@ s32 MonkeyAct_Jump_8003F550(void) {
                     D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animFrame + 1;
                 }
             }
-            D_800B4DC8_curMonkey->animFrame = (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2)
+            D_800B4DC8_curMonkey->animFrame = (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end)
                 ? D_800B4DC8_curMonkey->animFrame
-                : ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2;
+                : ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end;
             D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) t;
             D_800B4DC8_curMonkey->posZ = D_800B4DC8_curMonkey->jumpStart.vz + (D_800B4DC8_curMonkey->jumpVel.vz >> 12) * (s16) t;
             D_800B4DC8_curMonkey->posY =

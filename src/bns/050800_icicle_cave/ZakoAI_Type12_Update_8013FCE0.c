@@ -4,8 +4,8 @@
 #include "game.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
@@ -34,8 +34,8 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
         z->shadowSize = 0;
         z->anim = 0;
         z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;
-        z->animFrame = ((Entry *)z->animTable)[0].unk0;
-        z->animFrame = (((Entry *)z->animTable)[z->anim].unk2 * (RND() >> 8)) / 255;
+        z->animFrame = ((Entry *)z->animTable)[0].start;
+        z->animFrame = (((Entry *)z->animTable)[z->anim].end * (RND() >> 8)) / 255;
         Obj_Countdown_800558AC(z, (RND() >> 9) + 0x40);
         z->flags.w |= 8;
     }

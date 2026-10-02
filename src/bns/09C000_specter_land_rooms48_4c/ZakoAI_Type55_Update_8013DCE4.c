@@ -13,7 +13,7 @@ extern void Zako_SpawnType_80056BE4(s32, s32 *, s32);
 extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-// ZAKO type 0x55: follows its patrol path start; a monkey signal (unkCF 1) makes it release a type 0x6F (SE 0x77), signal 3 plays anim 3.
+// ZAKO type 0x55: follows its patrol path start; a monkey signal (monkeySignal 1) makes it release a type 0x6F (SE 0x77), signal 3 plays anim 3.
 void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
     s32 pos[3];
     s32 anim;

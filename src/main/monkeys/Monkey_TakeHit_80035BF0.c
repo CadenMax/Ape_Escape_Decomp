@@ -13,9 +13,9 @@ typedef struct {
 
 typedef struct {
     char unk0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 target posX (Player/RCCar posX)
+    s32 posY;                           // 0x28 target posY (Player/RCCar posY)
+    s32 posZ;                           // 0x2C target posZ (Player/RCCar posZ)
 } UnkPlayer;
 
 extern UnkPlayer *D_800B4DB8_monkeyTarget;
@@ -32,9 +32,9 @@ void Monkey_TakeHit_80035BF0(s16 act) {
     Vec16 hitPos;
 
     if (Monkey_IsJumping_80033C54() == 0) {
-        D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->unk24;
-        D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->unk28;
-        D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->unk2C;
+        D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->posX;
+        D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->posY;
+        D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->posZ;
     }
     Monkey_SetAction_80033240(act);
     if (act == 0x30) {

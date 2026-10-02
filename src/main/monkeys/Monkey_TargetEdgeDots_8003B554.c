@@ -19,11 +19,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 target posX (low 16 bits of Player/RCCar posX)
     u16 unk26;
-    u16 unk28;
+    u16 posY;                           // 0x28 target posY (low 16 bits of Player/RCCar posY)
     u16 unk2A;
-    u16 unk2C;
+    u16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
     u8 pad2[0xC4];
     u16 unkF2;
     u16 unkF4;
@@ -40,9 +40,9 @@ void Monkey_TargetEdgeDots_8003B554(s16 *dot0, s16 *dot1) {
     Vec3s toTarget;
     UVec nodePos;
 
-    toTarget.x = D_800B4DB8_monkeyTarget->unk24 - D_800B4DC8_curMonkey->posX;
-    toTarget.y = D_800B4DB8_monkeyTarget->unk28 - D_800B4DC8_curMonkey->posY;
-    toTarget.z = D_800B4DB8_monkeyTarget->unk2C - D_800B4DC8_curMonkey->posZ;
+    toTarget.x = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
+    toTarget.y = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
+    toTarget.z = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
     toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;

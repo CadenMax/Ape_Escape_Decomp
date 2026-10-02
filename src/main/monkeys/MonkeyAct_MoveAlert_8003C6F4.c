@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct Unk16C {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     s32 unk4;
 } Unk16C;
 
@@ -44,7 +44,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
     }
     c = D_800B4DC8_curMonkey->action;
     if (((c == 0x24 || c == 8) &&
-         ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 == D_800B4DC8_curMonkey->animFrame - 10) ||
+         ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start == D_800B4DC8_curMonkey->animFrame - 10) ||
         ((c = D_800B4DC8_curMonkey->action, c == 0x1A || c == 0x35) &&
          D_800AEC40_monkeyClock % 300 != 0)) {
         if ((s16)Monkey_DetectTarget_800405E4(0) != 0) {
@@ -85,7 +85,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
             Monkey_SelectNode_8003B094(0, 0);
             goto check;
         }
-        if ((D_800B4DC8_curMonkey->animFrame - ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0) % 5 == 0 &&
+        if ((D_800B4DC8_curMonkey->animFrame - ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 5 == 0 &&
             ((D_800B4DC8_curMonkey->flags.w >> 23) & 1) && D_800B4DC8_curMonkey->action == 8) {
             tmp = Monkey_PickRunAttack_80037440();
             if (tmp != 100) {

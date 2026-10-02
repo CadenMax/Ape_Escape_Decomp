@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    void *unk4;
+    s16 x;                              // window x
+    s16 y;                              // window y
+    void *items;                        // item array (0x24-byte rows, flags 0 ends)
 } Struct8005C9D4;
 
 extern void DebugMenu_AddWindow_8007D338(Struct8005C9D4 *arg0);
@@ -18,12 +18,12 @@ extern s32 D_800B0254_debugMenuPause;
 void DebugMenu_Open_8005C9D4(void) {
     Struct8005C9D4 win;
 
-    win.unk0 = 0x14;
-    win.unk2 = 0x46;
-    win.unk4 = &D_800B00EC_debugMenuMain;
+    win.x = 0x14;
+    win.y = 0x46;
+    win.items = &D_800B00EC_debugMenuMain;
     DebugMenu_AddWindow_8007D338(&win);
-    win.unk0 = 0x10E;
-    win.unk2 = 0xBE;
-    win.unk4 = &D_800B0254_debugMenuPause;
+    win.x = 0x10E;
+    win.y = 0xBE;
+    win.items = &D_800B0254_debugMenuPause;
     DebugMenu_AddWindow_8007D338(&win);
 }

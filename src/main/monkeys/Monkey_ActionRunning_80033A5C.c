@@ -2,8 +2,8 @@
 #include "monkey.h"
 
 typedef struct Struct16C {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
     u32 unk4;
 } Struct16C;
 
@@ -16,7 +16,7 @@ s32 Monkey_ActionRunning_80033A5C(void) {
 
     p = D_800B4DC8_curMonkey;
     if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 2) & 1) != 0) {
-        return D_800B4DC8_curMonkey->animFrame <= ((Struct16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk2;
+        return D_800B4DC8_curMonkey->animFrame <= ((Struct16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end;
     }
     return p->moveTime <= (s32)p->moveLen;
 }

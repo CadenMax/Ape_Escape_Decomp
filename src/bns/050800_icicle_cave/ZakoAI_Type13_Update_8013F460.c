@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern Player D_800EC2A0_player;
@@ -45,7 +45,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
         z->posY = y;
         z->anim = 0;
         z->flags.w |= 0x200000;
-        z->animFrame = ((Entry *)z->animTable)->unk0;
+        z->animFrame = ((Entry *)z->animTable)->start;
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.w |= 8;
     }
@@ -68,7 +68,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
         break;
     case 2:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - (u16)z->posX, D_800EC2A0_player.posZ - (u16)z->posZ, 0, 0x1000);
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2 - 0xA) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end - 0xA) {
             ZakoAI_Type13_StartDive_8013F39C(z);
         }
         break;
@@ -82,10 +82,10 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
         ZakoAI_Type13_Dive_8013F278(z);
         if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
             ZakoAI_Type13_StartReturn_8013F0EC(z);
-        } else if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        } else if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->anim != 4) {
                 z->anim = 4;
-                z->animFrame = ((Entry *)z->animTable)[4].unk0;
+                z->animFrame = ((Entry *)z->animTable)[4].start;
             }
         }
         break;
@@ -94,7 +94,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
         break;
     case 5:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - (u16)z->posX, D_800EC2A0_player.posZ - (u16)z->posZ, 0, 0x1000);
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (++z->unk8F == 3) {
                 if (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0) {
                     ZakoAI_Type13_StartAttack_8013F178(z);

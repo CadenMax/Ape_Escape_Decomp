@@ -9,7 +9,7 @@
 // and tank, Monkey Madness).
 //
 // What the body demonstrably does, independent of the name: loops every room
-// in the level (D_800EC410_game.unk8130) x 8 monkey slots and counts those whose
+// in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose
 // status byte satisfies (u32)(status - 2) < 2, i.e. status 2 or 3. The
 // randomiser's caughtStatus enum is Unloaded=0, OutOfRender=1, PrevCaught=2,
 // Caught=3, Uncaught=4 -- so the test selects exactly PrevCaught and Caught.

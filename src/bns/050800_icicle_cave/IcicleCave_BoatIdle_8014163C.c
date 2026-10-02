@@ -4,9 +4,9 @@
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
-    u16 unkA; // 0x0A
+    u16 y;                              // area box y (Room_AreaAt output +0xA)
     u8 pad0C[4]; // 0x0C
-    s16 unk10; // 0x10
+    s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwBlk;
 
 extern StageObj *D_800B4E84_stageObj;
@@ -33,7 +33,7 @@ void IcicleCave_BoatIdle_8014163C(void) {
     lim = Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ);
     if ((s32) ((Room_AreaAt_80079858(obj->posX, obj->posY, obj->posZ) & 0xFFFF) >> 12) == 1) {
         y = obj->posY;
-        base = (s16) ((HwBlk *) 0x1F8003D4)->unkA - ((HwBlk *) 0x1F8003D4)->unk10;
+        base = (s16) ((HwBlk *) 0x1F8003D4)->y - ((HwBlk *) 0x1F8003D4)->sizeY;
         if ((y - base) > 0x20) {
             obj->posY = y - 0xC;
         } else {

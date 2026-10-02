@@ -4,15 +4,15 @@
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8[8][8];
+    s16 linksOfs;                       // offset of the node link lists; the node table runs from +0x488 up to it
+    s16 edgeCount;                      // edges in the edge table
+    s16 edgesOfs;                       // offset of the edge table (D_800B4DDC_monkeyEdges)
+    s16 startNodes[8][8];               // [monkey][8] candidate start nodes, -1 terminated; the number of non-empty rows is the room's monkey count
 } Tbl;
 
 typedef struct {
     u8 pad0[0x18];
-    s32 unk18;
+    s32 animTableAOfs;                  // offset of the bank-A animTable ({start,end} per anim id; with Game.monkeyAnimA)
 } Hdr;
 
 extern Monkey *D_800B4DC8_curMonkey;
@@ -84,12 +84,12 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->velDamp = 0xC8;
     D_800B4DC8_curMonkey->routeStep = 0;
     D_800B4DC8_curMonkey->waitCount = 0;
-    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->unk18);
+    D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableAOfs);
     if (D_800B4DC8_curMonkey->startNodeCount == 0) {
         node = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     } else {
         { s32 pick = Monkey_Rand_80032E50() % D_800B4DC8_curMonkey->startNodeCount;
-        node = D_800B4DCC_monkeyRoutes->unk8[monId % D_800AEC48_roomMonkeyCount][pick]; }
+        node = D_800B4DCC_monkeyRoutes->startNodes[monId % D_800AEC48_roomMonkeyCount][pick]; }
     }
     if (node == -1) {
         node = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;

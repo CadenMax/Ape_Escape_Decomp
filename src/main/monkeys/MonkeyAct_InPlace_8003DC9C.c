@@ -4,7 +4,7 @@
 #include "roomobj.h"
 
 typedef struct {
-    u16 unk0;
+    u16 start;                          // animation start frame
     u16 pad2;
     u32 pad4;
 } Key;
@@ -306,7 +306,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
         if (D_800B4DC8_curMonkey->action == 0x1C) {
             if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].maxDist >= D_800B4DC8_curMonkey->targetDist) {
-                if (((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 == D_800B4DC8_curMonkey->animFrame - 10) {
+                if (((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start == D_800B4DC8_curMonkey->animFrame - 10) {
                     Monkey_ThrowStone_800343D0();
                 }
                 goto tail;
@@ -314,7 +314,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
         if (D_800B4DC8_curMonkey->action == 0x1B) {
             if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].maxDist >= D_800B4DC8_curMonkey->targetDist) {
-                if (((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 == D_800B4DC8_curMonkey->animFrame - 0x19) {
+                if (((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start == D_800B4DC8_curMonkey->animFrame - 0x19) {
                     Monkey_ThrowCoconut_8003442C();
                 }
                 goto tail;
@@ -322,8 +322,8 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
         if (D_800B4DC8_curMonkey->action == 0x37) {
             if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].maxDist >= D_800B4DC8_curMonkey->targetDist) {
-                if ((D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0) % 10 == 3 ||
-                    (D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0) % 10 == 7) {
+                if ((D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 10 == 3 ||
+                    (D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 10 == 7) {
                     Monkey_SpawnWeapon_80033CEC(3);
                     Monkey_QueueVoice_80033764(0x48, 0);
                 }

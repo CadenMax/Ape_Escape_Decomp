@@ -4,11 +4,11 @@
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 model position (Zako.posX)
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 pad30[0x30];
-    SVECTOR unk60;
+    SVECTOR dir;                        // 0x60 facing (Zako.dir): the shot's velocity, normalised by func_80030200
 } ShotTarget;
 
 extern ZakoType26Shot D_801421D0_type26Shots[];
@@ -43,13 +43,13 @@ void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
                 ZakoAI_Type26_ShotBurstFX_8013E320(p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
-                D_80142270_type26ShotModel.unk24 = p->x;
-                D_80142270_type26ShotModel.unk28 = p->y;
-                D_80142270_type26ShotModel.unk2C = p->z;
-                D_80142270_type26ShotModel.unk60.vx = p->vx;
-                D_80142270_type26ShotModel.unk60.vy = p->vy;
-                D_80142270_type26ShotModel.unk60.vz = p->vz;
-                func_80030200(&D_80142270_type26ShotModel.unk60, &D_80142270_type26ShotModel.unk60);
+                D_80142270_type26ShotModel.posX = p->x;
+                D_80142270_type26ShotModel.posY = p->y;
+                D_80142270_type26ShotModel.posZ = p->z;
+                D_80142270_type26ShotModel.dir.vx = p->vx;
+                D_80142270_type26ShotModel.dir.vy = p->vy;
+                D_80142270_type26ShotModel.dir.vz = p->vz;
+                func_80030200(&D_80142270_type26ShotModel.dir, &D_80142270_type26ShotModel.dir);
                 ZakoAI_Type26_DrawShot_8013E018(0, 3);
                 self->hit[0] = Zako_AddHitSphere_8005815C(self, 0x1E, p->x, p->y, p->z, 1, 0x203);
             }

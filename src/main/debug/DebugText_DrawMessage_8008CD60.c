@@ -29,9 +29,9 @@ typedef struct Mode {
 } Mode;
 
 typedef struct Unk800DF898 {
-    u16 unk0;
+    u16 x;                              // print origin x
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // print origin y
 } Unk800DF898;
 
 typedef struct {
@@ -82,13 +82,13 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
         if (ch == 0x15) {
             p->w = w;
             p->h = h;
-            p->x0 = D_800DF898_debugText.unk0 + x;
-            p->y0 = D_800DF898_debugText.unk4 + 8;
+            p->x0 = D_800DF898_debugText.x + x;
+            p->y0 = D_800DF898_debugText.y + 8;
         } else {
             p->w = w;
             p->h = h;
-            p->x0 = D_800DF898_debugText.unk0 + x;
-            p->y0 = D_800DF898_debugText.unk4;
+            p->x0 = D_800DF898_debugText.x + x;
+            p->y0 = D_800DF898_debugText.y;
         }
         p->addr = ot->addr;
         ot->addr = (u32)p;

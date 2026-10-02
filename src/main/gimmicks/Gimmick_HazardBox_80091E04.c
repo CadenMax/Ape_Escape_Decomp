@@ -6,7 +6,7 @@ typedef struct Box {
     s16 y;                              // box base y (y grows down: the box spans y - sizeY .. y)
     s16 z;                              // box centre z
     s16 sizeX;                          // half-width (radius for mode 4)
-    s16 sizeY;                          // height below y
+    s16 sizeY;                          // height above y (the box spans y - sizeY .. y)
     s16 sizeZ;                          // half-depth
 } Box;
 
