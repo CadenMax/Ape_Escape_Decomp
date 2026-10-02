@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct SubB {
-    u16 unk0; // 0x00
+    u16 anim0Start;                     // animTable[0].start
     u16 unk2; // 0x02
     u16 unk4; // 0x04
     u16 unk6; // 0x06
-    u16 unk8; // 0x08
+    u16 anim2Start;                     // animTable[2].start
 } SubB;
 
 extern void Zako_LoadModel_80052058(Zako *, int);
@@ -30,7 +30,7 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *z) {
         z->life = 0x1E;
         z->state = 1;
         z->anim = 0;
-        z->animFrame = ((SubB *)z->animTable)->unk0;
+        z->animFrame = ((SubB *)z->animTable)->anim0Start;
         break;
     case 0x68:
         z->size = 0xC;
@@ -40,7 +40,7 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *z) {
         z->life = 0x14;
         z->state = 2;
         z->anim = 2;
-        z->animFrame = ((SubB *)z->animTable)->unk8;
+        z->animFrame = ((SubB *)z->animTable)->anim2Start;
         break;
     case 0x69:
         z->size = 7;
@@ -51,7 +51,7 @@ void ZakoAI_Type67_InitSize_8013FA08(Zako *z) {
         z->drops = 0;
         z->state = 2;
         z->anim = 2;
-        z->animFrame = ((SubB *)z->animTable)->unk8;
+        z->animFrame = ((SubB *)z->animTable)->anim2Start;
         break;
     }
 }

@@ -2,10 +2,10 @@
 #include "sound.h"
 
 typedef struct SoundEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 bank;                           // SoundState.bank index (0 common, 1 stage BGM bank, 2 stage SEs)
+    s16 prog;                           // SE program in the bank (Snd_PlaySE prog); the Sound Test prints it as "B"
+    s16 key;                            // SE key within the program (Snd_PlaySE key); the Sound Test prints it as "No"
+    s16 handle;                         // result of the last play (SndSeq slot, -1 = failed)
 } SoundEntry;
 
 extern SoundEntry D_800B2DC8_seTable[];
@@ -31,7 +31,7 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     tbl = D_800BF730_sound.bank;
     base = D_800B2DC8_seTable;
     p = &base[id];
-    if (tbl[p->unk0] < 0) {
+    if (tbl[p->bank] < 0) {
         return -1;
     }
     idx = id;
@@ -41,10 +41,10 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     if (Sound_MarkPlayedThisFrame_800886D4(0, idx, 0) == 0) {
         return 0;
     }
-    temp = Snd_PlaySE_800A3238(tbl[p->unk0], p->unk2, p->unk4);
-    p->unk6 = temp;
+    temp = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
+    p->handle = temp;
     if (temp < 0) {
-        func_800A3800(D_800A630C_strSndErrorOn, id, p->unk2, p->unk4);
+        func_800A3800(D_800A630C_strSndErrorOn, id, p->prog, p->key);
     }
-    return p->unk6;
+    return p->handle;
 }

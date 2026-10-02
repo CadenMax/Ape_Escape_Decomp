@@ -2,7 +2,7 @@
 
 typedef struct {
     char pad[0x18];
-    u8 unk18;
+    u8 life;                            // 0x18 0 = free
     char pad2[3];
 } Struct800BB900;
 
@@ -16,7 +16,7 @@ void Effect_ClearZigzags_80070BA8(void) {
     i = 7;
     p = D_800BB900_zigzags;
     do {
-        p->unk18 = 0;
+        p->life = 0;
         i -= 1;
         p += 1;
     } while (i >= 0);

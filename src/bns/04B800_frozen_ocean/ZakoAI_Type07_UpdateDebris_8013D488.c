@@ -4,23 +4,23 @@
 
 typedef struct Particle {
     u8 pad00[0x14]; // 0x00
-    void *unk14; // 0x14
+    void *boneMats;                     // the matrix rotated by rotX..Z (func_80030FC0)
     u8 pad18[0xC]; // 0x18
-    s32 unk24; // 0x24
-    s32 unk28; // 0x28
-    s32 unk2C; // 0x2C
+    s32 x;                              // position (named x/y/z in BurstDebris's copy, Deb)
+    s32 y;                              // position y
+    s32 z;                              // position z
     u8 pad30[0x40]; // 0x30
-    s16 unk70; // 0x70
-    s16 unk72; // 0x72
-    s16 unk74; // 0x74
-    s16 unk76; // 0x76
-    s16 unk78; // 0x78
-    s16 unk7A; // 0x7A
-    s16 unk7C; // 0x7C
-    s16 unk7E; // 0x7E
-    s16 unk80; // 0x80
-    u8 unk82; // 0x82
-    u8 unk83; // 0x83
+    s16 velX;                           // added to x each frame
+    s16 velY;                           // added to y; +7 per frame, halved and negated on hitting the floor
+    s16 velZ;                           // added to z each frame
+    s16 spinX;                          // added to rotX each frame (mod 4096)
+    s16 spinY;                          // added to rotY each frame
+    s16 spinZ;                          // added to rotZ each frame
+    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for func_80030FC0)
+    s16 rotY;                           // rotY
+    s16 rotZ;                           // rotZ
+    u8 owner;                           // the bursting walker's zako slot (its homeY/posY are the floor)
+    u8 life;                            // frames left: 0x3C at the burst, -1 per frame; 0 = inactive
 } Particle;
 
 typedef struct BigElem {
@@ -48,32 +48,32 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
     base = D_80140BC8_type07Debris;
     for (i = 0; i < 16; i++) {
         p = &base[i];
-        if (p->unk83 == 0) {
+        if (p->life == 0) {
             continue;
         }
-        p->unk83--;
-        p->unk24 += p->unk70;
-        p->unk28 += p->unk72;
-        p->unk2C += p->unk74;
-        p->unk72 += 7;
-        z = &D_800E6A20_zako[p->unk82];
-        if (z->homeY < p->unk28) {
+        p->life--;
+        p->x += p->velX;
+        p->y += p->velY;
+        p->z += p->velZ;
+        p->velY += 7;
+        z = &D_800E6A20_zako[p->owner];
+        if (z->homeY < p->y) {
             {
-                s16 v = -(*(volatile s16 *)&p->unk72 / 2);
+                s16 v = -(*(volatile s16 *)&p->velY / 2);
                 s32 w = z->posY;
-                s16 x = p->unk24;
-                p->unk72 = v;
-                p->unk28 = w;
+                s16 x = p->x;
+                p->velY = v;
+                p->y = w;
                 pos.vx = x;
             }
-            pos.vy = p->unk28;
-            pos.vz = p->unk2C;
+            pos.vy = p->y;
+            pos.vz = p->z;
         }
-        p->unk7C = (p->unk7C + p->unk76) % 4096;
-        p->unk7E = (p->unk7E + p->unk78) % 4096;
-        p->unk80 = (p->unk80 + p->unk7A) % 4096;
-        if (Obj_IsOffscreen_80051430(&p->unk24, 0, 0) == 0) {
-            func_80030FC0(&p->unk7C, p->unk14);
+        p->rotX = (p->rotX + p->spinX) % 4096;
+        p->rotY = (p->rotY + p->spinY) % 4096;
+        p->rotZ = (p->rotZ + p->spinZ) % 4096;
+        if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
+            func_80030FC0(&p->rotX, p->boneMats);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

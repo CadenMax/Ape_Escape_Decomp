@@ -4,18 +4,18 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
+    s16 watchEntry;                     // spawn entry whose count the lift's level follows (-1 = none, count 0)
+    s16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
+    s16 holdFrames;                     // frames the lift holds at threshold (loaded into holdTimer)
+    s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it)
+    s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; sign not shown)
+    s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
+    s16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
+    s16 carryEntry;                     // spawn entry whose model moves with the lift (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; probably the SpinBar entry (Gimmick_SpinBarInit stores model posY in unk8, model in unkC), room data not checked
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -34,53 +34,53 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     u16 t;
 
     val = 0;
-    sp = &D_800EC410_game.roomObjs[p->unk4];
-    if (p->unk8 >= 0) {
-        ep = &D_800EC410_game.spawnEntries[p->unk8];
+    sp = &D_800EC410_game.roomObjs[p->roomObj];
+    if (p->watchEntry >= 0) {
+        ep = &D_800EC410_game.spawnEntries[p->watchEntry];
         val = ep->count;
     }
 
-    switch (p->unk2) {
+    switch (p->state) {
     case 0:
-        t = p->unk12;
-        if (val < p->unk12) {
-            p->unk2 = 2;
-            p->unk12 = t - p->unkE;
+        t = p->level;
+        if (val < p->level) {
+            p->state = 2;
+            p->level = t - p->decayStep;
         } else {
-            p->unk12 = val;
-            if (val < p->unkA) {
+            p->level = val;
+            if (val < p->threshold) {
                 break;
             }
-            p->unk12 = p->unkA;
-            p->unk2 = 1;
-            p->unk6 = p->unkC;
+            p->level = p->threshold;
+            p->state = 1;
+            p->holdTimer = p->holdFrames;
         }
         break;
     case 1:
-        p->unk6--;
-        if (p->unk6 < 0) {
-            p->unk2 = 2;
+        p->holdTimer--;
+        if (p->holdTimer < 0) {
+            p->state = 2;
         }
         break;
     case 2:
-        p->unk12 -= p->unkE;
-        if (p->unk12 < val) {
-            p->unk12 = val;
-            if (val < p->unkA) {
-                p->unk2 = 0;
+        p->level -= p->decayStep;
+        if (p->level < val) {
+            p->level = val;
+            if (val < p->threshold) {
+                p->state = 0;
                 break;
             }
-            p->unk12 = p->unkA;
-            p->unk2 = 1;
-            p->unk6 = p->unkC;
-        } else if (p->unk12 < 0) {
-            p->unk12 = 0;
-            p->unk2 = 0;
+            p->level = p->threshold;
+            p->state = 1;
+            p->holdTimer = p->holdFrames;
+        } else if (p->level < 0) {
+            p->level = 0;
+            p->state = 0;
         }
         break;
     }
 
-    if (p->unk12 > 0) {
+    if (p->level > 0) {
         if (D_80141B3C_countLiftSe < 0) {
             D_80141B3C_countLiftSe = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
@@ -91,18 +91,18 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
         D_80141B3C_countLiftSe = -1;
     }
 
-    sp->y = p->unk14 + p->unk10 * p->unk12;
+    sp->y = p->restY + p->levelStepY * p->level;
     idx = sp->model;
-    sp->baseY = p->unk14 + p->unk10 * p->unk12;
+    sp->baseY = p->restY + p->levelStepY * p->level;
     sp->phase = 0;
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].posY = p->unk14 + p->unk10 * p->unk12;
+        D_800B4E24_roomModels[idx].posY = p->restY + p->levelStepY * p->level;
     }
-    if (p->unk16 >= 0) {
-        ep = &D_800EC410_game.spawnEntries[p->unk16];
+    if (p->carryEntry >= 0) {
+        ep = &D_800EC410_game.spawnEntries[p->carryEntry];
         idx = ep->unkC;
         if (idx >= 0) {
-            D_800B4E24_roomModels[idx].posY = ep->unk8 + p->unk10 * p->unk12;
+            D_800B4E24_roomModels[idx].posY = ep->unk8 + p->levelStepY * p->level;
         }
     }
     return 0;

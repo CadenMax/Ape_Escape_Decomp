@@ -8,7 +8,7 @@ typedef struct {
 typedef struct {
     Buf8 lo;
     Buf8 hi;
-    s32 unk10;
+    s32 life;                           // 0x10 0xFF when pushed, Trail_Draw fades it
 } Item;
 
 typedef struct {
@@ -32,6 +32,6 @@ void Trail_Push_8001F8D0(void) {
     idx = (D_800B8B70_trail.count + 1) % 12;
     D_800B8B70_trail.items[idx].lo = ((ClubPts *)&D_800F51E0_gadgets)->base;
     D_800B8B70_trail.items[idx].hi = ((ClubPts *)&D_800F51E0_gadgets)->tip;
-    D_800B8B70_trail.items[idx].unk10 = 0xFF;
+    D_800B8B70_trail.items[idx].life = 0xFF;
     D_800B8B70_trail.count = idx;
 }

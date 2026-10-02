@@ -3,9 +3,9 @@
 
 typedef struct Sub {
     char pad0[0x1C];
-    s16 unk1C;
+    s16 anim7Start;                     // animTable[7].start
     s16 unk1E;
-    s16 unk20;
+    s16 anim8Start;                     // animTable[8].start
 } Sub;
 
 extern void ZakoAI_Type6A_SetAttachPoints_8013E2A4(Zako *, s32);
@@ -16,7 +16,7 @@ void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *z) {
     switch (z->anim) {
     case 9:
         z->anim = 8;
-        z->animFrame = ((Sub *)z->animTable)->unk20;
+        z->animFrame = ((Sub *)z->animTable)->anim8Start;
         z->size = 0xC;
         z->unkDD = 1;
         z->unk8F = 0;
@@ -27,7 +27,7 @@ void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *z) {
         z->unk8F++;
         if (z->unk8F == 1) {
             z->anim = 7;
-            z->animFrame = ((Sub *)z->animTable)->unk1C;
+            z->animFrame = ((Sub *)z->animTable)->anim7Start;
         }
         break;
     case 7:

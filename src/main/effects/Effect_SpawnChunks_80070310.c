@@ -11,31 +11,31 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-    s16 unkA;
-    u16 unkC;
-    u16 unkE;
-    s32 unk10;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    u8 life;                            // 0x06 bounces left, 0 = free
+    u8 scale;                           // 0x07 size (<< 6 into the matrix scale)
+    u8 dx;                              // 0x08 x velocity
+    u8 dz;                              // 0x09 z velocity
+    s16 vy;                             // 0x0A y velocity
+    u16 clut;                           // 0x0C
+    u16 tpage;                          // 0x0E
+    s32 uv;                             // 0x10 u, v, du, dv bytes
+    s16 rotX;                           // 0x14 rot.vx
+    s16 rotY;                           // 0x16 rot.vy
+    s16 rotZ;                           // 0x18 rot.vz
     s16 unk1A;
-    s16 unk1C;
-    u8 unk1E;
-    u8 unk1F;
+    s16 floorY;                         // 0x1C
+    u8 drz;                             // 0x1E rot.vz step
+    u8 drx;                             // 0x1F rot.vx/vy step
 } Part;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u16 unk4;
-    u16 unk6;
-    s32 unk8;
+    u8 count;                           // 0x00 chunks to spawn
+    u8 spread;                          // 0x01 scale of the random offset of each chunk from pos
+    u8 scaleA;                          // 0x02 one end of the random size range
+    u8 scaleB;                          // 0x03 other end of the random size range
+    u16 clut;                           // 0x04
+    u16 tpage;                          // 0x06
+    s32 uv;                             // 0x08 u, v, du, dv
 } Params;
 
 extern u16 D_800AE9D0_rand1;
@@ -57,39 +57,39 @@ void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
     i = 31;
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     p = D_800BB500_chunks;
-    n = prm->unk0;
+    n = prm->count;
     for (; i >= 0; i--, p++) {
-        if (p->unk6 != 0) continue;
-        p->unk6 = 2;
+        if (p->life != 0) continue;
+        p->life = 2;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->unk1E = (D_800AE9D0_rand1 >> 7) & 0xFE;
+        p->drz = (D_800AE9D0_rand1 >> 7) & 0xFE;
         u = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = u;
-        p->unk1F = (u >> 8) | 0x80;
-        p->unk14 = 0;
-        p->unk16 = 0;
-        p->unk18 = 0;
+        p->drx = (u >> 8) | 0x80;
+        p->rotX = 0;
+        p->rotY = 0;
+        p->rotZ = 0;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         r = D_800AE9D0_rand1 >> 8;
-        p->unk7 = (prm->unk2 * r + prm->unk3 * (0xFF - r)) >> 8;
-        p->unk1C = ground - p->unk7 / 2;
+        p->scale = (prm->scaleA * r + prm->scaleB * (0xFF - r)) >> 8;
+        p->floorY = ground - p->scale / 2;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->x = pos->vx + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->unk1) >> 5);
+        p->x = pos->vx + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->spread) >> 5);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        t = (((D_800AE9D0_rand1 >> 8) * prm->unk1) >> 5) + 0x80;
+        t = (((D_800AE9D0_rand1 >> 8) * prm->spread) >> 5) + 0x80;
         p->y = pos->vy - t;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->z = pos->vz + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->unk1) >> 5);
+        p->z = pos->vz + ((((D_800AE9D0_rand1 >> 8) - 0x80) * prm->spread) >> 5);
         v.vx = p->x - pos->vx;
         v.vy = (s16)(p->y + 0x80) - pos->vy;
         v.vz = p->z - pos->vz;
         func_80030200(&v, &v);
-        p->unk8 = (u16)v.vx >> 7;
-        p->unkA = v.vy >> 6;
-        p->unk9 = (u16)v.vz >> 7;
-        p->unkC = prm->unk4;
-        p->unkE = prm->unk6;
-        p->unk10 = prm->unk8;
+        p->dx = (u16)v.vx >> 7;
+        p->vy = v.vy >> 6;
+        p->dz = (u16)v.vz >> 7;
+        p->clut = prm->clut;
+        p->tpage = prm->tpage;
+        p->uv = prm->uv;
         if (--n == 0) break;
     }
 }

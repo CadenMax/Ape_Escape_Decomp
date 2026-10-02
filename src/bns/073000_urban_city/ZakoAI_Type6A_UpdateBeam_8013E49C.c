@@ -3,17 +3,17 @@
 #include "game.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame
+    u16 end;                            // last frame
 } AnimEntry;
 
 typedef struct Sprite {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
+    u16 x;                              // 0x00 beam point position (AimBeam: midpoint of attach0/attach1)
+    u16 y;                              // 0x02
+    u16 z;                              // 0x04
+    u16 dirX;                           // 0x06 direction.vx (VectorNormalSS of player - point, in AimBeam), then rescaled *15>>10; UpdateBeam adds it to x
+    u16 dirY;                           // 0x08 direction.vy slot for VectorNormalSS; AimBeam then overwrites it with ((dirX*15>>10)*15>>10) (not a y value); UpdateBeam adds it to x
+    u16 dirZ;                           // 0x0A direction.vz slot for VectorNormalSS; AimBeam then overwrites it with the same value as dirY (not a z value); UpdateBeam adds it to x
     u8 padC[0x78 - 0xC];
 } Sprite;
 
@@ -26,10 +26,10 @@ extern void ZakoAI_Type6A_BeamGlow_8013E310(Zako *, Sprite *, s32, s32);
 extern void Effect_DrawBolt_8006F2D4(void *, Sprite *, u16);
 
 void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *arg1) {
-    if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].unk2) {
-        D_801418F8_type6ABeam.unk0 += D_801418F8_type6ABeam.unk6;
-        D_801418F8_type6ABeam.unk0 += D_801418F8_type6ABeam.unk8;
-        D_801418F8_type6ABeam.unk0 += D_801418F8_type6ABeam.unkA;
+    if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].end) {
+        D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirX;
+        D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirY;
+        D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirZ;
     } else {
         ZakoAI_Type6A_AimBeam_8013E3B4(z);
     }

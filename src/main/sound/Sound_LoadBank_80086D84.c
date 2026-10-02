@@ -3,20 +3,20 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
+    s16 handle;                         // bank handle (Snd_OpenBank result)
 } UnkHandle;
 
 typedef struct Overlay {
     s32 unk0;
-    s32 unk4;
+    s32 unk4;                           // probably a "has a second bank" flag or count: nonzero opens stageBankHdr/stageBankSamples
     s32 unk8;
     s32 unkC;
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
+    s32 bgmBankHdr;                     // "SShd" header of the bank opened into SoundState.bank[1] (D_800BF732_soundBgmBank, the bank Sound_OpenBGM opens bgmSeq on); file offset, relocated at load
+    s32 stageBankHdr;                   // "SShd" header of the second bank, opened into SoundState.bank[2] (D_800BF734_soundStageBank) only when +4 is nonzero; relocated at load
+    s32 bgmSeq;                         // "SSsq" BGM sequence data (Snd_OpenSeq checks the magic at +0xC), copied to Game.bgmSeq; relocated at load
+    s32 bgmBankSamples;                 // sample data for bgmBankHdr (first Snd_OpenBank arg, DMA'd to SPU 0x41810); relocated at load
+    s32 stageBankSamples;               // sample data for stageBankHdr (DMA'd to SPU 0x69010); relocated at load
 } Overlay;
 
 extern SoundState D_800BF730_sound;
@@ -73,21 +73,21 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         D_800BF730_sound.bgmSeq = -1;
         D_800BF730_sound.bgmPlaying = -1;
         D_800EC410_game.soundFile = ov;
-        ov->unk14 += (s32)ov;
-        ov->unk18 += (s32)ov;
-        ov->unk1C += (s32)ov;
-        ov->unk20 += (s32)ov;
-        ov->unk24 += (s32)ov;
-        D_800EC410_game.bgmSeq = ov->unk1C;
-        handle = Snd_OpenBank_800A1B3C(ov->unk20, ov->unk14, 0x41810);
+        ov->bgmBankHdr += (s32)ov;
+        ov->stageBankHdr += (s32)ov;
+        ov->bgmSeq += (s32)ov;
+        ov->bgmBankSamples += (s32)ov;
+        ov->stageBankSamples += (s32)ov;
+        D_800EC410_game.bgmSeq = ov->bgmSeq;
+        handle = Snd_OpenBank_800A1B3C(ov->bgmBankSamples, ov->bgmBankHdr, 0x41810);
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
-        D_800BF732_soundBgmBank.unk0 = handle;
+        D_800BF732_soundBgmBank.handle = handle;
         if (((Overlay *)D_800EC410_game.soundFile)->unk4 != 0) {
-            handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410_game.soundFile)->unk24, ((Overlay *)D_800EC410_game.soundFile)->unk18, 0x69010);
+            handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410_game.soundFile)->stageBankSamples, ((Overlay *)D_800EC410_game.soundFile)->stageBankHdr, 0x69010);
             while (Snd_IsDmaBusy_800A1D88() != 0) {
             }
-            D_800BF734_soundStageBank.unk0 = handle;
+            D_800BF734_soundStageBank.handle = handle;
         }
         if (D_800BF730_sound.bank[2] >= 0) {
             Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[2], D_800BF730_sound.seVol);

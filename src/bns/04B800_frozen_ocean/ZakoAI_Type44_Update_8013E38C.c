@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } AnimEntry;
 
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
@@ -21,7 +21,7 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
         e->flags.w &= ~0x1000;
         e->flags.w &= 0xFCFFFFFF;
         e->flags.w |= 0x01000000;
-        e->animFrame = ((AnimEntry *)e->animTable)[0].unk0;
+        e->animFrame = ((AnimEntry *)e->animTable)[0].start;
         if (e->pathLen != 0) {
             Zako_FacePathPoint_8005868C(e, 1);
         }
@@ -41,14 +41,14 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
     temp = e->state;
     e->monkeySignal = 0;
     if (temp == 2) {
-        if ((u32)e->animFrame >= (u32)((AnimEntry *)e->animTable)[e->anim].unk2) {
+        if ((u32)e->animFrame >= (u32)((AnimEntry *)e->animTable)[e->anim].end) {
             e->state = 1;
             if (e->anim == 3) {
                 e->anim = 0;
-                e->animFrame = ((AnimEntry *)e->animTable)[0].unk0;
+                e->animFrame = ((AnimEntry *)e->animTable)[0].start;
             } else {
                 e->anim = temp;
-                e->animFrame = ((AnimEntry *)e->animTable)[2].unk0;
+                e->animFrame = ((AnimEntry *)e->animTable)[2].start;
             }
         }
     }

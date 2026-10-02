@@ -3,17 +3,17 @@
 #include "roomobj.h"
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u16 unkA;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state, zeroed at init
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
+    s16 watchEntry;                     // spawn entry whose count the lift's level follows (-1 = none, count 0)
+    u16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
     s16 unkC;
     s16 unkE;
     s16 unk10;
-    s16 unk12;
-    u16 unk14;
+    s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
+    u16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
 } Arg;
 
 extern Game D_800EC410_game;
@@ -24,17 +24,17 @@ s32 Gimmick_CountLiftInit_80140048(Arg *self) {
     SpawnEntry *e;
     s32 idx;
 
-    obj = &D_800EC410_game.roomObjs[self->unk4];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->phase = 0;
-    self->unk2 = 0;
-    self->unk6 = 0;
-    self->unk12 = 0;
+    self->state = 0;
+    self->holdTimer = 0;
+    self->level = 0;
     D_80141B3C_countLiftSe = -1;
-    self->unk14 = obj->y;
-    idx = self->unk8;
+    self->restY = obj->y;
+    idx = self->watchEntry;
     if (idx >= 0) {
         e = &D_800EC410_game.spawnEntries[idx];
-        e->unk6 = self->unkA;
+        e->unk6 = self->threshold;
     }
     return 0;
 }

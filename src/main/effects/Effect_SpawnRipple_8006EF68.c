@@ -1,17 +1,17 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 unk6;
+    s16 x;                              // position
+    s16 y;                              // position
+    s16 z;                              // position
+    u8 life;                            // 0x06 frames left (12-15), 0 = free
     u8 unk7;
 } Struct800F4F50;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;
+    s16 y;
+    s16 z;
 } UnkVec;
 
 extern Struct800F4F50 D_800F4F50_ripples[8];
@@ -22,12 +22,12 @@ void Effect_SpawnRipple_8006EF68(UnkVec *pos) {
     s32 i;
 
     for (i = 7; i >= 0; i--) {
-        if (D_800F4F50_ripples[i].unk6 == 0) {
+        if (D_800F4F50_ripples[i].life == 0) {
             D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
-            D_800F4F50_ripples[i].unk6 = ((D_800AE9D0_rand1 >> 8) & 3) + 12;
-            D_800F4F50_ripples[i].unk0 = pos->unk0;
-            D_800F4F50_ripples[i].unk2 = pos->unk2;
-            D_800F4F50_ripples[i].unk4 = pos->unk4;
+            D_800F4F50_ripples[i].life = ((D_800AE9D0_rand1 >> 8) & 3) + 12;
+            D_800F4F50_ripples[i].x = pos->x;
+            D_800F4F50_ripples[i].y = pos->y;
+            D_800F4F50_ripples[i].z = pos->z;
             return;
         }
     }

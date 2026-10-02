@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;
+    s16 y;
+    s16 z;
     s16 unk6;
 } Vec4h;
 
 typedef struct {
     Vec4h vec;
-    s32 unk8;
+    s32 timer;                          // 0x08 frames left, 0x10F from Effect_BigBurst_8006B37C
 } Thing;
 
 extern Thing D_800BAE28_bigBurst;
@@ -19,27 +19,27 @@ extern u8 D_800B1974_bigBurstRings[];
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
-// While D_800BAE28_bigBurst.unk8 counts down (0x10F from Effect_BigBurst_8006B37C), spawns rising effects 5 / 0x2B and, every 4th frame, the two ring templates D_800B1974_bigBurstRings (Effect_SpawnRings_800702E4) at D_800BAE28_bigBurst's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
+// While D_800BAE28_bigBurst.timer counts down (0x10F from Effect_BigBurst_8006B37C), spawns rising effects 5 / 0x2B and, every 4th frame, the two ring templates D_800B1974_bigBurstRings (Effect_SpawnRings_800702E4) at D_800BAE28_bigBurst's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
 void Effect_UpdateBigBurst_8006B1C8(void) {
     Vec4h pos;
 
-    if (D_800BAE28_bigBurst.unk8 != 0) {
+    if (D_800BAE28_bigBurst.timer != 0) {
         pos = D_800BAE28_bigBurst.vec;
-        D_800BAE28_bigBurst.unk8--;
-        if ((D_800BAE28_bigBurst.unk8 & 3) == 0) {
+        D_800BAE28_bigBurst.timer--;
+        if ((D_800BAE28_bigBurst.timer & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
+            pos.y = D_800BAE28_bigBurst.vec.y - (D_800AE9D0_rand1 >> 9);
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstRings[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - (D_800AE9D0_rand1 >> 9);
+            pos.y = D_800BAE28_bigBurst.vec.y - (D_800AE9D0_rand1 >> 9);
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstRings[0x54], 1, 0, 0);
         }
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.unk0 = D_800BAE28_bigBurst.vec.unk0 + ((D_800AE9D0_rand1 >> 8) - 128);
+        pos.x = D_800BAE28_bigBurst.vec.x + ((D_800AE9D0_rand1 >> 8) - 128);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.unk2 = D_800BAE28_bigBurst.vec.unk2 - ((D_800AE9D0_rand1 >> 8) * 2);
+        pos.y = D_800BAE28_bigBurst.vec.y - ((D_800AE9D0_rand1 >> 8) * 2);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.unk4 = D_800BAE28_bigBurst.vec.unk4 + ((D_800AE9D0_rand1 >> 8) - 128);
+        pos.z = D_800BAE28_bigBurst.vec.z + ((D_800AE9D0_rand1 >> 8) - 128);
         Effect_Spawn_80069918(5, &pos);
         Effect_Spawn_80069918(0x2B, &pos);
     }

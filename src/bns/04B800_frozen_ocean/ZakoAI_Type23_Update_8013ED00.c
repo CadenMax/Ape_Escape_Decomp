@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // Zako.animTable entry: first frame
     u16 unk2;
 } Entry;
 
@@ -36,7 +36,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         obj->homeY = obj->posY;
         Obj_Countdown_800558AC(obj, 0x32);
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     switch (obj->state) {

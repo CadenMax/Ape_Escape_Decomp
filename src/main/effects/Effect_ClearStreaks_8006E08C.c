@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[6];
-    u8 unk6;
+    u8 life;                            // 0x06 0 = free
     u8 pad1[5];
 } StructBAF60;
 

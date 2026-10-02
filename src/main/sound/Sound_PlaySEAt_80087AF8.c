@@ -6,15 +6,15 @@ typedef struct {
 } Vec16_3;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 bank;                           // SoundState.bank index (0 common, 1 stage BGM bank, 2 stage SEs)
+    s16 prog;                           // SE program in the bank (Snd_PlaySE prog); the Sound Test prints it as "B"
+    s16 key;                            // SE key within the program (Snd_PlaySE key); the Sound Test prints it as "No"
+    s16 handle;                         // result of the last play (SndSeq slot, -1 = failed)
 } SoundEntry;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 volL;                           // left volume scale, 0x1000 = full
+    s16 volR;                           // right volume scale
     s16 unk4;
     s16 unk6;
 } Struct80087AF8;
@@ -42,7 +42,7 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
     tbl = D_800BF730_sound.bank;
     base = D_800B2DC8_seTable;
     p = &base[se];
-    if (tbl[p->unk0] < 0) {
+    if (tbl[p->bank] < 0) {
         return -1;
     }
     if (Sound_CalcPosVolume_80087D64(pos, 0x2000, &vol) != 0) {
@@ -53,10 +53,10 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
         if (Sound_MarkPlayedThisFrame_800886D4(1, idx, &vol) == 0) {
             return 0;
         }
-        handle = Snd_PlaySEEx_800A3298(tbl[p->unk0], p->unk2, p->unk4, vol.unk0, vol.unk2, 0x1000);
-        p->unk6 = handle;
+        handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, vol.volL, vol.volR, 0x1000);
+        p->handle = handle;
         if (handle < 0) {
-            func_800A3800(D_800A630C_strSndErrorOn, se, p->unk2, p->unk4);
+            func_800A3800(D_800A630C_strSndErrorOn, se, p->prog, p->key);
         }
     }
     return 0;

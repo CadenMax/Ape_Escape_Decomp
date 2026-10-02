@@ -1,44 +1,44 @@
 #include "ctx.h"
 
 typedef struct Obj {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // 0x00 (CollisionShape.x)
+    s32 y;                              // 0x04 (CollisionShape.y)
+    s32 z;                              // 0x08 (CollisionShape.z)
     u8 padC[0x20 - 0xC];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // 0x20 (CollisionShape.radius)
+    s16 height;                         // 0x22 (CollisionShape.height)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 (CollisionShape.flags)
     s32 unk28;
-    s32 unk2C;
+    s32 contact;                        // 0x2C (CollisionShape.contact)
 } Obj;
 
 typedef struct Eff {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // 0x00 ring centre (Effect_DrawRing_8006FA70's x)
+    s16 y;                              // 0x02
+    s16 z;                              // 0x04
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 r1Z;                            // 0x08 local z of every r1-radius vertex (the r2 vertices get z 0)
+    s16 cx;                             // 0x0A
+    s16 cy;                             // 0x0C
     s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 r1;                             // 0x10 radius of the cx/cy-offset vertices
+    s16 r2;                             // 0x12 second radius
+    s16 angle;                          // 0x14 rotation passed to func_80030710 (* 7 / 8 per frame)
     s16 unk16;
     s32 unk18;
-    s32 unk1C;
+    s32 color;                          // 0x1C FT4 colour word (Ring.color); colorStep is subtracted from it every frame
     u8 pad20[0x40 - 0x20];
-    s32 unk40;
-    s16 unk44;
-    s16 unk46;
-    s16 unk48;
-    u8 unk4A;
-    u8 unk4B;
+    s32 colorStep;                      // 0x40 subtracted from color every frame
+    s16 r1ZStep;                        // 0x44 added to r1Z every frame, * 7 / 8 per frame
+    s16 r1Step;                         // 0x46 added to r1 every frame, * 15 / 16 per frame
+    s16 r2Step;                         // 0x48 added to r2 every frame, * 15 / 16 per frame
+    u8 life;                            // 0x4A frames left, 0 = free slot
+    u8 addShape;                        // 0x4B nonzero: register a type-0x10 collision shape each frame; set 0 once the shape's contact >> 28 is 6 (attack node type)
     u16 unk4C;
-    u8 unk4E;
+    u8 delay;                           // 0x4E frames before the ring starts (counts down, ring not updated meanwhile)
     u8 unk4F;
-    Obj *unk50;
+    Obj *shape;                         // 0x50 the type-0x10 collision shape (Collision_AllocShape_80072280)
 } Eff;
 
 extern Eff D_800BAFC0_rings[16];
@@ -57,39 +57,39 @@ void Effect_UpdateRings_8006FF48(void) {
     i = 15;
     p = D_800BAFC0_rings;
     for (; i >= 0; i--, p++) {
-        if (p->unk4A == 0) continue;
-        if (p->unk4E != 0) {
-            p->unk4E--;
+        if (p->life == 0) continue;
+        if (p->delay != 0) {
+            p->delay--;
             continue;
         }
-        p->unk4A--;
+        p->life--;
         Effect_DrawRing_8006FA70(p);
-        p->unk1C -= p->unk40;
-        p->unk8 += p->unk44;
-        p->unk10 += p->unk46;
-        p->unk12 += p->unk48;
-        p->unk14 = p->unk14 * 7 / 8;
-        p->unk44 = p->unk44 * 7 / 8;
-        p->unk46 = p->unk46 * 15 / 16;
-        p->unk48 = p->unk48 * 15 / 16;
-        if (p->unk50 != 0 && ((u32)p->unk50->unk2C >> 28) == 6) {
-            p->unk4B = 0;
+        p->color -= p->colorStep;
+        p->r1Z += p->r1ZStep;
+        p->r1 += p->r1Step;
+        p->r2 += p->r2Step;
+        p->angle = p->angle * 7 / 8;
+        p->r1ZStep = p->r1ZStep * 7 / 8;
+        p->r1Step = p->r1Step * 15 / 16;
+        p->r2Step = p->r2Step * 15 / 16;
+        if (p->shape != 0 && ((u32)p->shape->contact >> 28) == 6) {
+            p->addShape = 0;
             continue;
         }
-        if (p->unk4B == 0) continue;
+        if (p->addShape == 0) continue;
         o = Collision_AllocShape_80072280();
-        p->unk50 = o;
+        p->shape = o;
         if (o == 0) continue;
-        d = p->unk10 - p->unk12;
+        d = p->r1 - p->r2;
         r = d < 0 ? -d : d;
         if (r > 0x48) r -= 0x40;
-        o->unk0 = p->unk0;
-        p->unk50->unk4 = p->unk2;
-        p->unk50->unk8 = p->unk4;
-        p->unk50->unk20 = (p->unk10 + p->unk12) / 2;
-        p->unk50->unk22 = r;
-        p->unk50->unk24 = p->unk4C | 1;
-        p->unk50->unk26 = 0x200;
-        Collision_Set_80071EA4(0x10, p->unk50, 0);
+        o->x = p->x;
+        p->shape->y = p->y;
+        p->shape->z = p->z;
+        p->shape->radius = (p->r1 + p->r2) / 2;
+        p->shape->height = r;
+        p->shape->unk24 = p->unk4C | 1;
+        p->shape->flags = 0x200;
+        Collision_Set_80071EA4(0x10, p->shape, 0);
     }
 }

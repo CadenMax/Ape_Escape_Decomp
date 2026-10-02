@@ -2,11 +2,11 @@
 
 typedef struct Struct8006EE9C {
     u8 unk0[8];
-    u16 unk8;
-    u8 unkA;
-    u8 unkB;
-    u16 unkC;
-    u16 unkE;
+    u16 kind;                           // same as Effect_SpawnGlow_8006EDD8's UnkF50D0.kind
+    u8 life;                            // same as Effect_SpawnGlow_8006EDD8's UnkF50D0.life
+    u8 delay;                           // same as Effect_SpawnGlow_8006EDD8's UnkF50D0.delay
+    u16 scale;                          // same as Effect_SpawnGlow_8006EDD8's UnkF50D0.scale
+    u16 targetScale;                    // same as Effect_SpawnGlow_8006EDD8's UnkF50D0.targetScale
 } Struct8006EE9C;
 
 extern Struct8006EE9C D_800F50D0_glows[8];
@@ -19,18 +19,18 @@ void Effect_UpdateGlows_8006EE9C(void) {
     u8 c;
 
     for (i = 0; i < 8; i++) {
-        if (D_800F50D0_glows[i].unkA != 0) {
-            if (D_800F50D0_glows[i].unkB != 0) {
-                D_800F50D0_glows[i].unkB = D_800F50D0_glows[i].unkB - 1;
+        if (D_800F50D0_glows[i].life != 0) {
+            if (D_800F50D0_glows[i].delay != 0) {
+                D_800F50D0_glows[i].delay = D_800F50D0_glows[i].delay - 1;
             } else {
-                c = D_800F50D0_glows[i].unkA * 6;
-                D_800F50D0_glows[i].unkA = D_800F50D0_glows[i].unkA - 1;
-                Effect_DrawTexturedSphere_8006E614(&D_800F50D0_glows[i], D_800F50D0_glows[i].unkC, D_800F50D0_glows[i].unk8, (c << 16) | (c << 8) | c);
-                r = D_800F50D0_glows[i].unkC * 7 + D_800F50D0_glows[i].unkE;
+                c = D_800F50D0_glows[i].life * 6;
+                D_800F50D0_glows[i].life = D_800F50D0_glows[i].life - 1;
+                Effect_DrawTexturedSphere_8006E614(&D_800F50D0_glows[i], D_800F50D0_glows[i].scale, D_800F50D0_glows[i].kind, (c << 16) | (c << 8) | c);
+                r = D_800F50D0_glows[i].scale * 7 + D_800F50D0_glows[i].targetScale;
                 if (r < 0) {
                     r += 7;
                 }
-                D_800F50D0_glows[i].unkC = r >> 3;
+                D_800F50D0_glows[i].scale = r >> 3;
             }
         }
     }

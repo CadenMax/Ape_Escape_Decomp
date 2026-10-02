@@ -15,28 +15,28 @@ typedef struct Vec4s {
 
 typedef struct Obj80071180 {
     u8 unk00[0x20];
-    Vec4s unk20;
-    Vec4s unk28;
-    s16 unk30;
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    u8 unk3C;
-    u8 unk3D;
-    s16 unk3E;
-    s16 unk40;
+    Vec4s rot;                          // 0x20
+    Vec4s rotVel;                       // 0x28
+    s16 posX;                           // 0x30
+    s16 posY;                           // 0x32
+    s16 posZ;                           // 0x34
+    s16 velX;                           // 0x36
+    s16 velY;                           // 0x38
+    s16 velZ;                           // 0x3A
+    u8 state;                           // 0x3C 3 at spawn, -1 per ground bounce, 0 = free (Debris.state)
+    u8 timer;                           // 0x3D
+    s16 groundY;                        // 0x3E Ground_GetHeight_80043420 at spawn
+    s16 index;                          // 0x40 room model index
     s16 unk42;
 } Obj80071180;
 
 typedef struct Tbl80071180 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 offX;                           // 0x00 offset from the spawn point
+    s16 offY;                           // 0x02
+    s16 offZ;                           // 0x04
+    s16 scaleX;                         // 0x06 Matrix_FromScale_800147F0 scale
+    s16 scaleY;                         // 0x08
+    s16 scaleZ;                         // 0x0A
 } Tbl80071180;
 
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -57,29 +57,29 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
     i = 0;
     p = D_800BB9E0_debris;
     do {
-        p->unk3C = 3;
-        p->unk3D = 0;
-        p->unk30 = pos->x + D_800B2140_debrisPieces[i].unk0;
-        p->unk32 = pos->y + D_800B2140_debrisPieces[i].unk2;
-        p->unk34 = pos->z + D_800B2140_debrisPieces[i].unk4;
+        p->state = 3;
+        p->timer = 0;
+        p->posX = pos->x + D_800B2140_debrisPieces[i].offX;
+        p->posY = pos->y + D_800B2140_debrisPieces[i].offY;
+        p->posZ = pos->z + D_800B2140_debrisPieces[i].offZ;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-        p->unk36 = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
+        p->velX = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->unk38 = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x5A;
+        p->velY = ((D_800AE9D0_rand1 >> 8) & 0x3F) - 0x5A;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-        p->unk3A = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
-        p->unk3E = groundY;
-        p->unk40 = arg1;
+        p->velZ = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
+        p->groundY = groundY;
+        p->index = arg1;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->unk28.x = (D_800AE9D0_rand1 >> 8) - 0x80;
+        p->rotVel.x = (D_800AE9D0_rand1 >> 8) - 0x80;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-        p->unk28.y = (D_800AE9D2_rand2 >> 8) - 0x80;
+        p->rotVel.y = (D_800AE9D2_rand2 >> 8) - 0x80;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->unk28.z = (D_800AE9D0_rand1 >> 8) - 0x80;
-        p->unk20 = p->unk28;
-        scale.x = D_800B2140_debrisPieces[i].unk6;
-        scale.y = D_800B2140_debrisPieces[i].unk8;
-        scale.z = D_800B2140_debrisPieces[i].unkA;
+        p->rotVel.z = (D_800AE9D0_rand1 >> 8) - 0x80;
+        p->rot = p->rotVel;
+        scale.x = D_800B2140_debrisPieces[i].scaleX;
+        scale.y = D_800B2140_debrisPieces[i].scaleY;
+        scale.z = D_800B2140_debrisPieces[i].scaleZ;
         Matrix_FromScale_800147F0(&scale, p);
         D_800B213D_debrisNext = (D_800B213D_debrisNext + 1) % 12;
         i++;

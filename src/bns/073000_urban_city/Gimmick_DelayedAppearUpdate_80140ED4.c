@@ -4,13 +4,13 @@
 #include "roomobj.h"
 
 typedef struct Msg {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 unkC; // 0x0C
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // 0x06 frames counted up in state 0
+    s16 delay;                          // 0x08 frames before the model is shown and the box set to mode 2
+    s16 chunkIdx;                       // 0x0A index into D_801414C8_boxChunks, the record given to Effect_SpawnChunks_80070310
+    s16 unkC;                           // probably a path step: chunks spawn when the box's unk32 (path step counter for kinds 2/8/12/14, roomobj.h) equals unkC*2+1
 } Msg;
 
 typedef struct Anim {
@@ -32,13 +32,13 @@ s32 Gimmick_DelayedAppearUpdate_80140ED4(Msg *self) {
     u16 timer;
 
     msg = self;
-    obj = &D_800EC410_game.roomObjs[msg->unk4];
-    switch (msg->unk2) {
+    obj = &D_800EC410_game.roomObjs[msg->roomObj];
+    switch (msg->state) {
     case 0:
-        timer = msg->unk6 + 1;
-        msg->unk6 = timer;
-        if (msg->unk8 < (s16)timer) {
-            msg->unk2 = 1;
+        timer = msg->timer + 1;
+        msg->timer = timer;
+        if (msg->delay < (s16)timer) {
+            msg->state = 1;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;
@@ -48,7 +48,7 @@ s32 Gimmick_DelayedAppearUpdate_80140ED4(Msg *self) {
         break;
     case 1:
         if (obj->unk32 == ((msg->unkC * 2) + 1)) {
-            Effect_SpawnChunks_80070310(obj, &D_801414C8_boxChunks[msg->unkA]);
+            Effect_SpawnChunks_80070310(obj, &D_801414C8_boxChunks[msg->chunkIdx]);
             Sound_PlaySEAt_80087AF8(0x4D, obj);
             Sound_PlaySEAt_80087AF8(0x5F, obj);
         }

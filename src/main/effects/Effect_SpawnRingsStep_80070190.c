@@ -12,7 +12,7 @@ typedef struct Obj {
     u8 pad8[0x18];
     MATRIX m;
     u8 pad40[0xE];
-    u8 unk4E;
+    u8 delay;                           // 0x4E start delay base + i*step
     u8 pad4F[5];
 } Obj;
 
@@ -38,7 +38,7 @@ void Effect_SpawnRingsStep_80070190(Vec8 *pos, Obj *tmpl, s32 n, s32 base, s32 s
         *p = *tmpl;
         t = n - 1;
         p->pos = *pos;
-        p->unk4E = base + t * step;
+        p->delay = base + t * step;
         p->m = *m;
         n = t;
     }

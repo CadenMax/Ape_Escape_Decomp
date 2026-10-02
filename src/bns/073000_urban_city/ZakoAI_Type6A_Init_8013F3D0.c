@@ -3,7 +3,7 @@
 
 typedef struct Sub88 {
     char pad0[0x28];
-    u16 unk28;
+    u16 anim10Start;                    // animTable[10].start
 } Sub88;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
@@ -36,6 +36,6 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
     z->state = 8;
     z->anim = 0xA;
     z->posY = z->posY - 0xBB8;
-    z->animFrame = ((Sub88 *)z->animTable)->unk28;
+    z->animFrame = ((Sub88 *)z->animTable)->anim10Start;
     Zako_DisableCollision_80051E54(z);
 }

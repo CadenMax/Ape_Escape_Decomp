@@ -10,30 +10,30 @@ typedef struct XZ {
 } XZ;
 
 typedef struct Spawn {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
     u8 padC[0xC];
-    SVECTOR unk18;
-    s16 unk20;
+    SVECTOR unk18;                      // probably the hit direction: the unit vector from the bar's closest point to Spike (the header leaves +0x18 as pad18)
+    s16 radius;                         // CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Spawn;
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 angle;                          // bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
+    s16 initY;                          // the model's posY at init; SpinBar never reads it (Gimmick_CountLiftUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+    s16 speed;                          // angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
+    s16 model;                          // index into D_800B4E24_roomModels (the bar's model); < 0 = no update
+    s16 hitRadius;                      // hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius
+    s16 length;                         // bar length: the two debris points are the centre +- (length/2) along the angle; no hit when Spike's foot point is more than length (not length/2) from the centre
     s16 unk12;
-    s16 unk14;
-    s16 unk16;
+    s16 loopSEB1;                       // Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
+    s16 loopSEB2;                       // Sound_PlayLooped handle of the SE 0xB2 loop
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -66,51 +66,51 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     s32 dx, dz;
     u32 r;
 
-    if (c->unkC < 0) {
+    if (c->model < 0) {
         return 0;
     }
     if (c->state != 0) {
         return 0;
     }
-    obj = &D_800EC410_game.roomObjs[c->unk4];
-    if (c->unkA == 0) {
-        Sound_StopSE_80088144(0xB1, c->unk14);
-        Sound_StopSE_80088144(0xB2, c->unk16);
+    obj = &D_800EC410_game.roomObjs[c->roomObj];
+    if (c->speed == 0) {
+        Sound_StopSE_80088144(0xB1, c->loopSEB1);
+        Sound_StopSE_80088144(0xB2, c->loopSEB2);
         Sound_PlaySE_800878D0(0xB3);
         Sound_PlaySE_800878D0(0xB4);
         obj->flags |= 0x8000;
         c->state = 1;
-        D_800B4E24_roomModels[c->unkC].areaMask = 0;
-        dx = c->unk10 / 2 * func_8002FB70(c->unk6) / 4096;
-        dz = c->unk10 / 2 * func_8002FC40(c->unk6) / 4096;
-        v.vx = D_800B4E24_roomModels[c->unkC].posX + dx;
-        v.vz = D_800B4E24_roomModels[c->unkC].posZ + dz;
-        v.vy = D_800B4E24_roomModels[c->unkC].posY;
-        Effect_Break_8006AAC0(&v, c->unkC, 1);
-        v.vx = D_800B4E24_roomModels[c->unkC].posX - dx;
-        v.vz = D_800B4E24_roomModels[c->unkC].posZ - dz;
-        Effect_Break_8006AAC0(&v, c->unkC, 1);
+        D_800B4E24_roomModels[c->model].areaMask = 0;
+        dx = c->length / 2 * func_8002FB70(c->angle) / 4096;
+        dz = c->length / 2 * func_8002FC40(c->angle) / 4096;
+        v.vx = D_800B4E24_roomModels[c->model].posX + dx;
+        v.vz = D_800B4E24_roomModels[c->model].posZ + dz;
+        v.vy = D_800B4E24_roomModels[c->model].posY;
+        Effect_Break_8006AAC0(&v, c->model, 1);
+        v.vx = D_800B4E24_roomModels[c->model].posX - dx;
+        v.vz = D_800B4E24_roomModels[c->model].posZ - dz;
+        Effect_Break_8006AAC0(&v, c->model, 1);
         Camera_DisableAllZones_8004BD2C();
         return 0;
     }
-    Sound_SetSEPosVolume_80087C0C(0xB1, c->unk14, 0x1800, obj);
-    Sound_SetSEPosVolume_80087C0C(0xB2, c->unk16, 0x1800, obj);
-    if (c->unkA > 0) {
-        obj->unk2C = -0x1000 / c->unkA;
+    Sound_SetSEPosVolume_80087C0C(0xB1, c->loopSEB1, 0x1800, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB2, c->loopSEB2, 0x1800, obj);
+    if (c->speed > 0) {
+        obj->unk2C = -0x1000 / c->speed;
     } else {
         obj->unk2C = 0;
     }
-    c->unk6 += c->unkA;
-    if (c->unk6 > 0x1000) {
-        c->unk6 -= 0x1000;
-    } else if (c->unk6 < 0) {
-        c->unk6 += 0x1000;
+    c->angle += c->speed;
+    if (c->angle > 0x1000) {
+        c->angle -= 0x1000;
+    } else if (c->angle < 0) {
+        c->angle += 0x1000;
     }
     v.vz = 0;
     v.vx = 0;
-    v.vy = c->unk6;
-    func_8002FCE0(&v, D_800B4E24_roomModels[c->unkC].mtx);
-    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
+    v.vy = c->angle;
+    func_8002FCE0(&v, D_800B4E24_roomModels[c->model].mtx);
+    node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
@@ -118,14 +118,14 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         return 0;
     }
     a.x = node->posX;
-    a.z = D_800B4E24_roomModels[c->unkC].posZ;
+    a.z = D_800B4E24_roomModels[c->model].posZ;
     b.x = D_800EC2A0_player.posX;
     b.z = D_800EC2A0_player.posZ;
-    r = Math_PointToLineXZ_800934D8(&a, &b, -c->unk6, &w);
-    if (c->unk10 < r) {
+    r = Math_PointToLineXZ_800934D8(&a, &b, -c->angle, &w);
+    if (c->length < r) {
         return 0;
     }
-    if (w.vz < c->unkE) {
+    if (w.vz < c->hitRadius) {
         v.vy = 0;
         v.vx = D_800EC2A0_player.posX - w.vx;
         v.vz = D_800EC2A0_player.posZ - w.vy;
@@ -133,12 +133,12 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         sp = Collision_AllocShape_80072280();
         if (sp != 0) {
             sp->unk18 = v;
-            sp->unk0 = w.vx;
-            sp->unk4 = D_800B4E24_roomModels[c->unkC].posY;
-            sp->unk8 = w.vy;
-            sp->unk20 = c->unkE;
+            sp->x = w.vx;
+            sp->y = D_800B4E24_roomModels[c->model].posY;
+            sp->z = w.vy;
+            sp->radius = c->hitRadius;
             sp->unk24 = 1;
-            sp->unk26 = 0x202;
+            sp->flags = 0x202;
             Collision_Set_80071EA4(6, sp, 0);
         }
     }

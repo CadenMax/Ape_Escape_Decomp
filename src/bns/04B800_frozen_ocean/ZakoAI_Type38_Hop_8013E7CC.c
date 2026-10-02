@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Frame {
-    u16 unk0;
+    u16 start;                          // Zako.animTable entry: first frame
     u16 unk2;
 } Frame;
 
@@ -29,10 +29,10 @@ void ZakoAI_Type38_Hop_8013E7CC(Zako *z) {
             if (ZakoAI_Type38_AtHome_8013E73C(z) != 0) {
                 z->state = 5;
                 z->anim = 4;
-                z->animFrame = ((Frame *)z->animTable)[4].unk0;
+                z->animFrame = ((Frame *)z->animTable)[4].start;
             }
         }
-        if (z->animFrame == ((Frame *)z->animTable)[z->anim].unk0 + 8) {
+        if (z->animFrame == ((Frame *)z->animTable)[z->anim].start + 8) {
             ZakoAI_Type38_Leap_8013E4FC(z);
         }
     } else {

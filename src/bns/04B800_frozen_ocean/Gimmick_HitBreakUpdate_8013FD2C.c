@@ -4,13 +4,13 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
-    s16 unk6;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 counter;                        // state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
     s16 list[6];
-    s16 unk14;
-    s16 unk16;
+    s16 targetEntry;                    // spawn entry whose unkA (Gimmick_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
+    s16 contactLimit;                   // frames touched needed: it breaks when counter exceeds this
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -34,15 +34,15 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
     s32 i;
     SpawnEntry *e;
 
-    obj = &D_800EC410_game.roomObjs[c->unk4];
+    obj = &D_800EC410_game.roomObjs[c->roomObj];
     switch (c->state) {
     case 0:
         if (obj->contact >= 0) {
             Camera_Shake_80048A20(0);
-            if (c->unk16 < ++c->unk6) {
+            if (c->contactLimit < ++c->counter) {
                 obj->flags |= 0x8000;
                 c->state = 1;
-                c->unk6 = 0;
+                c->counter = 0;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = 7;
@@ -58,7 +58,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
         }
         break;
     case 1:
-        if (++c->unk6 >= 0x5B) {
+        if (++c->counter >= 0x5B) {
             c->state = 2;
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
@@ -66,8 +66,8 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                     o2->flags = (o2->flags & 0xFFF0) | 1;
                 }
             }
-            if (c->unk14 >= 0) {
-                e = &D_800EC410_game.spawnEntries[c->unk14];
+            if (c->targetEntry >= 0) {
+                e = &D_800EC410_game.spawnEntries[c->targetEntry];
                 e->unkA = 0;
             }
         } else {
@@ -84,9 +84,9 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                     }
                 }
             }
-            if (c->unk14 >= 0) {
-                e = &D_800EC410_game.spawnEntries[c->unk14];
-                e->unkA = c->unk14 - c->unk14 * c->unk6 / 90;
+            if (c->targetEntry >= 0) {
+                e = &D_800EC410_game.spawnEntries[c->targetEntry];
+                e->unkA = c->targetEntry - c->targetEntry * c->counter / 90;
             }
         }
         break;

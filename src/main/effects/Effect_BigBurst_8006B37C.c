@@ -5,8 +5,8 @@ typedef struct Blob8 {
 } Blob8;
 
 typedef struct Struct800BAE28 {
-    Blob8 unk0;
-    s32 unk8;
+    Blob8 pos;                          // 0x00 burst centre
+    s32 timer;                          // 0x08 frames of follow-up effects left (0x10F)
 } Struct800BAE28;
 
 extern Struct800BAE28 D_800BAE28_bigBurst;
@@ -28,8 +28,8 @@ void Effect_BigBurst_8006B37C(Blob8 *pos) {
     } while (i < 0x28);
     Effect_Spawn_80069918(0x112, pos);
     Effect_SpawnRings_800702E4(pos, &D_800B1D08_ringTemplate1, 2, 0, (void *)0);
-    D_800BAE28_bigBurst.unk0 = *pos;
-    D_800BAE28_bigBurst.unk8 = 0x10F;
+    D_800BAE28_bigBurst.pos = *pos;
+    D_800BAE28_bigBurst.timer = 0x10F;
     Camera_Shake_80048A20((void *)1);
     Sound_PlaySE_800878D0(0xA7);
 }

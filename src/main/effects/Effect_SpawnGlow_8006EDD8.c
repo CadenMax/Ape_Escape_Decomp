@@ -12,12 +12,12 @@ typedef struct Unk8Bytes {
 } Unk8Bytes;
 
 typedef struct UnkF50D0 {
-    Unk8Bytes unk0;
-    s16 unk8;
-    s8 unkA;
-    s8 unkB;
-    s16 unkC;
-    s16 unkE;
+    Unk8Bytes pos;                      // 0x00 centre (8-byte copy of the pos argument)
+    s16 kind;                           // 0x08 Effect_DrawTexturedSphere_8006E614 kind (& 0xFF texture, 0x100/0x200 shell flags)
+    s8 life;                            // 0x0A frames left (0xF at spawn), sets the grey level
+    s8 delay;                           // 0x0B frames before the glow starts
+    s16 scale;                          // 0x0C Effect_DrawTexturedSphere_8006E614 scale, eased toward targetScale
+    s16 targetScale;                    // 0x0E scale eases toward it (radius, or 0 for a shrinking glow)
 } UnkF50D0;
 
 extern u8 D_800B1C54_glowNext;
@@ -29,21 +29,21 @@ void Effect_SpawnGlow_8006EDD8(Unk8Bytes *pos, s32 shape, s32 radius, s32 delay)
     UnkF50D0 *q;
     s32 val;
 
-    D_800F50D0_glows[D_800B1C54_glowNext].unkA = 0xF;
+    D_800F50D0_glows[D_800B1C54_glowNext].life = 0xF;
     p = &D_800F50D0_glows[D_800B1C54_glowNext];
-    p->unkB = delay;
-    p->unk8 = shape;
-    D_800F50D0_glows[D_800B1C54_glowNext].unk0 = *pos;
+    p->delay = delay;
+    p->kind = shape;
+    D_800F50D0_glows[D_800B1C54_glowNext].pos = *pos;
     if (radius >= 0) {
         val = radius >> 2;
         q = &D_800F50D0_glows[D_800B1C54_glowNext];
-        q->unkE = radius;
-        q->unkC = val;
+        q->targetScale = radius;
+        q->scale = val;
     } else {
         val = -radius;
         q = &D_800F50D0_glows[D_800B1C54_glowNext];
-        q->unkE = 0;
-        q->unkC = val;
+        q->targetScale = 0;
+        q->scale = val;
     }
     D_800B1C54_glowNext = (D_800B1C54_glowNext + 1) % 8;
 }

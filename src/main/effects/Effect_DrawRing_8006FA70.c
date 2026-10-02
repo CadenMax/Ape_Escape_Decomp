@@ -31,7 +31,7 @@ typedef struct {
 typedef struct {
     s16 x, y, z;
     s16 pad6;
-    s16 unk8;
+    s16 r1Z;                            // 0x08 local z of every r1-radius vertex (r2 vertices get z 0)
     s16 cx;
     s16 cy;
     u8 n;
@@ -97,7 +97,7 @@ void Effect_DrawRing_8006FA70(Ring *t) {
     r2 = t->r2;
     sxy = scr->sxy[0];
     scr->v[1].vz = 0;
-    scr->v[0].vz = t->unk8;
+    scr->v[0].vz = t->r1Z;
     oz = scr->otz;
     for (a = 0x1000; a >= 0; a -= 0x1000 / t->n) {
         scr->v[1].vx = func_8002FC40(a) * r2 / 4096;

@@ -4,10 +4,10 @@
 #include "roomobj.h"
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // 0x06 frames counted up in state 0 (see DelayedAppearUpdate)
 } Arg;
 
 extern Game D_800EC410_game;
@@ -18,10 +18,10 @@ s32 Gimmick_DelayedAppearInit_80140E68(Arg *e) {
     RoomObj *obj;
     s16 model;
 
-    obj = D_800EC410_game.roomObjs + e->unk4;
+    obj = D_800EC410_game.roomObjs + e->roomObj;
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e->unk2 = 0;
-    e->unk6 = 0;
+    e->state = 0;
+    e->timer = 0;
     model = obj->model;
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;

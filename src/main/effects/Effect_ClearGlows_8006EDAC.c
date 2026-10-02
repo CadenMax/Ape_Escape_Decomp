@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 unk0[0xA];
-    u8 unkA;
+    u8 life;                            // 0x0A 0 = free
     u8 unkB[5];
 } Struct800F50D0;
 
@@ -19,7 +19,7 @@ void Effect_ClearGlows_8006EDAC(void) {
     base = (u8 *)D_800F50D0_glows;
     p = (Struct800F50D0 *)(base + 0x70);
     do {
-        p->unkA = 0;
+        p->life = 0;
         i -= 1;
         p -= 1;
     } while (i >= 0);
