@@ -5,14 +5,14 @@ typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    s32 unkC;
+    s32 moveX;                          // CollisionShape.moveX
     s32 unk10;
-    s32 unk14;
+    s32 moveZ;                          // CollisionShape.moveZ
 } Struct80072C48;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 loopSE;                         // Sound_PlayLooped handle of the engine loop (SE 0xAD)
+    s16 playing;                        // 1 while the engine loop plays
 } StructSfxHandle;
 
 extern Game D_800EC410_game;
@@ -35,21 +35,21 @@ s32 Tank_EngineSound_80072C48(Struct80072C48 *shape) {
             D_800B221C_tankRumble = 0;
             D_800B221E_tankRumbleTimer = D_800B221E_tankRumbleTimer - 1;
         }
-        if (shape->unkC != 0 || shape->unk14 != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
+        if (shape->moveX != 0 || shape->moveZ != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
             goto play;
         }
     }
-    if (D_800B21B4_tankEngineSe.unk2 != 0) {
-        Sound_StopSE_80088144(0xAD, D_800B21B4_tankEngineSe.unk0);
-        D_800B21B4_tankEngineSe.unk2 = 0;
+    if (D_800B21B4_tankEngineSe.playing != 0) {
+        Sound_StopSE_80088144(0xAD, D_800B21B4_tankEngineSe.loopSE);
+        D_800B21B4_tankEngineSe.playing = 0;
     }
     D_800B221E_tankRumbleTimer = 0;
     D_800B221C_tankRumble = 0;
     return 0;
 play:
-    if (D_800B21B4_tankEngineSe.unk2 == 0) {
-        D_800B21B4_tankEngineSe.unk0 = Sound_PlayLooped_800879B8(0, 0xAD);
-        D_800B21B4_tankEngineSe.unk2 = 1;
+    if (D_800B21B4_tankEngineSe.playing == 0) {
+        D_800B21B4_tankEngineSe.loopSE = Sound_PlayLooped_800879B8(0, 0xAD);
+        D_800B21B4_tankEngineSe.playing = 1;
     }
     if (D_800B221C_tankRumble > 0) {
         Pad_Vibrate_8001418C(1, D_800B221C_tankRumble, D_800B221E_tankRumbleTimer);

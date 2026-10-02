@@ -3,18 +3,18 @@
 
 typedef struct Unk4810 {
     s8 pad0[0x14];
-    u16 unk14;
+    u16 tx;                             // MATRIX.t translation (low half)
     s8 pad16[2];
-    u16 unk18;
+    u16 ty;                             // MATRIX.t translation (low half)
     s8 pad1A[2];
-    u16 unk1C;
+    u16 tz;                             // MATRIX.t translation (low half)
     s8 pad1E[2];
 } Unk4810;
 
 typedef struct Vec3s {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 x;                              // output vertex position
+    u16 y;                              // output vertex position
+    u16 z;                              // output vertex position
 } Vec3s;
 
 extern Zako D_800E6A20_zako[];
@@ -36,8 +36,8 @@ s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
     Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
     Model_PoseBones_800157A0(z, 3);
     func_800300D0(mtx, (s32) z->verts + (vert << 3), out);
-    out->unk0 += mtx->unk14;
-    out->unk2 += mtx->unk18;
-    out->unk4 += mtx->unk1C;
+    out->x += mtx->tx;
+    out->y += mtx->ty;
+    out->z += mtx->tz;
     return 1;
 }

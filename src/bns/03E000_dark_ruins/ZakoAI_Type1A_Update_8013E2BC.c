@@ -2,16 +2,16 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    s32 hitState;                       // +0x00 of D_801413F0_type20Stack: 0 none, 1 a segment was hit, 2 a segment was knocked out
+    s32 hitCooldown;                    // +0x04 of D_801413F0_type20Stack: frames during which segment hits are ignored
+    s32 dropVel;                        // +0x08 of D_801413F0_type20Stack: fall speed of the segments above a knocked-out one (+4 per frame; reversed to -dropVel/4 each time dropOffset reaches 0x118)
+    s32 dropOffset;                     // +0x0C of D_801413F0_type20Stack: y offset of the segments above the knocked-out one, up to 0x118 (one segment)
+    s32 hitSegment;                     // +0x10 of D_801413F0_type20Stack: segment number (Zako.unk8F) of the segment hit last
 } State;
 
 extern Zako D_800E6A20_zako[];
@@ -48,7 +48,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         obj->state = 1;
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     if (obj->kbMode != 0) {
@@ -65,40 +65,40 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         if (o->state == 2) {
             obj->state = o->state;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         break;
     case 2:
         if (o->state == 3) {
             obj->state = o->state;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
         }
         break;
     case 3:
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0_type20Stack.unk0 != 0) {
+        if (D_801413F0_type20Stack.hitState != 0) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
     case 4:
-        Zako_ClampAnimFrame_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].end);
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0_type20Stack.unk0 != 1) {
+        if (D_801413F0_type20Stack.hitState != 1) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
     case 5:
         ZakoAI_Type1A_Fire_8013DF40(obj);
-        if (D_801413F0_type20Stack.unk10 < obj->unk8F) {
-            obj->posY = obj->homeY + D_801413F0_type20Stack.unkC;
+        if (D_801413F0_type20Stack.hitSegment < obj->unk8F) {
+            obj->posY = obj->homeY + D_801413F0_type20Stack.dropOffset;
         }
-        if (D_801413F0_type20Stack.unk0 == 0) {
+        if (D_801413F0_type20Stack.hitState == 0) {
             obj->state = 3;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
         }
         break;
     }

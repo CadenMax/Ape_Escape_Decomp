@@ -18,25 +18,25 @@ typedef struct Vec3s16 {
 } Vec3s16;
 
 typedef struct Unk8005815CSub {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SVECTOR unk18;
-    s16 unk20;
-    s16 unk22;
+    s32 x;                              // CollisionShape.x (position)
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX (velocity)
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
+    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    s16 radius;                         // CollisionShape.radius (radius)
+    s16 height;                         // CollisionShape.height (height)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (collision flags)
 } Unk8005815CSub;
 
 typedef struct Scratch99588 {
     u8 pad0[8];
-    u16 unk8;
+    u16 colFlags;                       // scratchpad hit record colFlags
     u16 unkA;
-    u16 unkC;
-    u16 unkE;
+    u16 slopeX;                         // scratchpad hit record slopeX
+    u16 slopeZ;                         // scratchpad hit record slopeZ
 } Scratch99588;
 
 extern RCCar D_800F5AE0_rcCar;
@@ -100,11 +100,11 @@ void RCCar_Update_80099588(void) {
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (Scratch99588 *)0x1F8003F0;
         D_800F5AE0_rcCar.up.vy = 0x200;
-        D_800F5AE0_rcCar.up.vx = -(s16)scr->unkC;
-        D_800F5AE0_rcCar.up.vz = -(s16)scr->unkE;
+        D_800F5AE0_rcCar.up.vx = -(s16)scr->slopeX;
+        D_800F5AE0_rcCar.up.vz = -(s16)scr->slopeZ;
         func_80030200(&D_800F5AE0_rcCar.up, &D_800F5AE0_rcCar.up);
-        if (scr->unk8 & 1) {
-            idx = (scr->unk8 >> 1) & 7;
+        if (scr->colFlags & 1) {
+            idx = (scr->colFlags >> 1) & 7;
             if (idx < 4) {
                 if (idx >= 0) {
                     pos.x = D_800F5AE0_rcCar.posX;
@@ -134,8 +134,8 @@ void RCCar_Update_80099588(void) {
             vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
             vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0_pad.rightMag / 12288;
 dir_done:
-            dx = (s16)((Scratch99588 *)0x1F8003F0)->unkC;
-            dz = (s16)((Scratch99588 *)0x1F8003F0)->unkE;
+            dx = (s16)((Scratch99588 *)0x1F8003F0)->slopeX;
+            dz = (s16)((Scratch99588 *)0x1F8003F0)->slopeZ;
             if (dx < -0x200 || dx > 0x200) {
                 vx = D_800F5B10_rcCarMoveX + 0xE00 / dx;
             }
@@ -149,13 +149,13 @@ dir_done:
         if (D_800F5AE0_rcCar.moveX * D_800F5AE0_rcCar.moveX + D_800F5AE0_rcCar.moveZ * D_800F5AE0_rcCar.moveZ >= 0x385) {
             p = Collision_AllocShape_80072280();
             if (p != 0) {
-                p->unk0 = D_800F5AE0_rcCar.posX;
-                p->unk4 = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
-                p->unk8 = D_800F5AE0_rcCar.posZ;
-                p->unk20 = 0x50;
+                p->x = D_800F5AE0_rcCar.posX;
+                p->y = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
+                p->z = D_800F5AE0_rcCar.posZ;
+                p->radius = 0x50;
                 p->unk18 = D_800F5AE0_rcCar.dir;
                 p->unk24 = 0x22;
-                p->unk26 = 0x201;
+                p->flags = 0x201;
                 Collision_Set_80071EA4(6, p, &D_800F5AE0_rcCar);
             }
         }

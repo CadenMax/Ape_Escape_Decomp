@@ -3,18 +3,18 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk00; // 0x00
-    s16 unk02; // 0x02
-    s16 unk04; // 0x04
-    s16 unk06; // 0x06
-    s16 unk08; // 0x08
-    s16 unk0A; // 0x0A
-    s16 unk0C; // 0x0C
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 0 at start, 1 outward trip, 2 at the far end, 3 return trip
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 riderLatch;                     // set 1 when a trip starts, and a trip starts only while it is 0; cleared when the player stands on no room object; at the end of a trip set to whether he stands on it
+    s16 endSE;                          // SE id played at the room object when a trip ends (-1 = none)
+    s16 linked;                         // spawn entry started with the lift (-1 = none): Gimmick_StartLinked(linked, 1 or 3)
+    s16 steps;                          // the outward trip ends when the room object's path step counter (unk32) reaches steps * 2 + 1
     s16 unk0E; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 unk16; // 0x16
+    s16 carryEntry;                     // spawn entry moved along with the lift (-1 = none), via Gimmick_CarryLinked
+    s16 prevX;                          // the room object's position at the last carry step (CarryLinked's prevPos)
+    s16 prevY;                          // see prevX
+    s16 prevZ;                          // see prevX
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -33,69 +33,69 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
     s16 idx;
     RoomObj *obj;
 
-    idx = e->unk04;
+    idx = e->roomObj;
     obj = &D_800EC410_game.roomObjs[idx];
 
-    switch (e->unk02) {
+    switch (e->state) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (e->unk06 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (e->riderLatch == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            e->unk06 = 1;
-            e->unk02 = 1;
-            e->unk12 = obj->x;
-            e->unk14 = obj->y;
-            e->unk16 = obj->z;
-            if (e->unk0A >= 0) {
-                Gimmick_StartLinked_8014173C(e->unk0A, 1);
+            e->riderLatch = 1;
+            e->state = 1;
+            e->prevX = obj->x;
+            e->prevY = obj->y;
+            e->prevZ = obj->z;
+            if (e->linked >= 0) {
+                Gimmick_StartLinked_8014173C(e->linked, 1);
             }
             D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->unk06 != 0)) {
-            e->unk06 = 0;
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
+            e->riderLatch = 0;
         }
         break;
     case 1:
-        if (e->unk10 >= 0) {
-            Gimmick_CarryLinked_80094C4C(e->unk10, obj, &e->unk12);
+        if (e->carryEntry >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->carryEntry, obj, &e->prevX);
         }
-        if (obj->unk32 >= ((e->unk0C * 2) + 1)) {
+        if (obj->unk32 >= ((e->steps * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            e->unk02 = 2;
-            if (e->unk08 >= 0) {
-                Sound_PlaySEAt_80087AF8(e->unk08, obj);
+            e->state = 2;
+            if (e->endSE >= 0) {
+                Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
-            e->unk06 = (D_800EC2F8_playerFloorObj == e->unk04);
+            e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (e->unk06 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (e->riderLatch == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            e->unk02 = 3;
-            e->unk06 = 1;
-            e->unk12 = obj->x;
-            e->unk14 = obj->y;
-            e->unk16 = obj->z;
-            if (e->unk0A >= 0) {
-                Gimmick_StartLinked_8014173C(e->unk0A, 3);
+            e->state = 3;
+            e->riderLatch = 1;
+            e->prevX = obj->x;
+            e->prevY = obj->y;
+            e->prevZ = obj->z;
+            if (e->linked >= 0) {
+                Gimmick_StartLinked_8014173C(e->linked, 3);
             }
             D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->unk06 != 0)) {
-            e->unk06 = 0;
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
+            e->riderLatch = 0;
         }
         break;
     case 3:
-        if (e->unk10 >= 0) {
-            Gimmick_CarryLinked_80094C4C(e->unk10, obj, &e->unk12);
+        if (e->carryEntry >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->carryEntry, obj, &e->prevX);
         }
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            e->unk02 = 0;
-            if (e->unk08 >= 0) {
-                Sound_PlaySEAt_80087AF8(e->unk08, obj);
+            e->state = 0;
+            if (e->endSE >= 0) {
+                Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
-            e->unk06 = (D_800EC2F8_playerFloorObj == e->unk04);
+            e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);

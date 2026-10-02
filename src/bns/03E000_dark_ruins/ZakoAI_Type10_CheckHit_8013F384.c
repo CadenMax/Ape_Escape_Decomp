@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
+    u16 start;                          // Zako.animTable entry: first frame
     u16 unk2;
 } AnimEntry;
 
@@ -14,7 +14,7 @@ s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
         self->flags.w = self->flags.w & 0xFF3FFFFF;
         self->prevAnim = self->anim;
         self->anim = self->hitAnim;
-        self->animFrame = ((AnimEntry *)self->animTable)[self->anim].unk0;
+        self->animFrame = ((AnimEntry *)self->animTable)[self->anim].start;
         Zako_TakeHit_80052600(self);
         Zako_PlayHitFX_80052884(self);
         return 1;

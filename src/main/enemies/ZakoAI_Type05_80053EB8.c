@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Anim;
 
 extern u16 D_800AE9D0_rand1;
@@ -44,17 +44,17 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         if (Zako_MoveToPoint_80055738(o, o->homeX, (s16)o->posY, o->homeZ, 8) != 0) {
             o->state = 9;
             o->anim = 3;
-            o->animFrame = ((Anim *)o->animTable)[o->anim].unk0;
+            o->animFrame = ((Anim *)o->animTable)[o->anim].start;
             o->flags.w &= ~0x1000;
         }
         Zako_WalkSnap_80055480(o);
         break;
     case 9:
         if (o->anim == 3) {
-            if (o->animFrame < ((Anim *)o->animTable)[o->anim].unk2)
+            if (o->animFrame < ((Anim *)o->animTable)[o->anim].end)
                 break;
             o->anim = 4;
-            t = ((Anim *)o->animTable)[o->anim].unk0;
+            t = ((Anim *)o->animTable)[o->anim].start;
             o->unk8F = 0;
             o->animFrame = t;
             r = D_800AE9D0_rand1 * 5 + 1;
@@ -65,8 +65,8 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         if (ZakoAI_Type05_SpotPlayer_80053D08(o, 1) != 0)
             break;
         if (o->unk8F == 0) {
-            o->animFrame = ((Anim *)o->animTable)[o->anim].unk0;
-        } else if (o->animFrame == ((Anim *)o->animTable)[o->anim].unk2) {
+            o->animFrame = ((Anim *)o->animTable)[o->anim].start;
+        } else if (o->animFrame == ((Anim *)o->animTable)[o->anim].end) {
             o->unk8F = 0;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
@@ -76,7 +76,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
             o->unk8F = 1;
         break;
     case 2:
-        if (o->animFrame >= ((Anim *)o->animTable)[o->anim].unk2)
+        if (o->animFrame >= ((Anim *)o->animTable)[o->anim].end)
             ZakoAI_Type05_EnterCharge_80053CD4(o);
         break;
     case 3:
@@ -85,7 +85,7 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         Zako_SetVelTowardPlayer_80053B64(o, o->unkA8 >> 3);
         ZakoAI_Type05_Spin_80053A3C(o, 1);
         ZakoAI_Type05_ChargeSE_800539D4(o);
-        Zako_ClampAnimFrame_800570F4(o, ((Anim *)o->animTable)[o->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(o, ((Anim *)o->animTable)[o->anim].end);
         if (Zako_IsOutsideArea_80055390(o, 0x32) != 0)
             ZakoAI_Type05_EnterSpinDown_80053E04(o);
         else if (Zako_WalkOnGround_80056364(o, 0x40) == 0)
@@ -97,12 +97,12 @@ void ZakoAI_Type05_80053EB8(Zako *o) {
         if (o->turnStep == 0) {
             o->state = 6;
             o->anim = 2;
-            o->animFrame = ((Anim *)o->animTable)[2].unk2 - 2;
+            o->animFrame = ((Anim *)o->animTable)[2].end - 2;
         }
         break;
     case 6:
         o->animFrame -= 2;
-        if (((Anim *)o->animTable)[o->anim].unk0 >= o->animFrame)
+        if (((Anim *)o->animTable)[o->anim].start >= o->animFrame)
             ZakoAI_Type05_EnterReturnHome_80053BF8(o);
         break;
     }

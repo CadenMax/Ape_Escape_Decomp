@@ -28,7 +28,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xC];
-    u8 *unkC;
+    u8 *verts;                          // GadgetModel.verts
 } Obj;
 
 extern Game D_800EC410_game;
@@ -82,7 +82,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150_slingshotModel);
     func_8002FB20(&D_800F49D0_gadgetPoseMat[0]);
     func_8002FB50(&D_800F49D0_gadgetPoseMat[0]);
-    gte_ldv0(D_800EC150_slingshotModel.unkC + 8);
+    gte_ldv0(D_800EC150_slingshotModel.verts + 8);
     gte_rtv0tr();
     gte_ReadIR1(ax);
     gte_ReadIR2(ay);
@@ -90,7 +90,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_ReadIR3(ax);
     D_800F51E0_gadgets.u.slingshot.forkL.vy = ay;
     D_800F51E0_gadgets.u.slingshot.forkL.vz = ax;
-    gte_ldv0(D_800EC150_slingshotModel.unkC + 0x28);
+    gte_ldv0(D_800EC150_slingshotModel.verts + 0x28);
     gte_rtv0tr();
     gte_ReadIR1(bx);
     gte_ReadIR2(by);

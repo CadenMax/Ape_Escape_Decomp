@@ -4,7 +4,7 @@
 typedef struct UnkArgSub UnkArgSub;
 
 typedef struct UnkArg80039E70 {
-    UnkArgSub *unk0;
+    UnkArgSub *model;                   // GadgetModel.model
     s8 unk4[0xC];
 } UnkArg80039E70;
 
@@ -13,15 +13,15 @@ typedef struct UnkE9D20 {
 } UnkE9D20;
 
 typedef struct UnkEC140 {
-    UnkArgSub *unk0;
+    UnkArgSub *model;                   // GadgetModel.model (gadget 2)
     s8 unk4[8];
-    s32 unkC;
+    s32 verts;                          // GadgetModel.verts
     UnkArg80039E70 unk10[15];
 } UnkEC140;
 
 typedef struct Unk9A654 {
     s16 unk0;
-    s16 unk2;
+    s16 vy;                             // vy of the direction argument (u.radar.dir from Radar_UpdateGadget; Pause_Run passes 0 or 0x800); > 0 scales the model at radarModel + 12 by it
 } Unk9A654;
 
 extern Game D_800EC410_game;
@@ -58,7 +58,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 ar
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (UnkArg80039E70 *)&D_800EC140_radarModel);
     func_8002FB20(arg1);
     func_8002FB50(arg1);
-    func_80031250(D_800EC140_radarModel.unkC + 0x140, &pos, &sp58);
+    func_80031250(D_800EC140_radarModel.verts + 0x140, &pos, &sp58);
     Matrix_Identity_8004639C(&m);
     m.t[0] = 4;
     m.t[1] = 0x80;
@@ -81,11 +81,11 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 ar
     y = pos.vy;
     z = pos.vz;
     Matrix_FromDirXZ_80014824(dir, &m);
-    if (dir->unk2 > 0) {
+    if (dir->vy > 0) {
         func_800A3820(&tmp, 0, 0x10);
-        tmp.vx = dir->unk2;
-        tmp.vy = dir->unk2;
-        tmp.vz = dir->unk2;
+        tmp.vx = dir->vy;
+        tmp.vy = dir->vy;
+        tmp.vz = dir->vy;
         scale = tmp;
         func_80030E80(&m, &scale);
     }

@@ -3,14 +3,14 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 holdTimer;                      // frames held at angle 0 (state 1)
+    s16 dir;                            // box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
+    s16 angleMax;                       // largest tilt angle
     s16 pad0C[5]; // 0x0C
-    s16 unk16; // 0x16
+    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir angle)
 } Actor;
 
 extern Game D_800EC410_game;
@@ -19,16 +19,16 @@ extern s16 TiltPanel_UpdateBox_80092404(Actor *, RoomObj *);
 s32 Gimmick_CycleTiltInit_801406D4(Actor *g) {
     RoomObj *obj;
 
-    obj = D_800EC410_game.roomObjs + g->unk4;
+    obj = D_800EC410_game.roomObjs + g->roomObj;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    g->unk2 = 0;
-    g->unk6 = 0;
-    g->unk16 = g->unkA;
+    g->state = 0;
+    g->holdTimer = 0;
+    g->angle = g->angleMax;
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
     return 0;
 }

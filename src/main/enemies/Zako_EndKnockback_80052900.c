@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Struct80052900Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Struct80052900Entry;
 
 extern void Zako_EnableCollision_80051DEC(Zako *);
@@ -31,7 +31,7 @@ void Zako_EndKnockback_80052900(Zako *z) {
         anim = z->prevAnim;
         if (anim != z->anim) {
             z->anim = anim;
-            z->animFrame = ((Struct80052900Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Struct80052900Entry *)z->animTable)[z->anim].start;
         }
     }
 }

@@ -16,7 +16,7 @@ typedef struct DB {
 
 typedef struct EC230 {
     u8 pad0[8];
-    s32 unk8;
+    s32 prims;                          // GadgetModel.prims
 } EC230;
 
 typedef struct E7DC0 {
@@ -88,7 +88,7 @@ void Radar_UpdateGadget_80099E50(void) {
             }
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
             Model_SetFlatColour_80020A40(&D_800EC230_radarSignalModel, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
-            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.unk8, &D_800E7DC0_projVerts);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, &D_800E7DC0_projVerts);
             p = D_800EC410_game.prim;
             if (D_800EC410_game.frame % (0x28 - n) < 10) {
                 ((Sprt *)p)->len = 5;
@@ -115,7 +115,7 @@ void Radar_UpdateGadget_80099E50(void) {
             }
         } else {
             Model_SetFlatColour_80020A40(&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.unk8, &D_800E7DC0_projVerts);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, &D_800E7DC0_projVerts);
 
             if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);

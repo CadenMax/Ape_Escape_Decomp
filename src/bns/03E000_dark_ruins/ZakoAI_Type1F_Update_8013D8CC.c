@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -38,7 +38,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         obj->anim = 0;
         obj->flags.w &= ~0x1000;
         obj->flags.w |= 0x200000;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);
             Zako_FacePathPoint_8005868C(obj, 1);
@@ -62,7 +62,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->searchRadius) == 0) {
             obj->state = 2;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[obj->anim].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[obj->anim].start;
             obj->pathIdx = 1;
             obj->flags.w |= 0x1000;
         }
@@ -76,7 +76,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
             obj->state = 3;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
             Obj_PlaySE_80055424(obj, 0xB1);
         } else {
             obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 0x82, obj->posX, obj->posY - 0x64, obj->posZ, 1, 0x202);
@@ -84,7 +84,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         break;
     case 3:
         ZakoAI_Type1F_RandomSE_8013D6EC(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             ZakoAI_Type1F_StartReturn_8013D6CC(obj);
         }
         break;
@@ -94,7 +94,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
     case 5:
         if (obj->turnLeft == 0 && obj->anim != 0) {
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
             Obj_Countdown_800558AC(obj, 0x3C);
             obj->flags.w &= ~0x1000;
         }

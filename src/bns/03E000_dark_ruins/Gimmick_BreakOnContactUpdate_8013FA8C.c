@@ -4,12 +4,12 @@
 #include "roomobj.h"
 
 typedef struct Pair {
-    s16 unk00;
-    s16 unk02;
-    s16 unk04;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 0 armed, 1 broken
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk06;
     s16 unk08;
-    s16 unk0A;
+    s16 roomObj2;                       // the second room object: both break when it comes within roomObj's x/z half-sizes and within sizeY + 0x80 in y (-1 = none)
 } Pair;
 
 extern Game D_800EC410_game;
@@ -29,11 +29,11 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s32 dy;
     s32 dz;
 
-    idx = g->unk0A;
+    idx = g->roomObj2;
     if (idx >= 0 &&
-        (a = D_800EC410_game.roomObjs + g->unk04,
+        (a = D_800EC410_game.roomObjs + g->roomObj,
          b = D_800EC410_game.roomObjs + idx,
-         g->unk02 == 0)) {
+         g->state == 0)) {
         dx = b->x - a->x;
         if (((dx < 0) ? -dx : dx) >= a->sizeX) {
             return 0;
@@ -49,7 +49,7 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
             return 0;
         }
 
-        g->unk02 = 1;
+        g->state = 1;
         Camera_Shake_80048A20(0);
         Pad_Vibrate_8001418C(0, 1, 3);
 

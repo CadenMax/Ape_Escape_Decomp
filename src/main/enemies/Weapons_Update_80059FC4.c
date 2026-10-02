@@ -4,23 +4,23 @@
 
 typedef struct Target {
     u8 pad[0x2C];
-    u32 unk2C;
+    u32 contact;                        // contact word (CollisionShape.contact): >> 28 = kind of hitter
 } Target;
 
 typedef struct Obj {
-    Target *unk0; // 0x00
-    s32 unk4; // 0x04
-    u8 *unk8; // 0x08
-    u8 unkC; // 0x0C
-    u8 unkD; // 0x0D
-    u8 unkE; // 0x0E
-    u8 unkF; // 0x0F
+    Target *shape;                      // hit shape from Weapon_AddHitSphere (CollisionShape *)
+    s32 owner;                          // owning object (Weapon_Spawn arg1)
+    u8 *projectile;                     // Projectile * (kinds 1, 2, 10); its first byte becomes 1/2 when it ends
+    u8 type;                            // weapon kind; 0 = free slot
+    u8 steerDelay;                      // missile: frames before it starts homing
+    u8 startDelay;                      // frames the weapon stays hidden and still before it moves
+    u8 nearSpike;                       // missile: 1 once within ~0xC4 of Spike; then it stops homing and drops
     u8 unk10; // 0x10
-    u8 unk11; // 0x11
-    u8 unk12; // 0x12
-    u8 unk13; // 0x13
-    u8 unk14; // 0x14
-    u8 unk15; // 0x15
+    u8 frame;                           // banana: texture frame (u = frame * 32)
+    u8 frameTimer;                      // banana: frames until the next texture frame (reload 2)
+    u8 hide;                            // nonzero: not drawn this frame
+    u8 u;                               // FT4 texture u (banana: frame << 5)
+    u8 v;                               // FT4 texture v (banana 0x40)
     u8 pad16[6]; // 0x16
     s16 x; // 0x1C
     s16 y; // 0x1E
@@ -61,27 +61,27 @@ void Weapons_Update_80059FC4(void) {
     SVECTOR v18;
 
     for (i = 15, p = D_800B8DF0_weapons; i >= 0; i--, p++) {
-        if (p->unkC == 0) {
+        if (p->type == 0) {
             continue;
         }
-        if (p->unkE != 0) {
-            p->unkE--;
-            p->unk13 = 1;
+        if (p->startDelay != 0) {
+            p->startDelay--;
+            p->hide = 1;
             continue;
         }
-        p->unk13 = 0;
-        switch (p->unkC) {
+        p->hide = 0;
+        switch (p->type) {
         case 5:
-            p->unk12--;
+            p->frameTimer--;
             if (p->ground > p->y) {
                 p->x += p->vx;
                 p->y += p->vy;
                 p->z += p->vz;
                 p->vy += 6;
-                if (p->unk12 == 0) {
-                    p->unk12 = 2;
-                    if (p->unk11 < 4) {
-                        p->unk11++;
+                if (p->frameTimer == 0) {
+                    p->frameTimer = 2;
+                    if (p->frame < 4) {
+                        p->frame++;
                     }
                 }
                 if (p->y >= p->ground) {
@@ -89,33 +89,33 @@ void Weapons_Update_80059FC4(void) {
                     Effect_Spawn_80069918(4, &p->x);
                 }
             } else {
-                if (p->unk12 == 0) {
-                    p->unk12 = 2;
-                    if (p->unk11 < 7) {
-                        p->unk11++;
+                if (p->frameTimer == 0) {
+                    p->frameTimer = 2;
+                    if (p->frame < 7) {
+                        p->frame++;
                     }
                 }
                 if (++p->timer >= 0x5A) {
-                    p->unkC = 0;
+                    p->type = 0;
                 }
                 if (p->timer >= 0x3C) {
                     if (p->timer & 1) {
-                        p->unk13 = 1;
+                        p->hide = 1;
                     }
                 } else if ((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->y - D_800EC2A0_player.posY) * (p->y - D_800EC2A0_player.posY) +
                                (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ) < 0x1900) {
-                    p->unk11 = 0;
+                    p->frame = 0;
                     p->vy = -0x20;
                     p->timer = 0x3C;
                     p->vx = ((RND() >> 8) & 0x1F) - 0x10;
                     p->y += p->vy;
                     p->vz = ((RND() >> 8) & 0x1F) - 0x10;
-                    p->unk12 = 4;
+                    p->frameTimer = 4;
                     Weapon_AddHitSphere_80059A74(p, 0x80, 0x600, 0);
                 }
             }
-            p->unk15 = 0x40;
-            p->unk14 = (p->unk11 & 7) << 5;
+            p->v = 0x40;
+            p->u = (p->frame & 7) << 5;
             continue;
         case 6:
             p->timer++;
@@ -123,8 +123,8 @@ void Weapons_Update_80059FC4(void) {
             if (p->timer & 1) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }
-            if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6)) {
-                p->unkC = 0;
+            if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
+                p->type = 0;
                 if ((p->y - p->ground >= 0 ? p->y - p->ground : -(p->y - p->ground)) < 0x154) {
                     p->y = p->ground;
                 }
@@ -140,11 +140,11 @@ void Weapons_Update_80059FC4(void) {
             if (!(p->timer & 3)) {
                 Effect_Spawn_80069918(4, &p->x);
             }
-            if (p->unkD != 0 && --p->unkD == 0) {
+            if (p->steerDelay != 0 && --p->steerDelay == 0) {
                 Effect_Spawn_80069918(0x10B, &p->x);
             }
-            if (p->unkF == 0) {
-                if (p->unkD == 0) {
+            if (p->nearSpike == 0) {
+                if (p->steerDelay == 0) {
                 func_800A3820(&v18, 0, 8);
                 v18.vx = D_800EC2A0_player.moveX * 4 + D_800EC2A0_player.posX - p->x;
                 v18.vy = (D_800EC2A0_player.moveY * 2 - 0x80) + D_800EC2A0_player.posY - p->y;
@@ -168,7 +168,7 @@ void Weapons_Update_80059FC4(void) {
             d = (p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (g - D_800EC2A0_player.posY) * (g - D_800EC2A0_player.posY) +
                 (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ);
             if (d <= 0x960F) {
-                p->unkF = 1;
+                p->nearSpike = 1;
             }
             if (d < 0x4000) {
                 Weapon_AddHitSphere_80059A74(p, 0x28, 1, 0x200);
@@ -194,7 +194,7 @@ void Weapons_Update_80059FC4(void) {
                         Effect_Spawn_80069918(4, &p->x);
                     }
                 }
-                if (p->unk0 != 0 && (p->unk0->unk2C >> 28) == 6) {
+                if (p->shape != 0 && (p->shape->contact >> 28) == 6) {
                     p->vx = -p->vx / 4;
                     p->vz = -p->vz / 4;
                     p->vy = -0x16;
@@ -210,7 +210,7 @@ void Weapons_Update_80059FC4(void) {
                 if (p->y >= p->ground) {
                     p->vy = -p->vy / 2;
                     if (p->vy >= -7) {
-                        p->unkC = 0;
+                        p->type = 0;
                     } else if (p->vy < -0xA) {
                         Effect_Spawn_80069918(4, &p->x);
                     }
@@ -230,7 +230,7 @@ void Weapons_Update_80059FC4(void) {
                     if (p->y >= p->ground) {
                         p->y = p->ground;
                         p->vy = -0x14;
-                        if (p->unkC == 8) {
+                        if (p->type == 8) {
                             p->vx = p->vx * 4;
                             p->vz = p->vz * 4;
                         }
@@ -245,7 +245,7 @@ void Weapons_Update_80059FC4(void) {
                 if (p->y >= p->ground) {
                     p->vy = -p->vy / 2;
                     if (p->vy >= -7) {
-                        p->unkC = 0;
+                        p->type = 0;
                     } else if (p->vy < -0xA) {
                         Effect_Spawn_80069918(4, &p->x);
                     }
@@ -254,8 +254,8 @@ void Weapons_Update_80059FC4(void) {
             p->timer++;
             continue;
         case 10:
-            if (p->unk8[0] - 1 < 2U) {
-                p->unkC = 0;
+            if (p->projectile[0] - 1 < 2U) {
+                p->type = 0;
                 Effect_Spawn_80069918(0x102, &p->x);
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
@@ -263,8 +263,8 @@ void Weapons_Update_80059FC4(void) {
             continue;
         case 1:
         case 2:
-            if (p->unk8[0] - 1 < 2U) {
-                p->unkC = 0;
+            if (p->projectile[0] - 1 < 2U) {
+                p->type = 0;
             }
             continue;
         case 3:
@@ -272,7 +272,7 @@ void Weapons_Update_80059FC4(void) {
                 Weapon_AddHitSphere_80059A74(p, 0xC8, 0, 0x102);
             }
             if (p->timer == 1) {
-                p->unkC = 0;
+                p->type = 0;
             }
             p->timer++;
             continue;
@@ -281,7 +281,7 @@ void Weapons_Update_80059FC4(void) {
                 Weapon_AddHitSphere_80059A74(p, 0xC8, 1, 0x201);
             }
             if (p->timer == 1) {
-                p->unkC = 0;
+                p->type = 0;
             }
             p->timer++;
             continue;

@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    u16 frame;
-    u16 unk02;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } AnimFrame;
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -14,7 +14,7 @@ void ZakoAI_Type67_StepEffects_8013D3D8(Zako *z) {
     s32 frame;
 
     if (z->state != 2) {
-        frame = z->animFrame - ((AnimFrame *)z->animTable)[z->anim].frame;
+        frame = z->animFrame - ((AnimFrame *)z->animTable)[z->anim].start;
         if (frame == 6) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
                 Obj_PlaySE_80055424(z, 0x68);

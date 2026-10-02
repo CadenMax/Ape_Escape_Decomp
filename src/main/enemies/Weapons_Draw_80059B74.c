@@ -19,7 +19,7 @@ typedef struct {
     s16 z;
     u8 pad22[2];
     s16 rot[3];
-    s16 unk2A;
+    s16 ground;                         // ground height, passed to Shadow_Draw_8001F624
     u8 pad2C[4];
 } Elem;
 
@@ -106,7 +106,7 @@ void Weapons_Draw_80059B74(void) {
             u.v.vy = e->y;
             u.v.vz = e->z;
             v2 = u.v;
-            Shadow_Draw_8001F624(&v2, e->unk2A, 0x20, 0);
+            Shadow_Draw_8001F624(&v2, e->ground, 0x20, 0);
             Matrix_FromDir_8001486C(e->rot, &m);
             m.t[0] = e->x;
             m.t[1] = e->y;

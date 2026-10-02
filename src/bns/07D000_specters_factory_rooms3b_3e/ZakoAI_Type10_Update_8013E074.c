@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 extern Player D_800EC2A0_player;
@@ -48,7 +48,7 @@ void ZakoAI_Type10_Update_8013E074(Zako *z) {
         z->anim = 0;
         z->hitAnim = 1;
         z->drops = 1;
-        z->animFrame = ((Entry *)z->animTable)->unk0;
+        z->animFrame = ((Entry *)z->animTable)->start;
         z->flags.bits.hasAttach = 1;
         z->attach0 = Zako_AllocAttachPoint_80057160(z, 0xA, 0x9C);
         z->attach1 = Zako_AllocAttachPoint_80057160(z, 6, 0x70);
@@ -71,7 +71,7 @@ void ZakoAI_Type10_Update_8013E074(Zako *z) {
         }
         break;
     case 2:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
         ZakoAI_Type10_DrawGlow_8013DC84(z);
         ZakoAI_Type10_Sparks_8013DC04(z);
@@ -87,7 +87,7 @@ void ZakoAI_Type10_Update_8013E074(Zako *z) {
         }
         break;
     case 3:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         if (z->unk8F < 3) {
             z->unk8F++;
             if (z->unk8F == 3) {

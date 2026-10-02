@@ -5,20 +5,20 @@ typedef struct {
 } Vec16_3;
 
 typedef struct Struct80072A74 {
-    u16 unk0; // 0x00
+    u16 x;                              // CollisionShape.x (low half)
     u16 unk2; // 0x02
-    u16 unk4; // 0x04
+    u16 y;                              // CollisionShape.y (low half)
     u16 unk6; // 0x06
-    u16 unk8; // 0x08
+    u16 z;                              // CollisionShape.z (low half)
     u16 unkA; // 0x0A
-    s32 unkC; // 0x0C
+    s32 moveX;                          // CollisionShape.moveX
     s32 unk10; // 0x10
-    s32 unk14; // 0x14
+    s32 moveZ;                          // CollisionShape.moveZ
 } Struct80072A74;
 
 typedef struct StructB21B0 {
-    s16 unk0; // 0x00
-    s16 unk2; // 0x02
+    s16 loopSE;                         // Sound_PlayLooped handle of the engine loop (SE 0x16)
+    s16 playing;                        // 1 while the engine loop plays
 } StructB21B0;
 
 extern StructB21B0 D_800B21B0_rcCarEngineSe;
@@ -38,8 +38,8 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
     s32 sum;
     s16 val;
 
-    dx = car->unkC;
-    dz = car->unk14;
+    dx = car->moveX;
+    dz = car->moveZ;
     if (dx < 0) {
         dx = -dx;
     }
@@ -47,27 +47,27 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
         dz = -dz;
     }
     if ((s16) (dx + dz) < 3) {
-        if (D_800B21B0_rcCarEngineSe.unk2 != 0) {
-            Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.unk0);
-            pos.x = car->unk0;
-            pos.y = car->unk4;
-            pos.z = car->unk8;
+        if (D_800B21B0_rcCarEngineSe.playing != 0) {
+            Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.loopSE);
+            pos.x = car->x;
+            pos.y = car->y;
+            pos.z = car->z;
             Sound_PlaySEAt_80087AF8(0x17, &pos);
             D_800B2214_rcCarEnginePitch = 0xD00;
-            D_800B21B0_rcCarEngineSe.unk2 = 0;
+            D_800B21B0_rcCarEngineSe.playing = 0;
             D_800B2218_rcCarPrevSpeedSq = 0;
         }
         return 0;
     }
-    if (D_800B21B0_rcCarEngineSe.unk2 == 0) {
-        D_800B21B0_rcCarEngineSe.unk0 = Sound_PlayLooped_800879B8(1, 0x16);
-        D_800B21B0_rcCarEngineSe.unk2 = 1;
+    if (D_800B21B0_rcCarEngineSe.playing == 0) {
+        D_800B21B0_rcCarEngineSe.loopSE = Sound_PlayLooped_800879B8(1, 0x16);
+        D_800B21B0_rcCarEngineSe.playing = 1;
     }
-    pos.x = car->unk0;
-    pos.y = car->unk4;
-    pos.z = car->unk8;
-    Sound_SetSEPosVolume_80087C0C(0x16, D_800B21B0_rcCarEngineSe.unk0, 0x1000, &pos);
-    sum = car->unkC * car->unkC + car->unk14 * car->unk14;
+    pos.x = car->x;
+    pos.y = car->y;
+    pos.z = car->z;
+    Sound_SetSEPosVolume_80087C0C(0x16, D_800B21B0_rcCarEngineSe.loopSE, 0x1000, &pos);
+    sum = car->moveX * car->moveX + car->moveZ * car->moveZ;
     val = D_800B2214_rcCarEnginePitch + (sum - D_800B2218_rcCarPrevSpeedSq);
     if (val >= 0x2000) {
         val = 0x1FFF;
@@ -76,7 +76,7 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
         val = 0;
     }
     if (D_800B2214_rcCarEnginePitch != val) {
-        Sound_SetSEPitch_80087D00(0x16, D_800B21B0_rcCarEngineSe.unk0, val);
+        Sound_SetSEPitch_80087D00(0x16, D_800B21B0_rcCarEngineSe.loopSE, val);
     }
     D_800B2214_rcCarEnginePitch = val;
     D_800B2218_rcCarPrevSpeedSq = (s16) sum;

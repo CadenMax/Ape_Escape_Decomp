@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Struct80052F48Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Struct80052F48Entry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -15,7 +15,7 @@ void ZakoAI_Type03_Footsteps_80052F48(Zako *z) {
     s32 period;
     s32 phase;
 
-    frame = z->animFrame - ((Struct80052F48Entry *)z->animTable)[z->anim].unk0;
+    frame = z->animFrame - ((Struct80052F48Entry *)z->animTable)[z->anim].start;
     if (z->type == 3) {
         period = 4;
         phase = 0;

@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct UnkPair80056030 {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } UnkPair80056030;
 
 extern s32 func_8002FB70(s16);
@@ -15,7 +15,7 @@ s16 Zako_AnimPhaseWave_80056030(Zako *z, s16 a, s16 b, s32 offset) {
     s32 t;
 
     p = (UnkPair80056030 *)(z->anim * 4 + (u32)z->animTable);
-    len = p->unk2 - p->unk0;
-    t = (((z->animFrame - p->unk0 + offset) % len) << 13) / len;
+    len = p->end - p->start;
+    t = (((z->animFrame - p->start + offset) % len) << 13) / len;
     return ((func_8002FB70((t + 0xC00) % 0x1000) * (a - b)) >> 13) + ((a + b) / 2);
 }

@@ -4,7 +4,7 @@
 typedef struct Particle {
     s16 x;
     s16 y;
-    s16 flags;
+    s16 z;                              // 0x04 ZakoType1AShot.z
     u8  unk6;
     u8  active;
     s32 vel;
@@ -24,14 +24,14 @@ void ZakoAI_Type20_ShotHitTest_8013DD24(Particle *p) {
     s32 d;
 
     t = &D_800E6A20_zako[p->index];
-    if (Player_WithinXZ_80057114(p->x, p->flags, 0xC8) != 0) {
+    if (Player_WithinXZ_80057114(p->x, p->z, 0xC8) != 0) {
         temp = p->y;
         d = (temp - D_800EC2C8_playerPosY) + 0x7D;
         if (d < 0) {
             d = -d;
         }
         if (d < 0xC9) {
-            Zako_AddHitSphere_8005815C(t, 0x64, p->x, temp, p->flags, 0x201, 0x202);
+            Zako_AddHitSphere_8005815C(t, 0x64, p->x, temp, p->z, 0x201, 0x202);
         }
     }
 }

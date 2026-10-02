@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Entry;
 
 void ZakoAI_Type05Init_80053E1C(Zako *z) {
@@ -22,5 +22,5 @@ void ZakoAI_Type05Init_80053E1C(Zako *z) {
     }
     z->state = 9;
     z->anim = 4;
-    z->animFrame = ((Entry *)z->animTable)[4].unk0;
+    z->animFrame = ((Entry *)z->animTable)[4].start;
 }

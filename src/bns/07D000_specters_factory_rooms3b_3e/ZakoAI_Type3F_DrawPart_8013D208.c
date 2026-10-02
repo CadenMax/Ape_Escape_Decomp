@@ -3,7 +3,7 @@
 
 typedef struct Unk70 {
     unsigned char unk00[0x14];
-    s32 unk14;
+    s32 boneMats;                       // 0x14 MATRIX * per bone (Matrix_FromDir_8001486C target)
     unsigned char unk18[0x58];
 } Unk70;
 
@@ -25,8 +25,8 @@ void ZakoAI_Type3F_DrawPart_8013D208(s32 i) {
     Unk70 *part;
 
     part = &D_80141E40_type3FParts[i];
-    if (Obj_IsOffscreen_80051430(&part->unk14 + 4, 0, 0) == 0) {
-        Matrix_FromDir_8001486C(&part->unk18[0x48], part->unk14);
+    if (Obj_IsOffscreen_80051430(&part->boneMats + 4, 0, 0) == 0) {
+        Matrix_FromDir_8001486C(&part->unk18[0x48], part->boneMats);
         Model_PoseBones_800157A0(part, 3);
         Model_ProjectVerts_80016A80(part);
         Model_DrawEnvOrLit_80016EDC((UnkBig *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, part);

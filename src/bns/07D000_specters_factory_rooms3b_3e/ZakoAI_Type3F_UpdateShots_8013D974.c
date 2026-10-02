@@ -10,17 +10,17 @@ typedef struct Shot {
     s16 vz;
     s16 timer;
     s16 owner;
-    s16 grav;
+    s16 gravity;                        // 0x10 added to vy every frame
     u8 pad12[2];
 } Shot;
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 shell model position
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 pad30[0x30];
-    SVECTOR unk60;
+    SVECTOR dir;                        // 0x60 facing: the shot velocity normalized
 } ShotTarget;
 
 extern Shot D_80141DF0_type3FShots[];
@@ -46,7 +46,7 @@ void ZakoAI_Type3F_UpdateShots_8013D974(void) {
         p = &D_80141DF0_type3FShots[i];
         if (p->timer != 0) {
             p->timer++;
-            p->vy += p->grav;
+            p->vy += p->gravity;
             owner = &D_800E6A20_zako[p->owner];
             ZakoAI_Type3F_ShotTrail_8013D810(p);
             p->x += p->vx;
@@ -59,13 +59,13 @@ void ZakoAI_Type3F_UpdateShots_8013D974(void) {
                 ZakoAI_Type3F_EndShot_8013D890(p, 1);
                 continue;
             }
-            g->unk24 = p->x;
-            g->unk28 = p->y;
-            g->unk2C = p->z;
-            g->unk60.vx = p->vx;
-            g->unk60.vy = p->vy;
-            g->unk60.vz = p->vz;
-            func_80030200(&g->unk60, &g->unk60);
+            g->posX = p->x;
+            g->posY = p->y;
+            g->posZ = p->z;
+            g->dir.vx = p->vx;
+            g->dir.vy = p->vy;
+            g->dir.vz = p->vz;
+            func_80030200(&g->dir, &g->dir);
             ZakoAI_Type3F_DrawPart_8013D208(3);
             owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
         }

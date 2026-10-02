@@ -2,8 +2,8 @@
 #include "player.h"
 #include "zako.h"
 
-typedef struct Anim { u16 unk0; u16 unk2; } Anim;
-typedef struct Pos3 { u16 unk0; u16 unk2; u16 unk4; u16 unk6; u16 unk8; u16 unkA; } Pos3;
+typedef struct Anim { u16 start; u16 unk2; } Anim; // first frame of the animation
+typedef struct Pos3 { u16 x; u16 unk2; u16 y; u16 unk6; u16 z; u16 unkA; } Pos3; // 0x08 CollisionShape.z (low half)
 
 extern Player D_800EC2A0_player;
 extern Pos3 *Collision_GetShape_800721D0(int);
@@ -39,7 +39,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         if (z->life != 0) {
             z->state = 0x14;
             z->anim = z->hitAnim;
-            z->animFrame = ((Anim *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Anim *)z->animTable)[z->anim].start;
             z->prevAnim = z->anim;
         } else {
             z->state = 5;
@@ -50,5 +50,5 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         return;
     }
     Sound_PlaySE_800878D0(0x67);
-    Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->unk0 - z->posX), (s16)(z->posY - shape->unk4), (s16)(shape->unk8 - z->posZ));
+    Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->x - z->posX), (s16)(z->posY - shape->y), (s16)(shape->z - z->posZ));
 }

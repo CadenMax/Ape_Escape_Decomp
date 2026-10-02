@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Struct80054240Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Struct80054240Entry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -16,7 +16,7 @@ void Zako_PlayCycleSE_80054240(Zako *z) {
 
     if (z->anim == 0) {
         if (Spike_IsWithinBoxXYZ_80056ECC(z, 0x600) != 0) {
-            if (z->animFrame == ((Struct80054240Entry *)z->animTable)[z->anim].unk0 + 8) {
+            if (z->animFrame == ((Struct80054240Entry *)z->animTable)[z->anim].start + 8) {
                 r = (D_800AE9D0_rand1 * 5) + 1;
                 D_800AE9D0_rand1 = r;
                 if ((r >> 8) & 1) {

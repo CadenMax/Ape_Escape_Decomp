@@ -6,11 +6,11 @@
 
 typedef struct Obj {
     u8 pad0[4];
-    u16 unk4;
+    u16 x;                              // trigger zone x (low half)
     u8 pad6[6];
-    u16 unkC;
+    u16 z;                              // trigger zone z (low half)
     u8 padE[0x20 - 0xE];
-    s32 unk20;
+    s32 room;                           // trigger zone destination room
     u8 pad24[4];
 } Obj;
 
@@ -73,7 +73,7 @@ s32 Radar_SignalStrength_8009A284(void) {
         list = D_800EC410_game.triggerZones;
         for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
             o = &list[i];
-            p = Room_MonkeyStates_80097F68(o->unk20, &n);
+            p = Room_MonkeyStates_80097F68(o->room, &n);
             if (p == 0) {
                 break;
             }
@@ -84,9 +84,9 @@ s32 Radar_SignalStrength_8009A284(void) {
                 }
             }
             if (k < n) {
-                v.vx = o->unk4 - D_800EC2A0_player.posX;
+                v.vx = o->x - D_800EC2A0_player.posX;
                 v.vy = 0;
-                v.vz = o->unkC - D_800EC2A0_player.posZ;
+                v.vz = o->z - D_800EC2A0_player.posZ;
                 d = Math_Sqrt_800465A4(func_80030200(&v, &v));
                 dot = (v.vx * D_800F51E0_gadgets.u.radar.dir.vx + v.vz * D_800F51E0_gadgets.u.radar.dir.vz) >> 12;
                 if (dot >= 0xDDC) {

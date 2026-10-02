@@ -30,7 +30,7 @@ typedef struct {
 typedef struct {
     SVECTOR pos;
     u8 unk8;
-    u8 unk9;
+    u8 phase;                           // strip start step: the strips start k/16 of the way from the emitter to the car, k = phase, advanced (k + 1) % 12 each draw; RCCar_ResetSignal sets 0x10
 } Emitter;
 
 typedef struct {
@@ -86,9 +86,9 @@ void RCCar_DrawSignal_8006D0A4(void) {
         return;
     }
     e = &D_800BAE50_rcSignalEmitter;
-    k = e->unk9;
+    k = e->phase;
     frame = D_800EC410_game.frame;
-    e->unk9 = (k + 1) % 12;
+    e->phase = (k + 1) % 12;
     if (frame & 1) {
         pl = &D_800F5AE0_rcCar;
         for (j = 0; j < 2; j++) {

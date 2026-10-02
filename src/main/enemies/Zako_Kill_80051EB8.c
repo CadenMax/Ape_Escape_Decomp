@@ -4,7 +4,7 @@
 
 typedef struct UnkEntry80051EB8 {
     u8 pad0[0x16];
-    u8 unk16;
+    u8 spawned;                         // cleared when the zako dies
     u8 pad17[0x9];
 } UnkEntry80051EB8;
 
@@ -21,6 +21,6 @@ void Zako_Kill_80051EB8(Zako *z, s32 countKill) {
     z->flags.w &= ~0x10;
     Zako_DisableCollision_80051E54(z);
     if (z->spawner != 0xFF) {
-        D_800E7894_zakoSpawnPoints[z->spawner].unk16 = 0;
+        D_800E7894_zakoSpawnPoints[z->spawner].spawned = 0;
     }
 }

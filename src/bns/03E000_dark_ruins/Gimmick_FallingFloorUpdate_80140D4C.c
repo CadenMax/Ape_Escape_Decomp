@@ -5,17 +5,17 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 unk6;                           // probably two uses: state 1 frame counter up to delayFrames, state 2 fall speed (+fallAccel per frame)
+    s16 delayFrames;                    // frames between being stood on and the drop
+    s16 fallAccel;                      // added to the fall speed (unk6) per frame
+    s16 fallDepth;                      // how far it drops below baseY
+    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
+    s16 unk10;                          // probably 'sinks into water': nonzero = when the drop starts it spawns splash effects (Effect_Spawn 0x100, ripple, D_800B1E04_waterRing, SE 0x72) and the floor stays at baseY + fallDepth until it resets; zero = at fallDepth it vanishes (flags 0x8000, model areaMask 0, y back to baseY) and reappears on reset
     s16 unk12;
-    s16 unk14;
+    s16 fallOffset;                     // current drop below baseY (the SpawnEntry unk14 slot)
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -40,7 +40,7 @@ static inline void set_y(RoomObj *o, s16 y) {
 }
 
 s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
-    RoomObj *o = &D_800EC410_game.roomObjs[ctrl->unk4];
+    RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;
     s32 d;
     s16 v;
@@ -48,17 +48,17 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
     switch (ctrl->state) {
     case 0:
         d = Gimmick_FallingFloorMonkeyOn_80141034(o);
-        if (D_800EC2F8_playerFloorObj == ctrl->unk4 || d != 0) {
+        if (D_800EC2F8_playerFloorObj == ctrl->roomObj || d != 0) {
             ctrl->state = 1;
             ctrl->unk6 = 0;
         }
         break;
     case 1:
         ctrl->unk6++;
-        if (ctrl->unk8 < ctrl->unk6) {
+        if (ctrl->delayFrames < ctrl->unk6) {
             ctrl->state = 2;
             ctrl->unk6 = 0;
-            ctrl->unk14 = 0;
+            ctrl->fallOffset = 0;
             if (ctrl->unk10 != 0) {
                 Effect_Spawn_80069918(0x100, o);
                 Effect_SpawnRipple_8006EF68(o);
@@ -68,9 +68,9 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         }
         break;
     case 2:
-        ctrl->unk6 += ctrl->unkA;
-        ctrl->unk14 += ctrl->unk6;
-        if (ctrl->unkC < ctrl->unk14) {
+        ctrl->unk6 += ctrl->fallAccel;
+        ctrl->fallOffset += ctrl->unk6;
+        if (ctrl->fallDepth < ctrl->fallOffset) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
             if (ctrl->unk10 == 0) {
@@ -82,10 +82,10 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
                     D_800B4E24_roomModels[o->model].areaMask = 0;
                 }
             } else {
-                set_y(o, o->baseY + ctrl->unkC);
+                set_y(o, o->baseY + ctrl->fallDepth);
             }
         } else {
-            set_y(o, o->baseY + ctrl->unk14);
+            set_y(o, o->baseY + ctrl->fallOffset);
         }
         break;
     case 3:
@@ -93,7 +93,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
-        if (ctrl->unkE < d) {
+        if (ctrl->resetDist < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
             if (ctrl->unk10 == 0) {

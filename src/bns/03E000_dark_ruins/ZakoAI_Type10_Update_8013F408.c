@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } AnimEntry;
 
 extern Player D_800EC2A0_player;
@@ -45,7 +45,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
         actor->posY = (s16) actor->homeY;
         actor->anim = 0;
         actor->flags.w &= ~0x1000;
-        actor->animFrame = ((AnimEntry *)actor->animTable)->unk0;
+        actor->animFrame = ((AnimEntry *)actor->animTable)->start;
         Zako_InitOrbit_80055F3C(actor, 8);
         actor->flags.w |= 8;
     }
@@ -65,7 +65,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             break;
         case 2:
             Obj_TurnToward_8005687C(actor, (s16) (D_800EC2A0_player.posX - actor->posX), (s16) (D_800EC2A0_player.posZ - actor->posZ), 0, 0x1000);
-            if ((s32) actor->animFrame >= (s32) (((AnimEntry *)actor->animTable)[actor->anim].unk2 - 0xA)) {
+            if ((s32) actor->animFrame >= (s32) (((AnimEntry *)actor->animTable)[actor->anim].end - 0xA)) {
                 actor->state = 3;
                 actor->unkA8 = 0;
                 actor->flags.w |= 0x10000;
@@ -88,10 +88,10 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 ZakoAI_Type10_StartReturn_8013F0A0(actor);
             } else {
                 idx = actor->anim;
-                if ((u32) actor->animFrame >= (u32) ((AnimEntry *)actor->animTable)[idx].unk2) {
+                if ((u32) actor->animFrame >= (u32) ((AnimEntry *)actor->animTable)[idx].end) {
                     if (idx == 2) {
                         actor->anim = 4;
-                        actor->animFrame = ((AnimEntry *)actor->animTable)[4].unk0;
+                        actor->animFrame = ((AnimEntry *)actor->animTable)[4].start;
                     }
                 }
             }

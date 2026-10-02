@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x60];
-    UnalignedPair unk60;
+    UnalignedPair dir;                  // Player.dir
 } StructEC2A0;
 
 // u.radar.dir, copied as an unaligned pair of words
@@ -21,7 +21,7 @@ extern StructEC2A0 D_800EC2A0_player;
 extern Gadgets D_800F51E0_gadgets;
 
 void Radar_ResetGadget_80099E00(void) {
-    ((RadarDir *)&D_800F51E0_gadgets)->dir = D_800EC2A0_player.unk60;
+    ((RadarDir *)&D_800F51E0_gadgets)->dir = D_800EC2A0_player.dir;
     D_800F51E0_gadgets.u.radar.unkC = 0;
     D_800F51E0_gadgets.u.radar.unk10 = 0;
     D_800F51E0_gadgets.u.radar.voiceSearch = -1;

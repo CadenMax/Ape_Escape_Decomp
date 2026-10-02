@@ -3,21 +3,21 @@
 
 typedef struct Struct800558E4 {
     char unk00[0x24];
-    u16 unk24;
+    u16 posX;
     char unk26[0x2];
-    s32 unk28;
-    u16 unk2C;
+    s32 posY;
+    u16 posZ;
     char unk2E[0x60 - 0x2E];
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
+    s16 dirX;                           // facing (Zako.dir split into s16s)
+    s16 dirY;                           // facing (Zako.dir split into s16s)
+    s16 dirZ;                           // facing (Zako.dir split into s16s)
     char unk66[0x9A - 0x66];
-    s16 unk9A;
+    s16 homeX;
     char unk9C[0x2];
-    s16 unk9E;
+    s16 homeZ;
     char unkA0[0x2];
-    s16 unkA2;
-    s16 unkA4;
+    s16 viewAngle;
+    s16 searchRadius;
 } Struct800558E4;
 
 extern Player D_800EC2A0_player;
@@ -29,14 +29,14 @@ s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot
     SVECTOR d;
     s32 dot;
 
-    if (Zako_IsPlayerOutOfRange_8005656C(z, z->unk9A, z->unk28, z->unk9E, z->unkA4) != 0) {
+    if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) != 0) {
         return 0;
     }
-    z->unkA2 = (fovDeg << 12) / 360;
-    d.vx = D_800EC2A0_player.posX - z->unk24;
-    d.vy = D_800EC2A0_player.posY - (u16) z->unk28;
-    d.vz = D_800EC2A0_player.posZ - z->unk2C;
+    z->viewAngle = (fovDeg << 12) / 360;
+    d.vx = D_800EC2A0_player.posX - z->posX;
+    d.vy = D_800EC2A0_player.posY - (u16) z->posY;
+    d.vz = D_800EC2A0_player.posZ - z->posZ;
     func_80030200(&d, &d);
-    dot = (d.vx * z->unk60) + (d.vy * z->unk62) + (d.vz * z->unk64);
+    dot = (d.vx * z->dirX) + (d.vy * z->dirY) + (d.vz * z->dirZ);
     return minDot < (dot / 4096);
 }

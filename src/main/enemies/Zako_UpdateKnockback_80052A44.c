@@ -2,13 +2,13 @@
 #include "zako.h"
 
 typedef struct {
-    s16 unk0;
-    u16 unk2;
+    s16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Anim;
 
 typedef struct {
     u8 pad0[2];
-    s8 unk2;
+    s8 gravity;                         // added to velY every frame of the airborne knockback
     u8 pad3;
 } Struct800AF410;
 
@@ -45,7 +45,7 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
             if (D_800E7890_zakoCtl.kbMode == 1)
                 t = v + D_800E7890_zakoCtl.value3;
             else
-                t = v + D_800AF410_knockbackTable[obj->kbIndex].unk2;
+                t = v + D_800AF410_knockbackTable[obj->kbIndex].gravity;
             obj->velY = t;
             break;
         case 5:
@@ -56,7 +56,7 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
         }
         return 1;
     } else {
-        if (obj->animFrame == ((Anim *)obj->animTable)[obj->anim].unk2)
+        if (obj->animFrame == ((Anim *)obj->animTable)[obj->anim].end)
             return 2;
     }
 }

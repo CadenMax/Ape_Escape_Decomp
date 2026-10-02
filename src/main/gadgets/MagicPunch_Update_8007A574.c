@@ -5,21 +5,21 @@
 
 typedef struct Obj {
     u8 pad0[0x2C];
-    u32 unk2C;
+    u32 contact;                        // CollisionShape.contact
 } Obj;
 
 typedef struct Eff {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SVECTOR unk18;
-    s16 unk20;
-    s16 unk22;
+    s32 x;                              // CollisionShape.x (position)
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX (velocity)
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
+    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    s16 radius;                         // CollisionShape.radius (radius)
+    s16 height;                         // CollisionShape.height (height)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (collision flags)
 } Eff;
 
 typedef struct Scratch {
@@ -126,7 +126,7 @@ void MagicPunch_Update_8007A574(void) {
     pb = &D_800F51E0_gadgets;
     snd = 0;
     if (pb->u.magicPunch.fistShape != 0) {
-        if ((((Obj *)pb->u.magicPunch.fistShape)->unk2C >> 28) == 0xA) {
+        if ((((Obj *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pb->u.magicPunch.reachTarget = 0x400;
             pb->u.magicPunch.state = 2;
@@ -136,7 +136,7 @@ void MagicPunch_Update_8007A574(void) {
     }
     pc = &D_800F51E0_gadgets;
     if (pc->u.magicPunch.armShape != 0) {
-        if ((((Obj *)pc->u.magicPunch.fistShape)->unk2C >> 28) == 0xA) {
+        if ((((Obj *)pc->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pc->u.magicPunch.reachTarget = 0x400;
             pc->u.magicPunch.state = 2;
@@ -183,33 +183,33 @@ void MagicPunch_Update_8007A574(void) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;
-            o->unk0 = p->u.magicPunch.fist.vx;
+            o->x = p->u.magicPunch.fist.vx;
             y = p->u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
-            o->unk4 = y;
+            o->y = y;
             t = p->u.magicPunch.fist.vz;
-            o->unk8 = t;
-            o->unk20 = 0x96;
+            o->z = t;
+            o->radius = 0x96;
             o->unk24 = 0x836;
-            o->unk26 = 0x202;
+            o->flags = 0x202;
             p->u.magicPunch.fistShape = (Obj *)o;
             Collision_Set_80071EA4(0xD, o, &D_800EC2A0_player);
         }
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->unk18 = D_800EC2A0_player.dir;
-            o->unk0 = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
+            o->x = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
             y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
-            o->unk4 = y;
-            o->unk8 = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
-            o->unk20 = 0x96;
+            o->y = y;
+            o->z = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
+            o->radius = 0x96;
             o->unk24 = 0x836;
-            o->unk26 = 0x202;
+            o->flags = 0x202;
             D_800F51E0_gadgets.u.magicPunch.armShape = (Obj *)o;
             Collision_Set_80071EA4(0xC, o, &D_800EC2A0_player);
         }

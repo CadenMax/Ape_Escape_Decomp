@@ -3,7 +3,7 @@
 
 typedef struct Anim {
     u16 unk0;
-    u16 unk2;
+    u16 end;                            // Zako.animTable entry: last frame
 } Anim;
 
 extern void ZakoAI_Type14_Init_8013ED0C(void);
@@ -38,7 +38,7 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
         ZakoAI_Type14_Circle_8013EE70(self);
         return;
     case 2:
-        endFrame = ((Anim *)self->animTable)[self->anim].unk2;
+        endFrame = ((Anim *)self->animTable)[self->anim].end;
         if (self->animFrame == endFrame) {
             self->unk8F++;
             self->animFrame = endFrame - 1;

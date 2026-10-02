@@ -3,8 +3,8 @@
 
 typedef struct UnkA {
     s8 pad0[8];
-    s16 unk8;
-    s16 unkA;
+    s16 bone;
+    s16 vertex;
 } UnkA;
 
 extern void Zako_GetBonePoint_80051640(Zako *, s32, s32, UnkA *);
@@ -18,6 +18,6 @@ void Zako_UpdateAttachPoints_800516F8(Zako *z) {
         if (p == 0) {
             break;
         }
-        Zako_GetBonePoint_80051640(z, p->unk8, p->unkA, p);
+        Zako_GetBonePoint_80051640(z, p->bone, p->vertex, p);
     }
 }

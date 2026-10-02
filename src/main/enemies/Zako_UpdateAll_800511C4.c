@@ -2,13 +2,13 @@
 #include "zako.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Range;
 
 typedef struct {
     u8 pad0[0x298];
-    u16 unk298;
+    u16 floorIgnoreObj;                 // Game.floorIgnoreObj (0x8298 = gameHi + 0x298)
 } Unk800F4410;
 
 extern ZakoCtl D_800E7890_zakoCtl;
@@ -43,12 +43,12 @@ void Zako_UpdateAll_800511C4(void) {
             continue;
         }
         if (p->roomObj != 0xFFFF) {
-            D_800F4410_gameHi.unk298 = p->roomObj;
+            D_800F4410_gameHi.floorIgnoreObj = p->roomObj;
         }
         p->flags.w &= ~0x100;
         p->animFrame++;
-        if (((Range *)p->animTable)[p->anim].unk2 < p->animFrame) {
-            p->animFrame = ((Range *)p->animTable)[p->anim].unk0;
+        if (((Range *)p->animTable)[p->anim].end < p->animFrame) {
+            p->animFrame = ((Range *)p->animTable)[p->anim].start;
         }
         if (p->turnLeft != 0) {
             p->turnLeft--;

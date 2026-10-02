@@ -4,9 +4,9 @@
 
 typedef struct Obj {
     s8 pad0[0xA]; // 0x000
-    s16 unkA; // 0x00A
+    s16 eyeX;                           // 0x0A CameraActor.eye.vx
     s16 unkC; // 0x00C
-    s16 unkE; // 0x00E
+    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
     s16 unk10; // 0x010
     s8 pad12[2]; // 0x012
     s32 unk14; // 0x014
@@ -20,21 +20,21 @@ typedef struct Obj {
 } Obj;
 
 typedef struct ScratchPad {
-    u16 unk00; // 0x00
-    u16 unk02; // 0x02
-    u16 unk04; // 0x04
+    u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
+    u16 eyeTargetY;                     // eye target y
+    u16 eyeTargetZ;                     // eye target z
     u8 pad06[2]; // 0x06
-    u16 unk08; // 0x08
-    u16 unk0A; // 0x0A
-    u16 unk0C; // 0x0C
+    u16 atTargetX;                      // look-at target x (Camera_EaseAt_80047578)
+    u16 atTargetY;                      // look-at target y
+    u16 atTargetZ;                      // look-at target z
     u8 pad0E[2]; // 0x0E
-    u16 unk10; // 0x10
-    u16 unk12; // 0x12
-    u16 unk14; // 0x14
+    u16 focusX;                         // focus x
+    u16 focusY;                         // focus y
+    u16 focusZ;                         // focus z
     u8 pad16[0x48 - 0x16]; // 0x16
-    u16 unk48; // 0x48
-    u16 unk4A; // 0x4A
-    u16 unk4C; // 0x4C
+    u16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by func_80030200; eyeTargetZ uses its z
+    u16 eyeToFocusY;                    // see eyeToFocusX (set 0)
+    u16 eyeToFocusZ;                    // see eyeToFocusX; :68 eyeTargetZ = focusZ - eyeToFocusZ / 3
 } ScratchPad;
 
 extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);
@@ -50,21 +50,21 @@ extern CamZoneBox D_800E6980_camZoneBox;
 void SpecterFactory_CameraHook_8013D000(Obj *cam) {
     SVECTOR aim;
 
-    SP->unk10 = D_800EC2A0_player.posX;
-    SP->unk12 = D_800EC2A0_player.posY;
-    SP->unk14 = D_800EC2A0_player.posZ;
+    SP->focusX = D_800EC2A0_player.posX;
+    SP->focusY = D_800EC2A0_player.posY;
+    SP->focusZ = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(cam, 2, &aim);
     aim.vy += D_800E6980_camZoneBox.half.vy;
-    SP->unk08 = SP->unk10;
-    SP->unk0A = D_800EC2A0_player.posY - 0x100;
-    SP->unk0C = SP->unk14;
+    SP->atTargetX = SP->focusX;
+    SP->atTargetY = D_800EC2A0_player.posY - 0x100;
+    SP->atTargetZ = SP->focusZ;
     Camera_EaseAt_80047578(cam, 6, 6, 6);
-    SP->unk00 = (aim.vx * 7 + (s16) SP->unk10) / 8;
-    SP->unk02 = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
-    SP->unk48 = SP->unk10 - cam->unkA;
-    SP->unk4A = 0;
-    SP->unk4C = SP->unk14 - cam->unkE;
-    func_80030200(&SP->unk48, &SP->unk48);
-    SP->unk04 = SP->unk14 - (s16) SP->unk4C / 3;
+    SP->eyeTargetX = (aim.vx * 7 + (s16) SP->focusX) / 8;
+    SP->eyeTargetY = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
+    SP->eyeToFocusX = SP->focusX - cam->eyeX;
+    SP->eyeToFocusY = 0;
+    SP->eyeToFocusZ = SP->focusZ - cam->eyeZ;
+    func_80030200(&SP->eyeToFocusX, &SP->eyeToFocusX);
+    SP->eyeTargetZ = SP->focusZ - (s16) SP->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(cam, 6, 6, 6);
 }

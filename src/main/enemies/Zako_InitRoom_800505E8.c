@@ -5,10 +5,10 @@
 
 typedef struct {
     s32 magic;
-    u16 unk4;
-    u16 unk6;
-    s32 unk8;
-    s32 unkC;
+    u16 spawnCount;                     // .ZED header: spawn entry count
+    u16 pathCount;                      // .ZED header: path table entry count
+    s32 spawnsOfs;                      // .ZED header: file offset of the spawn entries
+    s32 pathsOfs;                       // .ZED header: file offset of the path table
 } Hdr;
 
 extern Game D_800EC410_game;
@@ -76,12 +76,12 @@ void Zako_InitRoom_800505E8(void) {
     if (hdr->magic != 0x44455A2E) {
         return;
     }
-    e = (ZakoSpawn *)((u8 *)hdr + hdr->unk8);
-    D_800E7890_zakoCtl.spawnCount = hdr->unk4;
-    D_800E7890_zakoCtl.pathCount = hdr->unk6;
+    e = (ZakoSpawn *)((u8 *)hdr + hdr->spawnsOfs);
+    D_800E7890_zakoCtl.spawnCount = hdr->spawnCount;
+    D_800E7890_zakoCtl.pathCount = hdr->pathCount;
     D_800E7890_zakoCtl.file = (s32 *)hdr;
     D_800E7890_zakoCtl.spawns = e;
-    D_800E7890_zakoCtl.paths = (u8 *)hdr + hdr->unkC;
+    D_800E7890_zakoCtl.paths = (u8 *)hdr + hdr->pathsOfs;
     *(u8 *)hdr = 0x78;
     o2 = D_800E6A20_zako;
     for (i = 0; i < D_800E7890_zakoCtl.spawnCount; i++) {

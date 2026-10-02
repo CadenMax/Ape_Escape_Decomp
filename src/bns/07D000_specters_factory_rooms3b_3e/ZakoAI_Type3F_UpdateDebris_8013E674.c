@@ -4,7 +4,7 @@
 
 typedef struct Obj {
     s8 unk00[0x14];
-    s32 unk14;
+    s32 boneMats;                       // 0x14 MATRIX * per bone, rotated by rx/ry/rz
     s8 unk18[0xC];
     s32 x;
     s32 y;
@@ -65,7 +65,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *z) {
         o->ry = (o->ry + o->rvy) % 0x1000;
         o->rz = (o->rz + o->rvz) % 0x1000;
         if (Obj_IsOffscreen_80051430(&o->x, 0, 0) == 0) {
-            func_80030FC0(&o->rx, o->unk14);
+            func_80030FC0(&o->rx, o->boneMats);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);
             Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, o);

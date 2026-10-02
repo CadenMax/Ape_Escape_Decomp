@@ -2,12 +2,12 @@
 #include "zako.h"
 
 typedef struct UnkE78C0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // attach point position (starts at the zako's, refreshed by Zako_GetBonePoint)
+    s16 y;
+    s16 z;
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 bone;                           // bone index (D_800F47F0_poseMats)
+    s16 vertex;                         // vertex index, -1 = the bone origin
 } UnkE78C0;
 
 extern ZakoCtl D_800E7890_zakoCtl;
@@ -19,11 +19,11 @@ UnkE78C0 *Zako_AllocAttachPoint_80057160(Zako *z, s16 bone, s16 vertex) {
 
     if (D_800E7890_zakoCtl.attachCount < 10) {
         p = &D_800E78C0_zakoAttachPoints[D_800E7890_zakoCtl.attachCount];
-        p->unk8 = bone;
-        p->unkA = vertex;
-        p->unk0 = (u16)z->posX;
-        p->unk2 = (u16)z->posY;
-        p->unk4 = (u16)z->posZ;
+        p->bone = bone;
+        p->vertex = vertex;
+        p->x = (u16)z->posX;
+        p->y = (u16)z->posY;
+        p->z = (u16)z->posZ;
         D_800E7890_zakoCtl.attachCount++;
         return p;
     }

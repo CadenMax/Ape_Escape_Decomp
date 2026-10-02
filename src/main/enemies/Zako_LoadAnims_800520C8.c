@@ -3,12 +3,12 @@
 
 typedef struct StructE7894 {
     u8 pad0[0x1C];
-    s32 unk1C;
+    s32 animOfs;                        // .ZED offset of this type's animation block (u16 count, then the {start, end} table)
 } StructE7894;
 
 typedef struct Struct520C8 {
     u8 pad0[0x18];
-    s32 unk18;
+    s32 animData;
 } Struct520C8;
 
 extern StructE7894 *D_800E7894_zakoSpawnPoints;
@@ -26,8 +26,8 @@ s32 Zako_LoadAnims_800520C8(Struct520C8 *out, s32 type) {
     if (idx == -1) {
         return 0;
     }
-    p = (u16 *)((s32)D_800EC410_game.zakoData + table[idx].unk1C);
+    p = (u16 *)((s32)D_800EC410_game.zakoData + table[idx].animOfs);
     q = p + 2;
-    out->unk18 = (s32)(q + (*p * 2));
+    out->animData = (s32)(q + (*p * 2));
     return (s32)q;
 }

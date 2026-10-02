@@ -3,46 +3,46 @@
 
 typedef struct {
     u8 pad0[0x8];
-    s32 unk8;
+    s32 owner;                          // Projectile owner, passed to Collision_Set as the shape's owner
     u8 padC[0x22 - 0xC];
-    u8 unk22;
+    u8 gravity;                         // added to the projectile's y velocity each frame (motion mode 1)
     u8 pad23[0x2A - 0x23];
-    s16 unk2A;
+    s16 unk2A;                          // probably the attack word of the projectile's hit shape (as Zako.attack): Projectiles_Move_80084D64 copies it to the type-7 shape's +0x24 each frame; 0xC01 here
 } Fx;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    Fx *unk8;
+    s32 shape;                          // hit shape from Weapon_AddHitSphere (CollisionShape *), 0 at spawn
+    s32 owner;                          // owning object (Weapon_Spawn arg1), passed to Collision_Set
+    Fx *projectile;                     // Projectile * for kinds 1, 2 and 10 (Projectile_Alloc_80084B98)
     u8 type;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
+    u8 steerDelay;                      // missile: frames before it starts homing on Spike (effect 0x10B when it reaches 0)
+    u8 startDelay;                      // frames the weapon stays hidden and still before it moves
+    u8 nearSpike;                       // missile: 1 once within ~0xC4 of Spike; then it stops homing and drops (vy += 2)
+    u8 model;                           // D_800F4CF0_itemModels index drawn for kinds 6 and up
+    u8 frame;                           // banana: texture frame (u = frame * 32)
+    u8 frameTimer;                      // banana: frames until the next texture frame (reload 2)
+    u8 hide;                            // nonzero: not drawn this frame (start delay, banana flicker)
     u8 pad14[2];
-    u8 unk16;
-    u8 unk17;
-    u16 unk18;
-    u16 unk1A;
+    u8 w;                               // FT4 sprite width in texels (banana 0x1F)
+    u8 h;                               // FT4 sprite height in texels (banana 0x1F)
+    u16 clut;                           // FT4 clut word (banana 0x7CAD)
+    u16 tpage;                          // FT4 tpage word (banana 0x5B)
     s16 x;
     s16 y;
     s16 z;
     s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
+    s16 vx;                             // velocity, added to the position every frame
+    s16 vy;                             // velocity, added to the position every frame
+    s16 vz;                             // velocity, added to the position every frame
+    s16 ground;                         // ground height under the weapon (Ground_GetHeight_80043420)
     u8 pad2C[2];
-    s16 unk2E;
+    s16 timer;                          // frame counter, cleared at spawn (the banana jumps it to 0x3C when it pops up, stones/coconuts to 0x400 on the first bounce)
 } Elem;
 
 typedef struct {
     u8 pad0[8];
-    u8 unk8;
-    u8 unk9;
+    u8 startDelay;                      // copied to the missile's startDelay
+    u8 steerDelay;                      // copied to the missile's steerDelay
     u8 padA[2];
 } Tbl;
 
@@ -98,20 +98,20 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
         if (e->type != 0) {
             continue;
         }
-        e->unk2E = 0;
-        e->unk0 = 0;
-        e->unk4 = arg1;
+        e->timer = 0;
+        e->shape = 0;
+        e->owner = arg1;
         e->x = pos->vx;
         e->y = pos->vy;
         e->z = pos->vz;
-        e->unk12 = 1;
-        e->unkD = 0;
-        e->unk2A = floor;
-        e->unk11 = 0;
-        e->unk13 = 0;
+        e->frameTimer = 1;
+        e->steerDelay = 0;
+        e->ground = floor;
+        e->frame = 0;
+        e->hide = 0;
         e->unk22 = 0;
-        e->unkE = 0;
-        e->unkF = 0;
+        e->startDelay = 0;
+        e->nearSpike = 0;
         switch (type) {
         case 6:
             k8 = param;
@@ -125,16 +125,16 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
             func_80030200(&v, &v);
             Matrix_FromDirXZ_80014824(&v, &m);
             func_800300D0(&m, tb, &v);
-            e->unk24 = v.vx;
-            e->unk26 = v.vy;
-            e->unk28 = v.vz;
-            e->unkE = tb->unk8;
-            e->unkD = tb->unk9;
-            e->unk10 = 1;
+            e->vx = v.vx;
+            e->vy = v.vy;
+            e->vz = v.vz;
+            e->startDelay = tb->startDelay;
+            e->steerDelay = tb->steerDelay;
+            e->model = 1;
             Sound_PlaySE_800878D0(0x4C);
             break;
         case 7:
-            e->unk10 = 3;
+            e->model = 3;
             t16 = (D_800EC2A0_player.posY - pos->vy) / 3;
             if (t16 < -0x400) {
                 c = -0x400;
@@ -148,56 +148,56 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
             t.vz = D_800EC2A0_player.posZ + D_800EC2A0_player.moveZ * 16 - pos->vz;
             t.vx = t.vx * (0x400 - c) >> 10;
             t.vz = t.vz * (0x400 - c) >> 10;
-            e->unk24 = t.vx / 24;
-            e->unk28 = t.vz / 24;
-            e->unk26 = -0x30;
+            e->vx = t.vx / 24;
+            e->vz = t.vz / 24;
+            e->vy = -0x30;
             break;
         case 8:
-            e->unk10 = 4;
+            e->model = 4;
             func_800A3820(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - pos->vx;
             u.vz = D_800EC2A0_player.posZ - pos->vz;
             t = u;
-            e->unk24 = t.vx / 128;
-            e->unk28 = t.vz / 128;
-            e->unk26 = -6;
+            e->vx = t.vx / 128;
+            e->vz = t.vz / 128;
+            e->vy = -6;
             break;
         case 9:
-            e->unk10 = 4;
+            e->model = 4;
             func_800A3820(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - pos->vx;
             u.vz = D_800EC2A0_player.posZ - pos->vz;
             t = u;
-            e->unk24 = t.vx / 32;
-            e->unk28 = t.vz / 32;
-            e->unk26 = -0xF;
+            e->vx = t.vx / 32;
+            e->vz = t.vz / 32;
+            e->vy = -0xF;
             break;
         case 5:
-            e->unk26 = -0x14;
-            e->unk1A = 0x5B;
-            e->unk18 = 0x7CAD;
-            e->unk12 = 3;
-            e->unk24 = 0;
-            e->unk28 = 0;
-            e->unk16 = 0x1F;
-            e->unk17 = 0x1F;
+            e->vy = -0x14;
+            e->tpage = 0x5B;
+            e->clut = 0x7CAD;
+            e->frameTimer = 3;
+            e->vx = 0;
+            e->vz = 0;
+            e->w = 0x1F;
+            e->h = 0x1F;
             break;
         case 1:
             t.vx = ((SVECTOR *)param)->vx;
             t.vy = ((SVECTOR *)param)->vy;
             t.vz = ((SVECTOR *)param)->vz;
-            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
+            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            Projectile_SetLife_80084C88(e->unk8, 0x38);
-            Projectile_Set_80084C18(e->unk8, &e->x, &t, 0);
-            Projectile_SetTrail_80084C44(e->unk8, 1);
-            Projectile_SetHitEffect_80084D48(e->unk8, 0x10A, 0x6B, 0x59);
-            e->unk8->unk8 = e->unk4;
+            Projectile_SetLife_80084C88(e->projectile, 0x38);
+            Projectile_Set_80084C18(e->projectile, &e->x, &t, 0);
+            Projectile_SetTrail_80084C44(e->projectile, 1);
+            Projectile_SetHitEffect_80084D48(e->projectile, 0x10A, 0x6B, 0x59);
+            e->projectile->owner = e->owner;
             Effect_Spawn_80069918(0x10B, &e->x);
             break;
         case 10:
-            e->unk10 = 0xC;
+            e->model = 0xC;
             func_800A3820(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - e->x;
             u.vz = D_800EC2A0_player.posZ - e->z;
@@ -218,35 +218,35 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
                 t.vy = 0x2E;
                 break;
             }
-            e->unk24 = t.vx;
-            e->unk26 = t.vy;
-            e->unk28 = t.vz;
-            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
+            e->vx = t.vx;
+            e->vy = t.vy;
+            e->vz = t.vz;
+            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            Projectile_Set_80084C18(e->unk8, &e->x, &t, k);
-            e->unk8->unk8 = e->unk4;
-            e->unk8->unk22 = 8;
-            e->unk8->unk2A = 0xC01;
+            Projectile_Set_80084C18(e->projectile, &e->x, &t, k);
+            e->projectile->owner = e->owner;
+            e->projectile->gravity = 8;
+            e->projectile->unk2A = 0xC01;
             break;
         case 2:
             u.vx = ((SVECTOR *)param)->vx;
             u.vy = ((SVECTOR *)param)->vy;
             u.vz = ((SVECTOR *)param)->vz;
-            if ((e->unk8 = Projectile_Alloc_80084B98()) == 0) {
+            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
-            Projectile_Set_80084C18(e->unk8, &e->x, &u, 0);
-            Projectile_SetTrail_80084C44(e->unk8, 2);
-            Projectile_SetHitEffect_80084D48(e->unk8, 0x112, 0x5A, 0xFF);
-            e->unk8->unk8 = e->unk4;
+            Projectile_Set_80084C18(e->projectile, &e->x, &u, 0);
+            Projectile_SetTrail_80084C44(e->projectile, 2);
+            Projectile_SetHitEffect_80084D48(e->projectile, 0x112, 0x5A, 0xFF);
+            e->projectile->owner = e->owner;
             Effect_Spawn_80069918(0x118, &e->x);
             break;
         case 3:
         case 4:
-            e->unk24 = 0;
-            e->unk26 = 0;
-            e->unk28 = 0;
+            e->vx = 0;
+            e->vy = 0;
+            e->vz = 0;
             break;
         }
         e->type = type;

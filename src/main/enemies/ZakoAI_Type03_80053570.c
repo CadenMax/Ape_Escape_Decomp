@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // first frame of the animation
+    u16 end;                            // last frame of the animation
 } Range;
 
 
@@ -117,7 +117,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
         p->velY += 10;
         break;
     case 11:
-        Zako_ClampAnimFrame_800570F4(p, ((Range *)p->animTable)[p->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(p, ((Range *)p->animTable)[p->anim].end);
         if (Zako_PopHitResult_8005830C(p, 0) == 6) {
             p->flags.w |= 1;
             Zako_DisableCollision_80051E54(p);
@@ -129,7 +129,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
             r = (Range *)p->animTable;
             p->state = 12;
             p->anim = 3;
-            a = r[3].unk0;
+            a = r[3].start;
             p->turnSpeed = 0x5B;
             p->flags.w &= ~1;
             p->unkA8 = 0x50;
@@ -148,7 +148,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
             Zako_SetForwardVel_80056220(p, (s16)p->unkA8 >> 3);
             Zako_WalkSnap_80055480(p);
         }
-        if (p->animFrame >= ((Range *)p->animTable)[p->anim].unk2) {
+        if (p->animFrame >= ((Range *)p->animTable)[p->anim].end) {
             ZakoAI_Type03_EnterGoHome_80052EF4(p);
         }
         break;

@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct Vec8 {
-    u16 unk0;
+    u16 x;                              // patrol point
     u16 unk2;
-    u16 unk4;
+    u16 z;                              // patrol point
     u16 unk6;
 } Vec8;
 
@@ -18,9 +18,9 @@ void Zako_FacePathPoint_8005868C(Zako *z, s16 idx) {
 
     pt = &((Vec8 *)z->path)[idx];
     vec = &z->dir.vx;
-    z->dir.vx = pt->unk0 - z->posX;
+    z->dir.vx = pt->x - z->posX;
     z->dir.vy = 0;
-    z->dir.vz = pt->unk4 - z->posZ;
+    z->dir.vz = pt->z - z->posZ;
     func_80030200(vec, vec);
     angle = Math_AngleXZ_80046360(z->dir.vx, z->dir.vz) + 0x1000;
     z->heading = angle % 0x1000;

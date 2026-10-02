@@ -4,18 +4,18 @@
 #include "roomobj.h"
 
 typedef struct Ctl {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
+    s16 watchEntry;                     // spawn entry whose count the lift's level follows (-1 = none, count 0)
+    s16 threshold;                      // count at which the level stops (clamped to it) and holds for holdFrames; Init writes it into the watched entry's unk6
+    s16 holdFrames;                     // frames the lift holds at threshold (loaded into holdTimer)
+    s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it, :47)
+    s16 levelStepY;                     // y offset per level: y = baseY + levelStepY * level (added to y, which grows down; sign not shown)
+    s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest); y = baseY + levelStepY * level
     s16 unk14;
-    s16 unk16;
+    s16 loopSE;                         // Sound_PlayLooped handle of the SE 0x7F loop, -1 = none
 } Ctl;
 
 extern Game D_800EC410_game;
@@ -25,7 +25,7 @@ extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
 extern RoomModel *D_800B4E24_roomModels;
 
-// A lift whose height follows another entry's count: y = baseY + unk10 * level, level capped at unkA, held unkC frames, then sinks by unkE per frame.
+// A lift whose height follows another entry's count: y = baseY + levelStepY * level, level capped at threshold, held holdFrames frames, then decays by decayStep per frame.
 s32 Gimmick_CountLiftUpdate_80140D60(Ctl *e) {
     RoomObj *obj;
     SpawnEntry *pb;
@@ -33,66 +33,66 @@ s32 Gimmick_CountLiftUpdate_80140D60(Ctl *e) {
     u16 level;
 
     count = 0;
-    obj = &D_800EC410_game.roomObjs[e->unk4];
-    if (e->unk8 >= 0) {
-        pb = &D_800EC410_game.spawnEntries[e->unk8];
+    obj = &D_800EC410_game.roomObjs[e->roomObj];
+    if (e->watchEntry >= 0) {
+        pb = &D_800EC410_game.spawnEntries[e->watchEntry];
         count = pb->count;
     }
 
-    switch (e->unk2) {
+    switch (e->state) {
     case 0:
-        level = e->unk12;
-        if (count < e->unk12) {
-            e->unk2 = 2;
-            e->unk12 = level - e->unkE;
+        level = e->level;
+        if (count < e->level) {
+            e->state = 2;
+            e->level = level - e->decayStep;
         } else {
-            e->unk12 = count;
-            if (count >= e->unkA) {
-                e->unk12 = e->unkA;
-                e->unk2 = 1;
-                e->unk6 = e->unkC;
+            e->level = count;
+            if (count >= e->threshold) {
+                e->level = e->threshold;
+                e->state = 1;
+                e->holdTimer = e->holdFrames;
             }
         }
         break;
     case 1:
-        e->unk6 = e->unk6 - 1;
-        if (e->unk6 < 0) {
-            e->unk2 = 2;
+        e->holdTimer = e->holdTimer - 1;
+        if (e->holdTimer < 0) {
+            e->state = 2;
         }
         break;
     case 2:
-        e->unk12 = e->unk12 - e->unkE;
-        if (e->unk12 < count) {
-            e->unk12 = count;
-            if (count >= e->unkA) {
-                e->unk12 = e->unkA;
-                e->unk2 = 1;
-                e->unk6 = e->unkC;
+        e->level = e->level - e->decayStep;
+        if (e->level < count) {
+            e->level = count;
+            if (count >= e->threshold) {
+                e->level = e->threshold;
+                e->state = 1;
+                e->holdTimer = e->holdFrames;
             } else {
-                e->unk2 = 0;
+                e->state = 0;
             }
-        } else if (e->unk12 < 0) {
-            e->unk12 = 0;
-            e->unk2 = 0;
+        } else if (e->level < 0) {
+            e->level = 0;
+            e->state = 0;
         }
         break;
     }
 
-    if (e->unk12 > 0) {
-        if (e->unk16 < 0) {
-            e->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (e->level > 0) {
+        if (e->loopSE < 0) {
+            e->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, e->unk16, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, e->loopSE, 0x1800, obj);
         }
     } else {
-        if (e->unk16 >= 0) {
-            Sound_StopSE_80088144(0x7F, e->unk16);
-            e->unk16 = -1;
+        if (e->loopSE >= 0) {
+            Sound_StopSE_80088144(0x7F, e->loopSE);
+            e->loopSE = -1;
         }
     }
-    obj->y = obj->baseY + (u16)e->unk10 * (u16)e->unk12;
+    obj->y = obj->baseY + (u16)e->levelStepY * (u16)e->level;
     if (obj->model >= 0) {
-        D_800B4E24_roomModels[obj->model].posY = obj->baseY + (u16)e->unk10 * (u16)e->unk12;
+        D_800B4E24_roomModels[obj->model].posY = obj->baseY + (u16)e->levelStepY * (u16)e->level;
     }
     return 0;
 }

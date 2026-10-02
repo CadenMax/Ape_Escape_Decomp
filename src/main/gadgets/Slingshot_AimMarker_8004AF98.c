@@ -86,29 +86,29 @@ typedef struct
 typedef struct 
 {
   u8 pad0[0x24];
-  s32 unk24;
-  s32 unk28;
-  s32 unk2C;
+  s32 posX;                             // Player.posX
+  s32 posY;                             // Player.posY
+  s32 posZ;                             // Player.posZ
   u8 pad30[0x60 - 0x30];
-  s16 unk60;
+  s16 dirX;                             // Player.dir.vx
   s16 pad62;
-  s16 unk64;
+  s16 dirZ;                             // Player.dir.vz
 } Cam;
 typedef struct 
 {
   u8 pad0[0xA2];
-  s8 unkA2;
+  s8 stickLeftX;                        // Pad.stick.b[2], left stick X
   u8 padA3[0x180 - 0xA3];
-  u16 unk180;
+  u16 leftMag;                          // Pad.leftMag
 } Pad;
 typedef struct 
 {
   u8 pad0[0x30];
-  u8 unk30;
+  u8 stillFrames;                       // CameraActor.stillFrames
   u8 pad31[0x38 - 0x31];
-  u16 unk38;
+  u16 dist;                             // CameraActor.dist read as its low u16; the left stick Y adds / subtracts it to scratchpad[1]
   u8 pad3A[0x40 - 0x3A];
-  s32 unk40;
+  s32 yaw;                              // CameraActor.yaw
 } Obj;
 typedef struct 
 {
@@ -213,40 +213,40 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
     {
       pad = &D_800E53E0_pad;
       mode = 2;
-      if ((pad->unk180 >= 0x33) && (StageActor_RoomId_8005AB20() == 0))
+      if ((pad->leftMag >= 0x33) && (StageActor_RoomId_8005AB20() == 0))
       {
-        if (pad->unkA2 > 0)
+        if (pad->stickLeftX > 0)
         {
-          o->unk40 = (o->unk40 + 0xFEA) % 0x1000;
+          o->yaw = (o->yaw + 0xFEA) % 0x1000;
         }
         else
         {
-          o->unk40 = (o->unk40 + 0x1016) % 0x1000;
+          o->yaw = (o->yaw + 0x1016) % 0x1000;
         }
         // do/while(0): scheduling barrier
-        do {o->unk30 = 0;}while(0);
+        do {o->stillFrames = 0;}while(0);
         if (D_800E5483_padStickLeftY < (-0x50))
         {
-          scr[1] += o->unk38;
+          scr[1] += o->dist;
           {
             s32 nv = scr[1];
-            if ((D_800EC2A0_player.unk28 - 0x40) < nv)
+            if ((D_800EC2A0_player.posY - 0x40) < nv)
             {
-              scr[1] = D_800EC2A0_player.unk28 - 0x40;
+              scr[1] = D_800EC2A0_player.posY - 0x40;
             }
           }
         }
         else
           if (D_800E5483_padStickLeftY > 0x50)
         {
-          scr[1] -= o->unk38;
+          scr[1] -= o->dist;
         }
       }
       func_8002FB20(&D_800E7980_viewMatrix);
       func_8002FB50(&D_800E7980_viewMatrix);
-      v.vy = D_800EC2A0_player.unk28 - 0x80;
-      v.vx = D_800EC2A0_player.unk24 + (D_800EC2A0_player.unk60 / 3);
-      v.vz = D_800EC2A0_player.unk2C + (D_800EC2A0_player.unk64 / 3);
+      v.vy = D_800EC2A0_player.posY - 0x80;
+      v.vx = D_800EC2A0_player.posX + (D_800EC2A0_player.dirX / 3);
+      v.vz = D_800EC2A0_player.posZ + (D_800EC2A0_player.dirZ / 3);
       func_80031350(&v, &out.s, &out.z, &out.z);
       x=out.s.vx;y=out.s.vy;
       v.vy = Ground_GetHeight_80043420(v.vx, v.vy, v.vz);

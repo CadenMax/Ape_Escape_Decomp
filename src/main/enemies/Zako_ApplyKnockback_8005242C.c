@@ -2,16 +2,16 @@
 #include "zako.h"
 
 typedef struct StructAF410 {
-    u8 unk0;
-    s8 unk1;
-    u8 unk2;
+    u8 speed;                           // launch speed (kbMode 4)
+    s8 angle;                           // launch angle in degrees (kbMode 4): (angle << 12) / 360 feeds rsin/rcos for velY/velZ in Zako_StartKnockback_800522C8
+    u8 gravity;                         // added to velY every frame of the airborne knockback
     u8 unk3;
 } StructAF410;
 
 typedef struct Struct5242CB {
     u8 pad00[0x18];
-    u8 unk18[0xE];
-    u16 unk26;
+    u8 dir[0xE];                        // hitter shape's direction (+0x18), passed to Zako_StartKnockback_800522C8 which builds Matrix_FromDirXZ_80014824 from it to rotate the knockback velocity
+    u16 flags;                          // CollisionShape.flags of the hitter: the low byte becomes kbIndex; (flags & 0x3F00) == 0x200 -> kbMode 4 (airborne), else 5 (slide)
 } Struct5242CB;
 
 extern ZakoCtl D_800E7890_zakoCtl;
@@ -40,8 +40,8 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
         if (z->kbForce != 0) {
             z->kbMode = z->kbForce;
         } else {
-            z->kbIndex = shape->unk26;
-            if ((shape->unk26 & 0x3F00) == 0x200) {
+            z->kbIndex = shape->flags;
+            if ((shape->flags & 0x3F00) == 0x200) {
                 z->kbMode = 4;
             } else {
                 z->kbMode = 5;
@@ -50,8 +50,8 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
         speed = 0x23;
         if (z->kbMode == 4) {
             entry = &D_800AF410_knockbackTable[z->kbIndex];
-            speed = (s8) entry->unk0;
-            var_a3 = (entry->unk1 << 12) / 360;
+            speed = (s8) entry->speed;
+            var_a3 = (entry->angle << 12) / 360;
         } else {
             var_a3 = 0x14;
         }
@@ -62,5 +62,5 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
     } else {
         speed = (speed * (10 - D_800E78AF_zakoWeight - (s8)z->weight)) / 10;
     }
-    Zako_StartKnockback_800522C8(z, &shape->unk18, speed, var_a3);
+    Zako_StartKnockback_800522C8(z, &shape->dir, speed, var_a3);
 }

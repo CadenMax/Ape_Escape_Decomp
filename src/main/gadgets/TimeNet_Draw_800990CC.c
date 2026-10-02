@@ -3,14 +3,14 @@
 
 typedef struct UnkB {
     u8 pad0[0x20];
-    MATRIX unk20;
-    MATRIX unk40;
-    MATRIX unk60;
+    MATRIX bone1;                       // bone matrix 1 (boneMats[1])
+    MATRIX bone2;                       // bone matrix 2 (boneMats[2])
+    MATRIX bone3;                       // bone matrix 3 (boneMats[3])
 } UnkB;
 
 typedef struct MainStruct {
     u8 pad0[0x14];
-    UnkB *unk14;
+    UnkB *boneMats;                     // per-bone MATRIX array (D_800E9D20_boneMats)
     u8 pad18[0xE8];
 } MainStruct;
 
@@ -20,7 +20,7 @@ typedef struct UnkEC410Entry {
 
 typedef struct Unk800E9D20 {
     u8 pad0[0x1E0];
-    MATRIX unk1E0;
+    MATRIX bone15;                      // D_800E9D20_boneMats[15]
 } Unk800E9D20;
 
 extern MATRIX D_800F49D0_gadgetPoseMat;
@@ -86,38 +86,38 @@ void TimeNet_Draw_800990CC(void) {
     D_800F51E0_gadgets.netPos.vy = pos.vy;
     D_800F51E0_gadgets.netPos.vz = pos.vz;
 
-    D_800E0890_timeNetModel.unk14->unk20 = D_800E9D20_boneMats.unk1E0;
+    D_800E0890_timeNetModel.boneMats->bone1 = D_800E9D20_boneMats.bone15;
 
     rot = D_800A6918_timeNetModelRot;
-    func_8002FCE0(&rot, &D_800E0890_timeNetModel.unk14->unk40);
+    func_8002FCE0(&rot, &D_800E0890_timeNetModel.boneMats->bone2);
 
-    D_800E0890_timeNetModel.unk14->unk40.t[0] = 0x18;
-    D_800E0890_timeNetModel.unk14->unk40.t[1] = 0xB8;
-    D_800E0890_timeNetModel.unk14->unk40.t[2] = 0;
+    D_800E0890_timeNetModel.boneMats->bone2.t[0] = 0x18;
+    D_800E0890_timeNetModel.boneMats->bone2.t[1] = 0xB8;
+    D_800E0890_timeNetModel.boneMats->bone2.t[2] = 0;
 
-    func_8002FF70(&D_800F49D0_gadgetPoseMat, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
+    func_8002FF70(&D_800F49D0_gadgetPoseMat, &D_800E0890_timeNetModel.boneMats->bone2, &D_800E0890_timeNetModel.boneMats->bone2);
 
-    D_800E0890_timeNetModel.unk14->unk40.m[0][0] += D_800F51E0_gadgets.netSwing.vx;
-    D_800E0890_timeNetModel.unk14->unk40.m[1][0] += D_800F51E0_gadgets.netSwing.vy;
-    D_800E0890_timeNetModel.unk14->unk40.m[2][0] += D_800F51E0_gadgets.netSwing.vz;
+    D_800E0890_timeNetModel.boneMats->bone2.m[0][0] += D_800F51E0_gadgets.netSwing.vx;
+    D_800E0890_timeNetModel.boneMats->bone2.m[1][0] += D_800F51E0_gadgets.netSwing.vy;
+    D_800E0890_timeNetModel.boneMats->bone2.m[2][0] += D_800F51E0_gadgets.netSwing.vz;
 
-    func_800302F0(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
-    Matrix_Identity_8004639C(&D_800E0890_timeNetModel.unk14->unk60);
+    func_800302F0(&D_800E0890_timeNetModel.boneMats->bone2, &D_800E0890_timeNetModel.boneMats->bone2);
+    Matrix_Identity_8004639C(&D_800E0890_timeNetModel.boneMats->bone3);
 
-    D_800E0890_timeNetModel.unk14->unk60.t[0] = 0x60;
-    D_800E0890_timeNetModel.unk14->unk60.t[1] = 0;
-    D_800E0890_timeNetModel.unk14->unk60.t[2] = 0;
+    D_800E0890_timeNetModel.boneMats->bone3.t[0] = 0x60;
+    D_800E0890_timeNetModel.boneMats->bone3.t[1] = 0;
+    D_800E0890_timeNetModel.boneMats->bone3.t[2] = 0;
 
-    func_8002FF70(&D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
+    func_8002FF70(&D_800E0890_timeNetModel.boneMats->bone2, &D_800E0890_timeNetModel.boneMats->bone3, &D_800E0890_timeNetModel.boneMats->bone3);
 
-    D_800E0890_timeNetModel.unk14->unk60.m[0][0] += D_800F51E0_gadgets.netSwing.vx >> 1;
-    D_800E0890_timeNetModel.unk14->unk60.m[1][0] += D_800F51E0_gadgets.netSwing.vy >> 1;
-    D_800E0890_timeNetModel.unk14->unk60.m[2][0] += D_800F51E0_gadgets.netSwing.vz >> 1;
+    D_800E0890_timeNetModel.boneMats->bone3.m[0][0] += D_800F51E0_gadgets.netSwing.vx >> 1;
+    D_800E0890_timeNetModel.boneMats->bone3.m[1][0] += D_800F51E0_gadgets.netSwing.vy >> 1;
+    D_800E0890_timeNetModel.boneMats->bone3.m[2][0] += D_800F51E0_gadgets.netSwing.vz >> 1;
 
-    func_800302F0(&D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
+    func_800302F0(&D_800E0890_timeNetModel.boneMats->bone3, &D_800E0890_timeNetModel.boneMats->bone3);
 
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.unk14->unk40, &D_800E0890_timeNetModel.unk14->unk40);
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.unk14->unk60, &D_800E0890_timeNetModel.unk14->unk60);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.boneMats->bone2, &D_800E0890_timeNetModel.boneMats->bone2);
+    func_8002FF70(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.boneMats->bone3, &D_800E0890_timeNetModel.boneMats->bone3);
 
     Model_ProjectVerts_80016A80(&D_800E0890_timeNetModel);
     Model_Draw_80017CF4(D_800EC418_gameOt, &D_800E7DC0_projVerts, &D_800E0890_timeNetModel);

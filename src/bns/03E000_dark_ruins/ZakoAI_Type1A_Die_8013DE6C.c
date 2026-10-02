@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 vx;                             // SVECTOR.vx
+    s16 vy;                             // SVECTOR.vy
+    s16 vz;                             // SVECTOR.vz
     s16 unk6;
 } Struct8;
 
@@ -20,9 +20,9 @@ void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
     Struct8 posTmp;
 
     func_800A3820(&posTmp, 0, 8);
-    posTmp.unk0 = self->posX;
-    posTmp.unk2 = self->posY;
-    posTmp.unk4 = self->posZ;
+    posTmp.vx = self->posX;
+    posTmp.vy = self->posY;
+    posTmp.vz = self->posZ;
     pos = posTmp;
     Effect_SpawnChunks_80070310(&pos, D_80141254_type1ADeathChunks);
     Obj_PlaySE_80055424(self, 0x4D);

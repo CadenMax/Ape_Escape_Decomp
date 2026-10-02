@@ -9,11 +9,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[6];
-    u16 unk6;
+    u16 vertCount;                      // RigidModelHdr.vertCount
 } Obj6;
 
 typedef struct {
-    Obj6 *unk0;
+    Obj6 *model;                        // GadgetModel.model
 } UnkEC1D0;
 
 typedef struct {
@@ -63,7 +63,7 @@ void RCCar_Draw_80099BC0(void) {
     w = D_800E7DC0_projVerts;
     Model_ProjectRigid_800161E0(o, &m, w);
     if (p->spawnTimer > 0) {
-        s32 k = o->unk0->unk6;
+        s32 k = o->model->vertCount;
         // do{}while(0) nests are global-alloc priority dials (w > p > o)
         do {
             Model_RainbowColours_8001D4C8(w, k);

@@ -10,35 +10,35 @@ typedef struct Vec8 {
 } Vec8;
 
 typedef struct Unk84D64 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
+    u8 state;                           // 0 free, 3 flying, 1 ended (Projectile_End), 2 timed out; 1 and 2 are freed next frame
+    u8 flags;                           // low nibble motion (1 = gravity added to velY); & 0x60 surface response (0 = step back and end, 0x20 = velY * -7/8, else velY / -2 and velX/velZ halved); 0x10 trail on (Projectile_SetTrail)
+    u8 life;                            // frames left; 0 ends the projectile with reason 2
     u8 unk3;
-    void (*unk4)(struct Unk84D64 *, s32);
-    s32 unk8;
-    Unk8005815CSub *unkC;
-    Vec8 *unk10;
-    Vec8 unk14;
-    s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
-    s8 unk22;
-    u8 unk23;
-    u8 unk24;
-    u8 unk25;
+    void (*onEnd)(struct Unk84D64 *, s32); // end callback (p, reason): 0 hit (contact 6 or 0xB), 1 room surface (contact 0xA, written by Collision_UpdateAttack after Collision_QuerySurface), 2 life ran out
+    s32 owner;                          // collision owner of the projectile's shape
+    Unk8005815CSub *shape;              // this frame's collision shape (Collision_AllocShape), 0 after Projectile_End
+    Vec8 *pos;                          // position vector passed to Projectile_Set (the shot's or weapon's own position), moved by the velocity each frame
+    Vec8 dir;                           // unit direction of the velocity, copied into the collision shape
+    s16 velX;                           // velocity
+    s16 velY;                           // velocity
+    s16 velZ;                           // velocity
+    s8 gravity;                         // added to velY each frame in motion mode 1 (y grows down); after a surface bounce, velY above -gravity ends the projectile
+    u8 trailTexture;                    // trail strip texture: index into D_800B1C58_stripTextures (8-byte entries)
+    u8 trailWidth;                      // trail strip width (Effect_DrawStrip's k)
+    u8 trailLength;                     // trail length: the strip runs from pos back along -dir * trailLength >> 8
     u16 unk26;
-    u16 unk28;
-    s16 unk2A;
-    s16 unk2C;
+    u16 area;                           // last Room_AreaAt result; entering area kind (>> 12) 1 (water, as Player_IsUnderwater) spawns effect 0x100 at the surface, plays SE 0x72 and halves the velocity
+    s16 unk2A;                          // probably the hit kind/strength the shape passes on: copied to the collision shape's unk24
+    s16 collFlags;                      // copied into the collision shape's flags each frame
     s16 unk2E;
-    s16 unk30;
-    s16 unk32;
+    s16 radius;                         // collision radius (0x40 by default)
+    s16 endEffect;                      // Effect_Spawn id at pos when the projectile ends with reason 0 or 1 (Projectile_HitEffect; Projectile_SetHitEffect's first argument)
 } Unk84D64;
 
 void Projectile_End_80084C90(Unk84D64 *p, s32 reason) {
-    if (p->unk4 != 0) {
-        p->unk4(p, reason);
+    if (p->onEnd != 0) {
+        p->onEnd(p, reason);
     }
-    p->unk0 = 1;
-    p->unkC = 0;
+    p->state = 1;
+    p->shape = 0;
 }

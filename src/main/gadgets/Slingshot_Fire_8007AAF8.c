@@ -13,14 +13,14 @@ typedef struct Struct800EC2C4 {
     s32 y;
     s32 z;
     u8 pad0C[0x30];
-    Vec3s16 unk3C;
+    Vec3s16 dir;                        // Player.dir (+0x60)
 } Struct800EC2C4;
 
 typedef struct Struct800EC2A0 {
     u8 pad00[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // Player.posX
+    s32 posY;                           // Player.posY
+    s32 posZ;                           // Player.posZ
 } Struct800EC2A0;
 
 extern Struct800EC2C4 D_800EC2C4_playerPosX;
@@ -66,16 +66,16 @@ void Slingshot_Fire_8007AAF8(void) {
         func_80030200(&aimDir, &aimDir);
         PlayerShot_Fire_80085700(&D_800EC2BC_playerRootTrans, &aimDir, mode);
     } else {
-        target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.unk3C, 0x190);
+        target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
         if (target != 0) {
             p = (Struct800EC2A0 *)((u8 *)&D_800EC2C4_playerPosX - 0x24);
-            toTarget.x = target->x - p->unk24;
-            toTarget.y = target->y - p->unk28;
-            toTarget.z = target->z - p->unk2C;
+            toTarget.x = target->x - p->posX;
+            toTarget.y = target->y - p->posY;
+            toTarget.z = target->z - p->posZ;
             func_80030200(&toTarget, &toTarget);
             PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &toTarget, mode);
         } else {
-            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.unk3C, mode);
+            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.dir, mode);
         }
     }
 }

@@ -3,17 +3,17 @@
 #include "player.h"
 
 typedef struct Unk8005815CSub {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SVECTOR unk18;
-    s16 unk20;
-    s16 unk22;
+    s32 x;                              // CollisionShape.x (position)
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX (velocity)
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
+    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    s16 radius;                         // CollisionShape.radius (radius)
+    s16 height;                         // CollisionShape.height (height)
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags (collision flags)
 } Unk8005815CSub;
 
 extern SwimState D_800F5290_swim;
@@ -103,13 +103,13 @@ void WaterNet_ShotUpdate_8007C72C(void) {
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {
                     shape->unk18 = D_800F5290_swim.dir;
-                    shape->unk0 = D_800F5290_swim.x;
-                    shape->unk4 = D_800F5290_swim.y;
-                    shape->unk8 = D_800F5290_swim.z;
-                    shape->unk20 = (u16)D_800F5290_swim.shotTimer << 4;
+                    shape->x = D_800F5290_swim.x;
+                    shape->y = D_800F5290_swim.y;
+                    shape->z = D_800F5290_swim.z;
+                    shape->radius = (u16)D_800F5290_swim.shotTimer << 4;
                     Collision_Set_80071EA4(8, shape, &D_800EC2A0_player);
                     shape->unk24 = 0x100;
-                    shape->unk26 = 0;
+                    shape->flags = 0;
                 }
             }
         }

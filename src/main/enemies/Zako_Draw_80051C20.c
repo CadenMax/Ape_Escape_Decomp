@@ -4,7 +4,7 @@
 
 typedef struct UnkSub {
     u8 pad0[6];
-    u16 unk6;
+    u16 vertCount;                      // model header vertex count (rainbow colour count)
 } UnkSub;
 
 extern Game D_800EC410_game;
@@ -41,7 +41,7 @@ void Zako_Draw_80051C20(Zako *z) {
     }
     Model_ProjectVerts_80016A80(z);
     if ((z->flags.w >> 0x1A) & 1) {
-        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((UnkSub *)z->model)->unk6);
+        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((UnkSub *)z->model)->vertCount);
         Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, z);
         return;
     }

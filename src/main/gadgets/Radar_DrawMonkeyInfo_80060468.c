@@ -14,7 +14,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x7C];
-    u8 unk7C;
+    u8 id;                              // Monkey.id
 } Actor;
 
 extern Game D_800EC410_game;
@@ -46,7 +46,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
         return;
     }
     func_80082310(0);
-    r = &D_800B4DB0_monParams[a->unk7C];
+    r = &D_800B4DB0_monParams[a->id];
     Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
     Font_DrawString_8008231C(r->radarName, 0x20, 0x30, 2);
     n = r->radarStats / 1000;

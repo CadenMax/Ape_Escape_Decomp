@@ -2,12 +2,12 @@
 
 typedef struct Unk801417C8 {
     u8 unk00[0x14];
-    s16 unk14;
-    s16 unk16;
+    s16 loopSE7C;                       // Sound_PlayLooped handle of the SE 0x7C loop, -1 = none
+    s16 loopSEB0;                       // Sound_PlayLooped handle of the SE 0xB0 loop, -1 = none
 } Unk801417C8;
 
 s32 Gimmick_AmbientLoopsInit_801417C8(Unk801417C8 *e) {
-    e->unk16 = -1;
-    e->unk14 = -1;
+    e->loopSEB0 = -1;
+    e->loopSE7C = -1;
     return 0;
 }
