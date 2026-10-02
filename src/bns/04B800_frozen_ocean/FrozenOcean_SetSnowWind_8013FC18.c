@@ -7,7 +7,7 @@ typedef struct Unk80141B38 {
 
 extern Unk80141B38 D_80141B38_snowWind;
 
-void FrozenOcean_SetSnowWind_8013FC18(s16 arg0, s16 arg1) {
-    D_80141B38_snowWind.dx = arg0;
-    D_80141B38_snowWind.dz = arg1;
+void FrozenOcean_SetSnowWind_8013FC18(s16 dx, s16 dz) {
+    D_80141B38_snowWind.dx = dx;
+    D_80141B38_snowWind.dz = dz;
 }

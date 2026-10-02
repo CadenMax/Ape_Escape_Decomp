@@ -46,7 +46,7 @@ extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void func_80030200(Vec3s *, Vec3s *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
-void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s32 aimed, s32 arg5) {
+void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s32 aimed, s32 mayDropItem) {
     Vec3s v;
     Shot *p;
     Player *pl;
@@ -123,6 +123,6 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
         }
     }
     p->owner = (s8)z->slot;
-    p->mayDropItem = arg5;
+    p->mayDropItem = mayDropItem;
     Obj_PlaySE_80055424(z, 0x77);
 }

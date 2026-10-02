@@ -25,7 +25,7 @@ extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
 // Camera motion hook through D_800AF220_camMotionHooks[1/4/5/6/10/12]; the same address is a different function in other modules (e.g. PrimitiveBeach_CameraHook_8013D000).
-void GreatWall_CameraArcHook_8013D000(s32 arg0) {
+void GreatWall_CameraArcHook_8013D000(s32 cam) {
     SPad *sp = (SPad *)0x1F800000;
     u16 aim[3];
     s32 angle;
@@ -35,7 +35,7 @@ void GreatWall_CameraArcHook_8013D000(s32 arg0) {
     sp->focusX = D_800EC2A0_player.posX;
     sp->focusY = D_800EC2A0_player.posY;
     sp->focusZ = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(arg0, 2, aim);
+    Camera_GetAimPoint_8004B914(cam, 2, aim);
     ofs = (D_800E6980_camZoneBox.centre.vx - (s16)sp->focusX) + D_800E6980_camZoneBox.half.vx;
     max = D_800E6980_camZoneBox.half.vx * 2;
     aim[1] += D_800E6980_camZoneBox.half.vy;
@@ -50,9 +50,9 @@ void GreatWall_CameraArcHook_8013D000(s32 arg0) {
     sp->atTargetX = D_800EC2A0_player.posX;
     sp->atTargetZ = D_800EC2A0_player.posZ;
     sp->atTargetY = aim[1] - 0x1EA;
-    Camera_EaseAt_80047578(arg0, 4, 4, 4);
+    Camera_EaseAt_80047578(cam, 4, 4, 4);
     sp->eyeTargetX = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
     sp->eyeTargetZ = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
     sp->eyeTargetY = aim[1] - 0x400;
-    Camera_EaseEye_80047484(arg0, 4, 4, 4);
+    Camera_EaseEye_80047484(cam, 4, 4, 4);
 }

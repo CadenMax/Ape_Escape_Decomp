@@ -65,7 +65,7 @@ void TVTower_TankRidden_801428E4(void) {
     MATRIX m;
     SVECTOR r;
     SVECTOR d;
-    s32 sp50[2];
+    s32 flag[2];
     StageObj *tank;
     s32 ang;
     s32 t0, t1, t2;
@@ -166,7 +166,7 @@ void TVTower_TankRidden_801428E4(void) {
             if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80144610_shellMuzzle, &v, sp50);
+                func_80031250(D_80144610_shellMuzzle, &v, flag);
                 func_800300D0(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 tank->unk8C = 0;
@@ -176,7 +176,7 @@ void TVTower_TankRidden_801428E4(void) {
             if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
                 func_8002FB20(&D_800F47F0_poseMats);
                 func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80144618_gunMuzzle, &v, sp50);
+                func_80031250(D_80144618_gunMuzzle, &v, flag);
                 func_800300D0(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 tank->unk8D = 0;

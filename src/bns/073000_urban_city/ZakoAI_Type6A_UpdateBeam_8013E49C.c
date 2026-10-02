@@ -25,7 +25,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void ZakoAI_Type6A_BeamGlow_8013E310(Zako *, Sprite *, s32, s32);
 extern void Effect_DrawBolt_8006F2D4(void *, Sprite *, u16);
 
-void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *arg1) {
+void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *from) {
     if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].end) {
         D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirX;
         D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirY;
@@ -38,5 +38,5 @@ void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *arg1) {
         z->flags.w |= 1;
     }
     ZakoAI_Type6A_BeamGlow_8013E310(z, &D_801418F8_type6ABeam, 0x78, 0x78);
-    Effect_DrawBolt_8006F2D4(arg1, &D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
+    Effect_DrawBolt_8006F2D4(from, &D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
 }

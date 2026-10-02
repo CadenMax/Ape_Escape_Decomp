@@ -5,7 +5,7 @@ extern ZakoCtl D_800E7890_zakoCtl;
 extern Zako D_800E6A20_zako[];
 extern u16 D_800AE9D2_rand2;
 
-s32 Zako_FindSlotByType_800569E4(s16 type, s16 arg1) {
+s32 Zako_FindSlotByType_800569E4(s16 type, s16 active) {
     s32 count;
     s32 idx;
     u16 r;
@@ -20,7 +20,7 @@ s32 Zako_FindSlotByType_800569E4(s16 type, s16 arg1) {
     D_800AE9D2_rand2 = r;
     while (count > 0) {
         z = &D_800E6A20_zako[idx];
-        if ((z->type == type) && (((z->flags.w >> 4) & 1) == arg1)) {
+        if ((z->type == type) && (((z->flags.w >> 4) & 1) == active)) {
             return idx;
         }
         count--;

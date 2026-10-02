@@ -35,7 +35,7 @@ extern s32 CdMode_8010DE40(void);
 extern s32 CdPosToInt_8010E540(s32);
 
 // Psy-Q LIBCD cdread.obj internal, same code as main's LIBCD_CDREAD_378 (0.95 op match): the read (re)start routine; prints 'CdRead: Shell open...' and 'CdRead: retry...'.
-s32 LibCd_cd_read_retry_80110B0C(s32 arg0) {
+s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
     u8 buf[8];
     u8 m;
 
@@ -53,7 +53,7 @@ s32 LibCd_cd_read_retry_80110B0C(s32 arg0) {
         D_80117A2C_cdReadState.remain = -1;
         return D_80117A2C_cdReadState.remain;
     }
-    if (arg0) {
+    if (retry) {
         func_8010FD20(D_80100CC8_cdRetryStr);
         ((s32 (*)(s32, u8 *, float))CdControl_8010DFDC)(9, 0, 0);
         if (CdControl_8010DFDC(2, (u8 *)CdLastPos_8010DE60(), 0) == 0) {
@@ -64,7 +64,7 @@ s32 LibCd_cd_read_retry_80110B0C(s32 arg0) {
     CdFlush_8010DED8();
     m = D_80117A2C_cdReadState.mode;
     buf[0] = m;
-    if (m != CdMode_8010DE40() || arg0) {
+    if (m != CdMode_8010DE40() || retry) {
         if (CdControl_8010DFDC(0xE, buf, 0) == 0) {
             return D_80117A2C_cdReadState.remain = -1;
         }

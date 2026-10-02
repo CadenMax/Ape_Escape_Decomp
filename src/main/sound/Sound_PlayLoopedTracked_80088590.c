@@ -17,20 +17,20 @@ extern void func_800A3800(char *, s16);
 extern char D_800A635C_strSndLoopGetErrorAdd[];
 
 // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
-s32 Sound_PlayLoopedTracked_80088590(s16 arg0, s16 arg1) {
+s32 Sound_PlayLoopedTracked_80088590(s16 quietStart, s16 sound) {
     s32 idx;
     UnkStruct8008850C *slot;
 
-    idx = Sound_PlayLooped_800879B8(arg0, arg1);
+    idx = Sound_PlayLooped_800879B8(quietStart, sound);
     if (idx < 0) {
         return -1;
     }
     slot = Sound_AllocLoopSlot_800882A8();
     if (slot == 0) {
-        func_800A3800(D_800A635C_strSndLoopGetErrorAdd, arg1);
+        func_800A3800(D_800A635C_strSndLoopGetErrorAdd, sound);
         return -1;
     }
-    slot->id = arg1;
+    slot->id = sound;
     slot->handle = idx;
     slot->playing = 1;
     return idx;

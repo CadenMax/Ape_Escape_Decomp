@@ -47,7 +47,7 @@ extern u8 D_800B213D_debrisNext;
 extern Tbl80071180 D_800B2140_debrisPieces[];
 extern Obj80071180 D_800BB9E0_debris[];
 
-void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
+void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
     Vec3s scale;
     Obj80071180 *p;
     s32 groundY;
@@ -69,7 +69,7 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 arg1) {
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         p->velZ = ((D_800AE9D2_rand2 >> 8) & 0x3F) - 0x20;
         p->groundY = groundY;
-        p->index = arg1;
+        p->index = model;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->rotVel.x = (D_800AE9D0_rand1 >> 8) - 0x80;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;

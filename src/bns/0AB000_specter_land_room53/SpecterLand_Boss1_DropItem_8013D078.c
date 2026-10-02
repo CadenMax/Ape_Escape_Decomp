@@ -7,7 +7,7 @@ extern Game D_800EC410_game;
 extern u8 D_800F5281_slingAmmoFlash;
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 
-void SpecterLand_Boss1_DropItem_8013D078(s32 arg0) {
+void SpecterLand_Boss1_DropItem_8013D078(s32 pos) {
     s32 item;
     u16 temp;
 
@@ -22,5 +22,5 @@ void SpecterLand_Boss1_DropItem_8013D078(s32 arg0) {
             }
         }
     }
-    Items_Drop_80083B78(item, arg0, 3, 0);
+    Items_Drop_80083B78(item, pos, 3, 0);
 }

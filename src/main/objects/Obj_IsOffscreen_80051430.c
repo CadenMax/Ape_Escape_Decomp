@@ -14,7 +14,7 @@ extern void func_8002FB20(void *);
 extern void func_8002FB50(void *);
 extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
 
-s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 arg2) {
+s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     SVECTOR sv;
     Out scr;
     s32 z;
@@ -33,7 +33,7 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 arg2) {
     z = func_80031350(&sv, &scr, &scr.a, &scr.a);
     x = scr.x;
     y = scr.y;
-    if (arg2 != 0) {
+    if (wide != 0) {
         lim = D_800B4E12_offscreenFarZWide;
         do {
             margin = 500;

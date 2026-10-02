@@ -25,7 +25,7 @@ extern Obj *Ground_FindNode_8004F708(Ent *);
 extern void Collision_OffsetProbes_8007343C(s32, s32);
 extern s32 Collision_BoxOutOfRange_80073B00(RoomObj *, Pos *);
 
-s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *pos) {
+s32 Collision_GatherNearby_800730AC(s16 ownerType, Pos *pos) {
     Ent *e;
     s16 i;
     s32 x;
@@ -86,7 +86,7 @@ s32 Collision_GatherNearby_800730AC(s16 arg0, Pos *pos) {
         if (D_800EC410_game.roomObjs[i].flags & 0x8000) {
             D_800B21A0_collisionNear[i] = 1;
         } else if (D_800EC410_game.roomObjs[i].kind != 14) {
-            if (arg0 == 1 && D_800EC410_game.roomObjs[i].kind == 1) {
+            if (ownerType == 1 && D_800EC410_game.roomObjs[i].kind == 1) {
                 D_800EC410_game.roomObjs[i].unk32 = -1;
             }
             if (Collision_BoxOutOfRange_80073B00(&D_800EC410_game.roomObjs[i], pos)) {

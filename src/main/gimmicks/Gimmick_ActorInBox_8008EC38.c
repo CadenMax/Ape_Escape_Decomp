@@ -8,20 +8,20 @@ extern Monkey D_800E55C0_monkeys[];
 
 extern s32 Gimmick_PointInBox_8008ED50(VECTOR *, void *, s16, s16 *);
 
-s32 Gimmick_ActorInBox_8008EC38(void *arg0, s16 arg1, s16 *arg2) {
+s32 Gimmick_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent) {
     s32 i;
 
-    if (Gimmick_PointInBox_8008ED50(&D_800EC2C4_playerPosX, arg0, arg1, arg2) != 0) {
+    if (Gimmick_PointInBox_8008ED50(&D_800EC2C4_playerPosX, bounds, unused, extent) != 0) {
         return 1;
     }
     if (D_800F5AE0_rcCar.active != 0) {
-        if (Gimmick_PointInBox_8008ED50((VECTOR *)&D_800F5AE0_rcCar.posX, arg0, arg1, arg2) != 0) {
+        if (Gimmick_PointInBox_8008ED50((VECTOR *)&D_800F5AE0_rcCar.posX, bounds, unused, extent) != 0) {
             return 1;
         }
     }
     for (i = 0; i < 8; i++) {
         if (D_800E55C0_monkeys[i].state == 4) {
-            if (Gimmick_PointInBox_8008ED50((VECTOR *)&D_800E55C0_monkeys[i].posX, arg0, arg1, arg2) != 0) {
+            if (Gimmick_PointInBox_8008ED50((VECTOR *)&D_800E55C0_monkeys[i].posX, bounds, unused, extent) != 0) {
                 return 1;
             }
         }

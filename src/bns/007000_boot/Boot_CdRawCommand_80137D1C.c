@@ -19,8 +19,8 @@ typedef union { volatile s32 *p; float f; } PF;
 static inline void wait4(void) { s32 i; PF u; for (i = 0, u.f = 0; i < 4; i++) *u.p = i; }
 
 // Probably reached from the decrypted code in D_80136B70_keySectors or not at all: nothing in the module or main references it.
-s32 Boot_CdRawCommand_80137D1C(s32 arg0) {
-    s32 cmd = arg0;
+s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
+    s32 cmd = cmdIndex;
     s32 i;
     s32 n;
     u8 st;

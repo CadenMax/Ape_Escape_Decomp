@@ -25,7 +25,7 @@ extern s32 Room_Level_80010CC0(s32);
 extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);
 
 s32 globalLamp_MonkeyDetect_800975E4(void) {
-    s32 sp10[2];
+    s32 monkeyCount[2];
     s32 count;
     s32 i;
     s32 j;
@@ -42,7 +42,7 @@ s32 globalLamp_MonkeyDetect_800975E4(void) {
                 }
             }
         } else {
-            states = Room_MonkeyStates_80097F68(base + i, sp10);
+            states = Room_MonkeyStates_80097F68(base + i, monkeyCount);
             for (j = 0; j < 8; j++) {
                 if ((u32) (states[j] - 2) < 2U) {
                     count++;

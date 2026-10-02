@@ -16,7 +16,7 @@ extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 
-void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *arg1, s16 stretch) {
+void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s16 stretch) {
     MATRIX clubMtx;
     u32 *ot;
     GadgetModel *p;
@@ -38,8 +38,8 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *arg1, s16 stretch) {
     clubMtx.t[2] = -8;
     Model_ProjectRigid_800161E0(p, (UnkE9D20 *)mtx, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
-    if (arg1 != 0) {
-        func_8002FF70(arg1, &clubMtx, &D_800F51E4);
+    if (poseMat != 0) {
+        func_8002FF70(poseMat, &clubMtx, &D_800F51E4);
     }
     func_8002FF70(mtx, &clubMtx, &clubMtx);
     p += 9;

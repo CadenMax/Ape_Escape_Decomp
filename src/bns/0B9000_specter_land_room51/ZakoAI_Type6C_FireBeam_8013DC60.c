@@ -19,17 +19,17 @@ typedef struct {
 
 extern Entry D_8013FB90_beams[];
 
-void ZakoAI_Type6C_FireBeam_8013DC60(s32 arg0, Vec *arg1, s32 arg2, s32 arg3) {
+void ZakoAI_Type6C_FireBeam_8013DC60(s32 src, Vec *vel, s32 owner, s32 se) {
     s32 i;
     Entry *entry = D_8013FB90_beams;
 
     for (i = 3; i >= 0; i--, entry++) {
         if (entry->state == 0) {
             entry->state = 1;
-            entry->src = arg0;
-            entry->vel = *arg1;
-            entry->owner = arg2;
-            entry->se = arg3;
+            entry->src = src;
+            entry->vel = *vel;
+            entry->owner = owner;
+            entry->se = se;
             return;
         }
     }

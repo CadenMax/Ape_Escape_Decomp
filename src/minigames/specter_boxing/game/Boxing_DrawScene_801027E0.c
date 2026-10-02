@@ -105,7 +105,7 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
 }
 
-static inline void drawz(Mdl *m, void *mat, s32 ot, s32 arg3) {
+static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -119,7 +119,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 arg3) {
     func_8011CCD8(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
-    bias = (s16)arg3; bias -= 0x800;
+    bias = (s16)depthBias; bias -= 0x800;
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
     n = m->vertCount;
     gte_ldv0(v);
@@ -137,7 +137,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 arg3) {
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
 }
 
-void Boxing_DrawScene_801027E0(s32 arg0, s16 arg1) {
+void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     Mdl *body;
     s16 i;
     s16 j;
@@ -160,7 +160,7 @@ void Boxing_DrawScene_801027E0(s32 arg0, s16 arg1) {
         body = MDL(0x1C);
         break;
     }
-    switch (arg1) {
+    switch (mode) {
     default:
         if (D_800BCE04_gameFlags & 0x20) {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);

@@ -27,7 +27,7 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32 arg0, Obj *arg1, s32 arg2);
 
-void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 arg1, s32 radius, s16 arg3, s16 arg4) {
+void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
     s32 dx;
     s32 dz;
     Obj *obj;
@@ -45,8 +45,8 @@ void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 arg1, s32 radius, s16 arg3,
         em->shape->y = em->y;
         em->shape->z = em->z;
         em->shape->radius = radius;
-        em->shape->unk24 = arg3 | 1;
-        em->shape->flags = arg4;
-        Collision_Set_80071EA4(7, em->shape, arg1);
+        em->shape->unk24 = attack | 1;
+        em->shape->flags = collFlags;
+        Collision_Set_80071EA4(7, em->shape, owner);
     }
 }

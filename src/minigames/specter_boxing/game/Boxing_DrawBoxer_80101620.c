@@ -45,7 +45,7 @@ extern s32 func_8011CF38(SVECTOR *, s32 *, s32 *, s32 *);
 extern void func_8011C3C8(s32, void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
-void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 arg5) {
+void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead) {
     s32 buf[0x200];
     MATRIX m;
     s32 pr[2];
@@ -79,7 +79,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
 
     which = arg4;
     if (o->altHeadIndex == 0) {
-        arg5 = 0;
+        useAltHead = 0;
     }
     alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->altHeadIndex - 1] + 4;
     pc = (u16 *)o->skeleton;
@@ -91,7 +91,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     func_8011CCF8(0xA0, 0x80);
     pc++;
     vb = (SVECTOR *)((u8 *)mdl + mdl->vertOfs);
-    flag = arg5;
+    flag = useAltHead;
     {
         for (i = 0; i < cnt; i++) {
             MATRIX *pt = &o->bones[i];

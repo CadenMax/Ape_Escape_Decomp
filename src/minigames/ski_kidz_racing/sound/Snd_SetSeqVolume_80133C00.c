@@ -48,14 +48,14 @@ s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol) {
     return ret;
 }
 
-s16 func_80133DAC(s16 arg0, u16 ch, s16 target, s16 frames) {
+s16 func_80133DAC(s16 seq, u16 ch, s16 target, s16 frames) {
     SndSeq *a;
     s16 ret;
 
     a = D_8017EBB8_sndSeqs;
-    a += arg0;
+    a += seq;
     if (a->loaded != 0) {
-        ret = Snd_StartFade_80132574(arg0, frames, ch, target);
+        ret = Snd_StartFade_80132574(seq, frames, ch, target);
     } else {
         ret = -1;
     }

@@ -23,7 +23,7 @@ extern u16 *D_80142250_actorAnims[];
 
 extern void Model_BindAuto_80015BC0(AnimObj *, void *);
 
-void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, void **arg2) {
+void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, void **anims) {
     AnimFile *file;
     AnimEntry *table;
     u16 *ptr;
@@ -33,7 +33,7 @@ void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, void **arg2) {
     D_80142240_actorModels[idx] = (u8 *)file + (table = (AnimEntry *)((u8 *)file + file->spawnsOfs))[idx].modelOfs;
     D_80142250_actorAnims[idx] = ptr = (u16 *)((u8 *)D_800EC410_game.zakoData + table[idx].animOfs);
     next = (void *)((u8 *)ptr + 4);
-    *arg2 = next;
+    *anims = next;
     obj->animData = (void *)((u8 *)next + (*ptr * 4));
     Model_BindAuto_80015BC0(obj, D_80142240_actorModels[idx]);
 }

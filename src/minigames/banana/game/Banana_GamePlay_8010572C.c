@@ -78,7 +78,7 @@ static inline void Banana_GameCheckLevelUp_80105504(u8 *o) {
 
 #define H ((Hi *)(obj + 0x8000))
 
-void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 arg2) {
+void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
 
     if (pad->held & 0x100) {
         H->state = 0;
@@ -186,14 +186,14 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 arg2) {
         break;
     }
     if (H->debugOn) {
-        Banana_GameDrawDebug_80106298(obj, arg2);
+        Banana_GameDrawDebug_80106298(obj, disp);
     }
-    Banana_DancerDraw_80102BCC(obj + 0x234, arg2);
-    Banana_DancerDraw_80102BCC(obj + 0x484, arg2);
-    Banana_DancerDraw_80102BCC(obj + 0x6D4, arg2);
+    Banana_DancerDraw_80102BCC(obj + 0x234, disp);
+    Banana_DancerDraw_80102BCC(obj + 0x484, disp);
+    Banana_DancerDraw_80102BCC(obj + 0x6D4, disp);
     if (H->debugOn) {
-        Banana_DebugTextDraw_8010754C(obj + 0x924, arg2);
+        Banana_DebugTextDraw_8010754C(obj + 0x924, disp);
     }
-    Banana_CaptionDraw_80106CC8(obj + 0x596C, arg2);
-    Banana_BgDraw_80102268(obj, arg2);
+    Banana_CaptionDraw_80106CC8(obj + 0x596C, disp);
+    Banana_BgDraw_80102268(obj, disp);
 }

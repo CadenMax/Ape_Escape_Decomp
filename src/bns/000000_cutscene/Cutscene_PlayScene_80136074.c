@@ -43,9 +43,9 @@ extern void Pad_Update_80013254(s32);
 s32 Cutscene_PlayScene_80136074(s32 scene) {
     u16 *cmds;
     s32 tp;
-    s32 sp14;
-    s16 sp18;
-    s16 sp1A;
+    s32 header;
+    s16 freeSectors;
+    s16 overSectors;
     s32 flag;
     u32 pad;
     u32 cnt;
@@ -62,7 +62,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
     }
     func_80025C80(func_80025D84(&D_8013C4F4_scene->strPos) + 5, &D_8013C4F4_scene->strPos);
     Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->strPos, D_8013C4F0_cdMode);
-    tp = Cutscene_StreamNext_80136E68(&cmds, &sp14);
+    tp = Cutscene_StreamNext_80136E68(&cmds, &header);
     if (tp != 0) {
         Cutscene_EndScene_80136A38(2);
         return 1;
@@ -95,7 +95,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
             return 1;
         }
         D_800EC410_game.frame++;
-        if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
+        if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
@@ -104,10 +104,10 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
             flag = 0;
             cnt -= n * 2;
             do {
-                func_80025F80(&sp18, &sp1A);
-                if (sp1A >= 4) {
+                func_80025F80(&freeSectors, &overSectors);
+                if (overSectors >= 4) {
                     func_80025ED0(cmds);
-                    if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
+                    if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
                         Cutscene_EndScene_80136A38(1);
                         return 1;
                     }

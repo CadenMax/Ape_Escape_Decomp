@@ -47,7 +47,7 @@ extern void Model_ProjectVerts_80016A80(MainStruct *);
 void TimeNet_Draw_800990CC(void) {
     SVECTOR pos;
     SVECTOR rot;
-    SVECTOR sp20;
+    SVECTOR flag;
     s32 x;
     s32 y;
     s32 z;
@@ -55,7 +55,7 @@ void TimeNet_Draw_800990CC(void) {
     pos = D_800A6910_timeNetHeadOffset;
     func_8002FB20(&D_800F49D0_gadgetPoseMat);
     func_8002FB50(&D_800F49D0_gadgetPoseMat);
-    func_80031250(&pos, &pos, &sp20);
+    func_80031250(&pos, &pos, &flag);
 
     x = (D_800F5240_netPosX - pos.vx) << 6;
     if (x < -0x1000) {

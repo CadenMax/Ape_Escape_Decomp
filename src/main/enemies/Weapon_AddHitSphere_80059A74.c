@@ -27,7 +27,7 @@ typedef struct Unk80059A74 {
 extern Unk80059A74Sub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-void Weapon_AddHitSphere_80059A74(Unk80059A74 *w, s16 arg1, s16 arg2, s16 arg3) {
+void Weapon_AddHitSphere_80059A74(Unk80059A74 *w, s16 radius, s16 attack, s16 collFlags) {
     Unk80059A74Sub *p;
 
     p = Collision_AllocShape_80072280();
@@ -36,9 +36,9 @@ void Weapon_AddHitSphere_80059A74(Unk80059A74 *w, s16 arg1, s16 arg2, s16 arg3) 
         p->x = w->x;
         w->shape->y = w->y - 0x40;
         w->shape->z = w->z;
-        w->shape->radius = arg1;
-        w->shape->unk24 = arg2;
-        w->shape->flags = arg3;
+        w->shape->radius = radius;
+        w->shape->unk24 = attack;
+        w->shape->flags = collFlags;
         Collision_Set_80071EA4(6, w->shape, w->owner);
     }
 }

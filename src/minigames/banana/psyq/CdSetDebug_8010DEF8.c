@@ -22,10 +22,10 @@ char *func_8010DF0C(u8 com) {
     return s;
 }
 
-char *func_8010DF40(u8 arg0) {
+char *func_8010DF40(u8 intr) {
     char *s;
-    if (arg0 < 7) {
-        s = D_80117798_cdIntrNames[arg0];
+    if (intr < 7) {
+        s = D_80117798_cdIntrNames[intr];
     } else {
         s = D_80100838_noneStr;
     }

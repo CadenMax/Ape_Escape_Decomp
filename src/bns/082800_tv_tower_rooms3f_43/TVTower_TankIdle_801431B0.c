@@ -20,7 +20,7 @@ extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, s16 *);
 extern void Effect_SpawnSmoke_8006D5A8(s16 *);
 
-void TVTower_TankIdle_801431B0(s32 arg0) {
+void TVTower_TankIdle_801431B0(s32 mode) {
     s16 pos[3];
     StageObj *e;
     s32 tgt;
@@ -29,7 +29,7 @@ void TVTower_TankIdle_801431B0(s32 arg0) {
     u32 tmp;
 
     e = D_800B4E84_stageObj;
-    if (arg0 == 1) {
+    if (mode == 1) {
         TVTower_TankReset_8014283C();
         return;
     }

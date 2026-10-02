@@ -73,9 +73,9 @@ extern void Cutscene_EndInGame_80137950(s32, u8 *);
 // In-game scene table D_8013C2B4_inGameScenes (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 ring sectors 0x1E, +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
 s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     u16 *cmds;
-    s32 sp14;
-    s16 sp18;
-    s16 sp1A;
+    s32 header;
+    s16 freeSectors;
+    s16 overSectors;
     s32 flag;
     u8 *buf;
     u32 pad;
@@ -132,7 +132,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
     Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
-    if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
+    if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }
@@ -170,17 +170,17 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         }
         func_80025ED0(cmds);
         D_800EC410_game.frame++;
-        while (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
+        while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         }
         if (flag) {
             n = cnt >> 1;
             flag = 0;
             cnt -= n * 2;
             do {
-                func_80025F80(&sp18, &sp1A);
-                if (sp1A >= 4) {
+                func_80025F80(&freeSectors, &overSectors);
+                if (overSectors >= 4) {
                     func_80025ED0(cmds);
-                    while (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
+                    while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
                     }
                 }
             } while (--n);

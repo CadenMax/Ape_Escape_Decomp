@@ -26,7 +26,7 @@ extern s32 func_80025D84(CdlFILE *);
 extern void func_80025C80(s32, CdlFILE *);
 extern void Tim_LoadList_80068D70(void *);
 
-s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
+s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     CdlFILE file;
     s32 base;
     void *p2 = (void *)0x80148024;

@@ -20,14 +20,14 @@ extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *)
 
 // D_800AF260_groundShapes shapes 0x37-0x3A: inside the box and |Collision_DiagonalDistance(shape | D_800A4ED0_diagonalOrients[shape - 0x37])| <= 0x40 -> height size[1]; only while Game.queryMode == 1 (probe)
 s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32 *height) {
-    s32 sp10[4];
-    u8 sp20[16];
-    SVECTOR sp30;
+    s32 orients[4];
+    u8 foot[16];
+    SVECTOR origin;
     u8 *p;
     s32 dist;
 
-    *(Struct10 *)sp10 = D_800A4ED0_diagonalOrients;
-    p = (u8 *)sp10;
+    *(Struct10 *)orients = D_800A4ED0_diagonalOrients;
+    p = (u8 *)orients;
     *height = 0;
     if (D_800EC410_game.queryMode == 1) {
         if (pos->vx < -box->sizeX) {
@@ -54,10 +54,10 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32
             }
             idx = a - 0x37;
             q = (s32 *)(p + idx * 4);
-            sp30.vz = 0;
-            sp30.vy = 0;
-            sp30.vx = 0;
-            dist = Collision_DiagonalDistance_80077518(a | *q, pos, &sp30, sp20);
+            origin.vz = 0;
+            origin.vy = 0;
+            origin.vx = 0;
+            dist = Collision_DiagonalDistance_80077518(a | *q, pos, &origin, foot);
         }
         if (dist < 0) {
             dist = -dist;

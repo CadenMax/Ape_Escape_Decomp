@@ -3,7 +3,7 @@
 
 extern SndCtl D_80170F00_sndCtl;
 
-void Snd_SetNoiseBit_80124144(s32 arg0, u32 voice) {
+void Snd_SetNoiseBit_80124144(s32 seq, u32 voice) {
     SndCtl *p;
     u32 idx;
 

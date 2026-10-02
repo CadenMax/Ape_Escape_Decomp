@@ -21,23 +21,23 @@ extern u8 D_800B213C_zigzagNext;
 extern u16 D_800AE9D0_rand1;
 extern s32 D_800B2134_zigzagTemplates[];
 
-void Effect_SpawnZigzag_80070BD0(s32 arg0, u8 arg1, s32 arg2, s32 scale) {
+void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 scale) {
     Struct800BB900 *p;
 
     p = &D_800BB900_zigzags[D_800B213C_zigzagNext];
     p->life = 7;
-    p->tmpl = &D_800B2134_zigzagTemplates[arg2 & 0xFF];
+    p->tmpl = &D_800B2134_zigzagTemplates[tmplFlags & 0xFF];
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->seed = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-    p->posIsVector = arg1;
+    p->posIsVector = posIsVector;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offX = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offY = (-(D_800AE9D0_rand1 >> 8) * scale) >> 8;
-    p->pos = arg0;
+    p->pos = pos;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offZ = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;
-    if (arg2 & 0x100) {
+    if (tmplFlags & 0x100) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->spanX = -p->offX;
         p->offY = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;

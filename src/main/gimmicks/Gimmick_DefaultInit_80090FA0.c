@@ -4,8 +4,8 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_DefaultInit_80090FA0(void *arg0) {
-    s16 *arg0s = (s16 *) arg0;
+s32 Gimmick_DefaultInit_80090FA0(void *entry) {
+    s16 *arg0s = (s16 *) entry;
     RoomObj *obj;
     s16 idx;
 

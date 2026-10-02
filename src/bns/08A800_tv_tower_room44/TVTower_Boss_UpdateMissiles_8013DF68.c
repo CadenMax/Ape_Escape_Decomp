@@ -27,7 +27,7 @@ extern void func_8002FF70(void *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, void *);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 
-void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
+void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
     MATRIX m;
     SVECTOR d;
     VECTOR v2;
@@ -86,7 +86,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *arg0) {
             break;
         }
         if (p->pos.active != 0) {
-            TVTower_AddAttackShapeFlat_8013D500(p, arg0, 0x50, 0x200);
+            TVTower_AddAttackShapeFlat_8013D500(p, owner, 0x50, 0x200);
             if (p->pos.timer & 1) {
                 Effect_Spawn_80069918(5, &D_801442D0_missiles[i].pos);
             }

@@ -17,7 +17,7 @@ extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
 s32 ReflectWall_Update_80093FE4(SpawnEntry *ent) {
     SVECTOR push;
-    u8 sp18[16];
+    u8 foot[16];
     RoomObj *item;
     s32 d;
     s32 *p;
@@ -51,7 +51,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *ent) {
             break;
         case 4:
         case 6:
-            d = Collision_DiagonalDistance_80077518(0, &D_800EC2A0_player.posX, item, sp18);
+            d = Collision_DiagonalDistance_80077518(0, &D_800EC2A0_player.posX, item, foot);
             if (D_800EC410_game.room == 0x54 && ent->unkC < d) {
                 return 0;
             }
@@ -68,7 +68,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *ent) {
         case 5:
         case 7:
             p = &D_800EC2A0_player.posX;
-            e = Collision_DiagonalDistance_80077518(0xC00, p, item, sp18);
+            e = Collision_DiagonalDistance_80077518(0xC00, p, item, foot);
             if (ABS(e) > ent->unkC) {
                 return 0;
             }

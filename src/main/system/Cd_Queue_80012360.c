@@ -7,7 +7,7 @@ extern u8 D_800A4220_strCdCurFlowWarning[];
 extern void func_800A3800();
 extern s32 Cd_Issue_80012A0C(CdCommand *);
 
-s32 Cd_Queue_80012360(u8 cmd, s32 *args, s32 arg2, u8 *flag) {
+s32 Cd_Queue_80012360(u8 cmd, s32 *args, s32 result, u8 *flag) {
     s32 n;
     CdCommand *c;
 
@@ -29,7 +29,7 @@ s32 Cd_Queue_80012360(u8 cmd, s32 *args, s32 arg2, u8 *flag) {
             ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[3] = args[2];
         }
     }
-    D_800E3950_cd.q[D_800E3950_cd.head].result = arg2;
+    D_800E3950_cd.q[D_800E3950_cd.head].result = result;
     D_800E3950_cd.q[D_800E3950_cd.head].flag = flag;
     D_800E3950_cd.head = (D_800E3950_cd.head + 1) % 16;
     if (flag != 0) {

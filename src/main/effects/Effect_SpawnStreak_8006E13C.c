@@ -10,7 +10,7 @@ extern u16 D_800AE9D0_rand1;
 extern void Effect_AddStreak_8006E0B4(Vec3s *pos, s32 arg1);
 
 // Spawns one D_800BAF60_streaks streak at a scattered point (pattern 0 or 1). Called by Effect_UpdateStreaks_8006E220 (Spike pushed) and Monkey_UpdateSpeed_8003B9E0 (skid).
-void Effect_SpawnStreak_8006E13C(Vec3s *pos, s32 arg1, s32 pattern) {
+void Effect_SpawnStreak_8006E13C(Vec3s *pos, s32 vel, s32 pattern) {
     Vec3s pt;
 
     switch (pattern) {
@@ -29,5 +29,5 @@ void Effect_SpawnStreak_8006E13C(Vec3s *pos, s32 arg1, s32 pattern) {
         pt.z = pos->z + (((D_800AE9D0_rand1 >> 8) & 0x7F) - 0x3F);
         break;
     }
-    Effect_AddStreak_8006E0B4(&pt, arg1);
+    Effect_AddStreak_8006E0B4(&pt, vel);
 }

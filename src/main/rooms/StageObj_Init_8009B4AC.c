@@ -35,7 +35,7 @@ extern StageObj *Mem_BumpAlloc_8008C298(s32);
 extern void Model_Bind_80015AE0(void *, void *);
 extern void Model_BindRigid_80015D30(void *, void *);
 
-void StageObj_Init_8009B4AC(void *data, s32 arg1) {
+void StageObj_Init_8009B4AC(void *data, s32 kind) {
     UnkHeader *hdr = data;
     StageObj *o;
 
@@ -72,7 +72,7 @@ void StageObj_Init_8009B4AC(void *data, s32 arg1) {
         D_800B4E80_boatRiddenCb = D_80140AFC_icicleCaveBoatRidden;
         break;
     }
-    if (arg1 == 1) {
+    if (kind == 1) {
         Model_BindRigid_80015D30(o->extra.subModel, (u32 *)hdr + hdr->subModelOfs);
         o->hp = 6;
     }

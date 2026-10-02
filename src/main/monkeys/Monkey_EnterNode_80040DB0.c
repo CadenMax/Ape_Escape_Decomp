@@ -16,9 +16,9 @@ extern void Monkey_StartRandomInPlace_80036404(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
 s32 Monkey_EnterNode_80040DB0(s16 node) {
-    s16 sp10;
-    s16 sp12;
-    s16 sp14;
+    s16 zako;
+    s16 bone;
+    s16 vertex;
     s16 ret;
     Monkey *m;
     Monkey *m2;
@@ -57,7 +57,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         Gimmick_Signal_8005B8A0(2, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x400) {
-        Monkey_NodeAttachment_80034B94(node, &sp10, &sp12, &sp14);
+        Monkey_NodeAttachment_80034B94(node, &zako, &bone, &vertex);
         Monkey_SetAction_80033240(0x29);
         ret = 1;
     }

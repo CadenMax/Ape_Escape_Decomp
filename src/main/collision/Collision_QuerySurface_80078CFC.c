@@ -35,7 +35,7 @@ extern s32 Collision_MemoIsNew_800723E0(s32, void *);
 extern void Collision_MemoAdd_80072394(s32, void *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
-s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
+s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
     s16 *q = (s16 *)0x1F8003F0;
     s32 *d = (s32 *)0x1F800114;
     s32 *r = (s32 *)0x1F800124;
@@ -46,7 +46,7 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
     u16 k2;
     s32 mode;
 
-    mode = arg0 >> 16;
+    mode = queryCode >> 16;
     res = -1;
     D_800B2194_collisionPos[0] = pos[0];
     D_800B2194_collisionPos[1] = pos[1];
@@ -112,7 +112,7 @@ s32 Collision_QuerySurface_80078CFC(u32 arg0, s32 *pos, s16 *hit) {
             if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
                 *hit = mode;
                 Collision_MemoAdd_80072394(2, &g->roomObjs[i]);
-                D_800B219C_collisionObj->contact = arg0;
+                D_800B219C_collisionObj->contact = queryCode;
                 g->roomObjs[i] = *D_800B219C_collisionObj;
             }
             if (res == 10) {

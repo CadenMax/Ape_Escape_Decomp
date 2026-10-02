@@ -3,8 +3,8 @@
 
 void Ski_AddRumbleLarge_80123688(s16, s16);
 
-void Ski_RacerRumbleLarge_8011708C(SkiRacer *racer, s16 arg1, s16 arg2) {
+void Ski_RacerRumbleLarge_8011708C(SkiRacer *racer, s16 idx, s16 val) {
     if (!(racer->flags & 0x100)) {
-        Ski_AddRumbleLarge_80123688(arg1, arg2);
+        Ski_AddRumbleLarge_80123688(idx, val);
     }
 }

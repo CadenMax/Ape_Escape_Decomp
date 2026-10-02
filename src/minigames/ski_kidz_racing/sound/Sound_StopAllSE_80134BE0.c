@@ -7,13 +7,13 @@ extern SndSeq D_8017EBB8_sndSeqs[];
 extern SndVoice D_8017DB30_sndVoices[];
 extern SpuRegs *D_8017EBB4_spuRegs;
 
-void Sound_StopAllSE_80134BE0(s32 arg0) {
+void Sound_StopAllSE_80134BE0(s32 clear) {
     u8 i;
     SndSeq *p;
     SndVoice *q;
 
     p = D_8017EBB8_sndSeqs;
-    if (Snd_WaitTickIdle_80132B44(arg0) != 0) {
+    if (Snd_WaitTickIdle_80132B44(clear) != 0) {
         return;
     }
 
@@ -21,7 +21,7 @@ void Sound_StopAllSE_80134BE0(s32 arg0) {
         q = &D_8017DB30_sndVoices[i];
         if (q->isSE != 0) {
             q->released = 1;
-            if ((s16)arg0 != 0) {
+            if ((s16)clear != 0) {
                 D_8017EBB4_spuRegs->voice[i].adsr1 = 0;
                 D_8017EBB4_spuRegs->voice[i].adsr2 = 0;
             }

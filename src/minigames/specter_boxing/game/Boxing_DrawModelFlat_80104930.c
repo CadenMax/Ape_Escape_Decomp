@@ -15,7 +15,7 @@ extern void func_8011CCD8(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
 // No caller. Like Boxing_DrawModel_80104818 but with no depth bias: every vertex gets Z 0, so the whole model goes into one OT slot.
-void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 arg2) {
+void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 ot) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -41,5 +41,5 @@ void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 arg2) {
         gte_stsxy(out);
         *z = 0;
     }
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, arg2);
+    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
 }

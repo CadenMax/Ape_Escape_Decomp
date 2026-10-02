@@ -8,11 +8,11 @@ extern s8 D_800F526B_gadgetButtonCross;
 
 extern s32 Gadget_SaveLoadout_8007CA38(s32);
 
-s32 Gadget_PresetForRoom_8007B024(s32 arg0) {
+s32 Gadget_PresetForRoom_8007B024(s32 heldGadget) {
     s32 ret;
 
-    ret = arg0;
-    Gadget_SaveLoadout_8007CA38(arg0);
+    ret = heldGadget;
+    Gadget_SaveLoadout_8007CA38(heldGadget);
     D_800F51E0_gadgets.buttons[0] = -1;
     D_800F51E0_gadgets.buttons[1] = -1;
     D_800F51E0_gadgets.buttons[2] = -1;

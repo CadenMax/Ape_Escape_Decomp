@@ -40,7 +40,7 @@ extern void MemCard_FormatNumber_80137C9C(s32, u8 *);
 extern void MemCard_NameEntryInit_8013B570(void);
 
 // Sets the file-screen state D_8013AF7E_state; the message shown for each state is in docs/memory-card.md.
-s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
+s32 MemCard_SetState_8013784C(s32 state, s32 fileListMode) {
     s32 i;
     s32 j;
     s16 v;
@@ -52,7 +52,7 @@ s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
     switch (state) {
     case 1:
         j = 1;
-        D_8013AF78_fileListMode = arg1;
+        D_8013AF78_fileListMode = fileListMode;
         D_8013AF7C_choosingSlot = 0;
         for (i = 4; i >= 0; i--) {
             D_8013B010_actionEnabled[i] = j;
@@ -61,7 +61,7 @@ s32 MemCard_SetState_8013784C(s32 state, s32 arg1) {
             D_8013B010_actionEnabled[4] = -1;
             D_8013B010_actionEnabled[3] = -1;
             D_8013B010_actionEnabled[1] = -1;
-        } else if (D_8013AF92_caller == 0x23 || arg1 == 2) {
+        } else if (D_8013AF92_caller == 0x23 || fileListMode == 2) {
             D_8013B010_actionEnabled[4] = -1;
             D_8013B010_actionEnabled[3] = -1;
             D_8013B010_actionEnabled[2] = -1;

@@ -22,25 +22,25 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-s32 Gimmick_FallToGround_80091678(UnkA80091678 *arg0, UnkB80091678 *arg1) {
+s32 Gimmick_FallToGround_80091678(UnkA80091678 *obj, UnkB80091678 *entry) {
     s32 groundY;
     s32 model;
 
-    D_800EC410_game.floorIgnoreObj = arg1->roomObj;
-    groundY = Ground_GetHeight_80043420(arg0->x, arg0->y + arg1->fallSpeed + 8, arg0->z);
-    if (groundY < arg0->y + arg1->fallSpeed + 8) {
-        arg1->fallSpeed = 0;
-        model = arg0->model;
-        arg0->y = groundY;
+    D_800EC410_game.floorIgnoreObj = entry->roomObj;
+    groundY = Ground_GetHeight_80043420(obj->x, obj->y + entry->fallSpeed + 8, obj->z);
+    if (groundY < obj->y + entry->fallSpeed + 8) {
+        entry->fallSpeed = 0;
+        model = obj->model;
+        obj->y = groundY;
         if (model >= 0) {
             D_800B4E24_roomModels[model].posY = groundY;
         }
     } else {
-        arg1->fallSpeed += 8;
-        model = arg0->model;
-        arg0->y += arg1->fallSpeed;
+        entry->fallSpeed += 8;
+        model = obj->model;
+        obj->y += entry->fallSpeed;
         if (model >= 0) {
-            D_800B4E24_roomModels[model].posY += arg1->fallSpeed;
+            D_800B4E24_roomModels[model].posY += entry->fallSpeed;
         }
     }
     return 0;

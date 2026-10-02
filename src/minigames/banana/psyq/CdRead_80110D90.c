@@ -25,10 +25,10 @@ extern s32 CdStatus_8010DE30(void);
 extern s32 CdControlB_8010E24C(s32, s32, s32);
 extern s32 LibCd_cd_read_retry_80110B0C(s32);
 
-s32 CdRead_80110D90(s32 arg0, s32 arg1, s32 arg2) {
+s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode) {
     volatile Struct80117A2C *p;
     volatile Struct80117A2C *q = &D_80117A2C_cdReadState;
-    q->mode = arg2;
+    q->mode = mode;
     switch (q->mode & 0x30) {
     case 0:
         q->sectorWords = 0x200;
@@ -42,8 +42,8 @@ s32 CdRead_80110D90(s32 arg0, s32 arg1, s32 arg2) {
     }
     p = &D_80117A2C_cdReadState;
     p->mode |= 0x20;
-    p->buf = arg1;
-    p->sectors = arg0;
+    p->buf = buf;
+    p->sectors = sectors;
     p->oldSyncCb = CdSyncCallback_8010DFB4(0);
     p->oldReadyCb = CdReadyCallback_8010DFC8(0);
     if (p->readMode & 1) {

@@ -8,7 +8,7 @@ typedef struct SubA {
 
 extern void Effect_DrawGlow_8006AC50(void *, s32, s32);
 
-void ZakoAI_Type42_DrawGlow_801404A4(Zako *z, s32 arg1) {
+void ZakoAI_Type42_DrawGlow_801404A4(Zako *z, s32 flag) {
     u16 pos[3];
     SubA *p;
 
@@ -16,5 +16,5 @@ void ZakoAI_Type42_DrawGlow_801404A4(Zako *z, s32 arg1) {
     pos[0] = z->posX;
     pos[1] = p->y + 0xF0;
     pos[2] = z->posZ;
-    Effect_DrawGlow_8006AC50(pos, 2, arg1 != 0);
+    Effect_DrawGlow_8006AC50(pos, 2, flag != 0);
 }

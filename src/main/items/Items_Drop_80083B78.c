@@ -13,7 +13,7 @@ extern s32 Items_RollAmmoDrop_8008380C(void);
 extern s32 Items_RollLifeDrop_80083860(void);
 extern void Items_Spawn_80083914(s32, void *, s32, s32);
 
-void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
+void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode) {
     u8 cum[5];
     s32 count;
     s32 i;
@@ -70,6 +70,6 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 arg2, s32 mode) {
         }
     }
     for (; count > 0; count--) {
-        Items_Spawn_80083914(kind, pos, arg2, -1);
+        Items_Spawn_80083914(kind, pos, spawnMode, -1);
     }
 }

@@ -25,7 +25,7 @@ typedef struct Scratch17DB4 {
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 // Model_Draw_80017CF4 with emit flags 6 (scratch +0x3F4) and clut offset clut (scratch +0x3C4, added into each textured prim's clut word). Callers: Monkey_Draw (lampTex + variant), Capture_Draw, Title_DrawScene, MessageObj_DrawAll_80071A58.
-void Model_DrawWithClut_80017DB4(void *ot, void *arg1, UnkA17DB4 *mdl, s32 clut) {
+void Model_DrawWithClut_80017DB4(void *ot, void *verts, UnkA17DB4 *mdl, s32 clut) {
     Scratch17DB4 *s;
     CVECTOR *src;
     void *p;
@@ -47,5 +47,5 @@ void Model_DrawWithClut_80017DB4(void *ot, void *arg1, UnkA17DB4 *mdl, s32 clut)
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
-    Model_EmitPrims_800180D8(ot, p, arg1, n);
+    Model_EmitPrims_800180D8(ot, p, verts, n);
 }

@@ -12,8 +12,8 @@ extern Boss2Shard D_80144C18_shards[80];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(void *arg0) {
-    SrcPos *src = (SrcPos *)arg0;
+void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(void *pos) {
+    SrcPos *src = (SrcPos *)pos;
     s32 i;
     u16 x;
     u16 y;

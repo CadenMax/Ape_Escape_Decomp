@@ -28,7 +28,7 @@ extern s16 Snd_GetDmaBusy_801331F8(void);
 
 void Snd_Init_80132B98(void) {
     SndCtl *ctl;
-    Struct101134 sp10;
+    Struct101134 buf;
     u16 *p;
     void *tmp;
     u16 i;
@@ -36,7 +36,7 @@ void Snd_Init_80132B98(void) {
 
     ctl = &D_801806C0_sndCtl;
     p = (u16 *)0x1F801C00;
-    sp10 = D_80101134_spuDummyBlock;
+    buf = D_80101134_spuDummyBlock;
     for (i = 0; i < 0x100; i++) {
         p[i] = 0;
     }
@@ -64,7 +64,7 @@ void Snd_Init_80132B98(void) {
     D_8017EBB4_spuRegs->ctrl = 0xC000;
     Snd_SpinDelay_8012EFB0(2);
 
-    Snd_QueueSpuWrite_80133004(&sp10, 0x1010, 0x10);
+    Snd_QueueSpuWrite_80133004(&buf, 0x1010, 0x10);
     while (Snd_GetDmaBusy_801331F8() != 0) {
         ;
     }

@@ -31,7 +31,7 @@ extern void func_800A3800();
 
 // Starts a looping sound and returns its handle (error text: "Sound Loop Table
 // Get Error ADD"). Monkey_Draw uses it for sound 0x602D; Sound_StopLoop ends it.
-s32 Sound_StartLoop_8008839C(s32 arg0, s32 sound, s32 arg2) {
+s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
     s16 *tbl;
     SoundEntry8 *base;
     SoundEntry8 *p;
@@ -49,14 +49,14 @@ s32 Sound_StartLoop_8008839C(s32 arg0, s32 sound, s32 arg2) {
             func_800A3800(D_800A635C_strSndLoopGetErrorAdd, idx);
             return -1;
         }
-        if (arg0 == 0) {
+        if (quietStart == 0) {
             handle = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
         } else {
             handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, 1, 1, 0x1000);
         }
         if (handle >= 0) {
             obj->id = sound;
-            obj->rangeOrMonkey = arg2;
+            obj->rangeOrMonkey = rangeOrMonkey;
             obj->handle = handle;
             obj->playing = 1;
             return handle;

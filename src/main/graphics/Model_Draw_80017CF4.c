@@ -26,7 +26,7 @@ extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
 // Lights the model's vertex colours (GTE colour calc into the scratchpad) and
 // emits its polygons into ordering table `ot` via Model_EmitPrims.
-void Model_Draw_80017CF4(void *ot, void *arg1, UnkA17CF4 *mdl) {
+void Model_Draw_80017CF4(void *ot, void *verts, UnkA17CF4 *mdl) {
     Scratch17CF4 *s;
     CVECTOR *src;
     void *p;
@@ -48,5 +48,5 @@ void Model_Draw_80017CF4(void *ot, void *arg1, UnkA17CF4 *mdl) {
     s->emitFlags = 2;
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
-    Model_EmitPrims_800180D8(ot, p, arg1, n);
+    Model_EmitPrims_800180D8(ot, p, verts, n);
 }

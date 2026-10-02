@@ -12,7 +12,7 @@ extern StructBAF60 D_800BAF60_streaks[];
 extern u8 D_800B1C21_streakNext;
 
 // Fills the next D_800BAF60_streaks entry (type 6) with a position and three bytes. Called by Effect_SpawnStreak_8006E13C.
-void Effect_AddStreak_8006E0B4(s16 *pos, s16 *arg1) {
+void Effect_AddStreak_8006E0B4(s16 *pos, s16 *vel) {
     s32 i = D_800B1C21_streakNext;
 
     do {
@@ -21,9 +21,9 @@ void Effect_AddStreak_8006E0B4(s16 *pos, s16 *arg1) {
         D_800BAF60_streaks[i].y = pos[1];
     } while (0);
     D_800BAF60_streaks[i].z = pos[2];
-    D_800BAF60_streaks[i].dx = arg1[0];
-    D_800BAF60_streaks[i].dy = arg1[1];
-    D_800BAF60_streaks[i].dz = arg1[2];
+    D_800BAF60_streaks[i].dx = vel[0];
+    D_800BAF60_streaks[i].dy = vel[1];
+    D_800BAF60_streaks[i].dz = vel[2];
     i = (i + 1) % 8;
     D_800B1C21_streakNext = i;
 }

@@ -34,7 +34,7 @@ extern s32 D_8012CF04_sparkSpreadMatrixB[];
 extern s32 Boxing_Rand_80111D38(void);
 extern void func_8011CB08(void *, SVECTOR *, void *);
 
-static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
+static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
     Part *p;
     Tex16 *tex;
     u8 c;
@@ -63,7 +63,7 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     p->scale = 0;
     p->tex = tex;
     c = D_8012CEC4_particleLife[type];
-    p->size = arg4;
+    p->size = size;
     p->life = c;
     return p;
 }

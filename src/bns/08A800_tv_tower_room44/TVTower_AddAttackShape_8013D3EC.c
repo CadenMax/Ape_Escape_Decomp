@@ -10,10 +10,10 @@ typedef struct Obj {
     s32 moveZ;                          // CollisionShape.moveZ (not used here)
     s32 unk18;
     s32 unk1C;
-    s16 radius;                         // CollisionShape.radius (the arg2 radius)
+    s16 radius;                         // CollisionShape.radius (the radius parameter)
     s16 height;                         // CollisionShape.height (not written here)
     s16 unk24;
-    s16 flags;                          // CollisionShape.flags (arg4)
+    s16 flags;                          // CollisionShape.flags (the collFlags parameter)
 } Obj;
 
 typedef struct Emitter {
@@ -27,7 +27,7 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
+void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 arg3, s16 collFlags) {
     s32 dx;
     s32 dz;
     Obj *obj;
@@ -44,9 +44,9 @@ void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 arg1, s32 arg2, s16 arg3, 
         obj->x = em->x;
         em->obj->y = em->y;
         em->obj->z = em->z;
-        em->obj->radius = arg2;
+        em->obj->radius = radius;
         em->obj->unk24 = arg3 | 1;
-        em->obj->flags = arg4;
-        Collision_Set_80071EA4(7, em->obj, arg1);
+        em->obj->flags = collFlags;
+        Collision_Set_80071EA4(7, em->obj, owner);
     }
 }

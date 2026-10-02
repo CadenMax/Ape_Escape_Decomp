@@ -6,12 +6,12 @@ extern u8 *D_8013C5B4_work;
 extern u8 *D_8013C5B8;
 
 void Cutscene_AllocWork_80137DA0(void) {
-    s32 sp10;
-    s32 sp14;
+    s32 vertCount;
+    s32 colourCount;
     u8 *work;
 
-    Cutscene_GetMaxCounts_80139930(&sp10, &sp14);
-    work = Mem_Smalloc_8008C17C((sp10 * 8) + (sp14 * 4));
+    Cutscene_GetMaxCounts_80139930(&vertCount, &colourCount);
+    work = Mem_Smalloc_8008C17C((vertCount * 8) + (colourCount * 4));
     D_8013C5B4_work = work;
-    D_8013C5B8 = work + (sp14 * 4);
+    D_8013C5B8 = work + (colourCount * 4);
 }

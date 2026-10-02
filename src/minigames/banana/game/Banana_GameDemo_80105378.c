@@ -38,7 +38,7 @@ extern void Banana_DancerAnimate_801042A8(Sub250 *);
 extern void Banana_DancerDraw_80102BCC(Sub250 *, s32);
 extern void Banana_BgDraw_80102268(Obj *, s32);
 
-void Banana_GameDemo_80105378(Obj *o, PadInfo *pad, s32 arg2) {
+void Banana_GameDemo_80105378(Obj *o, PadInfo *pad, s32 disp) {
     if (pad->held & 0x800) {
         o->state = 1;
         o->subState = 0;
@@ -56,8 +56,8 @@ void Banana_GameDemo_80105378(Obj *o, PadInfo *pad, s32 arg2) {
     Banana_DancerAnimate_801042A8(&o->sub[0]);
     Banana_DancerAnimate_801042A8(&o->sub[1]);
     Banana_DancerAnimate_801042A8(&o->sub[2]);
-    Banana_DancerDraw_80102BCC(&o->sub[0], arg2);
-    Banana_DancerDraw_80102BCC(&o->sub[1], arg2);
-    Banana_DancerDraw_80102BCC(&o->sub[2], arg2);
-    Banana_BgDraw_80102268(o, arg2);
+    Banana_DancerDraw_80102BCC(&o->sub[0], disp);
+    Banana_DancerDraw_80102BCC(&o->sub[1], disp);
+    Banana_DancerDraw_80102BCC(&o->sub[2], disp);
+    Banana_BgDraw_80102268(o, disp);
 }

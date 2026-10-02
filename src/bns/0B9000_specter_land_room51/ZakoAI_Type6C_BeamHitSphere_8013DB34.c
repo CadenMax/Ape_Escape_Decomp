@@ -27,7 +27,7 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 arg1, s32 radius, s16 arg3) {
+void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s16 collFlags) {
     s32 dx;
     s32 dz;
     Obj *obj;
@@ -46,7 +46,7 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 arg1, s32 radius, s16
         em->obj->z = em->z;
         em->obj->radius = radius;
         em->obj->unk24 = 1;
-        em->obj->flags = arg3;
-        Collision_Set_80071EA4(7, em->obj, arg1);
+        em->obj->flags = collFlags;
+        Collision_Set_80071EA4(7, em->obj, owner);
     }
 }

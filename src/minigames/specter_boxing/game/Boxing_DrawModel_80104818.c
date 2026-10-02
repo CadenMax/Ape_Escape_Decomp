@@ -37,7 +37,7 @@ extern void func_8011CCA8(void *);
 extern void func_8011CCD8(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
-void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 arg3) {
+void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -51,7 +51,7 @@ void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 arg3) {
     func_8011CCD8(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
-    bias = (s16)arg3; bias -= 0x800;
+    bias = (s16)depthBias; bias -= 0x800;
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
     n = m->vertCount;
     gte_ldv0(v);

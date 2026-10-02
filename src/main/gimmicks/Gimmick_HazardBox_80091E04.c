@@ -28,20 +28,20 @@ extern void func_80030200(SVECTOR *, SVECTOR *);
 extern Effect *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Effect *, s32);
 
-s32 Gimmick_HazardBox_80091E04(s16 arg0, Box *box, s16 arg2) {
+s32 Gimmick_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
     SVECTOR dir;
     VECTOR pos;
     Effect *fx;
     s16 mode;
     s32 size;
 
-    mode = arg0;
+    mode = dirMode;
     if (box->x - box->sizeX < D_800EC2A0_player.posX && D_800EC2A0_player.posX < box->x + box->sizeX &&
         box->y > D_800EC2A0_player.posY && box->y - box->sizeY < D_800EC2A0_player.posY &&
         box->z - box->sizeZ < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < box->z + box->sizeZ) {
-        if (arg0 == 5) {
+        if (dirMode == 5) {
             mode = D_800EC2A0_player.posX < box->x;
-        } else if (arg0 == 6) {
+        } else if (dirMode == 6) {
             if (D_800EC2A0_player.posZ < box->z) {
                 mode = 3;
             } else {
@@ -51,7 +51,7 @@ s32 Gimmick_HazardBox_80091E04(s16 arg0, Box *box, s16 arg2) {
         pos.vx = D_800EC2A0_player.posX;
         pos.vy = D_800EC2A0_player.posY;
         pos.vz = D_800EC2A0_player.posZ;
-        size = arg2;
+        size = radius;
         dir.vz = 0;
         dir.vy = 0;
         dir.vx = 0;

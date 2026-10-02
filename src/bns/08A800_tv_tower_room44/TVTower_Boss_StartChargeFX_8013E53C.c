@@ -16,7 +16,7 @@ typedef struct Vec3s {
 extern TVBossStreak D_80144370_chargeStreaks[];
 extern u16 D_800AE9D0_rand1;
 
-void TVTower_Boss_StartChargeFX_8013E53C(Entity *pos, s32 arg1) {
+void TVTower_Boss_StartChargeFX_8013E53C(Entity *pos, s32 color) {
     Vec3s d;
     TVBossStreak *p;
     s32 i;
@@ -27,7 +27,7 @@ void TVTower_Boss_StartChargeFX_8013E53C(Entity *pos, s32 arg1) {
     life = 0x10;
     for (; i >= 0; i--, p++) {
         p->life = life;
-        p->color = arg1;
+        p->color = color;
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         p->asEffect = (D_800AE9D0_rand1 >> 8) & 1;
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;

@@ -52,7 +52,7 @@ extern void RCCar_Remove_8009954C(void);
 extern void Player_Damage_8005E720(s32);
 
 s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2) {
-    ScratchB *spB = (ScratchB *)0x1F8003F0;
+    ScratchB *groundInfo = (ScratchB *)0x1F8003F0;
     ScratchA *spA = (ScratchA *)0x1F8000F0;
     Vec3s pos;
     s32 ground;
@@ -81,8 +81,8 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
         shape->moveY = D_800B2198_collisionPrev->moveY;
         if (ownerType == 1) {
             surface = 0;
-            if (spB->source == ownerType) {
-                surface = spB->shape & 0xFF;
+            if (groundInfo->source == ownerType) {
+                surface = groundInfo->shape & 0xFF;
             }
             if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&

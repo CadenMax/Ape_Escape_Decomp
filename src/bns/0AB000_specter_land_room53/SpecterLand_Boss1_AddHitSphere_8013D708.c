@@ -24,7 +24,7 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *part, s32 arg1, s16 arg2) {
+void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *part, s32 owner, s16 radius) {
     s32 dx;
     s32 dz;
     Obj *obj;
@@ -41,9 +41,9 @@ void SpecterLand_Boss1_AddHitSphere_8013D708(Thing *part, s32 arg1, s16 arg2) {
         part->obj->x = part->x;
         part->obj->y = part->y;
         part->obj->z = part->z;
-        part->obj->radius = arg2;
+        part->obj->radius = radius;
         part->obj->unk24 = 1;
         part->obj->flags = 0x200;
-        Collision_Set_80071EA4(7, part->obj, arg1);
+        Collision_Set_80071EA4(7, part->obj, owner);
     }
 }

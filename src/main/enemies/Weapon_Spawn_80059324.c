@@ -63,7 +63,7 @@ extern void Projectile_SetTrail_80084C44(Fx *, s32);
 extern void Projectile_SetHitEffect_80084D48(Fx *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
-s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
+s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
     SVECTOR v;
     MATRIX m;
     SVECTOR t;
@@ -100,7 +100,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 arg1, s32 type, s32 param) {
         }
         e->timer = 0;
         e->shape = 0;
-        e->owner = arg1;
+        e->owner = owner;
         e->x = pos->vx;
         e->y = pos->vy;
         e->z = pos->vz;

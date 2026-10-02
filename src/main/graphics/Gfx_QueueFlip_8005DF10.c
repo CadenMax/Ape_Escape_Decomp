@@ -13,11 +13,11 @@ extern Struct800B9880 D_800B9880_vsyncFlip;
 
 extern void Gfx_WaitFlip_8005DEBC(void);
 
-void Gfx_QueueFlip_8005DF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Gfx_QueueFlip_8005DF10(s32 drawEnv, s32 dispEnv, s32 ot, s32 ot2) {
     Gfx_WaitFlip_8005DEBC();
-    D_800B9880_vsyncFlip.drawEnv = arg0;
-    D_800B9880_vsyncFlip.dispEnv = arg1;
-    D_800B9880_vsyncFlip.ot = arg2;
-    D_800B9880_vsyncFlip.ot2 = arg3;
+    D_800B9880_vsyncFlip.drawEnv = drawEnv;
+    D_800B9880_vsyncFlip.dispEnv = dispEnv;
+    D_800B9880_vsyncFlip.ot = ot;
+    D_800B9880_vsyncFlip.ot2 = ot2;
     D_800B9880_vsyncFlip.pending = 1;
 }

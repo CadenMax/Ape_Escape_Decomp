@@ -97,15 +97,15 @@ s16 func_80134064(s16 a) {
     return ret;
 }
 
-void func_801340D0(s16 arg0, s16 arg1) {
-    if (arg0 != 0) {
-        if (arg1 != 0) {
+void func_801340D0(s16 on, s16 cd) {
+    if (on != 0) {
+        if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl |= 1;
         } else {
             D_8017EBB4_spuRegs->ctrl |= 2;
         }
     } else {
-        if (arg1 != 0) {
+        if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl &= ~1;
         } else {
             D_8017EBB4_spuRegs->ctrl &= ~2;
@@ -113,15 +113,15 @@ void func_801340D0(s16 arg0, s16 arg1) {
     }
 }
 
-void func_8013415C(s16 arg0, s16 arg1) {
-    if (arg0 != 0) {
-        if (arg1 != 0) {
+void func_8013415C(s16 on, s16 cd) {
+    if (on != 0) {
+        if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl |= 4;
         } else {
             D_8017EBB4_spuRegs->ctrl |= 8;
         }
     } else {
-        if (arg1 != 0) {
+        if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl &= ~4;
         } else {
             D_8017EBB4_spuRegs->ctrl &= ~8;

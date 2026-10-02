@@ -11,7 +11,7 @@ extern void Effect_SpawnSmoke_8006D5A8(void *);
 extern void Camera_Shake_80048A20(s32);
 extern void TVTower_AddAttackShape_8013D3EC(TVBossGroundWave *, void *, s32, s32, s32);
 
-void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
+void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
     SVECTOR v;
     TVBossGroundWave *p;
     s32 i;
@@ -64,11 +64,11 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *arg0) {
                 Sound_PlaySE_800878D0(0x95);
             }
             p->x -= 0x280;
-            TVTower_AddAttackShape_8013D3EC(p, arg0, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC(p, owner, 0x100, 0x200, 0x200);
             p->x += 0x280;
-            TVTower_AddAttackShape_8013D3EC(p, arg0, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC(p, owner, 0x100, 0x200, 0x200);
             p->x += 0x280;
-            TVTower_AddAttackShape_8013D3EC(p, arg0, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC(p, owner, 0x100, 0x200, 0x200);
             p->x -= 0x280;
             break;
         }

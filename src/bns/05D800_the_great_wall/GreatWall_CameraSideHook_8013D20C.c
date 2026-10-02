@@ -30,7 +30,7 @@ extern void func_800308B0(s32, MATRIX *);
 extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseEye_80047484(MyActor *, s32, s32, s32);
 
-void GreatWall_CameraSideHook_8013D20C(MyActor *arg0) {
+void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
     UVec *sp = (UVec *)0x1F800000;
     UVec pos;
     SVECTOR dir;
@@ -40,7 +40,7 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *arg0) {
     sp[2].vx = D_800EC2A0_player.posX;
     sp[2].vy = D_800EC2A0_player.posY;
     sp[2].vz = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(arg0, 2, &pos);
+    Camera_GetAimPoint_8004B914(cam, 2, &pos);
     dir.vy = 0;
     dir.vx = sp[2].vz - pos.vz;
     dir.vz = pos.vx - sp[2].vx;
@@ -55,6 +55,6 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *arg0) {
     sp[1].vz = sp[2].vz + ((dir.vz * radius) >> 12);
     sp[0].vx = sp[2].vx - ((dir.vx * radius) >> 12);
     sp[0].vz = sp[2].vz - ((dir.vz * radius) >> 12);
-    Camera_EaseAt_80047578(arg0, 2, 0x10, 2);
-    Camera_EaseEye_80047484(arg0, 2, 0x10, 2);
+    Camera_EaseAt_80047578(cam, 2, 0x10, 2);
+    Camera_EaseEye_80047484(cam, 2, 0x10, 2);
 }

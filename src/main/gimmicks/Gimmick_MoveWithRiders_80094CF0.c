@@ -13,16 +13,16 @@ extern Game D_800EC410_game;
 extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
 extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
 
-s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 arg1, s16 arg2, s16 arg3) {
+s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 deltaX, s16 deltaY, s16 deltaZ) {
     SpawnEntry *e;
     RoomObj *obj;
     s16 dx;
     s16 dy;
     s16 dz;
 
-    dx = arg1;
-    dy = arg2;
-    dz = arg3;
+    dx = deltaX;
+    dy = deltaY;
+    dz = deltaZ;
 
     if (idx < 0) {
         return 0;
@@ -32,17 +32,17 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 arg1, s16 arg2, s16 arg3) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     if (RoomObj_ContainsPoint_800909FC(obj, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
-        D_800EC2A0_player.posX += arg1;
-        D_800EC2A0_player.posY += arg2;
-        D_800EC2A0_player.posZ += arg3;
-        Camera_MoveCurrent_800476B0(arg1, arg2, arg3);
+        D_800EC2A0_player.posX += deltaX;
+        D_800EC2A0_player.posY += deltaY;
+        D_800EC2A0_player.posZ += deltaZ;
+        Camera_MoveCurrent_800476B0(deltaX, deltaY, deltaZ);
     }
 
     if (D_800F5AE0_rcCar.active != 0) {
         if (RoomObj_ContainsPoint_800909FC(obj, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
-            D_800F5AE0_rcCar.posX += arg1;
-            D_800F5AE0_rcCar.posY += arg2;
-            D_800F5AE0_rcCar.posZ += arg3;
+            D_800F5AE0_rcCar.posX += deltaX;
+            D_800F5AE0_rcCar.posY += deltaY;
+            D_800F5AE0_rcCar.posZ += deltaZ;
         }
     }
 

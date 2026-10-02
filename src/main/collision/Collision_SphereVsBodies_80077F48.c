@@ -10,7 +10,7 @@ extern s32 Collision_GetCenter_80077C88(s16 type, CollisionShape *src, s16 *dst)
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
-s32 Collision_SphereVsBodies_80077F48(s32 arg0, CollisionNode *body) {
+s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body) {
     CollisionNode *node;
     CollisionShape *obj;
     s16 *pos;

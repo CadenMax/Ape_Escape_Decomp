@@ -28,7 +28,7 @@ extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void SpecterLand_EmitModelTinted_8013D4E0(Buffer *, MATRIX *, Actor *, s32);
 
-s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *arg1, s32 tint) {
+s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *scale, s32 tint) {
     SVECTOR pos;
     s32 screen;
     s32 flags;
@@ -49,7 +49,7 @@ s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *arg1, s32 tint) {
         return 1;
     }
     Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
-    func_80030E80(actor->boneMats, arg1);
+    func_80030E80(actor->boneMats, scale);
     Model_PoseBones_800157A0(actor, 3);
     Model_ProjectVerts_80016A80(actor);
     SpecterLand_EmitModelTinted_8013D4E0((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, actor, tint);

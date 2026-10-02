@@ -8,7 +8,7 @@ typedef struct {
 
 extern void func_8010D7F0(s32 *);
 
-void Banana_DispAddPrim_8010141C(Obj *obj, s32 arg1, s32 idx) {
+void Banana_DispAddPrim_8010141C(Obj *obj, s32 prim, s32 idx) {
     func_8010D7F0(&obj->curOt[idx]);
 }
 

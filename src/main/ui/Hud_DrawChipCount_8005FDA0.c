@@ -33,7 +33,7 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     Vec4h pos;
     Vec4h sp18;
     Vec4h rot;
-    Unk800A5AF0 sp28;
+    Unk800A5AF0 scale;
     s32 timer;
     s32 sec;
     s32 tens;
@@ -85,8 +85,8 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     *(s32 *)0x1F8003C8 = 2;
     rot.vy = D_800EC410_game.frame << 5;
     sp18 = rot;
-    sp28 = D_800A5AF0_itemCountModelScale;
-    Model_DrawScreen_800207D4(&D_800F4DE0_itemModel15, &pos, &sp18, &sp28);
+    scale = D_800A5AF0_itemCountModelScale;
+    Model_DrawScreen_800207D4(&D_800F4DE0_itemModel15, &pos, &sp18, &scale);
     D_800F4E70_hudPanels.chipTimer = timer;
     return 0;
 }

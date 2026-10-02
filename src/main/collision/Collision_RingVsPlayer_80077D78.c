@@ -9,7 +9,7 @@ extern void Collision_GetCenter_80077C88(s16, CollisionShape *, s16 *);
 extern s32 func_80098400(void);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
-s32 Collision_RingVsPlayer_80077D78(s32 arg0, CollisionNode *ring) {
+s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
     CollisionNode *node;
     CollisionShape *obj;
     s16 *pos;

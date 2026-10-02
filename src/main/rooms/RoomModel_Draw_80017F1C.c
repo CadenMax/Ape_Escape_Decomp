@@ -33,7 +33,7 @@ extern void Model_EmitPrims_800180D8(void *, u8 *, void *);
 
 // SWC2 RGB2 through a register operand, no memory clobber
 
-void RoomModel_Draw_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
+void RoomModel_Draw_80017F1C(void *ot, void *verts, Model *m, s32 emitFlags) {
     Scratch *s;
     ModelHdr *h;
     u8 *prims;
@@ -48,7 +48,7 @@ void RoomModel_Draw_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
     prims = m->prims;
     h = m->hdr;
     s = (Scratch *)0x1F800000;
-    ((Scratch *)0x1F800000)->unk3F4 = arg3;
+    ((Scratch *)0x1F800000)->unk3F4 = emitFlags;
     s->unk3C6 = 0;
     s->unk3C4 = 0;
     if (h->flags & 0x100000) {
@@ -94,5 +94,5 @@ void RoomModel_Draw_80017F1C(void *arg0, void *arg1, Model *m, s32 arg3) {
         }
         }
     }
-    Model_EmitPrims_800180D8(arg0, prims, arg1);
+    Model_EmitPrims_800180D8(ot, prims, verts);
 }

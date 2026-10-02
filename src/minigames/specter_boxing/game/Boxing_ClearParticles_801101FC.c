@@ -37,7 +37,7 @@ void Boxing_ClearParticles_801101FC(void) {
     }
 }
 
-Part *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
+Part *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 size) {
     Part *p;
     Tex16 *tex;
     u8 c;
@@ -66,7 +66,7 @@ Part *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 arg4) {
     p->scale = 0;
     p->tex = tex;
     c = D_8012CEC4_particleLife[type];
-    p->size = arg4;
+    p->size = size;
     p->life = c;
     return p;
 }

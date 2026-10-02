@@ -24,7 +24,7 @@ extern void Model_PoseBones_800157A0(TVBossActor *, s32);
 extern void Model_ProjectVerts_80016A80(TVBossActor *);
 extern void TVTower_EmitModelTinted_8013D290(Buffer *, MATRIX *, TVBossActor *, s32);
 
-s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *arg1, s32 tint, s32 arg3) {
+s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s32 arg3) {
     SVECTOR pos;
     s32 screen;
     s32 flags;
@@ -46,7 +46,7 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *arg1, s32 tint, s3
     }
     if (arg3 == 0) {
         Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
-        func_80030E80(actor->boneMats, arg1);
+        func_80030E80(actor->boneMats, scale);
         Model_PoseBones_800157A0(actor, 3);
     } else {
         TVBossActor *other = &D_80143D70_bossActors;
@@ -54,7 +54,7 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *arg1, s32 tint, s3
         func_80030710(other->roll, (MATRIX *)0x1F800018);
         Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
         func_8002FF70(actor->boneMats, (MATRIX *)0x1F800018, actor->boneMats);
-        func_80030E80(actor->boneMats, arg1);
+        func_80030E80(actor->boneMats, scale);
         Model_PoseBones_800157A0(other, 3);
         Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[0]);
         Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[1]);

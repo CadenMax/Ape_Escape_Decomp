@@ -15,7 +15,7 @@ extern char D_800A635C_strSndLoopGetErrorAdd[];
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8();
 extern void func_800A3800(char *, s32);
 
-s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 arg1, s32 arg2) {
+s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, s32 posPtr) {
     UnkStruct8008850C *p;
     s32 id;
 
@@ -28,7 +28,7 @@ s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 arg1, s32 arg2) {
     p->handle = -1;
     p->playing = 0;
     p->id = sound;
-    p->rangeOrMonkey = arg1;
-    p->posPtr = arg2;
+    p->rangeOrMonkey = rangeOrMonkey;
+    p->posPtr = posPtr;
     return p->slot;
 }

@@ -42,12 +42,12 @@ extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void func_800A3820(void *, s32, s32);
 extern void func_80030E80(MATRIX *, VECTOR *);
 
-void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 arg3) {
+void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 poseMat, Unk9A654 *dir, s32 angle) {
     SVECTOR pos;
     MATRIX m;
     VECTOR scale;
     VECTOR tmp;
-    SVECTOR sp58;
+    SVECTOR flag;
     u32 *entry;
     s32 x;
     s32 y;
@@ -56,14 +56,14 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 ar
     entry = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     Model_ProjectRigid_800161E0((UnkArg80039E70 *)&D_800EC140_radarModel, (UnkE9D20 *)mat, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (UnkArg80039E70 *)&D_800EC140_radarModel);
-    func_8002FB20(arg1);
-    func_8002FB50(arg1);
-    func_80031250(D_800EC140_radarModel.verts + 0x140, &pos, &sp58);
+    func_8002FB20(poseMat);
+    func_8002FB50(poseMat);
+    func_80031250(D_800EC140_radarModel.verts + 0x140, &pos, &flag);
     Matrix_Identity_8004639C(&m);
     m.t[0] = 4;
     m.t[1] = 0x80;
     m.t[2] = 4;
-    func_80030A50(arg3, &m);
+    func_80030A50(angle, &m);
     func_800308B0(0x400, &m);
     func_8002FF70(mat, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
@@ -72,7 +72,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 arg1, Unk9A654 *dir, s32 ar
     m.t[0] = 4;
     m.t[1] = 0x80;
     m.t[2] = -0x40;
-    func_80030A50(arg3, &m);
+    func_80030A50(angle, &m);
     func_800308B0(-0x400, &m);
     func_8002FF70(mat, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[13], (UnkE9D20 *)&m, D_800E7DC0_projVerts);

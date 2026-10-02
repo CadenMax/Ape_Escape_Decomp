@@ -29,7 +29,7 @@ extern s16 Snd_PlaySEEx_800A3298(s32, s32, s32, s32, s32, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern void func_800A3800();
 
-s32 Sound_PlayLooped_800879B8(s32 arg0, s32 sound) {
+s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
     s16 *tbl;
     SoundEntry *base;
     SoundEntry *p;
@@ -47,7 +47,7 @@ s32 Sound_PlayLooped_800879B8(s32 arg0, s32 sound) {
     if (id < 0) {
         return -1;
     }
-    if (arg0 == 0) {
+    if (quietStart == 0) {
         handle = Snd_PlaySE_800A3238(id, p->prog, p->key);
     } else {
         handle = Snd_PlaySEEx_800A3298(id, p->prog, p->key, 1, 1, 0x1000);
@@ -66,7 +66,7 @@ s32 Sound_PlayLooped_800879B8(s32 arg0, s32 sound) {
         e->id = sound;
         e->handle = handle;
         e->playing = 1;
-        e->quietStart = arg0;
+        e->quietStart = quietStart;
     }
     return handle;
 }

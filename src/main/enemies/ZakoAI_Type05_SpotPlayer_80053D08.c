@@ -11,11 +11,11 @@ extern s16 func_8002FC40(s16);
 extern s16 func_8002FB70(s16);
 
 // ZakoAI type 0x05: if the player is inside the home area enter state 2 (arg1) or state 3 facing the player; SE 0x6F/0x63
-s32 ZakoAI_Type05_SpotPlayer_80053D08(Zako *z, s32 arg1) {
+s32 ZakoAI_Type05_SpotPlayer_80053D08(Zako *z, s32 delayCharge) {
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->areaRadius) != 0) {
         return 0;
     }
-    if (arg1 != 0) {
+    if (delayCharge != 0) {
         z->state = 2;
         z->anim = 5;
         z->animFrame = z->animTable[10];
