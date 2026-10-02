@@ -18,8 +18,8 @@ typedef struct SubB4 {
     s32 y;
     s32 z;
     s32 unk0C[5];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // 0x20 CollisionShape.radius
+    s16 height;                         // 0x22 CollisionShape.height
 } SubB4;
 
 extern u8 D_800E78A5_zakoAreaDisp;
@@ -51,6 +51,6 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
         center.x = out->x;
         center.y = out->y;
         center.z = out->z;
-        Zako_DebugDrawBox_800590EC(&center, out->unk20, out->unk22);
+        Zako_DebugDrawBox_800590EC(&center, out->radius, out->height);
     }
 }

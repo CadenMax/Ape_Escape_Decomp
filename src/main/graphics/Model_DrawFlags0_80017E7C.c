@@ -8,15 +8,15 @@ typedef struct {
 typedef struct {
     ModelHdr *hdr;
     u32 *colors;
-    s32 unk8;
+    s32 prims;                          // polygon list
 } Model;
 
 typedef struct {
     u8 pad0[0x3C4];
-    u16 unk3C4;
-    u16 unk3C6;
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
+    u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
     u8 pad1[0x2C];
-    u8 unk3F4;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 extern void Model_EmitPrims_800180D8(void *arg0, s32 arg1, MATRIX *arg2);
@@ -30,11 +30,11 @@ void Model_DrawFlags0_80017E7C(void *ot, MATRIX *mtx, Model *model) {
     s32 n;
     s32 prims;
 
-    prims = model->unk8;
+    prims = model->prims;
     scr = (Scratch *)0x1F800000;
-    scr->unk3F4 = 0;
-    scr->unk3C6 = 0;
-    scr->unk3C4 = 0;
+    scr->emitFlags = 0;
+    scr->uvOffset = 0;
+    scr->clutOffset = 0;
 
     n = model->hdr->count;
     src = model->colors;

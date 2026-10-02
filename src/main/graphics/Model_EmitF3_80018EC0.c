@@ -31,8 +31,8 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[0x3CC - 0x3C4];
     DVECTOR sxy[3];
     u8 pad3D8[4];
@@ -40,7 +40,7 @@ typedef struct {
     s32 opz;
     u8 pad3E4[8];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 extern u8 *D_800EC414_gamePrim;
@@ -117,7 +117,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
         gte_stotz_m(&s->otz);
         if (s->opz < 0) goto skip;
         if (s->otz < 0x1B) goto skip;
-        if (!(s->flags & 1) && s->otz - s->near > 0x100) {
+        if (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100) {
         skip:
             p += 0x10;
             continue;
@@ -126,7 +126,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
             s->otz = 0xFBF;
         }
         b = (u32)ot;
-        if (!(s->flags & 1)) {
+        if (!(s->emitFlags & 1)) {
             b += s->otz << 2;
         }
         {
@@ -135,7 +135,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
             setaddr24m(b, (u32)prim << 8);
             setaddr24m(prim, t);
         }
-        x0 = ((s->otz - s->near) * s->scale) >> 12;
+        x0 = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = x0;
         gte_ldrgb_m(&s->cols[p[0xC]]);
         w1 = x0 >= 0;

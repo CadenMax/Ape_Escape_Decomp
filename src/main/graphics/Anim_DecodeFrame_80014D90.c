@@ -2,16 +2,16 @@
 
 typedef struct UnkA {
     s32 unk0; // 0x00
-    u16 unk4; // 0x04
+    u16 boneCount;                      // bone count (bone records, boneAngles, matrices)
     u16 unk6; // 0x06
 } UnkA;
 
 typedef struct UnkB {
     s32 unk0; // 0x00
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
+    s16 x;                              // bone offset x (root bone written from the frame's translation word)
+    s16 y;                              // bone offset y (root bone written from the frame's translation word)
+    s16 z;                              // bone offset z (root bone written from the frame's translation word)
+    s16 parent;                         // parent bone index
 } UnkB;
 
 typedef struct Packed {
@@ -21,16 +21,16 @@ typedef struct Packed {
 } Packed;
 
 typedef struct MainStruct {
-    UnkA *unk0; // 0x00
-    s32 unk04; // 0x04
-    s32 unk08; // 0x08
-    UnkB *unk0C; // 0x0C
-    s32 unk10; // 0x10
-    s32 unk14; // 0x14
-    Packed *unk18; // 0x18
+    UnkA *model;                        // model header (bone count at +4)
+    s32 colours;                        // header + 0xC: CVECTOR colours lit by Model_Draw
+    s32 prims;                          // polygon list walked by Model_EmitPrims
+    UnkB *bones;                        // bone records (12 bytes: vertex count/start, x, y, z, parent)
+    s32 verts;                          // vertex array (8 bytes per vertex; 16 for Model_BindWide)
+    s32 boneMats;                       // MATRIX * per bone (D_800E9D20_boneMats)
+    Packed *animData;                   // animation frames
     s32 unk1C[16]; // 0x1C
-    u16 unk5C; // 0x5C
-    u16 unk5E; // 0x5E
+    u16 animFrame;                      // current animation frame
+    u16 state;                          // Player.state (all callers pass &D_800EC2A0_player); unused here
 } MainStruct;
 
 extern SVECTOR D_800F4BF0_boneAngles[];
@@ -40,14 +40,14 @@ void Anim_DecodeFrame_80014D90(MainStruct *anim) {
     s32 i;
     u16 count;
 
-    count = anim->unk0->unk4;
-    p = anim->unk18 + (count + 2) * anim->unk5C;
+    count = anim->model->boneCount;
+    p = anim->animData + (count + 2) * anim->animFrame;
     for (i = 0; i < count; i++) {
         D_800F4BF0_boneAngles[i].vx = p[i + 2].x * 4;
         D_800F4BF0_boneAngles[i].vy = p[i + 2].y * 4;
         D_800F4BF0_boneAngles[i].vz = p[i + 2].z * 4;
     }
-    anim->unk0C->unk4 = p[1].x;
-    anim->unk0C->unk8 = p[1].z;
-    anim->unk0C->unk6 = p[1].y;
+    anim->bones->x = p[1].x;
+    anim->bones->z = p[1].z;
+    anim->bones->y = p[1].y;
 }

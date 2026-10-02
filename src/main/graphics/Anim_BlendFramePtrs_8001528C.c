@@ -9,21 +9,21 @@ typedef struct Packed {
 typedef struct Header {
     s16 unk0;
     s16 unk2;
-    u16 unk4;
+    u16 boneCount;                      // bone count (bone records, boneAngles, matrices)
 } Header;
 
 typedef struct Frame {
     s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 x;                              // bone offset x (root bone written from the frame's translation word)
+    s16 y;                              // bone offset y (root bone written from the frame's translation word)
+    s16 z;                              // bone offset z (root bone written from the frame's translation word)
 } Frame;
 
 typedef struct MainStruct {
-    Header *unk0;
-    s32 unk4;
-    s32 unk8;
-    Frame *unkC;
+    Header *model;                      // model header (bone count at +4)
+    s32 colours;                        // header + 0xC: CVECTOR colours lit by Model_Draw
+    s32 prims;                          // polygon list walked by Model_EmitPrims
+    Frame *bones;                       // bone records (12 bytes: vertex count/start, x, y, z, parent)
 } MainStruct;
 
 extern SVECTOR D_800F4BF0_boneAngles[];
@@ -34,7 +34,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 
     s32 a;
     s32 b;
 
-    count = anim->unk0->unk4;
+    count = anim->model->boneCount;
     for (i = 0; i < count; i++) {
         a = p1[i + 2].x * 4;
         b = p2[i + 2].x * 4;
@@ -64,7 +64,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 
         D_800F4BF0_boneAngles[i].vz = (a * (0x1000 - t) + b * t) / 0x1000;
     }
 
-    anim->unkC->unk4 = (p1[1].x * (0x1000 - t) + p2[1].x * t) / 0x1000;
-    anim->unkC->unk8 = (p1[1].z * (0x1000 - t) + p2[1].z * t) / 0x1000;
-    anim->unkC->unk6 = (p1[1].y * (0x1000 - t) + p2[1].y * t) / 0x1000;
+    anim->bones->x = (p1[1].x * (0x1000 - t) + p2[1].x * t) / 0x1000;
+    anim->bones->z = (p1[1].z * (0x1000 - t) + p2[1].z * t) / 0x1000;
+    anim->bones->y = (p1[1].y * (0x1000 - t) + p2[1].y * t) / 0x1000;
 }

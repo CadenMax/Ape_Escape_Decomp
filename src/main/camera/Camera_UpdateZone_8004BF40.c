@@ -4,9 +4,9 @@
 #include "camera.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 vx;                             // SVECTOR vx (local copy of SVECTOR)
+    s16 vy;                             // SVECTOR vy (local copy of SVECTOR)
+    s16 vz;                             // SVECTOR vz (local copy of SVECTOR)
     s16 unk6;
 } Vec4s;
 
@@ -35,9 +35,9 @@ void Camera_UpdateZone_8004BF40(void) {
     u16 flags;
 
     func_800A3820(&pos, 0, 8);
-    pos.unk0 = D_800EC2A0_player.posX;
-    pos.unk2 = D_800EC2A0_player.posY - 0x80;
-    pos.unk4 = D_800EC2A0_player.posZ;
+    pos.vx = D_800EC2A0_player.posX;
+    pos.vy = D_800EC2A0_player.posY - 0x80;
+    pos.vz = D_800EC2A0_player.posZ;
     probe = pos;
     nodes = D_800E6990_cameraCtl.zones;
     if (D_800E6990_cameraCtl.zoneDelay != 0) {

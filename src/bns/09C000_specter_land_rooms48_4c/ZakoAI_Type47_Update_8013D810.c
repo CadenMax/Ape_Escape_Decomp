@@ -4,8 +4,8 @@
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } Entry;
 
 extern Game D_800EC410_game;
@@ -42,7 +42,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         a->posY = a->homeY + 0x32;
         Zako_InitOrbit_80055F3C(a, 0x12);
         a->anim = 1;
-        a->animFrame = ((Entry *)a->animTable)[1].unk0;
+        a->animFrame = ((Entry *)a->animTable)[1].start;
         a->flags.w |= 8;
     }
     func_80058154(a, a->radius);
@@ -53,7 +53,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
                     a->anim = 0;
-                    a->animFrame = ((Entry *)a->animTable)[0].unk0;
+                    a->animFrame = ((Entry *)a->animTable)[0].start;
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                     Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2_rand2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
                 }
@@ -74,7 +74,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         Obj_ApplyVelocity_80055510(a);
         if (Zako_PopHitResult_8005830C(a, 0) != 6) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
-            if (a->animFrame == ((Entry *)a->animTable)[a->anim].unk0) {
+            if (a->animFrame == ((Entry *)a->animTable)[a->anim].start) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 if ((D_800AE9D0_rand1 >> 8) & 1) {
                     Obj_PlaySE_80055424(a, 0x70);
@@ -95,7 +95,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             a->anim = 1;
             a->velY = 0;
             a->posY = a->homeY + 0x32;
-            a->animFrame = ((Entry *)a->animTable)[1].unk0;
+            a->animFrame = ((Entry *)a->animTable)[1].start;
             break;
         }
         Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x12);

@@ -29,7 +29,7 @@ void Cutscene_CmdDrawBonedScaledClut_80138DDC(Struct80138DDC *cmd, u16 *packet) 
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = bones;
     Cutscene_SetBoneMatrices_801397B8(bones, obj, 1);
-    D_8013C5C8_drawParams.unk0 = 0;
+    D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = *packet << 6;
     D_8013C5C8_drawParams.emitFlags = 2;
     D_8013C5C8_drawParams.unk6 = 0;

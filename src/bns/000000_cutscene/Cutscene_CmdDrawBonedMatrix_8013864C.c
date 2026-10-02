@@ -25,7 +25,7 @@ void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_CopyBoneMatrices_80139888(args, obj);
-    D_8013C5C8_drawParams.unk0 = 0;
+    D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 2;
     D_8013C5C8_drawParams.unk6 = 0;

@@ -1,13 +1,13 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 unk0, state;
+    s16 type, state;                    // 0x00 SpawnEntry.type
     u8 pad4[4];
     s16 index;
 } Object;
 
 typedef struct {
-    s16 unk0, state;
+    s16 type, state;                    // 0x00 SpawnEntry.type
     u8 pad4[20];
 } Entry;
 

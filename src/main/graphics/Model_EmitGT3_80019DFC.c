@@ -10,9 +10,9 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
-    u16 clut;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
     u8 ci[4];
     DVECTOR sxy[3];
@@ -22,7 +22,7 @@ typedef struct {
     u8 pad3E4[4];
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 mode;
     u16 tpage;
 } Scratch;
@@ -114,7 +114,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         w_ = *(u32 *)p;
         tp_ = *(u16 *)(p + 0x12);
         *(u32 *)s->w0 = w_;
-        nr = s->near << 2;
+        nr = s->fogStart << 2;
         s->tpage = tp_;
         }
         gte_ReadSZ123(x0, zb, zc);
@@ -127,14 +127,14 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         gte_ldsz2r(zb);
         if (zc < 0) zc = 0;
         gte_ldsz3r(zc);
-        if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->flags) & 1)) {
+        if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
             s->mode = 0;
         } else if ((fl & 4) || (s->w0[3] & 2) || !s->w0[2]) {
             s->mode = 1;
         } else {
             s->mode = 3;
         }
-        if (!(s->flags & 1) && s->near < s->otz && s->mode == 0) {
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
         skip:
             p += 0x1C;
             continue;
@@ -144,7 +144,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             s->otz = 0xFBF;
         }
         if (s->mode != 0) {
-            if (!(s->flags & 4)) {
+            if (!(s->emitFlags & 4)) {
                 x0 = s->w0[3];
                 if (!(x0 & 2)) {
                     s->w0[3] = x0 | 2;
@@ -182,7 +182,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             gte_strgb_m(prim + 0x1C);
             {
             u32 tp_, c_, w_, u_, u2_, j_, k_;
-            c_ = s->clut;
+            c_ = s->clutOffset;
             w_ = *(u32 *)(p + 0xC);
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
@@ -244,7 +244,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             prim[7] = s->w0[3];
             {
             u32 tp_, c_, w_, u_, u2_, j_, k_;
-            c_ = s->clut;
+            c_ = s->clutOffset;
             w_ = *(u32 *)(p + 0xC);
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
@@ -258,7 +258,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             *(u16 *)(prim + 0x24) = u2_;
             }
             b = (u32)ot;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 b += s->otz << 2;
             }
             {

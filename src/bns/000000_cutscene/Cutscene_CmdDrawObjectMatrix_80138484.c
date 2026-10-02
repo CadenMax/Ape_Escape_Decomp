@@ -38,7 +38,7 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     D_8013C5C0_lastDrawCmd.args = args;
     func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
     RoomModel_Project_8001610C(obj, &mtx, &D_800E7DC0_projVerts);
-    D_8013C5C8_drawParams.unk0 = 0;
+    D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;

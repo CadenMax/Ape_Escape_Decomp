@@ -5,17 +5,17 @@
 #include "camera.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 eyeTargetX;                     // eye x target
+    u16 eyeTargetY;                     // eye y target
+    u16 eyeTargetZ;                     // eye z target
     u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
+    u16 atTargetX;                      // look-at x target
+    u16 atTargetY;                      // look-at y target
+    u16 atTargetZ;                      // look-at z target
     u16 unkE;
-    u16 unk10;
+    u16 focusX;                         // scratchpad focus (start of the SVECTOR)
     u8 pad12[8];
-    u16 unk1A;
+    u16 posY;                           // focus object's position y (s16): Player.posY (Camera_FocusSpike), or the radar target's posY, +0x180 when its height is negative (Camera_FocusRadarTarget)
 } Scratch;
 
 extern CameraCtl D_800E6990_cameraCtl;
@@ -48,9 +48,9 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         D_800E6990_cameraCtl.lookMode = 0;
     }
     if (D_800E6990_cameraCtl.curType != 2) {
-        Camera_PlaceBehindSpike_80048D30(actor, &sp->unk10, actor->dist);
-        actor->at.vy = sp->unk1A - 0x12C;
-        actor->eye.vy = sp->unk1A - 0x12C;
+        Camera_PlaceBehindSpike_80048D30(actor, &sp->focusX, actor->dist);
+        actor->at.vy = sp->posY - 0x12C;
+        actor->eye.vy = sp->posY - 0x12C;
         actor->dist = (actor->dist + 0xE00) / 8;
         return;
     }
@@ -76,11 +76,11 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 
     temp = D_800EC2A0_player.posX + D_800EC2A0_player.dir.vx / 2;
     actor->at.vx = temp;
-    sp->unk8 = temp;
+    sp->atTargetX = temp;
 
     temp = D_800EC2A0_player.posZ + D_800EC2A0_player.dir.vz / 2;
     actor->at.vz = temp;
-    sp->unkC = temp;
+    sp->atTargetZ = temp;
 
     pitch = actor->at.vy + D_800E53E0_pad.stick.b[3] * 2;
     if (D_800E53E0_pad.held & 0x1000) {
@@ -89,27 +89,27 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     if (D_800E53E0_pad.held & 0x4000) {
         pitch -= 0x100;
     }
-    sp->unkA = pitch;
+    sp->atTargetY = pitch;
 
     limit = actor->eye.vy + 0x400;
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
         limit = actor->eye.vy + 0x734;
     }
-    if (limit < (s16)sp->unkA) {
-        sp->unkA = limit;
+    if (limit < (s16)sp->atTargetY) {
+        sp->atTargetY = limit;
     }
-    if ((s16)sp->unkA < actor->eye.vy - 0xABC) {
-        sp->unkA = actor->eye.vy - 0xABC;
+    if ((s16)sp->atTargetY < actor->eye.vy - 0xABC) {
+        sp->atTargetY = actor->eye.vy - 0xABC;
     }
 
-    sp->unk0 = D_800EC2A0_player.posX;
-    sp->unk2 = D_800EC2A0_player.posY + (yOfs - 0xC8);
-    sp->unk4 = D_800EC2A0_player.posZ;
+    sp->eyeTargetX = D_800EC2A0_player.posX;
+    sp->eyeTargetY = D_800EC2A0_player.posY + (yOfs - 0xC8);
+    sp->eyeTargetZ = D_800EC2A0_player.posZ;
     Camera_EaseAt_80047578(actor, 4, 3, 4);
     Camera_EaseEye_80047484(actor, 4, 3, 4);
 
     D_800E6990_cameraCtl.unk33 = 0;
-    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->unk10, 0x333);
+    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], &sp->focusX, 0x333);
 
     if (D_800EC410_game.playerMode == 1) {
         Camera_CallStageObjHook_8004B5B0(2, actor);

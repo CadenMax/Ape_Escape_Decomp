@@ -3,9 +3,9 @@
 #include "game.h"
 
 typedef struct Unk80141F6C {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
 } Unk80141F6C;
 
@@ -20,7 +20,7 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
     s32 state;
 
     if (D_800EC410_game.gameMode != 0x13) {
-        state = self->unk2;
+        state = self->state;
         if (state != 4) {
             if (state >= 5) {
                 return 0;
@@ -35,7 +35,7 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
                 if (D_800EC2A0_player.posZ < -0x13FF) {
                     return 0;
                 }
-                self->unk2 = 4;
+                self->state = 4;
                 self->unk6 = 0;
                 Sound_SetBGMVolume_80086488(2, 0x28);
                 func_8009B890(4);
@@ -45,7 +45,7 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
             if (Cutscene_IsActive_8009B880() != 0) {
                 return 0;
             }
-            self->unk2 = 5;
+            self->state = 5;
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }

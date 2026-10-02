@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct SubEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } SubEntry;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -13,7 +13,7 @@ extern s32 Zako_AddHitSphere_8005815C(s32, s32, s16, s16, s32, s32, s32);
 void ZakoAI_Type18_AttackHit_8013ED00(Zako *z, s32 arg1) {
     s32 frame;
 
-    frame = z->animFrame - ((SubEntry *)z->animTable)[z->anim].unk0;
+    frame = z->animFrame - ((SubEntry *)z->animTable)[z->anim].start;
     if (frame == 0x2A) {
         Obj_PlaySE_80055424(z, 0x1A);
     }

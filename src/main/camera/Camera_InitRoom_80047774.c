@@ -4,14 +4,14 @@
 
 typedef struct {
     u16 magic;
-    u8 unk2;
+    u8 magic2;                          // 0x4D 'M': with magic 0x4143 the header starts "CAM"
     u8 pad3;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
+    u16 zoneCount;                      // number of CameraZones
+    u16 seqCamCount;                    // number of sequence cameras
+    u16 eventCamCount;                  // number of event cameras
+    u16 seqCamsOfs;                     // byte offset of the sequence cameras from the header
+    u16 eventCamsOfs;                   // byte offset of the event cameras from the header
+    u16 dataOfs;                        // byte offset of the data script list (u16 count, then entries)
 } Hdr;
 
 extern CameraCtl D_800E6990_cameraCtl;
@@ -87,7 +87,7 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.tblBase = (s32)D_800EC410_game.cameraTable;
     base = (u8 *)hdr;
     D_800E6990_cameraCtl.tblList = (CameraScriptRef *)((s32)D_800EC410_game.cameraTable + 8);
-    if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->unk2 == 0x4D) {
+    if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->magic2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
         hdr = &D_800AF200_defaultCameraData;
@@ -95,7 +95,7 @@ void Camera_InitRoom_80047774(void) {
     //  Keep the count load before the entries store and publish the count last.
     // The scopes preserve GCC 2.8.1's register weights and scheduling boundaries.
     D_800E6990_cameraCtl.zoneCount = ({
-        u16 count = hdr->unk4;
+        u16 count = hdr->zoneCount;
         CameraZone *entries = (CameraZone *)(base + 0x10);
         do {
             do {
@@ -114,12 +114,12 @@ void Camera_InitRoom_80047774(void) {
         } while (0);
         count;
     });
-    D_800E6990_cameraCtl.dataBase = (u16 *)(base + hdr->unkE);
+    D_800E6990_cameraCtl.dataBase = (u16 *)(base + hdr->dataOfs);
     D_800E6990_cameraCtl.dataList = (CameraScriptRef *)(D_800E6990_cameraCtl.dataBase + 4);
-    D_800E6990_cameraCtl.eventCamCount = hdr->unk8;
-    D_800E6990_cameraCtl.eventCams = (u8 *)D_800EC410_game.cameraData + hdr->unkC;
-    D_800E6990_cameraCtl.seqCamCount = hdr->unk6;
-    D_800E6990_cameraCtl.seqCams = (u8 *)D_800EC410_game.cameraData + hdr->unkA;
+    D_800E6990_cameraCtl.eventCamCount = hdr->eventCamCount;
+    D_800E6990_cameraCtl.eventCams = (u8 *)D_800EC410_game.cameraData + hdr->eventCamsOfs;
+    D_800E6990_cameraCtl.seqCamCount = hdr->seqCamCount;
+    D_800E6990_cameraCtl.seqCams = (u8 *)D_800EC410_game.cameraData + hdr->seqCamsOfs;
     ent = D_800E6990_cameraCtl.zones;
     cnt = D_800E6990_cameraCtl.dataBase;
     list = D_800E6990_cameraCtl.dataList;

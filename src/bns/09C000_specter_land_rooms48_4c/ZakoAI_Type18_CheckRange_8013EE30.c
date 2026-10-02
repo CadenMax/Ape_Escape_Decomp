@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad0[8];
-    u16 unk8;
+    u16 anim2Start;                     // animTable[2].start
 } Anim;
 
 extern Player D_800EC2A0_player;
@@ -25,7 +25,7 @@ void ZakoAI_Type18_CheckRange_8013EE30(Zako *z, Zako *arg1) {
     if (z->state != 6 && d < near) {
         z->state = 6;
         z->anim = 2;
-        z->animFrame = ((Anim *)z->animTable)->unk8;
+        z->animFrame = ((Anim *)z->animTable)->anim2Start;
         z->flags.w &= ~1;
         z->flags.w &= ~0x10000;
     }

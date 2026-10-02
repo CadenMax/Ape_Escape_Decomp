@@ -25,8 +25,8 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
     u8 ci[4];
     DVECTOR sxy[3];
@@ -36,7 +36,7 @@ typedef struct {
     u8 pad3E4[4];
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 typedef struct {
@@ -123,7 +123,7 @@ loop:
         gte_stotz_m(&s->otz);
         if (s->opz < 0) goto skip;
         if (s->otz < 0x1B) goto skip;
-        if (!(s->flags & 1) && s->otz - s->near > 0x100) {
+        if (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100) {
         skip:
             p++;
             goto test;
@@ -136,7 +136,7 @@ loop:
         gte_ldrgb0_m(&s->cols[y0]);
         gte_ldrgb1_m(&s->cols[c1]);
         gte_ldrgb2_m(&s->cols[c2]);
-        if (!(s->flags & 4) && s->near < s->otz) {
+        if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
             s->w0[3] |= 2;
             s->w0[2] &= 0x60;
         }
@@ -144,13 +144,13 @@ loop:
             s->otz = 0xFBF;
         }
         b = (u32)ot0;
-        if (!(s->flags & 1)) {
+        if (!(s->emitFlags & 1)) {
             b += s->otz << 2;
         }
         t = getaddr24(b);
         setaddr24m(b, (u32)prim << 8);
         setaddr24m(cp - 7, t);
-        mn = ((s->otz - s->near) * s->scale) >> 12;
+        mn = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = mn;
         if (mn >= 0) {
             if (mn < 0x1001) {
@@ -162,7 +162,7 @@ loop:
             x0 = 0;
         }
         s->otz = x0;
-        if (s->scale != 0) {
+        if (s->fogScale != 0) {
             gte_lddp(x0);
             gte_dpct();
         }

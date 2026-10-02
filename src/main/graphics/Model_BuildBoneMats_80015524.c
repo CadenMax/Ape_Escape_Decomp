@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[4];
-    u16 unk4;
+    u16 boneCount;                      // bone count (bone records, boneAngles, matrices)
 } ModelHdr;
 
 typedef struct {
@@ -14,19 +14,19 @@ typedef struct {
 } Bone;
 
 typedef struct {
-    ModelHdr *unk0;
+    ModelHdr *model;                    // model header (bone count at +4)
     u8 pad4[8];
-    Bone *unkC;
+    Bone *bones;                        // bone records (12 bytes: vertex count/start, x, y, z, parent)
     u8 pad10[4];
-    MATRIX *unk14;
+    MATRIX *boneMats;                   // MATRIX * per bone (D_800E9D20_boneMats)
     u8 pad18[4];
-    u16 unk1C;
-    u16 unk1E;
-    u16 unk20;
+    u16 rootTransX;                     // root-bone translation (poseMats[1].t)
+    u16 rootTransY;                     // root-bone translation (poseMats[1].t)
+    u16 rootTransZ;                     // root-bone translation (poseMats[1].t)
     u8 pad22[2];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // position (bone 0 matrix translation)
+    s32 posY;                           // position (bone 0 matrix translation)
+    s32 posZ;                           // position (bone 0 matrix translation)
 } Model;
 
 extern MATRIX D_800F47F0_poseMats[];
@@ -43,19 +43,19 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
     Bone *c;
     s32 i;
 
-    m = mdl->unk14;
-    n = mdl->unk0->unk4;
+    m = mdl->boneMats;
+    n = mdl->model->boneCount;
     if (flags & 4) {
-        m->t[0] += mdl->unk24;
-        m->t[1] += mdl->unk28;
-        m->t[2] += mdl->unk2C;
+        m->t[0] += mdl->posX;
+        m->t[1] += mdl->posY;
+        m->t[2] += mdl->posZ;
     } else {
-        m->t[0] = mdl->unk24;
-        m->t[1] = mdl->unk28;
-        m->t[2] = mdl->unk2C;
+        m->t[0] = mdl->posX;
+        m->t[1] = mdl->posY;
+        m->t[2] = mdl->posZ;
     }
     if (flags & 2) {
-        b = mdl->unkC;
+        b = mdl->bones;
         D_800F47F0_poseMats[0] = *m;
         for (i = 0; i < n; i++) {
             func_8002FCE0(&D_800F4BF0_boneAngles[i], &D_800F47F0_poseMats[i + 1]);
@@ -65,12 +65,12 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
             func_8002FF70(&D_800F47F0_poseMats[b->parent], &D_800F47F0_poseMats[i + 1], &D_800F47F0_poseMats[i + 1]);
             b++;
         }
-        mdl->unk1C = D_800F47F0_poseMats[1].t[0];
-        mdl->unk1E = D_800F47F0_poseMats[1].t[1];
-        mdl->unk20 = D_800F47F0_poseMats[1].t[2];
+        mdl->rootTransX = D_800F47F0_poseMats[1].t[0];
+        mdl->rootTransY = D_800F47F0_poseMats[1].t[1];
+        mdl->rootTransZ = D_800F47F0_poseMats[1].t[2];
     }
     if (flags & 1) {
-        c = mdl->unkC;
+        c = mdl->bones;
         func_8002FF70(&D_800E7980_viewMatrix, m, m);
         for (i = 0; i < n; i++) {
             func_8002FCE0(&D_800F4BF0_boneAngles[i], &m[i + 1]);

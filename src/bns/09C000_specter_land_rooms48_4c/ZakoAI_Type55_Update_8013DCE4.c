@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } AnimFrame;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -27,7 +27,7 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
             Zako_FacePathPoint_8005868C(z, 1);
         }
         z->anim = 2;
-        z->animFrame = ((AnimFrame *)z->animTable)[2].unk0;
+        z->animFrame = ((AnimFrame *)z->animTable)[2].start;
         z->flags.w |= 8;
     }
     func_80058154(z, z->radius);
@@ -53,17 +53,17 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
     z->monkeySignal = 0;
     if (z->state == 2) {
         anim = z->anim;
-        if (z->animFrame >= ((AnimFrame *)z->animTable)[anim].unk2) {
+        if (z->animFrame >= ((AnimFrame *)z->animTable)[anim].end) {
             switch (anim) {
             case 1:
             case 3:
                 z->state = 1;
                 z->anim = 2;
-                z->animFrame = ((AnimFrame *)z->animTable)[2].unk0;
+                z->animFrame = ((AnimFrame *)z->animTable)[2].start;
                 break;
             case 4:
                 z->anim = 1;
-                z->animFrame = ((AnimFrame *)z->animTable)[1].unk0;
+                z->animFrame = ((AnimFrame *)z->animTable)[1].start;
                 break;
             }
         }

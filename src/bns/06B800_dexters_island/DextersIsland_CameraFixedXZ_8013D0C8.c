@@ -3,20 +3,20 @@
 
 typedef struct Unk8013D0C8 {
     u8 unk0[0xA]; // 0x00
-    u16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    u16 unkE; // 0x0E
+    u16 eyeX;                           // 0x0A CameraActor.eye.vx
+    s16 eyeY;                           // 0x0C CameraActor.eye.vy
+    u16 eyeZ;                           // 0x0E CameraActor.eye.vz
     s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 unk16; // 0x16
+    s16 atX;                            // 0x12 CameraActor.at.vx
+    s16 atY;                            // 0x14 CameraActor.at.vy
+    s16 atZ;                            // 0x16 CameraActor.at.vz
 } Unk8013D0C8;
 
 typedef struct Struct800E6E94 {
     u8 unk0[0x28]; // 0x00
-    s32 unk28; // 0x28
+    s32 posY;                           // 0x28 Zako.posY
     u8 unk2C[0xB4]; // 0x2C
-    u32 unkE0; // 0xE0
+    u32 flags;                          // 0xE0 Zako.flags (bit 4 = active)
 } Struct800E6E94;
 
 typedef struct ScratchVec {
@@ -52,29 +52,29 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
 
     func_80030200(rel, rel);
 
-    cam->unk14 = (cam->unk14 * 7 + (cam->unkC + (rel[1] + 0xA3E) / 2)) / 8;
+    cam->atY = (cam->atY * 7 + (cam->eyeY + (rel[1] + 0xA3E) / 2)) / 8;
 
-    if (((p->unkE0 >> 4) & 1) && (D_80142A60_type71CamFlag != 0)) {
-        temp = cam->unkC * 3 - 0x320;
-        cam->unkC = (temp + p->unk28) / 4;
-        if (cam->unkC < -0x1156) {
-            cam->unkC = -0x1156;
+    if (((p->flags >> 4) & 1) && (D_80142A60_type71CamFlag != 0)) {
+        temp = cam->eyeY * 3 - 0x320;
+        cam->eyeY = (temp + p->posY) / 4;
+        if (cam->eyeY < -0x1156) {
+            cam->eyeY = -0x1156;
         }
-        val = cam->unk14;
-        base = p->unk28;
+        val = cam->atY;
+        base = p->posY;
         if (base - 0x80 < val) {
             val2 = val - 0x80;
-            cam->unk14 = (val2 + base) / 2;
+            cam->atY = (val2 + base) / 2;
         }
-        if (cam->unk14 < -0x1256) {
-            cam->unk14 = -0x1256;
+        if (cam->atY < -0x1256) {
+            cam->atY = -0x1256;
         }
     } else {
-        cam->unkC = (cam->unkC * 3 - 0x1156) / 4;
+        cam->eyeY = (cam->eyeY * 3 - 0x1156) / 4;
     }
 
-    cam->unkA = 0x4C4;
-    cam->unkE = 0xA4F;
-    cam->unk12 = cam->unkA + (rel[0] - 0x7C2) / 2;
-    cam->unk16 = cam->unkE + (rel[2] + 0x98B) / 2;
+    cam->eyeX = 0x4C4;
+    cam->eyeZ = 0xA4F;
+    cam->atX = cam->eyeX + (rel[0] - 0x7C2) / 2;
+    cam->atZ = cam->eyeZ + (rel[2] + 0x98B) / 2;
 }

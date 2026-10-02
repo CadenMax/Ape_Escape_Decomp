@@ -40,11 +40,11 @@ void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     Cutscene_BuildMatrix_801396E4(&mtx, args, 1);
     func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
     RoomModel_Project_8001610C(obj, &mtx, &D_800E7DC0_projVerts);
-    D_8013C5C8_drawParams.unk0 = 4;
+    D_8013C5C8_drawParams.uvOffset = 4;
     D_8013C5C8_drawParams.emitFlags = 1;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.unk6 = 2;
-    D_8013C5C8_drawParams.unk0 = 0;
+    D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;

@@ -4,12 +4,12 @@
 #include "roomobj.h"
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 raised;                         // how far above baseY it has risen (0 .. sizeY)
     s16 unk8;
-    s16 unkA;
+    s16 frame;                          // model frame written to RoomModel.frame (0 .. 0x2000)
 } Arg;
 
 extern Game D_800EC410_game;
@@ -19,13 +19,13 @@ s32 Gimmick_RiseLowerInit_80141DB8(Arg *self) {
     RoomObj *obj;
     s16 idx;
 
-    obj = D_800EC410_game.roomObjs + self->unk4;
+    obj = D_800EC410_game.roomObjs + self->roomObj;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    self->unk2 = 4;
-    self->unk6 = 0;
-    self->unkA = 0;
+    self->state = 4;
+    self->raised = 0;
+    self->frame = 0;
     idx = obj->model;
     if (idx >= 0) {
         *D_800B4E24_roomModels[idx].model |= 0x2000;

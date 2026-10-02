@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[4];
-    u16 unk4;
+    u16 boneCount;                      // bone count (bone records, boneAngles, matrices)
 } ModelHdr;
 
 typedef struct {
@@ -32,21 +32,21 @@ typedef struct {
 } Packed;
 
 typedef struct {
-    ModelHdr *unk0;
+    ModelHdr *model;                    // model header (bone count at +4)
     u8 pad4[8];
-    Bone *unkC;
+    Bone *bones;                        // bone records (12 bytes: vertex count/start, x, y, z, parent)
     u8 pad10[4];
-    MATRIX *unk14;
-    Anim *unk18;
-    u16 unk1C;
-    u16 unk1E;
-    u16 unk20;
+    MATRIX *boneMats;                   // MATRIX * per bone (D_800E9D20_boneMats)
+    Anim *animData;                     // animation frames
+    u16 rootTransX;                     // root-bone translation (poseMats[1].t)
+    u16 rootTransY;                     // root-bone translation (poseMats[1].t)
+    u16 rootTransZ;                     // root-bone translation (poseMats[1].t)
     u8 pad22[2];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // position (bone 0 matrix translation)
+    s32 posY;                           // position (bone 0 matrix translation)
+    s32 posZ;                           // position (bone 0 matrix translation)
     u8 pad30[0x2C];
-    u16 unk5C;
+    u16 animFrame;                      // current animation frame
 } Model;
 
 extern MATRIX D_800F47F0_poseMats[];
@@ -71,15 +71,15 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
     Packed *d;
     s32 i;
 
-    a = mdl->unk18;
+    a = mdl->animData;
     k = a->keys;
-    d = (Packed *)k + a->count * (mdl->unk5C + 1);
-    m = mdl->unk14;
-    n = mdl->unk0->unk4;
-    b = mdl->unkC;
-    m->t[0] = mdl->unk24;
-    m->t[1] = mdl->unk28;
-    m->t[2] = mdl->unk2C;
+    d = (Packed *)k + a->count * (mdl->animFrame + 1);
+    m = mdl->boneMats;
+    n = mdl->model->boneCount;
+    b = mdl->bones;
+    m->t[0] = mdl->posX;
+    m->t[1] = mdl->posY;
+    m->t[2] = mdl->posZ;
     D_800F47F0_poseMats[0] = *m;
     func_8002FF70(&D_800E7980_viewMatrix, m, m);
     for (i = 0; i < n; i++) {
@@ -118,7 +118,7 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
         func_8002FF70(&m[b->parent], &m[i + 1], &m[i + 1]);
         b++;
     }
-    mdl->unk1C = D_800F47F0_poseMats[1].t[0];
-    mdl->unk1E = D_800F47F0_poseMats[1].t[1];
-    mdl->unk20 = D_800F47F0_poseMats[1].t[2];
+    mdl->rootTransX = D_800F47F0_poseMats[1].t[0];
+    mdl->rootTransY = D_800F47F0_poseMats[1].t[1];
+    mdl->rootTransZ = D_800F47F0_poseMats[1].t[2];
 }

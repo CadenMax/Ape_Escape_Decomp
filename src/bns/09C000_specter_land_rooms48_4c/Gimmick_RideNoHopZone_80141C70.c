@@ -4,10 +4,10 @@
 
 typedef struct {
     int unk0;
-    short unk4;
+    short roomObj;                      // 0x04 SpawnEntry.roomObj
     short unk6;
-    short unk8;
-    short unkA;
+    short start;                        // first ride node-counter value of the no-hop zone
+    short end;                          // last ride node-counter value of the no-hop zone
 } Arg;
 
 extern Game D_800EC410_game;
@@ -17,10 +17,10 @@ int Gimmick_RideNoHopZone_80141C70(Arg *arg) {
     RoomObj *e;
     int val;
 
-    e = D_800EC410_game.roomObjs + arg->unk4;
+    e = D_800EC410_game.roomObjs + arg->roomObj;
     val = e->unk32;
     D_801434D2_noHop = 0;
-    if ((val >= arg->unk8) && (arg->unkA >= val)) {
+    if ((val >= arg->start) && (arg->end >= val)) {
         D_801434D2_noHop = 1;
     }
     return 0;

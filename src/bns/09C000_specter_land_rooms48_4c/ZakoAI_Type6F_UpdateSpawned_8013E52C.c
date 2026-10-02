@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } Entry;
 
 extern Zako D_800E6A20_zako[];
@@ -38,7 +38,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         Obj_Countdown_800558AC(a, 0x14);
         a->anim = 2;
         a->state = 1;
-        a->animFrame = ((Entry *)a->animTable)[2].unk0;
+        a->animFrame = ((Entry *)a->animTable)[2].start;
         a->flags.w |= 8;
     }
     func_80058154(a, a->radius);
@@ -62,7 +62,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         break;
     case 6:
         ZakoAI_Type6F_Trail_8013DEEC(a, 2);
-        if (a->animFrame >= ((Entry *)a->animTable)[a->anim].unk2) {
+        if (a->animFrame >= ((Entry *)a->animTable)[a->anim].end) {
             Zako_Kill_80051EB8(a, 1);
             Zako_DropItems_8005218C(a);
         }

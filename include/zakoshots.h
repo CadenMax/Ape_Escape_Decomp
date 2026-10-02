@@ -121,7 +121,7 @@ typedef struct ZakoType57Debris {
     s16 rotZ;               // 0x80
     u8 owner;               // 0x82 slot of the zako that burst
     u8 life;                // 0x83 frames left (BurstDebris sets 0x1E); 0 = not drawn
-    s16 unk84;              // 0x84 BurstDebris sets the zako's posY - 0x32; UpdateDebris never reads it
+    s16 floorY;                 // 0x84 y the piece bounces on: BurstDebris sets the zako's posY - 0x32 (062800's UpdateDebris never reads it; 06B800's clamps posY to it and halves and reverses velY)
     s16 scale;              // 0x86 model scale ((i % 3 + 2) << 12)
 } ZakoType57Debris;
 

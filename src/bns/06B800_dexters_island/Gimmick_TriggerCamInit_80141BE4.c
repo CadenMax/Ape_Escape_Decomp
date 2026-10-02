@@ -3,11 +3,11 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames since the camera started; the SE stops at 0x59
+    s16 watchEntry;                     // spawn entry whose state 1 starts the camera (< 0 = disabled)
 } Actor;
 
 extern Game D_800EC410_game;
@@ -16,13 +16,13 @@ s32 Gimmick_TriggerCamInit_80141BE4(Actor *self) {
     s32 state;
     SpawnEntry *target;
 
-    self->unk6 = 0;
-    target = D_800EC410_game.spawnEntries + self->unk8;
+    self->timer = 0;
+    target = D_800EC410_game.spawnEntries + self->watchEntry;
     state = target->state;
     if (state == 1) {
-        self->unk2 = state;
+        self->state = state;
     } else {
-        self->unk2 = 0;
+        self->state = 0;
     }
     return 0;
 }

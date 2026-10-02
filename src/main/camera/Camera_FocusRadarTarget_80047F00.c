@@ -16,7 +16,7 @@ typedef struct Obj {
     s32 px, py, pz;
     VECTOR v30;
     u8 pad40[0x46 - 0x40];
-    s16 unk46;
+    s16 height;                         // Monkey.height (the radar target is a monkey)
     u8 pad48[0x60 - 0x48];
     SVECTOR rot;
 } Obj;
@@ -35,7 +35,7 @@ void Camera_FocusRadarTarget_80047F00(void) {
         sp->c.vz = -o->rot.vz;
         sp->b.vx = o->px;
         sp->b.vy = o->py;
-        if (o->unk46 < 0) {
+        if (o->height < 0) {
             sp->b.vy += 0x180;
             D_800E6990_cameraCtl.radarHeightNeg = 1;
         }

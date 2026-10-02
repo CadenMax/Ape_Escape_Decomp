@@ -15,17 +15,17 @@ typedef struct {
 } DrawBuf;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
+    u8 type;                            // entry type (1, 2, 3; 0 ends the list)
+    u8 unk1;                            // probably 'copy once at load': type 1 is copied by Vram_MoveList only when 1, and per frame by Vram_AnimateTextures only when 0
     u8 unk2[2];
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
+    u16 x;                              // VRAM x: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
+    u16 y;                              // VRAM y: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
+    u16 x2;                             // second VRAM x: copy destination (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); scroll source of Vram_AnimateTextures type 2
+    u16 y2;                             // second VRAM y: copy destination (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); scroll source of Vram_AnimateTextures type 2
+    u8 w;                               // rect width
+    u8 h;                               // rect height (also the type-2 scroll period)
+    u8 unkE;                            // probably per-type: type 2 scroll direction (0 = reversed), type 1 frame phase
+    u8 unkF;                            // probably per-type: type 2 scroll speed (frame * unkF / 4), type 1 period in frames
 } Entry;
 
 typedef struct {
@@ -55,25 +55,25 @@ void Vram_AnimateTextures_80069258(void) {
     ot = &buf->ot[4095];
     prim = D_800EC410_game.prim;
     frame = D_800EC410_game.frame;
-    for (; e->unk0 != 0; e++) {
-        switch (e->unk0) {
+    for (; e->type != 0; e++) {
+        switch (e->type) {
         case 2:
-            off = ((frame * e->unkF) / 4) % e->unkD;
+            off = ((frame * e->unkF) / 4) % e->h;
             if (e->unkE == 0) {
-                off = e->unkD - off;
+                off = e->h - off;
             }
-            r.x = e->unk8;
-            r.y = e->unkA + off;
-            r.w = e->unkC;
-            r.h = e->unkD - off;
-            func_8002B3A0(prim, &r, e->unk4, e->unk6);
+            r.x = e->x2;
+            r.y = e->y2 + off;
+            r.w = e->w;
+            r.h = e->h - off;
+            func_8002B3A0(prim, &r, e->x, e->y);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;
             if (off != 0) {
-                r.y = e->unkA;
+                r.y = e->y2;
                 r.h = off;
-                func_8002B3A0(prim, &r, e->unk4, e->unk6 + e->unkD - off);
+                func_8002B3A0(prim, &r, e->x, e->y + e->h - off);
                 ((Tag *)prim)->addr = ot->addr;
                 ot->addr = (u32)prim;
                 prim += 24;
@@ -82,22 +82,22 @@ void Vram_AnimateTextures_80069258(void) {
         case 1:
             if (e->unk1 != 0) break;
             if ((frame + e->unkE) % e->unkF != 0) break;
-            r.x = e->unk4;
-            r.y = e->unk6;
-            r.w = e->unkC;
-            r.h = e->unkD;
-            func_8002B3A0(prim, &r, e->unk8, e->unkA);
+            r.x = e->x;
+            r.y = e->y;
+            r.w = e->w;
+            r.h = e->h;
+            func_8002B3A0(prim, &r, e->x2, e->y2);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;
             break;
         case 3:
             off = (D_800EC410_game.bufIdx != 0) << 8;
-            r.x = e->unk4;
-            r.y = e->unk6 + off;
-            r.w = e->unkC;
-            r.h = e->unkD;
-            func_8002B3A0(prim, &r, e->unk8, e->unkA);
+            r.x = e->x;
+            r.y = e->y + off;
+            r.w = e->w;
+            r.h = e->h;
+            func_8002B3A0(prim, &r, e->x2, e->y2);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;

@@ -4,26 +4,26 @@ typedef unsigned short u16_;
 
 typedef struct Hdr {
     int unk0;
-    u16_ unk4;
-    u16_ unk6;
-    u16_ unk8;
+    u16_ bone;                          // bone the model hangs on
+    u16_ vertCount;                     // vertex count
+    u16_ colourCount;                   // colour words after the header
     u16_ unkA;
 } Hdr;
 
 typedef struct Out {
-    Hdr *unk0;
-    char *unk4;
-    char *unk8;
-    char *unkC;
+    Hdr *model;                         // GadgetModel.model
+    char *colours;                      // GadgetModel.colours
+    char *prims;                        // GadgetModel.prims
+    char *verts;                        // GadgetModel.verts
 } Out;
 
 void Model_BindRigid_80015D30(Out *out, Hdr *hdr) {
     Hdr *old;
 
-    out->unk0 = hdr;
-    out->unk8 = (char *)hdr + ((hdr->unk6 * 2 + hdr->unk8) * 4 + 0xC);
+    out->model = hdr;
+    out->prims = (char *)hdr + ((hdr->vertCount * 2 + hdr->colourCount) * 4 + 0xC);
     old = hdr;
-    hdr = (Hdr *)((char *)hdr + (hdr->unk8 * 4 + 0xC));
-    out->unk4 = (char *)old + 0xC;
-    out->unkC = (char *)hdr;
+    hdr = (Hdr *)((char *)hdr + (hdr->colourCount * 4 + 0xC));
+    out->colours = (char *)old + 0xC;
+    out->verts = (char *)hdr;
 }

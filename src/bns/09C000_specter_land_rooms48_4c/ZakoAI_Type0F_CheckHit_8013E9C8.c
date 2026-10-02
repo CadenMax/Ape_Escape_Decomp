@@ -3,7 +3,7 @@
 
 typedef struct Sub8013E9C8 {
     char pad0[0xC];
-    u16 unkC;
+    u16 anim3Start;                     // animTable[3].start
 } Sub8013E9C8;
 
 extern s32 Zako_PopHitResult_8005830C(Zako *arg0, s32 arg1);
@@ -14,7 +14,7 @@ void ZakoAI_Type0F_CheckHit_8013E9C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         z->state = 4;
         z->anim = 3;
-        z->animFrame = ((Sub8013E9C8 *)z->animTable)->unkC;
+        z->animFrame = ((Sub8013E9C8 *)z->animTable)->anim3Start;
         Obj_PlaySE_80055424(z, 0x51);
     } else {
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x96, (s16)z->posX,

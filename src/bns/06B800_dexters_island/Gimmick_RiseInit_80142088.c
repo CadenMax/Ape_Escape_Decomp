@@ -4,17 +4,17 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 raised;                         // how far above baseY it has risen (0 .. sizeY)
     s16 unk8;
-    s16 unkA;
+    s16 frame;                          // model frame written to RoomModel.frame (0 .. 0x2000)
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;
+    s16 startState;                     // 4: start in state 4 (waiting, model frame set by code); anything else: start in the end state 1 (hidden, collision off); probably the saved state of gimmick type 39
 } Actor;
 
 extern Game D_800EC410_game;
@@ -25,21 +25,21 @@ s32 Gimmick_RiseInit_80142088(Actor *self) {
     int mode;
     int idx;
 
-    obj = D_800EC410_game.roomObjs + self->unk4;
+    obj = D_800EC410_game.roomObjs + self->roomObj;
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    mode = self->unk14;
+    mode = self->startState;
     if (mode == 4) {
-        self->unk2 = mode;
-        self->unk6 = 0;
-        self->unkA = 0;
+        self->state = mode;
+        self->raised = 0;
+        self->frame = 0;
         idx = obj->model;
         if (idx >= 0) {
             *D_800B4E24_roomModels[idx].model |= 0x2000;
         }
     } else {
-        self->unk2 = 1;
+        self->state = 1;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;

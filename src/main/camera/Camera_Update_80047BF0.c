@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 pad0[0x2C];
-    s16 unk2C;
+    s16 roll;                           // CameraActor.roll, read as s16
 } Thing;
 
 extern CameraCtl D_800E6990_cameraCtl;
@@ -97,6 +97,6 @@ void Camera_Update_80047BF0(void) {
     p1->vx += dx;
     p1->vy += dy;
     p1->vz += dz;
-    Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0_cameraRot, (*(Thing **)((u8 *)&D_800E69A0_camShift - 8))->unk2C);
+    Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0_cameraRot, (*(Thing **)((u8 *)&D_800E69A0_camShift - 8))->roll);
     Camera_UpdateFlash_80046A98();
 }

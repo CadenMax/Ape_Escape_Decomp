@@ -4,16 +4,16 @@
 #include "roomobj.h"
 
 typedef struct Arg {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
-    s16 unkA;
+    s16 linked;                         // first linked spawn entry of the chain (each entry's unkA is the next), -1 = none
     s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    s16 prevX;                          // room object x as of the last carry step (Gimmick_CarryLinked_80094C4C prevPos)
+    s16 prevY;                          // room object y as of the last carry step
+    s16 prevZ;                          // room object z as of the last carry step
 } Arg;
 
 extern Game D_800EC410_game;
@@ -26,23 +26,23 @@ s32 Gimmick_LinkRunTrigger_801414A0(Arg *self) {
     SpawnEntry *node;
     s32 idx;
 
-    if (self->unk4 < 0) {
+    if (self->roomObj < 0) {
         return 0;
     }
 
     EventCam_Start_8004D3BC(0);
 
     D_800EC410_game.freezeFlags = 7;
-    obj = &D_800EC410_game.roomObjs[self->unk4];
-    self->unk2 = 1;
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
+    self->state = 1;
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
     obj->flags = (obj->flags & 0xFFF0) | 2;
-    self->unkE = obj->x;
-    idx = self->unkA;
-    self->unk10 = obj->y;
-    self->unk12 = obj->z;
+    self->prevX = obj->x;
+    idx = self->linked;
+    self->prevY = obj->y;
+    self->prevZ = obj->z;
     if (idx >= 0) {
         do {
             node = &D_800EC410_game.spawnEntries[idx];

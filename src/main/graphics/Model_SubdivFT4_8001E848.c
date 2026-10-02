@@ -57,8 +57,8 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
     u8 ci[4];
     DVECTOR sxy[4];
@@ -67,7 +67,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 typedef union { Scratch *p; u32 i; } SP;
@@ -148,7 +148,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         }
         t = x3;
         o = ot;
-        if (!(s->flags & 1)) o = ot + t;
+        if (!(s->emitFlags & 1)) o = ot + t;
         addp(o, prim);
         q = (PolyFT4 *)prim;
         mn = p->v[0].sxy.w;

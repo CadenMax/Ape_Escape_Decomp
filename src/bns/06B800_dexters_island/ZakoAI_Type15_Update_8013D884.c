@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Frame {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Frame;
 
 extern u32 D_80142CA0_type15BodyShape[];
@@ -32,7 +32,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
         ZakoAI_Type15_AddBodyBox_8013D72C(z);
         z->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0_type15BodyShape);
         z->anim = 0;
-        z->animFrame = ((Frame *)z->animTable)->unk0;
+        z->animFrame = ((Frame *)z->animTable)->start;
         z->flags.w |= 8;
     }
     switch (z->state) {
@@ -40,10 +40,10 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
         ZakoAI_Type15_CheckSpikeHit_8013D7FC(z);
         break;
     case 2:
-        if (z->animFrame >= ((Frame *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Frame *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 2;
-            z->animFrame = ((Frame *)z->animTable)[2].unk0;
+            z->animFrame = ((Frame *)z->animTable)[2].start;
             Obj_Countdown_800558AC(z, 0xF0);
         }
         break;
@@ -52,7 +52,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
             if (Player_WithinXZ_80057114(D_80142CA0_type15BodyShape[0], D_80142CA0_type15BodyShape[2], 0x600) == 0) {
                 z->state = 4;
                 z->anim = 1;
-                z->animFrame = ((Frame *)z->animTable)[1].unk2 - 2;
+                z->animFrame = ((Frame *)z->animTable)[1].end - 2;
                 ZakoAI_Type15_AddBodyBox_8013D72C(z);
                 Sound_PlaySE_800878D0(0xAD);
             }
@@ -61,10 +61,10 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
     case 4:
         frame = z->animFrame - 2;
         z->animFrame = frame;
-        if (((Frame *)z->animTable)[z->anim].unk0 >= frame) {
+        if (((Frame *)z->animTable)[z->anim].start >= frame) {
             z->state = 1;
             z->anim = 0;
-            z->animFrame = ((Frame *)z->animTable)[0].unk0;
+            z->animFrame = ((Frame *)z->animTable)[0].start;
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0_type15BodyShape);
         }
         break;

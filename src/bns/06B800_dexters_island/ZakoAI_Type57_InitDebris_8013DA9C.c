@@ -2,7 +2,7 @@
 
 typedef struct Unk8013 {
     u8 unk00[0x5C];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C animation frame (Zako.animFrame offset)
     s16 unk5E;
     s16 unk60;
     s16 unk62;
@@ -32,7 +32,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
             v = (i & 1) + 0xA1;
             Zako_LoadModel_80052058(p, v);
             Zako_LoadAnims_800520C8(p, v);
-            p->unk5C = 0;
+            p->animFrame = 0;
             p->unk62 = 0;
             p->unk60 = 0;
             p->unk64 = scale;

@@ -65,7 +65,7 @@ typedef struct CutDrawCmd {
 
 // The draw parameters the draw commands pass to Cutscene_DrawModel_8013BA20: D_8013C5C8_drawParams.
 typedef struct CutDrawParams {
-    s16 unk0;               // 0x00 -> scratchpad +0x3C6 (always 0)
+    s16 uvOffset;               // 0x00 -> scratchpad +0x3C6 uvOffset (always 0)
     s16 clutOffset;         // 0x02 -> scratchpad +0x3C4, which the model emitters add into each textured prim's clut
                             //      word (Model_EmitFT4_8001A5B8); the clut draw commands put packet halfword 0 x 64 here, others 0
     s16 emitFlags;          // 0x04 -> scratchpad +0x3F4 (as a byte), the emitters' flags byte (Model_EmitFT4_8001A5B8 tests

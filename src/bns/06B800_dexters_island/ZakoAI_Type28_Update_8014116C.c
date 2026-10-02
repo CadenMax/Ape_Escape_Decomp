@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct {
-    u16 unk_0;
-    u16 unk_2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } AnimRange;
 
 extern void ZakoAI_Type28_InitStats_80141038(void);
@@ -52,37 +52,37 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
     case 3:
         Zako_TurnToPlayer_8005698C(z);
         anim = z->anim;
-        if (z->animFrame >= ((AnimRange *)z->animTable)[anim].unk_2) {
+        if (z->animFrame >= ((AnimRange *)z->animTable)[anim].end) {
             if (anim == 1) {
                 z->anim = 4;
-                z->animFrame = ((AnimRange *)z->animTable)[4].unk_0;
+                z->animFrame = ((AnimRange *)z->animTable)[4].start;
             } else {
                 z->state = 4;
                 z->anim = state;
-                z->animFrame = ((AnimRange *)z->animTable)[3].unk_0;
+                z->animFrame = ((AnimRange *)z->animTable)[3].start;
                 z->unk8F = 0;
             }
         }
         break;
     case 4:
         if (ZakoAI_Type28_CheckAttacked_80141110(z) == 0) {
-            if (z->animFrame == ((AnimRange *)z->animTable)[z->anim].unk_0 + 0x14) {
+            if (z->animFrame == ((AnimRange *)z->animTable)[z->anim].start + 0x14) {
                 ZakoAI_Type28_Fire_80140FD4(z);
             }
             if (z->unk8F >= 3) {
                 z->state = 6;
                 z->anim = 0;
-                z->animFrame = ((AnimRange *)z->animTable)[0].unk_0;
+                z->animFrame = ((AnimRange *)z->animTable)[0].start;
                 ZakoAI_Type28_SpawnEffect_80140E88(z);
             }
         }
         break;
     case 6:
         Zako_DisableCollision_80051E54(z);
-        if (z->animFrame >= ((AnimRange *)z->animTable)[z->anim].unk_2) {
+        if (z->animFrame >= ((AnimRange *)z->animTable)[z->anim].end) {
             z->state = 1;
             z->anim = 1;
-            z->animFrame = ((AnimRange *)z->animTable)[1].unk_0;
+            z->animFrame = ((AnimRange *)z->animTable)[1].start;
             ZakoAI_Type28_SpawnEffect_80140E88(z);
             Obj_Countdown_800558AC(z, 0x3C);
         }

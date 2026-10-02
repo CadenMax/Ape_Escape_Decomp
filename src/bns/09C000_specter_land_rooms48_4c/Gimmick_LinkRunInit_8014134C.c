@@ -5,9 +5,9 @@
 
 typedef struct Glob {
 u8 pad0[0x214]; // 0x000
-RoomObj *unk214; // 0x214
+RoomObj *roomObjs;                      // Game.roomObjs (D_800F4410_gameHi + 0x214 = 0x800EC410 + 0x8214)
 u8 pad218[0x228 - 0x218]; // 0x218
-SpawnEntry *unk228; // 0x228
+SpawnEntry *spawnEntries;               // Game.spawnEntries (0x8228)
 } Glob;
 
 extern Game D_800EC410_game;
@@ -41,8 +41,8 @@ s32 Gimmick_LinkRunInit_8014134C(SpawnEntry *e) {
         e->unk10 = obj->y;
         e->unk12 = obj->z;
         while (idx >= 0) {
-            n = &D_800F4410_gameHi.unk228[idx];
-            obj = &D_800F4410_gameHi.unk214[n->roomObj];
+            n = &D_800F4410_gameHi.spawnEntries[idx];
+            obj = &D_800F4410_gameHi.roomObjs[n->roomObj];
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;

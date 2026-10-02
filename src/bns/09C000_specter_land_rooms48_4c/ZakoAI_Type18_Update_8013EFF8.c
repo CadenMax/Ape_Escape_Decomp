@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } AnimEntry;
 
 extern Zako D_800E6A20_zako[];
@@ -36,7 +36,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         actor->turnSpeed = 0x44;
         actor->state = 1;
         actor->anim = 0;
-        actor->animFrame = ((AnimEntry *)actor->animTable)->unk0;
+        actor->animFrame = ((AnimEntry *)actor->animTable)->start;
         Zako_LoadModel_80052058(actor, 0xB2);
         actor->posX = other->posX;
         actor->posZ = other->posZ;
@@ -59,10 +59,10 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         actor->unk8F = tmp + 2;
         ZakoAI_Type18_EmergeFX_8013ECA8(actor, (u8) (tmp + 1));
         ZakoAI_Type18_EmergeModels_8013EF94(actor);
-        if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].unk2) {
+        if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
             actor->state = 4;
             actor->anim = state;
-            frame = ((AnimEntry *)actor->animTable)[1].unk0;
+            frame = ((AnimEntry *)actor->animTable)[1].start;
             actor->unkA8 = 0;
             actor->flags.w |= 0x10000;
             actor->animFrame = frame;
@@ -77,16 +77,16 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     case 6:
         if (actor->unkA8 != 0) {
             ZakoAI_Type18_Fly_8013EEF4(actor, 0,
-                          actor->animFrame < ((AnimEntry *)actor->animTable)[actor->anim].unk0 + 0x2A);
+                          actor->animFrame < ((AnimEntry *)actor->animTable)[actor->anim].start + 0x2A);
         } else {
             Zako_TurnToPlayer_8005698C(actor);
         }
         ZakoAI_Type18_AttackHit_8013ED00(actor, other);
         ZakoAI_Type18_CheckRange_8013EE30(actor, other);
-        if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].unk2) {
+        if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
             actor->state = 5;
             actor->anim = 1;
-            actor->animFrame = ((AnimEntry *)actor->animTable)[1].unk0;
+            actor->animFrame = ((AnimEntry *)actor->animTable)[1].start;
         }
         break;
     case 5:

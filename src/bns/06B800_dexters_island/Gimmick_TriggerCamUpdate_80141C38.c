@@ -3,18 +3,18 @@
 #include "roomobj.h"
 
 typedef struct Actor {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames since the camera started; the SE stops at 0x59
+    s16 watchEntry;                     // spawn entry whose state 1 starts the camera (< 0 = disabled)
+    s16 eventCam;                       // event camera number + 1
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 unk16;
+    s16 loopSE;                         // loop SE 0x7C handle
 } Actor;
 
 extern Game D_800EC410_game;
@@ -31,32 +31,32 @@ s32 Gimmick_TriggerCamUpdate_80141C38(Actor *p) {
     s16 tmr;
     SpawnEntry *e;
 
-    idx = p->unk8;
+    idx = p->watchEntry;
     if (idx < 0) {
         return 0;
     }
-    st = p->unk2;
+    st = p->state;
     if (st != 1) {
         if (st < 2) {
             if (st == 0) {
                 e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
                 tmp = e->state;
                 if (tmp == 1) {
-                    p->unk2 = tmp;
-                    EventCam_Start_8004D3BC(p->unkA - 1);
+                    p->state = tmp;
+                    EventCam_Start_8004D3BC(p->eventCam - 1);
                     D_800EC410_game.freezeFlags = 3;
-                    p->unk6 = 0;
-                    p->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
+                    p->timer = 0;
+                    p->loopSE = Sound_PlayLooped_800879B8(0, 0x7C);
                     Sound_PlaySE_800878D0(0x74);
                 }
             }
         }
     } else {
-        tmr = p->unk6 + 1;
-        p->unk6 = tmr;
+        tmr = p->timer + 1;
+        p->timer = tmr;
         if (tmr >= 0x59) {
-            Sound_StopSE_80088144(0x7C, p->unk16);
-            p->unk2 = 2;
+            Sound_StopSE_80088144(0x7C, p->loopSE);
+            p->state = 2;
         }
     }
     return 0;

@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } AnimFrame;
 
 extern Zako D_800E6A20_zako[];
@@ -29,7 +29,7 @@ void ZakoAI_Type30_Update_80140264(Zako *z) {
         z->flags.w |= 0x42000;
         z->attach0 = Zako_AllocAttachPoint_80057160(z, 6, 0x45);
         z->anim = 0;
-        z->animFrame = ((AnimFrame *)z->animTable)->unk0;
+        z->animFrame = ((AnimFrame *)z->animTable)->start;
         z->flags.w |= 8;
     }
     if (parent->size != 0) {
@@ -47,29 +47,29 @@ void ZakoAI_Type30_Update_80140264(Zako *z) {
         z->countdown--;
         return;
     }
-    if (z->animFrame == ((AnimFrame *)z->animTable)[z->anim].unk2) {
+    if (z->animFrame == ((AnimFrame *)z->animTable)[z->anim].end) {
         rnd = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = rnd;
         n = (rnd >> 8) & 3;
         switch (n) {
         case 0:
             z->anim = 2;
-            z->animFrame = ((AnimFrame *)z->animTable)[2].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[2].start;
             Obj_Countdown_800558AC(z, 0x14);
             break;
         case 1:
             z->anim = 0;
-            z->animFrame = ((AnimFrame *)z->animTable)[0].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[0].start;
             Obj_Countdown_800558AC(z, 0x14);
             break;
         case 2:
             z->anim = 1;
-            z->animFrame = ((AnimFrame *)z->animTable)[1].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[1].start;
             Obj_Countdown_800558AC(z, 0x14);
             break;
         default:
             z->anim = 3;
-            z->animFrame = ((AnimFrame *)z->animTable)[3].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[3].start;
             Obj_Countdown_800558AC(z, 0x14);
             break;
         }

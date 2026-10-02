@@ -31,7 +31,7 @@ void ZakoAI_Type57_BurstDebris_8013F1CC(Zako *obj) {
         p->rotX = 0;
         p->life = 0x1E;
         p->owner = obj->slot;
-        p->unk84 = obj->posY - 0x32;
+        p->floorY = obj->posY - 0x32;
         p->scale = (i % 3 + 2) << 12;
     }
 }

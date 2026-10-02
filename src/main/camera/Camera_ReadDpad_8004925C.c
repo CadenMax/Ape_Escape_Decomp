@@ -3,7 +3,7 @@
 #include "camera.h"
 
 typedef struct StructE5538 {
-    u32 unk0;
+    u32 held;                           // Pad.held (D_800E5538_padHeld alias)
 } StructE5538;
 
 extern s32 Game_PlayerInControl_8005DCA8(void);
@@ -27,25 +27,25 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
         }
         cam->padYaw = 0;
         if ((stickX != 0) || ((cam->swingTimer == 0) && (cam->recenterTimer == 0))) {
-            if ((D_800E5538_padHeld.unk0 & 0x2000) || (stickX > 0)) {
+            if ((D_800E5538_padHeld.held & 0x2000) || (stickX > 0)) {
                 cam->padYaw = 0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
-            } else if ((D_800E5538_padHeld.unk0 & 0x8000) || (stickX < 0)) {
+            } else if ((D_800E5538_padHeld.held & 0x8000) || (stickX < 0)) {
                 cam->padYaw = -0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
             }
         }
         cam->padEyeY = 0;
-        if ((D_800E5538_padHeld.unk0 & 0x1000) || (stickY > 0)) {
+        if ((D_800E5538_padHeld.held & 0x1000) || (stickY > 0)) {
             limit = scratch[0xD] - 0x404;
             cam->padEyeY = -0x30;
             if ((cam->eye.vy - 0x30) < limit) {
                 cam->padEyeY = limit - (u16)cam->eye.vy;
             }
         }
-        if ((D_800E5538_padHeld.unk0 & 0x4000) || (stickY < 0)) {
+        if ((D_800E5538_padHeld.held & 0x4000) || (stickY < 0)) {
             limit = scratch[0xD] + 0x100;
             cam->padEyeY = 0x30;
             if ((cam->eye.vy + 0x30) > limit) {

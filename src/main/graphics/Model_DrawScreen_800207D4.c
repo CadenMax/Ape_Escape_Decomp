@@ -17,18 +17,18 @@ typedef struct {
 typedef struct {
     ModelHdr *hdr;
     s32 unk4;
-    s32 unk8;
+    s32 prims;                          // polygon list
 } Model;
 
 typedef struct {
     u32 cols[0xF0];
-    u16 unk3C0;
-    u16 unk3C2;
-    u16 unk3C4;
-    u16 unk3C6;
-    s32 unk3C8;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
+    u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
+    s32 drawMode;                       // Model_DrawScreen mode: 0 model colours, 1 colours / 4, 2 env-mapped
     s8 pad3CC[0x3F4 - 0x3CC];
-    u8 unk3F4;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 extern Game D_800EC410_game;
@@ -52,7 +52,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     s32 i;
     u32 *src;
 
-    p = m->unk8;
+    p = m->prims;
     Matrix_Identity_8004639C(&mt);
     mt.t[0] = pos->vx - 0xC0;
     mt.t[1] = pos->vy - 0x80;
@@ -64,7 +64,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     gte_SetGeomScreen(0x148);
     Model_ProjectRigid_800161E0(m, &mt, &D_800E7DC0_projVerts);
     gte_SetGeomScreen(h);
-    switch (s->unk3C8) {
+    switch (s->drawMode) {
     case 0:
         src = m->hdr->colors;
         for (i = 0; i < m->hdr->count; i++) {
@@ -81,14 +81,14 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
         func_800302F0(&mt, &mt);
         func_8002FB20(&mt);
         Model_EnvMapUVsRigid_80016D80(m);
-        s->unk3F4 = 1;
+        s->emitFlags = 1;
         Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, &D_800E7DC0_projVerts, m);
         return;
     }
-    s->unk3C6 = 0;
-    s->unk3C4 = 0;
-    s->unk3F4 = 7;
-    s->unk3C0 = D_800EC060_roomGrid.fogScale;
-    s->unk3C2 = D_800EC060_roomGrid.fogStart;
+    s->uvOffset = 0;
+    s->clutOffset = 0;
+    s->emitFlags = 7;
+    s->fogScale = D_800EC060_roomGrid.fogScale;
+    s->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
 }

@@ -7,12 +7,12 @@
 
 typedef struct Ent {
     char pad0[2];
-    s16 unk2;
-    s16 unk4;
-    u16 unk6;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    u16 timer;                          // frames since boarding; boardSE stops at 0x21
     char pad8[2];
-    s16 unkA;
-    s16 unkC;
+    s16 stopOfs;                        // stop node = startNode + stopOfs; also the nodes RideTripInit walks to place the car
+    s16 startNode;                      // the car's starting path node: entrance 0 copies it from the car (before walking stopOfs nodes), other entrances put the car back on it
 } Ent;
 
 extern Game D_800EC410_game;
@@ -35,16 +35,16 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
     RoomObj *s;
     s16 idx;
 
-    idx = e->unk4;
+    idx = e->roomObj;
     s = &D_800EC410_game.roomObjs[idx];
 
-    switch (e->unk2) {
+    switch (e->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
             D_800EC410_game.playerMode = 2;
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
-            e->unk2 = 1;
+            e->state = 1;
             D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8_boardSE.active = 1;
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
@@ -55,21 +55,21 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
             D_800B4E70_rideSEPitch[1] = 0x1000;
             D_800E7940_rideCar.prevDist = 0;
             D_800E7940_rideCar.dist = 0;
-            e->unk6 = 0;
+            e->timer = 0;
         }
         break;
     case 1:
-        e->unk6 = e->unk6 + 1;
-        if ((s16)e->unk6 >= 0x21) {
+        e->timer = e->timer + 1;
+        if ((s16)e->timer >= 0x21) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
             D_801434C8_boardSE.handle = -1;
-            e->unk2 = 2;
+            e->state = 2;
         }
         break;
     case 2:
-        if (s->unk22 == e->unkA + e->unkC) {
-            e->unk2 = 3;
+        if (s->unk22 == e->stopOfs + e->startNode) {
+            e->state = 3;
             SpecterLand_RideStop_801402D8(s);
             SpecterLand_RideStopSounds_801402F8();
             Player_SetMode_8007B3D4(0);
@@ -83,7 +83,7 @@ s32 Gimmick_RideTripUpdate_80140D18(Ent *e) {
         break;
     case 3:
         if (D_800EC2F8_playerFloorObj != idx) {
-            e->unk2 = 0;
+            e->state = 0;
         }
         break;
     }

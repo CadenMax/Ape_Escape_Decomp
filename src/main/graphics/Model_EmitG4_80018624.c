@@ -16,8 +16,8 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
     u8 ci[4];
     DVECTOR sxy[4];
@@ -26,7 +26,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 clip;
 } Scratch;
 
@@ -128,7 +128,7 @@ loop:
         gte_avsz4();
         gte_stotz_m(&s->otz);
         if (s->otz < 0x1B) goto skip;
-        nr = s->near << 2;
+        nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
         z0 = (z0 - nr) << 2;
         z1 = (z1 - nr) << 2;
@@ -144,17 +144,17 @@ loop:
         gte_ldszn_r(19, z3);
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
-            || (s->flags & 1)) {
+            || (s->emitFlags & 1)) {
             s->clip = 0;
         } else {
             s->clip = 1;
         }
-        if (!(s->flags & 1) && s->near < s->otz && !s->clip) goto skip;
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) goto skip;
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
         *(u32 *)s->w0 = *(u32 *)p;
-        if (!(s->flags & 4) && s->near < s->otz) {
+        if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
             s->w0[3] |= 2;
             s->w0[2] &= 0x60;
         }
@@ -162,7 +162,7 @@ loop:
         case 0:
             o0 = (u32)ot;
             *(u32 *)s->ci = p->cols;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o0 = (u32)ot + (s->otz << 2);
             }
             t = getaddr24(o0);
@@ -229,7 +229,7 @@ loop:
         case 1:
             o1 = (u32)ot;
             *(u32 *)s->ci = p->cols;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o1 = (u32)ot + (s->otz << 2);
             }
             t = getaddr24(o1);
@@ -283,7 +283,7 @@ loop:
         case 2:
             o2 = (u32)ot;
             *(u32 *)s->ci = p->cols;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o2 += s->otz << 2;
             }
             t = getaddr24(o2);

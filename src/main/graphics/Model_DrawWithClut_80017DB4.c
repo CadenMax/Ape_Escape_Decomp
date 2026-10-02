@@ -3,23 +3,23 @@
 
 typedef struct UnkA17DB4Sub {
     s8 pad0[8];
-    u16 unk8;
+    u16 colourCount;                    // colour count
 } UnkA17DB4Sub;
 
 typedef struct UnkA17DB4 {
-    UnkA17DB4Sub *unk0;
-    CVECTOR *unk4;
-    void *unk8;
+    UnkA17DB4Sub *model;                // model header
+    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
+    void *prims;                        // polygon list
 } UnkA17DB4;
 
 typedef struct Scratch17DB4 {
     CVECTOR cols[0xF0];
-    u16 unk3C0;
-    u16 unk3C2;
-    u16 unk3C4;
-    u16 unk3C6;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
+    u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 unk3F4;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch17DB4;
 
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
@@ -33,14 +33,14 @@ void Model_DrawWithClut_80017DB4(void *ot, void *arg1, UnkA17DB4 *mdl, s32 clut)
     s32 n;
 
     s = (Scratch17DB4 *)0x1F800000;
-    p = mdl->unk8;
-    s->unk3C6 = 0;
-    s->unk3C4 = clut;
-    s->unk3F4 = 6;
-    s->unk3C0 = D_800EC060_roomGrid.fogScale;
-    s->unk3C2 = D_800EC060_roomGrid.fogStart;
-    n = mdl->unk0->unk8;
-    src = mdl->unk4;
+    p = mdl->prims;
+    s->uvOffset = 0;
+    s->clutOffset = clut;
+    s->emitFlags = 6;
+    s->fogScale = D_800EC060_roomGrid.fogScale;
+    s->fogStart = D_800EC060_roomGrid.fogStart;
+    n = mdl->model->colourCount;
+    src = mdl->colours;
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);

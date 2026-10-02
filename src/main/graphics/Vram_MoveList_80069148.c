@@ -1,15 +1,15 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
+    u8 type;                            // entry type (1, 2, 3; 0 ends the list)
     u8 unk1;
     u8 unk2[2];
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC;
-    u8 unkD;
+    u16 x;                              // VRAM x: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
+    u16 y;                              // VRAM y: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
+    u16 x2;                             // second VRAM x: copy destination (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); scroll source of Vram_AnimateTextures type 2
+    u16 y2;                             // second VRAM y: copy destination (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); scroll source of Vram_AnimateTextures type 2
+    u8 w;                               // rect width
+    u8 h;                               // rect height (also the type-2 scroll period)
     u8 unkE[2];
 } Struct80069148;
 
@@ -21,8 +21,8 @@ typedef struct {
 typedef struct {
     s16 x;
     s16 y;
-    s16 z;
-    s16 w;
+    s16 w;                              // RECT.w (existing name z is wrong)
+    s16 h;                              // RECT.h (existing name w is wrong)
 } Vec80069148;
 
 extern Struct800B99B0 D_800B99B0_vramMoveList;
@@ -42,8 +42,8 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
         return;
     }
     D_800B99B0_vramMoveList.ptr = p;
-    while (p->unk0 != 0) {
-        type = p->unk0;
+    while (p->type != 0) {
+        type = p->type;
         one = 1;
         two = 2;
         if (type == one) {
@@ -58,11 +58,11 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
             goto next;
         }
     caseB:
-        rect.x = p->unk4;
-        rect.y = p->unk6;
-        rect.z = p->unkC;
-        rect.w = p->unkD;
-        func_80028A58(&rect, p->unk8, p->unkA);
+        rect.x = p->x;
+        rect.y = p->y;
+        rect.w = p->w;
+        rect.h = p->h;
+        func_80028A58(&rect, p->x2, p->y2);
     next:
         D_800B99B0_vramMoveList.count++;
         p++;

@@ -2,9 +2,9 @@
 #include "camera.h"
 
 typedef struct Scratch8004908C {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 eyeTargetX;                     // eye x target
+    s16 eyeTargetY;                     // eye y target
+    s16 eyeTargetZ;                     // eye z target
 } Scratch8004908C;
 
 extern s32 func_80030200(SVECTOR *arg0, SVECTOR *arg1);
@@ -20,9 +20,9 @@ void Camera_ProbeGroundDrop_8004908C(CameraActor *cam, s32 restoreYaw) {
     s16 h2;
 
     sc = (Scratch8004908C *)0x1F800000;
-    dir.vx = sc->unk0 - cam->eye.vx;
+    dir.vx = sc->eyeTargetX - cam->eye.vx;
     dir.vy = 0;
-    dir.vz = sc->unk4 - cam->eye.vz;
+    dir.vz = sc->eyeTargetZ - cam->eye.vz;
     step = func_800303E0(func_80030200(&dir, &dir));
     if (step >= 0x41) {
         step = 0x40;
@@ -31,7 +31,7 @@ void Camera_ProbeGroundDrop_8004908C(CameraActor *cam, s32 restoreYaw) {
                             cam->eye.vz + ((dir.vz * step) >> 10));
     h2 = Ground_GetHeight_80043420(cam->eye.vx + ((dir.vx * step) >> 11), cam->eye.vy,
                             cam->eye.vz + ((dir.vz * step) >> 11));
-    if (h1 < sc->unk2 - 0x100 || h2 < sc->unk2 - 0x100) {
+    if (h1 < sc->eyeTargetY - 0x100 || h2 < sc->eyeTargetY - 0x100) {
         if (restoreYaw != 0 && cam->swingTimer == 0) {
             cam->yaw = cam->prevYaw;
         }

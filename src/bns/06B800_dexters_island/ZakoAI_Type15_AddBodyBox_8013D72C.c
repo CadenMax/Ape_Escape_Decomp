@@ -4,7 +4,7 @@
 typedef struct {
     s32 x, y, z;
     u8 padC[0x14];
-    s16 unk20, unk22, unk24, unk26;
+    s16 radius, height, unk24, flags;   // 0x26 CollisionShape.flags
 } Effect;
 
 extern Effect D_80142CA0_type15BodyShape;
@@ -21,9 +21,9 @@ void ZakoAI_Type15_AddBodyBox_8013D72C(Zako *obj) {
     effect->y = obj->posY;
     effect->z = obj->posZ + ((dz * 25) >> 6);
     effect->unk24 = 0;
-    effect->unk26 = -0x4000;
-    effect->unk20 = 700;
-    effect->unk22 = 1436;
+    effect->flags = -0x4000;
+    effect->radius = 700;
+    effect->height = 1436;
     Collision_Set_80071EA4(4, effect, obj);
 
     D_80142CD8_type15Target.vx = effect->x;

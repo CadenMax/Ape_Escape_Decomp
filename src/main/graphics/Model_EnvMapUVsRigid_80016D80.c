@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 typedef struct {
-    u16 unk0;
+    u16 unk0;                           // probably the word offset of per-vertex normals (as gadget.h RigidModelHdr.unk0's comment)
     u16 pad2[2];
-    u16 unk6;
+    u16 vertCount;                      // vertex count
 } ModelHdr;
 
 typedef struct {
@@ -39,7 +39,7 @@ void Model_EnvMapUVsRigid_80016D80(Model *mdl) {
     i = 0;
     out = D_800EA120_vertWork;
     v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
-    for (; i < mdl->hdr->unk6; i++) {
+    for (; i < mdl->hdr->vertCount; i++) {
         gte_ldv0(&v[i]);
         gte_rtv0();
         gte_ReadMac3(z);

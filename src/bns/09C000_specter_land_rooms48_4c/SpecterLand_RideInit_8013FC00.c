@@ -5,8 +5,8 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 prevPitch;                      // pitch of SE 0x50AD set last frame
+    s16 pitch;                          // pitch of SE 0x50AD (0..0x1FFF), passed to Sound_SetSEPitch_80087D00
 } Pair;
 
 extern Game D_800EC410_game;
@@ -33,8 +33,8 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;
         D_801434C4_rideLoopSE_50AE.active = 0;
-        D_800B4E70_rideSEPitch.unk0 = 0x1000;
-        D_800B4E70_rideSEPitch.unk2 = 0x1000;
+        D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+        D_800B4E70_rideSEPitch.pitch = 0x1000;
         D_800E7940_rideCar.prevDist = 0;
         D_800E7940_rideCar.dist = 0;
     } else {

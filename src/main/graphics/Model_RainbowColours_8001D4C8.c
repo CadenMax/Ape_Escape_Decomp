@@ -3,7 +3,7 @@
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
+    s16 sy;                             // projected screen y
     s16 unk4;
     s16 unk6;
 } Unk8001D4C8;
@@ -21,7 +21,7 @@ void Model_RainbowColours_8001D4C8(Unk8001D4C8 *vtx, s32 count) {
     dst = D_800EA120_vertWork;
     base = D_800EC410_game.frame;
     for (i = 0; i < count; i++) {
-        v = base + vtx->unk2;
+        v = base + vtx->sy;
         vtx++;
         v = v % 20;
         *dst = D_800AE940_rainbowColours[v];

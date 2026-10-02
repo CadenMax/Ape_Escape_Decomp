@@ -4,7 +4,7 @@
 
 typedef struct {
     s32 unk0;
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
 } Arg0;
 
 typedef struct {
@@ -24,7 +24,7 @@ s32 Gimmick_EffectColumn_80142810(Arg0 *self) {
     s32 step;
     s32 i;
 
-    obj = D_800EC410_game.roomObjs + self->unk4;
+    obj = D_800EC410_game.roomObjs + self->roomObj;
     step = -0x900 - obj->y;
     if (step > 0x6E8) {
         step = 0x6E8;

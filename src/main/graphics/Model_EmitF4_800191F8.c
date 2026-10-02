@@ -10,9 +10,9 @@ typedef struct {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
-    u16 clut;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
     u8 ci[4];
     DVECTOR sxy[4];
@@ -21,7 +21,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 mode;
     u16 tpage;
 } Scratch;
@@ -116,14 +116,14 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         gte_stotz_m(&s->otz);
         z = s->otz;
         if (z < 0x1B) { p += 0x10; continue; }
-        if (!(s->flags & 1) && z - s->near > 0x100) { p += 0x10; continue; }
+        if (!(s->emitFlags & 1) && z - s->fogStart > 0x100) { p += 0x10; continue; }
         if (*(volatile s32 *)&s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {
         case 0:
             o0 = (u32)ot;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o0 = (u32)ot + (s->otz << 2);
             }
             {
@@ -139,7 +139,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 5;
             }
-            z = ((s->otz - s->near) * s->scale) >> 12;
+            z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
             if (z >= 0) {
@@ -164,7 +164,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             break;
         case 1:
             o1 = (u32)ot;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o1 = (u32)ot + (s->otz << 2);
             }
             {
@@ -180,7 +180,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 4;
             }
-            z = ((s->otz - s->near) * s->scale) >> 12;
+            z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
             if (z >= 0) {
@@ -209,7 +209,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             { p += 0x10; continue; }
         case 2:
             o2 = (u32)ot;
-            if (!(s->flags & 1)) {
+            if (!(s->emitFlags & 1)) {
                 o2 += s->otz << 2;
             }
             {
@@ -225,7 +225,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 4;
             }
-            z = ((s->otz - s->near) * s->scale) >> 12;
+            z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
             if (z >= 0) {

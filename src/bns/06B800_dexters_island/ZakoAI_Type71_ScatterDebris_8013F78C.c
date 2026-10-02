@@ -6,24 +6,24 @@ typedef struct Deb {
     s32 y;
     s32 z;
     u8 pad30[0x2C];
-    s16 unk5C;
+    s16 animFrame;                      // 0x5C animation frame (Zako.animFrame offset)
     u8 pad5E[2];
     s16 unk60;
     s16 unk62;
     s16 unk64;
     s16 unk66;
     u8 pad68[8];
-    s16 unk70;
-    s16 unk72;
-    s16 unk74;
-    s16 unk76;
-    s16 unk78;
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-    s16 unk80;
-    u8 unk82;
-    u8 unk83;
+    s16 velX;                           // 0x70 velocity; UpdateDebris adds 7 to velY per frame
+    s16 velY;                           // 0x72
+    s16 velZ;                           // 0x74
+    s16 spinX;                          // 0x76 added to rotX..Z per frame (mod 0x1000)
+    s16 spinY;                          // 0x78
+    s16 spinZ;                          // 0x7A
+    s16 rotX;                           // 0x7C rotation angles (func_80030FC0)
+    s16 rotY;                           // 0x7E
+    s16 rotZ;                           // 0x80
+    u8 owner;                           // 0x82 slot of the zako that burst
+    u8 life;                            // 0x83 frames left (0x3C); 0 = not drawn
 } Deb;
 
 typedef struct Obj {
@@ -32,7 +32,7 @@ typedef struct Obj {
     s32 y;
     s32 z;
     u8 pad30[0xCB - 0x30];
-    u8 unkCB;
+    u8 slot;                            // 0xCB Zako.slot
 } Obj;
 
 typedef struct Vec { s32 x, y, z; } Vec;
@@ -59,24 +59,24 @@ void ZakoAI_Type71_ScatterDebris_8013F78C(Obj *obj) {
         Zako_LoadModel_80052058(p, (i & 1) + 0xA3);
         Zako_LoadAnims_800520C8(p, (i & 1) + 0xA3);
         p->unk64 = 0x1000;
-        p->unk5C = 0;
+        p->animFrame = 0;
         p->unk62 = 0;
         p->unk60 = 0;
         p->unk66 = 3;
         p->x = v->x + RAND1() - 0x80;
         p->y = v->y - RAND1();
         p->z = v->z + RAND1() - 0x80;
-        p->unk70 = (RAND0() - 0x80) / 6;
-        p->unk74 = (RAND0() - 0x80) / 6;
-        p->unk72 = -RAND0() / 4 - 0x40;
-        p->unk76 = ((u16)(RAND0() % 20U) << 12) / 360;
-        p->unk78 = ((u16)(RAND0() % 20U) << 12) / 360;
-        p->unk7A = ((u16)(RAND0() % 20U) << 12) / 360;
-        p->unk80 = 0;
-        p->unk7E = 0;
-        p->unk7C = 0;
-        p->unk83 = 0x3C;
-        p->unk82 = obj->unkCB;
+        p->velX = (RAND0() - 0x80) / 6;
+        p->velZ = (RAND0() - 0x80) / 6;
+        p->velY = -RAND0() / 4 - 0x40;
+        p->spinX = ((u16)(RAND0() % 20U) << 12) / 360;
+        p->spinY = ((u16)(RAND0() % 20U) << 12) / 360;
+        p->spinZ = ((u16)(RAND0() % 20U) << 12) / 360;
+        p->rotZ = 0;
+        p->rotY = 0;
+        p->rotX = 0;
+        p->life = 0x3C;
+        p->owner = obj->slot;
     }
     Zako_AddFrameHook_800575A8(ZakoAI_Type71_UpdateDebris_8013FAB8);
 }

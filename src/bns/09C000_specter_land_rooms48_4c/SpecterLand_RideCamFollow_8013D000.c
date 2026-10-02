@@ -7,21 +7,21 @@ typedef struct {
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
+    s16 unk2;                           // probably unused in practice: RoomObj.unk34 of the ride, only ever set to 0 (SpecterLand_RideInit_8013FC00); half of it is added to the eye target y
 } Obj2;
 
 typedef struct {
     u8 pad0[0x1A];
-    SVECTOR unk1A;
+    SVECTOR prevDir;                    // 0x1A (CameraActor.lastFocusX..Z slot) last frame's view direction d; the cross product with this frame's gives the roll term
     u8 pad22[0x2C - 0x22];
-    s32 unk2C;
+    s32 roll;                           // 0x2C CameraActor.roll: eased turn term, clamped +-0x2BC
     u8 pad30[0x40 - 0x30];
-    s32 unk40;
+    s32 yaw;                            // 0x40 CameraActor.yaw (Math_AngleXZ of the node angle, mod 0x1000)
 } Cam;
 
 typedef struct {
-    s16 x0, y0, z0, pad0;
-    s16 x1, y1, z1, pad1;
+    s16 eyeTargetX, eyeTargetY, eyeTargetZ, pad0; // eye target z
+    s16 atTargetX, atTargetY, atTargetZ, pad1; // look-at target z
 } Scr;
 
 extern void SpecterLand_RideGetNode_8013FA8C(Obj **, Obj2 **);
@@ -51,7 +51,7 @@ void SpecterLand_RideCamFollow_8013D000(Cam *cam) {
     v.vz = a->rz;
     func_80030200(&v, &v);
     t = Math_AngleXZ_80046360(-a->rx, -a->rz) + 0x1000;
-    cam->unk40 = t % 0x1000;
+    cam->yaw = t % 0x1000;
     ang.vx = -(a->rx << 12) / 36000;
     ang.vy = -(a->ry << 12) / 36000;
     ang.vz = -(a->rz << 12) / 36000;
@@ -61,18 +61,18 @@ void SpecterLand_RideCamFollow_8013D000(Cam *cam) {
     d.vy = 0;
     d.vz = -0x1000;
     func_800300D0(&m, &d, &d);
-    sc->x1 = a->x + d.vx / 4;
-    sc->y1 = a->y + d.vy / 3 - 0x12C;
-    sc->z1 = a->z + d.vz / 4;
+    sc->atTargetX = a->x + d.vx / 4;
+    sc->atTargetY = a->y + d.vy / 3 - 0x12C;
+    sc->atTargetZ = a->z + d.vz / 4;
     Camera_EaseAt_80047578(cam, 4, 2, 4);
-    sc->x0 = a->x - d.vx / 3;
-    sc->y0 = a->y - d.vy / 3 - 0x226;
-    sc->y0 += b->unk2 / 2;
-    sc->z0 = a->z - d.vz / 3;
+    sc->eyeTargetX = a->x - d.vx / 3;
+    sc->eyeTargetY = a->y - d.vy / 3 - 0x226;
+    sc->eyeTargetY += b->unk2 / 2;
+    sc->eyeTargetZ = a->z - d.vz / 3;
     Camera_EaseEye_80047484(cam, 2, 4, 2);
-    x = -((d.vz * cam->unk1A.vx - d.vx * cam->unk1A.vz) >> 12) / 8;
+    x = -((d.vz * cam->prevDir.vx - d.vx * cam->prevDir.vz) >> 12) / 8;
     x = (x < -10) ? -10 : (x > 10) ? 10 : x;
-    cam->unk2C = cam->unk2C * 7 / 8 + x;
-    cam->unk2C = (cam->unk2C < -0x2BC) ? -0x2BC : (cam->unk2C > 0x2BC) ? 0x2BC : cam->unk2C;
-    cam->unk1A = d;
+    cam->roll = cam->roll * 7 / 8 + x;
+    cam->roll = (cam->roll < -0x2BC) ? -0x2BC : (cam->roll > 0x2BC) ? 0x2BC : cam->roll;
+    cam->prevDir = d;
 }

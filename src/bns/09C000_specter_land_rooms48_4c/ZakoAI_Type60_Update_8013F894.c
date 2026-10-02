@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry: first frame
+    u16 end;                            // animTable entry: last frame
 } AnimFrame;
 
 extern s16 func_8002FC40(s16);
@@ -36,7 +36,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         z->dir.vz = func_8002FB70(z->heading);
         ZakoAI_Type60_InitDebris_8013F380();
         z->anim = 0;
-        z->animFrame = ((AnimFrame *)z->animTable)[0].unk0;
+        z->animFrame = ((AnimFrame *)z->animTable)[0].start;
         z->flags.w |= 8;
     }
     func_80058154(z, z->radius);
@@ -46,14 +46,14 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x600) != 0) {
             z->state = 2;
             z->anim = state;
-            z->animFrame = ((AnimFrame *)z->animTable)[1].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[1].start;
         }
         break;
     case 2:
-        if (z->animFrame >= ((AnimFrame *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((AnimFrame *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 0;
-            z->animFrame = ((AnimFrame *)z->animTable)[0].unk0;
+            z->animFrame = ((AnimFrame *)z->animTable)[0].start;
             Zako_SpawnType_80056BE4(0x18, 0, z->slot);
             z->flags.w &= ~1;
         }

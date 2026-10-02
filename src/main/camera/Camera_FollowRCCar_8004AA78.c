@@ -15,8 +15,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x80];
-    u8 unk80;
-    u8 unk81;
+    u8 rcSwing;                         // CameraActor.rcSwing
+    u8 rcAim;                           // CameraActor.rcAim
 } Actor;
 
 extern RCCar D_800F5AE0_rcCar;
@@ -63,7 +63,7 @@ void Camera_FollowRCCar_8004AA78(Actor *a) {
     dz = z - D_800EC2A0_player.posZ;
     q = 0x2900 / d;
     r = func_800303E0(dx * dx + dz * dz);
-    a->unk80 = 0;
+    a->rcSwing = 0;
     if (r > 0x180 && D_800E5562_padRightMag != 0) {
         t = q + 0x10;
         if (t > 0) {
@@ -83,12 +83,12 @@ void Camera_FollowRCCar_8004AA78(Actor *a) {
         } else {
             u = 0x10;
         }
-        a->unk80 = u;
+        a->rcSwing = u;
     }
     if (D_800E5562_padRightMag > 20) {
-        a->unk81 = 1;
+        a->rcAim = 1;
     }
-    if (D_800E6996_camCurType == 1 && a->unk81 != 0) {
+    if (D_800E6996_camCurType == 1 && a->rcAim != 0) {
         sp->v40.vx = x - D_800EC2A0_player.posX;
         sp->v40.vy = y - D_800EC2A0_player.posY;
         sp->v40.vz = z - D_800EC2A0_player.posZ;

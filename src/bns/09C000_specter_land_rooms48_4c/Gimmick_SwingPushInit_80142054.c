@@ -2,13 +2,13 @@
 #include "roommodel.h"
 
 typedef struct {
-    short field0;
+    short type;                         // 0x00 SpawnEntry.type
     short state;
-    short field4;
-    short counter;
+    short roomObj;                      // 0x04 SpawnEntry.roomObj
+    short timer;                        // frame counter (see Gimmick_SwingPushUpdate)
     unsigned char pad8[4];
-    short index;
-    short angle;
+    short model;                        // D_800B4E24_roomModels index; < 0 = state 4
+    short restAngle;                    // Z angle in degrees at rest
 } Task;
 
 extern RoomModel *D_800B4E24_roomModels;
@@ -18,13 +18,13 @@ int Gimmick_SwingPushInit_80142054(Task *task)
 {
     SVECTOR rotation;
 
-    if (task->index >= 0) {
+    if (task->model >= 0) {
         task->state = 0;
-        task->counter = 0;
+        task->timer = 0;
         rotation.vy = 0;
         rotation.vx = 0;
-        rotation.vz = -task->angle * 4096 / 360;
-        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->index].mtx);
+        rotation.vz = -task->restAngle * 4096 / 360;
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].mtx);
     } else {
         task->state = 4;
     }

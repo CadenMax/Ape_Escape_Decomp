@@ -5,15 +5,15 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 type;                           // 0x00 SpawnEntry.type
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 timer;                          // frames since boarding; boardSE stops at 0x21
 } Arg0;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 prevPitch;                      // pitch of SE 0x50AD set last frame
+    s16 pitch;                          // pitch of SE 0x50AD (0..0x1FFF), passed to Sound_SetSEPitch_80087D00
 } Pair;
 
 extern Game D_800EC410_game;
@@ -34,8 +34,8 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
     s16 state;
     s16 timer;
 
-    idx = self->unk4;
-    state = self->unk2;
+    idx = self->roomObj;
+    state = self->state;
     e = D_800EC410_game.roomObjs + idx;
 
     if (state != 1) {
@@ -44,29 +44,29 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
                 if (D_800EC2F8_playerFloorObj == idx) {
                     D_800EC410_game.playerMode = 2;
                     e->flags = (e->flags & 0xFFF0) | 2;
-                    self->unk2 = 1;
+                    self->state = 1;
                     D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8_boardSE.active = 1;
                     D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
                     D_801434C0_rideLoopSE_50AD.active = 1;
                     D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
                     D_801434C4_rideLoopSE_50AE.active = 1;
-                    D_800B4E70_rideSEPitch.unk0 = 0x1000;
-                    D_800B4E70_rideSEPitch.unk2 = 0x1000;
+                    D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+                    D_800B4E70_rideSEPitch.pitch = 0x1000;
                     D_800E7940_rideCar.prevDist = 0;
                     D_800E7940_rideCar.dist = 0;
-                    self->unk6 = 0;
+                    self->timer = 0;
                 }
             }
         }
     } else {
-        timer = self->unk6 + 1;
-        self->unk6 = timer;
+        timer = self->timer + 1;
+        self->timer = timer;
         if (timer >= 0x21) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
             D_801434C8_boardSE.handle = -1;
-            self->unk2 = 2;
+            self->state = 2;
         }
     }
     return 0;

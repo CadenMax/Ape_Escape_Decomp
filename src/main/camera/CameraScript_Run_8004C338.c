@@ -3,9 +3,9 @@
 
 typedef struct {
     u8 pad0[0x260];
-    s16 unk260;
+    s16 cameraEyeX;                     // Game.cameraEye.vx (gameHi + 0x260 = game + 0x8260)
     s16 pad262;
-    s16 unk264;
+    s16 cameraEyeZ;                     // Game.cameraEye.vz (game + 0x8264)
 } Unk4410;
 
 typedef struct {
@@ -122,8 +122,8 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             a = *pc;
             Camera_GetAimPoint_8004B914(o, o->aim, &p10);
             d.vy = 0;
-            d.vx = D_800F4410_gameHi.unk260 - p10.vx;
-            d.vz = D_800F4410_gameHi.unk264 - p10.vz;
+            d.vx = D_800F4410_gameHi.cameraEyeX - p10.vx;
+            d.vz = D_800F4410_gameHi.cameraEyeZ - p10.vz;
             func_80030200(&d, &d);
             r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;

@@ -5,14 +5,14 @@
 #include "roomobj.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // path node x
+    s16 y;                              // path node y
+    s16 z;                              // path node z
+    s16 rx;                             // path node x angle (degrees * 100)
+    s16 ry;                             // path node y angle (degrees * 100)
+    s16 rz;                             // path node z angle (degrees * 100)
     s16 unkC;
-    s16 unkE;
+    s16 next;                           // path node: index of the next node
 } Node;
 
 extern Game D_800EC410_game;
@@ -43,19 +43,19 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         if (self->unkA > 0) {
             do {
                 node = &((Node *)D_800EC410_game.pathNodes)[obj->unk22];
-                obj->unk22 = node->unkE;
+                obj->unk22 = node->next;
                 i++;
             } while (i < self->unkA);
         }
-        D_800B4E24_roomModels[obj->model].posX = node->unk0;
-        D_800B4E24_roomModels[obj->model].posY = node->unk2;
-        D_800B4E24_roomModels[obj->model].posZ = node->unk4;
-        obj->x = node->unk0;
-        obj->y = node->unk2;
-        obj->z = node->unk4;
-        rot.vx = -(node->unk6 << 12) / 36000;
-        rot.vy = -(node->unk8 << 12) / 36000;
-        rot.vz = -(node->unkA << 12) / 36000;
+        D_800B4E24_roomModels[obj->model].posX = node->x;
+        D_800B4E24_roomModels[obj->model].posY = node->y;
+        D_800B4E24_roomModels[obj->model].posZ = node->z;
+        obj->x = node->x;
+        obj->y = node->y;
+        obj->z = node->z;
+        rot.vx = -(node->rx << 12) / 36000;
+        rot.vy = -(node->ry << 12) / 36000;
+        rot.vz = -(node->rz << 12) / 36000;
         func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
     } else {
         self->state = 2;

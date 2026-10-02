@@ -3,23 +3,23 @@
 
 typedef struct UnkA17CF4Sub {
     s8 pad0[8];
-    u16 unk8;
+    u16 colourCount;                    // colour count
 } UnkA17CF4Sub;
 
 typedef struct UnkA17CF4 {
-    UnkA17CF4Sub *unk0;
-    CVECTOR *unk4;
-    void *unk8;
+    UnkA17CF4Sub *model;                // model header
+    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
+    void *prims;                        // polygon list
 } UnkA17CF4;
 
 typedef struct Scratch17CF4 {
     CVECTOR cols[0xF0];
-    u16 unk3C0;
-    u16 unk3C2;
-    u16 unk3C4;
-    u16 unk3C6;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
+    u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 unk3F4;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch17CF4;
 
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
@@ -34,19 +34,19 @@ void Model_Draw_80017CF4(void *ot, void *arg1, UnkA17CF4 *mdl) {
     s32 n;
 
     s = (Scratch17CF4 *)0x1F800000;
-    n = mdl->unk0->unk8;
-    p = mdl->unk8;
-    src = mdl->unk4;
+    n = mdl->model->colourCount;
+    p = mdl->prims;
+    src = mdl->colours;
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
-    s->unk3C6 = 0;
-    s->unk3C4 = 0;
-    s->unk3F4 = 2;
-    s->unk3C0 = D_800EC060_roomGrid.fogScale;
-    s->unk3C2 = D_800EC060_roomGrid.fogStart;
+    s->uvOffset = 0;
+    s->clutOffset = 0;
+    s->emitFlags = 2;
+    s->fogScale = D_800EC060_roomGrid.fogScale;
+    s->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, p, arg1, n);
 }

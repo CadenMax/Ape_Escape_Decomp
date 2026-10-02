@@ -12,7 +12,7 @@ typedef struct {
     u16 unk3C4;
     u16 unk3C6;
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 unk3F4;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
 typedef struct {
@@ -40,7 +40,7 @@ void Model_DrawFlags7_8001A434(void *ot, void *verts, Model *model) {
 
     s = (Scratch *)0x1F800000;
     p = model->prims;
-    ((Scratch *)0x1F800000)->unk3F4 = 7;
+    ((Scratch *)0x1F800000)->emitFlags = 7;
     n = model->hdr->count;
     src = model->colors;
     for (i = 0; i < n; i++) {

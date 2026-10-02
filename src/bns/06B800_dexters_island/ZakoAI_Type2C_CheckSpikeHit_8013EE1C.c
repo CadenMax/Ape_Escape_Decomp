@@ -7,7 +7,7 @@ typedef struct SubB4 {
     s32 y;
     s32 z;
     u8 pad0C[0x2C - 0x0C];
-    u32 unk2C;
+    u32 contact;                        // 0x2C CollisionShape.contact
 } SubB4;
 
 extern Player D_800EC2A0_player;
@@ -28,11 +28,11 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
     if (z->hitFlash != 0) {
         return 0;
     }
-    if ((box->unk2C >> 0x1C) != 0xB) {
+    if ((box->contact >> 0x1C) != 0xB) {
         return 0;
     }
     Obj_TurnToward_8005687C(z, (s16) (D_800EC2A0_player.posX - z->posX), (s16) (D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
-    if (Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) box->unk2C & 0xFFF)) != 0) {
+    if (Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) box->contact & 0xFFF)) != 0) {
         if (z->type == 0x2C) {
             z->state = 8;
         } else {

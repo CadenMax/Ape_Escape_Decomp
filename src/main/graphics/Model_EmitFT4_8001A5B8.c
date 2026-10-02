@@ -35,9 +35,9 @@ typedef struct Quad {
 
 typedef struct {
     CVECTOR cols[0xF0];
-    u16 scale;
-    u16 near;
-    u16 clut;
+    u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
+    u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
+    u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
     u8 ci[4];
     DVECTOR sxy[4];
@@ -46,7 +46,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 flags;
+    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 clip;
     u16 tpage;
 } Scratch;
@@ -159,7 +159,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         gte_avsz4();
         gte_stotz_m(&s->otz);
         if (s->otz < 0x1B) { p += 0x1C; continue; }
-        nr = s->near << 2;
+        nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
         z0 = (z0 - nr) << 2;
         z1 = (z1 - nr) << 2;
@@ -175,9 +175,9 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         gte_ldszn_r(19, z3);
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
-            || (s->flags & 1)) {
+            || (s->emitFlags & 1)) {
             s->clip = 0;
-        } else if (s->flags & 4) {
+        } else if (s->emitFlags & 4) {
             s->clip = 1;
         } else if (s->w0[3] & 2) {
             s->clip = 1;
@@ -186,14 +186,14 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         } else {
             s->clip = 1;
         }
-        if (!(s->flags & 1) && s->near < s->otz && !s->clip) { p += 0x1C; continue; }
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p += 0x1C; continue; }
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
-                    if (!(s->flags & 4) && !(s->w0[3] & 2)) {
+                    if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                         s->w0[3] |= 2;
                         if (s->w0[2]) {
                             s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -226,7 +226,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                         gte_strgb_m(prim + 0x28);
                     }
                     *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clut << 16);
+                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
                     *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
                     *(u16 *)(prim + 0x24) = *(u16 *)(p + 0x14);
                     t0 = *(u16 *)(p + 0x16);
@@ -271,13 +271,13 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     prim += 0x28;
                     { p += 0x1C; continue; }
                 }
-                if (s->opz - s->opz2 < 0x1388 || (s->w0[3] & 2) || (s->flags & 2)) {
+                if (s->opz - s->opz2 < 0x1388 || (s->w0[3] & 2) || (s->emitFlags & 2)) {
                     *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
                     *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
                     gte_stsxy_mm(12, prim + 0x20);
                     gte_stsxy_mm(13, prim + 0x10);
                     gte_stsxy_mm(14, prim + 0x18);
-                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clut << 16);
+                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
                     *(u32 *)(prim + 0x14) = *(u16 *)(p + 0x10) | (s->tpage << 16);
                     *(u16 *)(prim + 0x1C) = *(u16 *)(p + 0x14);
                     t1 = *(u16 *)(p + 0x16);
@@ -285,7 +285,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     *(u16 *)(prim + 0x24) = t1;
                     prim[7] = s->w0[3];
                     o0 = (u32)ot;
-                    if (!(s->flags & 1)) o0 = (u32)ot + (s->otz << 2);
+                    if (!(s->emitFlags & 1)) o0 = (u32)ot + (s->otz << 2);
                     addp((u32 *)o0, prim);
                     prim += 0x28;
                     { p += 0x1C; continue; }
@@ -333,7 +333,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     { p += 0x1C; continue; }
             }
             if (s->clip) {
-                if (!(s->flags & 4) && !(s->w0[3] & 2)) {
+                if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                     s->w0[3] |= 2;
                     if (s->w0[2]) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -361,7 +361,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     gte_stsxy_mm(14, prim + 0x20);
                 }
                 *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-                *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clut << 16);
+                *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
                 *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
                 *(u16 *)(prim + 0x24) = *(u16 *)(p + 0x14);
                 prim[3] = 9;
@@ -402,21 +402,21 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
             gte_stsxy_mm(13, prim + 0x10);
             gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clut << 16);
+            *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
             *(u32 *)(prim + 0x14) = *(u16 *)(p + 0x10) | (s->tpage << 16);
             t3 = *(u16 *)(p + 0x14);
             prim[3] = 7;
             *(u16 *)(prim + 0x1C) = t3;
             prim[7] = s->w0[3] ^ 8;
             o1 = (u32)ot;
-            if (!(s->flags & 1)) o1 = (u32)ot + (s->otz << 2);
+            if (!(s->emitFlags & 1)) o1 = (u32)ot + (s->otz << 2);
             addp((u32 *)o1, prim);
             prim += 0x20;
             { p += 0x1C; continue; }
         }
         if (s->opz2 >= 0) { p += 0x1C; continue; }
         if (s->clip) {
-            if (!(s->flags & 4) && !(s->w0[3] & 2)) {
+            if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                 s->w0[3] |= 2;
                 if (s->w0[2]) {
                     s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -447,7 +447,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             { u32 y1, y2, y3;
             y1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
             y2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
-            y1 += s->clut << 16;
+            y1 += s->clutOffset << 16;
             y3 = *(u16 *)(p + 0x16);
             prim[3] = 9;
             *(u32 *)(prim + 0xC) = y1;
@@ -494,7 +494,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         { u32 x1, x2, x3;
         x1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
         x2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
-        x1 += s->clut << 16;
+        x1 += s->clutOffset << 16;
         x3 = *(u16 *)(p + 0x16);
         prim[3] = 7;
         *(u32 *)(prim + 0xC) = x1;
@@ -503,7 +503,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         }
         prim[7] = s->w0[3] ^ 8;
         o2 = (u32)ot;
-        if (!(s->flags & 1)) o2 += s->otz << 2;
+        if (!(s->emitFlags & 1)) o2 += s->otz << 2;
         addp((u32 *)o2, prim);
         prim += 0x20;
     skip:
