@@ -201,7 +201,9 @@ typedef struct Game {
     Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[level % 9] into it; no gameplay reader (backlog #22)
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
     u8 pad82D2[2];
-    s8 selEra;                      // 0x82D4 level-select cursor
+    s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
+                                    //        "Prehistoric Era", "Ice age", "Dimension" (PCSX-Redux screenshots with the cursor
+                                    //        written; experiments/runtime/evidence/exp-levelselect-row-titles.json)
     s8 selLevel;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
     u8 pad82D7;
