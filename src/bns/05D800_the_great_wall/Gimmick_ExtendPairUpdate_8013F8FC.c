@@ -88,8 +88,8 @@ s32 Gimmick_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     v.vy = 0x1000;
     v.vx = 0x1000;
     v.vz = c->arr[3];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[1]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[1]].rotOrMtx);
     v.vz = c->arr[4];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[2]].mtx);
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[2]].rotOrMtx);
     return 0;
 }

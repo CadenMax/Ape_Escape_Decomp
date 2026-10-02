@@ -48,7 +48,7 @@ s32 Gimmick_WobbleOnHitUpdate_8013EFB0(SpawnEntry *se) {
         rot.vz = 0;
         rot.vx = angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[se->unkC].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[se->unkC].rotOrMtx = mtx;
     }
     return 0;
 }

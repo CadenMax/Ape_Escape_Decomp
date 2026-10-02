@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
     u16 model;                          // index into Game.modelTable
-    u16 rot;                            // placement rotation, stored in RoomModel.mtx
+    u16 rot;                            // placement rotation, stored in RoomModel.rotOrMtx
     u16 x;                              // placement x
     u16 y;                              // placement y
     u16 z;                              // placement z
@@ -150,7 +150,7 @@ s32 Results_Update_801368FC(void) {
             D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].y;
             D_800B4E24_roomModels[i].areaMask = 0;
             RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
-            D_800B4E24_roomModels[i].mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
+            D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;

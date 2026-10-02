@@ -113,7 +113,7 @@ s32 Gimmick_FanUpdate_8013FC64(Ctrl *c) {
     rot.vz = (c->angle << 12) / 360;
     node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
     if ((*node->model & 0xF) == 3) {
-        func_8002FCE0(&rot, node->mtx);
+        func_8002FCE0(&rot, node->rotOrMtx);
     }
     obj->unk1C = spd * c->pushAtTop / c->topSpeed;
     return 0;

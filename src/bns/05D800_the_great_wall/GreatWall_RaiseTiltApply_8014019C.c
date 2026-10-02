@@ -25,7 +25,7 @@ s32 GreatWall_RaiseTiltApply_8014019C(Unk8014019C_Arg *self) {
         rot.y = 0;
         rot.x = 0;
         rot.z = self->angle * self->angleScale;
-        func_8002FCE0(&rot, D_800B4E24_roomModels[self->model].mtx);
+        func_8002FCE0(&rot, D_800B4E24_roomModels[self->model].rotOrMtx);
         return 0;
     }
     return 0;

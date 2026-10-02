@@ -27,7 +27,7 @@ int Pendulum_Init_80092B48(Task *task)
         } else {
             rotation.vz = task->angle / 2;
         }
-        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].mtx);
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].rotOrMtx);
     }
     return 0;
 }

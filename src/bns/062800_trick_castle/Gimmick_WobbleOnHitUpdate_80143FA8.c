@@ -62,14 +62,14 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
         rot.vz = 0;
         rot.vx = angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[self->unkA].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx = mtx;
     }
     if (self->model2 >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = -angle;
         func_8002FCE0(&rot, &mtx);
-        *(MATRIX *)D_800B4E24_roomModels[self->model2].mtx = mtx;
+        *(MATRIX *)D_800B4E24_roomModels[self->model2].rotOrMtx = mtx;
     }
     return 0;
 }

@@ -32,7 +32,7 @@ typedef struct ObjB {
 
 typedef struct ObjC {
     u8 pad0[0x1C];
-    s32 mtx;                            // RoomModel.mtx (include/roommodel.h:19)
+    s32 rotOrMtx;                            // RoomModel.rotOrMtx (include/roommodel.h)
 } ObjC;
 
 extern ObjA D_80137870_actors[];
@@ -77,6 +77,6 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     }
     for (i = 6; i < 7; i++) {
         RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
-        ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->mtx = 0;
+        ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->rotOrMtx = 0;
     }
 }

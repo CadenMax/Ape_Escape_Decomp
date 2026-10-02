@@ -109,7 +109,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     v.vz = 0;
     v.vx = 0;
     v.vy = c->angle;
-    func_8002FCE0(&v, D_800B4E24_roomModels[c->model].mtx);
+    func_8002FCE0(&v, D_800B4E24_roomModels[c->model].rotOrMtx);
     node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;

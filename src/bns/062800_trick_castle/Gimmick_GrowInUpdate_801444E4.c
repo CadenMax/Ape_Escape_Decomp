@@ -70,7 +70,7 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
         scale.z = (self->timer << 12) / self->duration;
         model = obj->model;
         if (model >= 0) {
-            Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[model].mtx);
+            Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[model].rotOrMtx);
         }
     }
     return 0;

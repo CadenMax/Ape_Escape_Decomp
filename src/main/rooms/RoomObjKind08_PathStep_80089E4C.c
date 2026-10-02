@@ -119,7 +119,7 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
                 r.vz = (-node->unkA / 100 << 12) / 360;
-                func_8002FCE0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+                func_8002FCE0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
                 cid = id;
                 c = &D_800EC2A0_player;
                 if (c->floorObj == cid) {
@@ -139,7 +139,7 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
                 r.vx = (node->unk6 << 12) / obj->unk2A;
                 r.vy = (node->unk8 << 12) / obj->unk2C;
                 r.vz = (node->unkA << 12) / obj->unk2E;
-                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
                 if (D_800EC2A0_player.floorObj == id) {
                     D_800EC2A0_player.posY += obj->sizeY - node->unk8;
                     D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)obj->x) ? D_800EC2A0_player.posX + (obj->sizeX - node->unk6) : D_800EC2A0_player.posX - (obj->sizeX - node->unk6);

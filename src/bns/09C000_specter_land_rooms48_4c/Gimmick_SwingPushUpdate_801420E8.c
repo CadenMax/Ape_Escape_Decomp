@@ -65,7 +65,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->restAngle) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
         break;
     case 1:
         if (++o->timer > o->swingFrames) {
@@ -80,7 +80,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
         break;
     case 2:
         if (++o->timer > o->holdFrames) {
@@ -91,7 +91,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vx = 0;
         a = ((-o->swingAngle) << 12) / 360;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
         break;
     case 3:
         if (--o->timer <= 0) {
@@ -105,7 +105,7 @@ s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
         break;
     case 4:
         break;

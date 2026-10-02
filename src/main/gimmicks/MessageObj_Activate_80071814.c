@@ -16,9 +16,9 @@ typedef struct {
     u16 posY;                           // MessageObjEntry.pos.vy
     u16 posZ;                           // MessageObjEntry.pos.vz
     s16 dropCooldown;                   // MessageObjEntry.pos.pad: the cookie jar's drop cooldown (90 frames)
-    s16 rotX;                           // MessageObjEntry.rot.vx
-    s16 rotY;                           // MessageObjEntry.rot.vy
-    s16 rotZ;                           // MessageObjEntry.rot.vz
+    s16 dirX;                           // MessageObjEntry.dir.vx
+    s16 dirY;                           // MessageObjEntry.dir.vy
+    s16 dirZ;                           // MessageObjEntry.dir.vz
     s16 unk12;
     s16 timer;                          // MessageObjEntry.timer (animation frame)
     u16 state;                          // MessageObjEntry.state: 1 = activated

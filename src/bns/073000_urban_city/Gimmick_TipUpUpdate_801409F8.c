@@ -51,7 +51,7 @@ s32 Gimmick_TipUpUpdate_801409F8(Entity *g) {
         rot.vx = rot.vy = 0;
         rot.vz = -g->angle;
         if (g->model >= 0) {
-            func_8002FCE0(&rot, D_800B4E24_roomModels[g->model].mtx);
+            func_8002FCE0(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
         }
         break;
     case 3:

@@ -98,7 +98,7 @@ s32 Gimmick_TouchWheelUpdate_80090ADC(Struct90ADC *e) {
                 }
                 break;
             }
-            func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[e->unk8[i + 1]].mtx);
+            func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[e->unk8[i + 1]].rotOrMtx);
         }
     }
     return 0;

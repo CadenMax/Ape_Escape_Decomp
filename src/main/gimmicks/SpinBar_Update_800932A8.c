@@ -81,7 +81,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
     v.vz = 0;
     v.vx = 0;
     v.vy = bar->angle;
-    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].mtx);
+    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
 
     if (D_800B4E24_roomModels[bar->model].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;

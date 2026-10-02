@@ -114,7 +114,7 @@ s32 Gimmick_CountStretchUpdate_8014153C(Ctl *self) {
     if (obj->model > 0) {
         scale.x = scale.y = 0x1000;
         scale.z = self->scaleZ;
-        Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[obj->model].mtx);
+        Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[obj->model].rotOrMtx);
         prod = self->baseSizeZ * self->scaleZ;
         if (prod < 0) {
             prod += 0xFFF;

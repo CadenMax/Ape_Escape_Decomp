@@ -53,7 +53,7 @@ s32 RoomObj_SpinModel_8008B140(Thing *a) {
         } else {
             return 0;
         }
-        func_8002FCE0(&v, n[a->model].mtx);
+        func_8002FCE0(&v, n[a->model].rotOrMtx);
         return 1;
     }
     return 0;

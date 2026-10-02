@@ -50,7 +50,7 @@ s32 GrowBox_Apply_80091BD0(Item80091950 *obj, Ctl80091AF8 *e) {
         obj->sizeY = size;
     }
     if (obj->model >= 0) {
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
     return 0;
 }

@@ -93,7 +93,7 @@ s32 RoomObjs_Init_80088750(void) {
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
-                Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[t[i].model].mtx); }
+                Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[t[i].model].rotOrMtx); }
             }
         } else if (k == 13) {
             func_8013FC00(i);

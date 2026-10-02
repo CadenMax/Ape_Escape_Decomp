@@ -40,7 +40,7 @@ s32 Gimmick_TipUpInit_801408E0(Entity *g) {
         rot.vx = rot.vy = 0;
         rot.vz = -g->angle;
         if (g->model >= 0) {
-            func_8002FCE0(&rot, D_800B4E24_roomModels[g->model].mtx);
+            func_8002FCE0(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
         }
     } else {
         g->state = 4;

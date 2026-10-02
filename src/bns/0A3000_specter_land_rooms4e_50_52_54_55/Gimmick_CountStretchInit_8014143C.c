@@ -45,7 +45,7 @@ s32 Gimmick_CountStretchInit_8014143C(Arg0 *self) {
         scale.vy = 0x1000;
         scale.vx = 0x1000;
         scale.vz = self->scaleZ;
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         size = self->baseSizeZ * self->scaleZ;
         if (size < 0) {
             size += 0xFFF;

@@ -56,7 +56,7 @@ s32 GreatWall_CountGrowApply_801404B0(Elem *obj, Ctl2 *ctl) {
     }
     temp = obj->model;
     if (temp >= 0) {
-        Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[temp].mtx);
+        Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[temp].rotOrMtx);
     }
     return 0;
 }

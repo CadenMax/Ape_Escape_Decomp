@@ -4,7 +4,7 @@
 
 typedef struct Rec {
     u16 model;                          // index into Game.modelTable
-    u16 rot;                            // placement rotation, stored in RoomModel.mtx
+    u16 rot;                            // placement rotation, stored in RoomModel.rotOrMtx
     u16 x;                              // placement x
     u16 y;                              // placement y
     u16 z;                              // placement z
@@ -55,7 +55,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
         D_800B4E24_roomModels[i].areaMask = 0;
         RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u32 *)D_800EC410_game.modelTable + (u16)((u32 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model + 1]);
         nd = (RoomModel *)((i << 5) + (u32)D_800B4E24_roomModels);
-        nd->mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
+        nd->rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
         *nd->model &= 0xFFFF1FFF;
         nd->areaMask = 0xFFFF;
     }

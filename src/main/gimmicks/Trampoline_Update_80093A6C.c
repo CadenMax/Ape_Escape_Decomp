@@ -127,7 +127,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
         }
     check:
         if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
-            Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].mtx);
+            Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
     case 3:

@@ -91,7 +91,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             rot.vx = 0;
             rot.vy = ang;
             rot.vz = 0;
-            func_8002FCE0(&rot, D_800B4E24_roomModels[a->model].mtx);
+            func_8002FCE0(&rot, D_800B4E24_roomModels[a->model].rotOrMtx);
         }
     }
     if (kind == 0x100) {

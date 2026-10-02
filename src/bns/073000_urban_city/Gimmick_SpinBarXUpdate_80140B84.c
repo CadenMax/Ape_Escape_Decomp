@@ -84,7 +84,7 @@ s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
     rot.vz = 0;
     rot.vy = 0;
     rot.vx = bar->angle;
-    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[bar->model].mtx);
+    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
 
     if (bar->rangeX < (D_800B4E24_roomModels[bar->model].posX - D_800EC2C4_playerPosX >= 0 ?
         D_800B4E24_roomModels[bar->model].posX - D_800EC2C4_playerPosX :

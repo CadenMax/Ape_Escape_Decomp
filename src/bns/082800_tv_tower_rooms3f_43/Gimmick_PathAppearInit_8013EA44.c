@@ -56,7 +56,7 @@ loop:
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
     return 0;
 fail:

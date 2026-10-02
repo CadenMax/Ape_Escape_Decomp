@@ -48,7 +48,7 @@ s32 TrickCastle_CountGrowApply_80143E94(Obj *obj, Cmd *cmd) {
     }
     model = obj->model;
     if (model >= 0) {
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[model].rotOrMtx);
     }
     return 0;
 }

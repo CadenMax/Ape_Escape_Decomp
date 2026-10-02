@@ -137,7 +137,7 @@ typedef struct MessageObjEntry {
     s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 cookie jar (MSGOBJ_COOKIE_JAR: drops three cookies)
     s16 angle;              // 0x02 facing
     SVECTOR pos;            // 0x04 position; pos.pad is the type-2 drop cooldown (90 frames, counted down by MessageObj_DrawAll_80071A58)
-    SVECTOR rot;            // 0x0C facing direction (func_8002FB70(angle), 0, func_8002FC40(angle))
+    SVECTOR dir;                // 0x0C facing direction (sin(angle), 0, cos(angle)): a unit vector, length 0x1000, in all 74 message objects of the room library (runtime evidence/exp-roommodel-rot-and-msgobj-dir.json)
     u16 timer;              // 0x14 animation frame
     u16 state;              // 0x16 1 = activated (MessageObj_Activate_80071814), back to 0 when the animation ends
 } MessageObjEntry;

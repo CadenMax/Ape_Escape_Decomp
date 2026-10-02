@@ -74,7 +74,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vx = ((-t->rx / 100) << 12) / 360;
             rot.vy = ((-t->ry / 100) << 12) / 360;
             rot.vz = ((-t->rz / 100) << 12) / 360;
-            m = (MATRIX *)D_800B4E24_roomModels[o->model].mtx;
+            m = (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx;
             func_8002FCE0(&rot, m);
             rot.vx = 0;
             rot.vy = 0;

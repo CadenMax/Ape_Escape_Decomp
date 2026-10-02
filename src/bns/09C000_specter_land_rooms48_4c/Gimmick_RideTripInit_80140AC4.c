@@ -56,7 +56,7 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         rot.vx = -(node->rx << 12) / 36000;
         rot.vy = -(node->ry << 12) / 36000;
         rot.vz = -(node->rz << 12) / 36000;
-        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     } else {
         self->state = 2;
         obj->unk22 = self->unkC;

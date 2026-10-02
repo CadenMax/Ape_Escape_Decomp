@@ -24,7 +24,7 @@ int Gimmick_SwingPushInit_80142054(Task *task)
         rotation.vy = 0;
         rotation.vx = 0;
         rotation.vz = -task->restAngle * 4096 / 360;
-        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].mtx);
+        func_8002FCE0(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].rotOrMtx);
     } else {
         task->state = 4;
     }

@@ -44,6 +44,6 @@ s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle) {
         break;
     }
 
-    func_8002FCE0(&rot, D_800B4E24_roomModels[idx].mtx);
+    func_8002FCE0(&rot, D_800B4E24_roomModels[idx].rotOrMtx);
     return 0;
 }

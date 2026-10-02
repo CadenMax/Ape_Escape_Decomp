@@ -53,7 +53,7 @@ s32 Gimmick_ShrinkAwayUpdate_801421E4(Ctl *self) {
             scale.vy = ((self->shrinkFrames - self->timer) << 12) / self->shrinkFrames;
             obj->sizeY = (obj->unk34 * (self->shrinkFrames - self->timer)) / self->shrinkFrames;
             if (obj->model >= 0) {
-                Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+                Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
             }
         }
         break;

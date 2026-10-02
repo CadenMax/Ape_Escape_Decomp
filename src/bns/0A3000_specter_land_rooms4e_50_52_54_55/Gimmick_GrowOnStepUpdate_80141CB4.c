@@ -97,7 +97,7 @@ s32 Gimmick_GrowOnStepUpdate_80141CB4(Anim *self) {
     scale.x = scale.z = 0x1000;
     scale.y = (self->growFrame << 12) / self->growFrames;
     if (obj->model >= 0) {
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].mtx);
+        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
     return 0;
 }

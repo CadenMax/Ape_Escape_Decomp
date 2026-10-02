@@ -121,7 +121,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 o->posX = e->pos.vx;
                 o->posY = e->pos.vy;
                 o->posZ = e->pos.vz;
-                Matrix_FromDirXZ_80014824(&e->rot, o->boneMats);
+                Matrix_FromDirXZ_80014824(&e->dir, o->boneMats);
                 Model_PoseBones_800157A0(o, 1);
                 Model_ProjectVerts_80016A80(o);
                 Model_DrawWithClut_80017DB4(D_800EC410_game.ot, D_800E7DC0_projVerts, o, flag);
