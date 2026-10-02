@@ -33,12 +33,12 @@ static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(o
 static inline void addp7(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 static inline void addpu(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Draws the 7 faded copies made by Room_BuildFadeTextures_8005E81C for rect n into the OT at depths spread between the level header's unk30 and unk32 (depth fog layers). Called by Hud_Draw when levelHeader->unk2A != 0.
+// Draws the 7 faded copies made by Room_BuildFadeTextures_8005E81C for rect n into the OT at depths spread between the room header's unk30 and unk32 (depth fog layers). Called by Hud_Draw when roomHeader->unk2A != 0.
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
     u8 *p = D_800EC410_game.prim;
     Rect r = D_800A5AE8_fadeTexMoveRect;
-    u32 a = ((Info *)D_800EC410_game.levelHeader)->fadeDepthStart;
-    u32 b = ((Info *)D_800EC410_game.levelHeader)->fadeDepthEnd;
+    u32 a = ((Info *)D_800EC410_game.roomHeader)->fadeDepthStart;
+    u32 b = ((Info *)D_800EC410_game.roomHeader)->fadeDepthEnd;
     s32 i;
     u32 k;
     u32 v;

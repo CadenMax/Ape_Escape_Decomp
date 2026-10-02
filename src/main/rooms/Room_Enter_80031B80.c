@@ -150,7 +150,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     tbl2 = (s32 *)0x80154504;
     Mem_SetBumpPtr_8008C138(D_800E39A4_cdLoadEnd);
     old = D_800EC410_game.room;
-    p = (LvlHdr *)(D_800EC410_game.levelHeader = (void *)(tbl[3] + 0x80154000));
+    p = (LvlHdr *)(D_800EC410_game.roomHeader = (void *)(tbl[3] + 0x80154000));
     D_800EC410_game.stageKind = Room_Kind_80010CA4(level);
     D_800EC410_game.level = Room_Level_80010CC0(level);
     D_800EC410_game.room = level;

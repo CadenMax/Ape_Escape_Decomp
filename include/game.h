@@ -136,7 +136,9 @@ typedef struct Game {
     s16 levelCoins;             // 0x8192 Specter Coins in the level (level table byte 3; summed over levels 0x18-0x1D)
     u8 *unk8194;                // 0x8194 probably the stage-file section holding the per-room monkey counts (0x80154000 + [0x801544CC]); no reader
     s32 unk8198;                    // 0x8198
-    void *levelHeader;              // 0x819C 0x80154000 + level table entry
+    void *roomHeader;               // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
+                                    //        Room_Enter; its flag word differs between rooms of one level (runtime
+                                    //        evidence/exp-game-levelheader-per-room.json)
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)
     u8 *playerModel;            // 0x81A4 Spike's model in the player data file (0x80103000)
     s32 playerAnim;                 // 0x81A8 Spike's animation data

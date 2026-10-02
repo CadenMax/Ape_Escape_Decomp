@@ -49,7 +49,7 @@ void Hud_Draw_8005E120(void) {
     s32 k;
 
     k = D_800EC410_game.exitReason.b;
-    env = D_800EC410_game.levelHeader;
+    env = D_800EC410_game.roomHeader;
     if (k == 0xB || k == 7 || k == 9) {
         return;
     }

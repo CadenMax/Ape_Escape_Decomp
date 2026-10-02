@@ -74,7 +74,7 @@ void RoomModels_Draw_80016F54(void) {
     sc->fogStart = D_800EC060_roomGrid.fogStart;
     mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
     mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
-    fl = *(u32 *)D_800EC410_game.levelHeader & 4;
+    fl = *(u32 *)D_800EC410_game.roomHeader & 4;
     while (i >= 0) {
         // set per model so loop.c hoists its %hi first (the case 3 %hi then merges into it)
         vm = &D_800E7980_viewMatrix;
@@ -293,7 +293,7 @@ void RoomModels_Draw_80016F54(void) {
                     d = zz + ((w >> 28) << 9);
                     if (d >= 0 && far >= zz && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 &&
                         d >= sc->p.vy * 3 && d >= -sc->p.vy * 3) {
-                        sc->m = *(MATRIX *)(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).mtx;
+                        sc->m = *(MATRIX *)(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).rotOrMtx;
                         sc->m.t[0] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                         sc->m.t[1] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posY;
                         sc->m.t[2] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;

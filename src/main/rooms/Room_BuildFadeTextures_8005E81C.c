@@ -23,7 +23,7 @@ extern void func_800289F8(Rect8 *rect, u16 *buf);
 extern void func_80028998(Rect8 *rect, u16 *buf);
 extern void func_800286EC(s32 arg0);
 
-// Room_Enter (levelHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
+// Room_Enter (roomHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
 void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     Rect8 dstRect;
     u16 *src;

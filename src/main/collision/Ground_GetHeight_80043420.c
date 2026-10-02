@@ -42,7 +42,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->colFlags = 0;
     p->slopeZ = 0;
     p->slopeX = 0;
-    if (!(*(u32 *)D_800EC410_game.levelHeader & 2)) {
+    if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
         w = D_800EC060_roomGrid.w;
         d = D_800EC060_roomGrid.d;
         ax = x + (w << 8);

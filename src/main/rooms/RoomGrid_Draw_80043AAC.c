@@ -70,7 +70,7 @@ void RoomGrid_Draw_80043AAC(void) {
 
     src = D_800EC060_roomGrid.colours;
     s = (Scratch *)0x1F800000;
-    if (*(u32 *)D_800EC410_game.levelHeader & 1) {
+    if (*(u32 *)D_800EC410_game.roomHeader & 1) {
         return;
     }
     func_8002FB20(&D_800E7980_viewMatrix);
@@ -85,7 +85,7 @@ void RoomGrid_Draw_80043AAC(void) {
     s->tpage = 0x18;
     s->w = D_800EC060_roomGrid.w;
     s->h = D_800EC060_roomGrid.d;
-    s->lim = *(u16 *)((u8 *)D_800EC410_game.levelHeader + 0x16);
+    s->lim = *(u16 *)((u8 *)D_800EC410_game.roomHeader + 0x16);
     s->near = *(u16 *)&D_800EC060_roomGrid.fogStart;
     s->far = *(u16 *)&D_800EC060_roomGrid.fogScale;
     s->ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot + 0x28;
