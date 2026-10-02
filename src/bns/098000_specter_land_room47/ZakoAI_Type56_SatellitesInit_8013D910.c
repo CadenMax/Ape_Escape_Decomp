@@ -26,7 +26,7 @@ void ZakoAI_Type56_SatellitesInit_8013D910(void) {
         Zako_LoadModel_80052058(&D_80140A60_satellites[i], val);
         D_80140A60_satellites[i].anims = (Type56AnimRange *)Zako_LoadAnims_800520C8(&D_80140A60_satellites[i], 0x5F);
         D_80140A60_satellites[i].radius = 0x50;
-        D_80140A60_satellites[i].viewRadius = 0x82;
+        D_80140A60_satellites[i].height = 0x82;
         D_80140A60_satellites[i].dir.pad = 3;
         D_80140A60_satellites[i].collFlags = -0x7EFD;
         D_80140A60_satellites[i].attack = 1;
