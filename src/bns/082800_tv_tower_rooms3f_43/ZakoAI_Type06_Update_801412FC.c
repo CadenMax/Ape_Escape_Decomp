@@ -46,7 +46,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         self->collFlags = -0x7DFD;
         self->drops = 3;
         self->loopSE = -1;
-        self->viewRadius = 0;
+        self->height = 0;
         self->unkA8 = 0;
         self->pathIdx = 0;
         self->flags.w &= ~0x1000;

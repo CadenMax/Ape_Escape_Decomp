@@ -23,7 +23,7 @@ void Zako_DrawAll_80051554(void) {
         flags = p->flags.w | 4;
         p->flags.w = flags;
         if ((flags >> 4) & 1) {
-            t = p->viewRadius;
+            t = p->height;
             if (Obj_IsOffscreen_80051430(&p->posX, t / 2, (flags >> 9) & 1) == 0) {
                 p->flags.w &= mask;
                 if (p->size != 0) {

@@ -18,5 +18,5 @@ void ZakoAI_Type0F_HitCheck_80141F38(Zako *z) {
         Obj_PlaySE_80055424(z, 0x51);
         return;
     }
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x96, (s16)z->posX, (s16)(z->posY - (z->viewRadius >> 1)), (s16)z->posZ, z->attack, z->collFlags);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x96, (s16)z->posX, (s16)(z->posY - (z->height >> 1)), (s16)z->posZ, z->attack, z->collFlags);
 }

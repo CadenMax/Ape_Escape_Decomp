@@ -12,8 +12,8 @@ void ZakoAI_Type67_UpdateViewRadius_8013FD80(Zako *obj) {
         base = 0x46;
     }
     if (obj->flags.bits.offscreen) {
-        obj->viewRadius = base;
+        obj->height = base;
     } else {
-        obj->viewRadius = (obj->posY - obj->rootTrans[1]) * 2 + base;
+        obj->height = (obj->posY - obj->rootTrans[1]) * 2 + base;
     }
 }

@@ -25,7 +25,7 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
     a->shadowSize = 0x12C;
     a->turnSpeed = 0x5B;
     a->radius = 0xE6;
-    a->viewRadius = 0x190;
+    a->height = 0x190;
     a->hitAnim = 4;
     a->weight = 7;
     a->drops = 6;

@@ -55,7 +55,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         a->flags.bits.b0 = 0;
         a->radius = 0xFA;
         a->flags.bits.b0 = 0;
-        a->viewRadius = 0x1EA;
+        a->height = 0x1EA;
         a->attack = 0;
         a->size = 0;
         a->flags.bits.hasAttach = 1;

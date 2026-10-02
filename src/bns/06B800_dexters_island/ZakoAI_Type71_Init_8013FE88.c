@@ -22,7 +22,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *z) {
 
     z->turnSpeed = 0x5B;
     z->size = 0xC;
-    z->viewRadius = -0x960;
+    z->height = -0x960;
     z->life = 0x18;
     D_80143898_childrenCleared = 1;
     D_8014389C_childrenAway = 4;

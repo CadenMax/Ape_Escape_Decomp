@@ -71,7 +71,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->shadowSize = 0x30;
     z->kbForce = 0;
     z->flags.w &= ~0x40;
-    z->viewRadius = 0x80;
+    z->height = 0x80;
     z->state = 1;
     z->countdown = 0;
     z->flags.w &= ~0xC00000;

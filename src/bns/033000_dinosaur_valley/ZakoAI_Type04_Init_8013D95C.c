@@ -10,7 +10,7 @@ extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 void ZakoAI_Type04_Init_8013D95C(Zako *obj) {
     obj->turnSpeed = 0x2D;
     obj->collFlags = -0x4000;
-    obj->viewRadius = 0x3E8;
+    obj->height = 0x3E8;
     obj->shadowSize = 300;
     obj->life = 4;
     obj->radius = 300;

@@ -99,7 +99,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         c44 = 0;
         c40 = 0;
         D_800B8DB4_groundNodes = D_800EC410_game.floorNodes;
-        D_800B8DB0_groundGrid = D_800EC410_game.areaGrid;
+        D_800B8DB0_groundGrid = D_800EC410_game.floorGrid;
         gx = (x + hx) / 512;
         gz = (z + hz) / 512;
         ny = -y / 512;

@@ -18,7 +18,7 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         obj->collFlags = -0x4000;
         obj->shadowSize = 0;
         obj->flags.w &= ~0x1000;
-        obj->viewRadius = -0x12C;
+        obj->height = -0x12C;
         obj->flags.w = (obj->flags.w & 0xFCFFFFFF) | 0x01000000;
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->anim = 0;

@@ -27,7 +27,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x5B;
         obj->shadowSize = 0x190;
-        obj->viewRadius = 0x320;
+        obj->height = 0x320;
         obj->radius = 1;
         obj->collFlags = -0x7EFD;
         obj->attack = 1;

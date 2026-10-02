@@ -24,7 +24,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         z->turnSpeed = 0x5B;
         z->size = 5;
         z->radius = 0x50;
-        z->viewRadius = 0xE6;
+        z->height = 0xE6;
         z->life = 6;
         z->weight = 9;
         z->drops = 1;

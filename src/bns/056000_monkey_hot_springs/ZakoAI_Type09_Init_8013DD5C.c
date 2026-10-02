@@ -16,7 +16,7 @@ void ZakoAI_Type09_Init_8013DD5C(Zako *obj) {
     obj->life = 3;
     obj->shadowSize = 400;
     obj->unkDD = 0xFF;
-    obj->viewRadius = 400;
+    obj->height = 400;
     obj->velZ = 0;
     obj->velY = 0;
     obj->velX = 0;

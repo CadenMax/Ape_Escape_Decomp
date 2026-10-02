@@ -23,7 +23,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     }
     e->radius = 1;
     pos.vx = e->posX;
-    pos.vy = e->posY - e->viewRadius / 2;
+    pos.vy = e->posY - e->height / 2;
     pos.vz = e->posZ;
     Zako_AddHitSphereAttack800_8005838C(e, &pos, 0x12C, 0x204);
     Zako_ShakeCamera_800553EC(e, 2);

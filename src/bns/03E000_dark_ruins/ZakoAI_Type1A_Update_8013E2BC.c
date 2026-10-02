@@ -35,7 +35,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         obj->size = 0x10;
         obj->life = 0x12;
         obj->radius = 0x8C;
-        obj->viewRadius = 0x118;
+        obj->height = 0x118;
         obj->shadowSize = 0;
         obj->drops = 0;
         obj->flags.w &= ~0x1000;

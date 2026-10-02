@@ -26,5 +26,5 @@ void ZakoAI_Type03_UpdateHitSphere_80052E1C(Zako *z) {
         }
         Obj_Countdown_800558AC(z, timer);
     }
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x78, (s16)z->posX, (s16) (z->posY - (z->viewRadius >> 1)), (s16)z->posZ, z->attack, z->collFlags);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x78, (s16)z->posX, (s16) (z->posY - (z->height >> 1)), (s16)z->posZ, z->attack, z->collFlags);
 }

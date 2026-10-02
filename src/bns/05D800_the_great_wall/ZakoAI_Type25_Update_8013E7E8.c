@@ -32,7 +32,7 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
         actor->collFlags = 0x103;
         actor->shadowSize = 0x32;
         actor->radius = 0x96;
-        actor->viewRadius = 0x82;
+        actor->height = 0x82;
         actor->turnSpeed = 0x5B;
         actor->hitAnim = 2;
         actor->drops = 5;

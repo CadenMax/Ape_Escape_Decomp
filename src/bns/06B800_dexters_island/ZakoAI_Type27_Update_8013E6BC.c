@@ -34,7 +34,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->attack = 1;
         a->collFlags = -0x7EFD;
         a->size = 4;
-        a->viewRadius = 0x64;
+        a->height = 0x64;
         a->orbitAngle = 0;
         a->drops = 0;
         a->flags.w &= ~0x1000;

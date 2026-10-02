@@ -20,7 +20,7 @@ typedef struct Zako {
     s32 posZ;               // 0x2C
     u8 pad30[0x14];
     s16 radius;                 // 0x44 collision radius (body shape at &posX, shape+0x20); hit spheres often use radius + 0x32
-    s16 viewRadius;         // 0x46 visibility sphere radius (Zako_DrawAll)
+    s16 height;                 // 0x46 body height (CollisionShape.height at shape+0x22): the body centre is posY - height/2; forced to 20000 the enemy is culled (runtime: experiments/runtime/evidence/exp-zako-viewradius-*.json)
     s16 attack;                 // 0x48 attack word (shape+0x24, passed to hit spheres): low nibble = Spike damage, bits 8-15 hit reaction (0x200/0x300/0x400 SE+flash, 0x600 stun, 0xA00, 0xB00), 0xC00 also breaks surfaces
     s16 collFlags;              // 0x4A collision flags / knockback given (shape+0x26): 0x8000 solid (pushes Spike out), 0x4000 skipped by type-8 attacks, bits 8-13 knockback kind (0x100 push, 0x200 launch, 0x400 throw), low byte its table index
     s16 collNode;               // 0x4C collision node index (Collision_Set)

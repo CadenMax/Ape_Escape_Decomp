@@ -25,7 +25,7 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
         z->radius = 0x3C;
         z->attack = 0x201;
         z->collFlags = -0x7DFE;
-        z->viewRadius = 0x64;
+        z->height = 0x64;
         z->hitAnim = 3;
         z->drops = 5;
         z->countdown = 0;

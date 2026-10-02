@@ -15,7 +15,7 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
     z->kbForce = 4;
     z->kbIndex = 2;
     z->radius = 0x50;
-    z->viewRadius = 0xC8;
+    z->height = 0xC8;
     z->life = 0xA;
     z->unk8F = 0;
     z->flags.w &= ~0x1000;

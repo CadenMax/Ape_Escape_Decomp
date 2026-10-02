@@ -21,7 +21,7 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
 
     if (!((p->flags.w >> 3) & 1)) {
         p->radius = 0xFA;
-        p->viewRadius = 0x200;
+        p->height = 0x200;
         p->loopSE = -1;
         p->state = 1;
         p->shadowSize = 0;

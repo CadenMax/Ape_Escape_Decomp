@@ -23,7 +23,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         a->shadowSize = 0x32;
         a->turnSpeed = 0x2D;
         a->radius = 0x78;
-        a->viewRadius = 0x96;
+        a->height = 0x96;
         a->size = 0;
         a->countdown = 0;
         a->drops = 1;

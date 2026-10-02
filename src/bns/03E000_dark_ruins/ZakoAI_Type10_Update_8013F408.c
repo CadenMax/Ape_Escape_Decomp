@@ -38,7 +38,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
         actor->radius = 0x3C;
         actor->attack = 0x201;
         actor->collFlags = -0x7EFD;
-        actor->viewRadius = 0x64;
+        actor->height = 0x64;
         actor->hitAnim = 1;
         actor->drops = 1;
         actor->homeY -= 0xC8;

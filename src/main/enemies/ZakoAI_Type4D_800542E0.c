@@ -15,7 +15,7 @@ void ZakoAI_Type4D_800542E0(Zako *z) {
         z->radius = 0x5A;
         z->attack = 0x201;
         z->collFlags = -0x7EFD;
-        z->viewRadius = 0x1C;
+        z->height = 0x1C;
         z->hitAnim = 3;
         z->anim = 0;
         z->homeY -= 0xC8;

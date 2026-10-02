@@ -56,7 +56,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
             }
         } else {
             entity->hit[0] = Zako_AddHitSphereNear_80058240(entity, entity->radius + 0x32, entity->posX,
-                                          entity->posY - (entity->viewRadius >> 1), entity->posZ,
+                                          entity->posY - (entity->height >> 1), entity->posZ,
                                           entity->attack, entity->collFlags);
         }
         break;

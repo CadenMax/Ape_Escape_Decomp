@@ -7,7 +7,7 @@ void ZakoAI_Type1D_InitStats_8013D5FC(Zako *obj) {
     obj->radius = 50;
     obj->collFlags = 0x8204;
     obj->attack = 0x600;
-    obj->viewRadius = 60;
+    obj->height = 60;
     obj->flags.w &= ~0x10000;
     obj->flags.w &= ~0x1000;
     obj->hitAnim = 2;

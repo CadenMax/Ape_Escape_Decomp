@@ -27,7 +27,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         z->radius = 0x8C;
         z->shadowSize = 0xC8;
-        z->viewRadius = 0x78;
+        z->height = 0x78;
         z->collFlags = -0x4000;
         z->size = 0x19;
         z->weight = 10;
@@ -146,7 +146,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->shadowSize = (0x19 - z->countdown) * 8;
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             Zako_EnableCollision_80051DEC(z);
-            z->viewRadius = 0;
+            z->height = 0;
             z->size = 0x19;
             z->state = 1;
         }

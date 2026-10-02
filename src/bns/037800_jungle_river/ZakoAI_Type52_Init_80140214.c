@@ -12,7 +12,7 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     self->size = 0x1B;
     self->attack = 0x400;
     self->collFlags = -0x3EFF;
-    self->viewRadius = 0x12C;
+    self->height = 0x12C;
     self->radius = 0x10E;
     self->flags.w |= 0x10000;
     self->unkA8 = 0;

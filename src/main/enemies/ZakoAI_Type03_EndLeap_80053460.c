@@ -13,7 +13,7 @@ void ZakoAI_Type03_EndLeap_80053460(Zako *z) {
     if ((flags >> 0x14) & 1) {
         z->flags.w = flags & 0xFFEFFFFF;
         z->radius = 0x5A;
-        z->viewRadius = 0xE4;
+        z->height = 0xE4;
         if ((Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x600) != 0) && (z->type == 0x49)) {
             z->state = 0xA;
             z->unk8F = 0;

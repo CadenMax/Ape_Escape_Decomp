@@ -14,7 +14,7 @@ extern s32 D_80145D38_type1ECharged;
 void ZakoAI_Type3C_Init_8013E930(Zako *z) {
     z->turnSpeed = 0x5B;
     z->life = 0x10;
-    z->viewRadius = 0x2BC;
+    z->height = 0x2BC;
     z->shadowSize = 0xC8;
     z->size = 0xB;
     z->radius = 0xC8;

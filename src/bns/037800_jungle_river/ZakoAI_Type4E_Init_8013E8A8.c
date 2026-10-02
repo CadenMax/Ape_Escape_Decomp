@@ -17,7 +17,7 @@ extern void ZakoAI_Type4E_DrawChips_8013E1E0(void);
 void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->shadowSize = 0x15E;
     z->radius = 0x12C;
-    z->viewRadius = 0x30C;
+    z->height = 0x30C;
     z->collFlags = -0x3F00;
     z->attack = 0;
     z->flags.w &= ~0x1000;

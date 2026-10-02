@@ -42,7 +42,7 @@ Node *Ground_FindNode_8004F708(s16 *p) {
     return 0;
 start:
     D_800B8DB4_groundNodes = D_800EC410_game.floorNodes;
-    D_800B8DB0_groundGrid = D_800EC410_game.areaGrid;
+    D_800B8DB0_groundGrid = D_800EC410_game.floorGrid;
     gx = (p[0] + hx) / 512;
     gz = (p[2] + hz) / 512;
     y = -p[1] / 512;

@@ -27,7 +27,7 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
     z->attack = 1;
     z->collFlags = -0x3DFD;
     z->radius = 0xE6;
-    z->viewRadius = 0x258;
+    z->height = 0x258;
     z->drops = 7;
     z->size = 0;
     z->countdown = 0;

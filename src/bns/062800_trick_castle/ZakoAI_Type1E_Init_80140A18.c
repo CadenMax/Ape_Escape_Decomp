@@ -16,7 +16,7 @@ void ZakoAI_Type1E_Init_80140A18(Zako *z) {
     z->turnSpeed = 0x5B;
     z->life = 0x14;
     z->radius = 0xC8;
-    z->viewRadius = 0x2BC;
+    z->height = 0x2BC;
     z->weight = 8;
     z->size = 0;
     z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x01000000;

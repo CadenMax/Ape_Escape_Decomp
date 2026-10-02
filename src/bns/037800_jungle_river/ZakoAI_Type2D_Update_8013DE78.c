@@ -23,7 +23,7 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
         actor->collFlags = 0x103;
         actor->turnSpeed = 0x16;
         actor->radius = 0xDC;
-        actor->viewRadius = 0xA0;
+        actor->height = 0xA0;
         Zako_InitOrbit_80055F3C(actor, 0x13);
         actor->anim = 0;
         actor->animFrame = *actor->animTable;

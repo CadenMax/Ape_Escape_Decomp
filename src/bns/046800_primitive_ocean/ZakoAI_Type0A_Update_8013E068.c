@@ -32,7 +32,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         obj->radius = 0xC8;
         obj->attack = 1;
         obj->collFlags = -0x7EFF;
-        obj->viewRadius = 0;
+        obj->height = 0;
         obj->heading = 0;
         obj->unkA8 = 0;
         obj->flags.w &= ~0x1000;

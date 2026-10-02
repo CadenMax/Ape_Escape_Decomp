@@ -21,7 +21,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->turnSpeed = 0x5B;
         obj->hitAnim = 1;
         obj->radius = 0x5A;
-        obj->viewRadius = 0xA0;
+        obj->height = 0xA0;
         obj->size = 5;
         obj->drops = 1;
         obj->state = 1;

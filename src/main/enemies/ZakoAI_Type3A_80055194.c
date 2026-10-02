@@ -28,7 +28,7 @@ void ZakoAI_Type3A_80055194(Zako *o) {
         if (o->type == 0x43) {
             o->hitAnim = 1;
             o->shadowSize = 100;
-            o->viewRadius = 0x104;
+            o->height = 0x104;
             o->flags.w &= ~0x1000;
             o->radius = 100;
         } else {

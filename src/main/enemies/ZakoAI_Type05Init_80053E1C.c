@@ -11,7 +11,7 @@ void ZakoAI_Type05Init_80053E1C(Zako *z) {
     z->turnSpeed = 0xB6;
     z->collFlags = -0x7DFE;
     z->radius = 100;
-    z->viewRadius = 0xE4;
+    z->height = 0xE4;
     z->attack = 1;
     z->loopSE = -1;
     z->drops = 2;

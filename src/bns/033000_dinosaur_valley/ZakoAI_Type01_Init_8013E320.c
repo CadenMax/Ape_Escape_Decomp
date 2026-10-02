@@ -21,7 +21,7 @@ extern void Zako_SpawnType_80056BE4(s32, void *, s32);
 void ZakoAI_Type01_Init_8013E320(Zako *z) {
     z->shadowSize = 0x12C;
     z->radius = 0x12C;
-    z->viewRadius = 0x258;
+    z->height = 0x258;
     z->collFlags = -0x4000;
     z->turnSpeed = 0x16;
     z->life = 3;

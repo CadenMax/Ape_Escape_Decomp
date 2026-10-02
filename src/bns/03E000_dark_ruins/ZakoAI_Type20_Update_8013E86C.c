@@ -43,7 +43,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         obj->turnSpeed = 0x5B;
         obj->size = 0x10;
         obj->radius = 0xC8;
-        obj->viewRadius = 0x12C;
+        obj->height = 0x12C;
         obj->loopSE = -1;
         obj->flags.w &= ~0x1000;
         ZakoAI_Type20_SpawnSegments_8013E74C(obj);

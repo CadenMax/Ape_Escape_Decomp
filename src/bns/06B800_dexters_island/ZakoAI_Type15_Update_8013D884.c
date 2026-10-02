@@ -23,7 +23,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
 
     if (!((z->flags.w >> 3) & 1)) {
         z->radius = 1;
-        z->viewRadius = -0x64;
+        z->height = -0x64;
         z->size = 0x19;
         z->shadowSize = 0;
         z->flags.w = (z->flags.w & ~0x1000) | 0x200;

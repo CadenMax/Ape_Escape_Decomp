@@ -135,7 +135,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
                     Obj_PlaySE_80055424(z, 0x6D);
                 }
                 if (frame == 24 || frame == 37) {
-                    Zako_AddHitSphereNear_80058240(z, 200, z->posX + ((z->dir.vx * 125) >> 10), z->posY - z->viewRadius / 2,
+                    Zako_AddHitSphereNear_80058240(z, 200, z->posX + ((z->dir.vx * 125) >> 10), z->posY - z->height / 2,
                                   z->posZ + ((z->dir.vz * 125) >> 10), z->attack, z->collFlags);
                 }
                 if ((frame == 25 || frame == 38) && (z->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {

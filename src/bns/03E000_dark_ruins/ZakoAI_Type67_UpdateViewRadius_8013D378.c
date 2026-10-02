@@ -12,8 +12,8 @@ void ZakoAI_Type67_UpdateViewRadius_8013D378(Zako *z) {
         base = 0x46;
     }
     if ((z->flags.w >> 2) & 1) {
-        z->viewRadius = base;
+        z->height = base;
         return;
     }
-    z->viewRadius = (z->posY - z->rootTrans[1]) * 2 + base;
+    z->height = (z->posY - z->rootTrans[1]) * 2 + base;
 }

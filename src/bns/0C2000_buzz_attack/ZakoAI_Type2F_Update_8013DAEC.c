@@ -28,7 +28,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
         z->turnSpeed = 0x5B;
         z->attack = 0x201;
         z->collFlags = -0x7DFE;
-        z->viewRadius = 1;
+        z->height = 1;
         z->radius = 1;
         Zako_PlaceRandomAroundHome_80056D00(z, 100);
         z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);

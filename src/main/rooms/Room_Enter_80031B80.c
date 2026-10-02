@@ -247,7 +247,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     o3 = ((s32 *)p)[p->offsetTableOfs + 3];
     o4 = ((s32 *)p)[p->offsetTableOfs + 4];
     D_800EC410_game.floorNodes = (u8 *)&((s32 *)p)[p->offsetTableOfs] + o1 + 2;
-    D_800EC410_game.areaGrid = (u8 *)((s32 *)p + p->offsetTableOfs) + o0 + 4;
+    D_800EC410_game.floorGrid = (u8 *)((s32 *)p + p->offsetTableOfs) + o0 + 4;
     x = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0);
     D_800EC410_game.gridW = x;
     y = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0 + 2);

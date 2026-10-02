@@ -20,7 +20,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
         z->turnSpeed = 0x5B;
         z->shadowSize = 0x190;
         z->radius = 0x118;
-        z->viewRadius = 0x2BC;
+        z->height = 0x2BC;
         z->attack = 1;
         z->collFlags = -0x7EFD;
         z->size = 0xA;

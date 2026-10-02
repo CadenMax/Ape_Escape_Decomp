@@ -22,7 +22,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         obj->shadowSize = 100;
         obj->turnSpeed = 0x5B;
         obj->radius = 0xC8;
-        obj->viewRadius = 0xC8;
+        obj->height = 0xC8;
         obj->flags.w = (obj->flags.w & 0xFF3FFFFF) | 0x800000;
         obj->drops = 4;
         obj->flags.w &= ~0x1000;

@@ -17,7 +17,7 @@ void ZakoAI_Type39_Init_8013F528(Zako *z) {
     z->attack = 1;
     z->collFlags = -0x7EFD;
     z->radius = 0x8C;
-    z->viewRadius = 0x168;
+    z->height = 0x168;
     z->weight = 0xA;
     z->life = 0xE;
     z->hitAnim = 3;

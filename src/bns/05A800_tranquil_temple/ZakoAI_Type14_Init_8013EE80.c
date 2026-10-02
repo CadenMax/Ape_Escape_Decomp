@@ -8,7 +8,7 @@ typedef struct Entry {
 typedef struct Obj {
     char pad0[0x44];
     s16 radius;                         // 0x44 Zako.radius
-    s16 viewRadius;                     // 0x46 Zako.viewRadius
+    s16 height;                         // 0x46 Zako.height (body height)
     s16 attack;                         // 0x48 Zako.attack
     s16 collFlags;                      // 0x4A Zako.collFlags
     char pad4C[0x5C - 0x4C];
@@ -44,7 +44,7 @@ void ZakoAI_Type14_Init_8013EE80(Obj *obj) {
     obj->hitAnim = 1;
     obj->drops = 2;
     obj->state = 1;
-    obj->viewRadius = 0;
+    obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
     obj->flags |= 0x200000;

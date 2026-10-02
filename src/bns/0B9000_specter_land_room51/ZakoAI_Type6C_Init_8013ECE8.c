@@ -11,7 +11,7 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 void ZakoAI_Type6C_Init_8013ECE8(Zako *z) {
     z->shadowSize = 0xC8;
     z->turnSpeed = 0x88;
-    z->viewRadius = 0x280;
+    z->height = 0x280;
     z->radius = 0x12C;
     z->life = 0x14;
     z->drops = 9;

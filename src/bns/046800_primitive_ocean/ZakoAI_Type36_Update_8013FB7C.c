@@ -32,7 +32,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;
         obj->radius = 0xC8;
-        obj->viewRadius = 0x190;
+        obj->height = 0x190;
         obj->weight = 0xA;
         obj->shadowSize = 0;
         obj->flags.w &= ~0x1000;

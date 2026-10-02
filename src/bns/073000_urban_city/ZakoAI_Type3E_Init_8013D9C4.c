@@ -14,7 +14,7 @@ void ZakoAI_Type3E_Init_8013D9C4(Zako *obj) {
     obj->radius = 0x1E;
     obj->weight = 0xA;
     obj->shadowSize = n;
-    obj->viewRadius = n;
+    obj->height = n;
     obj->orbitAngle = 0;
     obj->drops = 0;
     obj->flags.w &= ~0x1000;

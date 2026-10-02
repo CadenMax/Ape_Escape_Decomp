@@ -3,7 +3,7 @@
 typedef struct Unk5339C {
     u8 pad0[0x44]; // 0x00
     s16 radius; // 0x44
-    s16 viewRadius; // 0x46
+    s16 height;                         // 0x46 Zako.height (body height)
     s16 attack; // 0x48
     s16 collFlags; // 0x4A
     u8 pad4C[0x5C - 0x4C]; // 0x4C
@@ -40,7 +40,7 @@ void ZakoAI_Type03Init_8005339C(Unk5339C *z) {
     z->attack = 1;
     z->collFlags = -0x3EFD;
     z->radius = 0x5A;
-    z->viewRadius = 0xE4;
+    z->height = 0xE4;
     type = z->type;
     z->hitAnim = 2;
     z->flags |= 0x10000;

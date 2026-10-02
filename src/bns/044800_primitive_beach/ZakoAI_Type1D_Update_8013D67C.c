@@ -69,7 +69,7 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
             z->anim = 3;
             z->animFrame = ((Entry *)z->animTable)[3].start;
             z->flags.w &= ~0x80;
-            z->viewRadius = 0x3C;
+            z->height = 0x3C;
         }
         break;
     case 5:

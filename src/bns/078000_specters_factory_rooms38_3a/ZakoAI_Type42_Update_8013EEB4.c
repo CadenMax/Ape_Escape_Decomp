@@ -59,7 +59,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         z->flags.w &= ~1;
         z->radius = 0xFA;
         z->flags.w &= ~1;
-        z->viewRadius = 0x1EA;
+        z->height = 0x1EA;
         z->size = 0;
         z->flags.w |= 0x2000;
         z->attach0 = Zako_AllocAttachPoint_80057160(z, 7, 0xD9);

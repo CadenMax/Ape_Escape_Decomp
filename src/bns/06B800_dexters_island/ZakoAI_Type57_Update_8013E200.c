@@ -34,7 +34,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
         z->shadowSize = 0x12C;
         z->unk8F = 0;
         z->radius = 1;
-        z->viewRadius = 0x320;
+        z->height = 0x320;
         z->attack = 1;
         z->collFlags = -0x7EFD;
         z->pathIdx = 1;

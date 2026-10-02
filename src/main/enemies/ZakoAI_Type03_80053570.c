@@ -139,7 +139,7 @@ void ZakoAI_Type03_80053570(Zako *p) {
             Obj_PlaySE_80055424(p, 0x45);
             Zako_SpawnEffect_80057524(p, 4, 0, 0, 0);
             p->radius = 0x5A;
-            p->viewRadius = 0xE4;
+            p->height = 0xE4;
         }
         break;
     case 12:

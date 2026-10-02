@@ -20,7 +20,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     actor->attack = 1;
     actor->collFlags = 0x8103;
     actor->radius = 220;
-    actor->viewRadius = 40;
+    actor->height = 40;
     actor->turnSpeed = 56;
     actor->weight = 10;
     actor->life = 24;

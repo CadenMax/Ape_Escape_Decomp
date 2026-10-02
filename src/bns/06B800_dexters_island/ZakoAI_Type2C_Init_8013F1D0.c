@@ -9,7 +9,7 @@ extern void ZakoAI_Type2C_RandomizeFacing_8013F010(Zako *);
 
 void ZakoAI_Type2C_Init_8013F1D0(Zako *z) {
     z->turnSpeed = 0x16;
-    z->viewRadius = -0xAF0;
+    z->height = -0xAF0;
     z->homeY = z->homeY - 0x28A;
     z->shadowSize = 0;
     z->velY = 0;

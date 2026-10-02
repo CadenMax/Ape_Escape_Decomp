@@ -13,7 +13,7 @@ void ZakoAI_Type48_Update_80140E94(Zako *z) {
         z->turnSpeed = 0x5B;
         z->shadowSize = 0xDC;
         z->radius = 0xDC;
-        z->viewRadius = 0x1AE;
+        z->height = 0x1AE;
         z->size = 0xD;
         z->life = 0x1E;
         z->hitAnim = 1;

@@ -147,9 +147,9 @@ typedef struct Game {
     u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120_gadgetModels[], the last to the Time Net
     s32 *itemModelTable;            // 0x8208 item model offset table in the player data file (count, then offsets; Player_Init hdr[6]); bound to D_800F4CF0_itemModels[]
     s32 *monkeyAttachModelTable;    // 0x820C monkey-attach model offset table in the player data file (count, then offsets; Player_Init hdr[8]); bound to D_800F46F0_monkeyAttachModels[]
-    void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from areaGrid cells
+    void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from floorGrid cells
     struct RoomObj *roomObjs;       // 0x8214 roomObjCount entries
-    s16 *areaGrid;                  // 0x8218 collision / area grid
+    s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (runtime: experiments/runtime/evidence/audit-runtime-a.tsv)
     void *pathNodes;                // 0x821C
     void *links;                    // 0x8220
     void *spawnGroups;              // 0x8224

@@ -21,7 +21,7 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
         obj->turnSpeed = 0x5B;
         obj->collFlags = -0x7DFD;
         obj->radius = 0x58;
-        obj->viewRadius = 0x114;
+        obj->height = 0x114;
         obj->hitAnim = 4;
         obj->drops = 0;
         obj->state = 1;

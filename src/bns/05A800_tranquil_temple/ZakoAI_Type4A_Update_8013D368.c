@@ -34,7 +34,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         z->shadowSize = 0x32;
         z->turnSpeed = 0x5B;
         z->radius = 0x78;
-        z->viewRadius = 0x118;
+        z->height = 0x118;
         z->hitAnim = 2;
         z->life = 0xC;
         z->drops = 0xA;

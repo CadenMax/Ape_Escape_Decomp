@@ -9,7 +9,7 @@ void ZakoAI_Type5F_Init_8013D684(Zako *z) {
     z->turnSpeed = 0x5B;
     z->size = 5;
     z->radius = 0x50;
-    z->viewRadius = 0x82;
+    z->height = 0x82;
     z->flags.w &= ~0x1000;
     z->velY = 0;
     z->posY = z->homeY - 0x12C;

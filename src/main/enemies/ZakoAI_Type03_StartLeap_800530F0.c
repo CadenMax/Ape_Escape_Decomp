@@ -15,5 +15,5 @@ void ZakoAI_Type03_StartLeap_800530F0(Zako *z) {
     z->flags.w &= ~1;
     Zako_SpawnEffect_80057524(z, 4, 0, 0, 0);
     z->radius = 0x2D;
-    z->viewRadius = 0x72;
+    z->height = 0x72;
 }

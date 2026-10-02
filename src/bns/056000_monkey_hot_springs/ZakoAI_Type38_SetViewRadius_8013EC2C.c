@@ -3,8 +3,8 @@
 
 void ZakoAI_Type38_SetViewRadius_8013EC2C(Zako *z) {
     if ((z->flags.w >> 2) & 1) {
-        z->viewRadius = 0xF0;
+        z->height = 0xF0;
         return;
     }
-    z->viewRadius = ((z->posY - z->rootTrans[1]) + 0x78) * 2;
+    z->height = ((z->posY - z->rootTrans[1]) + 0x78) * 2;
 }
