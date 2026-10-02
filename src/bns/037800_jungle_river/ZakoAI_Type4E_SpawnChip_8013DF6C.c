@@ -1,18 +1,18 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    s16 unk2;
-    SVECTOR unk4;
-    SVECTOR unkC;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    u8 active;                          // 0 = free slot
+    u8 tick;                            // counts up each frame
+    s16 limit;                          // chip dies when y passes this
+    SVECTOR pos;                        // position x, y, z
+    SVECTOR vel;                        // velocity vx, vy, vz
+    s16 rotX;                           // rotation (rot.vx in DrawChips)
+    s16 rotY;                           // rotation (rot.vy in DrawChips)
+    s16 rotZ;                           // rotation (rot.vz in DrawChips)
     s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
+    s16 drx;                            // per-frame rot.vx step
+    s16 dry;                            // per-frame rot.vy step
+    s16 drz;                            // per-frame rot.vz step
     s16 unk22;
 } Entry;
 
@@ -26,21 +26,21 @@ void ZakoAI_Type4E_SpawnChip_8013DF6C(SVECTOR *pos, SVECTOR *vel, s16 arg2) {
     i = 0;
     e = D_80142860_type4EChips;
     while (i < 64) {
-        if (e->unk0 == 0) {
-            e->unk0 = 1;
-            e->unk4 = *pos;
-            e->unkC = *vel;
-            e->unk1 = 0;
-            e->unk2 = arg2;
-            e->unk14 = 0;
-            e->unk16 = 0;
-            e->unk18 = 0;
+        if (e->active == 0) {
+            e->active = 1;
+            e->pos = *pos;
+            e->vel = *vel;
+            e->tick = 0;
+            e->limit = arg2;
+            e->rotX = 0;
+            e->rotY = 0;
+            e->rotZ = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            e->unk1C = D_800AE9D0_rand1 >> 8;
+            e->drx = D_800AE9D0_rand1 >> 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            e->unk1E = D_800AE9D0_rand1 >> 8;
+            e->dry = D_800AE9D0_rand1 >> 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            e->unk20 = D_800AE9D0_rand1 >> 8;
+            e->drz = D_800AE9D0_rand1 >> 8;
             return;
         }
         i++;

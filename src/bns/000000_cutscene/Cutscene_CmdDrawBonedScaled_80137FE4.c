@@ -5,8 +5,8 @@
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
+    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
 } Struct80137FE4Arg0;
 
 extern Game D_800EC410_game;
@@ -21,7 +21,7 @@ extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
 void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *cmd, void *args) {
     s32 obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->object);
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_SetBoneMatrices_801397B8(args, obj, 1);

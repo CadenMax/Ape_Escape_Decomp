@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 typedef struct Player {
@@ -41,7 +41,7 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         z->anim = 0;
         z->unkA8 = 0;
         z->flags.w &= ~0x1000;
-        z->animFrame = ((Entry *)z->animTable)[0].unk0;
+        z->animFrame = ((Entry *)z->animTable)[0].start;
         Obj_Countdown_800558AC(z, RND() >> 9);
         z->flags.w |= 8;
     }
@@ -56,24 +56,24 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
             z->state = 2;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[2].unk0;
+            z->animFrame = ((Entry *)z->animTable)[2].start;
         }
-        if (Obj_Countdown_800558AC(z, -1) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (Obj_Countdown_800558AC(z, -1) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->anim == 0) {
                 z->anim = 1;
-                z->animFrame = ((Entry *)z->animTable)[1].unk0;
+                z->animFrame = ((Entry *)z->animTable)[1].start;
             } else {
                 z->anim = 0;
-                z->animFrame = ((Entry *)z->animTable)[0].unk0;
+                z->animFrame = ((Entry *)z->animTable)[0].start;
                 Obj_Countdown_800558AC(z, (RND() >> 9) + 10);
             }
         }
         break;
     case 2:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[3].unk0;
+            z->animFrame = ((Entry *)z->animTable)[3].start;
         }
         break;
     case 3:
@@ -86,10 +86,10 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         }
         break;
     case 5:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 1;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            z->animFrame = ((Entry *)z->animTable)[0].start;
             Obj_Countdown_800558AC(z, RND() >> 9);
         }
         break;

@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct SubEntry {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // patrol point x
+    s16 y;                              // patrol point y
+    s16 z;                              // patrol point z
     s16 unk6;
 } SubEntry;
 
@@ -16,8 +16,8 @@ s32 ZakoAI_Type0A_MoveToPathPoint_8013DBAC(Zako *z, s16 speed) {
     SubEntry *pt;
 
     pt = (SubEntry *)z->path + z->pathIdx;
-    dy = pt->unk2 - z->posY;
+    dy = pt->y - z->posY;
     ZakoAI_Type0A_Clamp_8013D968(&dy, 0xA, -0xA);
     z->velY = (s16) dy;
-    return Zako_WalkToXZ_80055AC0(z, pt->unk0, pt->unk4, speed) != 0;
+    return Zako_WalkToXZ_80055AC0(z, pt->x, pt->z, speed) != 0;
 }

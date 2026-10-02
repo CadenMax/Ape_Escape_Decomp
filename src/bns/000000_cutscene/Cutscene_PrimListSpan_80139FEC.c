@@ -2,7 +2,7 @@
 
 typedef struct UnkEntry {
     u8 unk0;
-    u8 unk1;
+    u8 words;                           // prim length in words
     u8 unk2;
     u8 unk3;
 } UnkEntry;
@@ -17,7 +17,7 @@ u32 Cutscene_PrimListSpan_80139FEC(UnkEntry *list, u32 words) {
     total = 0;
     if (words != 0) {
         do {
-            count = p->unk1;
+            count = p->words;
             total += count;
             p += count;
         } while (total < words);

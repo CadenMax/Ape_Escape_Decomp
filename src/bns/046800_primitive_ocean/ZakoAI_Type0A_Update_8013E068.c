@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Entry;
 
 extern Player D_800EC2A0_player;
@@ -48,7 +48,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         }
         ZakoAI_Type0A_TurnAround_8013D850(obj);
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     switch (obj->state) {
@@ -59,11 +59,11 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         if (ZakoAI_Type0A_Patrol_8013DC34(obj, (obj->unkA8 >> 3) + 0x21) == 0 && ZakoAI_Type0A_CanCharge_8013D8BC(obj) != 0) {
             obj->state = 3;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[2].start;
         }
         break;
     case 3:
-        d = ((Entry *)obj->animTable)[obj->anim].unk2;
+        d = ((Entry *)obj->animTable)[obj->anim].end;
         if (obj->animFrame < d - 0x19) {
             if (obj->pathLen == 0) {
                 Obj_TurnToward_8005687C(obj, D_800EC2A0_player.posX - obj->posX, D_800EC2A0_player.posZ - obj->posZ, 0, 0x5B);
@@ -76,10 +76,10 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
             ZakoAI_Type0A_HitSphereAhead_8013DE0C(obj, 0x190, 0xC8);
         }
         ZakoAI_Type0A_AttackSE_8013DEA8(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 4;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     case 4:
@@ -87,7 +87,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         break;
     case 2:
         ZakoAI_Type0A_Decelerate_8013DF8C(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk0 + 0x23) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].start + 0x23) {
             ZakoAI_Type0A_FrontFx_8013DF04(obj);
             obj->state = 5;
             obj->unkA8 = 0x280;
@@ -95,11 +95,11 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         break;
     case 5:
         ZakoAI_Type0A_BackOff_8013E004(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             ZakoAI_Type0A_TurnAround_8013D850(obj);
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     }

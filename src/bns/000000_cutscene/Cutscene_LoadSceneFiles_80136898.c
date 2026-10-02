@@ -8,13 +8,13 @@ typedef struct {
 } CdlFILE;
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SceneHdr unk18;
+    s32 timOfs;                         // sector offset of the TIM list from the .ALL start
+    s32 timSize;                        // TIM list byte size; 0 = none
+    s32 textOfs;                        // sector offset of the text block
+    s32 textSize;                       // text block byte size; 0 = none
+    s32 objectsOfs;                     // sector offset of the object table
+    s32 objectsSize;                    // object table byte size
+    SceneHdr sceneHdr;                  // the SceneHdr copied into Scene.hdr
 } Hdr;
 
 extern Scene *D_8013C4F4_scene;
@@ -38,25 +38,25 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 arg0) {
     Cutscene_CdReadStart_8013AE10(hdr, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
-    D_8013C4F4_scene->hdr = hdr->unk18;
+    D_8013C4F4_scene->hdr = hdr->sceneHdr;
     base = func_80025D84(&file);
-    if (hdr->unk4 != 0) {
-        func_80025C80(base + hdr->unk0, &file);
-        file.size = hdr->unk4;
+    if (hdr->timSize != 0) {
+        func_80025C80(base + hdr->timOfs, &file);
+        file.size = hdr->timSize;
         Cutscene_CdReadStart_8013AE10(p2, &file);
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
         Tim_LoadList_80068D70(p2);
     }
-    if (hdr->unkC != 0) {
-        func_80025C80(base + hdr->unk8, &file);
-        file.size = hdr->unkC;
+    if (hdr->textSize != 0) {
+        func_80025C80(base + hdr->textOfs, &file);
+        file.size = hdr->textSize;
         Cutscene_CdReadStart_8013AE10((void *)0x80193000, &file);
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
     }
-    func_80025C80(base + hdr->unk10, &file);
-    file.size = hdr->unk14;
+    func_80025C80(base + hdr->objectsOfs, &file);
+    file.size = hdr->objectsSize;
     Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }

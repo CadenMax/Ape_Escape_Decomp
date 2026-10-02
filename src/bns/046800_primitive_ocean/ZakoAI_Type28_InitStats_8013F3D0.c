@@ -3,7 +3,7 @@
 
 typedef struct EntitySub {
     char pad0[4];
-    s16 unk4;
+    s16 anim1Start;                     // animTable[1].start
 } EntitySub;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);

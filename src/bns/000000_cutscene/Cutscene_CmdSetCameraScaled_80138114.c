@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    s32 unk0;
+    s32 geomScreen;                     // projection distance; this variant keeps 0x148 and scales the view by 0x148 / geomScreen instead
     MATRIX mtx;
 } Unk80138114;
 
@@ -19,7 +19,7 @@ void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, Unk80138114 *args) {
     s32 s;
 
     func_8002FB10(0x148);
-    s = 0x148000 / args->unk0;
+    s = 0x148000 / args->geomScreen;
     scale.vx = s;
     scale.vy = s;
     scale.vz = s;

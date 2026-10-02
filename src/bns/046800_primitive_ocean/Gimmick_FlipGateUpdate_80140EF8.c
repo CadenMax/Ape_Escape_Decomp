@@ -3,18 +3,18 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
+    s16 angle;                          // rotation of both models (RoomModel_RotateByDir angle): 0 in state 0, 0x400 in state 2, +0x20 per frame in state 1, -0x20 in state 3
+    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
     s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 unk16;
+    s16 box0;                           // room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
+    s16 box400;                         // room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
+    s16 touchBox0;                      // room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
+    s16 touchBox400;                    // room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
+    s16 model;                          // first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
+    s16 model2;                         // second room model turned with the same dir and angle (the SpawnEntry.count slot)
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -26,48 +26,48 @@ s32 Gimmick_FlipGateUpdate_80140EF8(Ctrl *ctrl) {
 
     switch (ctrl->state) {
     case 0:
-        obj = &D_800EC410_game.roomObjs[ctrl->unk10];
+        obj = &D_800EC410_game.roomObjs[ctrl->touchBox0];
         if (obj->contact >= 0) {
             ctrl->state = 1;
             obj->flags |= 0x8000;
-            obj = &D_800EC410_game.roomObjs[ctrl->unkC];
+            obj = &D_800EC410_game.roomObjs[ctrl->box0];
             obj->flags |= 0x8000;
-            ctrl->unk6 = 0;
+            ctrl->angle = 0;
             Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 1:
-        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
-        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
-        ctrl->unk6 += 0x20;
-        if (ctrl->unk6 >= 0x401) {
+        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
+        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model2, ctrl->angle);
+        ctrl->angle += 0x20;
+        if (ctrl->angle >= 0x401) {
             ctrl->state = 2;
-            obj = &D_800EC410_game.roomObjs[ctrl->unkE];
+            obj = &D_800EC410_game.roomObjs[ctrl->box400];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410_game.roomObjs[ctrl->unk12];
+            obj = &D_800EC410_game.roomObjs[ctrl->touchBox400];
             obj->flags &= 0x7FFF;
         }
         break;
     case 2:
-        obj = &D_800EC410_game.roomObjs[ctrl->unk12];
+        obj = &D_800EC410_game.roomObjs[ctrl->touchBox400];
         if (obj->contact >= 0) {
             ctrl->state = 3;
             obj->flags |= 0x8000;
-            obj = &D_800EC410_game.roomObjs[ctrl->unkE];
+            obj = &D_800EC410_game.roomObjs[ctrl->box400];
             obj->flags |= 0x8000;
-            ctrl->unk6 = 0x400;
+            ctrl->angle = 0x400;
             Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 3:
-        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
-        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
-        ctrl->unk6 -= 0x20;
-        if (ctrl->unk6 < 0) {
+        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
+        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model2, ctrl->angle);
+        ctrl->angle -= 0x20;
+        if (ctrl->angle < 0) {
             ctrl->state = 0;
-            obj = &D_800EC410_game.roomObjs[ctrl->unkC];
+            obj = &D_800EC410_game.roomObjs[ctrl->box0];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410_game.roomObjs[ctrl->unk10];
+            obj = &D_800EC410_game.roomObjs[ctrl->touchBox0];
             obj->flags &= 0x7FFF;
         }
         break;

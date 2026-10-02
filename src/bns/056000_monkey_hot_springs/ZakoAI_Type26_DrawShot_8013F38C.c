@@ -3,7 +3,7 @@
 
 typedef struct Foo {
     char unk00[0x14];
-    s32 unk14;
+    s32 boneMats;                       // 0x14 MATRIX * per bone (Zako.boneMats)
     char unk18[0x70 - 0x18];
 } Foo;
 
@@ -29,8 +29,8 @@ void ZakoAI_Type26_DrawShot_8013F38C(s32 idx, s32 scale) {
         scaleVec[2] = s;
         scaleVec[1] = s;
         scaleVec[0] = s;
-        Matrix_FromDir_8001486C((void *)((u8 *)model + 0x60), model->unk14);
-        func_80030E80(model->unk14, scaleVec);
+        Matrix_FromDir_8001486C((void *)((u8 *)model + 0x60), model->boneMats);
+        func_80030E80(model->boneMats, scaleVec);
         Model_PoseBones_800157A0(model, 3);
         Model_ProjectVerts_80016A80(model);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, model);

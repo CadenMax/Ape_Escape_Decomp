@@ -6,7 +6,7 @@ typedef struct Unk8013FA20 {
     s32 unk04; // 0x04
     s32 unk08; // 0x08
     s32 unk0C; // 0x0C
-    s32 unk10; // 0x10
+    s32 life;                           // frames left to draw, 0 = free
 } Unk8013FA20;
 
 extern Unk8013FA20 D_801431B0_type52Bolts[];

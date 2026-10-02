@@ -4,7 +4,7 @@
 
 typedef struct SubA {
     char pad0[0x4];
-    u16 unk4;
+    u16 anim1Start;                     // animTable[1].start
 } SubA;
 
 extern Player D_800EC2A0_player;

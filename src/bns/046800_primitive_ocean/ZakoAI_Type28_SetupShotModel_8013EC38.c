@@ -7,13 +7,13 @@ typedef struct Blob8 {
 
 typedef struct Entity {
     u8 unk00[0x24]; // 0x00
-    s32 unk24; // 0x24
-    s32 unk28; // 0x28
-    s32 unk2C; // 0x2C
+    s32 posX;                           // 0x24 position (Zako.posX offset)
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 unk30[0x2C]; // 0x30
-    s16 unk5C; // 0x5C
+    s16 animFrame;                      // 0x5C Zako.animFrame offset
     s16 unk5E; // 0x5E
-    Blob8 unk60; // 0x60
+    Blob8 dir;                          // 0x60 facing (Zako.dir offset)
 } Entity;
 
 extern void Zako_LoadModel_80052058(Entity *, void *);
@@ -22,10 +22,10 @@ extern void Zako_LoadAnims_800520C8(Entity *, void *);
 void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *model) {
     Zako_LoadModel_80052058(dst, model);
     Zako_LoadAnims_800520C8(dst, model);
-    dst->unk5C = 0;
+    dst->animFrame = 0;
     *(s16 *)((u8 *)dst + 0x66) = 3;
-    dst->unk60 = *(Blob8 *)&src->dir;
-    dst->unk24 = src->posX;
-    dst->unk28 = src->posY;
-    dst->unk2C = src->posZ;
+    dst->dir = *(Blob8 *)&src->dir;
+    dst->posX = src->posX;
+    dst->posY = src->posY;
+    dst->posZ = src->posZ;
 }

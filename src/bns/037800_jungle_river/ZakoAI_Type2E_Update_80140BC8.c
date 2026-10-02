@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern ZakoGen D_800E7860_zakoGen;
@@ -44,7 +44,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->flags.w &= ~0x40;
         Zako_WarpToPathPoint_80058658(obj, 0);
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     func_80058154(obj, obj->radius);
@@ -56,9 +56,9 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         }
     case 2:
         Zako_FollowPath_800585F0(obj, 0x3C, 0, 1);
-        if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].end) {
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         if (obj->pathIdx == 0) {
             obj->state = 3;

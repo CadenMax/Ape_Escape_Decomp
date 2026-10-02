@@ -1,21 +1,21 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk00;
-    u8 unk01;
-    s16 unk02;
-    SVECTOR unk04;
-    s16 unk0C;
-    s16 unk0E;
-    s16 unk10;
+    u8 active;                          // 0 = free slot
+    u8 tick;                            // counts up each frame
+    s16 limit;                          // chip dies when y passes this
+    SVECTOR pos;                        // position x, y, z
+    s16 vx;                             // x velocity
+    s16 vy;                             // y velocity
+    s16 vz;                             // z velocity
     s16 unk12;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    s16 rotX;                           // rotation (rot.vx in DrawChips)
+    s16 rotY;                           // rotation (rot.vy in DrawChips)
+    s16 rotZ;                           // rotation (rot.vz in DrawChips)
     s16 unk1A;
-    s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
+    s16 drx;                            // per-frame rot.vx step
+    s16 dry;                            // per-frame rot.vy step
+    s16 drz;                            // per-frame rot.vz step
     s16 unk22;
 } Particle;
 
@@ -33,26 +33,26 @@ void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *pos, s16 arg1) {
     p = D_80142860_type4EChips;
     one = 1;
     for (; i < 0x40; i++, p++) {
-        if (p->unk00 == 0) {
-            p->unk00 = one;
-            p->unk04 = *pos;
+        if (p->active == 0) {
+            p->active = one;
+            p->pos = *pos;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk0C = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
+            p->vx = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk0E = (s16)((D_800AE9D0_rand1 >> 10) - 0x34);
+            p->vy = (s16)((D_800AE9D0_rand1 >> 10) - 0x34);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk10 = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
-            p->unk01 = 0;
-            p->unk02 = arg1;
-            p->unk14 = 0;
-            p->unk16 = 0;
-            p->unk18 = 0;
+            p->vz = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
+            p->tick = 0;
+            p->limit = arg1;
+            p->rotX = 0;
+            p->rotY = 0;
+            p->rotZ = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk1C = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
+            p->drx = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk1E = (s16)(D_800AE9D0_rand1 >> 8);
+            p->dry = (s16)(D_800AE9D0_rand1 >> 8);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->unk20 = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
+            p->drz = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
             count--;
             if (count == 0) {
                 return;

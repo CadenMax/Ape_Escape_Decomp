@@ -6,13 +6,13 @@
 typedef struct StructArg0 {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
+    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
 } StructArg0;
 
 typedef struct StructInner {
     s16 unk0;
-    u16 unk2;
+    u16 flagsHi;                        // bits 16-31 of the model header word (the word RoomModel_Bind_80015C54 calls flags); bits 0-3 pick the OT entry (n * 4), as RoomModels_Draw_80016F54 does with (w >> 12) & 0xF0
 } StructInner;
 
 extern MATRIX D_800E7980_viewMatrix;
@@ -32,7 +32,7 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     MATRIX mtx;
     StructInner **obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->object);
     mtx = *args;
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawObjectMatrix_80138484;
     D_8013C5C0_lastDrawCmd.args = args;
@@ -42,11 +42,11 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
-    if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
+    if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
         func_80031600(0xFF, 0xFF, 0xFF);
-        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
+        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
         func_80031600(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
     } else {
-        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->unk2 & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
+        Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
     }
 }

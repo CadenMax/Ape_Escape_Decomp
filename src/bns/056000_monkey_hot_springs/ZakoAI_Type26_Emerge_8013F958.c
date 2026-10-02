@@ -4,7 +4,7 @@
 
 typedef struct Sub {
     char pad0[4]; // 0x00
-    u16 unk4; // 0x04
+    u16 anim1Start;                     // animTable[1].start
 } Sub;
 
 extern Player D_800EC2A0_player;
@@ -15,7 +15,7 @@ extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, s32);
 void ZakoAI_Type26_Emerge_8013F958(Zako *z) {
     z->state = 3;
     z->anim = 1;
-    z->animFrame = ((Sub *)z->animTable)->unk4;
+    z->animFrame = ((Sub *)z->animTable)->anim1Start;
     z->velZ = 0;
     z->velY = 0;
     z->velX = 0;

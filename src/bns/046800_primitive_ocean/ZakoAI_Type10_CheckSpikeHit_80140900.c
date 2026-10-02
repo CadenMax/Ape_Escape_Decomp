@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Unk88;
 
 extern void Zako_TakeHit_80052600(Zako *);
@@ -14,7 +14,7 @@ s32 ZakoAI_Type10_CheckSpikeHit_80140900(Zako *e) {
         e->flags.w &= 0xFF3FFFFF;
         e->prevAnim = e->anim;
         e->anim = e->hitAnim;
-        e->animFrame = ((Unk88 *)e->animTable)[e->anim].unk0;
+        e->animFrame = ((Unk88 *)e->animTable)[e->anim].start;
         Zako_TakeHit_80052600(e);
         Zako_PlayHitFX_80052884(e);
         return 1;

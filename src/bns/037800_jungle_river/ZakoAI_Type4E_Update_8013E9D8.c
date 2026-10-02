@@ -4,8 +4,8 @@
 #include "game.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern Game D_800EC410_game;
@@ -57,23 +57,23 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
     }
     switch (z->state) {
     case 1:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         if (z->monkeySignal == 1) {
             z->state = 2;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].unk0;
+            z->animFrame = ((Entry *)z->animTable)[0].start;
             Zako_LoadModel_80052058(z, 0x4E);
             z->monkeySignal = 0;
         }
         break;
     case 2:
-        if (((Entry *)z->animTable)[z->anim].unk2 - 2 < z->animFrame) {
+        if (((Entry *)z->animTable)[z->anim].end - 2 < z->animFrame) {
             z->state = 3;
             Obj_Countdown_800558AC(z, 10);
         }
         break;
     case 3:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
@@ -83,24 +83,24 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 8;
             z->anim = 5;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             D_80143164_type4EAttackSide = 0;
         }
         break;
     case 5:
         if ((z->anim == 2 || z->anim == 3) && D_80143160_type4EPartHits == 3) {
             z->animFrame += 3;
-            if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk0 + 0x1F) {
+            if (z->animFrame >= ((Entry *)z->animTable)[z->anim].start + 0x1F) {
                 if (z->anim == 2) {
                     z->anim = 8;
-                    z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                    z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 } else {
                     z->anim = 7;
-                    z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                    z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 }
             }
         }
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type4E_EndFlinch_8013E848(z);
         }
         break;
@@ -110,32 +110,32 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             z->state = 7;
             if (D_800EC410_game.frame & 1) {
                 z->anim = 10;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 D_80143164_type4EAttackSide = 1;
             } else {
                 z->anim = 11;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 D_80143164_type4EAttackSide = 0;
             }
         }
         break;
     case 7:
-        d = z->animFrame - ((Entry *)z->animTable)[z->anim].unk0;
+        d = z->animFrame - ((Entry *)z->animTable)[z->anim].start;
         if (d == 0x1B) {
             Obj_PlaySE_80055424(z, 0x1A);
         } else if (d == 0x10 || d == 0x11) {
             ZakoAI_Type4E_Blow_8013E560(z);
         }
-        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
     case 8:
         ZakoAI_Type4E_Blow_8013E560(z);
-        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->anim == 5) {
                 z->anim = 6;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 D_80143164_type4EAttackSide = 1;
             } else {
                 ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
@@ -143,7 +143,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         }
         break;
     case 6:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         z->status = 1;
         break;
     }

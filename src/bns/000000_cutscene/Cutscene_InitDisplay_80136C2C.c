@@ -48,8 +48,8 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x3C0];
-    s16 unk3C0;
-    s16 unk3C2;
+    s16 fogScale;                       // scratchpad draw block +0x3C0
+    s16 fogStart;                       // scratchpad draw block +0x3C2
 } Scratch;
 
 extern MYDRAWENV D_800EC420_gameDb;
@@ -126,8 +126,8 @@ void Cutscene_InitDisplay_80136C2C(void) {
     func_80031620(buf);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x2000;
-    sc->unk3C0 = D_800EC060_roomGrid.fogScale;
-    sc->unk3C2 = D_800EC060_roomGrid.fogStart;
+    sc->fogScale = D_800EC060_roomGrid.fogScale;
+    sc->fogStart = D_800EC060_roomGrid.fogStart;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     func_800286EC(0);
 }

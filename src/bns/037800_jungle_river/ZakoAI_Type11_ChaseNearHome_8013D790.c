@@ -3,8 +3,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } AnimEntry;
 
 extern Player D_800EC2A0_player;
@@ -32,8 +32,8 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
         frame = this->animFrame + 3;
         entry = (AnimEntry *) (this->anim * sizeof(AnimEntry) + (u32) this->animTable);
         this->animFrame = frame;
-        if (frame >= entry->unk2) {
-            this->animFrame = entry->unk0;
+        if (frame >= entry->end) {
+            this->animFrame = entry->start;
             Obj_PlaySE_80055424(this, 0xBB);
         }
         Zako_MoveTowardPlayer_800555F8(this, 0x13);
@@ -44,11 +44,11 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
         ret = Zako_AnimPhaseWave_80056030(this, 0x28, 2, 0);
         Zako_MoveToPoint_80055738(this, this->homeX, 0, this->homeZ, ret);
         Zako_WalkOnGround_80056364(this, 0x40);
-        if (this->animFrame == ((AnimEntry *)this->animTable + this->anim)->unk2 - 1) {
+        if (this->animFrame == ((AnimEntry *)this->animTable + this->anim)->end - 1) {
             tmp = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = tmp;
             if (((tmp >> 8) & 0xF) == 0) {
-                this->animFrame = ((AnimEntry *)this->animTable + this->anim)->unk0;
+                this->animFrame = ((AnimEntry *)this->animTable + this->anim)->start;
             }
         }
     }

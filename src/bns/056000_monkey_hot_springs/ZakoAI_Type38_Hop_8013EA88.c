@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Sub8013 {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Sub8013;
 
 extern s32 ZakoAI_Type38_OnGround_8013E998(Zako *);
@@ -29,10 +29,10 @@ void ZakoAI_Type38_Hop_8013EA88(Zako *z) {
             if (ZakoAI_Type38_AtHome_8013E9F8(z) != 0) {
                 z->state = 5;
                 z->anim = 4;
-                z->animFrame = ((Sub8013 *)z->animTable)[4].unk0;
+                z->animFrame = ((Sub8013 *)z->animTable)[4].start;
             }
         }
-        if (z->animFrame == ((Sub8013 *)z->animTable)[z->anim].unk0 + 8) {
+        if (z->animFrame == ((Sub8013 *)z->animTable)[z->anim].start + 8) {
             ZakoAI_Type38_Leap_8013E7B8(z);
         }
     } else {

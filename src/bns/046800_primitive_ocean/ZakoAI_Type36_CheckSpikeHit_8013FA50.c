@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct Unk800721D0 {
-    u16 unk0;
+    u16 x;                              // CollisionShape.x (low half of the s32)
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // CollisionShape.y (low half of the s32)
     u16 unk6;
-    u16 unk8;
+    u16 z;                              // CollisionShape.z (low half of the s32)
 } Unk800721D0;
 
 extern Unk800721D0 *Collision_GetShape_800721D0(s32);
@@ -24,7 +24,7 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
     }
     shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
     Zako_TakeDamage_800525C0(z, shape);
-    Zako_SpawnHitEffect_800573C0(z, (s16) (shape->unk0 - z->posX), (s16) (z->posY - shape->unk4), (s16) (shape->unk8 - z->posZ));
+    Zako_SpawnHitEffect_800573C0(z, (s16) (shape->x - z->posX), (s16) (z->posY - shape->y), (s16) (shape->z - z->posZ));
     Obj_PlaySE_80055424(z, 0x60);
     if (z->life != 0) {
         z->hitFlash = 0x14;

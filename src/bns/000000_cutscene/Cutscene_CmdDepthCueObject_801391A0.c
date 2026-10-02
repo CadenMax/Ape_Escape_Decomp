@@ -6,23 +6,23 @@ typedef struct SubA {
 } SubA;
 
 typedef struct Ent {
-    SubA *unk0;
-    s32 *unk4;
+    SubA *model;                        // model header (colour count at +8)
+    s32 *colours;                       // the CVECTOR colours drawn; DpqColor writes the cued colours here
     u8 pad8[0x10];
-    s32 *unk18;
+    s32 *srcColours;                    // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(unk18 -> unk4)); Cutscene_BindModel/BindRoomModel point it at the same colours as unk4, and Cutscene_LoadObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) a private copy
 } Ent;
 
 typedef struct Arg0 {
     u8 pad0[3];
-    u8 unk3;
+    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
 } Arg0;
 
 typedef struct Arg1 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
+    u8 r;                               // far colour red (SetFarColor)
+    u8 g;                               // far colour green (SetFarColor)
+    u8 b;                               // far colour blue (SetFarColor)
     u8 pad3;
-    s32 unk4;
+    s32 p;                              // DpqColor interpolation value p
 } Arg1;
 
 extern Ent *Cutscene_GetObject_80139950(s32);
@@ -37,12 +37,12 @@ void Cutscene_CmdDepthCueObject_801391A0(Arg0 *cmd, Arg1 *args) {
     s32 count;
     s32 d;
 
-    ent = Cutscene_GetObject_80139950(cmd->unk3);
-    count = ent->unk0->count;
-    func_80031650(args->unk0, args->unk1, args->unk2);
-    a = ent->unk18;
-    b = ent->unk4;
-    d = args->unk4;
+    ent = Cutscene_GetObject_80139950(cmd->object);
+    count = ent->model->count;
+    func_80031650(args->r, args->g, args->b);
+    a = ent->srcColours;
+    b = ent->colours;
+    d = args->p;
     for (i = 0; i < count; i++) {
         func_80031694(a++, d, b++);
     }

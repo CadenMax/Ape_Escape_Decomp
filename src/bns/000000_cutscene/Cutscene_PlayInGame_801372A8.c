@@ -5,11 +5,11 @@
 #include "game.h"
 
 typedef struct {
-    s32 unk0;
+    s32 file;                           // HED file id (Cd_FilePos)
     s32 unk4;
-    u32 unk8;
-    s32 unkC;
-    u8 unk10[0x18];
+    u32 flags;                          // scene flags; bit 1 = XA audio
+    s32 endFrame;                       // end frame; 0 = none. Only entry 0 is read (alias D_8013C2C0_frameLimit), and every entry holds 0
+    u8 cdFile[0x18];                    // CdlFILE (pos + size) filled by Cd_FilePos
 } Movie;
 
 typedef struct {
@@ -99,7 +99,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         func_800A3800(D_8013C0EC_strDemoError);
         func_800A37E0(1);
     }
-    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].unk10, D_8013C2B4_inGameScenes[scene].unk0);
+    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].cdFile, D_8013C2B4_inGameScenes[scene].file);
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
@@ -124,14 +124,14 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     if (scene == 6) {
         D_8013C228_cmdSetCameraHandler = Cutscene_CmdSetCameraScaled_80138114;
     }
-    if ((D_8013C2B4_inGameScenes[scene].unk8 >> 1) & 1) {
+    if ((D_8013C2B4_inGameScenes[scene].flags >> 1) & 1) {
         mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }
     Sound_SetCDVolume_80086320(-1);
     while (func_8002431C(0xC, 0, 0) == 0) {
     }
-    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].unk10) + 5, D_8013C2B4_inGameScenes[scene].unk10), mode);
+    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
     if (Cutscene_StreamNext_80136E68(&cmds, &sp14) != 0) {
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;

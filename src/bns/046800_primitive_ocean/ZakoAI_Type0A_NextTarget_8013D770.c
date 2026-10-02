@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct AnimFrame {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 x;                              // patrol point x
+    s16 y;                              // patrol point y
+    s16 z;                              // patrol point z
     s16 unk6;
 } AnimFrame;
 
@@ -18,8 +18,8 @@ void ZakoAI_Type0A_NextTarget_8013D770(Zako *e) {
     if (e->pathLen != 0) {
         e->pathIdx ^= 1;
         frame = ((AnimFrame *)e->path) + e->pathIdx;
-        e->unkBC = frame->unk0;
-        e->unkC0 = frame->unk4;
+        e->unkBC = frame->x;
+        e->unkC0 = frame->z;
         return;
     }
 

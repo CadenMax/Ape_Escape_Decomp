@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 unk0;
-    u8 unk1;
+    u8 words;                           // prim length in words
     u8 unk2;
     u8 unk3;
 } UnkEntry;
@@ -16,7 +16,7 @@ s32 Cutscene_PrimListSize_80139FB8(UnkEntry *list, s32 n) {
     total = 0;
     if (n > 0) {
         do {
-            count = list->unk1;
+            count = list->words;
             i++;
             total += count;
             list += count;

@@ -5,14 +5,14 @@
 #include "roomobj.h"
 
 typedef struct Ctrl {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 delayFrames;                    // frames between being stood on and the drop
+    s16 fallAccel;                      // added to the fall speed (unk6) per frame
+    s16 fallEndSpeed;                   // state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
+    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (func_800303E0 of the squared 3D distance)
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -22,12 +22,12 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 func_800303E0(s32);
 
-// Once Spike stands on its object it waits unk8 frames (SE 0xB1), falls (speed unk6 grows by unkA per frame until it passes unkC),
-// then hides; it comes back once Spike is further than unkE away. In room 0x21 its 17 entries (unk8 = 2,
-// unkE = 0x19CE-0x1D52) are the ice bridge of that room's letter (message 62, PAL .bin 0x2B9AF5 / 0x2B9B42):
+// Once Spike stands on its object it waits delayFrames frames (SE 0xB1), falls (speed unk6 grows by fallAccel per frame until it
+// passes fallEndSpeed), then hides; it comes back once Spike is further than resetDist away. In room 0x21 its 17 entries
+// (delayFrames = 2, resetDist = 0x19CE-0x1D52) are the ice bridge of that room's letter (message 62, PAL .bin 0x2B9AF5 / 0x2B9B42):
 // get over quickly before the ice breaks under your feet.
 s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
-    RoomObj *o = &D_800EC410_game.roomObjs[ctrl->unk4];
+    RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;
     s32 d;
     s16 v;
@@ -35,22 +35,22 @@ s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
 
     switch (ctrl->state) {
     case 0:
-        if (D_800EC2F8_playerFloorObj == ctrl->unk4) {
+        if (D_800EC2F8_playerFloorObj == ctrl->roomObj) {
             ctrl->state = 1;
             ctrl->unk6 = 0;
         }
         break;
     case 1:
         ctrl->unk6++;
-        if (ctrl->unk8 < ctrl->unk6) {
+        if (ctrl->delayFrames < ctrl->unk6) {
             ctrl->state = 2;
             ctrl->unk6 = 0;
             Sound_PlaySEAt_80087AF8(0xB1, o);
         }
         break;
     case 2:
-        ctrl->unk6 += ctrl->unkA;
-        if (ctrl->unkC < ctrl->unk6) {
+        ctrl->unk6 += ctrl->fallAccel;
+        if (ctrl->fallEndSpeed < ctrl->unk6) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
             o->flags |= 0x8000;
@@ -72,7 +72,7 @@ s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = func_800303E0(dx * dx + dy * dy + dz * dz);
-        if (ctrl->unkE < d) {
+        if (ctrl->resetDist < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
             o->flags &= 0x7FFF;

@@ -1,8 +1,8 @@
 #include "ctx.h"
 
 typedef struct Unk8013AE10 {
-    s32 unk0;
-    s32 unk4;
+    s32 pos;                            // CdlFILE.pos (CdlLOC)
+    s32 size;                           // CdlFILE.size, bytes to read
 } Unk8013AE10;
 
 extern volatile s32 D_8013C7D0_cdReadBusy;
@@ -22,8 +22,8 @@ void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
     while (D_8013C7D0_cdReadBusy != 0) {
     }
     D_8013C7D0_cdReadBusy = 1;
-    D_8013C7E0_cdReadSectors = (s32) ((u32) (file->unk4 + 0x7FF) >> 11);
-    D_8013C7E8_cdReadLastSize = (file->unk4 & 0x7FF) ? file->unk4 - ((D_8013C7E0_cdReadSectors - 1) << 11) : 0;
+    D_8013C7E0_cdReadSectors = (s32) ((u32) (file->size + 0x7FF) >> 11);
+    D_8013C7E8_cdReadLastSize = (file->size & 0x7FF) ? file->size - ((D_8013C7E0_cdReadSectors - 1) << 11) : 0;
     D_8013C7E4_cdReadDst = dst;
     mode = 0x80;
     do {

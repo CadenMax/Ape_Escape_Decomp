@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Unk88 {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Unk88;
 
 extern void ZakoAI_Type37_Init_8013D274(void);
@@ -31,15 +31,15 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
         }
         break;
     case 2:
-        if (z->animFrame >= ((Unk88 *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Unk88 *)z->animTable)[z->anim].end) {
             z->state = 1;
             animId = z->anim;
             if (animId == 5 || animId == 7 || animId == 6) {
                 z->anim = 0;
-                z->animFrame = ((Unk88 *)z->animTable)[0].unk0;
+                z->animFrame = ((Unk88 *)z->animTable)[0].start;
             } else {
                 z->anim = 2;
-                z->animFrame = ((Unk88 *)z->animTable)[2].unk0;
+                z->animFrame = ((Unk88 *)z->animTable)[2].start;
             }
         }
         break;

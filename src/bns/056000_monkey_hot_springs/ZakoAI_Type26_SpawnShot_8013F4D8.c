@@ -3,15 +3,15 @@
 
 typedef struct Ent {
     u8 pad0[0x24];
-    u16 unk24;
+    u16 posX;                           // 0x24 Zako.posX (low half)
     u16 unk26;
-    u16 unk28;
+    u16 posY;                           // 0x28 Zako.posY (low half)
     u16 unk2A;
-    u16 unk2C;
+    u16 posZ;                           // 0x2C Zako.posZ (low half)
     u8 pad2E[0xAC - 0x2E];
-    s16 unkAC;
+    s16 heading;                        // 0xAC Zako.heading
     u8 padAE[0xCB - 0xAE];
-    u8 unkCB;
+    u8 slot;                            // 0xCB Zako.slot (own index in D_800E6A20_zako)
 } Ent;
 
 extern ZakoType26Shot D_801412E0_type26Shots[];
@@ -29,16 +29,16 @@ void ZakoAI_Type26_SpawnShot_8013F4D8(Ent *z, s32 height, s16 dist) {
     idx = ZakoAI_Type26_FindFreeShot_8013F49C();
     if (idx != -1) {
         shot = &D_801412E0_type26Shots[idx];
-        cosA = func_8002FC40(z->unkAC);
-        sinA = func_8002FB70(z->unkAC);
-        shot->x = z->unk24 + ((cosA * dist) >> 12);
-        shot->y = z->unk28 - height;
-        shot->z = z->unk2C + ((sinA * dist) >> 12);
+        cosA = func_8002FC40(z->heading);
+        sinA = func_8002FB70(z->heading);
+        shot->x = z->posX + ((cosA * dist) >> 12);
+        shot->y = z->posY - height;
+        shot->z = z->posZ + ((sinA * dist) >> 12);
         shot->vx = cosA / 48;
         shot->vz = sinA / 48;
         shot->vy = -0x28;
         shot->timer = shot->timer + 1;
-        shot->owner = (s8)z->unkCB;
+        shot->owner = (s8)z->slot;
         Obj_PlaySE_80055424(z, 0x77);
     }
 }

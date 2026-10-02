@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern void func_80058154(Zako *, s16);
@@ -35,24 +35,24 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->drops = 1;
         z->flags.w &= ~0x800;
         z->anim = 0;
-        z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+        z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         z->flags.w |= 8;
     }
     func_80058154(z, z->radius);
     ZakoAI_Type11_UpdateHitSpheres_8013D520(z);
     switch (z->state) {
     case 1:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].unk2);
+        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         ZakoAI_Type11_ChaseNearHome_8013D790(z);
         break;
     case 2:
-        if (z->animFrame == ((Entry *)z->animTable)[z->anim].unk0 + 7) {
+        if (z->animFrame == ((Entry *)z->animTable)[z->anim].start + 7) {
             Obj_PlaySE_80055424(z, 0x69);
         }
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;
@@ -64,18 +64,18 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 6;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             Obj_Countdown_800558AC(z, 2);
         }
         break;
     case 4:
-        if ((z->animFrame - ((Entry *)z->animTable)[z->anim].unk0) % 10 == 0) {
+        if ((z->animFrame - ((Entry *)z->animTable)[z->anim].start) % 10 == 0) {
             Obj_PlaySE_80055424(z, 0x99);
         }
         if (ZakoAI_Type11_SticksShakenHard_8013D040() != 0) {
             z->state = 5;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             z->flags.w |= 0x800;
         } else if (ZakoAI_Type11_SticksShaken_8013D000() == 0) {
             z->state = 3;
@@ -85,11 +85,11 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 5;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         }
         break;
     case 5:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].unk2) {
+        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if ((z->flags.w >> 11) & 1) {
                 ZakoAI_Type11_StartDeath_8013D608(z);
                 z->flags.w &= ~0x800;
@@ -97,7 +97,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
                 Zako_EnableCollision_80051DEC(z);
                 z->state = 8;
                 z->anim = 0;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].unk0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x1E);
             }
         }

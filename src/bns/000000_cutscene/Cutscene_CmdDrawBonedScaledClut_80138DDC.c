@@ -5,8 +5,8 @@
 typedef struct Struct80138DDC {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
+    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
 } Struct80138DDC;
 
 extern s32 Cutscene_GetObject_80139950(s32);
@@ -25,7 +25,7 @@ void Cutscene_CmdDrawBonedScaledClut_80138DDC(Struct80138DDC *cmd, u16 *packet) 
     s32 obj;
 
     bones = (void *)(packet + 2);
-    obj = Cutscene_GetObject_80139950(cmd->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->object);
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = bones;
     Cutscene_SetBoneMatrices_801397B8(bones, obj, 1);

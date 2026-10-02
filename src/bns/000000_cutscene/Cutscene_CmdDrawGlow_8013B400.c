@@ -33,8 +33,8 @@ typedef struct {
 typedef struct {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
+    u8 colourSel;                       // packet byte 3: picks one of three random r/g/b formulas (0 and default: blue largest; 1: red and green, low blue; 2: red largest)
 } Arg0;
 
 extern Game D_800EC410_game;
@@ -128,7 +128,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                 r5 >>= 8;
                 ra = r4 & 0x1F;
                 rb = r5 & 0x1F;
-                switch (cmd->unk3) {
+                switch (cmd->colourSel) {
                 case 0:
                 default:
                     r = 0x18;

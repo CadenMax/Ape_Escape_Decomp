@@ -3,34 +3,34 @@
 
 typedef struct {
     s16 unk0;
-    u16 unk2;
+    u16 primCount;                      // boned header: number of prims in the polygon list
     s16 unk4;
-    u16 unk6;
-    u16 unk8;
+    u16 vertCount;                      // boned header vertex count
+    u16 colourCount;                    // boned header colour count (room headers get it from roomColourCount)
     s16 unkA;
     s16 unkC;
-    u16 unkE;
+    u16 roomColourCount;                // room-model header colour count
     s16 unk10;
-    u16 unk12;
+    u16 roomVertCount;                  // room-model header vertex count
     s16 unk14;
-    u16 unk16;
+    u16 roomPrimWords;                  // room-model header: polygon list length in words
 } Sub;
 
 typedef struct {
-    Sub *unk0;
-    u8 *unk4;
-    u8 *unk8;
+    Sub *model;                         // model header
+    u8 *colours;                        // CVECTOR colours
+    u8 *prims;                          // polygon list
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    u8 *unk18;
+    u8 *srcColours;                     // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(unk18 -> unk4)); Cutscene_BindModel/BindRoomModel point it at the same colours as unk4, and Cutscene_LoadObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) a private copy
 } Obj;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 semiTrans;                       // value for GPU code bit 1 (setSemiTrans)
+    u8 shadeTex;                        // value for GPU code bit 0 (setShadeTex)
+    u8 abr;                             // semi-transparency rate: tpage bits 5-6 (and prim byte 2 bits 3-4)
+    u8 mask;                            // which fields to set: 1 = semiTrans, 2 = abr, 4 = shadeTex
 } PrimSet;
 
 extern CutObjEntry *D_8013C5D0_objectEntries;
@@ -89,11 +89,11 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
         case 2:
             Cutscene_BindRoomModel_80139EC4(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
-            v = D_8013C5D4_objects[i]->unk0->unk12;
+            v = D_8013C5D4_objects[i]->model->roomVertCount;
             if (D_8013C5DC_maxVertCount < v) {
                 D_8013C5DC_maxVertCount = v;
             }
-            v = D_8013C5D4_objects[i]->unk0->unkE;
+            v = D_8013C5D4_objects[i]->model->roomColourCount;
             if (D_8013C5E0_maxColourCount < v) {
                 D_8013C5E0_maxColourCount = v;
             }
@@ -101,11 +101,11 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
         case 3:
             Cutscene_BindModel_80139F08(o, data + (*(u32 *)e & 0xFFFFFF));
             o++;
-            v = D_8013C5D4_objects[i]->unk0->unk6;
+            v = D_8013C5D4_objects[i]->model->vertCount;
             if (D_8013C5DC_maxVertCount < v) {
                 D_8013C5DC_maxVertCount = v;
             }
-            v = D_8013C5D4_objects[i]->unk0->unk8;
+            v = D_8013C5D4_objects[i]->model->colourCount;
             if (D_8013C5E0_maxColourCount < v) {
                 D_8013C5E0_maxColourCount = v;
             }
@@ -119,25 +119,25 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
             switch (D_8013C5D0_objectEntries[e->ref].type) {
             case 2:
                 src = D_8013C5D4_objects[e->ref];
-                Cutscene_BindRoomModel_80139EC4(o, src->unk0);
-                a = src->unk4;
-                b = src->unk8;
-                c = src->unk0->unkE;
+                Cutscene_BindRoomModel_80139EC4(o, src->model);
+                a = src->colours;
+                b = src->prims;
+                c = src->model->roomColourCount;
                 o++;
-                size = src->unk0->unk16;
-                D_8013C5D4_objects[i]->unk8 = buf;
+                size = src->model->roomPrimWords;
+                D_8013C5D4_objects[i]->prims = buf;
                 m = Cutscene_PrimListSpan_80139FEC(b, size);
                 d = buf;
                 break;
             case 3:
                 src = D_8013C5D4_objects[e->ref];
-                Cutscene_BindModel_80139F08(o, src->unk0);
-                a = src->unk4;
-                b = src->unk8;
-                c = src->unk0->unk8;
+                Cutscene_BindModel_80139F08(o, src->model);
+                a = src->colours;
+                b = src->prims;
+                c = src->model->colourCount;
                 o++;
-                m = src->unk0->unk2;
-                D_8013C5D4_objects[i]->unk8 = buf;
+                m = src->model->primCount;
+                D_8013C5D4_objects[i]->prims = buf;
                 size = Cutscene_PrimListSize_80139FB8(b, m);
                 d = buf;
                 break;
@@ -146,22 +146,22 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
             func_800A3840(d, b, len);
             buf += len;
             if (f->flags & 1) {
-                ps.unk3 = 3;
-                ps.unk0 = 1;
-                ps.unk2 = (f->flags >> 1) & 3;
+                ps.mask = 3;
+                ps.semiTrans = 1;
+                ps.abr = (f->flags >> 1) & 3;
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
             if (f->flags & 8) {
-                ps.unk3 = 4;
-                ps.unk1 = 0;
+                ps.mask = 4;
+                ps.shadeTex = 0;
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
             if (f->flags & 0x10) {
                 f = (CutObjEntry *)D_8013C5D4_objects[i];
-                ((Obj *)f)->unk4 = buf;
+                ((Obj *)f)->colours = buf;
                 func_800A3840(buf, a, c * 4);
                 buf += c * 4;
-                ((Obj *)f)->unk18 = buf;
+                ((Obj *)f)->srcColours = buf;
                 func_800A3840(buf, a, c * 4);
                 buf += c * 4;
             }

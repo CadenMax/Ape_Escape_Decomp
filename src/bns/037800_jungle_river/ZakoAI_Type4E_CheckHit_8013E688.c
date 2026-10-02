@@ -2,11 +2,11 @@
 #include "zako.h"
 
 typedef struct Unk8013E688 {
-    u16 unk0;
+    u16 x;                              // CollisionShape x (low half)
     u16 unk2;
-    u16 unk4;
+    u16 y;                              // CollisionShape y (low half)
     u16 unk6;
-    u16 unk8;
+    u16 z;                              // CollisionShape z (low half)
 } Unk8013E688;
 
 extern Unk8013E688 *Collision_GetShape_800721D0(int);
@@ -21,9 +21,9 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
 
     if ((z->contact >> 0x1C) == 0xB) {
         shape = Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
-        pos[0] = shape->unk0;
-        pos[1] = shape->unk4;
-        pos[2] = shape->unk8;
+        pos[0] = shape->x;
+        pos[1] = shape->y;
+        pos[2] = shape->z;
         Effect_Hit_8006B42C(pos);
         Obj_PlaySE_80055424(z, 0xB7);
         Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) z->contact & 0xFFF));

@@ -5,9 +5,9 @@ typedef struct Blob8 {
 } Blob8;
 
 typedef struct Entry {
-    Blob8 a;
-    Blob8 b;
-    s32 c;
+    Blob8 from;                         // bolt start point
+    Blob8 to;                           // bolt end point
+    s32 life;                           // frames left to draw, 0 = free
 } Entry;
 
 extern Entry D_801431B0_type52Bolts[];
@@ -20,8 +20,8 @@ void ZakoAI_Type52_SpawnBolt_8013F984(Blob8 *from, Blob8 *to) {
     idx = ZakoAI_Type52_FindFreeBolt_8013F948();
     if (idx != -1) {
         p = &D_801431B0_type52Bolts[idx];
-        p->a = *from;
-        p->b = *to;
-        p->c = 3;
+        p->from = *from;
+        p->to = *to;
+        p->life = 3;
     }
 }

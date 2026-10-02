@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -34,10 +34,10 @@ void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
         obj->flags.w |= 0x200;
         obj->anim = 0;
         obj->flags.w &= ~0x1000;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         if ((u8)(obj->type - 0x59) < 3) {
             obj->flags.w |= 0x80000;
-            obj->animFrame = (((Entry *)obj->animTable)[obj->anim].unk0 + ((Entry *)obj->animTable)[obj->anim].unk2) >> 1;
+            obj->animFrame = (((Entry *)obj->animTable)[obj->anim].start + ((Entry *)obj->animTable)[obj->anim].end) >> 1;
         } else {
             obj->flags.w &= ~0x80000;
         }

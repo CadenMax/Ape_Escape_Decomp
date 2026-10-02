@@ -5,8 +5,8 @@
 typedef struct UnkArg8013864C {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
+    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
 } UnkArg8013864C;
 
 extern CutDrawCmd D_8013C5C0_lastDrawCmd;
@@ -21,7 +21,7 @@ extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
 void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
     s32 obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->unk3);
+    obj = Cutscene_GetObject_80139950(cmd->object);
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_CopyBoneMatrices_80139888(args, obj);

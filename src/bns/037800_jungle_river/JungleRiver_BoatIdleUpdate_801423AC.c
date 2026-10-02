@@ -4,9 +4,9 @@
 
 typedef struct SpadCam {
     char pad00[0x0A]; // 0x00
-    u16 unk0A; // 0x0A
+    u16 y;                              // area box y (Room_AreaAt output +0xA); the box spans y - sizeY (top) to y (base)
     char pad0C[0x04]; // 0x0C
-    s16 unk10; // 0x10
+    s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } SpadCam;
 
 extern StageObj *D_800B4E84_stageObj;
@@ -34,7 +34,7 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
     ground = Ground_GetHeight_80043420(p->posX, p->posY, p->posZ);
     if (((Room_AreaAt_80079858(p->posX, p->posY, p->posZ) & 0xFFFF) >> 12) == 1) {
         y = p->posY;
-        lim = (s16)((SpadCam *)0x1F8003D4)->unk0A - ((SpadCam *)0x1F8003D4)->unk10;
+        lim = (s16)((SpadCam *)0x1F8003D4)->y - ((SpadCam *)0x1F8003D4)->sizeY;
         p->posY = ((y - lim) < 0x21) ? (lim + 0x20) : (y - 0xC);
         p->savedX = p->posX;
         p->savedY = p->posY;

@@ -2,31 +2,31 @@
 #include "player.h"
 
 typedef struct {
-    s16 unk0;
+    s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
-    s16 unk4;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 timer;
     s16 x;
     s16 y;
     s16 z;
     s16 unkE;
     s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 loopSE;                         // Sound_PlayLooped handle of the SE 0xB2 loop
+    s16 waitFrames;                     // frames state 0 lasts (state 1 once timer passes it); random 0-7 x 30, re-rolled when state 3 ends
 } Ent;
 
 typedef struct {
-    s32 unk00;
-    s32 unk04;
-    s32 unk08;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
     s32 unk0C;
     s32 unk10;
     s32 unk14;
-    SVECTOR unk18;
-    s16 unk20;
+    SVECTOR unk18;                      // probably the hit direction: the unit vector from the geyser base to Spike (the header leaves +0x18 as pad18)
+    s16 radius;                         // CollisionShape.radius
     s16 unk22;
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Obj;
 
 extern u16 D_800AE9D0_rand1;
@@ -52,7 +52,7 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
     switch (ent->state) {
     case 0:
         ent->timer++;
-        if (ent->unk14 < ent->timer) {
+        if (ent->waitFrames < ent->timer) {
             ent->timer = 0;
             ent->state = 1;
         }
@@ -62,7 +62,7 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         if (ent->timer >= 0x15) {
             ent->timer = 0;
             ent->state = 2;
-            ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
+            ent->loopSE = Sound_PlayLooped_800879B8(1, 0xB2);
         }
         pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         pos.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
@@ -75,7 +75,7 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
             ent->state = 3;
             break;
         }
-        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
             pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
@@ -94,12 +94,12 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = dir;
-                    obj->unk00 = ent->x;
-                    obj->unk04 = ent->y;
-                    obj->unk08 = ent->z;
-                    obj->unk20 = 0x80;
+                    obj->x = ent->x;
+                    obj->y = ent->y;
+                    obj->z = ent->z;
+                    obj->radius = 0x80;
                     obj->unk24 = 1;
-                    obj->unk26 = 0x202;
+                    obj->flags = 0x202;
                     Collision_Set_80071EA4(6, obj, 0);
                 }
             }
@@ -110,11 +110,11 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         if (ent->timer < 0) {
             ent->timer = 0;
             ent->state = 0;
-            ent->unk14 = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
-            Sound_StopSE_80088144(0xB2, ent->unk12);
+            ent->waitFrames = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
+            Sound_StopSE_80088144(0xB2, ent->loopSE);
             break;
         }
-        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
         for (i = 0; i < ent->timer; i++) {
             pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
@@ -133,12 +133,12 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = dir;
-                    obj->unk00 = ent->x;
-                    obj->unk04 = D_800EC2A0_player.posY;
-                    obj->unk08 = ent->z;
-                    obj->unk20 = 0xC4;
+                    obj->x = ent->x;
+                    obj->y = D_800EC2A0_player.posY;
+                    obj->z = ent->z;
+                    obj->radius = 0xC4;
                     obj->unk24 = 1;
-                    obj->unk26 = 0x202;
+                    obj->flags = 0x202;
                     Collision_Set_80071EA4(6, obj, 0);
                 }
             }

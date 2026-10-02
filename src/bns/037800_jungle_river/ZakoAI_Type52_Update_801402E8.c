@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // Zako.animTable entry: first frame
+    u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
 extern void ZakoAI_Type52_Init_80140214(Zako *);
@@ -47,7 +47,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
             if (Player_WithinXZ_80057114(v.vx, v.vz, 0x400) != 0) {
                 obj->state = 4;
                 obj->anim = 2;
-                obj->animFrame = ((Entry *)obj->animTable)[2].unk0;
+                obj->animFrame = ((Entry *)obj->animTable)[2].start;
                 obj->turnSpeed = 5;
                 obj->flags.w &= ~1;
             }
@@ -55,10 +55,10 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         break;
     case 4:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 5;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         break;
     case 5:
@@ -71,10 +71,10 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         }
         break;
     case 6:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 3;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
             Obj_Countdown_800558AC(obj, 0x3C);
         }
         break;
