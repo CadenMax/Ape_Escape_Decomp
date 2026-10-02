@@ -12,7 +12,9 @@
 // the left stick the machine gun, PAL .bin 0x2A5141 / 0x2A5163); kind 2 is boarded as player mode 3
 // and is paddled with both sticks (bns 037800 / 050800, the boat).
 // The first 0x60 bytes are the object header shared with the player
-// (include/player.h); the names there match. Local types in the stage modules
+// (include/player.h); the names there match where the object uses the slot. 0x30-0x5E are
+// unkXX: watched in PCSX-Redux with the tank and the boat idle and ridden, nothing read or wrote them
+// (experiments/runtime/evidence/exp-stageobj-slots-*.json). Local types in the stage modules
 // ran to 0x140 bytes, but no code touches anything past 0xAB: the extra fields
 // were copied from the player's layout and are really D_800EC2A0_player's.
 // Evidence: docs/stage-object.md.
@@ -52,21 +54,21 @@ typedef struct StageObj {
     s32 posX;               // 0x24 position
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;              // 0x30
-    s32 moveY;              // 0x34
-    s32 moveZ;              // 0x38
-    SVECTOR prevDir;        // 0x3C
-    s16 radius;                 // 0x44 header slot (collision radius in Player / RCCar / Monkey); no stage-object code touches it
-    s16 height;             // 0x46
+    s32 unk30;                  // 0x30 player-header slot (Player.moveX); no access with the tank or boat idle or ridden (runtime evidence/exp-stageobj-slots-*.json)
+    s32 unk34;                  // 0x34 same evidence as unk30
+    s32 unk38;                  // 0x38 same evidence as unk30
+    SVECTOR unk3C;              // 0x3C same evidence as unk30
+    s16 unk44;                  // 0x44 collision-radius slot in Player / RCCar; same evidence as unk30
+    s16 unk46;                  // 0x46 same evidence as unk30
     s16 unk48;              // 0x48
-    s16 collFlags;          // 0x4A
-    s16 collNode;           // 0x4C
+    s16 unk4A;                  // 0x4A same evidence as unk30
+    s16 unk4C;                  // 0x4C same evidence as unk30
     s16 unk4E;              // 0x4E
-    u32 contact;            // 0x50
+    u32 unk50;                  // 0x50 same evidence as unk30 (the tank's damage reads D_800EC2A0_player.contact)
     u8 pad54[4];
-    s16 floorObj;               // 0x58 header slot (room object under the body in Player / RCCar); unused here
+    s16 unk58;                  // 0x58 floor-object slot in Player / RCCar; same evidence as unk30
     u16 pad5A;
-    u16 animFrame;          // 0x5C
+    u16 unk5C;                  // 0x5C same evidence as unk30
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing direction (sin, 0, cos of the spawn angle; Spike takes it when boarding)
     SVECTOR up;             // 0x68 up vector ((0, 0x1000, 0) at spawn; Matrix_FromDirUp_80014AA4(dir, up))
