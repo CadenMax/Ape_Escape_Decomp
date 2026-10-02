@@ -18,7 +18,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     s32 r;
 
     r = D_800EC392_heldGadget;
-    switch (D_800EC410_game.exitReason.b) {
+    switch (D_800EC410_game.transitionReq.b) {
     case 0:
     case 7:
     case 8:

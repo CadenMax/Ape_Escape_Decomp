@@ -6,7 +6,7 @@ typedef struct {
     u8 pad108[0x26];
     u16 room;                           // Game.room
     u8 pad130[4];
-    s16 exitReason, clearStatus;        // Game.clearStatus
+    s16 transitionReq, clearStatus;        // Game.clearStatus
     u8 pad138[8];
     u8 vibration, remoteVib;            // Game.remoteVib
     u16 stereo, lives;                  // Game.lives
@@ -41,7 +41,7 @@ s32 Game_ResetNewGame_8005CE24(void) {
 
     ctx->vibration = 0;
     ctx->remoteVib = 0;
-    ctx->exitReason = 0;
+    ctx->transitionReq = 0;
     ctx->clearStatus = 0;
     ctx->stereo = 1;
     ctx->lives = 5;

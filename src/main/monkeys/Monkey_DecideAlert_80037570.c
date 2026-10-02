@@ -34,7 +34,7 @@ void Monkey_DecideAlert_80037570(void) {
     if (D_800B4DC8_curMonkey->alerted == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
-    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.exitReason.b != 3) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != 3) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             Monkey_RestartAnim_800331D0();
         } else {

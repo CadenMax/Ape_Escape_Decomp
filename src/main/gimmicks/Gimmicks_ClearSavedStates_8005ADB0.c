@@ -22,7 +22,7 @@ s32 Gimmicks_ClearSavedStates_8005ADB0(void) {
         D_800B90F0_gimmickSaves[i].room = -1;
         D_800B90F0_gimmickSaves[i].index = -1;
     }
-    if (D_800EC410_game.exitReason.b != 2) {
+    if (D_800EC410_game.transitionReq.b != 2) {
         D_800AFB00_slideZFlag = 0;
         D_800AFB02_barrierFlag = 0;
         D_800AFB04_poweredRideFlag = 0;

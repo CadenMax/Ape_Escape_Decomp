@@ -188,7 +188,7 @@ void DebugMenu_Run_8007D590(void) {
         if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x140) {
             break;
         }
-        if (D_800EC410_game.exitReason.b == 7 || quit) {
+        if (D_800EC410_game.transitionReq.b == 7 || quit) {
             break;
         }
         D_800EC410_game.frame++;

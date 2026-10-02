@@ -36,7 +36,7 @@ s32 Transition_Update_80079B70(void) {
     case 0:
         break;
     case 1:
-        m = D_800EC410_game.exitReason.b;
+        m = D_800EC410_game.transitionReq.b;
         if (m != 1 && m != 13 && m != 2) {
             D_800EC410_game.transitionKind = 0;
             break;
@@ -47,7 +47,7 @@ s32 Transition_Update_80079B70(void) {
         }
         D_800EC410_game.transitionTimer = 0;
         D_800EC410_game.transitionKind = 0;
-        switch (D_800EC410_game.exitReason.b) {
+        switch (D_800EC410_game.transitionReq.b) {
         case 1:
             if (Stage_IsTimed_80097758() == 0 && D_800EC410_game.level != 33) {
                 Game_Transition_8005D130(0x18, D_800EC410_game.room, D_800EC410_game.entrance);

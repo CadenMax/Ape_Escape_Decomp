@@ -49,7 +49,7 @@ s32 Gimmick_ShuttleUpdate_8013EDD0(Obj *self) {
         }
         break;
     }
-    if (D_800EC410_game.exitReason.b == 0x18 || D_800E69C8_camRadarView == 1) {
+    if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
         pos = D_800EC410_game.cameraEye;
     } else {
         pos.vx = D_800EC2A0_player.posX;

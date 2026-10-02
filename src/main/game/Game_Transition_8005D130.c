@@ -66,10 +66,10 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
 
     r = D_800A59C0_transitionClearRect;
     g = (Game *)((u8 *)&D_800EC410_game + 0x8000);
-    if ((u8)D_800EC410_game.exitReason.h == 0x20 || (u8)D_800EC410_game.exitReason.h == 0x22) {
+    if ((u8)D_800EC410_game.transitionReq.h == 0x20 || (u8)D_800EC410_game.transitionReq.h == 0x22) {
         return 0;
     }
-    D_800EC410_game.exitReason.h = mode;
+    D_800EC410_game.transitionReq.h = mode;
     switch (mode & 0xFF) {
     case 1:
         D_800E3950_cd.exitStep = -1;

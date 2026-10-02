@@ -28,7 +28,7 @@ extern void SpecterLand_RideReadMarkers_801409E8(RoomObj *, s32 *, RideCar *, vo
 s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     s16 handle;
 
-    if (D_800EC410_game.exitReason.b == 1) {
+    if (D_800EC410_game.transitionReq.b == 1) {
         D_801434C0_rideLoopSE_50AD.handle = -1;
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;

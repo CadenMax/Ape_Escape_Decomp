@@ -184,7 +184,7 @@ s32 Results_Update_801368FC(void) {
                 D_80139B70_textCursor.pc = (u16 *)D_801397C4_scriptTimeAttack;
                 break;
             case 0x19:
-                if (D_800EC410_game.exitReason.h == 8) {
+                if (D_800EC410_game.transitionReq.h == 8) {
                     D_80139B70_textCursor.pc = (u16 *)D_80139894_scriptRaceWin;
                 } else {
                     D_80139B70_textCursor.pc = (u16 *)D_8013990C_scriptRaceLose;

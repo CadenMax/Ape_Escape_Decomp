@@ -39,7 +39,7 @@ s32 Game_Main_8005BDE0(void) {
             Cd_Sync_8001256C(0);
         }
         if (D_800EC410_game.gameMode == 0xD) {
-            if ((D_800EC410_game.exitReason.h == 0x15) || (D_800EC410_game.exitReason.h == 0x1E)) {
+            if ((D_800EC410_game.transitionReq.h == 0x15) || (D_800EC410_game.transitionReq.h == 0x1E)) {
                 D_800EC410_game.room = 0x5B;
             } else {
                 D_800EC410_game.room = 0x58;

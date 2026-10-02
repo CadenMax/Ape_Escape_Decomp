@@ -62,7 +62,7 @@ s32 Gimmick_ShockFenceUpdate_8013F370(Ctrl *p) {
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
     }
-    if (D_800EC410_game.exitReason.b == 0x18 || D_800E69C8_camRadarView == 1) {
+    if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
         v0 = D_800EC410_game.cameraEye;
     } else {
         v0.vx = D_800EC2A0_player.posX;

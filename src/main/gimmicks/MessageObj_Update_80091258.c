@@ -14,7 +14,7 @@ s32 MessageObj_Update_80091258(SpawnEntry *e) {
     s32 dist;
     u8 mode;
 
-    mode = D_800EC410_game.exitReason.b;
+    mode = D_800EC410_game.transitionReq.b;
     if (mode == 0x17 || mode == 7 || mode == 0x15) {
         return 0;
     }

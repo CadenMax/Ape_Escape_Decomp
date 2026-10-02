@@ -26,7 +26,7 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
 
     Gimmicks_SaveRoomStates_8005AE18();
     Gimmicks_WriteSaveProgress_8005B4A0();
-    if (D_800EC410_game.room == 0x45 && D_800EC410_game.exitReason.b == 6) {
+    if (D_800EC410_game.room == 0x45 && D_800EC410_game.transitionReq.b == 6) {
         if (Stage_IsTimed_80097758() == 0) {
             D_800DFD70_specterLandMonkeysCaught = D_800EC410_game.monkeysCaught;
         }
@@ -39,7 +39,7 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
     for (i = 0; i < 8; i++) {
         D_800DFEC0_levelMonkeyStates[roomIdx].states[i] = D_800EC410_game.savedMonkeyStates[i];
     }
-    if (next == 0x45 && Level_FirstRoom_8009772C(D_800EC410_game.level) == D_800EC410_game.room && D_800EC410_game.exitReason.b == 6) {
+    if (next == 0x45 && Level_FirstRoom_8009772C(D_800EC410_game.level) == D_800EC410_game.room && D_800EC410_game.transitionReq.b == 6) {
         if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410_game.level == 0x1C) {
                 for (j = 0; j < 8; j++) {

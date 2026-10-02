@@ -91,7 +91,7 @@ void Zako_InitRoom_800505E8(void) {
             D_800E7890_zakoCtl.count++;
         }
     }
-    if (D_800EC410_game.exitReason.b == 0xD) {
+    if (D_800EC410_game.transitionReq.b == 0xD) {
         Zako_ClearRoomKills_800509C4();
         return;
     }

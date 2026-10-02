@@ -239,7 +239,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         return;
     }
     if (Monkey_ActionRunning_80033A5C() != 0) {
-        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410_game.exitReason.b == 3) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410_game.transitionReq.b == 3) {
             Monkey_DecideAlert_80037570();
             D_800AEC3C_monkeyTick = 0;
         }
@@ -333,7 +333,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         D_800B4DC8_curMonkey->shotsLeft--;
         goto tail;
     }
-    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.exitReason.b != 3) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != 3) {
         goto call31d0;
     }
     q7 = D_800B4DC8_curMonkey;

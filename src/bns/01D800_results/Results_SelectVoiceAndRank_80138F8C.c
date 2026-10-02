@@ -102,7 +102,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         }
         break;
     case 0x19:
-        if (D_800EC410_game.exitReason.h == 8) {
+        if (D_800EC410_game.transitionReq.h == 8) {
             D_80139BBC_voiceTrack = 0x2A;
         } else {
             D_80139BBC_voiceTrack = 0x29;

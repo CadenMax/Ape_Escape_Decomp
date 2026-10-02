@@ -17,18 +17,18 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
     s16 roomIdx;
 
     if (room == 0x45) {
-        if (D_800EC410_game.exitReason.b == 2) {
+        if (D_800EC410_game.transitionReq.b == 2) {
             Gimmicks_ClearSavedStates_8005ADB0();
             return 0;
         }
     }
     if (D_800EC410_game.room == 0x45 && Level_FirstRoom_8009772C(Room_Level_80010CC0(room)) == room) {
-        if (D_800EC410_game.exitReason.b == 2) {
+        if (D_800EC410_game.transitionReq.b == 2) {
             Level_EnterRoom_80096794(room);
             return 0;
         }
         D_800B3978_entryShowsHud = 1;
-    } else if (D_800EC410_game.exitReason.b == 2) {
+    } else if (D_800EC410_game.transitionReq.b == 2) {
         D_800B3978_entryShowsHud = 0;
     } else {
         D_800B3978_entryShowsHud = 1;

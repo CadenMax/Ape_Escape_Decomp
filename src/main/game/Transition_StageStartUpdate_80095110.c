@@ -56,7 +56,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
         break;
     case 3:
         StageClock_Start_8005DD48();
-        Game_Transition_8005D130((D_800EC410_game.exitReason.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
+        Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
         Player_SetMode_8007B3D4(0);
         if (Room_EntryShowsHud_80097700() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);

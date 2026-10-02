@@ -53,7 +53,7 @@ s32 Sound_UpdateLoops_80086944(void) {
     s16 neg;
     SVECTOR *pv;
 
-    if (D_800EC410_game.exitReason.b == 0x18 || D_800E69C8_camRadarView == 1) {
+    if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
         D_800BF748_soundListener = D_800EC410_game.cameraEye;
     } else {
         D_800BF748_soundListener.vx = D_800EC2A0_player.posX;

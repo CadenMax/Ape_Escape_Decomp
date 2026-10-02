@@ -106,7 +106,7 @@ s32 Game_InGame_8005BF90(void) {
         Pad_Update_80013254(1);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-        if ((D_800EC410_game.exitReason.h & 0xFF) == 6) {
+        if ((D_800EC410_game.transitionReq.h & 0xFF) == 6) {
             Game_UpdateExit_8005D8C0();
         } else {
             switch (Pause_Update_80082268()) {
@@ -197,7 +197,7 @@ s32 Game_InGame_8005BF90(void) {
                 Sound_PlaySE_800878D0(2);
             }
         }
-        if ((D_800EC410_game.exitReason.h & 0xFF) == 6) {
+        if ((D_800EC410_game.transitionReq.h & 0xFF) == 6) {
             func_800286EC(0);
             func_8002E540(2);
             if (D_800EC410_game.unk813E != 0) {
@@ -224,7 +224,7 @@ s32 Game_InGame_8005BF90(void) {
     if (id == 0x13 || id == 0x24 || (u32)(id - 0x5C) < 7) {
         Gadget_RestoreLoadout_8007CA70();
     }
-    switch (D_800EC410_game.exitReason.h) {
+    switch (D_800EC410_game.transitionReq.h) {
     case 8:
         if (D_800EC410_game.stageKind == 3) {
             Save_SetRaceResult_800964BC(D_800EC410_game.room, 8);

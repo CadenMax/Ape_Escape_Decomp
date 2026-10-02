@@ -140,7 +140,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
         D_800EC410_game.frame = 0;
         D_800AE9D2_rand2 = 0xD432;
     }
-    if (D_800EC410_game.exitReason.b == 1) {
+    if (D_800EC410_game.transitionReq.b == 1) {
         D_800EC410_game.freezeFlags = 1;
     } else {
         D_800EC410_game.freezeFlags = 0;
@@ -223,7 +223,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
             *dst++ = *src++;
         }
-        if (D_800EC410_game.exitReason.b == 2) {
+        if (D_800EC410_game.transitionReq.b == 2) {
             if (level == 0x4B || level == 4 || level == 3 || level == 0x21 || level == 0x22 || level == 0x1E ||
                 level == 0x20 || level == 6 || level == 8 || level == 9 || level == 0xA) {
                 Sound_OpenBGM_80087460();

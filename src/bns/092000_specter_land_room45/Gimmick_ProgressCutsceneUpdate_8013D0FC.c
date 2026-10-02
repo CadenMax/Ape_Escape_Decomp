@@ -29,7 +29,7 @@ s32 Gimmick_ProgressCutsceneUpdate_8013D0FC(SpawnEntry *self) {
         if (Save_ProgressByte_8009648C(4) != r) {
             return 0;
         }
-        if (D_800EC410_game.exitReason.b != 3) {
+        if (D_800EC410_game.transitionReq.b != 3) {
             return 0;
         }
         f = D_800EC310_playerStateFlags & 0xF0;

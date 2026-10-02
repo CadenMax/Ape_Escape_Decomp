@@ -44,7 +44,7 @@ s32 Level_EnterRoom_80096794(s32 room) {
 
     D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
     D_800EC410_game.level = Room_Level_80010CC0(room);
-    if (D_800EC410_game.exitReason.b == 1) {
+    if (D_800EC410_game.transitionReq.b == 1) {
         D_800EC410_game.monkeysCaught = 0;
         if (D_800EC410_game.gameMode == 0x13) {
             for (i = 0; i < 12; i++) {

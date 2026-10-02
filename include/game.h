@@ -99,7 +99,9 @@ typedef struct Game {
     union {
         u8 b;
         u16 h;
-    } exitReason;                   // 0x8134 set by Game_Transition_8005D130 (read as a byte or a halfword)
+    } transitionReq;                // 0x8134 the last Game_Transition_8005D130 request code, which Game_InGame then acts on: entry codes
+                                    //        (1 stage start, 2 room entered), 3 playing, door/exit/death codes. Only Game_Transition writes it
+                                    //        (runtime evidence/exp-game-exitreason-writers.json). Read as a byte or a halfword
     u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_levelStatus[level]). In Level_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer

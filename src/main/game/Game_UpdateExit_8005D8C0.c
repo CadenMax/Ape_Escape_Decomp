@@ -26,21 +26,21 @@ s32 Game_UpdateExit_8005D8C0(void) {
     s32 r;
     s32 t;
 
-    st = D_800EC410_game.exitReason.h & 0xFF;
+    st = D_800EC410_game.transitionReq.h & 0xFF;
     if (st >= 3 && st <= 5) {
         if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == 0x2D)
             Game_Transition_8005D130(10, D_800EC410_game.room, D_800EC410_game.entrance);
     }
     Cd_Manage_800125B8();
-    st = D_800EC410_game.exitReason.h;
+    st = D_800EC410_game.transitionReq.h;
     if ((st & 0xC000) && D_800E3950_cd.state == 0) {
         D_800E3950_cd.exitStep = -1;
         D_800E3950_cd.seekSector = -1;
         D_800E3950_cd.loadPhase = 0;
-        D_800EC410_game.exitReason.h = st & 0x7FFF;
+        D_800EC410_game.transitionReq.h = st & 0x7FFF;
     }
-    flags = D_800EC410_game.exitReason.h & 0x6000;
-    switch (D_800EC410_game.exitReason.h & 0xFF) {
+    flags = D_800EC410_game.transitionReq.h & 0x6000;
+    switch (D_800EC410_game.transitionReq.h & 0xFF) {
     case 3:
         r = Room_CheckTriggerZones_80010D80(0);
         if (r >= 0) {
