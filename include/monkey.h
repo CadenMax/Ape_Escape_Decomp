@@ -134,7 +134,9 @@ typedef struct Monkey {
     union {
         u32 w;              // bit 30 collision off, bit 31 hidden
         u16 h[2];
-        u8 b[4];            // b[0], b[1] counters; b[1] also a frame stamp
+        u8 b[4];            // b[0] node-animation loop count (code only), b[1] lost-sight count (runtime: counts to
+                            // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json).
+                            // One union because the flag bits (>= 0x10000) are read and written as the whole word
     } flags;                // 0x248
     u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over moveLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
 } Monkey;
