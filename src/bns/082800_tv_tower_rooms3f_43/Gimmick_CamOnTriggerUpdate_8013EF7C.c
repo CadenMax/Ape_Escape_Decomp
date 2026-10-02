@@ -18,7 +18,7 @@ s32 Gimmick_CamOnTriggerUpdate_8013EF7C(Arg *g) {
     SpawnEntry *e;
 
     if (g->state == 0) {
-        e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + g->watchEntry * sizeof(SpawnEntry));
+        e = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + g->watchEntry * sizeof(SpawnEntry));
         state = e->state;
         if (state == 1) {
             g->state = state;

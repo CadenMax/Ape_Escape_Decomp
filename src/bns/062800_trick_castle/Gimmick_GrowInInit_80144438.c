@@ -20,7 +20,7 @@ s32 Gimmick_GrowInInit_80144438(Task *self) {
     s32 model;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
-    trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
+    trigger = &D_800EC410_game.gimmickEntries[self->watchEntry];
     if (trigger->state == 1) {
         self->state = 2;
     } else {

@@ -27,7 +27,7 @@ s32 Gimmick_AndGateUpdate_8013F5D4(Obj *g) {
     s32 t2;
 
     if (g->state == 0) {
-        entries = (u8 *)D_800EC410_game.spawnEntries;
+        entries = (u8 *)D_800EC410_game.gimmickEntries;
         p = (Entry *)(entries + g->watchEntry * 24);
         t1 = p->state;
         if (t1 == 1) {

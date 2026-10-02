@@ -16,6 +16,6 @@ s32 Gimmick_ChainSetBusy_80140710(s16 entryIdx, s16 objIdx) {
     if (entryIdx < 0) {
         return 0;
     }
-    Gimmick_ChainSetBusy_80140710(D_800EC410_game.spawnEntries[entryIdx].unk8, D_800EC410_game.spawnEntries[entryIdx].unkA);
+    Gimmick_ChainSetBusy_80140710(D_800EC410_game.gimmickEntries[entryIdx].unk8, D_800EC410_game.gimmickEntries[entryIdx].unkA);
     return 0;
 }

@@ -37,7 +37,7 @@ int Gimmick_CountGrowInit_80140224(Task *task)
     object->unk34 = y;
     object->unk36 = z;
     if (task->watchEntry >= 0) {
-        entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+        entry = &D_800EC410_game.gimmickEntries[task->watchEntry];
         entry->unk6 = task->threshold;
     }
     return 0;

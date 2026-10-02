@@ -72,7 +72,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
     }
     switch (z->state) {
     case 1:
-        if (D_800EC410_game.room == 0x32 && D_800EC410_game.spawnEntries[6].unk14 != 0) {
+        if (D_800EC410_game.room == 0x32 && D_800EC410_game.gimmickEntries[6].unk14 != 0) {
             Zako_Kill_80051EB8(z, 0);
         } else if (ZakoAI_Type3C_PlayerInArea_8013E888(z) != 0) {
             z->state = 2;

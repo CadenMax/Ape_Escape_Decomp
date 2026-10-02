@@ -26,7 +26,7 @@ s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *g) {
     Entry *p;
 
     slot = g->watchEntry;
-    p = (Entry *)((s8 *)D_800EC410_game.spawnEntries + slot * 0x18);
+    p = (Entry *)((s8 *)D_800EC410_game.gimmickEntries + slot * 0x18);
     cond = p->count < g->threshold;
     g->state = 0;
     if (!cond) {

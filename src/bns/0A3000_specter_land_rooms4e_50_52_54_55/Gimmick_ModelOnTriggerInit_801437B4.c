@@ -31,7 +31,7 @@ s32 Gimmick_ModelOnTriggerInit_801437B4(Arg0 *self, s32 arg1, RoomObj *arg2) {
     if (idx >= 0) {
         obj = D_800EC410_game.roomObjs + idx;
     }
-    e = D_800EC410_game.spawnEntries + self->watchEntry;
+    e = D_800EC410_game.gimmickEntries + self->watchEntry;
     if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
         mode = self->mode;
         self->state = 1;

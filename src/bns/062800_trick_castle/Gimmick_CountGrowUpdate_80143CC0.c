@@ -31,7 +31,7 @@ s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *self, s32 count) {
     cur = count;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->countEntry >= 0) {
-        ent = &D_800EC410_game.spawnEntries[self->countEntry];
+        ent = &D_800EC410_game.gimmickEntries[self->countEntry];
         cur = ent->count;
     }
 

@@ -27,7 +27,7 @@ s32 Gimmick_CountEventUpdate_8013D08C(Arg8013D08C *g) {
 
     switch (g->state) {
     case 0:
-        p = (Slot8013D08C *)((char *)D_800EC410_game.spawnEntries + g->watchEntry * 0x18);
+        p = (Slot8013D08C *)((char *)D_800EC410_game.gimmickEntries + g->watchEntry * 0x18);
         if (p->count > g->threshold && D_800EC410_game.playerMode == 8) {
             g->state = 1;
         }

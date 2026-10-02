@@ -28,7 +28,7 @@ s32 Gimmick_MoveWithRiders_80094CF0(s32 idx, s16 deltaX, s16 deltaY, s16 deltaZ)
         return 0;
     }
 
-    e = &D_800EC410_game.spawnEntries[idx];
+    e = &D_800EC410_game.gimmickEntries[idx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     if (RoomObj_ContainsPoint_800909FC(obj, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {

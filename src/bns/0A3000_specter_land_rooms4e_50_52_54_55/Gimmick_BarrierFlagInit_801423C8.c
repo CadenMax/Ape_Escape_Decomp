@@ -17,7 +17,7 @@ s32 Gimmick_BarrierFlagInit_801423C8(Obj *self) {
     s32 st;
     SpawnEntry *e;
 
-    e = (SpawnEntry *)((u32)D_800EC410_game.spawnEntries + self->watchEntry * sizeof(SpawnEntry));
+    e = (SpawnEntry *)((u32)D_800EC410_game.gimmickEntries + self->watchEntry * sizeof(SpawnEntry));
     st = e->state;
     if (st == 1) {
         self->state = st;

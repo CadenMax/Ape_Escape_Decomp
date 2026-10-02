@@ -18,7 +18,7 @@ s32 Gimmick_BreakAwayUpdate_801403DC(SpawnEntry *e) {
     RoomObj *obj;
     s32 unused[2];
 
-    if (D_800EC410_game.spawnEntries->state == 5) {
+    if (D_800EC410_game.gimmickEntries->state == 5) {
         return 0;
     }
     if (D_800EC410_game.gameMode == 0x13) {

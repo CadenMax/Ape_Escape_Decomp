@@ -32,7 +32,7 @@ typedef struct {
     u8 pad0[0x12E];
     u16 room;                           // Game.room
     u8 pad130[0xF8];
-    Obj *spawnEntries;                  // Game.spawnEntries
+    Obj *gimmickEntries;                  // Game.gimmickEntries
 } GameState;
 
 extern Entry D_800B90F0_gimmickSaves[64];
@@ -53,10 +53,10 @@ s32 Gimmicks_RestoreStates_8005AF6C(void) {
             case 12:
             case 13:
             case 23:
-                D_800F4410_gameHi.spawnEntries[k].unkA = D_800B90F0_gimmickSaves[i].unk10;
+                D_800F4410_gameHi.gimmickEntries[k].unkA = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 24:
-                D_800F4410_gameHi.spawnEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
+                D_800F4410_gameHi.gimmickEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 5:
             case 7:
@@ -64,10 +64,10 @@ s32 Gimmicks_RestoreStates_8005AF6C(void) {
             case 33:
             case 34:
             case 35:
-                D_800F4410_gameHi.spawnEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
+                D_800F4410_gameHi.gimmickEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 6:
-                D_800F4410_gameHi.spawnEntries[k].unk14 = D_800B90F0_gimmickSaves[i].unk10;
+                D_800F4410_gameHi.gimmickEntries[k].unk14 = D_800B90F0_gimmickSaves[i].unk10;
                 break;
             case 10:
             case 39:
@@ -77,23 +77,23 @@ s32 Gimmicks_RestoreStates_8005AF6C(void) {
             case 46:
             case 47:
             case 48:
-                D_800F4410_gameHi.spawnEntries[k].unk14 = D_800B90F0_gimmickSaves[i].unk1A;
+                D_800F4410_gameHi.gimmickEntries[k].unk14 = D_800B90F0_gimmickSaves[i].unk1A;
                 break;
             case 4:
-                D_800F4410_gameHi.spawnEntries[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
+                D_800F4410_gameHi.gimmickEntries[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
                 break;
             case 14:
-                D_800F4410_gameHi.spawnEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
-                D_800F4410_gameHi.spawnEntries[k].unkE = D_800B90F0_gimmickSaves[i].unk14;
-                D_800F4410_gameHi.spawnEntries[k].unk10 = D_800B90F0_gimmickSaves[i].unk16;
-                D_800F4410_gameHi.spawnEntries[k].unk12 = D_800B90F0_gimmickSaves[i].unk18;
+                D_800F4410_gameHi.gimmickEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
+                D_800F4410_gameHi.gimmickEntries[k].unkE = D_800B90F0_gimmickSaves[i].unk14;
+                D_800F4410_gameHi.gimmickEntries[k].unk10 = D_800B90F0_gimmickSaves[i].unk16;
+                D_800F4410_gameHi.gimmickEntries[k].unk12 = D_800B90F0_gimmickSaves[i].unk18;
                 break;
             case 37:
-                D_800F4410_gameHi.spawnEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
-                D_800F4410_gameHi.spawnEntries[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
+                D_800F4410_gameHi.gimmickEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
+                D_800F4410_gameHi.gimmickEntries[k].unkC = D_800B90F0_gimmickSaves[i].unk12;
                 break;
             case 50:
-                D_800F4410_gameHi.spawnEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
+                D_800F4410_gameHi.gimmickEntries[k].unk8 = D_800B90F0_gimmickSaves[i].unkE;
                 break;
             }
             D_800B90F0_gimmickSaves[i].used = -1;

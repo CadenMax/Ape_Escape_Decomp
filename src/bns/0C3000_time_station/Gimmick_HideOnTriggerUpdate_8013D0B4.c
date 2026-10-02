@@ -16,7 +16,7 @@ s32 Gimmick_HideOnTriggerUpdate_8013D0B4(SpawnEntry *spawn) {
         return 0;
     }
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    e = &D_800EC410_game.spawnEntries[idx];
+    e = &D_800EC410_game.gimmickEntries[idx];
     if (spawn->state == 0) {
         s32 state = e->state;
         if (state == 1) {

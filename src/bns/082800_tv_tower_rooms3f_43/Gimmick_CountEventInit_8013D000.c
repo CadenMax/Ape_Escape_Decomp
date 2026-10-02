@@ -19,7 +19,7 @@ extern Game D_800EC410_game;
 extern s32 Gimmick_Trigger_8008FD10(s16, Unk8013D000 *);
 
 s32 Gimmick_CountEventInit_8013D000(Unk8013D000 *g) {
-    SpawnEntry *e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    SpawnEntry *e = &D_800EC410_game.gimmickEntries[g->watchEntry];
 
     if (e->count > g->threshold) {
         Gimmick_Trigger_8008FD10(g->target1, g);

@@ -32,7 +32,7 @@ s32 Gimmick_DriftPlatformInit_80140E1C(WorkArg *self) {
     self->state = 0;
     self->unk6 = 0;
     if (self->bounceEntry >= 0) {
-        node = D_800EC410_game.spawnEntries + self->bounceEntry;
+        node = D_800EC410_game.gimmickEntries + self->bounceEntry;
         ent = &D_800EC410_game.roomObjs[node->roomObj];
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         self->endX = ent->baseX;

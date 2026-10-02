@@ -36,7 +36,7 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     val = 0;
     sp = &D_800EC410_game.roomObjs[p->roomObj];
     if (p->watchEntry >= 0) {
-        ep = &D_800EC410_game.spawnEntries[p->watchEntry];
+        ep = &D_800EC410_game.gimmickEntries[p->watchEntry];
         val = ep->count;
     }
 
@@ -99,7 +99,7 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
         D_800B4E24_roomModels[idx].posY = p->restY + p->levelStepY * p->level;
     }
     if (p->carryEntry >= 0) {
-        ep = &D_800EC410_game.spawnEntries[p->carryEntry];
+        ep = &D_800EC410_game.gimmickEntries[p->carryEntry];
         idx = ep->unkC;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].posY = ep->unk8 + p->levelStepY * p->level;

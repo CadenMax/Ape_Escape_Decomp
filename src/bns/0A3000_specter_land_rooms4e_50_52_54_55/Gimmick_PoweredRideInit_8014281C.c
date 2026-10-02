@@ -28,12 +28,12 @@ s32 Gimmick_PoweredRideInit_8014281C(Arg *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e = &D_800EC410_game.spawnEntries[self->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[self->watchEntry];
     state = e->state;
     if (state == 1) {
         self->state = 3;
         D_800AFB04_poweredRideFlag = state;
-        e = &D_800EC410_game.spawnEntries[self->hideEntry];
+        e = &D_800EC410_game.gimmickEntries[self->hideEntry];
         switchObj = &D_800EC410_game.roomObjs[e->roomObj];
         idx = switchObj->model;
         switchObj->flags |= 0x8000;

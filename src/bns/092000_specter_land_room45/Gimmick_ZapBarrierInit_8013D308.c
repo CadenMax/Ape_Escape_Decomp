@@ -9,7 +9,7 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 s32 Gimmick_ZapBarrierInit_8013D308(SpawnEntry *self) {
     SpawnEntry *ent;
 
-    ent = &D_800EC410_game.spawnEntries[self->unk8];
+    ent = &D_800EC410_game.gimmickEntries[self->unk8];
     self->unk6 = 0;
     if (ent->state >= 2) {
         self->state = 1;

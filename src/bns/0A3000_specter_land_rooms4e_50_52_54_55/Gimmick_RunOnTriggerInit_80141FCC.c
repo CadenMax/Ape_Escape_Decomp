@@ -18,7 +18,7 @@ s32 Gimmick_RunOnTriggerInit_80141FCC(Arg0 *self) {
     s32 state;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    e = D_800EC410_game.spawnEntries + self->watchEntry;
+    e = D_800EC410_game.gimmickEntries + self->watchEntry;
     state = e->state;
     if (state == 1) {
         self->state = state;

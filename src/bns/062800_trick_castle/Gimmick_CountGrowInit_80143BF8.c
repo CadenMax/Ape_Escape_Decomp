@@ -22,7 +22,7 @@ s32 Gimmick_CountGrowInit_80143BF8(SpawnEntry *e) {
     obj->unk36 = obj->sizeZ;
     targetIdx = e->unkA;
     if (targetIdx >= 0) {
-        target = D_800EC410_game.spawnEntries + targetIdx;
+        target = D_800EC410_game.gimmickEntries + targetIdx;
         target->unk6 = 0x1000;
     }
     if (obj->model >= 0) {

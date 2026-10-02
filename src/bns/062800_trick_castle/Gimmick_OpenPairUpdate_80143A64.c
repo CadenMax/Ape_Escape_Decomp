@@ -24,7 +24,7 @@ typedef struct Bank {
     u8 pad0[0x100];
     s32 freezeFlags;                    // 0x8100 Game.freezeFlags
     u8 pad104[0x124];
-    Entry *spawnEntries;                // 0x8228 Game.spawnEntries
+    Entry *gimmickEntries;                // 0x8228 Game.gimmickEntries
 } Bank;
 
 extern u8 D_800EC410_game[];
@@ -38,11 +38,11 @@ s32 Gimmick_OpenPairUpdate_80143A64(Arg *self) {
 
     if (self->state == 1) {
         self->state = 2;
-        e = &g->spawnEntries[self->index1];
+        e = &g->gimmickEntries[self->index1];
         if (e->state == 4) {
             e->state = 5;
         }
-        e = &g->spawnEntries[self->index2];
+        e = &g->gimmickEntries[self->index2];
         if (e->state == 4) {
             e->state = 5;
         }

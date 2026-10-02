@@ -23,9 +23,9 @@ s32 Gimmick_RandomMonkeysInit_8013D5C0(SpawnEntry *spawn) {
     r = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7;
 
     if (!(r & 1)) {
-        e = &D_800EC410_game.spawnEntries[spawn->unkC];
+        e = &D_800EC410_game.gimmickEntries[spawn->unkC];
     } else {
-        e = &D_800EC410_game.spawnEntries[spawn->unk12];
+        e = &D_800EC410_game.gimmickEntries[spawn->unk12];
     }
     idx = e->roomObj;
     e->unk8 = 1;
@@ -36,9 +36,9 @@ s32 Gimmick_RandomMonkeysInit_8013D5C0(SpawnEntry *spawn) {
     D_800E55C0_monkeys[0].posZ = obj->z;
 
     if (!(r & 2)) {
-        e = &D_800EC410_game.spawnEntries[spawn->unkE];
+        e = &D_800EC410_game.gimmickEntries[spawn->unkE];
     } else {
-        e = &D_800EC410_game.spawnEntries[spawn->unk14];
+        e = &D_800EC410_game.gimmickEntries[spawn->unk14];
     }
     idx = e->roomObj;
     e->unk8 = 2;
@@ -49,9 +49,9 @@ s32 Gimmick_RandomMonkeysInit_8013D5C0(SpawnEntry *spawn) {
     D_800E55C0_monkeys[1].posZ = obj->z;
 
     if (!(r & 4)) {
-        e = &D_800EC410_game.spawnEntries[spawn->unk10];
+        e = &D_800EC410_game.gimmickEntries[spawn->unk10];
     } else {
-        e = &D_800EC410_game.spawnEntries[spawn->count];
+        e = &D_800EC410_game.gimmickEntries[spawn->count];
     }
     idx = e->roomObj;
     e->unk8 = 3;

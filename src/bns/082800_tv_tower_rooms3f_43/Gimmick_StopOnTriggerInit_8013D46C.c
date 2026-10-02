@@ -16,7 +16,7 @@ int Gimmick_StopOnTriggerInit_8013D46C(Task *task)
     SpawnEntry *entry;
     int i;
     task->counter = 0;
-    entry = &D_800EC410_game.spawnEntries[task->entries[0]];
+    entry = &D_800EC410_game.gimmickEntries[task->entries[0]];
     object += task->object;
     if (entry->state == 0) {
         task->state = 0;
@@ -25,7 +25,7 @@ int Gimmick_StopOnTriggerInit_8013D46C(Task *task)
         object->kind &= 0xFF;
         for (i = 0; i < 2; i++) {
             if (task->entries[i + 2] >= 0) {
-                SpawnEntry *linked = &D_800EC410_game.spawnEntries[task->entries[i + 2]];
+                SpawnEntry *linked = &D_800EC410_game.gimmickEntries[task->entries[i + 2]];
                 object = &D_800EC410_game.roomObjs[linked->roomObj];
                 object->flags |= 0x8000;
             }

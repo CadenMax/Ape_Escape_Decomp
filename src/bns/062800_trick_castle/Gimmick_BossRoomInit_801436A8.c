@@ -25,7 +25,7 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *self) {
     u16 raw;
 
     if (D_800EC410_game.gameMode == 0x13) {
-        ent = &D_800EC410_game.spawnEntries[self->index];
+        ent = &D_800EC410_game.gimmickEntries[self->index];
         if (ent->state == 4) {
             ent->state = 5;
         }
@@ -43,7 +43,7 @@ s32 Gimmick_BossRoomInit_801436A8(Arg801436A8 *self) {
     self->state = raw;
     state = (s16) raw;
     if (state == 5) {
-        ent = &D_800EC410_game.spawnEntries[self->index];
+        ent = &D_800EC410_game.gimmickEntries[self->index];
         if (ent->state == 4) {
             ent->state = state;
         }

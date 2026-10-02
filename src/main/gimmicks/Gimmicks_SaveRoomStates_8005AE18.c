@@ -22,13 +22,13 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
     if (D_800EC410_game.level == 0x20) {
         return 0;
     }
-    for (i = 0; i < D_800EC410_game.spawnGroupCount; i++) {
-        row = &((Row *)D_800EC410_game.spawnGroups)[i];
+    for (i = 0; i < D_800EC410_game.gimmickGroupCount; i++) {
+        row = &((Row *)D_800EC410_game.gimmickGroups)[i];
         for (j = 0; j < row->count; j++) {
             k = row->first + j;
-            switch (D_800EC410_game.spawnEntries[k].type) {
+            switch (D_800EC410_game.gimmickEntries[k].type) {
             case 2:
-                if (D_800EC410_game.spawnEntries[k].unk8 >= 0x37 && D_800EC410_game.spawnEntries[k].unk8 <= 0x3A) {
+                if (D_800EC410_game.gimmickEntries[k].unk8 >= 0x37 && D_800EC410_game.gimmickEntries[k].unk8 <= 0x3A) {
                     break;
                 }
                 // fallthrough
@@ -57,7 +57,7 @@ s32 Gimmicks_SaveRoomStates_8005AE18(void) {
             case 47:
             case 48:
             case 50:
-                Gimmick_SaveState_8005B150(k, &D_800EC410_game.spawnEntries[k]);
+                Gimmick_SaveState_8005B150(k, &D_800EC410_game.gimmickEntries[k]);
                 break;
             }
         }

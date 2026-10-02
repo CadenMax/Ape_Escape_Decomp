@@ -23,7 +23,7 @@ s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
 
     switch (p->state) {
     case 0:
-        e = (UnkB *)((u8 *)D_800EC410_game.spawnEntries + p->watchEntry * 0x18);
+        e = (UnkB *)((u8 *)D_800EC410_game.gimmickEntries + p->watchEntry * 0x18);
         if (e->count >= p->threshold) {
             if (D_800EC410_game.playerMode == 8) {
                 p->state = 1;

@@ -21,7 +21,7 @@ extern void Gimmick_Trigger_8008FD10(s32 arg0, Entity *arg1);
 s32 Gimmick_TriggerOnCountInit_801426B4(Entity *self) {
     SpawnEntry *counter;
 
-    counter = &D_800EC410_game.spawnEntries[self->unk08];
+    counter = &D_800EC410_game.gimmickEntries[self->unk08];
     if (counter->count > self->unk0A) {
         Gimmick_Trigger_8008FD10(self->unk0E, self);
         Gimmick_Trigger_8008FD10(self->unk10, self);

@@ -17,7 +17,7 @@ s32 Gimmick_TriggerCamInit_80141BE4(Actor *self) {
     SpawnEntry *target;
 
     self->timer = 0;
-    target = D_800EC410_game.spawnEntries + self->watchEntry;
+    target = D_800EC410_game.gimmickEntries + self->watchEntry;
     state = target->state;
     if (state == 1) {
         self->state = state;

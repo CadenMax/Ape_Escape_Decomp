@@ -20,10 +20,10 @@ int Gimmick_CountUnlockInit_80141A54(Task *task)
     SpawnEntry *entry;
 
     task->counter = 0;
-    entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+    entry = &D_800EC410_game.gimmickEntries[task->watchEntry];
     if (entry->count >= task->threshold) {
         task->state = 2;
-        entry = &D_800EC410_game.spawnEntries[task->target];
+        entry = &D_800EC410_game.gimmickEntries[task->target];
         entry->state = 5;
     } else {
         task->state = 0;

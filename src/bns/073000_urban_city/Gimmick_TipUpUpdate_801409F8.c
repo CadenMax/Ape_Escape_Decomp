@@ -30,7 +30,7 @@ s32 Gimmick_TipUpUpdate_801409F8(Entity *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     switch (g->state) {
     case 4:
-        spawn = D_800EC410_game.spawnEntries + g->watchEntry;
+        spawn = D_800EC410_game.gimmickEntries + g->watchEntry;
         if (spawn->unk6 != 0) {
             g->state = 5;
         }

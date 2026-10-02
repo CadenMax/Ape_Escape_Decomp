@@ -23,7 +23,7 @@ s32 Gimmick_TriggerCamSEInit_8013DBF0(Actor *g) {
 
     g->unk6 = 0;
     if (g->unk14 == 0) {
-        e = &D_800EC410_game.spawnEntries[g->watchEntry];
+        e = &D_800EC410_game.gimmickEntries[g->watchEntry];
         state = e->state;
         if (state == 1) {
             g->state = state;

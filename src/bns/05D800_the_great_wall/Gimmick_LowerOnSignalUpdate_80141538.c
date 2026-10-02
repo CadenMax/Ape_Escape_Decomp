@@ -23,7 +23,7 @@ s32 Gimmick_LowerOnSignalUpdate_80141538(EntityA *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     switch (self->state) {
     case 0:
-        signal = &D_800EC410_game.spawnEntries[self->watchEntry];
+        signal = &D_800EC410_game.gimmickEntries[self->watchEntry];
         if (signal->state == 2) {
             self->state = 1;
             self->lowered = 0;

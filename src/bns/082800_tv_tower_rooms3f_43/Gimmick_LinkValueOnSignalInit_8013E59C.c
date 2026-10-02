@@ -22,7 +22,7 @@ extern Game D_800EC410_game;
 
 int Gimmick_LinkValueOnSignalInit_8013E59C(Task *task)
 {
-    SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry];
+    SpawnEntry *entry = &D_800EC410_game.gimmickEntries[task->entry];
     RoomObj *object;
     Link *link;
     if (entry->state != 0) {

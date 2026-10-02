@@ -24,7 +24,7 @@ s32 Gimmick_ModelSwapInit_8013D31C(Actor *g) {
     SpawnEntry *e;
 
     g->unk6 = 0;
-    e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (e->state == 0) {
         g->state = 0;
     } else {

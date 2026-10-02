@@ -29,7 +29,7 @@ s32 Gimmick_ShrinkAwayUpdate_801421E4(Ctl *self) {
     switch (self->state) {
     case 0:
         if (self->watchEntry >= 0) {
-            e = &D_800EC410_game.spawnEntries[self->watchEntry];
+            e = &D_800EC410_game.gimmickEntries[self->watchEntry];
             if (e->state == 1) {
                 self->state = 1;
                 self->timer = 0;

@@ -17,7 +17,7 @@ s32 Gimmick_CamOnTriggerInit_8013D950(Foo *e) {
     SpawnEntry *trigger;
 
     e->unk6 = 0;
-    trigger = D_800EC410_game.spawnEntries + e->watchEntry;
+    trigger = D_800EC410_game.gimmickEntries + e->watchEntry;
     state = trigger->state;
     if (state == 1) {
         e->state = state;

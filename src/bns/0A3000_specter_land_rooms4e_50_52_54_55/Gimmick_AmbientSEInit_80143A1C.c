@@ -22,7 +22,7 @@ s32 Gimmick_AmbientSEInit_80143A1C(Actor *self) {
 
     if ((D_800EC410_game.room != 0x4E) ||
         (self->loopSE91 = -1,
-         p = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + self->watchEntry * sizeof(SpawnEntry)),
+         p = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + self->watchEntry * sizeof(SpawnEntry)),
          p->state != 0)) {
         self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
     }

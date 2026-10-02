@@ -39,7 +39,7 @@ extern struct Glob {
     u8 pad0[0x8214];
     SndA *roomObjs;                     // Game.roomObjs (0x8214)
     u8 pad1[0x10];
-    SndB *spawnEntries;                 // Game.spawnEntries (0x8228)
+    SndB *gimmickEntries;                 // Game.gimmickEntries (0x8228)
 } D_800EC410_game;
 
 extern RoomModel *D_800B4E24_roomModels;
@@ -59,7 +59,7 @@ s32 Gimmick_CountStretchUpdate_8014153C(Ctl *self) {
     count = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->countEntry >= 0) {
-        e = self->countEntry + D_800EC410_game.spawnEntries;
+        e = self->countEntry + D_800EC410_game.gimmickEntries;
         count = e->count;
     }
 

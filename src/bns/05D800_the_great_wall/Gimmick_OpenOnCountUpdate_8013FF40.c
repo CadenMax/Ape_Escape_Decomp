@@ -26,7 +26,7 @@ s32 Gimmick_OpenOnCountUpdate_8013FF40(Arg *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     switch (self->state) {
     case 0:
-        counter = D_800EC410_game.spawnEntries + self->watchEntry;
+        counter = D_800EC410_game.gimmickEntries + self->watchEntry;
         if ((counter->count >= self->threshold) && (D_800EC410_game.playerMode == 8)) {
             self->state = 1;
         }

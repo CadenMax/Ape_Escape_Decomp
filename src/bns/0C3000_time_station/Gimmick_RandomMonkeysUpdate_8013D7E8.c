@@ -19,7 +19,7 @@ s32 Gimmick_RandomMonkeysUpdate_8013D7E8(SpawnEntry *spawn) {
     n = 0;
     list = &spawn->type;
     for (i = 2; i < 8; i++) {
-        e = &D_800EC410_game.spawnEntries[list[i + 4]];
+        e = &D_800EC410_game.gimmickEntries[list[i + 4]];
         if (e->state != 0) {
             if (e->unk8 != 0) {
                 D_800E55C0_monkeys[e->unk8 - 1].state = 2;

@@ -28,11 +28,11 @@ int Gimmick_CountSinkInit_8008F548(Task *task)
     object->baseY = y;
     object->baseZ = z;
     if (task->entry1 >= 0) {
-        SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry1];
+        SpawnEntry *entry = &D_800EC410_game.gimmickEntries[task->entry1];
         entry->unk6 = object->sizeY;
     }
     if (task->entry2 >= 0) {
-        SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry2];
+        SpawnEntry *entry = &D_800EC410_game.gimmickEntries[task->entry2];
         entry->unk6 = object->sizeY;
     }
     if (task->mode == 0) {

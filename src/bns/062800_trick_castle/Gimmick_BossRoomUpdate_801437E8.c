@@ -36,7 +36,7 @@ s32 Gimmick_BossRoomUpdate_801437E8(Actor* actor) {
         if (actor->ready != 0) {
             SpawnEntry* entry;
             actor->state=4;
-            entry=&D_800EC410_game.spawnEntries[actor->index];
+            entry=&D_800EC410_game.gimmickEntries[actor->index];
             if (entry->state == 4) {
                 entry->state=5;
                 Sound_PlaySE_800878D0(0xB3);

@@ -22,7 +22,7 @@ s32 Gimmick_AppearOnSignalInit_8013E120(ArgStruct *g) {
     int k;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    ent = &D_800EC410_game.spawnEntries[g->watchEntry];
+    ent = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (ent->state != 0) {
         g->state = 1;
         if (obj->flags & 0x8000) {

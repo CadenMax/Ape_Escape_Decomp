@@ -31,7 +31,7 @@ s32 Gimmick_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             c->steppedOn = 1;
             c->state = 2;
-            e = &D_800EC410_game.spawnEntries[c->targetEntry];
+            e = &D_800EC410_game.gimmickEntries[c->targetEntry];
             e->state = 2;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             if (obj->model >= 0) {
@@ -48,7 +48,7 @@ s32 Gimmick_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
         }
         if (obj->unk32 >= c->endStep * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            e = &D_800EC410_game.spawnEntries[c->targetEntry];
+            e = &D_800EC410_game.gimmickEntries[c->targetEntry];
             e->state = 5;
             c->state = 1;
             Sound_PlaySEAt_80087AF8(0x9C, obj);

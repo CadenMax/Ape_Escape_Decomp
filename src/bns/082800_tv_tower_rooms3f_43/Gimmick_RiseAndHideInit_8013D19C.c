@@ -21,7 +21,7 @@ s32 Gimmick_RiseAndHideInit_8013D19C(EntA *g) {
     SpawnEntry *e;
 
     g->offsetY = 0;
-    e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (e->state == 0) {
         g->state = 0;
     } else {

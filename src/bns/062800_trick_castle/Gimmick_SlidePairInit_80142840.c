@@ -13,7 +13,7 @@ extern RoomModel *D_800B4E24_roomModels;
 int Gimmick_SlidePairInit_80142840(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];
-    SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entry];
+    SpawnEntry *entry = &D_800EC410_game.gimmickEntries[task->entry];
     if (entry->state == 1) {
         task->state = 3;
         object->z += task->offsetZ;

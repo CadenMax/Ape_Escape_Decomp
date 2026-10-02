@@ -8,7 +8,7 @@ s32 Gimmick_StartMove_80094A9C(s16 idx, s16 state) {
     SpawnEntry *e;
     RoomObj *obj;
 
-    e = &D_800EC410_game.spawnEntries[idx];
+    e = &D_800EC410_game.gimmickEntries[idx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 2;
     e->state = state;

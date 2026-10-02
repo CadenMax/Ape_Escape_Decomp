@@ -24,7 +24,7 @@ int Gimmick_OpenOnCountInit_8013FEA4(Task *task)
     SpawnEntry *entry;
 
     if (task->field14 == 0) {
-        entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+        entry = &D_800EC410_game.gimmickEntries[task->watchEntry];
         if (entry->count < task->threshold) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;

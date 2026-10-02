@@ -25,7 +25,7 @@ s32 Gimmick_SlideXInit_8013F330(Cmd *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    trigger = &D_800EC410_game.spawnEntries[g->watchEntry];
+    trigger = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (trigger->state == 0) {
         g->state = 0;
         g->unk06 = 0;

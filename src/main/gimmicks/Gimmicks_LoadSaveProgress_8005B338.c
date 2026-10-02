@@ -33,9 +33,9 @@ s32 Gimmicks_LoadSaveProgress_8005B338(void) {
         if (tbl == 0)
             return 0;
         for (i = 0; tbl[i].init != 0; i++) {
-            grp = &((Group *)D_800EC410_game.spawnGroups)[i];
+            grp = &((Group *)D_800EC410_game.gimmickGroups)[i];
             for (j = 0; j < grp->count; j++) {
-                o = &D_800EC410_game.spawnEntries[grp->first + j];
+                o = &D_800EC410_game.gimmickEntries[grp->first + j];
                 switch (o->type) {
                 case 0x22:
                     if (Save_GetFlag_8009640C(o->unk12) != 0)

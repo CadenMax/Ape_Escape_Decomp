@@ -24,7 +24,7 @@ s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
     s32 next;
     s32 unused[2];
 
-    entry = &D_800EC410_game.spawnEntries[actor->watchEntry];
+    entry = &D_800EC410_game.gimmickEntries[actor->watchEntry];
     state = actor->state;
     if (state != 1) {
         if (state < 2) {

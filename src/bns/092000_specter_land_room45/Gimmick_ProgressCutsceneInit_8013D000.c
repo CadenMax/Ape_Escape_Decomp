@@ -16,9 +16,9 @@ s32 Gimmick_ProgressCutsceneInit_8013D000(SpawnEntry *self) {
     if (self->state == 5) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= 0x8000;
-        ent = &D_800EC410_game.spawnEntries[self->unkE];
+        ent = &D_800EC410_game.gimmickEntries[self->unkE];
         ent->unkC = 1;
-        ent = &D_800EC410_game.spawnEntries[self->unk10];
+        ent = &D_800EC410_game.gimmickEntries[self->unk10];
         ent->unkC = 1;
     } else if ((u16)(self->state - 2) < 2) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];

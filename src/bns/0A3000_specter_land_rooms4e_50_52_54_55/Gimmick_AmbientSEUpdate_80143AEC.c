@@ -23,7 +23,7 @@ s32 Gimmick_AmbientSEUpdate_80143AEC(Obj *self) {
     SpawnEntry *p;
 
     if (D_800EC410_game.room == 0x4E) {
-        p = (SpawnEntry *)((s32)D_800EC410_game.spawnEntries + self->watchEntry * sizeof(SpawnEntry));
+        p = (SpawnEntry *)((s32)D_800EC410_game.gimmickEntries + self->watchEntry * sizeof(SpawnEntry));
         if (p->state != 0) {
             if (self->loopSE91 < 0) {
                 self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);

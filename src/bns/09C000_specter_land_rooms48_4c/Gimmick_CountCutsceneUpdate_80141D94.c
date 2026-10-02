@@ -39,13 +39,13 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *self) {
     if (state != 4) {
         if (state < 5) {
             if (state >= 0) {
-                e = &D_800EC410_game.spawnEntries[self->watchEntry];
+                e = &D_800EC410_game.gimmickEntries[self->watchEntry];
                 if (e->count >= self->threshold && D_800EC410_game.playerMode == 0) {
                     link = self->hideEntry;
                     self->state = 4;
                     self->unk6 = 0;
                     if (link >= 0) {
-                        e = &D_800EC410_game.spawnEntries[link];
+                        e = &D_800EC410_game.gimmickEntries[link];
                         obj = &D_800EC410_game.roomObjs[e->roomObj];
                         model = obj->model;
                         obj->flags |= 0x8000;

@@ -24,7 +24,7 @@ s32 Gimmick_SignalMoverInit_8013DF6C(Actor *g) {
     SpawnEntry *e;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (e->state == 2) {
         g->state = 1;
         obj->flags = (obj->flags & 0xFFF0) | 2;

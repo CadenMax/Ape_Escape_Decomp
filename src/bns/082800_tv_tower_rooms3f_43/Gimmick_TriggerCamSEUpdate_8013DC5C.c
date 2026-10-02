@@ -33,7 +33,7 @@ s32 Gimmick_TriggerCamSEUpdate_8013DC5C(Actor *g) {
     }
     switch (g->state) {
     case 0:
-        e = D_800EC410_game.spawnEntries;
+        e = D_800EC410_game.gimmickEntries;
         e += slot;
         state = e->state;
         if (state == 1) {

@@ -23,7 +23,7 @@ s32 Gimmick_RunOnTriggerUpdate_8014205C(Arg8014205C *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     switch (self->state) {
     case 0:
-        e = &D_800EC410_game.spawnEntries[self->watchEntry];
+        e = &D_800EC410_game.gimmickEntries[self->watchEntry];
         state = e->state;
         if (state == 1) {
             self->state = state;

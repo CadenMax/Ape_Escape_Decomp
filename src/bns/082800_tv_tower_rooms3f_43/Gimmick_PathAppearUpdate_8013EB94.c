@@ -33,7 +33,7 @@ s32 Gimmick_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
     switch (g->state) {
     case 0:
         if (g->watchEntry >= 0) {
-            e = &D_800EC410_game.spawnEntries[g->watchEntry];
+            e = &D_800EC410_game.gimmickEntries[g->watchEntry];
             state = e->state;
             if (state == 1) {
                 g->state = state;

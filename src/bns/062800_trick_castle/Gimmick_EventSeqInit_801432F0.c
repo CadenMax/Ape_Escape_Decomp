@@ -15,7 +15,7 @@ extern Game D_800EC410_game;
 s32 Gimmick_EventSeqInit_801432F0(Actor *self) {
     SpawnEntry *e;
     self->timer = 0;
-    e = D_800EC410_game.spawnEntries + self->watchEntry;
+    e = D_800EC410_game.gimmickEntries + self->watchEntry;
     if (e->state == 1) {
         self->state = 3;
     } else {

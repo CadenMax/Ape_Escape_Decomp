@@ -28,7 +28,7 @@ s32 Gimmick_ModelOnTriggerUpdate_801438E8(Cmd *self, s32 arg1, RoomObj *obj) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
     }
     if (self->state == 0) {
-        e = &D_800EC410_game.spawnEntries[self->watchEntry];
+        e = &D_800EC410_game.gimmickEntries[self->watchEntry];
         if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
             mode = self->mode;
             self->state = 1;

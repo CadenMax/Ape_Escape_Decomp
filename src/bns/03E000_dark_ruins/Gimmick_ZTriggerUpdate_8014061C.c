@@ -17,7 +17,7 @@ s32 Gimmick_ZTriggerUpdate_8014061C(SpawnEntry *g) {
         targetIdx = g->unkA;
         g->state = 1;
         if (targetIdx >= 0) {
-            target = &D_800EC410_game.spawnEntries[targetIdx];
+            target = &D_800EC410_game.gimmickEntries[targetIdx];
             obj = &D_800EC410_game.roomObjs[target->roomObj];
             if (target->state == 1) {
                 target->state = 2;

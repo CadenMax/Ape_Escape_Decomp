@@ -25,7 +25,7 @@ extern void EventCam_Start_8004D3BC(s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-// Breaking it winds down the linked Gimmick_SpinBar entry (spawnEntries[unk14].unkA is the bar's speed) over 90 frames.
+// Breaking it winds down the linked Gimmick_SpinBar entry (gimmickEntries[unk14].unkA is the bar's speed) over 90 frames.
 // Probably the machine of room 0x1D's letter (message 30, PAL .bin 0x2A7508 / 0x2A753D): "this machine is moving
 // the Propeller", "destroy this hazardous thing". In room 0x1D this entry (4) has unk14 = 5, the SpinBar entry.
 s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
@@ -67,7 +67,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 }
             }
             if (c->targetEntry >= 0) {
-                e = &D_800EC410_game.spawnEntries[c->targetEntry];
+                e = &D_800EC410_game.gimmickEntries[c->targetEntry];
                 e->unkA = 0;
             }
         } else {
@@ -85,7 +85,7 @@ s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 }
             }
             if (c->targetEntry >= 0) {
-                e = &D_800EC410_game.spawnEntries[c->targetEntry];
+                e = &D_800EC410_game.gimmickEntries[c->targetEntry];
                 e->unkA = c->targetEntry - c->targetEntry * c->counter / 90;
             }
         }

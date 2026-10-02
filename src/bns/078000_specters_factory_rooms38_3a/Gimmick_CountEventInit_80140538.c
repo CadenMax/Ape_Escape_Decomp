@@ -25,7 +25,7 @@ extern Game D_800EC410_game;
 s32 Gimmick_CountEventInit_80140538(Entity *e) {
     ActorList *list;
 
-    list = (ActorList *)D_800EC410_game.spawnEntries;
+    list = (ActorList *)D_800EC410_game.gimmickEntries;
     if (list->entries[e->watchEntry].count > e->threshold) {
         e->state = 2;
     } else {

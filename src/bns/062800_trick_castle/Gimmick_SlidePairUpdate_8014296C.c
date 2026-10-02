@@ -38,7 +38,7 @@ s32 Gimmick_SlidePairUpdate_8014296C(Actor *p) {
 
     switch (p->state) {
     case 0:
-        sb = &D_800EC410_game.spawnEntries[p->watchEntry];
+        sb = &D_800EC410_game.gimmickEntries[p->watchEntry];
         state = sb->state;
         if (state == 1) {
             p->state = state;

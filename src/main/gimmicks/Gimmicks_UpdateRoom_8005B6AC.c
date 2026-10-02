@@ -32,7 +32,7 @@ s32 Gimmicks_UpdateRoom_8005B6AC(void) {
         } else if (!(D_800EC410_game.freezeFlags & 8)) {
             grp = tbl[i].grp;
             for (j = 0; j < grp->count; j++)
-                tbl[i].fn(&D_800EC410_game.spawnEntries[grp->first + j]);
+                tbl[i].fn(&D_800EC410_game.gimmickEntries[grp->first + j]);
         }
     }
     return 0;

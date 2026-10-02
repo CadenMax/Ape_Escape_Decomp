@@ -19,7 +19,7 @@ s32 Gimmick_SlideZInit_80142FD8(UnkArg *self) {
     SpawnEntry *trigger;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    trigger = D_800EC410_game.spawnEntries + self->watchEntry;
+    trigger = D_800EC410_game.gimmickEntries + self->watchEntry;
     if (trigger->state == 1) {
         self->state = 2;
         obj->z = obj->z + self->offsetZ;

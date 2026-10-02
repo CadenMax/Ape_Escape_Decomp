@@ -261,10 +261,10 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.modelTable = (s32 *)p + p->modelTableOfs;
     D_800EC410_game.modelPlacements = (s32 *)p + p->modelPlacementsOfs + 1;
     D_800EC410_game.modelCount = ((s32 *)p)[p->modelPlacementsOfs];
-    D_800EC410_game.spawnGroups = (u8 *)0x80154004 + tbl[4];
+    D_800EC410_game.gimmickGroups = (u8 *)0x80154004 + tbl[4];
     z = *(s32 *)(tbl[4] + 0x80154000);
-    D_800EC410_game.spawnGroupCount = z;
-    D_800EC410_game.spawnEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
+    D_800EC410_game.gimmickGroupCount = z;
+    D_800EC410_game.gimmickEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[level % 9];
     D_800EC060_roomGrid.fogColour = p->fogColour;
     if (p->fogOn != 0) {

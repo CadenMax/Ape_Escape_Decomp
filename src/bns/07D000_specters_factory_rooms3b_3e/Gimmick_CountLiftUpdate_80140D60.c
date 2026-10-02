@@ -35,7 +35,7 @@ s32 Gimmick_CountLiftUpdate_80140D60(Ctl *e) {
     count = 0;
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     if (e->watchEntry >= 0) {
-        pb = &D_800EC410_game.spawnEntries[e->watchEntry];
+        pb = &D_800EC410_game.gimmickEntries[e->watchEntry];
         count = pb->count;
     }
 

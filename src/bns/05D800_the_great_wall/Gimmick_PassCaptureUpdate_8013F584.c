@@ -40,7 +40,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
         if (idx < 0) {
             break;
         }
-        entry = &D_800EC410_game.spawnEntries[idx];
+        entry = &D_800EC410_game.gimmickEntries[idx];
         obj = &D_800EC410_game.roomObjs[entry->roomObj];
         dx = obj->x - D_800EC2A0_player.posX;
         objZ = obj->z;
@@ -70,7 +70,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
         if (idx < 0) {
             break;
         }
-        entry = &D_800EC410_game.spawnEntries[idx];
+        entry = &D_800EC410_game.gimmickEntries[idx];
         if (entry->unk6 == 0) {
             break;
         }
@@ -86,7 +86,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
         }
         idx = self->target;
         if (idx >= 0) {
-            entry = &D_800EC410_game.spawnEntries[idx];
+            entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 1;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
@@ -96,7 +96,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
         }
         idx = self->target2;
         if (idx >= 0) {
-            entry = &D_800EC410_game.spawnEntries[idx];
+            entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 1;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
@@ -106,7 +106,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
         }
         idx = self->passEntry;
         if (idx >= 0) {
-            entry = &D_800EC410_game.spawnEntries[idx];
+            entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 5;
         }
         Camera_DisableAllZones_8004BD2C();

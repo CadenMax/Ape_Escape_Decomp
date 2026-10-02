@@ -28,18 +28,18 @@ s32 Gimmicks_StartRoom_8005B558(void) {
 
     tbl = D_800AF948_gimmickTables[D_800EC410_game.room];
     if (tbl == 0) {
-        D_800EC410_game.spawnGroupCount = 0;
+        D_800EC410_game.gimmickGroupCount = 0;
         return 0;
     }
     Gimmicks_RestoreStates_8005AF6C();
     Gimmicks_LoadSaveProgress_8005B338();
     for (i = 0; tbl[i].fn != 0; i++) {
-        if (i < D_800EC410_game.spawnGroupCount) {
-            tbl[i].grp = &((Group *)D_800EC410_game.spawnGroups)[i];
+        if (i < D_800EC410_game.gimmickGroupCount) {
+            tbl[i].grp = &((Group *)D_800EC410_game.gimmickGroups)[i];
             tbl[i].grp->unk2 = 0;
             grp = tbl[i].grp;
             for (j = 0; j < grp->count; j++)
-                tbl[i].fn(&D_800EC410_game.spawnEntries[grp->first + j]);
+                tbl[i].fn(&D_800EC410_game.gimmickEntries[grp->first + j]);
         } else {
             tbl[i].fn(0);
         }

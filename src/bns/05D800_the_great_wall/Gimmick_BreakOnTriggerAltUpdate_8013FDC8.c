@@ -25,7 +25,7 @@ s32 Gimmick_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
     s16 model;
 
     if (a->state == 0) {
-        entry = D_800EC410_game.spawnEntries + a->watchEntry;
+        entry = D_800EC410_game.gimmickEntries + a->watchEntry;
         if (entry->state == 1) {
             obj = &D_800EC410_game.roomObjs[a->roomObj];
             obj->flags |= 0x8000;

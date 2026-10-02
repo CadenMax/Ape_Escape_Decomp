@@ -39,7 +39,7 @@ s32 Gimmick_GrowInUpdate_801444E4(Ent *self) {
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
+                trigger = &D_800EC410_game.gimmickEntries[self->watchEntry];
                 if (trigger->state == 1) {
                     self->state = 1;
                     self->timer = 0;

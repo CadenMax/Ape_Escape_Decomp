@@ -29,7 +29,7 @@ s32 Gimmick_SlideZUpdate_80143068(Anim *self) {
     if (phase != 1) {
         if (phase < 2) {
             if (phase == 0) {
-                trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
+                trigger = &D_800EC410_game.gimmickEntries[self->watchEntry];
                 state = trigger->state;
                 if (state == 1) {
                     self->state = state;

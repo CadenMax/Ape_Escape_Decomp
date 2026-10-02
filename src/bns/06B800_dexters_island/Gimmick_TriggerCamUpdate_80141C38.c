@@ -39,7 +39,7 @@ s32 Gimmick_TriggerCamUpdate_80141C38(Actor *p) {
     if (st != 1) {
         if (st < 2) {
             if (st == 0) {
-                e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
+                e = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + idx * 24);
                 tmp = e->state;
                 if (tmp == 1) {
                     p->state = tmp;

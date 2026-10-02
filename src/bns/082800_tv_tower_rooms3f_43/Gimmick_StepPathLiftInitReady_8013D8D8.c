@@ -21,7 +21,7 @@ s32 Gimmick_StepPathLiftInitReady_8013D8D8(Arg *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e = &D_800EC410_game.spawnEntries[g->targetEntry];
+    e = &D_800EC410_game.gimmickEntries[g->targetEntry];
     e->state = 5;
     g->state = 1;
     g->unk6 = 0;

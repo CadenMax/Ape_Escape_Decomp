@@ -30,7 +30,7 @@ s32 Gimmick_TipUpInit_801408E0(Entity *g) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    spawn = D_800EC410_game.spawnEntries + g->watchEntry;
+    spawn = D_800EC410_game.gimmickEntries + g->watchEntry;
     if (spawn->unk6 != 0) {
         g->angle = 0x400;
         g->state = 1;

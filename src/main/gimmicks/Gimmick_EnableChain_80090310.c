@@ -24,13 +24,13 @@ s32 Gimmick_EnableChain_80090310(SpawnEntry *e) {
     }
     obj->flags = (obj->flags & 0xFFF0) | 2;
     if (e->unkE >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unkE]);
+        Gimmick_EnableChain_80090310(&D_800EC410_game.gimmickEntries[e->unkE]);
     }
     if (e->unk10 >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unk10]);
+        Gimmick_EnableChain_80090310(&D_800EC410_game.gimmickEntries[e->unk10]);
     }
     if (e->unk12 >= 0) {
-        Gimmick_EnableChain_80090310(&D_800EC410_game.spawnEntries[e->unk12]);
+        Gimmick_EnableChain_80090310(&D_800EC410_game.gimmickEntries[e->unk12]);
     }
     // unkE/unk10/unk12 were the chained entries; once enabled they keep the box's x/y/z
     e->unkE = obj->x;

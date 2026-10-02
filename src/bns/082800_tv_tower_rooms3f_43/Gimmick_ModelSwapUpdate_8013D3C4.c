@@ -24,7 +24,7 @@ s32 Gimmick_ModelSwapUpdate_8013D3C4(Actor *g) {
     s32 idx;
     s32 sub;
 
-    entry = &D_800EC410_game.spawnEntries[g->watchEntry];
+    entry = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (g->state == 0) {
         state = entry->state;
         if (state == 1) {

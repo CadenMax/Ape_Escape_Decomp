@@ -27,7 +27,7 @@ s32 Gimmick_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     switch (g->state) {
     case 0:
-        e = &D_800EC410_game.spawnEntries[g->watchEntry];
+        e = &D_800EC410_game.gimmickEntries[g->watchEntry];
         state = e->state;
         if (state == 2) {
             g->state = 1;

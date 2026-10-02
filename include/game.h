@@ -154,8 +154,9 @@ typedef struct Game {
     s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (runtime: experiments/runtime/evidence/audit-runtime-a.tsv)
     void *pathNodes;                // 0x821C
     void *links;                    // 0x8220
-    void *spawnGroups;              // 0x8224
-    struct SpawnEntry *spawnEntries; // 0x8228 spawnGroupCount groups of 8 bytes
+    void *gimmickGroups;            // 0x8224 room-file section 4: groups of the room's gimmick table, {count, unk2, first}; read only by
+                                    //        the Gimmicks_* functions, written by Room_Enter (runtime evidence/exp-game-spawngroups-readers.json)
+    struct SpawnEntry *gimmickEntries; // 0x8228 the entries the groups index; each is passed to its gimmick's init and update fn (same evidence)
     void *modelTable;               // 0x822C
     void *modelPlacements;          // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
     void *soundFile;            // 0x8234 the stage sound file at 0x80146000 (its offsets +0x14-+0x24 are relocated; +0x20/+0x14 and +0x24/+0x18 are opened as banks, +0x1C is bgmSeq)
@@ -178,7 +179,7 @@ typedef struct Game {
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
     u16 pad828E;
-    s32 spawnGroupCount;            // 0x8290
+    s32 gimmickGroupCount;          // 0x8290 groups in gimmickGroups (same evidence)
     s32 triggerZoneCount;           // 0x8294
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
     u16 pad829A;

@@ -33,7 +33,7 @@ s32 Gimmick_CountLiftInit_80140048(Arg *self) {
     self->restY = obj->y;
     idx = self->watchEntry;
     if (idx >= 0) {
-        e = &D_800EC410_game.spawnEntries[idx];
+        e = &D_800EC410_game.gimmickEntries[idx];
         e->unk6 = self->threshold;
     }
     return 0;

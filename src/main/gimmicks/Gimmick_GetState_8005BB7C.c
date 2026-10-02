@@ -8,5 +8,5 @@ s16 Gimmick_GetState_8005BB7C(s32 idx) {
     if (idx < 0) {
         return -1;
     }
-    return D_800EC410_game.spawnEntries[idx].state;
+    return D_800EC410_game.gimmickEntries[idx].state;
 }

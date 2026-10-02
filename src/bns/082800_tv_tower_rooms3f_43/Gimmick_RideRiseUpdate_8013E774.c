@@ -35,11 +35,11 @@ s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
     if (D_800EC410_game.playerMode == 8) {
         return 0;
     }
-    if (D_800EC410_game.spawnEntries[18].state == 1) {
+    if (D_800EC410_game.gimmickEntries[18].state == 1) {
         return 0;
     }
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[g->watchEntry];
     if (e->state == 1) {
         g->state = 1;
         if (D_80144630_liftLoopSE < 0) {

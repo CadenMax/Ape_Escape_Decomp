@@ -43,12 +43,12 @@ s32 TiltPanel_Update_8009218C(StructArg *panel) {
     idx = links & 0xFF;
     obj = &D_800EC410_game.roomObjs[panel->roomObj];
     if (idx != 0xFF) {
-        e = &D_800EC410_game.spawnEntries[idx];
+        e = &D_800EC410_game.gimmickEntries[idx];
         weight = (s16)e->count / 2;
     }
     idx = links >> 8;
     if (idx != 0xFF) {
-        e = &D_800EC410_game.spawnEntries[idx];
+        e = &D_800EC410_game.gimmickEntries[idx];
         weight += (s16)e->count / 2;
     }
 

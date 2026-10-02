@@ -26,7 +26,7 @@ s32 Gimmick_SlideXUpdate_8013F400(EntityA *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     switch (g->state) {
     case 0:
-        trigger = &D_800EC410_game.spawnEntries[g->watchEntry];
+        trigger = &D_800EC410_game.gimmickEntries[g->watchEntry];
         if (trigger->state == 1) {
             g->state = 1;
             g->unk6 = 0;

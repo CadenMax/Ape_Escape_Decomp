@@ -54,7 +54,7 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
     sp = &D_800EC410_game.roomObjs[p->roomObj];
     switch (p->state) {
     case 0:
-        u = &D_800EC410_game.spawnEntries[p->watchEntry];
+        u = &D_800EC410_game.gimmickEntries[p->watchEntry];
         if (u->state == 1) {
             p->state = 1;
             p->timer = 0;

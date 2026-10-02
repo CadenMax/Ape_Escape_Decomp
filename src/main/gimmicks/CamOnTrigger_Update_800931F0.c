@@ -27,7 +27,7 @@ s32 CamOnTrigger_Update_800931F0(Arg *e) {
     if (e->state != 0) {
         return 0;
     }
-    target = &D_800EC410_game.spawnEntries[idx];
+    target = &D_800EC410_game.gimmickEntries[idx];
     state = target->state;
     if (state == 1) {
         EventCam_Start_8004D3BC(e->eventCam - 1);

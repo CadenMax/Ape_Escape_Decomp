@@ -16,7 +16,7 @@ s32 Gimmick_FinishOnTriggerUpdate_80143D94(Actor *self) {
     SpawnEntry *e;
 
     if (actor->state == 0) {
-        e = D_800EC410_game.spawnEntries + actor->watchEntry;
+        e = D_800EC410_game.gimmickEntries + actor->watchEntry;
         if (e->state == 1) {
             actor->state = 5;
         }

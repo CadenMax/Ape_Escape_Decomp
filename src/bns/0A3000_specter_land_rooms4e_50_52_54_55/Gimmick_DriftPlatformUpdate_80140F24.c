@@ -49,7 +49,7 @@ s32 Gimmick_DriftPlatformUpdate_80140F24(Ctrl *p) {
             D_800B4E24_roomModels[e->model].posZ = e->z;
         }
         if (p->bounceEntry >= 0) {
-            u = &D_800EC410_game.spawnEntries[p->bounceEntry];
+            u = &D_800EC410_game.gimmickEntries[p->bounceEntry];
             f = &D_800EC410_game.roomObjs[u->roomObj];
             if (e->z + e->sizeZ > f->z - f->sizeZ && e->z - e->sizeZ < f->z + f->sizeZ &&
                 e->x - f->x < e->sizeX + f->sizeX) {

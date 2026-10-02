@@ -21,7 +21,7 @@ extern void RoomModel_BindFromTable_80015CE8(void *, s32);
 s32 Gimmick_SwapModelInit_80143600(Actor *self) {
     SpawnEntry *e;
 
-    e = &D_800EC410_game.spawnEntries[self->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[self->watchEntry];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
         self->state = 2;
         RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh);

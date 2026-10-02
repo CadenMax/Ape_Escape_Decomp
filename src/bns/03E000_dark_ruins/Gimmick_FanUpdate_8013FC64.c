@@ -49,10 +49,10 @@ s32 Gimmick_FanUpdate_8013FC64(Ctrl *c) {
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
     if (c->watchEntry >= 0) {
-        a = D_800EC410_game.spawnEntries[c->watchEntry].state;
+        a = D_800EC410_game.gimmickEntries[c->watchEntry].state;
     }
     if (c->watchEntry2 >= 0) {
-        b = D_800EC410_game.spawnEntries[c->watchEntry2].state;
+        b = D_800EC410_game.gimmickEntries[c->watchEntry2].state;
     }
     if (a == 1 || b == 1) {
         if (c->state == 2) {

@@ -22,7 +22,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
     if (idx < 0) {
         return 0;
     }
-    s = &D_800EC410_game.spawnEntries[idx];
+    s = &D_800EC410_game.gimmickEntries[idx];
     e = &D_800EC410_game.roomObjs[s->roomObj];
     switch (s->type) {
     case 101:
@@ -165,7 +165,7 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
         }
-        s = &D_800EC410_game.spawnEntries[idx + 1];
+        s = &D_800EC410_game.gimmickEntries[idx + 1];
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
         }
@@ -203,8 +203,8 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         break;
     // type 30: unk8 and unkA are two entry indices, both set to state 5
     case 30:
-        { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unk8]; t->state = 5; }
-        { SpawnEntry *t = &D_800EC410_game.spawnEntries[(s16)s->unkA]; t->state = 5; }
+        { SpawnEntry *t = &D_800EC410_game.gimmickEntries[(s16)s->unk8]; t->state = 5; }
+        { SpawnEntry *t = &D_800EC410_game.gimmickEntries[(s16)s->unkA]; t->state = 5; }
         break;
     case 41:
         if (s->state == 0) {

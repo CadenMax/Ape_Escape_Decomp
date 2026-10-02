@@ -81,7 +81,7 @@ typedef struct RoomObj {
                             //   gimmicks: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
 } RoomObj;
 
-// A gimmick entry: D_800EC410_game.spawnEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
+// A gimmick entry: D_800EC410_game.gimmickEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
 // one as a 12-halfword struct). The entries come in groups (SpawnGroup); group i
 // belongs to handler i of the room's table D_800AF948_gimmickTables[room], and Gimmicks_StartRoom_8005B558
 // (room start) / Gimmicks_UpdateRoom_8005B6AC (every frame) call that handler with each entry of
@@ -102,11 +102,11 @@ typedef struct SpawnEntry {
     s16 count;              // 0x16 counter other entries read (threshold tests, func_8008F61C weight, CountDisplay_Update_80092F54)
 } SpawnEntry;
 
-// D_800EC410_game.spawnGroups[spawnGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
+// D_800EC410_game.gimmickGroups[gimmickGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
 typedef struct SpawnGroup {
     s16 count;              // 0x00 entries in the group
     s16 unk2;               // 0x02 cleared by Gimmicks_StartRoom_8005B558
-    s16 first;              // 0x04 index of the first entry in spawnEntries
+    s16 first;              // 0x04 index of the first entry in gimmickEntries
     s16 unk6;               // 0x06
 } SpawnGroup;
 

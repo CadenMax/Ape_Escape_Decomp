@@ -32,7 +32,7 @@ s32 Gimmick_AppearOnTriggerUpdate_80141B4C(Msg *self) {
     case 0:
         idx = self->watchEntry;
         if (idx >= 0) {
-            slot = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + idx * 24);
+            slot = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + idx * 24);
             st = slot->state;
             if (st == 1) {
                 mdl = obj->model;

@@ -31,13 +31,13 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     self->state = 0;
     self->inside = 0;
     if (sub >= 0) {
-        entry = &D_800EC410_game.spawnEntries[sub];
+        entry = &D_800EC410_game.gimmickEntries[sub];
         flag = entry->unk6;
     }
     if (flag != 0) {
         idx = self->target;
         if (idx >= 0) {
-            entry = &D_800EC410_game.spawnEntries[idx];
+            entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 1;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;
@@ -48,7 +48,7 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
         }
         idx = self->target2;
         if (idx >= 0) {
-            entry = &D_800EC410_game.spawnEntries[idx];
+            entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 1;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;

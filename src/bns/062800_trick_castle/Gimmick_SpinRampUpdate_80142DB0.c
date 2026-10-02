@@ -23,7 +23,7 @@ s32 Gimmick_SpinRampUpdate_80142DB0(Anim *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     switch (self->state) {
     case 0:
-        trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
+        trigger = &D_800EC410_game.gimmickEntries[self->watchEntry];
         if (trigger->state == 2) {
             self->state = 1;
             self->timer = 0;

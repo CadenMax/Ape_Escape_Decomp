@@ -12,7 +12,7 @@ typedef struct Obj {
     s16 ids[1];
 } Obj;
 
-extern u8 *D_800F4638_spawnEntries;
+extern u8 *D_800F4638_gimmickEntries;
 
 s32 Gimmick_AllListedOn_80140B7C(Obj *self) {
     s16 i;
@@ -24,7 +24,7 @@ s32 Gimmick_AllListedOn_80140B7C(Obj *self) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        e = (Entry *) (D_800F4638_spawnEntries + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(Entry));
+        e = (Entry *) (D_800F4638_gimmickEntries + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(Entry));
         if (e->state != 1) {
             return 0;
         }

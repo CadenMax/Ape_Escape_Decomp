@@ -26,7 +26,7 @@ s32 Gimmick_ZapBarrierInit_801430B0(Entity801430B0 *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags |= 0x8000;
-    e = &D_800EC410_game.spawnEntries[self->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[self->watchEntry];
     if (e->state == 1) {
         self->state = 2;
     } else {

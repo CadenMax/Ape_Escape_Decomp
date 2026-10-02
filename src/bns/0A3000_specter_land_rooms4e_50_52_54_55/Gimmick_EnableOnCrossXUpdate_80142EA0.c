@@ -28,7 +28,7 @@ s32 Gimmick_EnableOnCrossXUpdate_80142EA0(Arg *self) {
             EventCam_Start_8004D3BC(cam - 1);
             D_800EC410_game.freezeFlags = 5;
         }
-        e = D_800EC410_game.spawnEntries + self->enableEntry;
+        e = D_800EC410_game.gimmickEntries + self->enableEntry;
         e->state = 0;
     }
     return 0;

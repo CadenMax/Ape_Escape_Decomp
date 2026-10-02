@@ -44,7 +44,7 @@ s32 Gimmick_HitBreakInit_8013FC2C(Node *self) {
         }
         tmp = self->targetEntry;
         if (tmp >= 0) {
-            e = &D_800EC410_game.spawnEntries[tmp];
+            e = &D_800EC410_game.gimmickEntries[tmp];
             e->unkA = 0;
         }
     }

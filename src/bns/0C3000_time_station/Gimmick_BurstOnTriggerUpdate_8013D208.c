@@ -30,7 +30,7 @@ s32 Gimmick_BurstOnTriggerUpdate_8013D208(SpawnEntry *spawn) {
         return 0;
     }
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    e = &D_800EC410_game.spawnEntries[spawn->unkC];
+    e = &D_800EC410_game.gimmickEntries[spawn->unkC];
     switch (spawn->state) {
     case 0:
         state = e->state;

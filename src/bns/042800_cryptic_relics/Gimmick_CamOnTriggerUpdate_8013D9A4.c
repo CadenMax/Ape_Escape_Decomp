@@ -26,7 +26,7 @@ s32 Gimmick_CamOnTriggerUpdate_8013D9A4(Ent *e) {
     if (e->state != 0) {
         return 0;
     }
-    trigger = D_800EC410_game.spawnEntries;
+    trigger = D_800EC410_game.gimmickEntries;
     offset = trigIdx * 24;
     trigger = (SpawnEntry *)((u8 *)trigger + offset);
     state = trigger->state;

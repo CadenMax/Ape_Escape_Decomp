@@ -34,11 +34,11 @@ s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *self) {
     val = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->plusEntry >= 0) {
-        n = &D_800EC410_game.spawnEntries[self->plusEntry];
+        n = &D_800EC410_game.gimmickEntries[self->plusEntry];
         val = n->count;
     }
     if (self->minusEntry >= 0) {
-        n = &D_800EC410_game.spawnEntries[self->minusEntry];
+        n = &D_800EC410_game.gimmickEntries[self->minusEntry];
         val -= n->count;
     }
     c = self->limit;

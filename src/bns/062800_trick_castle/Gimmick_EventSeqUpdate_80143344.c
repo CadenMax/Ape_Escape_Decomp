@@ -26,7 +26,7 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *self) {
     if (self->watchEntry >= 0) {
         switch (self->state) {
         case 0:
-            sub = &D_800EC410_game.spawnEntries[self->watchEntry];
+            sub = &D_800EC410_game.gimmickEntries[self->watchEntry];
             state = sub->state;
             if (state == 1) {
                 EventCam_Start_8004D3BC(0);
@@ -43,9 +43,9 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *self) {
                 D_800EC410_game.freezeFlags = 7;
                 self->state = 2;
                 self->timer = 0;
-                sub = &D_800EC410_game.spawnEntries[self->target1];
+                sub = &D_800EC410_game.gimmickEntries[self->target1];
                 sub->state = 1;
-                sub = &D_800EC410_game.spawnEntries[self->target2];
+                sub = &D_800EC410_game.gimmickEntries[self->target2];
                 sub->state = 1;
             }
             return 0;
@@ -56,7 +56,7 @@ s32 Gimmick_EventSeqUpdate_80143344(Anim *self) {
                 D_800EC410_game.freezeFlags = 7;
                 self->state = 3;
                 self->timer = 0;
-                sub = &D_800EC410_game.spawnEntries[self->target3];
+                sub = &D_800EC410_game.gimmickEntries[self->target3];
                 sub->state = 5;
                 Sound_PlaySE_800878D0(0xB3);
             }

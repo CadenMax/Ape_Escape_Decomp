@@ -37,7 +37,7 @@ s32 Gimmick_AppearOnTriggerInit_80141A6C(Ctrl *self) {
     idx = self->watchEntry;
     self->unk6 = 0;
     if (idx >= 0) {
-        trig = D_800EC410_game.spawnEntries + idx;
+        trig = D_800EC410_game.gimmickEntries + idx;
         st = trig->state;
         if (st == 1) {
             mdl = obj->model;

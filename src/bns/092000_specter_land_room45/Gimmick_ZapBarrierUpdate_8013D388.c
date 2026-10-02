@@ -43,7 +43,7 @@ s32 Gimmick_ZapBarrierUpdate_8013D388(SpawnEntry *self) {
     s32 z;
 
     if (self->state == 0) {
-        ent = &D_800EC410_game.spawnEntries[self->unk8];
+        ent = &D_800EC410_game.gimmickEntries[self->unk8];
         if (ent->state >= 2) {
             self->state = 1;
             Sound_StopSE_80088144(0x66, self->count);

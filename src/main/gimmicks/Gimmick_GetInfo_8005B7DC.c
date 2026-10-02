@@ -22,14 +22,14 @@ s32 Gimmick_GetInfo_8005B7DC(s16 idx, OutVec *out) {
     s32 total;
 
     total = 0;
-    for (i = 0; i < D_800EC410_game.spawnGroupCount; i++) {
-        total += ((EntryA *)D_800EC410_game.spawnGroups)[i].count;
+    for (i = 0; i < D_800EC410_game.gimmickGroupCount; i++) {
+        total += ((EntryA *)D_800EC410_game.gimmickGroups)[i].count;
     }
     if (idx >= total) {
         return -1;
     }
-    out->type = D_800EC410_game.spawnEntries[idx].type;
-    out->state = D_800EC410_game.spawnEntries[idx].state;
-    out->roomObj = D_800EC410_game.spawnEntries[idx].roomObj;
+    out->type = D_800EC410_game.gimmickEntries[idx].type;
+    out->state = D_800EC410_game.gimmickEntries[idx].state;
+    out->roomObj = D_800EC410_game.gimmickEntries[idx].roomObj;
     return 0;
 }

@@ -22,7 +22,7 @@ s32 Gimmick_LowerOnSignalInit_8014146C(Arg *self) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    signal = &D_800EC410_game.spawnEntries[self->watchEntry];
+    signal = &D_800EC410_game.gimmickEntries[self->watchEntry];
     if (signal->state == 3) {
         self->state = 2;
         if (obj->model >= 0) {

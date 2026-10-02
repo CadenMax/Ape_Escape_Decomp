@@ -28,7 +28,7 @@ s32 Gimmick_AndGateInit_8013F574(Entity *g) {
         e->unk14 = 0;
     } else {
         e->state = 1;
-        p = &D_800EC410_game.spawnEntries[e->target];
+        p = &D_800EC410_game.gimmickEntries[e->target];
         p->state = 5;
     }
     e->unk6 = 0;

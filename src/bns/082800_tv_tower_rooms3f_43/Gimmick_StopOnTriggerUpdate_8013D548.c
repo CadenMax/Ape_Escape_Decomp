@@ -13,14 +13,14 @@ extern Game D_800EC410_game;
 int Gimmick_StopOnTriggerUpdate_8013D548(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];
-    SpawnEntry *entry = &D_800EC410_game.spawnEntries[task->entries[0]];
+    SpawnEntry *entry = &D_800EC410_game.gimmickEntries[task->entries[0]];
     int i;
     if (task->state == 0 && entry->state == 1) {
         task->state = 1;
         object->kind &= 0xFF;
         for (i = 0; i < 2; i++) {
             if (task->entries[i + 2] >= 0) {
-                SpawnEntry *linked = &D_800EC410_game.spawnEntries[task->entries[i + 2]];
+                SpawnEntry *linked = &D_800EC410_game.gimmickEntries[task->entries[i + 2]];
                 object = &D_800EC410_game.roomObjs[linked->roomObj];
                 object->flags |= 0x8000;
             }

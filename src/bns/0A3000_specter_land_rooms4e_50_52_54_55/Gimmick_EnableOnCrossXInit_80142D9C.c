@@ -20,14 +20,14 @@ s32 Gimmick_EnableOnCrossXInit_80142D9C(Actor *self) {
     SpawnEntry *e;
     RoomObj *obj;
 
-    e = &D_800EC410_game.spawnEntries[self->watchEntry];
+    e = &D_800EC410_game.gimmickEntries[self->watchEntry];
     if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
         self->state = 2;
-        e = &D_800EC410_game.spawnEntries[self->enableEntry];
+        e = &D_800EC410_game.gimmickEntries[self->enableEntry];
         e->state = 0;
     } else {
         self->state = 0;
-        e = &D_800EC410_game.spawnEntries[self->enableEntry];
+        e = &D_800EC410_game.gimmickEntries[self->enableEntry];
         e->state = 3;
     }
     obj = &D_800EC410_game.roomObjs[e->roomObj];

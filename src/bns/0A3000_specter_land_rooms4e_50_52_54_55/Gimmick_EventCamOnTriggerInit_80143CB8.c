@@ -16,7 +16,7 @@ s32 Gimmick_EventCamOnTriggerInit_80143CB8(Obj *self) {
     SpawnEntry *e;
     s32 state;
 
-    e = D_800EC410_game.spawnEntries + self->watchEntry;
+    e = D_800EC410_game.gimmickEntries + self->watchEntry;
     state = e->state;
     if (state == 1) {
         self->state = state;

@@ -23,7 +23,7 @@ s32 Gimmick_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
 
     idx = obj->watchEntry;
     if ((idx >= 0) && (obj->firstModel >= 0) && (obj->mesh >= 0)) {
-        p = &D_800EC410_game.spawnEntries[idx];
+        p = &D_800EC410_game.gimmickEntries[idx];
         lim = p->count;
         for (i = 0; i < obj->modelCount; i++) {
             if (i < lim - obj->countOffset) {

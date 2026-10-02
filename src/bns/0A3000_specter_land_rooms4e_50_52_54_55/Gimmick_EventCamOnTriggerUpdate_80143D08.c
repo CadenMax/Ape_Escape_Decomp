@@ -17,7 +17,7 @@ s32 Gimmick_EventCamOnTriggerUpdate_80143D08(Actor *self) {
     SpawnEntry *e;
 
     if (self->state == 0) {
-        e = D_800EC410_game.spawnEntries;
+        e = D_800EC410_game.gimmickEntries;
         e += self->watchEntry;
         if (e->state == 1) {
             self->state = 1;

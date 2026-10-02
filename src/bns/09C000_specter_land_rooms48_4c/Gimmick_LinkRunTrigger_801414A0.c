@@ -45,7 +45,7 @@ s32 Gimmick_LinkRunTrigger_801414A0(Arg *self) {
     self->prevZ = obj->z;
     if (idx >= 0) {
         do {
-            node = &D_800EC410_game.spawnEntries[idx];
+            node = &D_800EC410_game.gimmickEntries[idx];
             obj = &D_800EC410_game.roomObjs[node->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;

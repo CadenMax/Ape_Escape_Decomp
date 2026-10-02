@@ -19,7 +19,7 @@ s32 Gimmick_BarrierFlagUpdate_80142424(Arg0 *self) {
     s32 st;
 
     if (p->state == 0) {
-        e = D_800EC410_game.spawnEntries + p->watchEntry;
+        e = D_800EC410_game.gimmickEntries + p->watchEntry;
         st = e->state;
         if (st == 1) {
             p->state = st;

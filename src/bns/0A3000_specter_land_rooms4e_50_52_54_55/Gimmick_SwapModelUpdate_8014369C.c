@@ -35,7 +35,7 @@ s32 Gimmick_SwapModelUpdate_8014369C(Entity *self) {
     state = self->state;
     switch (state) {
     case 0:
-        e = D_800EC410_game.spawnEntries + self->watchEntry;
+        e = D_800EC410_game.gimmickEntries + self->watchEntry;
         trig = e->state;
         if (trig == 1) {
             self->state = trig;

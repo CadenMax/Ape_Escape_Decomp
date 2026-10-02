@@ -38,7 +38,7 @@ s32 Gimmick_CountStretchInit_8014143C(Arg0 *self) {
     idx = self->countEntry;
     self->loopSE = -1;
     if (idx >= 0) {
-        e = (SpawnEntry *)((u8 *)D_800EC410_game.spawnEntries + (idx * 0x18));
+        e = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + (idx * 0x18));
         e->unk6 = self->scaleMax;
     }
     if (obj->model > 0) {

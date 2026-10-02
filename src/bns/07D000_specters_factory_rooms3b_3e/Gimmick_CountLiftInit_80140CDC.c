@@ -33,7 +33,7 @@ int Gimmick_CountLiftInit_80140CDC(Task *task)
     task->level = 0;
     task->loopSE = -1;
     if (task->watchEntry >= 0) {
-        entry = &D_800EC410_game.spawnEntries[task->watchEntry];
+        entry = &D_800EC410_game.gimmickEntries[task->watchEntry];
         entry->unk6 = task->threshold;
     }
     return 0;

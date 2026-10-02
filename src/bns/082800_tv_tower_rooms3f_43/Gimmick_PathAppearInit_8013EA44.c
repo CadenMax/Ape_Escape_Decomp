@@ -38,7 +38,7 @@ s32 Gimmick_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     if (slot < 0) {
         goto fail;
     }
-    e = &D_800EC410_game.spawnEntries[slot];
+    e = &D_800EC410_game.gimmickEntries[slot];
     if (e->state != 1) {
         goto fail;
     }

@@ -21,7 +21,7 @@ extern Game D_800EC410_game;
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 Gimmick_SpinEaseInit_8013E2A8(Actor *g) {
-    SpawnEntry *e = &D_800EC410_game.spawnEntries[g->watchEntry];
+    SpawnEntry *e = &D_800EC410_game.gimmickEntries[g->watchEntry];
     RoomObj *obj;
 
     if (e->state != 0) {

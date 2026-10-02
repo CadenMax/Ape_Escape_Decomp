@@ -26,7 +26,7 @@ s32 Gimmick_TriggerOnCountUpdate_80142C9C(Actor *self) {
     if (self->state != 1) {
         if (self->state < 2) {
             if (self->state == 0) {
-                e = &D_800EC410_game.spawnEntries[self->countEntry];
+                e = &D_800EC410_game.gimmickEntries[self->countEntry];
                 if (e->count > self->threshold) {
                     if (D_800EC410_game.playerMode == 8) {
                         self->state = 1;

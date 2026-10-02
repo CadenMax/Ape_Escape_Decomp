@@ -19,7 +19,7 @@ typedef struct BigStruct {
     s8 pad0[0x214];
     SubC *roomObjs;                     // Game.roomObjs seen from D_800F4410_gameHi (+0x8000)
     s8 pad218[0x10];
-    SubB *spawnEntries;                 // Game.spawnEntries seen from D_800F4410_gameHi (+0x8000)
+    SubB *gimmickEntries;                 // Game.gimmickEntries seen from D_800F4410_gameHi (+0x8000)
 } BigStruct;
 
 typedef struct ArgStruct {
@@ -48,7 +48,7 @@ s32 Gimmick_StepHideUpdate_801413D8(ArgStruct *e) {
             if (idx < 0) {
                 break;
             }
-            b = D_800F4410_gameHi.spawnEntries + idx;
+            b = D_800F4410_gameHi.gimmickEntries + idx;
             c = D_800F4410_gameHi.roomObjs + b->roomObj;
             if (c->model >= 0) {
                 D_800B4E24_roomModels[c->model].areaMask = 0;

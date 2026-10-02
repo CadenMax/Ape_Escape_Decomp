@@ -20,7 +20,7 @@ s32 Gimmick_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
 
     if (idx < 0)
         return -1;
-    o = &D_800EC410_game.spawnEntries[idx];
+    o = &D_800EC410_game.gimmickEntries[idx];
     d = &D_800EC410_game.roomObjs[o->roomObj];
     switch (cmd) {
     case 0:

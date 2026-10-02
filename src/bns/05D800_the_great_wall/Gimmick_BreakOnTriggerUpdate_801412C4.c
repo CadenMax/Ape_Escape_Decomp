@@ -25,7 +25,7 @@ s32 Gimmick_BreakOnTriggerUpdate_801412C4(Arg0 *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->state == 0) {
-        trigger = &D_800EC410_game.spawnEntries[self->watchEntry];
+        trigger = &D_800EC410_game.gimmickEntries[self->watchEntry];
         trigState = trigger->state;
         if (trigState == 1) {
             Camera_Shake_80048A20(0);

@@ -10,7 +10,7 @@ s32 Gimmick_ChainRidden_80094B28(s32 idx) {
     s32 ret;
 
     if (idx >= 0) {
-        e = &D_800EC410_game.spawnEntries[idx];
+        e = &D_800EC410_game.gimmickEntries[idx];
         if (e->roomObj == D_800EC2F8_playerFloorObj[0]) {
             return 1;
         }
