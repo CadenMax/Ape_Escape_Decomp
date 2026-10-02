@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    s32 unk0;
+    s32 start;                          // XA start sector (int; CdIntToPos turns it into the CdlReadS position)
     s32 unk4;
     u8 unk8;
     u8 unk9;
@@ -49,32 +49,32 @@ s32 Cd_LoadFileTable_80011CF8(void) {
     Cd_FilePos_80012C0C(pos, 0x1C5);
     base = func_80025D84(pos);
     for (i = 4; i < 0x10; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     Cd_FilePos_80012C0C(pos, 0x1C4);
     base = func_80025D84(pos);
     for (i = 0x10; i < 0x18; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     Cd_FilePos_80012C0C(pos, 0x1C1);
     base = func_80025D84(pos);
     for (i = 0x18; i < 0x1F; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     Cd_FilePos_80012C0C(pos, 0x1C0);
     base = func_80025D84(pos);
     for (i = 0x1F; i < 0x2B; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     Cd_FilePos_80012C0C(pos, 0x1C2);
     base = func_80025D84(pos);
     for (i = 0x2B; i < 0x33; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     Cd_FilePos_80012C0C(pos, 0x1C3);
     base = func_80025D84(pos);
     for (i = 0x33; i < 0x3A; i++) {
-        D_800A8610_xaTracks[i].unk0 = base;
+        D_800A8610_xaTracks[i].start = base;
     }
     param[0] = 0xC8;
     while (func_8002431C(0xE, param, 0) == 0) {

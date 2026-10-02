@@ -3,13 +3,13 @@
 
 typedef struct {
     char pad0[0xA];
-    s16 unkA;
+    s16 eyeX;                           // 0x0A CameraActor.eye.vx
     char pad1[2];
-    s16 unkE;
+    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
     char pad2[2];
-    s16 unk12;
+    s16 atX;                            // 0x12 CameraActor.at.vx
     char pad3[2];
-    s16 unk16;
+    s16 atZ;                            // 0x16 CameraActor.at.vz
 } Entity;
 
 typedef struct {
@@ -65,14 +65,14 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     Camera_EaseAt_80047578(cam, 8, 8, 8);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);
     func_800A3820(&sp28, 0, 8);
-    sp28.vx = cam->unkA - pos.vx;
-    sp28.vz = cam->unkE - pos.vz;
+    sp28.vx = cam->eyeX - pos.vx;
+    sp28.vz = cam->eyeZ - pos.vz;
     *(Bytes8 *)&delta = *(Bytes8 *)&sp28;
     len = func_80030200(&delta, &delta);
     if (len < 1960000) {
-        cam->unk12 = (pos.vx + delta.vx * 350) >> 12;
-        cam->unk16 = (pos.vz + delta.vz * 350) >> 12;
-        cam->unkA = (pos.vx + delta.vx * 1400) >> 12;
-        cam->unkE = (pos.vz + delta.vz * 1400) >> 12;
+        cam->atX = (pos.vx + delta.vx * 350) >> 12;
+        cam->atZ = (pos.vz + delta.vz * 350) >> 12;
+        cam->eyeX = (pos.vx + delta.vx * 1400) >> 12;
+        cam->eyeZ = (pos.vz + delta.vz * 1400) >> 12;
     }
 }

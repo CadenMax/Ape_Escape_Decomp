@@ -3,7 +3,7 @@
 
 typedef struct {
     s16 x, y, z;
-    s16 unk6, unk8, unkA;
+    s16 unk6, bone, vertex;             // vertex index for Zako_GetBonePoint_80051640 (D_8013FC68_bonePoint2 = D_8013FC50_bonePoints[2])
 } Unk12;
 
 typedef struct {

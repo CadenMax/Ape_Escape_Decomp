@@ -11,7 +11,7 @@ typedef struct {
     u16 padC[2];
     u16 clearStatus;                    // CLEAR_STATUS_* of the level
     u16 pad12;
-    u8 level18[0x10];                   // second func_80097DEC record, filled for level 0x18 (first Specter Land level) on the CLEARED path
+    u8 level18[0x10];                   // second Level_GetInfo_80097DEC record, filled for level 0x18 (first Specter Land level) on the CLEARED path
     u16 level18Status;                  // clear status of level 0x18 (the +0x14 record's +0x10)
 } Scratch;
 
@@ -28,7 +28,7 @@ extern s16 D_8013B82A_model1Flags;
 
 extern void Briefing_DrawLines_8013912C(u8 *, s32);
 extern s32 Room_Level_80010CC0(s32);
-extern void func_80097DEC(s32, void *);
+extern void Level_GetInfo_80097DEC(s32, void *);
 extern void Briefing_DrawBigNumber_8013982C(s32, s32, s32);
 extern void Briefing_DrawCounts_80138E04(void);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
@@ -53,7 +53,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     }
     sc = (Scratch *)0x1F800000;
     lvl = Room_Level_80010CC0(m);
-    func_80097DEC(lvl, sc);
+    Level_GetInfo_80097DEC(lvl, sc);
     switch (D_800EC410_game.gameMode) {
     case 0xA:
         switch ((s16)sc->clearStatus) {
@@ -71,7 +71,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             }
             break;
         case 1:
-            func_80097DEC(0x18, sc->level18);
+            Level_GetInfo_80097DEC(0x18, sc->level18);
             if ((s16)sc->level18Status > 0) {
                 v = (s16)sc->levelMonkeys - (s16)sc->monkeysCaught;
                 Briefing_DrawLines_8013912C(D_8013B5AE_linesCaptureMore, 3);

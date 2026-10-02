@@ -3,8 +3,8 @@
 
 typedef struct {
     u8 pad0[0x20];
-    void *unk20;
-    s32 unk24;
+    void *s_addr;                       // EXEC stack address
+    s32 s_size;                         // EXEC stack size
     u8 pad1[0x18];
 } Struct11A2C;
 
@@ -52,8 +52,8 @@ s32 Minigame_Run_80011A2C(s32 id) {
     Sound_SaveVolume_800865B4();
     Cd_LoadExe_80011C1C(D_800A85E8_minigameFiles[id], &exe);
     Game_ShutdownSystem_8005CEE0();
-    exe.unk20 = (void *)0x801EFFF0;
-    exe.unk24 = 0;
+    exe.s_addr = (void *)0x801EFFF0;
+    exe.s_size = 0;
     func_8002F230();
     func_8002F920(&exe, 1, 0);
     func_80028370(0);

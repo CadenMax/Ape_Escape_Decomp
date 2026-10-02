@@ -9,15 +9,15 @@ typedef struct {
 } Sub4;
 
 typedef struct {
-    Sub4 unk0;
-    u32 unk4;
+    Sub4 pos;                           // CdlLOC
+    u32 size;                           // file size in bytes
     u8 unk8[0x10];
 } Struct10;
 
 typedef struct {
-    Sub4 unk0;
-    s32 unk4;
-    u32 unk8;
+    Sub4 pos;                           // CdlLOC, the CdlSetloc parameter
+    s32 dest;                           // read destination
+    u32 sectors;                        // sectors to read
 } StructC2;
 
 extern CdManager D_800E3950_cd;
@@ -39,9 +39,9 @@ s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
         Cd_Flush_80012964(0);
     }
     Cd_FilePos_80012C0C(&pos, file);
-    req.unk0 = pos.unk0;
-    req.unk4 = dst;
-    req.unk8 = pos.unk4 >> 11;
+    req.pos = pos.pos;
+    req.dest = dst;
+    req.sectors = pos.size >> 11;
     Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);

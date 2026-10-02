@@ -10,15 +10,15 @@ typedef struct {
 } Sub4;
 
 typedef struct {
-    Sub4 unk0;
-    u32 unk4;
+    Sub4 pos;                           // CdlLOC
+    u32 size;                           // file size in bytes
     u8 unk8[0x10];
 } Struct10;
 
 typedef struct {
-    Sub4 unk0;
-    u32 unk4;
-    u32 unk8;
+    Sub4 pos;                           // CdlLOC, the CdlSetloc parameter
+    u32 dest;                           // read destination
+    u32 sectors;                        // sectors to read
 } StructC2;
 
 extern CutsceneReq D_800F5B60_cutsceneReq;
@@ -48,9 +48,9 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
             Player_SetMode_8007B3D4(0xB);
             if (D_800E3950_cd.state == 0) {
                 Cd_FilePos_80012C0C(&pos, 0x180);
-                req.unk0 = pos.unk0;
-                req.unk4 = 0x80136000;
-                req.unk8 = pos.unk4 >> 11;
+                req.pos = pos.pos;
+                req.dest = 0x80136000;
+                req.sectors = pos.size >> 11;
                 Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
                 Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
                 Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, (s32) &D_800F5B60_cutsceneReq.loaded);

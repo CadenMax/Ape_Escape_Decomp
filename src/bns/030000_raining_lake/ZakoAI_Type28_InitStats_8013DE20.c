@@ -3,7 +3,7 @@
 
 typedef struct Sub88 {
     char pad0[4];
-    u16 unk4;
+    u16 anim1Start;                     // animTable[1].start
 } Sub88;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);
@@ -24,7 +24,7 @@ void ZakoAI_Type28_InitStats_8013DE20(Zako *z) {
     z->shadowSize = 0;
     z->attack = 0;
     z->flags.w &= ~0x1000;
-    z->animFrame = ((Sub88 *)z->animTable)->unk4;
+    z->animFrame = ((Sub88 *)z->animTable)->anim1Start;
     Obj_Countdown_800558AC(z, (s16) (temp % 60) + 0x3C);
     Zako_DisableCollision_80051E54(z);
 }

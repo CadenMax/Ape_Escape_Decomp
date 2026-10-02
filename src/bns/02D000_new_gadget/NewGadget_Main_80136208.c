@@ -20,9 +20,9 @@ typedef struct {
 typedef struct {
     s16 unk0;
     u8 pad2[6];
-    s16 unk8;
+    s16 file1;                          // file id of load-list entry 1
     u8 padA[6];
-    s16 unk10;
+    s16 file2;                          // file id of load-list entry 2 (the same word as D_80138A04_gadgetFile)
 } Unk801389F4;
 
 extern Unk8 D_801388C0_clearRect;
@@ -111,8 +111,8 @@ s32 NewGadget_Main_80136208(void) {
     case 53:
         D_800EC410_game.room = 0x61;
         D_80138CE0_textCursor.unk48 = 7;
-        D_801389F4_loadList.unk8 = 0x24;
-        D_801389F4_loadList.unk10 = 0x34;
+        D_801389F4_loadList.file1 = 0x24;
+        D_801389F4_loadList.file2 = 0x34;
         D_80138CE0_textCursor.xaTrack = 0x1D;
         break;
     default:

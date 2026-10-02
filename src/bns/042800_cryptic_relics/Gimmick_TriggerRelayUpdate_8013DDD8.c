@@ -5,25 +5,25 @@
 typedef struct Msg {
     s16 unk0;
     s16 state;
-    s16 idx;
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
-    u16 unkA;
-    s16 unkC;
+    u16 colFlags;                       // collision flags given to the box when triggered
+    s16 target;                         // spawn entry this one triggers
     s16 unkE;
 } Msg;
 
 extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s16, Msg *);
 
-// Room 0x10 gimmick update paired with Gimmick_TriggerRelayInit_8013DD08: state 1 (set by Gimmick_Trigger) applies colFlags = unkA and kind axis 0x400/0x500, triggers entry unkC and goes to state 2; state 0 keeps colFlags 0.
+// Room 0x10 gimmick update paired with Gimmick_TriggerRelayInit_8013DD08: state 1 (set by Gimmick_Trigger) applies its colFlags field and kind axis 0x400/0x500, triggers entry target and goes to state 2; state 0 keeps colFlags 0.
 s32 Gimmick_TriggerRelayUpdate_8013DDD8(Msg *e) {
     RoomObj *obj;
     s16 state;
     u16 kind;
     u16 v;
 
-    obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + e->idx * 0x38);
+    obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + e->roomObj * 0x38);
     state = e->state;
     if (state != 1) {
         if (state < 2) {
@@ -33,15 +33,15 @@ s32 Gimmick_TriggerRelayUpdate_8013DDD8(Msg *e) {
         }
     } else {
         kind = obj->kind & 0xF0FF;
-        obj->colFlags = e->unkA;
+        obj->colFlags = e->colFlags;
         obj->kind = kind;
-        if (e->unkA & 0xE) {
+        if (e->colFlags & 0xE) {
             v = kind | 0x400;
         } else {
             v = kind | 0x500;
         }
         obj->kind = v;
-        Gimmick_Trigger_8008FD10(e->unkC, e);
+        Gimmick_Trigger_8008FD10(e->target, e);
         e->state = 2;
     }
     return 0;

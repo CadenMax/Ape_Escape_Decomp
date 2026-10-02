@@ -2,11 +2,11 @@
 #include "cd.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
+    s32 start;                          // XA start sector (int; CdIntToPos turns it into the CdlReadS position)
+    s32 length;                         // sectors played before it stops / loops
     u8  unk8;
     u8  unk9;
-    u8  unkA;
+    u8  flags;                          // bit 0 double speed, bit 1 loop, bits 2-3 CD volume
     u8  unkB;
 } Struct8610;
 
@@ -40,8 +40,8 @@ s32 Cd_XAManage_80012110(void) {
                 if (func_800240AC(0x11, 0, result) != 0) {
                     sector = func_80025D84(&result[5]);
                     D_800E3950_cd.xaSector = sector;
-                    if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].unk4 < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].unk0) {
-                        if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].unkA & 2) {
+                    if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].length < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].start) {
+                        if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
                             Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
                         }
                         D_800E3950_cd.state = 0x50000;
@@ -67,7 +67,7 @@ s32 Cd_XAManage_80012110(void) {
         func_800A3800(D_800A4204_strCdDiskErrorStatus, result[0]);
         if (D_800E3950_cd.state & 0x10000) {
             D_800E3950_cd.state = 0xF0000;
-            if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].unkA & 2) {
+            if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
                 Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
             }
         }

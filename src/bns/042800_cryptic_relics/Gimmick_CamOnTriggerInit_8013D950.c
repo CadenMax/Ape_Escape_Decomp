@@ -4,10 +4,10 @@
 
 typedef struct Foo {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
     s16 unk6;
-    s16 unk8;
+    s16 watchEntry;                     // spawn entry whose state 1 starts the event camera
 } Foo;
 
 extern Game D_800EC410_game;
@@ -17,12 +17,12 @@ s32 Gimmick_CamOnTriggerInit_8013D950(Foo *e) {
     SpawnEntry *trigger;
 
     e->unk6 = 0;
-    trigger = D_800EC410_game.spawnEntries + e->unk8;
+    trigger = D_800EC410_game.spawnEntries + e->watchEntry;
     state = trigger->state;
     if (state == 1) {
-        e->unk2 = state;
+        e->state = state;
     } else {
-        e->unk2 = 0;
+        e->state = 0;
     }
     return 0;
 }

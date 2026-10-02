@@ -10,10 +10,10 @@ typedef struct Obj {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius
     s16 unk22;
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Obj;
 
 typedef struct Emitter {
@@ -44,9 +44,9 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 arg1, s32 radius, s16
         obj->x = em->x;
         em->obj->y = em->y;
         em->obj->z = em->z;
-        em->obj->unk20 = radius;
+        em->obj->radius = radius;
         em->obj->unk24 = 1;
-        em->obj->unk26 = arg3;
+        em->obj->flags = arg3;
         Collision_Set_80071EA4(7, em->obj, arg1);
     }
 }

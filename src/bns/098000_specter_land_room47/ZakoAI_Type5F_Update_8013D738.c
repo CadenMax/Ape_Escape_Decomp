@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Unk8013D88 {
-    u16 unk00;
-    u16 unk02;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Unk8013D88;
 
 extern s32 D_800EC2C8_playerPosY;
@@ -44,14 +44,14 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
         if ((((D_800EC2C8_playerPosY - z->posY) < 0) ? (z->posY - D_800EC2C8_playerPosY) : (D_800EC2C8_playerPosY - z->posY)) < 0x200) {
             z->state = 2;
             z->anim = 1;
-            z->animFrame = ((Unk8013D88 *)z->animTable)[1].unk00;
+            z->animFrame = ((Unk8013D88 *)z->animTable)[1].start;
             Obj_Countdown_800558AC(z, 0x46);
             ZakoAI_Type5F_StartLoopSE_8013D374(z);
             z->flags.w |= 0x2000;
         }
         break;
     case 2:
-        Zako_ClampAnimFrame_800570F4(z, ((Unk8013D88 *)z->animTable)[z->anim].unk02);
+        Zako_ClampAnimFrame_800570F4(z, ((Unk8013D88 *)z->animTable)[z->anim].end);
         if (z->countdown != 0) {
             z->countdown = z->countdown - 1;
         } else {

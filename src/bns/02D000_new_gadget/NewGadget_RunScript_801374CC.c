@@ -2,26 +2,26 @@
 #include "textcursor.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // first frame of the animation
     u16 unk2;
 } Entry;
 
 typedef struct Obj {
     u8 pad0[0x5C];
-    u16 unk5C;
-    s16 unk5E;
+    u16 animFrame;                      // current animation frame
+    s16 anim;                           // current animation (index into anims)
     u8 pad60[0x70 - 0x60];
-    u16 unk70;
-    u16 unk72;
-    Entry *unk74;
-    u16 unk78;
-    u16 unk7A;
-    u16 unk7C;
-    u16 unk7E;
-    u16 unk80;
-    u16 unk82;
-    u16 unk84;
-    u16 unk86;
+    u16 loopAnim;                       // animation started when the current one passes its end
+    u16 flags;                          // bit 0 = active
+    Entry *anims;                       // {start, end} per animation
+    u16 dirToX;                         // facing lerp destination x
+    u16 dirToY;                         // facing lerp destination y
+    u16 dirToZ;                         // facing lerp destination z
+    u16 dirSteps;                       // frames left in the facing lerp
+    u16 posToX;                         // position lerp destination x
+    u16 posToY;                         // position lerp destination y
+    u16 posToZ;                         // position lerp destination z
+    u16 posSteps;                       // frames left in the position lerp
 } Obj;
 
 typedef struct TEnt {
@@ -37,11 +37,11 @@ typedef struct TTab {
 } TTab;
 
 typedef struct Event {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    s8 unk6;
-    s8 unk7;
+    u16 x;                              // text event x
+    u16 y;                              // text event y
+    u16 stringIdx;                      // index of the event's string (NewGadget_NthString_801361D8; read only by types 0 and 1)
+    s8 type;                            // draw kind: 0 NewGadget_DrawText, 1 NewGadget_PrintBold, 2 NewGadget_DrawGadget
+    s8 enabled;                         // 1 = drawn, 0 = skipped, negative ends the list
 } Event;
 
 typedef struct Sys {
@@ -111,10 +111,10 @@ void NewGadget_RunScript_801374CC(void) {
             case 3:
             case 4:
                 pc++;
-                D_80138D40_models[n].unk80 = *pc++;
-                D_80138D40_models[n].unk82 = *pc++;
-                D_80138D40_models[n].unk84 = *pc++;
-                D_80138D40_models[n].unk86 = *pc;
+                D_80138D40_models[n].posToX = *pc++;
+                D_80138D40_models[n].posToY = *pc++;
+                D_80138D40_models[n].posToZ = *pc++;
+                D_80138D40_models[n].posSteps = *pc;
                 break;
             case 17:
                 pc++;
@@ -148,24 +148,24 @@ void NewGadget_RunScript_801374CC(void) {
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40_models[n].unk78 = *pc++;
-                D_80138D40_models[n].unk7A = *pc++;
-                D_80138D40_models[n].unk7C = *pc++;
-                D_80138D40_models[n].unk7E = *pc;
+                D_80138D40_models[n].dirToX = *pc++;
+                D_80138D40_models[n].dirToY = *pc++;
+                D_80138D40_models[n].dirToZ = *pc++;
+                D_80138D40_models[n].dirSteps = *pc;
             }
             break;
         case 0x0:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40_models[n].unk72 = *pc;
+                D_80138D40_models[n].flags = *pc;
             }
             break;
         case 0x140:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
                 pc++;
-                D_80138D40_models[n].unk70 = *pc;
+                D_80138D40_models[n].loopAnim = *pc;
             }
             break;
         case 0x180:
@@ -173,9 +173,9 @@ void NewGadget_RunScript_801374CC(void) {
             if (n < 5) if (n >= 0) {
                 pc++;
                 k = (s16)*pc;
-                D_80138D40_models[n].unk5E = k;
-                D_80138D40_models[n].unk5C = D_80138D40_models[n].unk74[k].unk0;
-                D_80138D40_models[n].unk70 = k;
+                D_80138D40_models[n].anim = k;
+                D_80138D40_models[n].animFrame = D_80138D40_models[n].anims[k].start;
+                D_80138D40_models[n].loopAnim = k;
             }
             break;
         case 0x1C0:
@@ -190,11 +190,11 @@ void NewGadget_RunScript_801374CC(void) {
             break;
         case 0xC0:
             pc++;
-            D_80138BBC_textEvents[(s16)*pc].unk7 = 1;
+            D_80138BBC_textEvents[(s16)*pc].enabled = 1;
             break;
         case 0x100:
             pc++;
-            D_80138BBC_textEvents[(s16)*pc].unk7 = 0;
+            D_80138BBC_textEvents[(s16)*pc].enabled = 0;
             break;
         case 0x240:
             D_80138CE0_textCursor.loopPc = pc + 1;
@@ -249,18 +249,18 @@ done:
         D_80138CE0_textCursor.target.vz += dz;
     }
     do {
-    for (e = D_80138BBC_textEvents; e->unk7 >= 0; e++) {
-        if ((u8)e->unk7 == 0) {
+    for (e = D_80138BBC_textEvents; e->enabled >= 0; e++) {
+        if ((u8)e->enabled == 0) {
             continue;
         }
-        D_80138CE0_textCursor.x = e->unk0;
-        D_80138CE0_textCursor.y = e->unk2;
-        switch (e->unk6) {
+        D_80138CE0_textCursor.x = e->x;
+        D_80138CE0_textCursor.y = e->y;
+        switch (e->type) {
         case 0:
-            NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->unk4));
+            NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->stringIdx));
             break;
         case 1:
-            NewGadget_PrintBold_80137330(NewGadget_NthString_801361D8(D_80138AEC_strings, e->unk4));
+            NewGadget_PrintBold_80137330(NewGadget_NthString_801361D8(D_80138AEC_strings, e->stringIdx));
             break;
         case 2:
             NewGadget_DrawGadget_801380D4();

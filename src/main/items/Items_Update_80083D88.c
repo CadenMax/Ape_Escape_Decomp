@@ -5,7 +5,7 @@
 typedef struct {
     s32 x, y, z;
     u8 pad0C[0x2C - 0xC];
-    u32 unk2C;
+    u32 contact;                        // CollisionShape.contact
 } Obj;
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
     s16 y;
     s16 z;
     u8 type;
-    u8 unkB;
+    u8 rotY;                            // Y rotation, << 6 in the draw (Matrix_RotateY_80014770)
     s16 vx;
     s16 vy;
     s16 vz;
@@ -87,7 +87,7 @@ void Items_Update_80083D88(void) {
             }
         }
         if (e->obj != 0) {
-            switch (e->obj->unk2C >> 28) {
+            switch (e->obj->contact >> 28) {
             case 0:
                 break;
             case 1:
@@ -176,7 +176,7 @@ void Items_Update_80083D88(void) {
             }
             break;
         case 3:
-            e->unkB += e->count;
+            e->rotY += e->count;
             if (--e->count == 0) {
                 e->type = 0;
                 Effect_Spawn_80069918(0x104, &e->x);
@@ -192,6 +192,6 @@ void Items_Update_80083D88(void) {
             e->obj->z = e->z;
         }
         e->age++;
-        e->unkB++;
+        e->rotY++;
     }
 }

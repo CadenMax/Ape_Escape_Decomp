@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 unk0[0xA];
-    u8 unkA;
+    u8 type;                            // item type; 0 = free slot
     u8 unkB[0xD];
 } Struct800BF060;
 
@@ -31,7 +31,7 @@ void Items_StoreCollected_800848BC(void) {
     bits = 0;
     for (i = 0x1F; i >= 0; i--) {
         bits <<= 1;
-        if ((D_800BF060_items[i].unkA == 0) || (D_800BF398_itemFromRoom[i] == 0)) {
+        if ((D_800BF060_items[i].type == 0) || (D_800BF398_itemFromRoom[i] == 0)) {
             bits |= 1;
         }
     }

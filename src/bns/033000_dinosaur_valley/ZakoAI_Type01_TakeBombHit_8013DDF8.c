@@ -3,7 +3,7 @@
 
 typedef struct Unk88 {
     u8 unk0[0x8];
-    u16 unk8;
+    u16 anim2Start;                     // animTable[2].start
 } Unk88;
 
 extern s32 D_80141158_type01BombHit;
@@ -21,7 +21,7 @@ void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *z) {
         life = z->life;
         z->state = 2;
         z->anim = 2;
-        z->animFrame = anims->unk8;
+        z->animFrame = anims->anim2Start;
         z->status = 2;
         if (life != 0) {
             left = life - 1;

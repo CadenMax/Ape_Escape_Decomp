@@ -2,24 +2,24 @@
 
 typedef struct {
     u8 pad0[0x2C];
-    u32 unk2C;
+    u32 contact;                        // CollisionShape.contact: hitter type << 28 | node
 } Ent;
 
 typedef struct {
-    Ent *unk0;
+    Ent *shape;                         // this frame's collision shape (0 = none)
     SVECTOR a;
     SVECTOR b;
-    void *unk14;
+    void *owner;                        // object that fired it
     u8 state;
     u8 pad19;
-    s8 unk1A;
+    s8 width;                           // ribbon width (Effect_DrawStrip k)
     u8 pad1B;
     u16 timer;
-    u16 unk1E;
+    u16 elapsed;                        // frames since the beam fired: 0 on entering state 2, +1 per frame, 16 ends the flight; copied to timer for state 3
     SVECTOR *src;
     s16 vel[3];
     u8 pad2A[2];
-    s32 unk2C;
+    s32 se;                             // SE id played when it fires
 } Spark;
 
 extern Spark D_8013FB90_beams[];
@@ -54,41 +54,41 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->a = e->b;
             Effect_SpawnGlow_8006EDD8(&e->b, 3, 0x300, 0);
             e->state = 2;
-            e->unk1E = 0;
-            e->unk1A = 0xC;
+            e->elapsed = 0;
+            e->width = 0xC;
             Effect_Spawn_80069918(0x114, &e->b);
             Effect_SpawnRings_800702E4(&e->b, D_800B1D08_ringTemplate1, 1, 0, e->vel);
             Camera_Shake_80048A20(0);
-            Obj_PlaySE_80055424(e->unk14, e->unk2C);
+            Obj_PlaySE_80055424(e->owner, e->se);
             break;
         case 2:
-            e->unk1E++;
-            if (e->unk1A < 0x24) {
-                e->unk1A += 4;
+            e->elapsed++;
+            if (e->width < 0x24) {
+                e->width += 4;
             }
             e->a.vx += e->vel[0];
             e->a.vy += e->vel[1];
             e->a.vz += e->vel[2];
             r = Ground_GetHeight_80043420(e->a.vx, e->a.vy, e->a.vz);
-            if (e->unk1E >= 16 || e->a.vy > r || (e->unk0 != 0 && (e->unk0->unk2C >> 28) == 6)) {
+            if (e->elapsed >= 16 || e->a.vy > r || (e->shape != 0 && (e->shape->contact >> 28) == 6)) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {
                     e->a.vy = r - 0x20;
                 }
                 e->state = 3;
-                e->timer = e->unk1E;
+                e->timer = e->elapsed;
                 Effect_Spawn_80069918(0x114, &e->a);
                 Effect_SpawnRings_800702E4(&e->a, D_800B1D08_ringTemplate1, 1, 0, 0);
             } else {
-                ZakoAI_Type6C_BeamHitSphere_8013DB34(e, e->unk14, 0x80, 0x200);
+                ZakoAI_Type6C_BeamHitSphere_8013DB34(e, e->owner, 0x80, 0x200);
             }
             break;
         case 3:
             e->b.vx += e->vel[0];
             e->b.vy += e->vel[1];
             e->b.vz += e->vel[2];
-            e->unk1A -= 8;
-            if (e->unk1A < 4) {
-                e->unk1A = 4;
+            e->width -= 8;
+            if (e->width < 4) {
+                e->width = 4;
             }
             if (--e->timer == 0) {
                 e->state = 0;
@@ -106,7 +106,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 q->vz = (e->b.vz * k + e->a.vz * (16 - k)) / 16;
                 q++;
             }
-            Effect_DrawStrip_8006F430(pts, 16, D_8013F990_beamTexture, e->unk1A);
+            Effect_DrawStrip_8006F430(pts, 16, D_8013F990_beamTexture, e->width);
             Effect_Spawn_80069918(0x2F, &e->a);
         }
     }

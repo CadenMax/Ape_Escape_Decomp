@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Anim {
-    u16 unk0;
+    u16 start;                          // animTable entry start frame
     u16 unk2;
 } Anim;
 
@@ -17,8 +17,8 @@ typedef struct Node {
     s16 y;
     s16 z;
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 bone;                           // bone index for Zako_GetBonePoint_80051640 (D_8013FC50_bonePoints)
+    s16 vertex;                         // vertex index for Zako_GetBonePoint_80051640 (D_8013FC50_bonePoints)
 } Node;
 
 extern Node D_8013FC50_bonePoints[];
@@ -32,7 +32,7 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
     s32 dx;
     s32 dy;
 
-    if (e->animFrame == ((Anim *)e->animTable)[e->anim].unk0 + 0xD) {
+    if (e->animFrame == ((Anim *)e->animTable)[e->anim].start + 0xD) {
         if (!((e->flags.w >> 2) & 1)) {
             dx = (e->dir.vz * 55) >> 11;
             e->unkBC = D_8013FC50_bonePoints[0].x + dx;

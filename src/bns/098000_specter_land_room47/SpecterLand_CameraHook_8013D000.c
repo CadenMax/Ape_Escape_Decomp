@@ -9,17 +9,17 @@ typedef struct Actor {
 } Actor;
 
 typedef struct Scratch {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 eyeTargetX;                     // camera scratchpad eyeTargetX
+    s16 eyeTargetY;                     // camera scratchpad eyeTargetY
+    s16 eyeTargetZ;                     // camera scratchpad eyeTargetZ
     s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 atTargetX;                      // camera scratchpad atTargetX
+    s16 atTargetY;                      // camera scratchpad atTargetY
+    s16 atTargetZ;                      // camera scratchpad atTargetZ
     s16 unkE;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
+    u16 focusX;                         // camera scratchpad focusX
+    u16 focusY;                         // camera scratchpad focusY
+    u16 focusZ;                         // camera scratchpad focusZ
 } Scratch;
 
 extern CameraCtl D_800E6990_cameraCtl;
@@ -41,8 +41,8 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
 
     Camera_GetAimPoint_8004B914(actor, 2, &pos);
     d.vy = 0;
-    d.vx = pos.vx - sc->unk10;
-    d.vz = pos.vz - sc->unk14;
+    d.vx = pos.vx - sc->focusX;
+    d.vz = pos.vz - sc->focusZ;
     if (func_80030200(&d, &d) < 0x640000) {
         D_800E6990_cameraCtl.forceFollow = 1;
         D_800E6990_cameraCtl.eyeYOverride = -0xD2;
@@ -53,18 +53,18 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
         D_800E6990_cameraCtl.forceFollow = 0;
         D_800E6990_cameraCtl.useEyeY = 0;
         D_800E6990_cameraCtl.useDist = 0;
-        sc->unk8 = sc->unk10;
-        sc->unkA = sc->unk12 + 0x1E;
-        sc->unkC = sc->unk14;
+        sc->atTargetX = sc->focusX;
+        sc->atTargetY = sc->focusY + 0x1E;
+        sc->atTargetZ = sc->focusZ;
         Camera_EaseAt_80047578(actor, 2, 0x14, 2);
         do { k = (s32)&m; } while (0);
         Matrix_Identity_8004639C((MATRIX *)k);
         func_800308B0(0x2D, (MATRIX *)k);
         func_800300D0((MATRIX *)k, &d, &d);
         k = 0x12E0;
-        sc->unk2 = sc->unkA - 0x348;
-        sc->unk0 = pos.vx - ((d.vx * k) >> 12);
-        sc->unk4 = pos.vz - ((d.vz * k) >> 12);
+        sc->eyeTargetY = sc->atTargetY - 0x348;
+        sc->eyeTargetX = pos.vx - ((d.vx * k) >> 12);
+        sc->eyeTargetZ = pos.vz - ((d.vz * k) >> 12);
         Camera_EaseEye_80047484(actor, 2, 0x20, 2);
     }
 }

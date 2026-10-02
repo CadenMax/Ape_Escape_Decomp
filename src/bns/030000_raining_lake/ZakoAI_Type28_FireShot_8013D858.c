@@ -2,14 +2,14 @@
 #include "zako.h"
 
 typedef struct Unk8013F2A0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
+    s16 x;                              // 0x00 position (ZakoType28Shot.x)
+    s16 y;                              // 0x02 (ZakoType28Shot.y)
+    s16 z;                              // 0x04 (ZakoType28Shot.z)
+    s16 vx;                             // 0x06 velocity (ZakoType28Shot.vx)
+    s16 vy;                             // 0x08 (ZakoType28Shot.vy)
+    s16 vz;                             // 0x0A (ZakoType28Shot.vz)
+    s16 timer;                          // 0x0C frames alive; 0 = free (ZakoType28Shot.timer)
+    s16 owner;                          // 0x0E slot of the firing zako (ZakoType28Shot.owner)
     u8 pad10[4];
 } Unk8013F2A0;
 
@@ -30,13 +30,13 @@ void ZakoAI_Type28_FireShot_8013D858(Zako *z, s32 height, s16 dist) {
         p = &D_8013F2A0_type28Shots[idx];
         sn = func_8002FC40(z->heading);
         cs = func_8002FB70(z->heading);
-        p->unk0 = z->posX + ((sn * dist) >> 12);
-        p->unk2 = z->posY - height;
-        p->unk4 = z->posZ + ((cs * dist) >> 12);
-        p->unk6 = sn / 48;
-        p->unkA = cs / 48;
-        p->unk8 = -0x28;
-        p->unkC = p->unkC + 1;
-        p->unkE = z->slot;
+        p->x = z->posX + ((sn * dist) >> 12);
+        p->y = z->posY - height;
+        p->z = z->posZ + ((cs * dist) >> 12);
+        p->vx = sn / 48;
+        p->vz = cs / 48;
+        p->vy = -0x28;
+        p->timer = p->timer + 1;
+        p->owner = z->slot;
     }
 }

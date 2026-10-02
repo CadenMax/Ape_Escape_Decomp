@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct Struct80084990 {
-    u8 unk0;
+    u8 room;                            // room whose coin was taken; 0xFF ends
     u8 unk1;
 } Struct80084990;
 
@@ -16,10 +16,10 @@ s32 Save_RoomCoinTaken_800849D4(s32 room) {
 
     p = Save_GetCoinTable_800963C8();
     for (i = 0; i < 0x80; i++) {
-        if (p[i].unk0 == 0xFF) {
+        if (p[i].room == 0xFF) {
             break;
         }
-        if (p[i].unk0 == (room & 0xFFFF)) {
+        if (p[i].room == (room & 0xFFFF)) {
             return 1;
         }
     }

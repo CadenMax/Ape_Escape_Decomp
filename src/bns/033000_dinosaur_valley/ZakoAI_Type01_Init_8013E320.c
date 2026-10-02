@@ -3,10 +3,10 @@
 
 typedef struct UnkStruct {
     u8 pad_00[0x20];
-    s16 unk20;
-    s16 unk22;
+    s16 radius;                         // 0x20 CollisionShape.radius
+    s16 height;                         // 0x22 CollisionShape.height
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // 0x26 CollisionShape.flags
 } UnkStruct;
 
 extern s32 D_80141158_type01BombHit;
@@ -31,10 +31,10 @@ void ZakoAI_Type01_Init_8013E320(Zako *z) {
     Zako_PlaceRandomAroundHome_80056D00(z, z->areaRadius);
     D_8014115C_type01OrbitRadius = 0x3E8;
     z->unkA8 = 0;
-    D_80141168_type01BodyBox.unk20 = 0xA0;
-    D_80141168_type01BodyBox.unk22 = 0x118;
+    D_80141168_type01BodyBox.radius = 0xA0;
+    D_80141168_type01BodyBox.height = 0x118;
     D_80141168_type01BodyBox.unk24 = 1;
-    D_80141168_type01BodyBox.unk26 = -0x7EFD;
+    D_80141168_type01BodyBox.flags = -0x7EFD;
     ZakoAI_Type01_PlaceBodyBox_8013DE98(z);
     Collision_Set_80071EA4(5, &D_80141168_type01BodyBox, z);
     z->anim = 0;

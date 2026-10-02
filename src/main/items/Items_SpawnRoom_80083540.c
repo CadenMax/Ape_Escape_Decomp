@@ -14,16 +14,16 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
+    u16 magic0;                         // ".I" (0x492E) of the ".ITM" header
+    u16 magic1;                         // "TM" (0x4D54)
+    u16 count;                          // records that follow
     u16 unk6;
     Rec recs[1];
 } Hdr;
 
 typedef struct {
     u8 unk0[0xA];
-    u8 unkA;
+    u8 type;                            // item type; 0 = free slot
     u8 unkB[0xD];
 } Struct800BF060;
 
@@ -60,16 +60,16 @@ void Items_SpawnRoom_80083540(void) {
     h = D_800EC410_game.itemData;
     rec = h->recs;
     for (i = 0x1F; i >= 0; i--) {
-        D_800BF060_items[i].unkA = 0;
+        D_800BF060_items[i].type = 0;
         D_800BF398_itemFromRoom[i] = 0;
     }
     if (D_800EC410_game.itemData == (Hdr *)0x80154000) {
         return;
     }
-    if (h->unk0 != 0x492E) {
+    if (h->magic0 != 0x492E) {
         return;
     }
-    if (h->unk2 != 0x4D54) {
+    if (h->magic1 != 0x4D54) {
         return;
     }
     *(u8 *)h = 0x78;
@@ -80,7 +80,7 @@ void Items_SpawnRoom_80083540(void) {
     }
     bits = D_800BF378_itemsCollected[idx];
     D_800B2971_itemsSpawningRoom = 1;
-    for (i = 0; i < h->unk4; i++, rec++) {
+    for (i = 0; i < h->count; i++, rec++) {
         if (rec->type == 0xFF) {
             break;
         }

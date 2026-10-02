@@ -54,8 +54,8 @@ typedef struct {
 
 typedef union { u16 u; s16 s; } H16;
 typedef struct {
-    H16 unk0;
-    H16 unk2;
+    H16 x;                              // x step added to every drop each frame (read, then reset to -3)
+    H16 z;                              // z step added to every drop each frame (read, then reset to -3)
 } Wind;
 
 extern Game D_800EC410_game;
@@ -95,8 +95,8 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     sp->pos.vx = D_800EC410_game.cameraAt.vx - sp->cam.vx;
     sp->pos.vy = D_800EC410_game.cameraAt.vy - sp->cam.vy;
     sp->pos.vz = D_800EC410_game.cameraAt.vz - sp->cam.vz;
-    wx = D_8013FEE8_rainWind.unk0.u;
-    wz = D_8013FEE8_rainWind.unk2.u;
+    wx = D_8013FEE8_rainWind.x.u;
+    wz = D_8013FEE8_rainWind.z.u;
     func_80030200(&sp->pos, &sp->pos);
     sp->cam.vx += sp->pos.vx >> 2;
     sp->cam.vy += sp->pos.vy >> 2;
@@ -107,8 +107,8 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     } else {
         lim = -0xA0D;
     }
-    D_8013FEE8_rainWind.unk2.s = -3;
-    D_8013FEE8_rainWind.unk0.s = -3;
+    D_8013FEE8_rainWind.z.s = -3;
+    D_8013FEE8_rainWind.x.s = -3;
     sp->seed0 = D_800AE9D0_rand1;
     sp->seed1 = D_800AE9D2_rand2;
     func_8002FB20(&D_800E7980_viewMatrix);

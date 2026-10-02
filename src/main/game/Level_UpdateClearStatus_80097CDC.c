@@ -4,21 +4,21 @@
 typedef struct Entry {
     u8 unk0;
     u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
+    u8 monkeysToCatch;                  // Game.monkeysToCatch source
+    u8 levelCoins;                      // Specter Coins in the level
+    u8 monkeysToCatchTimeAttack;        // Time Attack monkeys to catch (level table byte 4; Game.monkeysToCatch in mode 0x13)
     u8 pad5[0xB];
 } Entry;
 
 typedef struct Info {
-    s32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
+    s32 bestTime;                       // bestTime
+    u16 monkeysCaught;                  // monkeysCaught
+    u16 monkeysToCatch;                 // monkeysToCatch
+    u16 levelMonkeys;                   // levelMonkeys
+    u16 monkeysToCatchTimeAttack;       // Time Attack monkeys to catch (level table byte 4; Game.monkeysToCatch in mode 0x13)
+    u16 coins;                          // Game.coins in modes 0xB / 0x13, else 0
+    u16 coinTotal;                      // coins in the level (level table byte 3; levels 0x18-0x1D summed)
+    u16 clearStatus;                    // clearStatus
 } Info;
 
 extern Game D_800EC410_game;
@@ -62,7 +62,8 @@ s32 Level_UpdateClearStatus_80097CDC(void) {
     return 0;
 }
 
-s32 func_80097DEC(u32 idx, Info *out) {
+// // Fills *out with a level's info record (best time, monkeys caught / to catch / total, Time Attack count, coins, coin total, clear status); -1 if idx >= 0x20, else 0
+s32 Level_GetInfo_80097DEC(u32 idx, Info *out) {
     Entry *e;
     s32 i;
     Entry *q;
@@ -71,28 +72,28 @@ s32 func_80097DEC(u32 idx, Info *out) {
         return -1;
     }
     e = (Entry *)0x80102400;
-    out->unk0 = Save_BestTime_80096694(idx);
-    out->unk8 = Level_MonkeyCount_800966CC(idx);
-    out->unkA = e[idx].unk4;
-    out->unk6 = e[idx].unk2;
-    out->unk10 = Save_LevelStatus_80096660(idx);
+    out->bestTime = Save_BestTime_80096694(idx);
+    out->levelMonkeys = Level_MonkeyCount_800966CC(idx);
+    out->monkeysToCatchTimeAttack = e[idx].monkeysToCatchTimeAttack;
+    out->monkeysToCatch = e[idx].monkeysToCatch;
+    out->clearStatus = Save_LevelStatus_80096660(idx);
     if (idx - 0x18 < 6) {
-        out->unkE = 0;
+        out->coinTotal = 0;
         for (i = 0x18; i < 0x1E; i++) {
-            out->unkE += ((Entry *)0x80102400)[i].unk3;
+            out->coinTotal += ((Entry *)0x80102400)[i].levelCoins;
         }
     } else {
-        out->unkE = e[idx].unk3;
+        out->coinTotal = e[idx].levelCoins;
     }
     if (D_800EC410_game.gameMode == 0xB || D_800EC410_game.gameMode == 0x13) {
-        out->unkC = D_800EC410_game.coins;
-        out->unk4 = D_800EC410_game.monkeysCaught;
+        out->coins = D_800EC410_game.coins;
+        out->monkeysCaught = D_800EC410_game.monkeysCaught;
     } else {
-        out->unkC = 0;
+        out->coins = 0;
         if (idx - 0x18 < 6) {
-            out->unk4 = D_800DFD70_specterLandMonkeysCaught;
+            out->monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
         } else {
-            out->unk4 = D_800DFD58_levelMonkeysCaught[idx];
+            out->monkeysCaught = D_800DFD58_levelMonkeysCaught[idx];
         }
     }
     return 0;

@@ -2,8 +2,8 @@
 #include "game.h"
 
 typedef struct Unk800AFB10 {
-    s32 (*unk0)(void);
-    s32 unk4;
+    s32 (*handler)(void);               // mode handler
+    s32 fileId;                         // KKIIDDZZ module read to 0x80136000; < 0 none
 } Unk800AFB10;
 
 extern Unk800AFB10 D_800AFB10_modeTable[];
@@ -33,7 +33,7 @@ s32 Game_Main_8005BDE0(void) {
     Game_InitSystem_8005CD70();
     D_800EC410_game.gameMode = 0;
     do {
-        temp = D_800AFB10_modeTable[D_800EC410_game.gameMode].unk4;
+        temp = D_800AFB10_modeTable[D_800EC410_game.gameMode].fileId;
         if (temp >= 0) {
             Cd_ReadFile_800112E4(temp, 0x80136000);
             Cd_Sync_8001256C(0);
@@ -50,7 +50,7 @@ s32 Game_Main_8005BDE0(void) {
                 func_8002E540(2);
             }
         }
-        if (D_800AFB10_modeTable[D_800EC410_game.gameMode].unk0() < 0) {
+        if (D_800AFB10_modeTable[D_800EC410_game.gameMode].handler() < 0) {
             return 0;
         }
         Cd_Manage_800125B8();

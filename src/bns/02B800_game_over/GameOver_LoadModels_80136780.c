@@ -15,17 +15,17 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x18];
-    u32 *unk18;
+    u32 *animData;                      // animation data (after the anim table)
     u8 pad1C[0x40];
-    s16 unk5C;
-    s16 unk5E;
-    s16 unk60;
-    s16 unk62;
-    s16 unk64;
+    s16 animFrame;                      // current animation frame
+    s16 anim;                           // current animation
+    s16 dirX;                           // facing direction x
+    s16 dirY;                           // facing direction y
+    s16 dirZ;                           // facing direction z
     u8 pad66[0xA];
-    s16 unk70;
+    s16 loopAnim;                       // animation started when the current one passes its end; < 0 holds the last frame in GameOver_DrawCharacter_80136AA0 (the character)
     s16 unk72;
-    u32 *unk74;
+    u32 *anims;                         // {start, end} per animation
     u8 pad78[0x10];
 } Model;
 
@@ -48,15 +48,15 @@ s32 GameOver_LoadModels_80136780(void) {
     for (i = 0; i < 2; i++) {
         Model_Bind_80015AE0(&D_80136F00_models[i], (u32 *)hdr + hdr->m[i].off);
         q = (u32 *)(hdr->t[i].off * 4 + (s32)hdr);
-        D_80136F00_models[i].unk18 = q + *q + 1;
-        D_80136F00_models[i].unk74 = (u32 *)hdr + hdr->t[i].off + 1;
-        D_80136F00_models[i].unk5C = 0;
-        D_80136F00_models[i].unk5E = 0;
-        D_80136F00_models[i].unk70 = 0;
+        D_80136F00_models[i].animData = q + *q + 1;
+        D_80136F00_models[i].anims = (u32 *)hdr + hdr->t[i].off + 1;
+        D_80136F00_models[i].animFrame = 0;
+        D_80136F00_models[i].anim = 0;
+        D_80136F00_models[i].loopAnim = 0;
         D_80136F00_models[i].unk72 = 0;
-        D_80136F00_models[i].unk60 = 0;
-        D_80136F00_models[i].unk62 = 0;
-        D_80136F00_models[i].unk64 = -0x1000;
+        D_80136F00_models[i].dirX = 0;
+        D_80136F00_models[i].dirY = 0;
+        D_80136F00_models[i].dirZ = -0x1000;
     }
     return 0;
 }

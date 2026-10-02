@@ -2,7 +2,7 @@
 
 typedef struct Unk8013FB90 {
     u8 unk00[0x18];
-    u8 unk18;
+    u8 state;                           // beam state, 0 = free
     u8 unk19[0x17];
 } Unk8013FB90;
 
@@ -15,7 +15,7 @@ void ZakoAI_Type6C_ClearBeams_8013DC3C(void) {
     i = 3;
     p = D_8013FB90_beams;
     do {
-        p->unk18 = 0;
+        p->state = 0;
         i--;
         p++;
     } while (i >= 0);

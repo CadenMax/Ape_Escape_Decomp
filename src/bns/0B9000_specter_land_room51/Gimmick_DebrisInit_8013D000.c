@@ -2,7 +2,7 @@
 
 typedef struct Unk8013FAD0 {
     s8 pad0[0xB];
-    s8 unkB;
+    s8 life;                            // frames left; 0 = free slot (Gimmick_DebrisUpdate's Spark.life)
 } Unk8013FAD0;
 
 extern Unk8013FAD0 D_8013FAD0_debris[16];
@@ -12,7 +12,7 @@ s32 Gimmick_DebrisInit_8013D000(void) {
     s32 i;
 
     for (i = 15; i >= 0; i--) {
-        D_8013FAD0_debris[i].unkB = 0;
+        D_8013FAD0_debris[i].life = 0;
     }
     return 0;
 }

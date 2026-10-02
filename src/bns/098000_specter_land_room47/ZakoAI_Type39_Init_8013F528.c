@@ -3,7 +3,7 @@
 
 typedef struct Sub8013F528 {
     u8 pad0[0xC];
-    u16 unkC;
+    u16 anim3Start;                     // animTable[3].start
 } Sub8013F528;
 
 extern s32 D_80140D40_hittable;
@@ -30,5 +30,5 @@ void ZakoAI_Type39_Init_8013F528(Zako *z) {
     z->state = 1;
     z->anim = 3;
     D_80140D4C_type39 = z;
-    z->animFrame = ((Sub8013F528 *)z->animTable)->unkC;
+    z->animFrame = ((Sub8013F528 *)z->animTable)->anim3Start;
 }

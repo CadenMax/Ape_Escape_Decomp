@@ -16,10 +16,10 @@ typedef struct Ent {
     u16 pad28;
     u16 z;
     u8 pad2E[0x8C - 0x2E];
-    u16 unk8C;
-    u8 unk8E;
+    u16 pathLen;                        // Zako.pathLen: patrol point count
+    u8 pathIdx;                         // Zako.pathIdx: current patrol point
     u8 unk8F;
-    Pt8 *unk90;
+    Pt8 *path;                          // Zako.path: patrol points
 } Ent;
 
 extern Player D_800EC2A0_player;
@@ -37,15 +37,15 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 arg1) {
     Pt8 *next;
     Pt8 *prev;
 
-    if (self->unk8E == 0) {
+    if (self->pathIdx == 0) {
         return 1;
     }
-    count = self->unk8C;
-    idx = self->unk8E;
+    count = self->pathLen;
+    idx = self->pathIdx;
     if (idx == count - 1) {
         return count - 2;
     }
-    pts = self->unk90;
+    pts = self->path;
     toPlayer.vx = D_800EC2A0_player.posX - self->x;
     toPlayer.vy = D_800EC2A0_player.posY - self->y;
     toPlayer.vz = D_800EC2A0_player.posZ - self->z;
@@ -64,12 +64,12 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 arg1) {
     d2 = ((toPlayer.vx * toPrev.vx) + (toPlayer.vz * toPrev.vz)) / 4096;
     if (arg1 != 0) {
         if (d2 < d1) {
-            return self->unk8E - 1;
+            return self->pathIdx - 1;
         }
-        return self->unk8E + 1;
+        return self->pathIdx + 1;
     }
     if (d2 < d1) {
-        return self->unk8E + 1;
+        return self->pathIdx + 1;
     }
-    return self->unk8E - 1;
+    return self->pathIdx - 1;
 }

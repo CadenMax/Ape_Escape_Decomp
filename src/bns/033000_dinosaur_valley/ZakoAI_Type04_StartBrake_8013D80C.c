@@ -3,7 +3,7 @@
 
 typedef struct Sub {
     char pad0[0x20];
-    u16 unk20;
+    u16 anim8Start;                     // animTable[8].start
 } Sub;
 
 extern void Zako_ShakeCamera_800553EC(Zako *, s32, s32, s32);
@@ -18,7 +18,7 @@ void ZakoAI_Type04_StartBrake_8013D80C(Zako *p) {
     n = 1;
     p->state = 4;
     p->anim = 8;
-    temp = ((Sub *)p->animTable)->unk20;
+    temp = ((Sub *)p->animTable)->anim8Start;
     v94 = p->velX / 2;
     p->velX = v94;
     p->velZ = p->velZ / 2;

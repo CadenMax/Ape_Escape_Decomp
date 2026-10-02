@@ -15,11 +15,11 @@ typedef struct {
 } Table;
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
+    u16 model;                          // index into Game.modelTable
+    u16 rot;                            // placement rotation, stored in RoomModel.mtx
+    u16 x;                              // placement x
+    u16 y;                              // placement y
+    u16 z;                              // placement z
     u16 unkA;
 } Rec;
 
@@ -61,14 +61,14 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x18];
-    void *unk18;
+    void *animData;                     // animation data (after the anim table)
     u8 pad1C[0x5C - 0x1C];
-    s16 unk5C;
-    s16 unk5E;
+    s16 animFrame;                      // current animation frame
+    s16 anim;                           // current animation
     u8 pad60[0x10];
-    s16 unk70;
-    s16 unk72;
-    void *unk74;
+    s16 loopAnim;                       // animation started when the current one passes its end
+    s16 flags;                          // bit 0 = active
+    void *anims;                        // {start, end} per animation
     u8 pad78[0x88 - 0x78];
 } Anim;
 
@@ -137,12 +137,12 @@ s32 NewGadget_Update_80136954(void) {
         D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[5].off * 4);
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
-            D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].unk4;
-            D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].unk8;
-            D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].unk6;
+            D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;
+            D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
+            D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].y;
             D_800B4E24_roomModels[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].unk0 * 2 + 2] * 4);
-            D_800B4E24_roomModels[i].mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].unk2;
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
+            D_800B4E24_roomModels[i].mtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
@@ -151,12 +151,12 @@ s32 NewGadget_Update_80136954(void) {
             t = &D_80138D40_models[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 6] * 4 + (u32)base);
-            t->unk18 = (u8 *)q + *q * 4 + 4;
-            t->unk74 = (u8 *)base + ((u16 *)base)[i * 2 + 6] * 4 + 4;
-            t->unk5C = 0;
-            t->unk5E = 0;
-            t->unk70 = 0;
-            t->unk72 = 0;
+            t->animData = (u8 *)q + *q * 4 + 4;
+            t->anims = (u8 *)base + ((u16 *)base)[i * 2 + 6] * 4 + 4;
+            t->animFrame = 0;
+            t->anim = 0;
+            t->loopAnim = 0;
+            t->flags = 0;
         }
         func_801383B4();
         if (D_80138CE0_textCursor.unk48 == 7) {

@@ -3,12 +3,12 @@
 
 typedef struct Obj8013D2A0 {
     s16 unk0;
-    s16 unk2;
+    s16 state;                          // SpawnEntry.state (1 while Spike is in the box)
     s32 unk4;
     s32 unk8;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
+    s16 model;                          // room model swapped (D_800B4E24_roomModels index)
+    s16 mesh1;                          // mesh bound in state 1 (Spike inside the box)
+    s16 mesh0;                          // mesh bound in state 0 (Spike left the box)
     s16 unk12;
 } Obj8013D2A0;
 
@@ -22,7 +22,7 @@ s32 Gimmick_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
     s32 y;
     s32 z;
 
-    state = self->unk2;
+    state = self->state;
     switch (state) {
     case 0:
         x = D_800EC2A0_player.posX - 0x620;
@@ -40,8 +40,8 @@ s32 Gimmick_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
                     z = -z;
                 }
                 if (z < 0x1C0) {
-                    self->unk2 = 1;
-                    RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->unkC << 5), self->unkE);
+                    self->state = 1;
+                    RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh1);
                 }
             }
         }
@@ -66,8 +66,8 @@ s32 Gimmick_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
                 }
             }
         }
-        self->unk2 = 0;
-        RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->unkC << 5), self->unk10);
+        self->state = 0;
+        RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh0);
         break;
     }
     return 0;

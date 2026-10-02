@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Anim {
-    u16 unk0;
+    u16 start;                          // animTable entry start frame
     u16 unk2;
 } Anim;
 
@@ -23,7 +23,7 @@ s32 ZakoAI_Type56_UpdateKnockback_8013EC70(Zako *z) {
         return 1;
     }
     if (z->kbMode != 0) {
-        frame = z->animFrame - ((Anim *)z->animTable)[z->anim].unk0;
+        frame = z->animFrame - ((Anim *)z->animTable)[z->anim].start;
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
             z->velX = 0;
             z->velZ = 0;

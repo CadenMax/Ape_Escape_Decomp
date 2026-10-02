@@ -5,16 +5,16 @@
 
 typedef struct EntA {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 state;                          // 0x02 SpawnEntry.state
+    s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;
+    s16 unk8;                           // probably 'model always shown': 0 hides the room model (areaMask 0) until the chain starts it
     s16 unkA;
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;
+    s16 unk14;                          // probably the saved/start state: copied to state at init, and 1 shows the model and puts the box in mode 2 (running)
     s16 unk16;
 } EntA;
 
@@ -25,10 +25,10 @@ s32 Gimmick_PathChainInit_8013DA34(EntA *e) {
     RoomObj *obj;
     s16 model;
 
-    obj = D_800EC410_game.roomObjs + e->unk4;
+    obj = D_800EC410_game.roomObjs + e->roomObj;
     obj->flags = (obj->flags & 0xFFF0) | 1;
     e->unk6 = 0;
-    e->unk2 = e->unk14;
+    e->state = e->unk14;
     if (e->unk8 == 0) {
         model = obj->model;
         if (model >= 0) {

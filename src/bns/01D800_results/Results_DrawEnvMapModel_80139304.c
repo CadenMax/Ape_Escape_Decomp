@@ -6,7 +6,7 @@ typedef struct UnkE7 {
 } UnkE7;
 
 typedef struct UnkF4 {
-    UnkE7 *unk0;
+    UnkE7 *model;                       // model header (RigidModelHdr *); same 0x10-byte entry layout as GadgetModel
     s32 unk4;
     s32 unk8;
     s32 unkC;
@@ -14,11 +14,11 @@ typedef struct UnkF4 {
 
 typedef struct UnkArg {
     s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 x;                              // draw position x
+    s16 y;                              // draw position y
+    s16 z;                              // draw position z
     u8 unkA[0xB];
-    u8 unk15;
+    u8 rotY;                            // Y rotation (angle >> 6; << 6 into Matrix_RotateY_80014770)
 } UnkArg;
 
 extern UnkF4 D_800F4CF0_itemModels[];
@@ -39,13 +39,13 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
     u8 *verts;
 
     Matrix_Identity_8004639C(&mtx);
-    mtx.t[0] = obj->unk4;
-    mtx.t[1] = obj->unk6;
-    mtx.t[2] = obj->unk8;
-    Matrix_RotateY_80014770(obj->unk15 << 6, &mtx);
+    mtx.t[0] = obj->x;
+    mtx.t[1] = obj->y;
+    mtx.t[2] = obj->z;
+    Matrix_RotateY_80014770(obj->rotY << 6, &mtx);
     func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
     ptr = &D_800F4CF0_itemModels[modelId];
-    if (ptr->unk0->unkA != 0) {
+    if (ptr->model->unkA != 0) {
         verts = (u8 *)0x1F800080;
     } else {
         verts = D_800E7DC0_projVerts;

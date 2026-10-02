@@ -3,11 +3,11 @@
 
 typedef struct SubD {
     u8 pad0[0x14];
-    u16 unk14;
+    u16 anim5Start;                     // animTable[5].start
     u16 unk16;
-    u16 unk18;
+    u16 anim6Start;                     // animTable[6].start
     u16 unk1A;
-    u16 unk1C;
+    u16 anim7Start;                     // animTable[7].start
 } SubD;
 
 extern s32 D_80141154_type04SmashPending;
@@ -46,7 +46,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         }
         z->state = 5;
         z->anim = 6;
-        z->animFrame = ((SubD *)z->animTable)->unk18;
+        z->animFrame = ((SubD *)z->animTable)->anim6Start;
         ZakoAI_Type04_SmashEffect_8013D040(z);
         D_80141154_type04SmashPending = 1;
         break;
@@ -54,13 +54,13 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         if (Zako_IsNearPathPoint_8005848C(z, (u16 *)&z->posX, 0x2BC, z->pathIdx) != 0) {
             z->state = 5;
             z->anim = 5;
-            z->animFrame = ((SubD *)z->animTable)->unk14;
+            z->animFrame = ((SubD *)z->animTable)->anim5Start;
             D_80141154_type04SmashPending = 1;
             ZakoAI_Type04_SmashEffect_8013D040(z);
         } else if (z->state == 3) {
             z->state = 8;
             z->anim = 7;
-            z->animFrame = ((SubD *)z->animTable)->unk1C;
+            z->animFrame = ((SubD *)z->animTable)->anim7Start;
             ZakoAI_Type04_AddHitSphereRaised_8013D208(z, 0x78);
             func_800A3820(&pos, 0, 8);
             pos.vx = z->posX + (s16) z->dir.vx / 6;

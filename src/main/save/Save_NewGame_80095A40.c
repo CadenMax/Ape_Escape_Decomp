@@ -54,7 +54,7 @@ s32 Save_NewGame_80095A40(void) {
         D_800E00D8_save.coinTable[i] = 0xFFFF;
     }
     for (i = 0; i < 0x63; i++) {
-        D_800E00D8_save.unk168[i] = 0;
+        D_800E00D8_save.minigameData[i] = 0;
     }
     ((CardSlotGameOverWord *)&D_800E00D8_save)->gameOvers = 0;
     D_800E00D8_save.levelCursor = 0;

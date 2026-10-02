@@ -40,13 +40,13 @@ typedef struct CardSlot {
     s32 gadgetsOwned;       // 0x004 Gadgets.owned
     s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
     u32 ammo;               // 0x00C held gadget << 16 | slingAmmoFlash << 8 | slingAmmoGuided
-    s32 unk10;              // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax
+    s32 slingMaxPacked;         // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax
     u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
     u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
     u8 levelStatus[0x20];   // 0x028 D_800DFD30_levelStatus (+0x40 = level 0x18)
     u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_levelMonkeysCaught
     u16 coinTable[0x80];    // 0x068 D_800DFC30_coinTable
-    s32 unk168[0x63];       // 0x168 cleared by Save_NewGame_80095A40; three 0x84-byte minigame records (Save_MinigameData_800119F4 returns +0x168 + idx*0x84)
+    s32 minigameData[0x63];     // 0x168 mini-game save data, 0x84 bytes per mini-game id (Save_MinigameData_800119F4; Minigame_Run_80011A2C passes 0x40 halfwords to the game); room for three
     u8 roomMonkeyStates[0x2F0]; // 0x2F4 D_800DF8E0_roomMonkeyStates
     s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
     s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone

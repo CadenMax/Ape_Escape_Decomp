@@ -2,7 +2,7 @@
 #include "game.h"
 
 typedef struct Cell {
-    s32 unk0;
+    s32 xy;                             // packed screen x/y word (MESH_POINT.xy in Results_DrawTunnel_80138E74; unused here)
     union {
         u32 w;
         u8 b[4];

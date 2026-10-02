@@ -2,14 +2,14 @@
 
 typedef struct Unk8009824C {
     u8 unk0[0x28]; // 0x000
-    u8 unk28[0x20]; // 0x028
-    u8 unk48[0x20]; // 0x048
-    u16 unk68[0x80]; // 0x068
+    u8 levelStatus[0x20];               // CardSlot.levelStatus
+    u8 monkeysCaught[0x20];             // CardSlot.monkeysCaught
+    u16 coinTable[0x80];                // CardSlot.coinTable
     u8 unk168[0x500]; // 0x168
-    s32 unk668; // 0x668
-    s32 unk66C[8]; // 0x66C
+    s32 raceFlags;                      // CardSlot.raceFlags
+    s32 progressBytes[8];               // CardSlot.progressBytes
     s32 unk68C; // 0x68C
-    s32 unk690[0x20]; // 0x690
+    s32 bestTimes[0x20];                // CardSlot.bestTimes
     u8 unk710[0x90]; // 0x710
 } Unk8009824C;
 
@@ -26,17 +26,17 @@ void Save_CurrentScore_80098168(void) {
     Unk8009824C save;
     s32 i;
 
-    save.unk668 = D_800DFE90_raceFlags;
+    save.raceFlags = D_800DFE90_raceFlags;
     for (i = 0; i < 0x80; i++) {
-        save.unk68[i] = D_800DFC30_coinTable[i];
+        save.coinTable[i] = D_800DFC30_coinTable[i];
     }
     for (i = 0; i < 0x20; i++) {
-        save.unk690[i] = D_800DFE00_bestTimes[i];
-        save.unk28[i] = D_800DFD30_levelStatus[i];
-        save.unk48[i] = D_800DFD58_levelMonkeysCaught[i];
+        save.bestTimes[i] = D_800DFE00_bestTimes[i];
+        save.levelStatus[i] = D_800DFD30_levelStatus[i];
+        save.monkeysCaught[i] = D_800DFD58_levelMonkeysCaught[i];
     }
     for (i = 0; i < 8; i++) {
-        save.unk66C[i] = D_800DFE98_progressBytes[i];
+        save.progressBytes[i] = D_800DFE98_progressBytes[i];
     }
     Save_CompletionScore_8009824C(&save);
 }

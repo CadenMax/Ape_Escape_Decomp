@@ -2,7 +2,7 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
+    u16 start;                          // animTable entry start frame
     u16 unk2;
 } Entry;
 
@@ -30,18 +30,18 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         }
         if (obj->life == 0) {
             obj->anim = 0xB;
-            obj->animFrame = ((Entry *)obj->animTable)[0xB].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0xB].start;
         } else if (obj->state == 4 || obj->state == 5) {
             obj->anim = 9;
-            obj->animFrame = ((Entry *)obj->animTable)[9].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[9].start;
             obj->prevAnim = 10;
         } else if (obj->state == 6 || obj->state == 7) {
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
             obj->prevAnim = 0;
         } else {
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
             obj->prevAnim = 4;
         }
         D_80140D40_hittable = 0;

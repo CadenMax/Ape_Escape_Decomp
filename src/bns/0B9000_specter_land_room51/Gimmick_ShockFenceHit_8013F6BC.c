@@ -2,24 +2,24 @@
 #include "player.h"
 
 typedef struct Box {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
+    s16 x;                              // box centre x
+    s16 y;                              // box base y (y grows down: the box spans y - sizeY .. y)
+    s16 z;                              // box centre z
+    s16 sizeX;                          // half-width (radius for mode 4)
+    s16 sizeY;                          // height above y
+    s16 sizeZ;                          // half-depth
 } Box;
 
 typedef struct Effect {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 x;                              // CollisionShape.x
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
     u8 padC[0xC];
     SVECTOR unk18;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius
     u8 pad22[0x2];
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Effect;
 
 extern Player D_800EC2A0_player;
@@ -36,13 +36,13 @@ s32 Gimmick_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius) {
     s32 size;
 
     mode = kind;
-    if (box->unk0 - box->unk6 < D_800EC2A0_player.posX && D_800EC2A0_player.posX < box->unk0 + box->unk6 &&
-        box->unk2 > D_800EC2A0_player.posY && box->unk2 - box->unk8 < D_800EC2A0_player.posY &&
-        box->unk4 - box->unkA < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < box->unk4 + box->unkA) {
+    if (box->x - box->sizeX < D_800EC2A0_player.posX && D_800EC2A0_player.posX < box->x + box->sizeX &&
+        box->y > D_800EC2A0_player.posY && box->y - box->sizeY < D_800EC2A0_player.posY &&
+        box->z - box->sizeZ < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < box->z + box->sizeZ) {
         if (kind == 5) {
-            mode = D_800EC2A0_player.posX < box->unk0;
+            mode = D_800EC2A0_player.posX < box->x;
         } else if (kind == 6) {
-            if (D_800EC2A0_player.posZ < box->unk4) {
+            if (D_800EC2A0_player.posZ < box->z) {
                 mode = 3;
             } else {
                 mode = 2;
@@ -73,25 +73,25 @@ s32 Gimmick_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius) {
             pos.vz += 0x40;
             break;
         case 4:
-            dir.vx = D_800EC2A0_player.posX - box->unk0;
-            dir.vy = D_800EC2A0_player.posY - box->unk2;
-            dir.vz = D_800EC2A0_player.posZ - box->unk4;
+            dir.vx = D_800EC2A0_player.posX - box->x;
+            dir.vy = D_800EC2A0_player.posY - box->y;
+            dir.vz = D_800EC2A0_player.posZ - box->z;
             func_80030200(&dir, &dir);
-            pos.vx = box->unk0;
-            pos.vy = box->unk2;
-            pos.vz = box->unk4;
-            size = box->unk6;
+            pos.vx = box->x;
+            pos.vy = box->y;
+            pos.vz = box->z;
+            size = box->sizeX;
             break;
         }
         fx = Collision_AllocShape_80072280();
         if (fx != 0) {
             fx->unk18 = dir;
-            fx->unk0 = pos.vx;
-            fx->unk4 = pos.vy;
-            fx->unk8 = pos.vz;
+            fx->x = pos.vx;
+            fx->y = pos.vy;
+            fx->z = pos.vz;
             fx->unk24 = 0x401;
-            fx->unk20 = size;
-            fx->unk26 = 0x202;
+            fx->radius = size;
+            fx->flags = 0x202;
             Collision_Set_80071EA4(6, fx, 0);
         }
     }

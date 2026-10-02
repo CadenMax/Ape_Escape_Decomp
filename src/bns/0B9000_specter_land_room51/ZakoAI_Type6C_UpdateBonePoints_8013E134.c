@@ -4,8 +4,8 @@
 typedef struct Entry {
     s32 unk0;
     s32 unk4;
-    s16 unk8;
-    s16 unkA;
+    s16 bone;                           // bone index for Zako_GetBonePoint_80051640 (D_800F47F0_poseMats)
+    s16 vertex;                         // vertex index for Zako_GetBonePoint_80051640 (-1 = the bone origin)
 } Entry;
 
 extern Entry D_8013FC50_bonePoints[];
@@ -22,7 +22,7 @@ s32 ZakoAI_Type6C_UpdateBonePoints_8013E134(Zako *z) {
         Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
         Model_PoseBones_800157A0(z, 3);
         for (i = 4; i >= 0; i--) {
-            Zako_GetBonePoint_80051640(z, D_8013FC50_bonePoints[i].unk8, D_8013FC50_bonePoints[i].unkA, &D_8013FC50_bonePoints[i]);
+            Zako_GetBonePoint_80051640(z, D_8013FC50_bonePoints[i].bone, D_8013FC50_bonePoints[i].vertex, &D_8013FC50_bonePoints[i]);
         }
     }
 }

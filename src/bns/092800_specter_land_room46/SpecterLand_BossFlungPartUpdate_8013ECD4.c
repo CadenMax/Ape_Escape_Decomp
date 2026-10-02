@@ -2,9 +2,9 @@
 #include "amuseb1boss.h"
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    s32 vx;                             // x scale (VECTOR for ScaleMatrix, func_80030E80)
+    s32 vy;                             // y scale (VECTOR for ScaleMatrix, func_80030E80)
+    s32 vz;                             // z scale (VECTOR for ScaleMatrix, func_80030E80)
     s32 unkC;
 } Struct16;
 

@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Entry;
 
 extern u16 D_800AE9D0_rand1;
@@ -36,7 +36,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         obj->flags.w |= 0x2000;
         obj->attach0 = Zako_AllocAttachPoint_80057160(obj, 0x11, 0xA1);
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+        obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
     switch (obj->state) {
@@ -47,10 +47,10 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         }
         break;
     case 2:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 3;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         break;
     case 3:
@@ -62,10 +62,10 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
             obj->orbitAngle = 0;
             obj->flags.w |= 1;
         }
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 5;
             obj->anim = 4;
-            obj->animFrame = ((Entry *)obj->animTable)[4].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[4].start;
         }
         break;
     case 5:
@@ -74,20 +74,20 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
             if (obj->flags.w & 1) {
                 obj->state = 7;
                 obj->anim = 1;
-                obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+                obj->animFrame = ((Entry *)obj->animTable)[1].start;
             } else {
                 obj->state = 6;
                 obj->anim = 3;
-                obj->animFrame = ((Entry *)obj->animTable)[3].unk0;
+                obj->animFrame = ((Entry *)obj->animTable)[3].start;
             }
         }
         ZakoAI_Type00_FlapSE_8013F100(obj);
         break;
     case 6:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     case 7:
@@ -95,7 +95,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         if (Zako_MoveToPoint_80055738(obj, -0xEC2, obj->homeY, 0x731, 0x2C) != 0) {
             obj->state = 8;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
             obj->flags.w &= ~1;
             obj->velY = 0x3E;
         } else {
@@ -105,10 +105,10 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     case 8:
         obj->posY += obj->velY;
         obj->velY -= 5;
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     }

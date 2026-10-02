@@ -20,7 +20,7 @@ extern void func_800286EC(s32);
 extern void Briefing_Screen_801375B4(void);
 extern s32 Room_Level_80010CC0(s32);
 extern u8 *Briefing_NthString_801361D8(u8 *, s32);
-extern void func_80097DEC(s32, void *);
+extern void Level_GetInfo_80097DEC(s32, void *);
 extern void func_8002E540(s32);
 
 // Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
@@ -73,7 +73,7 @@ s32 Briefing_Main_8013683C(void) {
         }
         *dst = 0;
     }
-    func_80097DEC(id, (void *)0x1F800000);
+    Level_GetInfo_80097DEC(id, (void *)0x1F800000);
     D_800EC410_game.bestTime = *(s32 *)0x1F800000;
     func_800286EC(0);
     func_8002E540(0);

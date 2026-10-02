@@ -4,7 +4,7 @@
 
 typedef struct SubA {
     u8 pad0[4];
-    u16 unk4;
+    u16 anim1Start;                     // animTable[1].start
 } SubA;
 
 extern Player D_800EC2A0_player;
@@ -17,7 +17,7 @@ void ZakoAI_Type28_StartEmerge_8013DD2C(Zako *z) {
 
     z->state = 3;
     z->anim = 1;
-    frame = ((SubA *)z->animTable)->unk4;
+    frame = ((SubA *)z->animTable)->anim1Start;
     z->velZ = 0;
     z->velY = 0;
     z->velX = 0;

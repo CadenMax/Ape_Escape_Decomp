@@ -2,11 +2,11 @@
 #include "game.h"
 
 typedef struct {
-    u8 b0;
+    u8 roomCount;                       // roomCount
     u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
+    u8 monkeysToCatch;                  // monkeysToCatch
+    u8 levelCoins;                      // levelCoins
+    u8 monkeysToCatchTimeAttack;        // Time Attack monkeys to catch (level table byte 4; Game.monkeysToCatch in mode 0x13)
     u8 pad[11];
 } Entry;
 
@@ -68,11 +68,11 @@ s32 Level_EnterRoom_80096794(s32 room) {
         tbl = (Entry *)0x80102400;
         p = hdr + 0x40;
         D_800EC410_game.unk8194 = hdr;
-        D_800EC410_game.roomCount = tbl[D_800EC410_game.level].b0;
+        D_800EC410_game.roomCount = tbl[D_800EC410_game.level].roomCount;
         if (D_800EC410_game.gameMode == 0x13) {
-            D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.level].b4;
+            D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.level].monkeysToCatchTimeAttack;
         } else {
-            D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.level].b2;
+            D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.level].monkeysToCatch;
         }
         i = 0;
         D_800EC410_game.levelMonkeys = Level_MonkeyCount_800966CC(D_800EC410_game.level);
@@ -82,10 +82,10 @@ s32 Level_EnterRoom_80096794(s32 room) {
         if ((u16)(D_800EC410_game.level - 0x18) < 6) {
             D_800EC410_game.levelCoins = 0;
             for (i = 0x18; i < 0x1E; i++) {
-                D_800EC410_game.levelCoins += tbl[i].b3;
+                D_800EC410_game.levelCoins += tbl[i].levelCoins;
             }
         } else {
-            D_800EC410_game.levelCoins = tbl[D_800EC410_game.level].b3;
+            D_800EC410_game.levelCoins = tbl[D_800EC410_game.level].levelCoins;
         }
         if (firstRoom != 0x45) {
             if (D_800EC410_game.gameMode == 0x13) {

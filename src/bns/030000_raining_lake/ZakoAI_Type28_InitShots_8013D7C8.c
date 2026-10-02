@@ -2,7 +2,7 @@
 
 typedef struct Unk8013F2A0 {
     u8 unk0[0xC];
-    s16 unkC;
+    s16 timer;                          // 0x0C ZakoType28Shot.timer; 0 = free
     u8 unkE[6];
 } Unk8013F2A0;
 
@@ -19,7 +19,7 @@ void ZakoAI_Type28_InitShots_8013D7C8(s32 owner) {
     ZakoAI_Type28_LoadShotModel_8013D660(owner, D_8013F340_type28ShotModel, 0x83);
 
     for (i = 7; i >= 0; i--) {
-        D_8013F2A0_type28Shots[i].unkC = 0;
+        D_8013F2A0_type28Shots[i].timer = 0;
     }
 
     Zako_AddFrameHook_800575A8(&ZakoAI_Type28_UpdateShots_8013DA94);

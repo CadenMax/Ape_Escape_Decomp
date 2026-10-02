@@ -3,7 +3,7 @@
 
 typedef struct SubD8AC {
     u8 pad0[0x10];
-    u16 unk10;
+    u16 anim4Start;                     // animTable[4].start
 } SubD8AC;
 
 extern s32 ZakoAI_Type04_CheckSight_8013D648(Zako *, s32, s32);
@@ -26,7 +26,7 @@ void ZakoAI_Type04_LookForSpike_8013D8AC(Zako *z) {
         z->state = 6;
         z->anim = 4;
         flags = z->flags.w;
-        frame = ((SubD8AC *)z->animTable)->unk10;
+        frame = ((SubD8AC *)z->animTable)->anim4Start;
         z->flags.w = (flags & ~0x40) | ((((flags >> 6) & 1) ^ 1) << 6);
         z->animFrame = frame;
         Zako_NextPathPoint_800584E8(z, 0, frame);

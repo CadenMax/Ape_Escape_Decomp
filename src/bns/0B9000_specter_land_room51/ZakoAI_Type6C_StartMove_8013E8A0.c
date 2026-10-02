@@ -3,9 +3,9 @@
 
 typedef struct SubB {
     u8 pad0[0x10];
-    u16 unk10;
+    u16 anim4Start;                     // animTable[4].start
     u8 pad12[0xA];
-    u16 unk1C;
+    u16 anim7Start;                     // animTable[7].start
 } SubB;
 
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -17,12 +17,12 @@ void ZakoAI_Type6C_StartMove_8013E8A0(Zako *e) {
         ZakoAI_Type6C_SetPathTarget_8013E670(e, 1);
         e->anim = 7;
         e->flags.w |= 0x40;
-        e->animFrame = ((SubB *)e->animTable)->unk1C;
+        e->animFrame = ((SubB *)e->animTable)->anim7Start;
     } else {
         ZakoAI_Type6C_SetPathTarget_8013E670(e, 0);
         e->anim = 4;
         e->flags.w &= ~0x40;
-        e->animFrame = ((SubB *)e->animTable)->unk10;
+        e->animFrame = ((SubB *)e->animTable)->anim4Start;
     }
     e->state = 6;
     e->unkA8 = 0;

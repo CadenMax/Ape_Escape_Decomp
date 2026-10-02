@@ -10,10 +10,10 @@ typedef struct Obj {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-    s16 unk20;
+    s16 radius;                         // CollisionShape.radius
     s16 unk22;
     s16 unk24;
-    s16 unk26;
+    s16 flags;                          // CollisionShape.flags
 } Obj;
 
 typedef struct Holder {
@@ -42,9 +42,9 @@ void SpecterLand_AddHitSphereEx_8013D77C(Holder *h, s32 arg1, s32 arg2, s16 arg3
         h->obj->x = h->x;
         h->obj->y = h->y;
         h->obj->z = h->z;
-        h->obj->unk20 = arg2;
+        h->obj->radius = arg2;
         h->obj->unk24 = arg3 | 1;
-        h->obj->unk26 = arg4;
+        h->obj->flags = arg4;
         Collision_Set_80071EA4(7, h->obj, arg1);
     }
 }

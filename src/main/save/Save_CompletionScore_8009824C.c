@@ -2,32 +2,32 @@
 
 typedef struct TimeEntry {
     u8 pad0[0x8];
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
+    s16 bronzeTime;                     // rank time [0] (Bronze); a best time under it scores 5
+    s16 silverTime;                     // rank time [1] (Silver); a best time under it scores 7
+    s16 goldTime;                       // rank time [2] (Gold); a best time under it scores 8
     u8 padE[0x2];
 } TimeEntry;
 
 typedef struct Pair {
-    u8 unk0;
+    u8 room;                            // coin-table room id; 0xFF ends
     u8 unk1;
 } Pair;
 
 typedef struct Save {
     u8 pad0[0x28];
-    u8 unk28[0x19];
+    u8 levelStatus[0x19];               // CardSlot.levelStatus
     u8 pad41[0x5];
-    u8 unk46;
+    u8 levelStatus1E;                   // levelStatus[0x1E] (outside the local 0x19-entry levelStatus)
     u8 pad47;
-    u8 unk48[0x20];
-    Pair unk68[0x80];
+    u8 monkeysCaught[0x20];             // CardSlot.monkeysCaught
+    Pair coinTable[0x80];               // CardSlot.coinTable
     u8 pad168[0x668 - 0x168];
-    u32 unk668;
+    u32 raceFlags;                      // CardSlot.raceFlags
     u8 pad66C[0x4];
-    u32 unk670;
-    u8 unk674;
+    u32 progressBytes4to7;              // progress bytes 4-7 as one word (bytes 4 and 5 tested)
+    u8 progressByte8;                   // progress byte 8
     u8 pad675[0x690 - 0x675];
-    u32 unk690[0x19];
+    u32 bestTimes[0x19];                // CardSlot.bestTimes
 } Save;
 
 extern s32 Save_TotalMonkeysCaught_80096390(u8 *);
@@ -37,46 +37,46 @@ s32 Save_CompletionScore_8009824C(Save *save) {
     s32 i;
     Pair *p;
 
-    score = Save_TotalMonkeysCaught_80096390(save->unk48);
+    score = Save_TotalMonkeysCaught_80096390(save->monkeysCaught);
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
-            if (save->unk28[i] == 1) {
+            if (save->levelStatus[i] == 1) {
                 score += 15;
-            } else if (save->unk28[i] == 2) {
+            } else if (save->levelStatus[i] == 2) {
                 score += 25;
             }
-            if (save->unk690[i] < ((TimeEntry *) 0x80102400)[i].unkC) {
+            if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].goldTime) {
                 score += 8;
-            } else if (save->unk690[i] < ((TimeEntry *) 0x80102400)[i].unkA) {
+            } else if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].silverTime) {
                 score += 7;
-            } else if (save->unk690[i] < ((TimeEntry *) 0x80102400)[i].unk8) {
+            } else if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].bronzeTime) {
                 score += 5;
             }
         }
     }
-    if (save->unk46 == 2) {
+    if (save->levelStatus1E == 2) {
         score += 15;
     }
-    if (save->unk668 & 0x10) {
+    if (save->raceFlags & 0x10) {
         score += 15;
     }
-    if (save->unk668 & 0x1000) {
+    if (save->raceFlags & 0x1000) {
         score += 15;
     }
-    p = save->unk68;
+    p = save->coinTable;
     for (i = 0; i < 0x80; i++) {
-        if (p[i].unk0 == 0xFF) {
+        if (p[i].room == 0xFF) {
             break;
         }
         score += 2;
     }
-    if ((save->unk670 & 0xFF) == 5) {
+    if ((save->progressBytes4to7 & 0xFF) == 5) {
         score += 8;
     }
-    if (((save->unk670 >> 8) & 0xFF) == 5) {
+    if (((save->progressBytes4to7 >> 8) & 0xFF) == 5) {
         score += 8;
     }
-    if (save->unk674 == 5) {
+    if (save->progressByte8 == 5) {
         score += 8;
     }
     return score;

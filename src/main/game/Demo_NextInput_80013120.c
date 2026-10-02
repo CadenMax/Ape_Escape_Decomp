@@ -3,8 +3,8 @@
 
 
 typedef struct {
-    s32 unk0;
-    u32 unk4;
+    s32 stick;                          // stick sample word written to Pad.samples[head]
+    u32 buttons;                        // raw active-low button bytes; 0 ends the demo
 } Rec;
 
 extern Pad D_800E53E0_pad;
@@ -36,15 +36,15 @@ s32 Demo_NextInput_80013120(void) {
         D_800A8B34_demoInputIdx = 0;
         return 0x22;
     }
-    if (D_800A8B30_demoInput[n].unk4 == 0) {
+    if (D_800A8B30_demoInput[n].buttons == 0) {
 end:
         D_800A8B38_demoPlaying = 0;
         D_800A8B34_demoInputIdx = 0;
         return 0x20;
     }
-    *p = D_800A8B30_demoInput[n].unk0;
-    *(u16 *)&pad->btn[0] = D_800A8B30_demoInput[n].unk4;
-    b = D_800A8B30_demoInput[n].unk4;
+    *p = D_800A8B30_demoInput[n].stick;
+    *(u16 *)&pad->btn[0] = D_800A8B30_demoInput[n].buttons;
+    b = D_800A8B30_demoInput[n].buttons;
     nb = ~(((b & 0xFF) << 8) | (b >> 8));
     D_800E53E0_pad.changed = D_800E53E0_pad.held ^ nb;
     D_800E53E0_pad.held = nb;

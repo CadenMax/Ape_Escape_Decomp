@@ -2,32 +2,32 @@
 #include "game.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s8  unkE;
+    s16 x;                              // 0x00 current position (DripsUpdate Puff.x)
+    s16 y;                              // 0x02 (Puff.y)
+    s16 z;                              // 0x04 (Puff.z)
+    s16 gy;                             // 0x06 ground height under the source; the drip lands there (Puff.gy)
+    s16 sx;                             // 0x08 start position (Puff.sx)
+    s16 sy;                             // 0x0A (Puff.sy)
+    s16 sz;                             // 0x0C (Puff.sz)
+    s8  active;                         // 0x0E 0 = waiting for timer (Puff.active)
     s8  unkF;
     s16 unk10;
     s16 unk12;
     s16 unk14;
     s16 unk16;
-    s16 unk18;
-    s16 unk1A;
+    s16 timer;                          // 0x18 frames until the next drip (Puff.timer)
+    s16 reload;                         // 0x1A timer reload (Puff.reload)
     s16 unk1C;
     s16 unk1E;
 } Dst;
 
 typedef struct {
     s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
+    s16 x;                              // 0x02 drip source position (PrimitiveOcean SndEntry.x)
+    s16 y;                              // 0x04 (SndEntry.y)
+    s16 z;                              // 0x06 (SndEntry.z)
     s16 unk8;
-    s16 unkA;
+    s16 reload;                         // 0x0A frames between drips (SndEntry.reload)
     s16 unkC;
     s16 unkE;
 } Src;
@@ -70,23 +70,23 @@ s32 Gimmick_DripsInit_8013E1E0(void) {
         D_8013F7B0_dripCount[0] = 0x20;
     }
     for (i = 0; i < D_8013F7B0_dripCount[0]; i++) {
-        D_8013F3B0_dripSources[i].unkE = 0;
-        t = items[i].unk2;
-        D_8013F3B0_dripSources[i].unk0 = t;
-        D_8013F3B0_dripSources[i].unk8 = t;
-        t = items[i].unk4;
-        D_8013F3B0_dripSources[i].unk2 = t;
-        D_8013F3B0_dripSources[i].unkA = t;
-        t = items[i].unk6;
-        D_8013F3B0_dripSources[i].unk4 = t;
-        D_8013F3B0_dripSources[i].unkC = t;
-        r = Ground_GetHeight_80043420(items[i].unk2, items[i].unk4 + 0x200, items[i].unk6);
-        D_8013F3B0_dripSources[i].unk6 = r;
-        if (r < items[i].unk4) {
-            D_8013F3B0_dripSources[i].unk6 = Ground_GetHeight_80043420(items[i].unk2, items[i].unk4 + 0x1000, items[i].unk6);
+        D_8013F3B0_dripSources[i].active = 0;
+        t = items[i].x;
+        D_8013F3B0_dripSources[i].x = t;
+        D_8013F3B0_dripSources[i].sx = t;
+        t = items[i].y;
+        D_8013F3B0_dripSources[i].y = t;
+        D_8013F3B0_dripSources[i].sy = t;
+        t = items[i].z;
+        D_8013F3B0_dripSources[i].z = t;
+        D_8013F3B0_dripSources[i].sz = t;
+        r = Ground_GetHeight_80043420(items[i].x, items[i].y + 0x200, items[i].z);
+        D_8013F3B0_dripSources[i].gy = r;
+        if (r < items[i].y) {
+            D_8013F3B0_dripSources[i].gy = Ground_GetHeight_80043420(items[i].x, items[i].y + 0x1000, items[i].z);
         }
-        D_8013F3B0_dripSources[i].unk18 = 1;
-        D_8013F3B0_dripSources[i].unk1A = items[i].unkA;
+        D_8013F3B0_dripSources[i].timer = 1;
+        D_8013F3B0_dripSources[i].reload = items[i].reload;
     }
     return 0;
 }

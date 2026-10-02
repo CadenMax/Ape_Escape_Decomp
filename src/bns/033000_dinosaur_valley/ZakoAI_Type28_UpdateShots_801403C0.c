@@ -4,11 +4,11 @@
 
 typedef struct ShotTarget {
     u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    s32 posX;                           // 0x24 position (Zako.posX offset)
+    s32 posY;                           // 0x28
+    s32 posZ;                           // 0x2C
     u8 pad30[0x30];
-    SVECTOR unk60;
+    SVECTOR dir;                        // 0x60 facing (Zako.dir offset), the shot's normalised velocity
 } ShotTarget;
 
 extern ZakoType28Shot D_801411A0_type28Shots[];
@@ -51,13 +51,13 @@ void ZakoAI_Type28_UpdateShots_801403C0(void) {
                 ZakoAI_Type28_ShotBurst_80140338(p);
                 continue;
             }
-            g->unk24 = p->x;
-            g->unk28 = p->y;
-            g->unk2C = p->z;
-            g->unk60.vx = p->vx;
-            g->unk60.vy = p->vy;
-            g->unk60.vz = p->vz;
-            func_80030200(&g->unk60, &g->unk60);
+            g->posX = p->x;
+            g->posY = p->y;
+            g->posZ = p->z;
+            g->dir.vx = p->vx;
+            g->dir.vy = p->vy;
+            g->dir.vz = p->vz;
+            func_80030200(&g->dir, &g->dir);
             ZakoAI_Type28_DrawShot_80140024(0, 3);
             owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x1E, p->x, p->y, p->z, 1, 0x203);
         }

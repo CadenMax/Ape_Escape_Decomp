@@ -3,7 +3,7 @@
 
 typedef struct Entry {
     s32 unk_00[5];
-    s32 unk_14;
+    s32 boneMats;                       // 0x14 MATRIX * (Zako.boneMats offset)
     s32 unk_18[22];
 } Entry;
 
@@ -27,8 +27,8 @@ void ZakoAI_Type28_DrawShot_8013D700(s32 idx, s32 scale) {
         scaleVec[2] = scale << 8;
         scaleVec[1] = scale << 8;
         scaleVec[0] = scale << 8;
-        Matrix_FromDir_8001486C((char *)e + 0x60, e->unk_14);
-        func_80030E80(e->unk_14, scaleVec);
+        Matrix_FromDir_8001486C((char *)e + 0x60, e->boneMats);
+        func_80030E80(e->boneMats, scaleVec);
         Model_PoseBones_800157A0(e, 3);
         Model_ProjectVerts_80016A80(e);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);

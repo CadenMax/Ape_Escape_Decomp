@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct AnimEntry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } AnimEntry;
 
 extern Zako D_800E6A20_zako[];
@@ -35,7 +35,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         e->attach1 = Zako_AllocAttachPoint_80057160(e, 6, 0x45);
         e->state = 1;
         e->anim = 4;
-        e->animFrame = ((AnimEntry *)e->animTable)[4].unk0;
+        e->animFrame = ((AnimEntry *)e->animTable)[4].start;
         e->flags.w |= 8;
     }
     ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
@@ -47,14 +47,14 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     case 1:
         if (e->anim != other->anim + 4) {
             e->anim = other->anim + 4;
-            e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;
+            e->animFrame = ((AnimEntry *)e->animTable)[e->anim].start;
         }
         if (other->animFrame == 0) {
             if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934(Zako_SpawnType_80056BE4(0x4F, 0, e->slot), e);
                 e->state = 2;
                 e->anim = 9;
-                e->animFrame = ((AnimEntry *)e->animTable)[e->anim].unk0;
+                e->animFrame = ((AnimEntry *)e->animTable)[e->anim].start;
                 Obj_PlaySE_80055424(e, 0x53);
             }
         }
@@ -62,13 +62,13 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     case 2:
         if (other->state != 1) {
             e->state = 1;
-        } else if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].unk2) {
+        } else if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].end) {
             e->state = other->state;
         } else {
             break;
         }
         e->anim = other->anim + 4;
-        e->animFrame = other->animFrame + ((AnimEntry *)e->animTable)[4].unk0;
+        e->animFrame = other->animFrame + ((AnimEntry *)e->animTable)[4].start;
         break;
     }
 }

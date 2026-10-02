@@ -7,20 +7,20 @@ typedef struct {
 
 typedef struct {
     u8 pad0[4];
-    Vec3s16 unk4;
-    u8 unkA;
+    Vec3s16 pos;                        // x, y, z
+    u8 type;                            // item type, picks the model
     u8 unkB;
     u8 padC[0xB];
-    u8 unk17;
+    u8 timer;                           // blinks while 1..45
 } Struct800BF060;
 
 typedef struct {
     u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
+    s16 x;                              // x
+    s16 y;                              // y
+    s16 z;                              // z
     u8 padA;
-    u8 unkB;
+    u8 rotY;                            // Y rotation, << 6 in the draw
 } Struct800BF360;
 
 extern Player D_800EC2A0_player;
@@ -57,15 +57,15 @@ void Items_Draw_8008442C(void) {
     i = 0x1F;
     e = D_800BF060_items;
     for (; i >= 0; i--, e++) {
-        if (e->unkA == 0) {
+        if (e->type == 0) {
             continue;
         }
-        if (e->unk17 >= 1 && e->unk17 <= 45 && !(e->unk17 & 1)) {
+        if (e->timer >= 1 && e->timer <= 45 && !(e->timer & 1)) {
             continue;
         }
         func_8002FB20(D_800E7980_viewMatrix);
         func_8002FB50(D_800E7980_viewMatrix);
-        depth = func_80031350(&e->unk4, &sxy, &sp1C, &sp1C);
+        depth = func_80031350(&e->pos, &sxy, &sp1C, &sp1C);
         if (depth > max || depth <= 0) {
             continue;
         }
@@ -81,7 +81,7 @@ void Items_Draw_8008442C(void) {
         if (sy > 0x120) {
             continue;
         }
-        switch (e->unkA) {
+        switch (e->type) {
         case 4:
             Items_DrawEnvModel_800847A8(0xD, e);
             break;
@@ -108,16 +108,16 @@ void Items_Draw_8008442C(void) {
     if (D_800B2972_coinRiseTimer != 0) {
         q = &D_800BF360_risingCoin;
         n = D_800B2972_coinRiseTimer;
-        q->unkB = n * 4;
+        q->rotY = n * 4;
         pos.x = D_800EC2A0_player.posX;
         pos.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
         pos.z = D_800EC2A0_player.posZ;
         if ((n & 7) == 0) {
             Effect_Spawn_80069918(0x104, &pos);
         }
-        q->unk4 = pos.x;
-        q->unk6 = pos.y;
-        q->unk8 = pos.z;
+        q->x = pos.x;
+        q->y = pos.y;
+        q->z = pos.z;
         Items_DrawEnvModel_800847A8(0xD, q);
         D_800B2972_coinRiseTimer--;
     }

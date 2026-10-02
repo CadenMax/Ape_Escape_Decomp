@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct StageInfo {
-    u8 unk0;
+    u8 roomCount;                       // rooms in the level
     u8 unk1[0xF];
 } StageInfo;
 
@@ -22,14 +22,14 @@ s32 Save_LevelCoins_80098090(s32 level) {
     tbl = (StageInfo *)0x80102400;
     if ((u32)(level - 0x18) < 6U) {
         start = Level_FirstRoom_8009772C(0x18);
-        total = tbl[0x18].unk0;
+        total = tbl[0x18].roomCount;
         for (i = 0x19; i < 0x1E; i++) {
-            total += tbl[i].unk0;
+            total += tbl[i].roomCount;
         }
         count = 0;
     } else {
         start = Level_FirstRoom_8009772C(level);
-        total = tbl[level].unk0;
+        total = tbl[level].roomCount;
         count = 0;
     }
     for (i = start; i < start + total; i++) {

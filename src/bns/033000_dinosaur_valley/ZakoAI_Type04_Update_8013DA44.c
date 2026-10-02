@@ -2,8 +2,8 @@
 #include "zako.h"
 
 typedef struct Entry {
-    u16 unk0;
-    u16 unk2;
+    u16 start;                          // animTable entry start frame
+    u16 end;                            // animTable entry end frame
 } Entry;
 
 extern s32 D_80141154_type04SmashPending;
@@ -54,7 +54,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         }
         break;
     case 6:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             t = -obj->dir.vx;
             t2 = -obj->dir.vz;
             obj->dir.vx = t;
@@ -64,10 +64,10 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         }
         break;
     case 2:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 3;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
         break;
     case 3:
@@ -81,9 +81,9 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_HandleHits_8013D260(obj);
         Obj_ApplyVelocity_80055510(obj);
         Zako_SpawnEffect_80057524(obj, 6, 0, 0, 0);
-        if (obj->anim == 8 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->anim == 8 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].end) {
             obj->anim = 3;
-            obj->animFrame = ((Entry *)obj->animTable)[3].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[3].start;
         }
         if (obj->countdown == 0 || --obj->countdown == 0 || Zako_IsNearPathPoint_8005848C(obj, &obj->posX, 0x32, obj->pathIdx) != 0) {
             obj->state = 5;
@@ -91,17 +91,17 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             obj->velY = 0;
             obj->velX = 0;
             obj->anim = 9;
-            obj->animFrame = ((Entry *)obj->animTable)[9].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[9].start;
         }
         break;
     case 5:
         if (obj->anim == 9) {
             ZakoAI_Type04_HandleHits_8013D260(obj);
         }
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
             if (D_80141154_type04SmashPending != 0) {
                 D_80141154_type04SmashPending = 0;
                 Obj_Countdown_800558AC(obj, 0x5A);
@@ -110,10 +110,10 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         break;
     case 8:
         ZakoAI_Type04_AttackHit_8013D468(obj);
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].unk2) {
+        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].unk0;
+            obj->animFrame = ((Entry *)obj->animTable)[0].start;
         }
         break;
     }

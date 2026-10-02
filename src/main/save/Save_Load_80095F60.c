@@ -50,8 +50,8 @@ s32 Save_Load_80095F60(void) {
     *(s32 *)D_800F51E0_gadgets.buttons = D_800E00D8_save.gadgetButtons;
     D_800F51E0_gadgets.slingAmmoFlash = D_800E00D8_save.ammo >> 8;
     D_800F51E0_gadgets.slingAmmoGuided = D_800E00D8_save.ammo;
-    D_800EC410_game.slingFlashMax = (D_800E00D8_save.unk10 >> 8) & 0xFF;
-    D_800EC410_game.slingGuidedMax = D_800E00D8_save.unk10 & 0xFF;
+    D_800EC410_game.slingFlashMax = (D_800E00D8_save.slingMaxPacked >> 8) & 0xFF;
+    D_800EC410_game.slingGuidedMax = D_800E00D8_save.slingMaxPacked & 0xFF;
     Gadget_Switch_8007ACC4((D_800E00D8_save.ammo >> 16) & 0xFF, -1);
     if (D_800E00D8_save.options & 1) {
         D_800EC410_game.stereo = 1;
