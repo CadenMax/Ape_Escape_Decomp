@@ -331,9 +331,9 @@ void Player_Update_800607E0(void) {
     sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
-        D_800EC2A0_player.onGround = 0;
+        D_800EC2A0_player.notInPit = 0;
     } else {
-        D_800EC2A0_player.onGround = 1;
+        D_800EC2A0_player.notInPit = 1;
     }
 
     if (((u32)D_800EC2A0_player.contact >> 28) == 8) {

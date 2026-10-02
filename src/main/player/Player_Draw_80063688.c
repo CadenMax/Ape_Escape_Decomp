@@ -270,7 +270,7 @@ void Player_Draw_80063688(void) {
         sc->shadowX -= u->dir.vx >> 8;
         sc->shadowZ -= u->dir.vz >> 8;
     }
-    if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->onGround != 0) {
+    if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->notInPit != 0) {
         Shadow_Draw_8001F624(&sc->shadowX, u->groundY, 0x54, *(s32 *)&u->slopeX);
     }
 }

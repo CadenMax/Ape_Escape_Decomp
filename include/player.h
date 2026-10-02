@@ -91,7 +91,9 @@ typedef struct Player {
     s32 velZ;                   // 0x128 this frame's z velocity (<< 12), as velX; moveZ = velZ / 4096
     s32 groundY;            // 0x12C ground height under Spike (Ground_HeightAt)
     s16 lastPos[3];         // 0x130 position last frame (idle test)
-    s16 onGround;           // 0x136 0/1 from Ground_HeightAt
+    s16 notInPit;           // 0x136 1, or 0 once Spike reaches the floor of a ground cell whose colFlags low nibble is 1 (the
+                            //       bottomless pit: all cookies lost, state 0x2D); stays 1 in mid-air. Gates the shadow and
+                            //       PlayerCond_OnGround (runtime evidence/exp-player-onground-pit.json, exp-player-onground-hold0-atdraw.json)
     u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8_playerArea)
     u16 prevArea;               // 0x13A last frame's area
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
