@@ -62,7 +62,10 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       noreorder fence on the one instruction
                                       between a noreorder jal/j + delay-slot
                                       block and a reorder-mode branch, which
-                                      GAS 2.6 never moved into that slot); the
+                                      GAS 2.6 never moved into that slot);
+                                      --gp (a -G8 unit) also spells out a store
+                                      to a symbol of unknown size as lui $at +
+                                      %lo, without gas 2.42's relaxation nop; the
                                       cc1 2.8.1 pipeline
   reorder-epilogue                    stdin->stdout cc1 filter for the maspsx-ep
                                       and gas-ep assembler families: the noreorder
@@ -644,6 +647,57 @@ def _no_fill_abs(out):
         i += 1
 
 
+RE_SYM_STORE = re.compile(r"^(\s*)(sw|sh|sb|swl|swr)\t(\$\w+),([A-Za-z_.$][\w.$]*)([+-]\d+)?\s*$")
+RE_SYM_DECL = re.compile(r"^\s*\.(?:extern|comm|lcomm)\s+([\w.$]+)")
+RE_SYM_DEF = re.compile(r"^([\w.$]+):")
+
+
+def _expand_gp_sym_stores(out):
+    """A -G8 unit's store to a symbol cc1 gave no `.extern` size (a large or
+    section-pinned extern) is a relaxable macro to gas 2.42: it might still be
+    one gp-relative instruction, so gas treats it as if it were and pads a
+    load-delay nop between `lwr $14,...` and `swl $14,sym`. The game's assembler
+    never did -- mini1 func_80112690's two struct copies into D_80140384 are
+    `lwr $14; lui $at; swl $14` with no nop (gas at -G0 agrees). Spelling the
+    macro out as the `lui $at,%hi` + `%lo($at)` pair it becomes anyway drops only
+    that nop. The label after it keeps the store out of a following branch's
+    delay slot: at -G8 gas never fills a slot from a relaxable macro, but it
+    would from the plain store. At -G0 gas does fill from the macro, so this is
+    -G8 only (expand-macros --gp). Symbols with a declared size or defined in
+    the unit stay macros: those are the gp-relative ones."""
+    known = set()
+    for line in out:
+        m = RE_SYM_DECL.match(line) or RE_SYM_DEF.match(line)
+        if m:
+            known.add(m.group(1))
+    reorder, at, macro, n, i = True, True, True, 0, 0
+    while i < len(out):
+        t = out[i].strip()
+        if t in (".set\treorder", ".set reorder"):
+            reorder = True
+        elif t in (".set\tnoreorder", ".set noreorder"):
+            reorder = False
+        elif t in (".set\tat", ".set at"):
+            at = True
+        elif t in (".set\tnoat", ".set noat"):
+            at = False
+        elif t in (".set\tmacro", ".set macro"):
+            macro = True
+        elif t in (".set\tnomacro", ".set nomacro"):
+            macro = False
+        m = RE_SYM_STORE.match(out[i])
+        if m and reorder and at and macro and m.group(4) not in known \
+                and not m.group(4).startswith(("$", ".")):
+            ind, op, rt, sym, off = m.groups()
+            x = sym + (off or "")
+            out[i:i + 1] = ["\t.set\tnoat", f"{ind}lui\t$at,%hi({x})",
+                            f"{ind}{op}\t{rt},%lo({x})($at)", "\t.set\tat",
+                            f".Lgpstore{n}:"]
+            n += 1
+            i += 4
+        i += 1
+
+
 # ==============================================================================
 # reorder-epilogue: the "maspsx-ep" / "gas-ep" assembler families' cc1 filter
 # ==============================================================================
@@ -930,7 +984,7 @@ def cmd_dbr_epilogue(_args):
     sys.stdout.write(dbr_epilogue(sys.stdin.read()))
 
 
-def cmd_expand_macros(_args):
+def cmd_expand_macros(args):
     out, reorder, n = [], True, 0
     div_mf = []          # (index in out, quotient register) per div expansion
     for line in sys.stdin.read().splitlines():
@@ -981,6 +1035,8 @@ def cmd_expand_macros(_args):
     _no_fill_abs(out)
     _fence_after_noreorder_jump(out)
     _fence_load_use_before_branch(out)
+    if args.gp:
+        _expand_gp_sym_stores(out)
     if image_by_key(IMAGE_KEY).get("load_nop_after_label"):
         _add_label_load_nops(out)
         _add_label_hilo_nops(out)
@@ -6813,6 +6869,8 @@ def main():
     p.set_defaults(fn=cmd_src_layout)
 
     p = sub.add_parser("expand-macros")
+    p.add_argument("--gp", action="store_true",
+                   help="a -G8 unit: spell out stores to symbols of unknown size")
     p.set_defaults(fn=cmd_expand_macros)
 
     p = sub.add_parser("reorder-epilogue")

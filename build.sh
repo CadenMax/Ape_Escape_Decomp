@@ -216,7 +216,9 @@ for src in $SRCS; do
         assembler="${assembler%-ep}"
     fi
     if [ "$assembler" = "gas" ]; then
-        $APE expand-macros < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
+        # --gp: a -G8 unit's stores to unsized symbols (ape.py _expand_gp_sym_stores)
+        gas_g=(); [ "$asflags" = "-G8" ] && gas_g=(--gp)
+        $APE expand-macros ${gas_g[@]+"${gas_g[@]}"} < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
     elif [ "$assembler" = "maspsx" ]; then
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
         # cannot see the end of (build.sh spawned as a subprocess -- which is
