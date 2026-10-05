@@ -18,10 +18,10 @@ game to build it.
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,902 | 1,467 | 432 | 1 | **99.8%** |
 | [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,180 | 2,154 | 23 | 2 | **99.9%** |
-| [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 392 | 200 | 190 | 0 | **99.4%** |
+| [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 392 | 201 | 190 | 0 | **99.7%** |
 | [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 396 | 213 | 183 | 0 | **100.0%** |
 | [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 304 | 218 | 85 | 1 | **100.0%** |
-| **whole disc** | | **5,174** | **4,252** | **913** | **4** | **99.9%** |
+| **whole disc** | | **5,174** | **4,253** | **913** | **4** | **99.9%** |
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
