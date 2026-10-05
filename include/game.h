@@ -170,7 +170,9 @@ typedef struct Game {
     s32 monkeyData;                 // 0x8248 Monkeys_InitRoom
     void *zakoData;                 // 0x824C
     void *itemData;                 // 0x8250 the room's .ITM file
-    void *soundHeader;              // 0x8254
+    void *effData;                  // 0x8254 room-file section 9 (Room_Enter): when present a list tagged ".EFF" (count, then 16-byte
+                                    //        {x, y, z, reload} points) that the drip/drop gimmick inits read; otherwise it points at the file base
+                                    //        (runtime evidence/exp-game-effdata.json)
     void *cameraData;               // 0x8258 -> D_800E6990_cameraCtl
     void *cameraTable;              // 0x825C 0x80102800
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye

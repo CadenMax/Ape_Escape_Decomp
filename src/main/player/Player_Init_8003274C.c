@@ -12,7 +12,7 @@ extern GadgetModel D_800EC120_gadgetModels[];
 extern Struct16 D_800F4CF0_itemModels[];
 extern Struct16 D_800F46F0_monkeyAttachModels[];
 extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
-extern s16 D_800F4E84_hudCookieLoss;
+extern s16 D_800F4E84_hudPanelsUnk14;
 
 extern void Player_SetIdleAnim_80032AFC(s32);
 extern void Model_BindWide_80015B50(Player *, void *);
@@ -51,7 +51,7 @@ s32 Player_Init_8003274C(void) {
     D_800EC2A0_player.dir.pad = 1;
     D_800EC2A0_player.height = 0x100;
     D_800EC2A0_player.cookies = 5;
-    D_800F4E84_hudCookieLoss = 0;
+    D_800F4E84_hudPanelsUnk14 = 0;
     D_800EC2A0_player.animSpeed = 0x1000;
     D_800EC2A0_player.moveX = 0;
     D_800EC2A0_player.moveY = 0;

@@ -57,7 +57,7 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
     u16 t;
 
     D_80141750_dripCount = 0;
-    hdr = (SndHdr *)D_800EC410_game.soundHeader;
+    hdr = (SndHdr *)D_800EC410_game.effData;
     ent = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;

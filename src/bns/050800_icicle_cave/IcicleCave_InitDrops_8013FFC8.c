@@ -58,7 +58,7 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     u16 t;
 
     D_801426E8_dripCount = 0;
-    hdr = (SndHdr *)D_800EC410_game.soundHeader;
+    hdr = (SndHdr *)D_800EC410_game.effData;
     entries = (SndEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;

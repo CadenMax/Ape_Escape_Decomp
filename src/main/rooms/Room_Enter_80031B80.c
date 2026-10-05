@@ -215,7 +215,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.zakoData = base + tbl[7];
     D_800EC410_game.itemData = base + tbl[6];
     D_800EC410_game.cameraData = base + tbl[5];
-    D_800EC410_game.soundHeader = base + tbl[9];
+    D_800EC410_game.effData = base + tbl[9];
     D_800EC410_game.monkeyData = (s32)(base + tbl[8]);
     if (Sound_RoomSwapsBGM_80086FD8(level, (s16)old) != 0) {
         dst = (u32 *)D_800EC410_game.bgmSeq;

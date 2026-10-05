@@ -61,7 +61,7 @@ s32 Gimmick_DripsInit_8013D000(Actor *actor) {
     s16 tmp;
 
     D_801418F0_dripCount = 0;
-    hdr = D_800EC410_game.soundHeader;
+    hdr = D_800EC410_game.effData;
     ent = hdr->items;
     if ((hdr->magic != 0x452E) || (hdr->unk2 != 0x46)) {
         return 1;

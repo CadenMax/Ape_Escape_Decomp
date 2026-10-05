@@ -48,7 +48,7 @@ extern u8 D_8013F7B0_dripCount[1];
 extern Dst D_8013F3B0_dripSources[];
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 
-// The list comes through Game.soundHeader (0x8254), so that field's name is too narrow. Here it holds a ".EF" list of up to 32 drip sources.
+// The list comes through Game.effData (0x8254). Here it holds a ".EF" list of up to 32 drip sources.
 s32 Gimmick_DripsInit_8013E1E0(void) {
     Hdr *hdr;
     Src *items;
@@ -56,7 +56,7 @@ s32 Gimmick_DripsInit_8013E1E0(void) {
     s16 r;
     s16 t;
 
-    hdr = D_800EC410_game.soundHeader;
+    hdr = D_800EC410_game.effData;
     D_8013F7B0_dripCount[0] = 0;
     items = hdr->items;
     if (hdr->magic != 0x452E) {

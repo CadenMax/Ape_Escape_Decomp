@@ -432,7 +432,7 @@ skip:
         func_800300D0(&mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
         func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
-    D_800B4DC8_curMonkey->prevDir = D_800B4DC8_curMonkey->dir;
+    D_800B4DC8_curMonkey->unk3C = D_800B4DC8_curMonkey->dir;
     if (((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) && D_800B4DC8_curMonkey->popStep <= 0) {
         D_800B4DC8_curMonkey->popStep++;
     } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) && Monkey_TargetNear_800361D4()) {
