@@ -1,0 +1,1260 @@
+// Notes: several D_8014xxxx symbols are declared as small objects with section(".data") because
+// the target uses non-split la / lui-load macros for them (D_8014034C and D_801404E8 now too);
+// abs() is the builtin (abssi2 pattern); empty do/while(0) blocks are scheduler barriers.
+// Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
+// at loop depth 2, which reorders local/global register allocation priorities.
+#include "ctx.h"
+#include "skiracer.h"
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+} Pair;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    s16 unk22;
+    s16 unk24;
+    s16 unk26;
+    s16 unk28;
+    s16 unk2A;
+    s16 unk2C;
+    s16 unk2E;
+    s16 unk30;
+    s16 pad32;
+} Rec;
+
+typedef struct {
+    s16 x;
+    s16 z;
+    s16 dx;
+    s16 dz;
+    s16 len;
+    s16 pad;
+} Seg;
+
+extern u8 *D_800BCE10_ot2Alloc;
+extern s16 D_800BCE2C_activePad;
+extern s16 D_800BCE3C;
+extern s16 D_800BCE48_player1Char;
+extern u16 D_800BCE7E_sameCharMode;
+extern s16 D_800BCE9E;
+extern s16 D_800BCEAA_raceFrame;
+extern s16 D_800BCEAC;
+extern u16 D_800BCEB8_leftStickX[2];
+extern u16 D_800BCEBC_leftStickY[2];
+extern u16 D_800BCEC0_raceFlags;
+extern u16 D_800BCECC_rightStickX[2];
+extern u16 D_800BCED0_rightStickY[2];
+extern u16 D_800BCED4_options;
+extern s16 D_800BCF02_course;
+extern s16 D_8013906C_sinTable[];
+extern u8 D_801398C8[];
+extern u8 D_801398D4[];
+extern u8 D_801398E0[];
+extern u8 D_801398F0[];
+extern s16 D_8014034C[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+extern Pair D_80140384 __attribute__((section(".data")));
+extern s16 D_80140470 __attribute__((section(".data")));
+extern Seg *D_80140474 __attribute__((section(".data")));
+extern s16 D_80140478 __attribute__((section(".data")));
+extern s16 D_8014047A __attribute__((section(".data")));
+extern s16 D_80140484 __attribute__((section(".data")));
+extern s16 D_80140486 __attribute__((section(".data")));
+extern u16 D_801404D8[];
+extern u16 D_801404E8[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+extern u16 D_801404FC[];
+extern s16 D_8014050A __attribute__((section(".data")));
+extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
+extern s8 D_8015F240_heightMap[];
+extern Rec D_80173980[];
+extern Pair D_80179BB8_racerTimes[];
+extern Pair D_80179C18_record2Times[];
+extern Pair D_80179C38_record3Times[];
+extern s16 D_80179D38_rankOrder[];
+extern s16 D_80179D58_gridOrder[];
+extern Pair D_80179D68_record1Times[];
+
+extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
+extern void Ski_ShowBanner_8010A25C(u8 *, s32, s16);
+extern void Ski_CpuSteer_8010EA44(SkiRacer *, s16);
+extern void Ski_PlayRacerSE_8010EE00(SkiRacer *, s16);
+extern s32 Ski_CollideWalls_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
+extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern void Ski_PlayPlayerSE_8011E8FC(s16, s16);
+extern s16 Ski_CompareTime_8011ED9C(Pair *, Pair *);
+extern s32 Ski_Dist2D_8011EDE0(s32, s32);
+extern int abs(int);
+extern s16 Ski_Rand_8011EF80(void);
+extern void Ski_AddRumbleLarge_80123688(s16, s16);
+extern void Ski_AddRumbleSmall_801236C8(s16, s16);
+
+#define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
+#define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]
+
+static inline void rumble_large(SkiRacer *o, s16 pad, s16 v) {
+    if (!(o->flags & 0x100)) {
+        Ski_AddRumbleLarge_80123688(pad, v);
+    }
+}
+
+static inline void rumble_small(SkiRacer *o, s16 pad, s16 v) {
+    if (!(o->flags & 0x100)) {
+        Ski_AddRumbleSmall_801236C8(pad, v);
+    }
+}
+
+void func_80112690(SkiRacer *o, s16 id) {
+    s16 out[4];
+    s16 two;
+    s16 sx;
+    s16 sy;
+    s16 rx;
+    s16 ry;
+    s16 m;
+    s16 a0;
+    s16 a1;
+    s16 d;
+    s32 fz;
+    s32 gx;
+    s32 gz;
+    s32 fwd;
+    s32 acc;
+    s32 q_1;
+    s32 r1;
+    s32 k;
+    s32 k1;
+    s32 sn;
+    s32 cs;
+    s32 h00;
+    s32 h01;
+    s32 h10;
+    s32 h11;
+    s32 oldv;
+    s16 seg;
+    s16 cnt;
+    s16 hit;
+    Rec *r;
+    Seg *sg;
+    s16 px;
+    s16 pz;
+    s32 cr;
+    s16 lap;
+    s16 mid;
+    s16 th;
+    s16 v40;
+    s16 v48;
+    s32 s50;
+    s32 s54;
+    s32 half;
+    s32 ground;
+    s32 fx;
+    s32 ox;
+    s32 oz;
+    s16 pl;
+    s16 pad;
+    s16 a;
+
+    if (!(D_800BCEC0_raceFlags & 0x400)) {
+        pl = 0;
+        if (id != D_800BCE48_player1Char) {
+            pl = -1;
+        }
+        pad = pl;
+        if (pl == 0) {
+            pad = D_800BCE2C_activePad;
+        }
+        two = 0;
+    } else {
+        pl = -1;
+        if (id == D_80179D58_gridOrder[0]) {
+            pl = 0;
+        }
+        if (id == D_80179D58_gridOrder[1]) {
+            pl = 1;
+        }
+        two = D_80179D38_rankOrder[0] != id;
+        pad = pl;
+    }
+    half = (o->angle0 + o->angle1) / 2;
+    ox = o->x;
+    oz = o->z;
+    if ((D_800BCEC0_raceFlags & 0x50) && pl >= 0) {
+        if (D_800BCEC0_raceFlags & 0x40) {
+            s16 p;
+
+            if (!(D_800BCEC0_raceFlags & 0x400)) {
+                p = D_800BCE2C_activePad;
+            } else {
+                p = pl;
+            }
+            sx = -D_800BCEB8_leftStickX[p];
+            sy = -D_800BCEBC_leftStickY[p];
+            rx = -D_800BCECC_rightStickX[p];
+            ry = -D_800BCED0_rightStickY[p];
+            if (!(D_800BCEC0_raceFlags & 0x480) && D_800BCEAC < 0x2C00) {
+                { s32 i = D_800BCEAC * 4; D_800BCE10_ot2Alloc[i] = sx; }
+                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 1] = sy;
+                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 2] = rx;
+                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 3] = ry;
+                D_800BCE9E = ++D_800BCEAC;
+            }
+        } else if (D_800BCEAC < D_800BCE9E) {
+            { s32 i = D_800BCEAC * 4; sx = (s8)D_800BCE10_ot2Alloc[i]; }
+            sy = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 1];
+            rx = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 2];
+            ry = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 3];
+            D_800BCEAC++;
+        } else {
+            sx = sy = rx = ry = 0;
+        }
+        m = Ski_Dist2D_8011EDE0(sx, sy) - 0x20;
+        if (m < 0) {
+            m = 0;
+        }
+        if (m >= 0x40) {
+            m = 0x40;
+        }
+        if (sy < 0) {
+            o->push0 = 0;
+        } else if (sy < 0x10) {
+            o->push0 = (m * sy) >> 4;
+        } else {
+            o->push0 = m;
+        }
+        m = Ski_Dist2D_8011EDE0(rx, ry) - 0x20;
+        if (m < 0) {
+            m = 0;
+        }
+        if (m >= 0x40) {
+            m = 0x40;
+        }
+        if (ry < 0) {
+            o->push1 = 0;
+        } else if (ry < 0x10) {
+            o->push1 = (m * ry) >> 4;
+        } else {
+            o->push1 = m;
+        }
+        m = Ski_Dist2D_8011EDE0(sx, sy);
+        if (sy < 0) {
+            a = (s16)Ski_Atan2_8011DD7C(sx, sy) >> 2;
+        } else {
+            a = (s16)Ski_Atan2_8011DD7C(sx, -sy) >> 2;
+        }
+        if (a & 0x200) {
+            a |= 0xFE00;
+        } else {
+            a &= 0x1FF;
+        }
+        if (m < 0x20) {
+            m -= 0x10;
+            if (m < 0) {
+                m = 0;
+            }
+            a = a * m / 16;
+        }
+        a0 = a;
+        m = Ski_Dist2D_8011EDE0(rx, ry);
+        if (ry < 0) {
+            a = (s16)Ski_Atan2_8011DD7C(rx, ry) >> 2;
+        } else {
+            a = (s16)Ski_Atan2_8011DD7C(rx, -ry) >> 2;
+        }
+        if (a & 0x200) {
+            a |= 0xFE00;
+        } else {
+            a &= 0x1FF;
+        }
+        if (m < 0x20) {
+            m -= 0x10;
+            if (m < 0) {
+                m = 0;
+            }
+            a = a * m / 16;
+        }
+        a1 = a;
+        if (a0 & 0x200) {
+            a0 |= 0xFE00;
+        } else {
+            a0 &= 0x1FF;
+        }
+        if (a1 & 0x200) {
+            a1 |= 0xFE00;
+        } else {
+            a1 &= 0x1FF;
+        }
+        d = a1 - a0;
+        if (d >= 0) {
+            if (d < 0x41) {
+                m = 0x80 - d * 2;
+                a0 = o->angle1 = (a0 + a1) / 2;
+            } else {
+                a0 += 0x20;
+                a1 -= 0x20;
+                m = a1 - a0;
+                if (m >= 0x180) {
+                    m = 0x180;
+                }
+            }
+        } else {
+            if (d >= -0x40) {
+                s32 t_2;
+
+                m = 0x80 - d * 2;
+                t_2 = -d;
+                a0 -= t_2 / 4;
+                a1 += t_2 / 4;
+            } else {
+                a0 -= 0x10;
+                a1 += 0x10;
+                m = (a0 - a1 - 0x20) / 2 + 0x100;
+                if (m >= 0x180) {
+                    m = 0x180;
+                }
+            }
+        }
+        if (m < o->unk2C) {
+            { s16 t = o->unk2C - 8; o->unk2C = t + (m - o->unk2C) / 8; }
+            if (o->unk2C < m) {
+                o->unk2C = m;
+            }
+        } else {
+            { s16 t = o->unk2C + 8; o->unk2C = t + (m - o->unk2C) / 8; }
+            if (m < o->unk2C) {
+                o->unk2C = m;
+            }
+        }
+        {
+            s32 t_4 = (a0 - o->angle0) / 4;
+
+            if (t_4 != 0) {
+                o->angle0 += t_4;
+            } else {
+                o->angle0 = a0;
+            }
+        }
+        {
+            s32 t_5 = (a1 - o->angle1) / 4;
+
+            if (t_5 != 0) {
+                o->angle1 += t_5;
+            } else {
+                o->angle1 = a1;
+            }
+        }
+    } else {
+        Ski_CpuSteer_8010EA44(o, id);
+    }
+    if (D_8014050A != 0) {
+        o->push1 = 0;
+        o->push0 = 0;
+    }
+    if (o->wallHitTimer >= 0x1F) {
+        s16 f_3 = 0x48 - o->wallHitTimer;
+
+        if (f_3 < 0) {
+            f_3 = 0;
+        }
+        if (f_3 >= 0x21) {
+            f_3 = 0x20;
+        }
+        o->push0 = (o->push0 * f_3) >> 5;
+        o->push1 = (o->push1 * f_3) >> 5;
+    }
+    v40 = o->push0;
+    v48 = o->push1;
+    if (o->unk30 & 0x8000) {
+        v40 += v40 * (o->unk30 & 0x7FFF) / 512;
+        v48 += v48 * (o->unk30 & 0x7FFF) / 512;
+        if (two) {
+            v40 += v40 >> 4;
+            v48 += v48 >> 4;
+        }
+    } else if (two) {
+        v40 += v40 >> 2;
+        v48 += v48 >> 2;
+    }
+    o->angleSmooth0 += (o->angle0 - o->angleSmooth0) >> 2;
+    o->angleSmooth1 += (o->angle1 - o->angleSmooth1) >> 2;
+    a0 = o->angleSmooth0;
+    a1 = o->angleSmooth1;
+    if (a0 & 0x200) {
+        a0 |= 0xFE00;
+    } else {
+        a0 &= 0x1FF;
+    }
+    if (a1 & 0x200) {
+        a1 |= 0xFE00;
+    } else {
+        a1 &= 0x1FF;
+    }
+    mid = (a0 + a1) / 2;
+    if (o->push0 + o->push1 >= 0x20 && o->unk2C < 0x90) {
+        o->unk2E += (0x90 - o->unk2C) >> 1;
+    }
+    o->unk2E -= o->unk2E >> 6;
+    if (o->unk2E >= 0xC80 && o->push0 >= 0x31 && o->push1 >= 0x31 && o->wallHitTimer == 0) {
+        o->unk30 += 3;
+        if ((o->unk30 & 0x7FFF) >= 0x100) {
+            if (!(o->unk30 & 0x8000)) {
+                o->unk32 = 0x200;
+                if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+                    rumble_large(o, pad, 0x400);
+                    rumble_small(o, pad, 0x200);
+                }
+                Ski_PlayRacerSE_8010EE00(o, 0x13);
+            }
+            o->unk30 = 0x8100;
+            if (o->unk32 < 0x100 && (Ski_Rand_8011EF80() & 0xFF) < 0x40) {
+                o->unk32 = 0x100;
+            }
+        }
+    } else {
+        if (o->wallHitTimer != 0) {
+            o->unk30 -= 0xE;
+        }
+        o->unk30 -= 2;
+        if ((o->unk30 & 0x7FFF) >= 0x7001) {
+            o->unk30 = 0;
+        }
+    }
+    if (o->unk32 != 0) {
+        o->unk32 -= 0x10;
+        if (o->unk32 < 0) {
+            o->unk32 = 0;
+        }
+    }
+    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0 && o->unk32 != 0) {
+        rumble_large(o, pad, (o->unk32 >> 5) + 0x10);
+        rumble_small(o, pad, (o->unk32 >> 3) + 0x30);
+    }
+    th = o->heading >> 8;
+    sn = SIN(th - a0);
+    cs = COS(th - a0);
+    acc = 0;
+    fwd = (sn * o->velX + cs * o->velZ) / 0x40000;
+    m = (o->unk2C >> 2) + 0x18;
+    if (m < 0x28) {
+        m = 0x28;
+    }
+    if (m >= 0x38) {
+        m = 0x38;
+    }
+    if (v40 != 0) {
+        if (fwd >= 0x100) {
+            s32 t_6 = v40 * 0x1C;
+
+            a = t_6 * m / 512;
+        } else {
+            a = v40 * ((0x5C - fwd / 4) * m) / 512;
+        }
+        if (fwd < a) {
+            acc += a - fwd;
+            fx = sn * (a - fwd) / 2048;
+            o->velX += fx;
+            fz = cs * (a - fwd) / 2048;
+            o->velZ += fz;
+        } else {
+            fz = 0;
+            fx = 0;
+        }
+    } else {
+        fz = 0;
+        fx = 0;
+    }
+    {
+        sn = SIN(th - a1);
+        cs = COS(th - a1);
+        if (v48 != 0) {
+            if (fwd >= 0x100) {
+                s32 t_3 = v48 * 0x1C;
+
+            a = t_3 * m / 512;
+            } else {
+                a = v48 * ((0x5C - fwd / 4) * m) / 512;
+            }
+            if (fwd < a) {
+                acc += a - fwd;
+                gx = sn * (a - fwd) / 2048;
+                o->velX += gx;
+                gz = cs * (a - fwd) / 2048;
+                o->velZ += gz;
+            } else {
+                gz = 0;
+                gx = 0;
+            }
+        } else {
+            gz = 0;
+            gx = 0;
+        }
+    }
+    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+        if (acc >= 0x1F5 && !(o->unk30 & 0x8000)) {
+            if (!(o->unk74 & 0x8000)) {
+                o->unk74 = 0x8000;
+            }
+            if (o->unk74 < -0x7FA6) {
+
+                o->unk74++;
+                if (acc >= 0x2BD) {
+                    acc = 0x2BC;
+                }
+                rumble_large(o, pad, ((acc - 0x1F4) >> 6) + 8);
+                rumble_small(o, pad, ((acc - 0x1F4) >> 5) + 0x20);
+            }
+        } else if (o->unk74 & 0x8000) {
+            o->unk74 = 0;
+        }
+        o->flags &= ~0x100;
+        if (v40 + v48 < 0x10) {
+            if (o->unk74 & 0x8000) {
+                o->unk74 = 0;
+            }
+            if (o->unk74 < 0xFA) {
+                o->unk74++;
+            } else {
+                o->flags |= 0x100;
+            }
+        } else if (!(o->unk74 & 0x8000)) {
+            o->unk74 = 0;
+        }
+    }
+    {
+        s32 vx_2 = o->velX;
+        s32 vz = o->velZ;
+        s32 q0z;
+        s32 q0x;
+        s32 e0;
+        s32 e1;
+
+        // fwd is reused for the projected speed: its long-lived pseudo keeps p0 out of a0
+        sn = SIN(th - a0);
+        cs = COS(th - a0);
+        fwd = (sn * vx_2 + cs * vz) / 1024;
+        s50 = (cs * vx_2 - sn * vz) / 1024;
+        q0x = sn * fwd / 1024;
+        q0z = cs * fwd / 1024;
+        sn = SIN(th - a1);
+        cs = COS(th - a1);
+        fwd = (sn * vx_2 + cs * vz) / 1024;
+        s54 = (cs * vx_2 - sn * vz) / 1024;
+        e1 = sn * fwd / 1024;
+        e0 = cs * fwd / 1024;
+        sn = q0x + e1;
+        cs = q0z + e0;
+        if (o->flags & 1) {
+            s16 lv;
+
+            m = a0;
+            if (a0 < 0) {
+                m = -m;
+            }
+            m -= 0x40;
+            if (m < 0) {
+                m = 0;
+            }
+            a = a1;
+            if (a1 < 0) {
+                a = -a1;
+            }
+            a -= 0x40;
+            if (a < 0) {
+                a = 0;
+            }
+            m = (m + a) / 18 + 0x48;
+            if (m <= 0) {
+                m = 1;
+            }
+            lv = 0x140 - ((o->unk38 - o->y) >> 7);
+            o->velX -= sn / ((o->unk2E >> 1) + 0x64) + (o->velX * 2 - sn) / m;
+            o->velZ -= cs / ((o->unk2E >> 1) + 0x64) + (o->velZ * 2 - cs) / m;
+            if (lv < 0x100) {
+                if (lv < 0xE0) {
+                    lv = 0xE0;
+                }
+                o->velX = o->velX * lv / 256;
+                o->velZ = o->velZ * lv / 256;
+            }
+        } else {
+            s54 = 0;
+            s50 = 0;
+        }
+    }
+    sn = SIN(th - mid);
+    cs = COS(th - mid);
+    cr = (sn * o->velX + cs * o->velZ) / 1024;
+    if (o->velX >= 0) {
+        if (--o->velX < 0) {
+            o->velX = 0;
+        }
+    } else {
+        if (++o->velX >= 0) {
+            o->velX = 0;
+        }
+    }
+    if (o->velZ >= 0) {
+        if (--o->velZ < 0) {
+            o->velZ = 0;
+        }
+    } else {
+        if (++o->velZ >= 0) {
+            o->velZ = 0;
+        }
+    }
+    if (s50 >= 0) {
+        s50 -= 0x1000;
+        if (s50 < 0) {
+            s50 = 0;
+        }
+    } else {
+        s50 += 0x1000;
+        if (s50 > 0) {
+            s50 = 0;
+        }
+    }
+    if (s54 >= 0) {
+        s54 -= 0x1000;
+        if (s54 < 0) {
+            s54 = 0;
+        }
+    } else {
+        s54 += 0x1000;
+        if (s54 > 0) {
+            s54 = 0;
+        }
+    }
+    o->unk48 += ((s50 + s54) >> 4) - (o->unk48 >> 3);
+    if (o->unk48 < -0x2000) {
+        o->unk48 = -0x2000;
+    }
+    if (o->unk48 >= 0x2001) {
+        o->unk48 = 0x2000;
+    }
+    if (cr < 0) {
+        cr = -cr;
+    }
+    if (pl >= 0) {
+        if (D_8014050A == 0) {
+            D_8014034C[pl] = (u32)(cr * 0x1B) >> 13;
+        } else {
+            D_8014034C[pl] = 0;
+        }
+    }
+    {
+        a = (s50 + s54) / 32;
+        if (a < 0) {
+            a = -a;
+        }
+        a = 0x300 - (a - (a >> 3));
+        if (a < 0x10) {
+            a = 0x10;
+        }
+        if (a >= 0x200) {
+            a = 0x200;
+        }
+        cr = cr * a / 256;
+    }
+    {
+
+        m = -Ski_Atan2_8011DD7C(SIN((o->heading >> 8) - 0x100) + (fx - gx), SIN(o->heading >> 8) + (fz - gz)) - (s16)((o->heading >> 6) + 0x400);
+        if (m & 0x800) {
+            m |= 0xF000;
+        } else {
+            m &= 0xFFF;
+        }
+        m = m * Ski_Dist2D_8011EDE0(gx - fx, gz - fz) * (o->unk2C + 0x100) / 0x4000;
+        if (m >= 0x1001) {
+            m = 0x1000;
+        }
+        if (m < -0x1000) {
+            m = -0x1000;
+        }
+        if (o->flags & 1) {
+            s32 old = o->heading - (half << 5);
+
+            if (D_8014050A == 0) {
+                o->heading += -(mid * cr * 6 / 5) / 4096 + m * 6 / 5;
+            }
+            o->headingVel = o->heading - (o->angle0 + o->angle1) * 16 - old;
+        } else {
+            o->headingVel += (m - o->headingVel) / 32;
+            if (o->headingVel >= 0) {
+                o->headingVel -= 2;
+                if (o->headingVel < 0) {
+                    o->headingVel = 0;
+                }
+            } else {
+                o->headingVel += 2;
+                if (o->headingVel >= 0) {
+                    o->headingVel = 0;
+                }
+            }
+            if (D_8014050A == 0) {
+                o->heading += o->headingVel * 6 / 5;
+            }
+        }
+    }
+    {
+        s32 cx = ((o->x / 1024) >> 7) + 0x80;
+        s32 cz = ((o->z / 1024) >> 7) + 0x80;
+
+        h00 = D_8015F240_heightMap[((cx) & 0xFF) + (((cz) & 0xFF) << 8)] * 3;
+        h01 = D_8015F240_heightMap[((cx + 1) & 0xFF) + (((cz) & 0xFF) << 8)] * 3;
+        h10 = D_8015F240_heightMap[((cx) & 0xFF) + (((cz + 1) & 0xFF) << 8)] * 3;
+        h11 = D_8015F240_heightMap[((cx + 1) & 0xFF) + (((cz + 1) & 0xFF) << 8)] * 3;
+        if (o->flags & 1) {
+            o->velX += (h01 - h00) + (h11 - h10);
+            o->velZ += (h10 - h00) + (h11 - h01);
+        }
+        k = (o->x / 1024) & 0x7F;
+        cz = (o->z / 1024) & 0x7F;
+        q_1 = h00 * 0x80 + (h01 - h00) * k;
+        r1 = h10 * 0x80 + (h11 - h10) * k;
+        ground = ((q_1 << 7) + (r1 - q_1) * cz) >> 6;
+        oldv = o->unk3C;
+        if (o->y + o->velY - ground >= -0xBF) {
+            if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
+                rumble_large(o, pad, (o->velY + 0x400) >> 4);
+            }
+            o->velY = ground - o->y + 0x100;
+            if (o->velY < -0x800) {
+                o->velY = -0x800;
+            }
+            o->y = ground;
+            o->flags |= 1;
+            o->unk3C += -(o->unk3C >> 3) + ((o->y - o->unk38) >> 4);
+        } else {
+            o->y += o->velY * 6 / 5;
+            o->velY += 0xC0;
+            if (o->velY >= 0x1333) {
+                o->velY = 0x1333;
+            }
+            oldv = o->unk3C += -(o->unk3C >> 2) + ((o->y - o->unk38) >> 3);
+            o->flags &= ~1;
+        }
+    }
+    o->unk38 += o->unk3C;
+    if (o->unk38 < o->y - 0x2000) {
+        o->unk38 = o->y - 0x2000;
+    }
+    if (o->y + 0x2000 < o->unk38) {
+        o->unk38 = o->y + 0x2000;
+    }
+    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+        s16 t_9;
+
+        k1 = o->unk3C - oldv;
+        if (k1 < 0) {
+            k1 = -k1;
+        }
+        t_9 = k1;
+        if (t_9 >= 0x20) {
+            rumble_large(o, pad, (t_9 - 0x10) >> 1);
+        }
+    }
+    {
+        s32 dv;
+
+        if (o->flags & 1) {
+            s16 t_7;
+            s32 v;
+
+            t_7 = (o->heading >> 8) - a0;
+            k = (SIN(t_7) >> 4) + 0x80;
+            q_1 = h00 * 0x100 + (h01 - h00) * k;
+            v = (COS(t_7) >> 4) + 0x80;
+            r1 = h10 * 0x100 + (h11 - h10) * k;
+            o->unk40 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->unk40 >> 3;
+            t_7 = (o->heading >> 8) - a1;
+            k = (SIN(t_7) >> 4) + 0x80;
+            q_1 = h00 * 0x100 + (h01 - h00) * k;
+            v = (COS(t_7) >> 4) + 0x80;
+            r1 = h10 * 0x100 + (h11 - h10) * k;
+            o->unk42 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->unk42 >> 3;
+            t_7 = (o->heading >> 8) + 0x100;
+            k = (SIN(t_7) >> 4) + 0x80;
+            q_1 = h00 * 0x100 + (h01 - h00) * k;
+            v = (COS(t_7) >> 4) + 0x80;
+            r1 = h10 * 0x100 + (h11 - h10) * k;
+            o->unk44 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->unk44 >> 3;
+            t_7 = o->heading >> 8;
+            k = (SIN(t_7) >> 4) + 0x80;
+            q_1 = h00 * 0x100 + (h01 - h00) * k;
+            v = (COS(t_7) >> 4) + 0x80;
+            r1 = h10 * 0x100 + (h11 - h10) * k;
+            dv = Ski_Dist2D_8011EDE0((s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) >> 1, 0x100);
+        } else {
+            s32 t;
+
+            t = 0x100; // set before dv so t (not dv) is the CSE-canonical copy
+            o->unk40 += (t - o->unk40) >> 4;
+            o->unk42 += (t - o->unk42) >> 4;
+            dv = t;
+            o->unk44 -= o->unk44 >> 3;
+        }
+        if (D_8014050A == 0) {
+            dv *= 5;
+            o->x += o->velX * 0x600 / dv;
+            o->z += o->velZ * 0x600 / dv;
+            if (o->x < -0x1000000) {
+                o->x = -0x1000000;
+            }
+            if (o->x > 0x1000000) {
+                o->x = 0x1000000;
+            }
+            if (o->z < -0x1000000) {
+                o->z = -0x1000000;
+            }
+            if (o->z > 0x1000000) {
+                o->z = 0x1000000;
+            }
+        }
+    }
+    do {
+    } while (0); // scheduler barrier
+    if (o->wallHitTimer != 0) {
+        o->wallHitTimer--;
+    }
+    if (o->wallHitTimer < 0x3D) {
+        hit = 0;
+        if (Ski_Dist2D_8011EDE0(o->velX, o->velZ) > 0x7FFF) {
+            hit = Ski_CollideWalls_80116070((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
+        }
+        if (hit != 0 || (s16)Ski_CollideWalls_80116070(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
+            s32 n_1 = (o->velX * out[1] - o->velZ * out[0]) >> 12;
+            s32 nx = (out[1] * n_1) >> 12;
+            s32 nz = (-out[0] * n_1) >> 12;
+
+            o->velX = -nx / 4 + (o->velX - nx) * 6 / 16;
+            o->velZ = -nz / 4 + (o->velZ - nz) * 6 / 16;
+            if ((o->flags & 1) && o->velY < 0x100) {
+                o->velY = 0x200 - o->velY;
+            }
+            if (n_1 >= 0) {
+                o->velX -= out[1] / 2;
+                o->velZ += out[0] / 2;
+            } else {
+                o->velX += out[1] / 2;
+                o->velZ -= out[0] / 2;
+            }
+            o->x = out[2] << 10;
+            o->z = out[3] << 10;
+            do {
+            } while (0); // scheduler barrier
+            if (o->wallHitTimer < 0x30) {
+                Ski_PlayRacerSE_8010EE00(o, 0x11);
+                if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+                    n_1 = abs(n_1);
+                    rumble_large(o, pad, (n_1 >> 5) + 0x200);
+                    rumble_small(o, pad, (n_1 >> 4) + 0x400);
+                }
+            }
+            o->wallHitTimer = 0x40;
+        }
+    }
+    r = &D_80173980[id];
+    r->unk0 = o->x;
+    r->unk4 = o->z;
+    r->unk8 = o->y * 4;
+    r->unkC = ground * 4;
+    r->unk10 = o->unk38 - o->y;
+    r->unk14 = o->heading / 256;
+    r->unk16 = o->unk2C + 0x60;
+    r->unk18 = a0;
+    r->unk1A = a1;
+    r->unk1C = (o->angle0 + o->angle1) / 2;
+    r->unk1E = v40;
+    r->unk20 = v48;
+    r->unk22 = o->flags;
+    r->unk24 = o->unk40;
+    r->unk26 = o->unk42;
+    r->unk28 = o->unk44;
+    r->unk2A = o->unk48;
+    r->unk2C = s50;
+    r->unk2E = s54;
+    {
+        if (o->unk30 < 0) {
+            m = ((o->unk30 & 0x7FFF) / 2) - o->unk32 + 0x80;
+        } else {
+            m = o->unk30 * 2 - o->unk32 + 0x80;
+        }
+        if (m >= 0x100) {
+            m = 0xFF;
+        }
+        if (m < 0) {
+            m = 0;
+        }
+        r->unk30 = m;
+    }
+    seg = o->node;
+    px = o->x >> 10;
+    pz = o->z >> 10;
+    cnt = seg + 1;
+    if (cnt >= D_80140470) {
+        cnt = 0;
+    }
+    sg = &D_80140474[cnt];
+    if ((px - sg->x) * sg->dz - (pz - sg->z) * sg->dx >= 0) {
+        o->node = cnt;
+    }
+    sg = &D_80140474[o->node];
+    k = (px - sg->x) * sg->dz - (pz - sg->z) * sg->dx;
+    if (k < 0) {
+        o->node--;
+        if (o->node < 0) {
+            o->node = D_80140470 - 1;
+        }
+        sg = &D_80140474[o->node];
+        k = (px - sg->x) * sg->dz - (pz - sg->z) * sg->dx;
+    }
+    o->gateDist = k >> 10;
+    if ((D_800BCEC0_raceFlags & 0x40) && pl >= 0) {
+        if (SIN(o->heading >> 8) * sg->dz - cs * sg->dx < 0) {
+            o->wrongWayTimer++;
+            if (o->wrongWayTimer >= 0x79) {
+                if (!(o->flags & 0x6000)) {
+                    Ski_ShowMessage_80101A6C(pl, D_801398C8, 0x40, 2);
+                }
+                o->wrongWayTimer = 0x38;
+            }
+            if (!(o->flags & 0x6000) && (o->wrongWayTimer == 0x78 || o->wrongWayTimer == 0x68)) {
+                Ski_PlayPlayerSE_8011E8FC(pl, 7);
+            }
+        } else {
+            o->wrongWayTimer -= 0xA;
+            if (o->wrongWayTimer < 0) {
+                o->wrongWayTimer = 0;
+            }
+        }
+    } else {
+        o->wrongWayTimer = 0;
+    }
+    fwd = ((px - sg->x) * sg->dx + (pz - sg->z) * sg->dz) >> 12;
+    if (fwd < 0 || sg->len < fwd) {
+        if (o->nodeSearchOfs == 0) {
+            o->nodeSearchOfs = 1;
+            o->flags |= 0x200;
+        }
+    } else {
+        o->nodeSearchOfs = 0;
+    }
+    if (o->nodeSearchOfs != 0) {
+        s16 n_2 = o->node + o->nodeSearchOfs;
+
+        if ((u16)n_2 < D_80140470) {
+            Seg *q_2 = &D_80140474[n_2];
+
+            fwd = ((px - q_2->x) * q_2->dx + (pz - q_2->z) * q_2->dz) >> 12;
+            if (fwd >= 0 && q_2->len >= fwd) {
+                s32 c = (px - q_2->x) * q_2->dz - (pz - q_2->z) * q_2->dx;
+
+                if (c >= 0) {
+                    s16 nn = n_2 + 1;
+
+                    if (nn >= D_80140470) {
+                        nn = 0;
+                    }
+                    {
+                    Seg *t;
+                    s32 i;
+
+                    do {
+                        i = nn;
+                    } while (0); // ref weight: index sext outranks the pointer chain
+                    t = &D_80140474[i];
+                    if ((px - t->x) * t->dz - (pz - t->z) * t->dx < 0) {
+                        o->node = n_2;
+                        o->gateDist = c >> 10;
+                        o->nodeSearchOfs = 0;
+                    }
+                    }
+                }
+            }
+        }
+        if (o->nodeSearchOfs != 0) {
+            s16 f_2 = (u16)(o->node + o->nodeSearchOfs) >= D_80140470;
+
+            if (o->nodeSearchOfs >= 0) {
+                o->nodeSearchOfs = -o->nodeSearchOfs;
+            } else {
+                o->nodeSearchOfs = -o->nodeSearchOfs + 1;
+            }
+            if (f_2 && (u16)(o->node + o->nodeSearchOfs) >= D_80140470) {
+                o->nodeSearchOfs = 1;
+            }
+        }
+    }
+    lap = 0;
+    if ((seg == D_80140470 - 1 && o->node == 0) || (seg == 0 && o->node == D_80140470 - 1)) {
+        if ((px - D_80140478) * D_80140484 + (pz - D_8014047A) * D_80140486 >= 0 &&
+            (px - (D_80140478 + D_80140484)) * D_80140484 + (pz - (D_8014047A + D_80140486)) * D_80140486 <= 0) {
+            s32 fr;
+
+            // the lap-line side products (old and new position) reuse the function-wide fwd and k:
+            // their long-lived pseudos give the target allocation (old side a2, new side a1)
+            fwd = ((ox >> 10) - D_80140478) * D_80140486 - ((oz >> 10) - D_8014047A) * D_80140484;
+            k = ((o->x >> 10) - D_80140478) * D_80140486 - ((o->z >> 10) - D_8014047A) * D_80140484;
+
+            if (o->node == 0) {
+                o->lapLineNet++;
+            } else if (D_8014050A == 0) {
+                o->lapLineNet--;
+                if (o->lapLineNet < -0x40) {
+                    o->lapLineNet = -0x40;
+                }
+            }
+            if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+                if (k != fwd) {
+                    fr = -fwd * 0x20 / (k - fwd);
+                } else {
+                    fr = 0x20;
+                }
+                o->lapTicks += fr;
+                if (o->lapTicks >= 0x640) {
+                    o->lapTicks -= 0x640;
+                    o->lapSeconds++;
+                    if (o->lapSeconds >= 0x7D1) {
+                        o->lapSeconds = 0x7D0;
+                    }
+                }
+                if (o->lapLineNet > 0) {
+                    o->lapLineNet = 0;
+                    o->lap++;
+                    if (!(D_800BCEC0_raceFlags & 0x80)) {
+                        if (o->lap == D_8014050C_courseLaps - 1 && pl >= 0) {
+                            Ski_ShowMessage_80101A6C(pl, D_801398D4, 0x100, 0);
+                        }
+                        if (o->lap >= D_8014050C_courseLaps) {
+                            o->flags |= 0x4000;
+                            o->raceTime[1] += fr;
+                            if (o->raceTime[1] >= 0x640) {
+                                o->raceTime[1] -= 0x640;
+                                o->raceTime[0]++;
+                                if (o->raceTime[0] >= 0x7D1) {
+                                    o->raceTime[0] = 0x7D0;
+                                }
+                            }
+                            if ((D_800BCEC0_raceFlags & 0x440) == 0x40 && Ski_CompareTime_8011ED9C(&D_80179C38_record3Times[D_800BCF02_course], (Pair *)&o->raceTime[0]) > 0) {
+                                u16 *q;
+
+                                D_80179C38_record3Times[D_800BCF02_course] = *(Pair *)&o->raceTime[0];
+                                q = &D_801404FC[D_800BCF02_course];
+                                *q = id;
+                            }
+                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_800BCEC0_raceFlags & 0x20)) {
+                                Ski_PlayPlayerSE_8011E8FC(pl + 2, 8);
+                            }
+                        }
+                    }
+                    lap = 1;
+                    if ((D_800BCEC0_raceFlags & 0x440) == 0x40) {
+                        Pair *pp;
+                        u16 *q8;
+
+                        if (D_800BCEC0_raceFlags & 0x80) {
+                            pp = &D_80179BB8_racerTimes[id];
+                            if (Ski_CompareTime_8011ED9C(pp, (Pair *)&o->lapSeconds) > 0) {
+                                *pp = *(Pair *)&o->lapSeconds;
+                            }
+                        }
+                        if (o->flags & 0x200) {
+                            pp = (Pair *)&o->lapSeconds;
+                            if (Ski_CompareTime_8011ED9C(&D_80179C18_record2Times[D_800BCF02_course], pp) > 0) {
+                                D_80179C18_record2Times[D_800BCF02_course] = *(Pair *)&o->lapSeconds;
+                                D_801404E8[D_800BCF02_course] = id;
+                                if (Ski_CompareTime_8011ED9C(&D_80179D68_record1Times[D_800BCF02_course], pp) > 0) {
+                                    if (id == D_800BCE48_player1Char) {
+                                        D_801404E8[D_800BCF02_course] |= D_800BCE7E_sameCharMode * 8;
+                                        Ski_ShowBanner_8010A25C(D_801398F0, 0x100, 3);
+                                    } else {
+                                        Ski_ShowBanner_8010A25C(0, 0, 3);
+                                    }
+                                }
+                            }
+                        } else if (Ski_CompareTime_8011ED9C(&D_80179D68_record1Times[D_800BCF02_course], (Pair *)&o->lapSeconds) > 0) {
+                            D_80179D68_record1Times[D_800BCF02_course] = *(Pair *)&o->lapSeconds;
+                            {
+                            s16 f;
+
+                            q8 = &D_801404D8[D_800BCF02_course];
+                            f = id == D_800BCE48_player1Char;
+                            do {
+                            } while (0); // scheduler barrier
+                            *q8 = id;
+                            if (f) {
+                                *q8 = id | (D_800BCE7E_sameCharMode * 8);
+                                Ski_ShowBanner_8010A25C(D_801398E0, 0x100, 3);
+                            } else {
+                                Ski_ShowBanner_8010A25C(0, 0, 3);
+                            }
+                            }
+                        }
+                    }
+                    if (D_800BCE3C < o->lap) {
+                        D_800BCE3C = o->lap;
+                    }
+                    if (pl >= 0 && !(D_800BCEC0_raceFlags & 0x400)) {
+                        D_80140384 = *(Pair *)&o->lapSeconds;
+                        D_800BCEC0_raceFlags |= 6;
+                    } else {
+                        if (pl >= 0 && !(o->flags & 0x6000)) {
+                            Ski_PlayPlayerSE_8011E8FC(pl, 6);
+                        }
+                        D_800BCEC0_raceFlags |= 2;
+                    }
+                    o->lapTicks = 0;
+                    o->lapSeconds = 0;
+                    o->flags &= ~0x200;
+                }
+                o->lapTicks += 0x20 - fr;
+                if (o->lapTicks >= 0x640) {
+                    o->lapTicks -= 0x640;
+                    o->lapSeconds++;
+                    if (o->lapSeconds >= 0x7D1) {
+                        o->lapSeconds = 0x7D0;
+                    }
+                }
+            } else {
+                if (o->lapLineNet > 0) {
+                    o->lapLineNet = 0;
+                    o->lap++;
+                }
+            }
+        }
+    } else if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+        o->lapTicks += 0x20;
+        if (o->lapTicks >= 0x640) {
+            o->lapTicks -= 0x640;
+            o->lapSeconds++;
+            if (o->lapSeconds >= 0x7D1) {
+                o->lapSeconds = 0x7D0;
+            }
+        }
+    }
+    if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+        o->raceTime[1] += 0x20;
+        if (o->raceTime[1] >= 0x640) {
+            o->raceTime[1] -= 0x640;
+            o->raceTime[0]++;
+            if (o->raceTime[0] >= 0x7D1) {
+                o->raceTime[0] = 0x7D0;
+            }
+        }
+        if (id == D_800BCE48_player1Char && lap == 0) {
+            D_80140384 = *(Pair *)&o->lapSeconds;
+        }
+    }
+    {
+        SkiListener *s;
+        s16 bias;
+        s32 n_3;
+        s16 ka;
+        s16 m2;
+        
+
+        if (!(D_800BCEC0_raceFlags & 0x400)) {
+            if ((D_800BCEAA_raceFrame ^ id) & 3) {
+                goto done;
+            }
+            s = o->listeners[0];
+            bias = s->panAngle;
+        } else {
+            s16 w = id != D_80179D58_gridOrder[0];
+            s16 fr = D_800BCEAA_raceFrame;
+
+            do {
+            } while (0); // scheduler barrier
+            w = w * 2 + (fr & 1);
+            if ((fr ^ w) & 3) {
+                goto done;
+            }
+            s = o->listeners[w & 1];
+            if (D_800BCED4_options & 2) {
+                bias = 0x40;
+                if ((w & 1) == 0) {
+                    bias = -0x40;
+                }
+            } else {
+                bias = 0;
+            }
+        }
+        do {
+            n_3 = (s->camDist >> 6) - 8;
+            if (n_3 < 0x100) {
+                if (n_3 < 0x10) {
+                    n_3 = 0x10;
+                }
+                if (bias <= 0) {
+                    ka = 0x10000 / n_3;
+                    m2 = 0x10000 / (n_3 - bias);
+                } else {
+                    ka = 0x10000 / (n_3 + bias);
+                    m2 = 0x10000 / n_3;
+                }
+                if (!(D_800BCED4_options & 2)) {
+                    ka = m2 = (ka + m2) >> 1;
+                }
+                if ((s->camDist | s->prevCamDist) >= 0) {
+                    s16 f_1;
+
+                    s->mixDist = n_3;
+                    f_1 = (abs(s50) + abs(s54) - 0x3000) >> 5;
+                    if (f_1 >= 0x101) {
+                        f_1 = 0x100;
+                    }
+                    if (f_1 < 0) {
+                        f_1 = 0;
+                    }
+                    s->unkA += (f_1 - s->unkA + 8) >> 2;
+                    if ((u16)(s->unkA - f_1 + 8) < 0x11) {
+                        s->unkA = f_1;
+                    }
+                    f_1 = s->unkA;
+                    s->voice0VolL = (ka * f_1) >> 7;
+                    s->voice0VolR = (m2 * f_1) >> 7;
+                    f_1 -= 0xC0;
+                    if (f_1 < 0) {
+                        f_1 = 0;
+                    }
+                    s->voice0Pitch = 0x3E00 - (f_1 << 5);
+                    s->voice1VolL = (ka * (s16)(v40 + v48)) >> 7;
+                    s->voice1VolR = (m2 * (s16)(v40 + v48)) >> 7;
+                    f_1 = 0;
+                    if (o->unk30 < 0) {
+                        f_1 = (o->unk30 & 0x7FFF) * 2;
+                    }
+                    f_1 = (s->prevCamDist - s->camDist) + (s16)(f_1 + 0xE00);
+                    if (f_1 >= 0x2000) {
+                        f_1 = 0x2000;
+                    }
+                    s->voice1Pitch = f_1;
+                } else {
+                    s->mixDist = 0;
+                    s->unkA = 0;
+                }
+            } else {
+                s->mixDist = 0;
+                s->voice0VolR = 0;
+                s->voice0VolL = 0;
+                s->voice1VolR = 0;
+                s->voice1VolL = 0;
+                s->unkA = 0;
+            }
+        } while (0); // ref weight: ka's sign-extension outranks m2
+    }
+done:
+    o->listeners[0]->prevCamDist = o->listeners[0]->camDist;
+    o->listeners[1]->prevCamDist = o->listeners[1]->camDist;
+}
