@@ -89,10 +89,11 @@ typedef struct Gadgets {
     s16 cursorX;                // 0x94 HUD cursor on the held gadget's button
     s16 cursorY;                // 0x96
     s16 ammoPanelX;             // 0x98 Slingshot ammo panel x (slides between 300 and 400)
-    s16 ammoBlink;              // 0x9A 28 when the ammo type cycles, counts down
+    s16 ammoCycleTimer;          // 0x9A 28 when the Slingshot ammo type cycles (Gadget_Switch), counted down by Hud_DrawSlingshotAmmo; nothing
+                                //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;
-    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoBlink 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)
+    u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoCycleTimer 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)
     u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
     u8 slingAmmoGuided;         // 0xA2 guided bullets left (row 2)
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)

@@ -92,8 +92,8 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     if (D_800EC392_heldGadget != 3) {
         D_800F527C_ammoPanelIn = -1;
     }
-    if (D_800F51E0_gadgets.ammoBlink > 0) {
-        D_800F51E0_gadgets.ammoBlink--;
+    if (D_800F51E0_gadgets.ammoCycleTimer > 0) {
+        D_800F51E0_gadgets.ammoCycleTimer--;
     }
     D_800EC410_game.prim = p;
 }

@@ -57,7 +57,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         break;
     case 3:
         if (D_800EC392_heldGadget == a) {
-            D_800F51E0_gadgets.ammoBlink = 28;
+            D_800F51E0_gadgets.ammoCycleTimer = 28;
             D_800F51E0_gadgets.slingAmmoType = (D_800F51E0_gadgets.slingAmmoType + 1) % 3;
             Sound_PlaySE_800878D0(3);
             Slingshot_ClearLockOns_8007A364();
