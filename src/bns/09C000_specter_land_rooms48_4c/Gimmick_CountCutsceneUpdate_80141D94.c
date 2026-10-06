@@ -11,7 +11,7 @@ typedef struct Actor {
     s16 unk8;
     s16 unkA;
     s16 model;                          // D_800B4E24_roomModels index hidden when the cutscene starts
-    s16 threshold;                      // count of the watched entry (watchEntry) that starts func_8009B890(5)
+    s16 threshold;                      // count of the watched entry (watchEntry) that starts Cutscene_Request_8009B890(5)
     s16 hideEntry;                      // spawn entry whose room object is hidden when the cutscene starts
     s16 watchEntry;                     // spawn entry whose count is watched
 } Actor;
@@ -20,7 +20,7 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Camera_DisableAllZones_8004BD2C(void);
 
@@ -58,7 +58,7 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *self) {
                         D_800B4E24_roomModels[t3].areaMask = 0;
                     }
                     Sound_SetBGMVolume_80086488(2, 0x28);
-                    func_8009B890(5);
+                    Cutscene_Request_8009B890(5);
                 }
             }
         }

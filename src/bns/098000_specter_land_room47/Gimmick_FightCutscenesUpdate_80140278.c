@@ -3,7 +3,7 @@
 
 typedef struct Arg {
     u8 pad0[0x2];
-    s16 state;                          // SpawnEntry.state: 0 waits for Spike z >= -0x7FF, 1 plays cutscene 2 (func_8009B890 sets D_800F5B60_cutsceneReq.scene), 2 waits for z, 3 waits for signaled, 4 plays cutscene 3, 5 done
+    s16 state;                          // SpawnEntry.state: 0 waits for Spike z >= -0x7FF, 1 plays cutscene 2 (Cutscene_Request_8009B890 sets D_800F5B60_cutsceneReq.scene), 2 waits for z, 3 waits for signaled, 4 plays cutscene 3, 5 done
     u8 pad4[0x2];
     s16 unk6;
     u8 pad8[0x6];
@@ -17,7 +17,7 @@ extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_StartBGM_80087534(void);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 
 s32 Gimmick_FightCutscenesUpdate_80140278(Arg *e) {
     if (D_800EC410_game.gameMode == 0x13) {
@@ -29,7 +29,7 @@ s32 Gimmick_FightCutscenesUpdate_80140278(Arg *e) {
             e->state = 1;
             e->unk6 = 0;
             Sound_SetBGMVolume_80086488(2, 0x28);
-            func_8009B890(2);
+            Cutscene_Request_8009B890(2);
         }
         break;
     case 1:
@@ -49,7 +49,7 @@ s32 Gimmick_FightCutscenesUpdate_80140278(Arg *e) {
         if (e->signaled != 0) {
             e->state = 4;
             Sound_StopAndUnload_800870A8(2);
-            func_8009B890(3);
+            Cutscene_Request_8009B890(3);
         }
         break;
     case 4:

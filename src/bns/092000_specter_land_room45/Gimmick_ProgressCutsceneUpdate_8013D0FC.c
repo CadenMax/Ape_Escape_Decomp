@@ -9,7 +9,7 @@ extern s32 Save_ProgressByte_8009648C(s32);
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 
 s32 Gimmick_ProgressCutsceneUpdate_8013D0FC(SpawnEntry *self) {
     s32 r;
@@ -41,7 +41,7 @@ s32 Gimmick_ProgressCutsceneUpdate_8013D0FC(SpawnEntry *self) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= 0x8000;
         Sound_SetBGMVolume_80086488(2, 0x28);
-        func_8009B890(6);
+        Cutscene_Request_8009B890(6);
         return 0;
     case 1:
         if (Cutscene_IsActive_8009B880() != 0) {

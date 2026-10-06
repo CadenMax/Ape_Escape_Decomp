@@ -47,7 +47,7 @@ extern void Cd_Manage_800125B8(void);
 extern void Cd_StopXA_8001231C(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Save_RaceFlags_80096590(s32);
-extern s32 func_80096648(s32);
+extern s32 Save_CutsceneSeen_80096648(s32);
 
 // Stage results (modes 0xC, 0x14, 0x19; module bns.01D800). Identified from
 // its text ("Monkeys Captured", "Clear Time", "Best Time", "Your time ranked",
@@ -205,14 +205,14 @@ s32 Results_Main_80136208(void) {
         case 27:
         case 28:
         case 29:
-            if (func_80096648(4)) {
+            if (Save_CutsceneSeen_80096648(4)) {
                 return 0;
             }
             D_800EC410_game.gameMode = 0x1A;
             D_800EC410_game.cutscene = 4;
             break;
         case 17:
-            if (func_80096648(1)) {
+            if (Save_CutsceneSeen_80096648(1)) {
                 return 0;
             }
             D_800EC410_game.gameMode = 0x1A;

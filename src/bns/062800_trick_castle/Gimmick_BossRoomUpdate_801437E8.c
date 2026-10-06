@@ -7,7 +7,7 @@ extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2CC_playerPosZ;
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Sound_StartBGM_80087534(void);
 extern void Sound_PlaySE_800878D0(s32);
@@ -20,7 +20,7 @@ s32 Gimmick_BossRoomUpdate_801437E8(Actor* actor) {
         if (D_800EC2CC_playerPosZ <= 0x40) return 0;
         actor->state=1;
         Sound_StopAndUnload_800870A8(2);
-        func_8009B890(0xC);
+        Cutscene_Request_8009B890(0xC);
         return 0;
     case 1:
         if (Cutscene_IsActive_8009B880() != 0) return 0;

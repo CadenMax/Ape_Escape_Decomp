@@ -14,7 +14,7 @@ extern Player D_800EC2A0_player;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 
 s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
     s32 state;
@@ -38,7 +38,7 @@ s32 Gimmick_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
                 self->state = 4;
                 self->unk6 = 0;
                 Sound_SetBGMVolume_80086488(2, 0x28);
-                func_8009B890(4);
+                Cutscene_Request_8009B890(4);
                 return 0;
             }
         } else {

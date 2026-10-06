@@ -9,7 +9,7 @@ extern u16 D_800E6A7E_zako0Status;
 extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_SetBGMVolume_80086488(s32, s32);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_BossStartFight_8013EEB8(void);
 extern void Sound_StopAndUnload_800870A8(s32);
@@ -29,7 +29,7 @@ s32 Gimmick_BossGateUpdate_8013D06C(SpawnEntry *e) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
             }
             Sound_SetBGMVolume_80086488(2, 0x28);
-            func_8009B890(7);
+            Cutscene_Request_8009B890(7);
         }
         break;
     case 1:
@@ -59,7 +59,7 @@ s32 Gimmick_BossGateUpdate_8013D06C(SpawnEntry *e) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0;
             }
             Sound_StopAndUnload_800870A8(2);
-            func_8009B890(8);
+            Cutscene_Request_8009B890(8);
         }
         break;
     case 4:

@@ -11,7 +11,7 @@ extern u16 D_800E6A7E_zako0Status;
 
 extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void func_8009B890(s32);
+extern void Cutscene_Request_8009B890(s32);
 extern void SpecterLand_Boss2_StartFight_80140A20(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
@@ -27,7 +27,7 @@ s32 Gimmick_Boss2EventUpdate_80145684(Arg *ev) {
         if (D_800E6A7E_zako0Status == 1) {
             ev->state = 4;
             Sound_StopAndUnload_800870A8(2);
-            func_8009B890(0xB);
+            Cutscene_Request_8009B890(0xB);
         }
         break;
     case 4:
