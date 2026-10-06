@@ -116,7 +116,10 @@ typedef struct Zako {
             u32 b15 : 1;
             u32 b16 : 1;
             u32 touchLatch : 1; // bit 17: Spike was touching it last frame
-            u32 generator : 1;  // bit 18: slot is a generator/controller, exempt from the fell-off kill
+            u32 noFallKill : 1; // bit 18: exempt from the fell-below-home kill (homeY + 0x800) in Zako_UpdateAll, its only reader;
+                                //         set by Zako_InitGenerator for types 0x6F, 0x23, 0x57, 0x2E, 0x40, 0x45, 0x3D, 0x1A. Runtime: held
+                                //         0x900 below home, a type-3 enemy died at once without it and survived with it
+                                //         (evidence/exp-zako-nofallkill.json)
             u32 orbitRev : 1;   // bit 19: orbit runs backwards
             u32 kbDone : 1;     // bit 20: knockback motion finished
             u32 b21 : 1;
