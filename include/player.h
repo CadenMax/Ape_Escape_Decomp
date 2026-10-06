@@ -109,7 +109,7 @@ typedef struct Player {
 // Swimming state: D_800F5290_swim, 0x20 bytes (D_800F52B0_targets follows). The first 0x14
 // bytes are the Water Net shot (R3 under water, WaterNet_ShotStart_8007C678 / WaterNet_ShotUpdate_8007C72C;
 // the game's help text names the Water Net, PAL .bin 0x2A907E, and says R3 launches the net, 0x2AA2F9); its position is also passed as an effect / rumble origin.
-// Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostTimer.
+// Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostFxTimer.
 // Evidence: docs/player.md.
 typedef struct SwimState {
     s16 x;                      // 0x00 Water Net shot position, moved by dir >> 6 per frame
@@ -118,7 +118,9 @@ typedef struct SwimState {
     s16 scale;                  // 0x06 Water Net shot model scale: 0x200 at the start, +0x400 per frame
     SVECTOR dir;                // 0x08 Water Net shot direction (swimDir at the start); also the collision shape's direction
     s32 shotTimer;              // 0x10 Water Net shot frame counter: 1 at the start, 0 = no shot (cleared on entering water and after frame 0x15); the hit radius is shotTimer << 4
-    s16 boostTimer;             // 0x14 swim boost: 0x1E on a jump press in the swim states, counts down in Player_Update (rumble, SE 0x3E at 0x1C, wake while >= 0xB)
+    s16 boostFxTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
+                                //      (rumble, SE 0x3E at 0x1C, wake while >= 0xB). The speed burst comes from the press itself: with this
+                                //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (evidence/exp-swim-boostfxtimer.json)
     s16 pad16;
     s16 voice;                  // 0x18 looping swim SE voice (Sound_PlayLooped), -1 = none
     s16 voiceSe;                // 0x1A SE id playing on voice, -1 = none

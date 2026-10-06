@@ -767,16 +767,16 @@ L613A4:
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
-                if ((sc->changed & 0xA) && D_800F5290_swim.boostTimer == 0) {
-                    D_800F5290_swim.boostTimer = 0x1E;
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostFxTimer == 0) {
+                    D_800F5290_swim.boostFxTimer = 0x1E;
                 }
             } else if (sc->held & 0xA) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.swimDir.vx << 5;
                 D_800EC2A0_player.velY = D_800EC2A0_player.swimDir.vy << 5;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz << 5;
                 D_800EC2A0_player.animFrame++;
-                if ((sc->changed & 0xA) && D_800F5290_swim.boostTimer == 0) {
-                    D_800F5290_swim.boostTimer = 0x1E;
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostFxTimer == 0) {
+                    D_800F5290_swim.boostFxTimer = 0x1E;
                 } else {
                     Pad_Vibrate_8001418C(1, 0x4A, 2);
                 }
@@ -787,7 +787,7 @@ L613A4:
             }
             {
                 SwimState *r = &D_800F5290_swim;
-                s32 t = r->boostTimer;
+                s32 t = r->boostFxTimer;
                 if (t > 0) {
                     Pad_Vibrate_8001418C(1, t * 8, 1);
                     if (t == 0x1C) {
@@ -796,7 +796,7 @@ L613A4:
                     if (t >= 0xB) {
                         Player_SwimBoostWake_8006BF70();
                     }
-                    r->boostTimer = t - 1;
+                    r->boostFxTimer = t - 1;
                 }
             }
             Player_LimitVelChange_80066B3C(0x1000);
