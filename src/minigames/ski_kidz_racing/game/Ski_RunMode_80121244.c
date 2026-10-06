@@ -1,16 +1,16 @@
 #include "ctx.h"
 #include "skiracer.h"
 
-extern u16 D_800BCE48_player1Char;
-extern u16 D_800BCE68_player2Char;
-extern s16 D_800BCE7E_sameCharMode;
-extern u16 D_800BCF02_course;
-extern s16 D_800BCE2C_activePad;
-extern s16 D_800BCFA6_replayReady;
-extern s16 D_800BCEC0_raceFlags;
-extern u16 D_800BCED4_options;
-extern s32 D_800BCE5C_padHeld;
-extern s16 D_800BCF98_courseRanks[3];
+extern u16 D_80140380_player1Char;
+extern u16 D_801403A0_player2Char;
+extern s16 D_801403B6_sameCharMode;
+extern u16 D_8014043A_course;
+extern s16 D_80140364_activePad;
+extern s16 D_801404DE_hasReplay;
+extern s16 D_801403F8_raceFlags;
+extern u16 D_8014040C_options;
+extern s32 D_80140394_padHeld;
+extern s16 D_801404D0_courseRanks[3];
 
 extern SkiRacer D_80141E30_racers[];
 extern s16 D_80179D38_rankOrder[];
@@ -37,28 +37,28 @@ s16 Ski_RunMode_80121244(s16 mode) {
     s16 k;
     s16 t;
 
-    if (D_800BCE48_player1Char >= 5) {
-        D_800BCE48_player1Char = 0;
+    if (D_80140380_player1Char >= 5) {
+        D_80140380_player1Char = 0;
     }
-    if (D_800BCE68_player2Char >= 5) {
-        D_800BCE68_player2Char = 1;
+    if (D_801403A0_player2Char >= 5) {
+        D_801403A0_player2Char = 1;
     }
-    D_800BCE7E_sameCharMode = 0;
-    if (D_800BCF02_course >= 3) {
-        D_800BCF02_course = 0;
+    D_801403B6_sameCharMode = 0;
+    if (D_8014043A_course >= 3) {
+        D_8014043A_course = 0;
     }
-    cur = D_800BCF02_course;
-    D_800BCF02_course = 0;
+    cur = D_8014043A_course;
+    D_8014043A_course = 0;
     do {
         Ski_RollRivalTimes_80122FD0();
-    } while ((s16)++D_800BCF02_course < 3);
-    D_800BCF02_course = cur;
+    } while ((s16)++D_8014043A_course < 3);
+    D_8014043A_course = cur;
     ret = 0;
     Ski_RollRivalTimes_80122FD0();
-    D_800BCE2C_activePad = 0;
+    D_80140364_activePad = 0;
     if (mode == 0) {
         for (;;) {
-            D_800BCFA6_replayReady = 0;
+            D_801404DE_hasReplay = 0;
             ret = Ski_RaceLoop_80121BD8(0x20);
             func_8012C4F8(0);
             func_8012515C(0);
@@ -66,8 +66,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
             if ((u16)ret >= 2) {
                 break;
             }
-            if ((s16)++D_800BCF02_course >= 3) {
-                D_800BCF02_course = 0;
+            if ((s16)++D_8014043A_course >= 3) {
+                D_8014043A_course = 0;
             }
         }
         Ski_FadeOutBGM_8011F490(0x32);
@@ -75,12 +75,12 @@ s16 Ski_RunMode_80121244(s16 mode) {
     }
     sel = 0;
     state = sel;
-    D_800BCFA6_replayReady = 0;
+    D_801404DE_hasReplay = 0;
     do {
         if (mode != 1) {
-            D_800BCEC0_raceFlags = 0x400;
+            D_801403F8_raceFlags = 0x400;
         } else {
-            D_800BCEC0_raceFlags = 0;
+            D_801403F8_raceFlags = 0;
         }
         switch (state) {
         case 0:
@@ -97,36 +97,36 @@ s16 Ski_RunMode_80121244(s16 mode) {
         case 1:
             if (mode == 1) {
                 old = 8;
-                old = D_800BCE48_player1Char + (D_800BCE7E_sameCharMode << old);
-                t = Ski_CharacterSelect_80107170((s16)D_800BCE48_player1Char, 3);
+                old = D_80140380_player1Char + (D_801403B6_sameCharMode << old);
+                t = Ski_CharacterSelect_80107170((s16)D_80140380_player1Char, 3);
                 ret = t;
                 if (t >= 0) {
-                    D_800BCE48_player1Char = t;
+                    D_80140380_player1Char = t;
                     for (cur = 0; cur < 5; cur++) {
                         D_80141E30_racers[cur].character = cur;
                     }
-                    D_800BCE7E_sameCharMode = 0;
-                    if ((D_800BCED4_options & 0x2000) && (D_800BCE5C_padHeld & 0x100)) {
-                        D_800BCE7E_sameCharMode = 1;
+                    D_801403B6_sameCharMode = 0;
+                    if ((D_8014040C_options & 0x2000) && (D_80140394_padHeld & 0x100)) {
+                        D_801403B6_sameCharMode = 1;
                     }
                 }
                 func_8012C4F8(0);
                 func_8012515C(0);
                 Ski_ClearFrameBuffers_8011EB8C();
-                if ((s16)D_800BCE48_player1Char + (D_800BCE7E_sameCharMode << 8) != old) {
+                if ((s16)D_80140380_player1Char + (D_801403B6_sameCharMode << 8) != old) {
                     Ski_RollRivalTimes_80122FD0();
-                    D_800BCFA6_replayReady = 0;
+                    D_801404DE_hasReplay = 0;
                 }
                 state = 0;
                 sel = (u32)~ret >> 31;
             } else {
-                t = Ski_CharacterSelect_80107170((s16)D_800BCE48_player1Char, 5);
+                t = Ski_CharacterSelect_80107170((s16)D_80140380_player1Char, 5);
                 if (t >= 0) {
-                    D_800BCE48_player1Char = t;
+                    D_80140380_player1Char = t;
                 }
-                t = Ski_CharacterSelect_80107170((s16)D_800BCE68_player2Char, 10);
+                t = Ski_CharacterSelect_80107170((s16)D_801403A0_player2Char, 10);
                 if (t >= 0) {
-                    D_800BCE68_player2Char = t;
+                    D_801403A0_player2Char = t;
                 }
                 ret = t;
                 func_8012C4F8(0);
@@ -137,15 +137,15 @@ s16 Ski_RunMode_80121244(s16 mode) {
             }
             break;
         case 2:
-            t = D_800BCF02_course;
+            t = D_8014043A_course;
             old = Ski_CourseSelect_8010560C(mode == 1);
             ret = old;
             func_8012C4F8(0);
             func_8012515C(0);
             Ski_ClearFrameBuffers_8011EB8C();
-            if ((s16)D_800BCF02_course != t) {
+            if ((s16)D_8014043A_course != t) {
                 Ski_RollRivalTimes_80122FD0();
-                D_800BCFA6_replayReady = 0;
+                D_801404DE_hasReplay = 0;
             }
             state = 0;
             sel = 2;
@@ -154,7 +154,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
             }
             break;
         case 3:
-            D_800BCFA6_replayReady = 0;
+            D_801404DE_hasReplay = 0;
             for (cur = 0; cur < 5; cur++) {
                 D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
             }
@@ -169,7 +169,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
             state = 0;
             break;
         case 4:
-            D_800BCFA6_replayReady = 0;
+            D_801404DE_hasReplay = 0;
             for (cur = 0; cur < 5; cur++) {
                 D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
             }
@@ -178,45 +178,45 @@ s16 Ski_RunMode_80121244(s16 mode) {
             func_8012515C(0);
             Ski_ClearFrameBuffers_8011EB8C();
             k = 5;
-            if (D_80141E30_racers[(s16)D_800BCE48_player1Char].flags & 0x6000) {
+            if (D_80141E30_racers[(s16)D_80140380_player1Char].flags & 0x6000) {
                 for (cur = 0; cur < 5; cur++) {
-                    if (D_80179D38_rankOrder[cur] == (s16)D_800BCE48_player1Char) {
+                    if (D_80179D38_rankOrder[cur] == (s16)D_80140380_player1Char) {
                         break;
                     }
                 }
                 k = cur;
-                if (!(D_800BCED4_options & 0x4000)) {
+                if (!(D_8014040C_options & 0x4000)) {
                     cur |= 8;
                 }
-                if (cur < D_800BCF98_courseRanks[(s16)D_800BCF02_course]) {
-                    D_800BCF98_courseRanks[(s16)D_800BCF02_course] = cur;
+                if (cur < D_801404D0_courseRanks[(s16)D_8014043A_course]) {
+                    D_801404D0_courseRanks[(s16)D_8014043A_course] = cur;
                 }
                 for (cur = 0; cur < 3; cur++) {
-                    if (D_800BCF98_courseRanks[cur] >= 9) {
+                    if (D_801404D0_courseRanks[cur] >= 9) {
                         break;
                     }
                 }
                 if (cur >= 3) {
-                    D_800BCED4_options |= 0xC000;
+                    D_8014040C_options |= 0xC000;
                 }
                 for (cur = 0; cur < 3; cur++) {
-                    if (D_800BCF98_courseRanks[cur] > 0) {
+                    if (D_801404D0_courseRanks[cur] > 0) {
                         break;
                     }
                 }
                 if (cur >= 3) {
-                    D_800BCED4_options |= 0x2000;
+                    D_8014040C_options |= 0x2000;
                 }
-                if (D_800BCED4_options & 0x4000) {
+                if (D_8014040C_options & 0x4000) {
                     for (cur = 0; cur < 3; cur++) {
-                        if (D_800BCF98_courseRanks[cur] & 8) {
-                            D_800BCF98_courseRanks[cur] = 4;
+                        if (D_801404D0_courseRanks[cur] & 8) {
+                            D_801404D0_courseRanks[cur] = 4;
                         }
                     }
                 }
             }
             if (ret >= 0 && k < 3) {
-                D_800BCFA6_replayReady = 1;
+                D_801404DE_hasReplay = 1;
                 for (cur = 0; cur < 5; cur++) {
                     D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
                 }
@@ -229,7 +229,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
             sel = 1;
             break;
         case 5:
-            if (D_800BCFA6_replayReady != 0) {
+            if (D_801404DE_hasReplay != 0) {
                 for (cur = 0; cur < 5; cur++) {
                     D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
                 }
@@ -250,7 +250,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
             }
             break;
         case 7:
-            D_800BCFA6_replayReady = 0;
+            D_801404DE_hasReplay = 0;
             for (cur = 0; cur < 5; cur++) {
                 D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
             }

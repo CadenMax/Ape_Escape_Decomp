@@ -5,9 +5,9 @@ typedef struct Block {
     s32 size;
 } Block;
 
-extern Block *D_800BCF80_heapHead;
-extern u8 *D_800BCF84_heapEnd;
-extern s32 D_800BCF78_lastFileSize;
+extern Block *D_801404B8_heapHead;
+extern u8 *D_801404BC_heapEnd;
+extern s32 D_801404B0_lastFileSize;
 typedef struct {
     s16 flag;
     s16 pad[5];
@@ -23,7 +23,7 @@ void Ski_Free_8011F244(void *ptr) {
     Block *next;
 
     blk = (Block *)((u8 *)ptr - 8);
-    cur = D_800BCF80_heapHead;
+    cur = D_801404B8_heapHead;
 search:
     if (cur == blk) {
         if (cur->size == 0) {
@@ -38,7 +38,7 @@ search:
     }
     goto search;
 merge:
-    cur = D_800BCF80_heapHead;
+    cur = D_801404B8_heapHead;
 scan:
     next = cur->next;
     if (next == 0) {

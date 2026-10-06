@@ -5,10 +5,10 @@ typedef struct {
     s16 b;
 } Pair;
 
-extern u16 D_800BCED4_options;
-extern s16 D_800BCF02_course;
-extern s16 D_800BCE48_player1Char;
-extern s16 D_800BCFA0_fastestLapHolders[4];
+extern u16 D_8014040C_options;
+extern s16 D_8014043A_course;
+extern s16 D_80140380_player1Char;
+extern s16 D_801404D8_fastestLapHolders[4];
 extern s16 D_80139AB4_rivalOrderHard[];
 extern s16 D_80139A94_rivalOrder[][5];
 extern Pair D_80139AC0_rivalTimes[][10];
@@ -33,18 +33,18 @@ void Ski_RollRivalTimes_80122FD0(void) {
     s16 *jp;
     s16 tmp;
 
-    if (D_800BCED4_options & 0x4000) {
+    if (D_8014040C_options & 0x4000) {
         tbl = D_80139AB4_rivalOrderHard;
     } else {
-        tbl = D_80139A94_rivalOrder[D_800BCF02_course];
+        tbl = D_80139A94_rivalOrder[D_8014043A_course];
     }
     for (i = 0; i < 5; i++) {
-        if (i == D_800BCE48_player1Char) {
+        if (i == D_80140380_player1Char) {
             D_80179BB8_racerTimes[i].a = 0x3E8;
             D_80179BB8_racerTimes[i].b = 0;
         } else {
             p = &D_80179BB8_racerTimes[i];
-            *p = D_80139AC0_rivalTimes[D_800BCF02_course][tbl[i]];
+            *p = D_80139AC0_rivalTimes[D_8014043A_course][tbl[i]];
             r = Ski_Rand_8011EF80();
             r2 = Ski_Rand_8011EF80();
             r &= 0xFFF;
@@ -64,9 +64,9 @@ void Ski_RollRivalTimes_80122FD0(void) {
                 } while ((u16)q->b >= 0x640);
             }
         }
-        if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_800BCF02_course], &D_80179BB8_racerTimes[i]) > 0) {
-            D_80179D68_fastestLapTimes[D_800BCF02_course] = D_80179BB8_racerTimes[i];
-            D_800BCFA0_fastestLapHolders[D_800BCF02_course] = i;
+        if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], &D_80179BB8_racerTimes[i]) > 0) {
+            D_80179D68_fastestLapTimes[D_8014043A_course] = D_80179BB8_racerTimes[i];
+            D_801404D8_fastestLapHolders[D_8014043A_course] = i;
         }
         D_80179D38_rankOrder[i] = i;
         D_80179C48_timeFlash[i] = 0;

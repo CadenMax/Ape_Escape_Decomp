@@ -1,8 +1,8 @@
 #include "ctx.h"
 
 extern u16 D_8013986C_seTable[];
-extern s16 D_800BCE38_seBank;
-extern u16 D_800BCED4_options;
+extern s16 D_80140370_seBank;
+extern u16 D_8014040C_options;
 extern s32 Snd_PlaySEEx_8013497C(s32, s32, s32, s32, s32, s32);
 
 s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z) {
@@ -13,10 +13,10 @@ s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z) {
     if ((u16)idx >= 0x18 || (sv = v = D_8013986C_seTable[idx]) < 0) {
         return -1;
     }
-    if (!(D_800BCED4_options & 2)) {
+    if (!(D_8014040C_options & 2)) {
         m = (x + y) >> 1;
         y = m;
         x = m;
     }
-    return Snd_PlaySEEx_8013497C(D_800BCE38_seBank, sv >> 8, v & 0xFF, x, y, z);
+    return Snd_PlaySEEx_8013497C(D_80140370_seBank, sv >> 8, v & 0xFF, x, y, z);
 }

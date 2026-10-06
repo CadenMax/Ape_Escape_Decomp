@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCFD2_countdown;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_8014050A_countdown;
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
 extern s32 Ski_Rand_8011EF80(void);
@@ -12,7 +12,7 @@ void Ski_SetupGrid_80123314(void) {
     s16 a;
     s16 b;
 
-    if (D_800BCEC0_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & 0x400) {
         n = i = 0;
         D_80179D58_gridOrder[0] = 0;
         D_80179D58_gridOrder[1] = 1;
@@ -25,7 +25,7 @@ void Ski_SetupGrid_80123314(void) {
             }
             D_80179D38_rankOrder[i] = D_80179D58_gridOrder[i];
         }
-    } else if (D_800BCEC0_raceFlags & 0x20) {
+    } else if (D_801403F8_raceFlags & 0x20) {
         for (i = 0; i < 5; i++) {
             D_80179D38_rankOrder[i] = 4 - i;
         }
@@ -39,5 +39,5 @@ void Ski_SetupGrid_80123314(void) {
             D_80179D38_rankOrder[b] = n;
         }
     }
-    D_800BCFD2_countdown = 200;
+    D_8014050A_countdown = 200;
 }

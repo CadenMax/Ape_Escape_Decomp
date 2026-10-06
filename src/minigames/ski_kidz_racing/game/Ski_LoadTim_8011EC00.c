@@ -4,16 +4,16 @@ typedef struct {
     s16 x, y, w, h;
 } RECT;
 
-extern s16 D_800BCEA6_timClutX;
-extern s16 D_800BCEA8_timClutY;
-extern s16 D_800BCEA4_timClutW;
-extern s16 D_800BCE9A_timClutH;
-extern s16 D_800BCE9C_timClut;
-extern s16 D_800BCEB2_timImageX;
-extern s16 D_800BCEB4_timImageY;
-extern s16 D_800BCEB0_timImageW;
-extern s16 D_800BCEA2_timImageH;
-extern s16 D_800BCEAE_timTpage;
+extern s16 D_801403DE_timClutX;
+extern s16 D_801403E0_timClutY;
+extern s16 D_801403DC_timClutW;
+extern s16 D_801403D2_timClutH;
+extern s16 D_801403D4_timClut;
+extern s16 D_801403EA_timImageX;
+extern s16 D_801403EC_timImageY;
+extern s16 D_801403E8_timImageW;
+extern s16 D_801403DA_timImageH;
+extern s16 D_801403E6_timTpage;
 extern void func_801254A0(RECT *, u32 *);
 extern s16 func_80127F38(s32, s32);
 extern s16 func_80127EF8(s32, s32, s32, s32);
@@ -47,13 +47,13 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
         p += 3;
         func_801254A0(&r, p);
         p = (u32 *)((s16 *)q + (s32)*q / 2);
-        D_800BCEA6_timClutX = cx;
-        D_800BCEA8_timClutY = cy;
-        D_800BCEA4_timClutW = w;
-        D_800BCE9A_timClutH = h;
-        D_800BCE9C_timClut = func_80127F38(cx, cy);
+        D_801403DE_timClutX = cx;
+        D_801403E0_timClutY = cy;
+        D_801403DC_timClutW = w;
+        D_801403D2_timClutH = h;
+        D_801403D4_timClut = func_80127F38(cx, cy);
     } else {
-        D_800BCEA6_timClutX = D_800BCEA8_timClutY = D_800BCEA4_timClutW = D_800BCE9A_timClutH = D_800BCE9C_timClut = -1;
+        D_801403DE_timClutX = D_801403E0_timClutY = D_801403DC_timClutW = D_801403D2_timClutH = D_801403D4_timClut = -1;
     }
     if (ix < 0) {
         ix = ((u16 *)p)[2];
@@ -66,10 +66,10 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     r.w = iw;
     r.h = ih;
     func_801254A0(&r, p + 3);
-    D_800BCEB2_timImageX = ix;
-    D_800BCEB4_timImageY = iy;
-    D_800BCEB0_timImageW = iw;
-    D_800BCEA2_timImageH = ih;
-    D_800BCEAE_timTpage = func_80127EF8(flags & 7, 0, ix, iy);
+    D_801403EA_timImageX = ix;
+    D_801403EC_timImageY = iy;
+    D_801403E8_timImageW = iw;
+    D_801403DA_timImageH = ih;
+    D_801403E6_timTpage = func_80127EF8(flags & 7, 0, ix, iy);
     return 0;
 }

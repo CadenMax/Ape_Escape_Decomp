@@ -50,20 +50,20 @@ typedef struct {
     PolyFT4 ft[2];
 } Panel;
 
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE66_geomScreen;
-extern s16 D_800BCE98_bufIdx;
-extern u8 *D_800BCE6C_curOt;
-extern s32 D_800BCE20_camX;
-extern s32 D_800BCE28_camZ;
-extern s32 D_800BCE60_terrainPrimIdx;
-extern u32 *D_800BCE50_terrainPrims;
-extern u8 *D_800BCEC4_skyBuf;
-extern s16 D_800BCF28_modelPrimWords;
-extern u8 *D_800BCF2C_modelPrimCursor;
-extern s16 D_800BCED8_viewWidth;
-extern s16 D_800BCEDA_geomOffsetX;
-extern s16 D_800BCEDC_geomOffsetY;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_8014039E_geomScreen;
+extern s16 D_801403D0_bufIdx;
+extern u8 *D_801403A4_curOt;
+extern s32 D_80140358_camX;
+extern s32 D_80140360_camZ;
+extern s32 D_80140398_terrainPrimIdx;
+extern u32 *D_80140388_terrainPrims;
+extern u8 *D_801403FC_skyBuf;
+extern s16 D_80140460_modelPrimWords;
+extern u8 *D_80140464_modelPrimCursor;
+extern s16 D_80140410_viewWidth;
+extern s16 D_80140412_geomOffsetX;
+extern s16 D_80140414_geomOffsetY;
 extern Panel D_80177F00_skyPanels[];
 extern MATRIX D_80142C08_viewMatrix;
 extern u16 D_80140530_terrainBlockAvg[32][32];
@@ -146,17 +146,17 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     s32 h;
     u16 hh;
 
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & 0x400)) {
         lo = -0x260;
         hi = 0xA0;
     } else {
         lo = -0x280;
         hi = 0x80;
     }
-    pn = &D_80177F00_skyPanels[view * 2 + D_800BCE98_bufIdx];
-    ot = D_800BCE6C_curOt;
-    a = Ski_Atan2_8011DD7C(0xA0, -D_800BCE66_geomScreen);
-    b = Ski_Atan2_8011DD7C(0x80, -D_800BCE66_geomScreen);
+    pn = &D_80177F00_skyPanels[view * 2 + D_801403D0_bufIdx];
+    ot = D_801403A4_curOt;
+    a = Ski_Atan2_8011DD7C(0xA0, -D_8014039E_geomScreen);
+    b = Ski_Atan2_8011DD7C(0x80, -D_8014039E_geomScreen);
     b = b * 4;
     c = -Ski_Atan2_8011DD7C(D_80142C08_viewMatrix.m[2][0], D_80142C08_viewMatrix.m[2][2]);
     e = D_80142C08_viewMatrix.m[2][1] * 3 >> 3;
@@ -262,29 +262,29 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     }
     func_801289B8(&D_80142C08_viewMatrix);
     func_801289E8(&D_80142C08_viewMatrix);
-    func_80128A28(D_800BCE66_geomScreen);
-    func_80128A08(D_800BCEDA_geomOffsetX, D_800BCEDC_geomOffsetY);
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
-        D_800BCE60_terrainPrimIdx = 0x1520;
-        D_800BCF28_modelPrimWords = 0;
-        pp = D_800BCEC4_skyBuf;
-        if (D_800BCE98_bufIdx != 0) {
+    func_80128A28(D_8014039E_geomScreen);
+    func_80128A08(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
+    if (!(D_801403F8_raceFlags & 0x400)) {
+        D_80140398_terrainPrimIdx = 0x1520;
+        D_80140460_modelPrimWords = 0;
+        pp = D_801403FC_skyBuf;
+        if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
-        D_800BCE50_terrainPrims = (u32 *)pp;
-        D_800BCF2C_modelPrimCursor = &D_80173E00_modelPrimBufs[D_800BCE98_bufIdx << 13];
+        D_80140388_terrainPrims = (u32 *)pp;
+        D_80140464_modelPrimCursor = &D_80173E00_modelPrimBufs[D_801403D0_bufIdx << 13];
     } else {
-        D_800BCE60_terrainPrimIdx = 0xA90;
-        D_800BCF28_modelPrimWords = 0x400;
-        pp = D_800BCEC4_skyBuf;
-        if (D_800BCE98_bufIdx != 0) {
+        D_80140398_terrainPrimIdx = 0xA90;
+        D_80140460_modelPrimWords = 0x400;
+        pp = D_801403FC_skyBuf;
+        if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
-        D_800BCE50_terrainPrims = (u32 *)pp;
-        D_800BCF2C_modelPrimCursor = &D_80173E00_modelPrimBufs[D_800BCE98_bufIdx << 13];
+        D_80140388_terrainPrims = (u32 *)pp;
+        D_80140464_modelPrimCursor = &D_80173E00_modelPrimBufs[D_801403D0_bufIdx << 13];
         if (view) {
-            D_800BCE50_terrainPrims = (u32 *)(pp + 0x2A40);
-            D_800BCF2C_modelPrimCursor = D_800BCF2C_modelPrimCursor + 0x1000;
+            D_80140388_terrainPrims = (u32 *)(pp + 0x2A40);
+            D_80140464_modelPrimCursor = D_80140464_modelPrimCursor + 0x1000;
         }
     }
     sv.vz = 0x200;
@@ -300,24 +300,24 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     if (m < tm) {
         m = tm;
     }
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & 0x400)) {
         base = 0;
-        lo2 = (D_800BCE66_geomScreen >> 1) - m;
-        mid2 = D_800BCE66_geomScreen + 0x3600 + m;
+        lo2 = (D_8014039E_geomScreen >> 1) - m;
+        mid2 = D_8014039E_geomScreen + 0x3600 + m;
         hi2 = mid2;
-        mid1 = D_800BCE66_geomScreen * 8 + 0x400;
+        mid1 = D_8014039E_geomScreen * 8 + 0x400;
     } else {
         base = 2;
         mid1 = 0x1000;
         mid2 = 0x2C00;
-        lo2 = (D_800BCE66_geomScreen >> 1) - m;
-        hi2 = D_800BCE66_geomScreen + 0x3600 + m;
+        lo2 = (D_8014039E_geomScreen >> 1) - m;
+        hi2 = D_8014039E_geomScreen + 0x3600 + m;
     }
     g = grid[0];
-    y = GRID(D_800BCE28_camZ);
+    y = GRID(D_80140360_camZ);
     sv.vz = (y << 7) + 0x200;
     for (j = 0; j < 9; j++) {
-        x = GRID(D_800BCE20_camX);
+        x = GRID(D_80140358_camX);
         sv.vx = (x << 7) + 0x200;
         col = (u32)(sv.vx + 0x4000) >> 10;
         row = D_80140530_terrainBlockAvg[((sv.vz + 0x4000) >> 10) & 0x1F];
@@ -328,7 +328,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             k = -1;
             // do/while (0): extra loop depth swaps the registers of m and row (s1/s4); needed for the byte match
             do { if (o.vz >= lo2 && o.vz < hi2) {
-                q = (o.vz + m) * (D_800BCED8_viewWidth / 2) / D_800BCE66_geomScreen;
+                q = (o.vz + m) * (D_80140410_viewWidth / 2) / D_8014039E_geomScreen;
                 if (q >= ABS(o.vx) - m && q >= ABS(o.vy) - 0x200) {
                     k = base + (o.vz >= mid1) + (o.vz >= mid2);
                 }
@@ -356,7 +356,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     switch (base) {
     case 0:
         g = &grid[0][0];
-        y = GRID(D_800BCE28_camZ);
+        y = GRID(D_80140360_camZ);
         for (j = 0; j < 9; j++) {
             up = g;
             if (j > 0) {
@@ -366,7 +366,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             if (j < 8) {
                 dn = g + 9;
             }
-            x = GRID(D_800BCE20_camX);
+            x = GRID(D_80140358_camX);
             for (i = 0; i < 9; i++) {
                 u16 l;
                 u16 r;
@@ -410,7 +410,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         break;
     case 1:
         g = &grid[8][0];
-        x = GRID(D_800BCE20_camX);
+        x = GRID(D_80140358_camX);
         for (i = 0; i < 9; i++) {
             up = g;
             if (i > 0) {
@@ -420,7 +420,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             if (i < 8) {
                 dn = g + 1;
             }
-            y = GRID(D_800BCE28_camZ) + 0x40;
+            y = GRID(D_80140360_camZ) + 0x40;
             for (j = 8; j >= 0; j--) {
                 u16 l;
                 u16 r;
@@ -465,7 +465,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         break;
     case 2:
         g = &grid[8][8];
-        y = GRID(D_800BCE28_camZ) + 0x40;
+        y = GRID(D_80140360_camZ) + 0x40;
         for (j = 8; j >= 0; j--) {
             up = g;
             if (j > 0) {
@@ -475,7 +475,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             if (j < 8) {
                 dn = g + 9;
             }
-            x = GRID(D_800BCE20_camX) + 0x40;
+            x = GRID(D_80140358_camX) + 0x40;
             for (i = 8; i >= 0; i--) {
                 u16 l;
                 u16 r;
@@ -519,7 +519,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         break;
     case 3:
         g = &grid[0][8];
-        x = GRID(D_800BCE20_camX) + 0x40;
+        x = GRID(D_80140358_camX) + 0x40;
         for (i = 8; i >= 0; i--) {
             up = g;
             if (i > 0) {
@@ -529,7 +529,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             if (i < 8) {
                 dn = g + 1;
             }
-            y = GRID(D_800BCE28_camZ);
+            y = GRID(D_80140360_camZ);
             for (j = 0; j < 9; j++) {
                 u16 l;
                 u16 r;

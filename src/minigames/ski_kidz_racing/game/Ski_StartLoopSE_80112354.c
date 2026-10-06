@@ -11,7 +11,7 @@ typedef struct {
     s16 voice1;                         // handle of loop SE 0x15
 } Pair;
 
-extern s16 D_800BCE74_listenerCount;
+extern s16 D_801403AC_listenerCount;
 extern Unk1C D_80141D80_listeners[];
 extern Pair D_8016F258_loopSEVoices[];
 extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
@@ -19,7 +19,7 @@ extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
 void Ski_StartLoopSE_80112354(void) {
     s16 i;
 
-    for (i = 0; i < D_800BCE74_listenerCount; i++) {
+    for (i = 0; i < D_801403AC_listenerCount; i++) {
         D_80141D80_listeners[i].mixDist = 0;
     }
     for (i = 0; i < 4; i++) {

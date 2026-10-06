@@ -22,8 +22,8 @@ typedef struct {
 extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern u16 D_801404A4 __attribute__((section(".data")));
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCF20_cpuLookaheadBonus;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_80140458_cpuLookaheadBonus;
 extern s16 D_8013906C_sinTable[];
 extern Tbl10 D_8010000C_cpuLookahead;
 
@@ -135,7 +135,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         v = ((px - cx1) * (cx0 - cx1) + (pz - cz1) * (cz0 - cz1)) / len;
         tbl = D_8010000C_cpuLookahead;
-        dist = D_800BCF20_cpuLookaheadBonus + (tbl.v[type] + v + (spd >> 2));
+        dist = D_80140458_cpuLookaheadBonus + (tbl.v[type] + v + (spd >> 2));
         for (;;) {
             s16 ox;
             s16 oz;
@@ -644,14 +644,14 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             k->cpuNode = m1->next;
             m1 = m0;
         }
-    } else if (!(D_800BCEC0_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
+    } else if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
         k->cpuPush0 = k->cpuPush1 = 0;
     }
     if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & 1) && k->wallHitTimer != 0) {
         k->cpuNode = m1->flags & 0xFFF;
     }
     do {
-        if (!(D_800BCEC0_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
+        if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
             k->cpuNode = D_801404A4 - 2;
         }
     } while (0);

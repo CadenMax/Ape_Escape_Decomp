@@ -18,7 +18,7 @@ typedef struct {
     s16 b;
 } P;
 
-extern s16 D_800BCE74_listenerCount;
+extern s16 D_801403AC_listenerCount;
 extern E D_80141D80_listeners[];
 extern P D_8016F258_loopSEVoices[];
 extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
@@ -37,7 +37,7 @@ void Ski_MixLoopSE_80112454(void) {
     for (k = 3; k >= 0; k--) {
         best = -1;
         bi = -1;
-        for (j = D_800BCE74_listenerCount - 1; j >= 0; j--) {
+        for (j = D_801403AC_listenerCount - 1; j >= 0; j--) {
             if ((mask >> j) & 1) {
                 continue;
             }

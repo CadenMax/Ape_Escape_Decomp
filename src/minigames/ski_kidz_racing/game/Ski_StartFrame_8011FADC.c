@@ -27,26 +27,26 @@ typedef struct {
     u8 b[0x5C];
 } DrawEnv;
 
-extern volatile u16 D_800BCFCA_vsyncFlags;
-extern s16 D_800BCE98_bufIdx;
-extern u8 *D_800BCE6C_curOt;
-extern u8 *D_800BCE08_curOt2;
-extern u8 *D_800BCEE0_ot2Bufs[2];
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCEB8_leftStickX[2];
-extern s16 D_800BCEBC_leftStickY[2];
-extern s16 D_800BCECC_rightStickX[2];
-extern s16 D_800BCED0_rightStickY[2];
-extern s16 D_800BCFC0_padState[2];
-extern s16 D_800BCE8C_stickX;
-extern s16 D_800BCE8E_stickY;
-extern u32 D_800BCE70_pad1Held;
-extern u32 D_800BCE78_pad2Held;
-extern u32 D_800BCF18_pad1Pressed;
-extern u32 D_800BCF1C_pad2Pressed;
-extern u32 D_800BCE5C_padHeld;
-extern u32 D_800BCEFC_padPressed;
-extern volatile u16 D_800BCFAC_vsyncCount;
+extern volatile u16 D_80140502_vsyncFlags;
+extern s16 D_801403D0_bufIdx;
+extern u8 *D_801403A4_curOt;
+extern u8 *D_80140340_curOt2;
+extern u8 *D_80140418_ot2Bufs[2];
+extern u16 D_801403F8_raceFlags;
+extern s16 D_801403F0_leftStickX[2];
+extern s16 D_801403F4_leftStickY[2];
+extern s16 D_80140404_rightStickX[2];
+extern s16 D_80140408_rightStickY[2];
+extern s16 D_801404F8_padState[2];
+extern s16 D_801403C4_stickX;
+extern s16 D_801403C6_stickY;
+extern u32 D_801403A8_pad1Held;
+extern u32 D_801403B0_pad2Held;
+extern u32 D_80140450_pad1Pressed;
+extern u32 D_80140454_pad2Pressed;
+extern u32 D_80140394_padHeld;
+extern u32 D_80140434_padPressed;
+extern volatile u16 D_801404E4_vsyncCount;
 extern u8 D_80142C28_otBufs[][0x1100];
 extern Pad D_80179BD0_padBufs[];
 extern E8 D_80179C28_padAct[];
@@ -62,7 +62,7 @@ extern void func_801257E8(u8 *);
 extern void Ski_StepBGMFade_8011F500(void);
 extern void Snd_Tick_8012D298(void);
 
-// Pressed-button masks: D_800BCE70_pad1Held/D_800BCF18_pad1Pressed for pad 1, D_800BCE78_pad2Held/D_800BCF1C_pad2Pressed for pad 2, D_800BCE5C_padHeld/D_800BCEFC_padPressed combined (held/new). Stick-as-dpad when stick != 0.
+// Pressed-button masks: D_801403A8_pad1Held/D_80140450_pad1Pressed for pad 1, D_801403B0_pad2Held/D_80140454_pad2Pressed for pad 2, D_80140394_padHeld/D_80140434_padPressed combined (held/new). Stick-as-dpad when stick != 0.
 void Ski_StartFrame_8011FADC(s16 stick) {
     s16 i;
     s32 k;
@@ -70,49 +70,49 @@ void Ski_StartFrame_8011FADC(s16 stick) {
     u32 b;
     u32 old;
 
-    D_800BCFCA_vsyncFlags |= 5;
-    while (D_800BCFCA_vsyncFlags & 4) {
+    D_80140502_vsyncFlags |= 5;
+    while (D_80140502_vsyncFlags & 4) {
         func_8012C4F8(0);
     }
-    D_800BCE98_bufIdx = (D_800BCE98_bufIdx ^ 1) & 1;
-    D_800BCE6C_curOt = D_80142C28_otBufs[D_800BCE98_bufIdx];
-    D_800BCE08_curOt2 = D_800BCEE0_ot2Bufs[D_800BCE98_bufIdx];
-    func_80125618(D_800BCE6C_curOt, 0x440);
-    if (D_800BCEC0_raceFlags & 0x400) {
-        func_80125618(D_800BCE08_curOt2, 0x440);
+    D_801403D0_bufIdx = (D_801403D0_bufIdx ^ 1) & 1;
+    D_801403A4_curOt = D_80142C28_otBufs[D_801403D0_bufIdx];
+    D_80140340_curOt2 = D_80140418_ot2Bufs[D_801403D0_bufIdx];
+    func_80125618(D_801403A4_curOt, 0x440);
+    if (D_801403F8_raceFlags & 0x400) {
+        func_80125618(D_80140340_curOt2, 0x440);
     }
     D_80179C28_padAct[0].motor0 = 0;
     D_80179C28_padAct[0].motor1 = 0;
     D_80179C28_padAct[1].motor0 = 0;
     D_80179C28_padAct[1].motor1 = 0;
-    D_800BCFCA_vsyncFlags &= 0xFFFA;
+    D_80140502_vsyncFlags &= 0xFFFA;
     for (i = 0; i < 2; i++) {
-        if (D_800BCFC0_padState[i] != 2 || (D_80179BD0_padBufs[i].hdr & 0xF0FF) != 0x7000) {
+        if (D_801404F8_padState[i] != 2 || (D_80179BD0_padBufs[i].hdr & 0xF0FF) != 0x7000) {
             D_80179BD0_padBufs[i].b2 = D_80179BD0_padBufs[i].b3 = 0xFF;
-            D_800BCEB8_leftStickX[i] = D_800BCEBC_leftStickY[i] = D_800BCECC_rightStickX[i] = D_800BCED0_rightStickY[i] = 0;
+            D_801403F0_leftStickX[i] = D_801403F4_leftStickY[i] = D_80140404_rightStickX[i] = D_80140408_rightStickY[i] = 0;
         } else {
             Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].b6 - 0x80, D_80179BD0_padBufs[i].b7 - 0x80);
-            D_800BCEB8_leftStickX[i] = D_800BCE8C_stickX;
-            D_800BCEBC_leftStickY[i] = D_800BCE8E_stickY;
+            D_801403F0_leftStickX[i] = D_801403C4_stickX;
+            D_801403F4_leftStickY[i] = D_801403C6_stickY;
             Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].b4 - 0x80, D_80179BD0_padBufs[i].b5 - 0x80);
-            D_800BCECC_rightStickX[i] = D_800BCE8C_stickX;
-            D_800BCED0_rightStickY[i] = D_800BCE8E_stickY;
+            D_80140404_rightStickX[i] = D_801403C4_stickX;
+            D_80140408_rightStickY[i] = D_801403C6_stickY;
         }
         k = i & 1;
-        if (D_800BCFC0_padState[k] != 2) {
+        if (D_801404F8_padState[k] != 2) {
             b = 0;
         } else {
             b = ~((D_80179BD0_padBufs[k].b2 << 8) | D_80179BD0_padBufs[k].b3);
         }
         if (stick != 0) {
-            k = D_800BCEB8_leftStickX[i];
+            k = D_801403F0_leftStickX[i];
             if (k < -0x40) {
                 b |= 0x8000;
             }
             if (k > 0x40) {
                 b |= 0x2000;
             }
-            k = D_800BCEBC_leftStickY[i];
+            k = D_801403F4_leftStickY[i];
             if (k < -0x40) {
                 b |= 0x1000;
             }
@@ -121,16 +121,16 @@ void Ski_StartFrame_8011FADC(s16 stick) {
             }
         }
         if (i == 0) {
-            u32 o1 = D_800BCE70_pad1Held;
-            D_800BCE70_pad1Held = b;
-            D_800BCF18_pad1Pressed = b & ~o1;
+            u32 o1 = D_801403A8_pad1Held;
+            D_801403A8_pad1Held = b;
+            D_80140450_pad1Pressed = b & ~o1;
         } else {
-            u32 o2 = D_800BCE78_pad2Held;
-            D_800BCE78_pad2Held = b;
-            D_800BCF1C_pad2Pressed = b & ~o2;
+            u32 o2 = D_801403B0_pad2Held;
+            D_801403B0_pad2Held = b;
+            D_80140454_pad2Pressed = b & ~o2;
         }
     }
-    D_800BCE5C_padHeld = D_800BCE70_pad1Held | D_800BCE78_pad2Held;
-    D_800BCEFC_padPressed = D_800BCF18_pad1Pressed | D_800BCF1C_pad2Pressed;
+    D_80140394_padHeld = D_801403A8_pad1Held | D_801403B0_pad2Held;
+    D_80140434_padPressed = D_80140450_pad1Pressed | D_80140454_pad2Pressed;
 }
 

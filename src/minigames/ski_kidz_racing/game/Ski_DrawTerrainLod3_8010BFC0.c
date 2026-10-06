@@ -53,10 +53,10 @@ typedef struct {
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
 extern u32 D_80159940_terrainFogRow64[];
-extern s16 D_800BCE66_geomScreen;
-extern s32 D_800BCE60_terrainPrimIdx;
-extern u32 *D_800BCE50_terrainPrims;
-extern u8 *D_800BCE6C_curOt;
+extern s16 D_8014039E_geomScreen;
+extern s32 D_80140398_terrainPrimIdx;
+extern u32 *D_80140388_terrainPrims;
+extern u8 *D_801403A4_curOt;
 extern void func_80127F58(u8 *, void *);
 
 void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
@@ -79,7 +79,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
     s32 n;
 
     e = (SPEnt *)0x1F800000 - 1;
-    zoff = (D_800BCE66_geomScreen >> 1) - 0x80;
+    zoff = (D_8014039E_geomScreen >> 1) - 0x80;
     v[0].vz = y << 7;
     j = 0;
     do {
@@ -121,7 +121,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
         v[0].vz += 0x200;
     } while (j < 9);
     e = (SPEnt *)0x1F800000;
-    t = D_800BCE6C_curOt + 0x1004;
+    t = D_801403A4_curOt + 0x1004;
     j = 0;
     do {
         row0 = D_801458C0_terrainShades[(y + j + 0x80) & 0xFF];
@@ -131,11 +131,11 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             if (!(e[0].flag & e[1].flag & e[3].flag & e[4].flag)) {
                 xi = x + i + 0x80;
                 zz = (e[0].z + e[4].z) >> 1;
-                D_800BCE60_terrainPrimIdx -= 0xD;
-                if (D_800BCE60_terrainPrimIdx < 0) {
+                D_80140398_terrainPrimIdx -= 0xD;
+                if (D_80140398_terrainPrimIdx < 0) {
                     return;
                 }
-                pk = (PolyGT4 *)&D_800BCE50_terrainPrims[D_800BCE60_terrainPrimIdx];
+                pk = (PolyGT4 *)&D_80140388_terrainPrims[D_80140398_terrainPrimIdx];
                 pk->xy0 = *(u32 *)&e[0].sx;
                 pk->xy1 = *(u32 *)&e[1].sx;
                 pk->xy2 = *(u32 *)&e[3].sx;
@@ -169,12 +169,12 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             row0 = D_801458C0_terrainShades[(y + 0x88) & 0xFF];
         }
         if (!(e[0].flag & e[1].flag & e[2].flag)) {
-            D_800BCE60_terrainPrimIdx -= 0xA;
-            n = D_800BCE60_terrainPrimIdx << 2;
-            if (D_800BCE60_terrainPrimIdx < 0) {
+            D_80140398_terrainPrimIdx -= 0xA;
+            n = D_80140398_terrainPrimIdx << 2;
+            if (D_80140398_terrainPrimIdx < 0) {
                 return;
             }
-            q = D_800BCE50_terrainPrims;
+            q = D_80140388_terrainPrims;
             pt = (PolyGT3 *)((u8 *)q + n);
             pt->xy0 = *(u32 *)&e[0].sx;
             pt->xy1 = *(u32 *)&e[1].sx;
@@ -201,12 +201,12 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             row0 = &D_801458C0_terrainShades[0][(x + 0x88) & 0xFF];
         }
         if (!(e[0].flag & e[3].flag & e[6].flag)) {
-            D_800BCE60_terrainPrimIdx -= 0xA;
-            n = D_800BCE60_terrainPrimIdx << 2;
-            if (D_800BCE60_terrainPrimIdx < 0) {
+            D_80140398_terrainPrimIdx -= 0xA;
+            n = D_80140398_terrainPrimIdx << 2;
+            if (D_80140398_terrainPrimIdx < 0) {
                 return;
             }
-            q = D_800BCE50_terrainPrims;
+            q = D_80140388_terrainPrims;
             pt = (PolyGT3 *)((u8 *)q + n);
             pt->xy0 = *(u32 *)&e[0].sx;
             pt->xy1 = *(u32 *)&e[3].sx;

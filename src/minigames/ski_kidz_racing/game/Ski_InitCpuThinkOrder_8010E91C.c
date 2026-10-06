@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 extern s16 D_8016F288_cpuThinkOrder[];
-extern s16 D_800BCF22_cpuThinkSlot;
-extern s16 D_800BCF20_cpuLookaheadBonus;
-extern s16 D_800BCE86_sessionSeed;
+extern s16 D_8014045A_cpuThinkSlot;
+extern s16 D_80140458_cpuLookaheadBonus;
+extern s16 D_801403BE_sessionSeed;
 
 void Ski_InitCpuThinkOrder_8010E91C(void) {
     s16 i;
@@ -11,12 +11,12 @@ void Ski_InitCpuThinkOrder_8010E91C(void) {
     s16 k;
     s16 r;
 
-    D_800BCF22_cpuThinkSlot = 0;
-    D_800BCF20_cpuLookaheadBonus = 0x320;
+    D_8014045A_cpuThinkSlot = 0;
+    D_80140458_cpuLookaheadBonus = 0x320;
     for (i = 0; i < 5; i++) {
         D_8016F288_cpuThinkOrder[i] = -1;
     }
-    r = D_800BCE86_sessionSeed;
+    r = D_801403BE_sessionSeed;
     for (i = 0; i < 5; i++) {
         k = r & 7;
         k = k % 5;

@@ -6,8 +6,8 @@ typedef struct {
     s16 y;
 } P;
 
-extern s16 D_800BCF7C_deadzoneInner;
-extern s16 D_800BCF7E_deadzoneOuter;
+extern s16 D_801404B4_deadzoneInner;
+extern s16 D_801404B6_deadzoneOuter;
 extern s16 D_8013906C_sinTable[];
 extern s32 D_801781B0_deadzoneScale[];
 extern P D_801783B8_deadzoneEdge[];
@@ -26,8 +26,8 @@ void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     if (b >= 0x400) {
         b = 0x400;
     }
-    D_800BCF7C_deadzoneInner = a;
-    D_800BCF7E_deadzoneOuter = b;
+    D_801404B4_deadzoneInner = a;
+    D_801404B6_deadzoneOuter = b;
     for (i = 0; i < 0x81; i++) {
         q = (D_8013906C_sinTable[i] << 7) / D_8013906C_sinTable[(i - 0x100) & 0x3FF];
         w = dist2d(q, 0x80);

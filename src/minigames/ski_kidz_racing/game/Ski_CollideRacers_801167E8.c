@@ -2,9 +2,9 @@
 #include "skiracer.h"
 extern int abs(int);
 
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE40_racerCount;
-extern s16 D_800BCE48_player1Char;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_80140378_racerCount;
+extern s16 D_80140380_player1Char;
 extern s16 D_80179D58_gridOrder[];
 extern SkiRacer D_80141E30_racers[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
@@ -30,10 +30,10 @@ void Ski_CollideRacers_801167E8(void) {
     s32 dot, px, pz;
     s32 m;
 
-    for (i = 0; i < D_800BCE40_racerCount - 1; i++) {
-        if (!(D_800BCEC0_raceFlags & 0x400)) {
+    for (i = 0; i < D_80140378_racerCount - 1; i++) {
+        if (!(D_801403F8_raceFlags & 0x400)) {
             a = &D_80141E30_racers[i];
-            pa = (i == D_800BCE48_player1Char) ? 0 : -1;
+            pa = (i == D_80140380_player1Char) ? 0 : -1;
         } else {
             pa = i;
             a = &D_80141E30_racers[D_80179D58_gridOrder[i]];
@@ -41,10 +41,10 @@ void Ski_CollideRacers_801167E8(void) {
         ax = a->x;
         ay = a->y;
         az = a->z;
-        for (j = i + 1; j < D_800BCE40_racerCount; j++) {
-            if (!(D_800BCEC0_raceFlags & 0x400)) {
+        for (j = i + 1; j < D_80140378_racerCount; j++) {
+            if (!(D_801403F8_raceFlags & 0x400)) {
                 b = &D_80141E30_racers[j];
-                pb = (j == D_800BCE48_player1Char) ? 0 : -1;
+                pb = (j == D_80140380_player1Char) ? 0 : -1;
             } else {
                 pb = j;
                 b = &D_80141E30_racers[D_80179D58_gridOrder[j]];
@@ -75,7 +75,7 @@ void Ski_CollideRacers_801167E8(void) {
             px = d * dx / 1024;
             pz = d * dz / 1024;
             if (a->bumpTimer == 0 || b->bumpTimer == 0) {
-                if (!(D_800BCEC0_raceFlags & 0x400)) {
+                if (!(D_801403F8_raceFlags & 0x400)) {
                     SkiListener *ea = a->listeners[0];
                     SkiListener *eb = b->listeners[0];
                     s32 k = ((ea->camDist + eb->camDist) >> 7) - 8;
@@ -108,7 +108,7 @@ void Ski_CollideRacers_801167E8(void) {
                     a->velX = (a->velX << 9) / d;
                     a->velZ = (a->velZ << 9) / d;
                 }
-                if ((D_800BCEC0_raceFlags & 0x40) && pa >= 0) {
+                if ((D_801403F8_raceFlags & 0x40) && pa >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
@@ -133,7 +133,7 @@ void Ski_CollideRacers_801167E8(void) {
                     b->velX = (b->velX << 9) / d;
                     b->velZ = (b->velZ << 9) / d;
                 }
-                if ((D_800BCEC0_raceFlags & 0x40) && pb >= 0) {
+                if ((D_801403F8_raceFlags & 0x40) && pb >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;

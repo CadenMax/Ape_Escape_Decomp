@@ -21,13 +21,13 @@ typedef struct {
     s16 h;
 } Line;
 
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE98_bufIdx;
-extern s16 D_800BCF28_modelPrimWords;
-extern u8 *D_800BCF2C_modelPrimCursor;
-extern s16 D_800BCE40_racerCount;
-extern s16 D_800BCE48_player1Char;
-extern u8 *D_800BCE6C_curOt;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_801403D0_bufIdx;
+extern s16 D_80140460_modelPrimWords;
+extern u8 *D_80140464_modelPrimCursor;
+extern s16 D_80140378_racerCount;
+extern s16 D_80140380_player1Char;
+extern u8 *D_801403A4_curOt;
 extern u8 D_8016F980_modelPrimBufs[];
 extern s16 D_80179D58_gridOrder[];
 extern Obj D_80173980[];
@@ -35,8 +35,8 @@ extern void *D_80173D88_racerPoses[];
 extern SVECTOR D_8016F298[][8][4];
 extern u8 D_80144E98_modelOts[][2][0x100];
 extern Line D_80142B28_courseMapDots[][5];
-extern u16 D_801403BA __attribute__((section(".data")));
-extern u16 D_801403BC __attribute__((section(".data")));
+extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
+extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
 extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);
 extern void func_80127F58(u8 *, void *);
 
@@ -49,39 +49,39 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
     s16 x;
 
     // the same code as Ski_ResetModelPrims_80117240
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
-        D_800BCF28_modelPrimWords = 0;
-        D_800BCF2C_modelPrimCursor = D_8016F980_modelPrimBufs + (D_800BCE98_bufIdx << 13);
+    if (!(D_801403F8_raceFlags & 0x400)) {
+        D_80140460_modelPrimWords = 0;
+        D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
     } else {
-        D_800BCF28_modelPrimWords = 0x400;
-        D_800BCF2C_modelPrimCursor = D_8016F980_modelPrimBufs + (D_800BCE98_bufIdx << 13);
+        D_80140460_modelPrimWords = 0x400;
+        D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
         if (view) {
-            D_800BCF2C_modelPrimCursor += 0x1000;
+            D_80140464_modelPrimCursor += 0x1000;
         }
     }
-    for (i = 0; i < D_800BCE40_racerCount; i++) {
-        if (!(D_800BCEC0_raceFlags & 0x400)) {
+    for (i = 0; i < D_80140378_racerCount; i++) {
+        if (!(D_801403F8_raceFlags & 0x400)) {
             x = i;
             id = i;
         } else {
             id = D_80179D58_gridOrder[i];
             x = D_80179D58_gridOrder[i + view * 2];
         }
-        Ski_DrawRacer_8011028C(&D_80173980[id], id, D_8016F298[x], D_80144E98_modelOts[x][D_800BCE98_bufIdx], view,
+        Ski_DrawRacer_8011028C(&D_80173980[id], id, D_8016F298[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
                                D_80173D88_racerPoses[id]);
-        if ((D_800BCEC0_raceFlags & 0x140) && view == 0) {
-            if (id == D_800BCE48_player1Char) {
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->r0 = 0xFF;
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->g0 = 0;
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->b0 = 0;
+        if ((D_801403F8_raceFlags & 0x140) && view == 0) {
+            if (id == D_80140380_player1Char) {
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->r0 = 0xFF;
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->g0 = 0;
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->b0 = 0;
             } else {
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->r0 = 0;
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->g0 = 0xFF;
-                (D_80142B28_courseMapDots[D_800BCE98_bufIdx] + id)->b0 = 0;
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->r0 = 0;
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->g0 = 0xFF;
+                (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->b0 = 0;
             }
-            D_80142B28_courseMapDots[D_800BCE98_bufIdx][id].x0 = D_801403BA + ((D_80173980[id].x * 3) >> 20) - 1;
-            D_80142B28_courseMapDots[D_800BCE98_bufIdx][id].y0 = D_801403BC - ((D_80173980[id].z * 3) >> 20) - 1;
-            func_80127F58(D_800BCE6C_curOt + 0x10F8, &D_80142B28_courseMapDots[D_800BCE98_bufIdx][id]);
+            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].x0 = D_801403BA_courseMapCenterX + ((D_80173980[id].x * 3) >> 20) - 1;
+            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].y0 = D_801403BC_courseMapCenterY - ((D_80173980[id].z * 3) >> 20) - 1;
+            func_80127F58(D_801403A4_curOt + 0x10F8, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
         }
     }
 }

@@ -13,13 +13,13 @@ typedef struct {
 extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE7E_sameCharMode;
-extern s16 D_800BCE48_player1Char;
-extern s16 D_800BCE68_player2Char;
-extern s16 D_800BCE40_racerCount;
-extern s16 D_800BCEAC;
-extern s16 D_800BCE9E;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_801403B6_sameCharMode;
+extern s16 D_80140380_player1Char;
+extern s16 D_801403A0_player2Char;
+extern s16 D_80140378_racerCount;
+extern s16 D_801403E4;
+extern s16 D_801403D6;
 extern SkiRacer D_80141E30_racers[];
 extern void *D_80173D88_racerPoses[];
 extern u8 D_8016F7C8_racerPoseBufs[][0x58];
@@ -64,26 +64,26 @@ void Ski_InitRacers_80111CC4(void) {
     for (i = 0; i < 5; i++) {
         p = &D_80141E30_racers[i];
         Ski_ResetRacer_80111B78(p, i);
-        if (!(D_800BCEC0_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & 0x400)) {
             D_80173D88_racerPoses[i] = (void *)0x1F800000;
-            if (D_800BCE7E_sameCharMode == 0) {
+            if (D_801403B6_sameCharMode == 0) {
                 if (i) p->character = i; else p->character = i;
             } else {
-                p->character = D_800BCE48_player1Char;
+                p->character = D_80140380_player1Char;
             }
         } else {
             D_80173D88_racerPoses[i] = D_8016F7C8_racerPoseBufs[i];
             p->character = i;
             if (i == D_80179D58_gridOrder[0]) {
-                p->character = D_800BCE48_player1Char;
+                p->character = D_80140380_player1Char;
             }
             if (i == D_80179D58_gridOrder[1]) {
-                p->character = D_800BCE68_player2Char;
+                p->character = D_801403A0_player2Char;
             }
         }
-        if ((D_800BCEC0_raceFlags & 0x480) != 0x80 || D_800BCE48_player1Char == i) {
+        if ((D_801403F8_raceFlags & 0x480) != 0x80 || D_80140380_player1Char == i) {
             j = 0;
-            if (!(D_800BCEC0_raceFlags & 0x80)) {
+            if (!(D_801403F8_raceFlags & 0x80)) {
                 for (j = 0; j < 5; j++) {
                     if (D_80179D58_gridOrder[j] == i) {
                         break;
@@ -116,12 +116,12 @@ void Ski_InitRacers_80111CC4(void) {
             p->cpuNode = nx;
         }
     }
-    for (i = D_800BCE40_racerCount; i < 5; i++) {
+    for (i = D_80140378_racerCount; i < 5; i++) {
         D_80141E30_racers[D_80179D58_gridOrder[i]].lap = -2;
     }
-    D_800BCEAC = 0;
+    D_801403E4 = 0;
     if (D_801404DE_hasReplay == 0) {
-        D_800BCE9E = 0;
+        D_801403D6 = 0;
     }
     Ski_InitCpuThinkOrder_8010E91C();
 }

@@ -1,11 +1,11 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern u8 *D_800BCE6C_curOt;
-extern s16 D_800BCE98_bufIdx;
+extern u8 *D_801403A4_curOt;
+extern s16 D_801403D0_bufIdx;
 extern Sprt D_80142BE0_titleSprites[];
 extern DrMode D_80142BC8_titleDrawModes[];
-extern u16 D_801404D0[];
+extern u16 D_801404D0_courseRanks[];
 extern void func_80127F58(u8 *, void *);
 extern void func_80128098(Sprt *);
 extern void func_80127FD8(Sprt *, s32);
@@ -14,9 +14,9 @@ extern void func_80128008(Sprt *, s32);
 void Ski_DrawTitleSprite_8010A2A0(void) {
     u8 *t;
 
-    t = D_800BCE6C_curOt + 0x10F8;
-    func_80127F58(t, &D_80142BE0_titleSprites[D_800BCE98_bufIdx]);
-    func_80127F58(t, &D_80142BC8_titleDrawModes[D_800BCE98_bufIdx]);
+    t = D_801403A4_curOt + 0x10F8;
+    func_80127F58(t, &D_80142BE0_titleSprites[D_801403D0_bufIdx]);
+    func_80127F58(t, &D_80142BC8_titleDrawModes[D_801403D0_bufIdx]);
 }
 
 void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
@@ -25,7 +25,7 @@ void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
     s32 u;
     s16 clut;
 
-    p = &D_801404D0[idx];
+    p = &D_801404D0_courseRanks[idx];
     k = *p & 7;
     if (k < 3) {
         u = k * 40 + 0x80;
@@ -43,6 +43,6 @@ void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
         o->y0 = y;
         o->h = 0x20;
         o->clut = clut;
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, o);
+        func_80127F58(D_801403A4_curOt + 0x10F8, o);
     }
 }

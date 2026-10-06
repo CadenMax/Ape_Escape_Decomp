@@ -1,12 +1,12 @@
 #include "ctx.h"
 
-extern s16 D_800BCE3A_bgmSeq;
-extern s16 D_800BCE3E_bgmIndex;
-extern s16 D_800BCE42_bgmBank;
-extern s16 D_800BCEE8_bgmFadeStep;
-extern u16 D_800BCEF8_bgmVolume;
-extern u8 *D_800BCF04_sndTables;
-extern u8 *D_800BCF08_courseData;
+extern s16 D_80140372_bgmSeq;
+extern s16 D_80140376_bgmIndex;
+extern s16 D_8014037A_bgmBank;
+extern s16 D_80140420_bgmFadeStep;
+extern u16 D_80140430_bgmVolume;
+extern u8 *D_8014043C_sndTables;
+extern u8 *D_80140440_courseData;
 extern void Snd_StopSeq_80134340(s32, s32);
 extern s32 Snd_CloseSeq_80133714(s32);
 extern void func_8012C4F8(s32);
@@ -18,31 +18,31 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
     s16 r;
     u8 *p;
 
-    if (D_800BCE3A_bgmSeq >= 0) {
-        Snd_StopSeq_80134340(D_800BCE3A_bgmSeq, 0);
-        while (Snd_CloseSeq_80133714(D_800BCE3A_bgmSeq) < 0) {
+    if (D_80140372_bgmSeq >= 0) {
+        Snd_StopSeq_80134340(D_80140372_bgmSeq, 0);
+        while (Snd_CloseSeq_80133714(D_80140372_bgmSeq) < 0) {
             func_8012C4F8(0);
         }
     }
-    D_800BCEF8_bgmVolume = 0x2000;
-    D_800BCEE8_bgmFadeStep = 0;
+    D_80140430_bgmVolume = 0x2000;
+    D_80140420_bgmFadeStep = 0;
     if (bgm >= 0) {
         if (bgm == 0) {
-            p = D_800BCF08_courseData + ((s32 *)D_800BCF08_courseData)[3];
+            p = D_80140440_courseData + ((s32 *)D_80140440_courseData)[3];
         } else {
-            p = D_800BCF04_sndTables + ((s32 *)D_800BCF04_sndTables)[bgm + 1];
+            p = D_8014043C_sndTables + ((s32 *)D_8014043C_sndTables)[bgm + 1];
         }
-        D_800BCE3E_bgmIndex = bgm;
+        D_80140376_bgmIndex = bgm;
         do {
-            r = Snd_OpenSeq_801334E0(D_800BCE42_bgmBank, p);
-            D_800BCE3A_bgmSeq = r;
+            r = Snd_OpenSeq_801334E0(D_8014037A_bgmBank, p);
+            D_80140372_bgmSeq = r;
         } while (r < 0);
         Snd_PlaySeq_801342A0(r);
-        while (Snd_SetSeqVolume_80133C00(D_800BCE3A_bgmSeq, (s16)D_800BCEF8_bgmVolume >> 7) < 0) {
+        while (Snd_SetSeqVolume_80133C00(D_80140372_bgmSeq, (s16)D_80140430_bgmVolume >> 7) < 0) {
             func_8012C4F8(0);
         }
     } else {
-        D_800BCE3A_bgmSeq = -1;
-        D_800BCE3E_bgmIndex = -1;
+        D_80140372_bgmSeq = -1;
+        D_80140376_bgmIndex = -1;
     }
 }

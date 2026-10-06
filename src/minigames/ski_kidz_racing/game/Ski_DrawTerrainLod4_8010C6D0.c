@@ -35,10 +35,10 @@ typedef struct {
 extern s8 D_8015F240_heightMap[256][256];
 extern u8 D_801458C0_terrainShades[256][256];
 extern u32 D_80159940_terrainFogRow64[];
-extern s16 D_800BCE66_geomScreen;
-extern s32 D_800BCE60_terrainPrimIdx;
-extern u32 *D_800BCE50_terrainPrims;
-extern u8 *D_800BCE6C_curOt;
+extern s16 D_8014039E_geomScreen;
+extern s32 D_80140398_terrainPrimIdx;
+extern u32 *D_80140388_terrainPrims;
+extern u8 *D_801403A4_curOt;
 extern void func_80127F58(u8 *, PolyGT4 *);
 
 void Ski_DrawTerrainLod4_8010C6D0(s16 x, s16 y) {
@@ -57,7 +57,7 @@ void Ski_DrawTerrainLod4_8010C6D0(s16 x, s16 y) {
     u8 *t;
 
     e = (SPEnt *)0x1F800000 - 1;
-    zoff = (D_800BCE66_geomScreen >> 1) - 0x80;
+    zoff = (D_8014039E_geomScreen >> 1) - 0x80;
     v[0].vz = y << 7;
     j = 0;
     do {
@@ -92,17 +92,17 @@ void Ski_DrawTerrainLod4_8010C6D0(s16 x, s16 y) {
         j += 8;
     } while (j < 9);
     e = (SPEnt *)0x1F800000;
-    t = D_800BCE6C_curOt + 0x1004;
+    t = D_801403A4_curOt + 0x1004;
     row0 = D_801458C0_terrainShades[(y + 0x80) & 0xFF];
     row1 = D_801458C0_terrainShades[(y + 0x88) & 0xFF];
     if ((e[0].flag | e[1].flag | e[2].flag | e[3].flag) == 0) {
         return;
     }
-    D_800BCE60_terrainPrimIdx -= 0xD;
-    if (D_800BCE60_terrainPrimIdx < 0) {
+    D_80140398_terrainPrimIdx -= 0xD;
+    if (D_80140398_terrainPrimIdx < 0) {
         return;
     }
-    pk = (PolyGT4 *)&D_800BCE50_terrainPrims[D_800BCE60_terrainPrimIdx];
+    pk = (PolyGT4 *)&D_80140388_terrainPrims[D_80140398_terrainPrimIdx];
     pk->xy0 = *(u32 *)&e[0].sx;
     pk->xy1 = *(u32 *)&e[1].sx;
     pk->xy2 = *(u32 *)&e[2].sx;

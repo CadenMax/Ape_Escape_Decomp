@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "skiracer.h"
 
-extern u16 D_800BCEC0_raceFlags;
-extern u16 D_800BCED4_options;
+extern u16 D_801403F8_raceFlags;
+extern u16 D_8014040C_options;
 extern void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
 
 void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
@@ -14,7 +14,7 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
     s16 b;
     s32 d;
 
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & 0x400)) {
         n = (o->listeners[0]->camDist >> 6) - 8;
         d = o->listeners[0]->panAngle;
         if (n < 0x10) {
@@ -32,7 +32,7 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
         }
     } else {
         for (i = 0; i < 2; i++) {
-            if (D_800BCED4_options & 2) {
+            if (D_8014040C_options & 2) {
                 if (i == 0) {
                     k = -0x40;
                 } else {

@@ -34,18 +34,18 @@ typedef struct {
     s16 b;
 } P2;
 
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE64_courseMapW;
-extern s16 D_800BCE58_courseMapH;
-extern s16 D_800BCE82_courseMapCenterX;
-extern s16 D_800BCE84_courseMapCenterY;
-extern s16 D_800BCE2E_textClut;
-extern s16 D_800BCE80_lapCount;
-extern s16 D_800BCE0E_curLap;
-extern P2 D_800BCE4C_lapTimer;
-extern s16 D_800BCEF0_lapFlash[4];
-extern s16 D_800BCED6_propTextCount;
-extern s16 D_800BCEA0_textGlyphCount;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_8014039C_courseMapW;
+extern s16 D_80140390_courseMapH;
+extern s16 D_801403BA_courseMapCenterX;
+extern s16 D_801403BC_courseMapCenterY;
+extern s16 D_80140366_textClut;
+extern s16 D_801403B8_lapCount;
+extern s16 D_80140346_curLap;
+extern P2 D_80140384_lapTimer;
+extern s16 D_80140428_lapFlash[4];
+extern s16 D_8014040E_propTextCount;
+extern s16 D_801403D8_textGlyphCount;
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern SubB D_80144E28_courseMapDrawModes[];
 extern SubA D_80141D58_courseMapSprites[];
@@ -109,7 +109,7 @@ void Ski_InitRaceHud_80102018(void) {
         func_80128008(q1, 1);
         {
             s16 ua;
-            if (!(D_800BCEC0_raceFlags & 0x400)) {
+            if (!(D_801403F8_raceFlags & 0x400)) {
                 ua = 0xC;
                 x = 0x130;
                 q1->y0 = ua;
@@ -119,19 +119,19 @@ void Ski_InitRaceHud_80102018(void) {
                 q1->y0 = ua;
             }
         }
-        w = D_800BCE64_courseMapW;
-        h = D_800BCE58_courseMapH;
+        w = D_8014039C_courseMapW;
+        h = D_80140390_courseMapH;
         x -= w;
         q1->x0 = x;
-        D_800BCE82_courseMapCenterX = x + w / 2;
-        D_800BCE84_courseMapCenterY = h / 2 + 0xC;
+        D_801403BA_courseMapCenterX = x + w / 2;
+        D_801403BC_courseMapCenterY = h / 2 + 0xC;
         // empty do/while(0): block boundary that keeps the center stores ahead of the sprite setup; needed for the byte match
         do {} while (0);
         j = 0;
         {
             // volatile: loads w/h ahead of the sprite stores; needed for the byte match
-            s16 ww = *(volatile s16 *)&D_800BCE64_courseMapW;
-            s16 hh = *(volatile s16 *)&D_800BCE58_courseMapH;
+            s16 ww = *(volatile s16 *)&D_8014039C_courseMapW;
+            s16 hh = *(volatile s16 *)&D_80140390_courseMapH;
             D_80141D58_courseMapSprites[i].v0 = 0xA0;
             D_80141D58_courseMapSprites[i].u0 = 0;
             D_80141D58_courseMapSprites[i].clut = 0x781F;
@@ -159,13 +159,13 @@ void Ski_InitRaceHud_80102018(void) {
     for (i = 0; i < 2; i++) {
         D_80142AF0_lapTimeLabelSprites[i].x0 = 0x14;
         D_80142AF0_lapTimeLabelSprites[i].y0 = 0x10;
-        D_80142AF0_lapTimeLabelSprites[i].clut = D_800BCE2E_textClut + 5;
+        D_80142AF0_lapTimeLabelSprites[i].clut = D_80140366_textClut + 5;
         D_80142AC8_fastestLapLabelSprites[i].x0 = 0x14;
         D_80142AC8_fastestLapLabelSprites[i].y0 = 0x40;
-        D_80142AC8_fastestLapLabelSprites[i].clut = D_800BCE2E_textClut + 5;
+        D_80142AC8_fastestLapLabelSprites[i].clut = D_80140366_textClut + 5;
         D_80145898_totalTimeLabelSprites[i].x0 = 0x14;
         D_80145898_totalTimeLabelSprites[i].y0 = 0x58;
-        D_80145898_totalTimeLabelSprites[i].clut = D_800BCE2E_textClut + 5;
+        D_80145898_totalTimeLabelSprites[i].clut = D_80140366_textClut + 5;
         j = 0;
         ii = i;
     loop3:
@@ -201,17 +201,17 @@ void Ski_InitRaceHud_80102018(void) {
         }
         if (++j < 5) goto loop3;
     }
-    if (D_800BCEC0_raceFlags & 0x80) {
-        D_800BCE80_lapCount = 4;
+    if (D_801403F8_raceFlags & 0x80) {
+        D_801403B8_lapCount = 4;
     } else {
-        D_800BCE80_lapCount = D_8014050C_courseLaps;
+        D_801403B8_lapCount = D_8014050C_courseLaps;
     }
-    D_800BCE0E_curLap = 0;
-    D_800BCE4C_lapTimer.a = 0x3E8;
-    D_800BCE4C_lapTimer.b = 0;
+    D_80140346_curLap = 0;
+    D_80140384_lapTimer.a = 0x3E8;
+    D_80140384_lapTimer.b = 0;
     for (i = 0; i < 4; i++) {
-        D_80142B18_lapTimes[i] = D_800BCE4C_lapTimer;
-        D_800BCEF0_lapFlash[i] = 0;
+        D_80142B18_lapTimes[i] = D_80140384_lapTimer;
+        D_80140428_lapFlash[i] = 0;
     }
     for (i = 0; i < 5; i++) {
         D_80179C48_timeFlash[i] = 0;
@@ -222,7 +222,7 @@ void Ski_InitRaceHud_80102018(void) {
     for (i = 0; i < 8; i++) {
         D_8015DA08_messageTimers[i] = 0;
     }
-    D_800BCED6_propTextCount = 0;
-    D_800BCEA0_textGlyphCount = 0;
-    D_800BCE0E_curLap = 0;
+    D_8014040E_propTextCount = 0;
+    D_801403D8_textGlyphCount = 0;
+    D_80140346_curLap = 0;
 }

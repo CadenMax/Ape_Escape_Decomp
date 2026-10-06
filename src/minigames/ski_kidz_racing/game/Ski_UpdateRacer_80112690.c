@@ -1,5 +1,5 @@
 // Notes: several D_8014xxxx symbols are declared as small objects with section(".data") because
-// the target uses non-split la / lui-load macros for them (D_8014034C and D_801404E8 now too);
+// the target uses non-split la / lui-load macros for them (D_8014034C and D_801404E8_record2Holders now too);
 // abs() is the builtin (abssi2 pattern); empty do/while(0) blocks are scheduler barriers.
 // Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
 // at loop depth 2, which reorders local/global register allocation priorities.
@@ -42,52 +42,52 @@ typedef struct {
     s16 dx;
     s16 dz;
     s16 len;
-    s16 pad;
+    s16 camIdx;                         // low byte: camera point for this gate (Ski_UpdateCamera_80117B94)
 } Gate;
 
-extern u8 *D_800BCE10_ot2Alloc;
-extern s16 D_800BCE2C_activePad;
-extern s16 D_800BCE3C;
-extern s16 D_800BCE48_player1Char;
-extern u16 D_800BCE7E_sameCharMode;
-extern s16 D_800BCE9E;
-extern s16 D_800BCEAA_raceFrame;
-extern s16 D_800BCEAC;
-extern u16 D_800BCEB8_leftStickX[2];
-extern u16 D_800BCEBC_leftStickY[2];
-extern u16 D_800BCEC0_raceFlags;
-extern u16 D_800BCECC_rightStickX[2];
-extern u16 D_800BCED0_rightStickY[2];
-extern u16 D_800BCED4_options;
-extern s16 D_800BCF02_course;
+extern u8 *D_80140348_ot2Alloc;
+extern s16 D_80140364_activePad;
+extern s16 D_80140374;
+extern s16 D_80140380_player1Char;
+extern u16 D_801403B6_sameCharMode;
+extern s16 D_801403D6;
+extern s16 D_801403E2_raceFrame;
+extern s16 D_801403E4;
+extern u16 D_801403F0_leftStickX[2];
+extern u16 D_801403F4_leftStickY[2];
+extern u16 D_801403F8_raceFlags;
+extern u16 D_80140404_rightStickX[2];
+extern u16 D_80140408_rightStickY[2];
+extern u16 D_8014040C_options;
+extern s16 D_8014043A_course;
 extern s16 D_8013906C_sinTable[];
-extern u8 D_801398C8[];
-extern u8 D_801398D4[];
-extern u8 D_801398E0[];
-extern u8 D_801398F0[];
+extern u8 D_801398C8_strWrongWay[];
+extern u8 D_801398D4_strFinalLap[];
+extern u8 D_801398E0_strNewRecord[];
+extern u8 D_801398F0_strReferenceRecord[];
 extern s16 D_8014034C[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
-extern Pair D_80140384 __attribute__((section(".data")));
+extern Pair D_80140384_lapTimer __attribute__((section(".data")));
 extern s16 D_80140470_gateCount __attribute__((section(".data")));
 extern Gate *D_80140474_gates __attribute__((section(".data")));
-extern s16 D_80140478 __attribute__((section(".data")));
-extern s16 D_8014047A __attribute__((section(".data")));
-extern s16 D_80140484 __attribute__((section(".data")));
-extern s16 D_80140486 __attribute__((section(".data")));
-extern u16 D_801404D8[];
-// declared size must stay <= 8 bytes (D_801404FC is 20 bytes on): a larger one changes the
+extern s16 D_80140478_startLineX __attribute__((section(".data")));
+extern s16 D_8014047A_startLineZ __attribute__((section(".data")));
+extern s16 D_80140484_startLineDX __attribute__((section(".data")));
+extern s16 D_80140486_startLineDZ __attribute__((section(".data")));
+extern u16 D_801404D8_fastestLapHolders[];
+// declared size must stay <= 8 bytes (D_801404FC_recordTimeHolders is 20 bytes on): a larger one changes the
 // addressing and scheduling at the store below; needed for the byte match
-extern u16 D_801404E8[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
-extern u16 D_801404FC[];
-extern s16 D_8014050A __attribute__((section(".data")));
+extern u16 D_801404E8_record2Holders[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+extern u16 D_801404FC_recordTimeHolders[];
+extern s16 D_8014050A_countdown __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern s8 D_8015F240_heightMap[];
 extern Rec D_80173980[];
 extern Pair D_80179BB8_racerTimes[];
 extern Pair D_80179C18_record2Times[];
-extern Pair D_80179C38_record3Times[];
+extern Pair D_80179C38_recordTimes[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179D58_gridOrder[];
-extern Pair D_80179D68_record1Times[];
+extern Pair D_80179D68_fastestLapTimes[];
 
 extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
 extern void Ski_ShowBanner_8010A25C(u8 *, s32, s16);
@@ -171,14 +171,14 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 pad;
     s16 a;
 
-    if (!(D_800BCEC0_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & 0x400)) {
         pl = 0;
-        if (id != D_800BCE48_player1Char) {
+        if (id != D_80140380_player1Char) {
             pl = -1;
         }
         pad = pl;
         if (pl == 0) {
-            pad = D_800BCE2C_activePad;
+            pad = D_80140364_activePad;
         }
         two = 0;
     } else {
@@ -195,32 +195,32 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     half = (o->angle0 + o->angle1) / 2;
     ox = o->x;
     oz = o->z;
-    if ((D_800BCEC0_raceFlags & 0x50) && pl >= 0) {
-        if (D_800BCEC0_raceFlags & 0x40) {
+    if ((D_801403F8_raceFlags & 0x50) && pl >= 0) {
+        if (D_801403F8_raceFlags & 0x40) {
             s16 p;
 
-            if (!(D_800BCEC0_raceFlags & 0x400)) {
-                p = D_800BCE2C_activePad;
+            if (!(D_801403F8_raceFlags & 0x400)) {
+                p = D_80140364_activePad;
             } else {
                 p = pl;
             }
-            sx = -D_800BCEB8_leftStickX[p];
-            sy = -D_800BCEBC_leftStickY[p];
-            rx = -D_800BCECC_rightStickX[p];
-            ry = -D_800BCED0_rightStickY[p];
-            if (!(D_800BCEC0_raceFlags & 0x480) && D_800BCEAC < 0x2C00) {
-                { s32 i = D_800BCEAC * 4; D_800BCE10_ot2Alloc[i] = sx; }
-                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 1] = sy;
-                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 2] = rx;
-                D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 3] = ry;
-                D_800BCE9E = ++D_800BCEAC;
+            sx = -D_801403F0_leftStickX[p];
+            sy = -D_801403F4_leftStickY[p];
+            rx = -D_80140404_rightStickX[p];
+            ry = -D_80140408_rightStickY[p];
+            if (!(D_801403F8_raceFlags & 0x480) && D_801403E4 < 0x2C00) {
+                { s32 i = D_801403E4 * 4; D_80140348_ot2Alloc[i] = sx; }
+                D_80140348_ot2Alloc[D_801403E4 * 4 + 1] = sy;
+                D_80140348_ot2Alloc[D_801403E4 * 4 + 2] = rx;
+                D_80140348_ot2Alloc[D_801403E4 * 4 + 3] = ry;
+                D_801403D6 = ++D_801403E4;
             }
-        } else if (D_800BCEAC < D_800BCE9E) {
-            { s32 i = D_800BCEAC * 4; sx = (s8)D_800BCE10_ot2Alloc[i]; }
-            sy = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 1];
-            rx = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 2];
-            ry = (s8)D_800BCE10_ot2Alloc[D_800BCEAC * 4 + 3];
-            D_800BCEAC++;
+        } else if (D_801403E4 < D_801403D6) {
+            { s32 i = D_801403E4 * 4; sx = (s8)D_80140348_ot2Alloc[i]; }
+            sy = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 1];
+            rx = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 2];
+            ry = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 3];
+            D_801403E4++;
         } else {
             sx = sy = rx = ry = 0;
         }
@@ -362,7 +362,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     } else {
         Ski_CpuSteer_8010EA44(o, id);
     }
-    if (D_8014050A != 0) {
+    if (D_8014050A_countdown != 0) {
         o->push1 = 0;
         o->push0 = 0;
     }
@@ -415,7 +415,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         if ((o->unk30 & 0x7FFF) >= 0x100) {
             if (!(o->unk30 & 0x8000)) {
                 o->unk32 = 0x200;
-                if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+                if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
                     rumble_large(o, pad, 0x400);
                     rumble_small(o, pad, 0x200);
                 }
@@ -441,7 +441,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             o->unk32 = 0;
         }
     }
-    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0 && o->unk32 != 0) {
+    if ((D_801403F8_raceFlags & 0x40) && pad >= 0 && o->unk32 != 0) {
         rumble_large(o, pad, (o->unk32 >> 5) + 0x10);
         rumble_small(o, pad, (o->unk32 >> 3) + 0x30);
     }
@@ -505,7 +505,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             gx = 0;
         }
     }
-    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+    if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
         if (acc >= 0x1F5 && !(o->unk30 & 0x8000)) {
             if (!(o->unk74 & 0x8000)) {
                 o->unk74 = 0x8000;
@@ -651,7 +651,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         cr = -cr;
     }
     if (pl >= 0) {
-        if (D_8014050A == 0) {
+        if (D_8014050A_countdown == 0) {
             D_8014034C[pl] = (u32)(cr * 0x1B) >> 13;
         } else {
             D_8014034C[pl] = 0;
@@ -689,7 +689,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         if (o->flags & 1) {
             s32 old = o->heading - (half << 5);
 
-            if (D_8014050A == 0) {
+            if (D_8014050A_countdown == 0) {
                 o->heading += -(mid * cr * 6 / 5) / 4096 + m * 6 / 5;
             }
             o->headingVel = o->heading - (o->angle0 + o->angle1) * 16 - old;
@@ -706,7 +706,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                     o->headingVel = 0;
                 }
             }
-            if (D_8014050A == 0) {
+            if (D_8014050A_countdown == 0) {
                 o->heading += o->headingVel * 6 / 5;
             }
         }
@@ -730,7 +730,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         ground = ((q_1 << 7) + (r1 - q_1) * cz) >> 6;
         oldv = o->unk3C;
         if (o->y + o->velY - ground >= -0xBF) {
-            if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
+            if ((D_801403F8_raceFlags & 0x40) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
                 rumble_large(o, pad, (o->velY + 0x400) >> 4);
             }
             o->velY = ground - o->y + 0x100;
@@ -757,7 +757,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     if (o->y + 0x2000 < o->unk38) {
         o->unk38 = o->y + 0x2000;
     }
-    if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+    if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
         s16 t_9;
 
         k1 = o->unk3C - oldv;
@@ -809,7 +809,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             dv = t;
             o->unk44 -= o->unk44 >> 3;
         }
-        if (D_8014050A == 0) {
+        if (D_8014050A_countdown == 0) {
             dv *= 5;
             o->x += o->velX * 0x600 / dv;
             o->z += o->velZ * 0x600 / dv;
@@ -860,7 +860,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             } while (0); // scheduler barrier
             if (o->wallHitTimer < 0x30) {
                 Ski_PlayRacerSE_8010EE00(o, 0x11);
-                if ((D_800BCEC0_raceFlags & 0x40) && pad >= 0) {
+                if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
                     n_1 = abs(n_1);
                     rumble_large(o, pad, (n_1 >> 5) + 0x200);
                     rumble_small(o, pad, (n_1 >> 4) + 0x400);
@@ -925,12 +925,12 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         k = (px - sg->x) * sg->dz - (pz - sg->z) * sg->dx;
     }
     o->gateDist = k >> 10;
-    if ((D_800BCEC0_raceFlags & 0x40) && pl >= 0) {
+    if ((D_801403F8_raceFlags & 0x40) && pl >= 0) {
         if (SIN(o->heading >> 8) * sg->dz - cs * sg->dx < 0) {
             o->wrongWayTimer++;
             if (o->wrongWayTimer >= 0x79) {
                 if (!(o->flags & 0x6000)) {
-                    Ski_ShowMessage_80101A6C(pl, D_801398C8, 0x40, 2);
+                    Ski_ShowMessage_80101A6C(pl, D_801398C8_strWrongWay, 0x40, 2);
                 }
                 o->wrongWayTimer = 0x38;
             }
@@ -1003,24 +1003,24 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
     lap = 0;
     if ((seg == D_80140470_gateCount - 1 && o->gate == 0) || (seg == 0 && o->gate == D_80140470_gateCount - 1)) {
-        if ((px - D_80140478) * D_80140484 + (pz - D_8014047A) * D_80140486 >= 0 &&
-            (px - (D_80140478 + D_80140484)) * D_80140484 + (pz - (D_8014047A + D_80140486)) * D_80140486 <= 0) {
+        if ((px - D_80140478_startLineX) * D_80140484_startLineDX + (pz - D_8014047A_startLineZ) * D_80140486_startLineDZ >= 0 &&
+            (px - (D_80140478_startLineX + D_80140484_startLineDX)) * D_80140484_startLineDX + (pz - (D_8014047A_startLineZ + D_80140486_startLineDZ)) * D_80140486_startLineDZ <= 0) {
             s32 fr;
 
             // the lap-line side products (old and new position) reuse the function-wide fwd and k:
             // their long-lived pseudos give the target allocation (old side a2, new side a1)
-            fwd = ((ox >> 10) - D_80140478) * D_80140486 - ((oz >> 10) - D_8014047A) * D_80140484;
-            k = ((o->x >> 10) - D_80140478) * D_80140486 - ((o->z >> 10) - D_8014047A) * D_80140484;
+            fwd = ((ox >> 10) - D_80140478_startLineX) * D_80140486_startLineDZ - ((oz >> 10) - D_8014047A_startLineZ) * D_80140484_startLineDX;
+            k = ((o->x >> 10) - D_80140478_startLineX) * D_80140486_startLineDZ - ((o->z >> 10) - D_8014047A_startLineZ) * D_80140484_startLineDX;
 
             if (o->gate == 0) {
                 o->lapLineNet++;
-            } else if (D_8014050A == 0) {
+            } else if (D_8014050A_countdown == 0) {
                 o->lapLineNet--;
                 if (o->lapLineNet < -0x40) {
                     o->lapLineNet = -0x40;
                 }
             }
-            if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+            if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
                 if (k != fwd) {
                     fr = -fwd * 0x20 / (k - fwd);
                 } else {
@@ -1037,9 +1037,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 if (o->lapLineNet > 0) {
                     o->lapLineNet = 0;
                     o->lap++;
-                    if (!(D_800BCEC0_raceFlags & 0x80)) {
+                    if (!(D_801403F8_raceFlags & 0x80)) {
                         if (o->lap == D_8014050C_courseLaps - 1 && pl >= 0) {
-                            Ski_ShowMessage_80101A6C(pl, D_801398D4, 0x100, 0);
+                            Ski_ShowMessage_80101A6C(pl, D_801398D4_strFinalLap, 0x100, 0);
                         }
                         if (o->lap >= D_8014050C_courseLaps) {
                             o->flags |= 0x4000;
@@ -1051,24 +1051,24 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                                     o->raceTime[0] = 0x7D0;
                                 }
                             }
-                            if ((D_800BCEC0_raceFlags & 0x440) == 0x40 && Ski_CompareTime_8011ED9C(&D_80179C38_record3Times[D_800BCF02_course], (Pair *)&o->raceTime[0]) > 0) {
+                            if ((D_801403F8_raceFlags & 0x440) == 0x40 && Ski_CompareTime_8011ED9C(&D_80179C38_recordTimes[D_8014043A_course], (Pair *)&o->raceTime[0]) > 0) {
                                 u16 *q;
 
-                                D_80179C38_record3Times[D_800BCF02_course] = *(Pair *)&o->raceTime[0];
-                                q = &D_801404FC[D_800BCF02_course];
+                                D_80179C38_recordTimes[D_8014043A_course] = *(Pair *)&o->raceTime[0];
+                                q = &D_801404FC_recordTimeHolders[D_8014043A_course];
                                 *q = id;
                             }
-                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_800BCEC0_raceFlags & 0x20)) {
+                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_801403F8_raceFlags & 0x20)) {
                                 Ski_PlayPlayerSE_8011E8FC(pl + 2, 8);
                             }
                         }
                     }
                     lap = 1;
-                    if ((D_800BCEC0_raceFlags & 0x440) == 0x40) {
+                    if ((D_801403F8_raceFlags & 0x440) == 0x40) {
                         Pair *pp;
                         u16 *q8;
 
-                        if (D_800BCEC0_raceFlags & 0x80) {
+                        if (D_801403F8_raceFlags & 0x80) {
                             pp = &D_80179BB8_racerTimes[id];
                             if (Ski_CompareTime_8011ED9C(pp, (Pair *)&o->lapSeconds) > 0) {
                                 *pp = *(Pair *)&o->lapSeconds;
@@ -1076,48 +1076,48 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                         }
                         if (o->flags & 0x200) {
                             pp = (Pair *)&o->lapSeconds;
-                            if (Ski_CompareTime_8011ED9C(&D_80179C18_record2Times[D_800BCF02_course], pp) > 0) {
-                                D_80179C18_record2Times[D_800BCF02_course] = *(Pair *)&o->lapSeconds;
-                                D_801404E8[D_800BCF02_course] = id;
-                                if (Ski_CompareTime_8011ED9C(&D_80179D68_record1Times[D_800BCF02_course], pp) > 0) {
-                                    if (id == D_800BCE48_player1Char) {
-                                        D_801404E8[D_800BCF02_course] |= D_800BCE7E_sameCharMode * 8;
-                                        Ski_ShowBanner_8010A25C(D_801398F0, 0x100, 3);
+                            if (Ski_CompareTime_8011ED9C(&D_80179C18_record2Times[D_8014043A_course], pp) > 0) {
+                                D_80179C18_record2Times[D_8014043A_course] = *(Pair *)&o->lapSeconds;
+                                D_801404E8_record2Holders[D_8014043A_course] = id;
+                                if (Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], pp) > 0) {
+                                    if (id == D_80140380_player1Char) {
+                                        D_801404E8_record2Holders[D_8014043A_course] |= D_801403B6_sameCharMode * 8;
+                                        Ski_ShowBanner_8010A25C(D_801398F0_strReferenceRecord, 0x100, 3);
                                     } else {
                                         Ski_ShowBanner_8010A25C(0, 0, 3);
                                     }
                                 }
                             }
-                        } else if (Ski_CompareTime_8011ED9C(&D_80179D68_record1Times[D_800BCF02_course], (Pair *)&o->lapSeconds) > 0) {
-                            D_80179D68_record1Times[D_800BCF02_course] = *(Pair *)&o->lapSeconds;
+                        } else if (Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], (Pair *)&o->lapSeconds) > 0) {
+                            D_80179D68_fastestLapTimes[D_8014043A_course] = *(Pair *)&o->lapSeconds;
                             {
                             s16 f;
 
-                            q8 = &D_801404D8[D_800BCF02_course];
-                            f = id == D_800BCE48_player1Char;
+                            q8 = &D_801404D8_fastestLapHolders[D_8014043A_course];
+                            f = id == D_80140380_player1Char;
                             do {
                             } while (0); // scheduler barrier
                             *q8 = id;
                             if (f) {
-                                *q8 = id | (D_800BCE7E_sameCharMode * 8);
-                                Ski_ShowBanner_8010A25C(D_801398E0, 0x100, 3);
+                                *q8 = id | (D_801403B6_sameCharMode * 8);
+                                Ski_ShowBanner_8010A25C(D_801398E0_strNewRecord, 0x100, 3);
                             } else {
                                 Ski_ShowBanner_8010A25C(0, 0, 3);
                             }
                             }
                         }
                     }
-                    if (D_800BCE3C < o->lap) {
-                        D_800BCE3C = o->lap;
+                    if (D_80140374 < o->lap) {
+                        D_80140374 = o->lap;
                     }
-                    if (pl >= 0 && !(D_800BCEC0_raceFlags & 0x400)) {
-                        D_80140384 = *(Pair *)&o->lapSeconds;
-                        D_800BCEC0_raceFlags |= 6;
+                    if (pl >= 0 && !(D_801403F8_raceFlags & 0x400)) {
+                        D_80140384_lapTimer = *(Pair *)&o->lapSeconds;
+                        D_801403F8_raceFlags |= 6;
                     } else {
                         if (pl >= 0 && !(o->flags & 0x6000)) {
                             Ski_PlayPlayerSE_8011E8FC(pl, 6);
                         }
-                        D_800BCEC0_raceFlags |= 2;
+                        D_801403F8_raceFlags |= 2;
                     }
                     o->lapTicks = 0;
                     o->lapSeconds = 0;
@@ -1138,7 +1138,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 }
             }
         }
-    } else if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+    } else if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
         o->lapTicks += 0x20;
         if (o->lapTicks >= 0x640) {
             o->lapTicks -= 0x640;
@@ -1148,7 +1148,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             }
         }
     }
-    if (D_8014050A == 0 && !(o->flags & 0x6000)) {
+    if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
         o->raceTime[1] += 0x20;
         if (o->raceTime[1] >= 0x640) {
             o->raceTime[1] -= 0x640;
@@ -1157,8 +1157,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 o->raceTime[0] = 0x7D0;
             }
         }
-        if (id == D_800BCE48_player1Char && lap == 0) {
-            D_80140384 = *(Pair *)&o->lapSeconds;
+        if (id == D_80140380_player1Char && lap == 0) {
+            D_80140384_lapTimer = *(Pair *)&o->lapSeconds;
         }
     }
     {
@@ -1169,15 +1169,15 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         s16 m2;
         
 
-        if (!(D_800BCEC0_raceFlags & 0x400)) {
-            if ((D_800BCEAA_raceFrame ^ id) & 3) {
+        if (!(D_801403F8_raceFlags & 0x400)) {
+            if ((D_801403E2_raceFrame ^ id) & 3) {
                 goto done;
             }
             s = o->listeners[0];
             bias = s->panAngle;
         } else {
             s16 w = id != D_80179D58_gridOrder[0];
-            s16 fr = D_800BCEAA_raceFrame;
+            s16 fr = D_801403E2_raceFrame;
 
             do {
             } while (0); // scheduler barrier
@@ -1186,7 +1186,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 goto done;
             }
             s = o->listeners[w & 1];
-            if (D_800BCED4_options & 2) {
+            if (D_8014040C_options & 2) {
                 bias = 0x40;
                 if ((w & 1) == 0) {
                     bias = -0x40;
@@ -1208,7 +1208,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                     ka = 0x10000 / (n_3 + bias);
                     m2 = 0x10000 / n_3;
                 }
-                if (!(D_800BCED4_options & 2)) {
+                if (!(D_8014040C_options & 2)) {
                     ka = m2 = (ka + m2) >> 1;
                 }
                 if ((s->camDist | s->prevCamDist) >= 0) {

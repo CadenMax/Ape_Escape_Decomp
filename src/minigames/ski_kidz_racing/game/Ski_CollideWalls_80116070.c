@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 *D_800BCF08_courseData;
+extern s32 *D_80140440_courseData;
 extern s16 D_8013906C_sinTable[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
@@ -33,7 +33,7 @@ s16 Ski_CollideWalls_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
     nz = z;
     pz = nz;
     do {
-        b = D_800BCF08_courseData;
+        b = D_80140440_courseData;
         o = b[1];
         n = 0;
         b += o / 4;

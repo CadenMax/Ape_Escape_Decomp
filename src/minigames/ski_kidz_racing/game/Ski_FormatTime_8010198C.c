@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern u8 D_800BCE00_timeStrBuf[8];
+extern u8 D_80140338_timeStrBuf[8];
 extern u16 D_8015DA18_secondsDigits[];
 extern u16 D_8015E1E8_ticksDigits[];
 extern u8 D_80140258_noTimeStr[];
@@ -10,16 +10,16 @@ u8 *Ski_FormatTime_8010198C(s16 *time) {
 
     if (time[0] < 0x3E8) {
         v = D_8015DA18_secondsDigits[time[0]];
-        D_800BCE00_timeStrBuf[0] = (v & 0xF00) ? ((v >> 8) & 0xF) + 0x2F : 0x20;
-        D_800BCE00_timeStrBuf[1] = (v & 0xF0) ? ((v >> 4) & 0xF) + 0x2F : 0x20;
-        D_800BCE00_timeStrBuf[2] = (v & 0xF) + 0x2F;
-        D_800BCE00_timeStrBuf[3] = 0x2E;
+        D_80140338_timeStrBuf[0] = (v & 0xF00) ? ((v >> 8) & 0xF) + 0x2F : 0x20;
+        D_80140338_timeStrBuf[1] = (v & 0xF0) ? ((v >> 4) & 0xF) + 0x2F : 0x20;
+        D_80140338_timeStrBuf[2] = (v & 0xF) + 0x2F;
+        D_80140338_timeStrBuf[3] = 0x2E;
         v = D_8015E1E8_ticksDigits[time[1]];
-        D_800BCE00_timeStrBuf[7] = 0;
-        D_800BCE00_timeStrBuf[4] = ((v >> 8) & 0xF) + 0x2F;
-        D_800BCE00_timeStrBuf[5] = ((v >> 4) & 0xF) + 0x2F;
-        D_800BCE00_timeStrBuf[6] = (v & 0xF) + 0x2F;
-        return D_800BCE00_timeStrBuf;
+        D_80140338_timeStrBuf[7] = 0;
+        D_80140338_timeStrBuf[4] = ((v >> 8) & 0xF) + 0x2F;
+        D_80140338_timeStrBuf[5] = ((v >> 4) & 0xF) + 0x2F;
+        D_80140338_timeStrBuf[6] = (v & 0xF) + 0x2F;
+        return D_80140338_timeStrBuf;
     }
     return D_80140258_noTimeStr;
 }

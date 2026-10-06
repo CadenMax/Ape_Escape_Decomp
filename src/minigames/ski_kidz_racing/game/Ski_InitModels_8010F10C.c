@@ -17,7 +17,7 @@ typedef struct V4 {
 extern E8 *D_8016F7B0_modelBones[6];
 extern s16 *D_8016F798_modelHeaders[6];
 extern s32 D_80173A88_modelBoneOrigins[6][32];
-extern s32 *D_800BCE88_models;
+extern s32 *D_801403C0_models;
 extern u16 D_80138658_modelBoneLists[];
 
 void Ski_InitModels_8010F10C(void) {
@@ -29,7 +29,7 @@ void Ski_InitModels_8010F10C(void) {
     u16 *p;
 
     for (i = 0; i < 6; i++) {
-        p = (u16 *)&D_800BCE88_models[D_800BCE88_models[i] / 4];
+        p = (u16 *)&D_801403C0_models[D_801403C0_models[i] / 4];
         D_8016F7B0_modelBones[i] = (E8 *)(p + 2);
         D_8016F798_modelHeaders[i] = (s16 *)p + *(s16 *)p;
         D_80173A88_modelBoneOrigins[i][1] = D_8016F7B0_modelBones[i][0].x << 10;

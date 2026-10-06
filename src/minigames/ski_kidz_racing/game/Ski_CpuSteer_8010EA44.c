@@ -1,11 +1,11 @@
 #include "ctx.h"
 #include "skiracer.h"
 
-extern s16 D_800BCF22_cpuThinkSlot;
-extern s16 D_800BCEAA_raceFrame;
+extern s16 D_8014045A_cpuThinkSlot;
+extern s16 D_801403E2_raceFrame;
 extern s16 D_8016F288_cpuThinkOrder[];
 extern s16 D_80179D48_racerRivalOrder[];
-extern s16 D_8014050A __attribute__((section(".data")));
+extern s16 D_8014050A_countdown __attribute__((section(".data")));
 extern s16 D_8013906C_sinTable[];
 extern void Ski_CpuSetTargets_8010CD7C(SkiRacer *, s32);
 
@@ -19,17 +19,17 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
     s16 t;
     s32 k;
 
-    id = D_8016F288_cpuThinkOrder[D_800BCF22_cpuThinkSlot];
+    id = D_8016F288_cpuThinkOrder[D_8014045A_cpuThinkSlot];
     if (id == racer) {
         Ski_CpuSetTargets_8010CD7C(c, D_80179D48_racerRivalOrder[id]);
-        v = D_8014050A;
+        v = D_8014050A_countdown;
         if (v >= 60) {
             amp = (v - 60) >> 1;
             k = id * 3;
             if (amp >= 32) {
                 amp = 32;
             }
-            s = (D_8013906C_sinTable[((s16)(k << 8) + D_800BCEAA_raceFrame * 12 + amp * 32) & 0x3FF] * amp) / 256;
+            s = (D_8013906C_sinTable[((s16)(k << 8) + D_801403E2_raceFrame * 12 + amp * 32) & 0x3FF] * amp) / 256;
             if (racer & 1) {
                 t = c->unk6A + 0x60;
                 c->unk6A = s + t;

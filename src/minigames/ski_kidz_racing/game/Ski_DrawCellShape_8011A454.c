@@ -93,18 +93,18 @@ typedef struct {
     u32 xy1;
 } LineF2;
 
-extern s16 D_800BCE66_geomScreen;
-extern u8 *D_800BCE6C_curOt;
-extern s16 D_800BCE98_bufIdx;
-extern u16 D_800BCEC0_raceFlags;
-extern u16 D_800BCEC8_viewHeight;
-extern u16 D_800BCED8_viewWidth;
-extern s16 D_800BCF28_modelPrimWords;
-extern u8 *D_800BCF2C_modelPrimCursor;
-extern s32 *D_800BCF44_cellIndex;
-extern s16 *D_800BCF48_cellShapes;
-extern u32 *D_800BCF60_cellOtBase;
-extern SVECTOR D_800BCD54;
+extern s16 D_8014039E_geomScreen;
+extern u8 *D_801403A4_curOt;
+extern s16 D_801403D0_bufIdx;
+extern u16 D_801403F8_raceFlags;
+extern u16 D_80140400_viewHeight;
+extern u16 D_80140410_viewWidth;
+extern s16 D_80140460_modelPrimWords;
+extern u8 *D_80140464_modelPrimCursor;
+extern s32 *D_8014047C_cellIndex;
+extern s16 *D_80140480_cellShapes;
+extern u32 *D_80140498_cellOtBase;
+extern SVECTOR D_8014028C;
 extern TexQ D_801000F0_cellShapeTex[][2];
 extern s16 D_8013906C_sinTable[];
 extern MATRIX D_80142C08_viewMatrix;
@@ -144,9 +144,9 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     SPEnt *cc;
     SPEnt *d;
 
-    hdr = D_800BCF48_cellShapes + D_800BCF44_cellIndex[((((z >> 3) + 0x20) & 0x3F) << 6) | (((x >> 3) + 0x20) & 0x3F)];
-    h = D_800BCEC8_viewHeight + 0x20;
-    zmin = D_800BCE66_geomScreen >> 3;
+    hdr = D_80140480_cellShapes + D_8014047C_cellIndex[((((z >> 3) + 0x20) & 0x3F) << 6) | (((x >> 3) + 0x20) & 0x3F)];
+    h = D_80140400_viewHeight + 0x20;
+    zmin = D_8014039E_geomScreen >> 3;
     // cmd first walks the vertex list, then the command list after it: one
     // pointer for both is what puts it in $t1 in the first loop as well.
     cmd = hdr + 2;
@@ -167,7 +167,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     while (i >= 0) {
         gte_ldv3c((SVECTOR *)cmd);
         c = 0;
-        if ((u16)e->sx > D_800BCED8_viewWidth) {
+        if ((u16)e->sx > D_80140410_viewWidth) {
             if (e->sx < 0) {
                 c = 0x10000;
             } else {
@@ -182,7 +182,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
-        c |= sz[0] - D_800BCE66_geomScreen;
+        c |= sz[0] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
@@ -205,7 +205,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
-        c |= sz[1] - D_800BCE66_geomScreen;
+        c |= sz[1] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
@@ -228,7 +228,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
-        c |= sz[2] - D_800BCE66_geomScreen;
+        c |= sz[2] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
@@ -240,8 +240,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
         i -= 3;
         gte_stsxy3_sz3(e, sz);
     }
-    D_800BCF60_cellOtBase = (u32 *)(D_800BCE6C_curOt + 0x1074);
-    pr = D_800BCF2C_modelPrimCursor;
+    D_80140498_cellOtBase = (u32 *)(D_801403A4_curOt + 0x1074);
+    pr = D_80140464_modelPrimCursor;
     n = hdr[1];
     cmd = (s16 *)((u8 *)hdr + (hdr[0] * 8 + 4));
     for (i = 0; i < n; i++) {
@@ -271,8 +271,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             }
             zz = (a->z + b->z) >> 5;
             if (zz >= zmin) {
-                D_800BCF28_modelPrimWords += 10;
-                if (D_800BCF28_modelPrimWords > 0x800) {
+                D_80140460_modelPrimWords += 10;
+                if (D_80140460_modelPrimWords > 0x800) {
                     break;
                 }
                 t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
@@ -296,15 +296,15 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 {
                     u8 *p = pr;
                     pr += sizeof(PolyFT4);
-                    func_80127F58(D_800BCF60_cellOtBase - zz, p);
+                    func_80127F58(D_80140498_cellOtBase - zz, p);
                 }
             } else {
                 s32 mab;
                 s32 mcd;
                 u32 rgb;
 
-                D_800BCF28_modelPrimWords += 0x14;
-                if (D_800BCF28_modelPrimWords > 0x800) {
+                D_80140460_modelPrimWords += 0x14;
+                if (D_80140460_modelPrimWords > 0x800) {
                     break;
                 }
                 mab = ((*(s32 *)a + *(s32 *)b) >> 1) & 0x7FFF7FFF;
@@ -328,7 +328,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->uv3 = t->uv5;
                 ((PolyFT4 *)pr)->code = 0x2C;
                 ((PolyFT4 *)pr)->len = 9;
-                func_80127F58(D_800BCF60_cellOtBase - ((a->z + a->z + a->z + b->z) >> 6), pr);
+                func_80127F58(D_80140498_cellOtBase - ((a->z + a->z + a->z + b->z) >> 6), pr);
                 pr += sizeof(PolyFT4);
                 ((PolyFT4 *)pr)->xy0 = mab;
                 ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
@@ -343,7 +343,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 ((PolyFT4 *)pr)->uv3 = t->uv3;
                 ((PolyFT4 *)pr)->code = 0x2C;
                 ((PolyFT4 *)pr)->len = 9;
-                func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + b->z + b->z) >> 6), pr);
+                func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + b->z + b->z) >> 6), pr);
                 pr += sizeof(PolyFT4);
             }
             break;
@@ -374,14 +374,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (az == 0) {
                 break;
             }
-            r = r * (D_800BCE66_geomScreen << 1) / (D_800BCE66_geomScreen + az);
+            r = r * (D_8014039E_geomScreen << 1) / (D_8014039E_geomScreen + az);
             if (a->flag & 0x10) {
                 break;
             }
-            if ((u16)(a->sx + r) > (u16)(D_800BCED8_viewWidth + r * 2)) {
+            if ((u16)(a->sx + r) > (u16)(D_80140410_viewWidth + r * 2)) {
                 break;
             }
-            if ((u16)(a->sy + r) > (u16)(D_800BCEC8_viewHeight + r * 2)) {
+            if ((u16)(a->sy + r) > (u16)(D_80140400_viewHeight + r * 2)) {
                 break;
             }
             if (r < 0xC) {
@@ -390,18 +390,18 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else if (r < 0x30) {
                 step = 0x40;
                 cost = 0x80;
-            } else if (r < 0x60 || (D_800BCEC0_raceFlags & 0x400)) {
+            } else if (r < 0x60 || (D_801403F8_raceFlags & 0x400)) {
                 step = 0x2B;
                 cost = 0xC0;
             } else {
                 step = 0x20;
                 cost = 0x100;
             }
-            D_800BCF28_modelPrimWords += cost;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += cost;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
-            func_80128818(&D_80142C08_viewMatrix, &D_800BCD54, (SVECTOR *)sz);
+            func_80128818(&D_80142C08_viewMatrix, &D_8014028C, (SVECTOR *)sz);
             if (((SVECTOR *)sz)->vz >= 0) {
                 w = 0x400 - ((SVECTOR *)sz)->vz;
                 if (w >= 0x400) {
@@ -422,7 +422,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uvb = -0x5000;
             k = 0;
             th = (ang + 0x400) >> 2;
-            ot = D_800BCF60_cellOtBase - (a->z >> 4);
+            ot = D_80140498_cellOtBase - (a->z >> 4);
             cx = a->sx + ((((SVECTOR *)sz)->vx * r) >> 10);
             cy = a->sy + ((((SVECTOR *)sz)->vy * r) >> 10);
             // cxy rebuilt from the sums rather than from cx / cy: cx and cy then
@@ -438,8 +438,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 k += step;
                 ((PolyFT3s *)pr)->y2 = py = a->sy + ((D_8013906C_sinTable[((s16)(th + step) + 0x100) & 0x3FF] * r) >> 10);
                 th += step;
-                if (cx < D_800BCED8_viewWidth || (u16)((PolyFT3s *)pr)->x1 < D_800BCED8_viewWidth || (u16)px < D_800BCED8_viewWidth ||
-                    cy < D_800BCEC8_viewHeight || (u16)((PolyFT3s *)pr)->y1 < D_800BCEC8_viewHeight || (u16)py < D_800BCEC8_viewHeight) {
+                if (cx < D_80140410_viewWidth || (u16)((PolyFT3s *)pr)->x1 < D_80140410_viewWidth || (u16)px < D_80140410_viewWidth ||
+                    cy < D_80140400_viewHeight || (u16)((PolyFT3s *)pr)->y1 < D_80140400_viewHeight || (u16)py < D_80140400_viewHeight) {
                     ((PolyFT3s *)pr)->tpage = 0x95;
                     ((PolyFT3s *)pr)->clut = 0x7898;
                     ((PolyFT3s *)pr)->uv1 = uvb + du;
@@ -479,8 +479,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 col = col2;
             }
-            D_800BCF28_modelPrimWords += 5;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 5;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyF3 *)pr)->xy0 = *(u32 *)a;
@@ -488,7 +488,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
             ((PolyF3 *)pr)->rgbc = col | 0x20000000;
             ((PolyF3 *)pr)->len = 4;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyF3);
             break;
         }
@@ -515,8 +515,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else {
                 uv = (u16 *)cmd - 3;
             }
-            D_800BCF28_modelPrimWords += 8;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 8;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
@@ -529,7 +529,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -559,8 +559,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 uv = (u16 *)cmd - 5;
                 g = ((u8 *)cmd)[-3];
             }
-            D_800BCF28_modelPrimWords += 8;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 8;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
@@ -574,7 +574,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -598,8 +598,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else {
                 col = (u16)cmd[-3] | (cmd[-2] << 16);
             }
-            D_800BCF28_modelPrimWords += 6;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 6;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyF4 *)pr)->xy0 = *(u32 *)a;
@@ -608,7 +608,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF4 *)pr)->xy3 = *(u32 *)d;
             ((PolyF4 *)pr)->rgbc = col | 0x28000000;
             ((PolyF4 *)pr)->len = 5;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyF4);
             break;
         }
@@ -636,8 +636,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else {
                 uv = (u16 *)cmd - 5;
             }
-            D_800BCF28_modelPrimWords += 10;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 10;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
@@ -652,7 +652,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             ((PolyFT4 *)pr)->code = 0x2D;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + d->z) >> 5), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + d->z) >> 5), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -683,8 +683,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 uv = (u16 *)cmd - 5;
                 g = ((u8 *)cmd)[-1];
             }
-            D_800BCF28_modelPrimWords += 10;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 10;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
@@ -700,7 +700,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -722,8 +722,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 5;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 5;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyF3 *)pr)->xy0 = *(u32 *)a;
@@ -731,7 +731,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
             ((PolyF3 *)pr)->rgbc = col | 0x20000000;
             ((PolyF3 *)pr)->len = 4;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyF3);
             break;
         }
@@ -754,8 +754,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 6;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 6;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyF4 *)pr)->xy0 = *(u32 *)a;
@@ -764,7 +764,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyF4 *)pr)->xy3 = *(u32 *)d;
             ((PolyF4 *)pr)->rgbc = col | 0x28000000;
             ((PolyF4 *)pr)->len = 5;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyF4);
             break;
         }
@@ -790,8 +790,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 8;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 8;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
@@ -804,7 +804,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -832,8 +832,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 8;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 8;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
@@ -847,7 +847,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT3 *)pr)->tpage = tp;
             ((PolyFT3 *)pr)->clut = cl;
             ((PolyFT3 *)pr)->len = 7;
-            func_80127F58(D_800BCF60_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
+            func_80127F58(D_80140498_cellOtBase - (func_80128B38(a->z, b->z, cc->z) >> 2), pr);
             pr += sizeof(PolyFT3);
             break;
         }
@@ -874,8 +874,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 10;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 10;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
@@ -893,7 +893,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else {
                 u32 rgb;
 
-                if (D_800BCE98_bufIdx == 0) {
+                if (D_801403D0_bufIdx == 0) {
                     rgb = 0x2C505858;
                     ((PolyFT4 *)pr)->tpage = 0x101;
                 } else {
@@ -907,7 +907,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
             }
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -936,8 +936,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (opz < 0) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 10;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 10;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
@@ -953,7 +953,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             ((PolyFT4 *)pr)->clut = cl;
             *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
             ((PolyFT4 *)pr)->len = 9;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
             break;
         }
@@ -967,19 +967,19 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (a->flag & b->flag) {
                 break;
             }
-            D_800BCF28_modelPrimWords += 4;
-            if (D_800BCF28_modelPrimWords > 0x800) {
+            D_80140460_modelPrimWords += 4;
+            if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
             ((LineF2 *)pr)->xy0 = *(u32 *)a;
             ((LineF2 *)pr)->xy1 = *(u32 *)b;
             ((LineF2 *)pr)->rgbc = col | 0x40000000;
             ((LineF2 *)pr)->len = 3;
-            func_80127F58(D_800BCF60_cellOtBase - ((a->z + b->z) >> 5), pr);
+            func_80127F58(D_80140498_cellOtBase - ((a->z + b->z) >> 5), pr);
             pr += sizeof(LineF2);
             break;
         }
         }
     }
-    D_800BCF2C_modelPrimCursor = pr;
+    D_80140464_modelPrimCursor = pr;
 }

@@ -57,22 +57,22 @@ typedef struct {
     s16 yb[4];
 } Work;
 
-extern s32 D_800BCEC4_skyBuf;
-extern s32 *D_800BCE1C_hubMenuPack;
-extern u16 D_800BCEC0_raceFlags;
-extern s16 D_800BCE48_player1Char;
-extern s16 D_800BCE68_player2Char;
-extern s32 D_800BCE5C_padHeld;
-extern s16 D_800BCEF8_bgmVolume;
-extern u8 *D_800BCE6C_curOt;
-extern s16 D_800BCE98_bufIdx;
-extern s16 D_800BCED6_propTextCount;
-extern s16 D_800BCEA0_textGlyphCount;
-extern s16 D_800BCE2E_textClut;
-extern s16 D_800BCF02_course;
-extern s32 D_800BCEFC_padPressed;
-extern s32 D_800BCF18_pad1Pressed;
-extern s16 D_800BCE2C_activePad;
+extern s32 D_801403FC_skyBuf;
+extern s32 *D_80140354_hubMenuPack;
+extern u16 D_801403F8_raceFlags;
+extern s16 D_80140380_player1Char;
+extern s16 D_801403A0_player2Char;
+extern s32 D_80140394_padHeld;
+extern s16 D_80140430_bgmVolume;
+extern u8 *D_801403A4_curOt;
+extern s16 D_801403D0_bufIdx;
+extern s16 D_8014040E_propTextCount;
+extern s16 D_801403D8_textGlyphCount;
+extern s16 D_80140366_textClut;
+extern s16 D_8014043A_course;
+extern s32 D_80140434_padPressed;
+extern s32 D_80140450_pad1Pressed;
+extern s16 D_80140364_activePad;
 
 extern s16 D_801385AC_hubMenuLabelRows[];
 extern u16 D_8013863C_charNameU[];
@@ -120,7 +120,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     Glyph *g;
 
     x0 = x;
-    t = D_800BCE6C_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x10F8;
     for (;;) {
         c = *str++;
         if (c == 0) {
@@ -132,15 +132,15 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
                 y += 8;
             }
             if (c >= 0x10) {
-                clut = D_800BCE2E_textClut + c - 0x10;
+                clut = D_80140366_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
                 c -= 0x20;
-                if (D_800BCEA0_textGlyphCount >= 0x80) {
+                if (D_801403D8_textGlyphCount >= 0x80) {
                     return;
                 }
-                g = &D_80140D30_textGlyphs[D_800BCE98_bufIdx][D_800BCEA0_textGlyphCount++];
+                g = &D_80140D30_textGlyphs[D_801403D0_bufIdx][D_801403D8_textGlyphCount++];
                 g->u = (c & 0xF) << 3;
                 g->clut = clut;
                 g->x = x;
@@ -222,12 +222,12 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         count = 5;
         ofs = 7;
     }
-    if (D_800BCEC4_skyBuf != 0) {
-        Ski_Free_8011F0D4(D_800BCEC4_skyBuf);
-        D_800BCEC4_skyBuf = 0;
+    if (D_801403FC_skyBuf != 0) {
+        Ski_Free_8011F0D4(D_801403FC_skyBuf);
+        D_801403FC_skyBuf = 0;
     }
-    for (i = (*D_800BCE1C_hubMenuPack >> 2) - 2; i >= 0; i--) {
-        p = (s32 *)((u8 *)D_800BCE1C_hubMenuPack + D_800BCE1C_hubMenuPack[i]);
+    for (i = (*D_80140354_hubMenuPack >> 2) - 2; i >= 0; i--) {
+        p = (s32 *)((u8 *)D_80140354_hubMenuPack + D_80140354_hubMenuPack[i]);
         if (*p > 0x5480) {
             Ski_Fatal_8011F598();
         }
@@ -264,18 +264,18 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             (&th[i][j])->g = 0;
             (&th[i][j])->b = 0x20;
         }
-        if (!(D_800BCEC0_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & 0x400)) {
             {
-                s32 id2 = D_80141E30_racers[D_800BCE48_player1Char].character;
+                s32 id2 = D_80141E30_racers[D_80140380_player1Char].character;
                 t = id2 * 2;
                 setspr(&sn[0][i], D_8013863C_charNameU[t + 1] + 0xD0, 0xDC, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, (id = id2) + 0x7C58);
             }
         } else {
-            id = D_800BCE48_player1Char;
+            id = D_80140380_player1Char;
             t = id * 2;
             setspr(&sn[0][i], D_8013863C_charNameU[t + 1] + 0xD4, 0xC8, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, id + 0x7C58);
             {
-                s32 id2 = D_800BCE68_player2Char;
+                s32 id2 = D_801403A0_player2Char;
                 t = id2 * 2;
                 setspr(&sn[1][i], D_8013863C_charNameU[t + 1] + 0x104, 0xD0, D_8013863C_charNameU[t + 2] - D_8013863C_charNameU[t], 0x14, D_8013863C_charNameU[t], 0x20, id2 + 0x7C58);
             }
@@ -286,10 +286,10 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     timer = 0;
     func_8012515C(1);
     Ski_ResetOTs_80123760();
-    D_800BCE5C_padHeld = -1;
+    D_80140394_padHeld = -1;
     n = count;
     for (;;) {
-        if (D_800BCEF8_bgmVolume == 0) {
+        if (D_80140430_bgmVolume == 0) {
             Ski_StopAllSE_8011F424();
             func_8012C4F8(0);
             Ski_StartLoopSE_80112354();
@@ -299,9 +299,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         Ski_DrawMenuBackground_80105118();
-        func_80127F58(D_800BCE6C_curOt + 4, &sa[D_800BCE98_bufIdx]);
-        func_80127F58(D_800BCE6C_curOt + 4, &tb[D_800BCE98_bufIdx]);
-        func_80127F58(D_800BCE6C_curOt + 4, &mc[D_800BCE98_bufIdx]);
+        func_80127F58(D_801403A4_curOt + 4, &sa[D_801403D0_bufIdx]);
+        func_80127F58(D_801403A4_curOt + 4, &tb[D_801403D0_bufIdx]);
+        func_80127F58(D_801403A4_curOt + 4, &mc[D_801403D0_bufIdx]);
         if (mode == 0) {
             i = 0x11;
         }
@@ -320,15 +320,15 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             if (ofs + j == 4 && D_801404DE_hasReplay == 0) {
                 clut++;
             }
-            sd[D_800BCE98_bufIdx][j].x = d + 0xD0;
-            sd[D_800BCE98_bufIdx][j].y = d + (s16)(y + 0x54);
-            se[D_800BCE98_bufIdx][j].x = 0xD3 - d;
-            se[D_800BCE98_bufIdx][j].y = (s16)(y + 0x57) - d;
-            sd[D_800BCE98_bufIdx][j].clut = clut;
-            func_80127F58(D_800BCE6C_curOt + 4, &sd[D_800BCE98_bufIdx][j]);
-            func_80127F58(D_800BCE6C_curOt + 4, &se[D_800BCE98_bufIdx][j]);
+            sd[D_801403D0_bufIdx][j].x = d + 0xD0;
+            sd[D_801403D0_bufIdx][j].y = d + (s16)(y + 0x54);
+            se[D_801403D0_bufIdx][j].x = 0xD3 - d;
+            se[D_801403D0_bufIdx][j].y = (s16)(y + 0x57) - d;
+            sd[D_801403D0_bufIdx][j].clut = clut;
+            func_80127F58(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx][j]);
+            func_80127F58(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx][j]);
         }
-        func_80127F58(D_800BCE6C_curOt + 4, &mf[D_800BCE98_bufIdx]);
+        func_80127F58(D_801403A4_curOt + 4, &mf[D_801403D0_bufIdx]);
         if (scroll >= 0) {
             h2 = D_801384B4_menuScrollCurve[scroll];
         } else {
@@ -357,8 +357,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             }
         }
         base = cur + idx + n;
-        s = &sg[D_800BCE98_bufIdx][0];
-        tl = &th[D_800BCE98_bufIdx][0];
+        s = &sg[D_801403D0_bufIdx][0];
+        tl = &th[D_801403D0_bufIdx][0];
         s->x = 0x18;
         tl->x = 0x18;
         tl->y = yb[0];
@@ -370,13 +370,13 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         tl->h = 0x70;
         s->u = e->u;
         s->v = e->v;
-        func_80128148(&mm[D_800BCE98_bufIdx][0], 0, 0, e->tp + 0xA, 0);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, s);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, tl);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, &mm[D_800BCE98_bufIdx][0]);
+        func_80128148(&mm[D_801403D0_bufIdx][0], 0, 0, e->tp + 0xA, 0);
+        func_80127F58(D_801403A4_curOt + 0x10F8, s);
+        func_80127F58(D_801403A4_curOt + 0x10F8, tl);
+        func_80127F58(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][0]);
     
-        s = &sg[D_800BCE98_bufIdx][1];
-        tl = &th[D_800BCE98_bufIdx][1];
+        s = &sg[D_801403D0_bufIdx][1];
+        tl = &th[D_801403D0_bufIdx][1];
         s->x = 0x18;
         tl->x = 0x18;
         tl->y = yb[1];
@@ -388,13 +388,13 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         tl->h = 0x70;
         s->u = e->u;
         s->v = e->v;
-        func_80128148(&mm[D_800BCE98_bufIdx][1], 0, 0, e->tp + 0xA, 0);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, s);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, tl);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, &mm[D_800BCE98_bufIdx][1]);
+        func_80128148(&mm[D_801403D0_bufIdx][1], 0, 0, e->tp + 0xA, 0);
+        func_80127F58(D_801403A4_curOt + 0x10F8, s);
+        func_80127F58(D_801403A4_curOt + 0x10F8, tl);
+        func_80127F58(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][1]);
     
-        s = &sg[D_800BCE98_bufIdx][2];
-        tl = &th[D_800BCE98_bufIdx][2];
+        s = &sg[D_801403D0_bufIdx][2];
+        tl = &th[D_801403D0_bufIdx][2];
         s->x = 0x18;
         tl->x = 0x18;
         tl->y = yb[2];
@@ -406,41 +406,41 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         tl->h = 0x70;
         s->u = e->u;
         s->v = e->v;
-        func_80128148(&mm[D_800BCE98_bufIdx][2], 0, 0, e->tp + 0xA, 0);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, s);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, tl);
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, &mm[D_800BCE98_bufIdx][2]);
+        func_80128148(&mm[D_801403D0_bufIdx][2], 0, 0, e->tp + 0xA, 0);
+        func_80127F58(D_801403A4_curOt + 0x10F8, s);
+        func_80127F58(D_801403A4_curOt + 0x10F8, tl);
+        func_80127F58(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][2]);
     
-        D_800BCED6_propTextCount = 0;
-        D_800BCEA0_textGlyphCount = 0;
+        D_8014040E_propTextCount = 0;
+        D_801403D8_textGlyphCount = 0;
         if (mode == 0) {
             for (i = 0; i < 5; i++) {
-                if (D_80179D58_gridOrder[i] == D_800BCE48_player1Char) {
+                if (D_80179D58_gridOrder[i] == D_80140380_player1Char) {
                     break;
                 }
             }
-            func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[0][D_800BCE98_bufIdx]);
-            text(0xEC, 0xE8, D_80139948_gridLabels[i], D_800BCE2E_textClut + 3);
-            text(0xEC, 0xDC, D_8013995C_courseNames[D_800BCF02_course], D_800BCE2E_textClut + 5);
+            func_80127F58(D_801403A4_curOt + 0x10F8, &sn[0][D_801403D0_bufIdx]);
+            text(0xEC, 0xE8, D_80139948_gridLabels[i], D_80140366_textClut + 3);
+            text(0xEC, 0xDC, D_8013995C_courseNames[D_8014043A_course], D_80140366_textClut + 5);
         } else {
-            func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[0][D_800BCE98_bufIdx]);
-            func_80127F58(D_800BCE6C_curOt + 0x10F8, &sn[1][D_800BCE98_bufIdx]);
-            text(0xEE, 0xD6, D_801402BC_vsStr, D_800BCE2E_textClut);
-            text(0xD4, 0xEC, D_8013995C_courseNames[D_800BCF02_course], D_800BCE2E_textClut + 5);
+            func_80127F58(D_801403A4_curOt + 0x10F8, &sn[0][D_801403D0_bufIdx]);
+            func_80127F58(D_801403A4_curOt + 0x10F8, &sn[1][D_801403D0_bufIdx]);
+            text(0xEE, 0xD6, D_801402BC_vsStr, D_80140366_textClut);
+            text(0xD4, 0xEC, D_8013995C_courseNames[D_8014043A_course], D_80140366_textClut + 5);
         }
-        func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
+        func_80127F58(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
         if (timer == 0) {
-            if (D_800BCEFC_padPressed & 0x860) {
-                if (D_800BCF18_pad1Pressed & 0x860) {
-                    D_800BCE2C_activePad = 0;
+            if (D_80140434_padPressed & 0x860) {
+                if (D_80140450_pad1Pressed & 0x860) {
+                    D_80140364_activePad = 0;
                 } else {
-                    D_800BCE2C_activePad = 1;
+                    D_80140364_activePad = 1;
                 }
                 timer = 1;
                 Ski_PlaySE_8011F2E0(D_80138594_hubMenuSE[ofs + cur]);
             }
             dir = 0;
-            if (D_800BCEFC_padPressed & 0x1000) {
+            if (D_80140434_padPressed & 0x1000) {
                 cur--;
                 if (cur < 0) {
                     cur = count - 1;
@@ -449,7 +449,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 Ski_PlaySE_8011F2E0(1);
                 dir = -1;
             }
-            if (D_800BCEFC_padPressed & 0x4000) {
+            if (D_80140434_padPressed & 0x4000) {
                 cur++;
                 if (cur >= n) {
                     cur = 0;

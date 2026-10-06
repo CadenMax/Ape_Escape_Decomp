@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "skiracer.h"
 
-extern s16 D_800BCE86_sessionSeed;
+extern s16 D_801403BE_sessionSeed;
 extern s32 Ski_ScrambleSeed_8011F004(s16);
 
 void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
@@ -26,7 +26,7 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->unk6A = 0;
     o->wobblePhase = 0;
     t = id << 8;
-    o->wobbleStep = (Ski_ScrambleSeed_8011F004(D_800BCE86_sessionSeed + t) & 0x1F) + 4;
+    o->wobbleStep = (Ski_ScrambleSeed_8011F004(D_801403BE_sessionSeed + t) & 0x1F) + 4;
     o->unk2E = 0;
     o->unk32 = 0;
     o->unk30 = 0;
