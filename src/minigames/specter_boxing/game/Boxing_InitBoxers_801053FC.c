@@ -5,11 +5,11 @@ extern Boxer D_80146380_boxers[];
 extern u8 D_8014B7A0_boxerModelBufs[];
 extern u8 D_80159FA0_boxerModelCopies[];
 extern u8 D_801613A0_boxer2ModelCopy[];
-extern u8 *D_800BCE80_anims;
-extern s16 D_800BCE2A_downCount;
-extern s16 D_800BCE28_downTimer;
-extern u16 D_800BCE04_gameFlags;
-extern u16 D_800BCE08_menuPadPort;
+extern u8 *D_80135D84_anims;
+extern s16 D_80135D2E_downCount;
+extern s16 D_80135D2C_downTimer;
+extern u16 D_80135D08_gameFlags;
+extern u16 D_80135D0C_menuPadPort;
 extern void Boxing_InitBoxerPrims_80104FF0(Boxer *, s32);
 extern void Boxing_ResetBoxerState_80104DC8(Boxer *, s32);
 extern void Boxing_InitCpuParams_8011311C(Boxer *, s32);
@@ -49,7 +49,7 @@ void Boxing_InitBoxers_801053FC(void) {
     Boxing_InitBoxerPrims_80104FF0(&q[0], 0);
     Boxing_ResetBoxerState_80104DC8(&q[0], 0);
     q[0].downTimer = 0;
-    q[0].anim = D_800BCE80_anims + *(s32 *)D_800BCE80_anims;
+    q[0].anim = D_80135D84_anims + *(s32 *)D_80135D84_anims;
     q[0].animFrame = 0;
     q[0].altHeadIndex = 0;
     Boxing_InitCpuParams_8011311C(&q[0], 0);
@@ -57,13 +57,13 @@ void Boxing_InitBoxers_801053FC(void) {
     Boxing_InitBoxerPrims_80104FF0(r, 1);
     Boxing_ResetBoxerState_80104DC8(r, 0);
     r->downTimer = 0;
-    r->anim = D_800BCE80_anims + *(s32 *)D_800BCE80_anims;
+    r->anim = D_80135D84_anims + *(s32 *)D_80135D84_anims;
     r->animFrame = 0;
     r->altHeadIndex = 0;
     Boxing_InitCpuParams_8011311C(r, 0);
-    D_800BCE28_downTimer = D_800BCE2A_downCount = 0;
-    if (!(D_800BCE04_gameFlags & 0x1000)) {
-        v = D_800BCE08_menuPadPort;
+    D_80135D2C_downTimer = D_80135D2E_downCount = 0;
+    if (!(D_80135D08_gameFlags & 0x1000)) {
+        v = D_80135D0C_menuPadPort;
         q[0].padPort = v;
         v ^= 1;
     } else {

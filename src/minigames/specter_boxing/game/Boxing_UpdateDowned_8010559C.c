@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "boxer.h"
 
-extern u8 *D_800BCE80_anims;
-extern u16 D_800BCE04_gameFlags;
+extern u8 *D_80135D84_anims;
+extern u16 D_80135D08_gameFlags;
 extern s16 D_8012CCF0_basePose[];
 extern s16 D_8012CD10[];
 extern s16 D_8012CD12[];
@@ -89,12 +89,12 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             o->animFrame += 0x73;
             if (o->animFrame >= k) {
                 if (!(o->flags & 0x40)) {
-                    if (o->anim == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[4] || o->anim == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[5]) {
-                        o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[7];
-                    } else if (o->anim == D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[6]) {
-                        o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[8];
+                    if (o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[4] || o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[5]) {
+                        o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[7];
+                    } else if (o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[6]) {
+                        o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[8];
                     } else {
-                        o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[1];
+                        o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[1];
                     }
                     o->animFrame = 0;
                     o->flags |= 0x40;
@@ -108,14 +108,14 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             }
         } else {
             if (o->knockdownBuildup < 0x4268) {
-                q = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[4];
+                q = D_80135D84_anims + ((s32 *)D_80135D84_anims)[4];
             } else {
-                q = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[5];
+                q = D_80135D84_anims + ((s32 *)D_80135D84_anims)[5];
             }
-            q2 = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[6];
+            q2 = D_80135D84_anims + ((s32 *)D_80135D84_anims)[6];
             a = *(u16 *)q;
             b = *(u16 *)q2;
-            if (D_800BCE04_gameFlags & 0xD00) {
+            if (D_80135D08_gameFlags & 0xD00) {
                 {
                     s32 z = o->damageBuildup;
                     t = (a + b + 8) << 7;
@@ -138,7 +138,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                     o->animFrame = ((a + b + 8) << 7) - (s16)(k + 1);
                 }
             } else {
-                p = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[2];
+                p = D_80135D84_anims + ((s32 *)D_80135D84_anims)[2];
                 o->anim = p;
                 k = o->unk334 + (o->unk334 >> 1);
                 k %= *(s16 *)p << 7;
@@ -146,7 +146,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             }
         }
     } else {
-        o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[1];
+        o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[1];
         s = o->damageBuildup >> 6;
         if (s > 0x100) {
             s = 0x100;

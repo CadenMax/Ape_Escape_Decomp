@@ -30,20 +30,20 @@ typedef struct {
     s16 w;                              // SPRT width
 } Prim;
 
-extern s32 *D_800BCE44_models;
-extern u8 *D_800BCE4C_hudOt;
-extern s16 D_800BCE94_bufIdx;
-extern s16 D_800BCE16_sceneTimer;
-extern s16 D_800BCDFC_frameCount;
-extern s16 D_800BCE04_gameFlags;
-extern u16 D_800BCE06_playerFlags;
-extern s32 D_800BCE1C_padHeld;
-extern s16 D_800BCEBE_bgmIndex;
-extern s16 D_800BCEC8_bgmVolume;
-extern u8 *D_800BCE8C_curOt;
-extern Prim *D_800BCE24_primCursor;
-extern SVECTOR D_800BCE3C_camRot;
-extern s32 D_800BCE88_padPressed;
+extern s32 *D_80135D48_models;
+extern u8 *D_80135D50_hudOt;
+extern s16 D_80135D98_bufIdx;
+extern s16 D_80135D1A_sceneTimer;
+extern s16 D_80135D00_frameCount;
+extern s16 D_80135D08_gameFlags;
+extern u16 D_80135D0A_playerFlags;
+extern s32 D_80135D20_padHeld;
+extern s16 D_80135DC2_bgmIndex;
+extern s16 D_80135DCC_bgmVolume;
+extern u8 *D_80135D90_curOt;
+extern Prim *D_80135D28_primCursor;
+extern SVECTOR D_80135D40_camRot;
+extern s32 D_80135D8C_padPressed;
 
 extern u8 D_80159FA0_boxerModelCopies[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
@@ -104,7 +104,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
 
     dst = D_80159FA0_boxerModelCopies;
     for (i = 0; i < 2; i++) {
-        base = (u8 *)D_800BCE44_models;
+        base = (u8 *)D_80135D48_models;
         src = base + ((s32 *)base)[i + 14];
         bufs[i] = src;
         bufs[i + 2] = dst;
@@ -121,16 +121,16 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Boxing_ResetRound_8010A19C();
     D_80146380_boxers[0].z = -0x20;
     Boxing_ClearOTs_80117EC4();
-    D_800BCE4C_hudOt = D_801473D0_hudOts;
+    D_80135D50_hudOt = D_801473D0_hudOts;
     mark = 0;
     cnt = 0;
-    D_800BCE94_bufIdx = 0;
-    D_800BCE16_sceneTimer = 0;
-    D_800BCDFC_frameCount = 0;
-    D_800BCE04_gameFlags = 0x210;
-    D_800BCE06_playerFlags |= 0xC000;
+    D_80135D98_bufIdx = 0;
+    D_80135D1A_sceneTimer = 0;
+    D_80135D00_frameCount = 0;
+    D_80135D08_gameFlags = 0x210;
+    D_80135D0A_playerFlags |= 0xC000;
     func_8011964C(1);
-    D_800BCE1C_padHeld = -1;
+    D_80135D20_padHeld = -1;
     func_801196E4(0);
     func_801209D8(0);
     e = D_80146380_boxers;
@@ -141,40 +141,40 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     sel = 0;
     seq = D_8012D0E8_adviceDemoScripts[0] - 5;
     do {
-        if (D_800BCEBE_bgmIndex != 1 || D_800BCEC8_bgmVolume == 0) {
-            if (D_800BCEBE_bgmIndex < 0 || D_800BCEC8_bgmVolume == 0) {
+        if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
+            if (D_80135DC2_bgmIndex < 0 || D_80135DCC_bgmVolume == 0) {
                 Boxing_PlayBgm_8011187C(1);
             } else {
                 Boxing_FadeOutBgm_801121B4(0x32);
             }
         }
         Boxing_BeginFrame_801135E8(0);
-        func_80119B08(D_800BCE8C_curOt, 0x400);
-        D_800BCDFC_frameCount++;
-        Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt, 8, 0xC, 0x19);
+        func_80119B08(D_80135D90_curOt, 0x400);
+        D_80135D00_frameCount++;
+        Boxing_DrawSprite_80101F00(D_80135D50_hudOt, 8, 0xC, 0x19);
         Boxing_DrawBackdrop_8010CCCC();
         Boxing_PrintText_80104BA4(D_8012F478_pressToReturnText);
         Boxing_PrintText_80104BA4(D_8012D034_adviceText[sel]);
-        p = D_800BCE24_primCursor;
-        Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x34, 0xA8, 0xE1, 0x20);
+        p = D_80135D28_primCursor;
+        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0xA8, 0xE1, 0x20);
         p->w = 0x12;
-        if (D_800BCDFC_frameCount & 0x10) {
+        if (D_80135D00_frameCount & 0x10) {
             p->u0 += 0x12;
         }
-        if (D_800BCDFC_frameCount & 8) {
+        if (D_80135D00_frameCount & 8) {
             box.x = 0xAC;
             box.y = 0x31;
             box.w = 0xC;
             box.h = 0x10;
-            Boxing_DrawArrows_80115334(&box, D_800BCE4C_hudOt + 0x34, 3);
+            Boxing_DrawArrows_80115334(&box, D_80135D50_hudOt + 0x34, 3);
         }
-        if (mark != 0 && ((D_800BCDFC_frameCount - mark) & 0x18)) {
-            Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x34, 0x2D, 0x90, 0x1F);
+        if (mark != 0 && ((D_80135D00_frameCount - mark) & 0x18)) {
+            Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0x2D, 0x90, 0x1F);
         }
-        D_800BCE3C_camRot.vx = 0x240;
-        D_800BCE3C_camRot.vz = 0;
-        D_800BCE3C_camRot.vy = ((D_800BCE1C_padHeld & 0xC) != 0) << 11;
-        func_8011CF98(&D_800BCE3C_camRot, &D_801360E0_camMatrix);
+        D_80135D40_camRot.vx = 0x240;
+        D_80135D40_camRot.vz = 0;
+        D_80135D40_camRot.vy = ((D_80135D20_padHeld & 0xC) != 0) << 11;
+        func_8011CF98(&D_80135D40_camRot, &D_801360E0_camMatrix);
         D_801360E0_camMatrix.t[1] = 0x50;
         D_801360E0_camMatrix.t[0] = 0;
         D_801360E0_camMatrix.t[2] = 0x12C0;
@@ -185,7 +185,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
                 k = seq[1];
                 if (k < 0) {
                     if (k != -1) {
-                        mark = D_800BCDFC_frameCount | 0xFF00;
+                        mark = D_80135D00_frameCount | 0xFF00;
                     } else {
                         mark = 0;
                     }
@@ -211,7 +211,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             }
         }
         Boxing_UpdateBoxer_80108468(e);
-        Boxing_DrawBoxer_80101620(e, 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);
+        Boxing_DrawBoxer_80101620(e, 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
         for (i = 0; i < 4; i += 2) {
             m.t[0] = i * 36 - 36;
             m.t[1] = 0x90;
@@ -220,23 +220,23 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             rot.vy = 0;
             rot.vz = 0;
             func_8011CF98(&rot, &m);
-            Boxing_DrawModel_80104818(bufs[i + 1], &m, D_800BCE8C_curOt, 0x10);
+            Boxing_DrawModel_80104818(bufs[i + 1], &m, D_80135D90_curOt, 0x10);
             rot.vx = -0x180 - e->stick[i + 1] * 8;
             rot.vy = -e->stick[i] * 8;
             rot.vz = 0;
             func_8011CF98(&rot, &m);
-            Boxing_DrawModel_80104818(bufs[i], &m, D_800BCE8C_curOt, 0);
+            Boxing_DrawModel_80104818(bufs[i], &m, D_80135D90_curOt, 0);
         }
-        func_8011C3C8(D_800BCE4C_hudOt + 0x10, &D_8016A3E8_drawEnvPrims[D_800BCE94_bufIdx]);
-        func_8011C408(D_800BCE4C_hudOt + 0x10, D_800BCE8C_curOt, D_800BCE8C_curOt + 0xFFC);
-        func_8011C3C8(D_800BCE4C_hudOt + 0x10, &spr[D_800BCE94_bufIdx]);
+        func_8011C3C8(D_80135D50_hudOt + 0x10, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+        func_8011C408(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
+        func_8011C3C8(D_80135D50_hudOt + 0x10, &spr[D_80135D98_bufIdx]);
         i = sel;
-        if (D_800BCE88_padPressed & 0x8000) {
+        if (D_80135D8C_padPressed & 0x8000) {
             if (--sel < 0) {
                 sel = 3;
             }
         }
-        if (D_800BCE88_padPressed & 0x2000) {
+        if (D_80135D8C_padPressed & 0x2000) {
             if (++sel >= 4) {
                 sel = 0;
             }
@@ -247,7 +247,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             mark = 0;
             seq = D_8012D0E8_adviceDemoScripts[sel] - 5;
         }
-    } while (!(D_800BCE88_padPressed & 0x860));
+    } while (!(D_80135D8C_padPressed & 0x860));
     func_801196E4(0);
     func_801209D8(0);
     Boxing_PlaySE_80112038(1);

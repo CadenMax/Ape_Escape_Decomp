@@ -2,22 +2,22 @@
 #include "mini2_sprt.h"
 
 extern s32 D_8012C504_bannerLists[];
-extern s16 D_800BCE0A_bannerTimer;
-extern s32 D_800BCE0C_bannerSprites;
+extern s16 D_80135D0E_bannerTimer;
+extern s32 D_80135D10_bannerSprites;
 extern u16 D_80135EA0_textures[];
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 
 void Boxing_ShowBanner_80104A04(s16 idx, s16 val) {
-    D_800BCE0A_bannerTimer = val;
-    D_800BCE0C_bannerSprites = D_8012C504_bannerLists[idx];
+    D_80135D0E_bannerTimer = val;
+    D_80135D10_bannerSprites = D_8012C504_bannerLists[idx];
 }
 
 void func_80104A2C(s16 flag) {
-    if (D_800BCE0A_bannerTimer != 0) {
+    if (D_80135D0E_bannerTimer != 0) {
         if (flag != 0) {
-            D_800BCE0A_bannerTimer--;
+            D_80135D0E_bannerTimer--;
         }
-        Boxing_DrawSpriteList_80101D1C(D_800BCE0C_bannerSprites);
+        Boxing_DrawSpriteList_80101D1C(D_80135D10_bannerSprites);
     }
 }
 
@@ -38,18 +38,18 @@ void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     if (y < 0) {
         py = (y & 0x7FFF) - (h >> 1);
     }
-    D_800BCE24_primCursor->code = code | 0x64;
-    D_800BCE24_primCursor->len = 4;
-    D_800BCE24_primCursor->x0 = px;
-    D_800BCE24_primCursor->y0 = py;
-    D_800BCE24_primCursor->u0 = t[4];
-    D_800BCE24_primCursor->v0 = t[4] >> 8;
-    D_800BCE24_primCursor->w = w;
-    D_800BCE24_primCursor->h = h;
-    D_800BCE24_primCursor->clut = t[1];
-    func_8011C3C8(ot, D_800BCE24_primCursor);
-    D_800BCE24_primCursor++;
-    func_8011C468(D_800BCE24_primCursor, 0, 1, (s16)t[0], 0);
-    func_8011C3C8(ot, D_800BCE24_primCursor);
-    D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
+    D_80135D28_primCursor->code = code | 0x64;
+    D_80135D28_primCursor->len = 4;
+    D_80135D28_primCursor->x0 = px;
+    D_80135D28_primCursor->y0 = py;
+    D_80135D28_primCursor->u0 = t[4];
+    D_80135D28_primCursor->v0 = t[4] >> 8;
+    D_80135D28_primCursor->w = w;
+    D_80135D28_primCursor->h = h;
+    D_80135D28_primCursor->clut = t[1];
+    func_8011C3C8(ot, D_80135D28_primCursor);
+    D_80135D28_primCursor++;
+    func_8011C468(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
+    func_8011C3C8(ot, D_80135D28_primCursor);
+    D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
 }

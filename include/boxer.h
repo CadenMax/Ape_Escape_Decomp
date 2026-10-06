@@ -159,11 +159,11 @@ typedef struct Boxer {
     s16 id;                 // 0x3A2 boxer id (D_8012F044_boxerNames); 0x14 or more = the training target
     void *model[2];         // 0x3A4 model, one per viewport (BXSARU.BIN entry and its copy)
     u8 *skeleton;           // 0x3AC per-bone data from the same entry (vertex count, offset)
-    u8 *anim;               // 0x3B0 current animation (D_800BCE80_anims)
+    u8 *anim;               // 0x3B0 current animation (D_80135D84_anims)
     s16 animFrame;          // 0x3B4
     u8 pad3B6[2];
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
-    s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_800BCE20_boneData of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its arg5 is set
+    s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_boneData of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its arg5 is set
     u8 pad3BE[2];
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]

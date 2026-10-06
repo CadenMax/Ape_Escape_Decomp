@@ -4,9 +4,9 @@ typedef struct {
     u8 b[17];
 } S17;
 
-extern s16 D_800BCEC6_bgmFadeStep;
-extern s16 D_800BCEBC_bgmSeq;
-extern s16 D_800BCEC8_bgmVolume;
+extern s16 D_80135DCA_bgmFadeStep;
+extern s16 D_80135DC0_bgmSeq;
+extern s16 D_80135DCC_bgmVolume;
 extern u8 D_80100040_errFmt[];
 extern S17 D_8010004C_cdPrefix;
 extern S17 D_80168FD0_pathBuf;
@@ -17,19 +17,19 @@ extern void func_801186B8(S17 *, void *);
 void Boxing_UpdateBgmFade_80112224(void) {
     s16 old;
 
-    if (D_800BCEC6_bgmFadeStep != 0 && D_800BCEBC_bgmSeq >= 0) {
-        old = D_800BCEC8_bgmVolume;
-        D_800BCEC8_bgmVolume += D_800BCEC6_bgmFadeStep;
-        if (D_800BCEC8_bgmVolume < 0) {
-            D_800BCEC6_bgmFadeStep = 0;
-            D_800BCEC8_bgmVolume = 0;
+    if (D_80135DCA_bgmFadeStep != 0 && D_80135DC0_bgmSeq >= 0) {
+        old = D_80135DCC_bgmVolume;
+        D_80135DCC_bgmVolume += D_80135DCA_bgmFadeStep;
+        if (D_80135DCC_bgmVolume < 0) {
+            D_80135DCA_bgmFadeStep = 0;
+            D_80135DCC_bgmVolume = 0;
         }
-        if (D_800BCEC8_bgmVolume >= 0x1C00) {
-            D_800BCEC8_bgmVolume = 0x1BFF;
-            D_800BCEC6_bgmFadeStep = 0;
+        if (D_80135DCC_bgmVolume >= 0x1C00) {
+            D_80135DCC_bgmVolume = 0x1BFF;
+            D_80135DCA_bgmFadeStep = 0;
         }
-        if ((old ^ D_800BCEC8_bgmVolume) & 0xFF80) {
-            Snd_SetSeqVolume_801280E0(D_800BCEBC_bgmSeq, D_800BCEC8_bgmVolume >> 7);
+        if ((old ^ D_80135DCC_bgmVolume) & 0xFF80) {
+            Snd_SetSeqVolume_801280E0(D_80135DC0_bgmSeq, D_80135DCC_bgmVolume >> 7);
         }
     }
 }

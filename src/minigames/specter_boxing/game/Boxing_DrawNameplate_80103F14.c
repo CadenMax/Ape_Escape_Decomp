@@ -2,10 +2,10 @@
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
-    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
-    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
-    u16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
+    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_80135D66_timImageW)
+    u16 imageH;                         // TIM image height (D_80135D5A_timImageH)
+    u16 uv0;                            // u | v << 8 of the image corner (D_80135D7C_timUv0)
     u8 padA[6];
 } Tex;
 
@@ -50,14 +50,14 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern u8 *D_800BCE24_primCursor;
+extern u8 *D_80135D28_primCursor;
 extern Tex D_80135FB0_nameplateTex;
 extern Glyph D_8012C8F0_nameplateGlyphs[];
 extern void func_8011C3C8(void *, void *);
 extern void func_8011C468(void *, s32, s32, s32, s32);
 
-#define SP ((Sprt *)D_800BCE24_primCursor)
-#define FT ((PolyFT4 *)D_800BCE24_primCursor)
+#define SP ((Sprt *)D_80135D28_primCursor)
+#define FT ((PolyFT4 *)D_80135D28_primCursor)
 
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     Tex *t = &D_80135FB0_nameplateTex;
@@ -83,12 +83,12 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         SP->h = p->e.s.h;
         SP->clut = t->clut;
         func_8011C3C8(ot, SP);
-        D_800BCE24_primCursor += 0x14;
+        D_80135D28_primCursor += 0x14;
         p++;
     }
-    func_8011C468(D_800BCE24_primCursor, 0, 1, t->tpage, 0);
-    func_8011C3C8(ot, D_800BCE24_primCursor);
-    D_800BCE24_primCursor += 0xC;
+    func_8011C468(D_80135D28_primCursor, 0, 1, t->tpage, 0);
+    func_8011C3C8(ot, D_80135D28_primCursor);
+    D_80135D28_primCursor += 0xC;
 }
 
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
@@ -123,7 +123,7 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         FT->tpage = t->tpage;
         FT->clut = t->clut;
         func_8011C3C8(ot, FT);
-        D_800BCE24_primCursor += 0x28;
+        D_80135D28_primCursor += 0x28;
         p++;
     }
 }

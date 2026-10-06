@@ -2,10 +2,10 @@
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
-    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
-    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
-    u16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
+    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_80135D66_timImageW)
+    u16 imageH;                         // TIM image height (D_80135D5A_timImageH)
+    u16 uv0;                            // u | v << 8 of the image corner (D_80135D7C_timUv0)
     u8 padA[6];
 } Tex;
 

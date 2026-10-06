@@ -5,12 +5,12 @@ typedef struct {
     s32 off[1];
 } Hdr;
 
-extern s16 D_800BCEBC_bgmSeq;
-extern s16 D_800BCEBE_bgmIndex;
-extern s16 D_800BCEC4_bgmBank;
-extern s16 D_800BCEC6_bgmFadeStep;
-extern u16 D_800BCEC8_bgmVolume;
-extern Hdr *D_800BCEB8_sndHeaders;
+extern s16 D_80135DC0_bgmSeq;
+extern s16 D_80135DC2_bgmIndex;
+extern s16 D_80135DC8_bgmBank;
+extern s16 D_80135DCA_bgmFadeStep;
+extern u16 D_80135DCC_bgmVolume;
+extern Hdr *D_80135DBC_sndHeaders;
 extern void Snd_StopSeq_80128820(s32, s32);
 extern s16 Snd_CloseSeq_80127BF4(s32);
 extern void func_801209D8(s32);
@@ -21,26 +21,26 @@ extern s16 Snd_SetSeqVolume_801280E0(s32, s32);
 void Boxing_PlayBgm_8011187C(s16 idx) {
     s16 r;
 
-    if (D_800BCEBC_bgmSeq >= 0) {
-        Snd_StopSeq_80128820(D_800BCEBC_bgmSeq, 0);
-        while (Snd_CloseSeq_80127BF4(D_800BCEBC_bgmSeq) < 0) {
+    if (D_80135DC0_bgmSeq >= 0) {
+        Snd_StopSeq_80128820(D_80135DC0_bgmSeq, 0);
+        while (Snd_CloseSeq_80127BF4(D_80135DC0_bgmSeq) < 0) {
             func_801209D8(0);
         }
     }
-    D_800BCEC8_bgmVolume = 0x1C00;
-    D_800BCEC6_bgmFadeStep = 0;
+    D_80135DCC_bgmVolume = 0x1C00;
+    D_80135DCA_bgmFadeStep = 0;
     if (idx >= 0) {
-        D_800BCEBE_bgmIndex = idx;
+        D_80135DC2_bgmIndex = idx;
         do {
-            r = Snd_OpenSeq_801279C0(D_800BCEC4_bgmBank, (u8 *)D_800BCEB8_sndHeaders + ((s32 *)D_800BCEB8_sndHeaders)[idx + 2]);
-            D_800BCEBC_bgmSeq = r;
+            r = Snd_OpenSeq_801279C0(D_80135DC8_bgmBank, (u8 *)D_80135DBC_sndHeaders + ((s32 *)D_80135DBC_sndHeaders)[idx + 2]);
+            D_80135DC0_bgmSeq = r;
         } while (r < 0);
         Snd_PlaySeq_80128780(r);
-        while (Snd_SetSeqVolume_801280E0(D_800BCEBC_bgmSeq, (s16)D_800BCEC8_bgmVolume >> 7) < 0) {
+        while (Snd_SetSeqVolume_801280E0(D_80135DC0_bgmSeq, (s16)D_80135DCC_bgmVolume >> 7) < 0) {
             func_801209D8(0);
         }
     } else {
-        D_800BCEBC_bgmSeq = -1;
-        D_800BCEBE_bgmIndex = -1;
+        D_80135DC0_bgmSeq = -1;
+        D_80135DC2_bgmIndex = -1;
     }
 }

@@ -7,31 +7,31 @@ typedef struct {
     s32 tz;                             // MATRIX.t[2] (translation) of the camera matrix
 } Cfg;
 
-extern s16 D_800BCE16_sceneTimer;
-extern s16 D_800BCED4_camSweepDone;
-extern s16 D_800BCE3C_camRot;
-extern s16 D_800BCE3E_camRotY;
-extern s16 D_800BCE40_camRotZ;
+extern s16 D_80135D1A_sceneTimer;
+extern s16 D_80135DD8_camSweepDone;
+extern s16 D_80135D40_camRot;
+extern s16 D_80135D42_camRotY;
+extern s16 D_80135D44_camRotZ;
 extern Cfg D_801360E0_camMatrix;
 extern Cfg D_80147450_camMatrix2;
 extern void func_8011CF98(s16 *, Cfg *);
 
 void Boxing_CameraSweep_8010BD58(void) {
-    s16 w = D_800BCE16_sceneTimer;
+    s16 w = D_80135D1A_sceneTimer;
     s16 half;
     s16 *p;
 
-    if (!(D_800BCE16_sceneTimer < 0x1C3) || D_800BCED4_camSweepDone != 0) {
+    if (!(D_80135D1A_sceneTimer < 0x1C3) || D_80135DD8_camSweepDone != 0) {
         w = 0x1C2;
-        D_800BCED4_camSweepDone = 1;
+        D_80135DD8_camSweepDone = 1;
     }
-    p = &D_800BCE3C_camRot;
+    p = &D_80135D40_camRot;
     half = w >> 1;
-    D_800BCE3C_camRot = 0x15A - half;
-    D_800BCE3E_camRotY = half - 0x7D;
-    D_800BCE40_camRotZ = 0;
+    D_80135D40_camRot = 0x15A - half;
+    D_80135D42_camRotY = half - 0x7D;
+    D_80135D44_camRotZ = 0;
     func_8011CF98(p, &D_801360E0_camMatrix);
-    D_800BCE3E_camRotY = half - 0x7D;
+    D_80135D42_camRotY = half - 0x7D;
     func_8011CF98(p, &D_80147450_camMatrix2);
     D_80147450_camMatrix2.tx = 0;
     D_801360E0_camMatrix.tx = 0;

@@ -36,19 +36,19 @@ typedef struct {
     MATRIX p;
 } Work;
 
-extern u16 D_800BCE04_gameFlags;
-extern s16 D_800BCE06_playerFlags;
-extern u8 *D_800BCE44_models;
-extern s32 D_800BCE8C_curOt;
-extern s32 D_800BCE90_curOt2;
-extern u8 *D_800BCE4C_hudOt;
-extern s16 D_800BCE94_bufIdx;
-extern s16 D_800BCE28_downTimer;
-extern u16 D_800BCE2A_downCount;
-extern s16 D_800BCE2C_textClut;
-extern s16 D_800BCE18_textTpage;
-extern u16 D_800BCDFC_frameCount;
-extern FT4 *D_800BCE24_primCursor;
+extern u16 D_80135D08_gameFlags;
+extern s16 D_80135D0A_playerFlags;
+extern u8 *D_80135D48_models;
+extern s32 D_80135D90_curOt;
+extern s32 D_80135D94_curOt2;
+extern u8 *D_80135D50_hudOt;
+extern s16 D_80135D98_bufIdx;
+extern s16 D_80135D2C_downTimer;
+extern u16 D_80135D2E_downCount;
+extern s16 D_80135D30_textClut;
+extern s16 D_80135D1C_textTpage;
+extern u16 D_80135D00_frameCount;
+extern FT4 *D_80135D28_primCursor;
 extern Boxer D_80146380_boxers[];
 extern MATRIX D_801360E0_camMatrix;
 extern MATRIX D_80147450_camMatrix2;
@@ -74,7 +74,7 @@ extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 extern void Boxing_DrawText_80102150(u8 *, u8 *, u8 *, s32, s32, s32);
 
-#define MDL(off) ((Mdl *)(D_800BCE44_models + *(s32 *)(D_800BCE44_models + (off))))
+#define MDL(off) ((Mdl *)(D_80135D48_models + *(s32 *)(D_80135D48_models + (off))))
 
 static inline void draw0(Mdl *m, void *mat, s32 ot) {
     s32 buf[0x200];
@@ -148,7 +148,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     FT4 *p;
     s16 x, y, w, h;
 
-    switch (D_800BCE04_gameFlags & 0x1010) {
+    switch (D_80135D08_gameFlags & 0x1010) {
     default:
         body = MDL(8);
         break;
@@ -162,49 +162,49 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     }
     switch (mode) {
     default:
-        if (D_800BCE04_gameFlags & 0x20) {
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);
-            draw0(body, &D_801360E0_camMatrix, D_800BCE8C_curOt);
-            if ((D_800BCE04_gameFlags & 0x10C0) != 0x10C0) {
-                drawz(MDL(0x18), &D_801360E0_camMatrix, D_800BCE8C_curOt, -0x20);
+        if (D_80135D08_gameFlags & 0x20) {
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
+            draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
+            if ((D_80135D08_gameFlags & 0x10C0) != 0x10C0) {
+                drawz(MDL(0x18), &D_801360E0_camMatrix, D_80135D90_curOt, -0x20);
             }
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 0);
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 0);
-            draw0(MDL(0x10), &D_80147450_camMatrix2, D_800BCE90_curOt2);
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
+            draw0(MDL(0x10), &D_80147450_camMatrix2, D_80135D94_curOt2);
         } else {
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);
-            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 0);
-            draw0(body, &D_801360E0_camMatrix, D_800BCE8C_curOt);
-            if (D_800BCE04_gameFlags & 0x2000) {
-                Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 0);
-                Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 0);
-                draw0(MDL(0x10), &D_80147450_camMatrix2, D_800BCE90_curOt2);
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
+            Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
+            draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
+            if (D_80135D08_gameFlags & 0x2000) {
+                Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
+                Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
+                draw0(MDL(0x10), &D_80147450_camMatrix2, D_80135D94_curOt2);
                 break;
             }
         }
-        func_8011C3C8(D_800BCE4C_hudOt, D_8012C46C_clearTiles[D_800BCE94_bufIdx]);
+        func_8011C3C8(D_80135D50_hudOt, D_8012C46C_clearTiles[D_80135D98_bufIdx]);
         break;
     case 1:
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 1);
-        drawz(MDL(0), &D_801360E0_camMatrix, D_800BCE8C_curOt, 0xE0);
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 1);
-        drawz(MDL(4), &D_80147450_camMatrix2, D_800BCE90_curOt2, 0xE0);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
+        drawz(MDL(0), &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 1);
+        drawz(MDL(4), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
         break;
     case 3:
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 1);
-        drawz(MDL(0x20), &D_801360E0_camMatrix, D_800BCE8C_curOt, 0xE0);
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_800BCE90_curOt2, 1, 1);
-        drawz(MDL(0x24), &D_80147450_camMatrix2, D_800BCE90_curOt2, 0xE0);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
+        drawz(MDL(0x20), &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 1);
+        drawz(MDL(0x24), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
         break;
     case 2:
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 1);
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 1);
-        drawz(body, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0xE0);
-        drawz(MDL(0x14), &D_801360E0_camMatrix, D_800BCE8C_curOt, -0x40);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
+        drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
+        drawz(MDL(0x14), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
     case 4:
-        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0, 1);
+        Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
         {
             MATRIX m;
             MATRIX p;
@@ -221,26 +221,26 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             m.t[0] += D_801360E0_camMatrix.t[0];
             m.t[1] += D_801360E0_camMatrix.t[1];
             m.t[2] += D_801360E0_camMatrix.t[2];
-            drawz(MDL(0x28), &m, D_800BCE8C_curOt, -8);
+            drawz(MDL(0x28), &m, D_80135D90_curOt, -8);
         }
-        Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, D_800BCE8C_curOt + 0xFFC);
-        drawz(body, &D_801360E0_camMatrix, D_800BCE8C_curOt, 0xE0);
-        drawz(MDL(0x14), &D_801360E0_camMatrix, D_800BCE8C_curOt, -0x40);
+        Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, D_80135D90_curOt + 0xFFC);
+        drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
+        drawz(MDL(0x14), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
     }
-    if (D_800BCE04_gameFlags & 0x20) {
-        if (D_800BCE04_gameFlags & 0x800) {
+    if (D_80135D08_gameFlags & 0x20) {
+        if (D_80135D08_gameFlags & 0x800) {
             if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
-                Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt + 0x34, -0x7F60, 0x70, 0xE);
+                Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, -0x7F60, 0x70, 0xE);
             }
-        } else if ((D_800BCE04_gameFlags & 0xD20) == 0x20 && D_800BCE28_downTimer > 0) {
+        } else if ((D_80135D08_gameFlags & 0xD20) == 0x20 && D_80135D2C_downTimer > 0) {
             Boxing_DrawSpriteList_80101D1C(D_8012C514_downSpriteLists[0]);
-            if ((((s16)D_800BCE04_gameFlags << 8) & D_800BCE06_playerFlags & 0xC000) && (D_800BCDFC_frameCount & 0x18)) {
-                Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_800BCE4C_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_800BCE2C_textClut, D_800BCE18_textTpage);
+            if ((((s16)D_80135D08_gameFlags << 8) & D_80135D0A_playerFlags & 0xC000) && (D_80135D00_frameCount & 0x18)) {
+                Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_80135D50_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
             }
         }
-        if ((D_800BCE04_gameFlags & 0x520) == 0x20) {
-            a = D_800BCE2A_downCount;
+        if ((D_80135D08_gameFlags & 0x520) == 0x20) {
+            a = D_80135D2E_downCount;
             if ((s16)a != 0) {
                 j = ((s16)a >> 8) * 6;
                 k = 0x32 - (a & 0xFF);
@@ -249,22 +249,22 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 x = (s8)D_8012C8B4_countDigitGlyphs[j];
                 y = (s8)D_8012C8B4_countDigitGlyphs[j + 1];
                 uv = D_80135EA0_textures[0x6C] + *(u16 *)&D_8012C8B4_countDigitGlyphs[j + 2];
-                ((u8 *)D_800BCE24_primCursor)[7] = 0x2F;
-                ((u8 *)D_800BCE24_primCursor)[3] = 9;
-                D_800BCE24_primCursor->uv0 = uv;
-                D_800BCE24_primCursor->uv1 = uv + w - 1;
+                ((u8 *)D_80135D28_primCursor)[7] = 0x2F;
+                ((u8 *)D_80135D28_primCursor)[3] = 9;
+                D_80135D28_primCursor->uv0 = uv;
+                D_80135D28_primCursor->uv1 = uv + w - 1;
                 uv2 = uv + ((h - 1) << 8);
-                D_800BCE24_primCursor->uv2 = uv2;
+                D_80135D28_primCursor->uv2 = uv2;
                 // volatile: pins the uv3 store ahead of the x0/x2 stores; needed for the byte match
-                *(volatile u16 *)&D_800BCE24_primCursor->uv3 = w + uv2 - 1;
-                D_800BCE24_primCursor->x0 = D_800BCE24_primCursor->x2 = ((x * k) >> 4) + 0xA0;
-                D_800BCE24_primCursor->x1 = D_800BCE24_primCursor->x3 = (((x + w) * k) >> 4) + 0xA0;
-                D_800BCE24_primCursor->y0 = D_800BCE24_primCursor->y1 = ((y * k) >> 4) + 0x80;
-                D_800BCE24_primCursor->y2 = D_800BCE24_primCursor->y3 = (((y + h) * k) >> 4) + 0x80;
-                D_800BCE24_primCursor->clut = D_80135EA0_textures[0x69];
-                D_800BCE24_primCursor->tpage = D_80135EA0_textures[0x68];
-                func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-                D_800BCE24_primCursor++;
+                *(volatile u16 *)&D_80135D28_primCursor->uv3 = w + uv2 - 1;
+                D_80135D28_primCursor->x0 = D_80135D28_primCursor->x2 = ((x * k) >> 4) + 0xA0;
+                D_80135D28_primCursor->x1 = D_80135D28_primCursor->x3 = (((x + w) * k) >> 4) + 0xA0;
+                D_80135D28_primCursor->y0 = D_80135D28_primCursor->y1 = ((y * k) >> 4) + 0x80;
+                D_80135D28_primCursor->y2 = D_80135D28_primCursor->y3 = (((y + h) * k) >> 4) + 0x80;
+                D_80135D28_primCursor->clut = D_80135EA0_textures[0x69];
+                D_80135D28_primCursor->tpage = D_80135EA0_textures[0x68];
+                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                D_80135D28_primCursor++;
             }
         }
     }

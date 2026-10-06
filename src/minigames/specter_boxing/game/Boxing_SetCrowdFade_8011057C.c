@@ -5,11 +5,11 @@ typedef struct {
     u8 digits[4];                       // 4 decimal digits of value, most significant first
 } Digits;
 
-extern s16 D_800BCED2_crowdFadeRate;
-extern s16 D_800BCD38_digitDivisors2[4];
+extern s16 D_80135DD6_crowdFadeRate;
+extern s16 D_80135C3C_digitDivisors2[4];
 
 void Boxing_SetCrowdFade_8011057C(s16 rate) {
-    D_800BCED2_crowdFadeRate = rate;
+    D_80135DD6_crowdFadeRate = rate;
 }
 
 void func_80110588(Digits *out, s16 v) {
@@ -22,7 +22,7 @@ void func_80110588(Digits *out, s16 v) {
     }
     out->value = r;
     for (i = 0; i < 4; i++) {
-        out->digits[i] = r / D_800BCD38_digitDivisors2[i];
-        r = r % D_800BCD38_digitDivisors2[i];
+        out->digits[i] = r / D_80135C3C_digitDivisors2[i];
+        r = r % D_80135C3C_digitDivisors2[i];
     }
 }

@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "boxer.h"
 
-extern u16 D_800BCE04_gameFlags;
-extern s16 D_800BCE28_downTimer;
+extern u16 D_80135D08_gameFlags;
+extern s16 D_80135D2C_downTimer;
 extern void Boxing_UpdateTrainingTarget_8010806C(void);
 extern void Boxing_UpdateBoxerControl_801067FC(Boxer *);
 extern void Boxing_PoseFromAnim_8010A720(Boxer *, s32, s32, s32, s32, s32);
@@ -21,7 +21,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
     } else {
         Boxing_UpdateBoxerControl_801067FC(o);
     }
-    if ((D_800BCE04_gameFlags & 0x500) == 0x100) {
+    if ((D_80135D08_gameFlags & 0x500) == 0x100) {
         o->pose[1].vz = 0;
         o->pose[1].vy = 0;
         o->pose[1].vx = 0;
@@ -40,8 +40,8 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
         Boxing_UpdateBodyPoints_8010B960(o);
     } else {
         if (o->downTimer != 0) {
-            if (o->downTimer > 0 && o->downTimer < D_800BCE28_downTimer) {
-                o->downTimer = D_800BCE28_downTimer;
+            if (o->downTimer > 0 && o->downTimer < D_80135D2C_downTimer) {
+                o->downTimer = D_80135D2C_downTimer;
             }
             s = o->damageBuildup >> 9;
             if (s > 0x40) {
@@ -54,7 +54,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
             if (o->downTimer < 0x1F5) {
                 Boxing_PoseFromAnim_8010A720(o, o->x, 0, o->z, o->facing, o->fallAngle);
                 Boxing_UpdateBodyPoints_8010B960(o);
-                D_800BCE04_gameFlags |= 0x20;
+                D_80135D08_gameFlags |= 0x20;
                 return;
             }
         }

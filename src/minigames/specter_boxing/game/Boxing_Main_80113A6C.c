@@ -52,11 +52,11 @@ typedef struct {
 typedef struct {
     u8 magic[0xC];
     s16 sum;
-    s16 optionsHigh;                    // high half of D_800BCE00_options (bit 0x40000 = champion); scratchpad 0x1F800010
-    s16 bestPunchPower;                 // D_800BCE58_bestPunchPower; scratchpad 0x1F800012
-    s16 bestTrainingHits;               // D_800BCE50_bestTrainingHits; scratchpad 0x1F800014
+    s16 optionsHigh;                    // high half of D_80135D04_options (bit 0x40000 = champion); scratchpad 0x1F800010
+    s16 bestPunchPower;                 // D_80135D5C_bestPunchPower; scratchpad 0x1F800012
+    s16 bestTrainingHits;               // D_80135D54_bestTrainingHits; scratchpad 0x1F800014
     u8 pad14[0xA];
-    s16 rosterCount;                    // D_800BCE14_rosterCount; scratchpad 0x1F800020
+    s16 rosterCount;                    // D_80135D18_rosterCount; scratchpad 0x1F800020
     Pair t[20];
 } Save;
 
@@ -65,41 +65,41 @@ typedef struct {
     u8 b1;
 } Msg;
 
-extern volatile u16 D_800BCF2C_vsyncFlags;
-extern void *D_800BCF20_prevVSyncCallback;
-extern s16 D_800BCF2A_padStateP2;
-extern s16 D_800BCF28_padState;
-extern s16 D_800BCE94_bufIdx;
-extern volatile u16 D_800BCF24_vsyncCount;
-extern s16 D_800BCE18_textTpage;
-extern s16 D_800BCE2C_textClut;
-extern s32 D_800BCE00_options;
-extern s16 D_800BCE02;
-extern s16 D_800BCE14_rosterCount;
-extern s16 D_800BCE58_bestPunchPower;
-extern s16 D_800BCE50_bestTrainingHits;
-extern s32 *D_800BCE44_models;
-extern s32 *D_800BCE80_anims;
-extern s32 *D_800BCE20_boneData;
-extern s32 *D_800BCE10_bxfix;
-extern s16 D_800BCF1C_loadedModel[2];
-extern s16 D_800BCF1E_loadedModelP2;
-extern s32 *D_800BCEB8_sndHeaders;
-extern s16 D_800BCEC2_seBank;
-extern s16 D_800BCEC4_bgmBank;
-extern u16 D_800BCE60_timTpage;
-extern u16 D_800BCE54_timClut;
-extern u16 D_800BCE62_timImageW;
-extern u16 D_800BCE56_timImageH;
-extern u16 D_800BCE78_timUv0;
-extern u16 D_800BCE7A_timUv1;
-extern u16 D_800BCE7C_timUv2;
-extern u16 D_800BCE7E_timUv3;
-extern u16 D_800BCF44_player1Boxer;
-extern s16 D_800BCF48_player2Boxer;
-extern s16 D_800BCF26_cpuStrength;
-extern s16 D_800BCE08_menuPadPort;
-extern s16 D_800BCEBE_bgmIndex;
+extern volatile u16 D_80135E30_vsyncFlags;
+extern void *D_80135E24_prevVSyncCallback;
+extern s16 D_80135E2E_padStateP2;
+extern s16 D_80135E2C_padState;
+extern s16 D_80135D98_bufIdx;
+extern volatile u16 D_80135E28_vsyncCount;
+extern s16 D_80135D1C_textTpage;
+extern s16 D_80135D30_textClut;
+extern s32 D_80135D04_options;
+extern s16 D_80135D06;
+extern s16 D_80135D18_rosterCount;
+extern s16 D_80135D5C_bestPunchPower;
+extern s16 D_80135D54_bestTrainingHits;
+extern s32 *D_80135D48_models;
+extern s32 *D_80135D84_anims;
+extern s32 *D_80135D24_boneData;
+extern s32 *D_80135D14_bxfix;
+extern s16 D_80135E20_loadedModel[2];
+extern s16 D_80135E22_loadedModelP2;
+extern s32 *D_80135DBC_sndHeaders;
+extern s16 D_80135DC6_seBank;
+extern s16 D_80135DC8_bgmBank;
+extern u16 D_80135D64_timTpage;
+extern u16 D_80135D58_timClut;
+extern u16 D_80135D66_timImageW;
+extern u16 D_80135D5A_timImageH;
+extern u16 D_80135D7C_timUv0;
+extern u16 D_80135D7E_timUv1;
+extern u16 D_80135D80_timUv2;
+extern u16 D_80135D82_timUv3;
+extern u16 D_80135E48_player1Boxer;
+extern s16 D_80135E4C_player2Boxer;
+extern s16 D_80135E2A_cpuStrength;
+extern s16 D_80135D0C_menuPadPort;
+extern s16 D_80135DC2_bgmIndex;
 
 extern Pad8 D_8016A468_padAct[];
 extern u8 D_8016A46A[];
@@ -194,8 +194,8 @@ extern void func_80129354(void);
 extern void func_80120CEC(void);
 
 static inline void setbank(s16 i, s16 v) {
-    if (D_800BCF1C_loadedModel[i] != v) {
-        D_800BCF1C_loadedModel[i] = v;
+    if (D_80135E20_loadedModel[i] != v) {
+        D_80135E20_loadedModel[i] = v;
         D_8012EE60_bxsaruRecord[0].b0 = 0;
         D_8012EE60_bxsaruRecord[0].b1 = v;
         Boxing_LoadFile_801112FC(D_8012EE60_bxsaruRecord, D_8014B7A0_boxerModelBufs[i]);
@@ -236,8 +236,8 @@ s32 Boxing_Main_80113A6C(void) {
     func_8011C510();
     Boxing_InitHeap_80111D90();
     Boxing_InitCd_80111EC4();
-    D_800BCF2C_vsyncFlags = 0;
-    D_800BCF20_prevVSyncCallback = func_80120C88(Boxing_VSyncCallback_80113888);
+    D_80135E30_vsyncFlags = 0;
+    D_80135E24_prevVSyncCallback = func_80120C88(Boxing_VSyncCallback_80113888);
     for (i = 0; i < 2; i++) {
         D_8016A468_padAct[i].a = 1;
         D_8016A468_padAct[i].b = 0x40;
@@ -251,8 +251,8 @@ s32 Boxing_Main_80113A6C(void) {
     func_80129780(0x10, D_8016A46A + 8, 2);
     func_80129334();
     func_801184B8(0);
-    D_800BCF2A_padStateP2 = 0;
-    D_800BCF28_padState = 0;
+    D_80135E2E_padStateP2 = 0;
+    D_80135E2C_padState = 0;
     func_8011C368(&D_8016A478_dispEnvs[0], 0, 0, 0x140, 0x100);
     func_8011C368(&D_8016A478_dispEnvs[1], 0, 0x100, 0x140, 0x100);
     func_8011C2A8(&D_8016A4D0_drawEnvs[0], 0, 0x100, 0x140, 0x100);
@@ -263,7 +263,7 @@ s32 Boxing_Main_80113A6C(void) {
     D_8016A478_dispEnvs[0].screen.h = 0x100;
     D_8016A4D0_drawEnvs[1].isbg = 0;
     D_8016A4D0_drawEnvs[0].isbg = 0;
-    D_800BCE94_bufIdx = 0;
+    D_80135D98_bufIdx = 0;
     for (i = 0; i < 2; i++) {
         func_80119B08(D_801473D0_hudOts[i], 0x10);
         func_80119B08(D_801477A0_ots[i][0], 0x400);
@@ -291,13 +291,13 @@ s32 Boxing_Main_80113A6C(void) {
         }
     }
     func_801209D8(0);
-    D_800BCF24_vsyncCount = 0;
-    D_800BCF2C_vsyncFlags = 8;
+    D_80135E28_vsyncCount = 0;
+    D_80135E30_vsyncFlags = 8;
     func_801209D8(0);
     i = 0;
     func_8011964C(1);
-    D_800BCE18_textTpage = 5;
-    D_800BCE2C_textClut = 0x783C;
+    D_80135D1C_textTpage = 5;
+    D_80135D30_textClut = 0x783C;
     for (; i < 2; i++) {
         d = &D_8016A4D0_drawEnvs[i];
         func_8011A530(&D_8016A3E8_drawEnvPrims[i], d);
@@ -314,7 +314,7 @@ s32 Boxing_Main_80113A6C(void) {
         v.x = d->ofs[0] + 0x50;
         func_8011A4F0(&D_8016A588_splitDrawOffsets[i][1], &v);
     }
-    D_800BCE00_options = 0x10003;
+    D_80135D04_options = 0x10003;
     Boxing_ResetRecords_801139A4();
     sv = (Save *)0x1F800002;
     i = m = 0;
@@ -323,13 +323,13 @@ s32 Boxing_Main_80113A6C(void) {
         m += ((u16 *)sv)[i++];
     }
     if (m == 0 && func_80118868(sv, D_8012ED2C_saveMagic, 0xC) == 0) {
-        D_800BCE14_rosterCount = sv->rosterCount;
+        D_80135D18_rosterCount = sv->rosterCount;
         for (i = 0; i < 20; i++) {
             D_80135E78_roster[i] = ((Pair *)sv)[i + 8].a;
             D_80135E50_bestKoTimes[i] = ((Pair *)sv)[i + 8].b;
         }
-        D_800BCE58_bestPunchPower = sv->bestPunchPower;
-        D_800BCE50_bestTrainingHits = sv->bestTrainingHits;
+        D_80135D5C_bestPunchPower = sv->bestPunchPower;
+        D_80135D54_bestTrainingHits = sv->bestTrainingHits;
         flags = (flags & 0xFFFF) | (sv->optionsHigh << 16);
     } else {
         m32 = flags & 0xFFFF;
@@ -338,7 +338,7 @@ s32 Boxing_Main_80113A6C(void) {
         }
         flags = m32;
     }
-    D_800BCE00_options = flags;
+    D_80135D04_options = flags;
     Boxing_ApplySoundMode_8011218C();
     Snd_Init_80127078();
     Snd_SetTickRate_80127F58(1);
@@ -354,58 +354,58 @@ s32 Boxing_Main_80113A6C(void) {
         if (p[i] != p[i + 1]) {
             Boxing_LoadTim_801107AC((u8 *)p + p[i], -1, -1, -1, -1);
             if (i < 0x24) {
-                D_80135EA0_textures[i].h[0] = D_800BCE60_timTpage | D_8012ECA4_texTpageBits[i];
-                D_80135EA0_textures[i].h[1] = D_800BCE54_timClut;
-                D_80135EA0_textures[i].h[2] = D_800BCE62_timImageW;
-                D_80135EA0_textures[i].h[3] = D_800BCE56_timImageH;
-                D_80135EA0_textures[i].h[4] = D_800BCE78_timUv0;
-                D_80135EA0_textures[i].h[5] = D_800BCE7A_timUv1;
-                D_80135EA0_textures[i].h[6] = D_800BCE7C_timUv2;
-                D_80135EA0_textures[i].h[7] = D_800BCE7E_timUv3;
+                D_80135EA0_textures[i].h[0] = D_80135D64_timTpage | D_8012ECA4_texTpageBits[i];
+                D_80135EA0_textures[i].h[1] = D_80135D58_timClut;
+                D_80135EA0_textures[i].h[2] = D_80135D66_timImageW;
+                D_80135EA0_textures[i].h[3] = D_80135D5A_timImageH;
+                D_80135EA0_textures[i].h[4] = D_80135D7C_timUv0;
+                D_80135EA0_textures[i].h[5] = D_80135D7E_timUv1;
+                D_80135EA0_textures[i].h[6] = D_80135D80_timUv2;
+                D_80135EA0_textures[i].h[7] = D_80135D82_timUv3;
             }
         }
     }
     Boxing_Free_80111EF0(p);
-    D_800BCEB8_sndHeaders = (s32 *)Boxing_LoadFile_801112FC(D_8010007C_bxsndfName, 0);
+    D_80135DBC_sndHeaders = (s32 *)Boxing_LoadFile_801112FC(D_8010007C_bxsndfName, 0);
     x = 0x1010;
     p = (s32 *)Boxing_LoadFile_801112FC(D_8010008C_bxsndName, 0);
     do {
-        D_800BCEC2_seBank = Snd_OpenBank_80127710((u8 *)p + p[0], (u8 *)D_800BCEB8_sndHeaders + D_800BCEB8_sndHeaders[0], x);
-    } while (D_800BCEC2_seBank < 0);
+        D_80135DC6_seBank = Snd_OpenBank_80127710((u8 *)p + p[0], (u8 *)D_80135DBC_sndHeaders + D_80135DBC_sndHeaders[0], x);
+    } while (D_80135DC6_seBank < 0);
     while (Snd_IsDmaBusy_801278B8() != 0);
     x += p[1] - p[0];
     do {
-        D_800BCEC4_bgmBank = Snd_OpenBank_80127710((u8 *)p + p[1], (u8 *)D_800BCEB8_sndHeaders + D_800BCEB8_sndHeaders[1], x);
-    } while (D_800BCEC4_bgmBank < 0);
+        D_80135DC8_bgmBank = Snd_OpenBank_80127710((u8 *)p + p[1], (u8 *)D_80135DBC_sndHeaders + D_80135DBC_sndHeaders[1], x);
+    } while (D_80135DC8_bgmBank < 0);
     while (Snd_IsDmaBusy_801278B8() != 0);
     Boxing_Free_80111EF0(p);
     Snd_SetSEVoiceLimit_80127C44(0x10);
-    Snd_SetBankSEVolume_80128300(D_800BCEC2_seBank, 0x7F);
+    Snd_SetBankSEVolume_80128300(D_80135DC6_seBank, 0x7F);
     Boxing_ApplySoundMode_8011218C();
-    D_800BCF2C_vsyncFlags |= 2;
+    D_80135E30_vsyncFlags |= 2;
     Boxing_ResetBgm_80112208();
     q = (s32 *)Boxing_LoadFile_801112FC(D_80100098_bxfixName, 0);
-    D_800BCE10_bxfix = (s32 *)q;
-    D_800BCE44_models = (s32 *)((u8 *)q + q[0]);
-    D_800BCE80_anims = (s32 *)((u8 *)q + q[1]);
-    D_800BCE20_boneData = (s32 *)((u8 *)q + q[2]);
-    D_800BCF1E_loadedModelP2 = -1;
-    D_800BCF1C_loadedModel[0] = -1;
+    D_80135D14_bxfix = (s32 *)q;
+    D_80135D48_models = (s32 *)((u8 *)q + q[0]);
+    D_80135D84_anims = (s32 *)((u8 *)q + q[1]);
+    D_80135D24_boneData = (s32 *)((u8 *)q + q[2]);
+    D_80135E22_loadedModelP2 = -1;
+    D_80135E20_loadedModel[0] = -1;
     Boxing_InitStickTables_80110E80(0x30, 0x40);
     Snd_SetReverbDepth_80127DAC(0x14, 0x14);
     D_80146380_boxers[0].id = 0;
     setbank(0, 0);
     D_80146380_boxers[1].id = 1;
     setbank(1, 1);
-    D_800BCF44_player1Boxer = 0;
-    D_800BCF48_player2Boxer = 1;
-    D_800BCF26_cpuStrength = 0;
-    D_800BCE08_menuPadPort = 0;
+    D_80135E48_player1Boxer = 0;
+    D_80135E4C_player2Boxer = 1;
+    D_80135E2A_cpuStrength = 0;
+    D_80135D0C_menuPadPort = 0;
     func_801209D8(0);
-    D_800BCF2C_vsyncFlags &= ~8;
+    D_80135E30_vsyncFlags &= ~8;
     func_8011964C(0);
     for (;;) {
-        if (D_800BCEBE_bgmIndex != 1) {
+        if (D_80135DC2_bgmIndex != 1) {
             Boxing_PlayBgm_8011187C(1);
         }
         ret = Boxing_RunGame_80116FCC(0x6000);
@@ -417,7 +417,7 @@ s32 Boxing_Main_80113A6C(void) {
             b = D_80146380_boxers[1].id;
             for (i = 0; i < 2; i++) {
                 do {
-                    m = D_80135E78_roster[(Boxing_Rand_80111D38() & 0xFFF) % D_800BCE14_rosterCount];
+                    m = D_80135E78_roster[(Boxing_Rand_80111D38() & 0xFFF) % D_80135D18_rosterCount];
                 } while (m == prev || m == a || m == b);
                 prev = m;
                 D_80146380_boxers[i].id = prev;
@@ -449,7 +449,7 @@ s32 Boxing_Main_80113A6C(void) {
                     }
                     break;
                 case 1:
-                    if (D_800BCF2A_padStateP2 == 2) {
+                    if (D_80135E2E_padStateP2 == 2) {
                         Boxing_VsMode_80117D7C();
                         st = 0;
                     }
@@ -459,13 +459,13 @@ s32 Boxing_Main_80113A6C(void) {
                     st = 0;
                     break;
                 case 3:
-                    t = D_800BCF1C_loadedModel[0];
+                    t = D_80135E20_loadedModel[0];
                     m = t;
                     if ((u16)m >= 40) {
-                        m = D_800BCF44_player1Boxer;
+                        m = D_80135E48_player1Boxer;
                     }
                     if (t != m) {
-                        D_800BCF1C_loadedModel[0] = m;
+                        D_80135E20_loadedModel[0] = m;
                         D_8012EE60_bxsaruRecord[0].b0 = 0;
                         D_8012EE60_bxsaruRecord[0].b1 = m;
                         Boxing_LoadFile_801112FC(D_8012EE60_bxsaruRecord, D_8014B7A0_boxerModelBufs[0]);
@@ -491,23 +491,23 @@ s32 Boxing_Main_80113A6C(void) {
     Boxing_PlayBgm_8011187C(-1);
     func_801209D8(0x1E);
     Sound_StopAllSE_801290C0(1);
-    D_800BCF2C_vsyncFlags = 0;
-    Snd_CloseBank_801278DC(D_800BCEC2_seBank);
-    Snd_CloseBank_801278DC(D_800BCEC4_bgmBank);
+    D_80135E30_vsyncFlags = 0;
+    Snd_CloseBank_801278DC(D_80135DC6_seBank);
+    Snd_CloseBank_801278DC(D_80135DC8_bgmBank);
     sv = (Save *)0x1F800002;
     Snd_Shutdown_801273A4();
-    Boxing_Free_80111EF0(D_800BCEB8_sndHeaders);
+    Boxing_Free_80111EF0(D_80135DBC_sndHeaders);
     func_801209D8(10);
-    func_80120C88(D_800BCF20_prevVSyncCallback);
-    *(u16 *)0x1F800000 = D_800BCE00_options;
+    func_80120C88(D_80135E24_prevVSyncCallback);
+    *(u16 *)0x1F800000 = D_80135D04_options;
     for (i = 0; i < 0x40; i++) {
         ((u16 *)sv)[i] = 0;
     }
     func_801188E8(sv, D_8012ED2C_saveMagic, 0xC);
-    sv->optionsHigh = D_800BCE00_options >> 16;
-    sv->rosterCount = D_800BCE14_rosterCount;
-    sv->bestPunchPower = D_800BCE58_bestPunchPower;
-    sv->bestTrainingHits = D_800BCE50_bestTrainingHits;
+    sv->optionsHigh = D_80135D04_options >> 16;
+    sv->rosterCount = D_80135D18_rosterCount;
+    sv->bestPunchPower = D_80135D5C_bestPunchPower;
+    sv->bestTrainingHits = D_80135D54_bestTrainingHits;
     for (i = 0; i < 20; i++) {
         ((Pair *)sv)[i + 8].a = D_80135E78_roster[i];
         ((Pair *)sv)[i + 8].b = D_80135E50_bestKoTimes[i];

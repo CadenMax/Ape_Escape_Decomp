@@ -16,10 +16,10 @@ typedef struct {
     s16 unkE;
 } Txt;
 
-extern u8 *D_800BCE4C_hudOt;
-extern s32 D_800BCE88_padPressed;
-extern s16 D_800BCF30_menuCursor;
-extern s16 D_800BCF32_menuTimer;
+extern u8 *D_80135D50_hudOt;
+extern s32 D_80135D8C_padPressed;
+extern s16 D_80135E34_menuCursor;
+extern s16 D_80135E36_menuTimer;
 extern Txt D_8012EEC0_roundClockText;
 extern Txt D_8012EED4_trainingTimeText;
 extern void Boxing_DrawFrame_80114F98(Rect *, u8 *, s32);
@@ -29,7 +29,7 @@ extern void Boxing_PrintText_80104BA4(Txt *);
 
 // Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the main OT. Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(Rect *r) {
-    Boxing_DrawFrame_80114F98(r, D_800BCE4C_hudOt + 0x38, 0xF);
+    Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0x38, 0xF);
 }
 
 s32 func_801182B8(u16 *tbl, s16 flag) {
@@ -38,33 +38,33 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
     s16 n;
     s16 k;
 
-    D_800BCF32_menuTimer++;
-    old = D_800BCF30_menuCursor;
+    D_80135E36_menuTimer++;
+    old = D_80135E34_menuCursor;
     n = tbl[0];
-    if (D_800BCE88_padPressed & 0x1000) {
-        D_800BCF30_menuCursor--;
+    if (D_80135D8C_padPressed & 0x1000) {
+        D_80135E34_menuCursor--;
     }
-    if (D_800BCE88_padPressed & 0x4000) {
-        D_800BCF30_menuCursor++;
+    if (D_80135D8C_padPressed & 0x4000) {
+        D_80135E34_menuCursor++;
     }
-    if (D_800BCF30_menuCursor < 0) {
-        D_800BCF30_menuCursor = 0;
+    if (D_80135E34_menuCursor < 0) {
+        D_80135E34_menuCursor = 0;
     }
-    if (D_800BCF30_menuCursor >= n) {
-        D_800BCF30_menuCursor = n - 1;
+    if (D_80135E34_menuCursor >= n) {
+        D_80135E34_menuCursor = n - 1;
     }
-    if (old != D_800BCF30_menuCursor) {
+    if (old != D_80135E34_menuCursor) {
         Boxing_PlaySE_80112038(1);
     }
     k = -1;
     if (*(s32 *)tbl != 1) {
-        k = D_800BCF32_menuTimer;
+        k = D_80135E36_menuTimer;
     }
     Boxing_DrawMenu_801154EC(tbl, k, &r);
     if (flag) {
-        Boxing_DrawFrame_80114F98(&r, D_800BCE4C_hudOt + 0x38, 0xF);
+        Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0x38, 0xF);
     }
-    if (D_800BCE88_padPressed & 0x860) {
+    if (D_80135D8C_padPressed & 0x860) {
         Boxing_PlaySE_80112038(2);
         return -1;
     }

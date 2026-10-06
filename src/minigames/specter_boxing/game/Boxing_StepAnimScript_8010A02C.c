@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 
-extern u8 *D_800BCE80_anims;
+extern u8 *D_80135D84_anims;
 
 extern void Boxing_PoseFromAnim_8010A720(Boxer *, s32, s32, s32, s32, s32);
 extern void Boxing_UpdateBodyPoints_8010B960(Boxer *);
@@ -26,7 +26,7 @@ static __inline__ s32 seq_step(Boxer *o) {
         }
         v = *o->animScript++;
     }
-    o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
+    o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
     r = 0;
 out:
     return r;

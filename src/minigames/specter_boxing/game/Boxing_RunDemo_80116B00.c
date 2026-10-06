@@ -1,15 +1,15 @@
 #include "ctx.h"
 
-extern s16 D_800BCE04_gameFlags;
+extern s16 D_80135D08_gameFlags;
 #define MINI2_FRAME_STEP_A
 #include "mini2_inline.h"
 
-extern s16 D_800BCF26_cpuStrength;
-extern s16 D_800BCDFC_frameCount;
-extern s32 D_800BCE1C_padHeld;
-extern s16 D_800BCE16_sceneTimer;
-extern s16 D_800BCF18_clockSeconds;
-extern s16 D_800BCF40_secondFrames;
+extern s16 D_80135E2A_cpuStrength;
+extern s16 D_80135D00_frameCount;
+extern s32 D_80135D20_padHeld;
+extern s16 D_80135D1A_sceneTimer;
+extern s16 D_80135E1C_clockSeconds;
+extern s16 D_80135E44_secondFrames;
 extern void func_801196E4(s32);
 extern void func_801209D8(s32);
 extern void Boxing_StartCameraOrbit_80110364(s32);
@@ -22,20 +22,20 @@ s16 Boxing_RunDemo_80116B00(void) {
     s16 sel;
 
     r = 0;
-    D_800BCF26_cpuStrength = 0;
-    D_800BCDFC_frameCount = 0;
-    D_800BCE1C_padHeld = -1;
+    D_80135E2A_cpuStrength = 0;
+    D_80135D00_frameCount = 0;
+    D_80135D20_padHeld = -1;
     func_801196E4(0);
     func_801209D8(0);
     sel = r;
-    D_800BCF46_notPaused = 1;
-    D_800BCF30_menuCursor = 0;
-    D_800BCF32_menuTimer = 0;
+    D_80135E4A_notPaused = 1;
+    D_80135E34_menuCursor = 0;
+    D_80135E36_menuTimer = 0;
     Boxing_StartCameraOrbit_80110364(0x80);
-    D_800BCE04_gameFlags = (D_800BCE04_gameFlags & 0xFF) | 0x400;
+    D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x400;
     i = r;
     Boxing_ResetRound_8010A19C();
-    D_800BCE16_sceneTimer = 0;
+    D_80135D1A_sceneTimer = 0;
     do {
         frame_step_a();
         sel = Boxing_TitleMenu_801168C0(sel);
@@ -49,10 +49,10 @@ s16 Boxing_RunDemo_80116B00(void) {
         goto end;
     }
     Boxing_PlaySE_80112038(0xD);
-    D_800BCF18_clockSeconds = 0;
-    D_800BCF40_secondFrames = 0x32;
-    D_800BCE16_sceneTimer = 0;
-    D_800BCE04_gameFlags = D_800BCE04_gameFlags & 0xFF;
+    D_80135E1C_clockSeconds = 0;
+    D_80135E44_secondFrames = 0x32;
+    D_80135D1A_sceneTimer = 0;
+    D_80135D08_gameFlags = D_80135D08_gameFlags & 0xFF;
     do {
         frame_step_a();
         sel = Boxing_TitleMenu_801168C0(sel);
@@ -61,17 +61,17 @@ s16 Boxing_RunDemo_80116B00(void) {
             break;
         }
         if (sel == 0) {
-            if (D_800BCF40_secondFrames != 0) {
-                D_800BCF40_secondFrames--;
+            if (D_80135E44_secondFrames != 0) {
+                D_80135E44_secondFrames--;
             } else {
-                D_800BCF40_secondFrames = 0x32;
-                D_800BCF18_clockSeconds++;
-                if (D_800BCF18_clockSeconds >= 0x3C) {
+                D_80135E44_secondFrames = 0x32;
+                D_80135E1C_clockSeconds++;
+                if (D_80135E1C_clockSeconds >= 0x3C) {
                     break;
                 }
             }
         }
-    } while (!(D_800BCE04_gameFlags & 0xC000));
+    } while (!(D_80135D08_gameFlags & 0xC000));
 end:
     return r;
 }

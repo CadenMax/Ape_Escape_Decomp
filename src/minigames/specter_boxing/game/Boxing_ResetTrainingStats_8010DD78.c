@@ -5,19 +5,19 @@ typedef struct {
     u8 dig[4];
 } Num;
 
-extern s16 D_800BCD38_digitDivisors2[4];
-extern s16 D_800BCE50_bestTrainingHits;
-extern s16 D_800BCE58_bestPunchPower;
-extern s16 D_800BCECE_newRecordDelay;
-extern s16 D_800BCEE8_trainingHits;
-extern s16 D_800BCEEA_gaugeTarget;
-extern s16 D_800BCEEC_gaugeNeedle;
-extern s16 D_800BCEEE_gaugeHoldTimer;
-extern s16 D_800BCEF0_newRecordBlink;
-extern s16 D_800BCEF2_gaugeNeedleVel;
-extern s16 D_800BCEF4_sessionMaxPower;
-extern s16 D_800BCEF6_lastPunchPower;
-extern s16 D_800BCEF8_lastPowerHoldTimer;
+extern s16 D_80135C3C_digitDivisors2[4];
+extern s16 D_80135D54_bestTrainingHits;
+extern s16 D_80135D5C_bestPunchPower;
+extern s16 D_80135DD2_newRecordDelay;
+extern s16 D_80135DEC_trainingHits;
+extern s16 D_80135DEE_gaugeTarget;
+extern s16 D_80135DF0_gaugeNeedle;
+extern s16 D_80135DF2_gaugeHoldTimer;
+extern s16 D_80135DF4_newRecordBlink;
+extern s16 D_80135DF6_gaugeNeedleVel;
+extern s16 D_80135DF8_sessionMaxPower;
+extern s16 D_80135DFA_lastPunchPower;
+extern s16 D_80135DFC_lastPowerHoldTimer;
 extern Num D_80168CB0_lastPowerNum[];
 extern Num D_80168AD8_hitsNum[];
 
@@ -29,24 +29,24 @@ static __inline__ void num_split(Num *n, s16 v) {
     }
     n->val = v;
     for (i = 0; i < 4; i++) {
-        n->dig[i] = v / D_800BCD38_digitDivisors2[i];
-        v = v % D_800BCD38_digitDivisors2[i];
+        n->dig[i] = v / D_80135C3C_digitDivisors2[i];
+        v = v % D_80135C3C_digitDivisors2[i];
     }
 }
 
 void Boxing_ResetTrainingStats_8010DD78(void) {
-    D_800BCEF6_lastPunchPower = 0;
-    D_800BCEF4_sessionMaxPower = 0;
-    D_800BCEEA_gaugeTarget = 0;
-    D_800BCEF2_gaugeNeedleVel = 0;
-    D_800BCEEC_gaugeNeedle = 0;
-    D_800BCEF8_lastPowerHoldTimer = 0;
-    D_800BCEEE_gaugeHoldTimer = 0;
-    D_800BCEE8_trainingHits = 0;
+    D_80135DFA_lastPunchPower = 0;
+    D_80135DF8_sessionMaxPower = 0;
+    D_80135DEE_gaugeTarget = 0;
+    D_80135DF6_gaugeNeedleVel = 0;
+    D_80135DF0_gaugeNeedle = 0;
+    D_80135DFC_lastPowerHoldTimer = 0;
+    D_80135DF2_gaugeHoldTimer = 0;
+    D_80135DEC_trainingHits = 0;
     num_split(D_80168CB0_lastPowerNum, 0);
-    num_split(D_80168AD8_hitsNum, D_800BCEE8_trainingHits);
-    num_split(D_80168CB0_lastPowerNum, D_800BCE58_bestPunchPower >> 1);
-    num_split(D_80168AD8_hitsNum, D_800BCE50_bestTrainingHits);
-    D_800BCEF0_newRecordBlink = 0;
-    D_800BCECE_newRecordDelay = 0;
+    num_split(D_80168AD8_hitsNum, D_80135DEC_trainingHits);
+    num_split(D_80168CB0_lastPowerNum, D_80135D5C_bestPunchPower >> 1);
+    num_split(D_80168AD8_hitsNum, D_80135D54_bestTrainingHits);
+    D_80135DF4_newRecordBlink = 0;
+    D_80135DD2_newRecordDelay = 0;
 }

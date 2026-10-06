@@ -7,10 +7,10 @@ typedef struct {
     s16 str[17];
 } Msg;
 
-extern u8 *D_800BCE4C_hudOt;
+extern u8 *D_80135D50_hudOt;
 extern u8 D_8012C518_fontGlyphs[];
-extern s16 D_800BCE2C_textClut;
-extern s16 D_800BCE18_textTpage;
+extern s16 D_80135D30_textClut;
+extern s16 D_80135D1C_textTpage;
 extern u8 *D_8012F044_boxerNames[];
 extern void Boxing_DrawText_80102150(Msg *, u8 *, u8 *, s32, s32, s32);
 
@@ -35,6 +35,6 @@ done:
     m.posCmd = -0xFD;
     m.x = x;
     m.y = y;
-    Boxing_DrawText_80102150(&m, D_800BCE4C_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_800BCE2C_textClut, D_800BCE18_textTpage);
+    Boxing_DrawText_80102150(&m, D_80135D50_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
 }
 

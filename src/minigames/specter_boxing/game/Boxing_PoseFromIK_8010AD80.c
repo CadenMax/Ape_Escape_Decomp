@@ -6,7 +6,7 @@ typedef struct {
 } M33;
 
 extern void *memcpy(void *, const void *, unsigned int);
-extern s32 D_800BCD20[2];
+extern s32 D_80135C24[2];
 extern s16 D_8012CDC8_ikChain[];
 extern s16 D_8012CDF4_targetIkChain[];
 extern MATRIX D_8012CE14_rotX90Matrix;
@@ -159,7 +159,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             break;
         case 0x400:
         case 0x500:
-            k = D_800BCD20[(code >> 8) & 1];
+            k = D_80135C24[(code >> 8) & 1];
             sv.vx = -ofs[0];
             sv.vy = ofs[1];
             sv.vz = -ofs[2];

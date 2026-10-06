@@ -20,9 +20,9 @@ typedef struct Arc {
     s32 table[0x54];
 } Arc;
 
-extern Block *D_800BCF08_heapHead;
-extern u8 *D_800BCF0C_heapEnd;
-extern s32 D_800BCF00_lastFileSize;
+extern Block *D_80135E0C_heapHead;
+extern u8 *D_80135E10_heapEnd;
+extern s32 D_80135E04_lastFileSize;
 extern Str17 D_8010004C_cdPrefix[];
 extern Str17 D_80168FD0_pathBuf[];
 extern char D_80169010_packName[];
@@ -54,13 +54,13 @@ static inline void *heap_alloc(s32 size) {
     u8 *limit;
 
     size = (size + 0xB) & ~3;
-    cur = D_800BCF08_heapHead;
+    cur = D_80135E0C_heapHead;
     do {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
         if (next == 0) {
-            limit = D_800BCF0C_heapEnd;
+            limit = D_80135E10_heapEnd;
         }
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
@@ -111,7 +111,7 @@ u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst) {
     while (func_8011D8D4(2, file.pos, 0) == 0) {
     }
     size = file.size;
-    D_800BCF00_lastFileSize = size;
+    D_80135E04_lastFileSize = size;
     n = (size + 3) & ~3;
     if (dst != 0) {
         buf = dst;

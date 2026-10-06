@@ -19,10 +19,10 @@ typedef struct {
     s16 h;
 } Tile;
 
-extern s16 D_800BCDF4_textBoxX0;
-extern s16 D_800BCDF6_textBoxY0;
-extern s16 D_800BCDF8_textBoxX1;
-extern s16 D_800BCDFA_textBoxY1;
+extern s16 D_80135CF8_textBoxX0;
+extern s16 D_80135CFA_textBoxY0;
+extern s16 D_80135CFC_textBoxX1;
+extern s16 D_80135CFE_textBoxY1;
 extern s16 Boxing_TextWidth_80102034(u16 *, Glyph *);
 
 void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tpage) {
@@ -58,31 +58,31 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             cl = clut + (c & 0xF);
             break;
         case 0xFF20:
-            ((Tile *)D_800BCE24_primCursor)->len = 3;
-            *(s32 *)&D_800BCE24_primCursor->r0 = 0x62000000;
-            ((Tile *)D_800BCE24_primCursor)->x = s[0];
-            ((Tile *)D_800BCE24_primCursor)->y = s[1];
-            ((Tile *)D_800BCE24_primCursor)->w = s[2];
-            ((Tile *)D_800BCE24_primCursor)->h = s[3];
+            ((Tile *)D_80135D28_primCursor)->len = 3;
+            *(s32 *)&D_80135D28_primCursor->r0 = 0x62000000;
+            ((Tile *)D_80135D28_primCursor)->x = s[0];
+            ((Tile *)D_80135D28_primCursor)->y = s[1];
+            ((Tile *)D_80135D28_primCursor)->w = s[2];
+            ((Tile *)D_80135D28_primCursor)->h = s[3];
             s += 4;
-            func_8011C3C8(ot, D_800BCE24_primCursor);
-            D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0x10);
+            func_8011C3C8(ot, D_80135D28_primCursor);
+            D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             break;
         case 0xFF30:
             if ((s16)c == (s16)0xFF30) {
-                D_800BCDF8_textBoxX1 = x;
-                D_800BCDF4_textBoxX0 = x;
-                D_800BCDFA_textBoxY1 = y;
-                D_800BCDF6_textBoxY0 = y;
+                D_80135CFC_textBoxX1 = x;
+                D_80135CF8_textBoxX0 = x;
+                D_80135CFE_textBoxY1 = y;
+                D_80135CFA_textBoxY0 = y;
             } else {
-                ((Tile *)D_800BCE24_primCursor)->len = 3;
-                *(s32 *)&D_800BCE24_primCursor->r0 = 0x62000000;
-                ((Tile *)D_800BCE24_primCursor)->x = D_800BCDF4_textBoxX0;
-                ((Tile *)D_800BCE24_primCursor)->y = D_800BCDF6_textBoxY0;
-                ((Tile *)D_800BCE24_primCursor)->w = D_800BCDF8_textBoxX1 - D_800BCDF4_textBoxX0;
-                ((Tile *)D_800BCE24_primCursor)->h = D_800BCDFA_textBoxY1 - D_800BCDF6_textBoxY0;
-                func_8011C3C8(ot, D_800BCE24_primCursor);
-                D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0x10);
+                ((Tile *)D_80135D28_primCursor)->len = 3;
+                *(s32 *)&D_80135D28_primCursor->r0 = 0x62000000;
+                ((Tile *)D_80135D28_primCursor)->x = D_80135CF8_textBoxX0;
+                ((Tile *)D_80135D28_primCursor)->y = D_80135CFA_textBoxY0;
+                ((Tile *)D_80135D28_primCursor)->w = D_80135CFC_textBoxX1 - D_80135CF8_textBoxX0;
+                ((Tile *)D_80135D28_primCursor)->h = D_80135CFE_textBoxY1 - D_80135CFA_textBoxY0;
+                func_8011C3C8(ot, D_80135D28_primCursor);
+                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             }
             break;
         case 0xFF50:
@@ -99,35 +99,35 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             } else {
                 x0 = x + (s8)gl->x;
                 y0 = y + (s8)gl->y;
-                D_800BCE24_primCursor->code = 0x65;
-                D_800BCE24_primCursor->len = 4;
-                D_800BCE24_primCursor->x0 = x0;
-                D_800BCE24_primCursor->y0 = y0;
-                *(u16 *)&D_800BCE24_primCursor->u0 = uv + gl->uv;
-                D_800BCE24_primCursor->w = gl->w;
-                D_800BCE24_primCursor->h = gl->h;
-                D_800BCE24_primCursor->clut = cl;
-                func_8011C3C8(ot, D_800BCE24_primCursor);
-                D_800BCE24_primCursor++;
+                D_80135D28_primCursor->code = 0x65;
+                D_80135D28_primCursor->len = 4;
+                D_80135D28_primCursor->x0 = x0;
+                D_80135D28_primCursor->y0 = y0;
+                *(u16 *)&D_80135D28_primCursor->u0 = uv + gl->uv;
+                D_80135D28_primCursor->w = gl->w;
+                D_80135D28_primCursor->h = gl->h;
+                D_80135D28_primCursor->clut = cl;
+                func_8011C3C8(ot, D_80135D28_primCursor);
+                D_80135D28_primCursor++;
                 x = gl->w + x0 + 1;
             }
-            if (D_800BCDF6_textBoxY0 > y - 1) {
-                D_800BCDF6_textBoxY0 = y - 1;
+            if (D_80135CFA_textBoxY0 > y - 1) {
+                D_80135CFA_textBoxY0 = y - 1;
             }
-            if (D_800BCDFA_textBoxY1 < y + 0x11) {
-                D_800BCDFA_textBoxY1 = y + 0x11;
+            if (D_80135CFE_textBoxY1 < y + 0x11) {
+                D_80135CFE_textBoxY1 = y + 0x11;
             }
             break;
         }
-        if (D_800BCDF4_textBoxX0 > x - 2) {
-            D_800BCDF4_textBoxX0 = x - 2;
+        if (D_80135CF8_textBoxX0 > x - 2) {
+            D_80135CF8_textBoxX0 = x - 2;
         }
-        if (D_800BCDF8_textBoxX1 < x + 2) {
-            D_800BCDF8_textBoxX1 = x + 2;
+        if (D_80135CFC_textBoxX1 < x + 2) {
+            D_80135CFC_textBoxX1 = x + 2;
         }
         c = *s++;
     }
-    func_8011C468(D_800BCE24_primCursor, 0, 1, tpage, 0);
-    func_8011C3C8(ot, D_800BCE24_primCursor);
-    D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
+    func_8011C468(D_80135D28_primCursor, 0, 1, tpage, 0);
+    func_8011C3C8(ot, D_80135D28_primCursor);
+    D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
 }

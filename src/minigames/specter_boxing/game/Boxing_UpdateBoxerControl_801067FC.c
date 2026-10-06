@@ -9,9 +9,9 @@ typedef struct {
     s32 w[0x22];
 } Blk88;
 
-extern s16 D_800BCEB4_getUpInputLock;
-extern u16 D_800BCE04_gameFlags;
-extern u16 D_800BCDFC_frameCount;
+extern s16 D_80135DB8_getUpInputLock;
+extern u16 D_80135D08_gameFlags;
+extern u16 D_80135D00_frameCount;
 extern s16 D_80100020_stickHistoryWeights[];
 extern Blk88 D_8012CCF0_basePose;
 extern s16 Boxing_Atan2_80110B90(s16, s16);
@@ -57,7 +57,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     s16 v;
     int nv;
 
-    if (D_800BCEB4_getUpInputLock != 0) {
+    if (D_80135DB8_getUpInputLock != 0) {
         y2 = 0;
         x2 = 0;
         y1 = 0;
@@ -110,7 +110,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         do { do { do { do { i += 2; } while (0); } while (0); } while (0); } while (0);
     } while (i < 8);
     o->stickHistoryIndex = (o->stickHistoryIndex + 1) & 7;
-    if (D_800BCE04_gameFlags & 0xDC0) {
+    if (D_80135D08_gameFlags & 0xDC0) {
         y1 = 0;
         x1 = 0;
         y2 = 0;
@@ -259,7 +259,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         if (o->damageBuildup < 0) {
             o->downTimer = 0;
             o->damageBuildup = 0;
-            D_800BCEB4_getUpInputLock = 0x19;
+            D_80135DB8_getUpInputLock = 0x19;
         }
     } else if (o->damageBuildup != 0) {
         o->damageBuildup -= (o->damageBuildup + 0x2B) >> 5;
@@ -441,7 +441,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     o->pose[15].vx += v * 8;
     v = o->stunLevel - 0x32;
     if (v >= 0) {
-        if (D_800BCDFC_frameCount & 1) {
+        if (D_80135D00_frameCount & 1) {
             o->pose[4].vy += v * 2;
         } else {
             o->pose[4].vy -= v * 2;

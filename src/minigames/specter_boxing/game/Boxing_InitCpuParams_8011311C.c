@@ -1,16 +1,16 @@
-//  D_80135E2A is read through its constant address: the target load is an unsplit
+//  D_80135E2A_cpuStrength is read through its constant address: the target load is an unsplit
 // macro (lui/lhu in $v0, so the beqz slot is filled from the branch target), which
 // a split-address symbol cannot produce; bytes are identical (tryx shows 2 masked
 // reloc-asymmetry diffs, relchk 0 mismatches).
 #include "ctx.h"
 #include "boxer.h"
 
-extern u16 D_800BCE04_gameFlags;
+extern u16 D_80135D08_gameFlags;
 extern BoxerCpuParams func_8012EB84[];
 
 void Boxing_InitCpuParams_8011311C(Boxer *o, s32 arg1) {
     s16 i;
-    if (D_800BCE04_gameFlags & 0x200) {
+    if (D_80135D08_gameFlags & 0x200) {
         i = *(s16 *)0x80135E2A;
     } else {
         i = (arg1 & 1) + 1;

@@ -31,8 +31,8 @@ typedef struct {
     u16 uv3, pad3;
 } PolyFT4;
 
-extern s32 *D_800BCE20_boneData;
-extern s16 D_800BCE94_bufIdx;
+extern s32 *D_80135D24_boneData;
+extern s16 D_80135D98_bufIdx;
 extern u16 D_8012E354_sinTable[];
 
 extern void func_8011CD18(s32);
@@ -81,7 +81,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     if (o->altHeadIndex == 0) {
         useAltHead = 0;
     }
-    alt = (u8 *)D_800BCE20_boneData + D_800BCE20_boneData[o->altHeadIndex - 1] + 4;
+    alt = (u8 *)D_80135D24_boneData + D_80135D24_boneData[o->altHeadIndex - 1] + 4;
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
     cnt = *pc;
@@ -129,7 +129,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
         c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
-        q = (u8 *)&o->lowHealthFx[D_800BCE94_bufIdx][which];
+        q = (u8 *)&o->lowHealthFx[D_80135D98_bufIdx][which];
         func_8011CCA8(mat);
         func_8011CCD8(mat);
         sv.vx = o->bones[13].t[0];
@@ -157,7 +157,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         ot1 *= 4;
         ot1 -= 0xFFC;
         ot1 = otz - ot1;
-        func_8011C3C8(ot1, &o->lowHealthFxMode[D_800BCE94_bufIdx][which]);
+        func_8011C3C8(ot1, &o->lowHealthFxMode[D_80135D98_bufIdx][which]);
         func_8011C3C8(ot1, q);
     }
     func_8011CCA8(mat);
@@ -167,7 +167,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         v.vx = x = o->feet[i].vx;
         v.vz = y = o->feet[i].vz;
         gte_ldv0(&v);
-        p = (u8 *)&o->shadow[D_800BCE94_bufIdx][which * 4 + i * 2];
+        p = (u8 *)&o->shadow[D_80135D98_bufIdx][which * 4 + i * 2];
         gte_rtps_b();
         tx = x - 0x60;
         v.vx = tx - ((x - o->head[0].vx) >> 1);
@@ -202,7 +202,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         ot = z * 4;
         ot -= 0xFFC;
         ot = otz - ot;
-        func_8011C3C8(ot, &o->shadowMode[D_800BCE94_bufIdx][which * 2 + i]);
+        func_8011C3C8(ot, &o->shadowMode[D_80135D98_bufIdx][which * 2 + i]);
         gte_stsxy(p + 0x20);
         gte_stsxy(p + 0x48);
         func_8011C3C8(ot, p);

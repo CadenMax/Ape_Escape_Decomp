@@ -3,7 +3,7 @@
 
 extern Boxer D_80146380_boxers[];
 extern s16 D_80146BB0_boxer2Facing[];
-extern u8 *D_800BCE80_anims;
+extern u8 *D_80135D84_anims;
 
 void Boxing_ResetBoxerPositions_8010A298(void) {
     D_80146380_boxers[0].z = -0x80;
@@ -52,6 +52,6 @@ s32 func_8010A31C(Boxer *o) {
         }
         v = *o->animScript++;
     }
-    o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
+    o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
     return 0;
 }

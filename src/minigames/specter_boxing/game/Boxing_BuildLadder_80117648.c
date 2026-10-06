@@ -4,7 +4,7 @@ typedef struct Slot {
     s16 id;                             // boxer id at this ladder place
     s16 win;                            // wins
     s16 lose;                           // losses
-    s16 kos;                            // KOs (the player's place gets D_800BCF2E_championKOs)
+    s16 kos;                            // KOs (the player's place gets D_80135E32_championKOs)
 } Slot;
 
 extern s16 D_8012EDF8_strengthTable[];

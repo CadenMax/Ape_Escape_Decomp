@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 
-extern u8 *D_800BCE80_anims;
+extern u8 *D_80135D84_anims;
 
 void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
     u16 flags;
@@ -38,5 +38,5 @@ void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
         }
         v = *o->animScript++;
     }
-    o->anim = D_800BCE80_anims + ((s32 *)D_800BCE80_anims)[v];
+    o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
 }

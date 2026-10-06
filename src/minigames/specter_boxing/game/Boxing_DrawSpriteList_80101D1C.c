@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern Sprt *D_800BCE24_primCursor;
+extern Sprt *D_80135D28_primCursor;
 extern u16 D_80135EA0_textures[];
-extern u8 *D_800BCE4C_hudOt;
+extern u8 *D_80135D50_hudOt;
 extern void func_8011C3C8(u8 *, Sprt *);
 extern void func_8011C468(Sprt *, s32, s32, s32, s32);
 
@@ -31,28 +31,28 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
         if ((s16)y < 0) {
             y = (y & 0x7FFF) - (h >> 1);
         }
-        D_800BCE24_primCursor->code = 0x65;
-        D_800BCE24_primCursor->len = 4;
-        D_800BCE24_primCursor->x0 = px;
-        D_800BCE24_primCursor->y0 = y;
-        D_800BCE24_primCursor->u0 = t[4];
-        D_800BCE24_primCursor->v0 = t[4] >> 8;
+        D_80135D28_primCursor->code = 0x65;
+        D_80135D28_primCursor->len = 4;
+        D_80135D28_primCursor->x0 = px;
+        D_80135D28_primCursor->y0 = y;
+        D_80135D28_primCursor->u0 = t[4];
+        D_80135D28_primCursor->v0 = t[4] >> 8;
         if (rec[3] < 0) {
             rec += 4;
-            D_800BCE24_primCursor->w = w;
-            D_800BCE24_primCursor->h = h;
+            D_80135D28_primCursor->w = w;
+            D_80135D28_primCursor->h = h;
         } else {
-            D_800BCE24_primCursor->u0 += (u8)rec[3];
-            D_800BCE24_primCursor->v0 += (u8)rec[4];
-            D_800BCE24_primCursor->w = rec[5];
-            D_800BCE24_primCursor->h = rec[6];
+            D_80135D28_primCursor->u0 += (u8)rec[3];
+            D_80135D28_primCursor->v0 += (u8)rec[4];
+            D_80135D28_primCursor->w = rec[5];
+            D_80135D28_primCursor->h = rec[6];
             rec += 7;
         }
-        D_800BCE24_primCursor->clut = t[1];
-        func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-        D_800BCE24_primCursor++;
-        func_8011C468(D_800BCE24_primCursor, 0, 1, (s16)t[0], 0);
-        func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-        D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
+        D_80135D28_primCursor->clut = t[1];
+        func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+        D_80135D28_primCursor++;
+        func_8011C468(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
+        func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+        D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
     }
 }

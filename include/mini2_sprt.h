@@ -1,4 +1,4 @@
-// mini2_sprt.h — MINI2.EXE's global packet cursor D_800BCE24_primCursor (a Sprt from
+// mini2_sprt.h — MINI2.EXE's global packet cursor D_80135D28_primCursor (a Sprt from
 // sprt.h), and the 16-byte texture record its sprite builders read from.
 //
 // Every access goes through the global pointer directly: GCC 2.8.1's alias
@@ -13,14 +13,14 @@
 
 typedef struct {
     s16 tpage;                  // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                   // clut id of the TIM (D_800BCE54_timClut)
-    s16 imageW;                 // TIM image width in VRAM units (D_800BCE62_timImageW)
-    u16 imageH;                 // TIM image height (D_800BCE56_timImageH)
-    u16 uv0;                    // u | v << 8 of the image corner (D_800BCE78_timUv0)
+    u16 clut;                   // clut id of the TIM (D_80135D58_timClut)
+    s16 imageW;                 // TIM image width in VRAM units (D_80135D66_timImageW)
+    u16 imageH;                 // TIM image height (D_80135D5A_timImageH)
+    u16 uv0;                    // u | v << 8 of the image corner (D_80135D7C_timUv0)
     u8 padA[6];
 } Tex;
 
-extern Sprt *D_800BCE24_primCursor;
+extern Sprt *D_80135D28_primCursor;
 extern void func_8011C3C8(s32, Sprt *);
 extern void func_8011C468(Sprt *, s32, s32, s32, s32);
 

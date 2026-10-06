@@ -1,7 +1,7 @@
 #include "ctx.h"
 
-extern s16 D_800BCED4_camSweepDone;
+extern s16 D_80135DD8_camSweepDone;
 
 void Boxing_ResetCameraSweep_80110388(void) {
-    D_800BCED4_camSweepDone = 0;
+    D_80135DD8_camSweepDone = 0;
 }

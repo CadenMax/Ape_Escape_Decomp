@@ -2,7 +2,7 @@
 
 typedef struct {
     u16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
+    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
     u8 pad4[0xC];
 } Tex;
 
@@ -22,7 +22,7 @@ typedef struct {
     Sprt spr[2][8];
 } Num;
 
-extern s16 D_800BCD30_digitDivisors[4];
+extern s16 D_80135C34_digitDivisors[4];
 extern Tex D_80135EA0_textures[];
 
 void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
@@ -31,8 +31,8 @@ void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
 
     n->val = v;
     for (i = 0; i < 4; i++) {
-        n->d[i] = v / D_800BCD30_digitDivisors[i];
-        v = v % D_800BCD30_digitDivisors[i];
+        n->d[i] = v / D_80135C34_digitDivisors[i];
+        v = v % D_80135C34_digitDivisors[i];
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {

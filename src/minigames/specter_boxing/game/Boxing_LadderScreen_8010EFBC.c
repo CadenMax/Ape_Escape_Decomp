@@ -3,10 +3,10 @@
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_800BCE54_timClut)
-    s16 imageW;                         // TIM image width in VRAM units (D_800BCE62_timImageW)
-    u16 imageH;                         // TIM image height (D_800BCE56_timImageH)
-    s16 uv0;                            // u | v << 8 of the image corner (D_800BCE78_timUv0)
+    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
+    s16 imageW;                         // TIM image width in VRAM units (D_80135D66_timImageW)
+    u16 imageH;                         // TIM image height (D_80135D5A_timImageH)
+    s16 uv0;                            // u | v << 8 of the image corner (D_80135D7C_timUv0)
     u8 padA[6];
 } TexS;
 
@@ -27,7 +27,7 @@ typedef struct {
     u16 id;                             // boxer id at this ladder place
     u16 win;                            // wins
     u16 lose;                           // losses
-    u16 kos;                            // KOs (the player's place gets D_800BCF2E_championKOs)
+    u16 kos;                            // KOs (the player's place gets D_80135E32_championKOs)
 } Row;
 
 typedef struct {
@@ -50,15 +50,15 @@ typedef struct {
     s16 h;
 } Tile;
 
-extern s32 D_800BCE4C_hudOt;
-extern s16 D_800BCE94_bufIdx;
-extern s16 D_800BCE16_sceneTimer;
-extern u16 D_800BCDFC_frameCount;
-extern s16 D_800BCE04_gameFlags;
-extern s32 D_800BCE1C_padHeld;
-extern s16 D_800BCEBE_bgmIndex;
-extern s16 D_800BCEC8_bgmVolume;
-extern s32 D_800BCE88_padPressed;
+extern s32 D_80135D50_hudOt;
+extern s16 D_80135D98_bufIdx;
+extern s16 D_80135D1A_sceneTimer;
+extern u16 D_80135D00_frameCount;
+extern s16 D_80135D08_gameFlags;
+extern s32 D_80135D20_padHeld;
+extern s16 D_80135DC2_bgmIndex;
+extern s16 D_80135DCC_bgmVolume;
+extern s32 D_80135D8C_padPressed;
 extern u8 D_801473D0_hudOts[];
 extern Menu D_8012F140_ladderWinLossText[];
 extern Menu D_8012F160_ladderKoText[];
@@ -92,20 +92,20 @@ s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     s16 y2;
 
     Boxing_ClearOTs_80117EC4();
-    D_800BCE4C_hudOt = (s32)D_801473D0_hudOts;
-    D_800BCE94_bufIdx = 0;
-    D_800BCE16_sceneTimer = 0;
-    D_800BCDFC_frameCount = 0;
-    D_800BCE04_gameFlags = 0x100;
+    D_80135D50_hudOt = (s32)D_801473D0_hudOts;
+    D_80135D98_bufIdx = 0;
+    D_80135D1A_sceneTimer = 0;
+    D_80135D00_frameCount = 0;
+    D_80135D08_gameFlags = 0x100;
     func_8011964C(1);
-    D_800BCE1C_padHeld = -1;
+    D_80135D20_padHeld = -1;
     func_801196E4(0);
     func_801209D8(0);
     m1 = D_8012F140_ladderWinLossText;
 loop:
     {
-        if (D_800BCEBE_bgmIndex != 1 || D_800BCEC8_bgmVolume == 0) {
-            if (D_800BCEBE_bgmIndex < 0 || D_800BCEC8_bgmVolume == 0) {
+        if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
+            if (D_80135DC2_bgmIndex < 0 || D_80135DCC_bgmVolume == 0) {
                 Boxing_PlayBgm_8011187C(1);
             } else {
                 Boxing_FadeOutBgm_801121B4(0x32);
@@ -114,8 +114,8 @@ loop:
         // do/while(0) around the frame body: its loop weighting swaps the s5/s6 allocation; needed for the byte match
         do {
             Boxing_BeginFrame_801135E8(1);
-            D_800BCDFC_frameCount++;
-            Boxing_DrawSprite_80101F00(D_800BCE4C_hudOt, 8, 0x10, 0x14);
+            D_80135D00_frameCount++;
+            Boxing_DrawSprite_80101F00(D_80135D50_hudOt, 8, 0x10, 0x14);
             Boxing_DrawBackdrop_8010CCCC();
             m2 = D_8012F160_ladderKoText;
             for (i = 0; i < 6; i++) {
@@ -123,43 +123,43 @@ loop:
                 r = &D_80147770_ladder[i];
                 m2->unk8 = i * 30 + 0x3E;
                 m1->unkA = i * 30 + 0x3E;
-                D_800BCE24_primCursor->code = 0x65;
-                D_800BCE24_primCursor->len = 4;
+                D_80135D28_primCursor->code = 0x65;
+                D_80135D28_primCursor->len = 4;
                 c = &D_8012CF84_ladderPlaceSprites[i];
-                D_800BCE24_primCursor->x0 = c->x;
+                D_80135D28_primCursor->x0 = c->x;
                 y = i * 30 + 0x38;
-                D_800BCE24_primCursor->y0 = y + c->y;
-                D_800BCE24_primCursor->w = c->w;
-                D_800BCE24_primCursor->h = c->h;
-                D_800BCE24_primCursor->u0 = (D_80135FD0_ladderTex.uv0 & 0xFF) + c->u;
-                D_800BCE24_primCursor->v0 = c->v + (D_80135FD0_ladderTex.uv0 >> 8);
-                D_800BCE24_primCursor->clut = D_80135FD0_ladderTex.clut + c->clutOfs;
-                func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-                D_800BCE24_primCursor++;
-                func_8011C468(D_800BCE24_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
-                func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
+                D_80135D28_primCursor->y0 = y + c->y;
+                D_80135D28_primCursor->w = c->w;
+                D_80135D28_primCursor->h = c->h;
+                D_80135D28_primCursor->u0 = (D_80135FD0_ladderTex.uv0 & 0xFF) + c->u;
+                D_80135D28_primCursor->v0 = c->v + (D_80135FD0_ladderTex.uv0 >> 8);
+                D_80135D28_primCursor->clut = D_80135FD0_ladderTex.clut + c->clutOfs;
+                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                D_80135D28_primCursor++;
+                func_8011C468(D_80135D28_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
+                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
                 m1->var1 = r->win + 0x30;
                 m1->var2 = r->lose + 0x30;
-                D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0xC);
+                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
                 m2->var1 = r->kos + 0x30;
                 Boxing_PrintText_80104BA4(m1);
                 Boxing_PrintText_80104BA4(m2);
                 y2 = y;
-                if (sel != i || !(D_800BCDFC_frameCount & 8)) {
+                if (sel != i || !(D_80135D00_frameCount & 8)) {
                     Boxing_PrintBoxerName_80104BE4(0x3C, (s16)y + 7, (s16)n);
                 }
-                { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_800BCE24_primCursor)->rgbc = *cr; t = 0; }
-                ((Tile *)D_800BCE24_primCursor)->len = 3;
-                ((Tile *)D_800BCE24_primCursor)->x = 0xC;
-                ((Tile *)D_800BCE24_primCursor)->y = y2 + 3;
-                ((Tile *)D_800BCE24_primCursor)->w = 0x120;
-                ((Tile *)D_800BCE24_primCursor)->h = 0x16;
-                func_8011C3C8(D_800BCE4C_hudOt + 0x34, D_800BCE24_primCursor);
-                D_800BCE24_primCursor = (Sprt *)((u8 *)D_800BCE24_primCursor + 0x10);
+                { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }
+                ((Tile *)D_80135D28_primCursor)->len = 3;
+                ((Tile *)D_80135D28_primCursor)->x = 0xC;
+                ((Tile *)D_80135D28_primCursor)->y = y2 + 3;
+                ((Tile *)D_80135D28_primCursor)->w = 0x120;
+                ((Tile *)D_80135D28_primCursor)->h = 0x16;
+                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             }
         } while (0);
     }
-    if (!(D_800BCE88_padPressed & 0x860)) goto loop;
+    if (!(D_80135D8C_padPressed & 0x860)) goto loop;
     func_801196E4(0);
     func_801209D8(0);
     Boxing_PlaySE_80112038(0);
