@@ -77,7 +77,7 @@ extern void Ski_UpdateRumble_8011F6B0(void);
 extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
 extern void Ski_UpdateRanking_80104280(s32);
 extern void Ski_UpdateCamera_80117B94(s32);
-extern void func_80115D3C(s32, s32);
+extern void Ski_DrawRacers_80115D3C(s32, s32);
 extern void Ski_DrawHud_801028BC(s32);
 extern void Ski_StepMessages_80102624(s32);
 extern void Ski_DrawText_80109F68(s32, s32, void *, s32);
@@ -569,7 +569,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         case 0x90:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
-            func_80115D3C(active, 0);
+            Ski_DrawRacers_80115D3C(active, 0);
             if (D_800BCEC0_raceFlags & 0x100) {
                 Ski_DrawHud_801028BC(active);
             } else {
@@ -591,14 +591,14 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         case 0xC0:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
-            func_80115D3C(active, 0);
+            Ski_DrawRacers_80115D3C(active, 0);
             Ski_DrawHud_801028BC(active);
             Ski_DrawTerrain_8011C310(active, 0);
             break;
         case 0x20:
         case 0xA0:
             Ski_UpdateCamera_80117B94(active);
-            func_80115D3C(active, 0);
+            Ski_DrawRacers_80115D3C(active, 0);
             func_80127F58(D_800BCE6C_curOt + 0x10F8, D_8015F228_textDrawModes[D_800BCE98_bufIdx]);
             if (menu == 0) {
                 Ski_DrawTitleSprite_8010A2A0();
@@ -608,13 +608,13 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         default:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateChaseCamera_801175C8(active, 0);
-            func_80115D3C(active, 0);
+            Ski_DrawRacers_80115D3C(active, 0);
             Ski_DrawTerrain_8011C310(active, 0);
             func_80127F58(D_800BCE6C_curOt, &o0[D_800BCE98_bufIdx]);
             func_80127F58(D_800BCE6C_curOt, &a0[D_800BCE98_bufIdx]);
             D_800BCE6C_curOt = D_800BCE08_curOt2;
             Ski_UpdateChaseCamera_801175C8(active, 1);
-            func_80115D3C(active, 1);
+            Ski_DrawRacers_80115D3C(active, 1);
             Ski_DrawTerrain_8011C310(active, 1);
             func_80127F58(D_800BCE6C_curOt, &o1[D_800BCE98_bufIdx]);
             func_80127F58(D_800BCE6C_curOt, &a1[D_800BCE98_bufIdx]);

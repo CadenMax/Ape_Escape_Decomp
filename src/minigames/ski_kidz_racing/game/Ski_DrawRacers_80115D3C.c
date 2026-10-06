@@ -40,7 +40,10 @@ extern u16 D_801403BC __attribute__((section(".data")));
 extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);
 extern void func_80127F58(u8 *, void *);
 
-void func_80115D3C(s32 arg0, s16 view) {
+// Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 of a race with a course map,
+// places each racer's map dot (red for player 1, green for the others). PCSX-Redux: Ski_RaceLoop calls it once per
+// update, and it calls Ski_DrawRacer five times.
+void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
     s16 i;
     s16 id;
     s16 x;
