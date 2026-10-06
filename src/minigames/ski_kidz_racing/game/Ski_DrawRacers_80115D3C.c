@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// A racer's render record, 0x34 bytes (D_80173980), filled each frame and
+// A racer's render record, 0x34 bytes (D_80173980_racerRender), filled each frame and
 // drawn by Ski_DrawRacer_8011028C; only the position is read here.
 typedef struct {
     s32 x;                              // racer x
@@ -30,7 +30,7 @@ extern s16 D_80140380_player1Char;
 extern u8 *D_801403A4_curOt;
 extern u8 D_8016F980_modelPrimBufs[];
 extern s16 D_80179D58_gridOrder[];
-extern Obj D_80173980[];
+extern Obj D_80173980_racerRender[];
 extern void *D_80173D88_racerPoses[];
 extern SVECTOR D_8016F298[][8][4];
 extern u8 D_80144E98_modelOts[][2][0x100];
@@ -67,7 +67,7 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
             id = D_80179D58_gridOrder[i];
             x = D_80179D58_gridOrder[i + view * 2];
         }
-        Ski_DrawRacer_8011028C(&D_80173980[id], id, D_8016F298[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
+        Ski_DrawRacer_8011028C(&D_80173980_racerRender[id], id, D_8016F298[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
                                D_80173D88_racerPoses[id]);
         if ((D_801403F8_raceFlags & 0x140) && view == 0) {
             if (id == D_80140380_player1Char) {
@@ -79,8 +79,8 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
                 (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->g0 = 0xFF;
                 (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->b0 = 0;
             }
-            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].x0 = D_801403BA_courseMapCenterX + ((D_80173980[id].x * 3) >> 20) - 1;
-            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].y0 = D_801403BC_courseMapCenterY - ((D_80173980[id].z * 3) >> 20) - 1;
+            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].x0 = D_801403BA_courseMapCenterX + ((D_80173980_racerRender[id].x * 3) >> 20) - 1;
+            D_80142B28_courseMapDots[D_801403D0_bufIdx][id].y0 = D_801403BC_courseMapCenterY - ((D_80173980_racerRender[id].z * 3) >> 20) - 1;
             func_80127F58(D_801403A4_curOt + 0x10F8, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
         }
     }

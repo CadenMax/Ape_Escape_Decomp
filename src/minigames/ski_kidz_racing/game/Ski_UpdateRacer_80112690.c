@@ -47,7 +47,7 @@ typedef struct {
 
 extern u8 *D_80140348_ot2Alloc;
 extern s16 D_80140364_activePad;
-extern s16 D_80140374;
+extern s16 D_80140374_leadLap;
 extern s16 D_80140380_player1Char;
 extern u16 D_801403B6_sameCharMode;
 extern s16 D_801403D6_replayLength;
@@ -84,7 +84,7 @@ extern u16 D_801404FC_recordTimeHolders[];
 extern s16 D_8014050A_countdown __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern s8 D_8015F240_heightMap[];
-extern Rec D_80173980[];
+extern Rec D_80173980_racerRender[];
 extern Pair D_80179BB8_racerTimes[];
 extern Pair D_80179C18_record2Times[];
 extern Pair D_80179C38_recordTimes[];
@@ -872,7 +872,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             o->wallHitTimer = 0x40;
         }
     }
-    r = &D_80173980[id];
+    r = &D_80173980_racerRender[id];
     r->unk0 = o->x;
     r->unk4 = o->z;
     r->unk8 = o->y * 4;
@@ -1110,8 +1110,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                             }
                         }
                     }
-                    if (D_80140374 < o->lap) {
-                        D_80140374 = o->lap;
+                    if (D_80140374_leadLap < o->lap) {
+                        D_80140374_leadLap = o->lap;
                     }
                     if (pl >= 0 && !(D_801403F8_raceFlags & 0x400)) {
                         D_80140384_lapTimer = *(Pair *)&o->lapSeconds;
