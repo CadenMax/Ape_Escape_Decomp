@@ -122,7 +122,8 @@ typedef struct CameraActor {
     s32 unk3C;              // 0x3C
     s32 yaw;                // 0x40 heading around the focus (Math_AngleXZ)
     s32 prevYaw;                // 0x44 yaw at the end of the last follow step; a blocked second probe restores it
-    s32 facing;                 // 0x48 heading behind the focus direction (Camera_TrackFocus_80048DF0)
+    s32 behindYaw;              // 0x48 the yaw that puts the camera behind the focus direction (Camera_TrackFocus_80048DF0); the L1 Back
+                                //      Camera swings yaw onto it (runtime evidence/exp-camera-behindyaw.json)
     s32 yawDiff;            // 0x4C yaw - facing, wrapped to +-0x800
     u8 pad50[2];
     s16 eyeNudgeY;              // 0x52 eye y added each follow step, decaying 7/8 (set from Spike's step up/down, or 8 when pulled in close)

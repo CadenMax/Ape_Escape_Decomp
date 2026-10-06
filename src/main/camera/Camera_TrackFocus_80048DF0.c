@@ -22,8 +22,8 @@ void Camera_TrackFocus_80048DF0(CameraActor *cam) {
     ScratchStruct *sc;
 
     sc = (ScratchStruct *)0x1F800000;
-    cam->facing = Math_AngleXZ_80046360(-(s16)sc->focusDirX, -(s16)sc->focusDirZ);
-    cam->yawDiff = (cam->yaw - cam->facing + 0x1000) % 0x1000;
+    cam->behindYaw = Math_AngleXZ_80046360(-(s16)sc->focusDirX, -(s16)sc->focusDirZ);
+    cam->yawDiff = (cam->yaw - cam->behindYaw + 0x1000) % 0x1000;
     if (cam->yawDiff > 0x800) {
         cam->yawDiff -= 0x1000;
     }

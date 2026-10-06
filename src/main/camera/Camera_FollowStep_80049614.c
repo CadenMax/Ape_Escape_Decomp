@@ -200,7 +200,7 @@ skip:
     }
     {
         s32 t = cam->yawDiff + 0x1000;
-        cam->yaw = (cam->facing + t + cam->padYaw) % 0x1000;
+        cam->yaw = (cam->behindYaw + t + cam->padYaw) % 0x1000;
     }
     if (cam->recenterTimer != 0) {
         cam->recenterTimer--;
