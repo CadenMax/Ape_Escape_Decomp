@@ -36,10 +36,12 @@ typedef struct CardHeader {
 // One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).
 typedef struct CardSlot {
     s16 room;               // 0x000 room to resume in (Level_FirstRoom_8009772C); negative = empty slot
-    u16 livesPacked;        // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60)
+    u16 livesChipsPacked;       // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60);
+                                //       86% save: 0x3139 = 57 lives, 49 chips, as loaded (runtime evidence/exp-card-packed-words.json)
     s32 gadgetsOwned;       // 0x004 Gadgets.owned
     s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
-    u32 ammo;               // 0x00C held gadget << 16 | slingAmmoFlash << 8 | slingAmmoGuided
+    u32 heldGadgetAmmoPacked;     // 0x00C held gadget << 16 | slingAmmoFlash << 8 | slingAmmoGuided; 86% save: 0x030406 = Slingshot held,
+                                //       4 flash, 6 guided, as loaded (same evidence)
     s32 slingMaxPacked;         // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax
     u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
     u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
@@ -50,7 +52,8 @@ typedef struct CardSlot {
     u8 roomMonkeyStates[0x2F0]; // 0x2F4 D_800DF8E0_roomMonkeyStates
     s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
     s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone
-    s32 raceFlags;          // 0x668 D_800DFE90_raceFlags
+    s32 raceFlags;          // 0x668 D_800DFE90_raceFlags; 86% save 0x1919: the code's bits for rooms 0x13 and 0x24, and the level select titles
+                                //       room 0x13 \"Buzz Attack Part 1\" (a race; evidence/exp-card-packed-words.json, exp-levelselect-row-titles.json)
     s32 progressBytes[8];   // 0x66C D_800DFE98_progressBytes
     s32 briefedEras;        // 0x68C D_800DFEB8_briefedEras
     s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes

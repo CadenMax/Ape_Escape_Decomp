@@ -44,15 +44,15 @@ s32 Save_Load_80095F60(void) {
     u8 *dst;
 
     D_800E00D8_save = D_800E1940_cardFile.slot[D_800E3946_cardSlot];
-    D_800EC410_game.lives = D_800E00D8_save.livesPacked & 0xFF;
-    D_800EC410_game.energyChips = ((s16)D_800E00D8_save.livesPacked >> 8) & 0xFF;
+    D_800EC410_game.lives = D_800E00D8_save.livesChipsPacked & 0xFF;
+    D_800EC410_game.energyChips = ((s16)D_800E00D8_save.livesChipsPacked >> 8) & 0xFF;
     D_800F51E0_gadgets.owned = D_800E00D8_save.gadgetsOwned;
     *(s32 *)D_800F51E0_gadgets.buttons = D_800E00D8_save.gadgetButtons;
-    D_800F51E0_gadgets.slingAmmoFlash = D_800E00D8_save.ammo >> 8;
-    D_800F51E0_gadgets.slingAmmoGuided = D_800E00D8_save.ammo;
+    D_800F51E0_gadgets.slingAmmoFlash = D_800E00D8_save.heldGadgetAmmoPacked >> 8;
+    D_800F51E0_gadgets.slingAmmoGuided = D_800E00D8_save.heldGadgetAmmoPacked;
     D_800EC410_game.slingFlashMax = (D_800E00D8_save.slingMaxPacked >> 8) & 0xFF;
     D_800EC410_game.slingGuidedMax = D_800E00D8_save.slingMaxPacked & 0xFF;
-    Gadget_Switch_8007ACC4((D_800E00D8_save.ammo >> 16) & 0xFF, -1);
+    Gadget_Switch_8007ACC4((D_800E00D8_save.heldGadgetAmmoPacked >> 16) & 0xFF, -1);
     if (D_800E00D8_save.options & 1) {
         D_800EC410_game.stereo = 1;
     } else {
