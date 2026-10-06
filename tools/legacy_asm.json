@@ -15,10 +15,6 @@
     "sha256": "c66816fb85ca6aba48192b8dc3c5be268920ba2e13932b13ba2edfeeb6f7294c",
     "reason": "SDK GTE macros plus fixed-register results; source/register interface still needs recovery."
   },
-  "src/main/unsorted/func_800965F4.c": {
-    "sha256": "995bc7a69f59472d8172008e65adbd1b8d414fb2f3a9e1dd95706ddd1a530440",
-    "reason": "Merged span with three apparent entry points; boundary correction must precede a plain C replacement."
-  },
   "src/main/unsorted/func_8009640C.c": {
     "sha256": "44a89b37308a499d7289519e4a2b6459ce2172e6d315011338e8d9349060131e",
     "reason": "Handwritten address calculation; plain C candidate combines signed index shifts differently."

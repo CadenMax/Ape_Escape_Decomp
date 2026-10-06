@@ -1,4 +1,4 @@
-{"fmt":"file","flags":["--opcode-ljust","10"],"rename":{"func_800A9C44":"D_800A9C44","jtbl_800B8B58":"jtbl_800B8B58_main","jtbl_800B8B5C":"jtbl_800B8B5C_main"},"sha1":"6fadfbc905beedcab10bc03b77098ec1fa3c5a33"}
+{"fmt":"file","flags":["--opcode-ljust","10"],"rename":{"func_800A9C44":"D_800A9C44","jtbl_800B8B58":"jtbl_800B8B58_main","jtbl_800B8B5C":"jtbl_800B8B5C_main"},"sha1":"935296d721486c304055ecbc92641a220eb8b233"}
 |.include "macro.inc"
 |
 |.set noat
@@ -28038,11 +28038,23 @@
 =17
 |endlabel func_80096590
 |
-|nonmatching func_800965F4, 0x6C
+|nonmatching func_800965F4, 0x2C
 |
 |glabel func_800965F4
-=27
+=11
 |endlabel func_800965F4
+|
+|nonmatching func_80096620, 0x28
+|
+|glabel func_80096620
+=10
+|endlabel func_80096620
+|
+|nonmatching func_80096648, 0x18
+|
+|glabel func_80096648
+=6
+|endlabel func_80096648
 |
 |nonmatching func_80096660, 0x34
 |
@@ -29032,11 +29044,17 @@
 |endlabel func_8009B7A8
 =3
 |
-|nonmatching func_8009B880, 0x28
+|nonmatching func_8009B880, 0x10
 |
 |glabel func_8009B880
-=10
+=4
 |endlabel func_8009B880
+|
+|nonmatching func_8009B890, 0x18
+|
+|glabel func_8009B890
+=6
+|endlabel func_8009B890
 |
 |nonmatching func_8009B8A8, 0x1C
 |
