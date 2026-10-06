@@ -4,7 +4,7 @@
 typedef struct Unk800F5AC0 {
     u8 state;                           // 0 closed, 1 sliding in, 2 text shown (Step jumps cursor to the next 0x00/0x0F glyph in one call), 3 waiting at a 0x0F page break, 4 end of text, 5 sliding out
     u8 blink;                           // frame counter in state 3; the page-break prompt glyph 0x104 is drawn while bit 3 is clear
-    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of func_8008DAB0)
+    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of Text_DrawGlyph_8008DAB0)
     u8 *cursor;                         // text pointer: Step's read position, the end of the text DrawText draws
     u8 *pageStart;                      // text pointer: first glyph of the current page
     u8 padC[4];
@@ -17,7 +17,7 @@ extern Unk800F5AC0 D_800F5AC0_msgWin;
 extern Pad D_800E53E0_pad;
 extern void Text_SetPos_8008DE90(s32 arg0, s32 arg1);
 extern u8 *Text_NextGlyph_8008DE48(u8 *arg0, u16 *arg1);
-extern void func_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
+extern void Text_DrawGlyph_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
 extern void MsgWin_DrawText_8008E060(void);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -37,7 +37,7 @@ void MsgWin_Step_8008E0DC(void) {
     btn = (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xEA) != 0;
     if (state == 4) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
-        func_8008DAB0(0x104, 0x1F0, 1);
+        Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
         if (D_800F5AC0_msgWin.state == state && btn) {
             goto skip;
         }
@@ -52,7 +52,7 @@ void MsgWin_Step_8008E0DC(void) {
     if (D_800F5AC0_msgWin.state == 3) {
         if (!(++D_800F5AC0_msgWin.blink & 8)) {
             Text_SetPos_8008DE90(0xB8, 0xA0);
-            func_8008DAB0(0x104, 0x1F0, 1);
+            Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
         }
         if (btn) {
             D_800F5AC0_msgWin.state = 2;

@@ -15,7 +15,7 @@ typedef struct {
 typedef struct Unk800F5AC0 {
     u8 state;                           // 0 closed, 1 sliding in, 2 text shown (Step jumps cursor to the next 0x00/0x0F glyph in one call), 3 waiting at a 0x0F page break, 4 end of text, 5 sliding out
     u8 blink;                           // frame counter in state 3; the page-break prompt glyph 0x104 is drawn while bit 3 is clear
-    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of func_8008DAB0)
+    u16 clutY;                          // font CLUT row passed to the glyph drawer (arg 1 of Text_DrawGlyph_8008DAB0)
     u8 *cursor;                         // text pointer: Step's read position, the end of the text DrawText draws
     u8 *pageStart;                      // text pointer: first glyph of the current page
     u8 padC[4];
