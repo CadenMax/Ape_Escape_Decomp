@@ -108,7 +108,12 @@ typedef struct {
     s16 vx;
 } ZTrip;
 
-void func_80044F14(s32 mask) {
+// The textured counterpart of Gfx_EmitDepthCuedG4_80045C04: emits the ground-grid quad set up in the scratchpad
+// (4 vertices, UVs, CLUT/tpage) as a GT4 (code 0x3C, 0x3E semi-transparent) with each vertex colour depth-cued by
+// the GTE (dpcs), adds a depth-cued fog G4 over it when it reaches the fog range, and splits near quads through
+// Model_SubdivGT4_8001DB94; `mask` limits which of those paths may run. PCSX-Redux: called only by
+// RoomGrid_Draw_80043AAC, for the textured cell halves, 60-113 times per frame in rooms 0x01 / 0x0B.
+void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
     Scratch *s = (Scratch *)0x1F800000;
     s32 m;
 
