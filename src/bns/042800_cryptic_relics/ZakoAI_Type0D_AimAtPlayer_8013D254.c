@@ -3,7 +3,7 @@
 #include "zako.h"
 
 extern Player D_800EC2A0_player;
-extern void func_80030200(s16 *a, s16 *b);
+extern void VectorNormalSS(s16 *a, s16 *b);
 
 void ZakoAI_Type0D_AimAtPlayer_8013D254(Zako *z) {
     s16 *dir;
@@ -12,5 +12,5 @@ void ZakoAI_Type0D_AimAtPlayer_8013D254(Zako *z) {
     z->dir.vy = D_800EC2A0_player.posY - z->posY;
     z->dir.vz = D_800EC2A0_player.posZ - z->posZ;
     dir = &z->dir.vx;
-    func_80030200(dir, dir);
+    VectorNormalSS(dir, dir);
 }

@@ -64,8 +64,8 @@ extern void Projectile_End_80084C90(Unk84D64 *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
-extern void func_80030200(void *, void *);
+extern void memset(void *, s32, s32);
+extern void VectorNormalSS(void *, void *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void Effect_DrawStrip_8006F430(Vec8 *, s32, u8 *, s32);
@@ -139,7 +139,7 @@ void Projectiles_Move_80084D64(void) {
         res = Room_AreaAt_80079858(pos->vx, pos->vy, pos->vz);
         kind = res >> 12;
         if (kind == 1 && (p->area >> 12) != kind) {
-            func_800A3820(&tmp, 0, 8);
+            memset(&tmp, 0, 8);
             tmp.vx = pos->vx;
             tmp.vy = sc->y - sc->sizeY;
             tmp.vz = pos->vz;
@@ -168,7 +168,7 @@ void Projectiles_Move_80084D64(void) {
         p->dir.vx = p->velX;
         p->dir.vy = p->velY;
         p->dir.vz = p->velZ;
-        func_80030200(&p->dir, &p->dir);
+        VectorNormalSS(&p->dir, &p->dir);
         p->shape = Collision_AllocShape_80072280();
         if (p->shape != 0) {
             p->shape->unk18 = p->dir;
@@ -182,7 +182,7 @@ void Projectiles_Move_80084D64(void) {
         }
         if (p->flags & 0x10) {
             prevPos = *pos;
-            func_80030200(&p->velX, &trailEnd);
+            VectorNormalSS(&p->velX, &trailEnd);
             trailEnd.vx = pos->vx + ((-trailEnd.vx * p->trailLength) >> 8);
             trailEnd.vy = pos->vy + ((-trailEnd.vy * p->trailLength) >> 8);
             trailEnd.vz = pos->vz + ((-trailEnd.vz * p->trailLength) >> 8);

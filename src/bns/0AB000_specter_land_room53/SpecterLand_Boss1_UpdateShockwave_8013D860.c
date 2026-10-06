@@ -23,8 +23,8 @@ extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 extern void Effect_DrawRing_8006FA70(Boss1Shockwave *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
     SVECTOR v;
@@ -110,9 +110,9 @@ void SpecterLand_Boss1_UpdateShockwave_8013D860(void) {
         p->color = sc;
         ang = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xFF) * 8 + 0x800;
         for (i = 0; i < 8; i++) {
-            v.vx = (func_8002FC40(ang) * p->r1) >> 12;
+            v.vx = (rcos(ang) * p->r1) >> 12;
             v.vy = -0x3680;
-            v.vz = ((func_8002FB70(ang) * p->r1) >> 12) + 0x12B8;
+            v.vz = ((rsin(ang) * p->r1) >> 12) + 0x12B8;
             Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394_fxScripts, 0);
         }
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {

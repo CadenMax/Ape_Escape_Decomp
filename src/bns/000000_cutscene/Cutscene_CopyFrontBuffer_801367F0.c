@@ -9,7 +9,7 @@ typedef struct {
 } Struct801367F0_Params;
 
 extern Game D_800EC410_game;
-extern void func_80028A58(Struct801367F0_Params *arg0, s32 arg1, s32 arg2);
+extern void MoveImage(Struct801367F0_Params *arg0, s32 arg1, s32 arg2);
 
 void Cutscene_CopyFrontBuffer_801367F0(void) {
     Struct801367F0_Params src;
@@ -20,5 +20,5 @@ void Cutscene_CopyFrontBuffer_801367F0(void) {
     rect.w = 0x180;
     rect.h = 0x100;
     src = rect;
-    func_80028A58(&src, 0, D_800EC410_game.db[D_800EC410_game.bufIdx ^ 1].disp.disp.y);
+    MoveImage(&src, 0, D_800EC410_game.db[D_800EC410_game.bufIdx ^ 1].disp.disp.y);
 }

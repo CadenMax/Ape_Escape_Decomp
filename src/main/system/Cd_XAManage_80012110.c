@@ -17,10 +17,10 @@ extern char D_800A41D8_strXaManageResult[];
 extern char D_800A41F0_strXaManageNoIntr[];
 extern char D_800A4204_strCdDiskErrorStatus[];
 
-extern s32 func_80024044(s32, s32);
-extern s32 func_800240AC(s32, s32, u8 *);
-extern s32 func_80025D84(u8 *);
-extern void func_800A3800();
+extern s32 CdSync(s32, s32);
+extern s32 CdControl(s32, s32, u8 *);
+extern s32 CdPosToInt(u8 *);
+extern void printf();
 extern void Cd_PlayXA_80011F6C(s32);
 
 // XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
@@ -31,14 +31,14 @@ s32 Cd_XAManage_80012110(void) {
     s32 mode;
     s32 sector;
 
-    ret = func_80024044(1, 0);
+    ret = CdSync(1, 0);
     mode = ret;
     switch (mode) {
     case 2:
         if (D_800E3950_cd.wait == 0) {
             if (D_800E3950_cd.ticks % 10 != 0) {
-                if (func_800240AC(0x11, 0, result) != 0) {
-                    sector = func_80025D84(&result[5]);
+                if (CdControl(0x11, 0, result) != 0) {
+                    sector = CdPosToInt(&result[5]);
                     D_800E3950_cd.xaSector = sector;
                     if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].length < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].start) {
                         if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
@@ -47,12 +47,12 @@ s32 Cd_XAManage_80012110(void) {
                         D_800E3950_cd.state = 0x50000;
                     }
                 } else {
-                    func_800A3800(D_800A41C0_strGetLocPError);
+                    printf(D_800A41C0_strGetLocPError);
                 }
             } else {
-                func_800240AC(1, 0, result);
+                CdControl(1, 0, result);
                 if (result[0] & 5) {
-                    func_800A3800(D_800A41D8_strXaManageResult, result[0]);
+                    printf(D_800A41D8_strXaManageResult, result[0]);
                 }
             }
         } else {
@@ -60,11 +60,11 @@ s32 Cd_XAManage_80012110(void) {
         }
         break;
     case 0:
-        func_800A3800(D_800A41F0_strXaManageNoIntr);
+        printf(D_800A41F0_strXaManageNoIntr);
         break;
     case 5:
-        func_800240AC(1, 0, result);
-        func_800A3800(D_800A4204_strCdDiskErrorStatus, result[0]);
+        CdControl(1, 0, result);
+        printf(D_800A4204_strCdDiskErrorStatus, result[0]);
         if (D_800E3950_cd.state & 0x10000) {
             D_800E3950_cd.state = 0xF0000;
             if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {

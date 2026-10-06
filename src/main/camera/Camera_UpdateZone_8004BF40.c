@@ -17,7 +17,7 @@ extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern s32 Camera_FindZone_8004BDB8(Vec4s *);
 extern void Camera_Free_800472B0(s32);
 extern void Camera_Select_80046E08(void);
@@ -34,7 +34,7 @@ void Camera_UpdateZone_8004BF40(void) {
     s32 camIdx;
     u16 flags;
 
-    func_800A3820(&pos, 0, 8);
+    memset(&pos, 0, 8);
     pos.vx = D_800EC2A0_player.posX;
     pos.vy = D_800EC2A0_player.posY - 0x80;
     pos.vz = D_800EC2A0_player.posZ;

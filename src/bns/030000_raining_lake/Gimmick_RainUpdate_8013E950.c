@@ -67,10 +67,10 @@ extern Drop D_8013F7B8_rainDrops[];
 extern u8 D_800E69C8_camRadarView;
 extern s32 D_800EC310_playerStateFlags;
 
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern u16 Room_AreaAt_80079858(s32, s32, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Raining Lake's rain. It is the table's third entry with no init: Gimmicks_StartRoom stops at the null init, but Gimmicks_UpdateRoom keeps going while the update is non-null, and it calls update(0) because grp is 0.
 s32 Gimmick_RainUpdate_8013E950(void) {
@@ -97,7 +97,7 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     sp->pos.vz = D_800EC410_game.cameraAt.vz - sp->cam.vz;
     wx = D_8013FEE8_rainWind.x.u;
     wz = D_8013FEE8_rainWind.z.u;
-    func_80030200(&sp->pos, &sp->pos);
+    VectorNormalSS(&sp->pos, &sp->pos);
     sp->cam.vx += sp->pos.vx >> 2;
     sp->cam.vy += sp->pos.vy >> 2;
     sp->cam.vz += sp->pos.vz >> 2;
@@ -111,8 +111,8 @@ s32 Gimmick_RainUpdate_8013E950(void) {
     D_8013FEE8_rainWind.x.s = -3;
     sp->seed0 = D_800AE9D0_rand1;
     sp->seed1 = D_800AE9D2_rand2;
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     i = 0xE5;
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

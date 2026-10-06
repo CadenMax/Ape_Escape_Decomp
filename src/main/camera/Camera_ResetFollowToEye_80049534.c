@@ -22,7 +22,7 @@ extern CameraActor *D_800B4E00_cameras;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 
-extern s32 func_80030200(UnkVec4s *arg0, UnkVec4s *arg1);
+extern s32 VectorNormalSS(UnkVec4s *arg0, UnkVec4s *arg1);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void Camera_ResetFollowToEye_80049534(void) {
@@ -39,6 +39,6 @@ void Camera_ResetFollowToEye_80049534(void) {
     dir.x = D_800EC2A0_player.posX - cam->eye.vx;
     dir.y = 0;
     dir.z = D_800EC2A0_player.posZ - cam->eye.vz;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     cam->yaw = Math_AngleXZ_80046360(-dir.x, -dir.z);
 }

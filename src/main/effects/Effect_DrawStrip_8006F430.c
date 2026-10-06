@@ -51,9 +51,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // Draws a textured ribbon through n (max 16) projected points, k/otz pixels wide. Called by Effect_DrawBolt_8006F2D4, the RC car signal and boss zaps.
 void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
@@ -83,8 +83,8 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     if (n > 16) {
         n = 16;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     k *= 164;
     {
     SVECTOR *vp;
@@ -132,7 +132,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     scr->d.vz = 0;
     scr->d.vx = sx[1] - sx[0];
     scr->d.vy = sy[1] - sy[0];
-    func_80030200(&scr->d, &scr->d);
+    VectorNormalSS(&scr->d, &scr->d);
     pw = scr->w;
     a = scr->d.vy * *pw >> 12;
     b = scr->d.vx * *pw >> 12;
@@ -146,10 +146,10 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
         for (i = 0; i < n - 2; i++) {
             scr->d.vx = sx[2] - sx[0];
             scr->d.vy = sy[2] - sy[0];
-            if (func_80030200(&scr->d, &scr->d) == 0) {
+            if (VectorNormalSS(&scr->d, &scr->d) == 0) {
                 scr->d.vx = sx[2] - sx[1];
                 scr->d.vy = sy[2] - sy[1];
-                func_80030200(&scr->d, &scr->d);
+                VectorNormalSS(&scr->d, &scr->d);
             }
             a = scr->d.vy * *pw >> 12;
             b = scr->d.vx * *pw >> 12;
@@ -164,7 +164,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     }
     scr->d.vx = sx[1] - *sx;
     scr->d.vy = sy[1] - *sy;
-    func_80030200(&scr->d, &scr->d);
+    VectorNormalSS(&scr->d, &scr->d);
     a = scr->d.vy * *pw >> 12;
     b = scr->d.vx * *pw >> 12;
     sx++;

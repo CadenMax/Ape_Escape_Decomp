@@ -25,8 +25,8 @@ extern Game D_800EC410_game;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 extern s16 D_800F4E88_hudOxygen;
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 // Draws the oxygen meter while Spike swims: one quad per 15 units of D_800F4E88_hudOxygen. The game's help
 // text names it the "oxygen meter" (PAL .bin 0x29FDB3).
@@ -64,8 +64,8 @@ void Hud_DrawOxygenMeter_80081214(void) {
     } else {
         color = 0xFF3030;
     }
-    s = func_8002FB70(a = -0x800);
-    c = func_8002FC40(a);
+    s = rsin(a = -0x800);
+    c = rcos(a);
     for (i = 0; i < n; i += 15) {
         p->len = 5;
         p->color = color;
@@ -74,10 +74,10 @@ void Hud_DrawOxygenMeter_80081214(void) {
         p->y1 = 60 - ((s * 12) >> 12);
         p->x0 = ((c * 28) >> 12) + 312;
         p->x1 = ((c * 12) >> 12) + 312;
-        ns = func_8002FB70(a + 0x40);
+        ns = rsin(a + 0x40);
         p->y2 = 60 - ((ns * 28) >> 12);
         p->y3 = 60 - ((ns * 12) >> 12);
-        nc = func_8002FC40(a + 0x40);
+        nc = rcos(a + 0x40);
         p->x2 = ((nc * 28) >> 12) + 312;
         p->x3 = ((nc * 12) >> 12) + 312;
         addp(ot, p);

@@ -12,14 +12,14 @@ typedef struct {
 } DrawBuf;
 
 extern Game D_800EC410_game;
-extern void func_8002B400(u8 *, s32);
+extern void SetDrawStp(u8 *, s32);
 
 void Cutscene_CmdSetStp_80138B48(void) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
     Tag *ot;
 
-    func_8002B400(prim, 1);
+    SetDrawStp(prim, 1);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);

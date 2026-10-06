@@ -7,22 +7,22 @@ extern void *D_80135D50_hudOt;
 extern volatile u16 D_80135E28_vsyncCount;
 extern StructC D_8016A478_dispEnvs[];
 extern StructD D_8016A4D0_drawEnvs[];
-extern s32 func_801196E4(s32);
-extern void func_80119F14(StructC *);
-extern void func_80119D48(StructD *);
-extern void func_80119CD8(void *);
+extern s32 DrawSync(s32);
+extern void PutDispEnv(StructC *);
+extern void PutDrawEnv(StructD *);
+extern void DrawOTag(void *);
 extern void Boxing_UpdateBgmFade_80112224(void);
 extern void Snd_Tick_80121778(void);
 void Boxing_VSyncCallback_80113888(void) {
-    if (func_801196E4(1) == 0) {
+    if (DrawSync(1) == 0) {
         if (D_80135E30_vsyncFlags & 4) {
-            func_80119F14(&D_8016A478_dispEnvs[D_80135D98_bufIdx]);
-            func_80119D48(&D_8016A4D0_drawEnvs[D_80135D98_bufIdx]);
-            func_80119CD8(D_80135D50_hudOt);
+            PutDispEnv(&D_8016A478_dispEnvs[D_80135D98_bufIdx]);
+            PutDrawEnv(&D_8016A4D0_drawEnvs[D_80135D98_bufIdx]);
+            DrawOTag(D_80135D50_hudOt);
             D_80135E30_vsyncFlags &= ~4;
         } else if (D_80135E30_vsyncFlags & 8) {
             D_80135E28_vsyncCount++;
-            func_80119F14((D_80135E28_vsyncCount & 0x10) ? &D_8016A478_dispEnvs[0] : &D_8016A478_dispEnvs[1]);
+            PutDispEnv((D_80135E28_vsyncCount & 0x10) ? &D_8016A478_dispEnvs[0] : &D_8016A478_dispEnvs[1]);
         }
     }
     Boxing_UpdateBgmFade_80112224();

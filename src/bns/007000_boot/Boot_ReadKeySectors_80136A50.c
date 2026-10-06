@@ -21,7 +21,7 @@ extern void D_80136B70_keySectors(void);
 
 extern void Cd_StopXA_8001231C(void);
 extern void Cd_Flush_80012964(s32);
-extern void func_80025C80(s32, void *);
+extern void CdIntToPos(s32, void *);
 extern void Cd_Queue_80012360(s32, void *, void *, s32);
 extern void Cd_Sync_8001256C(s32);
 
@@ -34,7 +34,7 @@ s32 Boot_ReadKeySectors_80136A50(void) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
-    func_80025C80(0x18, &buf);
+    CdIntToPos(0x18, &buf);
     p = D_800E3950_cd.result;
     entry.name = buf.name;
     entry.dest = (void *)D_80136B70_keySectors;

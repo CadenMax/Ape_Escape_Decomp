@@ -9,7 +9,7 @@ typedef struct {
 
 extern Effect D_801418F8_type6ABeam;
 extern Player D_800EC2A0_player;
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *actor)
 {
@@ -28,7 +28,7 @@ void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *actor)
     D_801418F8_type6ABeam.direction.vx = D_800EC2A0_player.posX - x;
     D_801418F8_type6ABeam.direction.vy = D_800EC2A0_player.posY - y;
     D_801418F8_type6ABeam.direction.vz = D_800EC2A0_player.posZ - z;
-    func_80030200(&D_801418F8_type6ABeam.direction, &D_801418F8_type6ABeam.direction);
+    VectorNormalSS(&D_801418F8_type6ABeam.direction, &D_801418F8_type6ABeam.direction);
     step = (D_801418F8_type6ABeam.direction.vx * 15) >> 10;
     D_801418F8_type6ABeam.direction.vx = step;
     D_801418F8_type6ABeam.direction.vy = (step * 15) >> 10;

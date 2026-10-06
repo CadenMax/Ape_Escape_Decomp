@@ -80,7 +80,7 @@ extern s16 D_8014039E_geomScreen;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
 extern u8 *D_801403A4_curOt;
-extern void func_80127F58(u8 *, void *);
+extern void AddPrim(u8 *, void *);
 
 void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
     SVECTOR v[4];
@@ -183,7 +183,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                     pk->uv2 = uv + 0x1088;
                     pk->uv3 = uv + 0x1098;
                     pk->len = 0xC;
-                    func_80127F58(t - zz * 4, pk);
+                    AddPrim(t - zz * 4, pk);
                 } else {
                     D_80140398_terrainPrimIdx -= 0x1A;
                     if (D_80140398_terrainPrimIdx < 0) {
@@ -217,7 +217,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                     pq->v2 = (j << 3) + 0x90;
                     pq->v3 = (j << 3) + 0x98;
                     pq->len = 0xC;
-                    func_80127F58(ot, pq);
+                    AddPrim(ot, pq);
                     pq++;
                     pq->xy0 = *(u32 *)&e[0].sx;
                     pq->xy1 = *(u32 *)&e[5].sx;
@@ -238,7 +238,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                     pq->v1 = (j << 4) + 0x98;
                     pq->v3 = (j << 4) + 0x98;
                     pq->len = 0xC;
-                    func_80127F58(ot, pq);
+                    AddPrim(ot, pq);
                 }
             }
             e++;
@@ -278,7 +278,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->uv2 = (i << 3) + 0xA8;
                 pt->code = 0x34;
                 pt->len = 9;
-                func_80127F58(t - e[1].z * 4, pt);
+                AddPrim(t - e[1].z * 4, pt);
             }
             e += 2;
             i += 4;
@@ -315,7 +315,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->uv1 = (j << 3) + 0x108C;
                 pt->code = 0x34;
                 pt->len = 9;
-                func_80127F58(t - e[5].z * 4, pt);
+                AddPrim(t - e[5].z * 4, pt);
             }
             e += 10;
             j += 4;

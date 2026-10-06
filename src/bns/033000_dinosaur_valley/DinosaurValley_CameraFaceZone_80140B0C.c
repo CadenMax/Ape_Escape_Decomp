@@ -19,9 +19,9 @@ typedef struct {
 extern Player D_800EC2A0_player;
 
 extern void Camera_GetAimPoint_8004B914(Entity *, s32, SVECTOR *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern void func_800A3820(void *, s32, s32);
-extern s32 func_800303E0(s32);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
+extern void memset(void *, s32, s32);
+extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
@@ -43,13 +43,13 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     dir.vy = 0;
     dir.vx = pos.vx - sc[2].vx;
     dir.vz = pos.vz - sc[2].vz;
-    func_80030200(&dir, &dir);
-    func_800A3820(&sp28, 0, 8);
+    VectorNormalSS(&dir, &dir);
+    memset(&sp28, 0, 8);
     sp28.vx = sc[2].vx - pos.vx;
     sp28.vz = sc[2].vz - pos.vz;
     *(Bytes8 *)&delta = *(Bytes8 *)&sp28;
     scale = 2000;
-    dist = func_800303E0(delta.vx * delta.vx + delta.vz * delta.vz);
+    dist = SquareRoot0(delta.vx * delta.vx + delta.vz * delta.vz);
     if (dist >= 1001) {
         scale = dist * 2;
     }
@@ -64,11 +64,11 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     sc[0].vz = pos.vz - ((dir.vz * scale) >> 12);
     Camera_EaseAt_80047578(cam, 8, 8, 8);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);
-    func_800A3820(&sp28, 0, 8);
+    memset(&sp28, 0, 8);
     sp28.vx = cam->eyeX - pos.vx;
     sp28.vz = cam->eyeZ - pos.vz;
     *(Bytes8 *)&delta = *(Bytes8 *)&sp28;
-    len = func_80030200(&delta, &delta);
+    len = VectorNormalSS(&delta, &delta);
     if (len < 1960000) {
         cam->atX = (pos.vx + delta.vx * 350) >> 12;
         cam->atZ = (pos.vz + delta.vz * 350) >> 12;

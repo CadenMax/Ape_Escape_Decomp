@@ -6,7 +6,7 @@ typedef struct AnimRange {
     u16 end;
 } AnimRange;
 
-extern s32 func_8002FB70(s16 arg0);
+extern s32 rsin(s16 arg0);
 
 s16 ZakoAI_Type0B_AnimSineSpeed_8013D0B0(Zako *z, s16 hi, s16 lo) {
     AnimRange *range;
@@ -16,5 +16,5 @@ s16 ZakoAI_Type0B_AnimSineSpeed_8013D0B0(Zako *z, s16 hi, s16 lo) {
     range = (AnimRange *) (z->anim * 4 + (s32) z->animTable);
     span = range->end - range->start;
     t = (((z->animFrame - range->start) % span) << 12) / span;
-    return (s16) (((func_8002FB70((s16) ((t + 0xC00) % 0x1000)) * (hi - lo)) >> 13) + ((hi + lo) / 2));
+    return (s16) (((rsin((s16) ((t + 0xC00) % 0x1000)) * (hi - lo)) >> 13) + ((hi + lo) / 2));
 }

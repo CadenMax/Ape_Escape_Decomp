@@ -40,14 +40,14 @@ extern u8 *D_801403FC_skyBuf;
 extern Panel D_80177F00_skyPanels[];
 extern u8 *Ski_Alloc_8011F054(s32);
 extern void Ski_Fatal_8011F598(void);
-extern void func_801280B8(Tile *);
-extern void func_80128098(Sprt *);
-extern void func_80128008(Sprt *, s32);
-extern void func_80128148(u8 *, s32, s32, s32, Rect *);
-extern void func_801280D8(u8 *, Rect *);
-extern void func_80128038(Sprt *);
-extern void func_80127FD8(Sprt *, s32);
-extern s32 func_80127EF8(s32, s32, s32, s32);
+extern void SetTile(Tile *);
+extern void SetSprt(Sprt *);
+extern void SetShadeTex(Sprt *, s32);
+extern void SetDrawMode(u8 *, s32, s32, s32, Rect *);
+extern void SetTexWindow(u8 *, Rect *);
+extern void SetPolyFT4(Sprt *);
+extern void SetSemiTrans(Sprt *, s32);
+extern s32 GetTPage(s32, s32, s32, s32);
 
 void Ski_InitSky_80119E10(void) {
     Rect r;
@@ -65,7 +65,7 @@ void Ski_InitSky_80119E10(void) {
     }
     for (i = 0; i < 4; i++) {
         p = &D_80177F00_skyPanels[i];
-        func_801280B8(&p->t0);
+        SetTile(&p->t0);
         s = &p->spr;
         p->t0.x0 = 0;
         p->t0.w = 0x140;
@@ -76,8 +76,8 @@ void Ski_InitSky_80119E10(void) {
         p->t1.r0 = 0xE4;
         p->t1.g0 = 0xFC;
         p->t1.b0 = 0xFC;
-        func_80128098(s);
-        func_80128008(s, 1);
+        SetSprt(s);
+        SetShadeTex(s, 1);
         p->spr.u0 = 0xC0;
         p->spr.v0 = 0xC0;
         p->spr.clut = 0x7824;
@@ -87,18 +87,18 @@ void Ski_InitSky_80119E10(void) {
         r.y = 0xC0;
         r.w = 0x40;
         r.h = 0x40;
-        func_80128148(p->drawMode, 0, 0, 0x15, &r);
+        SetDrawMode(p->drawMode, 0, 0, 0x15, &r);
         r.x = 0;
         r.y = 0;
         r.w = 0x100;
         r.h = 0x100;
-        func_801280D8(p->texWindow, &r);
+        SetTexWindow(p->texWindow, &r);
         for (j = 0; j < 2; j++) {
             e = &p->e[j].spr;
-            func_80128038(e);
-            func_80128008(e, 1);
-            func_80127FD8(e, 0);
-            p->e[j].tpage = func_80127EF8(1, 0, 0x200, 0);
+            SetPolyFT4(e);
+            SetShadeTex(e, 1);
+            SetSemiTrans(e, 0);
+            p->e[j].tpage = GetTPage(1, 0, 0x200, 0);
             p->e[j].spr.clut = 0x7A18;
         }
     }

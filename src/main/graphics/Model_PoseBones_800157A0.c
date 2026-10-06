@@ -52,10 +52,10 @@ typedef struct {
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 
 // Builds a model's bone matrices for its current animation frame (+0x5C):
 // per-bone rotation (type 1) and translation (type 2) keys, identity where a bone
@@ -81,13 +81,13 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
     m->t[1] = mdl->posY;
     m->t[2] = mdl->posZ;
     D_800F47F0_poseMats[0] = *m;
-    func_8002FF70(&D_800E7980_viewMatrix, m, m);
+    CompMatrix(&D_800E7980_viewMatrix, m, m);
     for (i = 0; i < n; i++) {
         if (k->bone == i + 1 && k->type == 1) {
             r.vx = d->x * 4;
             r.vy = d->y * 4;
             r.vz = d->z * 4;
-            func_8002FCE0(&r, &m[i + 1]);
+            RotMatrixZYX(&r, &m[i + 1]);
             k++;
             d++;
         } else {
@@ -108,14 +108,14 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
             s.vx = d->x << 4;
             s.vy = d->y << 4;
             s.vz = d->z << 4;
-            func_80030E80(&m[i + 1], &s);
+            ScaleMatrix(&m[i + 1], &s);
             k++;
             d++;
         }
         if (flags & 2) {
-            func_8002FF70(&D_800F47F0_poseMats[b->parent], &m[i + 1], &D_800F47F0_poseMats[i + 1]);
+            CompMatrix(&D_800F47F0_poseMats[b->parent], &m[i + 1], &D_800F47F0_poseMats[i + 1]);
         }
-        func_8002FF70(&m[b->parent], &m[i + 1], &m[i + 1]);
+        CompMatrix(&m[b->parent], &m[i + 1], &m[i + 1]);
         b++;
     }
     mdl->rootTransX = D_800F47F0_poseMats[1].t[0];

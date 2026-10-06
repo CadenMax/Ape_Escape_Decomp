@@ -32,7 +32,7 @@ typedef struct {
 extern Pl *D_800B2194_collisionPos;
 extern s32 Ground_CurvedRampHeight_8004F9A4(StructA *, Pl *, StructC *, XZ *);
 extern void Ground_CurvedRampCentre_8004FE68(StructA *, XZ *);
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 
 // Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; pushes off the curved band (radius sizeX ± unk24) or reports its top in out->unkC.
 s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *out) {
@@ -63,7 +63,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
     r1 = ramp->sizeX - ramp->unk24;
     dx = ramp->unk24;
     r2 = dx + ramp->sizeX;
-    dist = func_800303E0((centre.x - D_800B2194_collisionPos->x) * (centre.x - D_800B2194_collisionPos->x) + (centre.z - D_800B2194_collisionPos->z) * (centre.z - D_800B2194_collisionPos->z));
+    dist = SquareRoot0((centre.x - D_800B2194_collisionPos->x) * (centre.x - D_800B2194_collisionPos->x) + (centre.z - D_800B2194_collisionPos->z) * (centre.z - D_800B2194_collisionPos->z));
     if (dist == 0) {
         dist = 1;
     }

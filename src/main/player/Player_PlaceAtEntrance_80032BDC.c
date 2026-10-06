@@ -28,7 +28,7 @@ extern u8 D_800E9D20_boneMats[];
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Room_GetEntrance_80010C3C(u16 arg0, u16 arg1, Struct80010C3C *arg2);
-extern void func_80030200(Vec3s *, Vec3s *);
+extern void VectorNormalSS(Vec3s *, Vec3s *);
 extern void Camera_InitRoom_80047774(void);
 
 s32 Player_PlaceAtEntrance_80032BDC(void) {
@@ -69,7 +69,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     dir.x = entrance.dirX;
     dir.y = entrance.dirY;
     dir.z = entrance.dirZ;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     D_800EC2A0_player.up.vy = 0x1000;
     D_800EC2A0_player.up.vx = 0;
     D_800EC2A0_player.up.vz = 0;

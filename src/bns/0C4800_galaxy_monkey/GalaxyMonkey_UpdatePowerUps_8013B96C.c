@@ -19,8 +19,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
     SVECTOR *sp = (SVECTOR *)0x1F800000;
@@ -28,8 +28,8 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
     u32 *ot = D_800EC410_game.ot;
     s32 i;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     for (i = 0; i < 5; i++) {
         if (D_8013FD30_powerUps[i].kind) {
             s32 x = D_8013FD30_powerUps[i].x + (D_8013FD30_powerUps[i].vx >> 9);

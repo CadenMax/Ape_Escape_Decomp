@@ -38,7 +38,7 @@ extern Line D_80142B28_courseMapDots[][5];
 extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
 extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
 extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);
-extern void func_80127F58(u8 *, void *);
+extern void AddPrim(u8 *, void *);
 
 // Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 of a race with a course map,
 // places each racer's map dot (red for player 1, green for the others). PCSX-Redux: Ski_RaceLoop calls it once per
@@ -81,7 +81,7 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
             }
             D_80142B28_courseMapDots[D_801403D0_bufIdx][id].x0 = D_801403BA_courseMapCenterX + ((D_80173980_racerRender[id].x * 3) >> 20) - 1;
             D_80142B28_courseMapDots[D_801403D0_bufIdx][id].y0 = D_801403BC_courseMapCenterY - ((D_80173980_racerRender[id].z * 3) >> 20) - 1;
-            func_80127F58(D_801403A4_curOt + 0x10F8, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
+            AddPrim(D_801403A4_curOt + 0x10F8, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
         }
     }
 }

@@ -28,7 +28,7 @@ extern Pad D_8011CBA0_padPortBufs[];
 extern u8 D_8011CB10_rxrawdata[][0x23];
 extern u8 D_8011CB58_txrawdata[][0x23];
 extern void LibPad_padInitDirSeq_801143E4(void);
-extern void func_801077E0(void *, s32);
+extern void bzero(void *, s32);
 extern void LibPad_padSetVsyncParam_8011235C(void);
 extern s32 func_80113F4C();
 extern s32 LibPad_clrInfo_80113EE4();
@@ -55,7 +55,7 @@ void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
     D_80118C10_padFuncPtr2Port = LibPad_ptr2Port_80114388;
     D_80118C14_padFuncPort2Info = LibPad_port2PadInfo_801143C0;
     D_80118C24_padFuncClrCmdNo = LibPad_dirClrCmdNo_80114040;
-    func_801077E0(D_8011CBA0_padPortBufs, 0x1E0);
+    bzero(D_8011CBA0_padPortBufs, 0x1E0);
     D_8011CBA0_padPortBufs[0].recvBuf = buf0;
     D_8011CBA0_padPortBufs[1].recvBuf = buf1;
     p = D_8011CBA0_padPortBufs;

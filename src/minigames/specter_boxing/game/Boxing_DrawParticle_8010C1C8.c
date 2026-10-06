@@ -41,8 +41,8 @@ typedef struct Bill {
 } Bill;
 
 extern FT4 *D_80135D28_primCursor;
-extern void func_8011C3C8(u32 *, void *);
-extern void func_8011C468(void *, s32, s32, s32, s32);
+extern void AddPrim(u32 *, void *);
+extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
     u8 *dm;
@@ -81,9 +81,9 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
         z -= 0x204;
         if ((u16)z < 0x3FF) {
             w = size;
-            func_8011C468(dm, 0, 1, o->tex->tpage & 0xFF9F, 0);
+            SetDrawMode(dm, 0, 1, o->tex->tpage & 0xFF9F, 0);
             e = ot - z;
-            func_8011C3C8(e, dm);
+            AddPrim(e, dm);
             h = w << 16;
             D_80135D28_primCursor->xy0 = sxy - w - h;
             D_80135D28_primCursor->xy1 = sxy + w - h;
@@ -95,7 +95,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
             D_80135D28_primCursor->uv3 = o->tex->uv3;
             D_80135D28_primCursor->tpage = o->tex->tpage;
             D_80135D28_primCursor->clut = o->tex->clut;
-            func_8011C3C8(e, D_80135D28_primCursor);
+            AddPrim(e, D_80135D28_primCursor);
             D_80135D28_primCursor = (FT4 *)((u8 *)D_80135D28_primCursor + 0x28);
         }
     }

@@ -33,8 +33,8 @@ extern MATRIX D_800F47F0_poseMats[];
 extern SVECTOR D_800F4BF0_boneAngles[];
 extern MATRIX D_800E7980_viewMatrix;
 
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
     MATRIX *m;
@@ -58,11 +58,11 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
         b = mdl->bones;
         D_800F47F0_poseMats[0] = *m;
         for (i = 0; i < n; i++) {
-            func_8002FCE0(&D_800F4BF0_boneAngles[i], &D_800F47F0_poseMats[i + 1]);
+            RotMatrixZYX(&D_800F4BF0_boneAngles[i], &D_800F47F0_poseMats[i + 1]);
             D_800F47F0_poseMats[i + 1].t[0] = b->x;
             D_800F47F0_poseMats[i + 1].t[1] = b->y;
             D_800F47F0_poseMats[i + 1].t[2] = b->z;
-            func_8002FF70(&D_800F47F0_poseMats[b->parent], &D_800F47F0_poseMats[i + 1], &D_800F47F0_poseMats[i + 1]);
+            CompMatrix(&D_800F47F0_poseMats[b->parent], &D_800F47F0_poseMats[i + 1], &D_800F47F0_poseMats[i + 1]);
             b++;
         }
         mdl->rootTransX = D_800F47F0_poseMats[1].t[0];
@@ -71,13 +71,13 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
     }
     if (flags & 1) {
         c = mdl->bones;
-        func_8002FF70(&D_800E7980_viewMatrix, m, m);
+        CompMatrix(&D_800E7980_viewMatrix, m, m);
         for (i = 0; i < n; i++) {
-            func_8002FCE0(&D_800F4BF0_boneAngles[i], &m[i + 1]);
+            RotMatrixZYX(&D_800F4BF0_boneAngles[i], &m[i + 1]);
             m[i + 1].t[0] = c->x;
             m[i + 1].t[1] = c->y;
             m[i + 1].t[2] = c->z;
-            func_8002FF70(&m[c->parent], &m[i + 1], &m[i + 1]);
+            CompMatrix(&m[c->parent], &m[i + 1], &m[i + 1]);
             c++;
         }
     }

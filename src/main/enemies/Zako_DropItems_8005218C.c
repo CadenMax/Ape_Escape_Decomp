@@ -5,7 +5,7 @@ typedef struct Vec8 {
     s16 vx, vy, vz, pad;
 } Vec8;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern s8 D_800AF3E0_zakoDropTables[][4];
 
@@ -17,7 +17,7 @@ void Zako_DropItems_8005218C(Zako *z) {
     s32 end;
     s32 three;
 
-    func_800A3820(&v, 0, 8);
+    memset(&v, 0, 8);
     v.vx = z->posX;
     v.vy = z->posY - 0x32;
     v.vz = z->posZ;

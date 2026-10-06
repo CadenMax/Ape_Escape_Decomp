@@ -36,7 +36,7 @@ typedef struct Item {
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
-extern void func_80030200(s16 *, void *);
+extern void VectorNormalSS(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
@@ -71,7 +71,7 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
             p->posZ += (p->posToZ - p->posZ) / n;
             p->posSteps = --n;
         }
-        func_80030200(&p->dirX, m);
+        VectorNormalSS(&p->dirX, m);
         Matrix_FromDirXZ_80014824(m, p->boneMats);
         p->animFrame++;
         tbl = p->anims;

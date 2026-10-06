@@ -8,7 +8,7 @@ extern u8 D_80144260_mortarMarkRing[];
 extern Boss2Part D_80144460_bossParts[];
 extern u16 D_800AE9D0_rand1;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Camera_Shake_80048A20(s32);
@@ -39,7 +39,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 p->vy = 0;
                 p->x = (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 12;
                 p->z = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4 + 0x6CD;
-                func_800A3820(&markPos, 0, 8);
+                memset(&markPos, 0, 8);
                 markPos.vx = p->x;
                 markPos.vy = -0x3020;
                 markPos.vz = p->z;

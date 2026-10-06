@@ -24,7 +24,7 @@ extern u8 D_800E69D6_camSlingshotAim;
 extern TVBossCtl D_80143EF8_bossCtl;
 
 extern void Camera_FollowStep_80049614(void *, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Slingshot_AimMarker_8004AF98(void *);
 extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
@@ -51,7 +51,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
     v.vx = e->tx - e->px;
     v.vy = 0;
     v.vz = e->tz - e->pz;
-    func_80030200(&v, &v);
+    VectorNormalSS(&v, &v);
     e->cx = e->px - v.vx / 4 * 3;
     e->cy = o->posY - 0x3E8;
     e->cz = e->pz - v.vz / 4 * 3;
@@ -64,7 +64,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         v.vx = -e->px;
         v.vy = 0;
         v.vz = 0x400 - e->pz;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         e->tx = e->px + (v.vx >> 1);
         e->ty = e->py - 0xC8;
         e->tz = e->pz + (v.vz >> 1);
@@ -87,7 +87,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         v.vy = 0;
         v.vx = p->posX - e->px;
         v.vz = p->posZ - e->pz;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         e->tx = p->posX;
         e->ty = e->py - 0xC8;
         e->tz = p->posZ;

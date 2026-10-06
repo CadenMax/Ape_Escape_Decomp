@@ -35,14 +35,14 @@ extern s32 *D_80135D24_boneData;
 extern s16 D_80135D98_bufIdx;
 extern u16 D_8012E354_sinTable[];
 
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(void *);
-extern void func_8011CCD8(void *);
-extern void func_8011C9A8(MATRIX *, void *);
-extern void func_8011C848(MATRIX *, SVECTOR *, VECTOR *);
-extern s32 func_8011CF38(SVECTOR *, s32 *, s32 *, s32 *);
-extern void func_8011C3C8(s32, void *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern void MulMatrix(MATRIX *, void *);
+extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+extern void AddPrim(s32, void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
 void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead) {
@@ -85,10 +85,10 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
     cnt = *pc;
-    func_8011CD18(0x800);
+    SetGeomScreen(0x800);
     out = buf - 1;
     zp = (s16 *)0x1F7FFFFE;
-    func_8011CCF8(0xA0, 0x80);
+    SetGeomOffset(0xA0, 0x80);
     pc++;
     vb = (SVECTOR *)((u8 *)mdl + mdl->vertOfs);
     flag = useAltHead;
@@ -96,13 +96,13 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         for (i = 0; i < cnt; i++) {
             MATRIX *pt = &o->bones[i];
             m = *mat;
-            func_8011C9A8(&m, pt);
-            func_8011C848(mat, (SVECTOR *)pt->t, (VECTOR *)m.t);
+            MulMatrix(&m, pt);
+            ApplyMatrixLV(mat, (SVECTOR *)pt->t, (VECTOR *)m.t);
             m.t[0] += mat->t[0];
             m.t[1] += mat->t[1];
             m.t[2] += mat->t[2];
-            func_8011CCA8(&m);
-            func_8011CCD8(&m);
+            SetRotMatrix(&m);
+            SetTransMatrix(&m);
             n = *(s16 *)pc;
             pc += 5;
             vp = vb;
@@ -130,12 +130,12 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
         q = (u8 *)&o->lowHealthFx[D_80135D98_bufIdx][which];
-        func_8011CCA8(mat);
-        func_8011CCD8(mat);
+        SetRotMatrix(mat);
+        SetTransMatrix(mat);
         sv.vx = o->bones[13].t[0];
         sv.vy = o->bones[13].t[1];
         sv.vz = o->bones[13].t[2];
-        r = func_8011CF38(&sv, (s32 *)&sxy, &pr[0], &pr[0]);
+        r = RotTransPers(&sv, (s32 *)&sxy, &pr[0], &pr[0]);
         d = r;
         if ((s16)r < 0x200) {
             d = 0x200;
@@ -157,11 +157,11 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         ot1 *= 4;
         ot1 -= 0xFFC;
         ot1 = otz - ot1;
-        func_8011C3C8(ot1, &o->lowHealthFxMode[D_80135D98_bufIdx][which]);
-        func_8011C3C8(ot1, q);
+        AddPrim(ot1, &o->lowHealthFxMode[D_80135D98_bufIdx][which]);
+        AddPrim(ot1, q);
     }
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     for (i = (o->id >= 0x14); i < 2; i++) {
         v.vy = 0;
         v.vx = x = o->feet[i].vx;
@@ -202,10 +202,10 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         ot = z * 4;
         ot -= 0xFFC;
         ot = otz - ot;
-        func_8011C3C8(ot, &o->shadowMode[D_80135D98_bufIdx][which * 2 + i]);
+        AddPrim(ot, &o->shadowMode[D_80135D98_bufIdx][which * 2 + i]);
         gte_stsxy(p + 0x20);
         gte_stsxy(p + 0x48);
-        func_8011C3C8(ot, p);
-        func_8011C3C8(ot, p + 0x28);
+        AddPrim(ot, p);
+        AddPrim(ot, p + 0x28);
     }
 }

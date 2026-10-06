@@ -50,8 +50,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkeys_ClearVoiceQueue_80033728(void);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
-extern s32 func_8002E540(s32);
-extern void func_800A3800(char *, s32);
+extern s32 VSync(s32);
+extern void printf(char *, s32);
 extern void DebugMenu_SetupMonCount_80043080(void);
 extern void DebugMenu_SetupMonParams_80043110(s32);
 extern void Monkey_Init_8003A434(s16, s32, s32);
@@ -82,7 +82,7 @@ void Monkeys_InitRoom_800395AC(void) {
     if (D_800A8B38_demoPlaying != 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         D_800B4DD0_monkeyRand = 0;
     } else {
-        D_800B4DD0_monkeyRand = func_8002E540(-1) * 8991;
+        D_800B4DD0_monkeyRand = VSync(-1) * 8991;
     }
     D_800B4DD4_monkeyHeader = (Hdr *)D_800EC410_game.monkeyData;
     D_800B4DB0_monParams = (MonParams *)((u8 *)D_800B4DD4_monkeyHeader + 0x2A);
@@ -97,7 +97,7 @@ void Monkeys_InitRoom_800395AC(void) {
     }
     D_800B4DB4_noMonkeyData = 0;
     if (D_800B4DD4_monkeyHeader->aliveMonkeys >= 5) {
-        func_800A3800(D_800A4A10_strTooManyMonkeys, 4);
+        printf(D_800A4A10_strTooManyMonkeys, 4);
         D_800AEC46_aliveMonkeys = 4;
     } else {
         D_800AEC46_aliveMonkeys = D_800B4DD4_monkeyHeader->aliveMonkeys;

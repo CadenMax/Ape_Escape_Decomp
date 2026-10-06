@@ -22,7 +22,7 @@ typedef struct Struct800558E4 {
 
 extern Player D_800EC2A0_player;
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Struct800558E4 *, s32, s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // No callers: 3D twin of Zako_SeesPlayerFromHome_80056694 - player within searchRadius of home and normalised (player - pos) . dir > minDot (viewAngle = fovDeg degrees)
 s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot) {
@@ -36,7 +36,7 @@ s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot
     d.vx = D_800EC2A0_player.posX - z->posX;
     d.vy = D_800EC2A0_player.posY - (u16) z->posY;
     d.vz = D_800EC2A0_player.posZ - z->posZ;
-    func_80030200(&d, &d);
+    VectorNormalSS(&d, &d);
     dot = (d.vx * z->dirX) + (d.vy * z->dirY) + (d.vz * z->dirZ);
     return minDot < (dot / 4096);
 }

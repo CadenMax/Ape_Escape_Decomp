@@ -40,22 +40,22 @@ typedef struct {
     s32 unk0[24];
 } StructD;
 
-extern void func_801251F4(s32);
-extern void func_8012C4F8(s32);
-extern void func_8012515C(s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void SetDispMask(s32);
 extern void Ski_ClearFrameBuffers_8011EB8C(void);
 extern void *Ski_Decompress_8011E748(void *, s32);
 extern void Ski_LoadTim_8011EC00(void *, s32, s32, s32, s32);
 extern void Ski_Free_8011F244(void *);
-extern void func_80128098(StructA *);
-extern void func_80127FD8(StructA *, s32);
-extern void func_80128008(StructA *, s32);
-extern void func_80128148(StructB *, s32, s32, s32, s32);
-extern void func_80127DF8(StructD *, s32, s32, s32, s32);
-extern void func_80127EB8(StructC *, s32, s32, s32, s32);
-extern void func_80125858(StructD *);
-extern void func_80125A24(StructC *);
-extern void func_8012578C(void *);
+extern void SetSprt(StructA *);
+extern void SetSemiTrans(StructA *, s32);
+extern void SetShadeTex(StructA *, s32);
+extern void SetDrawMode(StructB *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(StructD *, s32, s32, s32, s32);
+extern void SetDefDispEnv(StructC *, s32, s32, s32, s32);
+extern void PutDrawEnv(StructD *);
+extern void PutDispEnv(StructC *);
+extern void DrawPrim(void *);
 
 void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     StructA left;
@@ -72,19 +72,19 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     StructD *f;
     void *tim;
 
-    func_801251F4(0);
-    func_8012C4F8(0);
-    func_8012515C(0);
+    DrawSync(0);
+    VSync(0);
+    SetDispMask(0);
     Ski_ClearFrameBuffers_8011EB8C();
     tim = Ski_Decompress_8011E748(&pack[pack[page] / 4], 0);
     Ski_LoadTim_8011EC00(tim, 0, 0, 0, 0x100);
-    func_801251F4(0);
+    DrawSync(0);
     Ski_Free_8011F244(tim);
 
     a = &left;
-    func_80128098(a);
-    func_80127FD8(a, 0);
-    func_80128008(a, 1);
+    SetSprt(a);
+    SetSemiTrans(a, 0);
+    SetShadeTex(a, 1);
     b = &right;
     a->r0 = 0x80;
     a->g0 = 0x80;
@@ -97,9 +97,9 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     a->v0 = 0;
     a->clut = 0x4000;
 
-    func_80128098(b);
-    func_80127FD8(b, 0);
-    func_80128008(b, 1);
+    SetSprt(b);
+    SetSemiTrans(b, 0);
+    SetShadeTex(b, 1);
     c = &mode0;
     b->r0 = 0x80;
     b->g0 = 0x80;
@@ -112,22 +112,22 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     right.v0 = 0;
     b->clut = 0x4000;
 
-    func_80128148(c, 0, 0, 0x80, 0);
+    SetDrawMode(c, 0, 0, 0x80, 0);
     d = &mode1;
-    func_80128148(d, 0, 0, 0x82, 0);
+    SetDrawMode(d, 0, 0, 0x82, 0);
     f = &drawEnv;
-    func_80127DF8(f, 0, 0x100, 0x140, 0x100);
+    SetDefDrawEnv(f, 0, 0x100, 0x140, 0x100);
     e = &dispEnv;
-    func_80127EB8(e, 0, 0x100, 0x140, 0x100);
+    SetDefDispEnv(e, 0, 0x100, 0x140, 0x100);
     dispEnv.screenY = 0x10;
     dispEnv.screenH = 0x100;
-    func_80125858(f);
-    func_80125A24(e);
-    func_8012578C(c);
-    func_8012578C(a);
-    func_8012578C(d);
-    func_8012578C(b);
-    func_801251F4(0);
-    func_8012C4F8(0);
-    func_8012515C(1);
+    PutDrawEnv(f);
+    PutDispEnv(e);
+    DrawPrim(c);
+    DrawPrim(a);
+    DrawPrim(d);
+    DrawPrim(b);
+    DrawSync(0);
+    VSync(0);
+    SetDispMask(1);
 }

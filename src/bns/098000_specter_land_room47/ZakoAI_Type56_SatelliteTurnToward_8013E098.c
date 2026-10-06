@@ -2,8 +2,8 @@
 #include "amusec1boss.h"
 
 extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern s32 abs(s32);
 
 void ZakoAI_Type56_SatelliteTurnToward_8013E098(Type56Satellite *sat, s16 dx, s16 dz) {
@@ -32,7 +32,7 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Type56Satellite *sat, s16 dx, s1
         }
         step = angle + direction * step + 0x1000;
         angle = step % 0x1000;
-        sat->dir.vx = func_8002FC40(angle);
-        sat->dir.vz = func_8002FB70(angle);
+        sat->dir.vx = rcos(angle);
+        sat->dir.vz = rsin(angle);
     }
 }

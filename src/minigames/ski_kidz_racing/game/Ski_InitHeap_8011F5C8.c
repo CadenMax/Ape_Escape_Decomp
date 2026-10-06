@@ -15,7 +15,7 @@ extern Block *D_801404C0_heapHigh;
 extern Block **D_801404C4_heapHeadPtr;
 extern Str17 D_80100340_cdPrefix[];
 extern Str17 D_80178170_pathBuf[];
-extern void func_80123998(char *, s32);
+extern void strcat(char *, s32);
 
 void Ski_InitHeap_8011F5C8(void) {
     Block *b = (Block *)0x80181000;
@@ -30,6 +30,6 @@ void Ski_InitHeap_8011F5C8(void) {
 
 char *func_8011F5FC(s32 name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
-    func_80123998(D_80178170_pathBuf[0].s, name);
+    strcat(D_80178170_pathBuf[0].s, name);
     return D_80178170_pathBuf[0].s;
 }

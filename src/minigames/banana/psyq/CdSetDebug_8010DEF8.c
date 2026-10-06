@@ -4,7 +4,7 @@ extern s32 D_801176FC_cdDebugLevel;
 extern char *D_80117718_cdComNames[];
 extern char *D_80117798_cdIntrNames[];
 extern char D_80100838_noneStr[];
-extern s32 func_8010EB1C(void);
+extern s32 CD_sync(void);
 
 s32 CdSetDebug_8010DEF8(s32 level) {
     s32 old = D_801176FC_cdDebugLevel;
@@ -33,5 +33,5 @@ char *func_8010DF40(u8 intr) {
 }
 
 s32 func_8010DF74(void) {
-    return func_8010EB1C();
+    return CD_sync();
 }

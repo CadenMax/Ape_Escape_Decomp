@@ -56,14 +56,14 @@ extern MYDRAWENV D_800EC420_gameDb;
 extern Scene *D_8013C4F4_scene;
 extern Q8 D_8013C0C0_clearRect;
 
-extern void func_800A3820(void *, s32, s32);
-extern void func_8002FB10(s32);
-extern void func_8002FAF0(s32, s32);
-extern void func_8002B2A0(MYDRAWENV *, s32, s32, s32, s32);
-extern void func_8002B360(MYDISPENV *, s32, s32, s32, s32);
-extern void func_80031600(s32, s32, s32);
-extern void func_80031620(void *);
-extern void func_800286EC(s32);
+extern void memset(void *, s32, s32);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetDefDrawEnv(MYDRAWENV *, s32, s32, s32, s32);
+extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
+extern void SetBackColor(s32, s32, s32);
+extern void SetColorMatrix(void *);
+extern void DrawSync(s32);
 
 void Cutscene_InitDisplay_80136C2C(void) {
     Marg m;
@@ -76,9 +76,9 @@ void Cutscene_InitDisplay_80136C2C(void) {
     Scratch *sc = (Scratch *)0x1F800000;
 
     q = D_8013C0C0_clearRect;
-    func_800A3820(buf, 0, 0x20);
-    func_8002FB10(0x148);
-    func_8002FAF0(0xC0, 0x80);
+    memset(buf, 0, 0x20);
+    SetGeomScreen(0x148);
+    SetGeomOffset(0xC0, 0x80);
     if (D_8013C4F4_scene->hdr.flags.b.letterbox == 1) {
         m.y = 0x1E;
         m.h = 0x3C;
@@ -87,14 +87,14 @@ void Cutscene_InitDisplay_80136C2C(void) {
         m.y = 0;
     }
     draw0 = &D_800EC420_gameDb;
-    func_8002B2A0(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
-    func_8002B360((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);
+    SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
+    SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);
     draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
     db = (DB *)((u8 *)draw0 - 0x10);
     db[0].draw.ofs[1] = 0;
     db[0].draw.ofs[0] = 0;
-    func_8002B2A0(draw1, 0, m.y + 0x100, 0x180, 0x100 - m.h);
-    func_8002B360((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x180, 0x100);
+    SetDefDrawEnv(draw1, 0, m.y + 0x100, 0x180, 0x100 - m.h);
+    SetDefDispEnv((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x180, 0x100);
     db[1].disp.screen.y = 0x14;
     db[0].disp.screen.y = 0x14;
     db[1].draw.ofs[0] = 0;
@@ -122,12 +122,12 @@ void Cutscene_InitDisplay_80136C2C(void) {
     D_800EC060_roomGrid.backColour.r = 0xFF;
     db[1].draw.isbg = bg;
     db[0].draw.isbg = bg;
-    func_80031600(0xFF, 0xFF, 0xFF);
-    func_80031620(buf);
+    SetBackColor(0xFF, 0xFF, 0xFF);
+    SetColorMatrix(buf);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x2000;
     sc->fogScale = D_800EC060_roomGrid.fogScale;
     sc->fogStart = D_800EC060_roomGrid.fogStart;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
-    func_800286EC(0);
+    DrawSync(0);
 }

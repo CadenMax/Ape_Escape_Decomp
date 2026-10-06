@@ -13,7 +13,7 @@ typedef struct {
 } Prim;
 
 extern s16 D_8013906C_sinTable[];
-extern void func_80127F58(s32, Prim *);
+extern void AddPrim(s32, Prim *);
 
 void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 angle) {
     s16 x;
@@ -46,7 +46,7 @@ void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 angle) {
             p->y2 = y + sn;
             p->x3 = x + sn;
             p->y3 = y + cs;
-            func_80127F58(ot, p);
+            AddPrim(ot, p);
             p++;
             x += 0x38;
         } while (x < 0x15C);

@@ -11,7 +11,7 @@ extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[1];
 
 extern void Anim_DecodeFrame_80014D90();
-extern void func_800315A0();
+extern void ApplyMatrix();
 extern void Matrix_RotateY_80014770();
 extern void Model_BuildBoneMats_80015524();
 extern void Model_ProjectVerts_80016A80();
@@ -40,7 +40,7 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
         sv.vx = D_800EC2A0_player.rootMat.t[0];
         sv.vy = D_800EC2A0_player.rootMat.t[1];
         sv.vz = D_800EC2A0_player.rootMat.t[2];
-        func_800315A0(D_800EC2A0_player.boneMats, &sv, &((MATRIX *)D_800EC2A0_player.boneMats)->t[0]);
+        ApplyMatrix(D_800EC2A0_player.boneMats, &sv, &((MATRIX *)D_800EC2A0_player.boneMats)->t[0]);
     }
     Matrix_RotateY_80014770(0x400, D_800EC2A0_player.boneMats);
     Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);

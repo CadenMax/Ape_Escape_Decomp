@@ -16,7 +16,7 @@ typedef struct {
 } Rect;
 
 extern Game D_800EC410_game;
-extern void func_8002B3A0(u8 *, Rect *, s32, s32);
+extern void SetDrawMove(u8 *, Rect *, s32, s32);
 
 void NewGadget_CopyVramTile_80137D48(s32 tile) {
     u8 *prim = D_800EC410_game.prim;
@@ -28,7 +28,7 @@ void NewGadget_CopyVramTile_80137D48(s32 tile) {
     r.h = 0x40;
     r.x = 0x230;
     r.y = tile * 64 + 0x40;
-    func_8002B3A0(prim, &r, 0x230, 0);
+    SetDrawMove(prim, &r, 0x230, 0);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);

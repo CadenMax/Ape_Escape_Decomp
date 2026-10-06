@@ -56,9 +56,9 @@ extern u16 D_800AE9D2_rand2;
 extern MATRIX D_800E7980_viewMatrix;
 extern Drop D_80141408_snowFlakes[];
 
-extern s32 func_800303E0(s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern s32 SquareRoot0(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Runs through the handler table's update-only trailing entry (init word 0), not a gimmick entry.
 s32 FrozenOcean_DrawSnow_8013F678(void) {
@@ -86,7 +86,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     wz = D_80141B38_snowWind.dz.u;
     sp->cam = D_800EC410_game.cameraEye;
     if ((s16)wx != -3 && (s16)wz != -3) {
-        fall = func_800303E0((s16)wx * (s16)wx + (s16)wz * (s16)wz) * 2;
+        fall = SquareRoot0((s16)wx * (s16)wx + (s16)wz * (s16)wz) * 2;
         if (fall < 0xC) {
             fall = 0xC;
         }
@@ -102,8 +102,8 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     D_80141B38_snowWind.dx.s = -3;
     sp->seed0 = D_800AE9D0_rand1;
     sp->seed1 = D_800AE9D2_rand2;
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     i = 0xE5;
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

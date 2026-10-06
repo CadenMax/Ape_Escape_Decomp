@@ -45,7 +45,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Gadget_SetShown_8007CD6C(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -174,7 +174,7 @@ void MagicPunch_Update_8007A574(void) {
         Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
         sc->m.t[1] = 0x20;
-        func_8002FF70(&D_800F4810_poseMat1, mm, mm);
+        CompMatrix(&D_800F4810_poseMat1, mm, mm);
         MagicPunch_Draw_8007CB40(mm, D_800F51E6_punchReach, 1);
     } else {
         MagicPunch_Draw_8007CB40(&D_800F4810_poseMat1, D_800F51E6_punchReach, 1);

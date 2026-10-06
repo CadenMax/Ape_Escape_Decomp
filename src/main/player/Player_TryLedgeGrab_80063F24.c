@@ -24,7 +24,7 @@ extern Game D_800EC410_game;
 extern s16 D_800EC300_playerDir;
 extern s16 D_800EC304_playerDirZ;
 
-extern void func_80030200(SVECTOR *a, SVECTOR *b);
+extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
 extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern s32 Collision_QuerySurface_80078CFC(s32 a, Box *b, SVECTOR *c);
@@ -67,7 +67,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     } else {
         dir.vz = 0;
     }
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
 
     if (D_800EC2A0_player.moveY <= 0) {
         return;

@@ -52,8 +52,8 @@ typedef struct Struct932A8 {
 extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 
-extern void func_8002FCE0(Vec8 *, void *);
-extern void func_80030200(Vec8 *, Vec8 *);
+extern void RotMatrixZYX(Vec8 *, void *);
+extern void VectorNormalSS(Vec8 *, Vec8 *);
 extern u32 Math_PointToLineXZ_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -81,7 +81,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
     v.vz = 0;
     v.vx = 0;
     v.vy = bar->angle;
-    func_8002FCE0(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
+    RotMatrixZYX(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
 
     if (D_800B4E24_roomModels[bar->model].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
@@ -102,7 +102,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
         v.vx = D_800EC2A0_player.posX - hit.x;
         v.vy = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->model].posY;
         v.vz = D_800EC2A0_player.posZ - hit.z;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->unk18 = v;

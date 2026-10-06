@@ -18,7 +18,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type04_SmashEffect_8013D040(Zako *);
 extern void ZakoAI_Type04_AddHitSphereRaised_8013D208(Zako *, s32);
 extern void ZakoAI_Type04_AddHitSphere_8013D1B8(Zako *);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -62,7 +62,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
             z->anim = 7;
             z->animFrame = ((SubD *)z->animTable)->anim7Start;
             ZakoAI_Type04_AddHitSphereRaised_8013D208(z, 0x78);
-            func_800A3820(&pos, 0, 8);
+            memset(&pos, 0, 8);
             pos.vx = z->posX + (s16) z->dir.vx / 6;
             pos.vy = z->posY - 0x100;
             pos.vz = z->posZ + (s16) z->dir.vz / 6;

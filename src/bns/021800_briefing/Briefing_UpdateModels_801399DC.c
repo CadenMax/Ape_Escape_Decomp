@@ -45,7 +45,7 @@ extern u8 D_8013B090_script[];
 extern s32 D_800EA120_vertWork;
 extern s32 D_800E9D40_boneMat1;
 extern u8 *D_800B4E24_roomModels;
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern void Briefing_ClampVertsY_80139F18(s32, s32, s32);
 extern void Model_DrawWireframe_8001C938(void *, s32 *, Item *);
 extern void Briefing_CopySplitRow_80139E44(s32);
@@ -55,7 +55,7 @@ extern void RoomModel_Draw_80017F1C(void *, s32 *, void *, s32);
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
-extern void func_80030200(s16 *, void *);
+extern void VectorNormalSS(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
@@ -91,7 +91,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             p->posZ += (p->posToZ - p->posZ) / n;
             p->posSteps = --n;
         }
-        func_80030200(&p->dirX, m);
+        VectorNormalSS(&p->dirX, m);
         Matrix_FromDirXZ_80014824(m, p->boneMats);
         p->animFrame++;
         tbl = p->anims;
@@ -110,9 +110,9 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
                 continue;
             }
             if (D_8013B9D8_textCursor.pc == (u16 *)D_8013B090_script) {
-                k = func_8002FB70(D_800EC410_game.frame << 4) / 80 + 0x96;
+                k = rsin(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
-                k = func_8002FB70(D_800EC410_game.frame << 4) / 50 + 0x8C;
+                k = rsin(D_800EC410_game.frame << 4) / 50 + 0x8C;
             }
             Briefing_ClampVertsY_80139F18(1, p->model->vertCount, k);
             Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120_vertWork, p);

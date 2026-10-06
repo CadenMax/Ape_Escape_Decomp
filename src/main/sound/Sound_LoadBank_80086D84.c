@@ -31,7 +31,7 @@ extern void Snd_SetReverbType_800A2110(s32);
 extern void Snd_SetReverbDepth_800A21D4(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Snd_SetBankSEVolume_800A2720(s16, s16);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Sound_OpenBGM_80087460(void);
 extern void Sound_StartBGM_80087534(void);
 
@@ -66,7 +66,7 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
     }
     if (bank == 2) {
         Sound_StopAllSE_800A350C(1);
-        func_8002E540(0);
+        VSync(0);
         ov = (Overlay *)0x80146000;
         D_800BF730_sound.bank[1] = -1;
         D_800BF730_sound.bank[2] = -1;

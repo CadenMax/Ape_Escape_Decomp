@@ -15,10 +15,10 @@ typedef struct {
     u8 r0, g0, b0;
 } DrawEnv;
 
-extern s32 func_80111D24(void);
+extern s32 GetVideoMode(void);
 
 DrawEnv *SetDefDrawEnv_80108400(DrawEnv *env, s32 x, s32 y, s32 w, s32 h) {
-    s32 mode = func_80111D24();
+    s32 mode = GetVideoMode();
     env->clip.x = x;
     env->clip.y = y;
     env->clip.w = w;

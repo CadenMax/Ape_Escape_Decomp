@@ -42,10 +42,10 @@ extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
 extern FinalGetDebris D_801429C0_floorDebris[];
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void FinalGet_FloorDebrisUpdate_801409D4(void) {
     Scratch *sp = (Scratch *)0x1F800000;
@@ -114,13 +114,13 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             sp->rot.vx = (p->life << 7) & 0xFFF;
             sp->rot.vy = (p->life << 7) & 0xFFF;
             sp->rot.vz = (p->life << 7) & 0xFFF;
-            func_8002FCE0(&sp->rot, &sp->m);
+            RotMatrixZYX(&sp->rot, &sp->m);
             sp->m.t[0] = p->x;
             sp->m.t[1] = p->y;
             sp->m.t[2] = p->z;
-            func_8002FF70(&sp->base, &sp->m, &sp->m);
-            func_8002FB20(&sp->m);
-            func_8002FB50(&sp->m);
+            CompMatrix(&sp->base, &sp->m, &sp->m);
+            SetRotMatrix(&sp->m);
+            SetTransMatrix(&sp->m);
             gte_ldv3c(&sp->tri[i & 3]);
             gte_rtpt();
             gte_stsxy3c(sp->sxy);

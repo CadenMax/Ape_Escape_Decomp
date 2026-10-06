@@ -2,7 +2,7 @@
 #include "galaxymonkey.h"
 
 extern GalaxyPlayer D_8013FC48_playersPl[2];
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 
 void GalaxyMonkey_ReadSticks_80138A24(void) {
     s32 i;
@@ -30,7 +30,7 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
         v.vx = (s8)p->stick[2];
         v.vz = 0;
         v.vy = (s8)p->stick[3];
-        m = func_80030200(&v, &p->moveDir) / 128;
+        m = VectorNormalSS(&v, &p->moveDir) / 128;
         m = (m < 0x15) ? 0 : m - 0x15;
         m = (m * 127) / 106;
         m = (m > 0x7F) ? 0x7F : m;
@@ -40,7 +40,7 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
         v.vx = (s8)p->stick[0];
         v.vz = 0;
         v.vy = (s8)p->stick[1];
-        m = func_80030200(&v, &p->aimDir) / 128;
+        m = VectorNormalSS(&v, &p->aimDir) / 128;
         m = (m < 0x15) ? 0 : m - 0x15;
         m = (m * 127) / 106;
         m = (m > 0x7F) ? 0x7F : m;

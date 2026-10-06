@@ -96,40 +96,40 @@ extern void Ski_Fatal_8011F598();
 extern s32 Ski_Decompress_8011E748(s32 *, s32);
 extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern s32 Ski_Alloc_8011F054(s32);
-extern void func_801251F4(s32);
+extern void DrawSync(s32);
 extern void Ski_Free_8011F244(s32);
-extern void func_80128098(Spr *);
-extern void func_80127FD8(void *, s32);
-extern void func_80128008(Spr *, s32);
-extern void func_801280B8(Tile *);
-extern void func_80128148(Mode *, s32, s32, s32, s32);
-extern s32 func_80127EF8(s32, s32, s32, s32);
+extern void SetSprt(Spr *);
+extern void SetSemiTrans(void *, s32);
+extern void SetShadeTex(Spr *, s32);
+extern void SetTile(Tile *);
+extern void SetDrawMode(Mode *, s32, s32, s32, s32);
+extern s32 GetTPage(s32, s32, s32, s32);
 extern void Ski_InitMenuBackground_80104C60(s32);
-extern void func_8012C4F8(s32);
-extern void func_8012515C(s32);
+extern void VSync(s32);
+extern void SetDispMask(s32);
 extern void Ski_ResetOTs_80123760(void);
 extern void Ski_UpdatePads_8011F930(void);
 extern void Ski_StartFrame_8011FADC(s32);
 extern void Ski_DrawMenuBackground_80105118(void);
-extern void func_80127F58(u8 *, void *);
-extern void func_80127DF8(DrawEnv *, s32, s32, s32, s32);
-extern void func_80126040(void *, DrawEnv *);
-extern void func_80128CD8(SVECTOR *, MATRIX *);
-extern void func_801289B8(MATRIX *);
-extern void func_801289E8(MATRIX *);
-extern void func_80128A28(s32);
-extern void func_80128A08(s32, s32);
-extern void func_80125618(u8 *, s32);
+extern void AddPrim(u8 *, void *);
+extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
+extern void SetDrawEnv(void *, DrawEnv *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void ClearOTag(u8 *, s32);
 extern s32 Ski_DrawCoursePreview_801051E8(u8 *, s32 *, s32, s32, s32);
-extern void func_80127F98(u8 *, u8 *, u8 *);
+extern void AddPrims(u8 *, u8 *, u8 *);
 extern u8 *Ski_FormatTime_8010198C(u8 *);
 extern s16 Ski_CompareTime_8011ED9C(u8 *, u8 *);
 extern void Ski_PlaySE_8011F2E0(s32);
 
 static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
-    func_80128098(s);
-    func_80127FD8(s, 0);
-    func_80128008(s, 1);
+    SetSprt(s);
+    SetSemiTrans(s, 0);
+    SetShadeTex(s, 1);
     s->r = 0x80;
     s->g = 0x80;
     s->b = 0x80;
@@ -146,7 +146,7 @@ static inline void drawicon(Spr *s, s16 x, s16 y, s16 m) {
     s16 k = D_801404D0_courseRanks[m] & 7;
     if (k < 3) {
         setspr(s, x, y, 0x28, 0x20, k * 0x28 + 0x80, 0xC0, k + 0x78E0);
-        func_80127F58(D_801403A4_curOt + 0x10F8, s);
+        AddPrim(D_801403A4_curOt + 0x10F8, s);
     }
 }
 
@@ -185,7 +185,7 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
             p->x = x;
             p->y = y;
             p->v = (t & 0x70) >> 1;
-            func_80127F58(ot, p);
+            AddPrim(ot, p);
         }
         x += 8;
     }
@@ -259,7 +259,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
             ma[i - 1] = D_801403E6_timTpage;
             mb[i - 1] = D_801403D4_timClut;
         }
-        func_801251F4(0);
+        DrawSync(0);
         Ski_Free_8011F244((s32)p);
     }
     model = (s32 *)Ski_Decompress_8011E748((s32 *)((u8 *)D_8014038C_courseSelectPack + *D_8014038C_courseSelectPack), 0);
@@ -275,8 +275,8 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
     }
     for (i = 0; i < 2; i++) {
         setspr(&sa[i], 0xCE, 0x10, 0x68, 0x30, 0x60, 0x90, 0x7958);
-        func_801280B8(&tb[i]);
-        func_80127FD8(&tb[i], 1);
+        SetTile(&tb[i]);
+        SetSemiTrans(&tb[i], 1);
         tb[i].x = 0xD4;
         tb[i].y = 0x16;
         tb[i].w = 0x68;
@@ -284,31 +284,31 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         (&tb[i])->g = 0x40;
         (&tb[i])->r = 0;
         (&tb[i])->b = 0x20;
-        func_80128148(&mc[i], 0, 0, (u16)func_80127EF8(1, 0, 0x280, 0), 0);
+        SetDrawMode(&mc[i], 0, 0, (u16)GetTPage(1, 0, 0x280, 0), 0);
         setspr(&sd[i], 0xCC, 0x50, 0x42, 0xC, 0, 0xB8, 0x78D9);
         se[i] = sd[i];
-        func_80127FD8(&se[i], 1);
+        SetSemiTrans(&se[i], 1);
         se[i].clut = 0x78DC;
         setspr(&sf[i], 0xCC, 0x50, 0x2A, 0xC, 0x42, 0xB8, 0x78D9);
         sg[i] = sf[i];
-        func_80127FD8(&sg[i], 1);
+        SetSemiTrans(&sg[i], 1);
         sg[i].clut = 0x78DC;
         setspr(&sh[i], 0xCC, 0x50, 0x2A, 0xC, 0x70, 0xB8, 0x78D9);
         si[i] = sh[i];
-        func_80127FD8(&si[i], 1);
+        SetSemiTrans(&si[i], 1);
         si[i].clut = 0x78DC;
         setspr(&sj[i], 0xCC, 0x60, 0x70, 0x10, 0x70, 0xD0, 0x78D8);
         sk[i] = sj[i];
-        func_80127FD8(&sk[i], 1);
+        SetSemiTrans(&sk[i], 1);
         sk[i].clut = 0x78DC;
-        func_80128148(&mm[i], 0, 0, (u16)func_80127EF8(0, 2, 0x280, 0), 0);
-        func_80128148(&mn[i], 0, 0, (u16)func_80127EF8(0, 0, 0x180, 0), 0);
+        SetDrawMode(&mm[i], 0, 0, (u16)GetTPage(0, 2, 0x280, 0), 0);
+        SetDrawMode(&mn[i], 0, 0, (u16)GetTPage(0, 0, 0x180, 0), 0);
     }
     Ski_InitMenuBackground_80104C60(0);
     scroll = 0;
     timer = 0;
-    func_8012C4F8(0);
-    func_8012515C(1);
+    VSync(0);
+    SetDispMask(1);
     Ski_ResetOTs_80123760();
     rot.vx = rot.vy = rot.vz = 0;
     D_80140394_padHeld = -1;
@@ -316,9 +316,9 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         Ski_DrawMenuBackground_80105118();
-        func_80127F58(D_801403A4_curOt + 4, &sa[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &tb[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &mc[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sa[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &tb[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &mc[D_801403D0_bufIdx]);
         v = abs(scroll) - 8;
         if (v <= 0) {
             sd[D_801403D0_bufIdx].x = 0xCC;
@@ -360,15 +360,15 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         sf[D_801403D0_bufIdx].v = sg[D_801403D0_bufIdx].v = cur * 12 + 0xB8;
         sh[D_801403D0_bufIdx].v = si[D_801403D0_bufIdx].v = cur < 2 ? 0xB8 : 0xC4;
         sj[D_801403D0_bufIdx].v = sk[D_801403D0_bufIdx].v = (cur << 4) - 0x30;
-        func_80127F58(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &sf[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &sg[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &sh[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &si[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &sj[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &sk[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 4, &mm[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sf[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sg[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sh[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &si[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sj[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &sk[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 4, &mm[D_801403D0_bufIdx]);
         rot.vy += 8;
         if (scroll >= 0) {
             h2 = D_801384B4_menuScrollCurve[scroll];
@@ -390,9 +390,9 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                     x = 0x100;
                 }
                 ya[j] -= (s16)t;
-                func_80127DF8(&env, 0x18, ((D_801403D0_bufIdx ^ 1) << 8) + (s16)t, 0xA0, x - (s16)t);
+                SetDefDrawEnv(&env, 0x18, ((D_801403D0_bufIdx ^ 1) << 8) + (s16)t, 0xA0, x - (s16)t);
                 env.isbg = 0;
-                func_80126040(&pb[D_801403D0_bufIdx][j], &env);
+                SetDrawEnv(&pb[D_801403D0_bufIdx][j], &env);
                 pg = &pc[D_801403D0_bufIdx][j];
                 pg->len[3] = 8;
                 pg->rgbc0 = 0x38000000;
@@ -420,18 +420,18 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         }
 
         rot.vx = 0x200;
-        func_80128CD8(&rot, &D_80142C08_viewMatrix);
-        func_801289B8(&D_80142C08_viewMatrix);
-        func_801289E8(&D_80142C08_viewMatrix);
-        func_80128A28(0x1C0);
-        func_80128A08(0x50, ya[0] + 0x3C);
+        RotMatrix(&rot, &D_80142C08_viewMatrix);
+        SetRotMatrix(&D_80142C08_viewMatrix);
+        SetTransMatrix(&D_80142C08_viewMatrix);
+        SetGeomScreen(0x1C0);
+        SetGeomOffset(0x50, ya[0] + 0x3C);
         w = wb[D_801403D0_bufIdx][0];
         m = (cur + idx + 2) % 3;
-        func_80125618(w, 0x100);
+        ClearOTag(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
-        func_80127F98(D_801403A4_curOt + 0x1070, w, w + 0x3FC);
-        func_80127F58(D_801403A4_curOt + 0x1070, &pc[D_801403D0_bufIdx][0]);
-        func_80127F58(D_801403A4_curOt + 0x1070, &pb[D_801403D0_bufIdx][0]);
+        AddPrims(D_801403A4_curOt + 0x1070, w, w + 0x3FC);
+        AddPrim(D_801403A4_curOt + 0x1070, &pc[D_801403D0_bufIdx][0]);
+        AddPrim(D_801403A4_curOt + 0x1070, &pb[D_801403D0_bufIdx][0]);
         if (flags & 1) {
             drawicon(&sl[0][D_801403D0_bufIdx], 0x1C, yb[0] + 0x4C, m);
         }
@@ -445,41 +445,41 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         } else {
             rot.vx = 0x200 - (D_80140408_rightStickY + D_8014040A_rightStickYP2) * 2;
         }
-        func_80128CD8(&rot, &D_80142C08_viewMatrix);
-        func_801289B8(&D_80142C08_viewMatrix);
-        func_801289E8(&D_80142C08_viewMatrix);
-        func_80128A28(0x1C0);
-        func_80128A08(0x50, ya[1] + 0x3C);
+        RotMatrix(&rot, &D_80142C08_viewMatrix);
+        SetRotMatrix(&D_80142C08_viewMatrix);
+        SetTransMatrix(&D_80142C08_viewMatrix);
+        SetGeomScreen(0x1C0);
+        SetGeomOffset(0x50, ya[1] + 0x3C);
         w = wb[D_801403D0_bufIdx][1];
         m = (cur + idx + 3) % 3;
-        func_80125618(w, 0x100);
+        ClearOTag(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
-        func_80127F98(D_801403A4_curOt + 0x106C, w, w + 0x3FC);
-        func_80127F58(D_801403A4_curOt + 0x106C, &pc[D_801403D0_bufIdx][1]);
-        func_80127F58(D_801403A4_curOt + 0x106C, &pb[D_801403D0_bufIdx][1]);
+        AddPrims(D_801403A4_curOt + 0x106C, w, w + 0x3FC);
+        AddPrim(D_801403A4_curOt + 0x106C, &pc[D_801403D0_bufIdx][1]);
+        AddPrim(D_801403A4_curOt + 0x106C, &pb[D_801403D0_bufIdx][1]);
         if (flags & 1) {
             drawicon(&sl[1][D_801403D0_bufIdx], 0x1C, yb[1] + 0x4C, m);
         }
 
         rot.vx = 0x200;
-        func_80128CD8(&rot, &D_80142C08_viewMatrix);
-        func_801289B8(&D_80142C08_viewMatrix);
-        func_801289E8(&D_80142C08_viewMatrix);
-        func_80128A28(0x1C0);
-        func_80128A08(0x50, ya[2] + 0x3C);
+        RotMatrix(&rot, &D_80142C08_viewMatrix);
+        SetRotMatrix(&D_80142C08_viewMatrix);
+        SetTransMatrix(&D_80142C08_viewMatrix);
+        SetGeomScreen(0x1C0);
+        SetGeomOffset(0x50, ya[2] + 0x3C);
         w = wb[D_801403D0_bufIdx][2];
         m = (cur + idx + 4) % 3;
-        func_80125618(w, 0x100);
+        ClearOTag(w, 0x100);
         r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
-        func_80127F98(D_801403A4_curOt + 0x1068, w, w + 0x3FC);
-        func_80127F58(D_801403A4_curOt + 0x1068, &pc[D_801403D0_bufIdx][2]);
-        func_80127F58(D_801403A4_curOt + 0x1068, &pb[D_801403D0_bufIdx][2]);
+        AddPrims(D_801403A4_curOt + 0x1068, w, w + 0x3FC);
+        AddPrim(D_801403A4_curOt + 0x1068, &pc[D_801403D0_bufIdx][2]);
+        AddPrim(D_801403A4_curOt + 0x1068, &pb[D_801403D0_bufIdx][2]);
         if (flags & 1) {
             drawicon(&sl[2][D_801403D0_bufIdx], 0x1C, yb[2] + 0x4C, m);
         }
-        func_80126040(&pa[D_801403D0_bufIdx], &D_80179C80_drawEnvs[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 0x1074, &pa[D_801403D0_bufIdx]);
-        func_80127F58(D_801403A4_curOt + 0x10F8, &mn[D_801403D0_bufIdx]);
+        SetDrawEnv(&pa[D_801403D0_bufIdx], &D_80179C80_drawEnvs[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x1074, &pa[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x10F8, &mn[D_801403D0_bufIdx]);
         if (r - buf >= 0x4E00) {
             Ski_Fatal_8011F598();
         }
@@ -494,7 +494,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18_record2Times[cur]), D_80140366_textClut + 5);
             }
         }
-        func_80127F58(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
         if (timer == 0) {
             if (D_80140434_padPressed & 0x860) {
                 timer = 1;
@@ -530,7 +530,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         }
     }
     Ski_StartFrame_8011FADC(0);
-    func_801251F4(0);
+    DrawSync(0);
     Ski_Free_8011F0D4(buf0);
     Ski_Free_8011F244((s32)model);
     if (cur >= 0) {

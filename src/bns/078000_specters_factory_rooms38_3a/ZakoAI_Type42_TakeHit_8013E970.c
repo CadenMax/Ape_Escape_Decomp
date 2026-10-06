@@ -11,7 +11,7 @@ typedef struct Sub88 {
 
 extern Player D_800EC2A0_player;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern s32 ZakoAI_Type42_CheckValidHit_8013E864(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -24,7 +24,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
     SVECTOR v;
 
     if (e->state != 5 && e->state != 2 && ZakoAI_Type42_CheckValidHit_8013E864() != 0) {
-        func_800A3820(&v, 0, 8);
+        memset(&v, 0, 8);
         v.vx = e->posX;
         v.vy = e->posY;
         v.vz = e->posZ;

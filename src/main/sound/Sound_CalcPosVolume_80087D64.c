@@ -3,8 +3,8 @@
 
 extern Game D_800EC410_game;
 extern SVECTOR D_800BF748_soundListener;
-extern s32 func_800303E0(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern s32 SquareRoot0(s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
     SVECTOR v;
@@ -22,7 +22,7 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
     dx = D_800BF748_soundListener.vx - pos->vx;
     dy = D_800BF748_soundListener.vy - pos->vy;
     dz = D_800BF748_soundListener.vz - pos->vz;
-    dist = func_800303E0(dx * dx + dy * dy + dz * dz);
+    dist = SquareRoot0(dx * dx + dy * dy + dz * dz);
     if (range < dist) {
         return 0;
     }
@@ -38,11 +38,11 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         v.vx = pos->vx - eye.vx;
         v.vy = 0;
         v.vz = pos->vz - eye.vz;
-        func_80030200(&v, &srcDir);
+        VectorNormalSS(&v, &srcDir);
         v.vy = 0;
         v.vx = D_800EC410_game.cameraAt.vx - eye.vx;
         v.vz = D_800EC410_game.cameraAt.vz - eye.vz;
-        func_80030200(&v, &viewDir);
+        VectorNormalSS(&v, &viewDir);
         c = -viewDir.vz * srcDir.vx + viewDir.vx * srcDir.vz;
         if (c > 0) {
             c >>= 12;

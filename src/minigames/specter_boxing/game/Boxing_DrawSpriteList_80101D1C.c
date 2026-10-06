@@ -4,8 +4,8 @@
 extern Sprt *D_80135D28_primCursor;
 extern u16 D_80135EA0_textures[];
 extern u8 *D_80135D50_hudOt;
-extern void func_8011C3C8(u8 *, Sprt *);
-extern void func_8011C468(Sprt *, s32, s32, s32, s32);
+extern void AddPrim(u8 *, Sprt *);
+extern void SetDrawMode(Sprt *, s32, s32, s32, s32);
 
 void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
     u16 *t;
@@ -49,10 +49,10 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
             rec += 7;
         }
         D_80135D28_primCursor->clut = t[1];
-        func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+        AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
         D_80135D28_primCursor++;
-        func_8011C468(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
-        func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+        SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
+        AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
         D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
     }
 }

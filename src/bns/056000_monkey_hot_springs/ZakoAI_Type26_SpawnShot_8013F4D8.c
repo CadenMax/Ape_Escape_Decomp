@@ -16,8 +16,8 @@ typedef struct Ent {
 
 extern ZakoType26Shot D_801412E0_type26Shots[];
 extern s32 ZakoAI_Type26_FindFreeShot_8013F49C(void);
-extern s16 func_8002FC40(s16);
-extern s16 func_8002FB70(s16);
+extern s16 rcos(s16);
+extern s16 rsin(s16);
 extern void Obj_PlaySE_80055424(Ent *, s32);
 
 void ZakoAI_Type26_SpawnShot_8013F4D8(Ent *z, s32 height, s16 dist) {
@@ -29,8 +29,8 @@ void ZakoAI_Type26_SpawnShot_8013F4D8(Ent *z, s32 height, s16 dist) {
     idx = ZakoAI_Type26_FindFreeShot_8013F49C();
     if (idx != -1) {
         shot = &D_801412E0_type26Shots[idx];
-        cosA = func_8002FC40(z->heading);
-        sinA = func_8002FB70(z->heading);
+        cosA = rcos(z->heading);
+        sinA = rsin(z->heading);
         shot->x = z->posX + ((cosA * dist) >> 12);
         shot->y = z->posY - height;
         shot->z = z->posZ + ((sinA * dist) >> 12);

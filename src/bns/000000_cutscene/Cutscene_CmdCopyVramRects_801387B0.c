@@ -17,7 +17,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern s32 D_8013C5A0_copyVramFrame;
 extern u8 *D_8013C5B0_copyVramOt;
-extern void func_8002B3A0(u8 *, Rect *, s32, s32);
+extern void SetDrawMove(u8 *, Rect *, s32, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -35,7 +35,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, Arg *args) {
         D_8013C5B0_copyVramOt = (u8 *)&D_800EC410_game.db[f].ot[0xFFF];
     }
     if (args->frame.w != 0) {
-        func_8002B3A0(prim, &args->frame, 0x370, 0x40);
+        SetDrawMove(prim, &args->frame, 0x370, 0x40);
         addp(D_8013C5B0_copyVramOt, prim);
         D_8013C5B0_copyVramOt = prim;
         prim += 0x18;
@@ -46,7 +46,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, Arg *args) {
     r.y = args->r0.y - ofs;
     r.w = args->r0.w;
     r.h = args->r0.h;
-    func_8002B3A0(prim, &r, args->u0, args->v0);
+    SetDrawMove(prim, &r, args->u0, args->v0);
     addp(D_8013C5B0_copyVramOt, prim);
     D_8013C5B0_copyVramOt = prim;
     prim += 0x18;
@@ -56,7 +56,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, Arg *args) {
     r.y = args->r1.y - ofs;
     r.w = args->r1.w;
     r.h = args->r1.h;
-    func_8002B3A0(prim, &r, args->u1, args->v1);
+    SetDrawMove(prim, &r, args->u1, args->v1);
     addp(D_8013C5B0_copyVramOt, prim);
     D_8013C5B0_copyVramOt = prim;
     prim += 0x18;

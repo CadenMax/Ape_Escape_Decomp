@@ -25,8 +25,8 @@ extern CdManager D_800E3950_cd;
 extern void Cd_StopXA_8001231C(void);
 extern void Cd_Flush_80012964(s32);
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, s32 arg1);
-extern s32 func_80025D84(Struct10 *arg0);
-extern void func_80025C80(s32 arg0, Struct10 *arg1);
+extern s32 CdPosToInt(Struct10 *arg0);
+extern void CdIntToPos(s32 arg0, Struct10 *arg1);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
 s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
@@ -38,7 +38,7 @@ s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
         Cd_Flush_80012964(0);
     }
     Cd_FilePos_80012C0C(&pos, file);
-    func_80025C80(func_80025D84(&pos) + sector, &pos);
+    CdIntToPos(CdPosToInt(&pos) + sector, &pos);
     req.pos = pos.pos;
     req.dest = dst;
     req.sectors = count;

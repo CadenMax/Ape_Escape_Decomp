@@ -32,7 +32,7 @@ extern s16 D_8012E354_sinTable[];
 extern s32 D_8012CEE4_sparkSpreadMatrixA[];
 extern s32 D_8012CF04_sparkSpreadMatrixB[];
 extern s32 Boxing_Rand_80111D38(void);
-extern void func_8011CB08(void *, SVECTOR *, void *);
+extern void ApplyMatrixSV(void *, SVECTOR *, void *);
 
 static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
     Part *p;
@@ -97,7 +97,7 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CEE4_sparkSpreadMatrixA, &v, &p->vx);
+    ApplyMatrixSV(D_8012CEE4_sparkSpreadMatrixA, &v, &p->vx);
     if (n < 0x60) {
         return;
     }
@@ -105,5 +105,5 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
-    func_8011CB08(D_8012CF04_sparkSpreadMatrixB, &v, &p->vx);
+    ApplyMatrixSV(D_8012CF04_sparkSpreadMatrixB, &v, &p->vx);
 }

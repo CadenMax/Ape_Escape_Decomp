@@ -44,11 +44,11 @@ extern s32 GalaxyMonkey_GameOver_8013E754(void);
 extern void GalaxyMonkey_ResetGameOver_8013E738(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 GalaxyMonkey_PauseMenu_801390D8(void);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 
 extern GalaxyBody D_8013FDB0_ships[2];
@@ -126,16 +126,16 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_UpdateMessage_80138150();
         GalaxyMonkey_DrawScorePopups_80138300();
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
-    func_800286EC(0);
-    func_8002E540(0);
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    DrawSync(0);
+    VSync(0);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
 }

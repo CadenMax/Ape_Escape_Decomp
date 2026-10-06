@@ -15,7 +15,7 @@ extern u8 D_800A630C_strSndErrorOn[];
 extern s32 Sound_PlayedThisFrame_80088680(s16);
 extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
-extern void func_800A3800(void *, s32, s32, s32);
+extern void printf(void *, s32, s32, s32);
 
 // Starts sound effect `id` from the SE table D_800B2DC8_seTable and returns the voice
 // it got (or -1 / 0 when it cannot play). Evidence: the Sound Test
@@ -44,7 +44,7 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     temp = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
     p->handle = temp;
     if (temp < 0) {
-        func_800A3800(D_800A630C_strSndErrorOn, id, p->prog, p->key);
+        printf(D_800A630C_strSndErrorOn, id, p->prog, p->key);
     }
     return p->handle;
 }

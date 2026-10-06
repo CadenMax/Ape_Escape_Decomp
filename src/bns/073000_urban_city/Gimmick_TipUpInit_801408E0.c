@@ -19,7 +19,7 @@ typedef struct Entity {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void func_8002FCE0(SVECTOR *g, s32 arg1);
+extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
 
 s32 Gimmick_TipUpInit_801408E0(Entity *g) {
     SVECTOR rot;
@@ -40,7 +40,7 @@ s32 Gimmick_TipUpInit_801408E0(Entity *g) {
         rot.vx = rot.vy = 0;
         rot.vz = -g->angle;
         if (g->model >= 0) {
-            func_8002FCE0(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
+            RotMatrixZYX(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
         }
     } else {
         g->state = 4;

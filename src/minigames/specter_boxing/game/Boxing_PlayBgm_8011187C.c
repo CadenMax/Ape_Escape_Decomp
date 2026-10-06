@@ -13,7 +13,7 @@ extern u16 D_80135DCC_bgmVolume;
 extern Hdr *D_80135DBC_sndHeaders;
 extern void Snd_StopSeq_80128820(s32, s32);
 extern s16 Snd_CloseSeq_80127BF4(s32);
-extern void func_801209D8(s32);
+extern void VSync(s32);
 extern s16 Snd_OpenSeq_801279C0(s32, u8 *);
 extern void Snd_PlaySeq_80128780(s32);
 extern s16 Snd_SetSeqVolume_801280E0(s32, s32);
@@ -24,7 +24,7 @@ void Boxing_PlayBgm_8011187C(s16 idx) {
     if (D_80135DC0_bgmSeq >= 0) {
         Snd_StopSeq_80128820(D_80135DC0_bgmSeq, 0);
         while (Snd_CloseSeq_80127BF4(D_80135DC0_bgmSeq) < 0) {
-            func_801209D8(0);
+            VSync(0);
         }
     }
     D_80135DCC_bgmVolume = 0x1C00;
@@ -37,7 +37,7 @@ void Boxing_PlayBgm_8011187C(s16 idx) {
         } while (r < 0);
         Snd_PlaySeq_80128780(r);
         while (Snd_SetSeqVolume_801280E0(D_80135DC0_bgmSeq, (s16)D_80135DCC_bgmVolume >> 7) < 0) {
-            func_801209D8(0);
+            VSync(0);
         }
     } else {
         D_80135DC0_bgmSeq = -1;

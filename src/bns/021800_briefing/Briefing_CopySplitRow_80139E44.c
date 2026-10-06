@@ -8,7 +8,7 @@ typedef struct {
 } Rect;
 
 extern Game D_800EC410_game;
-extern void func_8002B3A0(void *, Rect *, s32, s32);
+extern void SetDrawMove(void *, Rect *, s32, s32);
 void Briefing_CopySplitRow_80139E44(s32 row) {
     s32 y;
     Game *g = &D_800EC410_game;
@@ -25,13 +25,13 @@ void Briefing_CopySplitRow_80139E44(s32 row) {
     rect.y = y;
     rect.w = 0x80;
     rect.h = 1;
-    func_8002B3A0(p, &rect, 0x200, 0);
+    SetDrawMove(p, &rect, 0x200, 0);
     o = &ot[0xFFE];
     addp(o, p);
     p += 24;
     rect.x = 0x200;
     rect.y = 0;
-    func_8002B3A0(p, &rect, 0x18, y);
+    SetDrawMove(p, &rect, 0x18, y);
     addp(ot, p);
     p += 24;
     g->prim = p;

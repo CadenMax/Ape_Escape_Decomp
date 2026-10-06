@@ -26,26 +26,26 @@ typedef struct {
 
 extern Unk4078 D_800EC420_gameDb[2];
 
-extern void func_8002FAF0(s32, s32);
-extern void func_8002B2A0(void *, s32, s32, s32, s32);
-extern void func_8002B360(void *, s32, s32, s32, s32);
-extern void func_80028654(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
+extern void SetDefDispEnv(void *, s32, s32, s32, s32);
+extern void SetDispMask(s32);
 
 s32 Gfx_InitBuffers_8005D00C(void) {
     UnkHdr *hdr;
     Unk4078 *p0;
     Unk4078 *p1;
 
-    func_8002FAF0(0xC0, 0x80);
+    SetGeomOffset(0xC0, 0x80);
 
     p0 = &D_800EC420_gameDb[0];
     p1 = &D_800EC420_gameDb[1];
     hdr = (UnkHdr *)((u8 *)p0 - 0x10);
 
-    func_8002B2A0(p0, 0, 0, 0x180, 0x100);
-    func_8002B2A0(p1, 0, 0x100, 0x180, 0x100);
-    func_8002B360(p0->disp, 0, 0x100, 0x180, 0x100);
-    func_8002B360(p1->disp, 0, 0, 0x180, 0x100);
+    SetDefDrawEnv(p0, 0, 0, 0x180, 0x100);
+    SetDefDrawEnv(p1, 0, 0x100, 0x180, 0x100);
+    SetDefDispEnv(p0->disp, 0, 0x100, 0x180, 0x100);
+    SetDefDispEnv(p1->disp, 0, 0, 0x180, 0x100);
 
     hdr->subs[0].dtd = hdr->subs[1].dtd = 1;
     hdr->subs[0].screenX = hdr->subs[1].screenX = 4;
@@ -61,6 +61,6 @@ s32 Gfx_InitBuffers_8005D00C(void) {
     p1->r0 = 0;
     p1->g0 = 0;
     p1->b0 = 0;
-    func_80028654(1);
+    SetDispMask(1);
     return 0;
 }

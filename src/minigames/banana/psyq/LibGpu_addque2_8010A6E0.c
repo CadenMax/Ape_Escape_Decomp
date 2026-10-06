@@ -26,8 +26,8 @@ extern volatile Que D_80118E58_gpuQueue[];
 extern void LibGpu_set_alarm_8010AE7C(void);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_8010A990(void);
-extern s32 func_8011133C(s32);
-extern void func_80111220(s32, void (*)(void));
+extern s32 SetIntrMask(s32);
+extern void DMACallback(s32, void (*)(void));
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2114: runs a GPU command now or queues it in the 64-entry command queue.
 s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {
@@ -41,7 +41,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
         }
         func_8010A990();
     }
-    D_80116578_i_mask_save = func_8011133C(0);
+    D_80116578_i_mask_save = SetIntrMask(0);
     s = &D_80116448_gpuEnv;
     s->unk8 = 1;
     if (s->intr == 0 ||
@@ -49,10 +49,10 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
         while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
         exec(param, mode);
-        func_8011133C(D_80116578_i_mask_save);
+        SetIntrMask(D_80116578_i_mask_save);
         return 0;
     }
-    func_80111220(2, func_8010A990);
+    DMACallback(2, func_8010A990);
     if (n) {
         for (i = 0; i < n / 4; i++) {
             volatile u32 *d = D_80118E58_gpuQueue[D_80116570_queueIn].param;
@@ -65,7 +65,7 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     D_80118E58_gpuQueue[D_80116570_queueIn].mode = mode;
     D_80118E58_gpuQueue[D_80116570_queueIn].exec = exec;
     D_80116570_queueIn = (D_80116570_queueIn + 1) & 0x3F;
-    func_8011133C(D_80116578_i_mask_save);
+    SetIntrMask(D_80116578_i_mask_save);
     func_8010A990();
     return (D_80116570_queueIn - D_80116574_queueOut) & 0x3F;
 }

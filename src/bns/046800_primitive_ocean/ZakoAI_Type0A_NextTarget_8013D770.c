@@ -8,8 +8,8 @@ typedef struct AnimFrame {
     s16 unk6;
 } AnimFrame;
 
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void ZakoAI_Type0A_NextTarget_8013D770(Zako *e) {
     AnimFrame *frame;
@@ -24,6 +24,6 @@ void ZakoAI_Type0A_NextTarget_8013D770(Zako *e) {
     }
 
     angle = (e->heading + 0x100) % 0x1000;
-    e->unkBC = e->homeX + ((func_8002FC40(angle) * e->areaRadius) >> 12);
-    e->unkC0 = e->homeZ + ((func_8002FB70(angle) * e->areaRadius) >> 12);
+    e->unkBC = e->homeX + ((rcos(angle) * e->areaRadius) >> 12);
+    e->unkC0 = e->homeZ + ((rsin(angle) * e->areaRadius) >> 12);
 }

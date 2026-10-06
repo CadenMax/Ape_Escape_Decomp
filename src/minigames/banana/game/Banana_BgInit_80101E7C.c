@@ -25,8 +25,8 @@ extern u8 D_80118CC0_bgTimName[];
 extern u8 D_80100050_bgBackName[];
 extern u8 D_8010005C_bgSideName[];
 extern void Banana_LoadTimFile_80101B8C(void *, s32, s32, s32, s32, s32);
-extern void func_8010D830(void *, s32);
-extern void func_8010D860(void *, s32);
+extern void SetSemiTrans(void *, s32);
+extern void SetShadeTex(void *, s32);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \
@@ -106,8 +106,8 @@ void Banana_BgInit_80101E7C(Obj *o) {
             p = (FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
             ((u8 *)p)[3] = 9;
             p->code = 0x2C;
-            func_8010D830(p, 0);
-            func_8010D860(p, 0);
+            SetSemiTrans(p, 0);
+            SetShadeTex(p, 0);
             p->r0 = 0x80;
             p->g0 = 0x80;
             p->b0 = 0x80;

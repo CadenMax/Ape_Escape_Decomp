@@ -20,7 +20,7 @@ extern void Monkey_StartRandomInPlace_80036404(void);
 extern void Monkey_PushNode_800350A0(s16);
 extern void Monkey_EnterNode_80040DB0(s16);
 extern void Monkey_SetEdge_8003B694(s16, s16);
-extern void func_800A3800(u8 *, s16);
+extern void printf(u8 *, s16);
 
 // Picks the current monkey's next navigation node toward (force, arg1); its path
 // is kept in +0xF2[6]. A failure prints "select node failed(%d)".
@@ -110,7 +110,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
     if (arg1 != 0 && flag == 0) {
-        func_800A3800(D_800A4A7C_strSelectNodeFailed, oldNode);
+        printf(D_800A4A7C_strSelectNodeFailed, oldNode);
     }
     return ret;
 }

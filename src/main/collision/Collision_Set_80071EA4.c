@@ -7,7 +7,7 @@ typedef struct Unk800B21B0 {
 } Unk800B21B0;
 
 extern CollisionNode *Collision_AllocNode_8007203C(void);
-extern s32 func_800A3800(char *, s32);
+extern s32 printf(char *, s32);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern char D_800A5E00_strCollisionSetError[];
 extern Unk800B21B0 D_800B21B0_rcCarEngineSe;
@@ -24,7 +24,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
 
     node = Collision_AllocNode_8007203C();
     if (node == 0) {
-        func_800A3800(D_800A5E00_strCollisionSetError, bodyType);
+        printf(D_800A5E00_strCollisionSetError, bodyType);
         return -1;
     }
 

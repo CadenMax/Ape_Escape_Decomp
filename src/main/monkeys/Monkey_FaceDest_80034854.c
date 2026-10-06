@@ -6,7 +6,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_UpdateToDest_800347F8(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_InNodeAnim_80033C00(void);
-extern void func_80030200(s16 *a, s16 *b);
+extern void VectorNormalSS(s16 *a, s16 *b);
 
 void Monkey_FaceDest_80034854(void) {
     Monkey *p;
@@ -30,5 +30,5 @@ void Monkey_FaceDest_80034854(void) {
     p->dir.vy = 0;
     p->dir.vx = p->toDest.vx;
     p->dir.vz = p->toDest.vz;
-    func_80030200(&p->dir.vx, &p->dir.vx);
+    VectorNormalSS(&p->dir.vx, &p->dir.vx);
 }

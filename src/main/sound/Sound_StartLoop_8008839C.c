@@ -27,7 +27,7 @@ extern char D_800A6320_strSndErrorOnLoop[];
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
 extern s16 Snd_PlaySEEx_800A3298(s16, s16, s16, s16, s32, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
-extern void func_800A3800();
+extern void printf();
 
 // Starts a looping sound and returns its handle (error text: "Sound Loop Table
 // Get Error ADD"). Monkey_Draw uses it for sound 0x602D; Sound_StopLoop ends it.
@@ -46,7 +46,7 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
     if (tbl[p->bank] >= 0) {
         obj = Sound_AllocLoopSlot_800882A8();
         if (obj == 0) {
-            func_800A3800(D_800A635C_strSndLoopGetErrorAdd, idx);
+            printf(D_800A635C_strSndLoopGetErrorAdd, idx);
             return -1;
         }
         if (quietStart == 0) {
@@ -61,7 +61,7 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
             obj->playing = 1;
             return handle;
         }
-        func_800A3800(D_800A6320_strSndErrorOnLoop, idx, D_800B2DC8_seTable[idx].prog, D_800B2DC8_seTable[idx].key);
+        printf(D_800A6320_strSndErrorOnLoop, idx, D_800B2DC8_seTable[idx].prog, D_800B2DC8_seTable[idx].key);
     }
     return -1;
 }

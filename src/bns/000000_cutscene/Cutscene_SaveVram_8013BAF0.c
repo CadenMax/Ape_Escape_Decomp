@@ -3,8 +3,8 @@
 
 extern s32 D_8013C850_savedVramRectCount;
 extern CutRect D_8013C820_savedVramRects[];
-extern void func_800289F8(CutRect *, u32 *);
-extern void func_80028998(CutRect *, u32 *);
+extern void StoreImage(CutRect *, u32 *);
+extern void LoadImage(CutRect *, u32 *);
 
 void Cutscene_SaveVram_8013BAF0(s32 restore) {
     u32 *p = (u32 *)0x80196000;
@@ -14,14 +14,14 @@ void Cutscene_SaveVram_8013BAF0(s32 restore) {
     if (restore == 0) {
         i = 0;
         do {
-            func_800289F8(&D_8013C820_savedVramRects[i], p);
+            StoreImage(&D_8013C820_savedVramRects[i], p);
             p += D_8013C820_savedVramRects[i].w * D_8013C820_savedVramRects[i].h / 2;
             i++;
         } while (i < D_8013C850_savedVramRectCount);
     } else {
         i = 0;
         do {
-            func_80028998(&D_8013C820_savedVramRects[i], p);
+            LoadImage(&D_8013C820_savedVramRects[i], p);
             p += D_8013C820_savedVramRects[i].w * D_8013C820_savedVramRects[i].h / 2;
             i++;
         } while (i < D_8013C850_savedVramRectCount);

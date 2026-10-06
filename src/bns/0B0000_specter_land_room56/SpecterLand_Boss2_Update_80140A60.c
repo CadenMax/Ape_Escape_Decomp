@@ -46,7 +46,7 @@ extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
 extern void SpecterLand_Boss2_SpawnZap_8013E4D0(SVECTOR *, SVECTOR *);
 extern void SpecterLand_Boss2_LaunchMortar_8013F0A4(Boss2Part *);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void SpecterLand_Boss2_DetachPart_8013F78C(Boss2Part *, s16, s16, s16);
 extern void SpecterLand_Boss2_BindPartModel_8013D000(s32, Boss2Part *, u8 *);
@@ -55,9 +55,9 @@ extern void SpecterLand_Boss2_AdvanceAnim_80140738(void);
 extern void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Items_Drop_80083B78(s32, SVECTOR *, s32, s32);
-extern void func_80030BF0(SVECTOR *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Hit *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 extern void Collision_Remove_80072078(s32 *);
@@ -312,7 +312,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
             Effect_SpawnGlow_8006EDD8(&s18, 0, 0x3E8, 0);
             SpecterLand_Boss2_SpawnShardBurst_8013D4A4(&s18);
             Camera_Shake_80048A20(1);
-            func_800A3820(&s28, 0, 8);
+            memset(&s28, 0, 8);
             s28.vx = D_800EC2A0_player.posX - s18.vx;
             s28.vy = D_800EC2A0_player.posY - s18.vy;
             s28.vz = D_800EC2A0_player.posZ - s18.vz;
@@ -346,7 +346,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
             Effect_Spawn_80069918(0x109, &s28);
             Camera_Shake_80048A20(2);
             SpecterLand_Boss2_RumbleStrong_8013D9DC();
-            func_800A3820(&s38, 0, 8);
+            memset(&s38, 0, 8);
             s38.vx = D_800EC2A0_player.posX - s28.vx;
             s38.vy = D_800EC2A0_player.posY - s28.vy;
             s38.vz = D_800EC2A0_player.posZ - s28.vz;
@@ -413,10 +413,10 @@ void SpecterLand_Boss2_Update_80140A60(void) {
             v->vx = 0xB;
             v->vy = 0;
             v->vz = 0;
-            func_80030BF0(v, (MATRIX *)(v + 1));
-            func_800300D0((MATRIX *)(v + 1), &o->dir, &o->dir);
+            RotMatrix(v, (MATRIX *)(v + 1));
+            ApplyMatrixSV((MATRIX *)(v + 1), &o->dir, &o->dir);
             pv = &o->dir;
-            func_80030200(pv, pv);
+            VectorNormalSS(pv, pv);
             o->fallFrames++;
         }
         if (o->attach == 1) {
@@ -459,7 +459,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                     Sound_PlaySE_800878D0(0x60);
                     SpecterLand_Boss2_RumbleStrong_8013D9DC();
                 } else {
-                    func_800A3820(&s28, 0, 8);
+                    memset(&s28, 0, 8);
                     s28.vx = o->tip.vx;
                     s28.vy = o->tip.vy;
                     s28.vz = o->tip.vz;
@@ -471,7 +471,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                     Effect_SpawnGlow_8006EDD8(&s20, 0, 0x300, 0);
                     SpecterLand_Boss2_SpawnShardBurst_8013D4A4(&s20);
                     Camera_Shake_80048A20(1);
-                    func_800A3820(&s30, 0, 8);
+                    memset(&s30, 0, 8);
                     s30.vx = D_800EC2A0_player.posX - s20.vx;
                     s30.vy = D_800EC2A0_player.posY - s20.vy;
                     s30.vz = D_800EC2A0_player.posZ - s20.vz;

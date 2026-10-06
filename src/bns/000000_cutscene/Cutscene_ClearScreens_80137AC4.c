@@ -7,9 +7,9 @@ typedef struct {
     s16 h;
 } Rect16;
 
-extern void func_80028870(Rect16 *rect, s32 r, s32 g, s32 b);
-extern void func_800286EC(s32 arg0);
-extern void func_8002E540(s32 arg0);
+extern void ClearImage(Rect16 *rect, s32 r, s32 g, s32 b);
+extern void DrawSync(s32 arg0);
+extern void VSync(s32 arg0);
 
 void Cutscene_ClearScreens_80137AC4(void) {
     Rect16 rect;
@@ -18,10 +18,10 @@ void Cutscene_ClearScreens_80137AC4(void) {
     rect.y = 0;
     rect.w = 0x180;
     rect.h = 0x100;
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
     rect.y = 0x100;
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
-    func_8002E540(0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    VSync(0);
 }

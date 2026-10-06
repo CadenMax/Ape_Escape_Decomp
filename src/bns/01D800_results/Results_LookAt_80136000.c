@@ -2,12 +2,12 @@
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern void func_800301D0(VECTOR *, VECTOR *);
-extern s32 func_800303E0(s32);
-extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern s32 SquareRoot0(s32);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800305D0(MATRIX *, VECTOR *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
 
 void Results_LookAt_80136000(SVECTOR *eye, SVECTOR *target) {
     VECTOR dir;
@@ -27,13 +27,13 @@ void Results_LookAt_80136000(SVECTOR *eye, SVECTOR *target) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
-    func_800301D0(&dir, &unit);
+    VectorNormal(&dir, &unit);
     nx = -unit.vx;
     nz = unit.vz;
     dir.vy = target->vy - eye->vy;
-    func_800301D0(&dir, &unit);
+    VectorNormal(&dir, &unit);
     ny = unit.vy;
-    r = func_800303E0(unit.vz * unit.vz + unit.vx * unit.vx);
+    r = SquareRoot0(unit.vz * unit.vz + unit.vx * unit.vx);
 
     D_800E7980_viewMatrix.m[0][0] = nz;
     D_800E7980_viewMatrix.m[0][1] = 0;
@@ -45,13 +45,13 @@ void Results_LookAt_80136000(SVECTOR *eye, SVECTOR *target) {
     D_800E7980_viewMatrix.m[2][1] = ny;
     D_800E7980_viewMatrix.m[2][2] = (r * nz) >> 12;
 
-    func_80030470(&D_800E7980_viewMatrix, (VECTOR *)&D_800E7980_viewMatrix.t[0], (VECTOR *)&D_800E7980_viewMatrix.t[0]);
-    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    ApplyMatrixLV(&D_800E7980_viewMatrix, (VECTOR *)&D_800E7980_viewMatrix.t[0], (VECTOR *)&D_800E7980_viewMatrix.t[0]);
+    CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 
     Matrix_Identity_8004639C(&scaleMtx);
     scale.vx = 0x2000;
     scale.vy = 0x2000;
     scale.vz = 0x2000;
-    func_800305D0(&scaleMtx, &scale);
-    func_8002FF70(&scaleMtx, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    ScaleMatrixL(&scaleMtx, &scale);
+    CompMatrix(&scaleMtx, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

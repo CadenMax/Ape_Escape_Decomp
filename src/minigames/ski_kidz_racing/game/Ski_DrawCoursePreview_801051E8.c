@@ -20,10 +20,10 @@ typedef struct {
     u16 pad3;
 } PGT4;
 
-extern s32 func_80128C48(SVECTOR *, s32 *, s32 *, s32 *);
-extern void func_80128058(PGT4 *);
-extern s32 func_80128CA8(s32, s32, s32);
-extern void func_80127F58(u32 *, PGT4 *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+extern void SetPolyGT4(PGT4 *);
+extern s32 NormalClip(s32, s32, s32);
+extern void AddPrim(u32 *, PGT4 *);
 
 PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s16 clut) {
     s32 pf[2];
@@ -47,7 +47,7 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
     zp = z;
     vp = v + 1;
     for (k = 0; k < 0x100; k++) {
-        d = func_80128C48(vp++, scr++, &pf[0], &pf[1]) - 0x180;
+        d = RotTransPers(vp++, scr++, &pf[0], &pf[1]) - 0x180;
         *zp = d;
         if (d < 0 || d >= 0xFF) {
             s16 t;
@@ -65,12 +65,12 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
         v1 = ((j + 1) * (h - 1)) / 15;
         for (i = 0; i < 15; i++) {
             if (!(vp[0].pad & 0x8000)) {
-                func_80128058(pk);
+                SetPolyGT4(pk);
                 pk->xy0 = scr[0];
                 pk->xy1 = scr[1];
                 pk->xy2 = scr[16];
                 pk->xy3 = scr[17];
-                if (func_80128CA8(scr[0], scr[1], scr[16]) >= 0) {
+                if (NormalClip(scr[0], scr[1], scr[16]) >= 0) {
                     pk->r0 = pk->g0 = pk->b0 = (vp[0].pad & 0x7F) + 0x60;
                     pk->r1 = pk->g1 = pk->b1 = (vp[1].pad & 0x7F) + 0x60;
                     pk->r2 = pk->g2 = pk->b2 = (vp[16].pad & 0x7F) + 0x60;
@@ -87,7 +87,7 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
                 pk->u1 = pk->u3 = ((i + 1) * (w - 1)) / 15;
                 pk->v0 = pk->v1 = v0;
                 pk->v2 = pk->v3 = v1;
-                func_80127F58(ot + (0xFE - *zp), pk);
+                AddPrim(ot + (0xFE - *zp), pk);
                 pk++;
             }
             zp++;

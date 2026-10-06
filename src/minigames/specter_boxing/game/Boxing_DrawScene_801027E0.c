@@ -60,15 +60,15 @@ extern u8 D_8012C8B4_countDigitGlyphs[];
 extern u16 D_80135EA0_textures[];
 
 extern void Boxing_DrawBoxer_80101620(Boxer *, s16, MATRIX *, s32, u16, u16);
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(void *);
-extern void func_8011CCD8(void *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
-extern void func_8011C3C8(u8 *, void *);
-extern void func_8011C758(MATRIX *, MATRIX *);
-extern void func_8011C9A8(MATRIX *, MATRIX *);
-extern void func_8011C848(MATRIX *, SVECTOR *, VECTOR *);
+extern void AddPrim(u8 *, void *);
+extern void MatrixNormal(MATRIX *, MATRIX *);
+extern void MulMatrix(MATRIX *, MATRIX *);
+extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
 extern void Boxing_DrawConfetti_80104434(MATRIX *, s32);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
@@ -83,10 +83,10 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
     s16 *z;
     s16 n;
 
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
@@ -113,10 +113,10 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     s16 n;
     s32 bias;
 
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
     bias = (s16)depthBias; bias -= 0x800;
@@ -183,7 +183,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 break;
             }
         }
-        func_8011C3C8(D_80135D50_hudOt, D_8012C46C_clearTiles[D_80135D98_bufIdx]);
+        AddPrim(D_80135D50_hudOt, D_8012C46C_clearTiles[D_80135D98_bufIdx]);
         break;
     case 1:
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
@@ -214,10 +214,10 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             for (i = 0; i < 9; i++) {
                 (&p.m[0][0])[i] -= (&D_80146380_boxers[0].bones[0].m[0][0])[i] >> 1;
             }
-            func_8011C758(&p, &p);
+            MatrixNormal(&p, &p);
             m = D_801360E0_camMatrix;
-            func_8011C9A8(&m, &p);
-            func_8011C848(&D_801360E0_camMatrix, (SVECTOR *)p.t, (VECTOR *)m.t);
+            MulMatrix(&m, &p);
+            ApplyMatrixLV(&D_801360E0_camMatrix, (SVECTOR *)p.t, (VECTOR *)m.t);
             m.t[0] += D_801360E0_camMatrix.t[0];
             m.t[1] += D_801360E0_camMatrix.t[1];
             m.t[2] += D_801360E0_camMatrix.t[2];
@@ -263,7 +263,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 D_80135D28_primCursor->y2 = D_80135D28_primCursor->y3 = (((y + h) * k) >> 4) + 0x80;
                 D_80135D28_primCursor->clut = D_80135EA0_textures[0x69];
                 D_80135D28_primCursor->tpage = D_80135EA0_textures[0x68];
-                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
             }
         }

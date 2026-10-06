@@ -106,17 +106,17 @@ extern void Pad_Update_80013254(s32);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, void *);
 extern void Ot_SkipEmptyRuns_8001F3C0(u32 *);
-extern void func_800286EC(s32);
-extern void func_80028C84(void *);
-extern void func_80028CE0(void *);
-extern void func_80028D50(void *);
-extern void func_80028F1C(void *);
-extern void func_80029478(void *, Rect *);
-extern void func_8002B3A0(void *, Rect *, s32, s32);
-extern void func_8002B430(void *, s32, s32, s32);
-extern void func_8002E540(s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
+extern void DrawSync(s32);
+extern void DrawPrim(void *);
+extern void DrawOTag(void *);
+extern void PutDrawEnv(void *);
+extern void PutDispEnv(void *);
+extern void SetDrawArea(void *, Rect *);
+extern void SetDrawMove(void *, Rect *, s32, s32);
+extern void SetDrawTPage(void *, s32, s32, s32);
+extern void VSync(s32);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Game_UpdateExit_8005D8C0(void);
 extern void Gfx_SwapBuffers_8005DF78(void);
@@ -180,8 +180,8 @@ void DebugMenu_Run_8007D590(void) {
     r.y = cy;
     r.w = 0x17F;
     r.h = 0xFF;
-    func_8002B3A0(D_800EC410_game.prim, &r, 0, dy);
-    func_80028C84(D_800EC410_game.prim);
+    SetDrawMove(D_800EC410_game.prim, &r, 0, dy);
+    DrawPrim(D_800EC410_game.prim);
     D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
     while (1) {
         Pad_Update_80013254(0);
@@ -214,10 +214,10 @@ void DebugMenu_Run_8007D590(void) {
                 r.y = 0;
                 r.w = 0x180;
                 r.h = 0x200;
-                func_80029478(D_800EC410_game.prim, &r);
+                SetDrawArea(D_800EC410_game.prim, &r);
                 ADDP(0xFFE);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0xC;
-                func_8002B430(D_800EC410_game.prim, 0, 1, 0x1C);
+                SetDrawTPage(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFFD);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
                 y = win->y + (cy == D_800EC410_game.db[1].draw.clip.y ? 0x100 : -0x100);
@@ -333,7 +333,7 @@ void DebugMenu_Run_8007D590(void) {
                     r.y = cy + (win->y + b);
                     r.w = 0x12;
                     r.h = 0x12;
-                    func_8002B3A0(D_800EC410_game.prim, &r, win->x + win->w / 2 + a,
+                    SetDrawMove(D_800EC410_game.prim, &r, win->x + win->w / 2 + a,
                                   win->y + b + dy);
                     ADDP(0xFF8);
                     D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
@@ -352,7 +352,7 @@ void DebugMenu_Run_8007D590(void) {
                 r.y = win->y + cy;
                 r.w = win->w;
                 r.h = win->openH;
-                func_8002B3A0(D_800EC410_game.prim, &r, win->x, win->y + dy);
+                SetDrawMove(D_800EC410_game.prim, &r, win->x, win->y + dy);
                 ADDP(0xFFA);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
                 for (j = 0; j < win->itemCount; j++) {
@@ -375,7 +375,7 @@ void DebugMenu_Run_8007D590(void) {
             q = win->openH * 96 / win->h;
             a = q - 0x76;
             if (win->x + win->w / 2 + a > 0) {
-                func_8002B430(D_800EC410_game.prim, 0, 1, 0x1C);
+                SetDrawTPage(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFF7);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
                 SP->len = 4;
@@ -399,14 +399,14 @@ void DebugMenu_Run_8007D590(void) {
             r.y = win->cursorY + cy - 1;
             r.w = win->w;
             r.h = 10;
-            func_8002B3A0(D_800EC410_game.prim, &r, win->x, win->cursorY + dy - 1);
+            SetDrawMove(D_800EC410_game.prim, &r, win->x, win->cursorY + dy - 1);
             ADDP(0xFF0);
             D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
             r.x = win->cursorX - 0xC;
             r.y = win->cursorY + cy - 0xD;
             r.w = 0x18;
             r.h = 0x1A;
-            func_8002B3A0(D_800EC410_game.prim, &r, win->cursorX - 0xC, win->cursorY + dy - 0xD);
+            SetDrawMove(D_800EC410_game.prim, &r, win->cursorX - 0xC, win->cursorY + dy - 0xD);
             ADDP(0xFF0);
             D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
             for (j = 0; j < win->itemCount; j++) {
@@ -563,12 +563,12 @@ void DebugMenu_Run_8007D590(void) {
                 sv.vx = (sv.vx + 0xF00) % 0x1000;
                 sv.vy = ((win->frame * 3) << 12) / 360 % 0x1000;
                 sv.vz = 0;
-                func_8002FCE0(&sv, &m);
+                RotMatrixZYX(&sv, &m);
                 m.t[0] = win->cursorX - 0xC0;
                 m.t[1] = win->cursorY - 0x7E;
                 m.t[2] = 0x180;
                 vv.vx = vv.vy = vv.vz = win->cursorScale;
-                func_80030E80(&m, &vv);
+                ScaleMatrix(&m, &vv);
                 Model_ProjectRigid_800161E0(D_800F4D10_itemModel2, &m, D_800E7DC0_projVerts);
                 Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10_itemModel2);
             }
@@ -597,11 +597,11 @@ void DebugMenu_Run_8007D590(void) {
             }
         }
         Ot_SkipEmptyRuns_8001F3C0(D_800EC410_game.db[D_800EC410_game.bufIdx].ot);
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028D50(&D_800EC410_game.db[idx ^ 1].draw);
-        func_80028F1C(&D_800EC410_game.db[idx].disp);
-        func_80028CE0(D_800EC410_game.ot + 0xFFF);
+        DrawSync(0);
+        VSync(0);
+        PutDrawEnv(&D_800EC410_game.db[idx ^ 1].draw);
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        DrawOTag(D_800EC410_game.ot + 0xFFF);
     }
     D_800BF020_debugWindowCount = 0;
     D_800BF022_debugFocusWindow = 0;

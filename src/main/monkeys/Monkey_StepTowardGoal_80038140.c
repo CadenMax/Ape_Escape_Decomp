@@ -22,7 +22,7 @@ extern s32 Monkey_IgnoreTargetDir_80032F44(void);
 extern s32 Monkey_InRoom29_35_43_800339AC(void);
 extern s32 Monkey_RoomConeAngle_80037D8C(void);
 extern s32 Monkey_AvoidConeAngle_80037E0C(void);
-extern s32 func_8002FC40(s32);
+extern s32 rcos(s32);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_MarkBlockedLinks_80038074(s16);
 
@@ -44,13 +44,13 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
         return Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount);
     }
     if (Monkey_IgnoreTargetDir_80032F44() != 0) {
-        speed = func_8002FC40(0);
+        speed = rcos(0);
     } else if (Monkey_InRoom29_35_43_800339AC()) {
-        speed = func_8002FC40(Monkey_RoomConeAngle_80037D8C());
+        speed = rcos(Monkey_RoomConeAngle_80037D8C());
     } else if ((D_800B4DC8_curMonkey->flags.w >> 26) & 1) {
-        speed = func_8002FC40(0x38);
+        speed = rcos(0x38);
     } else {
-        speed = func_8002FC40(Monkey_AvoidConeAngle_80037E0C());
+        speed = rcos(Monkey_AvoidConeAngle_80037E0C());
     }
     if (Monkey_IsSwimming_80033C20()) {
         speed <<= 1;

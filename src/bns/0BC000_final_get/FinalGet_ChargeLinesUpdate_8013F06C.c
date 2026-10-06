@@ -21,8 +21,8 @@ extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern FinalGetChargeLine D_801427C0_chargeLines[];
 extern u8 D_80141F88_fxScripts[];
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void Effect_SpawnFrom_8006974C(s32, FinalGetChargeLine *, void *, s32);
 
 void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
@@ -50,8 +50,8 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
             }
         }
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {

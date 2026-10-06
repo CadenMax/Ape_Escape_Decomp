@@ -45,11 +45,11 @@ extern s32 GalaxyMonkey_GameOver_8013E754(void);
 extern void GalaxyMonkey_ResetGameOver_8013E738(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 GalaxyMonkey_PauseMenu_801390D8(void);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 
 extern GalaxyBody D_8013FDB0_ships[2];
@@ -69,7 +69,7 @@ typedef struct {
 extern u8 D_8013EE44_strPause[];
 extern u8 D_8013EE4C_strContinue[];
 extern u8 D_8013EBD4_strExit[];
-extern void func_8002B3A0(u8 *, Rect *, s32, s32);
+extern void SetDrawMove(u8 *, Rect *, s32, s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
 extern void GalaxyMonkey_DrawBox_80139014(s32, s32, s32, s32);
 
@@ -82,11 +82,11 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
     s32 sel;
     u32 pad;
 
-    func_800286EC(0);
-    func_8002E540(0);
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    DrawSync(0);
+    VSync(0);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     sel = 0;
     Gfx_SwapBuffers_8005DF78();
     prim = D_800EC410_game.prim;
@@ -96,19 +96,19 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
     cur = D_800EC410_game.bufIdx;
     if (cur != 0) {
         r.y = 0x100;
-        func_8002B3A0(prim, &r, 0, 0);
+        SetDrawMove(prim, &r, 0, 0);
     } else {
         r.y = 0;
-        func_8002B3A0(prim, &r, 0, 0x100);
+        SetDrawMove(prim, &r, 0, 0x100);
     }
     addp(D_800EC410_game.ot, prim);
     prim += 0x18;
     D_800EC410_game.prim = prim;
-    func_800286EC(0);
-    func_8002E540(1);
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    DrawSync(0);
+    VSync(1);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     Cd_Manage_800125B8();
     while (1) {
         GalaxyMonkey_ReadPads_801360F0();
@@ -129,11 +129,11 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         GalaxyMonkey_DrawText_801383A8(0x90, 0x7C, D_8013EE4C_strContinue, sel == 0 ? 0x808080 : 0x202020);
         GalaxyMonkey_DrawText_801383A8(0xA8, 0x8C, D_8013EBD4_strExit, sel == 1 ? 0x808080 : 0x202020);
         GalaxyMonkey_DrawBox_80139014(0x82, 0x62, 0x7C, 0x3C);
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028F1C(&D_800EC410_game.db[cur].disp);
-        func_80028D50(&D_800EC410_game.db[cur ^ 1].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&D_800EC410_game.db[cur].disp);
+        PutDrawEnv(&D_800EC410_game.db[cur ^ 1].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
     D_8013F420_playState.paused = 0;

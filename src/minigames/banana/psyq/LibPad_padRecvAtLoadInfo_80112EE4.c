@@ -22,7 +22,7 @@ typedef struct Pad {
 } Pad;
 
 extern s32 LibPad_padGetActSize_80113030(Pad *);
-extern void func_80113068(Pad *, u8 *);
+extern void _padLoadActInfo(Pad *, u8 *);
 
 // Psy-Q LIBPAD _padRecvAtLoadInfo (main 0x8002CE30 slot, between _padSendAtLoadInfo and _padGetActSize): stores the actuator info the pad answered.
 s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
@@ -52,7 +52,7 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
             p->state = 2;
         } else {
             p->step = 0xFF;
-            func_80113068(p, p->unk63);
+            _padLoadActInfo(p, p->unk63);
             p->step = 2;
         }
         return 0;

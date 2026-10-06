@@ -19,14 +19,14 @@ extern Unk4410 D_800F4410_gameHi;
 extern Vec3 D_800F4670_cameraEye;
 extern char D_800A4DE4_strCameraScriptError[];
 
-extern void func_800A3800(char *, s32);
+extern void printf(char *, s32);
 extern void CameraScript_Event_8004BA2C(s32);
 extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
 extern void Camera_GetAimDir_8004B8A0(CameraActor *, s32, SVECTOR *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Camera_Free_800472B0(s32);
 extern s32 Camera_ResetFollowToEye_80049534(void);
 
@@ -65,7 +65,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         k = op;
         switch (k) {
         default:
-            func_800A3800(D_800A4DE4_strCameraScriptError, k);
+            printf(D_800A4DE4_strCameraScriptError, k);
             done = 1;
             break;
         case 1:
@@ -124,7 +124,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             d.vy = 0;
             d.vx = D_800F4410_gameHi.cameraEyeX - p10.vx;
             d.vz = D_800F4410_gameHi.cameraEyeZ - p10.vz;
-            func_80030200(&d, &d);
+            VectorNormalSS(&d, &d);
             r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;
             if (o->aim == 0) {
@@ -151,9 +151,9 @@ void CameraScript_Run_8004C338(CameraActor *o) {
                 o->yaw = a;
                 o->dist = n;
             }
-            o->eye.vx = p20.vx + (func_8002FC40(a) * n >> 12);
+            o->eye.vx = p20.vx + (rcos(a) * n >> 12);
             o->eye.vy = p20.vy + *pc;
-            o->eye.vz = p20.vz + (func_8002FB70(a) * n >> 12);
+            o->eye.vz = p20.vz + (rsin(a) * n >> 12);
             o->at = p20;
             pc++;
             break;
@@ -167,10 +167,10 @@ void CameraScript_Run_8004C338(CameraActor *o) {
                 o->dist = n;
             }
             o->yaw = a;
-            o->eye.vx = p30.vx + (func_8002FC40(a) * n >> 12);
+            o->eye.vx = p30.vx + (rcos(a) * n >> 12);
             o->eye.vy = p30.vy + *pc;
             pc++;
-            o->eye.vz = p30.vz + (func_8002FB70(a) * n >> 12);
+            o->eye.vz = p30.vz + (rsin(a) * n >> 12);
             Camera_GetAimPoint_8004B914(o, o->aim, &o->at);
             break;
         case 5:
@@ -200,7 +200,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             p38.vx -= o->eye.vx;
             p38.vy -= o->eye.vy;
             p38.vz -= o->eye.vz;
-            func_80030200(&p38, &p38);
+            VectorNormalSS(&p38, &p38);
             o->ofs = p38;
             a = *pc;
             o->vel.vx = p38.vx * a >> 12;

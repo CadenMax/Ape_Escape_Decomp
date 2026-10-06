@@ -21,7 +21,7 @@ typedef struct Struct800F47F0 {
 } Struct800F47F0;
 
 extern Struct800F47F0 D_800F47F0_poseMats[];
-extern void func_800300D0(Struct800F47F0 *, void *, UnkA *);
+extern void ApplyMatrixSV(Struct800F47F0 *, void *, UnkA *);
 
 void Zako_GetBonePoint_80051640(Zako *z, s32 bone, s32 vert, UnkA *out) {
     Struct800F47F0 *mat;
@@ -33,7 +33,7 @@ void Zako_GetBonePoint_80051640(Zako *z, s32 bone, s32 vert, UnkA *out) {
         out->z = mat->tz;
         return;
     }
-    func_800300D0(mat, z->verts + vert * 8, out);
+    ApplyMatrixSV(mat, z->verts + vert * 8, out);
     out->x += mat->tx;
     out->y += mat->ty;
     out->z += mat->tz;

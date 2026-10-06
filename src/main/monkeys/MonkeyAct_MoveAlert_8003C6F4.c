@@ -30,7 +30,7 @@ extern s32 Monkey_StartEdgeAction_80036CF0(void);
 extern s16 Monkey_PickRunAttack_80037440(void);
 extern void Monkey_ThrowRunning_800342BC(s16);
 extern s32 Monkey_LostSightLimit_80033020(void);
-extern void func_800300D0(s16 *, s16 *, s16 *);
+extern void ApplyMatrixSV(s16 *, s16 *, s16 *);
 
 void MonkeyAct_MoveAlert_8003C6F4(void) {
     Monkey *p;
@@ -99,7 +99,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
         } else {
             p = D_800B4DC8_curMonkey;
             if (p->turnSteps > 0 && D_800B4DB0_monParams[p->id].speed2 != 0) {
-                func_800300D0((s16 *)&p->mat, (s16 *)&p->dir, (s16 *)&p->dir);
+                ApplyMatrixSV((s16 *)&p->mat, (s16 *)&p->dir, (s16 *)&p->dir);
                 D_800B4DC8_curMonkey->turnSteps--;
             }
         }

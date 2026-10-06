@@ -40,7 +40,7 @@ extern u8 D_800BF3B8_dropTable;
 extern u8 D_800B29E0_levelDropTable[];
 
 extern s32 Level_FirstRoom_8009772C(s32);
-extern void func_800A3800(char *);
+extern void printf(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
 
@@ -75,7 +75,7 @@ void Items_SpawnRoom_80083540(void) {
     *(u8 *)h = 0x78;
     idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
-        func_800A3800(D_800A6240_strItemSightOverflow);
+        printf(D_800A6240_strItemSightOverflow);
         idx = 0;
     }
     bits = D_800BF378_itemsCollected[idx];

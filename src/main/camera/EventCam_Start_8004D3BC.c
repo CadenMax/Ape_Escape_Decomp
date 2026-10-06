@@ -5,7 +5,7 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern EventCam D_800B8D80_eventCam;
 extern u8 D_800A4E90_strIllegalEventCam[];
 
-extern void func_800A3800(u8 *);
+extern void printf(u8 *);
 extern void EventCam_Load_8004D154(s32);
 extern void StageClock_Stop_8005DD58(void);
 
@@ -14,7 +14,7 @@ extern void StageClock_Stop_8005DD58(void);
 // Event cameras run camera scripts (CameraScript_Run), which can end a stage.
 void EventCam_Start_8004D3BC(s32 id) {
     if (id >= (s32)D_800E6990_cameraCtl.eventCamCount) {
-        func_800A3800(D_800A4E90_strIllegalEventCam);
+        printf(D_800A4E90_strIllegalEventCam);
         return;
     }
     D_800E6990_cameraCtl.slingshotAim = 0;

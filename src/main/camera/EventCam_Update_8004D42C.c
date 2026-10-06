@@ -16,7 +16,7 @@ extern Game D_800EC410_game;
 extern CameraActor *D_800B4E00_cameras;
 extern u8 D_800E69A8_camFollowCam;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void EventCam_Start_8004D3BC(s32);
 extern void Screen_Darken_800469B0(s32 arg0);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
@@ -27,7 +27,7 @@ void EventCam_Update_8004D42C(void) {
     Vec4h pos;
     Vec4h playerPos;
 
-    func_800A3820(&playerPos, 0, 8);
+    memset(&playerPos, 0, 8);
     playerPos.x = D_800EC2A0_player.posX;
     playerPos.y = D_800EC2A0_player.posY;
     playerPos.z = D_800EC2A0_player.posZ;

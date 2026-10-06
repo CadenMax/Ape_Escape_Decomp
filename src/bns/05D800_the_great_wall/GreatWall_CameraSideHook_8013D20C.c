@@ -24,10 +24,10 @@ extern Player D_800EC2A0_player;
 
 extern void Camera_GetAimPoint_8004B914(MyActor *, s32, UVec *);
 extern void Camera_EaseAt_80047578(MyActor *, s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseEye_80047484(MyActor *, s32, s32, s32);
 
 void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
@@ -44,10 +44,10 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
     dir.vy = 0;
     dir.vx = sp[2].vz - pos.vz;
     dir.vz = pos.vx - sp[2].vx;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     Matrix_Identity_8004639C(&mtx);
-    func_800308B0(0x5B, &mtx);
-    func_800300D0(&mtx, &dir, &dir);
+    RotMatrixY(0x5B, &mtx);
+    ApplyMatrixSV(&mtx, &dir, &dir);
     radius = 0x514;
     sp[1].vy = sp[2].vy + 0x100;
     sp[0].vy = sp[2].vy - 0x3E8;

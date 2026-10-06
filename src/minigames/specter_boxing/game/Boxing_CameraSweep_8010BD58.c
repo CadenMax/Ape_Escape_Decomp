@@ -14,7 +14,7 @@ extern s16 D_80135D42_camRotY;
 extern s16 D_80135D44_camRotZ;
 extern Cfg D_801360E0_camMatrix;
 extern Cfg D_80147450_camMatrix2;
-extern void func_8011CF98(s16 *, Cfg *);
+extern void RotMatrix(s16 *, Cfg *);
 
 void Boxing_CameraSweep_8010BD58(void) {
     s16 w = D_80135D1A_sceneTimer;
@@ -30,9 +30,9 @@ void Boxing_CameraSweep_8010BD58(void) {
     D_80135D40_camRot = 0x15A - half;
     D_80135D42_camRotY = half - 0x7D;
     D_80135D44_camRotZ = 0;
-    func_8011CF98(p, &D_801360E0_camMatrix);
+    RotMatrix(p, &D_801360E0_camMatrix);
     D_80135D42_camRotY = half - 0x7D;
-    func_8011CF98(p, &D_80147450_camMatrix2);
+    RotMatrix(p, &D_80147450_camMatrix2);
     D_80147450_camMatrix2.tx = 0;
     D_801360E0_camMatrix.tx = 0;
     D_80147450_camMatrix2.ty = 0x90;

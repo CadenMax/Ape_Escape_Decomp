@@ -30,7 +30,7 @@ extern s16 Boxing_SelectBoxer_8010CE00(s32, s32, s32);
 extern void Boxing_BuildLadder_80117648(s32);
 extern void Boxing_LadderScreen_8010EFBC(s32);
 extern s16 Boxing_RunGame_80116FCC(s32);
-extern void func_801209D8(s32);
+extern void VSync(s32);
 extern void Boxing_ClearScreen_801119F4(void);
 extern void Boxing_ChampionEnding_801164FC(s32);
 
@@ -105,9 +105,9 @@ s16 Boxing_Championship_801179EC(void) {
         D_80147770_ladder[D_80135E46_ladderPlace] = tmp;
         if (--D_80135E46_ladderPlace == 0) {
             D_80135D04_options |= 0x40000;
-            func_801209D8(0);
+            VSync(0);
             Boxing_ClearScreen_801119F4();
-            func_801209D8(0x1E);
+            VSync(0x1E);
             Boxing_ChampionEnding_801164FC(D_80135E32_championKOs);
             r = 0;
             break;

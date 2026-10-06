@@ -19,8 +19,8 @@ extern s16 D_80135D7E_timUv1;
 extern s16 D_80135D80_timUv2;
 extern s16 D_80135D82_timUv3;
 extern u16 D_8012D0F8_timPixelsPerUnit[];
-extern void func_80119990(RECT *, u32 *);
-extern s16 func_8011C3A8(s32, s32);
+extern void LoadImage(RECT *, u32 *);
+extern s16 GetClut(s32, s32);
 
 s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     RECT r;
@@ -53,13 +53,13 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
         r.w = w;
         r.h = h;
         p += 3;
-        func_80119990(&r, p);
+        LoadImage(&r, p);
         p = (u32 *)((s16 *)q + (s32)*q / 2);
         D_80135D60_timClutX = cx;
         D_80135D62_timClutY = cy;
         D_80135D5E_timClutW = w;
         D_80135D56_timClutH = h;
-        D_80135D58_timClut = func_8011C3A8(cx, cy);
+        D_80135D58_timClut = GetClut(cx, cy);
     } else {
         D_80135D60_timClutX = D_80135D62_timClutY = D_80135D5E_timClutW = D_80135D56_timClutH = D_80135D58_timClut = -1;
     }
@@ -73,7 +73,7 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     r.y = iy;
     r.w = iw;
     r.h = ih;
-    func_80119990(&r, p + 3);
+    LoadImage(&r, p + 3);
 
     x1 = D_8012D0F8_timPixelsPerUnit[flags & 7] * (ix & 0x3F);
     D_80135D5A_timImageH = ih;

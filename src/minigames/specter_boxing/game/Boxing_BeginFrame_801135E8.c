@@ -24,9 +24,9 @@ extern u8 D_801473D0_hudOts[];
 extern u8 D_801477A0_ots[];
 extern u8 D_8016A3A0_padBufs[];
 extern E8 D_8016A468_padAct[];
-extern void func_801209D8(s32);
+extern void VSync(s32);
 extern void Boxing_PollPads_80113448(void);
-extern void func_80119B08(u8 *, s32);
+extern void ClearOTag(u8 *, s32);
 extern void Boxing_ResetPrimBuffer_80104CD8(void);
 
 void Boxing_BeginFrame_801135E8(s16 useAnalog) {
@@ -36,7 +36,7 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
 
     D_80135E30_vsyncFlags |= 5;
     while (D_80135E30_vsyncFlags & 4) {
-        func_801209D8(0);
+        VSync(0);
     }
     Boxing_PollPads_80113448();
     v = (D_80135D98_bufIdx ^ 1) & 1;
@@ -44,7 +44,7 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     D_80135D90_curOt = D_801477A0_ots + (v << 13);
     D_80135D50_hudOt = D_801473D0_hudOts + (v << 6);
     D_80135D94_curOt2 = D_801477A0_ots + 0x1000 + (v << 13);
-    func_80119B08(D_80135D50_hudOt, 0x10);
+    ClearOTag(D_80135D50_hudOt, 0x10);
     Boxing_ResetPrimBuffer_80104CD8();
     D_80135E30_vsyncFlags &= 0xFFFA;
 

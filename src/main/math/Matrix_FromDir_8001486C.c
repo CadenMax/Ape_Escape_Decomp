@@ -7,14 +7,14 @@ typedef struct Vec8 {
     s16 pad;                            // SVECTOR.pad
 } Vec8;
 
-extern void *func_80030200(void *, void *);
+extern void *VectorNormalSS(void *, void *);
 
 void Matrix_FromDir_8001486C(Vec8 *dir, MATRIX *m) {
     SVECTOR c;
     SVECTOR b;
     SVECTOR a;
 
-    func_80030200(dir, &a);
+    VectorNormalSS(dir, &a);
     a.vx = -a.vx;
     a.vy = -a.vy;
     a.vz = -a.vz;
@@ -30,7 +30,7 @@ void Matrix_FromDir_8001486C(Vec8 *dir, MATRIX *m) {
     c.vx = ((b.vy * a.vz) - (b.vz * a.vy)) / 4096;
     c.vy = ((b.vz * a.vx) - (b.vx * a.vz)) / 4096;
     c.vz = ((b.vx * a.vy) - (b.vy * a.vx)) / 4096;
-    func_80030200(&c, &c);
+    VectorNormalSS(&c, &c);
     b.vx = ((a.vy * c.vz) - (a.vz * c.vy)) / 4096;
     b.vy = ((a.vz * c.vx) - (a.vx * c.vz)) / 4096;
     b.vz = ((a.vx * c.vy) - (a.vy * c.vx)) / 4096;

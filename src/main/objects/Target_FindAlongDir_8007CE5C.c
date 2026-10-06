@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 extern SVECTOR *D_800F52B0_targets[32];
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
 SVECTOR *Target_FindAlongDir_8007CE5C(VECTOR *pos, SVECTOR *ref, s32 limit) {
@@ -21,7 +21,7 @@ loop:
         v.vx = tbl[i]->vx - pos->vx;
         v.vy = tbl[i]->vy - pos->vy;
         v.vz = tbl[i]->vz - pos->vz;
-        d = func_80030200(&v, &v);
+        d = VectorNormalSS(&v, &v);
         if (Vec_Length_80046638(v.vx - ref->vx, (v.vy - ref->vy) >> 1, v.vz - ref->vz) < limit && d < best) {
             // do/while(0): shifts register allocation priority (best/idx get s2/s3); needed for the byte match
             do {

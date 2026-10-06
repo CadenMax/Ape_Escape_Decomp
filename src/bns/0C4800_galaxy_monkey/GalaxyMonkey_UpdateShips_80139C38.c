@@ -19,7 +19,7 @@ extern void GalaxyMonkey_SpawnPlayerShot_801396AC(s32 *, SVECTOR *, s32);
 extern void GalaxyMonkey_SpawnPlayerShotTwin_80139734(s32 *, SVECTOR *, s32);
 extern void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(s32 *, SVECTOR *, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_800301D0(VECTOR *, VECTOR *);
+extern void VectorNormal(VECTOR *, VECTOR *);
 
 void GalaxyMonkey_UpdateShips_80139C38(void) {
     GalaxyPlayer *e;
@@ -100,7 +100,7 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
         v->vx = ex;
         gte_stmac12(ex, ey);
         if (ex + ey <= 0x23FFF) {
-            func_800301D0(v, v);
+            VectorNormal(v, v);
             x0 = (x0 + x1) >> 1;
             y0 = (y0 + y1) >> 1;
             x1 = (v->vx * 0xC0) >> 12;

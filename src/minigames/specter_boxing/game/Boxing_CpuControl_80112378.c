@@ -9,7 +9,7 @@ extern s16 D_8012E354_sinTable[];
 extern s32 Boxing_Atan2_80110B90(s16, s16);
 extern u16 Boxing_Rand_80111D38(void);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern void func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_CpuControl_80112378(Boxer *o) {
     SVECTOR v;
@@ -69,7 +69,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         v.vx = p0->vx + d.vx * 4 - o->head[0].vx;
         v.vy = p0->vy + d.vy * 4 - o->head[0].vy;
         v.vz = p0->vz + d.vz * 4 - o->head[0].vz;
-        func_8011CB08(&o->bodyMatInv, &v, &d);
+        ApplyMatrixSV(&o->bodyMatInv, &v, &d);
         if (d.vz < 0x80) {
             e = d.vx - ((o->leftGloveX + o->rightGloveX + (o->leftGloveVelX + o->rightGloveVelX) * 4) / 2 >> 8);
             ea = abs(e);
@@ -198,11 +198,11 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     a.vx = other->head[0].vx - other->x;
                     a.vy = other->head[0].vy - other->y;
                     a.vz = other->head[0].vz - other->z;
-                    func_8011CB08(&other->bodyMatInv, &a, &a);
+                    ApplyMatrixSV(&other->bodyMatInv, &a, &a);
                     b.vx = other->head[0].vx - other->head[1].vx;
                     b.vy = other->head[0].vy - other->head[1].vy;
                     b.vz = other->head[0].vz - other->head[1].vz;
-                    func_8011CB08(&other->bodyMatInv, &b, &b);
+                    ApplyMatrixSV(&other->bodyMatInv, &b, &b);
                     //  Keep the full result for multiplication, but compare
                     // its signed low halfword, as the original code does.
                     eh = (a.vz * 6) / 16 - (u16)b.vz;

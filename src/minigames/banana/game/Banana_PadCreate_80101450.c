@@ -15,7 +15,7 @@ typedef struct {
 } Obj;
 
 extern u8 D_80100010_padVtable[];
-extern void func_801077E0(void *, s32);
+extern void bzero(void *, s32);
 //  C++ constructor: vtable, three bzero'd members, zeroed fields; returns this.
 //    The identical if/else arms (merged by cross-jumping) split the cse block so the
 //    stores go through the returned copy in v0, as in the original.
@@ -23,9 +23,9 @@ Obj *Banana_PadCreate_80101450(Obj *obj) {
     Obj *r;
 
     obj->vtable = D_80100010_padVtable;
-    func_801077E0(obj->held, 4);
-    func_801077E0(obj->recvBuf, 0x44);
-    func_801077E0(obj->motor, 4);
+    bzero(obj->held, 4);
+    bzero(obj->recvBuf, 0x44);
+    bzero(obj->motor, 4);
     r = obj;
     r->port1MotorTimer1 = 0;
     r->port1MotorTimer0 = 0;

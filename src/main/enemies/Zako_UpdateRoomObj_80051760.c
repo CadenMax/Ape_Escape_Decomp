@@ -9,8 +9,8 @@ extern Game D_800EC410_game;
 extern ZakoGen D_800E7860_zakoGen;
 
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 func_8002FC40(s32 arg0);
-extern s32 func_8002FB70(s32 arg0);
+extern s32 rcos(s32 arg0);
+extern s32 rsin(s32 arg0);
 
 // Moves the zako's room object (roomObj) to D_800E7860_zakoGen+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
 void Zako_UpdateRoomObj_80051760(Zako *z) {
@@ -22,9 +22,9 @@ void Zako_UpdateRoomObj_80051760(Zako *z) {
         temp = angle + z->turnStep + 0x1000;
         angle = temp % 0x1000;
     }
-    D_800EC410_game.roomObjs[z->roomObj].unk2A = func_8002FC40(angle);
+    D_800EC410_game.roomObjs[z->roomObj].unk2A = rcos(angle);
     D_800EC410_game.roomObjs[z->roomObj].unk2C = 0;
-    D_800EC410_game.roomObjs[z->roomObj].unk2E = func_8002FB70(angle);
+    D_800EC410_game.roomObjs[z->roomObj].unk2E = rsin(angle);
     D_800EC410_game.roomObjs[z->roomObj].x = D_800E7860_zakoGen.rideX;
     D_800EC410_game.roomObjs[z->roomObj].y =
         D_800E7860_zakoGen.rideY + D_800EC410_game.roomObjs[z->roomObj].sizeY;

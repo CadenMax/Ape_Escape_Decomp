@@ -1,13 +1,13 @@
 #include "ctx.h"
 
-extern u16 *func_80107630(s32);
+extern u16 *Krom2RawAdd(s32);
 
 void Banana_GlyphFromKrom_80106FA4(void *unused, u8 *name, u16 *dst) {
     u16 *src;
     u16 *p;
     s32 i, b, n;
 
-    src = func_80107630(name[1] | (name[0] << 8));
+    src = Krom2RawAdd(name[1] | (name[0] << 8));
     if (src != (u16 *)-1) {
         p = dst;
         for (i = 0; ; i++) {

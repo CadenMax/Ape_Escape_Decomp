@@ -28,7 +28,7 @@ extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
 
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
-extern void func_8002FF70(Mat *, Mat *, Mat *);
+extern void CompMatrix(Mat *, Mat *, Mat *);
 extern void Model_ProjectRigid_800161E0(UnkEC1D0 *, Mat *, u8 *);
 extern void Model_RainbowColours_8001D4C8(u8 *, s32);
 extern void Model_DrawRainbow_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
@@ -54,7 +54,7 @@ void RCCar_Draw_80099BC0(void) {
     m.t[0] = p->posX;
     m.t[1] = p->posY;
     m.t[2] = p->posZ;
-    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+    CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     // identical arms: the join stops cse turning o->unk0 into a %hi-based load
     if (p) {
         o = &D_800EC1D0_rcCarModel;

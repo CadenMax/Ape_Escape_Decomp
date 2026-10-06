@@ -52,12 +52,12 @@ extern CdManager D_800E3950_cd;
 
 extern void Mem_Init_8008C0FC(void);
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028870(void *, s32, s32, s32);
-extern void func_800286EC(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
-extern void func_8002E540(s32);
+extern void ClearImage(void *, s32, s32, s32);
+extern void DrawSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void VSync(s32);
 extern void GameOver_PickVariant_80136C94(void);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
@@ -65,7 +65,7 @@ extern void Cd_Manage_800125B8(void);
 extern void Cd_Sync_8001256C(s32);
 extern void GameOver_LoadModels_80136780(void);
 extern void Sound_StopSEResetVolume_80086248(void);
-extern void func_8002FB10(s32);
+extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void GameOver_LookAt_80136000(SVECTOR *, SVECTOR *);
 extern void GameOver_StartCharacterAnim_80136C04(void);
@@ -90,23 +90,23 @@ s32 GameOver_Main_80136208(void) {
     r = D_80136DF0_clearRect;
     Mem_Init_8008C0FC();
     Gfx_InitBuffers_8005D00C();
-    func_80028870(&r, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage(&r, 0, 0, 0);
+    DrawSync(0);
     D_800EC410_game.bufIdx = 0;
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_8002E540(0);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    VSync(0);
     D_80136E30_timer = 0;
     GameOver_PickVariant_80136C94();
     Load_StartList_80011194(D_80136E34_loadList);
     while (Load_Poll_800116C0() >= 0) {
-        func_8002E540(2);
+        VSync(2);
         Cd_Manage_800125B8();
     }
     Cd_Sync_8001256C(0);
     GameOver_LoadModels_80136780();
     Sound_StopSEResetVolume_80086248();
-    func_8002FB10(0x148);
+    SetGeomScreen(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogStart = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x1000;
@@ -157,12 +157,12 @@ s32 GameOver_Main_80136208(void) {
         if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == 0) {
             break;
         }
-        func_800286EC(0);
-        func_8002E540(0);
+        DrawSync(0);
+        VSync(0);
         D_800EC410_game.frame++;
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         n = D_80137010_camera.steps;
         if (n > 0) {
@@ -179,14 +179,14 @@ s32 GameOver_Main_80136208(void) {
         D_80137010_camera.frame++;
     }
     D_800EC410_game.gameMode = 0xD;
-    func_80028870(&r, 0, 0, 0);
-    func_800286EC(0);
-    func_8002E540(0);
-    func_80028870(&r, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage(&r, 0, 0, 0);
+    DrawSync(0);
+    VSync(0);
+    ClearImage(&r, 0, 0, 0);
+    DrawSync(0);
     Gfx_InitBuffers_8005D00C();
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_8002E540(0);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    VSync(0);
     return 0;
 }

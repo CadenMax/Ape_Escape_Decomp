@@ -23,8 +23,8 @@ extern TVBossStreak D_80144370_chargeStreaks[];
 extern u32 D_80143A9C_chargeStreakColors[];
 extern u8 D_80143718_fxScripts[];
 extern void Effect_SpawnFrom_8006974C(s32, TVBossStreak *, void *, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
     SVECTOR v;
@@ -48,8 +48,8 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
             }
         }
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 31, p = D_80144370_chargeStreaks; i >= 0; i--, p++) {

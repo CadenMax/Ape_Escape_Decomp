@@ -18,7 +18,7 @@ extern void SpecterLand_Boss2_SpawnZap_8013E4D0(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void SpecterLand_Boss2_SetDroneAnim_8013F75C(Boss2Drone *, s32);
 extern void SpecterLand_Boss2_FireBeam_8013E81C(Boss2Drone *, s32);
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Boss2Drone *, void *, s32);
@@ -99,7 +99,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
             v.vx = o->vel.pad - o->posX;
             v.vy = -0x3300 - o->posY;
             v.vz = 0xBD2 - o->posZ;
-            if (func_80030200(&v, &v) > 0x4000) {
+            if (VectorNormalSS(&v, &v) > 0x4000) {
                 o->posX += v.vx / 128;
                 o->posY += v.vy / 128;
                 o->posZ += v.vz / 128;
@@ -142,7 +142,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
             v.vx = D_800EC2A0_player.posX - o->posX;
             v.vy = -0x3320 - o->posY;
             v.vz = D_800EC2A0_player.posZ - o->posZ;
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             o->posX += v.vx / 256;
             o->posY += v.vy / 256;
             o->posZ += v.vz / 256;
@@ -150,7 +150,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
         v.vx = o->posX - o->vel.pad;
         v.vy = o->posY + 0x3300;
         v.vz = o->posZ - 0xBD2;
-        if (func_80030200(&v, &v) > 0x15F900) {
+        if (VectorNormalSS(&v, &v) > 0x15F900) {
             o->posX = o->vel.pad + (v.vx * 75 >> 8);
             o->posY = (v.vy * 75 >> 8) - 0x3300;
             o->posZ = (v.vz * 75 >> 8) + 0xBD2;
@@ -162,7 +162,7 @@ void SpecterLand_Boss2_UpdateDrones_8013FAA4(void) {
             o->dir.vx = D_800EC2A0_player.posX - o->posX;
             o->dir.vy = D_800EC2A0_player.posY - o->posY;
             o->dir.vz = D_800EC2A0_player.posZ - o->posZ;
-            func_80030200(&o->dir, &o->dir);
+            VectorNormalSS(&o->dir, &o->dir);
             o->base.vx = o->posX;
             o->base.vy = o->posY;
             o->base.vz = o->posZ;

@@ -15,7 +15,7 @@ extern void D_80141418_type3ABreakBurst(s32, s32, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void Zako_Defeat_80051F3C(Zako *);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -53,7 +53,7 @@ void ZakoAI_Type3A_80055194(Zako *o) {
         }
         fn((s16)o->posX, (s16)o->posY, (s16)o->posZ);
         Zako_Defeat_80051F3C(o);
-        func_800A3820(&v, 0, 8);
+        memset(&v, 0, 8);
         v.vx = o->posX;
         v.vy = o->posY - 0x40;
         v.vz = o->posZ;

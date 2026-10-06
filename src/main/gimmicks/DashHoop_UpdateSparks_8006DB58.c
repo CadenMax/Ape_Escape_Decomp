@@ -60,10 +60,10 @@ extern Part D_800F4F90_hoopSparks[];
 extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 Game_PlayerInControl_8005DCA8(void);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Dash Hoop sparks: with gadget 4 held and gadgets.unk4 == 1, respawns the 40 D_800F4F90_hoopSparks particles on a circle of radius gadgets.unk8/6 + 0x5A around Spike and draws them. Called by Effects_UpdatePools_8006AA58.
 void DashHoop_UpdateSparks_8006DB58(void) {
@@ -95,8 +95,8 @@ void DashHoop_UpdateSparks_8006DB58(void) {
     scr->unk14 = D_800EC2A0_player.moveY;
     scr->v = *(SVECTOR *)D_800EC2A0_player.rootTrans;
     scr->rad = D_800F51E0_gadgets.u.dashHoop.charge / 6 + 0x5A;
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     p = D_800F4F90_hoopSparks;
     prim = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
@@ -107,9 +107,9 @@ void DashHoop_UpdateSparks_8006DB58(void) {
             }
             p->f.b.timer = ((scr->seed = scr->seed * 5 + 1) & 7) + 3;
             a = (scr->seed = scr->seed * 5 + 1) & 0xFFF;
-            p->x = D_800EC2A0_player.posX + func_8002FC40(a) * scr->rad / 4096;
+            p->x = D_800EC2A0_player.posX + rcos(a) * scr->rad / 4096;
             p->y = scr->v.vy;
-            p->z = D_800EC2A0_player.posZ + func_8002FB70(a) * scr->rad / 4096;
+            p->z = D_800EC2A0_player.posZ + rsin(a) * scr->rad / 4096;
             p->f.b.size = ((scr->seed = scr->seed * 5 + 1) & 1) + 1;
         } else {
             p->f.b.timer--;

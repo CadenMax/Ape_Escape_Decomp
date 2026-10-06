@@ -7,7 +7,7 @@ extern Player D_800EC2A0_player;
 extern u8 D_8014420C_knockbackRing[];
 extern u8 D_800B4E48_playerBodyPoint[];
 
-extern s32 func_80030200(SVECTOR *a, SVECTOR *b);
+extern s32 VectorNormalSS(SVECTOR *a, SVECTOR *b);
 extern void Effect_SpawnRings_800702E4(SVECTOR *a, void *b, s32 c, s32 d, s32 e);
 extern void Effect_Spawn_80069918(s32 a, void *b);
 extern void Sound_PlaySE_800878D0(s32 a);
@@ -36,7 +36,7 @@ void SpecterLand_Boss2_KnockbackPlayer_8013F598(Boss2Part *self) {
     delta.vx = D_800EC2A0_player.posX - self->posX;
     delta.vy = 0;
     delta.vz = D_800EC2A0_player.posZ - self->posZ;
-    if (D_80144BE8_bossCtl.knockTimer == 0 && func_80030200(&delta, &delta) <= 0x70E3F) {
+    if (D_80144BE8_bossCtl.knockTimer == 0 && VectorNormalSS(&delta, &delta) <= 0x70E3F) {
         cnt = 0x14;
         if (D_80144BE8_bossCtl.phase == 1) {
             cnt = 4;

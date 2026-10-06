@@ -10,12 +10,12 @@ extern s8 D_8013F418_howToStickY;
 extern s8 D_8013F419_howToAimX;
 extern s8 D_8013F41A_howToAimY;
 
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void GalaxyMonkey_HowToMovePointer_8013D07C(s32);
 extern void GalaxyMonkey_SpawnPowerUp_8013B8F8(s32, VECTOR *, SVECTOR *);
 extern s8 Math_StepToward_800463C4(s32, s32, s32);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 
 typedef struct { u8 pad[0x20]; SVECTOR sv; u8 pad28[0x18]; VECTOR v; } ScrD5;
 #define SCR_SV (&scr->sv)
@@ -52,8 +52,8 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     if (D_800EC410_game.frame < 0x480) goto E;
     GalaxyMonkey_HowToMovePointer_8013D07C(0);
     if (D_800EC410_game.frame < 0x680) {
-        rx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
-        ry = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
+        rx = rsin(D_800EC410_game.frame << 5) >> 5;
+        ry = rcos(D_800EC410_game.frame << 5) >> 5;
     }
 CL:
     t = CLAMP(ly);
@@ -62,19 +62,19 @@ E:
     GalaxyMonkey_HowToMovePointer_8013D07C(3);
     goto CL;
 D:
-    rx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
-    ry = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
+    rx = rsin(D_800EC410_game.frame << 5) >> 5;
+    ry = rcos(D_800EC410_game.frame << 5) >> 5;
     GalaxyMonkey_HowToMovePointer_8013D07C(2);
     goto CL;
 C:
-    lx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
-    ly = func_8002FC40(D_800EC410_game.frame << 5) >> 5;
+    lx = rsin(D_800EC410_game.frame << 5) >> 5;
+    ly = rcos(D_800EC410_game.frame << 5) >> 5;
     goto L1;
 B:
-    lx = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
+    lx = rsin(D_800EC410_game.frame << 5) >> 5;
     goto L1;
 A:
-    ly = func_8002FB70(D_800EC410_game.frame << 5) >> 5;
+    ly = rsin(D_800EC410_game.frame << 5) >> 5;
 L1:
     GalaxyMonkey_HowToMovePointer_8013D07C(1);
     goto CL;
@@ -98,7 +98,7 @@ REST:
     SCR_SV->vy = vd;
     SCR_SV->vz = 0;
     SCR_SV->vx = D_8013F419_howToAimX;
-    d = func_80030200(SCR_SV, &D_8013FC38_players.pl[0].aimDir) / 128;
+    d = VectorNormalSS(SCR_SV, &D_8013FC38_players.pl[0].aimDir) / 128;
     d = d > 20 ? d - 21 : 0;
     d = d * 127 / 106;
     if (d < 128) e = d; else e = 127;

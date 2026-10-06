@@ -44,7 +44,7 @@ extern void Cutscene_BindRoomModel_80139EC4(Obj *, void *);
 extern void Cutscene_BindModel_80139F08(Obj *, void *);
 extern s32 Cutscene_PrimListSpan_80139FEC(u8 *, s32);
 extern s32 Cutscene_PrimListSize_80139FB8(u8 *, s32);
-extern void func_800A3840(void *, void *, s32);
+extern void memcpy(void *, void *, s32);
 extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
 extern void Cutscene_AllocObjectFlags_80139F8C(s32);
 
@@ -143,7 +143,7 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
                 break;
             }
             len = size * 4;
-            func_800A3840(d, b, len);
+            memcpy(d, b, len);
             buf += len;
             if (f->flags & 1) {
                 ps.mask = 3;
@@ -159,10 +159,10 @@ void Cutscene_LoadObjects_8013998C(u32 *data) {
             if (f->flags & 0x10) {
                 f = (CutObjEntry *)D_8013C5D4_objects[i];
                 ((Obj *)f)->colours = buf;
-                func_800A3840(buf, a, c * 4);
+                memcpy(buf, a, c * 4);
                 buf += c * 4;
                 ((Obj *)f)->srcColours = buf;
-                func_800A3840(buf, a, c * 4);
+                memcpy(buf, a, c * 4);
                 buf += c * 4;
             }
             break;

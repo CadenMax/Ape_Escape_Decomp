@@ -11,7 +11,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 D_800B2800_fontWidths[];
-extern void func_8002B430(void *, s32, s32, s32);
+extern void SetDrawTPage(void *, s32, s32, s32);
 
 void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
     Sprite *p = D_800EC410_game.prim;
@@ -33,7 +33,7 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
         x += D_800B2800_fontWidths[ch];
         text++;
     }
-    func_8002B430(p, 0, 1, 0x36);
+    SetDrawTPage(p, 0, 1, 0x36);
     addPrim24(ot, p);
     p++;
     D_800EC410_game.prim = p;

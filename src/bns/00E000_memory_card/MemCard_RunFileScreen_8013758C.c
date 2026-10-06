@@ -17,7 +17,7 @@ extern s16 D_8013AF8E_fadeState;
 extern s16 D_8013AF90_fadeLevel;
 
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028370(s32);
+extern void ResetGraph(s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 MemCard_UpdateFade_8013A64C(void);
@@ -25,12 +25,12 @@ extern void func_8014019C(void);
 extern s32 MemCard_YesNoInput_80139F20(void);
 extern void MemCard_DrawMainWindow_80139A54(s32);
 extern void MemCard_DrawBackground_80139A80(void);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
-extern void func_80028870(void *, s32, s32, s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void ClearImage(void *, s32, s32, s32);
 
 extern void MemCard_MenuInit_8013730C(void);
 extern s32 MemCard_MenuUpdate_80137454(void);
@@ -46,7 +46,7 @@ s32 MemCard_RunFileScreen_8013758C(s32 caller) {
     DrawBuffer *p;
 
     Gfx_InitBuffers_8005D00C();
-    func_80028370(1);
+    ResetGraph(1);
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
@@ -99,14 +99,14 @@ s32 MemCard_RunFileScreen_8013758C(s32 caller) {
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
         }
-        func_800286EC(0);
-        func_8002E540(0);
+        DrawSync(0);
+        VSync(0);
         MemCard_ThreadRun_80141B30();
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
-        func_80028F1C(&D_800EC410_game.db[idx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     D_800EC410_game.gameMode = nextMode;
     MemCard_ThreadStop_80141AE4();

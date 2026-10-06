@@ -25,11 +25,11 @@ typedef struct {
 } Scr;
 
 extern void SpecterLand_RideGetNode_8013FA8C(Obj **, Obj2 **);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
 
@@ -49,18 +49,18 @@ void SpecterLand_RideCamFollow_8013D000(Cam *cam) {
     v.vx = a->rx;
     v.vy = a->ry;
     v.vz = a->rz;
-    func_80030200(&v, &v);
+    VectorNormalSS(&v, &v);
     t = Math_AngleXZ_80046360(-a->rx, -a->rz) + 0x1000;
     cam->yaw = t % 0x1000;
     ang.vx = -(a->rx << 12) / 36000;
     ang.vy = -(a->ry << 12) / 36000;
     ang.vz = -(a->rz << 12) / 36000;
-    func_8002FCE0(&ang, &m);
+    RotMatrixZYX(&ang, &m);
     Matrix_RotateY_80014770(0x400, &m);
     d.vx = 0;
     d.vy = 0;
     d.vz = -0x1000;
-    func_800300D0(&m, &d, &d);
+    ApplyMatrixSV(&m, &d, &d);
     sc->atTargetX = a->x + d.vx / 4;
     sc->atTargetY = a->y + d.vy / 3 - 0x12C;
     sc->atTargetZ = a->z + d.vz / 4;

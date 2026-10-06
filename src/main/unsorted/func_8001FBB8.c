@@ -24,9 +24,9 @@ extern UnkAE990 D_800AE990_heldGadgetProjSlots[];
 extern UnkE7DC0 D_800E7DC0_projVerts[];
 extern MATRIX D_800E7980_viewMatrix;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern void func_80031250(SVECTOR *, SVECTOR *, SVECTOR *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 
 // Smooths 12 points taken from the held gadget's model (D_800EC120_gadgetModels[heldGadget]) over two frames with a downward bias and writes their projections into D_800E7DC0_projVerts. No callers.
 void func_8001FBB8(void) {
@@ -37,12 +37,12 @@ void func_8001FBB8(void) {
     s32 prev;
 
     cur = D_800EC410_game.frame & 1;
-    func_8002FB20(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
+    SetRotMatrix(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
     prev = cur ^ 1;
-    func_8002FB50(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
+    SetTransMatrix(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
 
     for (i = 0; i < 6; i++) {
-        func_80031250(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].verts[D_800AE9C0_heldGadgetVertIdx[i]], &D_800B8D28_heldGadgetPts[i], &tmp);
+        RotTransSV(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].verts[D_800AE9C0_heldGadgetVertIdx[i]], &D_800B8D28_heldGadgetPts[i], &tmp);
     }
 
     for (i = 0; i < 6; i++) {
@@ -70,8 +70,8 @@ void func_8001FBB8(void) {
         D_800B8C68_heldGadgetSmoothPts[cur][i].vz = ((D_800B8C68_heldGadgetSmoothPts[cur][i].vz * 2) + avg.vz) / 3;
     }
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
 
     for (i = 0; i < 12; i++) {
         gte_ldv0(&D_800B8C68_heldGadgetSmoothPts[cur][i]);

@@ -3,11 +3,11 @@
 #include "game.h"
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
-extern void func_80030E80(MATRIX *m, VECTOR *v);
-extern void func_8002FF70(MATRIX *m0, MATRIX *m1, MATRIX *m2);
+extern void ScaleMatrix(MATRIX *m, VECTOR *v);
+extern void CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 extern void RoomModel_Project_8001610C(void *a, MATRIX *m, void *c);
 extern void RoomModel_Draw_80017F1C(s32 a, void *b, void *c, s32 d);
-extern void func_8002FCE0(SVECTOR *r, MATRIX *m);
+extern void RotMatrixZYX(SVECTOR *r, MATRIX *m);
 
 extern Game D_800EC410_game;
 extern GalaxyPlayers D_8013FC38_players;
@@ -35,8 +35,8 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         scale.vx = 0x400;
         scale.vy = 0x400;
         scale.vz = 0x400;
-        func_80030E80(&mat, &scale);
-        func_8002FF70(&mat, &D_800E7980_viewMatrix, &mat);
+        ScaleMatrix(&mat, &scale);
+        CompMatrix(&mat, &D_800E7980_viewMatrix, &mat);
         RoomModel_Project_8001610C(D_80140260, &mat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot + 0x100, D_800E7DC0_projVerts, D_80140260, 0);
 
@@ -45,8 +45,8 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         rot.vx = D_8013FC38_players.pl[0].stick[3] * 4;
         rot.vy = -(D_8013FC38_players.pl[0].stick[2] * 4);
         mat.t[2] -= 0x10;
-        func_8002FCE0(&rot, &stickMat);
-        func_8002FF70(&mat, &stickMat, &stickMat);
+        RotMatrixZYX(&rot, &stickMat);
+        CompMatrix(&mat, &stickMat, &stickMat);
         RoomModel_Project_8001610C(D_80140260 - 0x20, &stickMat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260 - 0x20, 0);
 
@@ -62,8 +62,8 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         scale.vx = 0x400;
         scale.vy = 0x400;
         scale.vz = 0x400;
-        func_80030E80(&mat, &scale);
-        func_8002FF70(&mat, &D_800E7980_viewMatrix, &mat);
+        ScaleMatrix(&mat, &scale);
+        CompMatrix(&mat, &D_800E7980_viewMatrix, &mat);
         RoomModel_Project_8001610C(D_80140260, &mat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot + 0x100, D_800E7DC0_projVerts, D_80140260, 0);
 
@@ -72,8 +72,8 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         rot.vx = D_8013FC38_players.pl[0].stick[1] * 4;
         rot.vy = -(D_8013FC38_players.pl[0].stick[0] * 4);
         mat.t[2] -= 0x10;
-        func_8002FCE0(&rot, &stickMat);
-        func_8002FF70(&mat, &stickMat, &stickMat);
+        RotMatrixZYX(&rot, &stickMat);
+        CompMatrix(&mat, &stickMat, &stickMat);
         RoomModel_Project_8001610C(D_80140260 - 0x20, &stickMat, D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260 - 0x20, 0);
     }

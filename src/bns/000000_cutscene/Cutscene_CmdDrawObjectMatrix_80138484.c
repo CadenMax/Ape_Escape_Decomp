@@ -23,9 +23,9 @@ extern Game D_800EC410_game;
 
 extern StructInner **Cutscene_GetObject_80139950(s32);
 extern s32 Cutscene_GetObjectFlags_80139E64(s32);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
-extern void func_80031600(s32, s32, s32);
+extern void SetBackColor(s32, s32, s32);
 extern void Cutscene_DrawModel_8013BA20(void *, MATRIX *, StructInner **, CutDrawParams *);
 
 void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
@@ -36,16 +36,16 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     mtx = *args;
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawObjectMatrix_80138484;
     D_8013C5C0_lastDrawCmd.args = args;
-    func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
+    CompMatrix(&D_800E7980_viewMatrix, &mtx, &mtx);
     RoomModel_Project_8001610C(obj, &mtx, &D_800E7DC0_projVerts);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
     if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
-        func_80031600(0xFF, 0xFF, 0xFF);
+        SetBackColor(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
-        func_80031600(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
+        SetBackColor(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
     } else {
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
     }

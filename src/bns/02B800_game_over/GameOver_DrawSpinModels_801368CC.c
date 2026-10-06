@@ -27,15 +27,15 @@ extern Game D_800EC410_game;
 extern MATRIX D_800E7DC0_projVerts;
 extern u8 *D_800B4E24_roomModels;
 
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, Actor *);
 extern void RoomModel_Project_8001610C(void *, MATRIX *, MATRIX *);
 extern void RoomModel_Draw_80017F1C(void *, MATRIX *, void *, s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030E80(MATRIX *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern s32 rsin(s32);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 void GameOver_DrawSpinModels_801368CC(void) {
     MATRIX mtx;
@@ -46,7 +46,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     rot.vx = 0;
     rot.vz = 0;
     rot.vy = D_800EC410_game.frame * 12;
-    func_8002FCE0(&rot, D_80136F00_models.boneMats);
+    RotMatrixZYX(&rot, D_80136F00_models.boneMats);
 
     D_80136F00_models.posX = 0;
     D_80136F00_models.posY = 0;
@@ -65,18 +65,18 @@ void GameOver_DrawSpinModels_801368CC(void) {
     rot.vx = 0;
     rot.vz = 0;
     rot.vy = -(D_800EC410_game.frame * 64);
-    func_8002FCE0(&rot, &mtx);
+    RotMatrixZYX(&rot, &mtx);
 
-    temp = func_8002FB70(D_800EC410_game.frame * 128) >> 3;
+    temp = rsin(D_800EC410_game.frame * 128) >> 3;
     scale.vx = 0x1000 - temp;
     scale.vz = 0x1000 - temp;
     scale.vy = temp + 0x1000;
-    func_80030E80(&mtx, &scale);
+    ScaleMatrix(&mtx, &scale);
 
     mtx.t[0] = 0;
     mtx.t[1] = -0x80;
     mtx.t[2] = 0x60;
-    func_8002FF70(D_80136F00_models.boneMats, &mtx, &mtx);
+    CompMatrix(D_80136F00_models.boneMats, &mtx, &mtx);
 
     RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x20, &mtx, &D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x20, 0);

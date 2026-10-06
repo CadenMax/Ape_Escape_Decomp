@@ -11,7 +11,7 @@ extern Player D_800EC2A0_player;
 
 extern s32 RoomObj_ContainsPointMargin_80094410(RoomObj *, s32 *, s32, s32);
 extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
@@ -82,7 +82,7 @@ s32 ReflectWall_Update_80093FE4(SpawnEntry *ent) {
         }
         D_800EC2A0_player.moveX = push.vx * 5;
         D_800EC2A0_player.moveZ = push.vz * 5;
-        func_80030200(&push, &push);
+        VectorNormalSS(&push, &push);
         D_800EC2A0_player.dir.vx = push.vx;
         D_800EC2A0_player.dir.vz = push.vz;
         ent->state = 1;

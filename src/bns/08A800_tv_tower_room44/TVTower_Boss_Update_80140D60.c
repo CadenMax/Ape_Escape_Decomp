@@ -21,12 +21,12 @@ extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
 extern u8 D_80143718_fxScripts[];
 
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Hit *Collision_GetShape_800721D0(s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void TVTower_SpawnDebris_8013D554(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void TVTower_VibrateHit_8013DA8C(void);
 extern void Sound_PlaySE_800878D0(s32);
@@ -52,14 +52,14 @@ extern void TVTower_Boss_FireFX_80140A90(TVBossActor *);
 extern void TVTower_Boss_StartChargeFX_8013E53C(SVECTOR *, s32);
 extern void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *);
 extern void TVTower_Boss_StartGroundWaves_8013ED18(SVECTOR *);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void TVTower_Boss_StartRetreat_80140A18(TVBossActor *);
-extern u32 func_800303E0(s32);
+extern u32 SquareRoot0(s32);
 extern void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void TVTower_Boss_Draw_8013EBC8(void);
 extern void TVTower_Boss_LaunchMissile_8013DE7C(SVECTOR *);
 extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
@@ -119,15 +119,15 @@ void TVTower_Boss_Update_80140D60(void) {
     sc[0].vy = 0;
     sc[0].vx = D_800EC2A0_player.posX - o->posX;
     sc[0].vz = D_800EC2A0_player.posZ - o->posZ;
-    func_80030200((SVECTOR *)0x1F800000, (SVECTOR *)0x1F800000);
+    VectorNormalSS((SVECTOR *)0x1F800000, (SVECTOR *)0x1F800000);
     sc[1].vy = 0;
     sc[1].vx = o->target.vx - o->posX;
     sc[1].vz = o->target.vz - o->posZ;
-    func_80030200((SVECTOR *)0x1F800008, (SVECTOR *)0x1F800008);
+    VectorNormalSS((SVECTOR *)0x1F800008, (SVECTOR *)0x1F800008);
     sc[2].vx = 0;
     sc[2].vz = 0;
     sc[2].vy = o->target.vy - o->posY;
-    func_80030200((SVECTOR *)0x1F800010, (SVECTOR *)0x1F800010);
+    VectorNormalSS((SVECTOR *)0x1F800010, (SVECTOR *)0x1F800010);
     if (o->hp != 0 && (o->contact >> 28) == 0xB && o->state < 0x14 && o->hitCooldown == 0) {
         h = Collision_GetShape_800721D0(*(u16 *)&o->contact & 0xFFF);
         v18.vx = o->posX + o->dir.vx / 4;
@@ -143,7 +143,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Effect_Explosion_8006B450(v18.vx, v18.vy, v18.vz);
             TVTower_SpawnDebris_8013D554(&v18);
             Camera_Shake_80048A20(1);
-            func_800A3820(&v28, 0, 8);
+            memset(&v28, 0, 8);
             v28.vx = D_800EC2A0_player.dir.vx;
             v28.vz = D_800EC2A0_player.dir.vz;
             v20 = v28;
@@ -151,7 +151,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v18.vy = 0;
             v18.vx = D_800EC2A0_player.posX - o->posX;
             v18.vz = D_800EC2A0_player.posZ - o->posZ;
-            func_80030200(&v18, &v18);
+            VectorNormalSS(&v18, &v18);
             o->velX = -v18.vx / 16;
             o->velY = 0;
             o->velZ = -v18.vz / 16;
@@ -185,7 +185,7 @@ void TVTower_Boss_Update_80140D60(void) {
         o->fxC8Frames = 0x7530;
         o->roll = (o->roll + 0x1022) % 0x1000;
         o->pitch = (o->pitch + 0xFF5) % 0x1000;
-        func_800A3820(&v20, 0, 8);
+        memset(&v20, 0, 8);
         v20.vx = o->posX + o->dir.vx / 4;
         v20.vy = o->posY - 0x80;
         v20.vz = o->posZ + o->dir.vz / 4;
@@ -244,7 +244,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 o->timer = 0xB4;
                 Sound_PlaySE_800878D0(0x78);
             } else {
-                func_800A3820(&v28, 0, 8);
+                memset(&v28, 0, 8);
                 v28.vy = -0x1010;
                 v28.vx = o->posX;
                 v28.vz = o->posZ;
@@ -273,7 +273,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->unkC0--;
         }
         if (o->timer == 0xAF) {
-            func_800A3820(&v30, 0, 8);
+            memset(&v30, 0, 8);
             v30.vy = -0xF00;
             v30.vx = o->posX;
             v30.vz = o->posZ;
@@ -318,7 +318,7 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_VibrateStrong_8013DADC();
         }
         if (o->timer > 0x50) {
-            func_800A3820(&v38, 0, 8);
+            memset(&v38, 0, 8);
             v38.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 8;
             v38.vy = -0x1000 - ((u16)RND() >> 8) * 3;
             v38.vz = o->posZ + (((u16)RND() >> 8) - 0x80) * 8;
@@ -326,7 +326,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Effect_Spawn_80069918(7, &v30);
         }
         if (o->timer > 0x78) {
-            func_800A3820(&v40, 0, 8);
+            memset(&v40, 0, 8);
             v40.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 4;
             { s32 dy = (RND() >> 7) & 0x1FE; v40.vy = -0x1000 - dy; }
             v40.vz = o->posZ + (((u16)RND() >> 8) - 0x80) * 4;
@@ -466,7 +466,7 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_Boss_StepToTarget_801407FC(o, 0x30, 0x40, 0x30);
         }
         if (o->frameCount == 0x2F) {
-            func_800A3820(&v58, 0, 8);
+            memset(&v58, 0, 8);
             v58.vx = o->posX;
             v58.vy = o->posY + 0x100;
             v58.vz = o->posZ;
@@ -502,15 +502,15 @@ void TVTower_Boss_Update_80140D60(void) {
             o->fxC8Frames = 8;
         }
         if (o->orbitStep > 0) {
-            o->dir.vx = -func_8002FB70(o->orbitAngle);
-            o->dir.vz = func_8002FC40(o->orbitAngle);
+            o->dir.vx = -rsin(o->orbitAngle);
+            o->dir.vz = rcos(o->orbitAngle);
         } else {
-            o->dir.vx = func_8002FB70(o->orbitAngle);
-            o->dir.vz = -func_8002FC40(o->orbitAngle);
+            o->dir.vx = rsin(o->orbitAngle);
+            o->dir.vz = -rcos(o->orbitAngle);
         }
         o->dir.vy = 0;
-        o->posX = (func_8002FC40(o->orbitAngle) * o->orbitRadius) >> 12;
-        o->posZ = ((func_8002FB70(o->orbitAngle) * o->orbitRadius) >> 12) + 0x400;
+        o->posX = (rcos(o->orbitAngle) * o->orbitRadius) >> 12;
+        o->posZ = ((rsin(o->orbitAngle) * o->orbitRadius) >> 12) + 0x400;
         o->posY = -0x1480;
         o->orbitAngle = (o->orbitAngle + o->orbitStep + 0x1000) % 0x1000;
         o->orbitRadius = (u32)(o->orbitRadius * 31 + 0x578) >> 5;
@@ -530,7 +530,7 @@ void TVTower_Boss_Update_80140D60(void) {
             bestd = 0x4000;
             for (i = 4; i >= 0; i--) {
                 tp = &D_80143AC4_divePoints[i];
-                d = func_800303E0((o->posX - tp->vx) * (o->posX - tp->vx) + (o->posZ - tp->vz) * (o->posZ - tp->vz));
+                d = SquareRoot0((o->posX - tp->vx) * (o->posX - tp->vx) + (o->posZ - tp->vz) * (o->posZ - tp->vz));
                 if (d < bestd) {
                     bestd = d;
                     best = i;
@@ -566,7 +566,7 @@ void TVTower_Boss_Update_80140D60(void) {
             if (--o->timer != 0) {
                 break;
             }
-            func_800A3820(&v60, 0, 8);
+            memset(&v60, 0, 8);
             v60.vx = o->posX;
             v60.vy = o->posY;
             v60.vz = o->posZ;
@@ -646,7 +646,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->target.vy = -0x1258;
             o->target.vx = o->posX + sc[1].vx;
             o->target.vz = o->posZ + sc[1].vz;
-            func_800A3820(&v60, 0, 8);
+            memset(&v60, 0, 8);
             v60.vx = o->posX;
             v60.vy = o->posY;
             v60.vz = o->posZ;
@@ -724,7 +724,7 @@ void TVTower_Boss_Update_80140D60(void) {
         if (o->posY >= -0xFFF) {
             o->posY = -0x1000;
             Camera_Shake_80048A20(1);
-            func_800A3820(&v60, 0, 8);
+            memset(&v60, 0, 8);
             v60.vy = -0x1020;
             v60.vx = o->posX;
             v60.vz = o->posZ;
@@ -742,17 +742,17 @@ void TVTower_Boss_Update_80140D60(void) {
         break;
     }
     if ((*(u32 *)&o->unk70 & 0xFF00FF00) != 0x900) {
-        func_800A3820(&v60, 0, 8);
+        memset(&v60, 0, 8);
         v60.vx = o->lookAt.vx - o->posX;
         v60.vz = o->lookAt.vz - o->posZ;
         o->dir.vy = 0;
         v58 = v60;
-        func_80030200(&v58, &v58);
+        VectorNormalSS(&v58, &v58);
         t = (o->dir.vx * v58.vx + o->dir.vz * v58.vz) >> 12;
-        if (func_8002FC40(o->turnRate * 2) < t) {
+        if (rcos(o->turnRate * 2) < t) {
             o->turning = 0;
         }
-        if (t < func_8002FC40(o->turnRate)) {
+        if (t < rcos(o->turnRate)) {
             m = (MATRIX *)(sc + 3);
             tc = (o->dir.vz * v58.vx - o->dir.vx * v58.vz) >> 12;
             a = o->turnRate;
@@ -760,9 +760,9 @@ void TVTower_Boss_Update_80140D60(void) {
             if (tc < 0) {
                 a = -a;
             }
-            func_800308B0(a, m);
-            func_800300D0(m, &o->dir, &o->dir);
-            func_80030200(&o->dir, &o->dir);
+            RotMatrixY(a, m);
+            ApplyMatrixSV(m, &o->dir, &o->dir);
+            VectorNormalSS(&o->dir, &o->dir);
         }
     }
     if (o->state != 0x14) {
@@ -787,7 +787,7 @@ void TVTower_Boss_Update_80140D60(void) {
             }
         }
     }
-    o->dir.vy = func_8002FB70(o->pitch);
+    o->dir.vy = rsin(o->pitch);
     u = o->dir.vz * o->prevDir.vx;
     u = (u - o->dir.vx * o->prevDir.vz) >> 12;
     // do/while(0): the extra loop depth swaps the registers of u and prevDir.vz; needed for the byte match
@@ -830,7 +830,7 @@ void TVTower_Boss_Update_80140D60(void) {
     }
     if (D_80143F04_waitingFlag == 0) {
         if (o->missiles != 0 && (o->frameCount & 3) == 0) {
-            func_800A3820(&v68, 0, 8);
+            memset(&v68, 0, 8);
             v68.vx = o->posX;
             v68.vy = o->posY - 0x100;
             v68.vz = o->posZ;
@@ -839,7 +839,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->missiles--;
         }
         if (o->state != 0x17 && (o->hp < 5 || o->state == 0x14)) {
-            func_800A3820(&v68, 0, 8);
+            memset(&v68, 0, 8);
             v68.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 8;
             v68.vy = o->posY - (((RND() >> 6) & 0x3FC) + 0x100);
             v68.vz = o->posZ + (((u16)RND() >> 8) - 0x80) * 8;

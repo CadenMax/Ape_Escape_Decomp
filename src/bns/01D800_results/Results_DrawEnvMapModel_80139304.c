@@ -28,7 +28,7 @@ extern void *D_800EC418_gameOt;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void func_8002FF70(u8 *, MATRIX *, MATRIX *);
+extern void CompMatrix(u8 *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(UnkF4 *, MATRIX *, u8 *);
 extern void Model_EnvMapUVsRigid_80016D80(UnkF4 *);
 extern void Model_DrawEnvMap_8001CE74(void *, u8 *, UnkF4 *);
@@ -43,7 +43,7 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
     mtx.t[1] = obj->y;
     mtx.t[2] = obj->z;
     Matrix_RotateY_80014770(obj->rotY << 6, &mtx);
-    func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
+    CompMatrix(D_800E7980_viewMatrix, &mtx, &mtx);
     ptr = &D_800F4CF0_itemModels[modelId];
     if (ptr->model->unkA != 0) {
         verts = (u8 *)0x1F800080;

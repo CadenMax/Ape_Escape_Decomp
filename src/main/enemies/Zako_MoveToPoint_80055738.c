@@ -8,7 +8,7 @@ typedef struct Vec8 {
     s16 unk6;
 } Vec8;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s16);
 
@@ -16,7 +16,7 @@ s16 Zako_MoveToPoint_80055738(Zako *z, s16 x, s16 y, s16 zPos, s32 speed) {
     Vec8 d;
     Vec8 tmp;
 
-    func_800A3820(&tmp, 0, 8);
+    memset(&tmp, 0, 8);
     tmp.vx = x - z->posX;
     tmp.vy = y - z->posY;
     tmp.vz = zPos - z->posZ;

@@ -47,10 +47,10 @@ extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern Spark D_800BAF60_streaks[8];
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnStreak_8006E13C(Vec8 *, Vec8 *, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Updates and draws the 8 D_800BAF60_streaks streaks (Gouraud triangles trailing along their velocity); spawns them behind Spike in state 6 (pushed). Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdateStreaks_8006E220(void) {
@@ -65,19 +65,19 @@ void Effect_UpdateStreaks_8006E220(void) {
     s32 s;
 
     if (D_800EC2A0_player.state == 6) {
-        func_800A3820(&v, 0, 8);
+        memset(&v, 0, 8);
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;
         v.vz = D_800EC2A0_player.posZ;
         pos = v;
-        func_800A3820(&vel, 0, 8);
+        memset(&vel, 0, 8);
         vel.vx = -D_800EC2A0_player.moveX;
         vel.vz = -D_800EC2A0_player.moveZ;
         v = vel;
         Effect_SpawnStreak_8006E13C(&pos, &v, 0);
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     p = (PolyG3T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 7; i >= 0; i--) {

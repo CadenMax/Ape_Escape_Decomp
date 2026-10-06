@@ -14,7 +14,7 @@ extern s16 D_80140366_textClut;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
 extern Glyph D_80140D30_textGlyphs[][0x80];
-extern void func_80127F58(u8 *, Glyph *);
+extern void AddPrim(u8 *, Glyph *);
 
 void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
@@ -49,7 +49,7 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
                 g->x0 = x;
                 g->y0 = y;
                 g->v0 = (c & 0x70) >> 1;
-                func_80127F58(t, g);
+                AddPrim(t, g);
             }
             x += 8;
         }

@@ -42,14 +42,14 @@ extern Player D_800EC2A0_player;
 
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void Effect_Break_8006AAC0(SVECTOR *, s32, s32);
 extern void Camera_DisableAllZones_8004BD2C(void);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
-extern void func_8002FCE0(SVECTOR *, s32);
+extern void RotMatrixZYX(SVECTOR *, s32);
 extern u32 Math_PointToLineXZ_800934D8(XZ *, XZ *, s16, VECTOR *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
@@ -81,8 +81,8 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         obj->flags |= 0x8000;
         c->state = 1;
         D_800B4E24_roomModels[c->model].areaMask = 0;
-        dx = c->length / 2 * func_8002FB70(c->angle) / 4096;
-        dz = c->length / 2 * func_8002FC40(c->angle) / 4096;
+        dx = c->length / 2 * rsin(c->angle) / 4096;
+        dz = c->length / 2 * rcos(c->angle) / 4096;
         v.vx = D_800B4E24_roomModels[c->model].posX + dx;
         v.vz = D_800B4E24_roomModels[c->model].posZ + dz;
         v.vy = D_800B4E24_roomModels[c->model].posY;
@@ -109,7 +109,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     v.vz = 0;
     v.vx = 0;
     v.vy = c->angle;
-    func_8002FCE0(&v, D_800B4E24_roomModels[c->model].rotOrMtx);
+    RotMatrixZYX(&v, D_800B4E24_roomModels[c->model].rotOrMtx);
     node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
@@ -129,7 +129,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         v.vy = 0;
         v.vx = D_800EC2A0_player.posX - w.vx;
         v.vz = D_800EC2A0_player.posZ - w.vy;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         sp = Collision_AllocShape_80072280();
         if (sp != 0) {
             sp->unk18 = v;

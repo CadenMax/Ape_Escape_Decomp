@@ -18,8 +18,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Struct800B4DB8 *D_800B4DB8_monkeyTarget;
 
 extern s32 Math_Angle_800349D4(s32, s32);
-extern void func_80030FC0(SVECTOR *, MATRIX *);
-extern void func_800300D0(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, MATRIX *, MATRIX *);
 
 void Monkey_TurnToTarget_8003CC5C(s32 step) {
     SVECTOR rot;
@@ -41,8 +41,8 @@ void Monkey_TurnToTarget_8003CC5C(s32 step) {
             rot.vy = -step;
             rot.vz = 0;
         }
-        func_80030FC0(&rot, &mat);
-        func_800300D0(&mat, (MATRIX *)&D_800B4DC8_curMonkey->dir,
+        RotMatrixYXZ(&rot, &mat);
+        ApplyMatrixSV(&mat, (MATRIX *)&D_800B4DC8_curMonkey->dir,
                       (MATRIX *)&D_800B4DC8_curMonkey->dir);
     }
 }

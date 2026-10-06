@@ -23,8 +23,8 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 ZakoAI_Type06_CheckAlert_80140FD4(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern s32 func_8002FB70(s32);
-extern s16 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s16 rcos(s32);
 extern void ZakoAI_Type06_SetFlashModel_8014102C(Zako *, s32);
 extern s32 ZakoAI_Type06_CheckPlayerLeft_801412BC(Zako *);
 extern void ZakoAI_Type06_Fire_80141214(Zako *);
@@ -93,10 +93,10 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
             p = &((Point *)self->path)[self->pathIdx];
             Obj_TurnToward_8005687C(self, p->x - self->posX, p->z - self->posZ, 0, self->turnSpeed);
         } else {
-            d = (((func_8002FB70(self->orbitAngle) << 10) >> 12) + 0x1000) % 0x1000;
+            d = (((rsin(self->orbitAngle) << 10) >> 12) + 0x1000) % 0x1000;
             self->heading = (self->turnStep + d + 0x1000) % 0x1000;
-            self->dir.vx = func_8002FC40(self->heading);
-            self->dir.vz = func_8002FB70(self->heading);
+            self->dir.vx = rcos(self->heading);
+            self->dir.vz = rsin(self->heading);
             ZakoAI_Type06_CheckAlert_80140FD4(self);
         }
         break;

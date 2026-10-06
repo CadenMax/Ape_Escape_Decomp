@@ -11,9 +11,9 @@ extern u8 D_800E9F00_gadgetBoneMat[];
 extern MATRIX D_800F49D0_gadgetPoseMat;
 
 extern void StunClub_DrawModel_8009ACD4(void *, MATRIX *, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern void func_80031250(void *, SVECTOR *, SVECTOR *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
 extern void Sound_StopSE_80088144(s32, s16);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Trail_Push_8001F8D0(void);
@@ -58,10 +58,10 @@ void StunClub_Update_8009A8E0(void) {
         z = 0x800;
     }
     StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
-    func_8002FB20(&f->u.stunClub.mat);
-    func_8002FB50(&f->u.stunClub.mat);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
+    SetRotMatrix(&f->u.stunClub.mat);
+    SetTransMatrix(&f->u.stunClub.mat);
+    RotTransSV(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
+    RotTransSV(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     v = D_800EC2FE_playerState;
     if (v < 0x8E) {
         if (v >= 0x8A) {
@@ -117,9 +117,9 @@ void func_8009AB08(void) {
     }
     StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
     f = &D_800F51E0_gadgets;
-    func_8002FB20(&f->u.stunClub.mat);
-    func_8002FB50(&f->u.stunClub.mat);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
-    func_80031250(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
+    SetRotMatrix(&f->u.stunClub.mat);
+    SetTransMatrix(&f->u.stunClub.mat);
+    RotTransSV(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
+    RotTransSV(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     Trail_Draw_8001F974();
 }

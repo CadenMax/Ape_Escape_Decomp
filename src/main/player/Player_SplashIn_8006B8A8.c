@@ -21,7 +21,7 @@ extern Player D_800EC2A0_player;
 extern s16 D_800B4E50_waterSurfaceY;
 
 extern void Room_AreaAt_80079858(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySE_800878D0(s32);
 
@@ -36,7 +36,7 @@ void Player_SplashIn_8006B8A8(void) {
         temp = p->y - p->sizeY;
         D_800BAE38_waterFx.surfaceY = temp;
         D_800B4E50_waterSurfaceY = temp;
-        func_800A3820(&tmp, 0, 8);
+        memset(&tmp, 0, 8);
         tmp.vx = D_800EC2A0_player.posX;
         tmp.vy = D_800BAE38_waterFx.surfaceY;
         tmp.vz = D_800EC2A0_player.posZ;

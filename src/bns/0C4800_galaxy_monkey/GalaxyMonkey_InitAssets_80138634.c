@@ -25,7 +25,7 @@ extern void Model_Bind_80015AE0(GalaxyBody *, u32 *);
 extern void GalaxyMonkey_BindStaticModel_801385F8(GalaxyBody *, u32 *);
 extern void RoomModel_Bind_80015C54(Obj20 *, u32 *);
 extern s32 *Save_MinigameData_800119F4(s32);
-extern void func_800A3800(u8 *);
+extern void printf(u8 *);
 extern void GalaxyMonkey_ResetHighScores_8013609C(void);
 
 void GalaxyMonkey_InitAssets_80138634(void) {
@@ -64,7 +64,7 @@ void GalaxyMonkey_InitAssets_80138634(void) {
     t = *r;
     D_8013FDA0_highScores = r;
     if (t == 0) {
-        func_800A3800(D_8013EE24_strDataInit);
+        printf(D_8013EE24_strDataInit);
         *D_8013FDA0_highScores = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }

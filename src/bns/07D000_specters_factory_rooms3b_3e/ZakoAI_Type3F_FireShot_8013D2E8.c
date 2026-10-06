@@ -40,10 +40,10 @@ extern Player D_800EC2A0_player;
 extern u8 D_800E78B0_zakoTime;
 
 extern s32 ZakoAI_Type3F_FindFreeShot_8013D2AC(void);
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void func_80030200(Vec3s *, Vec3s *);
+extern void VectorNormalSS(Vec3s *, Vec3s *);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s32 aimed, s32 mayDropItem) {
@@ -67,8 +67,8 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
     }
     p = &D_80141DF0_type3FShots[idx];
     { s32 _k = z->turnStep + 0x1000; ang = (z->heading + _k) % 0x1000; }
-    s = func_8002FC40(ang);
-    c = func_8002FB70(ang);
+    s = rcos(ang);
+    c = rsin(ang);
     { s32 p1 = s * fwd >> 12; s32 p2 = c * side >> 12;
     p->x = p2 + (z->posX + p1); }
     p->y = z->posY - height;
@@ -86,7 +86,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
             v.x = pl->posX - p->x;
             v.y = 0;
             v.z = pl->posZ - p->z;
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             p->vx = v.x / speed;
             t = 0x1000 / speed;
             p->vz = v.z / speed;
@@ -101,7 +101,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
             v.x = pl->posX - p->x;
             v.y = -(p->y + 0x80) + pl->posY;
             v.z = pl->posZ - p->z;
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             p->vx = v.x / 100;
             p->vy = v.y / 100;
             p->vz = v.z / 100;

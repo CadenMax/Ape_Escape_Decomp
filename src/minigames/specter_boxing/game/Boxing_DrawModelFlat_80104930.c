@@ -8,10 +8,10 @@ typedef struct {
     s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
 
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(void *);
-extern void func_8011CCD8(void *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
 // No caller. Like Boxing_DrawModel_80104818 but with no depth bias: every vertex gets Z 0, so the whole model goes into one OT slot.
@@ -22,10 +22,10 @@ void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 ot) {
     s16 *z;
     s16 n;
 
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
     v = (SVECTOR *)((u8 *)m + m->vertOfs);

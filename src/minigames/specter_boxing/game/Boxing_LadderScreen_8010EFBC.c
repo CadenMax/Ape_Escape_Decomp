@@ -67,9 +67,9 @@ extern Cell D_8012CF84_ladderPlaceSprites[];
 extern s32 D_8012CFE4_ladderRowColors[];
 extern TexS D_80135FD0_ladderTex;
 extern void Boxing_ClearOTs_80117EC4(void);
-extern void func_8011964C(s32);
-extern s32 func_801196E4(s32);
-extern void func_801209D8(s32);
+extern void SetDispMask(s32);
+extern s32 DrawSync(s32);
+extern void VSync(s32);
 extern void Boxing_PlayBgm_8011187C(s32);
 extern void Boxing_FadeOutBgm_801121B4(s32);
 extern void Boxing_BeginFrame_801135E8(s32);
@@ -97,10 +97,10 @@ s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
     D_80135D08_gameFlags = 0x100;
-    func_8011964C(1);
+    SetDispMask(1);
     D_80135D20_padHeld = -1;
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     m1 = D_8012F140_ladderWinLossText;
 loop:
     {
@@ -134,10 +134,10 @@ loop:
                 D_80135D28_primCursor->u0 = (D_80135FD0_ladderTex.uv0 & 0xFF) + c->u;
                 D_80135D28_primCursor->v0 = c->v + (D_80135FD0_ladderTex.uv0 >> 8);
                 D_80135D28_primCursor->clut = D_80135FD0_ladderTex.clut + c->clutOfs;
-                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
-                func_8011C468(D_80135D28_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
-                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                SetDrawMode(D_80135D28_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
+                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
                 m1->var1 = r->win + 0x30;
                 m1->var2 = r->lose + 0x30;
                 D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
@@ -154,14 +154,14 @@ loop:
                 ((Tile *)D_80135D28_primCursor)->y = y2 + 3;
                 ((Tile *)D_80135D28_primCursor)->w = 0x120;
                 ((Tile *)D_80135D28_primCursor)->h = 0x16;
-                func_8011C3C8(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
                 D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             }
         } while (0);
     }
     if (!(D_80135D8C_padPressed & 0x860)) goto loop;
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     Boxing_PlaySE_80112038(0);
     return 0;
 }

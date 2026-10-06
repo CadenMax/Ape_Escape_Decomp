@@ -11,15 +11,15 @@ extern GRECT D_80136B40_clearRect;
 extern u8 D_80136B50_bootLoadList[];
 extern PadRecv D_800E5390_padBufs[2];
 
-extern s32 func_8002E540(s32);
+extern s32 VSync(s32);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void func_80028654(s32);
-extern void func_80028370(s32);
-extern void func_800284E4(s32);
-extern void func_80028870(GRECT *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void SetDispMask(s32);
+extern void ResetGraph(s32);
+extern void SetGraphDebug(s32);
+extern void ClearImage(GRECT *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void func_80136920(void);
 extern s32 Boot_InitDisplay_80136428(void);
 extern void Sound_StopSEResetVolume_80086248(void);
@@ -27,10 +27,10 @@ extern s32 Boot_ShowScreen1_801362A8(void);
 extern s32 Boot_ShowScreen2_80136538(void);
 extern s32 Boot_ShowPadNotice_801366FC(void);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void func_80028900(GRECT *, s32, s32, s32);
+extern void ClearImage2(GRECT *, s32, s32, s32);
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
 extern void Load_StartTable_80011104(s32, s32);
 
 // Boot sequence, game mode 0 (module bns.007000). Waits 240 VSyncs, then runs
@@ -43,32 +43,32 @@ s32 Boot_Main_80136000(void) {
     s32 t;
 
     r = D_80136B40_clearRect;
-    func_8002E540(0);
-    t = func_8002E540(-1);
+    VSync(0);
+    t = VSync(-1);
     Load_StartList_80011194(D_80136B50_bootLoadList);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
-    while (func_8002E540(-1) - t < 0xF0) {
-        func_8002E540(0);
+    while (VSync(-1) - t < 0xF0) {
+        VSync(0);
     }
-    func_8002E540(0);
-    func_80028654(0);
-    func_80028370(0);
-    func_800284E4(0);
+    VSync(0);
+    SetDispMask(0);
+    ResetGraph(0);
+    SetGraphDebug(0);
     r.x = 0;
     r.y = 0;
     r.w = 0x280;
     r.h = 0x100;
-    func_80028870(&r, 0, 0, 0);
+    ClearImage(&r, 0, 0, 0);
     r.x = 0;
     r.y = 0x100;
     r.w = 0x280;
     r.h = 0x100;
-    func_80028870(&r, 0, 0, 0);
-    func_800286EC(0);
-    func_8002E540(0);
+    ClearImage(&r, 0, 0, 0);
+    DrawSync(0);
+    VSync(0);
     D_800EC410_game.libCryptFailed = 0;
     func_80136920();
     r.x = 0;
@@ -89,15 +89,15 @@ s32 Boot_Main_80136000(void) {
         }
     }
     Sound_StopAndUnload_800870A8(1);
-    func_80028900(&r, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage2(&r, 0, 0, 0);
+    DrawSync(0);
     Gfx_InitBuffers_8005D00C();
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
     D_800EC410_game.gameMode = 0x1A;
     D_800EC410_game.cutscene = 2;

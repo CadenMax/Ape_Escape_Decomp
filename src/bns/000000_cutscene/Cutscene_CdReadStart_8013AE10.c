@@ -11,9 +11,9 @@ extern s32 D_8013C7E4_cdReadDst;
 extern s32 D_8013C7E8_cdReadLastSize;
 extern s32 D_8013C7EC_savedReadyCallback;
 
-extern s32 func_800240AC(s32 arg0, void *arg1, s32 arg2);
-extern void func_8002E540(s32 arg0);
-extern s32 func_80024098(void *arg0);
+extern s32 CdControl(s32 arg0, void *arg1, s32 arg2);
+extern void VSync(s32 arg0);
+extern s32 CdReadyCallback(void *arg0);
 extern void Cutscene_CdReadCallback_8013AF00(void);
 
 void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
@@ -27,9 +27,9 @@ void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
     D_8013C7E4_cdReadDst = dst;
     mode = 0x80;
     do {
-    } while (func_800240AC(0xE, &mode, 0) == 0);
-    func_8002E540(3);
+    } while (CdControl(0xE, &mode, 0) == 0);
+    VSync(3);
     do {
-    } while (func_800240AC(6, file, 0) == 0);
-    D_8013C7EC_savedReadyCallback = func_80024098(&Cutscene_CdReadCallback_8013AF00);
+    } while (CdControl(6, file, 0) == 0);
+    D_8013C7EC_savedReadyCallback = CdReadyCallback(&Cutscene_CdReadCallback_8013AF00);
 }

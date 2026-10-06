@@ -5,7 +5,7 @@
 extern Game D_800EC410_game;
 extern u8 D_80144418_emergeRings[];
 
-extern void func_800A3820(void *dst, s32 val, s32 len);
+extern void memset(void *dst, s32 val, s32 len);
 extern void Effect_SpawnRings_800702E4(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void ZakoAI_Type42_EmergeFX_8013FE00(Zako *z, s32 phase) {
@@ -13,7 +13,7 @@ void ZakoAI_Type42_EmergeFX_8013FE00(Zako *z, s32 phase) {
     SVECTOR pos;
 
     if ((D_800EC410_game.frame & 3) == 0) {
-        func_800A3820(&pos, 0, 8);
+        memset(&pos, 0, 8);
         pos.vx = z->homeX;
         pos.vy = z->homeY;
         pos.vz = z->homeZ;

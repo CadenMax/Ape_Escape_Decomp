@@ -16,7 +16,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern RoomModel *D_800B4E24_roomModels;
-extern void func_8002FCE0(Vec3s *, s32);
+extern void RotMatrixZYX(Vec3s *, s32);
 
 s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *e, s32 modelIdx) {
     Vec3s rot;
@@ -65,6 +65,6 @@ s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *e, s32 modelIdx) {
     default:
         return 0;
     }
-    func_8002FCE0(&rot, D_800B4E24_roomModels[modelIdx].rotOrMtx);
+    RotMatrixZYX(&rot, D_800B4E24_roomModels[modelIdx].rotOrMtx);
     return 0;
 }

@@ -20,8 +20,8 @@ extern s16 D_80135E44_secondFrames;
 extern Txt D_8012EED4_trainingTimeText;
 
 extern void Boxing_FadeOutBgm_801121B4(s32);
-extern void func_801196E4(s32);
-extern void func_801209D8(s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
 extern void Boxing_PlayBgm_8011187C(s32);
 extern void Boxing_ResetRound_8010A19C(void);
 extern s16 Boxing_FightFrame_8011493C(void);
@@ -39,8 +39,8 @@ s16 Boxing_RunTraining_80116D74(void) {
     Boxing_FadeOutBgm_801121B4(0x32);
     D_80135D00_frameCount = 0;
     D_80135D20_padHeld = -1;
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     D_80135E4A_notPaused = 1;
     D_80135E34_menuCursor = 0;
     D_80135E36_menuTimer = 0;

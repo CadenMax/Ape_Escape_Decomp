@@ -20,8 +20,8 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Camera_Shake_80048A20(s32);
 extern void Zako_TriggerGenerator_80052D0C(s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 func_8002FB70(s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern s32 rsin(s32);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 
 s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
     MATRIX mtx;
@@ -52,7 +52,7 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
         if (self->timer * 2 == self->unkA) {
             Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
-        val = (-(self->timer << 9) / self->unkA) * func_8002FB70((self->timer << 13) / self->unkA);
+        val = (-(self->timer << 9) / self->unkA) * rsin((self->timer << 13) / self->unkA);
         angle = val / 0x1000;
         break;
     }
@@ -61,14 +61,14 @@ s32 Gimmick_WobbleOnHitUpdate_80143FA8(Actor *self) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = angle;
-        func_8002FCE0(&rot, &mtx);
+        RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx = mtx;
     }
     if (self->model2 >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = -angle;
-        func_8002FCE0(&rot, &mtx);
+        RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[self->model2].rotOrMtx = mtx;
     }
     return 0;

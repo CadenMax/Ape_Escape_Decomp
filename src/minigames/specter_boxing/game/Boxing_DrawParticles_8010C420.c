@@ -12,10 +12,10 @@ extern u8 *D_80135D94_curOt2;
 extern Ent D_80168970_particles[];
 extern u8 D_801360E0_camMatrix[];
 extern u8 D_80147450_camMatrix2[];
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(u8 *);
-extern void func_8011CCD8(u8 *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(u8 *);
+extern void SetTransMatrix(u8 *);
 extern void Boxing_DrawParticle_8010C1C8(Ent *, u8 *, s16);
 
 void Boxing_DrawParticles_8010C420(void) {
@@ -25,10 +25,10 @@ void Boxing_DrawParticles_8010C420(void) {
     Ent *e;
 
     f = D_80135D08_gameFlags & 0x1000;
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(D_801360E0_camMatrix);
-    func_8011CCD8(D_801360E0_camMatrix);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(D_801360E0_camMatrix);
+    SetTransMatrix(D_801360E0_camMatrix);
     e = D_80168970_particles;
     p = D_80135D90_curOt + 0xFFC;
     for (i = 0; i < 8; i++) {
@@ -38,8 +38,8 @@ void Boxing_DrawParticles_8010C420(void) {
         e++;
     }
     if (f) {
-        func_8011CCA8(D_80147450_camMatrix2);
-        func_8011CCD8(D_80147450_camMatrix2);
+        SetRotMatrix(D_80147450_camMatrix2);
+        SetTransMatrix(D_80147450_camMatrix2);
         e = D_80168970_particles;
         p = D_80135D94_curOt2 + 0xFFC;
         for (i = 0; i < 8; i++) {

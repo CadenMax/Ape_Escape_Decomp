@@ -9,7 +9,7 @@ extern u8 *D_8014043C_sndTables;
 extern u8 *D_80140440_courseData;
 extern void Snd_StopSeq_80134340(s32, s32);
 extern s32 Snd_CloseSeq_80133714(s32);
-extern void func_8012C4F8(s32);
+extern void VSync(s32);
 extern s16 Snd_OpenSeq_801334E0(s32, u8 *);
 extern void Snd_PlaySeq_801342A0(s32);
 extern s32 Snd_SetSeqVolume_80133C00(s32, s32);
@@ -21,7 +21,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
     if (D_80140372_bgmSeq >= 0) {
         Snd_StopSeq_80134340(D_80140372_bgmSeq, 0);
         while (Snd_CloseSeq_80133714(D_80140372_bgmSeq) < 0) {
-            func_8012C4F8(0);
+            VSync(0);
         }
     }
     D_80140430_bgmVolume = 0x2000;
@@ -39,7 +39,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
         } while (r < 0);
         Snd_PlaySeq_801342A0(r);
         while (Snd_SetSeqVolume_80133C00(D_80140372_bgmSeq, (s16)D_80140430_bgmVolume >> 7) < 0) {
-            func_8012C4F8(0);
+            VSync(0);
         }
     } else {
         D_80140372_bgmSeq = -1;

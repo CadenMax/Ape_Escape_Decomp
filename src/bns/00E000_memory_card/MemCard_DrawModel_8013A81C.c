@@ -10,14 +10,14 @@ typedef struct {
 } Scratch;
 
 extern VECTOR D_8013ADF8_modelScale;
-extern void func_80030E80(MATRIX *, VECTOR *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
-extern void func_80030BF0(void *a, MATRIX *m);
-extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
+extern void RotMatrix(void *a, MATRIX *m);
+extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
 typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
@@ -37,13 +37,13 @@ void MemCard_DrawModel_8013A81C(SVECTOR *pos, void *rot, Model *model, s32 light
     sp->uvOffset = 0;
     sp->clutOffset = 0;
     Matrix_Identity_8004639C(&m);
-    func_80030BF0(rot, &m);
+    RotMatrix(rot, &m);
     scale = D_8013ADF8_modelScale;
-    func_80030E80(&m, &scale);
+    ScaleMatrix(&m, &scale);
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
-    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+    CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
     count = model->header->count;
     colors = model->colors;

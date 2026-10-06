@@ -31,8 +31,8 @@ extern s32 D_800E5538_padHeld;
 extern Pad D_800E53E0_pad;
 
 extern s32 Camera_FocusFacing_80047380(void *arg0);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 
@@ -62,9 +62,9 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *cam) {
     sp->atTargetX = sp->focusX;
     sp->atTargetY = sp->focusY;
     sp->atTargetZ = sp->focusZ;
-    sp->eyeTargetX = sp->focusX + ((func_8002FC40(cam->yaw) * cam->dist) >> 12);
+    sp->eyeTargetX = sp->focusX + ((rcos(cam->yaw) * cam->dist) >> 12);
     sp->eyeTargetY = sp->focusY - 0x1E0;
-    sp->eyeTargetZ = sp->focusZ + ((func_8002FB70(cam->yaw) * cam->dist) >> 12);
+    sp->eyeTargetZ = sp->focusZ + ((rsin(cam->yaw) * cam->dist) >> 12);
     if (D_800E53E0_pad.held & 0x4000) {
         sp->eyeTargetY += 0x180;
     }

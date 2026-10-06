@@ -7,9 +7,9 @@ extern s16 D_800E08B0_sndVoices[24][51];
 // SndBank[0x7F] (sound.h), cleared word by word like Snd_Init_800A14CC
 extern s32 D_800E1240_sndBanks[127][3];
 
-extern void func_8002F230(void);
-extern void func_8002F250(void);
-extern void func_8002F5F0(s32);
+extern void EnterCriticalSection(void);
+extern void ExitCriticalSection(void);
+extern void CloseEvent(s32);
 
 void Snd_Shutdown_800A17F8(void) {
     SndCtl *p;
@@ -22,9 +22,9 @@ void Snd_Shutdown_800A17F8(void) {
     *(s32 *)&D_800E1934_spuRegs->mainVolL = 0;
     D_800E1934_spuRegs->ctrl = 0;
     D_800E1934_spuRegs->xferCtrl = 0;
-    func_8002F230();
-    func_8002F5F0(p->spuEvent);
-    func_8002F250();
+    EnterCriticalSection();
+    CloseEvent(p->spuEvent);
+    ExitCriticalSection();
 
     for (i = 0; i < 24; i++) {
         for (j = 0; j < 50; j++) {

@@ -4,7 +4,7 @@
 
 typedef struct Thing {
     u8 pad00[0x14]; // 0x00
-    s32 boneMats;                       // 0x14 object header boneMats; passed with &rx to func_80030FC0 before Model_PoseBones_800157A0
+    s32 boneMats;                       // 0x14 object header boneMats; passed with &rx to RotMatrixYXZ before Model_PoseBones_800157A0
     u8 pad18[0x0C]; // 0x18
     s32 x; // 0x24
     s32 y; // 0x28
@@ -27,7 +27,7 @@ extern Thing D_80144688_type6BParts[];
 extern s32 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
-extern void func_80030FC0(s16 *, s32);
+extern void RotMatrixYXZ(s16 *, s32);
 extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
 extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Thing *);
@@ -65,7 +65,7 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
         p->ry = (p->ry + p->spinY) % 4096;
         p->rz = (p->rz + p->spinZ) % 4096;
         if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
-            func_80030FC0(&p->rx, p->boneMats);
+            RotMatrixYXZ(&p->rx, p->boneMats);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

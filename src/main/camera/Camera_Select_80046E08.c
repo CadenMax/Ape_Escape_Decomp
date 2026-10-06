@@ -16,7 +16,7 @@ extern Game D_800EC410_game;
 extern void Camera_SetCurrent_80046DCC(s32);
 extern s32 Camera_IsSpecterLandRide_8004A960(void);
 extern s32 Camera_ResetFollowToEye_80049534(void);
-extern void func_80030200(Vec3s *, Vec3s *);
+extern void VectorNormalSS(Vec3s *, Vec3s *);
 
 void Camera_Select_80046E08(void) {
     Vec3s dir;
@@ -71,7 +71,7 @@ void Camera_Select_80046E08(void) {
             dir.x = D_800EC2A0_player.posX - from->eye.vx;
             dir.y = 0;
             dir.z = D_800EC2A0_player.posZ - from->eye.vz;
-            func_80030200(&dir, &dir);
+            VectorNormalSS(&dir, &dir);
             if (to->ofs.vx * dir.x + to->ofs.vz * dir.z < 0) {
                 return;
             }

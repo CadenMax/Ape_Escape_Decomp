@@ -35,11 +35,11 @@ extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, void *);
-extern void func_800302F0(MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
+extern void MatrixNormal(MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
 extern void Model_EnvMapUVsRigid_80016D80(Model *);
 extern void Model_DrawEnvMap_8001CE74(void *, void *, Model *);
 extern void Model_EmitPrims_800180D8(void *, s32, void *);
@@ -57,8 +57,8 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     mt.t[0] = pos->vx - 0xC0;
     mt.t[1] = pos->vy - 0x80;
     mt.t[2] = pos->vz;
-    func_8002FCE0(rot, &mt);
-    func_80030E80(&mt, scale);
+    RotMatrixZYX(rot, &mt);
+    ScaleMatrix(&mt, scale);
     s = (Scratch *)0x1F800000;
     gte_ReadGeomScreen_r(h);
     gte_SetGeomScreen(0x148);
@@ -78,8 +78,8 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
         }
         break;
     case 2:
-        func_800302F0(&mt, &mt);
-        func_8002FB20(&mt);
+        MatrixNormal(&mt, &mt);
+        SetRotMatrix(&mt);
         Model_EnvMapUVsRigid_80016D80(m);
         s->emitFlags = 1;
         Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, &D_800E7DC0_projVerts, m);

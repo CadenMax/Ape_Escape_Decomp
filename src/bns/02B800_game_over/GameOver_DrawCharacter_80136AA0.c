@@ -46,7 +46,7 @@ extern s32 D_80137060;
 extern u8 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
 
-extern void func_80030200(s32 *, UnkD *);
+extern void VectorNormalSS(s32 *, UnkD *);
 extern void Matrix_FromDirXZ_80014824(UnkD *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
@@ -71,7 +71,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
                 p->anim = p->loopAnim;
             }
         }
-        func_80030200(p->dir, &dir);
+        VectorNormalSS(p->dir, &dir);
         Matrix_FromDirXZ_80014824(&dir, p->boneMats);
         if (flag != 0) {
             p->posX = Math_StepToward_800463C4(p->posX, 0x13C, 0x10);

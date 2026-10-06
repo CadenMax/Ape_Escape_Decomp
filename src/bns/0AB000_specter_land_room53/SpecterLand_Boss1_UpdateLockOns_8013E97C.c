@@ -43,8 +43,8 @@ extern Boss1Part D_80140470_bossParts[];
 extern u16 D_800AE9D0_rand1;
 extern SVECTOR T_80140280;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void SpecterLand_Boss1_SpawnMissile_8013DE38(void *, Boss1LockOn *);
 extern void Camera_Shake_80048A20(s32);
 extern void SpecterLand_Boss1_StartShockwave_8013D810(SVECTOR *);
@@ -70,8 +70,8 @@ void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
     u8 c;
     Scr *scr = (Scr *)0x1F800000;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     p = (PFT4 *)D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     for (i = 3, e = D_80140D00_lockOns; i >= 0; i--, e++) {

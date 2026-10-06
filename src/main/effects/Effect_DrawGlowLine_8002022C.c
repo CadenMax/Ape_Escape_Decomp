@@ -22,7 +22,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern PolyG4T *D_800EC414_gamePrim;
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -43,7 +43,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     d.vx = b->vx - a->vx;
     d.vy = b->vy - a->vy;
     d.vz = 0;
-    func_80030200(&d, &d);
+    VectorNormalSS(&d, &d);
     za = a->vz;
     zb = b->vz;
     if (zb < za) {

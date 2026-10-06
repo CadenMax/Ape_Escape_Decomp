@@ -12,7 +12,7 @@ typedef struct Ctrl {
     s16 delayFrames;                    // frames between being stood on and the drop
     s16 fallAccel;                      // added to the fall speed (unk6) per frame
     s16 fallEndSpeed;                   // state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
-    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (func_800303E0 of the squared 3D distance)
+    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
 } Ctrl;
 
 extern Game D_800EC410_game;
@@ -20,7 +20,7 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 
 // Once Spike stands on its object it waits delayFrames frames (SE 0xB1), falls (speed unk6 grows by fallAccel per frame until it
 // passes fallEndSpeed), then hides; it comes back once Spike is further than resetDist away. In room 0x21 its 17 entries
@@ -71,7 +71,7 @@ s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
-        d = func_800303E0(dx * dx + dy * dy + dz * dz);
+        d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->resetDist < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;

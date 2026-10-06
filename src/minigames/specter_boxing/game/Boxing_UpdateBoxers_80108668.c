@@ -22,8 +22,8 @@ extern s16 D_80135DC4_scoreBalance;
 extern void Boxing_CpuControl_80112378(Boxer *);
 extern void Boxing_UpdateBoxer_80108468(Boxer *);
 extern s32 Boxing_Length3_801109D0(s32, s32, s32);
-extern void func_8011C668(SVECTOR *, SVECTOR *);
-extern void func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Boxing_SetVibSmallTimer_80117FB8(s32, s32);
 extern void Boxing_SetVibLargeTimer_80117FD0(s32, s32);
 extern void Boxing_SpawnClashSparks_8010C554(s16, s16, s16, SVECTOR *);
@@ -149,7 +149,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                     if (d.vx == 0 && d.vy == 0 && d.vz == 0) {
                         d.vz = 1;
                     }
-                    func_8011C668(&d, &d);
+                    VectorNormalSS(&d, &d);
                     u.vx = (a[0].vx - a[1].vx) * 4;
                     u.vy = (a[0].vy - a[1].vy) * 4;
                     u.vz = (a[0].vz - a[1].vz) * 4;
@@ -173,7 +173,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                     v.vx = u.vx + v.vx;
                     v.vy = u.vy + v.vy;
                     v.vz = u.vz + v.vz;
-                    func_8011CB08(&p->bodyMatInv, &v, &r);
+                    ApplyMatrixSV(&p->bodyMatInv, &v, &r);
                     if (i == 0) {
                         p->leftGloveVelX = r.vx * 96;
                         p->leftGloveVelZ = r.vz * 96;
@@ -181,7 +181,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         p->rightGloveVelX = r.vx * 96;
                         p->rightGloveVelZ = r.vz * 96;
                     }
-                    func_8011CB08(&q->bodyMatInv, &w, &r);
+                    ApplyMatrixSV(&q->bodyMatInv, &w, &r);
                     if (j == 0) {
                         q->leftGloveVelX = r.vx * 96;
                         q->leftGloveVelZ = r.vz * 96;

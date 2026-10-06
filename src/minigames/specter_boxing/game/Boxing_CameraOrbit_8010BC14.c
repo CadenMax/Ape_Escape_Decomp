@@ -20,8 +20,8 @@ extern s16 D_80135DEA_orbitYawBase;
 extern Cfg D_801360E0_camMatrix[];
 extern Cfg D_80147450_camMatrix2[];
 extern Boxer D_80146380_boxers[];
-extern void func_8011CF98(s16 *, Cfg *);
-extern void func_8011CB08(Cfg *, SVECTOR *, SVECTOR *);
+extern void RotMatrix(s16 *, Cfg *);
+extern void ApplyMatrixSV(Cfg *, SVECTOR *, SVECTOR *);
 
 void Boxing_CameraOrbit_8010BC14(void) {
     Cfg *m;
@@ -35,12 +35,12 @@ void Boxing_CameraOrbit_8010BC14(void) {
     D_80135DE6_orbitYawStep += 3;
     D_80135D40_camRot = D_80135DE8_orbitPitch;
     D_80135D42_camRotY = D_80135DEA_orbitYawBase + D_80135DE6_orbitYawStep;
-    func_8011CF98(&D_80135D40_camRot, m);
+    RotMatrix(&D_80135D40_camRot, m);
     D_80147450_camMatrix2[0] = *m;
     v.vy = 0;
     v.vx = (D_80146380_boxers[0].x + D_80146380_boxers[1].x) / 2;
     v.vz = (D_80146380_boxers[0].z + D_80146380_boxers[1].z) / 2;
-    func_8011CB08(m, &v, &v);
+    ApplyMatrixSV(m, &v, &v);
     m->tx -= v.vx;
     m->ty -= v.vy;
     m->tz -= v.vz;

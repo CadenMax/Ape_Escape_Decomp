@@ -1,11 +1,11 @@
 #include "ctx.h"
 
-extern void func_800227F0(int a0);
-extern void func_80020AD0(void);
+extern void MemCardInit(int a0);
+extern void MemCardStart(void);
 extern u16 D_800E3948_cardRetries;
 
 void Card_Init_80010AF0(void) {
-    func_800227F0(0);
-    func_80020AD0();
+    MemCardInit(0);
+    MemCardStart();
     D_800E3948_cardRetries = 0;
 }

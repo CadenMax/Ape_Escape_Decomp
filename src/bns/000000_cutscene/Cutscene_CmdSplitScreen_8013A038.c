@@ -37,7 +37,7 @@ extern Game D_800EC410_game;
 extern u8 D_8013C5F0_splitSpeed;
 extern s16 D_8013C5F2_splitOffset;
 
-extern u16 func_8002B460(s32, s32, s32, s32);
+extern u16 GetTPage(s32, s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -84,7 +84,7 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->v2 = 0xA3;
     p->u3 = D_8013C5F0_splitSpeed - (D_8013C5F2_splitOffset + 0x30);
     p->v3 = 0x99;
-    p->tpage = func_8002B460(2, 0, 0, r->y);
+    p->tpage = GetTPage(2, 0, 0, r->y);
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
     D_800EC410_game.prim += 0xA0;
     s = (Sprt *)D_800EC410_game.prim;
@@ -117,7 +117,7 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     p->v2 = 0x5D;
     p->u3 = D_8013C5F2_splitOffset - D_8013C5F0_splitSpeed + 0x10;
     p->v3 = 0x67;
-    tp = func_8002B460(2, 0, 0xC0, r->y);
+    tp = GetTPage(2, 0, 0xC0, r->y);
     p->tpage = tp;
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
     D_800EC410_game.prim += 0xA0;

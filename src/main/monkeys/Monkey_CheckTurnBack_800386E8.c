@@ -44,7 +44,7 @@ extern s16 Vec_DotXZ_800348EC(Vec3s2 *a, Vec3s2 *b);
 extern s32 Monkey_RoomConeAngle_80037D8C(void);
 extern s32 Monkey_AvoidConeAngle_80037E0C(void);
 extern s32 Monkey_IgnoreTargetDir_80032F44(Monkey *arg0);
-extern s32 func_8002FC40(s32 arg0);
+extern s32 rcos(s32 arg0);
 
 s32 Monkey_CheckTurnBack_800386E8(void) {
     Vec3s2 toTarget;
@@ -93,7 +93,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
-        if (Vec_DotXZ_800348EC(&toTarget, &toNode) < func_8002FC40(cone)) {
+        if (Vec_DotXZ_800348EC(&toTarget, &toNode) < rcos(cone)) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
@@ -102,7 +102,7 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;
         toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
-        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&toTarget, &toNode) < func_8002FC40(cone)) {
+        if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&toTarget, &toNode) < rcos(cone)) {
             return 1;
         }
     }

@@ -25,8 +25,8 @@ extern s32 CdSyncCallback_8010DFB4(s32);
 extern s32 CdReadyCallback_8010DFC8(s32);
 extern s32 CdDataCallback_8010E3F8(s32);
 extern s32 CdStatus_8010DE30(void);
-extern s32 func_80110F90(s32);
-extern s32 func_8010FD20(char *);
+extern s32 VSync(s32);
+extern s32 puts(char *);
 extern s32 CdControlF_8010E118(s32, s32);
 extern s32 CdControl_8010DFDC(s32, u8 *, u8 *);
 extern s32 CdLastPos_8010DE60(void);
@@ -45,16 +45,16 @@ s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
         CdDataCallback_8010E3F8(0);
     }
     if (CdStatus_8010DE30() & 0x10) {
-        if (!(func_80110F90(-1) & 0x3F)) {
-            func_8010FD20(D_80100CB0_cdShellOpenStr);
+        if (!(VSync(-1) & 0x3F)) {
+            puts(D_80100CB0_cdShellOpenStr);
         }
         CdControlF_8010E118(1, 0);
-        D_80117A2C_cdReadState.startTime = func_80110F90(-1);
+        D_80117A2C_cdReadState.startTime = VSync(-1);
         D_80117A2C_cdReadState.remain = -1;
         return D_80117A2C_cdReadState.remain;
     }
     if (retry) {
-        func_8010FD20(D_80100CC8_cdRetryStr);
+        puts(D_80100CC8_cdRetryStr);
         ((s32 (*)(s32, u8 *, float))CdControl_8010DFDC)(9, 0, 0);
         if (CdControl_8010DFDC(2, (u8 *)CdLastPos_8010DE60(), 0) == 0) {
             D_80117A2C_cdReadState.remain = -1;
@@ -77,6 +77,6 @@ s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
     D_80117A2C_cdReadState.addr = D_80117A2C_cdReadState.buf;
     CdControlF_8010E118(6, 0);
     D_80117A2C_cdReadState.remain = D_80117A2C_cdReadState.sectors;
-    D_80117A2C_cdReadState.lastTime = func_80110F90(-1);
+    D_80117A2C_cdReadState.lastTime = VSync(-1);
     return D_80117A2C_cdReadState.remain;
 }

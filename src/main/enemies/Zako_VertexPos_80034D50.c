@@ -22,7 +22,7 @@ extern Unk4810 D_800F4810_poseMat1[];
 
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
-extern void func_800300D0(Unk4810 *, s32, Vec3s *);
+extern void ApplyMatrixSV(Unk4810 *, s32, Vec3s *);
 
 s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
     Zako *z;
@@ -35,7 +35,7 @@ s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
     }
     Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
     Model_PoseBones_800157A0(z, 3);
-    func_800300D0(mtx, (s32) z->verts + (vert << 3), out);
+    ApplyMatrixSV(mtx, (s32) z->verts + (vert << 3), out);
     out->x += mtx->tx;
     out->y += mtx->ty;
     out->z += mtx->tz;

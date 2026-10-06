@@ -15,8 +15,8 @@ typedef struct Pair {
 extern ZakoGen D_800E7860_zakoGen;
 
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s16 func_8002FC40(s16 a);
-extern s16 func_8002FB70(s16 a);
+extern s16 rcos(s16 a);
+extern s16 rsin(s16 a);
 extern void Zako_DisableCollision_80051E54(Zako *a);
 
 void ZakoAI_Type50_Init_8013F608(Zako *z) {
@@ -40,8 +40,8 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
         p = (Pair *)z->path;
         ang = Math_AngleXZ_80046360(p->x1 - p->x0, p->y1 - p->y0);
         z->heading = (ang + 0x1400) % 0x1000;
-        z->dir.vx = func_8002FC40(z->heading);
-        z->dir.vz = func_8002FB70(z->heading);
+        z->dir.vx = rcos(z->heading);
+        z->dir.vz = rsin(z->heading);
         z->dir.vy = 0;
     }
     Zako_DisableCollision_80051E54(z);

@@ -15,9 +15,9 @@ typedef struct Holder {
 } Holder;
 
 extern s32 func_8002F220(void);
-extern s32 func_8002F230(void);
-extern s32 func_8002F240(s32, s32, s32);
-extern s32 func_8002F250(void);
+extern s32 EnterCriticalSection(void);
+extern s32 OpenTh(s32, s32, s32);
+extern s32 ExitCriticalSection(void);
 
 extern Holder *D_80141BA0_processTable;
 extern s32 *D_80141BB0_mainTcb;
@@ -31,9 +31,9 @@ s32 MemCard_ThreadStart_80141A40(s32 entry) {
     s32 gp;
 
     gp = func_8002F220();
-    func_8002F230();
-    D_80141BB8_threadId = func_8002F240(entry, 0x801EFFF0, gp);
-    func_8002F250();
+    EnterCriticalSection();
+    D_80141BB8_threadId = OpenTh(entry, 0x801EFFF0, gp);
+    ExitCriticalSection();
     D_80141BBC_threadActive = 1;
     p = (Entry *) ((s32) D_80141BA0_processTable->tcb + (u16) D_80141BB8_threadId * sizeof(Entry));
     p->sr = 0x404;

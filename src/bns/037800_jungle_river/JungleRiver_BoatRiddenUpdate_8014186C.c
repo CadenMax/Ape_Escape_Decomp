@@ -28,10 +28,10 @@ extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
 extern void Anim_DecodeFrame_80014D90(Player *);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_800308B0(s32, MATRIX *);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
 extern void Model_BuildBoneMats_80015524(void *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
 extern void Model_Draw_80017CF4(void *, s32 *, void *);
@@ -122,20 +122,20 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
         if (a->extra.oar.rightHold >= 0xF) {
             a->extra.oar.rightHold = 0xF;
             ang = a->extra.oar.rightAngle + 0x100;
-            v = -func_8002FB70(ang) >> 5;
+            v = -rsin(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.rightY = t;
-            v = func_8002FC40(ang) >> 5;
+            v = rcos(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.rightX = t;
             a->extra.oar.rightAngle = ang & 0xFFF;
         } else if (a->extra.oar.rightHold < -0xE) {
             a->extra.oar.rightHold = -0xF;
             ang = a->extra.oar.rightAngle + 0xF00;
-            v = -func_8002FB70(ang) >> 5;
+            v = -rsin(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.rightY = t;
-            v = func_8002FC40(ang) >> 5;
+            v = rcos(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.rightX = t;
             a->extra.oar.rightAngle = ang & 0xFFF;
@@ -167,20 +167,20 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
         if (a->extra.oar.leftHold >= 0xF) {
             a->extra.oar.leftHold = 0xF;
             ang = a->extra.oar.leftAngle + 0x100;
-            v = -func_8002FB70(ang) >> 5;
+            v = -rsin(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.leftY = t;
-            v = -func_8002FC40(ang) >> 5;
+            v = -rcos(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.leftX = t;
             a->extra.oar.leftAngle = ang & 0xFFF;
         } else if (a->extra.oar.leftHold < -0xE) {
             a->extra.oar.leftHold = -0xF;
             ang = a->extra.oar.leftAngle + 0xF00;
-            v = -func_8002FB70(ang) >> 5;
+            v = -rsin(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.leftY = t;
-            v = -func_8002FC40(ang) >> 5;
+            v = -rcos(ang) >> 5;
             t = CLAMP(v, -0x7F, 0x7F);
             a->extra.oar.sticks.leftX = t;
             a->extra.oar.leftAngle = ang & 0xFFF;
@@ -210,8 +210,8 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
             }
         }
         Matrix_Identity_8004639C(&m);
-        func_800308B0(dx, &m);
-        func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+        RotMatrixY(dx, &m);
+        ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         D_800EC2A0_player.accelX += (D_800EC2A0_player.dir.vx * dz) >> 2;
         D_800EC2A0_player.accelZ += (D_800EC2A0_player.dir.vz * dz) >> 2;
     }
@@ -232,7 +232,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
     Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, a->boneMats);
     a->posX = D_800EC2A0_player.posX;
-    a->posY = D_800EC2A0_player.posY + (func_8002FB70(D_800EC410_game.frame << 6) >> 9);
+    a->posY = D_800EC2A0_player.posY + (rsin(D_800EC410_game.frame << 6) >> 9);
     a->posZ = D_800EC2A0_player.posZ;
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = 0x800;
@@ -250,7 +250,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
         D_800EC2A0_player.animFrame = 0;
     }
     Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
-    func_800308B0(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
+    RotMatrixY(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
     D_800EC2A0_player.animData = a->animData;
     Anim_DecodeFrame_80014D90(&D_800EC2A0_player);

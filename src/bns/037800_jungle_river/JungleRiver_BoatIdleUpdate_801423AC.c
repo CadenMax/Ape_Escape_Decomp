@@ -17,7 +17,7 @@ extern s32 D_800E7DC0_projVerts;
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, void *, StageObj *);
@@ -46,7 +46,7 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
     }
     Matrix_FromDirXZ_80014824(&p->dir, p->boneMats);
     saved = p->posY;
-    p->posY = p->posY + (func_8002FB70(D_800EC410_game.frame << 6) >> 9);
+    p->posY = p->posY + (rsin(D_800EC410_game.frame << 6) >> 9);
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = 0x800;
     D_800F4BF0_boneAngles[0].vz = 0;

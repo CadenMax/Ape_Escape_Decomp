@@ -27,24 +27,24 @@ extern SVECTOR D_80141728_shotDir;
 
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, MATRIX *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern void func_80031250(void *, void *, void *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void RotTransSV(void *, void *, void *);
 extern void PlayerShot_Fire_80085700(void *, SVECTOR *, s32);
 extern Unk721D0 *Collision_GetShape_800721D0(s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -87,23 +87,23 @@ void SpecterFactory_TankRidden_8014085C(void) {
 
     if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
         ang = (-D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 4;
-        m.m[0][0] = func_8002FC40(ang);
+        m.m[0][0] = rcos(ang);
         m.m[0][1] = 0;
-        m.m[0][2] = -func_8002FB70(ang);
+        m.m[0][2] = -rsin(ang);
         m.m[1][0] = 0;
         m.m[1][1] = 0x1000;
         m.m[1][2] = 0;
-        m.m[2][0] = func_8002FB70(ang);
+        m.m[2][0] = rsin(ang);
         m.m[2][1] = 0;
-        m.m[2][2] = func_8002FC40(ang);
+        m.m[2][2] = rcos(ang);
         if (D_800EC410_game.unk815A != 0xB) {
-            func_800300D0(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+            ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
         Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, &m);
         v.vy = 0;
         v.vx = 0;
         v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
-        func_800300D0(&m, &v, &v);
+        ApplyMatrixSV(&m, &v, &v);
         if (D_800EC410_game.unk815A != 0xB) {
             D_800EC2A0_player.accelX += v.vx << 10;
             D_800EC2A0_player.accelZ += v.vz << 10;
@@ -112,7 +112,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     v.vy = 0x200;
     v.vx = -D_800EC2A0_player.slopeX;
     v.vz = -D_800EC2A0_player.slopeZ;
-    func_80030200(&v, &v);
+    VectorNormalSS(&v, &v);
     v.vx = Math_StepToward_800463C4(D_800EC2A0_player.up.vx, v.vx, 0x40);
     v.vy = Math_StepToward_800463C4(D_800EC2A0_player.up.vy, v.vy, 0x40);
     v.vz = Math_StepToward_800463C4(D_800EC2A0_player.up.vz, v.vz, 0x40);
@@ -128,7 +128,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     D_800EC2A0_player.prevVelX = D_800EC2A0_player.moveX;
     D_800EC2A0_player.prevVelZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
-    func_80030200(&v, &D_800EC2A0_player.up);
+    VectorNormalSS(&v, &D_800EC2A0_player.up);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
         Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, tank->boneMats, 0);
         tank->posX = D_800EC2A0_player.posX;
@@ -149,7 +149,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
-        func_8002FF70(&D_800E9D20_boneMats, &m, &m);
+        CompMatrix(&D_800E9D20_boneMats, &m, &m);
         Model_ProjectRigid_800161E0(tank->extra.subModel, &m, &D_800E7DC0_projVerts);
         Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, tank->extra.subModel);
     }
@@ -163,20 +163,20 @@ void SpecterFactory_TankRidden_8014085C(void) {
     if (D_800EC410_game.unk815A != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
             if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
-                func_8002FB20(&D_800F47F0_poseMats);
-                func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80141718_shellMuzzle, &v, sp50);
-                func_800300D0(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
+                SetRotMatrix(&D_800F47F0_poseMats);
+                SetTransMatrix(&D_800F47F0_poseMats);
+                RotTransSV(D_80141718_shellMuzzle, &v, sp50);
+                ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 tank->unk8C = 0;
             } else {
                 tank->unk8C++;
             }
             if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
-                func_8002FB20(&D_800F47F0_poseMats);
-                func_8002FB50(&D_800F47F0_poseMats);
-                func_80031250(D_80141720_gunMuzzle, &v, sp50);
-                func_800300D0(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
+                SetRotMatrix(&D_800F47F0_poseMats);
+                SetTransMatrix(&D_800F47F0_poseMats);
+                RotTransSV(D_80141720_gunMuzzle, &v, sp50);
+                ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 tank->unk8D = 0;
             } else {
@@ -186,7 +186,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
             d.vx = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
             d.vy = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
-            func_80030200(&d, &d);
+            VectorNormalSS(&d, &d);
             if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
                 tank->unk8C = 0;

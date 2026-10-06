@@ -28,12 +28,12 @@ extern char D_801002CC_resetGraphJtbFmt[];
 extern char D_801002EC_resetGraphFmt[];
 extern char D_80100300_setGraphDebugFmt[];
 extern char D_8010032C_setGraphQueFmt[];
-extern void func_8010B550(char *, ...);
+extern void printf(char *, ...);
 extern void LibGpu_memset_8010B4D4(void *, s32, s32);
-extern void func_801111C0(void);
-extern void func_8010B500(u32);
+extern void ResetCallback(void);
+extern void GPU_cw(u32);
 extern s32 LibGpu_reset_8010ABF0(s32);
-extern void func_80111220(s32, s32);
+extern void DMACallback(s32, s32);
 
 s32 SetGraphDebug_80108664(s32 level) {
     s32 old = D_80116448_gpuEnv.debug;

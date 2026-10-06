@@ -23,7 +23,7 @@ extern void Ski_FreeIfSet_8011F198(u8 *);
 extern u8 *Ski_LoadFile_8011E4E0(u8 *, s32);
 extern void Ski_BuildTerrain_80119268(u8 *, s32, s32);
 extern void Ski_LoadTim_8011EC00(u8 *, s32, s32, s32, s32);
-extern void func_8012C4F8(s32);
+extern void VSync(s32);
 extern void Ski_InitCourseData_8011A034(s32);
 
 void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
@@ -59,6 +59,6 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
         D_80140440_courseData = Ski_LoadFile_8011E4E0(&D_80139A04_courseBinNames[(s16)base * 16], 0);
         Ski_InitCourseData_8011A034(D_8014043A_course);
     } else {
-        func_8012C4F8(0x1E);
+        VSync(0x1E);
     }
 }

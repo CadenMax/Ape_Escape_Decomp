@@ -23,15 +23,15 @@ extern Str17 D_80100340_cdPrefix[];
 extern Str17 D_80178170_pathBuf[];
 extern char D_80100334_errFmt[];
 extern u8 D_801793B8_loadSectorBuf[];
-extern void func_80123998(char *, char *);
-extern s32 func_8012AFB8(CdFile *, char *);
-extern s32 func_80129384(s32, u8 *, u8 *);
-extern void func_80123B78(char *, char *);
-extern s32 func_8012C098(s32, u8 *, s32);
-extern s32 func_8012C234(s32, u8 *);
-extern s32 func_8012C46C(u8 *);
-extern void func_8012C368(s32, u8 *);
-extern void func_80123958(u8 *, u8 *, s32);
+extern void strcat(char *, char *);
+extern s32 CdSearchFile(CdFile *, char *);
+extern s32 CdControl(s32, u8 *, u8 *);
+extern void printf(char *, char *);
+extern s32 CdRead(s32, u8 *, s32);
+extern s32 CdReadSync(s32, u8 *);
+extern s32 CdPosToInt(u8 *);
+extern void CdIntToPos(s32, u8 *);
+extern void bcopy(u8 *, u8 *, s32);
 
 typedef struct {
     s16 flag;
@@ -43,7 +43,7 @@ extern Panic D_801FFFFF_heapPanic;
 
 static inline char *make_path(char *name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
-    func_80123998(D_80178170_pathBuf[0].s, name);
+    strcat(D_80178170_pathBuf[0].s, name);
     return D_80178170_pathBuf[0].s;
 }
 
@@ -87,9 +87,9 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
     s32 n;
     u8 *buf;
 
-    while (func_8012AFB8(&file, make_path(name)) == 0) {
+    while (CdSearchFile(&file, make_path(name)) == 0) {
     }
-    while (func_80129384(2, file.pos, 0) == 0) {
+    while (CdControl(2, file.pos, 0) == 0) {
     }
     size = file.size;
     D_801404B0_lastFileSize = size;
@@ -100,29 +100,29 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
         buf = heap_alloc(n + 4);
         if (buf == 0) {
             if (name != 0) {
-                func_80123B78(D_80100334_errFmt, name);
+                printf(D_80100334_errFmt, name);
             }
             *(s16 *)0x801FFFFF = 0;
         }
     }
     rem = size & 0x7FF;
     if (size >= 0x800) {
-        while (func_8012C098(size / 0x800, buf, 0x80) == 0) {
+        while (CdRead(size / 0x800, buf, 0x80) == 0) {
         }
-        while (func_8012C234(0, result) > 0) {
+        while (CdReadSync(0, result) > 0) {
         }
     }
     if (rem > 0) {
         if (size >= 0x800) {
-            func_8012C368(func_8012C46C(file.pos) + size / 0x800, file.pos);
-            while (func_80129384(2, file.pos, 0) == 0) {
+            CdIntToPos(CdPosToInt(file.pos) + size / 0x800, file.pos);
+            while (CdControl(2, file.pos, 0) == 0) {
             }
         }
-        while (func_8012C098(1, D_801793B8_loadSectorBuf, 0x80) == 0) {
+        while (CdRead(1, D_801793B8_loadSectorBuf, 0x80) == 0) {
         }
-        while (func_8012C234(1, result) > 0) {
+        while (CdReadSync(1, result) > 0) {
         }
-        func_80123958(D_801793B8_loadSectorBuf, buf + (size - rem), rem + 1);
+        bcopy(D_801793B8_loadSectorBuf, buf + (size - rem), rem + 1);
     }
     return buf;
 }

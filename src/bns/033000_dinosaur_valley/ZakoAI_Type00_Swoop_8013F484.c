@@ -3,7 +3,7 @@
 
 extern void ZakoAI_Type00_GrabPoint_8013F300(Zako *, s16 *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void func_80030200(s16 *, s16 *);
+extern void VectorNormalSS(s16 *, s16 *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 ZakoAI_Type00_IsSpikeInGrab_8013F3A4(Zako *);
 extern void ZakoAI_Type00_FlapSE_8013F100(Zako *);
@@ -27,7 +27,7 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
     dir[1] = 0;
     dir[2] = z->scaleZ - grab[2];
     if (dir[0] * dir[0] + dir[2] * dir[2] >= 0xE11) {
-        func_80030200(dir, dir);
+        VectorNormalSS(dir, dir);
         z->velX = (dir[0] * 15) >> 10;
         z->velZ = (dir[2] * 15) >> 10;
     } else {

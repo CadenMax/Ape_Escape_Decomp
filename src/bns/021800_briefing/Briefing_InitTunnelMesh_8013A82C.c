@@ -7,8 +7,8 @@ typedef struct {
 } Particle;
 
 extern void *Mem_Smalloc_8008C17C(int);
-extern int func_8002FC40(int);
-extern int func_8002FB70(int);
+extern int rcos(int);
+extern int rsin(int);
 extern Particle *D_8013BA38_tunnelMesh;
 
 void Briefing_InitTunnelMesh_8013A82C(void) {
@@ -25,8 +25,8 @@ void Briefing_InitTunnelMesh_8013A82C(void) {
     for (i = 0; i < 12; i++) {
         for (j = 0, ang = base; j < 16; j++) {
             r = (i * i * 300) / 144;
-            p->x = ((func_8002FC40(ang) * r) >> 12) + 0xC0;
-            p->y = ((func_8002FB70(ang) * r) >> 12) + 0x78;
+            p->x = ((rcos(ang) * r) >> 12) + 0xC0;
+            p->y = ((rsin(ang) * r) >> 12) + 0x78;
             p->rgb = 0;
             ang += 0x100;
             p++;

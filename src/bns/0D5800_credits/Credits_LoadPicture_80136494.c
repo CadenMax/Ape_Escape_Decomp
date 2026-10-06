@@ -7,7 +7,7 @@ typedef struct SndMsg {
     s16 h;                              // RECT.h (LoadImage)
 } SndMsg;
 
-extern void func_80028998(SndMsg *arg0, void *arg1);
+extern void LoadImage(SndMsg *arg0, void *arg1);
 
 void Credits_LoadPicture_80136494(s32 index, s32 slot) {
     SndMsg msg;
@@ -26,10 +26,10 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
     msg = *(SndMsg *)((u8 *)p + 4);
     msg.x = 0x1C0;
     msg.y = slot + 0xFE;
-    func_80028998(&msg, (u8 *)p + 0xC);
+    LoadImage(&msg, (u8 *)p + 0xC);
     p += p[0] >> 2;
     msg = *(SndMsg *)((u8 *)p + 4);
     msg.x = (slot << 7) + 0x1C0;
     msg.y = 0;
-    func_80028998(&msg, (u8 *)p + 0xC);
+    LoadImage(&msg, (u8 *)p + 0xC);
 }

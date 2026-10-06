@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 
-extern s32 func_8002FC40(s32);
+extern s32 rcos(s32);
 extern void Monkey_MarkBlockedLinks_80038074(s32);
 extern s32 Monkey_NodeLink_8003388C(s32, s32);
 extern void Monkey_PushNode_800350A0(s32);
@@ -25,7 +25,7 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
     s16 bestNode;
     s16 score;
 
-    lim = func_8002FC40(0x2AA);
+    lim = rcos(0x2AA);
     Monkey_MarkBlockedLinks_80038074((s16)D_800B4DC8_curMonkey->nodeHistory[0]);
     if (D_800B4DC8_curMonkey->alerted == 0) {
         for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
@@ -41,7 +41,7 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
         goto decide;
     }
     if (Monkey_InRoom29_35_43_800339AC() != 0) {
-        lim = func_8002FC40((Monkey_RoomConeAngle_80037D8C() << 12) / 360);
+        lim = rcos((Monkey_RoomConeAngle_80037D8C() << 12) / 360);
     }
     Monkey_UpdateDest_80035494();
     if (force == 0 && Monkey_ReachedDest_8003518C() == 0) {

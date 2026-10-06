@@ -19,7 +19,7 @@ extern u8 D_80143D00_partScale[];
 extern Boss2Part D_801444F8_bossParts1[];
 
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Boss2Part *, u8 *, s32);
-extern void func_800300D0(UnkMtx *, u8 *, SVECTOR *);
+extern void ApplyMatrixSV(UnkMtx *, u8 *, SVECTOR *);
 
 void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
     s32 color;
@@ -73,7 +73,7 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
     }
 
     if (self == &D_801444F8_bossParts1[0] || self == &D_801444F8_bossParts1[1] || self == &D_801444F8_bossParts1[4] || self == &D_801444F8_bossParts1[5]) {
-        func_800300D0(&D_800F4810_poseMat1, self->verts + 0x50, &self->base);
+        ApplyMatrixSV(&D_800F4810_poseMat1, self->verts + 0x50, &self->base);
         self->base.vx += D_800F4810_poseMat1.tx;
         self->base.vy += D_800F4810_poseMat1.ty;
         self->base.vz += D_800F4810_poseMat1.tz;
@@ -81,12 +81,12 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
     } else if (self == &D_801444F8_bossParts1[2] || self == &D_801444F8_bossParts1[3]) {
         m = D_800F48B0_poseMat6;
         base = self->verts;
-        func_800300D0(m, base + 0x340, &self->base);
+        ApplyMatrixSV(m, base + 0x340, &self->base);
         self->base.vx += m->tx;
         self->base.vy += m->ty;
         self->base.vz += m->tz;
         m += 3;
-        func_800300D0(m, base + 0x480, &self->tip);
+        ApplyMatrixSV(m, base + 0x480, &self->tip);
         self->tip.vx += m->tx;
         self->tip.vy += m->ty;
         self->tip.vz += m->tz;

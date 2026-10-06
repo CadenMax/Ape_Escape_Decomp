@@ -23,8 +23,8 @@ extern u8 D_8013B01C_levelPicture[];
 extern char D_8013ADE8_strTimPmode[];
 
 extern s32 MemCard_SlotLastLevel_801399FC(s32);
-extern void func_8002AE38(TRect *rect, u32 *data);
-extern void func_800A3800(char *fmt, u32 arg);
+extern void LoadImage2(TRect *rect, u32 *data);
+extern void printf(char *fmt, u32 arg);
 
 s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
     TRect4 rects;
@@ -49,17 +49,17 @@ s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
         type = *p & 0xF;
         switch (type) {
         case 2:
-            func_8002AE38(&rects.r[idx], p + 4);
+            LoadImage2(&rects.r[idx], p + 4);
             break;
         case 8:
         case 9:
             p++;
-            func_8002AE38(&rect2, p + 3);
+            LoadImage2(&rect2, p + 3);
             p += (*p >> 2);
-            func_8002AE38(&rects.r[idx], p + 3);
+            LoadImage2(&rects.r[idx], p + 3);
             break;
         default:
-            func_800A3800(D_8013ADE8_strTimPmode, *p);
+            printf(D_8013ADE8_strTimPmode, *p);
             break;
         }
     }

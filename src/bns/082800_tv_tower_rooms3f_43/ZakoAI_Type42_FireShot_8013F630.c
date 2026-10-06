@@ -7,10 +7,10 @@ extern ZakoType42Shot D_80144640_type42Shots[];
 extern Player D_800EC2A0_player;
 
 extern s32 ZakoAI_Type42_FindFreeShot_8013F5F4(void);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) {
@@ -30,8 +30,8 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
     }
     b = &D_80144640_type42Shots[idx];
     { s32 _k = 0x1000; ang = (o->heading + (o->turnStep + _k)) % 0x1000; }
-    cs = func_8002FC40(ang);
-    sn = func_8002FB70(ang);
+    cs = rcos(ang);
+    sn = rsin(ang);
     p1 = cs * oz >> 12;
     p2 = sn * ox >> 12;
     b->x = p2 + (o->posX + p1);
@@ -46,7 +46,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             v.vx = D_800EC2A0_player.posX - b->x;
             v.vy = 0;
             v.vz = D_800EC2A0_player.posZ - b->z;
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             b->vx = v.vx / 72;
             b->vz = v.vz / 72;
             b->gravity = 1;
@@ -60,7 +60,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             v.vx = D_800EC2A0_player.posX - b->x;
             { s32 _k = 0x80; v.vy = D_800EC2A0_player.posY - (b->y + _k); }
             v.vz = D_800EC2A0_player.posZ - b->z;
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             b->vx = v.vx / 72;
             b->vy = v.vy / 72;
             b->vz = v.vz / 72;

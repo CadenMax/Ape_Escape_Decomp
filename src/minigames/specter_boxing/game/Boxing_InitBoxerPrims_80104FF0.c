@@ -22,7 +22,7 @@ typedef struct TexUV {
 
 extern TexUV D_80135F20_shadowTexUv;
 extern TexUV D_80135F00_lowHealthFxTexUv;
-extern void func_8011C468(BoxerDrMode *, s32, s32, s32, s32);
+extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 
 #define setlen(p, l) ((p)->len = (l))
 #define setcode(p, c) ((p)->code = (c))
@@ -63,7 +63,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
             obj->shadow[i][j].clut = t->clut;
         }
         for (j = 0; j < 4; j++) {
-            func_8011C468(&obj->shadowMode[i][j], 0, 1, 0x15, 0);
+            SetDrawMode(&obj->shadowMode[i][j], 0, 1, 0x15, 0);
         }
         t = &D_80135F00_lowHealthFxTexUv;
         for (j = 0; j < 2; j++) {
@@ -74,7 +74,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
             *(u16 *)&obj->lowHealthFx[i][j].u3 = t->uv[3].w;
             obj->lowHealthFx[i][j].clut = t->clut + obj->slot;
             obj->lowHealthFx[i][j].tpage = t->tpage;
-            func_8011C468(&obj->lowHealthFxMode[i][j], 0, 1, 0x15, 0);
+            SetDrawMode(&obj->lowHealthFxMode[i][j], 0, 1, 0x15, 0);
         }
     }
     for (i = 0; i < 2; i++) {

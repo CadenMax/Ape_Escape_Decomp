@@ -41,7 +41,7 @@ typedef struct {
 extern u16 D_800AE9D0_rand1;
 extern Part D_800BB500_chunks[32];
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_80030200(Vec8 *, Vec8 *);
+extern void VectorNormalSS(Vec8 *, Vec8 *);
 
 void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
     Vec8 v;
@@ -83,7 +83,7 @@ void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
         v.vx = p->x - pos->vx;
         v.vy = (s16)(p->y + 0x80) - pos->vy;
         v.vz = p->z - pos->vz;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         p->dx = (u16)v.vx >> 7;
         p->vy = v.vy >> 6;
         p->dz = (u16)v.vz >> 7;

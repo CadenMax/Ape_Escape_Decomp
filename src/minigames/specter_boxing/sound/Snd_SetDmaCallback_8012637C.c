@@ -5,11 +5,11 @@ extern SpuRegs *D_8016F3F4_spuRegs;
 extern SndCtl D_80170F00_sndCtl;
 extern u32 D_8016F300_sndDmaQueue[][3];
 extern void (*D_80170EF8_sndDmaCallback)(void);
-extern void func_80120C58(s32, void *);
+extern void DMACallback(s32, void *);
 extern s16 Snd_StartSpuDma_80126ED8(u8, u32, u32, u32);
 
 void Snd_SetDmaCallback_8012637C(void *callback) {
-    func_80120C58(4, callback);
+    DMACallback(4, callback);
 }
 
 void func_801263A0(void) {

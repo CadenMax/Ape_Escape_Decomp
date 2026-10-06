@@ -41,10 +41,10 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern TVBossDebris D_80143F08_debris[];
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void TVTower_UpdateDebris_8013D6BC(void) {
     Scratch *sp = (Scratch *)0x1F800000;
@@ -105,13 +105,13 @@ void TVTower_UpdateDebris_8013D6BC(void) {
             sp->rot.vx = p->life << 7;
             sp->rot.vy = p->life << 7;
             sp->rot.vz = p->life << 7;
-            func_8002FCE0(&sp->rot, &sp->m);
+            RotMatrixZYX(&sp->rot, &sp->m);
             sp->m.t[0] = p->x;
             sp->m.t[1] = p->y;
             sp->m.t[2] = p->z;
-            func_8002FF70(&sp->base, &sp->m, &sp->m);
-            func_8002FB20(&sp->m);
-            func_8002FB50(&sp->m);
+            CompMatrix(&sp->base, &sp->m, &sp->m);
+            SetRotMatrix(&sp->m);
+            SetTransMatrix(&sp->m);
             gte_ldv3c(&sp->tri[i & 3]);
             gte_rtpt();
             gte_stsxy3c(sp->sxy);

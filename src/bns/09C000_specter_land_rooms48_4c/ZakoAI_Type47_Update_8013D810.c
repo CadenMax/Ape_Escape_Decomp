@@ -19,7 +19,7 @@ extern void func_80058154(Zako *, s16);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
@@ -70,7 +70,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
-        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
+        a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         if (Zako_PopHitResult_8005830C(a, 0) != 6) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
@@ -103,7 +103,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
-        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
+        a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         break;
     }

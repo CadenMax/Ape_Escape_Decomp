@@ -15,7 +15,7 @@ typedef struct Entity {
     s16 spinX;                          // 0x76 added to rotX..Z per frame (mod 0x1000)
     s16 spinY;                          // 0x78
     s16 spinZ;                          // 0x7A
-    s16 rotX;                           // 0x7C rotation angles (func_80030FC0)
+    s16 rotX;                           // 0x7C rotation angles (RotMatrixYXZ)
     s16 rotY;                           // 0x7E
     s16 rotZ;                           // 0x80
     u8 owner;                           // 0x82 slot of the zako that burst
@@ -33,8 +33,8 @@ extern Entity D_80142CE0_type57Debris[20];
 extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
-extern void func_80030FC0(s16 *, s32);
-extern void func_80030E80(s32, VECTOR *);
+extern void RotMatrixYXZ(s16 *, s32);
+extern void ScaleMatrix(s32, VECTOR *);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
 extern void Model_DrawEnvOrLit_80016EDC(Block *, u8 *, Entity *);
@@ -65,12 +65,12 @@ void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
             D_80142CE0_type57Debris[i].rotZ = (D_80142CE0_type57Debris[i].rotZ + D_80142CE0_type57Debris[i].spinZ) % 4096;
             e = &D_80142CE0_type57Debris[i];
             if (Obj_IsOffscreen_80051430(&e->posX, 0, 0) == 0) {
-                func_80030FC0(&e->rotX, e->boneMats);
+                RotMatrixYXZ(&e->rotX, e->boneMats);
                 w = e->scale;
                 scale.vz = w;
                 scale.vy = w;
                 scale.vx = w;
-                func_80030E80(e->boneMats, &scale);
+                ScaleMatrix(e->boneMats, &scale);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
                 Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);

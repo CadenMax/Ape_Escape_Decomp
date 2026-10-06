@@ -28,7 +28,7 @@ extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 extern void Monkey_StartHop_80036480(void);
 extern void Monkey_RefreshNodeDest_800355FC(void);
 extern void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Monkey_PickAttack_800373AC(void);
 extern u16 Monkey_Rand_80032E50(void);
@@ -123,7 +123,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 p4->dir.vx = pos0.vx - pos1.vx;
                 p4->dir.vy = 0;
                 p4->dir.vz = pos0.vz - pos1.vz;
-                func_80030200((SVECTOR *)&p4->dir, (SVECTOR *)&p4->dir);
+                VectorNormalSS((SVECTOR *)&p4->dir, (SVECTOR *)&p4->dir);
                 p5 = D_800B4DC8_curMonkey;
                 p5->posX = pos1.vx;
                 p5->posY = pos1.vy + 0x32;

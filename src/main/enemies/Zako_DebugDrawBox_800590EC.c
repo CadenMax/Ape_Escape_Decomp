@@ -18,9 +18,9 @@ typedef struct {
 extern Game D_800EC410_game;
 extern MATRIX D_800EC3F0_cameraRot;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Debug draw (callers gate it on ZAKO debug 'AreaDisp' D_800E78A5_zakoAreaDisp >= 2): flat semi-transparent red POLY_F4, 2*w wide and h tall standing on pos, oriented by D_800EC3F0_cameraRot and the view matrix
 void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
@@ -48,9 +48,9 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     m.t[2] = pos->vz;
-    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    func_8002FB20(&m);
-    func_8002FB50(&m);
+    CompMatrix(&D_800E7980_viewMatrix, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
     gte_ldv3c(v);
     gte_rtpt();
     gte_stsxy3c(sxy);

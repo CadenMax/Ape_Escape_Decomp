@@ -49,10 +49,10 @@ extern MATRIX D_800E7980_viewMatrix;
 extern Chip D_80142860_type4EChips[];
 extern SVECTOR D_801426D8_chipQuadVerts[];
 extern SVECTOR D_801426F0_chipQuadVert3;
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Frame hook: 64 falling, spinning textured chips in D_80142860_type4EChips (0x24 bytes each), drawn as POLY_FT4.
 void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
@@ -84,13 +84,13 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         p->rot.vx = (p->rot.vx + p->drx) & 0xFFF;
         p->rot.vy = (p->rot.vy + p->dry) & 0xFFF;
         p->rot.vz = (p->rot.vz + p->drz) & 0xFFF;
-        func_8002FCE0(&p->rot, &m);
+        RotMatrixZYX(&p->rot, &m);
         m.t[0] = p->x;
         m.t[1] = p->y;
         m.t[2] = p->z;
-        func_8002FF70(&sp->base, &m, &sp->out);
-        func_8002FB20(&sp->out);
-        func_8002FB50(&sp->out);
+        CompMatrix(&sp->base, &m, &sp->out);
+        SetRotMatrix(&sp->out);
+        SetTransMatrix(&sp->out);
         gte_ldv3c(D_801426D8_chipQuadVerts);
         gte_rtpt();
         gte_stsxy3c(&sp->sxy[0]);

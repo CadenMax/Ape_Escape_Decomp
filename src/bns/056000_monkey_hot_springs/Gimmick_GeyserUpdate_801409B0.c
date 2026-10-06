@@ -35,8 +35,8 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern u32 func_800303E0(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern u32 SquareRoot0(s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
@@ -84,13 +84,13 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         }
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
-        if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
+        if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
             if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
                 dir.vx = D_800EC2A0_player.posX - ent->x;
                 dir.vy = D_800EC2A0_player.posY - ent->y;
                 dir.vz = D_800EC2A0_player.posZ - ent->z;
-                func_80030200(&dir, &dir);
+                VectorNormalSS(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = dir;
@@ -123,13 +123,13 @@ s32 Gimmick_GeyserUpdate_801409B0(Ent *ent) {
         }
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
-        if (func_800303E0(dx * dx + dz * dz) < 0xC0) {
+        if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
             y = ent->y;
             if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
                 dir.vx = D_800EC2A0_player.posX - ent->x;
                 dir.vy = D_800EC2A0_player.posY - ent->y;
                 dir.vz = D_800EC2A0_player.posZ - ent->z;
-                func_80030200(&dir, &dir);
+                VectorNormalSS(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     obj->unk18 = dir;

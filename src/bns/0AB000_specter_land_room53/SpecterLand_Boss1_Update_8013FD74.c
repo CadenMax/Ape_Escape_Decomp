@@ -40,10 +40,10 @@ extern s16 D_800E6A7E_zako0Status;
 extern SVECTOR D_801408EC_zapPoint;
 
 extern void SpecterLand_Boss1_UpdateDormant_8013FC8C(void);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_800303E0(s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
+extern s32 SquareRoot0(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void SpecterLand_Boss1_StartLockOn_8013E8E4(void);
 extern Obj24 *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
@@ -83,12 +83,12 @@ void SpecterLand_Boss1_Update_8013FD74(void) {
     v.vx = D_800EC2A0_player.posX;
     v.vy = 0;
     v.vz = D_800EC2A0_player.posZ - 0x1000;
-    if (func_80030200(&v, &v) > 0xE10000) {
+    if (VectorNormalSS(&v, &v) > 0xE10000) {
         D_800EC2A0_player.posX = (v.vx * 15) >> 4;
         D_800EC2A0_player.posZ = ((v.vz * 15) >> 4) + 0x1000;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     tx = D_800EC2A0_player.posX;
     gte_li12(0x1F800020);
     scr->v.vx = tx;
@@ -141,14 +141,14 @@ void SpecterLand_Boss1_Update_8013FD74(void) {
     v.vx = D_800EC2A0_player.posX - obj->posX;
     v.vy = 0;
     v.vz = D_800EC2A0_player.posZ - obj->posZ;
-    func_80030200(&v, &v);
+    VectorNormalSS(&v, &v);
     D_801408C0_bossCtl.muzzle.vy = obj->posY + D_801408C0_bossCtl.eyeOfs;
     w.vx = D_800EC2A0_player.posX - obj->posX;
     w.vy = 0;
     w.vz = D_800EC2A0_player.posZ - obj->posZ;
     D_801408C0_bossCtl.muzzle.vx = obj->posX + v.vx / 22;
     D_801408C0_bossCtl.muzzle.vz = obj->posZ + v.vz / 22;
-    D_801408C0_bossCtl.dist = func_800303E0(w.vx * w.vx + w.vz * w.vz);
+    D_801408C0_bossCtl.dist = SquareRoot0(w.vx * w.vx + w.vz * w.vz);
     if (D_801408C0_bossCtl.knockTimer == 0 && D_801408C0_bossCtl.dist < 0x300) {
         SpecterLand_Boss1_KnockbackPlayer_8013F694(obj, 0x18);
         SpecterLand_Boss1_ClearLockOns_8013E8C0();

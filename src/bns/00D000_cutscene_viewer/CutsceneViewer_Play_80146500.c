@@ -22,7 +22,7 @@ extern void Pad_Update_80013254(s32);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void func_800286EC(s32);
+extern void DrawSync(s32);
 extern void Gfx_QueueFlip_8005DF10(void *, void *, s32, void *);
 
 s32 CutsceneViewer_Play_80146500(void) {
@@ -47,7 +47,7 @@ s32 CutsceneViewer_Play_80146500(void) {
             break;
         }
         Cd_Manage_800125B8();
-        func_800286EC(0);
+        DrawSync(0);
         t = D_800EC410_game.bufIdx * 0x4078;
         p1 = (u8 *)&D_800EC410_game + 0x10;
         p2 = (u8 *)&D_800EC410_game + 0x6C;

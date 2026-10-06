@@ -36,8 +36,8 @@ extern char D_801000A8_rightTimName[];
 
 extern void Banana_LoadTimFile_80101B8C(char *, s32, s32, s32, s32, s32);
 extern void Banana_DancerReset_801026C0(Obj *);
-extern void func_8010D830(void *, s32);
-extern void func_8010D860(void *, s32);
+extern void SetSemiTrans(void *, s32);
+extern void SetShadeTex(void *, s32);
 extern void Banana_DancerUpdatePrims_80102798(Obj *, s32);
 
 #define SETUV(p, u, v, w, h) \
@@ -116,8 +116,8 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
             p = (PolyFT4 *)(j * 0x28 + (i * 0xF0 + (s32)o));
             ((u8 *)p)[3] = 9;
             p->code = 0x2C;
-            func_8010D830(p, 0);
-            func_8010D860(p, 0);
+            SetSemiTrans(p, 0);
+            SetShadeTex(p, 0);
             p->r0 = 0x80;
             p->g0 = 0x80;
             p->b0 = 0x80;

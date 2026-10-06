@@ -2,9 +2,9 @@
 #include "zako.h"
 
 extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_800A3820(SVECTOR *, s32, s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void memset(SVECTOR *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -20,15 +20,15 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *z) {
     s32 vx;
 
     Zako_StepSpeedRamp_80056DE4(z, 0, 0, -1);
-    vx = (func_8002FC40(z->orbitAngle) * ((s16)z->unkA8 >> 3)) >> 12;
-    vz = (func_8002FB70(z->orbitAngle) * ((s16)z->unkA8 >> 3)) >> 12;
+    vx = (rcos(z->orbitAngle) * ((s16)z->unkA8 >> 3)) >> 12;
+    vz = (rsin(z->orbitAngle) * ((s16)z->unkA8 >> 3)) >> 12;
     x = z->posX + vx;
     dx = x - z->homeX;
     dz = (z->posZ + vz) - z->homeZ;
     if (((dx * dx) + (dz * dz)) < (z->areaRadius * z->areaRadius)) {
         z->posX = x;
         z->posZ = z->posZ + vz;
-        func_800A3820(&v, 0, 8);
+        memset(&v, 0, 8);
         v.vx = z->posX;
         v.vy = z->posY;
         v.vz = z->posZ;

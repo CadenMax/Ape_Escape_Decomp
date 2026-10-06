@@ -12,7 +12,7 @@ typedef struct Type56LaunchDir {
     s16 launchDirZ;                     // launch direction z (Zako.scaleZ reused: rsin(heading + 0xC00), ZakoAI_Type56_UpdateLaunchDir_8013EBC0)
 } Type56LaunchDir;
 
-extern void func_80030200(SVECTOR *a, SVECTOR *b);
+extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
 
 s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56LaunchDir *boss) {
     SVECTOR dir;
@@ -25,7 +25,7 @@ s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56La
     dir.vy = 0;
     dir.vx = dx;
     dir.vz = dz;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     dot = (dir.vx * boss->launchDirX) + (dir.vz * boss->launchDirZ);
     if (dot < 0) {
         dot += 0xFFF;

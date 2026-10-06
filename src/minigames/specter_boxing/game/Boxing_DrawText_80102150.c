@@ -65,7 +65,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             ((Tile *)D_80135D28_primCursor)->w = s[2];
             ((Tile *)D_80135D28_primCursor)->h = s[3];
             s += 4;
-            func_8011C3C8(ot, D_80135D28_primCursor);
+            AddPrim(ot, D_80135D28_primCursor);
             D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             break;
         case 0xFF30:
@@ -81,7 +81,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 ((Tile *)D_80135D28_primCursor)->y = D_80135CFA_textBoxY0;
                 ((Tile *)D_80135D28_primCursor)->w = D_80135CFC_textBoxX1 - D_80135CF8_textBoxX0;
                 ((Tile *)D_80135D28_primCursor)->h = D_80135CFE_textBoxY1 - D_80135CFA_textBoxY0;
-                func_8011C3C8(ot, D_80135D28_primCursor);
+                AddPrim(ot, D_80135D28_primCursor);
                 D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
             }
             break;
@@ -107,7 +107,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 D_80135D28_primCursor->w = gl->w;
                 D_80135D28_primCursor->h = gl->h;
                 D_80135D28_primCursor->clut = cl;
-                func_8011C3C8(ot, D_80135D28_primCursor);
+                AddPrim(ot, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
                 x = gl->w + x0 + 1;
             }
@@ -127,7 +127,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
         }
         c = *s++;
     }
-    func_8011C468(D_80135D28_primCursor, 0, 1, tpage, 0);
-    func_8011C3C8(ot, D_80135D28_primCursor);
+    SetDrawMode(D_80135D28_primCursor, 0, 1, tpage, 0);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
 }

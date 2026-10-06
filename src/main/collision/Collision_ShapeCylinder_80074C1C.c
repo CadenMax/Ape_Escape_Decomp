@@ -30,7 +30,7 @@ extern s16 D_800B21A6_collisionHitShape;
 extern s16 D_800B21AC_collisionKind;
 extern s16 D_800EC2F8_playerFloorObj;
 
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 extern s32 Collision_OverlapsHeight_800504B0(s32, s32, s32, s32);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *, StructA *);
 extern s32 Ground_HalfPlaneGate_8004FF40(StructA *, StructB *);
@@ -59,7 +59,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x4F:
     case 0x50:
     case 0x51:
-        dist = func_800303E0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
+        dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
         if (dist == 0) {
             dist = 1;
@@ -101,7 +101,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             }
             break;
         }
-        dist = func_800303E0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
+        dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
         if (dist == 0) {
             dist = 1;
@@ -166,7 +166,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x52:
         return Collision_ShapeSegment_80076EE0(cyl, query, out);
     default:
-        dist = func_800303E0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
+        dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
         if (dist == 0) {
             dist = 1;

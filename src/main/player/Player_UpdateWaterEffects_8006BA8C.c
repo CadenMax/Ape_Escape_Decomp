@@ -31,7 +31,7 @@ extern u8 D_800B4E40_playerFootPoint[];
 
 extern int abs(int);
 extern void Room_AreaAt_80079858(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SplashOut_8006B9B0(void);
@@ -66,7 +66,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                 if (d < 0x31) {
                     goto end;
                 }
-                func_800A3820(&pos2, 0, 8);
+                memset(&pos2, 0, 8);
                 pos2.vx = D_800EC2A0_player.posX;
                 pos2.vy = D_800BAE38_waterFx.surfaceY;
                 pos2.vz = D_800EC2A0_player.posZ;
@@ -111,7 +111,7 @@ end:
                 Player_SplashOut_8006B9B0();
             }
             if (!(D_800EC410_game.frame & 1)) {
-                func_800A3820(&ringTmp, 0, 8);
+                memset(&ringTmp, 0, 8);
                 ringTmp.vx = D_800EC2A0_player.posX;
                 ringTmp.vy = D_800EC2A0_player.waterY;
                 ringTmp.vz = D_800EC2A0_player.posZ;

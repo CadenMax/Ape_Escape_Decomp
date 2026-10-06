@@ -4,7 +4,7 @@
 extern CardState D_800E3940_card;
 extern void Card_Request_80010000(s16 arg0, s32 arg1);
 extern s32 Card_Retry_800106C4(void);
-extern void func_8002139C(void);
+extern void MemCardClose(void);
 
 void Card_Callback_800104E0(s32 op, u32 result) {
     switch (op) {
@@ -60,7 +60,7 @@ void Card_Callback_800104E0(s32 op, u32 result) {
         switch (result) {
         case 0:
             D_800E3940_card.status = 0;
-            func_8002139C();
+            MemCardClose();
             break;
         case 1:
             D_800E3940_card.status = -7;
@@ -87,7 +87,7 @@ void Card_Callback_800104E0(s32 op, u32 result) {
         switch (result) {
         case 0:
             D_800E3940_card.status = 0;
-            func_8002139C();
+            MemCardClose();
             break;
         case 1:
             D_800E3940_card.status = -7;

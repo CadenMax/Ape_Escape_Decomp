@@ -40,10 +40,10 @@ typedef struct Obj {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
@@ -55,9 +55,9 @@ s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     s32 cs;
     s32 r;
 
-    cc = func_8002FB70(ang) * func_8002FB70(ang) / 4096;
-    ss = func_8002FC40(ang) * func_8002FC40(ang) / 4096;
-    cs = func_8002FC40(ang) * func_8002FB70(ang) / 4096;
+    cc = rsin(ang) * rsin(ang) / 4096;
+    ss = rcos(ang) * rcos(ang) / 4096;
+    cs = rcos(ang) * rsin(ang) / 4096;
     out[1] = cs * (a->x - b->x) / 4096 + ss * b->y / 4096 + cc * a->y / 4096;
     out[0] = cs * (a->y - b->y) / 4096 + cc * b->x / 4096 + ss * a->x / 4096;
     r = Vec_Length_80046638(out[0] - a->x, out[1] - a->y, 0);
@@ -81,7 +81,7 @@ s32 HazardSphere_Update_800936D0(Trig *t) {
     v.vx = c->posX - t->x;
     v.vy = c->posY - t->y;
     v.vz = c->posZ - t->z;
-    func_80030200(&v, &v);
+    VectorNormalSS(&v, &v);
     switch (t->unk10) {
     case 1:
         k = 0x301;

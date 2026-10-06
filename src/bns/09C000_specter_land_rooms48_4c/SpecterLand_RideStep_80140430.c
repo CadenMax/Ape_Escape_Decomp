@@ -34,7 +34,7 @@ extern Vol D_800B4E70_rideSEPitch;
 extern s32 D_800EC2D4_playerMoveY;
 extern s16 D_801434D2_noHop;
 
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 extern void Sound_SetSEPitch_80087D00(s32, s32, s32);
 extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
 extern void Camera_Shake_80048A20(s32);
@@ -82,7 +82,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
         }
     }
     if (D_801434C0_rideLoopSE_50AD.active != 0 && D_800E7940_rideCar.offY == 0) {
-        n = func_800303E0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
+        n = SquareRoot0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
                           (cur->z - nxt->z) * (cur->z - nxt->z));
         D_800E7940_rideCar.dist = n;
         D_800B4E70_rideSEPitch.pitch = D_800B4E70_rideSEPitch.prevPitch + (n - D_800E7940_rideCar.prevDist) * 12;

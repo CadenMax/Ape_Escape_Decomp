@@ -10,9 +10,9 @@ typedef struct {
 extern u8 D_800E7980_viewMatrix[];
 extern s16 D_800B4E10_offscreenFarZ;
 extern s16 D_800B4E12_offscreenFarZWide;
-extern void func_8002FB20(void *);
-extern void func_8002FB50(void *);
-extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern s32 RotTransPers(SVECTOR *, Out *, s32 *, s32 *);
 
 s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     SVECTOR sv;
@@ -25,12 +25,12 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     u16 y;
     s16 v;
 
-    func_8002FB20(D_800E7980_viewMatrix);
-    func_8002FB50(D_800E7980_viewMatrix);
+    SetRotMatrix(D_800E7980_viewMatrix);
+    SetTransMatrix(D_800E7980_viewMatrix);
     sv.vx = pos->vx;
     sv.vy = pos->vy - yOffset;
     sv.vz = pos->vz;
-    z = func_80031350(&sv, &scr, &scr.a, &scr.a);
+    z = RotTransPers(&sv, &scr, &scr.a, &scr.a);
     x = scr.x;
     y = scr.y;
     if (wide != 0) {

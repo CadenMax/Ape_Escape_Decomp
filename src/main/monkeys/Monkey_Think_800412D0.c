@@ -37,7 +37,7 @@ extern void Monkey_DecideCalm_80037928(void);
 extern void MonkeyAct_Notice_80040190(void);
 extern void Monkey_RestartAnim_800331D0(void);
 extern u16 Monkey_Rand_80032E50(void);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Monkey_EndNodeAnim_800359D4(void);
 extern void Monkey_Decide_800378E0(void);
@@ -69,9 +69,9 @@ extern void Monkey_TakeHit_80035BF0(s32);
 extern void Gimmick_Signal_8005B8A0(s32, s16, s32);
 extern void Monkeys_SelectNearest_800426E4(void);
 extern s32 Monkey_InNodeAnim_80033C00(void);
-extern void func_80030BF0(SVECTOR *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Monkey_TargetNear_800361D4(void);
 extern s32 Monkey_NodeHasTrigger_80034A14(s16);
 extern int Monkey_AnimId_80032EA4(void);
@@ -212,7 +212,7 @@ void Monkey_Think_800412D0(void) {
             break;
         case 51:
             if (D_800B4DC8_curMonkey->nodeAnim == 7 && (u16)(Monkey_Rand_80032E50() % 10) == 0) {
-                func_800A3820(&sv, 0, 8);
+                memset(&sv, 0, 8);
                 sv.vx = D_800B4DC8_curMonkey->posX;
                 sv.vy = D_800B4DC8_curMonkey->posY - 0x20;
                 sv.vz = D_800B4DC8_curMonkey->posZ;
@@ -428,9 +428,9 @@ skip:
         Monkeys_SelectNearest_800426E4();
     }
     if (D_800B4DC8_curMonkey->action != 9 && !Monkey_InNodeAnim_80033C00() && D_800B4DC8_curMonkey->action != 0x29 && D_800B4DC8_curMonkey->action != 0x2B) {
-        func_80030BF0(&D_800B4DC8_curMonkey->angVel, &mat);
-        func_800300D0(&mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
-        func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
+        RotMatrix(&D_800B4DC8_curMonkey->angVel, &mat);
+        ApplyMatrixSV(&mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
+        VectorNormalSS(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
     D_800B4DC8_curMonkey->unk3C = D_800B4DC8_curMonkey->dir;
     if (((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) && D_800B4DC8_curMonkey->popStep <= 0) {

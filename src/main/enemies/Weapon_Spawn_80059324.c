@@ -51,11 +51,11 @@ extern Player D_800EC2A0_player;
 extern Tbl D_800AF8E0_missileLaunchProfiles[];
 
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
-extern void func_800300D0(MATRIX *, Tbl *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, Tbl *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern Fx *Projectile_Alloc_80084B98(void);
 extern void Projectile_SetLife_80084C88(Fx *, s32);
 extern void Projectile_Set_80084C18(Fx *, s16 *, SVECTOR *, s32);
@@ -122,9 +122,9 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             v.vy = 0;
             v.vz = D_800EC2A0_player.posZ - pos->vz;
             tb = &D_800AF8E0_missileLaunchProfiles[k8];
-            func_80030200(&v, &v);
+            VectorNormalSS(&v, &v);
             Matrix_FromDirXZ_80014824(&v, &m);
-            func_800300D0(&m, tb, &v);
+            ApplyMatrixSV(&m, tb, &v);
             e->vx = v.vx;
             e->vy = v.vy;
             e->vz = v.vz;
@@ -154,7 +154,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             break;
         case 8:
             e->model = 4;
-            func_800A3820(&u, 0, 8);
+            memset(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - pos->vx;
             u.vz = D_800EC2A0_player.posZ - pos->vz;
             t = u;
@@ -164,7 +164,7 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             break;
         case 9:
             e->model = 4;
-            func_800A3820(&u, 0, 8);
+            memset(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - pos->vx;
             u.vz = D_800EC2A0_player.posZ - pos->vz;
             t = u;
@@ -198,11 +198,11 @@ s32 Weapon_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             break;
         case 10:
             e->model = 0xC;
-            func_800A3820(&u, 0, 8);
+            memset(&u, 0, 8);
             u.vx = D_800EC2A0_player.posX - e->x;
             u.vz = D_800EC2A0_player.posZ - e->z;
             t = u;
-            func_80030200(&t, &t);
+            VectorNormalSS(&t, &t);
             switch (param) {
             case 0:
             default:

@@ -14,7 +14,7 @@ typedef struct Struct8004FFE8_B {
 
 extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
-extern s32 func_800303E0(s32 arg0);
+extern s32 SquareRoot0(s32 arg0);
 extern int abs(int);
 
 s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct8004FFE8_B *pos, s32 *height) {
@@ -36,14 +36,14 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct80
         goto fail;
     }
     if (shape == 0x24) {
-        h = func_800303E0((rz * rz) - (dz * dz));
+        h = SquareRoot0((rz * rz) - (dz * dz));
         if (h < pos->y) {
             goto fail;
         }
         *height = h;
         D_800AF3CC_groundSlopeX = 0;
     } else {
-        h = func_800303E0((rx * rx) - (dx * dx));
+        h = SquareRoot0((rx * rx) - (dx * dx));
         if (h < pos->y) {
         fail:
             return 0;

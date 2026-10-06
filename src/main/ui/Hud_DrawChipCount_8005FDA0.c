@@ -25,7 +25,7 @@ extern s32 D_800F4DE0_itemModel15;
 
 extern void Sound_PlaySE_800878D0(s32);
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
 // Counter of Game.energyChips (Item_Collect items 3/5 add 1/5; 100 gives a life), ticking up one per 3 frames from D_800F4E70_hudPanels.chipPending with SE 0x7A, plus the spinning model D_800F4DE0_itemModel15; returns 1 after 0x5B frames. Hud_DrawChipCounter_80095A04, Pause_Run.
@@ -77,11 +77,11 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     Hud_DrawDigit_8005F7A0(0xA6, y0 + 8, tens);
     Hud_DrawDigit_8005F7A0(0xBA, y1 + 8, sec - (tens * 10));
 
-    func_800A3820(&pos, 0, 8);
+    memset(&pos, 0, 8);
     pos.vx = 0x96;
     pos.vy = y0 + 0x16;
     pos.vz = 0x148;
-    func_800A3820(&rot, 0, 8);
+    memset(&rot, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
     rot.vy = D_800EC410_game.frame << 5;
     sp18 = rot;

@@ -47,11 +47,11 @@ extern VECTOR D_80173DB0_crossNormal;
 extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern void func_80128318(VECTOR *, VECTOR *);
-extern void func_80128528(MATRIX *, VECTOR *, VECTOR *);
-extern void func_801287C8(MATRIX *, SVECTOR *, VECTOR *);
-extern void func_80128878(MATRIX *, VECTOR *);
-extern void func_80128CD8(SVECTOR *, MATRIX *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
 
 #define ABS(x) abs(x)
 
@@ -65,7 +65,7 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
         D_80173DA0_crossVec.vz >>= 1;
     }
     if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
-        func_80128318(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
+        VectorNormal(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
         D_80173DB0_crossNormal = D_80173DA0_crossVec;
     }
@@ -242,11 +242,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 r.vy ^= 0x800;
             }
             } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
-            func_80128CD8(&r, &D_80142C08_viewMatrix);
+            RotMatrix(&r, &D_80142C08_viewMatrix);
             r.vx = 0;
             r.vy = 0;
             r.vz = D_801403CC_camDist;
-            func_801287C8(&D_80142C08_viewMatrix, &r, &v);
+            ApplyMatrix(&D_80142C08_viewMatrix, &r, &v);
             // do/while (0): keeps this group as its own scheduling block; needed for the byte match
             do { t = Ski_GetTerrainHeight_80117324((s16)(x / 1024 - v.vx), (s16)(z / 1024 - v.vz)); want = y - 0x1000; t = want - t; } while (0);
             if (t < 0) {
@@ -279,7 +279,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         if (mode & 1) {
             r.vy ^= 0x800;
         }
-        func_80128CD8(&r, &D_80142C08_viewMatrix);
+        RotMatrix(&r, &D_80142C08_viewMatrix);
         break;
     case 0:
     case 1:
@@ -337,7 +337,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             v.vz >>= 1;
         }
         if (v.vx | v.vy | v.vz) {
-            func_80128318(&v, &v);
+            VectorNormal(&v, &v);
         }
         vn = v;
         nrm(0, 0, v.vx, v.vy, v.vz, 0x400);
@@ -357,7 +357,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         case 0:
         case 1:
         case 2:
-            func_80128528(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x1C0;
@@ -366,13 +366,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             v0.vx = vn.vx << 9;
             v0.vy = vn.vy << 9;
             v0.vz = vn.vz << 9;
-            func_80128528(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x800;
             break;
         case 3:
-            func_80128528(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = v.vz / 1024 - 0x340;
@@ -386,7 +386,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 t = 1;
             }
             k = ((obj->x - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->z - ez) >> 10) * (s16)((p->dz << 10) / t);
-            func_80128528(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = (k >> 11) - 0x40;
@@ -427,7 +427,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             v.vz >>= 1;
         }
         if (v.vx | v.vy | v.vz) {
-            func_80128318(&v, &v);
+            VectorNormal(&v, &v);
         }
         nrm(0, -0x400, v.vx, v.vy, v.vz, 0);
         xa = D_80173DB0_crossNormal;
@@ -445,7 +445,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         v.vx = x - ex7;
         v.vy = y - ey;
         v.vz = z - ez7;
-        func_80128528(&D_80142C08_viewMatrix, &v, &v);
+        ApplyMatrixLV(&D_80142C08_viewMatrix, &v, &v);
         D_801403C8_camHeight = v.vy / 1024;
         D_801403CC_camDist = v.vz / 1024;
         break;
@@ -453,11 +453,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     xa.vz = 0x2000;
     xa.vy = 0x2000;
     xa.vx = 0x2000;
-    func_80128878(&D_80142C08_viewMatrix, &xa);
+    ScaleMatrix(&D_80142C08_viewMatrix, &xa);
     v.vx = x;
     v.vy = y;
     v.vz = z;
-    func_80128528(&D_80142C08_viewMatrix, &v, &xa);
+    ApplyMatrixLV(&D_80142C08_viewMatrix, &v, &xa);
     D_80142C08_viewMatrix.t[0] = -xa.vx / 1024;
     D_80142C08_viewMatrix.t[1] = -xa.vy / 1024 + D_801403C8_camHeight * 2;
     D_80142C08_viewMatrix.t[2] = -xa.vz / 1024 + D_801403CC_camDist * 2;

@@ -19,8 +19,8 @@ typedef struct SPad {
 extern Player D_800EC2A0_player;
 extern CamZoneBox D_800E6980_camZoneBox;
 extern void Camera_GetAimPoint_8004B914(s32, s32, u16 *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
@@ -45,14 +45,14 @@ void GreatWall_CameraArcHook_8013D000(s32 cam) {
         ofs = 0;
     }
     angle = (ofs << 11) / (D_800E6980_camZoneBox.half.vx * 2);
-    sp->atTargetX = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) / 8 >> 12);
-    sp->atTargetZ = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) / 8 >> 12);
+    sp->atTargetX = aim[0] + ((rcos(angle) * D_800E6980_camZoneBox.half.vx) / 8 >> 12);
+    sp->atTargetZ = aim[2] - ((rsin(angle) * D_800E6980_camZoneBox.half.vz) / 8 >> 12);
     sp->atTargetX = D_800EC2A0_player.posX;
     sp->atTargetZ = D_800EC2A0_player.posZ;
     sp->atTargetY = aim[1] - 0x1EA;
     Camera_EaseAt_80047578(cam, 4, 4, 4);
-    sp->eyeTargetX = aim[0] + ((func_8002FC40(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
-    sp->eyeTargetZ = aim[2] - ((func_8002FB70(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
+    sp->eyeTargetX = aim[0] + ((rcos(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
+    sp->eyeTargetZ = aim[2] - ((rsin(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
     sp->eyeTargetY = aim[1] - 0x400;
     Camera_EaseEye_80047484(cam, 4, 4, 4);
 }

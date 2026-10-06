@@ -8,7 +8,7 @@ extern MATRIX D_800F47F0_poseMats[];
 extern s32 Monkey_LampColour_80039BB0(void);
 extern s32 Monkey_IsHitReacting_80033CA0(void);
 extern s32 Monkey_IsIdleOrLooking_80033B30(void);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 
 // Updates lampTex from Monkey_LampColour_80039BB0 (lampFlash = 10 on change) and calls Effect_DrawGlow_8006AC50 with colour 0/1/2 and a flash flag at head height (bone D_800F47F0_poseMats[6] + 100, or pos for LOD 3+); from Monkey_Draw.
@@ -49,7 +49,7 @@ void Monkey_UpdateLamp_80039C58(void) {
         v.vx = 0;
         v.vy = 100;
         v.vz = 0;
-        func_800300D0(&D_800F47F0_poseMats[6], &v, &v);
+        ApplyMatrixSV(&D_800F47F0_poseMats[6], &v, &v);
         v.vx += D_800F47F0_poseMats[6].t[0];
         v.vy += D_800F47F0_poseMats[6].t[1] + 0xDC;
         v.vz += D_800F47F0_poseMats[6].t[2];

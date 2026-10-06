@@ -10,13 +10,13 @@ extern s32 D_80135C24[2];
 extern s16 D_8012CDC8_ikChain[];
 extern s16 D_8012CDF4_targetIkChain[];
 extern MATRIX D_8012CE14_rotX90Matrix;
-extern void func_8011CF98(SVECTOR *, MATRIX *);
-extern void func_8011C9A8(MATRIX *, MATRIX *);
-extern void func_8011CAB8(MATRIX *, SVECTOR *, VECTOR *);
-extern void func_8011C638(VECTOR *, VECTOR *);
-extern void func_8011C848(MATRIX *, VECTOR *, VECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void MulMatrix(MATRIX *, MATRIX *);
+extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void Boxing_CrossNormalize_8010A51C(VECTOR *, VECTOR *, VECTOR *);
-extern void func_8011C758(MATRIX *, MATRIX *);
+extern void MatrixNormal(MATRIX *, MATRIX *);
 extern s32 Boxing_Length3_801109D0(s32, s32, s32);
 extern s32 Boxing_TriangleLeg_80111C1C(s32, s32);
 
@@ -45,11 +45,11 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     sv.vx = 0;
     sv.vy = obj->facing;
     sv.vz = 0;
-    func_8011CF98(&sv, &m);
+    RotMatrix(&sv, &m);
     obj->bones[0] = m;
     m2 = m;
-    func_8011CF98(&obj->pose[0], &m);
-    func_8011C9A8(&obj->bones[0], &m);
+    RotMatrix(&obj->pose[0], &m);
+    MulMatrix(&obj->bones[0], &m);
     obj->bodyMat = m2;
     obj->bodyMatInv.m[0][0] = m2.m[0][0];
     obj->bodyMatInv.m[1][0] = m2.m[0][1];
@@ -60,11 +60,11 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     obj->bodyMatInv.m[0][2] = m2.m[2][0];
     obj->bodyMatInv.m[1][2] = m2.m[2][1];
     obj->bodyMatInv.m[2][2] = m2.m[2][2];
-    func_8011CAB8(&m2, &obj->pose[1], &v);
+    ApplyMatrix(&m2, &obj->pose[1], &v);
     obj->bones[0].t[0] = obj->x + v.vx;
     obj->bones[0].t[1] = obj->y + v.vy;
     obj->bones[0].t[2] = obj->z + v.vz;
-    func_8011C9A8(&m2, &D_8012CE14_rotX90Matrix);
+    MulMatrix(&m2, &D_8012CE14_rotX90Matrix);
     if (obj->id >= 0x14) {
         s = D_8012CDF4_targetIkChain;
     } else {
@@ -77,13 +77,13 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
         cur = &obj->bones[code & 0xFF];
         switch (code & 0xFF00) {
         case 0:
-            func_8011CF98(&obj->pose[*s], &m);
+            RotMatrix(&obj->pose[*s], &m);
             *dst = *cur;
-            func_8011C9A8(dst, &m);
+            MulMatrix(dst, &m);
             sv.vx = -ofs[0];
             sv.vy = ofs[1];
             sv.vz = -ofs[2];
-            func_8011CAB8(cur, &sv, &v);
+            ApplyMatrix(cur, &sv, &v);
             dst->t[0] = cur->t[0] + v.vx;
             dst->t[1] = cur->t[1] + v.vy;
             dst->t[2] = cur->t[2] + v.vz;
@@ -91,14 +91,14 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             break;
         case 0x100:
             sp = &obj->pose[*s];
-            func_8011CF98(sp, &m);
+            RotMatrix(sp, &m);
             *dst = *cur;
-            func_8011C9A8(dst, &m);
+            MulMatrix(dst, &m);
             sv = sp[1];
             sv.vx -= ofs[0];
             sv.vy += ofs[1];
             sv.vz -= ofs[2];
-            func_8011CAB8(cur, &sv, &v);
+            ApplyMatrix(cur, &sv, &v);
             dst->t[0] = cur->t[0] + v.vx;
             dst->t[1] = cur->t[1] + v.vy;
             dst->t[2] = cur->t[2] + v.vz;
@@ -106,16 +106,16 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             break;
         case 0x600:
             sp = &obj->pose[*s];
-            func_8011CF98(sp, &m);
+            RotMatrix(sp, &m);
             m.m[0][2] += sp[1].vx;
             m.m[1][2] += sp[1].vy;
             m.m[2][2] += sp[1].vz;
-            func_8011C758(cur, dst);
-            func_8011C9A8(dst, &m);
+            MatrixNormal(cur, dst);
+            MulMatrix(dst, &m);
             sv.vx = (sp[1].vx >> 8) - ofs[0];
             sv.vy = ofs[1] + (sp[1].vy >> 8);
             sv.vz = (sp[1].vz >> 8) - ofs[2];
-            func_8011CAB8(cur, &sv, &v);
+            ApplyMatrix(cur, &sv, &v);
             dst->t[0] = cur->t[0] + v.vx;
             dst->t[1] = cur->t[1] + v.vy;
             dst->t[2] = cur->t[2] + v.vz;
@@ -125,7 +125,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             sv.vx = -ofs[0];
             sv.vy = ofs[1];
             sv.vz = -ofs[2];
-            func_8011CAB8(cur, &sv, &v);
+            ApplyMatrix(cur, &sv, &v);
             dst->t[0] = cur->t[0] + v.vx;
             dst->t[1] = cur->t[1] + v.vy;
             dst->t[2] = cur->t[2] + v.vz;
@@ -136,16 +136,16 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             if (!(b.vx | b.vy | b.vz)) {
                 b.vz = 1;
             }
-            func_8011C638(&b, &b);
-            func_8011C848(cur, &b, &b);
+            VectorNormal(&b, &b);
+            ApplyMatrixLV(cur, &b, &b);
             c.vx = sp[1].vx - sp[0].vx;
             c.vy = sp[1].vy - sp[0].vy;
             c.vz = sp[1].vz - sp[0].vz;
             if (!(c.vx | c.vy | c.vz)) {
                 c.vx = 1;
             }
-            func_8011C638(&c, &c);
-            func_8011C848(cur, &c, &c);
+            VectorNormal(&c, &c);
+            ApplyMatrixLV(cur, &c, &c);
             Boxing_CrossNormalize_8010A51C(&a, &c, &b);
             dst->m[0][0] = c.vx;
             dst->m[1][0] = c.vy;
@@ -163,7 +163,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             sv.vx = -ofs[0];
             sv.vy = ofs[1];
             sv.vz = -ofs[2];
-            func_8011CAB8(cur, &sv, &v);
+            ApplyMatrix(cur, &sv, &v);
             v.vx += cur->t[0];
             dst->t[0] = v.vx;
             v.vy += cur->t[1];
@@ -171,7 +171,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             v.vz += cur->t[2];
             dst->t[2] = v.vz;
             sp = &obj->pose[*s++];
-            func_8011CAB8(&m2, &sp[2], &a);
+            ApplyMatrix(&m2, &sp[2], &a);
             if (code & 0x100) {
                 if (v.vy + a.vy >= -7) {
                     a.vy = -8 - v.vy;
@@ -180,7 +180,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
                 dst[4].t[1] = v.vy + a.vy;
                 dst[4].t[2] = v.vz + a.vz;
             }
-            func_8011CAB8(&m2, sp, &b);
+            ApplyMatrix(&m2, sp, &b);
             if (code & 0x100) {
                 Boxing_CrossNormalize_8010A51C(&c, &b, &a);
             } else {
@@ -206,11 +206,11 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             if (!(a.vx | a.vy | a.vz)) {
                 a.vz = 1;
             }
-            func_8011C638(&a, &a);
+            VectorNormal(&a, &a);
             if (!(d.vx | d.vy | d.vz)) {
                 d.vz = 1;
             }
-            func_8011C638(&d, &d);
+            VectorNormal(&d, &d);
             len -= k;
             if (!flip && len > 0) {
                 dst[2].t[0] += (a.vx * len) >> 12;
@@ -239,8 +239,8 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             dst[2].m[2][2] = a.vz;
             if (code & 0x100) {
                 memcpy(&dst[4], &dst[2], 18);
-                func_8011CF98(&sp[4], &m);
-                func_8011C9A8(&dst[4], &m);
+                RotMatrix(&sp[4], &m);
+                MulMatrix(&dst[4], &m);
             }
             break;
         }

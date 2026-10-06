@@ -5,8 +5,8 @@ extern s8 D_800E78AE_zakoSize;
 
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
-extern void func_80030FC0(SVECTOR *, MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
+extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 
 void Zako_CalcMatrix_800518CC(Zako *z) {
     SVECTOR rot;
@@ -23,7 +23,7 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
         rot.vx = z->rotX;
         rot.vy = (0x1C00 - z->heading) % 4096;
         rot.vz = z->rotZ;
-        func_80030FC0(&rot, (MATRIX *)z->boneMats);
+        RotMatrixYXZ(&rot, (MATRIX *)z->boneMats);
     } else {
         Matrix_FromDir_8001486C(&z->dir, (MATRIX *)z->boneMats);
     }
@@ -43,13 +43,13 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
             scale.vy = scale.vz;
             scale.vx = scale.vz;
         }
-        func_80030E80((MATRIX *)z->boneMats, &scale);
+        ScaleMatrix((MATRIX *)z->boneMats, &scale);
     }
 
     if ((u8)z->flags.w >> 7) {
         squash.vz = 0x14CC;
         squash.vx = 0x14CC;
         squash.vy = 0x600;
-        func_80030E80((MATRIX *)z->boneMats, &squash);
+        ScaleMatrix((MATRIX *)z->boneMats, &squash);
     }
 }

@@ -21,17 +21,17 @@ extern s32 D_800B36DC_debugDemoIdx;
 extern s32 D_800B3690_debugMinigameCursor;
 
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028370(s32);
-extern void func_80028870(Rect *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void ResetGraph(s32);
+extern void ClearImage(Rect *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 DebugMinigameMenu_Update_8008D5EC(void);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Minigame_Run_80011A2C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void Cd_Sync_8001256C(s32);
@@ -54,9 +54,9 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
 
     rect = D_800A6544_minigameMenuClearRect;
     Gfx_InitBuffers_8005D00C();
-    func_80028370(1);
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ResetGraph(1);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
@@ -71,12 +71,12 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         if (r >= 0) {
             break;
         }
-        func_800286EC(0);
-        func_8002E540(0);
+        DrawSync(0);
+        VSync(0);
         D_800EC410_game.frame++;
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     if (r != 999) {
       if (r < 2) {
@@ -109,7 +109,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
                     break;
                 }
                 Cd_Manage_800125B8();
-                func_8002E540(2);
+                VSync(2);
             }
             break;
         }

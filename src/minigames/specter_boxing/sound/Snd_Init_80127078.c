@@ -25,11 +25,11 @@ extern SndCtl D_80170F00_sndCtl;
 extern void Snd_QueueSpuWrite_801274E4(void *, s32, s32);
 extern s16 Snd_GetDmaBusy_801276D8(void);
 extern void Snd_SpinDelay_80123490(s32);
-extern void func_8011D5A8(void);
+extern void EnterCriticalSection(void);
 extern void Snd_SetDmaCallback_8012637C(void *);
-extern void *func_801292E4(s32, s32, s32, s32);
-extern void func_80129304(void *);
-extern void func_8011D5B8(void);
+extern void *OpenEvent(s32, s32, s32, s32);
+extern void EnableEvent(void *);
+extern void ExitCriticalSection(void);
 
 void Snd_Init_80127078(void) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
@@ -49,11 +49,11 @@ void Snd_Init_80127078(void) {
     D_8016F3CC_dmaDpcr = (volatile u32 *)0x1F8010F0;
     D_8016F3D0_spuDelayReg = (volatile u32 *)0x1F801014;
     D_8016F3F4_spuRegs->xferCtrl = 4;
-    func_8011D5A8();
+    EnterCriticalSection();
     Snd_SetDmaCallback_8012637C((void *)((u8 *)&Snd_SetDmaCallback_8012637C + 0x24));
-    ctrl->spuEvent = (s32)func_801292E4(0xF0000009, 0x20, 0x2000, 0);
-    func_80129304((void *)ctrl->spuEvent);
-    func_8011D5B8();
+    ctrl->spuEvent = (s32)OpenEvent(0xF0000009, 0x20, 0x2000, 0);
+    EnableEvent((void *)ctrl->spuEvent);
+    ExitCriticalSection();
     *D_8016F3CC_dmaDpcr |= 0xB0000;
     ctrl->seVoiceMax = 8;
     ctrl->voices = 0;

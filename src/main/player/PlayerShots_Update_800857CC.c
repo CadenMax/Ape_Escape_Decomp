@@ -61,17 +61,17 @@ extern MATRIX D_800E7980_viewMatrix;
 extern DrawBuf D_800EC490_gameDbOt[];
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80030710(s32, MATRIX *);
+extern void RotMatrixZ(s32, MATRIX *);
 extern void Effect_Spawn_80069918(s32, s16 *);
 extern void PlayerShot_Fire_80085700(s16 *, s16 *, s32);
 extern void func_8014263C(s16 *, SVECTOR *);
 extern void func_8014022C(s16 *, SVECTOR *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, Player *);
 extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
 
@@ -87,7 +87,7 @@ void PlayerShots_Update_800857CC(void) {
     u16 k;
 
     Matrix_Identity_8004639C(&m2);
-    func_80030710((D_800EC410_game.frame & 0xF) << 8, &m2);
+    RotMatrixZ((D_800EC410_game.frame & 0xF) << 8, &m2);
     e = D_800BF3C0_playerShots;
     for (i = 3; i >= 0; i--, e++) {
         if (e->kind == 0) {
@@ -171,7 +171,7 @@ void PlayerShots_Update_800857CC(void) {
                 v.vx = e->target->x - e->posX;
                 v.vy = e->target->y - (s16)(e->posY + 0x40);
                 v.vz = e->target->z - e->posZ;
-                func_80030200(&v, &v);
+                VectorNormalSS(&v, &v);
                 e->proj->velX += v.vx >> 8;
                 e->proj->velY += v.vy >> 8;
                 e->proj->velZ += v.vz >> 8;
@@ -202,8 +202,8 @@ void PlayerShots_Update_800857CC(void) {
             m.t[0] = e->posX;
             m.t[1] = e->posY;
             m.t[2] = e->posZ;
-            func_8002FF70(&m, &m2, &m);
-            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+            CompMatrix(&m, &m2, &m);
+            CompMatrix(&D_800E7980_viewMatrix, &m, &m);
             { Model *mp; s32 k; k = D_800B2A2C_playerShotModels[e->kind]; mp = D_800F4CF0_itemModels; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0_projVerts); }
             { Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F4CF0_itemModels[D_800B2A2C_playerShotModels[e->kind]]); }
         }

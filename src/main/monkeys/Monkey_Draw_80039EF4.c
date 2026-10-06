@@ -20,9 +20,9 @@ extern Snd D_800EC180_propellerModel;
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030E80(s32, VECTOR *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void ScaleMatrix(s32, VECTOR *);
 extern void Model_BuildBoneMats_80015524(Monkey *, s32);
 extern void Model_ProjectVerts_80016A80(Monkey *);
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
@@ -55,12 +55,12 @@ void Monkey_Draw_80039EF4(void) {
         if (D_800B4DC8_curMonkey->popStep <= 0) {
             k = D_800B4DC8_curMonkey->popStep;
             if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) {
-                v.vx = v.vy = v.vz = func_8002FC40(k << 10);
+                v.vx = v.vy = v.vz = rcos(k << 10);
             } else if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1) {
-                v.vx = v.vy = v.vz = func_8002FB70(k << 10);
+                v.vx = v.vy = v.vz = rsin(k << 10);
             }
             if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) {
-                func_80030E80(D_800B4DC8_curMonkey->boneMats, &v);
+                ScaleMatrix(D_800B4DC8_curMonkey->boneMats, &v);
             }
         }
         Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);

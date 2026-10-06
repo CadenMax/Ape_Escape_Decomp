@@ -47,9 +47,9 @@ void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     D_80135D28_primCursor->w = w;
     D_80135D28_primCursor->h = h;
     D_80135D28_primCursor->clut = t[1];
-    func_8011C3C8(ot, D_80135D28_primCursor);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor++;
-    func_8011C468(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
-    func_8011C3C8(ot, D_80135D28_primCursor);
+    SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
 }

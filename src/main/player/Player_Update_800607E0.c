@@ -143,8 +143,8 @@ extern MATRIX D_800AE840_rotY30Neg;
 
 extern u8 *Mem_Smalloc_8008C17C();
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
-extern s32 func_80025D84(Struct10 *arg0);
-extern void func_80025C80(s32, u8 *);
+extern s32 CdPosToInt(Struct10 *arg0);
+extern void CdIntToPos(s32, u8 *);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
@@ -165,15 +165,15 @@ extern void Player_UpdateWarpIn_80068B3C(void);
 extern void Player_UpdateWarpOut_80068B7C(void);
 extern void Player_SetState_80064268(s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_GroundImpact_8006BFE4(void);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Player_Damage_8005E720(s32);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Player_SwapStateForGadget_80067A7C(void);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Player_SwimBoostWake_8006BF70(void);
@@ -187,7 +187,7 @@ extern void Player_PlaySE_800689CC(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_StartSlide_80066900(SVECTOR *);
 extern void Player_SpawnPuff_8006B76C(void);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 PlayerCond_EnterWater_80065850(void);
 extern void PlayerAct_ResetOxygen_80066640(void);
@@ -236,7 +236,7 @@ void Player_Update_800607E0(void) {
                     D_800B4E30_idleAnim = (Snd *)Mem_Smalloc_8008C17C(0x88);
                     D_800B4E30_idleAnim->file = (s32)h;
                     Cd_FilePos_80012C0C(&s38, 0x13);
-                    base = func_80025D84(&s38);
+                    base = CdPosToInt(&s38);
                     // do/while(0): sched1 barrier, keeps the k * 20 offset computed ahead of the lastIdleAnim test; needed for the byte match
                     do {} while (0);
                     k = D_800EC410_game.frame & 7;
@@ -245,7 +245,7 @@ void Player_Update_800607E0(void) {
                     }
                     D_800EC410_game.lastIdleAnim = k;
                     D_800B4E30_idleAnim->variant = k;
-                    func_80025C80(base + k * 20, (u8 *)&s28);
+                    CdIntToPos(base + k * 20, (u8 *)&s28);
                     s50[0] = 0x80;
                     Cd_Queue_80012360(0xE, s50, D_800E3950_cd.result, 0);
                     s28.dest = D_800B4E30_idleAnim->file;
@@ -430,7 +430,7 @@ void Player_Update_800607E0(void) {
     sc->moveDiff.vy = 0;
     sc->moveDiff.vx = D_800EC2A0_player.moveX - D_800EC2A0_player.prevVelX;
     sc->moveDiff.vz = D_800EC2A0_player.moveZ - D_800EC2A0_player.prevVelZ;
-    if (func_80030200(&sc->moveDiff, &sc->moveDiff) > 0x100) {
+    if (VectorNormalSS(&sc->moveDiff, &sc->moveDiff) > 0x100) {
         D_800EC2A0_player.moveX /= 4;
         D_800EC2A0_player.moveZ /= 4;
     }
@@ -620,10 +620,10 @@ L613A4:
             }
             }
             sc->unk10.vx = 0;
-            sc->unk10.vy = func_8002FB70(D_800EC2A0_player.swimPitch);
-            sc->unk10.vz = -func_8002FC40(D_800EC2A0_player.swimPitch);
+            sc->unk10.vy = rsin(D_800EC2A0_player.swimPitch);
+            sc->unk10.vz = -rcos(D_800EC2A0_player.swimPitch);
             Matrix_FromDirXZ_80014824(&sc->newDir, &sc->unk28);
-            func_800300D0(&sc->unk28, &sc->unk10, &D_800EC2A0_player.swimDir);
+            ApplyMatrixSV(&sc->unk28, &sc->unk10, &D_800EC2A0_player.swimDir);
             break;
         case 5:
             if (!(D_800E53E0_pad.held & 0x200) && D_800E53E0_pad.state.s.right) {
@@ -644,10 +644,10 @@ L613A4:
             sc->newDir = D_800EC2A0_player.dir;
             break;
         case 8:
-            func_800300D0(&D_800AE820_rotY30Pos, &D_800EC2A0_player.dir, &sc->newDir);
+            ApplyMatrixSV(&D_800AE820_rotY30Pos, &D_800EC2A0_player.dir, &sc->newDir);
             break;
         case 9:
-            func_800300D0(&D_800AE840_rotY30Neg, &D_800EC2A0_player.dir, &sc->newDir);
+            ApplyMatrixSV(&D_800AE840_rotY30Neg, &D_800EC2A0_player.dir, &sc->newDir);
             break;
         case 10:
             if (sc->newDir.vx >= 0x800) {
@@ -664,11 +664,11 @@ L613A4:
             } else {
                 sc->newDir.vz = 0;
             }
-            func_80030200(&sc->newDir, &sc->newDir);
+            VectorNormalSS(&sc->newDir, &sc->newDir);
             break;
         }
     }
-    func_80030200(&sc->newDir, &D_800EC2A0_player.dir);
+    VectorNormalSS(&sc->newDir, &D_800EC2A0_player.dir);
     Player_SwapStateForGadget_80067A7C();
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
         D_800EC2A0_player.velZ = 0;
@@ -831,7 +831,7 @@ L613A4:
         sv10.vy = 0x200;
         sv10.vx = -D_800EC2A0_player.slopeX;
         sv10.vz = -D_800EC2A0_player.slopeZ;
-        func_80030200(&sv10, &sv10);
+        VectorNormalSS(&sv10, &sv10);
         if (D_800EC2A0_player.posY >= D_800EC2A0_player.groundY) {
             volatile Spad3F0 *q = (volatile Spad3F0 *)0x1F8003F0;
             SVECTOR b;
@@ -937,7 +937,7 @@ L613A4:
                 s32 z = D_800EC2A0_player.moveZ;
                 if ((abs(x) + abs(z)) / 2 >= 0xB) {
                     SVECTOR c;
-                    func_800A3820(&c, 0, 8);
+                    memset(&c, 0, 8);
                     c.vx = D_800EC2A0_player.posX;
                     c.vy = D_800EC2A0_player.posY;
                     c.vz = D_800EC2A0_player.posZ;
@@ -948,10 +948,10 @@ L613A4:
             if (D_800EC2A0_player.state == 0x48 && D_800EC2A0_player.animFrame % 5 == 0) {
                 SVECTOR b2;
                 SVECTOR c2;
-                func_800A3820(&c2, 0, 8);
-                c2.vx = D_800EC2A0_player.posX + func_8002FB70(D_800EC410_game.frame * 360) / 32;
-                c2.vy = D_800EC2A0_player.posY - func_8002FB70(D_800EC410_game.frame * 360) / 32 - 0x80;
-                c2.vz = D_800EC2A0_player.posZ + func_8002FC40(D_800EC410_game.frame * 360) / 32;
+                memset(&c2, 0, 8);
+                c2.vx = D_800EC2A0_player.posX + rsin(D_800EC410_game.frame * 360) / 32;
+                c2.vy = D_800EC2A0_player.posY - rsin(D_800EC410_game.frame * 360) / 32 - 0x80;
+                c2.vz = D_800EC2A0_player.posZ + rcos(D_800EC410_game.frame * 360) / 32;
                 b2 = c2;
                 Effect_Spawn_80069918(0x103, &b2);
             }
@@ -1011,19 +1011,19 @@ L62CC8:
         sv10.vz /= 4;
         sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
         sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        func_80030200(&sv10, &D_800EC2A0_player.up);
+        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
         break;
     case 2:
         sv10.vx /= 2;
         sv10.vz /= 2;
         sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
         sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        func_80030200(&sv10, &D_800EC2A0_player.up);
+        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
         break;
     case 3:
         sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
         sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        func_80030200(&sv10, &D_800EC2A0_player.up);
+        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
         break;
     case 4:
         sv10.vy = 0x1000;

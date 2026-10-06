@@ -52,13 +52,13 @@ extern Pad D_80179BD0_padBufs[];
 extern E8 D_80179C28_padAct[];
 extern DispEnv D_80179C58_dispEnvs[];
 extern DrawEnv D_80179C80_drawEnvs[];
-extern void func_8012C4F8(s32);
-extern void func_80125618(u8 *, s32);
+extern void VSync(s32);
+extern void ClearOTag(u8 *, s32);
 extern void Ski_ApplyStickDeadzone_8011E304(s32, s32);
-extern s32 func_801251F4(s32);
-extern void func_80125A24(DispEnv *);
-extern void func_80125858(DrawEnv *);
-extern void func_801257E8(u8 *);
+extern s32 DrawSync(s32);
+extern void PutDispEnv(DispEnv *);
+extern void PutDrawEnv(DrawEnv *);
+extern void DrawOTag(u8 *);
 extern void Ski_StepBGMFade_8011F500(void);
 extern void Snd_Tick_8012D298(void);
 
@@ -72,14 +72,14 @@ void Ski_StartFrame_8011FADC(s16 stick) {
 
     D_80140502_vsyncFlags |= 5;
     while (D_80140502_vsyncFlags & 4) {
-        func_8012C4F8(0);
+        VSync(0);
     }
     D_801403D0_bufIdx = (D_801403D0_bufIdx ^ 1) & 1;
     D_801403A4_curOt = D_80142C28_otBufs[D_801403D0_bufIdx];
     D_80140340_curOt2 = D_80140418_ot2Bufs[D_801403D0_bufIdx];
-    func_80125618(D_801403A4_curOt, 0x440);
+    ClearOTag(D_801403A4_curOt, 0x440);
     if (D_801403F8_raceFlags & 0x400) {
-        func_80125618(D_80140340_curOt2, 0x440);
+        ClearOTag(D_80140340_curOt2, 0x440);
     }
     D_80179C28_padAct[0].motor0 = 0;
     D_80179C28_padAct[0].motor1 = 0;

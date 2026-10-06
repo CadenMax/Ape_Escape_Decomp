@@ -49,8 +49,8 @@ extern MATRIX D_800E7980_viewMatrix;
 extern Puff D_801422E8_dripSources[];
 extern u8 D_801426E8_dripCount;
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 static inline void setquad(PolyFT4 *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);
@@ -130,8 +130,8 @@ s32 IcicleCave_UpdateDrops_80140124(void) {
             e->tick++;
         }
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     e = D_801422E8_dripSources;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;

@@ -43,9 +43,9 @@ extern void GalaxyMonkey_ReadPads_801360F0(void);
 extern void GalaxyMonkey_PollPadState_801364EC(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void GalaxyMonkey_DrawBackground_80137974(void);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_BuildBoneMats_80015524(GalaxyBody *, s32);
 extern void Model_ProjectVerts_80016A80(GalaxyBody *);
@@ -53,11 +53,11 @@ extern void Model_Draw_80017CF4(void *, s32 *, GalaxyBody *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 extern void GalaxyMonkey_OptionMenu_80136A34(void);
 extern void GalaxyMonkey_SaveHighScores_801360C8(void);
@@ -92,7 +92,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
-        func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+        CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410_game.prim;
         p->len = 5;
         p->code = 0x65;
@@ -109,10 +109,10 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         for (i = 0; i < 1; i++) {
-            D_8013FDB0_ships[i].posX = func_8002FB70(D_800EC410_game.frame * 13) >> 3;
-            t = func_8002FB70(D_800EC410_game.frame * 12);
-            D_8013FDB0_ships[i].posY = t * func_8002FB70(D_800EC410_game.frame << 5) >> 15;
-            D_8013FDB0_ships[i].posZ = (func_8002FB70(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
+            D_8013FDB0_ships[i].posX = rsin(D_800EC410_game.frame * 13) >> 3;
+            t = rsin(D_800EC410_game.frame * 12);
+            D_8013FDB0_ships[i].posY = t * rsin(D_800EC410_game.frame << 5) >> 15;
+            D_8013FDB0_ships[i].posZ = (rsin(D_800EC410_game.frame * 11) >> 4) + 0x3D8;
             D_8013FDB0_ships[i].dir.vx = 0;
             D_8013FDB0_ships[i].dir.vy = 0;
             D_8013FDB0_ships[i].dir.vz = -0x1000;
@@ -154,11 +154,11 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             GalaxyMonkey_DrawText_801383A8(0xAE, 0xAC, D_8013EB10_strYes, sel == 10 ? 0x808080 : 0x202020);
             GalaxyMonkey_DrawText_801383A8(0xB4, 0xBA, D_8013EB14_strNo, sel == 11 ? 0x808080 : 0x202020);
         }
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
         switch (sel) {
         case 0:

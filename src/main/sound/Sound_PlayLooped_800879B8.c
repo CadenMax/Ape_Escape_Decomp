@@ -27,7 +27,7 @@ extern char D_800A633C_strSndLoopGetError[];
 extern UnkStruct8008850C *Sound_AllocLoopSlot_800882A8(void);
 extern s16 Snd_PlaySEEx_800A3298(s32, s32, s32, s32, s32, s32);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
-extern void func_800A3800();
+extern void printf();
 
 s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
     s16 *tbl;
@@ -54,13 +54,13 @@ s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
     }
     if (handle < 0) {
         i = idx;
-        func_800A3800(D_800A6320_strSndErrorOnLoop, i, D_800B2DC8_seTable[i].prog, D_800B2DC8_seTable[i].key);
+        printf(D_800A6320_strSndErrorOnLoop, i, D_800B2DC8_seTable[i].prog, D_800B2DC8_seTable[i].key);
         return -1;
     }
     if ((sound & ~0xFFF) == 0) {
         e = Sound_AllocLoopSlot_800882A8();
         if (e == 0) {
-            func_800A3800(D_800A633C_strSndLoopGetError);
+            printf(D_800A633C_strSndLoopGetError);
             return -1;
         }
         e->id = sound;

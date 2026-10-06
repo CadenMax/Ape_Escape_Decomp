@@ -2,10 +2,10 @@
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern void func_800301D0(VECTOR *, VECTOR *);
-extern s32 func_800303E0(s32);
-extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern s32 SquareRoot0(s32);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 void MemCard_LookAt_801368E8(SVECTOR *eye, SVECTOR *target) {
     VECTOR dir;
@@ -25,13 +25,13 @@ void MemCard_LookAt_801368E8(SVECTOR *eye, SVECTOR *target) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
-    func_800301D0(&dir, &nrm);
+    VectorNormal(&dir, &nrm);
     x = -nrm.vx;
     z = nrm.vz;
     dir.vy = target->vy - eye->vy;
-    func_800301D0(&dir, &nrm);
+    VectorNormal(&dir, &nrm);
     y = nrm.vy;
-    ret = func_800303E0(nrm.vz * nrm.vz + nrm.vx * nrm.vx);
+    ret = SquareRoot0(nrm.vz * nrm.vz + nrm.vx * nrm.vx);
 
     D_800E7980_viewMatrix.m[0][0] = z;
     D_800E7980_viewMatrix.m[0][1] = 0;
@@ -43,6 +43,6 @@ void MemCard_LookAt_801368E8(SVECTOR *eye, SVECTOR *target) {
     D_800E7980_viewMatrix.m[2][1] = y;
     D_800E7980_viewMatrix.m[2][2] = (ret * z) >> 12;
 
-    func_80030470(&D_800E7980_viewMatrix, (VECTOR *)&D_800E7980_viewMatrix.t[0], (VECTOR *)&D_800E7980_viewMatrix.t[0]);
-    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    ApplyMatrixLV(&D_800E7980_viewMatrix, (VECTOR *)&D_800E7980_viewMatrix.t[0], (VECTOR *)&D_800E7980_viewMatrix.t[0]);
+    CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

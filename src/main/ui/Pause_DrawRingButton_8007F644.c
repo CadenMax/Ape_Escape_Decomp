@@ -24,8 +24,8 @@ extern Game D_800EC410_game;
 extern s32 D_800EC414_gamePrim;
 extern u8 D_800F4D60_itemModel7[];
 
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern s32 Pause_ButtonEnabled_800820C4(s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
@@ -41,8 +41,8 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
     s32 temp3;
 
     if (arg3 >= 0) {
-        rot.x = func_8002FC40(D_800EC410_game.frame << 6) >> 4;
-        rot.y = func_8002FB70(D_800EC410_game.frame << 6) >> 4;
+        rot.x = rcos(D_800EC410_game.frame << 6) >> 4;
+        rot.y = rsin(D_800EC410_game.frame << 6) >> 4;
         rot.z = 0;
     } else {
         rot.x = 0;

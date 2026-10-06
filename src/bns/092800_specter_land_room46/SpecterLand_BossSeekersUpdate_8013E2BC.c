@@ -15,7 +15,7 @@ extern void Target_Add_8007CDE8(B1BossVec3 *);
 extern void Collision_Remove_80072078(VECTOR *);
 extern void Target_Remove_8007CE24(B1BossVec3 *);
 extern void SpecterLand_SeekerDropItem_8013DE94(SVECTOR *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnZigzag_80070BD0(B1BossVec3 *, s32, s32, s32);
 extern void SpecterLand_AddHitSphere_8013D890(void **, void *, s32, s16);
 extern s32 SpecterLand_DrawModel_8013D63C(B1BossSeeker *, VECTOR *, s32);
@@ -91,7 +91,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
                     o->vel.vy = 0;
                     o->vel.vz = o->pos.vz - D_800EC2A0_player.posZ;
-                    func_80030200((SVECTOR *)&o->vel, (SVECTOR *)&o->vel);
+                    VectorNormalSS((SVECTOR *)&o->vel, (SVECTOR *)&o->vel);
                     o->vel.vx >>= 5;
                     o->vel.vz >>= 5;
                     o->mode = (RAND() >> 8) & 1;
@@ -111,7 +111,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
             d.vx = D_800EC2A0_player.posX - o->pos.vx;
             d.vy = D_800EC2A0_player.posY - (s16)(o->pos.vy + 0x80);
             d.vz = D_800EC2A0_player.posZ - o->pos.vz;
-            len = func_80030200(&d, &d);
+            len = VectorNormalSS(&d, &d);
             if (o->knockTimer == 0) {
                 switch (o->mode) {
                 case 0:
@@ -209,7 +209,7 @@ void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
                 c = 0x141E80;
             }
         } else {
-            func_80030200((SVECTOR *)&o->vel, &o->dir);
+            VectorNormalSS((SVECTOR *)&o->vel, &o->dir);
         }
         SpecterLand_DrawModel_8013D63C(o, &sc, c);
     }

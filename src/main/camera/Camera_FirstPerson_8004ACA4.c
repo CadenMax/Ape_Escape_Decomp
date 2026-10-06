@@ -29,9 +29,9 @@ extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
 extern void Camera_CallStageObjHook_8004B5B0(s32, CameraActor *);
 extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Slingshot_AimMarker_8004AF98(CameraActor *);
 
 void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
@@ -70,9 +70,9 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     }
 
     Matrix_Identity_8004639C(&mat);
-    func_800308B0(rot, &mat);
-    func_800300D0(&mat, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
-    func_80030200(&D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+    RotMatrixY(rot, &mat);
+    ApplyMatrixSV(&mat, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
+    VectorNormalSS(&D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
 
     temp = D_800EC2A0_player.posX + D_800EC2A0_player.dir.vx / 2;
     actor->at.vx = temp;

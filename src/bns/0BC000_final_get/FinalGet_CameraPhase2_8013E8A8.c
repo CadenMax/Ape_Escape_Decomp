@@ -16,7 +16,7 @@ extern FinalGetBoss D_80142338_boss;
 extern Player D_800EC2A0_player;
 extern FinalGetCtl D_80142320_bossCtl;
 extern void FinalGet_CaptureSequence_8013EA9C(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
@@ -38,7 +38,7 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
     dir.vx = obj->posX - D_800EC2A0_player.posX;
     dir.vy = obj->posY - D_800EC2A0_player.posY;
     dir.vz = obj->posZ - D_800EC2A0_player.posZ;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     x = dir.vx;
     z = dir.vz;
     sp->x = D_800EC2A0_player.posX - ((x * 381) >> 10);

@@ -50,10 +50,10 @@ extern Entry D_8013832C_bannerTable[];
 extern StructA D_80141D30_bannerSprites;
 extern StructB D_80140518_bannerDrawMode;
 
-extern void func_80128098(StructA *);
-extern void func_80127FD8(StructA *, s32);
-extern void func_80128008(StructA *, s32);
-extern void func_80128148(StructB *, s32, s32, s32, s32);
+extern void SetSprt(StructA *);
+extern void SetSemiTrans(StructA *, s32);
+extern void SetShadeTex(StructA *, s32);
+extern void SetDrawMode(StructB *, s32, s32, s32, s32);
 
 void Ski_StepMessages_80102624(s16 active) {
     s16 i;
@@ -111,9 +111,9 @@ void Ski_StepMessages_80102624(s16 active) {
     tA = e->v;
     tE = e->clut;
 
-    func_80128098(&D_80141D30_bannerSprites);
-    func_80127FD8(&D_80141D30_bannerSprites, 0);
-    func_80128008(&D_80141D30_bannerSprites, 1);
+    SetSprt(&D_80141D30_bannerSprites);
+    SetSemiTrans(&D_80141D30_bannerSprites, 0);
+    SetShadeTex(&D_80141D30_bannerSprites, 1);
 
     D_80141D30_bannerSprites.buf0.r0 = 0x80;
     D_80141D30_bannerSprites.buf0.g0 = 0x80;
@@ -126,7 +126,7 @@ void Ski_StepMessages_80102624(s16 active) {
     D_80141D30_bannerSprites.buf0.v0 = tA;
     D_80141D30_bannerSprites.buf0.clut = tE;
 
-    func_80128148(&D_80140518_bannerDrawMode, 0, 0, e->tpage, 0);
+    SetDrawMode(&D_80140518_bannerDrawMode, 0, 0, e->tpage, 0);
 
     D_80141D30_bannerSprites.buf1 = D_80141D30_bannerSprites.buf0;
     D_80140518_bannerDrawMode.buf1 = D_80140518_bannerDrawMode.buf0;

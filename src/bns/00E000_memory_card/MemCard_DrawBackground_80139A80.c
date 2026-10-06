@@ -30,16 +30,16 @@ extern Mdl *D_8013B234_models;
 extern u8 D_800E7DC0_projVerts[];
 
 extern void MemCard_LookAt_801368E8(SVECTOR *, SVECTOR *);
-extern void func_8002FB10(s32);
+extern void SetGeomScreen(s32);
 extern void Matrix_Identity_8004639C(Mat *);
-extern void func_80030710(s32, Mat *);
-extern void func_800308B0(s32, Mat *);
-extern void func_80030A50(s32, Mat *);
+extern void RotMatrixZ(s32, Mat *);
+extern void RotMatrixY(s32, Mat *);
+extern void RotMatrixX(s32, Mat *);
 extern void RoomModel_Project_8001610C(Mdl *, Mat *, u8 *);
 extern void Model_DrawFlags7_8001A434(Tag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void MemCard_DrawModel_8013A81C(SVECTOR *, SVECTOR *, Mdl *, s32);
 
 s32 MemCard_DrawBackground_80139A80(void) {
@@ -61,11 +61,11 @@ s32 MemCard_DrawBackground_80139A80(void) {
     a.vz = 0;
     a.vx = 0;
     MemCard_LookAt_801368E8(&a, &b);
-    func_8002FB10(0xA4);
+    SetGeomScreen(0xA4);
     Matrix_Identity_8004639C(&m);
-    func_80030710(D_8013AF98_spinAngle / 8, &m);
-    func_800308B0(D_8013AF98_spinAngle / 8, &m);
-    func_80030A50(D_8013AF98_spinAngle / 8, &m);
+    RotMatrixZ(D_8013AF98_spinAngle / 8, &m);
+    RotMatrixY(D_8013AF98_spinAngle / 8, &m);
+    RotMatrixX(D_8013AF98_spinAngle / 8, &m);
     RoomModel_Project_8001610C(D_8013B234_models, &m, D_800E7DC0_projVerts);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
@@ -80,9 +80,9 @@ s32 MemCard_DrawBackground_80139A80(void) {
             D_8013AFA0_carouselAngle = lim;
         }
         for (i = 0; i < 3; i++) {
-            pos.vx = func_8002FB70(D_8013AFA0_carouselAngle + (i << 9)) >> 1;
-            pos.vy = (func_8002FC40(D_8013AFA0_carouselAngle + (i << 9)) >> 2) - 0xC8;
-            pos.vz = 0xED8 - (func_8002FC40(D_8013AFA0_carouselAngle + (i << 9)) >> 1);
+            pos.vx = rsin(D_8013AFA0_carouselAngle + (i << 9)) >> 1;
+            pos.vy = (rcos(D_8013AFA0_carouselAngle + (i << 9)) >> 2) - 0xC8;
+            pos.vz = 0xED8 - (rcos(D_8013AFA0_carouselAngle + (i << 9)) >> 1);
             rot.vx = 0x80;
             rot.vz = 0;
             rot.vy = -(u16)D_800EC410_game.frame << 3;

@@ -16,7 +16,7 @@ extern s16 D_80135DD2_newRecordDelay;
 extern s16 D_80135D98_bufIdx;
 extern u8 *D_80135D50_hudOt;
 extern u16 D_80135F98_digitTexUv[];
-extern void func_8011C3C8(u8 *, u8 *);
+extern void AddPrim(u8 *, u8 *);
 
 void Boxing_CountTrainingHit_80110650(s16 arg0) {
     if (arg0 > D_80135DEE_gaugeTarget) {
@@ -41,7 +41,7 @@ void func_801106A4(u8 *base, s16 x, s16 y, u8 *widths) {
         *(s16 *)(p + 8) = x;
         *(s16 *)(p + 0xA) = y;
         *(u16 *)(p + 0xC) = tp + *(base + i + 2) * 12;
-        func_8011C3C8(D_80135D50_hudOt + 0x34, p);
+        AddPrim(D_80135D50_hudOt + 0x34, p);
         p += 0x14;
         x += widths[i];
     }

@@ -14,7 +14,7 @@ typedef struct Vec3u16 {
     u16 z;
 } Vec3u16;
 
-extern void func_80030200(Vec3u16 *arg0, Vec3u16 *arg1);
+extern void VectorNormalSS(Vec3u16 *arg0, Vec3u16 *arg1);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
@@ -27,7 +27,7 @@ void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
     dir.x = sc->posX - cam->eye.vx;
     dir.y = cam->eye.vy;
     dir.z = sc->posZ - cam->eye.vz;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     ground = Ground_GetHeight_80043420(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
     top = ground - 0x80;
     if (top < cam->eye.vy && cam->eye.vy < ground + 0x110) {

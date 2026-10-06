@@ -15,8 +15,8 @@ typedef struct Entry {
 
 extern Entry D_80141758_type28Shots[];
 extern s32 ZakoAI_Type28_FindFreeShot_8013EDF4(void);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void ZakoAI_Type28_SpawnShot_8013EE30(Zako *z, s32 height, s16 dist) {
     Entry *shot;
@@ -27,8 +27,8 @@ void ZakoAI_Type28_SpawnShot_8013EE30(Zako *z, s32 height, s16 dist) {
     slot = ZakoAI_Type28_FindFreeShot_8013EDF4();
     if (slot != -1) {
         shot = &D_80141758_type28Shots[slot];
-        sn = func_8002FC40(z->heading);
-        cs = func_8002FB70(z->heading);
+        sn = rcos(z->heading);
+        cs = rsin(z->heading);
         shot->x = z->posX + ((sn * dist) >> 12);
         shot->y = z->posY - height;
         shot->z = z->posZ + ((cs * dist) >> 12);

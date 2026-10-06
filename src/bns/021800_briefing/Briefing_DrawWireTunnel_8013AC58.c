@@ -13,10 +13,10 @@ extern Game D_800EC410_game;
 extern LINE_F2 *D_800EC414_gamePrim;
 extern MATRIX D_800AF180_aspectMatrix;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -36,20 +36,20 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
 
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot + 0xFFF;
-    func_8002FB20(&D_800AF180_aspectMatrix);
-    func_8002FB50(&D_800AF180_aspectMatrix);
+    SetRotMatrix(&D_800AF180_aspectMatrix);
+    SetTransMatrix(&D_800AF180_aspectMatrix);
     for (z = ~(D_800EC410_game.frame * 24) & 0xFF; z < 0x1FFF; z += 0x100) {
-        r = func_8002FB70(z >> 2);
-        cx = (func_8002FC40(z >> 1) * r) >> 17;
-        cy = (func_8002FB70(z >> 1) * r) >> 17;
-        v.vx = (func_8002FC40(0) >> 4) + cx;
-        v.vy = (func_8002FB70(0) >> 4) + cy;
+        r = rsin(z >> 2);
+        cx = (rcos(z >> 1) * r) >> 17;
+        cy = (rsin(z >> 1) * r) >> 17;
+        v.vx = (rcos(0) >> 4) + cx;
+        v.vy = (rsin(0) >> 4) + cy;
         v.vz = z;
         gte_ldv0(&v);
         gte_rtps();
         for (k = 0x20; k < 0x1001; k += 0x20) {
-            w.vx = (func_8002FC40(k) >> 4) + cx;
-            w.vy = (func_8002FB70(k) >> 4) + cy;
+            w.vx = (rcos(k) >> 4) + cx;
+            w.vy = (rsin(k) >> 4) + cy;
             w.vz = z;
             gte_ldv0(&w);
             gte_rtps();

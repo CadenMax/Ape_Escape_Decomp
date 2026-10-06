@@ -24,8 +24,8 @@ extern MessageObjModel D_800BBD84_messageModel2;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(MessageObjModel *, s32);
 extern void Model_ProjectVerts_80016A80(MessageObjModel *);
@@ -56,8 +56,8 @@ void MessageObj_DrawAll_80071A58(void) {
     }
     for (i = 0; i < n; i++) {
         e = &D_800BBD10_messageObjs.entries[i];
-        func_8002FB20(&D_800E7980_viewMatrix);
-        func_8002FB50(&D_800E7980_viewMatrix);
+        SetRotMatrix(&D_800E7980_viewMatrix);
+        SetTransMatrix(&D_800E7980_viewMatrix);
         gte_ldv0_m(&e->pos);
         gte_SetDQ40();
         gte_rtps();

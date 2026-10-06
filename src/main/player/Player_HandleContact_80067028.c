@@ -40,7 +40,7 @@ extern void Player_PlaySE_800689CC(s32);
 extern void Player_GroundImpact_8006BFE4(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern Obj *Collision_GetShape_800721D0(s32);
-extern void func_800301BC(VECTOR *, SVECTOR *);
+extern void VectorNormalS(VECTOR *, SVECTOR *);
 extern void Camera_EndRadarView_80048768(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Camera_ExitLook_80048450(void);
@@ -53,8 +53,8 @@ extern void PlayerAct_StartBlink_80066078(void);
 extern void Player_HitBurst_8006C320(void);
 extern void Player_StartHurtEffect_8006C348(s32);
 extern void Player_SpawnSwimKnockbackFx_8006C264(void);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Camera_Shake_80048A20(s32);
 
 s32 Player_HandleContact_80067028(void) {
@@ -131,7 +131,7 @@ s32 Player_HandleContact_80067028(void) {
         scr->v18.vx = o->x - c->posX;
         scr->v18.vy = 0;
         scr->v18.vz = o->z - c->posZ;
-        func_800301BC(&scr->v18, &scr->v8);
+        VectorNormalS(&scr->v18, &scr->v8);
         { s32 x = scr->v8.vx; s32 z;
         c->accelY = 0;
         z = scr->v8.vz;
@@ -238,7 +238,7 @@ s32 Player_HandleContact_80067028(void) {
     scr->v18.vz = o->z - cc->posZ;
     }
     if (scr->v18.vx != 0 || scr->v18.vz != 0) {
-        func_800301BC(&scr->v18, &scr->v10);
+        VectorNormalS(&scr->v18, &scr->v10);
     }
     switch (D_800EC410_game.playerMode) {
     case 6:
@@ -300,11 +300,11 @@ s32 Player_HandleContact_80067028(void) {
         case 0x400:
             s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
             s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
-            a = scr->v10.vx * func_8002FC40(s1);
+            a = scr->v10.vx * rcos(s1);
             c = &D_800EC2A0_player;
             c->prevVelX = -(a / 4096) * s2;
-            c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
-            a_g4 = -s2 * func_8002FB70(s1);
+            c->prevVelZ = -(scr->v10.vz * rcos(s1) / 4096) * s2;
+            a_g4 = -s2 * rsin(s1);
             c->velX = c->prevVelX;
             c->velZ = c->prevVelZ;
             {
@@ -333,9 +333,9 @@ s32 Player_HandleContact_80067028(void) {
             } else {
                 s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
                 s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
-                c->prevVelX = -(scr->v10.vx * func_8002FC40(s1) / 4096) * s2;
-                c->prevVelZ = -(scr->v10.vz * func_8002FC40(s1) / 4096) * s2;
-                a_g6 = -s2 * func_8002FB70(s1);
+                c->prevVelX = -(scr->v10.vx * rcos(s1) / 4096) * s2;
+                c->prevVelZ = -(scr->v10.vz * rcos(s1) / 4096) * s2;
+                a_g6 = -s2 * rsin(s1);
                 {
                 s32 t1 = c->prevVelX;
                 s32 t2 = c->prevVelZ;

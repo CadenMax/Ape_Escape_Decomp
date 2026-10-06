@@ -9,8 +9,8 @@ extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern MATRIX D_800E7980_viewMatrix;
 
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void Sound_PlaySE_800878D0(s32);
 
 void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
@@ -38,8 +38,8 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
             D_8013FD70_howToPointer.state = 0;
             return;
         }
-        func_8002FB20(&D_800E7980_viewMatrix);
-        func_8002FB50(&D_800E7980_viewMatrix);
+        SetRotMatrix(&D_800E7980_viewMatrix);
+        SetTransMatrix(&D_800E7980_viewMatrix);
         sp = (SVECTOR *)0x1F800000;
         sp[4].vz = 0xA40;
         sp[4].vx = D_8013FD30_powerUps[0].x;

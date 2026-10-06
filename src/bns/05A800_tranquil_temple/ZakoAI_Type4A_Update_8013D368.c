@@ -23,8 +23,8 @@ extern void Zako_SetForwardVel_80056220(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void Zako_WalkOnGround_80056364(Zako *, s32);
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s16, s32, s32, s32, s32, s32);
@@ -100,8 +100,8 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
             z->anim = 0;
             z->animFrame = ((Entry *)z->animTable)[0].start;
             ZakoAI_Type4A_AimHeading_8013D2B0(z);
-            z->dir.vx = func_8002FC40(z->heading);
-            z->dir.vz = func_8002FB70(z->heading);
+            z->dir.vx = rcos(z->heading);
+            z->dir.vz = rsin(z->heading);
             Obj_Countdown_800558AC(z, 0x1E);
         }
         break;

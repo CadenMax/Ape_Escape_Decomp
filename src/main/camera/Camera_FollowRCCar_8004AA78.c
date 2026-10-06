@@ -25,11 +25,11 @@ extern u8 D_800E7980_viewMatrix[];
 extern u16 D_800E5562_padRightMag;
 extern u16 D_800E6996_camCurType;
 
-extern void func_8002FB20(void *);
-extern void func_8002FB50(void *);
-extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
-extern s32 func_800303E0(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern s32 RotTransPers(SVECTOR *, Out *, s32 *, s32 *);
+extern s32 SquareRoot0(s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_FollowStep_80049614(Actor *, s32);
 
 void Camera_FollowRCCar_8004AA78(Actor *a) {
@@ -53,16 +53,16 @@ void Camera_FollowRCCar_8004AA78(Actor *a) {
     v.vy = y;
     z = D_800F5AE0_rcCar.posZ;
     v.vz = z + D_800F5AE0_rcCar.moveZ * 4;
-    func_8002FB20(D_800E7980_viewMatrix);
-    func_8002FB50(D_800E7980_viewMatrix);
-    d = func_80031350(&v, &o, &o.a, &o.a);
+    SetRotMatrix(D_800E7980_viewMatrix);
+    SetTransMatrix(D_800E7980_viewMatrix);
+    d = RotTransPers(&v, &o, &o.a, &o.a);
     if (d <= 0) {
         d = 1;
     }
     dx = x - D_800EC2A0_player.posX;
     dz = z - D_800EC2A0_player.posZ;
     q = 0x2900 / d;
-    r = func_800303E0(dx * dx + dz * dz);
+    r = SquareRoot0(dx * dx + dz * dz);
     a->rcSwing = 0;
     if (r > 0x180 && D_800E5562_padRightMag != 0) {
         t = q + 0x10;
@@ -92,7 +92,7 @@ void Camera_FollowRCCar_8004AA78(Actor *a) {
         sp->v40.vx = x - D_800EC2A0_player.posX;
         sp->v40.vy = y - D_800EC2A0_player.posY;
         sp->v40.vz = z - D_800EC2A0_player.posZ;
-        func_80030200(&sp->v40, &sp->v40);
+        VectorNormalSS(&sp->v40, &sp->v40);
     }
     Camera_FollowStep_80049614(a, 0);
 }

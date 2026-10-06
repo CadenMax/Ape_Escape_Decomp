@@ -19,7 +19,7 @@ typedef struct Deb {
     s16 spinX;                          // 0x76 added to rotX..Z per frame (mod 0x1000)
     s16 spinY;                          // 0x78
     s16 spinZ;                          // 0x7A
-    s16 rotX;                           // 0x7C rotation angles (func_80030FC0)
+    s16 rotX;                           // 0x7C rotation angles (RotMatrixYXZ)
     s16 rotY;                           // 0x7E
     s16 rotZ;                           // 0x80
     u8 owner;                           // 0x82 slot of the zako that burst

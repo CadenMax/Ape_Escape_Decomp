@@ -24,7 +24,7 @@ extern Game D_800EC410_game;
 extern SVECTOR D_800A5B00_freezeGaugeModelPos;
 extern VECTOR D_800A5B08_freezeGaugeModelScale;
 extern u8 D_800F4DE0_itemModel15[];
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -86,7 +86,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     l = (Line3 *)((PolyG4 *)l + 1);
     D_800EC410_game.prim = (u8 *)l;
     a = D_800A5B00_freezeGaugeModelPos;
-    func_800A3820(&c, 0, 8);
+    memset(&c, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
     c.vy = D_800EC410_game.frame << 6;
     b = c;

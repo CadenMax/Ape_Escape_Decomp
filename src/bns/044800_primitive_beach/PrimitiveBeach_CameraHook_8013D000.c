@@ -22,7 +22,7 @@ typedef struct Scratch {
     u16 focusY;                         // focus y
     u16 focusZ;                         // focus z
     s8 pad16[0x48 - 0x16];
-    s16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by func_80030200
+    s16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by VectorNormalSS
     s16 eyeToFocusY;                    // see eyeToFocusX (set 0)
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } Scratch;
@@ -32,7 +32,7 @@ extern CamZoneBox D_800E6980_camZoneBox;
 
 extern void Camera_GetAimPoint_8004B914(Actor *, s32, DVECTOR *);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
-extern void func_80030200(void *, void *);
+extern void VectorNormalSS(void *, void *);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
 void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
@@ -55,7 +55,7 @@ void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
     sc->eyeToFocusX = px - actor->eyeX;
     sc->eyeToFocusY = 0;
     sc->eyeToFocusZ = sc->focusZ - actor->eyeZ;
-    func_80030200((void *) 0x1F800048, (void *) 0x1F800048);
+    VectorNormalSS((void *) 0x1F800048, (void *) 0x1F800048);
     sc->eyeTargetZ = sc->focusZ - (s16) sc->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(actor, 6, 6, 6);
 }

@@ -23,7 +23,7 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern CamZoneBox D_800E6980_camZoneBox;
 extern Gadgets D_800F51E0_gadgets;
 extern Player D_800EC2A0_player;
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Load_StartList_80011194(LoadEntry *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
@@ -40,7 +40,7 @@ s32 DemoRoom_Main_80136000(void) {
     Monkey *m;
     u8 *zako;
 
-    func_8002E540(4);
+    VSync(4);
     switch (D_800EC410_game.cutscene) {
     case 0:
         D_800EC410_game.room = 0x63;
@@ -87,7 +87,7 @@ s32 DemoRoom_Main_80136000(void) {
     Load_StartList_80011194(list);
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
     Game_InGame_8005BF90();
     D_800EC410_game.gameMode = 3;

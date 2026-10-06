@@ -32,7 +32,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_GroundImpact_8006BFE4(void);
 extern void Player_SetState_80064268(s32);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 Math_Sqrt_800465A4(s32);
 extern void Camera_EndSlingshotAim_8004B530(void);
@@ -129,7 +129,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c7->targetDir.vy = 0;
             c7->targetDir.vx = c7->climbX - c7->posX;
             c7->targetDir.vz = c7->climbZ - c7->posZ;
-            func_80030200(&c7->targetDir, &c7->targetDir);
+            VectorNormalSS(&c7->targetDir, &c7->targetDir);
             break;
         case 6:
             D_800EC410_game.playerMode = mode;
@@ -142,7 +142,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             v.vy = c8->segBY - c8->segAY;
             v.vz = c8->segBZ - c8->segAZ;
             c8->segPos = t;
-            c8->segLen = Math_Sqrt_800465A4(func_80030200(&v, &c8->segDir));
+            c8->segLen = Math_Sqrt_800465A4(VectorNormalSS(&v, &c8->segDir));
             break;
         case 10:
             D_800EC410_game.playerMode = mode;

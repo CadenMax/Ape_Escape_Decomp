@@ -2,10 +2,10 @@
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern void func_800301D0(VECTOR *, VECTOR *);
-extern s32 func_800303E0(s32);
-extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern s32 SquareRoot0(s32);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 // Points the view matrix D_800E7980_viewMatrix from `a` towards `b`: yaw from the XZ
 // direction, then pitch, with the translation set to -a and rotated into view
@@ -28,13 +28,13 @@ void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
-    func_800301D0(&dir, &nrm);
+    VectorNormal(&dir, &nrm);
     x1 = -nrm.vx;
     z1 = nrm.vz;
     dir.vy = b->vy - a->vy;
-    func_800301D0(&dir, &nrm);
+    VectorNormal(&dir, &nrm);
     y = nrm.vy;
-    len = func_800303E0(nrm.vz * nrm.vz + nrm.vx * nrm.vx);
+    len = SquareRoot0(nrm.vz * nrm.vz + nrm.vx * nrm.vx);
 
     D_800E7980_viewMatrix.m[0][0] = z1;
     D_800E7980_viewMatrix.m[0][1] = 0;
@@ -46,6 +46,6 @@ void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     D_800E7980_viewMatrix.m[2][0] = (-(len * x1)) >> 12;
     D_800E7980_viewMatrix.m[2][2] = (len * z1) >> 12;
 
-    func_80030470(&D_800E7980_viewMatrix, (VECTOR *)D_800E7980_viewMatrix.t, (VECTOR *)D_800E7980_viewMatrix.t);
-    func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+    ApplyMatrixLV(&D_800E7980_viewMatrix, (VECTOR *)D_800E7980_viewMatrix.t, (VECTOR *)D_800E7980_viewMatrix.t);
+    CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }

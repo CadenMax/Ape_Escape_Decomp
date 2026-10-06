@@ -43,10 +43,10 @@ extern Quad8 D_8013C560_zoomCorners;
 extern MATRIX D_800AF180_aspectMatrix;
 extern s32 D_8013C5A4_zoomCapture;
 
-extern void func_800A3820(void *, s32, s32);
-extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_8002B3A0(void *, Rect *, s32, s32);
+extern void memset(void *, s32, s32);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern void SetDrawMove(void *, Rect *, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -82,11 +82,11 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     m.m[2][0] = 0;
     m.m[2][1] = 0;
     m.m[2][2] = scale;
-    func_800A3820(m.t, 0, 0xC);
+    memset(m.t, 0, 0xC);
     q = D_8013C560_zoomCorners;
-    func_80031850(&D_800AF180_aspectMatrix, &m, &m);
+    MulMatrix0(&D_800AF180_aspectMatrix, &m, &m);
     for (i = 3; i >= 0; i--) {
-        func_800300D0(&m, &q.a[i], &q.a[i]);
+        ApplyMatrixSV(&m, &q.a[i], &q.a[i]);
         q.a[i].vx += 0xC0;
         q.a[i].vy += 0x80;
     }
@@ -115,7 +115,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     addp(&g->db[0].ot[1], p);
     p++;
     for (i = 3; i >= 0; i--) {
-        func_800300D0(&m, &q.b[i], &q.b[i]);
+        ApplyMatrixSV(&m, &q.b[i], &q.b[i]);
         q.b[i].vx += 0xC0;
         q.b[i].vy += 0x80;
     }
@@ -157,7 +157,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     D_800EC410_game.prim = (u8 *)p + sizeof(PolyF4);
     if (D_8013C5A4_zoomCapture != 0) {
         D_8013C5A4_zoomCapture = 0;
-        func_8002B3A0((u8 *)p + sizeof(PolyF4), &r2, 0x280, 0);
+        SetDrawMove((u8 *)p + sizeof(PolyF4), &r2, 0x280, 0);
         addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (u8 *)p + sizeof(PolyF4));
     }
 }

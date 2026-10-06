@@ -20,7 +20,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern s32 D_8013BA34_textCursorCounter;
 
-extern void func_8002B3A0(u8 *, RECT16 *, s32, s32);
+extern void SetDrawMove(u8 *, RECT16 *, s32, s32);
 
 void Briefing_AnimateCityTexture_80136EAC(void) {
     RECT16 r;
@@ -39,7 +39,7 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
         r.h = 0x30;
         r.x = 0x1E0;
         r.y = 0x40;
-        func_8002B3A0(p, &r, 0x1C0, 0xD0);
+        SetDrawMove(p, &r, 0x1C0, 0xD0);
         {
             u32 tt = getaddr24(ot);
             setaddr24m(ot, (u32)p << 8);
@@ -50,7 +50,7 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
         r.h = 0x10;
         r.x = 0x1E0;
         r.y = 0x70;
-        func_8002B3A0(p, &r, 0x1E0, 0xC0);
+        SetDrawMove(p, &r, 0x1E0, 0xC0);
         {
             u32 tt = getaddr24(ot);
             setaddr24m(ot, (u32)p << 8);
@@ -82,7 +82,7 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
                 r.x = 0x1E0;
                 break;
             }
-            func_8002B3A0(p, &r, 0x1E0, 0x70);
+            SetDrawMove(p, &r, 0x1E0, 0x70);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);
@@ -118,7 +118,7 @@ void Briefing_AnimateCityTexture_80136EAC(void) {
                 r.x = 0x1C0;
                 break;
             }
-            func_8002B3A0(p, &r, 0x1E0, 0x40);
+            SetDrawMove(p, &r, 0x1E0, 0x40);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);

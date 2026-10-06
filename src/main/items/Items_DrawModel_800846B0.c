@@ -31,7 +31,7 @@ extern Game D_800EC410_game;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void func_8002FF70(s32 *, MATRIX *, MATRIX *);
+extern void CompMatrix(s32 *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(UnkArg80039E70 *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
 
@@ -45,7 +45,7 @@ void Items_DrawModel_800846B0(s32 model, Unk800847A8 *item) {
     mtx.t[1] = item->y;
     mtx.t[2] = item->z;
     Matrix_RotateY_80014770(item->rotY << 6, &mtx);
-    func_8002FF70(D_800E7980_viewMatrix, &mtx, &mtx);
+    CompMatrix(D_800E7980_viewMatrix, &mtx, &mtx);
     entry = &D_800F4CF0_itemModels[model];
     if (entry->model->unkA != 0) {
         verts = (s32 *)0x1F800080;

@@ -7,7 +7,7 @@ extern CollisionNode *D_800B21B8_collisionHead;
 
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void Collision_GetCenter_80077C88(s16, CollisionShape *, u16 *);
-extern void func_800301BC(s32 *, s16 *);
+extern void VectorNormalS(s32 *, s16 *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 
 s32 Collision_PushBodies_8007780C(CollisionNode *self) {
@@ -87,7 +87,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
                     }
                     self->shape->contact = (node->type << 28) | node->id;
                     if (self->type != 3 || node->type != self->type) {
-                        func_800301BC(d, out);
+                        VectorNormalS(d, out);
                         sx = out[0] >> 10;
                         sz = out[2] >> 10;
                         x = sx;

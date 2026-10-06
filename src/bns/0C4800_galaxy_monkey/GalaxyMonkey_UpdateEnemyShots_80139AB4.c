@@ -19,8 +19,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern GalaxyShot *D_8013FD24_enemyShots;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
     Packet *p = D_800EC410_game.prim;
@@ -31,8 +31,8 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
     VECTOR unused;
     s32 i;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     q = D_8013FD24_enemyShots;
     for (i = 0; i < 32; i++, q++) {
         if (q->active) {

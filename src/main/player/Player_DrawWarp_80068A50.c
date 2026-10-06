@@ -31,7 +31,7 @@ extern s32 *D_800EC418_gameOt;
 
 extern void Anim_DecodeFrame_80014D90(Player *);
 extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
-extern void func_800305D0(UnkB *, Vec3 *);
+extern void ScaleMatrixL(UnkB *, Vec3 *);
 extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
 extern void Model_RainbowColours_8001D4C8(s32 *, u16);
@@ -51,7 +51,7 @@ void Player_DrawWarp_80068A50(void) {
         scale.x = t;
         scale.y = (timer << 11) + 0x1000;
         scale.z = t;
-        func_800305D0((UnkB *)D_800EC2A0_player.boneMats, &scale);
+        ScaleMatrixL((UnkB *)D_800EC2A0_player.boneMats, &scale);
         ((UnkB *)D_800EC2A0_player.boneMats)->tx = 0;
         ((UnkB *)D_800EC2A0_player.boneMats)->ty = timer << 5;
         ((UnkB *)D_800EC2A0_player.boneMats)->tz = 0;

@@ -23,8 +23,8 @@ extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
 extern void Matrix_FromDirXZ_80014824(s16 *, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
 extern void Model_ProjectVerts_80016A80(UnkA *);
@@ -43,8 +43,8 @@ void ZakoAI_Type16_DrawShot_8013D9C4(s32 owner, SVECTOR *pos, s16 timer) {
     }
     spin = timer % 8;
     angle = spin << 9;
-    D_8013F8B8_type16ShotModel.dirX = func_8002FC40(angle);
-    D_8013F8B8_type16ShotModel.dirZ = func_8002FB70(angle);
+    D_8013F8B8_type16ShotModel.dirX = rcos(angle);
+    D_8013F8B8_type16ShotModel.dirZ = rsin(angle);
     Matrix_FromDirXZ_80014824(&D_8013F8B8_type16ShotModel.dirX, D_8013F8B8_type16ShotModel.boneMats);
     Model_PoseBones_800157A0(&D_8013F8B8_type16ShotModel, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8_type16ShotModel);

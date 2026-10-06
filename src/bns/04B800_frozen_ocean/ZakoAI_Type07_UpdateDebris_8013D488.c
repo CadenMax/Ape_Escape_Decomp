@@ -4,7 +4,7 @@
 
 typedef struct Particle {
     u8 pad00[0x14]; // 0x00
-    void *boneMats;                     // the matrix rotated by rotX..Z (func_80030FC0)
+    void *boneMats;                     // the matrix rotated by rotX..Z (RotMatrixYXZ)
     u8 pad18[0xC]; // 0x18
     s32 x;                              // position (named x/y/z in BurstDebris's copy, Deb)
     s32 y;                              // position y
@@ -16,7 +16,7 @@ typedef struct Particle {
     s16 spinX;                          // added to rotX each frame (mod 4096)
     s16 spinY;                          // added to rotY each frame
     s16 spinZ;                          // added to rotZ each frame
-    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for func_80030FC0)
+    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for RotMatrixYXZ)
     s16 rotY;                           // rotY
     s16 rotZ;                           // rotZ
     u8 owner;                           // the bursting walker's zako slot (its homeY/posY are the floor)
@@ -33,7 +33,7 @@ extern Zako D_800E6A20_zako[];
 extern u8 D_800E7DC0_projVerts;
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
-extern void func_80030FC0(void *, void *);
+extern void RotMatrixYXZ(void *, void *);
 extern void Model_PoseBones_800157A0(Particle *, s32);
 extern void Model_ProjectVerts_80016A80(Particle *);
 extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, Particle *);
@@ -74,7 +74,7 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
         p->rotY = (p->rotY + p->spinY) % 4096;
         p->rotZ = (p->rotZ + p->spinZ) % 4096;
         if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
-            func_80030FC0(&p->rotX, p->boneMats);
+            RotMatrixYXZ(&p->rotX, p->boneMats);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

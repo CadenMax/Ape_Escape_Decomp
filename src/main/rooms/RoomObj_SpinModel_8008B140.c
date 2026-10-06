@@ -18,7 +18,7 @@ typedef struct {
 } Thing;
 
 extern RoomModel *D_800B4E24_roomModels;
-extern void func_8002FCE0(SVec *, s32);
+extern void RotMatrixZYX(SVec *, s32);
 
 s32 RoomObj_SpinModel_8008B140(Thing *a) {
     SVec v;
@@ -53,7 +53,7 @@ s32 RoomObj_SpinModel_8008B140(Thing *a) {
         } else {
             return 0;
         }
-        func_8002FCE0(&v, n[a->model].rotOrMtx);
+        RotMatrixZYX(&v, n[a->model].rotOrMtx);
         return 1;
     }
     return 0;

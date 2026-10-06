@@ -21,28 +21,28 @@ typedef struct {
     u16 pad2;
 } PolyFT4;
 
-extern void func_801209D8(s32);
-extern void func_8011964C(s32);
-extern void func_80119868(Rect4 *, s32, s32, s32);
-extern void func_801196E4(s32);
+extern void VSync(s32);
+extern void SetDispMask(s32);
+extern void ClearImage(Rect4 *, s32, s32, s32);
+extern void DrawSync(s32);
 
 void Boxing_ClearScreen_801119F4(void) {
     Rect4 r;
 
-    func_801209D8(0);
-    func_8011964C(0);
+    VSync(0);
+    SetDispMask(0);
     r.x = 0;
     r.y = 0;
     r.w = 0x140;
     r.h = 0x200;
-    func_80119868(&r, 0, 0, 0);
+    ClearImage(&r, 0, 0, 0);
     r.x = 0;
     r.y = 0x1FF;
     r.w = 0x140;
     r.h = 1;
-    func_80119868(&r, 0, 0, 0);
-    func_801196E4(0);
-    func_801209D8(0);
+    ClearImage(&r, 0, 0, 0);
+    DrawSync(0);
+    VSync(0);
 }
 
 void func_80111A88(p, x, y, w, h, u, v, flags)

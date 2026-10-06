@@ -13,7 +13,7 @@ typedef struct {
 extern Unk12 D_8013FC68_bonePoint2[];
 extern Unk84 D_8013F998_emitterRings[];
 
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, Unk84 *, s32, s32, SVECTOR *);
 
 void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
@@ -32,7 +32,7 @@ void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
         axis.vx = c->x - b->x;
         axis.vy = c->y - b->y;
         axis.vz = c->z - b->z;
-        func_80030200(&axis, &axis);
+        VectorNormalSS(&axis, &axis);
 
         ring = &D_8013F998_emitterRings[idx];
         dx = -((z->dir.vz * 75) >> 11);

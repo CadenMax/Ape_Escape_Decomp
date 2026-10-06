@@ -43,19 +43,19 @@ extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 extern u16 D_800EC2FE_playerState;
 
-extern void func_8002FB20(s32 *);
-extern void func_8002FB50(s32 *);
-extern void func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
+extern void SetRotMatrix(s32 *);
+extern void SetTransMatrix(s32 *);
+extern void RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern s32 Player_IsUnderwater_8006BA58(void);
 extern void Camera_TrackFocus_80048DF0(CameraActor *);
 extern void Camera_ReadDpad_8004925C(CameraActor *);
 extern s32 RCCar_CameraFollows_8004A998(void);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
-extern s32 func_800303E0(s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern void memset(void *, s32, s32);
+extern s32 SquareRoot0(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Slingshot_AimMarker_8004AF98(CameraActor *);
 extern void Camera_ProbeGroundDrop_8004908C(CameraActor *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
@@ -98,9 +98,9 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     v.vx = sc->focusX;
     v.vy = sc->posY - 0x80;
     v.vz = sc->focusZ;
-    func_8002FB20(D_800E7980_viewMatrix);
-    func_8002FB50(D_800E7980_viewMatrix);
-    func_80031350(&v, &sxy, &flag, &flag);
+    SetRotMatrix(D_800E7980_viewMatrix);
+    SetTransMatrix(D_800E7980_viewMatrix);
+    RotTransPers(&v, &sxy, &flag, &flag);
     sc->screenX = sxy & 0xFFFF;
     sc->screenY = sxy >> 16;
     ofsA = cam->atOfsY;
@@ -224,7 +224,7 @@ skip:
         n.vx = cam->eye.vx - sc->focusX;
         n.vy = 0;
         n.vz = cam->eye.vz - sc->focusZ;
-        func_80030200(&n, &n);
+        VectorNormalSS(&n, &n);
         if (pd->stick.b[2] > 0) {
             s.vx = -n.vz;
             s.vz = n.vx;
@@ -250,11 +250,11 @@ skip:
         }
     }
     if (sc->focusDirDot > 0x7D0 && cam->moveFrames != 0) {
-        func_800A3820(&t, 0, 8);
+        memset(&t, 0, 8);
         t.vx = sc->focusX - cam->eye.vx;
         t.vz = sc->focusZ - cam->eye.vz;
         s = t;
-        func_80030200(&s, &s);
+        VectorNormalSS(&s, &s);
         if (Ground_GetHeight_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
             cam->swingTimer = 5;
             cam->blockFrames = 0;
@@ -285,7 +285,7 @@ skip:
         }
     }
     sc->atTargetY = sc->posY + (ofsA - 0x80);
-    d = func_800303E0(sc->moveX * sc->moveX + sc->moveZ * sc->moveZ);
+    d = SquareRoot0(sc->moveX * sc->moveX + sc->moveZ * sc->moveZ);
     if (d > 0x20) {
         d = 0x20;
     }
@@ -316,8 +316,8 @@ skip:
     if ((s16)sc->atTargetY > 0 && D_800EC410_game.room != 7) {
         sc->atTargetY = 0;
     }
-    sc->eyeTargetX = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
-    sc->eyeTargetZ = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
+    sc->eyeTargetX = cam->at.vx + (rcos(cam->yaw) * cam->dist >> 12);
+    sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
     sc->eyeTargetY = sc->posY + (ofsB - 0x80);
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
@@ -337,8 +337,8 @@ skip:
             }
             cam->baseDist = cam->dist;
         }
-        sc->eyeTargetX = cam->at.vx + (func_8002FC40(cam->yaw) * cam->dist >> 12);
-        sc->eyeTargetZ = cam->at.vz + (func_8002FB70(cam->yaw) * cam->dist >> 12);
+        sc->eyeTargetX = cam->at.vx + (rcos(cam->yaw) * cam->dist >> 12);
+        sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
         Camera_ProbeGroundDrop_8004908C(cam, 1);
     }
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
@@ -388,7 +388,7 @@ skip:
         n.vx = cam->at.vx - cam->eye.vx;
         n.vy = 0;
         n.vz = cam->at.vz - cam->eye.vz;
-        func_80030200(&n, &n);
+        VectorNormalSS(&n, &n);
         cam->yaw = Math_AngleXZ_80046360(-n.vx, -n.vz);
     } else {
         cam->eye.vx = ((s16)sc->eyeTargetX + cam->eye.vx) / 2;
@@ -411,7 +411,7 @@ skip:
         cam->lastFocusX = sc->focusX;
         cam->lastPosY = sc->posY;
         cam->lastFocusZ = sc->focusZ;
-        cam->dist = func_800303E0(x * x + z * z);
+        cam->dist = SquareRoot0(x * x + z * z);
     }
     cam->snap = 0;
     cam->prevYaw = cam->yaw;

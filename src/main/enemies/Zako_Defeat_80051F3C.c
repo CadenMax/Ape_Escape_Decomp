@@ -8,7 +8,7 @@ typedef struct Vec8 {
     s16 pad;
 } Vec8;
 
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -18,7 +18,7 @@ void Zako_Defeat_80051F3C(Zako *z) {
     Vec8 pos;
     Vec8 v;
 
-    func_800A3820(&v, 0, 8);
+    memset(&v, 0, 8);
     v.vx = z->posX;
     v.vy = z->posY;
     v.vz = z->posZ;

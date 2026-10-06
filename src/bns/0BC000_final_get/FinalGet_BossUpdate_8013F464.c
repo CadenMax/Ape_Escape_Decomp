@@ -22,7 +22,7 @@ extern u8 D_80142154_teleportInRing[];
 extern u8 D_801421A8_chargeRing[];
 
 extern void FinalGet_BossPhase2Update_80140FFC(void);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void FinalGet_SetBossState_8013F398(s8);
 extern void FinalGet_SetBossAnim_8013F3A4(FinalGetBoss *, s32);
 extern void FinalGet_LoopSEStart_8013D9B8(s32);
@@ -75,7 +75,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         v18.vx = D_800EC2A0_player.posX - D_80142310_bossCenter.vx;
         v18.vy = 0;
         v18.vz = D_800EC2A0_player.posZ - D_80142310_bossCenter.vz;
-        func_80030200(&v18, &o->dir);
+        VectorNormalSS(&v18, &o->dir);
     }
     switch (D_80142320_bossCtl.state) {
     case 1:
@@ -212,7 +212,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         v20.vy = 0;
         v20.vx = -0x100 - o->posX;
         v20.vz = -0x100 - o->posZ;
-        func_80030200(&v20, &v20);
+        VectorNormalSS(&v20, &v20);
         o->posY += o->velY;
         o->posX += (s16)(v20.vx / 96);
         o->posZ += (s16)(v20.vz / 96);

@@ -16,7 +16,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type10_StartReturn_80140228(Zako *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
@@ -40,7 +40,7 @@ void ZakoAI_Type10_Dive_801403E4(Zako *z) {
         dir->vy = z->velY;
         dir->vz = z->velZ;
         z->flags.w = (z->flags.w & 0xFF3FFFFF) | 0x800000;
-        func_80030200(dir, dir);
+        VectorNormalSS(dir, dir);
         Obj_ApplyVelocity_80055510(z);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, (s16)(z->radius + 0x32), (s16)z->posX, (s16)(z->posY - 0x1E), (s16)z->posZ, 0x401, 0x103);
     }

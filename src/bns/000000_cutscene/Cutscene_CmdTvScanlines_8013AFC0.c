@@ -9,7 +9,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern s32 D_8013C7F0_jitterTimer;
 extern u16 D_800AE9D0_rand1;
-extern void func_8002B3A0(void *, Rect *, s32, s32);
+extern void SetDrawMove(void *, Rect *, s32, s32);
 
 static inline u16 rnd(void) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -35,7 +35,7 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
     r.w = 0x180;
     r.h = 1;
     ot = D_800EC410_game.ot;
-    func_8002B3A0(p, &r, 0, yoff + 0xFF);
+    SetDrawMove(p, &r, 0, yoff + 0xFF);
     addp(ot, p);
     p += 0x18;
     c = 0x104 - D_800EC410_game.frame % 300;
@@ -86,14 +86,14 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
                 r.y = (yoff + 0xFF);
                 r.w = off + 0x180;
                 r.h = 1;
-                func_8002B3A0(p, &r, 0, y);
+                SetDrawMove(p, &r, 0, y);
                 addp(ot, p);
                 p += 0x18;
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
-                func_8002B3A0(p, &r, 0, (yoff + 0xFF));
+                SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addp(ot, p);
                 p += 0x18;
             }
@@ -102,14 +102,14 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
                 r.y = (yoff + 0xFF);
                 r.w = 0x180 - off;
                 r.h = 1;
-                func_8002B3A0(p, &r, off, y);
+                SetDrawMove(p, &r, off, y);
                 addp(ot, p);
                 p += 0x18;
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
-                func_8002B3A0(p, &r, 0, (yoff + 0xFF));
+                SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addp(ot, p);
                 p += 0x18;
             }

@@ -9,17 +9,17 @@ typedef struct {
 extern CdManager D_800E3950_cd;
 extern Game D_800EC410_game;
 
-extern void func_80028900(MyRect *, s32, s32, s32);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
+extern void ClearImage2(MyRect *, s32, s32, s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
 extern void Load_StartTable_80011104(s32, s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 
 s32 Boot_ShowScreen2_80136538(void) {
     MyRect rect;
@@ -30,15 +30,15 @@ s32 Boot_ShowScreen2_80136538(void) {
     rect.y = 0;
     rect.w = 0x280;
     rect.h = 0x100;
-    func_80028900(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage2(&rect, 0, 0, 0);
+    DrawSync(0);
     rect.x = 0;
     rect.y = 0x100;
     rect.w = 0x280;
     rect.h = 0x100;
-    func_80028900(&rect, 0, 0, 0);
-    func_800286EC(0);
-    func_8002E540(0);
+    ClearImage2(&rect, 0, 0, 0);
+    DrawSync(0);
+    VSync(0);
     Load_StartTable_80011104(0, 6);
 
     counter = -1;
@@ -63,10 +63,10 @@ s32 Boot_ShowScreen2_80136538(void) {
             }
         }
         Cd_Manage_800125B8();
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 }

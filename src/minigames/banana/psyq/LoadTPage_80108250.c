@@ -5,7 +5,7 @@ typedef struct {
 } RECT16;
 
 extern void LoadImage_80108B18(RECT16 *, u32 *);
-extern u16 func_8010D790(s32, s32, s32, s32);
+extern u16 GetTPage(s32, s32, s32, s32);
 
 u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
     RECT16 rect;
@@ -25,5 +25,5 @@ u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
         break;
     }
     LoadImage_80108B18(&rect, pix);
-    return func_8010D790(tp, abr, x, y);
+    return GetTPage(tp, abr, x, y);
 }

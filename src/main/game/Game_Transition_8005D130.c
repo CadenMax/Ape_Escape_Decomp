@@ -21,8 +21,8 @@ extern void Level_EnterRoom_80096794(s32);
 extern void Player_Init_8003274C(void);
 extern void Room_Enter_80031B80(s32, s32);
 extern void Player_SetMode_8007B3D4(s32);
-extern void func_80028870(Rect8 *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void ClearImage(Rect8 *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void StageClock_Start_8005DD48(void);
 extern void Room_RestoreStateOnEnter_800973C0(s32);
 extern void Sound_StopAndUnload_800870A8(s32);
@@ -100,8 +100,8 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Player_SetMode_8007B3D4(0xC);
         break;
     case 2:
-        func_80028870(&r, 0, 0, 0);
-        func_800286EC(0);
+        ClearImage(&r, 0, 0, 0);
+        DrawSync(0);
         StageClock_Start_8005DD48();
         Room_RestoreStateOnEnter_800973C0(room);
         if (room == 0x35 || room == 0x18) {

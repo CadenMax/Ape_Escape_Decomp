@@ -57,7 +57,7 @@ typedef struct {
 
 extern void Banana_DancerArmMove_80104F30(Obj *, s32);
 extern void Banana_DancerArmRotate_80104DD4(Obj *, s32);
-extern s32 func_80107840(void);
+extern s32 rand(void);
 
 void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
     s32 tbl[2] = {4, 5};
@@ -95,8 +95,8 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
         } else if ((s8)--o->blink[i].timer < 0) {
             o->blink[i].timer = 4;
             o->blink[i].cnt--;
-            o->blink[i].jitter[0] = (func_80107840() - 0x3FFF) % 2;
-            o->blink[i].jitter[1] = (func_80107840() - 0x3FFF) % 2;
+            o->blink[i].jitter[0] = (rand() - 0x3FFF) % 2;
+            o->blink[i].jitter[1] = (rand() - 0x3FFF) % 2;
             if (o->blink[i].cnt & 1) {
                 (o->a + *(tbl + i))->u0 = 0;
                 (o->a + *(tbl + i))->v0 = 100;

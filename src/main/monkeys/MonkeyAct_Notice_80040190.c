@@ -17,7 +17,7 @@ extern Unk80B4DB8 *D_800B4DB8_monkeyTarget;
 
 extern s32 Monkey_AnimJustStarted_80033AEC(void);
 extern s32 Monkey_ActionRunning_80033A5C(void);
-extern void func_80030200(s16 *, s16 *);
+extern void VectorNormalSS(s16 *, s16 *);
 extern void Monkey_SelectNode_8003B094(s32, s32);
 extern void Monkey_DecideAlert_80037570(void);
 
@@ -31,7 +31,7 @@ void MonkeyAct_Notice_80040190(void) {
         self->dir.vx = other->posX - self->posX;
         self->dir.vy = 0;
         self->dir.vz = other->posZ - self->posZ;
-        func_80030200((s16 *)&self->dir, (s16 *)&self->dir);
+        VectorNormalSS((s16 *)&self->dir, (s16 *)&self->dir);
     }
     if (Monkey_ActionRunning_80033A5C() == 0) {
         Monkey_SelectNode_8003B094(0, 0);

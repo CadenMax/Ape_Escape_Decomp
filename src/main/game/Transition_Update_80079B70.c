@@ -19,11 +19,11 @@ extern void Hud_ShowLivesPanel_800956E0(s32, s32);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 extern void Hud_ShowCookies_8005E45C(s32);
 extern s32 Transition_DrawWipe_80079F2C(void);
-extern void func_80028870(Vec8 *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void ClearImage(Vec8 *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Cd_Manage_800125B8(void);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Load_ReadCurrent_80011208(void);
 extern s32 Load_Poll_800116C0(void);
 
@@ -82,8 +82,8 @@ s32 Transition_Update_80079B70(void) {
         }
         D_800EC410_game.transitionKind = 0;
         D_800EC410_game.transitionTimer = 0;
-        func_80028870(&v, 0, 0, 0);
-        func_800286EC(0);
+        ClearImage(&v, 0, 0, 0);
+        DrawSync(0);
         return -1;
     case 3:
         Transition_DrawFade_80079ED8();
@@ -93,17 +93,17 @@ s32 Transition_Update_80079B70(void) {
         D_800EC410_game.transitionKind = 0;
         D_800EC410_game.transitionTimer = 0;
         Sound_StopAndUnload_800870A8(2);
-        func_80028870(&v, 0, 0, 0);
-        func_800286EC(0);
+        ClearImage(&v, 0, 0, 0);
+        DrawSync(0);
         while (D_800E3950_cd.state != 0) {
             D_800EC410_game.frame++;
             Cd_Manage_800125B8();
-            func_8002E540(2);
+            VSync(2);
         }
         Load_ReadCurrent_80011208();
         while (Load_Poll_800116C0() >= 0) {
             Cd_Manage_800125B8();
-            func_8002E540(2);
+            VSync(2);
         }
         Game_Transition_8005D130(0xD, D_800EC410_game.room, D_800EC410_game.entrance);
         break;

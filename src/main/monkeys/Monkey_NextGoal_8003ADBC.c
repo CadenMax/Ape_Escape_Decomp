@@ -14,7 +14,7 @@ extern UnkB4DCC *D_800B4DCC_monkeyRoutes;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern s16 D_800B4DD8_monkeyNodeCount;
 
-extern void func_800A3800();
+extern void printf();
 extern void Monkey_ClearGoalField_80040810(void);
 extern u16 Monkey_Rand_80032E50(void);
 
@@ -33,7 +33,7 @@ void Monkey_NextGoal_8003ADBC(void) {
     s16 temp;
 
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
+        printf(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }
     Monkey_ClearGoalField_80040810();
     if (D_800B4DC8_curMonkey->goalGroupCount != 0) {
@@ -74,6 +74,6 @@ void Monkey_NextGoal_8003ADBC(void) {
     D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
+        printf(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }
 }

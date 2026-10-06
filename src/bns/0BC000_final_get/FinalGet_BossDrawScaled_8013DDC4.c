@@ -4,7 +4,7 @@
 extern FinalGetCtl D_80142320_bossCtl;
 extern s32 D_80141D00_glowPhase;
 
-extern s32 func_8002FB70(s16);
+extern s32 rsin(s16);
 extern void FinalGet_BossDraw_8013DB94(FinalGetBoss *, s32 *, s32);
 
 void FinalGet_BossDrawScaled_8013DDC4(FinalGetBoss *self) {
@@ -43,7 +43,7 @@ void FinalGet_BossDrawScaled_8013DDC4(FinalGetBoss *self) {
         }
         ang = (self->bob + 0x44) % 0x1000;
         self->bob = ang;
-        self->posY += func_8002FB70(ang) >> 6;
+        self->posY += rsin(ang) >> 6;
     } else {
         scale[0] = 0x1000;
         scale[1] = 0x1000;

@@ -70,13 +70,13 @@ extern u16 D_80140530_terrainBlockAvg[32][32];
 extern u8 D_80173E00_modelPrimBufs[];
 
 extern s16 Ski_Atan2_8011DD7C(s32, s32);
-extern void func_80127F58(u8 *, void *);
-extern void func_801289B8(MATRIX *);
-extern void func_801289E8(MATRIX *);
-extern void func_80128A28(s32);
-extern void func_80128A08(s32, s32);
-extern void func_80128688(SVECTOR *, VECTOR *);
-extern void func_80128C78(SVECTOR *, VECTOR *, s32 *);
+extern void AddPrim(u8 *, void *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void ApplyRotMatrix(SVECTOR *, VECTOR *);
+extern void RotTrans(SVECTOR *, VECTOR *, s32 *);
 extern void Ski_DrawCellShape_8011A454(s32, s32);
 extern void Ski_DrawTerrainLod0_8010A3F8(s16, s16, s16, s16, s16, s16);
 extern void Ski_DrawTerrainLod2_8010AFD4(s32, s32, s32, s32, s32, s32);
@@ -224,7 +224,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             ft->v0 = v0t;
             ft->v3 = v1b;
             ft->v2 = v1b;
-            func_80127F58(ot, ft);
+            AddPrim(ot, ft);
             an += 0x100;
             if (q1 > 0x140) {
                 break;
@@ -238,7 +238,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         }
         pn->t0.y0 = 0;
         pn->t0.h = y0;
-        func_80127F58(ot, &pn->t0);
+        AddPrim(ot, &pn->t0);
     }
     if (y1 < 0x100) {
         if (y1 < 0x80) {
@@ -248,22 +248,22 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             pn->spr.y0 = y1;
             pn->spr.h = 0x80 - y1;
             pn->spr.u0 = ((ang - 0x400) * 0x140) / span;
-            func_80127F58(ot, pn->texWindow);
-            func_80127F58(ot, &pn->spr);
-            func_80127F58(ot, pn->drawMode);
+            AddPrim(ot, pn->texWindow);
+            AddPrim(ot, &pn->spr);
+            AddPrim(ot, pn->drawMode);
             pn->t1.y0 = 0x80;
             pn->t1.h = 0x80;
-            func_80127F58(ot, &pn->t1);
+            AddPrim(ot, &pn->t1);
         } else {
             pn->t1.y0 = y1;
             pn->t1.h = 0x100 - y1;
-            func_80127F58(ot, &pn->t1);
+            AddPrim(ot, &pn->t1);
         }
     }
-    func_801289B8(&D_80142C08_viewMatrix);
-    func_801289E8(&D_80142C08_viewMatrix);
-    func_80128A28(D_8014039E_geomScreen);
-    func_80128A08(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
+    SetRotMatrix(&D_80142C08_viewMatrix);
+    SetTransMatrix(&D_80142C08_viewMatrix);
+    SetGeomScreen(D_8014039E_geomScreen);
+    SetGeomOffset(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140398_terrainPrimIdx = 0x1520;
         D_80140460_modelPrimWords = 0;
@@ -290,7 +290,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     sv.vz = 0x200;
     sv.vx = 0x200;
     sv.vy = 0;
-    func_80128688(&sv, &d);
+    ApplyRotMatrix(&sv, &d);
     m = ABS(d.vx);
     tm = ABS(d.vz);
     if (m < tm) {
@@ -324,7 +324,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         for (i = 0; i < 9; i++) {
             t = col++;
             sv.vy = row[t & 0x1F];
-            func_80128C78(&sv, &o, flag);
+            RotTrans(&sv, &o, flag);
             k = -1;
             // do/while (0): extra loop depth swaps the registers of m and row (s1/s4); needed for the byte match
             do { if (o.vz >= lo2 && o.vz < hi2) {

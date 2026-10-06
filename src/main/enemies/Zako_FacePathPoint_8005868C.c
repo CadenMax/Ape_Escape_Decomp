@@ -8,7 +8,7 @@ typedef struct Vec8 {
     u16 unk6;
 } Vec8;
 
-extern void func_80030200(s16 *a, s16 *b);
+extern void VectorNormalSS(s16 *a, s16 *b);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 
 void Zako_FacePathPoint_8005868C(Zako *z, s16 idx) {
@@ -21,7 +21,7 @@ void Zako_FacePathPoint_8005868C(Zako *z, s16 idx) {
     z->dir.vx = pt->x - z->posX;
     z->dir.vy = 0;
     z->dir.vz = pt->z - z->posZ;
-    func_80030200(vec, vec);
+    VectorNormalSS(vec, vec);
     angle = Math_AngleXZ_80046360(z->dir.vx, z->dir.vz) + 0x1000;
     z->heading = angle % 0x1000;
 }

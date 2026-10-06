@@ -67,11 +67,11 @@ extern s16 D_80179C48_timeFlash[];
 extern P2 D_80144E80_prevRacerTimes[];
 extern P2 D_80179BB8_racerTimes[];
 extern s16 D_8015DA08_messageTimers[];
-extern void func_80128148(SubB *, s32, s32, s32, s32);
-extern void func_80128098(SubA *);
-extern void func_80128008(void *, s32);
-extern void func_80127FD8(SubA *, s32);
-extern void func_801280B8(Line *);
+extern void SetDrawMode(SubB *, s32, s32, s32, s32);
+extern void SetSprt(SubA *);
+extern void SetShadeTex(void *, s32);
+extern void SetSemiTrans(SubA *, s32);
+extern void SetTile(Line *);
 extern void Ski_RenderTextToVram_801011A0(SubA *, s32, s32, u8 *);
 
 static inline void setspr(SubA *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
@@ -102,11 +102,11 @@ void Ski_InitRaceHud_80102018(void) {
 
     for (i = 0; i < 2; i++) {
         SubA *q1;
-        func_80128148(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
+        SetDrawMode(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
         q1 = &D_80141D58_courseMapSprites[i];
         D_801420B0_textDrawModesCopy[i] = D_8015F228_textDrawModes[i];
-        func_80128098(q1);
-        func_80128008(q1, 1);
+        SetSprt(q1);
+        SetShadeTex(q1, 1);
         {
             s16 ua;
             if (!(D_801403F8_raceFlags & 0x400)) {
@@ -139,17 +139,17 @@ void Ski_InitRaceHud_80102018(void) {
             D_80141D58_courseMapSprites[i].h = hh;
         }
         for (; j < 5; j++) {
-            func_801280B8(&D_80142B28_courseMapDots[i][j]);
-            func_80128008(&D_80142B28_courseMapDots[i][j], 1);
+            SetTile(&D_80142B28_courseMapDots[i][j]);
+            SetShadeTex(&D_80142B28_courseMapDots[i][j], 1);
             D_80142B28_courseMapDots[i][j].w = 3;
             D_80142B28_courseMapDots[i][j].h = 3;
         }
     }
     for (i = 0; i < 4; i++) {
         SubA *q2 = &D_801558D0_rankSprites[i];
-        func_80128098(q2);
-        func_80127FD8(q2, 0);
-        func_80128008(q2, 1);
+        SetSprt(q2);
+        SetSemiTrans(q2, 0);
+        SetShadeTex(q2, 1);
         setspr(q2, 0x80, 0x80, 0x68, 0x40, 0x20, 0x80, 0);
     }
 
@@ -179,9 +179,9 @@ void Ski_InitRaceHud_80102018(void) {
             u -= y;
             c = (u16)D_80141E30_racers[j].character + 0x7C58;
 
-            func_80128098(q3);
-            func_80127FD8(q3, 0);
-            func_80128008(q3, 1);
+            SetSprt(q3);
+            SetSemiTrans(q3, 0);
+            SetShadeTex(q3, 1);
             //  Both added terms below are zero: c is nonnegative, and each
             // sprite occupies 20 bytes. Keep the expressions for the original
             // compiler's register allocation across the three setup calls.

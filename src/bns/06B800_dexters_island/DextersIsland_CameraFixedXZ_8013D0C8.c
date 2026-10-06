@@ -30,7 +30,7 @@ extern Player D_800EC2A0_player;
 extern Struct800E6E94 D_800E6E94_zako5;
 extern s32 D_80142A60_type71CamFlag;
 
-extern void func_80030200(s16 *, s16 *);
+extern void VectorNormalSS(s16 *, s16 *);
 
 // 062800 also has a function at 0x8013D0C8. This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. It assumes the type-0x71 zako is in slot 5 (D_800E6E94_zako5).
 void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
@@ -50,7 +50,7 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
     rel[1] = D_800EC2A0_player.posY + 0x10D6;
     rel[2] = D_800EC2A0_player.posZ - 0xA4F;
 
-    func_80030200(rel, rel);
+    VectorNormalSS(rel, rel);
 
     cam->atY = (cam->atY * 7 + (cam->eyeY + (rel[1] + 0xA3E) / 2)) / 8;
 

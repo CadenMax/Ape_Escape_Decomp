@@ -19,10 +19,10 @@ extern s32 D_80140360_camZ;
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
-extern void func_80128CD8(SVECTOR *, MATRIX *);
-extern void func_801287C8(MATRIX *, SVECTOR *, VECTOR *);
-extern void func_80128878(MATRIX *, VECTOR *);
-extern void func_80128528(MATRIX *, VECTOR *, VECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern s32 Ski_GetTerrainHeight_80117324(s16, s16);
 
 void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
@@ -112,11 +112,11 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
         if (tf) {
             r.vy ^= 0x800;
         }
-        func_80128CD8(&r, &D_80142C08_viewMatrix);
+        RotMatrix(&r, &D_80142C08_viewMatrix);
         r.vx = 0;
         r.vy = 0;
         r.vz = D_801403CC_camDist;
-        func_801287C8(&D_80142C08_viewMatrix, &r, &v);
+        ApplyMatrix(&D_80142C08_viewMatrix, &r, &v);
         { s32 q = py - 0x400; t = q - Ski_GetTerrainHeight_80117324((px >> 10) - v.vx, (pz >> 10) - v.vz); }
         if (t < 0) {
             t = 0;
@@ -146,15 +146,15 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     if (tf) {
         r.vy ^= 0x800;
     }
-    func_80128CD8(&r, &D_80142C08_viewMatrix);
+    RotMatrix(&r, &D_80142C08_viewMatrix);
     w.vx = 0x2400;
     w.vz = 0x2000;
     w.vy = 0x2400;
-    func_80128878(&D_80142C08_viewMatrix, &w);
+    ScaleMatrix(&D_80142C08_viewMatrix, &w);
     v.vx = px;
     v.vy = py;
     v.vz = pz;
-    func_80128528(&D_80142C08_viewMatrix, &v, &w);
+    ApplyMatrixLV(&D_80142C08_viewMatrix, &v, &w);
     D_80142C08_viewMatrix.t[0] = -w.vx / 1024;
     D_80142C08_viewMatrix.t[1] = -w.vy / 1024 + D_801403C8_camHeight * 2;
     D_80142C08_viewMatrix.t[2] = -w.vz / 1024 + D_801403CC_camDist * 2;

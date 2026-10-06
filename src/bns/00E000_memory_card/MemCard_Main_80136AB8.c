@@ -15,24 +15,24 @@ extern void *D_8013B230_savedVSyncCallback;
 extern u8 D_8013AFA4_loadListBgm[];
 extern u8 D_8013AFAC_loadList[];
 
-extern void func_8002B4E0(void);
+extern void PadStopCom(void);
 extern void func_80141BC0(void);
 extern void McxStopCom_80141C30(void);
-extern void func_8002B960(void *, void *);
-extern void func_8002B4C0(void);
-extern void func_8002F210(s32);
+extern void PadInitDirect(void *, void *);
+extern void PadStartCom(void);
+extern void ChangeClearPAD(s32);
 extern void Pad_Setup_80012CA0(s32);
 extern s32 Sound_GetBGMSeq_800864E0(void);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void MemCard_ThreadReset_80141B20(void);
-extern void *func_8002E7E0(void *);
+extern void *VSyncCallback(void *);
 extern void MemCard_VSyncCallback_80136D58(void);
-extern void func_80028370(s32);
-extern void func_80028870(void *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void ResetGraph(s32);
+extern void ClearImage(void *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void Sound_StopSEResetVolume_80086248(void);
 extern void MemCard_Init_80136D90(void);
 extern void MemCard_RunMenu_80136ED8(void);
@@ -46,11 +46,11 @@ s32 MemCard_Main_80136AB8(void) {
     Unk8 rect;
 
     rect = D_8013A9EC_clearRect;
-    func_8002B4E0();
+    PadStopCom();
     func_80141BC0();
-    func_8002B960(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
-    func_8002B4C0();
-    func_8002F210(0);
+    PadInitDirect(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
+    PadStartCom();
+    ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
     if (Sound_GetBGMSeq_800864E0() < 0) {
@@ -60,13 +60,13 @@ s32 MemCard_Main_80136AB8(void) {
     }
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
     MemCard_ThreadReset_80141B20();
-    D_8013B230_savedVSyncCallback = func_8002E7E0(MemCard_VSyncCallback_80136D58);
-    func_80028370(1);
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    D_8013B230_savedVSyncCallback = VSyncCallback(MemCard_VSyncCallback_80136D58);
+    ResetGraph(1);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
     Sound_StopSEResetVolume_80086248();
     MemCard_Init_80136D90();
 if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; MemCard_RunMenu_80136ED8(); } else if (D_800EC410_game.gameMode == 0x23) { D_8013AF92_caller = 0x23; MemCard_RunSavePrompt_80137104(); }
@@ -92,16 +92,16 @@ if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; MemCard_RunMen
         }
     }
 end:
-    func_8002B4E0();
+    PadStopCom();
     McxStopCom_80141C30();
-    func_8002B960(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
-    func_8002B4C0();
-    func_8002F210(0);
+    PadInitDirect(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
+    PadStartCom();
+    ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
 if (D_800EC410_game.gameMode != 0x1C) { if (D_800EC410_game.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
-    func_8002E7E0(D_8013B230_savedVSyncCallback);
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    VSyncCallback(D_8013B230_savedVSyncCallback);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
     return 0;
 }

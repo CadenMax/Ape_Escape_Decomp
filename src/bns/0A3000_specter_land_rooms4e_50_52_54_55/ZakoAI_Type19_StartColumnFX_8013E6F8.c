@@ -5,14 +5,14 @@ typedef struct {
     s16 vx, vy, vz, pad;
 } Vec3s;
 
-extern void *func_800A3820(void *dst, s32 c, s32 n);
+extern void *memset(void *dst, s32 c, s32 n);
 extern void Effect_BigBurst_8006B37C(Vec3s *v);
 
 void ZakoAI_Type19_StartColumnFX_8013E6F8(Zako *z) {
     Vec3s pos;
     Vec3s base;
 
-    func_800A3820(&base, 0, 8);
+    memset(&base, 0, 8);
     base.vx = z->posX;
     base.vy = z->posY;
     base.vz = z->posZ;

@@ -13,8 +13,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern PolyF4 *D_800EC414_gamePrim;
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -36,13 +36,13 @@ s32 Transition_DrawWipe_80079F2C(void) {
         D_800EC410_game.transitionTimer = 24;
     }
     a = 0x2000 - (D_800EC410_game.transitionTimer << 13) / 24;
-    s = func_8002FB70(a);
-    c = func_8002FC40(a) * 320 / 384;
+    s = rsin(a);
+    c = rcos(a) * 320 / 384;
     r = a * 384 / 8192;
     for (j = 0x80; j <= 0x1000; j += 0x80) {
         b = a - j;
-        ns = func_8002FB70(b);
-        nc = func_8002FC40(b) * 320 / 384;
+        ns = rsin(b);
+        nc = rcos(b) * 320 / 384;
         if (b < 0) {
             nr = 0;
         } else {

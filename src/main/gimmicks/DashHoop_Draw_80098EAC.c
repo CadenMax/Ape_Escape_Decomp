@@ -11,9 +11,9 @@ extern s32 D_800E7DC0_projVerts[];
 extern Game D_800EC410_game;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void func_800305D0(MATRIX *, VECTOR *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 
@@ -38,8 +38,8 @@ void DashHoop_Draw_80098EAC(void) {
         sc->m.t[0] = g->u.dashHoop.stickX;
         sc->m.t[1] = 0;
         sc->m.t[2] = g->u.dashHoop.stickZ;
-        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC120_gadgetModels[4].model->bone], &sc->m);
-        func_8002FF70(&D_800E7980_viewMatrix, &sc->m, &sc->m);
+        CompMatrix(&sc->m, &D_800F47F0_poseMats[D_800EC120_gadgetModels[4].model->bone], &sc->m);
+        CompMatrix(&D_800E7980_viewMatrix, &sc->m, &sc->m);
         m = &D_800EC120_gadgetModels[4];
         break;
     case 1:
@@ -50,7 +50,7 @@ void DashHoop_Draw_80098EAC(void) {
         sc->v.vx = scale;
         sc->v.vy = scale;
         sc->v.vz = scale;
-        func_800305D0(&sc->m, &sc->v);
+        ScaleMatrixL(&sc->m, &sc->v);
         break;
     }
     Model_ProjectRigid_800161E0(m, &sc->m, D_800E7DC0_projVerts);

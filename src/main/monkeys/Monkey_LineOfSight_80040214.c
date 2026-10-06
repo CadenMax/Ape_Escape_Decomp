@@ -15,10 +15,10 @@ extern Obj *D_800B4DB8_monkeyTarget;
 extern MATRIX D_800E7980_viewMatrix;
 
 extern void Model_GetRootTrans_800154FC(Obj *, SVECTOR *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern s32 Vec_DistanceXZ_800345F4(s32 *, SVECTOR *);
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 extern int abs(int);
@@ -58,8 +58,8 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
         tp.vy = D_800B4DB8_monkeyTarget->posY;
         tp.vz = D_800B4DB8_monkeyTarget->posZ;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     dist = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, &tp);
     if (dist == 0) {
         return 1;
@@ -81,11 +81,11 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     stepx = ((m->posX - tp.vx) << 12) / dist;
     for (i = 1;; i++) {
         i16 = i;
-        if (i16 >= dist / func_800303E0(0x20000)) {
+        if (i16 >= dist / SquareRoot0(0x20000)) {
             break;
         }
-        px = tx + func_800303E0(0x20000) * i16 * stepx / 4096;
-        pz = tz + func_800303E0(0x20000) * i16 * stepz / 4096;
+        px = tx + SquareRoot0(0x20000) * i16 * stepx / 4096;
+        pz = tz + SquareRoot0(0x20000) * i16 * stepz / 4096;
         if (flagY) {
             if (Ground_GetHeight_80043420(px, my, pz) - ty < -200) {
                 return 0;

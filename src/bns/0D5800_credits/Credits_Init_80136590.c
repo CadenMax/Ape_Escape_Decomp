@@ -20,8 +20,8 @@ typedef struct {
 extern Struct801380C0 D_801380C0_creditsState;
 extern Struct8 D_80137838_vramClearRect;
 
-extern void func_80028870(Struct8 *, int, int, int);
-extern void func_800286EC(int);
+extern void ClearImage(Struct8 *, int, int, int);
+extern void DrawSync(int);
 
 void Credits_Init_80136590(void) {
     Struct8 rect;
@@ -37,6 +37,6 @@ void Credits_Init_80136590(void) {
     D_801380C0_creditsState.endTimer = 0;
     D_801380C0_creditsState.fadeOut = 0;
     rect = D_80137838_vramClearRect;
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
 }

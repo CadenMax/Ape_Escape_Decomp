@@ -1,9 +1,9 @@
 #include "ctx.h"
 
 extern s16 D_80135D98_bufIdx;
-extern s32 func_8011CF68(s32, s32, s32);
-extern s32 func_8011CE28(u16, u16, u16);
-extern void func_8011C3C8(u32 *, void *);
+extern s32 NormalClip(s32, s32, s32);
+extern s32 AverageZ3(u16, u16, u16);
+extern void AddPrim(u32 *, void *);
 
 #define TRI(STRIDE, PSZ, O1, O2)                                                    \
     for (; cnt != 0; cnt--) {                                                       \
@@ -13,11 +13,11 @@ extern void func_8011C3C8(u32 *, void *);
         v0 = *(s32 *)(sxy + i0);                                                    \
         v1 = *(s32 *)(sxy + i1);                                                    \
         v2 = *(s32 *)(sxy + i2);                                                    \
-        if (func_8011CF68(v0, v1, v2) >= 0) {                                       \
+        if (NormalClip(v0, v1, v2) >= 0) {                                       \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + 8) = v0;                              \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O1)) = v1;                           \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O2)) = v2;                           \
-            func_8011C3C8(ot - func_8011CE28(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_80135D98_bufIdx * (PSZ)); \
+            AddPrim(ot - AverageZ3(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_80135D98_bufIdx * (PSZ)); \
         }                                                                           \
         p += (STRIDE);                                                              \
     }                                                                               \
@@ -33,12 +33,12 @@ extern void func_8011C3C8(u32 *, void *);
         v1 = *(s32 *)(sxy + i1);                                                    \
         v2 = *(s32 *)(sxy + i2);                                                    \
         v3 = *(s32 *)(sxy + i3);                                                    \
-        if (func_8011CF68(v0, v1, v2) >= 0 || func_8011CF68(v1, v3, v2) >= 0) {     \
+        if (NormalClip(v0, v1, v2) >= 0 || NormalClip(v1, v3, v2) >= 0) {     \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + 8) = v0;                                                \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O1)) = v1;                                             \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O2)) = v2;                                             \
             *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O3)) = v3;                                             \
-            func_8011C3C8(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_80135D98_bufIdx * (PSZ) + p); \
+            AddPrim(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_80135D98_bufIdx * (PSZ) + p); \
         }                                                                           \
         p += (STRIDE);                                                              \
     }                                                                               \

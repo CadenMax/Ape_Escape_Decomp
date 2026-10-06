@@ -24,7 +24,7 @@ typedef struct Effect {
 
 extern Player D_800EC2A0_player;
 
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Effect *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Effect *, s32);
 
@@ -76,7 +76,7 @@ s32 Gimmick_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
             dir.vx = D_800EC2A0_player.posX - box->x;
             dir.vy = D_800EC2A0_player.posY - box->y;
             dir.vz = D_800EC2A0_player.posZ - box->z;
-            func_80030200(&dir, &dir);
+            VectorNormalSS(&dir, &dir);
             pos.vx = box->x;
             pos.vy = box->y;
             pos.vz = box->z;

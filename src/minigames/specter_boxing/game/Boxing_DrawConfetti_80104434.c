@@ -34,11 +34,11 @@ extern Tri D_80147470_confettiShapes[];
 extern u32 D_8012CC50_confettiColors[];
 extern u8 *D_80135D28_primCursor;
 
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(void *);
-extern void func_8011CCD8(void *);
-extern void func_8011C3C8(void *, void *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern void AddPrim(void *, void *);
 
 void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
     Tri t;
@@ -49,10 +49,10 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
     Tri *tp;
 
     otz = 0;
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     p = D_80146100_confetti;
     i = 0;
     tp = &D_80147470_confettiShapes[p->w & 0x1F];
@@ -95,7 +95,7 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
         prim->tag = 0x4000000;
         gte_stsxy3(&prim->xy0, &prim->xy1, &prim->xy2);
         if ((u16)otz < 0x400) {
-            func_8011C3C8(ot - otz, D_80135D28_primCursor);
+            AddPrim(ot - otz, D_80135D28_primCursor);
             D_80135D28_primCursor += sizeof(PolyF3);
         }
         i++;

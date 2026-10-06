@@ -13,7 +13,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
@@ -64,7 +64,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         }
         break;
     case 3:
-        func_800A3820(&a, 0, 8);
+        memset(&a, 0, 8);
         a.vx = obj->posX;
         a.vy = obj->posY;
         a.vz = obj->posZ;

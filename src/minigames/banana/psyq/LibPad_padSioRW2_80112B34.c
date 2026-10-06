@@ -25,8 +25,8 @@ extern volatile s32 *D_80118C60_intrStat;
 extern u32 D_8011CD80_sioTimerStart;
 extern u32 D_8011CD84_sioTimeout;
 extern s32 D_80118C44_padSioState;
-extern void func_80114864(s32);
-extern s32 func_80114884(void);
+extern void setRC2wait(s32);
+extern s32 chkRC2wait(void);
 
 // Psy-Q LIBPAD _padSioRW2 (0.93 op match to main/mini1/mini2).
 s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
@@ -43,7 +43,7 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
     }
     while (!(D_80118C64_sioRegs->stat & 2)) {
     }
-    func_80114864(400);
+    setRC2wait(400);
     in = D_80118C64_sioRegs->data & 0xFF;
     if (p->rxCount != 0 || (in >> 4) != 8) {
         D_80118C64_sioRegs->baud = baud;
@@ -71,8 +71,8 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
         } while (!(*D_80118C60_intrStat & 0x80));
     }
     if (p->curId != 8 && D_80118C44_padSioState == 2) {
-        func_80114864(0x3C);
-        while (!func_80114884()) {
+        setRC2wait(0x3C);
+        while (!chkRC2wait()) {
         }
     }
     D_80118C64_sioRegs->data = out;

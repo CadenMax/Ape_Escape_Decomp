@@ -125,7 +125,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       extend that one section, and with two or
                                       more it ends on an 8-byte boundary, the
                                       size GNU as pads that section to)
-  gen-undefined                       stdin(nm)->stdout linker defs for external syms
+  gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
   extract-func-asm [names|--all]      regenerate per-function asm from 800.s
   decompme <names...> [--offline]     create decomp.me scratches and print the
@@ -1929,6 +1929,31 @@ def cmd_gen_link(args):
 # address reproduces the original bytes exactly. Reads `nm` output for ALL
 # objects (a symbol undefined in one object may be defined in another).
 
+# Synthetic labels for SDK internals that have no symbol of their own (LIBGPU_SYS_23C4: library, module, offset).
+_SDK_SYNTHETIC = re.compile(r"^LIB[A-Z0-9]+_[A-Z0-9]+_[0-9A-F]+$")
+
+
+def _sdk_symbol_addrs():
+    """Real Psy-Q symbol name -> address for the SDK functions linked into the selected image (its
+    psyq_names file; main's for a BNS module, which calls into the main EXE). Synthetic labels and names
+    found at more than one address are left out. Lets C call SDK functions by their own names
+    (experiments/runtime/sdk_names.py) while undefined symbols stay resolvable."""
+    files = [ROOT / "tools" / "psyq_names.json"] if IMAGE_KEY.startswith("bns") else [PSYQ_NAMES]
+    seen = {}
+    for f in files:
+        if not f.exists():
+            continue
+        for a, v in json.loads(f.read_text()).items():
+            name = v.get("name") if isinstance(v, dict) else None
+            if not name or _SDK_SYNTHETIC.match(name):
+                continue
+            addr = int(a, 16)
+            if IMAGE_KEY.startswith("bns") and addr >= 0x80100000:
+                continue
+            seen.setdefault(name, set()).add(addr)
+    return {n: next(iter(a)) for n, a in seen.items() if len(a) == 1}
+
+
 def _gen_undefined_text(nm_output, lo=None, hi=None):
     """Linker defs for every address-named symbol the objects reference but do
     not define. Shared by gen-link's build step and `disasm --verify`; lo/hi
@@ -1945,8 +1970,12 @@ def _gen_undefined_text(nm_output, lo=None, hi=None):
         (undefined if kind == "U" else defined).add(name)
 
     bad, defs, inside = [], {}, 0
+    sdk = _sdk_symbol_addrs()
     for name in undefined - defined:
         m = re.search(r"_([0-9A-Fa-f]{8})(?:_[A-Za-z]\w*)?$", name)
+        if not m and name in sdk:
+            defs[name] = sdk[name]  # a Psy-Q SDK function called by its real name
+            continue
         if not m:
             bad.append(f"{name}: no address in name; cannot synthesize")
             continue

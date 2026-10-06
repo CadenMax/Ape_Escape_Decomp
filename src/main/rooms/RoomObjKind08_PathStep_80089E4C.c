@@ -63,10 +63,10 @@ extern RCCar D_800F5AE0_rcCar;
 extern s16 D_800EC2F8_playerFloorObj;
 extern void Player_SetSegment_80066EEC(Struct8008A9FC *, s16 *);
 extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void Matrix_FromScale_800147F0(SVECTOR *, MATRIX *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
     Vec3s16 d;
@@ -119,19 +119,19 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
                 r.vz = (-node->unkA / 100 << 12) / 360;
-                func_8002FCE0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+                RotMatrixZYX(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
                 cid = id;
                 c = &D_800EC2A0_player;
                 if (c->floorObj == cid) {
-                    c->dir.vx = func_8002FC40(-r.vy);
-                    c->dir.vz = func_8002FB70(-r.vy);
+                    c->dir.vx = rcos(-r.vy);
+                    c->dir.vz = rsin(-r.vy);
                     c->posX = D_800B4E24_roomModels[obj->model].posX;
                     c->posZ = D_800B4E24_roomModels[obj->model].posZ;
                 }
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->floorObj == cid) {
-                    c2->dir.vx = func_8002FC40(-r.vy);
-                    c2->dir.vz = func_8002FB70(-r.vy);
+                    c2->dir.vx = rcos(-r.vy);
+                    c2->dir.vz = rsin(-r.vy);
                     c2->posX = D_800B4E24_roomModels[obj->model].posX;
                     c2->posZ = D_800B4E24_roomModels[obj->model].posZ;
                 }

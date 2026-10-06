@@ -57,10 +57,10 @@ extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void RCCar_Remove_8009954C(void);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 
 // The RC Car (gadget 7) while it is out: Game_InGame calls it whenever
 // D_800F5B50_rcCarActive (= rcCar.active) is set. It drives D_800F5AE0_rcCar from the stick (magnitude
@@ -102,7 +102,7 @@ void RCCar_Update_80099588(void) {
         D_800F5AE0_rcCar.up.vy = 0x200;
         D_800F5AE0_rcCar.up.vx = -(s16)scr->slopeX;
         D_800F5AE0_rcCar.up.vz = -(s16)scr->slopeZ;
-        func_80030200(&D_800F5AE0_rcCar.up, &D_800F5AE0_rcCar.up);
+        VectorNormalSS(&D_800F5AE0_rcCar.up, &D_800F5AE0_rcCar.up);
         if (scr->colFlags & 1) {
             idx = (scr->colFlags >> 1) & 7;
             if (idx < 4) {
@@ -209,7 +209,7 @@ dir_done:
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410_game.frame & 1) == 0) {
-        func_800A3820(&tmp, 0, 8);
+        memset(&tmp, 0, 8);
         tmp.x = D_800F5AE0_rcCar.posX;
         tmp.y = D_800F5AE0_rcCar.posY;
         tmp.z = D_800F5AE0_rcCar.posZ;

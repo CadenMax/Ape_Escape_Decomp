@@ -12,7 +12,7 @@ extern Boss1Ctl D_801408C0_bossCtl;
 extern Player D_800EC2A0_player;
 extern u8 D_801403F4_knockbackRing;
 
-extern void func_80030200(Vec3s *, Vec3s *);
+extern void VectorNormalSS(Vec3s *, Vec3s *);
 extern void Effect_Spawn_80069918(s32, Vec3s *, s32, s32);
 extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
@@ -31,7 +31,7 @@ void SpecterLand_Boss1_KnockbackPlayer_8013F694(Boss1Part *self, s32 div) {
         v.x = D_800EC2A0_player.posX - (u16)self->posX;
         v.y = 0;
         v.z = D_800EC2A0_player.posZ - (u16)self->posZ;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         x = v.x / div;
         y = v.y / div;
         z = v.z / div;

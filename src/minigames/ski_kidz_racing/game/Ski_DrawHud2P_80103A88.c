@@ -79,12 +79,12 @@ extern u8 D_80140268_strSpeedFmt[];
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
 extern void Ski_DrawPropText_8010147C(s16, s16, u8 *, s16);
-extern void func_80127F58(void *, void *);
-extern void func_80128098(SubA *);
-extern void func_80127FD8(SubA *, s32);
-extern void func_80128008(SubA *, s32);
-extern void func_80128148(SubB *, s32, s32, s32, s32);
-extern void func_80124588(u8 *, u8 *, ...);
+extern void AddPrim(void *, void *);
+extern void SetSprt(SubA *);
+extern void SetSemiTrans(SubA *, s32);
+extern void SetShadeTex(SubA *, s32);
+extern void SetDrawMode(SubB *, s32, s32, s32, s32);
+extern void sprintf(u8 *, u8 *, ...);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
@@ -119,7 +119,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
                 g->x0 = x;
                 g->y0 = y;
                 g->v0 = (c & 0x70) >> 1;
-                func_80127F58(t, g);
+                AddPrim(t, g);
             }
             x += 8;
         }
@@ -162,9 +162,9 @@ void Ski_DrawHud2P_80103A88(s16 active) {
                 if (p[0] == 0x18) {
                     Ski_DrawPropText_8010147C(D_80144E60_messageX[i], i ? 0xB0 : 0x30, p + 1, 0);
                 } else if (p[0] == 0x1F && i == 0) {
-                    func_80127F58(ot, &D_801420B0_textDrawModesCopy[D_801403D0_bufIdx]);
-                    func_80127F58(ot, &D_80141D30_bannerSprites[D_801403D0_bufIdx]);
-                    func_80127F58(ot, &D_80140518_bannerDrawMode[D_801403D0_bufIdx]);
+                    AddPrim(ot, &D_801420B0_textDrawModesCopy[D_801403D0_bufIdx]);
+                    AddPrim(ot, &D_80141D30_bannerSprites[D_801403D0_bufIdx]);
+                    AddPrim(ot, &D_80140518_bannerDrawMode[D_801403D0_bufIdx]);
                 }
             }
             if (D_8015DA08_messageTimers[i] != 0) {
@@ -200,9 +200,9 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             tA = e->v;
             tE = e->clut;
 
-            func_80128098(&D_80141D30_bannerSprites[0]);
-            func_80127FD8(&D_80141D30_bannerSprites[0], 0);
-            func_80128008(&D_80141D30_bannerSprites[0], 1);
+            SetSprt(&D_80141D30_bannerSprites[0]);
+            SetSemiTrans(&D_80141D30_bannerSprites[0], 0);
+            SetShadeTex(&D_80141D30_bannerSprites[0], 1);
 
             D_80141D30_bannerSprites[0].r0 = 0x80;
             D_80141D30_bannerSprites[0].g0 = 0x80;
@@ -215,7 +215,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             D_80141D30_bannerSprites[0].v0 = tA;
             D_80141D30_bannerSprites[0].clut = tE;
 
-            func_80128148(&D_80140518_bannerDrawMode[0], 0, 0, e->tpage, 0);
+            SetDrawMode(&D_80140518_bannerDrawMode[0], 0, 0, e->tpage, 0);
 
             D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
             D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
@@ -233,21 +233,21 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             b->uv = D_80140278_rankSpriteUV2P[f];
             b->wh = 0x200040;
             b->clut = D_80140280_rankSpriteClut2P[f];
-            func_80127F58(ot, b);
+            AddPrim(ot, b);
         } else {
             b->x0 = 0x34;
             b->y0 = y + 0x48;
             b->uv = D_80140278_rankSpriteUV2P[f + 2];
             b->wh = 0x140020;
             b->clut = D_80140280_rankSpriteClut2P[f];
-            func_80127F58(ot, b);
-            func_80124588(buf, D_80140270_strLapCountFmt, pl->lap + 1, D_8014050C_courseLaps);
+            AddPrim(ot, b);
+            sprintf(buf, D_80140270_strLapCountFmt, pl->lap + 1, D_8014050C_courseLaps);
             text(0x38, y + 0x5E, buf, D_80140366_textClut);
         }
-        func_80124588(buf, D_80140268_strSpeedFmt, D_8014034C_speedKmh[j]);
+        sprintf(buf, D_80140268_strSpeedFmt, D_8014034C_speedKmh[j]);
         text(0x30, y2 + 0x68, buf, D_80140366_textClut);
     }
-    func_80127F58(ot, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
-    func_80127F58(ot, &D_80141D58_courseMapSprites[D_801403D0_bufIdx]);
-    func_80127F58(ot, &D_80144E28_courseMapDrawModes[D_801403D0_bufIdx]);
+    AddPrim(ot, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+    AddPrim(ot, &D_80141D58_courseMapSprites[D_801403D0_bufIdx]);
+    AddPrim(ot, &D_80144E28_courseMapDrawModes[D_801403D0_bufIdx]);
 }

@@ -40,10 +40,10 @@ typedef struct Obj {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);

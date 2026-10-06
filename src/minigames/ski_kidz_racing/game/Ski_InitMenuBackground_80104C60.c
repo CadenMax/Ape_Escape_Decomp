@@ -55,17 +55,17 @@ extern s32 D_801383C4_menuBgColors[];
 extern u16 D_8014040C_options;
 extern u16 D_801403F8_raceFlags;
 
-extern void func_80127EB8(DispEnv *, s32, s32, s32, s32);
-extern void func_80127DF8(DrawEnv *, s32, s32, s32, s32);
-extern void func_801280B8(Tile *);
-extern void func_80127FD8(void *, s32);
-extern void func_80128098(Sprt *);
-extern void func_80128008(void *, s32);
-extern u16 func_80127EF8(s32, s32, s32, s32);
-extern void func_80128148(DrMode *, s32, s32, s32, s32);
-extern void func_80125560(Rect *, s32, s32);
-extern void func_801251F4(s32);
-extern void func_801254A0(Rect *, u16 *);
+extern void SetDefDispEnv(DispEnv *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
+extern void SetTile(Tile *);
+extern void SetSemiTrans(void *, s32);
+extern void SetSprt(Sprt *);
+extern void SetShadeTex(void *, s32);
+extern u16 GetTPage(s32, s32, s32, s32);
+extern void SetDrawMode(DrMode *, s32, s32, s32, s32);
+extern void MoveImage(Rect *, s32, s32);
+extern void DrawSync(s32);
+extern void LoadImage(Rect *, u16 *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 void Ski_InitMenuBackground_80104C60(s16 theme) {
@@ -87,15 +87,15 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     s32 g0;
     u32 b0;
 
-    func_80127EB8(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
-    func_80127EB8(&D_80179C58_dispEnvs[1], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80_drawEnvs[0], 0, 0x100, 0x140, 0x100);
-    func_80127DF8(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
+    SetDefDispEnv(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
+    SetDefDispEnv(&D_80179C58_dispEnvs[1], 0, 0x100, 0x140, 0x100);
+    SetDefDrawEnv(&D_80179C80_drawEnvs[0], 0, 0x100, 0x140, 0x100);
+    SetDefDrawEnv(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
     D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
     D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
     for (i = 0; i < 2; i++) {
         t = &D_8016F268_menuBgPanelTiles[i];
-        func_801280B8(t);
+        SetTile(t);
         t2 = &D_80141E10_menuBgEdgeTiles[i];
         t->x0 = 0xC;
         t->w = 0xB8;
@@ -104,8 +104,8 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t->r0 = 0;
         t->g0 = 0;
         t->b0 = 0x60;
-        func_801280B8(t2);
-        func_80127FD8(t2, 1);
+        SetTile(t2);
+        SetSemiTrans(t2, 1);
         s = D_8015EE68_menuBgSprites[i].s;
         t2->x0 = 0xC4;
         t2->w = 6;
@@ -116,9 +116,9 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t2->b0 = 0x20;
         for (y = 0; y < 0x100; y += 0x20) {
             for (x = -0x34; x < 0x140; x += 0x40) {
-                func_80128098(s);
-                func_80127FD8(s, 0);
-                func_80128008(s, 1);
+                SetSprt(s);
+                SetSemiTrans(s, 0);
+                SetShadeTex(s, 1);
                 s->w = 0x40;
                 s->h = 0x20;
                 s->u0 = 0xC0;
@@ -132,7 +132,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
                 }
             }
         }
-        func_80128148(&D_8016F240_menuBgDrawModes[i], 0, 0, func_80127EF8(0, 0, 0x280, 0), 0);
+        SetDrawMode(&D_8016F240_menuBgDrawModes[i], 0, 0, GetTPage(0, 0, 0x280, 0), 0);
     }
     if ((D_8014040C_options & 0x4000) && !(D_801403F8_raceFlags & 0x400)) {
         theme += 2;
@@ -146,8 +146,8 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         r.w = 0x10;
         r.h = 1;
     }
-    func_80125560(&r, 0x230, 0x1E3);
-    func_801251F4(0);
+    MoveImage(&r, 0x230, 0x1E3);
+    DrawSync(0);
     for (i = 0; i < 5; i++) {
         { s32 *tb = D_801383C4_menuBgColors; s32 k = i * 3; c = (ColPair *)&tb[theme * 15 + k]; }
         r0 = c->r0;
@@ -165,7 +165,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         r2.y = 0x1E3;
         r2.w = 0x10;
         r2.h = 1;
-        func_801254A0(&r2, clut);
-        func_801251F4(0);
+        LoadImage(&r2, clut);
+        DrawSync(0);
     }
 }

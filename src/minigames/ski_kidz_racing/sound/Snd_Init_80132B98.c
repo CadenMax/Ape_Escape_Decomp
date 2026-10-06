@@ -17,11 +17,11 @@ extern u16 D_8017DB30_sndVoices[0x18][0x33];
 // SndBank[0x7F] (sound.h), cleared word by word; the struct type changes the index arithmetic
 extern u32 D_8017E4C0_sndBanks[0x7F][3];
 
-extern void func_80129058(void);
-extern void func_80129068(void);
+extern void EnterCriticalSection(void);
+extern void ExitCriticalSection(void);
 extern void Snd_SetDmaCallback_80131E9C(void *arg0);
-extern void *func_80134E04(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_80134E24(void *arg0);
+extern void *OpenEvent(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void EnableEvent(void *arg0);
 extern void Snd_SpinDelay_8012EFB0(s32 arg0);
 extern void Snd_QueueSpuWrite_80133004(void *arg0, s32 arg1, s32 arg2);
 extern s16 Snd_GetDmaBusy_801331F8(void);
@@ -49,12 +49,12 @@ void Snd_Init_80132B98(void) {
     D_8017EB90_spuDelayReg = (void *)0x1F801014;
     D_8017EBB4_spuRegs->xferCtrl = 4;
 
-    func_80129058();
+    EnterCriticalSection();
     Snd_SetDmaCallback_80131E9C((void *)((u8 *)Snd_SetDmaCallback_80131E9C + 0x24));
-    tmp = func_80134E04(0xF0000009, 0x20, 0x2000, 0);
+    tmp = OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     ctl->spuEvent = tmp;
-    func_80134E24(tmp);
-    func_80129068();
+    EnableEvent(tmp);
+    ExitCriticalSection();
 
     *D_8017EB8C_dmaDpcr |= 0xB0000;
     ctl->seVoiceMax = 8;

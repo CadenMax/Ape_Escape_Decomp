@@ -6,9 +6,9 @@
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030200(s16 *, s16 *, s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void VectorNormalSS(s16 *, s16 *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Weapon_Spawn_80059324(s16 *, Zako *, s32, s16 *);
 
@@ -20,11 +20,11 @@ void ZakoAI_Type1B_Shoot_8013DF80(Zako *z) {
 
     phase = z->countdown % 5;
     if (phase == 0) {
-        vel[0] = (D_800EC2A0_player.posX + ((func_8002FC40((D_800EC410_game.frame << 12) / 100) * 400) / 4096)) - z->posX;
-        dz = (func_8002FB70((D_800EC410_game.frame << 12) / 100) * 400) / 4096;
+        vel[0] = (D_800EC2A0_player.posX + ((rcos((D_800EC410_game.frame << 12) / 100) * 400) / 4096)) - z->posX;
+        dz = (rsin((D_800EC410_game.frame << 12) / 100) * 400) / 4096;
         vel[2] = (D_800EC2A0_player.posZ + dz) - z->posZ;
         vel[1] = D_800EC2A0_player.posY - ((u16)z->posY + 0x7D);
-        func_80030200(vel, vel, dz);
+        VectorNormalSS(vel, vel, dz);
         vel[0] = vel[0] / 32;
         vel[1] = vel[1] / 32;
         vel[2] = vel[2] / 32;

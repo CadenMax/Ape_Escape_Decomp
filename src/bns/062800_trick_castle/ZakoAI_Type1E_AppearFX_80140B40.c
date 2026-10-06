@@ -6,7 +6,7 @@ extern u16 D_800AE9D0_rand1;
 extern Game D_800EC410_game;
 extern u8 D_801449E4_appearChunks;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void TrickCastle_AddFx_8013D54C(s32, s32, SVECTOR *, SVECTOR *, s32);
 extern void Effect_GroundImpact_8006B5D0(s32, s32, s32);
@@ -17,7 +17,7 @@ void ZakoAI_Type1E_AppearFX_80140B40(Zako *z) {
     SVECTOR tmp;
     u16 rnd;
 
-    func_800A3820(&tmp, 0, 8);
+    memset(&tmp, 0, 8);
     tmp.vx = z->posX;
     tmp.vy = z->posY;
     rnd = D_800AE9D0_rand1 * 5 + 1;

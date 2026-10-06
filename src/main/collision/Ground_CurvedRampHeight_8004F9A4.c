@@ -42,8 +42,8 @@ typedef struct {
 extern s32 Ground_CurvedRampCentre_8004FE68(Obj *, Pos2 *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 Ground_CurvedRampQuadrant_8004FCAC(Obj *, Pos *, s32, s16 *);
-extern void func_800301BC(Vec *, SVec *);
-extern s32 func_800145F0(s32, s32);
+extern void VectorNormalS(Vec *, SVec *);
+extern s32 ratan2(s32, s32);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
@@ -77,8 +77,8 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
     v.vx = p->x - c.x;
     v.vy = 0;
     v.vz = p->z - c.z;
-    func_800301BC(&v, &sv);
-    a = func_800145F0(sv.vz, sv.vx);
+    VectorNormalS(&v, &sv);
+    a = ratan2(sv.vz, sv.vx);
     if (a < 0) {
         a += 0x1000;
     }
@@ -98,7 +98,7 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
     v.vx = p->z - c.z;
     v.vy = 0;
     v.vz = p->x - c.x;
-    func_800301BC(&v, &sv);
+    VectorNormalS(&v, &sv);
     out[0] = ((((o->sizeY - o->unk26) * sv.vx) / 4096) * 204800) / (r * 628);
     out[1] = ((((o->unk26 - o->sizeY) * sv.vz) / 4096) * 204800) / (r * 628);
     return res;

@@ -15,16 +15,16 @@ extern Player D_800EC2A0_player;
 extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_800E5564_padLeftDir[];
 
-extern s32 func_8002B54C(s32);
-extern s32 func_8002B618(s32, s32, s32);
+extern s32 PadGetState(s32);
+extern s32 PadInfoMode(s32, s32, s32);
 extern void Pad_Setup_80012CA0(s32);
 extern s32 Demo_NextInput_80013120(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Pad_FixRecv_800130D8(PadRecv *);
 extern s32 Pad_StickToDpad_800140D8(s32);
-extern s32 func_80030200(SVECTOR *, void *);
+extern s32 VectorNormalSS(SVECTOR *, void *);
 extern s32 Math_Quadrant_80014160(s32, s32);
-extern void func_800300D0(void *, void *, void *);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern void Pad_StopVibrate_8001422C(s32);
 extern int abs(int);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -69,7 +69,7 @@ void Pad_Update_80013254(s32 mode) {
     s32 db;
     s32 nv;
 
-    switch (func_8002B54C(0)) {
+    switch (PadGetState(0)) {
     case 0:
         Pad_Setup_80012CA0(0);
         break;
@@ -87,7 +87,7 @@ void Pad_Update_80013254(s32 mode) {
     case 6:
         if (D_800E5554_padFlags != 3) {
             Pad_Setup_80012CA0(1);
-        } else if (func_8002B618(0, 1, 0) != 7) {
+        } else if (PadInfoMode(0, 1, 0) != 7) {
             Pad_Setup_80012CA0(0);
         }
         break;
@@ -155,7 +155,7 @@ void Pad_Update_80013254(s32 mode) {
         sv.vx = (s8)D_800E53E0_pad.samples[cur].ub[0];
         sv.vz = (s8)D_800E53E0_pad.samples[cur].ub[1];
         sv.vy = 0;
-        r2 = func_80030200(&sv, &D_800E53E0_pad.rightDir) / 128;
+        r2 = VectorNormalSS(&sv, &D_800E53E0_pad.rightDir) / 128;
         D_800E53E0_pad.rightMag = r2;
         if (D_800E53E0_pad.rightMag < 21) {
             D_800E53E0_pad.rightMag = 0;
@@ -170,7 +170,7 @@ void Pad_Update_80013254(s32 mode) {
         sv.vx = (s8)D_800E53E0_pad.samples[cur].ub[2];
         sv.vz = (s8)D_800E53E0_pad.samples[cur].ub[3];
         sv.vy = 0;
-        r2 = func_80030200(&sv, &D_800E53E0_pad.leftDir) / 128;
+        r2 = VectorNormalSS(&sv, &D_800E53E0_pad.leftDir) / 128;
         D_800E53E0_pad.leftMag = r2;
         if (D_800E53E0_pad.leftMag < 21) {
             D_800E53E0_pad.leftMag = 0;
@@ -309,12 +309,12 @@ void Pad_Update_80013254(s32 mode) {
             break;
         }
         if (mode & 1) {
-            func_800300D0(D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
-            func_800300D0(D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
+            ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
+            ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
             sv.vx = D_800EC2A0_player.dir.vx;
             sv.vy = 0;
             sv.vz = D_800EC2A0_player.dir.vz;
-            func_80030200(&sv, &sv);
+            VectorNormalSS(&sv, &sv);
             D_800E53E0_pad.leftSide = (sv.vx * D_800E53E0_pad.leftWorld.vz - sv.vz * D_800E53E0_pad.leftWorld.vx) / 4096;
             D_800E53E0_pad.leftFwd = (sv.vx * D_800E53E0_pad.leftWorld.vx + sv.vz * D_800E53E0_pad.leftWorld.vz) / 4096;
             if (D_800E53E0_pad.actionStickMode != 0) {

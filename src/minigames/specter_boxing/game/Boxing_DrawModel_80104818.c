@@ -31,10 +31,10 @@ typedef struct {
     s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
 
-extern void func_8011CD18(s32);
-extern void func_8011CCF8(s32, s32);
-extern void func_8011CCA8(void *);
-extern void func_8011CCD8(void *);
+extern void SetGeomScreen(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
 void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
@@ -45,10 +45,10 @@ void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     s16 n;
     s32 bias;
 
-    func_8011CD18(0x800);
-    func_8011CCF8(0xA0, 0x80);
-    func_8011CCA8(mat);
-    func_8011CCD8(mat);
+    SetGeomScreen(0x800);
+    SetGeomOffset(0xA0, 0x80);
+    SetRotMatrix(mat);
+    SetTransMatrix(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
     bias = (s16)depthBias; bias -= 0x800;

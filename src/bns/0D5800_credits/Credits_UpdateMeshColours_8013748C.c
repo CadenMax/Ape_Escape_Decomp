@@ -11,7 +11,7 @@ typedef struct Cell {
 
 extern Cell *D_80138568_mesh;
 extern Game D_800EC410_game;
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 
 void Credits_UpdateMeshColours_8013748C(void) {
     Cell *p;
@@ -59,15 +59,15 @@ void Credits_UpdateMeshColours_8013748C(void) {
     if (D_800EC410_game.frame & 0xFF) {
         v = D_800EC410_game.frame << 5;
         for (i = 0; i < 16; i++) {
-            p[i].col.w += (((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
+            p[i].col.w += (((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
         }
         v = (D_800EC410_game.frame << 5) + 0x555;
         for (i = 0; i < 16; i++) {
-            p[i].col.w += ((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
+            p[i].col.w += ((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
         }
         v = (D_800EC410_game.frame << 5) + 0xAAA;
         for (i = 0; i < 16; i++) {
-            p[i].col.w += ((((func_8002FB70(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
+            p[i].col.w += ((((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
         }
     }
 }

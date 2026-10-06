@@ -11,9 +11,9 @@ extern Player D_800EC2A0_player;
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetBounce_80066F94(void);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 
 s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
@@ -86,15 +86,15 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
         v.vx = c2->posX + c2->moveX - obj->x;
         v.vy = 0;
         v.vz = c2->posZ + c2->moveZ - obj->z;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         push.vx = c2->moveX;
         push.vy = 0;
         push.vz = c2->moveZ;
-        func_80030200(&push, &push);
+        VectorNormalSS(&push, &push);
         push.vx += v.vx;
         push.vy = 0;
         push.vz += v.vz;
-        func_80030200(&push, &push);
+        VectorNormalSS(&push, &push);
         c2->dir.vx = push.vx;
         c2->dir.vz = push.vz;
         Player_SetPush_80066F4C(&push, 0x1E);
@@ -107,7 +107,7 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
             e->state = 0;
             goto check;
         }
-        v.vy = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
+        v.vy = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
         goto step;
     case 2:
         v.vx = 0x1000;
@@ -117,8 +117,8 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
             e->state = 0;
             goto check;
         }
-        v.vx = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
-        v.vz = 0x1000 - e->unk8 * func_8002FB70(e->unkA) / 4096;
+        v.vx = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
+        v.vz = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
     step:
         e->unkA += 0x100;
         if (e->unkA > 0x1000) {

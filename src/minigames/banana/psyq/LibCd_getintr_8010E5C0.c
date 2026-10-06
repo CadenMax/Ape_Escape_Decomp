@@ -21,8 +21,8 @@ extern char D_801009B0_diskErrorStr[];
 extern char D_801009BC_cdComErrorFmt[];
 extern char D_801009D8_cdUnknownIntrStr[];
 extern char D_801009EC_cdUnknownIntrNumFmt[];
-extern void func_8010B550();
-extern void func_8010FD20();
+extern void printf();
+extern void puts();
 
 static inline void cd_memcpy(u8 *dst, volatile u8 *src, s32 n)
 {
@@ -72,9 +72,9 @@ s32 LibCd_getintr_8010E5C0(void)
         D_80117704_cdStatus1 = result[1];
     }
     if (intr == 5 && D_801176FC_cdDebugLevel > 0) {
-        func_8010B550(D_801009B0_diskErrorStr);
+        printf(D_801009B0_diskErrorStr);
         if (D_801176FC_cdDebugLevel > 0) {
-            func_8010B550(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdStatus1);
+            printf(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdStatus1);
         }
     }
     switch (intr) {
@@ -121,8 +121,8 @@ s32 LibCd_getintr_8010E5C0(void)
         cd_memcpy(D_8011A6B0_cdReadyResult, result, 8);
         return 6;
     default:
-        func_8010FD20(D_801009D8_cdUnknownIntrStr);
-        func_8010B550(D_801009EC_cdUnknownIntrNumFmt, intr);
+        puts(D_801009D8_cdUnknownIntrStr);
+        printf(D_801009EC_cdUnknownIntrNumFmt, intr);
         return 0;
     }
 }

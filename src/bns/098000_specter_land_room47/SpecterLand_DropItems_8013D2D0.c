@@ -15,14 +15,14 @@ typedef struct {
     s16 pad;
 } Vec4s;
 
-extern void func_800A3820(void *, int, int);
+extern void memset(void *, int, int);
 extern void Items_Drop_80083B78(int, void *, int, int);
 
 void SpecterLand_DropItems_8013D2D0(Src *src) {
     Vec4s dropPos;
     Vec4s pos;
 
-    func_800A3820(&pos, 0, 8);
+    memset(&pos, 0, 8);
     pos.x = src->x;
     pos.y = src->y - 0x32;
     pos.z = src->z;

@@ -44,7 +44,7 @@ extern Player D_800EC2A0_player;
 
 extern Obj *Projectile_Alloc_80084B98(void);
 extern void Projectile_SetLife_80084C88(Obj *, s32);
-extern void func_80030200(void *, SVECTOR *);
+extern void VectorNormalSS(void *, SVECTOR *);
 extern void Projectile_Set_80084C18(Obj *, void *, SVECTOR *, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -99,7 +99,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
                 e->pos.vy = D_800F4410_gameHi.cameraEyeY + 0x20;
             }
         }
-        func_80030200(dir, &v);
+        VectorNormalSS(dir, &v);
         v.vx = v.vx / 20;
         v.vy = v.vy / 20;
         v.vz = v.vz / 20;

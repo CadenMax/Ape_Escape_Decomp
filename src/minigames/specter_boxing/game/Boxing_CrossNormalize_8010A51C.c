@@ -6,7 +6,7 @@ typedef struct {
 
 extern Vec D_801687A0_crossProduct;
 extern Vec D_801687B0_crossNormal;
-extern void func_8011C638(Vec *, Vec *);
+extern void VectorNormal(Vec *, Vec *);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -20,7 +20,7 @@ Vec Boxing_CrossNormalize_8010A51C(Vec *a, Vec *b) {
         D_801687A0_crossProduct.vz >>= 1;
     }
     if (D_801687A0_crossProduct.vx | D_801687A0_crossProduct.vy | D_801687A0_crossProduct.vz) {
-        func_8011C638(&D_801687A0_crossProduct, &D_801687B0_crossNormal);
+        VectorNormal(&D_801687A0_crossProduct, &D_801687B0_crossNormal);
     } else {
         D_801687B0_crossNormal = D_801687A0_crossProduct;
     }

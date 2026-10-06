@@ -29,7 +29,7 @@ extern u8 D_800E7DC0_projVerts[];
 extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
-extern void func_80030FC0(s16 *, s32);
+extern void RotMatrixYXZ(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void Model_DrawEnvOrLit_80016EDC(u8 *, u8 *, Obj *);
@@ -65,7 +65,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
         o->ry = (o->ry + o->rvy) % 0x1000;
         o->rz = (o->rz + o->rvz) % 0x1000;
         if (Obj_IsOffscreen_80051430(&o->x, 0, 0) == 0) {
-            func_80030FC0(&o->rx, o->boneMats);
+            RotMatrixYXZ(&o->rx, o->boneMats);
             Model_PoseBones_800157A0(o, 3);
             Model_ProjectVerts_80016A80(o);
             Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, o);

@@ -16,7 +16,7 @@ extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
 
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 int abs(int);
 
 // Sub-shapes 0x53 (axis x) / 0x54 (axis z): height on a lying tube of radius size[0|2] with a 0x200-thick wall, +-sqrt((r+-0x100)^2 - d^2), and the slope in D_800AF3CC_groundSlopeX/D_800AF3D0_groundSlopeZ
@@ -37,18 +37,18 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
         if (pos->y < 0) {
             r = box->sizeZ;
             if (r - 0x100 < d) {
-                *height = func_800303E0((r + 0x100) * (r + 0x100) - pos->z * pos->z);
+                *height = SquareRoot0((r + 0x100) * (r + 0x100) - pos->z * pos->z);
             } else {
-                *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->z * pos->z);
+                *height = -SquareRoot0((r - 0x100) * (r - 0x100) - pos->z * pos->z);
             }
         } else {
             r = box->sizeZ;
             if (r + 0x100 < d) {
                 *height = 0;
             } else if (d < r - 0xC0) {
-                *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->z * pos->z);
+                *height = -SquareRoot0((r - 0x100) * (r - 0x100) - pos->z * pos->z);
             } else {
-                *height = -func_800303E0((r + 0x100) * (r + 0x100) - pos->z * pos->z);
+                *height = -SquareRoot0((r + 0x100) * (r + 0x100) - pos->z * pos->z);
             }
         }
         D_800AF3CC_groundSlopeX = 0;
@@ -74,18 +74,18 @@ s32 Ground_LyingTubeHeight_800500F8(s16 shape, Box *box, Pos *pos, s32 *height) 
         if (pos->y < 0) {
             r = box->sizeX;
             if (r - 0x100 < d) {
-                *height = func_800303E0((r + 0x100) * (r + 0x100) - pos->x * pos->x);
+                *height = SquareRoot0((r + 0x100) * (r + 0x100) - pos->x * pos->x);
             } else {
-                *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->x * pos->x);
+                *height = -SquareRoot0((r - 0x100) * (r - 0x100) - pos->x * pos->x);
             }
         } else {
             r = box->sizeX;
             if (r + 0x100 < d) {
                 *height = 0;
             } else if (d < r - 0xC0) {
-                *height = -func_800303E0((r - 0x100) * (r - 0x100) - pos->x * pos->x);
+                *height = -SquareRoot0((r - 0x100) * (r - 0x100) - pos->x * pos->x);
             } else {
-                *height = -func_800303E0((r + 0x100) * (r + 0x100) - pos->x * pos->x);
+                *height = -SquareRoot0((r + 0x100) * (r + 0x100) - pos->x * pos->x);
             }
         }
         D_800AF3D0_groundSlopeZ = 0;

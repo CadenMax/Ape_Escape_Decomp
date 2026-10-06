@@ -17,12 +17,12 @@ extern void Collision_Remove_80072078(VECTOR *);
 extern void Target_Remove_8007CE24(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void TVTower_Boss_DropItem_8013DB04(SVECTOR *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void TVTower_AddAttackShapeFlat_8013D500(TVBossShape **, TVBossDrone *, s32, s16);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern s32 TVTower_DrawActorModel_8013E9C8(TVBossDrone *, VECTOR *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
@@ -108,7 +108,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
                     o->vel.vy = 0;
                     o->vel.vz = o->pos.vz - D_800EC2A0_player.posZ;
-                    func_80030200(&o->vel, &o->vel);
+                    VectorNormalSS(&o->vel, &o->vel);
                     o->vel.vy = -0x20;
                     o->vel.vx >>= 5;
                     o->vel.vz >>= 5;
@@ -126,7 +126,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     o->state = 2;
                 }
             } else {
-                o->pos.vy += func_8002FB70(o->bobAngle) >> 8;
+                o->pos.vy += rsin(o->bobAngle) >> 8;
                 o->bobAngle = (o->bobAngle + 0xE3) % 4096;
             }
             if (o->vel.pad < 2) {
@@ -135,7 +135,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     d.vx = D_800EC2A0_player.posX - o->pos.vx;
                     d.vy = D_800EC2A0_player.posY - o->pos.vy;
                     d.vz = D_800EC2A0_player.posZ - o->pos.vz;
-                    if (func_80030200(&d, &d) > 0x100000 && o->limit == 0xFF) {
+                    if (VectorNormalSS(&d, &d) > 0x100000 && o->limit == 0xFF) {
                         o->limit = 0xF0;
                     }
                     o->vel.vx = (o->vel.vx * 31 >> 5) + (d.vx >> 10);
@@ -149,9 +149,9 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     }
                     break;
                 case 1:
-                    o->pos.vx += func_8002FC40(o->circleAngle) >> 8;
+                    o->pos.vx += rcos(o->circleAngle) >> 8;
                     o->pos.vy += o->vel.vy;
-                    o->pos.vz += func_8002FB70(o->circleAngle) >> 8;
+                    o->pos.vz += rsin(o->circleAngle) >> 8;
                     o->circleAngle = (o->circleAngle + 0x71) % 4096;
                     if (o->vel.pad == 1 || (o->pos.vz < 0xA8C && o->bouncing == 0)) {
                         o->bouncing = 1;
@@ -192,7 +192,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             }
         }
         if (o->hp == 1 && (o->timer & 3) == 0) {
-            func_800A3820(&r2, 0, 8);
+            memset(&r2, 0, 8);
             t = (RAND() >> 8) + 0xFF80;
             r2.vx = o->pos.vx + t;
             r2.vy = o->pos.vy - (RAND() >> 8);
@@ -214,7 +214,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                 c = 0x141E80;
             }
         } else if (o->vel.vx | o->vel.vy | o->vel.vz) {
-            func_80030200(&o->vel, &o->dir);
+            VectorNormalSS(&o->vel, &o->dir);
         }
         TVTower_DrawActorModel_8013E9C8(o, &sc, c, 0);
         Shadow_Draw_8001F624(&o->pos, -0x1010, 0x80, 0);

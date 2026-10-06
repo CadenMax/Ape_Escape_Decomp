@@ -21,7 +21,7 @@ extern s32 ZakoAI_Type28_ShotHitGround_801402B4(ZakoType28Shot *);
 extern void ZakoAI_Type28_DrawShot_80140024(s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 
 void ZakoAI_Type28_UpdateShots_801403C0(void) {
@@ -57,7 +57,7 @@ void ZakoAI_Type28_UpdateShots_801403C0(void) {
             g->dir.vx = p->vx;
             g->dir.vy = p->vy;
             g->dir.vz = p->vz;
-            func_80030200(&g->dir, &g->dir);
+            VectorNormalSS(&g->dir, &g->dir);
             ZakoAI_Type28_DrawShot_80140024(0, 3);
             owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x1E, p->x, p->y, p->z, 1, 0x203);
         }

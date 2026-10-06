@@ -7,7 +7,7 @@ extern s16 D_80135D44_camRotZ;
 extern s16 D_80135D42_camRotY;
 extern s16 D_80135D40_camRot;
 extern u8 D_801360E0_camMatrix[];
-extern void func_8011CF98(s16 *, u8 *);
+extern void RotMatrix(s16 *, u8 *);
 
 void Boxing_ResetCamera_80110324(void) {
     D_80135DE2 = 0;
@@ -16,5 +16,5 @@ void Boxing_ResetCamera_80110324(void) {
     D_80135D44_camRotZ = 0;
     D_80135D42_camRotY = 0;
     D_80135D40_camRot = 0;
-    func_8011CF98(&D_80135D40_camRot, D_801360E0_camMatrix);
+    RotMatrix(&D_80135D40_camRot, D_801360E0_camMatrix);
 }

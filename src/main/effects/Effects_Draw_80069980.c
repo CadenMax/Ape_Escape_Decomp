@@ -38,8 +38,8 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern EffectParticle D_800B99C0_effects[];
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 #define scr (sp.p)
 void Effects_Draw_80069980(void) {
@@ -56,8 +56,8 @@ void Effects_Draw_80069980(void) {
     s16 x0;
     s16 y0;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     i = 99;
     e = D_800B99C0_effects;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

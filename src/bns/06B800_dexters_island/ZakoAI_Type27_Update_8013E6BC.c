@@ -16,7 +16,7 @@ extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void ZakoAI_Type27_Die_8013E620(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
@@ -72,7 +72,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
-        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
+        a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         if (Zako_PopHitResult_8005830C(a, 0) == 6) {
             ZakoAI_Type27_Die_8013E620(a);
@@ -96,7 +96,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
-        a->velY = d + ((func_8002FB70(a->orbitAngle) * 30) >> 12);
+        a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
             if (ABS(a->homeY - a->posY) < 0x14) {

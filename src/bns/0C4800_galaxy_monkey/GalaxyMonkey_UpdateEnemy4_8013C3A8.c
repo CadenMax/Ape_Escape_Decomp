@@ -18,10 +18,10 @@ extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
 extern void Matrix_Identity_8004639C(Scratch *);
-extern void func_80030A50(s32, Scratch *);
-extern void func_80031490(MATRIX *, Scratch *);
-extern void func_800305D0(MATRIX *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixX(s32, Scratch *);
+extern void MulMatrix(MATRIX *, Scratch *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(GalaxyBody *, MATRIX *, MATRIX *);
 
 void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
@@ -44,8 +44,8 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     sc->scale.vz = 0x1000;
     Matrix_FromDirUp_80014AA4(&sc->rot, &sc->scale, &D_800E9D20_boneMats, 0);
     Matrix_Identity_8004639C(sc);
-    func_80030A50(D_800EC410_game.frame * 32, sc);
-    func_80031490(&D_800E9D20_boneMats, sc);
+    RotMatrixX(D_800EC410_game.frame * 32, sc);
+    MulMatrix(&D_800E9D20_boneMats, sc);
     D_800E9D20_boneMats.t[0] = e->posX;
     D_800E9D20_boneMats.t[1] = e->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;
@@ -53,8 +53,8 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
         sc->sv.vx = 0x800;
         sc->sv.vy = 0x800;
         sc->sv.vz = 0x800;
-        func_800305D0(&D_800E9D20_boneMats, &sc->sv);
+        ScaleMatrixL(&D_800E9D20_boneMats, &sc->sv);
     }
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
+    CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
     RoomModel_Project_8001610C(e, &D_800E9D20_boneMats, &D_800E7DC0_projVerts);
 }

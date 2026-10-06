@@ -30,8 +30,8 @@ typedef struct {
     Blink blink[2];
 } Obj;
 
-extern s32 func_8010D960(s32);
-extern s32 func_8010D890(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
     s16 a;
@@ -54,6 +54,6 @@ void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
         }
         o->swing[i].ang = a;
     }
-    o->swing[i].posY = func_8010D960(o->swing[i].ang) * 91 / 4096;
-    o->swing[i].posX = func_8010D890(o->swing[i].ang) * 91 / 4096;
+    o->swing[i].posY = rcos(o->swing[i].ang) * 91 / 4096;
+    o->swing[i].posX = rsin(o->swing[i].ang) * 91 / 4096;
 }

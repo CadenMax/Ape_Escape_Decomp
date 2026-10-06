@@ -7,10 +7,10 @@ extern void Monkey_NodePos_80034F18(s32, VECTOR *);
 extern void Monkey_RestartAnim_800331D0(void);
 extern s32 Vec_DistanceXZV_8003475C(VECTOR *, VECTOR *);
 extern s32 Math_Angle_800349D4(s32, s32);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_800303E0(s32);
-extern void func_800301D0(VECTOR *, VECTOR *);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+extern s32 SquareRoot0(s32);
+extern void VectorNormal(VECTOR *, VECTOR *);
 extern void Monkey_SpawnFootEffect_80038F20(void);
 
 int abs(int);
@@ -69,26 +69,26 @@ void Monkey_SolveJump_800364DC(void) {
         D_800B4DC8_curMonkey->jumpVel.vx = 0;
         D_800B4DC8_curMonkey->jumpVel.vy = -((dy + 0xA8C) << 12) / 30;
     } else {
-        s = func_8002FB70(a);
-        c = func_8002FC40(a);
+        s = rsin(a);
+        c = rcos(a);
         t = ABS(c * dy - s * h);
         if (t == 0) {
             D_800B4DC8_curMonkey->jumpVel.vz = 0;
             D_800B4DC8_curMonkey->jumpVel.vy = 0;
             D_800B4DC8_curMonkey->jumpVel.vx = 0;
         } else {
-            k = func_800303E0((u32)(c * 1080000) / (u32)(t * 100)) * h / 60;
+            k = SquareRoot0((u32)(c * 1080000) / (u32)(t * 100)) * h / 60;
             k = k * 120 / 100;
             D_800B4DC8_curMonkey->jumpVel.vy = 0;
             D_800B4DC8_curMonkey->jumpVel.vx = D_800B4DC8_curMonkey->toDest.vx;
             D_800B4DC8_curMonkey->jumpVel.vz = D_800B4DC8_curMonkey->toDest.vz;
-            func_800301D0(&D_800B4DC8_curMonkey->jumpVel, &D_800B4DC8_curMonkey->jumpVel);
+            VectorNormal(&D_800B4DC8_curMonkey->jumpVel, &D_800B4DC8_curMonkey->jumpVel);
             p = s * s / (c * 100);
             q = (h * 300) * h / t;
             D_800B4DC8_curMonkey->jumpVel.vx *= k;
             D_800B4DC8_curMonkey->jumpVel.vz *= k;
-            D_800B4DC8_curMonkey->jumpVel.vy = -(func_800303E0(p * q) << 12);
-            D_800B4DC8_curMonkey->actionLen = func_800303E0(t * 100 / (c * 300)) * 110 / 100;
+            D_800B4DC8_curMonkey->jumpVel.vy = -(SquareRoot0(p * q) << 12);
+            D_800B4DC8_curMonkey->actionLen = SquareRoot0(t * 100 / (c * 300)) * 110 / 100;
         }
     }
     Monkey_SpawnFootEffect_80038F20();

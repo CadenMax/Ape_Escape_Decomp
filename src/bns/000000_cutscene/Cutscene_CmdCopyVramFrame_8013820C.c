@@ -26,7 +26,7 @@ typedef struct {
 } Arg;
 
 extern Game D_800EC410_game;
-extern void func_8002B3A0(u8 *, Rect *, s32, s32);
+extern void SetDrawMove(u8 *, Rect *, s32, s32);
 
 void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
     Rect r;
@@ -42,7 +42,7 @@ void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
     D_800EC410_game.prim = prim;
     pos = *(Pos *)&r;
     r.x += r.w * d;
-    func_8002B3A0(prim, &r, pos.x, pos.y);
+    SetDrawMove(prim, &r, pos.x, pos.y);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);

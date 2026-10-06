@@ -49,9 +49,9 @@ extern void (*D_800B048C_playerActions[])(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_PlaySE_800689CC(s32);
 extern Eff *Collision_AllocShape_80072280(void);
-extern void func_800300D0(MATRIX *, void *, void *);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern void ApplyMatrixSV(MATRIX *, void *, void *);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Gadget_SpawnHitSpheres_8007C4C8(void *, s32, s32, s32);
 
@@ -105,16 +105,16 @@ loop:
                     sv.vx = q->x * 8;
                     sv.vy = q->y * 8;
                     sv.vz = q->z * 8;
-                    func_800300D0(m, &sv, &sv);
+                    ApplyMatrixSV(m, &sv, &sv);
                     o->x = pl->posX + sv.vx;
                     o->y = pl->posY + sv.vy;
                     o->z = pl->posZ + sv.vz;
                     o->radius = q->radius * 8;
-                    s = func_8002FB70(q->yaw << 4);
-                    sv.vx = s * func_8002FC40(q->pitch << 4) / 4096;
-                    sv.vy = func_8002FB70(q->pitch << 4);
-                    sv.vz = -func_8002FC40(q->yaw << 4) * func_8002FC40(q->pitch << 4) / 4096;
-                    func_800300D0(m, &sv, &o->unk18);
+                    s = rsin(q->yaw << 4);
+                    sv.vx = s * rcos(q->pitch << 4) / 4096;
+                    sv.vy = rsin(q->pitch << 4);
+                    sv.vz = -rcos(q->yaw << 4) * rcos(q->pitch << 4) / 4096;
+                    ApplyMatrixSV(m, &sv, &o->unk18);
                     o->unk24 = q->unk8;
                     o->flags = q->flags;
                     Collision_Set_80071EA4(6, o, pl);
@@ -130,7 +130,7 @@ loop:
                         sv.vx = q3->x * 8;
                         sv.vy = q3->y * 8;
                         sv.vz = q3->z * 8;
-                        func_800300D0(m3, &sv, &sv);
+                        ApplyMatrixSV(m3, &sv, &sv);
                         o3->x = pl->posX + sv.vx;
                         o3->y = pl->posY + sv.vy;
                         o3->z = pl->posZ + sv.vz;
@@ -164,10 +164,10 @@ loop:
                 break;
             case 6:
                 q6 = (Payload *)(script + off);
-                s = func_8002FB70(q6->yaw << 4);
-                sv.vx = s * func_8002FC40(q6->pitch << 4) / 4096;
-                sv.vy = func_8002FB70(q6->pitch << 4);
-                sv.vz = -func_8002FC40(q6->yaw << 4) * func_8002FC40(q6->pitch << 4) / 4096;
+                s = rsin(q6->yaw << 4);
+                sv.vx = s * rcos(q6->pitch << 4) / 4096;
+                sv.vy = rsin(q6->pitch << 4);
+                sv.vz = -rcos(q6->yaw << 4) * rcos(q6->pitch << 4) / 4096;
                 Gadget_SpawnHitSpheres_8007C4C8(&sv, q6->radius * 8, q6->unk8, q6->flags);
                 break;
             }

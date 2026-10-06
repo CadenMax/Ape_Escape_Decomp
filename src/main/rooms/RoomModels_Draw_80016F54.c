@@ -33,8 +33,8 @@ extern MATRIX D_800EC090;
 extern St4410 D_800F4410_gameHi;
 extern u16 D_800EC084_fogScale;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern s32 Room_AreaMaskAt_8004628C(s32, s32, s32, s32);
 extern void RoomModel_ProjectTurned_800162B4(RoomModel *, void *);
 extern void RoomModel_ProjectMorph_800168E8(RoomModel *, void *);
@@ -43,7 +43,7 @@ extern void RoomModel_Draw_80017F1C(void *, void *, RoomModel *, s32);
 extern void Model_DrawFlags7_8001A434(void *, void *, RoomModel *);
 extern void RoomModel_Project_8001610C(RoomModel *, MATRIX *, void *);
 extern void Effect_SpawnSmoke_8006D5A8(void *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 void RoomModels_Draw_80016F54(void) {
     u8 *base;
@@ -63,8 +63,8 @@ void RoomModels_Draw_80016F54(void) {
 
     base = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     far = D_800EC060_roomGrid.unk2C;
-    func_8002FB20((MATRIX *)(D_800E7DC0_projVerts - 0x110));
-    func_8002FB50((MATRIX *)(D_800E7DC0_projVerts - 0x110));
+    SetRotMatrix((MATRIX *)(D_800E7DC0_projVerts - 0x110));
+    SetTransMatrix((MATRIX *)(D_800E7DC0_projVerts - 0x110));
     {
     Scratch *sc = (Scratch *)0x1F800000;
     sc->unk3C6 = 0;
@@ -107,7 +107,7 @@ void RoomModels_Draw_80016F54(void) {
                 RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
                 Model_DrawFlags7_8001A434(base + 0x3FFC, cam45, &D_800B4E24_roomModels[i]);
                 // same address as &D_800E7980_viewMatrix; the other symbol keeps this %hi local (built in a0)
-                func_8002FB50((MATRIX *)(D_800E7DC0_projVerts - 0x110));
+                SetTransMatrix((MATRIX *)(D_800E7DC0_projVerts - 0x110));
                 i--;
                 if (i < 0) {
                     break;
@@ -297,7 +297,7 @@ void RoomModels_Draw_80016F54(void) {
                         sc->m.t[0] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                         sc->m.t[1] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posY;
                         sc->m.t[2] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
-                        func_8002FF70(&D_800E7980_viewMatrix, pv, pv);
+                        CompMatrix(&D_800E7980_viewMatrix, pv, pv);
                         if ((w & 0x102000) == 0x100000) {
                             RoomModel_StepFrame_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
                         }
@@ -308,8 +308,8 @@ void RoomModels_Draw_80016F54(void) {
                         }
                         RoomModel_Project_8001610C((RoomModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
                         RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
-                        func_8002FB20(vm);
-                        func_8002FB50(vm);
+                        SetRotMatrix(vm);
+                        SetTransMatrix(vm);
                     }
                 }
                 }

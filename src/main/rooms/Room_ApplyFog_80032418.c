@@ -9,7 +9,7 @@ typedef struct {
     u16 field3C6;
 } StructRegs;
 
-extern void func_80031650(u8 arg0, u8 arg1, u8 arg2);
+extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
 
 // Applies the room fog: SetFarColor with D_800EC060_roomGrid +0x1C..+0x1E and copies fog scale/start +0x24/+0x28 into scratchpad +0x3C0/+0x3C2 (clut offset +0x3C4 and +0x3C6 zeroed). Callers: Room_Enter, Title_Main, MemCard_Init, MonkeyBook_Init.
 void Room_ApplyFog_80032418(void) {
@@ -17,7 +17,7 @@ void Room_ApplyFog_80032418(void) {
     u16 start;
     StructRegs *regs = (StructRegs *)0x1F800000;
 
-    func_80031650(D_800EC060_roomGrid.fogColour.r, D_800EC060_roomGrid.fogColour.g, D_800EC060_roomGrid.fogColour.b);
+    SetFarColor(D_800EC060_roomGrid.fogColour.r, D_800EC060_roomGrid.fogColour.g, D_800EC060_roomGrid.fogColour.b);
     scale = D_800EC060_roomGrid.fogScale;
     start = D_800EC060_roomGrid.fogStart;
     regs->field3C6 = 0;

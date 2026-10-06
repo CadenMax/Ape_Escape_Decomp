@@ -45,12 +45,12 @@ extern u16 D_800AE9D2_rand2;
 extern u16 D_8013C800_glowCluts[];
 
 extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_800315F0(void);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 ReadGeomScreen(void);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     MATRIX m;
@@ -82,14 +82,14 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     s32 xy3;
 
     Cutscene_BuildMatrix_801396E4(&m, args, 1);
-    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
-    func_8002FB20(&m);
-    func_8002FB50(&m);
-    fp = func_800315F0();
+    CompMatrix(&D_800E7980_viewMatrix, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    fp = ReadGeomScreen();
     ang = (D_800EC410_game.frame & 0xF) << 8;
     sp = (Scratch *)0x1F800000;
-    sp->c8 = (func_8002FC40(ang) * 48) >> 12;
-    sp->cC = (func_8002FB70(ang) * 48) >> 12;
+    sp->c8 = (rcos(ang) * 48) >> 12;
+    sp->cC = (rsin(ang) * 48) >> 12;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     s = *args;
     p = (PolyFT4 *)D_800EC410_game.prim;

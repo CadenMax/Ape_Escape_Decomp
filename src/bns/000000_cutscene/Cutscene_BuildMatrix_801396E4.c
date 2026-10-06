@@ -17,24 +17,24 @@ typedef struct Vec3s32 {
     s32 z;
 } Vec3s32;
 
-extern void func_8002FCE0(s16 *, Unk801396E4 *);
-extern void func_80030E80(Unk801396E4 *, Vec3s32 *);
+extern void RotMatrixZYX(s16 *, Unk801396E4 *);
+extern void ScaleMatrix(Unk801396E4 *, Vec3s32 *);
 
 void Cutscene_BuildMatrix_801396E4(Unk801396E4 *mtx, s16 *key, s32 mode) {
     Vec3s32 vec;
 
     if (mode == 1) {
-        func_8002FCE0(&key[6], mtx);
+        RotMatrixZYX(&key[6], mtx);
         vec.x = key[0];
         vec.y = key[1];
         vec.z = key[2];
-        func_80030E80(mtx, &vec);
+        ScaleMatrix(mtx, &vec);
         mtx->tx = key[3];
         mtx->ty = key[4];
         mtx->tz = key[5];
         return;
     }
-    func_8002FCE0(&key[3], mtx);
+    RotMatrixZYX(&key[3], mtx);
     mtx->tx = key[0];
     mtx->ty = key[1];
     mtx->tz = key[2];

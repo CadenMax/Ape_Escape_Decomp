@@ -12,8 +12,8 @@ extern u16 D_800AE9D2_rand2;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Zako_SpawnType_80056BE4(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Player_WithinXZ_80057114(s32, s32, s16);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 void Zako_Generator3_80057CD0(void) {
     s32 pos[3];
@@ -58,8 +58,8 @@ void Zako_Generator3_80057CD0(void) {
             } else {
                 dist = (s16) z->searchRadius / 2;
             }
-            pos[0] = (s16) cx + ((func_8002FB70(angle) * (s16) dist) >> 12);
-            pos[2] = (s16) cz + ((func_8002FC40(angle) * (s16) dist) >> 12);
+            pos[0] = (s16) cx + ((rsin(angle) * (s16) dist) >> 12);
+            pos[2] = (s16) cz + ((rcos(angle) * (s16) dist) >> 12);
             pos[1] = Ground_GetHeight_80043420(pos[0], z->homeY, pos[2]);
             z->groundY = pos[1];
             z->flags.w |= 0x100;

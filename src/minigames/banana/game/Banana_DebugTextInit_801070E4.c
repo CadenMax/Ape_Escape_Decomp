@@ -46,8 +46,8 @@ typedef struct {
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3f))
 
-extern void func_8010D830(void *, s32);
-extern void func_8010D860(void *, s32);
+extern void SetSemiTrans(void *, s32);
+extern void SetShadeTex(void *, s32);
 
 void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
     s32 i, j;
@@ -67,8 +67,8 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
         f = (F4 *)((u8 *)o + i * sizeof(F4) + 0x5000);
         { s32 c = 0x28; setlen(f, 5); setcode(f, c); }
 
-        func_8010D830(&o->bg[i], 1);
-        func_8010D860(&o->bg[i], 0);
+        SetSemiTrans(&o->bg[i], 1);
+        SetShadeTex(&o->bg[i], 0);
         f->r0 = 0;
         f->g0 = 0;
         f->b0 = 0;
@@ -88,8 +88,8 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
             q = (FT4 *)(i * sizeof(FT4) + (s32)&o->rows[j]);
             setlen(q, 9);
             setcode(q, 0x2C);
-            func_8010D830(q, 0);
-            func_8010D860(q, 0);
+            SetSemiTrans(q, 0);
+            SetShadeTex(q, 0);
             q->r0 = 0x80;
             q->g0 = 0x80;
             q->b0 = 0x80;

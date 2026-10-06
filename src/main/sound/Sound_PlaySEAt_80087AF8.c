@@ -27,7 +27,7 @@ extern s32 Sound_CalcPosVolume_80087D64(Vec16_3 *, s32, Struct80087AF8 *);
 extern s32 Sound_PlayedThisFrame_80088680(s16);
 extern s32 Sound_MarkPlayedThisFrame_800886D4(s32, s16, Struct80087AF8 *);
 extern s16 Snd_PlaySEEx_800A3298(s16, s16, s16, s16, s32, s32);
-extern void func_800A3800(u8 *, s32, s16, s16);
+extern void printf(u8 *, s32, s16, s16);
 
 // Positional Sound_PlaySE: plays sound `se` only if position `pos` is within
 // hearing range (Sound_CalcPosVolume_80087D64, range 0x2000), with the volume / pan that gives.
@@ -56,7 +56,7 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
         handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, vol.volL, vol.volR, 0x1000);
         p->handle = handle;
         if (handle < 0) {
-            func_800A3800(D_800A630C_strSndErrorOn, se, p->prog, p->key);
+            printf(D_800A630C_strSndErrorOn, se, p->prog, p->key);
         }
     }
     return 0;

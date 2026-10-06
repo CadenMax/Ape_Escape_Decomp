@@ -2,7 +2,7 @@
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern void func_80028BD8(u32 *ot, s32 n);
+extern void ClearOTagR(u32 *ot, s32 n);
 
 void Gfx_SwapBuffers_8005DF78(void) {
     DrawBuffer *buf;
@@ -14,6 +14,6 @@ void Gfx_SwapBuffers_8005DF78(void) {
     D_800EC410_game.prim = buf->primBase;
     D_800EC410_game.ot = buf->ot;
     buf->otTerm = 0xFFFFFF;
-    func_80028BD8(buf->ot, 0x1000);
+    ClearOTagR(buf->ot, 0x1000);
     buf->ot[0] = (buf->ot[0] & 0xFF000000) | ((u32)&buf->otTerm & 0xFFFFFF);
 }

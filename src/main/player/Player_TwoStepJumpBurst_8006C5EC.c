@@ -11,7 +11,7 @@ typedef struct Vec8 {
 extern Player D_800EC2A0_player;
 extern u8 D_800B1F54_twoStepJumpRing[];
 
-extern void func_800A3820(void *a0, s32 a1, s32 a2);
+extern void memset(void *a0, s32 a1, s32 a2);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
@@ -22,12 +22,12 @@ void Player_TwoStepJumpBurst_8006C5EC(void) {
     Vec8 move;
     s32 i;
 
-    func_800A3820(&sp20, 0, 8);
+    memset(&sp20, 0, 8);
     sp20.vx = D_800EC2A0_player.posX;
     sp20.vy = D_800EC2A0_player.posY - 0x50;
     sp20.vz = D_800EC2A0_player.posZ;
     pos = sp20;
-    func_800A3820(&move, 0, 8);
+    memset(&move, 0, 8);
     move.vx = D_800EC2A0_player.moveX;
     move.vy = D_800EC2A0_player.moveY;
     move.vz = D_800EC2A0_player.moveZ;

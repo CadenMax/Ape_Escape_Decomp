@@ -26,7 +26,7 @@ extern u8 D_800EC3F0_cameraRot[];
 
 extern void Camera_SetGeomScreen_80046DA0(s32);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void func_800A3800(s32 *, s32 *);
+extern void printf(s32 *, s32 *);
 extern u8 *Mem_BumpAlloc_8008C298(s32);
 extern s32 Camera_Create_80047204(s32, void *);
 extern void Camera_SetScript_8004BAF8(s32, s32, s32, s32);
@@ -136,7 +136,7 @@ void Camera_InitRoom_80047774(void) {
             do { lk = l->name; } while (0);
             if (ek[0] != lk[0] || ek[1] != lk[1] || ek[2] != lk[2] || ek[3] != lk[3] ||
                 ek[4] != lk[4] || ek[5] != lk[5] || ek[6] != lk[6] || ek[7] != lk[7]) {
-                do { do { if (j == *cnt - 1) { do { func_800A3800(&D_800A4DA0_strCameraNameError, ek); } while (0); } } while (0); } while (0);
+                do { do { if (j == *cnt - 1) { do { printf(&D_800A4DA0_strCameraNameError, ek); } while (0); } } while (0); } while (0);
             } else {
                 do { do { e->script = j; e->flags = l->flags; } while (0); } while (0);
                 continue;

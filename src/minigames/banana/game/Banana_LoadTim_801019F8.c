@@ -12,8 +12,8 @@ typedef struct {
     u32 *paddr;
 } TimImage;
 
-extern s32 func_8010BF10(u32 *);
-extern s32 func_8010BF20(TimImage *);
+extern s32 OpenTIM(u32 *);
+extern s32 ReadTIM(TimImage *);
 extern void LoadImage_80108B18(Rect *, u32 *);
 extern void DrawSync_8010886C(s32);
 
@@ -29,7 +29,7 @@ s32 Banana_LoadTim_801019F8(tim, px, py, cx, cy, out)
     s32 mul = 1;
     s32 mode;
 
-    if (func_8010BF10(tim) == 0 && func_8010BF20(&img) != 0) {
+    if (OpenTIM(tim) == 0 && ReadTIM(&img) != 0) {
         if (img.caddr != 0) {
             img.crect->x = cx;
             img.crect->y = cy;

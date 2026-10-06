@@ -6,9 +6,9 @@ extern s32 D_8013C784_textCount;
 extern CutTextEntry *D_8013C7C8_textEntries;
 extern CutRect D_8013C770_textClutRect;
 extern u16 D_8013C788_savedTextClut[];
-extern void func_800289F8(CutRect *, u16 *);
-extern void func_80028998(CutRect *, u16 *);
-extern void func_800286EC(s32);
+extern void StoreImage(CutRect *, u16 *);
+extern void LoadImage(CutRect *, u16 *);
+extern void DrawSync(s32);
 
 void Cutscene_LoadText_8013A910(s32 *data) {
     CutRect r;
@@ -33,7 +33,7 @@ void Cutscene_LoadText_8013A910(s32 *data) {
         D_8013C7C8_textEntries[i].count = cnt;
     }
     r = D_8013C770_textClutRect;
-    func_800289F8(&r, D_8013C788_savedTextClut);
+    StoreImage(&r, D_8013C788_savedTextClut);
     for (i = 0; i < 32; i++) {
         if (i == 0 || i == 4 || i == 8 || i == 12 || i == 16 || i == 17 || i == 18 || i == 19) {
             clut[i] = 0;
@@ -41,6 +41,6 @@ void Cutscene_LoadText_8013A910(s32 *data) {
             clut[i] = 0x421;
         }
     }
-    func_80028998(&r, clut);
-    func_800286EC(0);
+    LoadImage(&r, clut);
+    DrawSync(0);
 }

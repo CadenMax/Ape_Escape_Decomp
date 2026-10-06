@@ -24,7 +24,7 @@ extern s16 D_800B21A8_segmentObj;
 extern s16 D_800B21A6_collisionHitShape;
 extern s16 D_800EC2F8_playerFloorObj;
 extern void Player_SetSegment_80066EEC(StructA *arg0, s16 *arg1);
-extern s32 func_800303E0(s32 arg0);
+extern s32 SquareRoot0(s32 arg0);
 
 s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
     s32 *out = (s32 *)0x1F800124;
@@ -98,9 +98,9 @@ s32 Collision_ShapeSegment_80076EE0(StructA *seg, StructB *body) {
             out[0] = (cz + cx - (D_800B2194_collisionPos[2] - D_800B2194_collisionPos[0])) / 2;
             out[1] = (cz + cx + (D_800B2194_collisionPos[2] - D_800B2194_collisionPos[0])) / 2;
         }
-        dist[0] = func_800303E0((D_800B2194_collisionPos[2] - out[1]) * (D_800B2194_collisionPos[2] - out[1]) +
+        dist[0] = SquareRoot0((D_800B2194_collisionPos[2] - out[1]) * (D_800B2194_collisionPos[2] - out[1]) +
                                 (D_800B2194_collisionPos[0] - out[0]) * (D_800B2194_collisionPos[0] - out[0]));
-        dist[1] = func_800303E0((cz - out[1]) * (cz - out[1]) + (cx - out[0]) * (cx - out[0]));
+        dist[1] = SquareRoot0((cz - out[1]) * (cz - out[1]) + (cx - out[0]) * (cx - out[0]));
         if (dist[0] > 0x40) {
             return 0;
         }

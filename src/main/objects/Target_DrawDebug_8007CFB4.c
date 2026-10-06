@@ -25,9 +25,9 @@ extern PolyF3x *D_800EC414_gamePrim;
 extern void *D_800F52B0_targets[32];
 extern u8 D_800E7980_viewMatrix[];
 
-extern void func_8002FB20(void *);
-extern void func_8002FB50(void *);
-extern void func_80031350(void *, DVECTOR *, DVECTOR *, DVECTOR *);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 
 void Target_DrawDebug_8007CFB4(void) {
     DVECTOR scr[2];
@@ -39,11 +39,11 @@ void Target_DrawDebug_8007CFB4(void) {
     s32 y;
 
     poly = D_800EC410_game.prim;
-    func_8002FB20(D_800E7980_viewMatrix);
-    func_8002FB50(D_800E7980_viewMatrix);
+    SetRotMatrix(D_800E7980_viewMatrix);
+    SetTransMatrix(D_800E7980_viewMatrix);
     for (i = 0; i < 0x20; i++) {
         if (D_800F52B0_targets[i] != 0) {
-            func_80031350(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
+            RotTransPers(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
             poly->len = 4;
             poly->code = 0x20;
             poly->r0 = 0xFF;

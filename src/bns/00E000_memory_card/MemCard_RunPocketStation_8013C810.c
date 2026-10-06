@@ -2,7 +2,7 @@
 #include "game.h"
 
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028370(int);
+extern void ResetGraph(int);
 extern void MemCard_PocketGetStats_8013C908(void);
 extern void MemCard_PocketRunDownload_8013C974(void);
 extern void MemCard_PocketRunTransfer_8013CB50(void);
@@ -16,7 +16,7 @@ extern Game D_800EC410_game;
 
 s32 MemCard_RunPocketStation_8013C810(void) {
     Gfx_InitBuffers_8005D00C();
-    func_80028370(1);
+    ResetGraph(1);
     D_8013AF7E_state = 0xE;
     D_8013F2B0_pocketScreen = 0;
     D_8013F2B4_notPocketStation = 1;

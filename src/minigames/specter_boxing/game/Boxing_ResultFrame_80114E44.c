@@ -10,7 +10,7 @@ extern u8 *D_80135D50_hudOt;
 extern s16 D_80135E4A_notPaused;
 extern Boxer D_80146380_boxers[];
 extern void Boxing_BeginFrame_801135E8(s32);
-extern void func_80119B08(u8 *, s32);
+extern void ClearOTag(u8 *, s32);
 extern void Boxing_UpdateBoxer_80108468(Boxer *);
 extern void Boxing_StepAnimScript_8010A02C(Boxer *);
 extern void Boxing_UpdateParticles_80110394(void);
@@ -18,16 +18,16 @@ extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
 extern void Boxing_DrawScene_801027E0(s32, s32);
-extern void func_80104D08(s32);
+extern void SsUtVibrateOff(s32);
 extern void Boxing_DrawHud_80103A20(s32);
-extern void func_8011C408(u8 *, u8 *, u8 *);
+extern void AddPrims(u8 *, u8 *, u8 *);
 
 s32 Boxing_ResultFrame_80114E44(void) {
     s16 i;
 
     Boxing_BeginFrame_801135E8(1);
-    func_80119B08(D_80135D90_curOt, 0x400);
-    func_80119B08(D_80135D94_curOt2, 0x400);
+    ClearOTag(D_80135D90_curOt, 0x400);
+    ClearOTag(D_80135D94_curOt2, 0x400);
     D_80135D08_gameFlags &= 0xDFFF;
     D_80135D00_frameCount++;
     D_80135D1A_sceneTimer++;
@@ -44,8 +44,8 @@ s32 Boxing_ResultFrame_80114E44(void) {
     Boxing_UpdateCrowdNoise_8010D8FC();
     Boxing_CameraOrbit_8010BC14();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 2);
-    func_80104D08(D_80135E4A_notPaused);
+    SsUtVibrateOff(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
-    func_8011C408(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
+    AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
     return 0;
 }

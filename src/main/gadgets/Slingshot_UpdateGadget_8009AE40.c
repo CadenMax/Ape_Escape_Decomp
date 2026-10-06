@@ -52,8 +52,8 @@ extern void Slingshot_UpdateLockOn_8007A38C(void);
 extern void Slingshot_ClearLockOns_8007A364(void);
 extern void Model_ProjectRigid_800161E0(void *, void *, void *);
 extern void Model_Draw_80017CF4(void *, void *, void *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 void Slingshot_UpdateGadget_8009AE40(void) {
     s32 one;
@@ -80,8 +80,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     }
     Model_ProjectRigid_800161E0(&D_800EC150_slingshotModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150_slingshotModel);
-    func_8002FB20(&D_800F49D0_gadgetPoseMat[0]);
-    func_8002FB50(&D_800F49D0_gadgetPoseMat[0]);
+    SetRotMatrix(&D_800F49D0_gadgetPoseMat[0]);
+    SetTransMatrix(&D_800F49D0_gadgetPoseMat[0]);
     gte_ldv0(D_800EC150_slingshotModel.verts + 8);
     gte_rtv0tr();
     gte_ReadIR1(ax);
@@ -110,8 +110,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         case 0x83:
         case 0x85:
         case 0x86:
-            func_8002FB20(&D_800F49D0_gadgetPoseMat[1]);
-            func_8002FB50(&D_800F49D0_gadgetPoseMat[1]);
+            SetRotMatrix(&D_800F49D0_gadgetPoseMat[1]);
+            SetTransMatrix(&D_800F49D0_gadgetPoseMat[1]);
             gte_ldv0(D_800EC2A0_player.verts + 0xA28);
             gte_rtv0tr();
             gte_ReadIR1(a);
@@ -129,8 +129,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         }
         D_800F5204_slingPouchSet = 1;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     p = (LineG3 *)D_800EC410_game.prim;
     gte_ldv3(&D_800F51EC_slingForkR, &D_800F51F4_slingPouch, &D_800F51E4);
     gte_rtpt();

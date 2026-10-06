@@ -13,7 +13,7 @@ typedef struct Deb {
     s16 spinX;                          // added to rotX each frame (mod 4096)
     s16 spinY;                          // added to rotY each frame
     s16 spinZ;                          // added to rotZ each frame
-    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for func_80030FC0)
+    s16 rotX;                           // rotation angles (&rotX is the SVECTOR for RotMatrixYXZ)
     s16 rotY;                           // rotY
     s16 rotZ;                           // rotZ
     u8 owner;                           // the bursting zako's slot (Zako.slot); no reader found

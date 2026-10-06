@@ -20,7 +20,7 @@ typedef struct Deb {
     s16 rvx;                            // 0x76 added to rx per frame (mod 0x1000)
     s16 rvy;                            // 0x78
     s16 rvz;                            // 0x7A
-    s16 rx;                             // 0x7C rotation angles (func_80030FC0)
+    s16 rx;                             // 0x7C rotation angles (RotMatrixYXZ)
     s16 ry;                             // 0x7E
     s16 rz;                             // 0x80
     s16 active;                         // 0x82 nonzero = moved and drawn; UpdateDebris clears it when the piece falls below the zako's homeY

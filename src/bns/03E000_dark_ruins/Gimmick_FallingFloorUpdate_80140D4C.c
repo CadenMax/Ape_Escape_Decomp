@@ -23,7 +23,7 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 
 extern s32 Gimmick_FallingFloorMonkeyOn_80141034(RoomObj *);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
@@ -92,7 +92,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
-        d = func_800303E0(dx * dx + dy * dy + dz * dz);
+        d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->resetDist < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;

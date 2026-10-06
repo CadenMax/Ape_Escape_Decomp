@@ -17,7 +17,7 @@ typedef struct {
     s8 phase;                   // 0x85EB "PHASE" (printed as 5 - phase)
 } Obj;
 
-extern void func_80107910(char *, char *, ...);
+extern void sprintf(char *, char *, ...);
 extern void Banana_DebugTextPrint_80107338(void *, s32, s32, s32, char *, s32);
 extern char D_801000DC_elapsedFmt[];
 extern char D_801000E8_loopFmt[];
@@ -36,28 +36,28 @@ extern char D_80118CE8_ngStr[];
 void Banana_GameDrawDebug_80106298(Obj *o, s32 disp) {
     char buf[32];
 
-    func_80107910(buf, D_801000DC_elapsedFmt, o->elapsed);
+    sprintf(buf, D_801000DC_elapsedFmt, o->elapsed);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 8, 2, buf, 0);
-    func_80107910(buf, D_801000E8_loopFmt, o->loop + 1);
+    sprintf(buf, D_801000E8_loopFmt, o->loop + 1);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 11, 3, buf, 0);
-    func_80107910(buf, D_801000F4_levelFmt, o->level + 1);
+    sprintf(buf, D_801000F4_levelFmt, o->level + 1);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 10, 4, buf, 0);
-    func_80107910(buf, D_80100100_phaseFmt, 5 - o->phase);
+    sprintf(buf, D_80100100_phaseFmt, 5 - o->phase);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 10, 5, buf, 0);
-    func_80107910(buf, D_8010010C_spanFmt, o->span);
+    sprintf(buf, D_8010010C_spanFmt, o->span);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 11, 6, buf, 0);
-    func_80107910(buf, D_80100118_timingFmt, o->timing);
+    sprintf(buf, D_80100118_timingFmt, o->timing);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 9, 7, buf, 0);
-    func_80107910(buf, D_80100124_leftMoveFmt, (o->match[0] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100124_leftMoveFmt, (o->match[0] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 22, 2, buf, 0);
-    func_80107910(buf, D_80100134_posFmt, (o->match[0] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100134_posFmt, (o->match[0] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 29, 3, buf, 0);
-    func_80107910(buf, D_80100140_rightMoveFmt, (o->match[1] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100140_rightMoveFmt, (o->match[1] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 22, 4, buf, 0);
-    func_80107910(buf, D_80100134_posFmt, (o->match[1] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100134_posFmt, (o->match[1] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 29, 5, buf, 0);
-    func_80107910(buf, D_80100150_pointLastFmt, o->pointLast);
+    sprintf(buf, D_80100150_pointLastFmt, o->pointLast);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 22, 7, buf, 0);
-    func_80107910(buf, D_80100164_sumFmt, o->sum);
+    sprintf(buf, D_80100164_sumFmt, o->sum);
     Banana_DebugTextPrint_80107338((u8 *)o + 0x924, disp, 29, 8, buf, 0);
 }

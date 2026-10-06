@@ -57,7 +57,7 @@ extern s16 D_8014039E_geomScreen;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
 extern u8 *D_801403A4_curOt;
-extern void func_80127F58(u8 *, void *);
+extern void AddPrim(u8 *, void *);
 
 void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
     SVECTOR v[4];
@@ -152,7 +152,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pk->uv2 = uv + 0x2000;
                 pk->uv3 = uv + 0x2020;
                 pk->len = 0xC;
-                func_80127F58(t - zz * 4, pk);
+                AddPrim(t - zz * 4, pk);
             }
             e++;
             i += 4;
@@ -189,7 +189,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->uv2 = 0xC8;
             pt->code = 0x34;
             pt->len = 9;
-            func_80127F58(t - e[1].z * 4, pt);
+            AddPrim(t - e[1].z * 4, pt);
         }
     }
     if (left > 0 || right > 0) {
@@ -221,7 +221,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->uv2 = 0x4088;
             pt->code = 0x34;
             pt->len = 9;
-            func_80127F58(t - e[3].z * 4, pt);
+            AddPrim(t - e[3].z * 4, pt);
         }
     }
 }

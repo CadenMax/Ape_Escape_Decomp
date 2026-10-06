@@ -17,9 +17,9 @@ typedef struct {
 } Tile;
 
 extern Game D_800EC410_game;
-extern void func_8002B400(void *, s32);
+extern void SetDrawStp(void *, s32);
 // Full-screen black tile at the back of the ordering table, plus a draw-mode
-// packet from main's func_8002B400.
+// packet from main's SetDrawStp.
 void Briefing_DrawBlackBackground_80139748(void) {
     Tile *p = (Tile *)D_800EC410_game.prim;
 
@@ -38,7 +38,7 @@ void Briefing_DrawBlackBackground_80139748(void) {
         setaddr24(p, t);
     }
     p++;
-    func_8002B400(p, 1);
+    SetDrawStp(p, 1);
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         Tag *ot = &buf->ot[4095];

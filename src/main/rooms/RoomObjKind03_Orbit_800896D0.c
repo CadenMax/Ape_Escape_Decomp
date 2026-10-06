@@ -11,12 +11,12 @@ typedef struct Vec3s16 {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void RoomObj_MoveRiders_8008AB4C(RoomObj *, Vec3s16 *, s16);
 extern void RoomObj_RotateRiders_8008AC90(RoomObj *, Vec3s16 *, s16);
 extern s32 RoomObj_SpinModel_8008B140(RoomObj *);
-extern void func_8002FCE0(SVECTOR *, s32);
+extern void RotMatrixZYX(SVECTOR *, s32);
 extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 extern void RoomObj_StepSpin_8008B308(RoomObj *);
 
@@ -48,21 +48,21 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         ang2 = (a->unk32 << 12) / a->unk34;
     }
     if (kind == 0x100) {
-        nx = cx + a->radius * func_8002FB70(ang) / 4096;
+        nx = cx + a->radius * rsin(ang) / 4096;
         if (type == 5) {
-            d = func_8002FB70(ang2) / 32 - 0x80;
+            d = rsin(ang2) / 32 - 0x80;
             ny = cy + d;
         } else {
             ny = cy;
         }
-        nz = cz + a->radius * func_8002FC40(ang) / 4096;
+        nz = cz + a->radius * rcos(ang) / 4096;
     } else if (kind == 0x200) {
         nx = cx;
-        ny = cy + a->radius * func_8002FC40(ang) / 4096;
-        nz = cz + a->radius * func_8002FB70(ang) / 4096;
+        ny = cy + a->radius * rcos(ang) / 4096;
+        nz = cz + a->radius * rsin(ang) / 4096;
     } else {
-        nx = cx + a->radius * func_8002FC40(ang) / 4096;
-        ny = cy + a->radius * func_8002FB70(ang) / 4096;
+        nx = cx + a->radius * rcos(ang) / 4096;
+        ny = cy + a->radius * rsin(ang) / 4096;
         nz = cz;
     }
     v.x = nx - a->x;
@@ -91,7 +91,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             rot.vx = 0;
             rot.vy = ang;
             rot.vz = 0;
-            func_8002FCE0(&rot, D_800B4E24_roomModels[a->model].rotOrMtx);
+            RotMatrixZYX(&rot, D_800B4E24_roomModels[a->model].rotOrMtx);
         }
     }
     if (kind == 0x100) {

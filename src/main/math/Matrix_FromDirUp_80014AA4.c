@@ -7,22 +7,22 @@ typedef struct UnkB {
     MATRIX unk60;
 } UnkB;
 
-extern void func_80030200(void *, SVECTOR *);
+extern void VectorNormalSS(void *, SVECTOR *);
 
 void Matrix_FromDirUp_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
     SVECTOR c;
     SVECTOR b;
     SVECTOR a;
 
-    func_80030200(dir, &a);
-    func_80030200(up, &b);
+    VectorNormalSS(dir, &a);
+    VectorNormalSS(up, &b);
     a.vx = -a.vx;
     a.vy = -a.vy;
     a.vz = -a.vz;
     c.vx = ((b.vy * a.vz) - (b.vz * a.vy)) / 4096;
     c.vy = ((b.vz * a.vx) - (b.vx * a.vz)) / 4096;
     c.vz = ((b.vx * a.vy) - (b.vy * a.vx)) / 4096;
-    func_80030200(&c, &c);
+    VectorNormalSS(&c, &c);
     switch (mode) {
     case 0:
         a.vx = ((c.vy * b.vz) - (c.vz * b.vy)) / 4096;

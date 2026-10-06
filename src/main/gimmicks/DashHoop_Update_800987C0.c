@@ -52,15 +52,15 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 Gadget_CanUse_8007CAA8(s32);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Gadget_SetShown_8007CD6C(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern Obj *Collision_AllocShape_80072280(void);
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void Collision_Set_80071EA4(s32, Obj *, Player *);
 
 static inline Obj *spawn(s32 ang) {
@@ -71,8 +71,8 @@ static inline Obj *spawn(s32 ang) {
 
     o = Collision_AllocShape_80072280();
     if (o != 0) {
-        sn = func_8002FB70(ang);
-        cs = func_8002FC40(ang);
+        sn = rsin(ang);
+        cs = rcos(ang);
         m = D_800F51E0_gadgets.u.dashHoop.charge;
         o->unk18 = cs;
         o->unk1A = 0;
@@ -159,7 +159,7 @@ void DashHoop_Update_800987C0(void) {
             f->u.dashHoop.stickZ = 0;
         }
         D_800F51E0_gadgets.u.dashHoop.unk1A = 0;
-        func_8002FF70(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->bone], &sc->m);
+        CompMatrix(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->bone], &sc->m);
         switch (D_800EC2FE_playerState) {
         case 0x31:
         case 0x32:

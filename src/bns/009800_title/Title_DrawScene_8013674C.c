@@ -42,8 +42,8 @@ extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
 extern s32 D_800F4670_cameraEye, D_800F4678_cameraAt, D_800E7980_viewMatrix, D_800EC3F0_cameraRot;
 
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
@@ -51,10 +51,10 @@ extern void Model_ProjectVerts_80016A80(Actor *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Model_DrawWithClut_80017DB4(void *, MATRIX *, void *, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(Obj *, MATRIX *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Title_DrawBackground_8013654C(void);
 
@@ -70,9 +70,9 @@ void Title_DrawScene_8013674C(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = -0xDA;
     D_800EC410_game.cameraAt.vz = 0;
-    D_800EC410_game.cameraEye.vx = func_8002FB70(D_800EC410_game.frame << 3) / 5;
-    D_800EC410_game.cameraEye.vy = (func_8002FB70(D_800EC410_game.frame << 2) >> 2) - 0x500;
-    D_800EC410_game.cameraEye.vz = func_8002FC40(D_800EC410_game.frame << 3) / 5;
+    D_800EC410_game.cameraEye.vx = rsin(D_800EC410_game.frame << 3) / 5;
+    D_800EC410_game.cameraEye.vy = (rsin(D_800EC410_game.frame << 2) >> 2) - 0x500;
+    D_800EC410_game.cameraEye.vz = rcos(D_800EC410_game.frame << 3) / 5;
     Camera_LookAt_80046690(&D_800F4670_cameraEye, &D_800F4678_cameraAt, &D_800E7980_viewMatrix, &D_800EC3F0_cameraRot, 0);
 
     a->posX = 0;
@@ -93,11 +93,11 @@ void Title_DrawScene_8013674C(void) {
     r.vx = 0x400;
     r.vy = 0x400;
     r.vz = 0;
-    func_8002FCE0(&r, &m);
+    RotMatrixZYX(&r, &m);
     m.t[0] = 0;
     m.t[1] = 0;
     m.t[2] = 0;
-    func_8002FF70(&D_800E9D20_boneMats[D_801379C0_attachModels[0].model->bone], &m, &m);
+    CompMatrix(&D_800E9D20_boneMats[D_801379C0_attachModels[0].model->bone], &m, &m);
     Model_ProjectRigid_800161E0(&D_801379C0_attachModels[0], &m, &D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[0]);
 
@@ -120,7 +120,7 @@ void Title_DrawScene_8013674C(void) {
     v.vx = 0;
     v.vy = 0x64;
     v.vz = 0;
-    func_800300D0(&D_800F47F0_poseMats[6], &v, &v);
+    ApplyMatrixSV(&D_800F47F0_poseMats[6], &v, &v);
     v.vx += D_800F47F0_poseMats[6].t[0];
     v.vy += 0xDC + D_800F47F0_poseMats[6].t[1];
     v.vz += D_800F47F0_poseMats[6].t[2];

@@ -24,7 +24,7 @@ typedef struct Eff {
     s16 unkE;
     s16 r1;                             // 0x10 radius of the cx/cy-offset vertices
     s16 r2;                             // 0x12 second radius
-    s16 angle;                          // 0x14 rotation passed to func_80030710 (* 7 / 8 per frame)
+    s16 angle;                          // 0x14 rotation passed to RotMatrixZ (* 7 / 8 per frame)
     s16 unk16;
     s32 unk18;
     s32 color;                          // 0x1C FT4 colour word (Ring.color); colorStep is subtracted from it every frame

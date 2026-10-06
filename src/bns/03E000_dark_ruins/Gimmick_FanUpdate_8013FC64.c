@@ -28,7 +28,7 @@ extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Sound_StopSE_80088144(s32, s32);
-extern void func_8002FCE0(SVECTOR *, s32);
+extern void RotMatrixZYX(SVECTOR *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -113,7 +113,7 @@ s32 Gimmick_FanUpdate_8013FC64(Ctrl *c) {
     rot.vz = (c->angle << 12) / 360;
     node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
     if ((*node->model & 0xF) == 3) {
-        func_8002FCE0(&rot, node->rotOrMtx);
+        RotMatrixZYX(&rot, node->rotOrMtx);
     }
     obj->unk1C = spd * c->pushAtTop / c->topSpeed;
     return 0;

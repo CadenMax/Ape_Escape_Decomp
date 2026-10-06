@@ -2,19 +2,19 @@
 #include "amuseb1boss.h"
 
 typedef struct {
-    s32 vx;                             // x scale (VECTOR for ScaleMatrix, func_80030E80)
-    s32 vy;                             // y scale (VECTOR for ScaleMatrix, func_80030E80)
-    s32 vz;                             // z scale (VECTOR for ScaleMatrix, func_80030E80)
+    s32 vx;                             // x scale (VECTOR for ScaleMatrix, ScaleMatrix)
+    s32 vy;                             // y scale (VECTOR for ScaleMatrix, ScaleMatrix)
+    s32 vz;                             // z scale (VECTOR for ScaleMatrix, ScaleMatrix)
     s32 unkC;
 } Struct16;
 
 extern Struct16 D_80141384_flungPartScale;
 extern B1BossFlung D_801421C0_flungPart;
 
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
 extern void SpecterLand_DrawModel_8013D63C(B1BossFlung *, Struct16 *, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
 void SpecterLand_BossFlungPartUpdate_8013ECD4(void) {
@@ -32,11 +32,11 @@ void SpecterLand_BossFlungPartUpdate_8013ECD4(void) {
             D_801421C0_flungPart.animFrame = D_801421C0_flungPart.anims->start;
         }
         angle = (D_801421C0_flungPart.timer << 9) % 4096;
-        D_801421C0_flungPart.dir.vx = func_8002FC40(angle);
+        D_801421C0_flungPart.dir.vx = rcos(angle);
         D_801421C0_flungPart.dir.vy = 0;
-        D_801421C0_flungPart.dir.vz = func_8002FB70(angle);
+        D_801421C0_flungPart.dir.vz = rsin(angle);
         SpecterLand_DrawModel_8013D63C(&D_801421C0_flungPart, &scale, 0);
-        func_800A3820(&pos, 0, 8);
+        memset(&pos, 0, 8);
         pos.vx = D_801421C0_flungPart.pos.vx;
         pos.vy = D_801421C0_flungPart.pos.vy - 0x40;
         pos.vz = D_801421C0_flungPart.pos.vz;

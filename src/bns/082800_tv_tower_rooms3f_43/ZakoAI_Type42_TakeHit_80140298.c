@@ -12,7 +12,7 @@ typedef struct Vec3u {
 extern Player D_800EC2A0_player;
 
 extern s32 ZakoAI_Type42_CheckValidHit_8014018C(void);
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, Vec3u *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
@@ -26,7 +26,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
     s32 left;
 
     if ((self->state != 5) && (self->state != 2) && (ZakoAI_Type42_CheckValidHit_8014018C() != 0)) {
-        func_800A3820(&pos, 0, 8);
+        memset(&pos, 0, 8);
         pos.x = self->posX;
         pos.y = self->posY;
         pos.z = self->posZ;

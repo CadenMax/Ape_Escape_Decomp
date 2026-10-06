@@ -76,8 +76,8 @@ extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
 extern void Camera_EndRadarView_80048768(void);
 extern s32 MsgWin_IsOpen_8008E01C(void);
 extern void MsgWin_Open_8008DFCC(void);
-extern s32 func_80025D84(Struct10 *);
-extern void func_80025C80(s32, Struct25C80 *);
+extern s32 CdPosToInt(Struct10 *);
+extern void CdIntToPos(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
 // MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + msgNo into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown). SE 0xF.
@@ -107,7 +107,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         g->text = (s32)Mem_Smalloc_8008C17C(0x800);
         g->textLoaded = 0;
         Cd_FilePos_80012C0C(&file, 0x14);
-        func_80025C80(func_80025D84(&file) + msgNo, &readReq);
+        CdIntToPos(CdPosToInt(&file) + msgNo, &readReq);
         cdMode.mode = 0x80;
         Cd_Queue_80012360(0xE, &cdMode, D_800E3994_cdResult, 0);
         readReq.dest = g->text;

@@ -22,8 +22,8 @@ typedef struct {
 
 #define SCRATCH ((ScratchStruct *)0x1F800000)
 
-extern void func_800A3820(void *, s32, s32);
-extern void func_80030200(Vec8 *, Vec8 *);
+extern void memset(void *, s32, s32);
+extern void VectorNormalSS(Vec8 *, Vec8 *);
 
 // scratch +0x78 = -(focusDir . unit(eye->focus)) and +0x74 = their cross product (returned): how far the focus faces toward / across the camera; callers Camera_StartRecenter, Camera_TrackFocus, Camera_FollowBoat_8004B61C
 s32 Camera_FocusFacing_80047380(CameraActor *cam) {
@@ -32,11 +32,11 @@ s32 Camera_FocusFacing_80047380(CameraActor *cam) {
     s32 p0;
     s32 p1;
 
-    func_800A3820(&delta, 0, 8);
+    memset(&delta, 0, 8);
     delta.vx = SCRATCH->focusX - cam->eye.vx;
     delta.vz = SCRATCH->focusZ - cam->eye.vz;
     norm = delta;
-    func_80030200(&norm, &norm);
+    VectorNormalSS(&norm, &norm);
     p0 = (s16)SCRATCH->focusDirX * norm.vx;
     p1 = (s16)SCRATCH->focusDirZ * norm.vz;
     SCRATCH->focusDirDot = -(p0 + p1) / 4096;

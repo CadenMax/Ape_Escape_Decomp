@@ -8,7 +8,7 @@ typedef struct {
     s16 unk6;
 } Struct8;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnChunks_80070310(Struct8 *, void *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
@@ -19,7 +19,7 @@ void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
     Struct8 pos;
     Struct8 posTmp;
 
-    func_800A3820(&posTmp, 0, 8);
+    memset(&posTmp, 0, 8);
     posTmp.vx = self->posX;
     posTmp.vy = self->posY;
     posTmp.vz = self->posZ;

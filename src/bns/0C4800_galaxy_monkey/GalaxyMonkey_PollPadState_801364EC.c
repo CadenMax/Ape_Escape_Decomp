@@ -9,7 +9,7 @@ typedef struct {
 
 extern GalaxyPlayers D_8013FC38_players;
 extern Struct22 D_800E5390_padBufs[];
-extern s32 func_8002B54C(s32);
+extern s32 PadGetState(s32);
 extern void GalaxyMonkey_SetupPadActuators_8013628C(s32, s32, s32);
 
 void GalaxyMonkey_PollPadState_801364EC(void) {
@@ -19,7 +19,7 @@ void GalaxyMonkey_PollPadState_801364EC(void) {
 
     for (i = 0; i < 2; i++) {
         idx = i * 0x10;
-        r = func_8002B54C(idx);
+        r = PadGetState(idx);
         switch (r) {
         case 0:
             GalaxyMonkey_SetupPadActuators_8013628C(0, i, idx);

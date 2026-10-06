@@ -7,7 +7,7 @@ typedef struct {
     s16 unk6;
 } Struct8013D6B8;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Gimmick_DebrisSpawn_8013D028(Struct8013D6B8 *, s32);
 extern void Effect_Spawn_80069918(s32, Struct8013D6B8 *);
 extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
@@ -15,7 +15,7 @@ extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
 void ZakoAI_Type3A_BreakBurst_8013D6B8(s16 x, s32 y, s16 z) {
     Struct8013D6B8 pos;
 
-    func_800A3820(&pos, 0, 8);
+    memset(&pos, 0, 8);
     pos.x = x;
     pos.y = y - 0x60;
     pos.z = z;

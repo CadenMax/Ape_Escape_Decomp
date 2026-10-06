@@ -30,9 +30,9 @@ extern Struct800BF360 D_800BF360_risingCoin;
 extern u8 D_800B2972_coinRiseTimer;
 extern u8 D_800E7980_viewMatrix[];
 
-extern void func_8002FB20(void *);
-extern void func_8002FB50(void *);
-extern s32 func_80031350(void *, s32 *, s32 *, s32 *);
+extern void SetRotMatrix(void *);
+extern void SetTransMatrix(void *);
+extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Items_DrawModel_800846B0(s32, void *);
 extern void Items_DrawEnvModel_800847A8(s32, void *);
@@ -63,9 +63,9 @@ void Items_Draw_8008442C(void) {
         if (e->timer >= 1 && e->timer <= 45 && !(e->timer & 1)) {
             continue;
         }
-        func_8002FB20(D_800E7980_viewMatrix);
-        func_8002FB50(D_800E7980_viewMatrix);
-        depth = func_80031350(&e->pos, &sxy, &sp1C, &sp1C);
+        SetRotMatrix(D_800E7980_viewMatrix);
+        SetTransMatrix(D_800E7980_viewMatrix);
+        depth = RotTransPers(&e->pos, &sxy, &sp1C, &sp1C);
         if (depth > max || depth <= 0) {
             continue;
         }

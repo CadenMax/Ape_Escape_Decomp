@@ -9,7 +9,7 @@ typedef struct UnkVec {
 } UnkVec;
 
 extern FinalGetShockwave D_801427A0_shockwave[];
-extern void func_80030200(s16 *a, s16 *b);
+extern void VectorNormalSS(s16 *a, s16 *b);
 
 void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
     FinalGetShockwave *wave;
@@ -35,7 +35,7 @@ void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
             wave->vx = offXZ - pos->x;
             wave->vy = offY - pos->y;
             wave->vz = offXZ - pos->z;
-            func_80030200(&wave->vx, &wave->vx);
+            VectorNormalSS(&wave->vx, &wave->vx);
             return;
         }
     }

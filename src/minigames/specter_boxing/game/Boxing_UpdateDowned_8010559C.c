@@ -9,8 +9,8 @@ extern s16 D_8012CD12[];
 extern s16 Boxing_Length3_801109D0(s16, s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void Boxing_PlaySE_80112038(s32);
-extern void func_8011CB08(MATRIX *, SVECTOR *, SVECTOR *);
-extern void func_8011CF98(SVECTOR *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
 
 static __inline__ s16 angdiff(s32 a, s16 b) {
     s16 r;
@@ -49,8 +49,8 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         r.vx = 0;
         r.vy = o->facing;
         r.vz = 0;
-        func_8011CF98(&r, &m);
-        func_8011CB08(&m, &o->pose[1], &v);
+        RotMatrix(&r, &m);
+        ApplyMatrixSV(&m, &o->pose[1], &v);
         n = 0;
         if (o->x + v.vx < -0x154) {
             v.vx = -0x154 - o->x;
@@ -72,8 +72,8 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             r.vx = 0;
             r.vy = -o->facing;
             r.vz = 0;
-            func_8011CF98(&r, &m);
-            func_8011CB08(&m, &v, &o->pose[1]);
+            RotMatrix(&r, &m);
+            ApplyMatrixSV(&m, &v, &o->pose[1]);
         }
         s = o->damageBuildup >> 6;
         if (s > 0x100) {

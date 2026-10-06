@@ -48,11 +48,11 @@ extern u16 D_800AE9D2_rand2;
 extern s32 D_8013AEE0_state;
 
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028370(s32);
-extern void func_80028870(void *, s32, s32, s32);
-extern void func_8002FB10(s32);
+extern void ResetGraph(s32);
+extern void ClearImage(void *, s32, s32, s32);
+extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void DrawSync(s32);
 extern void Mem_Init_8008C0FC(void);
 extern s32 Room_Kind_80010CA4(u16);
 extern void Load_StartList_80011194(void *);
@@ -66,11 +66,11 @@ extern s32 Save_LevelStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
 extern Range *Level_GetInfo_80097DEC(s32, void *);
 extern void Player_SetEyeTexture_80067C68(s32);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Briefing_DrawBlackBackground_80139748(void);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
@@ -90,14 +90,14 @@ s32 Briefing_Screen_801375B4(void) {
 
     rect = D_8013AE30_clearRect;
     Gfx_InitBuffers_8005D00C();
-    func_80028370(1);
-    func_80028870(&rect, 0, 0, 0);
-    func_8002FB10(0x148);
+    ResetGraph(1);
+    ClearImage(&rect, 0, 0, 0);
+    SetGeomScreen(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
     D_800EC060_roomGrid.unk2C = 0x1000;
-    func_800286EC(0);
+    DrawSync(0);
     Mem_Init_8008C0FC();
     Briefing_InitTunnelMesh_8013A82C();
     switch (D_800EC410_game.room) {
@@ -169,25 +169,25 @@ s32 Briefing_Screen_801375B4(void) {
         if (Briefing_ScreenUpdate_80137C88() < 0) {
             break;
         }
-        func_800286EC(0);
-        func_8002E540(2);
+        DrawSync(0);
+        VSync(2);
         switch (D_8013AEE0_state) {
         case 1:
             k = D_8013B9D8_textCursor.wipePhase;
             if (k == 0) {
                 Briefing_DrawBlackBackground_80139748();
-                func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-                func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+                PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+                PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
                 D_8013B9D8_textCursor.wipePhase = 1;
                 D_8013B9D8_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (k == 1) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
                 D_8013AEE0_state = k;
@@ -196,30 +196,30 @@ s32 Briefing_Screen_801375B4(void) {
         case 3:
             j = D_8013B9D8_textCursor.wipePhase;
             if (j == 0) {
-                func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-                func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+                PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+                PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
                 D_8013B9D8_textCursor.wipePhase = 1;
                 D_8013B9D8_textCursor.wipeBuf = D_800EC410_game.bufIdx;
             } else if (j == 1) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             } else if (j == 2) {
-                func_80028F1C(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                func_80028D50(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
             }
             break;
         default:
-            func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-            func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+            PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+            PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
             break;
         }
-        func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-        func_80028CE0((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
+        DrawOTag(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+        DrawOTag((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
         Cd_Manage_800125B8();
     }
-    func_800286EC(0);
-    func_8002E540(0);
+    DrawSync(0);
+    VSync(0);
     return 0;
 }

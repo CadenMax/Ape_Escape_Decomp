@@ -13,9 +13,9 @@ extern FinalGetCtl D_80142320_bossCtl;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 extern s32 FinalGet_CameraPhase2_8013E8A8(s32);
-extern void func_80030200(s16 *, s16 *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern void VectorNormalSS(s16 *, s16 *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void Camera_StartZoomBlur_8004CEC8(s32);
@@ -39,9 +39,9 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         sp->ty = D_800EC2A0_player.posY - 0x40;
         sp->tz = D_800EC2A0_player.posX;
         r = (t << 5) + 0x320;
-        sp->x = sp->tx + ((func_8002FC40(ang) * r) >> 12);
+        sp->x = sp->tx + ((rcos(ang) * r) >> 12);
         sp->y = sp->ty - (s16)((t << 5) + 0x1F4);
-        sp->z = sp->tz + ((func_8002FB70(ang) * r) >> 12);
+        sp->z = sp->tz + ((rsin(ang) * r) >> 12);
         Camera_EaseAt_80047578(cam, 2, 2, 2);
         Camera_EaseEye_80047484(cam, 2, 2, 2);
         if (st->introTimer != 0) {
@@ -55,7 +55,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
     dir[0] = obj->posX - D_800EC2A0_player.posX;
     dir[1] = obj->posY - D_800EC2A0_player.posY;
     dir[2] = obj->posZ - D_800EC2A0_player.posZ;
-    func_80030200(dir, dir);
+    VectorNormalSS(dir, dir);
     sp->x = D_800EC2A0_player.posX - ((dir[0] * 45) >> 8);
     sp->y = D_800EC2A0_player.posY - 0x104;
     sp->z = D_800EC2A0_player.posZ - ((dir[2] * 45) >> 8);

@@ -16,7 +16,7 @@ typedef struct Unk8014019C_Vec {
 } Unk8014019C_Vec;
 
 extern RoomModel *D_800B4E24_roomModels;
-extern void func_8002FCE0(Unk8014019C_Vec *, s32);
+extern void RotMatrixZYX(Unk8014019C_Vec *, s32);
 
 s32 GreatWall_RaiseTiltApply_8014019C(Unk8014019C_Arg *self) {
     Unk8014019C_Vec rot;
@@ -25,7 +25,7 @@ s32 GreatWall_RaiseTiltApply_8014019C(Unk8014019C_Arg *self) {
         rot.y = 0;
         rot.x = 0;
         rot.z = self->angle * self->angleScale;
-        func_8002FCE0(&rot, D_800B4E24_roomModels[self->model].rotOrMtx);
+        RotMatrixZYX(&rot, D_800B4E24_roomModels[self->model].rotOrMtx);
         return 0;
     }
     return 0;

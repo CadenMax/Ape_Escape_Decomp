@@ -77,8 +77,8 @@ extern Boss1Shockwave D_80140900_shockwave;
 extern Icon D_80140450_hudSprites[];
 extern SVECTOR D_801408E4_muzzlePoint;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 #define ADDP(q) (((Tag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
 
@@ -93,8 +93,8 @@ void SpecterLand_Boss1_DrawHud_8013EE04(void) {
     s16 y;
     u16 sx;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     i = D_801408C0_bossCtl.frame % 3;
     p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;

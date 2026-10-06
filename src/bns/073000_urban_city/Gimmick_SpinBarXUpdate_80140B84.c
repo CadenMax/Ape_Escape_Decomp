@@ -54,8 +54,8 @@ extern RoomModel *D_800B4E24_roomModels;
 extern Player D_800EC2A0_player;
 extern s32 D_800EC2C4_playerPosX;
 
-extern void func_8002FCE0(Vec8 *, void *);
-extern void func_80030200(Vec8 *, Vec8 *);
+extern void RotMatrixZYX(Vec8 *, void *);
+extern void VectorNormalSS(Vec8 *, Vec8 *);
 extern u32 Math_PointToLineXZ_800934D8(Vec2s *, Vec2s *, s16, Vec3l *);
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
@@ -84,7 +84,7 @@ s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
     rot.vz = 0;
     rot.vy = 0;
     rot.vx = bar->angle;
-    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
+    RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
 
     if (bar->rangeX < (D_800B4E24_roomModels[bar->model].posX - D_800EC2C4_playerPosX >= 0 ?
         D_800B4E24_roomModels[bar->model].posX - D_800EC2C4_playerPosX :
@@ -102,7 +102,7 @@ s32 Gimmick_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
         rot.vx = D_800EC2A0_player.posX - D_800B4E24_roomModels[bar->model].posX;
         rot.vy = D_800EC2A0_player.posY - hit.z;
         rot.vz = D_800EC2A0_player.posZ - hit.x;
-        func_80030200(&rot, &rot);
+        VectorNormalSS(&rot, &rot);
         if (D_800B4E24_roomModels[bar->model].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
         shape = Collision_AllocShape_80072280();

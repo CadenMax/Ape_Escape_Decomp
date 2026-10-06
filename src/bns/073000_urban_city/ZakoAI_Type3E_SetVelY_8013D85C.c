@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
-extern s32 func_8002FB70(s32);
+extern s32 rsin(s32);
 extern int abs(int);
 
 void ZakoAI_Type3E_SetVelY_8013D85C(Zako *z, s32 vel, s32 maxVel) {
@@ -10,5 +10,5 @@ void ZakoAI_Type3E_SetVelY_8013D85C(Zako *z, s32 vel, s32 maxVel) {
     if (maxVel < abs(vel)) {
         vel = (vel > 0) ? maxVel : -maxVel;
     }
-    z->velY = (s16) (vel + ((func_8002FB70(z->orbitAngle) * 0x1E) >> 0xC));
+    z->velY = (s16) (vel + ((rsin(z->orbitAngle) * 0x1E) >> 0xC));
 }

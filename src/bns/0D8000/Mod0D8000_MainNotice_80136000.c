@@ -26,7 +26,7 @@ extern s16 D_80136CF2_fadeState;
 extern s16 D_8013AF90;
 
 extern void Gfx_InitBuffers_8005D00C(void);
-extern void func_80028370(s32);
+extern void ResetGraph(s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Mod0D8000_UpdateFade_80136A28(void);
@@ -34,12 +34,12 @@ extern void func_8014019C(void);
 extern s32 func_80139F20(void);
 extern void func_80139A54(s32);
 extern void func_80139A80(void);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
-extern void func_80028870(void *, s32, s32, s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void ClearImage(void *, s32, s32, s32);
 
 s32 Mod0D8000_MainNotice_80136000(void) {
     Unk8 rect;
@@ -53,13 +53,13 @@ s32 Mod0D8000_MainNotice_80136000(void) {
     Load_StartList_80011194(D_80136CF8_noticeLoadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
-    func_800286EC(0);
+    DrawSync(0);
     Gfx_InitBuffers_8005D00C();
-    func_80028370(1);
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ResetGraph(1);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
@@ -96,16 +96,16 @@ s32 Mod0D8000_MainNotice_80136000(void) {
             D_80136CF4_fadeLevel = 0;
         }
         Mod0D8000_DrawNoticePages_801362B8();
-        func_800286EC(0);
-        func_8002E540(2);
+        DrawSync(0);
+        VSync(2);
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
-        func_80028F1C(&D_800EC410_game.db[idx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
     D_800EC410_game.gameMode = 0xD;
-    func_80028870(&rect, 0, 0, 0);
-    func_800286EC(0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
     return 0;
 }

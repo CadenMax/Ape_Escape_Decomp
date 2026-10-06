@@ -8,14 +8,14 @@ typedef struct Vec4s {
     s16 pad;
 } Vec4s;
 
-extern void *func_800A3820(void *dst, s32 c, s32 n);
+extern void *memset(void *dst, s32 c, s32 n);
 extern void Effect_BigBurst_8006B37C(Vec4s *v);
 
 void ZakoAI_Type19_StartColumnFX_8013F9B0(Zako *self) {
     Vec4s b;
     Vec4s a;
 
-    func_800A3820(&a, 0, 8);
+    memset(&a, 0, 8);
     a.x = self->posX;
     a.y = self->posY;
     a.z = self->posZ;

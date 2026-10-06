@@ -23,7 +23,7 @@ extern s16 D_8013AF92_caller, D_8013AF8E_fadeState, D_8013AF90_fadeLevel;
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Model *, void *);
-extern void func_8002FB10(s32);
+extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Room_ApplyFog_80032418(void);
 extern void Matrix_Identity_8004639C(void *);
@@ -42,7 +42,7 @@ s32 MemCard_Init_80136D90(void) {
                          (u32 *)archive + ((SourceEntry *)archive)[i].offset);
         }
     }
-    func_8002FB10(0xA4);
+    SetGeomScreen(0xA4);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 4096;

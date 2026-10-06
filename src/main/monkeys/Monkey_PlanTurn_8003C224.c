@@ -7,10 +7,10 @@ extern void Monkey_FaceDest_80034854(void);
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Monkey_NodePos_80034F18(s32, VECTOR *);
 extern s32 Vec_DotXZL_80034960(VECTOR *, VECTOR *);
-extern void func_800301D0(VECTOR *, VECTOR *);
+extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 Vec_AngleXZ_800344E8(VECTOR *, VECTOR *);
 extern s32 Math_Angle_800349D4(s32, s32);
-extern void func_80030FC0(SVECTOR *, SVECTOR *);
+extern void RotMatrixYXZ(SVECTOR *, SVECTOR *);
 int abs(int);
 
 void Monkey_PlanTurn_8003C224(void) {
@@ -53,7 +53,7 @@ void Monkey_PlanTurn_8003C224(void) {
             D_800B4DC8_curMonkey->turnTo.vx = D_800B4DC8_curMonkey->turnTo.vx * 11 / 10;
             D_800B4DC8_curMonkey->turnTo.vz = D_800B4DC8_curMonkey->turnTo.vx * 9 / 10;
         }
-        func_800301D0(&D_800B4DC8_curMonkey->turnTo, &D_800B4DC8_curMonkey->turnTo);
+        VectorNormal(&D_800B4DC8_curMonkey->turnTo, &D_800B4DC8_curMonkey->turnTo);
         d = abs(Vec_AngleXZ_800344E8(&D_800B4DC8_curMonkey->turnFrom, &D_800B4DC8_curMonkey->turnTo));
         D_800B4DC8_curMonkey->turnTotal = (d / 22 - 1 < 0) ? 0 : d / 22 - 1;
         D_800B4DC8_curMonkey->turnLeft = (d / 22 - 1 < 0) ? 0 : d / 22 - 1;
@@ -76,7 +76,7 @@ void Monkey_PlanTurn_8003C224(void) {
             r.vy = -s;
             r.vz = 0;
         }
-        func_80030FC0(&r, (SVECTOR *)&D_800B4DC8_curMonkey->mat);
+        RotMatrixYXZ(&r, (SVECTOR *)&D_800B4DC8_curMonkey->mat);
         D_800B4DC8_curMonkey->dir = save;
     }
 }

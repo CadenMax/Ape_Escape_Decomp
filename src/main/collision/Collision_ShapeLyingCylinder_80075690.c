@@ -27,7 +27,7 @@ typedef struct StructD {
 
 extern StructB *D_800B2194_collisionPos;
 extern StructB *D_800B2198_collisionPrev;
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 extern s32 Collision_OverlapsHeight_800504B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 Collision_InsideBoxXZ_80073BC4(StructB *arg0, StructA *arg1);
 
@@ -45,16 +45,16 @@ s32 Collision_ShapeLyingCylinder_80075690(StructA *cyl, StructD *query, s32 *out
         if (ABS(cyl->z - D_800B2194_collisionPos->z) > cyl->sizeZ) {
             return 0;
         }
-        r = func_800303E0(cyl->sizeZ * cyl->sizeZ - (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
+        r = SquareRoot0(cyl->sizeZ * cyl->sizeZ - (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
     } else if (query->subShape == 0x53) {
-        r = func_800303E0(cyl->sizeZ * cyl->sizeZ - (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
+        r = SquareRoot0(cyl->sizeZ * cyl->sizeZ - (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
     } else if (query->subShape == 0x25) {
         if (ABS(cyl->x - D_800B2194_collisionPos->x) > cyl->sizeX) {
             return 0;
         }
-        r = func_800303E0(cyl->sizeX * cyl->sizeX - (cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x));
+        r = SquareRoot0(cyl->sizeX * cyl->sizeX - (cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x));
     } else {
-        r = func_800303E0(cyl->sizeX * cyl->sizeX - (cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x));
+        r = SquareRoot0(cyl->sizeX * cyl->sizeX - (cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x));
     }
     if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, cyl->y + r, r * 2) == 0) {
         return 0;

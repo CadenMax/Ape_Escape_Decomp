@@ -24,7 +24,7 @@ extern s16 D_800E3944_cardOp;
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 
-extern s32 func_8002E540(s32);
+extern s32 VSync(s32);
 
 s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
     s32 i;
@@ -35,7 +35,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
     D_8013AF7E_state = state;
     switch (state) {
     case 21:
-        D_8013F2C8_downloadStartTime = func_8002E540(-1);
+        D_8013F2C8_downloadStartTime = VSync(-1);
         break;
     case 32:
         q = D_800E1A50;

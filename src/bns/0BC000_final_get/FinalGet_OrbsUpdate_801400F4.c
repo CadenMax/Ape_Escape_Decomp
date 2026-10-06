@@ -10,11 +10,11 @@ extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88_fxScripts[];
 extern u8 D_801421FC_orbBurstRing[];
 
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
@@ -22,7 +22,7 @@ extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s32);
 extern void FinalGet_OrbDropItem_8013D914(void *);
 extern void FinalGet_OrbHitSphere_8013D310(FinalGetOrb *, FinalGetBoss *, s32, s32);
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 
 void FinalGet_OrbsUpdate_801400F4(void) {
@@ -49,10 +49,10 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 r = 31 - r;
             }
             r = r * 8 + 0x100;
-            p->pos.vx = o->posX + ((func_8002FC40(p->angB) * r) >> 12);
-            t = ((func_8002FB70(p->angA) * r) >> 13) + 0x100;
+            p->pos.vx = o->posX + ((rcos(p->angB) * r) >> 12);
+            t = ((rsin(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->posY - t;
-            p->pos.vz = o->posZ + ((func_8002FB70(p->angB) * r) >> 12);
+            p->pos.vz = o->posZ + ((rsin(p->angB) * r) >> 12);
             Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_fxScripts, 0);
             if (p->timer > 0x80) {
                 p->state = 2;
@@ -88,7 +88,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             d.vx = D_800EC2A0_player.posX - p->pos.vx;
             d.vy = D_800EC2A0_player.posY - (s16)(p->pos.vy + 0x10);
             d.vz = D_800EC2A0_player.posZ - p->pos.vz;
-            func_80030200(&d, &d);
+            VectorNormalSS(&d, &d);
             p->vx += d.vx / 256;
             p->vz += d.vz / 256;
             if ((p->pos.vx - D_800EC2A0_player.posX) * (p->pos.vx - D_800EC2A0_player.posX) +
@@ -126,7 +126,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
         }
         Effect_DrawTexturedSphere_8006E614(&p->pos, p->size, n, r);
         Effect_DrawTexturedSphere_8006E614(&p->pos, p->size / 2, 1, r);
-        func_800A3820(&va, 0, 16);
+        memset(&va, 0, 16);
         va.vx = p->pos.vx;
         va.vy = p->pos.vy;
         va.vz = p->pos.vz;

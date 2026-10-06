@@ -31,7 +31,7 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Camera_StartCaptureShot_8004BCBC(void);
 extern void Capture_StartEffects_8006C704(VECTOR *);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -75,7 +75,7 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
     if (--D_80142320_bossCtl.captureFrames == 0) {
         D_80142320_bossCtl.captureFrames = 16;
         if (--D_80142320_bossCtl.captureRounds == 0) {
-            func_800A3820(&va, 0, 16);
+            memset(&va, 0, 16);
             va.vx = D_800EC2A0_player.posX + (s16)D_800EC2A0_player.dir.vx / 16;
             va.vy = D_800EC2A0_player.posY;
             va.vz = D_800EC2A0_player.posZ + (s16)D_800EC2A0_player.dir.vz / 16;

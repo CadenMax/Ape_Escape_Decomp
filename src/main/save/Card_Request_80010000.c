@@ -6,16 +6,16 @@ extern CardFile D_800E1940_cardFile;
 extern char D_800A38D0_cardSysName[];
 extern char D_800A38E0_cardPktName[];
 extern void Card_ClearSlots_80010720(CardFile *arg0);
-extern s32 func_80021EE8(s32 arg0, s32 *arg1, s32 *arg2);
-extern void func_80020F04(s32 arg0);
-extern void func_80020B80(s32 arg0);
-extern void func_800217C8(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
-extern s32 func_80022004(s32 arg0, char *arg1, s32 arg2);
+extern s32 MemCardSync(s32 arg0, s32 *arg1, s32 *arg2);
+extern void MemCardAccept(s32 arg0);
+extern void MemCardExist(s32 arg0);
+extern void MemCardReadFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
+extern s32 MemCardCreateFile(s32 arg0, char *arg1, s32 arg2);
 extern s32 Card_Retry_800106C4(void);
 extern void Card_BuildHeader_8001088C(void);
-extern void func_80021A20(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
-extern s32 func_8002256C(s32 arg0);
-extern void func_80021ED4(void *arg0);
+extern void MemCardWriteFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
+extern s32 MemCardFormat(s32 arg0);
+extern void MemCardCallback(void *arg0);
 extern void Card_Callback_800104E0(s32 arg0, u32 arg1);
 
 s32 Card_Request_80010000(s32 op, s32 arg1) {
@@ -29,36 +29,36 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
     case 0:
     case 10:
     case 17:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        func_80020F04(0);
+        MemCardAccept(0);
         break;
     case 4:
     case 11:
     case 16:
-        if (func_80021EE8(1, &info, &info2) < 0) {
+        if (MemCardSync(1, &info, &info2) < 0) {
             D_800E3940_card.op = op;
             D_800E3940_card.status = 1;
-            func_80020B80(0);
+            MemCardExist(0);
         }
         break;
     case 1:
         Card_ClearSlots_80010720(&D_800E1940_cardFile);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        func_800217C8(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
+        MemCardReadFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
     case 12:
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        func_800217C8(0, D_800A38E0_cardPktName, &D_800E1940_cardFile, 0, 0x180);
+        MemCardReadFile(0, D_800A38E0_cardPktName, &D_800E1940_cardFile, 0, 0x180);
         break;
     case 5:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        switch (func_80022004(0, D_800A38D0_cardSysName, 1)) {
+        switch (MemCardCreateFile(0, D_800A38D0_cardSysName, 1)) {
         case 0:
             D_800E3940_card.status = 0;
             break;
@@ -82,20 +82,20 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
             return -1;
         }
         Card_BuildHeader_8001088C();
-        func_80021A20(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x100);
+        MemCardWriteFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x100);
         break;
     case 2:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
         Card_BuildHeader_8001088C();
-        func_80021A20(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
+        MemCardWriteFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
     case 13:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        switch (func_80022004(0, D_800A38E0_cardPktName, 0xC)) {
+        switch (MemCardCreateFile(0, D_800A38E0_cardPktName, 0xC)) {
         case 0:
             D_800E3940_card.status = 0;
             break;
@@ -118,25 +118,25 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         if (D_800E3940_card.status != 0) {
             return -1;
         }
-        func_80021A20(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
         break;
     case 14:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        func_80021A20(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
         break;
     case 15:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        func_80021A20(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x180);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x180);
         break;
     case 3:
-        func_80021EE8(0, &info, &info2);
+        MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        switch (func_8002256C(0)) {
+        switch (MemCardFormat(0)) {
         case 0:
             D_800E3940_card.status = 0;
             break;
@@ -149,12 +149,12 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         }
         break;
     case 8:
-        func_80021EE8(0, &info, &info2);
-        func_80021ED4(Card_Callback_800104E0);
+        MemCardSync(0, &info, &info2);
+        MemCardCallback(Card_Callback_800104E0);
         break;
     case 9:
-        func_80021EE8(0, &info, &info2);
-        func_80021ED4(0);
+        MemCardSync(0, &info, &info2);
+        MemCardCallback(0);
         break;
     case 6:
         break;

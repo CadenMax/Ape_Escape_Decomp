@@ -13,7 +13,7 @@ extern Boss1Ctl D_801408C0_bossCtl;
 extern Boss1Part D_80140470_bossParts;
 extern Player D_800EC2A0_player;
 
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
@@ -42,7 +42,7 @@ s32 SpecterLand_Boss1_CameraHook_8013D57C(Actor *cam) {
     d.vy = 0;
     d.vz = D_800EC2A0_player.posZ - obj->posZ;
 
-    dist = func_800303E0(d.vx * d.vx + d.vz * d.vz);
+    dist = SquareRoot0(d.vx * d.vx + d.vz * d.vz);
 
     p[0].vx = obj->posX;
     h = dist / 8 + 0x280;

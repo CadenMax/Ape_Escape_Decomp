@@ -58,15 +58,15 @@ extern s16 D_8012D02C_modeActions[];
 extern s16 D_80135E2C_padState[4] __attribute__((section(".data")));
 extern Pad22 D_8016A3A0_padBufs[];
 
-extern void func_80118678(void *, void *, s32);
+extern void memcpy(void *, void *, s32);
 extern void Boxing_ClearOTs_80117EC4(void);
-extern void func_8011964C(s32);
-extern void func_801196E4(s32);
-extern void func_801209D8(s32);
+extern void SetDispMask(s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
 extern void Boxing_PlayBgm_8011187C(s32);
 extern void Boxing_FadeOutBgm_801121B4(s32);
 extern void Boxing_BeginFrame_801135E8(s32);
-extern void func_80119B08(void *, s32);
+extern void ClearOTag(void *, s32);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(void *);
@@ -74,12 +74,12 @@ extern void Boxing_GetTextRect_80104CB4(void *, Box *);
 extern void Boxing_DrawWindow_80118290(Box *);
 extern void Boxing_DrawFrame_80114F98(Box *, u8 *, s32);
 extern void Boxing_DrawArrows_80115334(Box *, u8 *, s32);
-extern void func_8011CF98(SVECTOR *, MATRIX *);
-extern void func_8011CB68(MATRIX *, VECTOR *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
-extern void func_8011C3C8(u8 *, void *);
-extern void func_8011C408(u8 *, u8 *, u8 *);
-extern void func_8011A470(u8 *, Rct *);
+extern void AddPrim(u8 *, void *);
+extern void AddPrims(u8 *, u8 *, u8 *);
+extern void SetDrawArea(u8 *, Rct *);
 extern void Boxing_PlaySE_80112038(s32);
 extern int abs(int);
 
@@ -117,7 +117,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
         bufs[i] = src;
         bufs[i + 3] = dst;
         len = base + ((s32 *)base)[i + 12] - src;
-        func_80118678(dst, src, len);
+        memcpy(dst, src, len);
         dst += len;
     }
     Boxing_ClearOTs_80117EC4();
@@ -129,10 +129,10 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
     D_80135D08_gameFlags = 0x100;
-    func_8011964C(1);
+    SetDispMask(1);
     D_80135D20_padHeld = -1;
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     do {
         do {
             if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
@@ -143,7 +143,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 }
             }
             Boxing_BeginFrame_801135E8(1);
-            func_80119B08(D_80135D90_curOt, 0x400);
+            ClearOTag(D_80135D90_curOt, 0x400);
             ang = -0x100;
             D_80135D00_frameCount++;
             Boxing_DrawSprite_80101F00(D_80135D50_hudOt, 8, 0xC, 0x18);
@@ -158,7 +158,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             for (i = -1; i < 4; i++) {
                 k = (sel + i + 5) % 6;
                 rot.vy = -ang * 2;
-                func_8011CF98(&rot, &m);
+                RotMatrix(&rot, &m);
                 t = (abs(ang) - 8) >> 2;
                 m.t[0] = ang * 2;
                 z = m.m[2][2];
@@ -173,18 +173,18 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 }
                 v = (0x20 - t) * zoom;
                 sc.vx = sc.vy = sc.vz = (v << 2) + 0xC00;
-                func_8011CB68(&m, &sc);
+                ScaleMatrix(&m, &sc);
                 ang += 0x80;
                 Boxing_DrawModel_80104818(bufs[k], &m, D_80135D90_curOt, -0x7D0);
             }
-            func_8011C408(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
+            AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
             r = D_8016A4D0_drawEnvs[D_80135D98_bufIdx].clip;
             r.x = 0x20;
             r.w = 0x100;
-            func_8011A470(D_80135D28_primCursor, &r);
-            func_8011C3C8(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
+            SetDrawArea(D_80135D28_primCursor, &r);
+            AddPrim(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
             D_80135D28_primCursor += 0xC;
-            func_8011C3C8(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+            AddPrim(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
             if (cur >= 3) {
                 D_8012F440_noAnalogText[0].var1 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
@@ -271,8 +271,8 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             Boxing_PlaySE_80112038(1);
         }
     } while (ret < -1);
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     D_80135DD4_modeSelectCursor = sel;
     return ret;
 }

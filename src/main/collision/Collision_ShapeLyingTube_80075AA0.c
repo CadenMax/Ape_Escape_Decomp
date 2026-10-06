@@ -18,7 +18,7 @@ typedef struct StructC {
 
 extern s32 *D_800B2194_collisionPos;
 extern void Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
-extern s32 func_800303E0(s32 arg0);
+extern s32 SquareRoot0(s32 arg0);
 extern s32 Collision_ShapeLyingCylinder_80075690(s16 *arg0, StructC *arg1, s32 *arg2);
 extern int abs(int);
 
@@ -48,15 +48,15 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
         d[0] = D_800B2194_collisionPos[0] - cyl->x;
         d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
         d[2] = D_800B2194_collisionPos[2] - cyl->z;
-        a = func_800303E0(d[1] * d[1] + d[2] * d[2]);
+        a = SquareRoot0(d[1] * d[1] + d[2] * d[2]);
         d[0] = D_800B2194_collisionPos[0] - cyl->x;
         d[1] = D_800B2194_collisionPos[1] - cyl->y;
         d[2] = D_800B2194_collisionPos[2] - cyl->z;
-        b = func_800303E0(d[1] * d[1] + d[2] * d[2]);
+        b = SquareRoot0(d[1] * d[1] + d[2] * d[2]);
         if (cyl->sizeZ - 0xC0 < a || cyl->sizeZ - 0xC0 < b) {
             goto copy;
         }
-        r = func_800303E0((cyl->sizeZ - 0x100) * (cyl->sizeZ - 0x100) - shape->height * shape->height) - 0x40;
+        r = SquareRoot0((cyl->sizeZ - 0x100) * (cyl->sizeZ - 0x100) - shape->height * shape->height) - 0x40;
         if (*r0 == *r1 && cyl->z - r < D_800B2194_collisionPos[2] && D_800B2194_collisionPos[2] < cyl->z + r) {
             return 0;
         }
@@ -69,15 +69,15 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
         d[0] = D_800B2194_collisionPos[0] - cyl->x;
         d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
         d[2] = D_800B2194_collisionPos[2] - cyl->z;
-        a = func_800303E0(d[1] * d[1] + d[0] * d[0]);
+        a = SquareRoot0(d[1] * d[1] + d[0] * d[0]);
         d[0] = D_800B2194_collisionPos[0] - cyl->x;
         d[1] = D_800B2194_collisionPos[1] - cyl->y;
         d[2] = D_800B2194_collisionPos[2] - cyl->z;
-        b = func_800303E0(d[1] * d[1] + d[0] * d[0]);
+        b = SquareRoot0(d[1] * d[1] + d[0] * d[0]);
         if (cyl->sizeX - 0xC0 < a || cyl->sizeX - 0xC0 < b) {
             goto copy;
         }
-        r = func_800303E0((cyl->sizeX - 0x100) * (cyl->sizeX - 0x100) - shape->height * shape->height) - 0x40;
+        r = SquareRoot0((cyl->sizeX - 0x100) * (cyl->sizeX - 0x100) - shape->height * shape->height) - 0x40;
         if (*r0 == *r1 && cyl->x - r < D_800B2194_collisionPos[0] && D_800B2194_collisionPos[0] < cyl->x + r) {
             return 0;
         }

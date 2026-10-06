@@ -44,9 +44,9 @@ extern void Weapon_AddHitSphere_80059A74(Obj *, s32, s32, s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
-extern void *func_800A3820(void *, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_800303E0(s32);
+extern void *memset(void *, s32, s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
+extern s32 SquareRoot0(s32);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -145,12 +145,12 @@ void Weapons_Update_80059FC4(void) {
             }
             if (p->nearSpike == 0) {
                 if (p->steerDelay == 0) {
-                func_800A3820(&v18, 0, 8);
+                memset(&v18, 0, 8);
                 v18.vx = D_800EC2A0_player.moveX * 4 + D_800EC2A0_player.posX - p->x;
                 v18.vy = (D_800EC2A0_player.moveY * 2 - 0x80) + D_800EC2A0_player.posY - p->y;
                 v18.vz = D_800EC2A0_player.moveZ * 4 + D_800EC2A0_player.posZ - p->z;
                 v10 = v18;
-                func_80030200(&v10, &v10);
+                VectorNormalSS(&v10, &v10);
                 p->vx = (p->vx * 475) >> 9;
                 p->vy = (p->vy * 475) >> 9;
                 p->vz = (p->vz * 475) >> 9;
@@ -202,7 +202,7 @@ void Weapons_Update_80059FC4(void) {
                     Effect_Spawn_80069918(4, &p->x);
                     p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                 }
-                if (func_800303E0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
+                if (SquareRoot0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                     Weapon_AddHitSphere_80059A74(p, 0x20, 1, 0);
                 }
             } else {
@@ -237,7 +237,7 @@ void Weapons_Update_80059FC4(void) {
                         p->timer = 0x400;
                         Effect_Spawn_80069918(5, &p->x);
                     }
-                    if (func_800303E0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
+                    if (SquareRoot0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                         Weapon_AddHitSphere_80059A74(p, 0x50, 0, 0);
                     }
                 }

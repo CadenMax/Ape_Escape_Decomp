@@ -15,7 +15,7 @@ extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
 extern s16 D_8013F614_counts;
 extern s16 D_8013F2B4_notPocketStation;
 
-extern void func_80021EE8(s32, s32 *, s32 *);
+extern void MemCardSync(s32, s32 *, s32 *);
 extern void func_80143F84(s32, s32, s32);
 extern void McxSync_8014239C(s32, s32 *, s32 *);
 
@@ -35,7 +35,7 @@ s32 MemCard_PocketShowTransfer_8013E1A8(s32 reset) {
     if (D_8013F2B4_notPocketStation != 0) {
         return 0;
     }
-    func_80021EE8(0, &cmd, &result);
+    MemCardSync(0, &cmd, &result);
     func_80143F84(0, 1, 0x3C);
     McxSync_8014239C(0, &cmd, &result);
     return 0;

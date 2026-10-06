@@ -19,9 +19,9 @@ extern Rect8 D_800B9990_fadeTexRects[];
 
 extern u16 *Mem_Smalloc_8008C17C(s32 size);
 extern void Mem_Sfree_8008C144(u16 *ptr);
-extern void func_800289F8(Rect8 *rect, u16 *buf);
-extern void func_80028998(Rect8 *rect, u16 *buf);
-extern void func_800286EC(s32 arg0);
+extern void StoreImage(Rect8 *rect, u16 *buf);
+extern void LoadImage(Rect8 *rect, u16 *buf);
+extern void DrawSync(s32 arg0);
 
 // Room_Enter (roomHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
 void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
@@ -45,13 +45,13 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     dstRect = D_800A5AE0_fadeTexDstRect;
     src = Mem_Smalloc_8008C17C(0x1000);
     dst = Mem_Smalloc_8008C17C(0x1000);
-    func_800289F8(rect, src);
+    StoreImage(rect, src);
     cr = col.r;
     cg = col.g;
     cb = col.b;
     D_800B9990_fadeTexRects[idx] = *rect;
-    func_800286EC(0);
-    func_80028998(&dstRect, src);
+    DrawSync(0);
+    LoadImage(&dstRect, src);
 
     for (i = 1; i < 8; i++) {
         for (j = 0; j < rect->w * rect->h; j++) {
@@ -76,8 +76,8 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
         }
         dstRect.x = (i % 4) * 16 + 0x240;
         dstRect.y = (i / 4) * 128 + 0x100;
-        func_80028998(&dstRect, dst);
-        func_800286EC(0);
+        LoadImage(&dstRect, dst);
+        DrawSync(0);
     }
     Mem_Sfree_8008C144(src);
     Mem_Sfree_8008C144(dst);

@@ -10,8 +10,8 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
@@ -65,8 +65,8 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
     if (!((obj->flags.w >> 2) & 1)) {
         a = ((obj->animFrame - obj->animTable[obj->anim * 2]) << 12) / (obj->animTable[obj->anim * 2 + 1] - obj->animTable[obj->anim * 2] + 1);
         a = (a + 0x5FA) % 4096;
-        s = (func_8002FC40(a) * 797) >> 12;
-        c = (func_8002FB70(a) * 797) >> 12;
+        s = (rcos(a) * 797) >> 12;
+        c = (rsin(a) * 797) >> 12;
         Zako_AddHitSphereNear_80058240(obj, 0x78, obj->posX + s, obj->posY, obj->posZ + c, 1, 0x203);
         v.vx = obj->posX + s;
         v.vy = obj->posY;

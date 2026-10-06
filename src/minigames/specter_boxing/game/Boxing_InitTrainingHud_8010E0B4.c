@@ -50,7 +50,7 @@ extern u8 D_80168CB0_lastPowerNum[];
 extern u8 D_80168AD8_hitsNum[];
 extern u8 D_801687C0_bestPowerNum[];
 extern u8 D_80168E88_bestHitsNum[];
-extern void func_8011C468(void *, s32, s32, s32, s32);
+extern void SetDrawMode(void *, s32, s32, s32, s32);
 extern void Boxing_InitNumber_8010DC20(void *, s32);
 extern void Boxing_ResetTrainingStats_8010DD78(void);
 
@@ -95,7 +95,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         D_80168C68_bestPowerNeedlePoly[i].b3 = 0;
         zv = 0xE0;
         yv = 0xC4;
-        func_8011C468(&D_80168DF8[i], 0, 0, t[15].tpage, 0);
+        SetDrawMode(&D_80168DF8[i], 0, 0, t[15].tpage, 0);
         xv = 0x10;
         tag = 0x04000000;
 
@@ -125,7 +125,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         *(u16 *)&D_80168E10[i].u0 = t[16].uv0 + 0x1840;
         D_80168E10[i].w = 0x48;
         D_80168E10[i].h = 0x18;
-        func_8011C468(&D_80168908[i], 0, 0, t[16].tpage, 0);
+        SetDrawMode(&D_80168908[i], 0, 0, t[16].tpage, 0);
 
         D_80168AB0_newRecordSprites[i].code = code;
         D_80168AB0_newRecordSprites[i].tag = tag;

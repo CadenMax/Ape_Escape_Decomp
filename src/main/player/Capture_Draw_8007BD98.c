@@ -71,20 +71,20 @@ extern s32 Player_IsSwimming_80068BDC(void);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, void *);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_80031250(SVECTOR *, SVECTOR *, s32 *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void RotTransSV(SVECTOR *, SVECTOR *, s32 *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
-extern void func_800305D0(MATRIX *, VECTOR *);
-extern void func_800308B0(s32, MATRIX *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
 extern void Anim_SampleEntry_80014F10(Main *, Range *);
 extern void Model_BuildBoneMats_80015524(Main *, s32);
 extern void Model_ProjectVerts_80016A80(Main *);
 extern s32 Monkey_CaughtVariant_80032E78(void);
 extern void Model_DrawWithClut_80017DB4(UnkEC410Entry *, s32 *, Main *, s32);
-extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 
 void Capture_Draw_8007BD98(void) {
     MATRIX m;
@@ -118,15 +118,15 @@ void Capture_Draw_8007BD98(void) {
         m.t[0] = D_800F5290_swim.x;
         m.t[1] = D_800F5290_swim.y;
         m.t[2] = D_800F5290_swim.z;
-        func_8002FB20(&m);
-        func_8002FB50(&m);
-        func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+        SetRotMatrix(&m);
+        SetTransMatrix(&m);
+        CompMatrix(&D_800E7980_viewMatrix, &m, &m);
         pts = D_800EC1A0_waterNetModel.unk6C;
         i0 = 2;
     } else {
         m = D_800E9D20_boneMats[15];
-        func_8002FB20(&D_800F49D0_gadgetPoseMat);
-        func_8002FB50(&D_800F49D0_gadgetPoseMat);
+        SetRotMatrix(&D_800F49D0_gadgetPoseMat);
+        SetTransMatrix(&D_800F49D0_gadgetPoseMat);
         i0 = 0;
         i1 = 0x51;
         i2 = 8;
@@ -135,9 +135,9 @@ void Capture_Draw_8007BD98(void) {
     if (D_800EC410_game.level == 0x20) {
         return;
     }
-    func_80031250(&pts[i0], &a, &flag);
-    func_80031250(&pts[i1], &b, &flag);
-    func_80031250(&pts[i2], &c, &flag);
+    RotTransSV(&pts[i0], &a, &flag);
+    RotTransSV(&pts[i1], &b, &flag);
+    RotTransSV(&pts[i2], &c, &flag);
     D_800F5170_captureModel.animId = 0;
     mid.vx = (a.vx + c.vx) / 2;
     mid.vy = (a.vy + c.vy) / 2;
@@ -155,8 +155,8 @@ void Capture_Draw_8007BD98(void) {
     if (D_800F5170_captureModel.animFrame < D_800B4E60_captureAnims->min || D_800B4E60_captureAnims->max < D_800F5170_captureModel.animFrame) {
         D_800F5170_captureModel.animFrame = D_800B4E60_captureAnims->min;
     }
-    func_80030200(&d1, &D_800F5170_captureModel.up);
-    func_80030200(&d2, &D_800F5170_captureModel.dir);
+    VectorNormalSS(&d1, &D_800F5170_captureModel.up);
+    VectorNormalSS(&d2, &D_800F5170_captureModel.dir);
     Matrix_FromDirUp_80014AA4(&D_800F5170_captureModel.dir, &D_800F5170_captureModel.up, D_800F5170_captureModel.boneMats, 0);
     if (D_800F5234_captureTimer > 0) {
         if (D_800F5234_captureTimer < 9) {
@@ -164,8 +164,8 @@ void Capture_Draw_8007BD98(void) {
             sc.vz = k;
             sc.vx = k;
             sc.vy = 0x2000 - k;
-            func_800305D0(D_800F5170_captureModel.boneMats, &sc);
-            func_800308B0(k * 2, D_800F5170_captureModel.boneMats);
+            ScaleMatrixL(D_800F5170_captureModel.boneMats, &sc);
+            RotMatrixY(k * 2, D_800F5170_captureModel.boneMats);
         }
         Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60_captureAnims[D_800F5170_captureModel.animId]);
         Model_BuildBoneMats_80015524(&D_800F5170_captureModel, 1);
@@ -189,9 +189,9 @@ void Capture_Draw_8007BD98(void) {
     } else {
         Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
         for (i = 0; i < 6; i++) {
-            func_8002FB20(&D_800E9D20_boneMats[j[i].bone]);
-            func_8002FB50(&D_800E9D20_boneMats[j[i].bone]);
-            func_80031350(&j[i].point, &D_800E7DC0_projVerts[j[i].vert * 2], &flag, &flag);
+            SetRotMatrix(&D_800E9D20_boneMats[j[i].bone]);
+            SetTransMatrix(&D_800E9D20_boneMats[j[i].bone]);
+            RotTransPers(&j[i].point, &D_800E7DC0_projVerts[j[i].vert * 2], &flag, &flag);
         }
         Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
     }

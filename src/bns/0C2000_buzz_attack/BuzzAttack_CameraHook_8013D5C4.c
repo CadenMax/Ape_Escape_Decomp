@@ -32,14 +32,14 @@ typedef struct ScratchPad {
     u16 focusY;                         // focus y
     u16 focusZ;                         // focus z
     u8 pad16[0x48 - 0x16]; // 0x16
-    u16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by func_80030200
+    u16 eyeToFocusX;                    // eye-to-focus vector x (focus - eye, y 0), normalized in place by VectorNormalSS
     u16 eyeToFocusY;                    // see eyeToFocusX (set 0)
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } ScratchPad;
 
 extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);
 extern void Camera_EaseAt_80047578(Obj *, s32, s32, s32);
-extern void func_80030200(u16 *, u16 *);
+extern void VectorNormalSS(u16 *, u16 *);
 extern void Camera_EaseEye_80047484(Obj *, s32, s32, s32);
 extern Player D_800EC2A0_player;
 extern CamZoneBox D_800E6980_camZoneBox;
@@ -65,7 +65,7 @@ void BuzzAttack_CameraHook_8013D5C4(Obj *cam) {
     SP->eyeToFocusX = SP->focusX - cam->eyeX;
     SP->eyeToFocusY = 0;
     SP->eyeToFocusZ = SP->focusZ - cam->eyeZ;
-    func_80030200(&SP->eyeToFocusX, &SP->eyeToFocusX);
+    VectorNormalSS(&SP->eyeToFocusX, &SP->eyeToFocusX);
     SP->eyeTargetZ = SP->focusZ - (s16) SP->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(cam, 6, 6, 6);
 }

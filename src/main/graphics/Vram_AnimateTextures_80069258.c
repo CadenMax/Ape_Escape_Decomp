@@ -35,7 +35,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern List D_800B99B0_vramMoveList;
-extern void func_8002B3A0(void *, Rect *, s32, s32);
+extern void SetDrawMove(void *, Rect *, s32, s32);
 
 // Walks the texture-animation list D_800B99B0_vramMoveList and adds VRAM-copy (MoveImage) packets, e.g. type 2 scrolls a rect by frame * speed. Called by Game_InGame and bns/007000.
 void Vram_AnimateTextures_80069258(void) {
@@ -66,14 +66,14 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y2 + off;
             r.w = e->w;
             r.h = e->h - off;
-            func_8002B3A0(prim, &r, e->x, e->y);
+            SetDrawMove(prim, &r, e->x, e->y);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;
             if (off != 0) {
                 r.y = e->y2;
                 r.h = off;
-                func_8002B3A0(prim, &r, e->x, e->y + e->h - off);
+                SetDrawMove(prim, &r, e->x, e->y + e->h - off);
                 ((Tag *)prim)->addr = ot->addr;
                 ot->addr = (u32)prim;
                 prim += 24;
@@ -86,7 +86,7 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y;
             r.w = e->w;
             r.h = e->h;
-            func_8002B3A0(prim, &r, e->x2, e->y2);
+            SetDrawMove(prim, &r, e->x2, e->y2);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;
@@ -97,7 +97,7 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y + off;
             r.w = e->w;
             r.h = e->h;
-            func_8002B3A0(prim, &r, e->x2, e->y2);
+            SetDrawMove(prim, &r, e->x2, e->y2);
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;

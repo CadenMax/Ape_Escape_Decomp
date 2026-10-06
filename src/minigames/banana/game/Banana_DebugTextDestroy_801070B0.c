@@ -6,11 +6,11 @@ typedef struct {
 } Obj;
 
 extern u8 D_801001A8_debugTextVtable[];
-extern void func_80111D40(void);
+extern void __builtin_delete(void);
 
 void Banana_DebugTextDestroy_801070B0(Obj *obj, s32 flags) {
     obj->vtable = D_801001A8_debugTextVtable;
     if (flags & 1) {
-        func_80111D40();
+        __builtin_delete();
     }
 }

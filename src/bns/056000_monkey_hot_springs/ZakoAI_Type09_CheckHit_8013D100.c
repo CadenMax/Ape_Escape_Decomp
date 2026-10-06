@@ -5,8 +5,8 @@
 extern Player D_800EC2A0_player;
 
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern void ZakoAI_Type09_HitFX_8013D000(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Sound_PlaySE_800878D0(s32);
@@ -23,8 +23,8 @@ s32 ZakoAI_Type09_CheckHit_8013D100(Zako *o) {
     o->unkA8 = 0xF0;
     o->orbitAngle = Math_AngleXZ_80046360(o->posX - D_800EC2A0_player.posX, o->posZ - D_800EC2A0_player.posZ) % 0x1000;
     o->heading = (o->orbitAngle + 0x800) % 0x1000;
-    o->dir.vx = func_8002FC40(o->heading);
-    o->dir.vz = func_8002FB70(o->heading);
+    o->dir.vx = rcos(o->heading);
+    o->dir.vz = rsin(o->heading);
     o->turnLeft = 0;
     ZakoAI_Type09_HitFX_8013D000(o, 0, -200, 0);
     Obj_PlaySE_80055424(o, 0xB4);

@@ -15,7 +15,7 @@ extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
-extern void func_80030E80(s32, s32 *);
+extern void ScaleMatrix(s32, s32 *);
 extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
 extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Thing *);
@@ -30,7 +30,7 @@ void ZakoAI_Type28_DrawShot_80140024(s32 idx, s32 scale) {
         scaleVec[1] = scale << 8;
         scaleVec[0] = scale << 8;
         Matrix_FromDir_8001486C(model->dir, model->boneMats);
-        func_80030E80(model->boneMats, scaleVec);
+        ScaleMatrix(model->boneMats, scaleVec);
         Model_PoseBones_800157A0(model, 3);
         Model_ProjectVerts_80016A80(model);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, model);

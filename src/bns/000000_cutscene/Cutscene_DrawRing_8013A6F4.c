@@ -19,9 +19,9 @@ typedef struct {
 extern CutRing D_8013C600_ring;
 extern u32 D_8013C768_ringColor;
 
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Cutscene_InitRing_8013A4D0(void *, s32, s32);
-extern void func_80031990(CutRingPt *, CutRingPt *, s32, s32);
+extern void gteMIMefunc(CutRingPt *, CutRingPt *, s32, s32);
 
 PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
     Pt tmp;
@@ -31,13 +31,13 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
 
     r = &D_8013C600_ring;
     if (r->inited == 0) {
-        func_800A3820(&tmp, 0, 4);
+        memset(&tmp, 0, 4);
         Cutscene_InitRing_8013A4D0(&tmp, 0x180, 0x100);
     }
     for (i = 0; i < 15; i++) {
         r->a[i].xy = *(u32 *)pos;
     }
-    func_80031990(D_8013C600_ring.a, D_8013C600_ring.b, 15, arg3);
+    gteMIMefunc(D_8013C600_ring.a, D_8013C600_ring.b, 15, arg3);
     ((u8 *)&D_8013C600_ring.rgbc)[3] = 0x29;
     for (i = 0; i < 14; i++) {
         j = i + 1;

@@ -9,7 +9,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type52_SpawnBolt_8013F984(SVECTOR *, SVECTOR *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
@@ -39,7 +39,7 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
         v.vz = (t >> 8) - 0x80;
-        func_80030200(&v, &v);
+        VectorNormalSS(&v, &v);
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
         scale = ((t >> 8) << 10) / 255;

@@ -3,7 +3,7 @@
 
 extern Game D_800EC410_game;
 
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Cutscene_PlayScene_80136074(s32);
 extern void Load_StartTable_80011104(s32, s32);
 extern s32 Load_Poll_800116C0(void);
@@ -18,7 +18,7 @@ extern void Save_SetProgressByte_80096440(s32, s32);
 // 4 -> mode 0x1D, 6 -> mode 0x23 (memory card), 7 -> mode 0xA room 6 (Jungle
 // River), 8 -> play room 0x56.
 s32 Cutscene_Main_80137B40(void) {
-    func_8002E540(2);
+    VSync(2);
     Cutscene_PlayScene_80136074(D_800EC410_game.cutscene);
     Load_StartTable_80011104(0, 0xC);
     for (;;) {
@@ -26,7 +26,7 @@ s32 Cutscene_Main_80137B40(void) {
             break;
         }
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
     switch (D_800EC410_game.cutscene) {
     case 0:
@@ -49,7 +49,7 @@ s32 Cutscene_Main_80137B40(void) {
                 break;
             }
             Cd_Manage_800125B8();
-            func_8002E540(2);
+            VSync(2);
         }
         break;
     case 4:
@@ -77,7 +77,7 @@ s32 Cutscene_Main_80137B40(void) {
                 break;
             }
             Cd_Manage_800125B8();
-            func_8002E540(2);
+            VSync(2);
         }
         break;
     }

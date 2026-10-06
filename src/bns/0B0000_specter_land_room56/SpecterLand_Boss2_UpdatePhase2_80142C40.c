@@ -35,7 +35,7 @@ extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void SpecterLand_Boss2_ExplodeDrones_8013F9FC(void);
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void SpecterLand_Boss2_DrawScreenFlash_80142310(s32);
 extern void SpecterLand_Boss2_SpawnShardBurst_8013D4A4(SVECTOR *);
@@ -223,7 +223,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             Effect_Explosion_8006B450((s16)o->posX, -0x3400, (s16)o->posZ);
         }
         if (D_80144BE8_bossCtl.timer == 0x8C) {
-            func_800A3820(&v30, 0, 8);
+            memset(&v30, 0, 8);
             v30.vx = o->posX;
             v30.vy = -0x3000;
             v30.vz = o->posZ;
@@ -245,7 +245,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             D_80144BE8_bossCtl.screenFlash -= 4;
         }
         if (D_80144BE8_bossCtl.timer == 0x7C) {
-            func_800A3820(&v38, 0, 8);
+            memset(&v38, 0, 8);
             v38.vx = o->posX;
             v38.vy = -0x3000;
             v38.vz = o->posZ;
@@ -304,7 +304,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         p = &D_80144A10_coreBox;
         if ((p->contact >> 28) == 0xB) {
             h = Collision_GetShape_800721D0(*(u16 *)&p->contact & 0xFFF);
-            func_800A3820(&v28, 0, 8);
+            memset(&v28, 0, 8);
             v28.vx = p->posX;
             v28.vy = p->posY - 0x80;
             v28.vz = p->posZ;
@@ -323,7 +323,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
                 Effect_SpawnGlow_8006EDD8(&v20, 0, 0x300, 0);
                 SpecterLand_Boss2_SpawnShardBurst_8013D4A4(&v20);
                 Camera_Shake_80048A20(1);
-                func_800A3820(&v30, 0, 8);
+                memset(&v30, 0, 8);
                 v30.vx = D_800EC2A0_player.posX - v20.vx;
                 v30.vy = D_800EC2A0_player.posY - v20.vy;
                 v30.vz = D_800EC2A0_player.posZ - v20.vz;

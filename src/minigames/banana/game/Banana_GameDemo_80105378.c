@@ -31,7 +31,7 @@ typedef struct {
 
 extern Tbl3 D_80118CDC_levelThresholds;
 extern void Banana_DancerReset_801026C0(Sub250 *);
-extern s32 func_80107840(void);
+extern s32 rand(void);
 extern void Banana_DancerSetMove_80104234(Sub250 *, u8);
 extern void Banana_DancerStepBounce_80102750(Sub250 *);
 extern void Banana_DancerAnimate_801042A8(Sub250 *);
@@ -48,9 +48,9 @@ void Banana_GameDemo_80105378(Obj *o, PadInfo *pad, s32 disp) {
     }
     if (--o->beatTimer < 0) {
         o->beatTimer = 0x30;
-        Banana_DancerSetMove_80104234(&o->sub[0], func_80107840() % 4);
-        Banana_DancerSetMove_80104234(&o->sub[1], func_80107840() % 4);
-        Banana_DancerSetMove_80104234(&o->sub[2], func_80107840() % 4);
+        Banana_DancerSetMove_80104234(&o->sub[0], rand() % 4);
+        Banana_DancerSetMove_80104234(&o->sub[1], rand() % 4);
+        Banana_DancerSetMove_80104234(&o->sub[2], rand() % 4);
     }
     Banana_DancerStepBounce_80102750(&o->sub[0]);
     Banana_DancerAnimate_801042A8(&o->sub[0]);

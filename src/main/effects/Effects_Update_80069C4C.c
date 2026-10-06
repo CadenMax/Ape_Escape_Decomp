@@ -17,8 +17,8 @@ extern u8 D_800B1F00_waterSurfaceRing[];
 extern u8 D_800B1C58_stripTextures[];
 
 extern void Effects_Draw_80069980(void);
-extern void func_800A3800();
-extern void func_800A3820(void *, s32, s32);
+extern void printf();
+extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
@@ -74,11 +74,11 @@ void Effects_Update_80069C4C(void) {
             }
             switch (*pc++) {
             default:
-                func_800A3800(D_800A5CD0_strEffectIllegalCmd, p->type);
+                printf(D_800A5CD0_strEffectIllegalCmd, p->type);
                 for (k = -1; k < 5; k++) {
-                    func_800A3800(D_800A5CF0_strFmtDSpace, pc[k]);
+                    printf(D_800A5CF0_strFmtDSpace, pc[k]);
                 }
-                func_800A3800(D_800A5CF4_strNewline);
+                printf(D_800A5CF4_strNewline);
                 run = 0;
                 break;
             case 12:
@@ -111,7 +111,7 @@ void Effects_Update_80069C4C(void) {
             case 1:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
+                    printf(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 1;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -120,7 +120,7 @@ void Effects_Update_80069C4C(void) {
             case 2:
                 p->sp++;
                 if (p->sp >= 2) {
-                    func_800A3800(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
+                    printf(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
                 p->ret[p->sp] = pc + 2;
                 p->cnt[p->sp] = *(u8 *)pc;
@@ -306,7 +306,7 @@ void Effects_Update_80069C4C(void) {
                 break;
             case 51:
                 if (D_800EC2A0_player.groundY < p->pos.vy) {
-                    func_800A3820(&s20, 0, 8);
+                    memset(&s20, 0, 8);
                     s20.vx = p->pos.vx;
                     s20.vy = D_800EC2A0_player.groundY;
                     s20.vz = p->pos.vz;
@@ -316,7 +316,7 @@ void Effects_Update_80069C4C(void) {
                     p->type = 0;
                 } else if (D_800B4E50_waterSurfaceY < p->pos.vy) {
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-                    func_800A3820(&s28, 0, 8);
+                    memset(&s28, 0, 8);
                     run = 0;
                     s28.vx = p->pos.vx;
                     s28.vy = D_800B4E50_waterSurfaceY;

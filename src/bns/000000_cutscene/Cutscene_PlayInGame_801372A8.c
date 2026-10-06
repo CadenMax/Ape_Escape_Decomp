@@ -35,9 +35,9 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
 
 extern void Gfx_WaitFlip_8005DEBC(void);
-extern s32 func_800315F0(void);
-extern void func_800A3800(void *);
-extern void func_800A37E0(s32);
+extern s32 ReadGeomScreen(void);
+extern void printf(void *);
+extern void exit(s32);
 extern void Cd_FilePos_80012C0C(void *, s32);
 extern void Cutscene_SetLetterboxClip_801378D8(void);
 extern void Cutscene_StreamInit_80136000(s32, s32);
@@ -47,13 +47,13 @@ extern void Cutscene_LoadText_8013A910(s32);
 extern void Cutscene_CmdSetCameraScaled_80138114(void);
 extern void Cutscene_SetXAChannel_80136ED0(s32);
 extern void Sound_SetCDVolume_80086320(s32);
-extern s32 func_8002431C(s32, s32, s32);
-extern s32 func_80025D84(void *);
-extern s32 func_80025C80(s32, void *);
+extern s32 CdControlB(s32, s32, s32);
+extern s32 CdPosToInt(void *);
+extern s32 CdIntToPos(s32, void *);
 extern void Cutscene_StreamStart_8013644C(s32, s32);
 extern s32 Cutscene_StreamNext_80136E68(void *, void *);
 extern void Cutscene_ClearScreens_80137AC4(void);
-extern s32 func_8002E540(s32);
+extern s32 VSync(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void RoomModels_Draw_80016F54(void);
 extern void Hud_Draw_8005E120(void);
@@ -61,12 +61,12 @@ extern void StageActor_Update_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
 extern void Effects_UpdatePools_8006AA58(void);
 extern void Vram_AnimateTextures_80069258(void);
-extern void func_80025ED0(u16 *);
-extern void func_80025F80(s16 *, s16 *);
-extern void func_800286EC(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void StFreeRing(u16 *);
+extern void StRingStatus(s16 *, s16 *);
+extern void DrawSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Pad_Update_80013254(s32);
 extern void Cutscene_EndInGame_80137950(s32, u8 *);
 
@@ -94,10 +94,10 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     pad = flag;
     cnt = flag;
     Gfx_WaitFlip_8005DEBC();
-    D_8013C4FC_savedGeomScreen = func_800315F0();
+    D_8013C4FC_savedGeomScreen = ReadGeomScreen();
     if (D_800F5B60_cutsceneReq.objects == 0) {
-        func_800A3800(D_8013C0EC_strDemoError);
-        func_800A37E0(1);
+        printf(D_8013C0EC_strDemoError);
+        exit(1);
     }
     Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].cdFile, D_8013C2B4_inGameScenes[scene].file);
     mode = 0x120;
@@ -129,9 +129,9 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         Cutscene_SetXAChannel_80136ED0(1);
     }
     Sound_SetCDVolume_80086320(-1);
-    while (func_8002431C(0xC, 0, 0) == 0) {
+    while (CdControlB(0xC, 0, 0) == 0) {
     }
-    Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
+    Cutscene_StreamStart_8013644C(CdIntToPos(CdPosToInt(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
     if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         // two nested do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
@@ -146,7 +146,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     D_8013C514_inGameSavedDepthCue28 = t28;
     Cutscene_ClearScreens_80137AC4();
     D_8013C524_vsyncRate = 2;
-    t = func_8002E540(-1);
+    t = VSync(-1);
     D_800EC410_game.frame = 1;
     while (1) {
         Gfx_SwapBuffers_8005DF78();
@@ -169,7 +169,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         if (D_8013C2C0_frameLimit != 0 && D_800EC410_game.frame >= D_8013C2C0_frameLimit) {
             goto fail;
         }
-        func_80025ED0(cmds);
+        StFreeRing(cmds);
         D_800EC410_game.frame++;
         while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         }
@@ -178,25 +178,25 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
             flag = 0;
             cnt -= n * 2;
             do {
-                func_80025F80(&freeSectors, &overSectors);
+                StRingStatus(&freeSectors, &overSectors);
                 if (overSectors >= 4) {
-                    func_80025ED0(cmds);
+                    StFreeRing(cmds);
                     while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
                     }
                 }
             } while (--n);
         }
-        func_800286EC(0);
+        DrawSync(0);
         n = t;
-        func_8002E540(D_8013C524_vsyncRate);
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        t = func_8002E540(-1);
+        VSync(D_8013C524_vsyncRate);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        t = VSync(-1);
         cnt += t - n;
         if (cnt >= 3) {
             flag = 1;
         }
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Pad_Update_80013254(0);
         prev = pad;
         pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
@@ -206,11 +206,11 @@ fail:
             return 1;
         }
     }
-    func_800286EC(0);
-    func_8002E540(D_8013C524_vsyncRate);
-    func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-    func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    func_80028CE0(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
+    DrawSync(0);
+    VSync(D_8013C524_vsyncRate);
+    PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+    PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+    DrawOTag(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
     D_800EC410_game.bufIdx ^= 1;
     Cutscene_EndInGame_80137950(x, buf);
     Gfx_SwapBuffers_8005DF78();

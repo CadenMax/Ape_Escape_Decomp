@@ -63,15 +63,15 @@ extern s32 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 
-extern void *func_800A3820(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_80031350(SVECTOR *, Out *, s32 *, s32 *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 RotTransPers(SVECTOR *, Out *, s32 *, s32 *);
 typedef union { VECTOR v; SVECTOR sv; } VU;
 
 void Weapons_Draw_80059B74(void) {
@@ -101,7 +101,7 @@ void Weapons_Draw_80059B74(void) {
             continue;
         }
         if (e->type >= 6) {
-            func_800A3820(&u, 0, 0x10);
+            memset(&u, 0, 0x10);
             u.v.vx = e->x;
             u.v.vy = e->y;
             u.v.vz = e->z;
@@ -111,17 +111,17 @@ void Weapons_Draw_80059B74(void) {
             m.t[0] = e->x;
             m.t[1] = e->y;
             m.t[2] = e->z;
-            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+            CompMatrix(&D_800E7980_viewMatrix, &m, &m);
             Model_ProjectRigid_800161E0(&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
             Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
             continue;
         }
-        func_8002FB20(&D_800E7980_viewMatrix);
-        func_8002FB50(&D_800E7980_viewMatrix);
+        SetRotMatrix(&D_800E7980_viewMatrix);
+        SetTransMatrix(&D_800E7980_viewMatrix);
         u.sv.vx = e->x;
         u.sv.vy = e->y;
         u.sv.vz = e->z;
-        d = func_80031350(&u.sv, &o, &o.z, &o.z);
+        d = RotTransPers(&u.sv, &o, &o.z, &o.z);
         if (d <= 0 || d >= 0x1000) {
             continue;
         }

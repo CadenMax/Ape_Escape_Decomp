@@ -10,7 +10,7 @@ typedef struct UnkSub {
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts[1];
 
-extern void func_80030200(s32 *, s32 *);
+extern void VectorNormalSS(s32 *, s32 *);
 extern s16 Zako_GetGroundY_80056C78(void *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void Zako_CalcMatrix_800518CC(Zako *);
@@ -27,7 +27,7 @@ void Zako_Draw_80051C20(Zako *z) {
     s32 phase;
     u8 flash;
 
-    func_80030200((s32 *)&z->dir, (s32 *)&z->dir);
+    VectorNormalSS((s32 *)&z->dir, (s32 *)&z->dir);
     if (z->shadowSize > 0) {
         Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
     }

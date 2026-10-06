@@ -15,7 +15,7 @@ typedef struct Eff {
 
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
@@ -32,7 +32,7 @@ s32 Gimmick_SwingPairApply_8013D1C4(SpawnEntry *self) {
     rot.vz = 0;
     rot.vx = 0;
     rot.vy = self->unk6;
-    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx);
+    RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx);
     if ((*D_800B4E24_roomModels[self->unkC].model & 0xF) != type) {
         return 0;
     }
@@ -40,7 +40,7 @@ s32 Gimmick_SwingPairApply_8013D1C4(SpawnEntry *self) {
     rot.vx = 0;
     // "* -1" keeps the sign-extending lh; a plain negation narrows to lhu
     rot.vy = self->unk6 * -1;
-    func_8002FCE0(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkC].rotOrMtx);
+    RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkC].rotOrMtx);
     if (self->state == 6) {
         return 0;
     }

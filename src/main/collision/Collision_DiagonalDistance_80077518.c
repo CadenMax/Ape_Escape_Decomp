@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 
 s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin, VECTOR *foot) {
     s32 sign;
@@ -40,5 +40,5 @@ s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin,
     }
     dx = pos->vx - foot->vx;
     dz = pos->vz - foot->vz;
-    return sign * func_800303E0((dx * dx) + (dz * dz));
+    return sign * SquareRoot0((dx * dx) + (dz * dz));
 }

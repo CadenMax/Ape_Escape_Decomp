@@ -18,8 +18,8 @@ extern ZakoGen D_800E7860_zakoGen;
 extern void (*D_800AF654_zakoGenHandlers[])(void);
 extern void (*D_800AF430_zakoHandlers[])(Zako *);
 
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
 extern void Zako_UpdateSpikeContact_80052BE8(Zako *);
 extern s16 Zako_UpdateKnockback_80052A44(Zako *);
 extern void Zako_EndKnockback_80052900(Zako *);
@@ -54,8 +54,8 @@ void Zako_UpdateAll_800511C4(void) {
             p->turnLeft--;
             t = p->turnStep + 0x1000;
             p->heading = (p->heading + t) % 0x1000;
-            p->dir.vx = func_8002FC40(p->heading);
-            p->dir.vz = func_8002FB70(p->heading);
+            p->dir.vx = rcos(p->heading);
+            p->dir.vz = rsin(p->heading);
         }
         Zako_UpdateSpikeContact_80052BE8(p);
         if (Zako_UpdateKnockback_80052A44(p) == 2) {

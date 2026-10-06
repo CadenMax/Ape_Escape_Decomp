@@ -7,7 +7,7 @@ typedef struct {
     u16 vz;                             // SVECTOR at 0x1F800010 (VectorNormalSS)
 } Spad;
 
-extern s32 func_80030200(u16 *, u16 *);
+extern s32 VectorNormalSS(u16 *, u16 *);
 
 // Pulls each 2D point (8-byte stride) outside radius radius of centre center (packed x/y) back onto the circle. No callers.
 void Vec_ClampPointsToCircle_8001F4F4(u16 *pts, s32 count, s32 center, s32 radius) {
@@ -25,7 +25,7 @@ void Vec_ClampPointsToCircle_8001F4F4(u16 *pts, s32 count, s32 center, s32 radiu
     for (i = 0; i < count; i++) {
         sp->vx = pts[0] - x;
         sp->vy = pts[1] - y;
-        if (sq < func_80030200(&sp->vx, &sp->vx)) {
+        if (sq < VectorNormalSS(&sp->vx, &sp->vx)) {
             pts[0] = x + (((s16)sp->vx * radius) >> 12);
             pts[1] = y + (((s16)sp->vy * radius) >> 12);
         }

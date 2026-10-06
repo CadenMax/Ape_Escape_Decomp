@@ -42,11 +42,11 @@ extern s32 GalaxyMonkey_GameOver_8013E754(void);
 extern void GalaxyMonkey_ResetGameOver_8013E738(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 GalaxyMonkey_PauseMenu_801390D8(void);
-extern void func_800286EC(s32);
-extern void func_8002E540(s32);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 
 
@@ -76,7 +76,7 @@ extern MATRIX D_800AF180_aspectMatrix;
 extern u8 D_800E7DC0_projVerts[];
 extern DrawBuf D_800EC490_gameDbOt[];
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_FromDirXZ_80014824(Model *, void *);
 extern void Model_BuildBoneMats_80015524(GalaxyBody *, s32);
 extern void Model_ProjectVerts_80016A80(GalaxyBody *);
@@ -103,7 +103,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
-        func_8002FF70(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+        CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         for (x = -0xFA; i < 2; i++) {
             f = 0;
             p = &D_8013FDB0_ships[i];
@@ -133,11 +133,11 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_DrawJoinText_80136610();
-        func_800286EC(0);
-        func_8002E540(0);
-        func_80028F1C(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
         if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
             if (D_8013FC38_players.pl[0].state == 1) {

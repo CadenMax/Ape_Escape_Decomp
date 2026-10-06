@@ -53,8 +53,8 @@ typedef struct {
 extern u8 *D_80135D28_primCursor;
 extern Tex D_80135FB0_nameplateTex;
 extern Glyph D_8012C8F0_nameplateGlyphs[];
-extern void func_8011C3C8(void *, void *);
-extern void func_8011C468(void *, s32, s32, s32, s32);
+extern void AddPrim(void *, void *);
+extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 #define SP ((Sprt *)D_80135D28_primCursor)
 #define FT ((PolyFT4 *)D_80135D28_primCursor)
@@ -82,12 +82,12 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         SP->w = p->e.s.w;
         SP->h = p->e.s.h;
         SP->clut = t->clut;
-        func_8011C3C8(ot, SP);
+        AddPrim(ot, SP);
         D_80135D28_primCursor += 0x14;
         p++;
     }
-    func_8011C468(D_80135D28_primCursor, 0, 1, t->tpage, 0);
-    func_8011C3C8(ot, D_80135D28_primCursor);
+    SetDrawMode(D_80135D28_primCursor, 0, 1, t->tpage, 0);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor += 0xC;
 }
 
@@ -122,7 +122,7 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         FT->v2 = FT->v3 = p->e.s.h + (p->v + v);
         FT->tpage = t->tpage;
         FT->clut = t->clut;
-        func_8011C3C8(ot, FT);
+        AddPrim(ot, FT);
         D_80135D28_primCursor += 0x28;
         p++;
     }

@@ -18,7 +18,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void SpecterLand_AddHitSphere_8013D890(void *, void *, s32, s32);
-extern void func_80030200(void *, void *);
+extern void VectorNormalSS(void *, void *);
 extern void SpecterLand_DrawModel_8013D63C(B1BossBomb *, Tbl *, s32);
 
 void SpecterLand_BossBombsUpdate_8013F6F8(void) {
@@ -66,7 +66,7 @@ void SpecterLand_BossBombsUpdate_8013F6F8(void) {
             p->cur.vy = p->posY;
             p->cur.vz = p->posZ;
             SpecterLand_AddHitSphere_8013D890(&p->shape, &D_80142260_bossBody, 0x50, 0x200);
-            func_80030200(&p->velX, &p->dir);
+            VectorNormalSS(&p->velX, &p->dir);
             p->animFrame = 0;
             SpecterLand_DrawModel_8013D63C(p, &t, 0);
         }

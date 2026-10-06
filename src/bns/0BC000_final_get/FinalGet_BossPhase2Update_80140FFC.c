@@ -14,8 +14,8 @@ extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141F88_fxScripts[];
 
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
-extern s32 func_800303E0(s32);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
+extern s32 SquareRoot0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void FinalGet_SetBossState_8013F398(s8);
 extern void FinalGet_SetBossAnim_8013F3A4(FinalGetBoss *, s32);
@@ -29,8 +29,8 @@ extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 FinalGet_OrbSpawn_80140020(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Collision_GetShape_800721D0(s32);
 extern void Collision_GetType_80072214(s32);
 extern void FinalGet_ChunksBurst_8013D364(SVECTOR *);
@@ -79,7 +79,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     D_80142318_bossCenterP2.vz = o->posZ;
     v10.vx = D_800EC2A0_player.posX - D_80142318_bossCenterP2.vx;
     v10.vz = D_800EC2A0_player.posZ - D_80142318_bossCenterP2.vz;
-    dist = func_800303E0(func_80030200(&v10, &v10));
+    dist = SquareRoot0(VectorNormalSS(&v10, &v10));
     if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->undefeated == 0 && D_80142320_bossCtl.capture == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
             Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
@@ -165,7 +165,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             v18.vy = 0;
             v18.vx = o->targetX - o->posX;
             v18.vz = o->targetZ - o->posZ;
-            func_80030200(&v18, &v18);
+            VectorNormalSS(&v18, &v18);
             o->velX += v18.vx / 800;
             o->velZ += v18.vz / 800;
         }
@@ -178,7 +178,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         v20.vy = 0;
         v20.vx = o->posX + 0x100;
         v20.vz = o->posZ + 0x100;
-        if (func_80030200(&v20, &v20) > 0x240000) {
+        if (VectorNormalSS(&v20, &v20) > 0x240000) {
             o->posX = ((v20.vx * 3) >> 3) - 0x100;
             o->posZ = ((v20.vz * 3) >> 3) - 0x100;
         }
@@ -227,7 +227,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     v28.vy = 0;
     v28.vx = o->velX;
     v28.vz = o->velZ;
-    func_80030200(&v28, &v28);
+    VectorNormalSS(&v28, &v28);
     if (((v20.vx * v28.vx + v20.vz * v28.vz) >> 12) < 0xFC2) {
         if (v20.vz * v28.vx - v20.vx * v28.vz < 0) {
             ang = -0x71;
@@ -235,9 +235,9 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             ang = 0x71;
         }
         Matrix_Identity_8004639C(&m);
-        func_800308B0(ang, &m);
-        func_800300D0(&m, &v20, &o->dir);
-        func_80030200(&o->dir, &o->dir);
+        RotMatrixY(ang, &m);
+        ApplyMatrixSV(&m, &v20, &o->dir);
+        VectorNormalSS(&o->dir, &o->dir);
     }
     if (o->invuln != 0) {
         o->invuln--;

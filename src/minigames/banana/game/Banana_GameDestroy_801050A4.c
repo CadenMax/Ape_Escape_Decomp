@@ -26,7 +26,7 @@ extern void Banana_CaptionDestroy_80106610(void *, s32);
 extern void Banana_DebugTextDestroy_801070B0(void *, s32);
 extern void Banana_DancerDestroy_80102300(Sub250 *, s32);
 extern void Banana_BgDestroy_80101E48(Obj *, s32);
-extern void func_80111D40(Obj *);
+extern void __builtin_delete(Obj *);
 
 void Banana_GameDestroy_801050A4(Obj *obj, s32 flags) {
     Sub250 *p;
@@ -49,6 +49,6 @@ void Banana_GameDestroy_801050A4(Obj *obj, s32 flags) {
     }
     Banana_BgDestroy_80101E48(obj, 2);
     if (flags & 1) {
-        func_80111D40(obj);
+        __builtin_delete(obj);
     }
 }

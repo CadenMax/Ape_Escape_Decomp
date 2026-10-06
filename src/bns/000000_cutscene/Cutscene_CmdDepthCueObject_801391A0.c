@@ -26,8 +26,8 @@ typedef struct Arg1 {
 } Arg1;
 
 extern Ent *Cutscene_GetObject_80139950(s32);
-extern void func_80031650(s32, s32, s32);
-extern void func_80031694(s32 *, s32, s32 *);
+extern void SetFarColor(s32, s32, s32);
+extern void DpqColor(s32 *, s32, s32 *);
 
 void Cutscene_CmdDepthCueObject_801391A0(Arg0 *cmd, Arg1 *args) {
     Ent *ent;
@@ -39,11 +39,11 @@ void Cutscene_CmdDepthCueObject_801391A0(Arg0 *cmd, Arg1 *args) {
 
     ent = Cutscene_GetObject_80139950(cmd->object);
     count = ent->model->count;
-    func_80031650(args->r, args->g, args->b);
+    SetFarColor(args->r, args->g, args->b);
     a = ent->srcColours;
     b = ent->colours;
     d = args->p;
     for (i = 0; i < count; i++) {
-        func_80031694(a++, d, b++);
+        DpqColor(a++, d, b++);
     }
 }

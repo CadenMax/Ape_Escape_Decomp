@@ -17,10 +17,10 @@ extern u8 D_800E7DC0_projVerts[];
 
 extern void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(s32 *, u16 *, s32);
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void GalaxyMonkey_TurnToward_8013C514(SVECTOR *, SVECTOR *, s32);
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(GalaxyBody *, MATRIX *, u8 *);
 
 void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
@@ -46,7 +46,7 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
         sp->vec.vx = ((u16 *)D_8013FC18_enemyTargets.target[actor->target])[0] - (u16)actor->posX;
         sp->vec.vy = ((u16 *)D_8013FC18_enemyTargets.target[actor->target])[2] - (u16)actor->posY;
         sp->vec.vz = 0;
-        func_80030200(&sp->vec, &sp->vec);
+        VectorNormalSS(&sp->vec, &sp->vec);
         GalaxyMonkey_TurnToward_8013C514(&sp->vec, &sp->rot, 0xB);
         actor->dir.vx = sp->rot.vx;
         actor->dir.vy = sp->rot.vy;
@@ -62,6 +62,6 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
     D_800E9D20_boneMats.t[0] = actor->posX;
     D_800E9D20_boneMats.t[1] = actor->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;
-    func_8002FF70(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
+    CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
     RoomModel_Project_8001610C(actor, &D_800E9D20_boneMats, D_800E7DC0_projVerts);
 }

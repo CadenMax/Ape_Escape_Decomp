@@ -20,8 +20,8 @@ typedef struct {
 extern Struct800BF060 D_800BF060_items[];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
     Struct800BF060 *e;
@@ -53,9 +53,9 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
             e->state = 1;
             break;
         case 1:
-            e->x = pos->vx + func_8002FC40(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0) / 16;
+            e->x = pos->vx + rcos(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0) / 16;
             e->y = pos->vy;
-            e->z = pos->vz + func_8002FB70(((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 4) & 0xFF0) / 16;
+            e->z = pos->vz + rsin(((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 4) & 0xFF0) / 16;
             e->vy = 0xC;
             e->vz = 0;
             e->vx = 0;

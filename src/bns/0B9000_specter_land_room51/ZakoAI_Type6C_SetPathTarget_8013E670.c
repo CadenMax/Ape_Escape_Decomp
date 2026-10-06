@@ -9,7 +9,7 @@ typedef struct Point8 {
 } Point8;
 
 extern u8 ZakoAI_Type6C_PickPathPoint_8013E494(void);
-extern void func_80030200(u16 *a, u16 *b);
+extern void VectorNormalSS(u16 *a, u16 *b);
 extern void Obj_TurnToward_8005687C(Zako *a, s16 b, s16 c, s32 d, s32 e);
 
 void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 arg1) {
@@ -24,7 +24,7 @@ void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 arg1) {
     vel = (u16 *)&z->velX;
     z->velY = pt->y - z->homeY;
     z->velZ = pt->z - z->posZ;
-    func_80030200(vel, vel);
+    VectorNormalSS(vel, vel);
     if (arg1 != 0) {
         Obj_TurnToward_8005687C(z, -z->velX, -z->velZ, 0, z->turnSpeed);
     } else {

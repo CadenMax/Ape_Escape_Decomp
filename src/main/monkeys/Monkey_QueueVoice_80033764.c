@@ -13,7 +13,7 @@ typedef struct Struct800E6840 {
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct800E6840 D_800E6840_monkeyVoiceQueue[16];
 extern u8 D_800A49E0_strVoiceFull[];
-extern void func_800A3800(u8 *);
+extern void printf(u8 *);
 
 // Queues a positional monkey voice (`sound`, `param`) at the current monkey's
 // position in the 16-slot list D_800E6840_monkeyVoiceQueue; overflow prints "voice full".
@@ -34,5 +34,5 @@ void Monkey_QueueVoice_80033764(s32 sound, s16 param) {
         }
         i++;
     }
-    func_800A3800(D_800A49E0_strVoiceFull);
+    printf(D_800A49E0_strVoiceFull);
 }

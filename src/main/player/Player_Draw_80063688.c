@@ -56,13 +56,13 @@ extern void Anim_BlendFramePtrs_8001528C(Player *, s32, s32, s32);
 extern void Anim_DecodeFrame_80014D90(Player *);
 extern void Matrix_Copy_80015F44(s32, void *);
 extern void Matrix_FromDirUp_80014AA4(void *, void *, s32, s32);
-extern void func_800A3820(void *, s32, s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030E80(s32, VECTOR *);
+extern void memset(void *, s32, s32);
+extern s32 rsin(s32);
+extern void ScaleMatrix(s32, VECTOR *);
 extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
-extern void func_8002FB20(s32 *);
-extern void func_8002FB50(s32 *);
+extern void SetRotMatrix(s32 *);
+extern void SetTransMatrix(s32 *);
 extern void Model_WobbleBelowWater_8001F454(s32 *, s32, s32);
 extern void Model_EnvMapUVs_80016BB4(Player *);
 extern void Model_DrawEnvMap_8001CE74(Entry *, s32 *, Player *);
@@ -93,15 +93,15 @@ static inline void squash(Player *p) {
     VECTOR tmp;
     VECTOR v;
     s32 n;
-    func_800A3820(&v, 0, 0x10);
+    memset(&v, 0, 0x10);
     v.vx = 0x1000;
-    t = func_8002FB70(p->squashTimer * 300);
+    t = rsin(p->squashTimer * 300);
     n = p->squashTimer;
     v.vz = 0x1000;
     v.vy = 0x1000 - (t * n) / 240;
     v.vy -= (n << 12) / 80;
     tmp = v;
-    func_80030E80(p->boneMats, &tmp);
+    ScaleMatrix(p->boneMats, &tmp);
 }
 
 static inline void shadow(Player *p, Scratch *sc) {
@@ -111,7 +111,7 @@ static inline void shadow(Player *p, Scratch *sc) {
     Model_EnvMapUVs_80016BB4(p);
     sc->unk3F4 = 2;
     Model_DrawEnvMap_8001CE74((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
-    func_800A3820(&s1, 0, 8);
+    memset(&s1, 0, 8);
     s1.vx = p->posX;
     s1.vy = p->posY - 0xC0;
     s1.vz = p->posZ;
@@ -178,8 +178,8 @@ void Player_Draw_80063688(void) {
         sc->waterPointX = x;
         sc->waterPointY = y;
         sc->waterPointZ = z;
-        func_8002FB20(D_800E7980_viewMatrix);
-        func_8002FB50(D_800E7980_viewMatrix);
+        SetRotMatrix(D_800E7980_viewMatrix);
+        SetTransMatrix(D_800E7980_viewMatrix);
         gte_ldv0(&sc->waterPointX);
         gte_rtps();
         gte_ReadSXY2(sxy);

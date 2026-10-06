@@ -19,7 +19,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern s32 D_80138D3C_textCursorCounter;
-extern void func_8002B3A0(u8 *, Rect *, s32, s32);
+extern void SetDrawMove(u8 *, Rect *, s32, s32);
 
 void NewGadget_AnimateTexture_801373A0(void) {
     s32 n = D_80138D3C_textCursorCounter;
@@ -54,7 +54,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
             r.y = 0xB0;
             break;
         }
-        func_8002B3A0(prim, &r, 0x230, 0x30);
+        SetDrawMove(prim, &r, 0x230, 0x30);
         addPrim24(ot, prim);
         prim += 0x18;
         D_800EC414_gamePrim = prim;

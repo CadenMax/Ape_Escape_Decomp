@@ -8,7 +8,7 @@ extern volatile u32 *D_8011656C_dmaDpcr;
 extern volatile u32 *D_80116550_gpuStatus;
 extern u8 D_80118D50_gpuCtlCache[];
 extern u8 D_80118E58_gpuQueue[];
-extern s32 func_8011133C(s32);
+extern s32 SetIntrMask(s32);
 extern void LibGpu_memset_8010B4D4(void *, s32, s32);
 extern s32 LibGpu_version_8010AFF4(s32);
 extern void LibGpu_set_alarm_8010AE7C(void);
@@ -17,7 +17,7 @@ extern void func_8010A990(void);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2624: resets the GPU and the command queue by ResetGraph mode (same file: 8010AD40 is the sync/queue-wait routine).
 s32 LibGpu_reset_8010ABF0(s32 mode) {
-    D_80116580_i_mask_save = func_8011133C(0);
+    D_80116580_i_mask_save = SetIntrMask(0);
     D_80116570_queueIn = D_80116574_queueOut = 0;
     switch (mode & 7) {
     case 0:
@@ -36,7 +36,7 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
         *D_80116550_gpuStatus = 0x01000000;
         break;
     }
-    func_8011133C(D_80116580_i_mask_save);
+    SetIntrMask(D_80116580_i_mask_save);
     if ((mode & 7) == 0) {
         return LibGpu_version_8010AFF4(mode);
     }

@@ -17,8 +17,8 @@ typedef struct Actor {
 extern ZakoType26Shot D_801421D0_type26Shots[];
 
 extern s32 ZakoAI_Type26_FindFreeShot_8013E128(void);
-extern s16 func_8002FC40(s16);
-extern s16 func_8002FB70(s16);
+extern s16 rcos(s16);
+extern s16 rsin(s16);
 extern void Obj_PlaySE_80055424(Actor *, s32);
 
 void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 height, s16 dist) {
@@ -30,8 +30,8 @@ void ZakoAI_Type26_SpawnShot_8013E164(Actor *actor, s32 height, s16 dist) {
     idx = ZakoAI_Type26_FindFreeShot_8013E128();
     if (idx != -1) {
         shot = &D_801421D0_type26Shots[idx];
-        cosA = func_8002FC40(actor->heading);
-        sinA = func_8002FB70(actor->heading);
+        cosA = rcos(actor->heading);
+        sinA = rsin(actor->heading);
         shot->x = actor->posX + ((cosA * dist) >> 12);
         shot->y = actor->posY - height;
         shot->z = actor->posZ + ((sinA * dist) >> 12);

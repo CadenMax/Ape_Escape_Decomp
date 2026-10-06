@@ -17,7 +17,7 @@ extern void Cutscene_AllocWork_80137DA0(void);
 extern void Cutscene_StreamInit_80136000(void *, s16);
 extern void Cutscene_SetXAChannel_80136ED0(s32);
 extern void Sound_SetCDVolume_80086320(s32);
-extern s32 func_8002431C(s32, s32, s32);
+extern s32 CdControlB(s32, s32, s32);
 extern void Cutscene_FadeInBars_80136F08(void);
 extern void Cutscene_InitDisplay_80136C2C(void);
 extern void Cutscene_LoadText_8013A910(void *);
@@ -49,7 +49,7 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
         Cutscene_SetXAChannel_80136ED0(1);
     }
     Sound_SetCDVolume_80086320(-1);
-    while (func_8002431C(0xC, 0, 0) == 0) {
+    while (CdControlB(0xC, 0, 0) == 0) {
     }
     Cutscene_FadeInBars_80136F08();
     Cutscene_InitDisplay_80136C2C();

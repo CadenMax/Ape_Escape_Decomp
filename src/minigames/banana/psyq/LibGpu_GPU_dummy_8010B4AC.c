@@ -21,9 +21,9 @@ extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
 extern char D_80100414_drawOTagFmt[];
 extern void LibGpu_checkRECT_801088D4(char *, void *);
-extern s32 func_80110F90(s32);
+extern s32 VSync(s32);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
-extern void func_80111220(s32, void (*)(void));
+extern void DMACallback(s32, void (*)(void));
 extern void func_8010A990(void);
 void LibGpu_GPU_dummy_8010B4AC(void);
 
@@ -34,5 +34,5 @@ typedef struct {
 // Psy-Q 4.1 LIBGPU sys.o GPU_dummy (the v41 LIBGPU.A.lib symbol at this offset; PsyQ 4.5 calls the same code _GPU_ResetCallback), same code as main 0x8002B250: DMACallback(2, queue runner).
 void LibGpu_GPU_dummy_8010B4AC(void)
 {
-    func_80111220(2, func_8010A990);
+    DMACallback(2, func_8010A990);
 }

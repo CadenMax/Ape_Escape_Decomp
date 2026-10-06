@@ -33,8 +33,8 @@ typedef struct {
 
 extern Spr *D_80135D28_primCursor;
 extern Tex D_80136060_arrowTex;
-extern void func_8011C3C8(s32, Spr *);
-extern void func_8011C468(Spr *, s32, s32, s32, s32);
+extern void AddPrim(s32, Spr *);
+extern void SetDrawMode(Spr *, s32, s32, s32, s32);
 
 void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
     Tex *t;
@@ -52,7 +52,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
         D_80135D28_primCursor->u0 = t->uv0;
         D_80135D28_primCursor->v0 = t->uv0 >> 8;
         D_80135D28_primCursor->clut = t->clut;
-        func_8011C3C8(ot, D_80135D28_primCursor);
+        AddPrim(ot, D_80135D28_primCursor);
         D_80135D28_primCursor++;
     }
     if (flags & 2) {
@@ -65,10 +65,10 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
         D_80135D28_primCursor->u0 = t->uv0 + 0xC;
         D_80135D28_primCursor->v0 = t->uv0 >> 8;
         D_80135D28_primCursor->clut = t->clut;
-        func_8011C3C8(ot, D_80135D28_primCursor);
+        AddPrim(ot, D_80135D28_primCursor);
         D_80135D28_primCursor++;
     }
-    func_8011C468(D_80135D28_primCursor, 0, 0, t->tpage, 0);
-    func_8011C3C8(ot, D_80135D28_primCursor);
+    SetDrawMode(D_80135D28_primCursor, 0, 0, t->tpage, 0);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Spr *)((u8 *)D_80135D28_primCursor + 0xC);
 }

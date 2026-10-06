@@ -48,8 +48,8 @@ extern u32 D_800AF0C0_gridNearUVs0[];
 extern u32 D_800AF100_gridNearUVs1[];
 extern u32 D_800AF140_gridFarUVs[];
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 extern void Gfx_EmitDepthCuedGT4_80044F14(s32);
 extern void Gfx_EmitDepthCuedG4_80045C04(void);
 
@@ -73,8 +73,8 @@ void RoomGrid_Draw_80043AAC(void) {
     if (*(u32 *)D_800EC410_game.roomHeader & 1) {
         return;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     gte_ldfc1(0);
     for (y = 0; y < (u32)D_800EC060_roomGrid.colourCount; y++) {
         gte_ldirv(0x1000, 0, 0);

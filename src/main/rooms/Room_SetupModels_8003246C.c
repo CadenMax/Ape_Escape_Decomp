@@ -12,7 +12,7 @@ typedef struct {
 
 typedef struct {
     u16 model;
-    u16 rot;                            // placement Y rotation: RotMatrixY (func_800308B0, SDK) builds the type-3 model matrix from it; other types keep it in RoomModel.rotOrMtx
+    u16 rot;                            // placement Y rotation: RotMatrixY (RotMatrixY, SDK) builds the type-3 model matrix from it; other types keep it in RoomModel.rotOrMtx
     u16 x;
     u16 y;
     u16 z;
@@ -33,9 +33,9 @@ extern RoomModel *Mem_BumpAlloc_8008C298(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern s16 Room_AreaMaskAt_8004628C(s16, s16, s16, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800A3800(u8 *);
-extern void func_800A37E0(s32);
+extern void RotMatrixY(s32, MATRIX *);
+extern void printf(u8 *);
+extern void exit(s32);
 
 // Room_Enter step: sets up the room's placed models (list D_800EC410_game+0x8230,
 // count +0x8288) into D_800B4E24_roomModels; too many prints "RT Model Over!!".
@@ -75,10 +75,10 @@ s32 Room_SetupModels_8003246C(void) {
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];
             Matrix_Identity_8004639C(&D_800E79C0_roomModelMats[cnt]);
-            func_800308B0(((Inst *)D_800EC410_game.modelPlacements)[i].rot, &D_800E79C0_roomModelMats[cnt]);
+            RotMatrixY(((Inst *)D_800EC410_game.modelPlacements)[i].rot, &D_800E79C0_roomModelMats[cnt]);
             if (++cnt > 0x20) {
-                func_800A3800(D_800A49C0_strRtModelOver);
-                func_800A37E0(1);
+                printf(D_800A49C0_strRtModelOver);
+                exit(1);
             }
         }
         *D_800B4E24_roomModels[i].model &= 0xFFFF1FFF;

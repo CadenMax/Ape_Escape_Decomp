@@ -14,8 +14,8 @@ extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 static inline void addp(u32 *ot, Line *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -25,8 +25,8 @@ void Player_DebugDrawVectors_80020030(void) {
     u32 *ot;
 
     p = D_800EC410_game.prim;
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
 
     p->len = 3;
     p->code = 0x40;

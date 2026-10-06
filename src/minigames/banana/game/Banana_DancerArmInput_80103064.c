@@ -65,7 +65,7 @@ extern u8 D_80118CD4_armStill[4];
 extern s8 D_80118CD8_armShakeTimer[4];
 
 extern s32 func_801077B0(s32);
-extern s32 func_80107840(void);
+extern s32 rand(void);
 extern void Banana_PadMotorPulse_80101818(void *, s32, s32, s32);
 extern void Banana_PadSetMotor_80101844(void *, s32, s32, s32, s32, s32);
 
@@ -229,8 +229,8 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 if (--e->timer < 0) {
                     e->timer = 4;
                     e->cnt--;
-                    e->jx = (func_80107840() - 0x3FFF) % 2;
-                    e->jy = (func_80107840() - 0x3FFF) % 2;
+                    e->jx = (rand() - 0x3FFF) % 2;
+                    e->jy = (rand() - 0x3FFF) % 2;
                     if (e->cnt & 1) {
                         SETUV(&o->prims[0][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
                         SETUV(&o->prims[1][tbl[idx]], 0, 0x64, 0x1E, 0x1E);

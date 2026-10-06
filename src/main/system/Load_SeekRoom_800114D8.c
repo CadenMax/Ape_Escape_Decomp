@@ -14,7 +14,7 @@ extern Game D_800EC410_game;
 
 extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
 extern void Cd_FilePos_80012C0C(Struct10 *arg0, u16 arg1);
-extern s32 func_80025D84(Struct10 *arg0);
+extern s32 CdPosToInt(Struct10 *arg0);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
 s32 Load_SeekRoom_800114D8(s32 room) {
@@ -37,7 +37,7 @@ s32 Load_SeekRoom_800114D8(s32 room) {
         Cd_FilePos_80012C0C(&filePos, files[1].file);
     }
     mode = 0x80;
-    D_800E3950_cd.seekPos = func_80025D84(&filePos);
+    D_800E3950_cd.seekPos = CdPosToInt(&filePos);
     Cd_Queue_80012360(0xE, &mode, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(2, &filePos, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);

@@ -5,14 +5,14 @@ extern Game D_800EC410_game;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800EC090;
 
-extern void func_800301D0(VECTOR *, VECTOR *);
-extern s32 func_800303E0(s32);
-extern s16 func_8002FC40(s32);
-extern s16 func_8002FB70(s32);
-extern void func_800A3820(void *, s32, s32);
-extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
-extern void func_80030470(MATRIX *, VECTOR *, VECTOR *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void VectorNormal(VECTOR *, VECTOR *);
+extern s32 SquareRoot0(s32);
+extern s16 rcos(s32);
+extern s16 rsin(s32);
+extern void memset(void *, s32, s32);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 
 // Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
@@ -38,13 +38,13 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     if (d.vx == 0 && d.vz == 0) {
         d.vz = 0x1000;
     }
-    func_800301D0(&d, &n);
+    VectorNormal(&d, &n);
     x = n.vx;
     z = n.vz;
     d.vy = at->vy - eye->vy;
-    func_800301D0(&d, &n);
+    VectorNormal(&d, &n);
     y = n.vy;
-    r = func_800303E0(n.vz * n.vz + n.vx * n.vx);
+    r = SquareRoot0(n.vz * n.vz + n.vx * n.vx);
     m->m[0][0] = z;
     m->m[0][1] = 0;
     m->m[0][2] = -x;
@@ -64,8 +64,8 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     m2->m[2][0] = -x;
     m2->m[1][1] = 0x1000;
     if (roll != 0) {
-        s = func_8002FC40(roll);
-        c = func_8002FB70(roll);
+        s = rcos(roll);
+        c = rsin(roll);
         rot.m[0][0] = s;
         rot.m[0][1] = c;
         rot.m[0][2] = 0;
@@ -78,11 +78,11 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
         rot.m[2][0] = 0;
         rot.m[2][1] = 0;
         rot.m[2][2] = 0x1000;
-        func_800A3820(rot.t, 0, 12);
-        func_80031850(&rot, m, m);
+        memset(rot.t, 0, 12);
+        MulMatrix0(&rot, m, m);
     }
-    func_80030470(m, (VECTOR *)m->t, (VECTOR *)m->t);
-    func_8002FF70(&D_800AF180_aspectMatrix, m, m);
-    func_80031850(m, m2, &D_800EC090);
+    ApplyMatrixLV(m, (VECTOR *)m->t, (VECTOR *)m->t);
+    CompMatrix(&D_800AF180_aspectMatrix, m, m);
+    MulMatrix0(m, m2, &D_800EC090);
     D_800EC410_game.cameraArea = Room_AreaAt_80079858(eye->vx, eye->vy, eye->vz);
 }

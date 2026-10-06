@@ -16,7 +16,7 @@ extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Sound_FreeLoopSlot_800881F8(s32);
@@ -71,7 +71,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         }
         break;
     case 3:
-        func_800A3820(&a, 0, 8);
+        memset(&a, 0, 8);
         a.vx = obj->posX;
         a.vy = obj->posY;
         a.vz = obj->posZ;

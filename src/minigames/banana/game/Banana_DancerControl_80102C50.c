@@ -31,9 +31,9 @@ extern u8 D_80118CCC_l1Held;
 extern u8 D_80118CCD_r1Held;
 
 extern void func_80107810(void *, s32, s32);
-extern s32 func_8010DA90(s32, s32);
-extern s32 func_8010D960(s32);
-extern s32 func_8010D890(s32);
+extern s32 ratan2(s32, s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 extern s32 func_801077B0(s32);
 extern void Banana_DancerArmInput_80103064(Obj *, Pad *, s32, s32, s32, u16, s32);
 extern u8 Banana_DancerLiftFoot_8010415C(Obj *, s32, void *);
@@ -71,15 +71,15 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
             y = 0;
             x = y;
         } else {
-            a = func_8010DA90(y, x);
-            s = func_8010D960(a) / 32;
-            c = func_8010D890(a) / 32;
+            a = ratan2(y, x);
+            s = rcos(a) / 32;
+            c = rsin(a) / 32;
             x = (func_801077B0(x) > func_801077B0(s)) ? s : x;
             y = (func_801077B0(y) > func_801077B0(c)) ? c : y;
-            x -= func_8010D960(a) * 37 / 4096;
-            y -= func_8010D890(a) * 37 / 4096;
+            x -= rcos(a) * 37 / 4096;
+            y -= rsin(a) * 37 / 4096;
         }
-        a = func_8010DA90(x, y);
+        a = ratan2(x, y);
         Banana_DancerArmInput_80103064(o, pad, i, x, y, D_80118CF0_dancerButtons, a);
     }
 done:

@@ -84,15 +84,15 @@ extern s32 D_8014046C_modelViewZ;
 extern s16 D_80140460_modelPrimWords;
 extern u8 *D_80140464_modelPrimCursor;
 
-extern void func_80128CD8(SVECTOR *, MATRIX *);
-extern void func_80128878(MATRIX *, VECTOR *);
-extern void func_801286B8(MATRIX *, MATRIX *);
-extern void func_80128528(MATRIX *, VECTOR *, VECTOR *);
-extern void func_801289B8(MATRIX *);
-extern void func_801289E8(MATRIX *);
-extern s32 func_80128CA8(s32, s32, s32);
-extern s32 func_80128B38(s32, s32, s32);
-extern void func_80127F58(u32 *, void *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void MulMatrix(MATRIX *, MATRIX *);
+extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 NormalClip(s32, s32, s32);
+extern s32 AverageZ3(s32, s32, s32);
+extern void AddPrim(u32 *, void *);
 
 s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u32 *ot) {
     VECTOR v10;
@@ -147,19 +147,19 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     sv.vx = 0;
     sv.vy = ry;
     sv.vz = 0;
-    func_80128CD8(&sv, &m138);
+    RotMatrix(&sv, &m138);
     m158 = D_80142C08_viewMatrix;
     v20.vx = v20.vy = v20.vz = 0x800;
-    func_80128878(&m158, &v20);
-    func_801286B8(&m158, &m138);
-    func_80128CD8(pose, &m138);
+    ScaleMatrix(&m158, &v20);
+    MulMatrix(&m158, &m138);
+    RotMatrix(pose, &m138);
     mats[0] = m158;
-    func_801286B8(&mats[0], &m138);
+    MulMatrix(&mats[0], &m138);
     v20.vx = x * 2;
     v20.vy = (y - (h << 8)) * 2;
     v20.vz = z * 2;
-    func_80128528(&D_80142C08_viewMatrix, &v20, &v20);
-    func_80128528(&m158, (VECTOR *)&tab[1], &v10);
+    ApplyMatrixLV(&D_80142C08_viewMatrix, &v20, &v20);
+    ApplyMatrixLV(&m158, (VECTOR *)&tab[1], &v10);
     mats[0].t[0] = t0 = D_80144E40_modelViewTrans.t[0] + (v10.vx + v20.vx) / 1024;
     mats[0].t[1] = t1 = D_80144E40_modelViewTrans.t[1] + (v10.vy + v20.vy) / 1024;
     mats[0].t[2] = t2 = D_80144E40_modelViewTrans.t[2] + (v10.vz + v20.vz) / 1024;
@@ -196,19 +196,19 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             w = *p++;
             k = w & 0x7FFF;
             vec = (VECTOR *)(&tab[k * 4] + 1);
-            func_80128CD8(&pose[k], &m138);
+            RotMatrix(&pose[k], &m138);
             v = w & 0x8000;
             if (v) {
                 mats[k] = m158;
-                func_801286B8(&mats[k], &m138);
-                func_80128528(&m158, vec, &v10);
+                MulMatrix(&mats[k], &m138);
+                ApplyMatrixLV(&m158, vec, &v10);
                 mats[k].t[0] = D_80144E40_modelViewTrans.t[0] + (v10.vx + v20.vx) / 1024;
                 mats[k].t[1] = D_80144E40_modelViewTrans.t[1] + (v10.vy + v20.vy) / 1024;
                 mats[k].t[2] = D_80144E40_modelViewTrans.t[2] + (v10.vz + v20.vz) / 1024;
             } else {
                 mats[k] = *m;
-                func_801286B8(&mats[k], &m138);
-                func_80128528(&mats[i], vec, &v10);
+                MulMatrix(&mats[k], &m138);
+                ApplyMatrixLV(&mats[i], vec, &v10);
                 mats[k].t[0] = m->t[0] + v10.vx / 1024;
                 mats[k].t[1] = m->t[1] + v10.vy / 1024;
                 mats[k].t[2] = m->t[2] + v10.vz / 1024;
@@ -227,8 +227,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     p = (u16 *)(hdr + 2);
     gte_ldv0(p);
     for (i = 0; i < 8; i++) {
-        func_801289B8(&mats[i]);
-        func_801289E8(&mats[i]);
+        SetRotMatrix(&mats[i]);
+        SetTransMatrix(&mats[i]);
         gte_rtps_b();
         end = bones[i + 1].pad;
         for (v = bones[i].pad; (s16)v < end; ) {
@@ -272,14 +272,14 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PF3 *)prim)->xy0 = sc->sxy;
             ((PF3 *)prim)->xy1 = s1->sxy;
             ((PF3 *)prim)->xy2 = s2->sxy;
-            if (func_80128CA8(sc->sxy, s1->sxy, s2->sxy) >= 0) {
+            if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PF3 *)prim)->rgbc = c0;
             } else {
                 ((PF3 *)prim)->rgbc = c1;
             }
             prim[7] = 0x20;
             prim[3] = 4;
-            func_80127F58(ot2 - ((sc->z * 2 + s1->z + s2->z) >> 3), prim);
+            AddPrim(ot2 - ((sc->z * 2 + s1->z + s2->z) >> 3), prim);
             prim += sizeof(PF3);
             break;
         case 0x25:
@@ -298,7 +298,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PFT3 *)prim)->xy0 = sc->sxy;
             ((PFT3 *)prim)->xy1 = s1->sxy;
             ((PFT3 *)prim)->xy2 = s2->sxy;
-            if (func_80128CA8(sc->sxy, s1->sxy, s2->sxy) >= 0) {
+            if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PFT3 *)prim)->uv0 = uva[0];
                 ((PFT3 *)prim)->uv1 = uva[1];
                 ((PFT3 *)prim)->uv2 = uva[2];
@@ -311,7 +311,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PFT3 *)prim)->clut = cl;
             prim[7] = 0x25;
             prim[3] = 7;
-            func_80127F58(ot2 - func_80128B38(sc->z, s1->z, s2->z) * 2, prim);
+            AddPrim(ot2 - AverageZ3(sc->z, s1->z, s2->z) * 2, prim);
             prim += sizeof(PFT3);
             break;
         case 0x29:
@@ -330,14 +330,14 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PF4 *)prim)->xy1 = s1->sxy;
             ((PF4 *)prim)->xy2 = s2->sxy;
             ((PF4 *)prim)->xy3 = s3->sxy;
-            if (func_80128CA8(sc->sxy, s1->sxy, s2->sxy) >= 0) {
+            if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PF4 *)prim)->rgbc = c0;
             } else {
                 ((PF4 *)prim)->rgbc = c1;
             }
             prim[7] = 0x28;
             prim[3] = 5;
-            func_80127F58(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
+            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
             prim += sizeof(PF4);
             break;
         case 0x2D:
@@ -362,7 +362,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PFT4 *)prim)->xy1 = s1->sxy;
             ((PFT4 *)prim)->xy2 = s2->sxy;
             ((PFT4 *)prim)->xy3 = s3->sxy;
-            if (func_80128CA8(sc->sxy, s1->sxy, s2->sxy) >= 0) {
+            if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PFT4 *)prim)->uv0 = uva[0];
                 ((PFT4 *)prim)->uv1 = uva[1];
                 ((PFT4 *)prim)->uv2 = uva[2];
@@ -377,7 +377,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PFT4 *)prim)->clut = cl;
             prim[7] = 0x2D;
             prim[3] = 9;
-            func_80127F58(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
+            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
             prim += sizeof(PFT4);
             break;
         case 0x40:
@@ -394,7 +394,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             ((PL2 *)prim)->rgbc = c0;
             prim[7] = 0x40;
             prim[3] = 3;
-            func_80127F58(ot2 - ((sc->z + s1->z) >> 2), prim);
+            AddPrim(ot2 - ((sc->z + s1->z) >> 2), prim);
             prim += sizeof(PL2);
             break;
         }

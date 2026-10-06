@@ -14,8 +14,8 @@ extern void Effect_SpawnFrom_8006974C(s32, s16 *, void *, s32);
 extern void Effect_SpawnRings_800702E4(s16 *, void *, s32, s32, s32);
 extern void SpecterLand_Boss2_RumbleStrong_8013D9DC(void);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_8002FCE0(s16 *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixZYX(s16 *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(void *, MATRIX *, void *);
 extern void Model_DrawFlags0_80017E7C(void *, void *, void *);
 
@@ -52,11 +52,11 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             p->rot[1] += p->rotVel[1];
             p->rot[2] += p->rotVel[2];
             Matrix_Identity_8004639C(&m);
-            func_8002FCE0(p->rot, &m);
+            RotMatrixZYX(p->rot, &m);
             m.t[0] = p->pos[0];
             m.t[1] = p->pos[1];
             m.t[2] = p->pos[2];
-            func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+            CompMatrix(&D_800E7980_viewMatrix, &m, &m);
             RoomModel_Project_8001610C(p->model, &m, D_800E7DC0_projVerts);
             Model_DrawFlags0_80017E7C(D_800EC418_gameOt, D_800E7DC0_projVerts, p->model);
         }

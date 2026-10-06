@@ -8,7 +8,7 @@ extern u16 D_80137F24_propGlyphs[];
 // volatile: keeps the (s8) reads as lbu + sll/sra instead of lb; needed for the byte match
 extern volatile u8 D_80138024_propGlyphsExt[];
 extern Sprt D_801420C8_propTextSprites[][0x40];
-extern void func_80127F58(void *, void *);
+extern void AddPrim(void *, void *);
 
 void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
     u8 *s;
@@ -105,7 +105,7 @@ done:
         p->w = ww;
         p->clut = clut;
         p->h = (u32)(wh << 16) >> 24;
-        func_80127F58(ot, p);
+        AddPrim(ot, p);
         ot = p;
         x += sp + (dx + ww);
         } else {

@@ -4,10 +4,10 @@ extern char D_800A5CB0_strTimCount[];
 extern char D_800A5CC0_strTimPmode[];
 
 extern void DebugText_Log_8008D144(char *, s32);
-extern void func_8002AE38(u32 *, void *);
-extern void func_800286EC(s32);
-extern void func_800A3800(char *, u32);
-extern void func_800A37E0(s32);
+extern void LoadImage2(u32 *, void *);
+extern void DrawSync(s32);
+extern void printf(char *, u32);
+extern void exit(s32);
 extern void *Tim_UnpackRle4A_80068F6C(u32 *, s32, s32, s32);
 extern void *Tim_UnpackRle4B_8006901C(u32 *, s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
@@ -34,23 +34,23 @@ void Tim_LoadList_80068D70(u32 *p) {
             switch (*p & 0xF) {
             case 2:
                 p++;
-                func_8002AE38(p + 1, p + 3);
+                LoadImage2(p + 1, p + 3);
                 p += *p >> 2;
-                func_800286EC(0);
+                DrawSync(0);
                 continue;
             case 8:
             case 9:
                 p++;
-                func_8002AE38(p + 1, p + 3);
+                LoadImage2(p + 1, p + 3);
                 p += *p >> 2;
-                func_800286EC(0);
-                func_8002AE38(p + 1, p + 3);
+                DrawSync(0);
+                LoadImage2(p + 1, p + 3);
                 p += *p >> 2;
-                func_800286EC(0);
+                DrawSync(0);
                 continue;
             default:
-                func_800A3800(D_800A5CC0_strTimPmode, *p);
-                func_800A37E0(1);
+                printf(D_800A5CC0_strTimPmode, *p);
+                exit(1);
                 goto tex;
             }
             break;
@@ -61,16 +61,16 @@ void Tim_LoadList_80068D70(u32 *p) {
             n++;
             if ((*p & 0xF) == 8) {
             p++;
-            func_8002AE38(p + 1, p + 3);
+            LoadImage2(p + 1, p + 3);
             p += *p >> 2;
-            func_800286EC(0);
+            DrawSync(0);
             sz = ((s16 *)p)[4] * ((s16 *)p)[5];
             sz2 = sz * 2;
             if ((id >> 16) == 1)
                 q = Tim_UnpackRle4A_80068F6C(p + 3, sz2, sz2, sz);
             else
                 q = Tim_UnpackRle4B_8006901C(p + 3, sz2, sz2, sz);
-            func_8002AE38(p + 1, q);
+            LoadImage2(p + 1, q);
             Mem_Sfree_8008C144(q);
             break;
             }
@@ -78,11 +78,11 @@ void Tim_LoadList_80068D70(u32 *p) {
         }
     next:
         p += *p >> 2;
-        func_800286EC(0);
+        DrawSync(0);
         continue;
     err:
-        func_800A3800(D_800A5CC0_strTimPmode, *p);
-        func_800A37E0(1);
+        printf(D_800A5CC0_strTimPmode, *p);
+        exit(1);
         return;
     }
 }

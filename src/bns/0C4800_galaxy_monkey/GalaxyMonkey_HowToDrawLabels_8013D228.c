@@ -37,8 +37,8 @@ extern u8 D_8013EF44_strShoot[];
 extern u8 D_8013EF4C_strRightStick[];
 extern u8 D_8013EF58_strPowerUp[];
 
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern void GalaxyMonkey_SetTextPalette_80138390(s32);
 extern void GalaxyMonkey_DrawText_801383A8(s32, s32, u8 *, s32);
 
@@ -56,8 +56,8 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
         y = D_8013FD70_howToPointer.y;
         for (i = 0; i < 3; i++) {
             LineF5 *p = (LineF5 *)prim;
-            s = func_8002FB70((D_800EC410_game.frame + i * 2) << 5) >> 7;
-            c = func_8002FC40((D_800EC410_game.frame + i * 2) << 5) >> 7;
+            s = rsin((D_800EC410_game.frame + i * 2) << 5) >> 7;
+            c = rcos((D_800EC410_game.frame + i * 2) << 5) >> 7;
             p->len = 7;
             *(u32 *)&p->r0 = (i + 2) << 13;
             p->code = 0x4C;

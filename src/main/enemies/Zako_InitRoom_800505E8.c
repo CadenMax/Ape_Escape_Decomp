@@ -27,7 +27,7 @@ extern s32 Zako_IsNotPlacedType_800505A0(s32);
 extern void Zako_Spawn_800508D8(Zako *, ZakoSpawn *, s32);
 extern void Zako_ClearRoomKills_800509C4(void);
 extern s32 Level_FirstRoom_8009772C(s32);
-extern void func_800A3800(s32 *);
+extern void printf(s32 *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void Zako_InitRoom_800505E8(void) {
@@ -98,7 +98,7 @@ void Zako_InitRoom_800505E8(void) {
     o = D_800E6A20_zako;
     idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
     if (idx >= 8) {
-        func_800A3800(&D_800A5040_strZakoSightOverflow);
+        printf(&D_800A5040_strZakoSightOverflow);
         idx = 0;
     }
     bits = D_800B8DC0_zakoRoomKills[idx];

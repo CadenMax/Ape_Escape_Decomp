@@ -37,24 +37,24 @@ typedef struct {
 
 extern MYDRAWENV D_800EC420_gameDb;
 
-extern void func_8002FAF0(s32, s32);
-extern void func_8002B2A0(MYDRAWENV *, s32, s32, s32, s32);
-extern void func_8002B360(MYDISPENV *, s32, s32, s32, s32);
-extern void func_80028654(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetDefDrawEnv(MYDRAWENV *, s32, s32, s32, s32);
+extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
+extern void SetDispMask(s32);
 
 s32 Boot_InitDisplay_80136428(void) {
     MYDRAWENV *draw0;
     MYDRAWENV *draw1;
     DB *db;
 
-    func_8002FAF0(0xC0, 0x80);
+    SetGeomOffset(0xC0, 0x80);
 
     draw0 = &D_800EC420_gameDb;
-    func_8002B2A0(draw0, 0, 0, 0x280, 0x200);
+    SetDefDrawEnv(draw0, 0, 0, 0x280, 0x200);
     draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
-    func_8002B2A0(draw1, 0, 0, 0x280, 0x200);
-    func_8002B360((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0, 0x280, 0x200);
-    func_8002B360((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x280, 0x200);
+    SetDefDrawEnv(draw1, 0, 0, 0x280, 0x200);
+    SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x280, 0x200);
 
     db = (DB *)((u8 *)draw0 - 0x10);
     db[1].draw.dtd = 1;
@@ -73,6 +73,6 @@ s32 Boot_InitDisplay_80136428(void) {
     draw1->r0 = 0;
     draw1->g0 = 0;
     draw1->b0 = 0;
-    func_80028654(1);
+    SetDispMask(1);
     return 0;
 }

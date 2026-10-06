@@ -19,7 +19,7 @@ extern void Monkey_SelectNode_8003B094(s32, s32);
 extern s32 Monkey_ReachedDest_8003518C(void);
 extern void Monkey_PlanTurn_8003C224(void);
 extern void Monkey_StepTurnLerp_8003C588(void);
-extern void func_800300D0(void *a, void *b, void *c);
+extern void ApplyMatrixSV(void *a, void *b, void *c);
 
 void MonkeyAct_MoveCalm_8003D9F4(void) {
     VECTOR pos0;
@@ -65,7 +65,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
                 Monkey_StepTurnLerp_8003C588();
             }
         } else if (D_800B4DC8_curMonkey->turnSteps > 0) {
-            func_800300D0(&D_800B4DC8_curMonkey->mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
+            ApplyMatrixSV(&D_800B4DC8_curMonkey->mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
             D_800B4DC8_curMonkey->turnSteps--;
         }
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {

@@ -30,8 +30,8 @@ typedef struct {
 } Thing;
 
 extern Player D_800EC2A0_player;
-extern s32 func_8002FB70(s32);
-extern s32 func_8002FC40(s32);
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
 s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
@@ -49,12 +49,12 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
     hit = 0;
     if ((u16)(a->dir - 4) < 4) {
         if ((u16)(a->dir - 6) < 2) {
-            h = t->unk36 * (func_8002FC40(a->angle) << 1) / 4096;
-            v = func_8002FB70(a->angle);
+            h = t->unk36 * (rcos(a->angle) << 1) / 4096;
+            v = rsin(a->angle);
             w = t->unk36 * (v << 1) / 8192;
         } else {
-            h = t->unk36 * (func_8002FB70(a->angle) << 1) / 4096;
-            v = func_8002FC40(a->angle);
+            h = t->unk36 * (rsin(a->angle) << 1) / 4096;
+            v = rcos(a->angle);
             w = t->unk36 * (v << 1) / 8192;
         }
         if (t->unk34 - 0x20 < h || w < 0x40) {
@@ -81,12 +81,12 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
         t->sizeY = h;
     } else if ((u16)a->dir < 4) {
         if ((u16)(a->dir - 2) < 2) {
-            h = t->unk32 * (func_8002FC40(a->angle) << 1) / 4096;
-            v = func_8002FB70(a->angle);
+            h = t->unk32 * (rcos(a->angle) << 1) / 4096;
+            v = rsin(a->angle);
             w = t->unk32 * (v << 1) / 8192;
         } else {
-            h = t->unk32 * (func_8002FB70(a->angle) << 1) / 4096;
-            v = func_8002FC40(a->angle);
+            h = t->unk32 * (rsin(a->angle) << 1) / 4096;
+            v = rcos(a->angle);
             w = t->unk32 * (v << 1) / 8192;
         }
         if (t->unk34 - 0x20 < h || w < 0x40) {

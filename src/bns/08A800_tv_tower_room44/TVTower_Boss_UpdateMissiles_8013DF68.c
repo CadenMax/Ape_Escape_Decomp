@@ -13,17 +13,17 @@ extern u8 D_800F4D00_itemModel1[];
 extern u8 D_800E7DC0_projVerts[];
 extern Game D_800EC410_game;
 
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void TVTower_Boss_DropItem_8013DB04(void *);
 extern void TVTower_AddAttackShapeFlat_8013D500(TVBossMissile *, void *, s32, s32);
-extern void func_800A3820(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
-extern void func_8002FF70(void *, MATRIX *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void CompMatrix(void *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, void *);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 
@@ -56,7 +56,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             d.vx = D_800EC2A0_player.posX - p->pos.vx;
             d.vy = D_800EC2A0_player.posY - p->pos.vy;
             d.vz = D_800EC2A0_player.posZ - p->pos.vz;
-            func_80030200(&d, &d);
+            VectorNormalSS(&d, &d);
             if (p->pos.timer == 0) {
                 p->state = 2;
                 p->pos.timer = 0xB4;
@@ -98,7 +98,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
     for (i = 7; i >= 0; i--) {
         p = &D_801442D0_missiles[i];
         if (p->pos.active != 0) {
-            func_800A3820(&v, 0, 16);
+            memset(&v, 0, 16);
             v.vx = p->pos.vx;
             v.vy = p->pos.vy;
             v.vz = p->pos.vz;
@@ -106,11 +106,11 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             Shadow_Draw_8001F624(&v2, -0x1010, 0x80, 0);
             Matrix_FromDir_8001486C(&D_801442D0_missiles[i].vel, &m);
             v = T_80143250;
-            func_80030E80(&m, &v);
+            ScaleMatrix(&m, &v);
             m.t[0] = p->pos.vx;
             m.t[1] = p->pos.vy;
             m.t[2] = p->pos.vz;
-            func_8002FF70(D_800E7980_viewMatrix, &m, &m);
+            CompMatrix(D_800E7980_viewMatrix, &m, &m);
             Model_ProjectRigid_800161E0(D_800F4D00_itemModel1, &m, D_800E7DC0_projVerts);
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D00_itemModel1);
         }

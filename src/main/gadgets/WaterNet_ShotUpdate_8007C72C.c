@@ -26,11 +26,11 @@ extern Game D_800EC410_game;
 extern void *D_800EC418_gameOt;
 
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_80030A50(s32, MATRIX *);
+extern void RotMatrixX(s32, MATRIX *);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
-extern void func_80030E80(MATRIX *, VECTOR *);
-extern void func_80031850(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, void *, void *);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Model_Draw_80017CF4(void *, void *, void *);
@@ -62,14 +62,14 @@ void WaterNet_ShotUpdate_8007C72C(void) {
     D_800F5290_swim.scale = temp;
 
     Matrix_Identity_8004639C(&rotMtx);
-    func_80030A50(0x400, &rotMtx);
+    RotMatrixX(0x400, &rotMtx);
     Matrix_FromDir_8001486C(&D_800F5290_swim.dir, &mtx);
-    func_80030E80(&mtx, &scale);
-    func_80031850(&mtx, &rotMtx, &mtx);
+    ScaleMatrix(&mtx, &scale);
+    MulMatrix0(&mtx, &rotMtx, &mtx);
     mtx.t[0] = D_800F5290_swim.x;
     mtx.t[1] = D_800F5290_swim.y;
     mtx.t[2] = D_800F5290_swim.z;
-    func_8002FF70(&D_800E7980_viewMatrix, &mtx, &mtx);
+    CompMatrix(&D_800E7980_viewMatrix, &mtx, &mtx);
     Model_ProjectRigid_800161E0(D_800EC1F0_waterNetShotModel, &mtx, D_800E7DC0_projVerts);
 
     col = 0xFF;

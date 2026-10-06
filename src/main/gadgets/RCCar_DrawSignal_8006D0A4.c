@@ -49,8 +49,8 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // RC car signal: with the RC car held, draws strips (Effect_DrawStrip_8006F430) from the remote point D_800BAE50_rcSignalEmitter to the car and a glow sprite at D_800BAE50_rcSignalEmitter. Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {
@@ -108,8 +108,8 @@ void RCCar_DrawSignal_8006D0A4(void) {
     if (frame & 1) {
         return;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     gte_ldv0(e);
     gte_rtps();
     gte_stsxy(&scr->sxy);

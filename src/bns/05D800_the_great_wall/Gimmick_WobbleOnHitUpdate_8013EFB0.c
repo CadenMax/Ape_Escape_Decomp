@@ -10,8 +10,8 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Camera_Shake_80048A20(s32);
 extern void GreatWall_HitEffect_8013D358(s32, s32, s32);
 extern void Zako_TriggerGenerator_80052D0C(s32);
-extern s32 func_8002FB70(s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
+extern s32 rsin(s32);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 
 // Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); the generator-counted types here are 0x3D and 0x45 (both decrement D_800E7860_zakoGen.live on death).
 s32 Gimmick_WobbleOnHitUpdate_8013EFB0(SpawnEntry *se) {
@@ -40,14 +40,14 @@ s32 Gimmick_WobbleOnHitUpdate_8013EFB0(SpawnEntry *se) {
             se->unk6 = 0;
         }
         angle = ((-(se->unk6 << 9) / se->unkA) *
-                  func_8002FB70((se->unk6 << 13) / se->unkA)) / 4096;
+                  rsin((se->unk6 << 13) / se->unkA)) / 4096;
         break;
     }
     if (se->unkC >= 0) {
         rot.vy = 0;
         rot.vz = 0;
         rot.vx = angle;
-        func_8002FCE0(&rot, &mtx);
+        RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[se->unkC].rotOrMtx = mtx;
     }
     return 0;

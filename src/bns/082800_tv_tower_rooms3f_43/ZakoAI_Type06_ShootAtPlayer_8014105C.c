@@ -17,7 +17,7 @@ typedef struct Thing {
 extern s8 D_800E78AC_zakoValue2;
 extern Player D_800EC2A0_player;
 
-extern void func_80030200(SVECTOR *a, SVECTOR *b);
+extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
 extern void Weapon_Spawn_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
 
 void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
@@ -36,7 +36,7 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     p = &dir;
     dir.vy = yOfs + (D_800EC2A0_player.posY - (z->posY + 0x80));
     dir.vz = D_800EC2A0_player.posZ - z->posZ;
-    func_80030200(p, p);
+    VectorNormalSS(p, p);
     dir.vx = dir.vx / speed;
     dir.vy = dir.vy / speed;
     dir.vz = dir.vz / speed;

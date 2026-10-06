@@ -43,8 +43,8 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern Ring D_800F4F50_ripples[];
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 // Draws the D_800F4F50_ripples water ripples as flat textured quads on the surface, fading with life. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawRipples_8006EFE8(void) {
@@ -59,8 +59,8 @@ void Effect_DrawRipples_8006EFE8(void) {
     s16 y;
 
     scr = (Scr *)0x1F800000;
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     i = 7;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;

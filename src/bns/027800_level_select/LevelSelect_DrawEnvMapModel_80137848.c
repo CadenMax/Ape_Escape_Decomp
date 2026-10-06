@@ -14,8 +14,8 @@ extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 
 extern void Matrix_Identity_8004639C(MATRIX *m);
-extern void func_80030BF0(void *a, MATRIX *m);
-extern void func_8002FF70(MATRIX *a, MATRIX *b, MATRIX *c);
+extern void RotMatrix(void *a, MATRIX *m);
+extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void Model_ProjectRigid_800161E0(void *a, MATRIX *m, MATRIX *n);
 extern void Model_EnvMapUVsRigid_80016D80(void *a);
 extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
@@ -33,8 +33,8 @@ void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *rot, void *model) 
     m.t[2] = pos->vz;
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
-    func_80030BF0(rot, &m);
-    func_8002FF70(&D_800E7980_viewMatrix, &m, &m);
+    RotMatrix(rot, &m);
+    CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     Model_ProjectRigid_800161E0(model, &m, &D_800E7DC0_projVerts);
     Model_EnvMapUVsRigid_80016D80(model);
     Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, model);

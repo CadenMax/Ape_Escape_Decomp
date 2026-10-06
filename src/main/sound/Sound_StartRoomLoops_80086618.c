@@ -41,7 +41,7 @@ extern void Snd_StopSE_800A337C(s16);
 extern void Sound_ReleaseLoopSlot_800882E4(s16, s16);
 extern Unk800BF430 *Sound_AllocLoopSlot_800882A8(void);
 extern s16 Sound_PlayLooped_800879B8(s32, s16);
-extern void func_800A3800(char *, s32);
+extern void printf(char *, s32);
 extern void Sound_ClearFrameSE_80088650(void);
 
 s32 Sound_StartRoomLoops_80086618(void) {
@@ -78,7 +78,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
         tbl[i].id |= tbl[i].type;
         e = Sound_AllocLoopSlot_800882A8();
         if (e == 0) {
-            func_800A3800(D_800A62E0_strSndLoopGetErrorLoop, tbl[i].id);
+            printf(D_800A62E0_strSndLoopGetErrorLoop, tbl[i].id);
             continue;
         }
         e->handle = Sound_PlayLooped_800879B8(1, tbl[i].id);

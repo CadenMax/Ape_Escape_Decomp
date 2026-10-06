@@ -17,7 +17,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern void Room_GetEntrance_80010C3C(s16 arg0, s16 arg1, Struct80010C3C *arg2);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80030200(SVECTOR *arg0, SVECTOR *arg1);
+extern void VectorNormalSS(SVECTOR *arg0, SVECTOR *arg1);
 
 s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
     Struct80010C3C info;
@@ -43,7 +43,7 @@ s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
     dir.vx = dirSign * info.dirX;
     dir.vy = dirSign * info.dirY;
     dir.vz = dirSign * info.dirZ;
-    func_80030200(&dir, &dir);
+    VectorNormalSS(&dir, &dir);
     D_800EC2A0_player.dir.vx = dir.vx;
     D_800EC2A0_player.dir.vy = dir.vy;
     D_800EC2A0_player.dir.vz = dir.vz;

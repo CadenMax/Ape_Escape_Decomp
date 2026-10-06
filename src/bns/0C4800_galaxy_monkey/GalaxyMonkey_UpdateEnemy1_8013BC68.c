@@ -9,7 +9,7 @@ extern GalaxyTargets D_8013FC18_enemyTargets;
 
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
 extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
-extern void func_800305D0(MATRIX *, VECTOR *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Model_PoseBones_800157A0(GalaxyBody *, s32);
 extern void Model_ProjectVerts_80016A80(GalaxyBody *);
 
@@ -61,7 +61,7 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     scale.vx = s;
     scale.vy = s;
     scale.vz = s;
-    func_800305D0(it->boneMats, &scale);
+    ScaleMatrixL(it->boneMats, &scale);
     it->radius = (s * 3) >> 7;
     Model_PoseBones_800157A0(it, 1);
     Model_ProjectVerts_80016A80(it);

@@ -13,8 +13,8 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 ZakoAI_Type4F_KillIfThrowerGone_8013EBE8(Zako *, Zako *);
 extern void ZakoAI_Type4F_PlaceAtThrower_8013E934(Zako *, Zako *);
 extern void ZakoAI_Type4F_Bounce_8013E82C(Zako *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 // The bomb the type 0x30 rider throws; Spike can knock it back into the type 0x01 mount, the
 // Triceratops of the game's help text (PAL .bin 0x2C24D5; the letter is room 0x05's, whose .ZED is 01 30 4F 4F 4F).
@@ -59,8 +59,8 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
                 if (z->countdown == 0) {
                     ang = thrower->heading;
                     rem = (ang + 0x14A) % 0x1000;
-                    z->velX = (s16)((u32)(func_8002FC40(rem) * 5) >> 9);
-                    z->velZ = (s16)((u32)(func_8002FB70(rem) * 5) >> 9);
+                    z->velX = (s16)((u32)(rcos(rem) * 5) >> 9);
+                    z->velZ = (s16)((u32)(rsin(rem) * 5) >> 9);
                     z->velY = -0x38;
                 }
             } else {

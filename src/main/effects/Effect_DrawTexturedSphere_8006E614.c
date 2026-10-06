@@ -49,12 +49,12 @@ extern s32 D_800EC41C_gameBufIdx;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AE920_identityMatrix;
 extern GlowTex D_800B1C24_sphereTextures[];
-extern void func_800308B0(s32, MATRIX *);
-extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern void RotMatrixY(s32, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 // Draws a D_800F50D0_glows glow: a 12x12 lat/long sphere of scale around pos, projected through the GTE,
 // then (kind & 0x100 clear) a textured shell of FT4s at its depth and (kind & 0x200) a back-facing
@@ -79,22 +79,22 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     scr->m.m[2][2] = scale;
     scr->m.m[1][1] = scale;
     scr->m.m[0][0] = scale;
-    func_800308B0(-((D_800EC410_game.frame << 6) & 0xFFF), &scr->m);
+    RotMatrixY(-((D_800EC410_game.frame << 6) & 0xFFF), &scr->m);
     scr->m.t[0] = pos->vx;
     scr->m.t[1] = pos->vy;
     scr->m.t[2] = pos->vz;
-    func_8002FF70(&D_800E7980_viewMatrix, &scr->m, &scr->m);
-    func_8002FB20(&scr->m);
-    func_8002FB50(&scr->m);
+    CompMatrix(&D_800E7980_viewMatrix, &scr->m, &scr->m);
+    SetRotMatrix(&scr->m);
+    SetTransMatrix(&scr->m);
     sxy = scr->sxy;
     for (i = 0; i < 12; i++) {
         angle = (i << 11) / 11 - 0x400;
-        cosA = func_8002FC40(angle);
-        scr->v.vy = func_8002FB70(angle);
+        cosA = rcos(angle);
+        scr->v.vy = rsin(angle);
         for (j = 0; j < 12; j++) {
             angle = (j << 12) / 11;
-            scr->v.vx = func_8002FC40(angle) * cosA / 4096;
-            scr->v.vz = func_8002FB70(angle) * cosA / 4096;
+            scr->v.vx = rcos(angle) * cosA / 4096;
+            scr->v.vz = rsin(angle) * cosA / 4096;
             gte_ldv0(&scr->v);
             gte_rtps();
             gte_stsxy(sxy);

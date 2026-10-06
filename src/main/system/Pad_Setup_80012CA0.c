@@ -5,11 +5,11 @@
 extern Pad D_800E53E0_pad;
 extern s32 D_800A8B38_demoPlaying;
 
-extern s32 func_8002B90C(s32, u8 *, s32);
-extern s32 func_8002B618(s32, s32, s32);
-extern s32 func_8002B8C4(s32, s32, s32);
-extern s32 func_8002B710(s32, s32, s32);
-extern s32 func_8002B88C(s32, u8 *);
+extern s32 PadSetAct(s32, u8 *, s32);
+extern s32 PadInfoMode(s32, s32, s32);
+extern s32 PadSetMainMode(s32, s32, s32);
+extern s32 PadInfoAct(s32, s32, s32);
+extern s32 PadSetActAlign(s32, u8 *);
 extern s32 Pad_WaitStable_80012FA4(void);
 
 s32 Pad_Setup_80012CA0(s32 mode) {
@@ -18,8 +18,8 @@ s32 Pad_Setup_80012CA0(s32 mode) {
     Pad *p;
 
     if (mode == 0) {
-        func_8002B90C(0, D_800E53E0_pad.motor, 2);
-        func_8002B90C(0x10, D_800E53E0_pad.act2, 0);
+        PadSetAct(0, D_800E53E0_pad.motor, 2);
+        PadSetAct(0x10, D_800E53E0_pad.act2, 0);
         D_800E53E0_pad.id2 = 0;
         D_800E53E0_pad.id = 0;
         D_800E53E0_pad.actAligned = 0;
@@ -46,12 +46,12 @@ s32 Pad_Setup_80012CA0(s32 mode) {
     }
     p = &D_800E53E0_pad;
     if (!(p->flags & 1)) {
-        if (func_8002B618(0, 1, 0) != 7) {
-            n = func_8002B618(0, 4, -1);
+        if (PadInfoMode(0, 1, 0) != 7) {
+            n = PadInfoMode(0, 4, -1);
             for (i = 0; i < n; i++) {
-                if (func_8002B618(0, 4, i) == 7) {
+                if (PadInfoMode(0, 4, i) == 7) {
                     for (;;) {
-                        if (func_8002B8C4(0, i, 3)) {
+                        if (PadSetMainMode(0, i, 3)) {
                             break;
                         }
                         if (Pad_WaitStable_80012FA4() == -1) {
@@ -65,7 +65,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
             return -1;
         }
         do {
-            if (func_8002B8C4(0, func_8002B618(0, 3, 0), 3)) {
+            if (PadSetMainMode(0, PadInfoMode(0, 3, 0), 3)) {
                 D_800E53E0_pad.flags = 1;
                 goto next;
             }
@@ -77,11 +77,11 @@ next:
         return -1;
     }
     if (D_800E53E0_pad.actAligned == 0) {
-        n = func_8002B710(0, -1, 0);
+        n = PadInfoAct(0, -1, 0);
         for (i = 0; i < n; i++) {
-            t = func_8002B710(0, i, 1);
+            t = PadInfoAct(0, i, 1);
             if (t == 1) {
-                switch (func_8002B710(0, i, 2)) {
+                switch (PadInfoAct(0, i, 2)) {
                 case 2:
                     D_800E53E0_pad.actAlign[0] = i;
                     break;
@@ -92,7 +92,7 @@ next:
             }
         }
         for (;;) {
-            if (func_8002B88C(0, D_800E53E0_pad.actAlign)) {
+            if (PadSetActAlign(0, D_800E53E0_pad.actAlign)) {
                 break;
             }
             if (Pad_WaitStable_80012FA4() == -1) {

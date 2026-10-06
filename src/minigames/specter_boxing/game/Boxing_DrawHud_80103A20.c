@@ -19,7 +19,7 @@ extern s16 D_80135D98_bufIdx;
 extern u8 *D_8012F044_boxerNames[];
 extern Boxer D_80146380_boxers[];
 extern void Boxing_DrawText_80102150(Msg *, u8 *, u8 *, s32, s32, s32);
-extern void func_8011C3C8(u8 *, void *);
+extern void AddPrim(u8 *, void *);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 
@@ -98,18 +98,18 @@ void Boxing_DrawHud_80103A20(s16 advance) {
                 (o->healthBar[3] + D_80135D98_bufIdx)->r0 = o->healthBar[1][0].r0 - (((o->healthBar[1][0].r0 - o->healthBar[0][0].r0) * f) >> 6);
                 (o->healthBar[3] + D_80135D98_bufIdx)->g0 = o->healthBar[1][0].g0 - (((o->healthBar[1][0].g0 - o->healthBar[0][0].g0) * f) >> 6);
                 (o->healthBar[3] + D_80135D98_bufIdx)->b0 = o->healthBar[1][0].b0 - (((o->healthBar[1][0].b0 - o->healthBar[0][0].b0) * f) >> 6);
-                func_8011C3C8(D_80135D50_hudOt + 0x38, &o->healthBar[3][D_80135D98_bufIdx]);
+                AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[3][D_80135D98_bufIdx]);
             }
             f = fb;
             if (f != 0) {
                 (o->healthBar[4] + D_80135D98_bufIdx)->r0 = o->healthBar[2][0].r0 - (((o->healthBar[2][0].r0 - o->healthBar[1][0].r0) * f) >> 6);
                 (o->healthBar[4] + D_80135D98_bufIdx)->g0 = o->healthBar[2][0].g0 - (((o->healthBar[2][0].g0 - o->healthBar[1][0].g0) * f) >> 6);
                 (o->healthBar[4] + D_80135D98_bufIdx)->b0 = o->healthBar[2][0].b0 - (((o->healthBar[2][0].b0 - o->healthBar[1][0].b0) * f) >> 6);
-                func_8011C3C8(D_80135D50_hudOt + 0x38, &o->healthBar[4][D_80135D98_bufIdx]);
+                AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[4][D_80135D98_bufIdx]);
             }
-            func_8011C3C8(D_80135D50_hudOt + 0x38, &o->healthBar[0][D_80135D98_bufIdx]);
-            func_8011C3C8(D_80135D50_hudOt + 0x38, &o->healthBar[1][D_80135D98_bufIdx]);
-            func_8011C3C8(D_80135D50_hudOt + 0x38, &o->healthBar[2][D_80135D98_bufIdx]);
+            AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[0][D_80135D98_bufIdx]);
+            AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[1][D_80135D98_bufIdx]);
+            AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[2][D_80135D98_bufIdx]);
         }
         Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x38, -0x7F60, 0xE0, 0x1E);
     }

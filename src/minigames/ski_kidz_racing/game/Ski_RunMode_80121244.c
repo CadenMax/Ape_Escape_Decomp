@@ -18,8 +18,8 @@ extern s16 D_80179D58_gridOrder[];
 
 extern void Ski_RollRivalTimes_80122FD0(void);
 extern s16 Ski_RaceLoop_80121BD8(s32);
-extern void func_8012C4F8(s32);
-extern void func_8012515C(s32);
+extern void VSync(s32);
+extern void SetDispMask(s32);
 extern void Ski_ClearFrameBuffers_8011EB8C(void);
 extern void Ski_FadeOutBGM_8011F490(s32);
 extern s16 Ski_HubMenu_801085E4(u16, s16);
@@ -60,8 +60,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
         for (;;) {
             D_801404DE_hasReplay = 0;
             ret = Ski_RaceLoop_80121BD8(0x20);
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             if ((u16)ret >= 2) {
                 break;
@@ -85,8 +85,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
         switch (state) {
         case 0:
             ret = Ski_HubMenu_801085E4(sel, mode - 1);
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             if (ret >= 0) {
                 state = ret + 1;
@@ -110,8 +110,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                         D_801403B6_sameCharMode = 1;
                     }
                 }
-                func_8012C4F8(0);
-                func_8012515C(0);
+                VSync(0);
+                SetDispMask(0);
                 Ski_ClearFrameBuffers_8011EB8C();
                 if ((s16)D_80140380_player1Char + (D_801403B6_sameCharMode << 8) != old) {
                     Ski_RollRivalTimes_80122FD0();
@@ -129,8 +129,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     D_801403A0_player2Char = t;
                 }
                 ret = t;
-                func_8012C4F8(0);
-                func_8012515C(0);
+                VSync(0);
+                SetDispMask(0);
                 Ski_ClearFrameBuffers_8011EB8C();
                 state = 0;
                 sel = 1;
@@ -140,8 +140,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
             t = D_8014043A_course;
             old = Ski_CourseSelect_8010560C(mode == 1);
             ret = old;
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             if ((s16)D_8014043A_course != t) {
                 Ski_RollRivalTimes_80122FD0();
@@ -162,8 +162,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
             for (cur = 0; cur < 5; cur++) {
                 D_80179D58_gridOrder[cur] = D_80179D38_rankOrder[cur];
             }
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             sel = 3;
             state = 0;
@@ -174,8 +174,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
             }
             ret = Ski_RaceLoop_80121BD8(0x40);
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             k = 5;
             if (D_80141E30_racers[(s16)D_80140380_player1Char].flags & 0x6000) {
@@ -221,8 +221,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
                 }
                 ret = Ski_RaceLoop_80121BD8(0x10);
-                func_8012C4F8(0);
-                func_8012515C(0);
+                VSync(0);
+                SetDispMask(0);
                 Ski_ClearFrameBuffers_8011EB8C();
             }
             state = 0;
@@ -234,8 +234,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
                 }
                 ret = Ski_RaceLoop_80121BD8(0x10);
-                func_8012C4F8(0);
-                func_8012515C(0);
+                VSync(0);
+                SetDispMask(0);
                 Ski_ClearFrameBuffers_8011EB8C();
             }
             state = 0;
@@ -255,8 +255,8 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 D_80179D38_rankOrder[cur] = D_80179D58_gridOrder[cur];
             }
             ret = Ski_RaceLoop_80121BD8(0x440);
-            func_8012C4F8(0);
-            func_8012515C(0);
+            VSync(0);
+            SetDispMask(0);
             Ski_ClearFrameBuffers_8011EB8C();
             sel = 2;
             state = 0;

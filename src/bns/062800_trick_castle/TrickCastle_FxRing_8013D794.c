@@ -31,10 +31,10 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern int func_8002FC40(int);
-extern int func_8002FB70(int);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern int rcos(int);
+extern int rsin(int);
 
 void TrickCastle_FxRing_8013D794(Ring *r) {
     u32 c;
@@ -53,8 +53,8 @@ void TrickCastle_FxRing_8013D794(Ring *r) {
     Tpage *t;
     Tag *ot;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     v.vx = r->x;
     v.vy = r->y;
     v.vz = r->z;
@@ -75,14 +75,14 @@ void TrickCastle_FxRing_8013D794(Ring *r) {
         do {
             b = (i - 1) << 8;
             a = i << 8;
-            x = ((func_8002FC40(a) * r1) >> 12) + cx;
-            xy[0] = ((((func_8002FB70(a) * r1) >> 12) + cy) << 16) | x;
-            x = ((func_8002FC40(a) * r2) >> 12) + cx;
-            xy[1] = ((((func_8002FB70(a) * r2) >> 12) + cy) << 16) | x;
-            x = ((func_8002FC40(b) * r1) >> 12) + cx;
-            xy[2] = ((((func_8002FB70(b) * r1) >> 12) + cy) << 16) | x;
-            x = ((func_8002FC40(b) * r2) >> 12) + cx;
-            xy[3] = ((((func_8002FB70(b) * r2) >> 12) + cy) << 16) | x;
+            x = ((rcos(a) * r1) >> 12) + cx;
+            xy[0] = ((((rsin(a) * r1) >> 12) + cy) << 16) | x;
+            x = ((rcos(a) * r2) >> 12) + cx;
+            xy[1] = ((((rsin(a) * r2) >> 12) + cy) << 16) | x;
+            x = ((rcos(b) * r1) >> 12) + cx;
+            xy[2] = ((((rsin(b) * r1) >> 12) + cy) << 16) | x;
+            x = ((rcos(b) * r2) >> 12) + cx;
+            xy[3] = ((((rsin(b) * r2) >> 12) + cy) << 16) | x;
             p->tag.len = 8;
             p->c0 = cc;
             p->xy0 = xy[0];

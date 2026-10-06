@@ -27,7 +27,7 @@ extern s32 ZakoAI_Type42_ShotHitGround_8013D948(ZakoType42Shot *);
 extern void ZakoAI_Type42_DrawPart_8013D41C(s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, Vec3s *);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 
 void ZakoAI_Type42_UpdateShots_8013DA0C(void) {
@@ -65,7 +65,7 @@ void ZakoAI_Type42_UpdateShots_8013DA0C(void) {
                 g->dir.vx = p->vx;
                 g->dir.vy = p->vy;
                 g->dir.vz = p->vz;
-                func_80030200(&g->dir, &g->dir);
+                VectorNormalSS(&g->dir, &g->dir);
                 ZakoAI_Type42_DrawPart_8013D41C(3);
                 owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
             }

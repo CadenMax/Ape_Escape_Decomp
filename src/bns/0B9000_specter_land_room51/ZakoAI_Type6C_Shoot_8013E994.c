@@ -23,7 +23,7 @@ typedef struct Node {
 
 extern Node D_8013FC50_bonePoints[];
 
-extern void func_80030200(Vec3s *, Vec3s *);
+extern void VectorNormalSS(Vec3s *, Vec3s *);
 extern void ZakoAI_Type6C_FireBeam_8013DC60(s16 *, Vec3s *, Zako *, s32);
 
 void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
@@ -47,7 +47,7 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
             aim.x = e->dir.vx;
             aim.y = 0x578;
             aim.z = e->dir.vz;
-            func_80030200(&aim, &aim);
+            VectorNormalSS(&aim, &aim);
             aim.x = aim.x / 16;
             aim.y = aim.y / 16;
             aim.z = aim.z / 16;

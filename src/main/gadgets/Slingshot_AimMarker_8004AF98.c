@@ -128,9 +128,9 @@ extern Gfx D_800EC410_game;
 extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern s32 StageActor_RoomId_8005AB20(void);
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_80031350(SVECTOR *, void *, s32 *, s32 *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 typedef struct { u32 addr : 24; u32 len : 8; } Tag;
 // Slingshot aim marker (callers run it only with the Slingshot held). In the target view (camSlingshotAim) it
@@ -236,15 +236,15 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
           scr[1] -= o->dist;
         }
       }
-      func_8002FB20(&D_800E7980_viewMatrix);
-      func_8002FB50(&D_800E7980_viewMatrix);
+      SetRotMatrix(&D_800E7980_viewMatrix);
+      SetTransMatrix(&D_800E7980_viewMatrix);
       v.vy = D_800EC2A0_player.posY - 0x80;
       v.vx = D_800EC2A0_player.posX + (D_800EC2A0_player.dirX / 3);
       v.vz = D_800EC2A0_player.posZ + (D_800EC2A0_player.dirZ / 3);
-      func_80031350(&v, &out.s, &out.z, &out.z);
+      RotTransPers(&v, &out.s, &out.z, &out.z);
       x=out.s.vx;y=out.s.vy;
       v.vy = Ground_GetHeight_80043420(v.vx, v.vy, v.vz);
-      func_80031350(&v, &out.s, &out.z, &out.z);
+      RotTransPers(&v, &out.s, &out.z, &out.z);
       pp = D_800EC410_game.prim;
       {
       // block-local ot: a single-set pseudo, separate from the loop's ot below

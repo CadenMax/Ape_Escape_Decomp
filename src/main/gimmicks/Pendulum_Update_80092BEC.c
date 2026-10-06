@@ -28,9 +28,9 @@ extern Game D_800EC410_game;
 extern s32 D_800EC2C8_playerPosY;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern s32 func_8002FC40(s32);
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern s32 rcos(s32);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Sound_PlaySEAt_80087AF8(s32, Struct92BEC_Out *);
 extern void Gimmick_HazardBox_80091E04(s16, Struct92BEC_Out *, s32);
 
@@ -53,7 +53,7 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
             p->counter = 0;
             angle = p->angle / 2;
         } else {
-            angle = (-p->angle / 2) * func_8002FC40(((s16) p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (-p->angle / 2) * rcos(((s16) p->counter << 11) / p->halfPeriod) / 4096;
         }
         break;
     case 1:
@@ -63,7 +63,7 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
             p->counter = 0;
             angle = -p->angle / 2;
         } else {
-            angle = (p->angle / 2) * func_8002FC40(((s16) p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (p->angle / 2) * rcos(((s16) p->counter << 11) / p->halfPeriod) / 4096;
         }
         break;
     }
@@ -74,11 +74,11 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
         } else {
             sv.vz = angle;
         }
-        func_8002FCE0(&sv, &mtx);
+        RotMatrixZYX(&sv, &mtx);
         sv.vx = 0;
         sv.vy = p->hitOffsetY;
         sv.vz = 0;
-        func_800300D0(&mtx, &sv, &ofs);
+        ApplyMatrixSV(&mtx, &sv, &ofs);
         box.x = D_800B4E24_roomModels[p->model].posX + ofs.vx;
         box.y = D_800B4E24_roomModels[p->model].posY + ofs.vy;
         box.z = D_800B4E24_roomModels[p->model].posZ + ofs.vz;

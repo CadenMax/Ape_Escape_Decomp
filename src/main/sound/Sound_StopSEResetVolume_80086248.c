@@ -7,7 +7,7 @@ extern SoundState D_800BF730_sound;
 extern u16 D_800BF740_soundSfxVolume;
 
 extern void Sound_StopAllSE_800A350C(s32);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Snd_SetBankSEVolume_800A2720(s16, s16);
 
 // Stops all sound effects and sets the effect banks' volume: the options value
@@ -17,7 +17,7 @@ s32 Sound_StopSEResetVolume_80086248(void) {
     u16 mode;
 
     Sound_StopAllSE_800A350C(1);
-    func_8002E540(0);
+    VSync(0);
     mode = D_800EC410_game.gameMode;
     if (((u32) (mode - 0xA) < 4U) || ((u32) (mode - 0x11) < 4U) || ((u32) (mode - 0x17) < 3U) || (mode == 9)) {
         vol = D_800BF740_soundSfxVolume;

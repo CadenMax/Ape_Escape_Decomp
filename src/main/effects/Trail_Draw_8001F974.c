@@ -50,8 +50,8 @@ extern Trail D_800B8B70_trail;
 extern Game D_800EC410_game;
 extern PolyG4T *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);
@@ -74,8 +74,8 @@ void Trail_Draw_8001F974(void) {
     if (e->life <= 0) {
         return;
     }
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
     while (e->life > 0) {

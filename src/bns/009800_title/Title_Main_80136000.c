@@ -28,13 +28,13 @@ extern s32 D_800A8B38_demoPlaying;
 
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void Game_ResetNewGame_8005CE24(void);
-extern void func_8002FB10(s32);
-extern void func_80028870(void *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void SetGeomScreen(s32);
+extern void ClearImage(void *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 extern void Title_LoadModels_80136AC0(s32);
 extern void Effects_Init_80069560(void);
 extern void Room_ApplyFog_80032418(void);
@@ -46,9 +46,9 @@ extern s32 Title_Fade_801374FC(void);
 extern s32 Title_Update_80136C5C(void);
 extern void Sound_FadeOutBGM_800876E4(void);
 extern void Title_DrawScene_8013674C(void);
-extern void func_80028F1C(void *);
-extern void func_80028D50(void *);
-extern void func_80028CE0(void *);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
 extern void Sound_StopAndUnload_800870A8(s32);
 extern void Game_ResetActors_80010B50(u16);
 extern void Load_StartTable_80011104(s32, u16);
@@ -76,16 +76,16 @@ s32 Title_Main_80136000(void) {
     r.h = 0x200;
     Gfx_InitBuffers_8005D00C();
     Game_ResetNewGame_8005CE24();
-    func_8002FB10(0x148);
-    func_80028870(&r, 0xFF, 0xFF, 0xFF);
-    func_800286EC(0);
+    SetGeomScreen(0x148);
+    ClearImage(&r, 0xFF, 0xFF, 0xFF);
+    DrawSync(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
     Load_StartList_80011194(D_80137848_titleLoadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
-        func_8002E540(2);
+        VSync(2);
     }
     Title_LoadModels_80136AC0(0x80154000);
     Effects_Init_80069560();
@@ -144,23 +144,23 @@ s32 Title_Main_80136000(void) {
         p++;
         D_800EC410_game.prim = p;
         Title_DrawScene_8013674C();
-        func_800286EC(0);
-        func_8002E540(2);
+        DrawSync(0);
+        VSync(2);
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
-        func_80028F1C(&D_800EC410_game.db[idx].disp);
-        func_80028D50(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-        func_80028CE0(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    func_800286EC(0);
-    func_8002E540(0);
+    DrawSync(0);
+    VSync(0);
     Sound_StopAndUnload_800870A8(1);
     if (ret == -3) {
-        func_80028870(&r, 0xFF, 0xFF, 0xFF);
+        ClearImage(&r, 0xFF, 0xFF, 0xFF);
     } else {
-        func_80028870(&r, 0, 0, 0);
+        ClearImage(&r, 0, 0, 0);
     }
-    func_800286EC(0);
+    DrawSync(0);
     switch (ret) {
     case -1:
         D_800EC410_game.gameMode = 0xD;
@@ -194,7 +194,7 @@ s32 Title_Main_80136000(void) {
         Load_StartTable_80011104(1, D_800EC410_game.room);
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();
-            func_8002E540(2);
+            VSync(2);
         }
         break;
     case -10:

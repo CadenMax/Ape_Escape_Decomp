@@ -6,11 +6,11 @@ typedef struct {
 } Obj;
 
 extern u8 D_801000B8_dancerVtable[];
-extern void func_80111D40(void);
+extern void __builtin_delete(void);
 
 void Banana_DancerDestroy_80102300(Obj *obj, s32 flags) {
     obj->vtable = D_801000B8_dancerVtable;
     if (flags & 1) {
-        func_80111D40();
+        __builtin_delete();
     }
 }

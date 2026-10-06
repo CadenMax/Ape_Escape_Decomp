@@ -25,7 +25,7 @@ extern MATRIX D_800AE860_rotY10Pos;
 extern void Player_SetMode_8007B3D4(s32);
 extern void Player_SetState_80064268(s32);
 extern void Player_CheckTransitions_80064A38(s32);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 
 void Player_UpdateClimb_80067D0C(void) {
@@ -119,10 +119,10 @@ void Player_UpdateClimb_80067D0C(void) {
     Player_CheckTransitions_80064A38(sc->transitions);
     if (sc->padMasked == 0) {
         if (D_800E53E0_pad.stick.b[2] >= 0x79) {
-            func_800300D0(&D_800AE880_rotY10Neg, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
+            ApplyMatrixSV(&D_800AE880_rotY10Neg, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
         if (D_800E53E0_pad.stick.b[2] < -0x78) {
-            func_800300D0(&D_800AE860_rotY10Pos, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
+            ApplyMatrixSV(&D_800AE860_rotY10Pos, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
     }
     Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);

@@ -11,9 +11,9 @@ typedef struct Unk800B9880 {
 
 extern Unk800B9880 D_800B9880_vsyncFlip;
 
-extern void func_80028F1C(s32);
-extern void func_80028D50(s32);
-extern void func_80028CE0(s32);
+extern void PutDispEnv(s32);
+extern void PutDrawEnv(s32);
+extern void DrawOTag(s32);
 
 void Gfx_VSyncFlip_8005DE24(void) {
     s32 count;
@@ -24,11 +24,11 @@ void Gfx_VSyncFlip_8005DE24(void) {
         return;
     }
     if (count >= 2) {
-        func_80028F1C(D_800B9880_vsyncFlip.dispEnv);
-        func_80028D50(D_800B9880_vsyncFlip.drawEnv);
-        func_80028CE0(D_800B9880_vsyncFlip.ot);
+        PutDispEnv(D_800B9880_vsyncFlip.dispEnv);
+        PutDrawEnv(D_800B9880_vsyncFlip.drawEnv);
+        DrawOTag(D_800B9880_vsyncFlip.ot);
         if (D_800B9880_vsyncFlip.ot2 != 0) {
-            func_80028CE0(D_800B9880_vsyncFlip.ot2);
+            DrawOTag(D_800B9880_vsyncFlip.ot2);
         }
         count = 0;
         D_800B9880_vsyncFlip.pending = 0;

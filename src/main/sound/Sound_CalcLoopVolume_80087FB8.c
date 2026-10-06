@@ -18,7 +18,7 @@ typedef struct {
 
 extern u32 D_800EC310_playerStateFlags;
 extern SVECTOR D_800BF748_soundListener;
-extern s32 func_800303E0(s32);
+extern s32 SquareRoot0(s32);
 
 s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
     s32 dist;
@@ -36,7 +36,7 @@ s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
         return 0;
     }
     if (mode == 0x3000) {
-        dist = func_800303E0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
+        dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
                              ((s32)D_800BF748_soundListener.vz - loop->posZ) * ((s32)D_800BF748_soundListener.vz - loop->posZ));
         rad = loop->rangeYZ;
         if (rad < dist) {
@@ -49,7 +49,7 @@ s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
         }
         valz = valx;
     } else {
-        dist = func_800303E0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
+        dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
                              ((s32)D_800BF748_soundListener.vx - loop->posX) * ((s32)D_800BF748_soundListener.vx - loop->posX));
         rad = loop->rangeXY;
         if (rad < dist) {

@@ -19,11 +19,11 @@ typedef struct {
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_80031350(SVECTOR *, s32 *, s32 *, s32 *);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
-extern void func_80030E80(MATRIX *, void *);
+extern void ScaleMatrix(MATRIX *, void *);
 extern void Model_PoseBones_800157A0(Actor *, s32);
 extern void Model_ProjectVerts_80016A80(Actor *);
 extern void SpecterLand_EmitModelTinted_8013D4E0(Buffer *, MATRIX *, Actor *, s32);
@@ -36,12 +36,12 @@ s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *scale, s32 tint) {
     s16 x;
     s16 y;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     pos.vx = actor->posX;
     pos.vy = actor->posY;
     pos.vz = actor->posZ;
-    depth = func_80031350(&pos, &screen, &flags, &flags);
+    depth = RotTransPers(&pos, &screen, &flags, &flags);
     x = screen;
     y = screen >> 16;
     if (x < -0x80 || x > 0x200 ||
@@ -49,7 +49,7 @@ s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *scale, s32 tint) {
         return 1;
     }
     Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
-    func_80030E80(actor->boneMats, scale);
+    ScaleMatrix(actor->boneMats, scale);
     Model_PoseBones_800157A0(actor, 3);
     Model_ProjectVerts_80016A80(actor);
     SpecterLand_EmitModelTinted_8013D4E0((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, actor, tint);

@@ -47,25 +47,25 @@ extern Blk40 D_8016A3E8_drawEnvPrims[];
 extern void Boxing_Decompress_801116E0(void *, void *);
 extern void Boxing_ClearOTs_80117EC4(void);
 extern void Boxing_ClearScreen_801119F4(void);
-extern void func_8011964C(s32);
-extern void func_801196E4(s32);
-extern void func_801209D8(s32);
+extern void SetDispMask(s32);
+extern void DrawSync(s32);
+extern void VSync(s32);
 extern void Boxing_BeginFrame_801135E8(s32);
-extern void func_80119B08(void *, s32);
+extern void ClearOTag(void *, s32);
 extern void Boxing_PlayBgm_8011187C(s32);
 extern void Boxing_FadeOutBgm_801121B4(s32);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PlaySE_80112038(s32);
-extern void func_8011CF98(SVECTOR *, MATRIX *);
+extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
 extern void Boxing_PrintText_80104BA4(void *);
 extern void Boxing_GetTextRect_80104CB4(void *, Rct *);
 extern void Boxing_DrawFrame_80114F98(Rct *, u8 *, s32);
 extern void Boxing_DrawArrows_80115334(Rct *, u8 *, s32);
-extern void func_8011C408(u8 *, u8 *, u8 *);
-extern void func_8011A470(u8 *, Rct *);
-extern void func_8011C3C8(u8 *, void *);
+extern void AddPrims(u8 *, u8 *, u8 *);
+extern void SetDrawArea(u8 *, Rct *);
+extern void AddPrim(u8 *, void *);
 extern int abs(int);
 
 s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
@@ -108,15 +108,15 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
     Boxing_ClearScreen_801119F4();
-    func_8011964C(1);
+    SetDispMask(1);
     D_80135D20_padHeld = -1;
     D_80135D38_pad2Held = -1;
     D_80135D34_pad1Held = -1;
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     do {
         Boxing_BeginFrame_801135E8(1);
-        func_80119B08(D_80135D90_curOt, 0x400);
+        ClearOTag(D_80135D90_curOt, 0x400);
         if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
             if (D_80135DC2_bgmIndex < 0 || D_80135DCC_bgmVolume == 0) {
                 Boxing_PlayBgm_8011187C(1);
@@ -189,15 +189,15 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         ofs = d;
         D_801360E0_camMatrix.t[0] = ofs - 0x80;
         rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
-        func_8011CF98(&rot, &D_801360E0_camMatrix);
+        RotMatrix(&rot, &D_801360E0_camMatrix);
         Boxing_DrawModel_80104818(bufs[base & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         D_801360E0_camMatrix.t[0] = ofs;
         rot.vy = 0x180 - ofs * 16;
-        func_8011CF98(&rot, &D_801360E0_camMatrix);
+        RotMatrix(&rot, &D_801360E0_camMatrix);
         Boxing_DrawModel_80104818(bufs[(base + 1) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         D_801360E0_camMatrix.t[0] = ofs + 0x80;
         rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
-        func_8011CF98(&rot, &D_801360E0_camMatrix);
+        RotMatrix(&rot, &D_801360E0_camMatrix);
         Boxing_DrawModel_80104818(bufs[(base + 2) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         if (abs(dir) >= 4) {
             if (dir >= 0) {
@@ -206,7 +206,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
                 D_801360E0_camMatrix.t[0] = ofs + 0x100;
             }
             rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
-            func_8011CF98(&rot, &D_801360E0_camMatrix);
+            RotMatrix(&rot, &D_801360E0_camMatrix);
             Boxing_DrawModel_80104818(bufs[(base + 3) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         } else if (abs(dir) == 2) {
             if (dir >= 0) {
@@ -252,17 +252,17 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
                 Boxing_PrintText_80104BA4(D_8012CF70_bestKoTimeText);
             }
         }
-        func_8011C408(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
+        AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
         r = D_8016A4D0_drawEnvs[D_80135D98_bufIdx].clip;
         r.x = 0x20;
         r.w = 0x100;
-        func_8011A470(D_80135D28_primCursor, &r);
-        func_8011C3C8(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
+        SetDrawArea(D_80135D28_primCursor, &r);
+        AddPrim(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
         D_80135D28_primCursor += 0xC;
-        func_8011C3C8(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+        AddPrim(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
     } while (!(pad & 0x860));
-    func_801196E4(0);
-    func_801209D8(0);
+    DrawSync(0);
+    VSync(0);
     if (dir != 0) {
         if (dir >= 0) {
             sel = (sel + D_80135D18_rosterCount - 1) % D_80135D18_rosterCount;

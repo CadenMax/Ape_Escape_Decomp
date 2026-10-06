@@ -32,8 +32,8 @@ extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 extern u16 D_800AE9D0_rand1;
 
-extern s32 func_80030200(MyVec *, MyVec *);
-extern s32 func_800303E0(s32);
+extern s32 VectorNormalSS(MyVec *, MyVec *);
+extern s32 SquareRoot0(s32);
 extern void Slingshot_AimMarker_8004AF98(Entity *);
 extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
@@ -58,7 +58,7 @@ s32 SpecterLand_Boss2_CameraHook_80143854(Entity *a) {
     sp->atTargetZ = o->posZ;
     v.vx = sp->atTargetX - sp->focusX;
     v.vz = sp->atTargetZ - sp->focusZ;
-    d = func_800303E0(func_80030200(&v, &v));
+    d = SquareRoot0(VectorNormalSS(&v, &v));
     if (d < 0x600) {
         d = 0x600;
     }

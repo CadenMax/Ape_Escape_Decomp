@@ -6,8 +6,8 @@ typedef struct AnimFrame {
     u16 end;                            // animTable entry: last frame
 } AnimFrame;
 
-extern s16 func_8002FC40(s16);
-extern s16 func_8002FB70(s16);
+extern s16 rcos(s16);
+extern s16 rsin(s16);
 extern void ZakoAI_Type60_InitDebris_8013F380(void);
 extern void func_80058154(Zako *, s16);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -32,8 +32,8 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         angle = z->heading + 0x800;
         z->flags.w &= ~0x1000;
         z->heading = angle % 0x1000;
-        z->dir.vx = func_8002FC40(z->heading);
-        z->dir.vz = func_8002FB70(z->heading);
+        z->dir.vx = rcos(z->heading);
+        z->dir.vz = rsin(z->heading);
         ZakoAI_Type60_InitDebris_8013F380();
         z->anim = 0;
         z->animFrame = ((AnimFrame *)z->animTable)[0].start;

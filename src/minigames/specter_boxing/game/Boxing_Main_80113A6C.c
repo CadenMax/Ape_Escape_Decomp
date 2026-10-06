@@ -128,37 +128,37 @@ extern char D_80100098_bxfixName[];
 
 extern void Boxing_VSyncCallback_80113888(void);
 extern void Gcc_main_80100CB8(void);
-extern void func_80120BF8(void);
-extern void func_80119368(s32);
-extern void func_801194DC(s32);
-extern void func_80121748(s32);
-extern void func_8011C510(void);
+extern void ResetCallback(void);
+extern void ResetGraph(s32);
+extern void SetGraphDebug(s32);
+extern void SetVideoMode(s32);
+extern void InitGeom(void);
 extern void Boxing_InitHeap_80111D90(void);
 extern void Boxing_InitCd_80111EC4(void);
-extern void *func_80120C88(void *);
-extern void func_8012B7F4(void *, void *);
-extern void func_80129780(s32, void *, s32);
-extern void func_80129334(void);
-extern void func_801184B8(s32);
-extern void func_8011C368(DispEnv *, s32, s32, s32, s32);
-extern void func_8011C2A8(DrawEnv *, s32, s32, s32, s32);
-extern void func_80119B08(void *, s32);
+extern void *VSyncCallback(void *);
+extern void PadInitDirect(void *, void *);
+extern void PadSetAct(s32, void *, s32);
+extern void PadStartCom(void);
+extern void ChangeClearPAD(s32);
+extern void SetDefDispEnv(DispEnv *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
+extern void ClearOTag(void *, s32);
 extern void Boxing_ClearVram_80111970(void);
 extern u8 *Boxing_LoadFile_801112FC(void *, void *);
 extern void Boxing_LoadTim_801107AC(void *, s32, s32, s32, s32);
-extern void func_801196E4(s32);
+extern void DrawSync(s32);
 extern void Boxing_Free_80111EF0(void *);
-extern void func_8011C468(void *, s32, s32, s32, s32);
-extern void func_801209D8(s32);
-extern void func_80119D48(DrawEnv *);
-extern void func_80119C7C(void *);
-extern void func_8011964C(s32);
-extern void func_8011A530(void *, DrawEnv *);
-extern void func_8011A470(void *, Rect *);
-extern void func_8011A4F0(void *, DVec *);
+extern void SetDrawMode(void *, s32, s32, s32, s32);
+extern void VSync(s32);
+extern void PutDrawEnv(DrawEnv *);
+extern void DrawPrim(void *);
+extern void SetDispMask(s32);
+extern void SetDrawEnv(void *, DrawEnv *);
+extern void SetDrawArea(void *, Rect *);
+extern void SetDrawOffset(void *, DVec *);
 extern void Boxing_ResetRecords_801139A4(void);
-extern s32 func_80118868(void *, void *, s32);
-extern void func_801188E8(void *, void *, s32);
+extern s32 strncmp(void *, void *, s32);
+extern void strncpy(void *, void *, s32);
 extern void Boxing_ApplySoundMode_8011218C(void);
 extern void Snd_Init_80127078(void);
 extern void Snd_SetTickRate_80127F58(s32);
@@ -189,9 +189,9 @@ extern void Boxing_AdviceScreen_8010FAD8(void);
 extern void Sound_StopAllSE_801290C0(s32);
 extern void Snd_CloseBank_801278DC(s32);
 extern void Snd_Shutdown_801273A4(void);
-extern void func_801185CC(s32);
-extern void func_80129354(void);
-extern void func_80120CEC(void);
+extern void StopRCnt(s32);
+extern void PadStopCom(void);
+extern void StopCallback(void);
 
 static inline void setbank(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {
@@ -229,15 +229,15 @@ s32 Boxing_Main_80113A6C(void) {
     u32 m32;
 
     Gcc_main_80100CB8();
-    func_80120BF8();
-    func_80119368(0);
-    func_801194DC(0);
-    func_80121748(1);
-    func_8011C510();
+    ResetCallback();
+    ResetGraph(0);
+    SetGraphDebug(0);
+    SetVideoMode(1);
+    InitGeom();
     Boxing_InitHeap_80111D90();
     Boxing_InitCd_80111EC4();
     D_80135E30_vsyncFlags = 0;
-    D_80135E24_prevVSyncCallback = func_80120C88(Boxing_VSyncCallback_80113888);
+    D_80135E24_prevVSyncCallback = VSyncCallback(Boxing_VSyncCallback_80113888);
     for (i = 0; i < 2; i++) {
         D_8016A468_padAct[i].a = 1;
         D_8016A468_padAct[i].b = 0x40;
@@ -246,17 +246,17 @@ s32 Boxing_Main_80113A6C(void) {
         D_8016A468_padAct[i].e = 0;
         D_8016A468_padAct[i].f = 0;
     }
-    func_8012B7F4(D_8016A3A0_padBufs, D_8016A3A0_padBufs + 0x22);
-    func_80129780(0, D_8016A46A, 2);
-    func_80129780(0x10, D_8016A46A + 8, 2);
-    func_80129334();
-    func_801184B8(0);
+    PadInitDirect(D_8016A3A0_padBufs, D_8016A3A0_padBufs + 0x22);
+    PadSetAct(0, D_8016A46A, 2);
+    PadSetAct(0x10, D_8016A46A + 8, 2);
+    PadStartCom();
+    ChangeClearPAD(0);
     D_80135E2E_padStateP2 = 0;
     D_80135E2C_padState = 0;
-    func_8011C368(&D_8016A478_dispEnvs[0], 0, 0, 0x140, 0x100);
-    func_8011C368(&D_8016A478_dispEnvs[1], 0, 0x100, 0x140, 0x100);
-    func_8011C2A8(&D_8016A4D0_drawEnvs[0], 0, 0x100, 0x140, 0x100);
-    func_8011C2A8(&D_8016A4D0_drawEnvs[1], 0, 0, 0x140, 0x100);
+    SetDefDispEnv(&D_8016A478_dispEnvs[0], 0, 0, 0x140, 0x100);
+    SetDefDispEnv(&D_8016A478_dispEnvs[1], 0, 0x100, 0x140, 0x100);
+    SetDefDrawEnv(&D_8016A4D0_drawEnvs[0], 0, 0x100, 0x140, 0x100);
+    SetDefDrawEnv(&D_8016A4D0_drawEnvs[1], 0, 0, 0x140, 0x100);
     D_8016A478_dispEnvs[1].screen.y = 0x10;
     D_8016A478_dispEnvs[0].screen.y = 0x10;
     D_8016A478_dispEnvs[1].screen.h = 0x100;
@@ -265,54 +265,54 @@ s32 Boxing_Main_80113A6C(void) {
     D_8016A4D0_drawEnvs[0].isbg = 0;
     D_80135D98_bufIdx = 0;
     for (i = 0; i < 2; i++) {
-        func_80119B08(D_801473D0_hudOts[i], 0x10);
-        func_80119B08(D_801477A0_ots[i][0], 0x400);
-        func_80119B08(D_801477A0_ots[i][1], 0x400);
+        ClearOTag(D_801473D0_hudOts[i], 0x10);
+        ClearOTag(D_801477A0_ots[i][0], 0x400);
+        ClearOTag(D_801477A0_ots[i][1], 0x400);
     }
     Boxing_ClearVram_80111970();
     p1 = (s32 *)Boxing_LoadFile_801112FC(D_80100060_bxloadName, 0);
     Boxing_LoadTim_801107AC((u8 *)p1 + p1[0], 0x200, 0, 0x200, 0x1FE);
     Boxing_LoadTim_801107AC((u8 *)p1 + p1[1], 0x200, 0x100, 0x200, 0x1FF);
-    func_801196E4(0);
+    DrawSync(0);
     Boxing_Free_80111EF0(p1);
-    func_8011C468(&s[0], 0, 0, 0x108, 0);
-    func_8011C468(&s[1], 0, 0, 0x10C, 0);
-    func_8011C468(&s[2], 0, 0, 0x18, 0);
+    SetDrawMode(&s[0], 0, 0, 0x108, 0);
+    SetDrawMode(&s[1], 0, 0, 0x10C, 0);
+    SetDrawMode(&s[2], 0, 0, 0x18, 0);
     for (i = 0; i < 2; i++) {
-        func_801209D8(0);
-        func_80119D48(&D_8016A4D0_drawEnvs[i]);
-        func_80119C7C(&s[0]);
-        func_80119C7C(&D_8012EE7C_loadScreenSprites[0]);
-        func_80119C7C(&s[1]);
-        func_80119C7C(&D_8012EE7C_loadScreenSprites[1]);
+        VSync(0);
+        PutDrawEnv(&D_8016A4D0_drawEnvs[i]);
+        DrawPrim(&s[0]);
+        DrawPrim(&D_8012EE7C_loadScreenSprites[0]);
+        DrawPrim(&s[1]);
+        DrawPrim(&D_8012EE7C_loadScreenSprites[1]);
         if (i != 0) {
-            func_80119C7C(&s[2]);
-            func_80119C7C(&D_8012EE7C_loadScreenSprites[2]);
+            DrawPrim(&s[2]);
+            DrawPrim(&D_8012EE7C_loadScreenSprites[2]);
         }
     }
-    func_801209D8(0);
+    VSync(0);
     D_80135E28_vsyncCount = 0;
     D_80135E30_vsyncFlags = 8;
-    func_801209D8(0);
+    VSync(0);
     i = 0;
-    func_8011964C(1);
+    SetDispMask(1);
     D_80135D1C_textTpage = 5;
     D_80135D30_textClut = 0x783C;
     for (; i < 2; i++) {
         d = &D_8016A4D0_drawEnvs[i];
-        func_8011A530(&D_8016A3E8_drawEnvPrims[i], d);
+        SetDrawEnv(&D_8016A3E8_drawEnvPrims[i], d);
         r.y = d->clip.y;
         r.h = d->clip.h;
         r.x = d->clip.x;
         r.w = d->clip.w / 2;
-        func_8011A470(&D_8016A4A0_splitDrawAreas[i][0], &r);
+        SetDrawArea(&D_8016A4A0_splitDrawAreas[i][0], &r);
         r.x += d->clip.w / 2;
-        func_8011A470(&D_8016A4A0_splitDrawAreas[i][1], &r);
+        SetDrawArea(&D_8016A4A0_splitDrawAreas[i][1], &r);
         v.x = d->ofs[0] - 0x50;
         v.y = d->ofs[1];
-        func_8011A4F0(&D_8016A588_splitDrawOffsets[i][0], &v);
+        SetDrawOffset(&D_8016A588_splitDrawOffsets[i][0], &v);
         v.x = d->ofs[0] + 0x50;
-        func_8011A4F0(&D_8016A588_splitDrawOffsets[i][1], &v);
+        SetDrawOffset(&D_8016A588_splitDrawOffsets[i][1], &v);
     }
     D_80135D04_options = 0x10003;
     Boxing_ResetRecords_801139A4();
@@ -322,7 +322,7 @@ s32 Boxing_Main_80113A6C(void) {
     while (i < 0x40) {
         m += ((u16 *)sv)[i++];
     }
-    if (m == 0 && func_80118868(sv, D_8012ED2C_saveMagic, 0xC) == 0) {
+    if (m == 0 && strncmp(sv, D_8012ED2C_saveMagic, 0xC) == 0) {
         D_80135D18_rosterCount = sv->rosterCount;
         for (i = 0; i < 20; i++) {
             D_80135E78_roster[i] = ((Pair *)sv)[i + 8].a;
@@ -401,16 +401,16 @@ s32 Boxing_Main_80113A6C(void) {
     D_80135E4C_player2Boxer = 1;
     D_80135E2A_cpuStrength = 0;
     D_80135D0C_menuPadPort = 0;
-    func_801209D8(0);
+    VSync(0);
     D_80135E30_vsyncFlags &= ~8;
-    func_8011964C(0);
+    SetDispMask(0);
     for (;;) {
         if (D_80135DC2_bgmIndex != 1) {
             Boxing_PlayBgm_8011187C(1);
         }
         ret = Boxing_RunGame_80116FCC(0x6000);
         if (ret == 0) {
-            func_801209D8(0);
+            VSync(0);
             Boxing_ClearScreen_801119F4();
             prev = -1;
             a = D_80146380_boxers[0].id;
@@ -429,7 +429,7 @@ s32 Boxing_Main_80113A6C(void) {
         }
         Boxing_PlaySE_80112038(3);
         Boxing_StopCrowdNoise_801104EC();
-        func_8011964C(0);
+        SetDispMask(0);
         Boxing_ClearScreen_801119F4();
         // do/while (0): the extra loop level shifts register allocation (s6/s7); needed for the byte match
         do {
@@ -439,7 +439,7 @@ s32 Boxing_Main_80113A6C(void) {
             st = 0;
             for (;;) {
                 r2 = Boxing_ModeSelect_8010F348(st);
-                func_8011964C(0);
+                SetDispMask(0);
                 st = -1;
                 Boxing_ClearScreen_801119F4();
                 switch (r2) {
@@ -477,7 +477,7 @@ s32 Boxing_Main_80113A6C(void) {
                 if (st < 0) {
                     break;
                 }
-                func_8011964C(0);
+                SetDispMask(0);
                 Boxing_ClearScreen_801119F4();
             }
             break;
@@ -489,7 +489,7 @@ s32 Boxing_Main_80113A6C(void) {
     }
     Boxing_ClearVram_80111970();
     Boxing_PlayBgm_8011187C(-1);
-    func_801209D8(0x1E);
+    VSync(0x1E);
     Sound_StopAllSE_801290C0(1);
     D_80135E30_vsyncFlags = 0;
     Snd_CloseBank_801278DC(D_80135DC6_seBank);
@@ -497,13 +497,13 @@ s32 Boxing_Main_80113A6C(void) {
     sv = (Save *)0x1F800002;
     Snd_Shutdown_801273A4();
     Boxing_Free_80111EF0(D_80135DBC_sndHeaders);
-    func_801209D8(10);
-    func_80120C88(D_80135E24_prevVSyncCallback);
+    VSync(10);
+    VSyncCallback(D_80135E24_prevVSyncCallback);
     *(u16 *)0x1F800000 = D_80135D04_options;
     for (i = 0; i < 0x40; i++) {
         ((u16 *)sv)[i] = 0;
     }
-    func_801188E8(sv, D_8012ED2C_saveMagic, 0xC);
+    strncpy(sv, D_8012ED2C_saveMagic, 0xC);
     sv->optionsHigh = D_80135D04_options >> 16;
     sv->rosterCount = D_80135D18_rosterCount;
     sv->bestPunchPower = D_80135D5C_bestPunchPower;
@@ -518,13 +518,13 @@ s32 Boxing_Main_80113A6C(void) {
         m += ((u16 *)sv)[i++];
     }
     sv->sum = -m;
-    func_801209D8(0);
-    func_801185CC(0xF2000000);
-    func_801185CC(0xF2000001);
-    func_801185CC(0xF2000002);
-    func_801185CC(0xF2000003);
-    func_80119368(3);
-    func_80129354();
-    func_80120CEC();
+    VSync(0);
+    StopRCnt(0xF2000000);
+    StopRCnt(0xF2000001);
+    StopRCnt(0xF2000002);
+    StopRCnt(0xF2000003);
+    ResetGraph(3);
+    PadStopCom();
+    StopCallback();
     return 0;
 }

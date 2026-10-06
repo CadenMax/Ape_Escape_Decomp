@@ -8,14 +8,14 @@ extern s32 D_8013C504_savedDepthCue28;
 extern RoomColour D_8013C508_savedBackColor;
 extern RoomColour D_8013C50C_savedFogColor;
 
-extern s32 func_8002E7E0(s32);
-extern s32 func_800315F0(void);
+extern s32 VSyncCallback(s32);
+extern s32 ReadGeomScreen(void);
 
 void Cutscene_SaveRenderState_801365FC(void) {
     RoomGrid *p;
 
-    D_8013C4F8_savedVSyncCallback = func_8002E7E0(0);
-    D_8013C4FC_savedGeomScreen = func_800315F0();
+    D_8013C4F8_savedVSyncCallback = VSyncCallback(0);
+    D_8013C4FC_savedGeomScreen = ReadGeomScreen();
     p = &D_800EC060_roomGrid;
     D_8013C508_savedBackColor = p->backColour;
     D_8013C50C_savedFogColor = p->fogColour;

@@ -34,9 +34,9 @@ extern s16 D_801434CE_crashPitch;
 extern s16 D_801434D0_crashRoll;
 extern s32 D_800E7958_rideCarPitch;
 
-extern void func_8002FCE0(SVECTOR *, MATRIX *);
-extern void func_80031380(MATRIX *, MATRIX *);
-extern void func_80031490(MATRIX *, MATRIX *);
+extern void RotMatrixZYX(SVECTOR *, MATRIX *);
+extern void MulMatrix2(MATRIX *, MATRIX *);
+extern void MulMatrix(MATRIX *, MATRIX *);
 extern void Player_SetRootMatrix_80066E0C(MATRIX *, s32, s32, s32);
 extern s16 RoomObj_AreaMask_80088ACC(Obj *);
 extern void SpecterLand_RideStep_80140430(Obj *);
@@ -75,7 +75,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vy = ((-t->ry / 100) << 12) / 360;
             rot.vz = ((-t->rz / 100) << 12) / 360;
             m = (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx;
-            func_8002FCE0(&rot, m);
+            RotMatrixZYX(&rot, m);
             rot.vx = 0;
             rot.vy = 0;
             rot.vz = 0;
@@ -92,8 +92,8 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
                 D_801434D0_crashRoll += 30;
                 D_801434CE_crashPitch += 10;
             }
-            func_8002FCE0(&rot, &m1);
-            func_80031380(m, &m1);
+            RotMatrixZYX(&rot, &m1);
+            MulMatrix2(m, &m1);
             m2.m[2][2] = 0x1000;
             m2.m[0][0] = 0x1000;
             m2.m[0][1] = 0;
@@ -103,7 +103,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             m2.m[1][2] = 0;
             m2.m[2][1] = D_800E7958_rideCarPitch * 6;
             m2.m[1][1] = 0x1000 - abs(D_800E7958_rideCarPitch * 2);
-            func_80031490(&m1, &m2);
+            MulMatrix(&m1, &m2);
             *m = m1;
             if (o->rideMode != 4) {
                 Player_SetRootMatrix_80066E0C(m, 0, -o->sizeY, 0);

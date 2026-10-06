@@ -65,8 +65,8 @@ typedef struct {
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
 
 extern void Banana_CaptionClearVram_801068EC(Obj *);
-extern void func_8010D830(void *, s32);
-extern void func_8010D860(void *, s32);
+extern void SetSemiTrans(void *, s32);
+extern void SetShadeTex(void *, s32);
 extern void Banana_CaptionLayout_80106920(Obj *);
 
 void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
@@ -86,14 +86,14 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
     for (i = 0; ; i++) {
         if (i >= 2) return;
         SetPolyF4(&o->bg[i]);
-        func_8010D830(&o->bg[i], 1);
-        func_8010D860(&o->bg[i], 0);
+        SetSemiTrans(&o->bg[i], 1);
+        SetShadeTex(&o->bg[i], 0);
         setRGB0(&o->bg[i], 0, 0, 0);
         setXY4(&o->bg[i], 0, y, 320, y, 0, y + 16, 320, y + 16);
         for (j = 0; j < 19; j++) {
             SetPolyFT4(&o->ft[i][j]);
-            func_8010D830(&o->ft[i][j], 0);
-            func_8010D860(&o->ft[i][j], 0);
+            SetSemiTrans(&o->ft[i][j], 0);
+            SetShadeTex(&o->ft[i][j], 0);
             setRGB0(&o->ft[i][j], 128, 128, 128);
             // a byte offset, not o->ft[i][j]: the target keeps i * 0x2F8 as its own induction variable
             ((PolyFT4 *)((u8 *)o + (i * 0x2F8 + j * 0x28) + 0x30))->tpage = getTPage(2, 0, tx, ty);

@@ -15,13 +15,13 @@ extern u8 D_800F4518_stageName[];
 
 extern void Briefing_Intro_80136A1C(void);
 extern s32 Save_ProgressByte_8009648C(s32);
-extern void func_80028870(void *, s32, s32, s32);
-extern void func_800286EC(s32);
+extern void ClearImage(void *, s32, s32, s32);
+extern void DrawSync(s32);
 extern void Briefing_Screen_801375B4(void);
 extern s32 Room_Level_80010CC0(s32);
 extern u8 *Briefing_NthString_801361D8(u8 *, s32);
 extern void Level_GetInfo_80097DEC(s32, void *);
-extern void func_8002E540(s32);
+extern void VSync(s32);
 
 // Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
 // Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
@@ -46,8 +46,8 @@ s32 Briefing_Main_8013683C(void) {
     }
     if (D_800EC410_game.room == 6) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {
-            func_80028870(&rect, 0, 0, 0);
-            func_800286EC(0);
+            ClearImage(&rect, 0, 0, 0);
+            DrawSync(0);
             D_800EC410_game.gameMode = 0x1A;
             D_800EC410_game.cutscene = 7;
             return 0;
@@ -75,7 +75,7 @@ s32 Briefing_Main_8013683C(void) {
     }
     Level_GetInfo_80097DEC(id, (void *)0x1F800000);
     D_800EC410_game.bestTime = *(s32 *)0x1F800000;
-    func_800286EC(0);
-    func_8002E540(0);
+    DrawSync(0);
+    VSync(0);
     return 0;
 }

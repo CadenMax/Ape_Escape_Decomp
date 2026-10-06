@@ -28,9 +28,9 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern Target *D_800B4DB8_monkeyTarget;
 extern u32 D_800AEC40_monkeyClock;
 
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Monkey_AnimId_80032EA4(void);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
@@ -48,14 +48,14 @@ void Monkey_FireGun_80033E6C(s16 kind) {
     s16 t;
     Monkey *p;
 
-    vel.vx = D_800B4DB8_monkeyTarget->posX + func_8002FC40((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
-    vel.vz = D_800B4DB8_monkeyTarget->posZ + func_8002FB70((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
+    vel.vx = D_800B4DB8_monkeyTarget->posX + rcos((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
+    vel.vz = D_800B4DB8_monkeyTarget->posZ + rsin((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
     if (kind == 0) {
         vel.vy = D_800B4DB8_monkeyTarget->posY + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
         vel.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     }
-    func_80030200(&vel, &vel);
+    VectorNormalSS(&vel, &vel);
     // do/while(0) here and below: they steer register allocation (vx/vy in t1/t0); needed for the byte match
     do {
         vel.vx = vx = vel.vx / 64;
@@ -88,7 +88,7 @@ void Monkey_FireGun_80033E6C(s16 kind) {
             D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart = ((u16 *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4() * 4] + k;
         D_800B4DC8_curMonkey->dir.vx = vel.vx;
         D_800B4DC8_curMonkey->dir.vz = vel.vz;
-        func_80030200(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
+        VectorNormalSS(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
     if ((kind == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (kind == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
         D_800B4DC8_curMonkey->actionTime++;

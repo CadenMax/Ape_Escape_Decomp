@@ -30,7 +30,7 @@ extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
 
 extern Vec3s16 *Target_FindAlongDir_8007CE5C(void *, Vec3s16 *, s32);
-extern void func_80030200(Vec3s16 *, Vec3s16 *);
+extern void VectorNormalSS(Vec3s16 *, Vec3s16 *);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
 
 void Slingshot_Fire_8007AAF8(void) {
@@ -63,7 +63,7 @@ void Slingshot_Fire_8007AAF8(void) {
         aimDir.x = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
         aimDir.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
         aimDir.z = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
-        func_80030200(&aimDir, &aimDir);
+        VectorNormalSS(&aimDir, &aimDir);
         PlayerShot_Fire_80085700(&D_800EC2BC_playerRootTrans, &aimDir, mode);
     } else {
         target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
@@ -72,7 +72,7 @@ void Slingshot_Fire_8007AAF8(void) {
             toTarget.x = target->x - p->posX;
             toTarget.y = target->y - p->posY;
             toTarget.z = target->z - p->posZ;
-            func_80030200(&toTarget, &toTarget);
+            VectorNormalSS(&toTarget, &toTarget);
             PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &toTarget, mode);
         } else {
             PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.dir, mode);

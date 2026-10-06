@@ -5,8 +5,8 @@ extern void CdSyncCallback_8010DFB4(void *);
 extern void CdReadyCallback_8010DFC8(void *);
 extern void CdReadCallback_80110F58(void *);
 extern void CdReadMode_80110F6C(s32);
-extern void func_8010B550(char *);
-extern void func_8010DE20(u32, s32);
+extern void printf(char *);
+extern void DeliverEvent(u32, s32);
 extern char D_80100818_cdInitFailedStr[];
 
 static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result);
@@ -20,7 +20,7 @@ s32 CdInit_8010DD20(void) {
 loop:
     if (CdReset_8010DE6C(1) != 1) {
         if (--i != -1) goto loop;
-        func_8010B550(D_80100818_cdInitFailedStr);
+        printf(D_80100818_cdInitFailedStr);
         return 0;
     }
     CdSyncCallback_8010DFB4(LibCd_def_cbsync_8010DDA4);
@@ -31,13 +31,13 @@ loop:
 }
 
 static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result) {
-    func_8010DE20(0xF0000003, 0x20);
+    DeliverEvent(0xF0000003, 0x20);
 }
 
 static void LibCd_def_cbready_8010DDCC(u8 intr, u8 *result) {
-    func_8010DE20(0xF0000003, 0x40);
+    DeliverEvent(0xF0000003, 0x40);
 }
 
 static void LibCd_def_cbread_8010DDF4(u8 intr, u8 *result) {
-    func_8010DE20(0xF0000003, 0x40);
+    DeliverEvent(0xF0000003, 0x40);
 }

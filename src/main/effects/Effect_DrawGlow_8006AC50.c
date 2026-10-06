@@ -39,10 +39,10 @@ extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u16 D_800B1970_glowCluts[];
 extern MATRIX D_800E7980_viewMatrix;
-extern void func_8002FB20(MATRIX *);
-extern void func_8002FB50(MATRIX *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
 
 // Draws a camera-facing textured quad (1 or 4 layers by distance to the camera eye) that rotates with the frame counter. Used by the title scene and many stage modules.
 void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
@@ -63,12 +63,12 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     u16 *uvt;
     u32 x0, x1, y0, y1, xy0, xy1, xy2, xy3;
 
-    func_8002FB20(&D_800E7980_viewMatrix);
-    func_8002FB50(&D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     gc = &D_800EC410_game;
     a = (gc->frame & 0xF) << 8;
-    scr->c = func_8002FC40(a) * 48 >> 12;
-    scr->s = func_8002FB70(a) * 48 >> 12;
+    scr->c = rcos(a) * 48 >> 12;
+    scr->s = rsin(a) * 48 >> 12;
     if (!flag || ((pos->vy - gc->cameraEye.vy) >= 0 ? (pos->vy - gc->cameraEye.vy) : (gc->cameraEye.vy - pos->vy)) >= 0x335) {
         n = 1;
     } else {

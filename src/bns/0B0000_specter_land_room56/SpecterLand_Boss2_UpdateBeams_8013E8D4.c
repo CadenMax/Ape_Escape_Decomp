@@ -13,7 +13,7 @@ extern u8 D_80143F00_fxScripts[];
 extern Boss2Part D_80144460_bossParts[];
 extern u8 D_8014435C_beamTextures[][8];
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern int Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
@@ -53,7 +53,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->vel.vx = s->tail.vx - s->from->vx;
         s->vel.vy = s->tail.vy - s->from->vy;
         s->vel.vz = s->tail.vz - s->from->vz;
-        func_80030200(&s->vel, &s->vel);
+        VectorNormalSS(&s->vel, &s->vel);
         s->vel.vx = s->vel.vx / 24;
         s->vel.vy = s->vel.vy / 24;
         s->vel.vz = s->vel.vz / 24;

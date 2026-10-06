@@ -19,7 +19,7 @@ typedef struct UnkVec {
 
 extern UnkF47F0 D_800F47F0_poseMats[];
 extern Monkey *D_800B4DC8_curMonkey;
-extern void func_800300D0(UnkF47F0 *, void *, UnkVec *);
+extern void ApplyMatrixSV(UnkF47F0 *, void *, UnkVec *);
 
 s32 Monkey_VertexPos_80034E5C(u16 bone, u16 vert, UnkVec *out) {
     UnkF47F0 *mat;
@@ -28,7 +28,7 @@ s32 Monkey_VertexPos_80034E5C(u16 bone, u16 vert, UnkVec *out) {
     if ((D_800B4DC8_curMonkey == 0) || (D_800B4DC8_curMonkey->state == 0)) {
         return 0;
     }
-    func_800300D0(mat, D_800B4DC8_curMonkey->verts + vert * 8, out);
+    ApplyMatrixSV(mat, D_800B4DC8_curMonkey->verts + vert * 8, out);
     out->x += mat->tx;
     out->y += mat->ty;
     out->z += mat->tz;

@@ -38,7 +38,7 @@ extern s16 D_8014039E_geomScreen;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
 extern u8 *D_801403A4_curOt;
-extern void func_80127F58(u8 *, PolyGT4 *);
+extern void AddPrim(u8 *, PolyGT4 *);
 
 void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
     SVECTOR v[4];
@@ -123,7 +123,7 @@ void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
                 pk->uv2 = uv + 0x2000;
                 pk->uv3 = uv + 0x2020;
                 pk->len = 0xC;
-                func_80127F58(t - ((e[0].z + e[4].z) >> 1) * 4, pk);
+                AddPrim(t - ((e[0].z + e[4].z) >> 1) * 4, pk);
             }
             e++;
             i += 4;

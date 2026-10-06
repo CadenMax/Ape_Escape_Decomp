@@ -25,12 +25,12 @@ typedef struct Scratch {
 extern CameraCtl D_800E6990_cameraCtl;
 
 extern void Camera_GetAimPoint_8004B914(Actor *, s32, SVECTOR *);
-extern s32 func_80030200(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void func_800308B0(s32, MATRIX *);
-extern void func_800300D0(MATRIX *, SVECTOR *, SVECTOR *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 // Camera motion hook (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): near the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0, otherwise it frames the point from 0x12E0 away.
 void SpecterLand_CameraHook_8013D000(Actor *actor) {
     Scratch *sc = (Scratch *)0x1F800000;
@@ -43,7 +43,7 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
     d.vy = 0;
     d.vx = pos.vx - sc->focusX;
     d.vz = pos.vz - sc->focusZ;
-    if (func_80030200(&d, &d) < 0x640000) {
+    if (VectorNormalSS(&d, &d) < 0x640000) {
         D_800E6990_cameraCtl.forceFollow = 1;
         D_800E6990_cameraCtl.eyeYOverride = -0xD2;
         D_800E6990_cameraCtl.useEyeY = 1;
@@ -60,8 +60,8 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
         // do/while(0): keeps &m and the later 0x12E0 in the same register (s0); needed for the byte match
         do { k = (s32)&m; } while (0);
         Matrix_Identity_8004639C((MATRIX *)k);
-        func_800308B0(0x2D, (MATRIX *)k);
-        func_800300D0((MATRIX *)k, &d, &d);
+        RotMatrixY(0x2D, (MATRIX *)k);
+        ApplyMatrixSV((MATRIX *)k, &d, &d);
         k = 0x12E0;
         sc->eyeTargetY = sc->atTargetY - 0x348;
         sc->eyeTargetX = pos.vx - ((d.vx * k) >> 12);

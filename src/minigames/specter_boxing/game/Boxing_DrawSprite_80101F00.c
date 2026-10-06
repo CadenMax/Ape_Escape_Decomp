@@ -29,9 +29,9 @@ void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {
     D_80135D28_primCursor->w = w;
     D_80135D28_primCursor->h = h;
     D_80135D28_primCursor->clut = t[1];
-    func_8011C3C8(ctx, D_80135D28_primCursor);
+    AddPrim(ctx, D_80135D28_primCursor);
     D_80135D28_primCursor++;
-    func_8011C468(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
-    func_8011C3C8(ctx, D_80135D28_primCursor);
+    SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
+    AddPrim(ctx, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
 }

@@ -17,8 +17,8 @@ extern Game D_800EC410_game;
 extern StageObj *D_800B4E84_stageObj;
 extern Gadgets D_800F51E0_gadgets;
 
-extern s16 func_8002FB70(s32);
-extern s16 func_8002FC40(s32);
+extern s16 rsin(s32);
+extern s16 rcos(s32);
 
 void StageObj_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Struct80090FEC *arg3) {
     StageObj *so;
@@ -28,10 +28,10 @@ void StageObj_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Struct80090FEC *ar
     so = D_800B4E84_stageObj;
     so->roomObj = &D_800EC410_game.roomObjs[objIdx];
     so->roomObjIdx = objIdx;
-    temp = func_8002FB70(angle);
+    temp = rsin(angle);
     so->dir.vx = temp;
     so->savedDir.vx = temp;
-    temp = func_8002FC40(angle);
+    temp = rcos(angle);
     obj = so->roomObj;
     so->dir.vz = temp;
     so->savedDir.vz = temp;

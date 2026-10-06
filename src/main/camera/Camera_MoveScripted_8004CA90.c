@@ -7,9 +7,9 @@ extern u8 D_800AF211_scriptLookDown;
 
 extern void Camera_CallMotionHook_8004D8A0(CameraActor *, s32);
 extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
-extern s32 func_8002FC40(s32);
-extern s32 func_8002FB70(s32);
-extern void func_80030200(SVECTOR *, SVECTOR *);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 void Camera_MoveScripted_8004CA90(CameraActor *o) {
     SVECTOR a;
@@ -40,8 +40,8 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         b.vz += o->vel.vz;
         break;
     case 5:
-        b.vx = a.vx + ((func_8002FC40(o->yaw) * o->dist) >> 12);
-        b.vz = a.vz + ((func_8002FB70(o->yaw) * o->dist) >> 12);
+        b.vx = a.vx + ((rcos(o->yaw) * o->dist) >> 12);
+        b.vz = a.vz + ((rsin(o->yaw) * o->dist) >> 12);
         t = o->orbitSpeed + 0x1000;
         o->yaw = (o->yaw + t) % 0x1000;
         b.vy += o->vel.vy;
@@ -52,7 +52,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         a.vx = D_800EC2A0_player.posX - b.vx;
         a.vy = D_800EC2A0_player.posY - h;
         a.vz = D_800EC2A0_player.posZ - b.vz;
-        func_80030200(&a, &a);
+        VectorNormalSS(&a, &a);
         b.vx = o->anchor.vx + (D_800EC2A0_player.posX - o->anchor.vx) / 4;
         b.vz = o->anchor.vz + (D_800EC2A0_player.posZ - o->anchor.vz) / 4;
         a.vx = b.vx + (a.vx + o->ofs.vx) / 2;
@@ -64,7 +64,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         a.vx = D_800EC2A0_player.posX - b.vx;
         a.vy = D_800EC2A0_player.posY - h;
         a.vz = D_800EC2A0_player.posZ - b.vz;
-        func_80030200(&a, &a);
+        VectorNormalSS(&a, &a);
         b = o->anchor;
         a.vx = b.vx + (a.vx + o->ofs.vx) / 2;
         a.vy = b.vy + (a.vy + o->ofs.vy) / 2;

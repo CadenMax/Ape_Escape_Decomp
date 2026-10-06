@@ -15,7 +15,7 @@ typedef struct {
 } DrawBuf;
 
 extern Game D_800EC410_game;
-extern void func_8002B3A0(void *, Rect *, s32, s32);
+extern void SetDrawMove(void *, Rect *, s32, s32);
 
 // Copies the 16x64 VRAM rect at x 0x3D0 + index * 16 to (0x3C0, 0) through the OT. Called by Player_UpdateEyes_80067B50 and Briefing_Screen.
 void Player_SetEyeTexture_80067C68(s32 index) {
@@ -30,7 +30,7 @@ void Player_SetEyeTexture_80067C68(s32 index) {
     rect.h = 64;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
-    func_8002B3A0(p, &rect, 0x3C0, 0);
+    SetDrawMove(p, &rect, 0x3C0, 0);
     addPrim24(ot, p);
     p += 24;
     D_800EC410_game.prim = p;

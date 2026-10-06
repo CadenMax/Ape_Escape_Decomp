@@ -22,7 +22,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Sound_PlaySE_800878D0(s32);
-extern s32 func_80030200(USVEC *, USVEC *);
+extern s32 VectorNormalSS(USVEC *, USVEC *);
 extern void SpecterLand_Boss1_AddHitSphere_8013D708(Boss1Missile *, void *, s32);
 extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
 extern void SpecterLand_Boss1_DropItem_8013D078(void *);
@@ -78,7 +78,7 @@ void SpecterLand_Boss1_UpdateMissiles_8013DEEC(void) {
             d.vx = q->target.vx - q->trail[0].vx;
             d.vy = q->target.vy - q->trail[0].vy;
             d.vz = q->target.vz - q->trail[0].vz;
-            if (func_80030200(&d, &d) <= 0x960F || q->count >= 0x40 ||
+            if (VectorNormalSS(&d, &d) <= 0x960F || q->count >= 0x40 ||
                 (q->shape != 0 && (q->shape->contact >> 28) == 6)) {
                 q->trail[0].vy = -0x3620;
                 q->state = 3;

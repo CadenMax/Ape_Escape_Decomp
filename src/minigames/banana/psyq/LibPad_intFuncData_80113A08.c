@@ -25,8 +25,8 @@ extern void (*D_80118C00_padFuncNextPort)(s32);
 extern u8 *D_80118C7C_sioData;
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
-extern void func_80114864(s32);
-extern s32 func_80112D68(void);
+extern void setRC2wait(s32);
+extern s32 _padClrIntSio0(void);
 extern void LibPad_padWaitRXready_80112DF8(void);
 
 // Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_290 (0.92 op match): the per-port read state machine.
@@ -57,8 +57,8 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             if (r < 0) {
                 return r;
             }
-            func_80114864(0x3C);
-            if (!func_80112D68()) {
+            setRC2wait(0x3C);
+            if (!_padClrIntSio0()) {
                 return -3;
             }
         }
@@ -96,8 +96,8 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             if (r < 0) {
                 return r;
             }
-            func_80114864(0x3C);
-            if (!func_80112D68()) {
+            setRC2wait(0x3C);
+            if (!_padClrIntSio0()) {
                 return -3;
             }
             if (--D_80118C78_sioReadSize < 2) {
@@ -111,8 +111,8 @@ out:
         if (r < 0) {
             return r;
         }
-        func_80114864(0x3C);
-        if (!func_80112D68()) {
+        setRC2wait(0x3C);
+        if (!_padClrIntSio0()) {
             return -3;
         }
     }
