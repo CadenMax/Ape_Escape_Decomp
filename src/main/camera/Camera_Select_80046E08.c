@@ -29,8 +29,8 @@ void Camera_Select_80046E08(void) {
 
     idx = D_800E6990_cameraCtl.followCam;
     kind = 1;
-    if (D_800E6990_cameraCtl.zoneCam != 0xFF) {
-        idx = D_800E6990_cameraCtl.zoneCam;
+    if (D_800E6990_cameraCtl.scriptCam != 0xFF) {
+        idx = D_800E6990_cameraCtl.scriptCam;
         kind = 4;
         if (D_800B4E00_cameras[idx].zoneMode == 1) {
             kind = 5;
@@ -49,7 +49,7 @@ void Camera_Select_80046E08(void) {
         kind = 2;
     }
     if (D_800E6990_cameraCtl.forced != 0) {
-        idx = D_800E6990_cameraCtl.zoneCam;
+        idx = D_800E6990_cameraCtl.scriptCam;
         kind = 4;
     }
 

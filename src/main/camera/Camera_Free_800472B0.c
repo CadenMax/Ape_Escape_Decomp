@@ -15,8 +15,8 @@ void Camera_Free_800472B0(s32 idx) {
         D_800E6990_cameraCtl.zones[cam->zoneIdx].flags &= 0xFFF0;
     }
     D_800E6990_cameraCtl.camCount--;
-    if ((u32)(cam->type - 4) < 2U && D_800E6990_cameraCtl.zoneCam == idx) {
-        D_800E6990_cameraCtl.zoneCam = 0xFF;
+    if ((u32)(cam->type - 4) < 2U && D_800E6990_cameraCtl.scriptCam == idx) {
+        D_800E6990_cameraCtl.scriptCam = 0xFF;
         D_800E6990_cameraCtl.zoneDelay = 0;
         D_800E6990_cameraCtl.zone = 0xFF;
     }

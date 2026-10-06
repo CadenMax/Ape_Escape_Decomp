@@ -64,7 +64,7 @@ void Camera_InitRoom_80047774(void) {
     d->vy = 0;
     d->vz = 0;
     D_800E6990_cameraCtl.zoneCount = 0;
-    D_800E6990_cameraCtl.zoneCam = 0xFF;
+    D_800E6990_cameraCtl.scriptCam = 0xFF;
     D_800E6990_cameraCtl.zone = 0xFF;
     D_800E6990_cameraCtl.unk43 = 0;
     D_800E6990_cameraCtl.unk44 = 0;

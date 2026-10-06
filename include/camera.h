@@ -46,7 +46,9 @@ typedef struct CameraCtl {
     u8 followCam;           // 0x18 type-1 follow camera (D_800E69A8_camFollowCam)
     u8 lookCam;             // 0x19 type-2 camera for lookMode / slingshotAim
     u8 radarCam;            // 0x1A type-3 camera for radarView
-    u8 zoneCam;             // 0x1B the zone's camera, 0xFF = none (D_800E69AB_camZoneCam)
+    u8 scriptCam;           // 0x1B the active script camera, 0xFF = none: set by Camera_UpdateZone for a camera zone and by
+                                //      Camera_StartScript for any script start (runtime: the stage-exit sequence sets 4 with no zone;
+                                //      evidence/exp-camera-scriptcam.json) (D_800E69AB_camScriptCam)
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
     s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)

@@ -66,7 +66,7 @@ void Camera_UpdateZone_8004BF40(void) {
                     Camera_Free_800472B0(flags & 0xF);
                 }
             }
-            D_800E6990_cameraCtl.zoneCam = 0xFF;
+            D_800E6990_cameraCtl.scriptCam = 0xFF;
             D_800E6990_cameraCtl.useEyeY = 0;
             D_800E6990_cameraCtl.useDist = 0;
             D_800E6990_cameraCtl.forceFollow = 0;
@@ -83,7 +83,7 @@ void Camera_UpdateZone_8004BF40(void) {
         D_800E6990_cameraCtl.useEyeY = 0;
         D_800E6990_cameraCtl.useDist = 0;
         D_800E6990_cameraCtl.forceFollow = 0;
-        D_800E6990_cameraCtl.zoneCam = 0xFF;
+        D_800E6990_cameraCtl.scriptCam = 0xFF;
         if (next >= 0) {
             D_800E6980_camZoneBox.centre.vx = nodes[next].x;
             D_800E6980_camZoneBox.centre.vy = nodes[next].y;
@@ -97,8 +97,8 @@ void Camera_UpdateZone_8004BF40(void) {
         }
         idx = nodes[next].flags & 0xF;
         if (idx != 0) {
-            D_800E6990_cameraCtl.zoneCam = idx;
-            cam = &D_800B4E00_cameras[D_800E6990_cameraCtl.zoneCam];
+            D_800E6990_cameraCtl.scriptCam = idx;
+            cam = &D_800B4E00_cameras[D_800E6990_cameraCtl.scriptCam];
             cam->timer = cam->duration;
             if ((nodes[next].flags & 0x6000) == 0) {
                 cam->eye = D_800EC410_game.cameraEye;
