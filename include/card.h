@@ -25,7 +25,8 @@ typedef struct CardHeader {
     u8 title[0x40];         // 0x04 SJIS title (D_800A39D8_cardTitle, "Ape Escape")
     u8 reserved44[12];      // 0x44 zeroed
     u16 mcIconCount;        // 0x50 PocketStation MC icon count (1)
-    u8 pocketId[4];         // 0x52 PocketStation id "CRD0"
+    u8 pocketId[4];         // 0x52 PocketStation id "CRD0": in the memory-card file header format "CRD0" marks a save with no
+                            //      PocketStation application ("MCX0"/"MCX1" mark one); the 86% save holds it
     u8 apIconCount[2];      // 0x56 PocketStation AP icon count (0)
     s32 unk58;              // 0x58 zeroed
     s32 unk5C;              // 0x5C zeroed
