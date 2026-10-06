@@ -273,7 +273,7 @@ skip:
         cam->dist = cam->dist * 7 / 8 + 0x258;
     }
     if (flg == 0) {
-        s16 e = sc->posY - cam->lastFocusY;
+        s16 e = sc->posY - cam->lastPosY;
         if (e != 0 && abs(e) < 0x60 &&
             ((D_800EC2A0_player.stateFlags & 0xF0) == 0x20 || (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 ||
              (D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 || D_800EC2A0_player.state == 6)) {
@@ -409,7 +409,7 @@ skip:
         s32 x = cam->at.vx - cam->eye.vx;
         s32 z = cam->at.vz - cam->eye.vz;
         cam->lastFocusX = sc->focusX;
-        cam->lastFocusY = sc->posY;
+        cam->lastPosY = sc->posY;
         cam->lastFocusZ = sc->focusZ;
         cam->dist = func_800303E0(x * x + z * z);
     }

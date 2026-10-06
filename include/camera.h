@@ -103,7 +103,8 @@ typedef struct CameraActor {
     SVECTOR eye;            // 0x0A camera position
     SVECTOR at;             // 0x12 look-at point
     s16 lastFocusX;             // 0x1A focus x at the last follow step; stillFrames counts while unchanged
-    s16 lastFocusY;             // 0x1C Spike's (or the radar target's) y at the last follow step
+    s16 lastPosY;             // 0x1C Spike's (or the radar target's) y at the last follow step, not the focus point's (that is 0x80 higher):
+                                //      equal to Spike's posY on every frame of a walk and two jumps (runtime evidence/exp-camera-lastposy.json)
     s16 lastFocusZ;             // 0x1E focus z at the last follow step
     u8 pad20[0xC];
     s32 roll;                   // 0x2C view roll passed to Camera_LookAt_80046690 each frame (rotation about the view Z axis when nonzero); 0 from Camera_InitActor, written by bns.0AB000's Boss1 camera hook (bossCtl.roll degrees * 4096 / 360) and bns.09C000's ride follow camera (eased turn term, clamped +-0x2BC)

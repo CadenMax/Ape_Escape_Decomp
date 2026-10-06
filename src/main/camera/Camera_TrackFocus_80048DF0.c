@@ -34,7 +34,7 @@ void Camera_TrackFocus_80048DF0(CameraActor *cam) {
         cam->moveFrames = 0;
     }
     if (D_800E5560_padLeftMag == 0 && cam->lastFocusX == (s16)sc->focusX &&
-        cam->lastFocusY == (s16)sc->posY && cam->lastFocusZ == (s16)sc->focusZ) {
+        cam->lastPosY == (s16)sc->posY && cam->lastFocusZ == (s16)sc->focusZ) {
         cam->stillFrames += (cam->stillFrames < 0xFF);
     } else {
         cam->stillFrames = 0;

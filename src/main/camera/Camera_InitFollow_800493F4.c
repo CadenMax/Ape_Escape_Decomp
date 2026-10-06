@@ -12,7 +12,7 @@ typedef struct {
     s16 atZ;                            // CameraActor.at.vz
     s16 unk18;
     s16 lastFocusX;                     // CameraActor.lastFocusX
-    s16 lastFocusY;                     // CameraActor.lastFocusY
+    s16 lastPosY;                       // CameraActor.lastPosY
     s16 lastFocusZ;                     // CameraActor.lastFocusZ
     u8 pad20[0x30 - 0x20];
     s8 stillFrames;                     // CameraActor.stillFrames
@@ -61,7 +61,7 @@ void Camera_InitFollow_800493F4(Struct800493F4 *cam) {
     cam->rcAim = 1;
     cam->prevYaw = cam->yaw;
     cam->lastFocusX = D_800EC2A0_player.posX;
-    cam->lastFocusY = D_800EC2A0_player.posY;
+    cam->lastPosY = D_800EC2A0_player.posY;
     cam->lastFocusZ = D_800EC2A0_player.posZ;
     cam->unk50 = 0;
     cam->eyeNudgeY = 0;
