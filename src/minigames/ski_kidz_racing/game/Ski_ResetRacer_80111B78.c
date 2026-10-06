@@ -46,8 +46,8 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->raceTime[1] = 0;
     o->raceTime[0] = 0;
     o->cpuNode = 0;
-    o->node = 0;
-    o->nodeSearchOfs = 0;
+    o->gate = 0;
+    o->gateSearchOfs = 0;
     o->wrongWayTimer = 0;
     o->unk74 = 0;
     for (i = 0; i < 2; i++) {

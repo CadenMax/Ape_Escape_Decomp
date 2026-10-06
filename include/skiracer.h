@@ -4,7 +4,7 @@
 // MINI1 (the ski minigame): the racers. D_80141E30_racers holds 5 of them, 0x80
 // bytes each, indexed by racer id (grid order D_80179D58_gridOrder, ranking
 // D_80179D38_rankOrder). Ski_InitRacers_80111CC4 places them,
-// Ski_ResetRacer_80111B78 clears them, func_80112690 (still open) runs one per
+// Ski_ResetRacer_80111B78 clears them, func_80112690 runs one per
 // frame from Ski_UpdateRacers_80115C48, Ski_CpuSteer_8010EA44 steers the CPU
 // ones, Ski_CollideRacers_801167E8 bumps them apart and
 // Ski_CompareRacers_80101F3C ranks them. Every 32-bit slot below 0x20 and at
@@ -59,15 +59,18 @@ typedef struct SkiRacer {
     s16 unk48;                  // 0x48 probably side slip: += lateral velocity across both skis (0x1000 dead zone) >> 4, decays 1/8, clamp +-0x2000; the CPU corrects its turn by it (Ski_CpuSetTargets_8010CD7C); render record +0x2A
     s16 wallHitTimer;       // 0x4A 0x40 after a wall collision, -1 per frame; walls tested again below 0x3D, hit SE 0x11 only below 0x30; fades both pushes while >= 0x1F
     s16 bumpTimer;          // 0x4C 8 after a racer-racer bump, counts down; no bump sound or push while set
-    s16 lapLineNet;             // 0x4E net crossings of the lap line (D_80140478 segment, tested when node goes last <-> 0 inside its extent): +1 forward, -1 back (only when D_8014050A == 0, min -0x40); > 0 -> 0 and lap++; ranked as lap + lapLineNet; -1 at reset
+    s16 lapLineNet;             // 0x4E net crossings of the lap line (D_80140478 segment, tested when gate goes last <-> 0 inside its extent): +1 forward, -1 back (only when D_8014050A == 0, min -0x40); > 0 -> 0 and lap++; ranked as lap + lapLineNet; -1 at reset
     s16 lap;                // 0x50 current lap (the HUD prints lap + 1); -2 for racers not in the race
     s16 lapSeconds;         // 0x52 lap clock seconds (cap 0x7D0), reset each lap; compared with the lap records D_80179D68 / D_80179C18
     s16 lapTicks;           // 0x54 +0x20 per frame, carries into lapSeconds at 0x640
     s16 raceTime[2];        // 0x56 running race clock: [0] seconds (cap 2000), [1] 1/1600 s (+0x20 per frame, carries at 0x640); frozen at the finish, compared by Ski_CompareTime_8011ED9C
     s16 cpuNode;            // 0x5A the CPU planner's course node (D_801404A8_courseNodes, advanced to ->next by Ski_CpuSetTargets_8010CD7C); set at the start (the last node on the grid, else the next node)
-    s16 node;               // 0x5C course node index (indexes D_800BCF3C_nodeCamIdx); second rank key
-    u16 gateDist;               // 0x5E signed distance past the current node's gate line: (pos - gate) cross gate direction >> 10, set when the node search moves; third rank key (Ski_CompareRacers_80101F3C)
-    s16 nodeSearchOfs;          // 0x60 0 while inside the current node's gate extent, else the node offset being tried (+1, -1, +2, -2 ...); setting it sets flags 0x200; reset to 0 when a node is found
+    s16 gate;               // 0x5C last gate line passed: index into D_80140474_gates (D_80140470_gateCount lines across the course),
+                            //      +1 as the racer crosses the next line, -1 when back behind the current one; also indexes
+                            //      D_800BCF3C_gateCamIdx; second rank key. Runtime: all 268 forward steps in a race were line crossings
+                            //      (evidence/exp-ski-gates.json)
+    u16 gateDist;               // 0x5E signed distance past the current gate line: (pos - gate) cross gate direction >> 10, set when the node search moves; third rank key (Ski_CompareRacers_80101F3C)
+    s16 gateSearchOfs;          // 0x60 0 while inside the current gate's extent, else the gate offset being tried (+1, -1, +2, -2 ...); setting it sets flags 0x200; reset to 0 when a gate is found
     s16 angleTarget0;       // 0x62 target of angle0
     s16 angleTarget1;       // 0x64 target of angle1
     s16 cpuPush0;           // 0x66 the CPU planner's left push (Ski_CpuSetTargets_8010CD7C), copied to push0 by Ski_CpuSteer_8010EA44

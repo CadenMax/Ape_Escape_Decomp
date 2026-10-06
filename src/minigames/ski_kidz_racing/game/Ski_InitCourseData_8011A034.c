@@ -45,7 +45,7 @@ extern s16 *D_800BCF68_camPoints;
 extern u16 D_800BCF3A_courseNodeCount;
 extern u16 D_800BCF38;
 extern u16 D_800BCF64;
-extern s16 *D_800BCF3C_nodeCamIdx;
+extern s16 *D_800BCF3C_gateCamIdx;
 extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
 extern s16 D_80173DE0_gridY[];
@@ -116,7 +116,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     D_800BCF38 = q2->unkA;
     D_800BCF64 = q2->unkE;
     D_800BCF68_camPoints = (s16 *)q2 + q2->camPointsOfs;
-    D_800BCF3C_nodeCamIdx = (s16 *)q2 + q2->nodeCamIdxOfs;
+    D_800BCF3C_gateCamIdx = (s16 *)q2 + q2->nodeCamIdxOfs;
     D_800BCF70_courseNodes = (Hdr *)((s16 *)q2 + q2->nodesOfs);
 }
 

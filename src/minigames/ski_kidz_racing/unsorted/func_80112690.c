@@ -43,7 +43,7 @@ typedef struct {
     s16 dz;
     s16 len;
     s16 pad;
-} Seg;
+} Gate;
 
 extern u8 *D_800BCE10_ot2Alloc;
 extern s16 D_800BCE2C_activePad;
@@ -67,8 +67,8 @@ extern u8 D_801398E0[];
 extern u8 D_801398F0[];
 extern s16 D_8014034C[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
 extern Pair D_80140384 __attribute__((section(".data")));
-extern s16 D_80140470 __attribute__((section(".data")));
-extern Seg *D_80140474 __attribute__((section(".data")));
+extern s16 D_80140470_gateCount __attribute__((section(".data")));
+extern Gate *D_80140474_gates __attribute__((section(".data")));
 extern s16 D_80140478 __attribute__((section(".data")));
 extern s16 D_8014047A __attribute__((section(".data")));
 extern s16 D_80140484 __attribute__((section(".data")));
@@ -149,7 +149,7 @@ void func_80112690(SkiRacer *o, s16 id) {
     s16 cnt;
     s16 hit;
     Rec *r;
-    Seg *sg;
+    Gate *sg;
     s16 px;
     s16 pz;
     s32 cr;
@@ -901,25 +901,25 @@ void func_80112690(SkiRacer *o, s16 id) {
         }
         r->unk30 = m;
     }
-    seg = o->node;
+    seg = o->gate;
     px = o->x >> 10;
     pz = o->z >> 10;
     cnt = seg + 1;
-    if (cnt >= D_80140470) {
+    if (cnt >= D_80140470_gateCount) {
         cnt = 0;
     }
-    sg = &D_80140474[cnt];
+    sg = &D_80140474_gates[cnt];
     if ((px - sg->x) * sg->dz - (pz - sg->z) * sg->dx >= 0) {
-        o->node = cnt;
+        o->gate = cnt;
     }
-    sg = &D_80140474[o->node];
+    sg = &D_80140474_gates[o->gate];
     k = (px - sg->x) * sg->dz - (pz - sg->z) * sg->dx;
     if (k < 0) {
-        o->node--;
-        if (o->node < 0) {
-            o->node = D_80140470 - 1;
+        o->gate--;
+        if (o->gate < 0) {
+            o->gate = D_80140470_gateCount - 1;
         }
-        sg = &D_80140474[o->node];
+        sg = &D_80140474_gates[o->gate];
         k = (px - sg->x) * sg->dz - (pz - sg->z) * sg->dx;
     }
     o->gateDist = k >> 10;
@@ -946,18 +946,18 @@ void func_80112690(SkiRacer *o, s16 id) {
     }
     fwd = ((px - sg->x) * sg->dx + (pz - sg->z) * sg->dz) >> 12;
     if (fwd < 0 || sg->len < fwd) {
-        if (o->nodeSearchOfs == 0) {
-            o->nodeSearchOfs = 1;
+        if (o->gateSearchOfs == 0) {
+            o->gateSearchOfs = 1;
             o->flags |= 0x200;
         }
     } else {
-        o->nodeSearchOfs = 0;
+        o->gateSearchOfs = 0;
     }
-    if (o->nodeSearchOfs != 0) {
-        s16 n_2 = o->node + o->nodeSearchOfs;
+    if (o->gateSearchOfs != 0) {
+        s16 n_2 = o->gate + o->gateSearchOfs;
 
-        if ((u16)n_2 < D_80140470) {
-            Seg *q_2 = &D_80140474[n_2];
+        if ((u16)n_2 < D_80140470_gateCount) {
+            Gate *q_2 = &D_80140474_gates[n_2];
 
             fwd = ((px - q_2->x) * q_2->dx + (pz - q_2->z) * q_2->dz) >> 12;
             if (fwd >= 0 && q_2->len >= fwd) {
@@ -966,41 +966,41 @@ void func_80112690(SkiRacer *o, s16 id) {
                 if (c >= 0) {
                     s16 nn = n_2 + 1;
 
-                    if (nn >= D_80140470) {
+                    if (nn >= D_80140470_gateCount) {
                         nn = 0;
                     }
                     {
-                    Seg *t;
+                    Gate *t;
                     s32 i;
 
                     do {
                         i = nn;
                     } while (0); // ref weight: index sext outranks the pointer chain
-                    t = &D_80140474[i];
+                    t = &D_80140474_gates[i];
                     if ((px - t->x) * t->dz - (pz - t->z) * t->dx < 0) {
-                        o->node = n_2;
+                        o->gate = n_2;
                         o->gateDist = c >> 10;
-                        o->nodeSearchOfs = 0;
+                        o->gateSearchOfs = 0;
                     }
                     }
                 }
             }
         }
-        if (o->nodeSearchOfs != 0) {
-            s16 f_2 = (u16)(o->node + o->nodeSearchOfs) >= D_80140470;
+        if (o->gateSearchOfs != 0) {
+            s16 f_2 = (u16)(o->gate + o->gateSearchOfs) >= D_80140470_gateCount;
 
-            if (o->nodeSearchOfs >= 0) {
-                o->nodeSearchOfs = -o->nodeSearchOfs;
+            if (o->gateSearchOfs >= 0) {
+                o->gateSearchOfs = -o->gateSearchOfs;
             } else {
-                o->nodeSearchOfs = -o->nodeSearchOfs + 1;
+                o->gateSearchOfs = -o->gateSearchOfs + 1;
             }
-            if (f_2 && (u16)(o->node + o->nodeSearchOfs) >= D_80140470) {
-                o->nodeSearchOfs = 1;
+            if (f_2 && (u16)(o->gate + o->gateSearchOfs) >= D_80140470_gateCount) {
+                o->gateSearchOfs = 1;
             }
         }
     }
     lap = 0;
-    if ((seg == D_80140470 - 1 && o->node == 0) || (seg == 0 && o->node == D_80140470 - 1)) {
+    if ((seg == D_80140470_gateCount - 1 && o->gate == 0) || (seg == 0 && o->gate == D_80140470_gateCount - 1)) {
         if ((px - D_80140478) * D_80140484 + (pz - D_8014047A) * D_80140486 >= 0 &&
             (px - (D_80140478 + D_80140484)) * D_80140484 + (pz - (D_8014047A + D_80140486)) * D_80140486 <= 0) {
             s32 fr;
@@ -1010,7 +1010,7 @@ void func_80112690(SkiRacer *o, s16 id) {
             fwd = ((ox >> 10) - D_80140478) * D_80140486 - ((oz >> 10) - D_8014047A) * D_80140484;
             k = ((o->x >> 10) - D_80140478) * D_80140486 - ((o->z >> 10) - D_8014047A) * D_80140484;
 
-            if (o->node == 0) {
+            if (o->gate == 0) {
                 o->lapLineNet++;
             } else if (D_8014050A == 0) {
                 o->lapLineNet--;

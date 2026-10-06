@@ -22,7 +22,7 @@ extern s16 D_800BCF58_camRacer;
 extern s16 D_800BCF54_camMode;
 extern s16 D_800BCF66_camShotTimer;
 extern s16 D_800BCF02_course;
-extern Rec *D_800BCF3C_nodeCamIdx;
+extern Rec *D_800BCF3C_gateCamIdx;
 extern Pt *D_800BCF68_camPoints;
 extern s16 D_800BCE2C_activePad;
 extern u16 D_800BCE70_pad1Held;
@@ -141,8 +141,8 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         p->dz = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
         break;
     case 0x20:
-        tbl = D_800BCF3C_nodeCamIdx;
-        p = &D_800BCF68_camPoints[tbl[obj->node].idx];
+        tbl = D_800BCF3C_gateCamIdx;
+        p = &D_800BCF68_camPoints[tbl[obj->gate].idx];
         mode = p->flags & 0xF;
         cmp = D_800BCF54_camMode;
         if (cmp != mode) {
@@ -158,7 +158,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                     D_800BCF58_camRacer = ln[D_800BCF58_camRacer];
                     obj = (SkiRacer *)((D_800BCF58_camRacer << 7) + (s32)lb);
                     // volatile: forces D_800BCF68_camPoints to be reloaded inside the loop (without it 4 insns go); needed for the byte match
-                    p = &(*(Pt * volatile *)&D_800BCF68_camPoints)[lt[obj->node].idx];
+                    p = &(*(Pt * volatile *)&D_800BCF68_camPoints)[lt[obj->gate].idx];
                     mode = p->flags & 0xF;
                     if (lc != mode) {
                         break;
@@ -172,7 +172,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         break;
     case 0x10:
-        p = &D_800BCF68_camPoints[D_800BCF3C_nodeCamIdx[obj->node].idx];
+        p = &D_800BCF68_camPoints[D_800BCF3C_gateCamIdx[obj->gate].idx];
         mode = p->flags & 0xF;
         break;
     }
