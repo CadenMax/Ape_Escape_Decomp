@@ -67,15 +67,15 @@ typedef struct Monkey {
     s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
-    u8 routeLen;            // 0xD7
-    u8 routeStep;           // 0xD8
-    u8 waitCount;           // 0xD9
-    u8 stepWait[8];         // 0xDA wait per route step
+    u8 goalGroupCount;      // 0xD7 goal groups in this monkey's table (the -1-terminated rows of goalNodes[id]) (runtime evidence/exp-monkey-goal-groups.json)
+    u8 goalGroup;           // 0xD8 current goal group; the developers' goal debug printf calls it 'grp'
+    u8 groupGoalsTaken;      // 0xD9 goals taken from the current group; at groupGoalCount[goalGroup] the group advances
+    u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (runtime evidence/exp-monkey-goal-groups.json)
     u8 hitCooldown;             // 0xE2 frames an attack hit (contact 0xB) is ignored after a hit or fall (30, 90 for action 0x30)
     u8 hopCount;            // 0xE3
     s16 hopBaseY;               // 0xE4 hop base height; also the fall start height (posY + 0x80, action 0x2F)
     s16 goalNode;           // 0xE6
-    s16 visitedNodes;       // 0xE8 bitmask
+    s16 groupPickedMask;      // 0xE8 bit per entry of the current group already picked; cleared when the group advances
     s16 goalAge;                // 0xEA goal-field spread passes since the goal was set (> 0xA8C picks the next goal)
     s16 avoidNode;              // 0xEC node routing must not step back to (the node left by a special edge move; -1 = none)
     s16 spreadCount;            // 0xEE nodes the last goal-field spread added (1 after a new goal)

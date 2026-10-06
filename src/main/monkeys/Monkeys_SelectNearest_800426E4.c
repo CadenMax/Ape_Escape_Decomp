@@ -97,13 +97,13 @@ void Monkeys_SelectNearest_800426E4(void) {
         if (m != 0 && sv[i] != m->id) {
             e6 = m->goalNode;
             D_800B4DC8_curMonkey = m;
-            d8 = m->routeStep;
+            d8 = m->goalGroup;
             if (e6 == -1) {
                 Monkey_NextGoal_8003ADBC();
             } else {
                 Monkey_ClearGoalField_80040810();
                 D_800B4DC8_curMonkey->goalNode = e6;
-                D_800B4DC8_curMonkey->routeStep = d8;
+                D_800B4DC8_curMonkey->goalGroup = d8;
             }
             D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
             D_800B4DC8_curMonkey->spreadCount = 1;

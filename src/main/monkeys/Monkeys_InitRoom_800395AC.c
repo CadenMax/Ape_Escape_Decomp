@@ -140,7 +140,7 @@ void Monkeys_InitRoom_800395AC(void) {
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
         for (j = 0; j < 8; j++) {
             if (D_800B4DCC_monkeyRoutes->goalNodes[i][j][0] == -1) {
-                D_800E55C0_monkeys[i].routeLen = j;
+                D_800E55C0_monkeys[i].goalGroupCount = j;
                 break;
             }
             for (k = 0; i < 8; k++) {
@@ -148,10 +148,10 @@ void Monkeys_InitRoom_800395AC(void) {
                     break;
                 }
             }
-            D_800E55C0_monkeys[i].stepWait[j] = k;
+            D_800E55C0_monkeys[i].groupGoalCount[j] = k;
         }
         if (j == 8) {
-            D_800E55C0_monkeys[i].routeLen = j;
+            D_800E55C0_monkeys[i].goalGroupCount = j;
         }
     }
     DebugMenu_SetupMonCount_80043080();

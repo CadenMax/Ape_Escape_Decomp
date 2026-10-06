@@ -3,7 +3,7 @@
 
 typedef struct UnkB4DCC {
     u8 unk0[0x88];
-    s16 goalNodes[8][8][8];             // [monkey][route step][8] goal-node candidates
+    s16 goalNodes[8][8][8];             // [monkey][goal group][8] goal-node candidates, -1-terminated
 } UnkB4DCC;
 
 extern u8 D_800AEC39_monkeyGoalDebug;
@@ -18,8 +18,8 @@ extern void func_800A3800();
 extern void Monkey_ClearGoalField_80040810(void);
 extern u16 Monkey_Rand_80032E50(void);
 
-// Moves D_800B4DC8_curMonkey on along its patrol route: route length +0xD7,
-// current step +0xD8, per-step waits +0xDA[], goal node +0xE6. With the debug
+// Picks D_800B4DC8_curMonkey's next goal node (+0xE6): a random not-yet-picked entry of the current goal
+// group (+0xD8), moving to the next group (mod +0xD7) once groupGoalCount[group] goals were taken. With the debug
 // flag D_800AEC39_monkeyGoalDebug it prints the developers' "goal: id=%d; gnode=%d, grp=%d ->"
 // (monkey id +0x7C, goal node, step).
 void Monkey_NextGoal_8003ADBC(void) {
@@ -33,21 +33,21 @@ void Monkey_NextGoal_8003ADBC(void) {
     s16 temp;
 
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
+        func_800A3800(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }
     Monkey_ClearGoalField_80040810();
-    if (D_800B4DC8_curMonkey->routeLen != 0) {
-        if (D_800B4DC8_curMonkey->waitCount < D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep]) {
-            D_800B4DC8_curMonkey->waitCount = D_800B4DC8_curMonkey->waitCount + 1;
+    if (D_800B4DC8_curMonkey->goalGroupCount != 0) {
+        if (D_800B4DC8_curMonkey->groupGoalsTaken < D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup]) {
+            D_800B4DC8_curMonkey->groupGoalsTaken = D_800B4DC8_curMonkey->groupGoalsTaken + 1;
         } else {
-            D_800B4DC8_curMonkey->waitCount = 1;
-            D_800B4DC8_curMonkey->routeStep = (D_800B4DC8_curMonkey->routeStep + 1) % D_800B4DC8_curMonkey->routeLen;
-            D_800B4DC8_curMonkey->visitedNodes = 0;
+            D_800B4DC8_curMonkey->groupGoalsTaken = 1;
+            D_800B4DC8_curMonkey->goalGroup = (D_800B4DC8_curMonkey->goalGroup + 1) % D_800B4DC8_curMonkey->goalGroupCount;
+            D_800B4DC8_curMonkey->groupPickedMask = 0;
         }
-        if (D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep] != 0) {
+        if (D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup] != 0) {
             rnd = Monkey_Rand_80032E50();
-            n = D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep];
-            mask = D_800B4DC8_curMonkey->visitedNodes;
+            n = D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup];
+            mask = D_800B4DC8_curMonkey->groupPickedMask;
             rem = rnd % n;
             idx = rem;
             if ((mask >> rem) & 1) {
@@ -57,13 +57,13 @@ void Monkey_NextGoal_8003ADBC(void) {
                     }
                 }
                 idx = i;
-                if (i == D_800B4DC8_curMonkey->stepWait[D_800B4DC8_curMonkey->routeStep]) {
+                if (i == D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup]) {
                     idx = 0;
                 }
             }
             p = D_800B4DC8_curMonkey;
-            temp = D_800B4DCC_monkeyRoutes->goalNodes[p->id][p->routeStep][idx];
-            p->visitedNodes |= 1 << idx;
+            temp = D_800B4DCC_monkeyRoutes->goalNodes[p->id][p->goalGroup][idx];
+            p->groupPickedMask |= 1 << idx;
             p->goalNode = temp;
         } else {
             D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
@@ -74,6 +74,6 @@ void Monkey_NextGoal_8003ADBC(void) {
     D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
     if (D_800AEC39_monkeyGoalDebug != 0) {
-        func_800A3800(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->routeStep);
+        func_800A3800(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }
 }

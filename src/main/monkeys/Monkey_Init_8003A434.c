@@ -82,8 +82,8 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     *(s16 *)((u8 *)D_800B4DC8_curMonkey + 0x86) = 0;
     *(s16 *)((u8 *)D_800B4DC8_curMonkey + 0x88) = 0;
     D_800B4DC8_curMonkey->velDamp = 0xC8;
-    D_800B4DC8_curMonkey->routeStep = 0;
-    D_800B4DC8_curMonkey->waitCount = 0;
+    D_800B4DC8_curMonkey->goalGroup = 0;
+    D_800B4DC8_curMonkey->groupGoalsTaken = 0;
     D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableAOfs);
     if (D_800B4DC8_curMonkey->startNodeCount == 0) {
         node = Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
