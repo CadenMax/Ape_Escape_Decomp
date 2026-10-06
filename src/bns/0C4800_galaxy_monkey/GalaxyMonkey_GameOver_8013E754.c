@@ -25,7 +25,7 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
         D_8013F420_playState.clock = 0;
     }
     if (timer == 0) {
-        D_8013FD98_gameOverState.loopSe = Sound_PlayLooped_800879B8(0, 0x50);
+        D_8013FD98_gameOverState.loopHandle = Sound_PlayLooped_800879B8(0, 0x50);
         GalaxyMonkey_ExplodeAllEnemies_80136000();
     }
     timer++;
@@ -37,8 +37,8 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
         }
         GalaxyMonkey_DrawText_801383A8(0x8A, y, D_8013EFFC_strGameOver, 0x808080);
         if (timer == 0x7F) {
-            if (D_8013FD98_gameOverState.loopSe != -1) {
-                Sound_StopSE_80088144(0x50, D_8013FD98_gameOverState.loopSe);
+            if (D_8013FD98_gameOverState.loopHandle != -1) {
+                Sound_StopSE_80088144(0x50, D_8013FD98_gameOverState.loopHandle);
             }
             Sound_PlaySE_800878D0(0x6C);
         }
