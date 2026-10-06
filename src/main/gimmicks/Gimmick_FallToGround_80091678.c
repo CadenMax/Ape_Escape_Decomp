@@ -15,7 +15,7 @@ typedef struct {
     u8 pad0[4];
     u16 roomObj;                        // SpawnEntry.roomObj
     u8 pad6[0x10];
-    s16 fallSpeed;                      // 0x16 SpawnEntry.count slot; here the fall speed (+8 per frame, added to y, 0 on landing)
+    s16 fallSpeed;                      // 0x16 SpawnEntry.unk16 slot; here the fall speed (+8 per frame, added to y, 0 on landing)
 } UnkB80091678;
 
 extern Game D_800EC410_game;

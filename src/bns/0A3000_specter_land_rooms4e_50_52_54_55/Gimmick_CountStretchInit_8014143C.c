@@ -15,7 +15,7 @@ typedef struct Arg0 {
     s16 unk10; // 0x10
     s16 scaleZ;                         // current z scale (0x1000 = 1)
     s16 baseSizeZ;                      // the object's sizeZ at scale 1
-    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none (the SpawnEntry.count slot)
+    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none (the SpawnEntry.unk16 slot)
 } Arg0;
 
 extern Game D_800EC410_game;

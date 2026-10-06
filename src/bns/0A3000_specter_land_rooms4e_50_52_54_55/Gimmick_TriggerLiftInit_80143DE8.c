@@ -13,7 +13,7 @@ s32 Gimmick_TriggerLiftInit_80143DE8(SpawnEntry *e) {
     e->unk10 = obj->x;
     e->unk12 = obj->y;
     e->unk14 = obj->z;
-    e->count = -1;
+    e->unk16 = -1;
     obj->baseY = obj->y;
     return 0;
 }

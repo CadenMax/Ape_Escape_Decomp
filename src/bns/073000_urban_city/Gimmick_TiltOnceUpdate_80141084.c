@@ -12,7 +12,7 @@ typedef struct Actor {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 angle;                          // 0x16 SpawnEntry.count slot; the tilt angle
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; the tilt angle
 } Actor;
 
 typedef struct Sub {

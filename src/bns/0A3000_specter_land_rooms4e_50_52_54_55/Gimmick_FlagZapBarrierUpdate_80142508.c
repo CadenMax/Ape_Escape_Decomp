@@ -48,7 +48,7 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *self) {
             self->state = 1;
             e = &D_800EC410_game.roomObjs[self->roomObj];
             e->flags |= 0x8000;
-            Sound_StopSE_80088144(0x66, self->count);
+            Sound_StopSE_80088144(0x66, self->unk16);
         } else {
             for (i = 0; i < 8; i++) {
                 p1.vx = -0x1400;
@@ -68,7 +68,7 @@ s32 Gimmick_FlagZapBarrierUpdate_80142508(SpawnEntry *self) {
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
-            Sound_SetSEPosVolume_80087C0C(0x66, self->count, 0x1800, &rot);
+            Sound_SetSEPosVolume_80087C0C(0x66, self->unk16, 0x1800, &rot);
             if (ABS(D_800EC2C4_playerPosX - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC_playerPosZ - -0x1C00) < 0x201) {
                     if (ABS(D_800EC2C8_playerPosY - -0x1840) < 0x401) {

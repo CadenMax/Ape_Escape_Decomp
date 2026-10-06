@@ -22,7 +22,7 @@ s32 Gimmick_TriggerOnCountInit_801426B4(Entity *self) {
     SpawnEntry *counter;
 
     counter = &D_800EC410_game.gimmickEntries[self->unk08];
-    if (counter->count > self->unk0A) {
+    if (counter->unk16 > self->unk0A) {
         Gimmick_Trigger_8008FD10(self->unk0E, self);
         Gimmick_Trigger_8008FD10(self->unk10, self);
         self->unk02 = 2;

@@ -15,7 +15,7 @@ typedef struct Arg0 {
     s16 unk10; // 0x10
     s16 holdFrames;                     // frames held at angle 0
     s16 angleDownStep;                  // subtracted from angle per frame while it falls
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir angle)
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
 } Arg0;
 
 extern Player D_800EC2A0_player;

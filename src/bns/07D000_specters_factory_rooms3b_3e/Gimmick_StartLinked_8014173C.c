@@ -14,6 +14,6 @@ s32 Gimmick_StartLinked_8014173C(s16 idx, s16 state) {
     e->state = state;
     e->unk12 = obj->x;
     e->unk14 = obj->y;
-    e->count = obj->z;
+    e->unk16 = obj->z;
     return 0;
 }

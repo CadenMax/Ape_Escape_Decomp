@@ -51,7 +51,7 @@ s32 Gimmick_RandomMonkeysInit_8013D5C0(SpawnEntry *spawn) {
     if (!(r & 4)) {
         e = &D_800EC410_game.gimmickEntries[spawn->unk10];
     } else {
-        e = &D_800EC410_game.gimmickEntries[spawn->count];
+        e = &D_800EC410_game.gimmickEntries[spawn->unk16];
     }
     idx = e->roomObj;
     e->unk8 = 3;

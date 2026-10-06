@@ -25,7 +25,7 @@ s32 Gimmick_TriggerOnCountUpdate_80142740(Actor *self) {
     switch (self->unk2) {
     case 0:
         counter = D_800EC410_game.gimmickEntries + self->unk8;
-        if (counter->count > self->unkA) {
+        if (counter->unk16 > self->unkA) {
             if (D_800EC410_game.playerMode == 8) {
                 self->unk2 = 1;
             }

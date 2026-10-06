@@ -12,7 +12,7 @@ typedef struct {
     s16 unk10;                          // SpawnEntry.unk10
     s16 unk12;                          // SpawnEntry.unk12
     s16 unk14;                          // SpawnEntry.unk14
-    s16 count;                          // SpawnEntry.count
+    s16 count;                          // SpawnEntry.unk16
 } Data;
 
 typedef struct {

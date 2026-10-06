@@ -10,7 +10,7 @@ typedef struct Arg {
     u8  pad8[0x2];
     u16 angleMax;                       // largest tilt angle
     u8  padC[0xA];
-    u16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir angle)
+    u16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
 } Arg;
 
 extern Game D_800EC410_game;

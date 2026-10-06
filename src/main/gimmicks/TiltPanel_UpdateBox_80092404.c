@@ -7,7 +7,7 @@ typedef struct {
     u8 padA[0x10 - 0xA];
     s16 unk10;
     u8 pad12[0x16 - 0x12];
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
 } Arg;
 
 typedef struct {

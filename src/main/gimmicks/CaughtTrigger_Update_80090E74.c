@@ -12,7 +12,7 @@ typedef struct Unk80090E74 {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 count;                          // 0x16 SpawnEntry.count: the caught count
+    s16 count;                          // 0x16 SpawnEntry.unk16: the caught count
 } Unk80090E74;
 
 extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);

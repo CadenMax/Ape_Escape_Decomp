@@ -14,7 +14,7 @@ typedef struct Anim {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 loopSE;                         // handle of loop SE 0xC0 (the SpawnEntry.count slot)
+    s16 loopSE;                         // handle of loop SE 0xC0 (the SpawnEntry.unk16 slot)
 } Anim;
 
 extern Game D_800EC410_game;

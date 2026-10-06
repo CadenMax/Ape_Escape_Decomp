@@ -28,7 +28,7 @@ s32 Gimmick_CountUnlockUpdate_80141AD0(Arg *self) {
     switch (self->state) {
     case 0:
         sp = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + idx * sizeof(SpawnEntry));
-        if ((sp->count >= self->threshold) && (D_800EC410_game.playerMode == 8)) {
+        if ((sp->unk16 >= self->threshold) && (D_800EC410_game.playerMode == 8)) {
             self->state = 1;
         }
         break;

@@ -27,7 +27,7 @@ s32 Gimmick_CountEventUpdate_80140590(Actor *e)
     switch (e->state) {
     case 0:
         counter = &D_800EC410_game.gimmickEntries[e->watchEntry];
-        if (counter->count > e->threshold) {
+        if (counter->unk16 > e->threshold) {
             if (D_800EC410_game.playerMode == 8) {
                 e->state = 1;
             }

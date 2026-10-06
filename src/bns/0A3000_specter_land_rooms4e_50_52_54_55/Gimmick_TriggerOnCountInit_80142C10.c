@@ -23,7 +23,7 @@ s32 Gimmick_TriggerOnCountInit_80142C10(Actor *self) {
 
     base = D_800EC410_game.gimmickEntries;
     off = self->countEntry * sizeof(SpawnEntry);
-    if (((SpawnEntry *)((u8 *)base + off))->count > self->threshold) {
+    if (((SpawnEntry *)((u8 *)base + off))->unk16 > self->threshold) {
         Gimmick_Trigger_8008FD10(self->target, self);
         Gimmick_Trigger_8008FD10(self->target2, self);
         self->state = 2;

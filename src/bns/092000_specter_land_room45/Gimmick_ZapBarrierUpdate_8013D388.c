@@ -46,7 +46,7 @@ s32 Gimmick_ZapBarrierUpdate_8013D388(SpawnEntry *self) {
         ent = &D_800EC410_game.gimmickEntries[self->unk8];
         if (ent->state >= 2) {
             self->state = 1;
-            Sound_StopSE_80088144(0x66, self->count);
+            Sound_StopSE_80088144(0x66, self->unk16);
         } else {
             for (i = 0; i < 5; i++) {
                 p1.vx = 0xD80;
@@ -66,7 +66,7 @@ s32 Gimmick_ZapBarrierUpdate_8013D388(SpawnEntry *self) {
             rot.vx = 0xD00;
             rot.vy = -0x12E;
             rot.vz = -0x500;
-            Sound_SetSEPosVolume_80087C0C(0x66, self->count, 0x1800, &rot);
+            Sound_SetSEPosVolume_80087C0C(0x66, self->unk16, 0x1800, &rot);
             pl = &D_800EC2A0_player;
             x = pl->posX;
             dx = x - 0xD80;

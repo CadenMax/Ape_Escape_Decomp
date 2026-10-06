@@ -24,12 +24,12 @@ s32 TimeStation_TrainingPadUpdate_8013E178(SpawnEntry *spawn) {
             spawn->state = 1;
             spawn->unk6 = 1;
             spawn->unk14 = player->posX;
-            spawn->count = player->posZ;
+            spawn->unk16 = player->posZ;
         }
         break;
     case 1:
         D_800EC2A0_player.posX = spawn->unk14;
-        D_800EC2A0_player.posZ = spawn->count;
+        D_800EC2A0_player.posZ = spawn->unk16;
         D_800EC2A0_player.moveZ = 0;
         D_800EC2A0_player.moveX = 0;
         break;

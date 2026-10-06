@@ -8,7 +8,7 @@ typedef struct Arg0 {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6; // 0x06
     u8 pad8[0xE]; // 0x08
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (TiltPanel_UpdateBox reads it)
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (TiltPanel_UpdateBox reads it)
 } Arg0;
 
 extern Game D_800EC410_game;

@@ -11,7 +11,7 @@ typedef struct SndA {
 
 typedef struct SndB {
     s16 unk0[11];
-    s16 count;                          // 0x16 SpawnEntry.count
+    s16 count;                          // 0x16 SpawnEntry.unk16
 } SndB;
 
 typedef struct Ctl {

@@ -4,7 +4,7 @@
 
 typedef struct UnkB {
     u8 unk00[0x16];
-    s16 count;                          // 0x16 SpawnEntry.count
+    s16 count;                          // 0x16 SpawnEntry.unk16
 } UnkB;
 
 typedef struct Actor {

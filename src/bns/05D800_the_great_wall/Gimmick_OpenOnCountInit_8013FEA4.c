@@ -25,7 +25,7 @@ int Gimmick_OpenOnCountInit_8013FEA4(Task *task)
 
     if (task->field14 == 0) {
         entry = &D_800EC410_game.gimmickEntries[task->watchEntry];
-        if (entry->count < task->threshold) {
+        if (entry->unk16 < task->threshold) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;
             task->counter = 0;

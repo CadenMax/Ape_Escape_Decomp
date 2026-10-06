@@ -16,7 +16,7 @@ typedef struct Arg {
     s16 touchBox0;                      // room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
     s16 touchBox400;                    // room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
     s16 model;                          // first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
-    s16 model2;                         // second room model turned with the same dir and angle (the SpawnEntry.count slot)
+    s16 model2;                         // second room model turned with the same dir and angle (the SpawnEntry.unk16 slot)
 } Arg;
 
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);

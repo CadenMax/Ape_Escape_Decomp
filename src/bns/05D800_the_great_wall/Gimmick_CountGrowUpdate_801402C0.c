@@ -33,7 +33,7 @@ s32 Gimmick_CountGrowUpdate_801402C0(Ctl *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->watchEntry >= 0) {
         counter = &D_800EC410_game.gimmickEntries[self->watchEntry];
-        count = counter->count;
+        count = counter->unk16;
     }
 
     switch (self->state) {

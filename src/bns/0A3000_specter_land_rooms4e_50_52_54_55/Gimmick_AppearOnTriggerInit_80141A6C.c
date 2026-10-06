@@ -15,7 +15,7 @@ typedef struct Ctrl {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 count;                          // 0x16 SpawnEntry.count; set -1 here when the watched entry is not on, not read by this gimmick
+    s16 count;                          // 0x16 SpawnEntry.unk16; set -1 here when the watched entry is not on, not read by this gimmick
 } Ctrl;
 
 extern Game D_800EC410_game;

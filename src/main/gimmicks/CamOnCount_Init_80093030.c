@@ -25,7 +25,7 @@ s32 CamOnCount_Init_80093030(Unk93030 *e) {
     // probably a saved 'already shown' state: unk14 != 0 starts in state 2 (done); Gimmick_SaveState_8005B150 keeps saved states in unk14 for types 10/39/41/42/45-48
     if (e->unk14 == 0) {
         target = D_800EC410_game.gimmickEntries + e->watchEntry;
-        if (target->count < e->threshold) {
+        if (target->unk16 < e->threshold) {
             e->state = 0;
         } else {
             e->state = 2;

@@ -15,7 +15,7 @@ s32 Gimmick_ZapBarrierInit_8013D308(SpawnEntry *self) {
         self->state = 1;
     } else {
         self->state = 0;
-        self->count = Sound_PlayLooped_800879B8(1, 0x66);
+        self->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
     }
     return 0;
 }

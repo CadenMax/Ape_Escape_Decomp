@@ -10,7 +10,7 @@ typedef struct Actor {
     s16 dir;                            // box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
     s16 angleMax;                       // largest tilt angle
     s16 pad0C[5]; // 0x0C
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir angle)
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
 } Actor;
 
 extern Game D_800EC410_game;

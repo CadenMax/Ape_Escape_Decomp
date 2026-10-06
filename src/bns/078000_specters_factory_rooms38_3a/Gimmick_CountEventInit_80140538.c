@@ -13,7 +13,7 @@ typedef struct Entity {
 
 typedef struct Actor {
     u8 pad[0x16];
-    s16 count;                          // 0x16 SpawnEntry.count
+    s16 count;                          // 0x16 SpawnEntry.unk16
 } Actor;
 
 typedef struct ActorList {

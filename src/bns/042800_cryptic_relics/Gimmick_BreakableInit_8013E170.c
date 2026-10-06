@@ -15,7 +15,7 @@ s32 Gimmick_BreakableInit_8013E170(SpawnEntry *e) {
         e->state = 0;
         e->unk6 = 3;
         e->unkA = 0;
-        e->count = 0;
+        e->unk16 = 0;
     } else {
         e->state = 2;
         model = obj->model;

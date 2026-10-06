@@ -33,10 +33,10 @@ case1:
     obj->y -= e->unkC;
     if (obj->y < obj->baseY + e->unkA) {
         obj->y = obj->baseY + e->unkA;
-        if (e->count >= 0) {
+        if (e->unk16 >= 0) {
             Sound_PlaySEAt_80087AF8(0xC1, obj);
-            Sound_StopSE_80088144(0xBF, e->count);
-            e->count = -1;
+            Sound_StopSE_80088144(0xBF, e->unk16);
+            e->unk16 = -1;
         }
         goto tail;
     }
@@ -46,17 +46,17 @@ case2:
     obj->y += e->unkE;
     if (obj->baseY < obj->y) {
         obj->y = obj->baseY;
-        if (e->count >= 0) {
+        if (e->unk16 >= 0) {
             Sound_PlaySEAt_80087AF8(0xC1, obj);
-            Sound_StopSE_80088144(0xBF, e->count);
-            e->count = -1;
+            Sound_StopSE_80088144(0xBF, e->unk16);
+            e->unk16 = -1;
         }
         goto tail;
     }
 
 shared:
-    if (e->count < 0) {
-        e->count = Sound_PlayLooped_800879B8(0, 0xC1);
+    if (e->unk16 < 0) {
+        e->unk16 = Sound_PlayLooped_800879B8(0, 0xC1);
     }
 
 tail:

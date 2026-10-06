@@ -15,6 +15,6 @@ s32 Gimmick_StartMove_80094A9C(s16 idx, s16 state) {
     // unk12/unk14/count keep the box's x/y/z at the start (the last position StepLift-style entries pass to Gimmick_CarryLinked)
     e->unk12 = obj->x;
     e->unk14 = obj->y;
-    e->count = obj->z;
+    e->unk16 = obj->z;
     return 0;
 }

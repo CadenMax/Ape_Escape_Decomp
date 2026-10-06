@@ -13,7 +13,7 @@ typedef struct Thing {
 
 typedef struct Entry {
     s8 unk0[0x16];
-    s16 count;                          // 0x16 SpawnEntry.count
+    s16 count;                          // 0x16 SpawnEntry.unk16
 } Entry;
 
 extern Game D_800EC410_game;

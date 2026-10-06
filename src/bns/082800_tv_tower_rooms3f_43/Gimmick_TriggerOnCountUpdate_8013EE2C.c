@@ -28,7 +28,7 @@ s32 Gimmick_TriggerOnCountUpdate_8013EE2C(Entity *g) {
                 SpawnEntry *e;
 
                 e = (SpawnEntry *)((u8 *)D_800EC410_game.gimmickEntries + g->watchEntry * sizeof(SpawnEntry));
-                if (e->count > g->threshold) {
+                if (e->unk16 > g->threshold) {
                     if (D_800EC410_game.playerMode == 8) {
                         g->state = 1;
                     }

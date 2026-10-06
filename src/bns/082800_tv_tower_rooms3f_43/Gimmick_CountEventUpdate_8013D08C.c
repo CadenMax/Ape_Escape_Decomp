@@ -4,7 +4,7 @@
 
 typedef struct Slot8013D08C {
     char pad0[0x16];
-    s16 count;                          // 0x16 SpawnEntry.count
+    s16 count;                          // 0x16 SpawnEntry.unk16
 } Slot8013D08C;
 
 typedef struct Arg8013D08C {

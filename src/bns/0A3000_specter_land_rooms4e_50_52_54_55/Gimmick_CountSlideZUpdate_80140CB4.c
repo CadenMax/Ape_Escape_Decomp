@@ -15,7 +15,7 @@ typedef struct Arg0 {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-    s16 loopSE;                         // handle of loop SE 0x7F while moved, -1 = none (the SpawnEntry.count slot)
+    s16 loopSE;                         // handle of loop SE 0x7F while moved, -1 = none (the SpawnEntry.unk16 slot)
 } Arg0;
 
 extern Game D_800EC410_game;
@@ -35,11 +35,11 @@ s32 Gimmick_CountSlideZUpdate_80140CB4(Arg0 *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     if (self->plusEntry >= 0) {
         n = &D_800EC410_game.gimmickEntries[self->plusEntry];
-        val = n->count;
+        val = n->unk16;
     }
     if (self->minusEntry >= 0) {
         n = &D_800EC410_game.gimmickEntries[self->minusEntry];
-        val -= n->count;
+        val -= n->unk16;
     }
     c = self->limit;
     if (val > c) {

@@ -27,7 +27,7 @@ s32 CamOnCount_Update_8009309C(Arg8009309C *e) {
     switch (e->state) {
     case 0:
         target = &D_800EC410_game.gimmickEntries[idx];
-        if ((target->count >= e->threshold) && (D_800EC410_game.playerMode == 8)) {
+        if ((target->unk16 >= e->threshold) && (D_800EC410_game.playerMode == 8)) {
             e->state = 1;
         }
         break;

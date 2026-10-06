@@ -14,7 +14,7 @@ typedef struct {
     s16 unk10;
     s16 angleStep;                      // subtracted from the tilt per frame while it returns
     s16 holdFrames;                     // frames the full tilt is held
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
 } StructArg;
 
 extern Game D_800EC410_game;

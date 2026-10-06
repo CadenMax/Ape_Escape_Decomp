@@ -17,7 +17,7 @@ s32 Gimmick_FlagZapBarrierInit_8014247C(SpawnEntry *e) {
         obj->flags |= 0x8000;
     } else {
         e->state = 0;
-        e->count = Sound_PlayLooped_800879B8(1, 0x66);
+        e->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
     }
     e->unk6 = 0;
     return 0;

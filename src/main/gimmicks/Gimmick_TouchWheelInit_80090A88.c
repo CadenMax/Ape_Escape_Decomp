@@ -16,7 +16,7 @@ typedef struct {
     s16 unk10;
     s16 unk12;
     s16 rate;                           // turn added to count each frame
-    s16 turn;                           // 0x16 SpawnEntry.count slot (other entries read it as count); here the accumulated turn, capped at turnMax
+    s16 turn;                           // 0x16 SpawnEntry.unk16 slot (other entries read it as count); here the accumulated turn, capped at turnMax
 } StructArg0;
 
 // Gimmick init paired with Gimmick_TouchWheelUpdate_80090ADC in 14 handler tables: loop handle unk12 = -1, clears unk14/unk16/state, unk6 = the box's sizeY * 2.

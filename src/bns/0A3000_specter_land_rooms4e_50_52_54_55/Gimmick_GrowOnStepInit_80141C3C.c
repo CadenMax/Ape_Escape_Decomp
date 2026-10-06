@@ -23,6 +23,6 @@ s32 Gimmick_GrowOnStepInit_80141C3C(SpawnEntry *e) {
     e->unk6 = 0;
     e->unk12 = 0;
     e->unk14 = 0;
-    e->count = 0;
+    e->unk16 = 0;
     return 0;
 }

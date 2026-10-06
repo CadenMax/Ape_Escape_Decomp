@@ -24,7 +24,7 @@ s32 Gimmick_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
     idx = obj->watchEntry;
     if ((idx >= 0) && (obj->firstModel >= 0) && (obj->mesh >= 0)) {
         p = &D_800EC410_game.gimmickEntries[idx];
-        lim = p->count;
+        lim = p->unk16;
         for (i = 0; i < obj->modelCount; i++) {
             if (i < lim - obj->countOffset) {
                 RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + ((obj->firstModel + i) << 5), obj->mesh);

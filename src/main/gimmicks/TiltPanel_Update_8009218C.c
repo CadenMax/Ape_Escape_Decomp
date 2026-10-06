@@ -18,7 +18,7 @@ typedef struct {
     s16 unk10;
     s16 angleStep;                      // return step per frame
     s16 holdFrames;                     // frames held
-    s16 angle;                          // 0x16 SpawnEntry.count slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
+    s16 angle;                          // 0x16 SpawnEntry.unk16 slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
 } StructArg;
 
 extern Game D_800EC410_game;
@@ -44,12 +44,12 @@ s32 TiltPanel_Update_8009218C(StructArg *panel) {
     obj = &D_800EC410_game.roomObjs[panel->roomObj];
     if (idx != 0xFF) {
         e = &D_800EC410_game.gimmickEntries[idx];
-        weight = (s16)e->count / 2;
+        weight = (s16)e->unk16 / 2;
     }
     idx = links >> 8;
     if (idx != 0xFF) {
         e = &D_800EC410_game.gimmickEntries[idx];
-        weight += (s16)e->count / 2;
+        weight += (s16)e->unk16 / 2;
     }
 
     switch (panel->state) {

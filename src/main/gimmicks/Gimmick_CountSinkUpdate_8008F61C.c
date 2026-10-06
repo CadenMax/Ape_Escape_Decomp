@@ -46,12 +46,12 @@ s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *entry) {
     idx0 = entry->entry1;
     if (idx0 >= 0) {
         e = &D_800EC410_game.gimmickEntries[idx0];
-        sum = e->count;
+        sum = e->unk16;
     }
     idx1 = entry->entry2;
     if (idx1 >= 0) {
         e = &D_800EC410_game.gimmickEntries[idx1];
-        sum += e->count;
+        sum += e->unk16;
     }
 
     if (obj->sizeY < sum) {

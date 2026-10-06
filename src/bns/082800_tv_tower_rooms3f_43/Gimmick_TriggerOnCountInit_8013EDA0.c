@@ -21,7 +21,7 @@ s32 Gimmick_TriggerOnCountInit_8013EDA0(UnkArg *g) {
     SpawnEntry *e;
 
     e = D_800EC410_game.gimmickEntries + g->watchEntry;
-    if (e->count > g->threshold) {
+    if (e->unk16 > g->threshold) {
         Gimmick_Trigger_8008FD10(g->target1, g);
         Gimmick_Trigger_8008FD10(g->target2, g);
         g->state = 2;

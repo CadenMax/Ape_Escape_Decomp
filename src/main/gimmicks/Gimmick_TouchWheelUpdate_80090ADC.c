@@ -11,7 +11,7 @@ typedef struct Struct90ADC {
     s16 unk8[5]; // 0x08
     s16 unk12; // 0x12
     s16 rate;                           // turn added to count each frame
-    s16 turn;                           // 0x16 SpawnEntry.count slot (other entries read it as count); here the accumulated turn, capped at turnMax
+    s16 turn;                           // 0x16 SpawnEntry.unk16 slot (other entries read it as count); here the accumulated turn, capped at turnMax
 } Struct90ADC;
 
 extern Game D_800EC410_game;
