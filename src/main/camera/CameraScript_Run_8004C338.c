@@ -201,7 +201,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             p38.vy -= o->eye.vy;
             p38.vz -= o->eye.vz;
             VectorNormalSS(&p38, &p38);
-            o->ofs = p38;
+            o->lookDir = p38;
             a = *pc;
             o->vel.vx = p38.vx * a >> 12;
             o->vel.vy = p38.vy * a >> 12;
@@ -253,9 +253,9 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             done = 1;
             o->eye.vy = *pc++;
             o->eye.vz = *pc++;
-            o->ofs.vx = *pc++;
-            o->ofs.vy = *pc++;
-            o->ofs.vz = *pc;
+            o->lookDir.vx = *pc++;
+            o->lookDir.vy = *pc++;
+            o->lookDir.vz = *pc;
             o->anchor = o->eye;
             pc++;
             break;

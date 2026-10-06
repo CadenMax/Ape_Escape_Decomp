@@ -149,7 +149,8 @@ typedef struct CameraActor {
     u8 aim;                     // 0x91 focus source for Camera_GetAimPoint_8004B914 (0 Spike, 1 none, 2 zone point)
     u8 unk92;                   // 0x92 script op 14 = 0, op 15 = 1; Camera_InitScripted clears; nothing reads it
     u8 zoneIdx;             // 0x93 zone that owns this camera, 0xFF = none
-    SVECTOR ofs;            // 0x94 direction / offset for modes 7-9
+    SVECTOR lookDir;        // 0x94 a unit look direction for script modes 7-9 (eye -> aim point, or toward Spike); in the
+                            //      stage-exit script it stays length 0x1000 while it turns (runtime evidence/exp-camera-lookdir.json)
     SVECTOR vel;            // 0x9C per-frame step (mode 7; mode 5 uses vx for dist, vy for height)
     s16 aimFwd;                 // 0xA4 aim distance ahead of Spike (Camera_GetAimPoint_8004B914; script op 13)
     s16 aimUp;              // 0xA6 aim height

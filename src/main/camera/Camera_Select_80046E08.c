@@ -72,7 +72,7 @@ void Camera_Select_80046E08(void) {
             dir.y = 0;
             dir.z = D_800EC2A0_player.posZ - from->eye.vz;
             VectorNormalSS(&dir, &dir);
-            if (to->ofs.vx * dir.x + to->ofs.vz * dir.z < 0) {
+            if (to->lookDir.vx * dir.x + to->lookDir.vz * dir.z < 0) {
                 return;
             }
         }

@@ -55,9 +55,9 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         VectorNormalSS(&a, &a);
         b.vx = o->anchor.vx + (D_800EC2A0_player.posX - o->anchor.vx) / 4;
         b.vz = o->anchor.vz + (D_800EC2A0_player.posZ - o->anchor.vz) / 4;
-        a.vx = b.vx + (a.vx + o->ofs.vx) / 2;
-        a.vy = b.vy + (a.vy + o->ofs.vy) / 2;
-        a.vz = b.vz + (a.vz + o->ofs.vz) / 2;
+        a.vx = b.vx + (a.vx + o->lookDir.vx) / 2;
+        a.vy = b.vy + (a.vy + o->lookDir.vy) / 2;
+        a.vz = b.vz + (a.vz + o->lookDir.vz) / 2;
         break;
     case 9:
         h = b.vy + 0x80;
@@ -66,9 +66,9 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         a.vz = D_800EC2A0_player.posZ - b.vz;
         VectorNormalSS(&a, &a);
         b = o->anchor;
-        a.vx = b.vx + (a.vx + o->ofs.vx) / 2;
-        a.vy = b.vy + (a.vy + o->ofs.vy) / 2;
-        a.vz = b.vz + (a.vz + o->ofs.vz) / 2;
+        a.vx = b.vx + (a.vx + o->lookDir.vx) / 2;
+        a.vy = b.vy + (a.vy + o->lookDir.vy) / 2;
+        a.vz = b.vz + (a.vz + o->lookDir.vz) / 2;
         o->snap = 1;
         break;
     }
