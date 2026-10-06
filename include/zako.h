@@ -187,7 +187,7 @@ typedef struct ZakoCtl {
     ZakoSpawn *spawns;      // 0x04 spawn entries (file + header +8)
     void *paths;            // 0x08 patrol paths (file + header +0xC; Zako_SetPath_800583DC)
     s16 spawnCount;         // 0x0C number of spawn entries (header +4)
-    s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it
+    s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it (runtime: only Zako_InitRoom writes it, evidence/exp-zakoctl-pathcount.json)
     s16 count;              // 0x10 zako slots in use: one per placed entry (Zako_UpdateAll / Zako_DrawAll loop bound)
     u8 genTrigger;          // 0x12 1 arms generator mode 3 (Zako_TriggerGenerator_80052D0C); Zako_Generator3_80057CD0 clears it
     u8 unk13;               // 0x13 set by func_80052D18 (no callers), cleared per room
