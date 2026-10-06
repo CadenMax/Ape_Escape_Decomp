@@ -78,9 +78,10 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     for (i = 0; i < 256; i += 8) {
         for (j = 0; j < 256; j += 8) {
             sum = 0;
+            // do/while (0) in the increment: extra loop depth shifts register allocation for k/sum; needed for the byte match
             for (k = 0; k < 8; ({ do { k++; } while (0); })) {
                 for (l = 0; l < 8; l++) {
-                    s32 hc2 = j; sum += D_8015F240_heightMap[i + k][hc2 + l] * 3;
+                    sum += D_8015F240_heightMap[i + k][j + l] * 3;
                 }
             }
             D_80140530_terrainBlockAvg[i / 8][j / 8] = sum / 64;

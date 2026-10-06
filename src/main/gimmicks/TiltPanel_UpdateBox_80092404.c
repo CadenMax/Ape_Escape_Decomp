@@ -49,9 +49,7 @@ s32 TiltPanel_UpdateBox_80092404(Arg *a, Thing *t) {
     hit = 0;
     if ((u16)(a->dir - 4) < 4) {
         if ((u16)(a->dir - 6) < 2) {
-            do {
             h = t->unk36 * (func_8002FC40(a->angle) << 1) / 4096;
-            } while (0);
             v = func_8002FB70(a->angle);
             w = t->unk36 * (v << 1) / 8192;
         } else {

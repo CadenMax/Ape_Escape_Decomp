@@ -92,6 +92,7 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
     } else {
         d = a - ang0;
     }
+    // do/while(0): keeps the ang1 load below the first arc term; needed for the byte match
     do {
     e1 = abs(((d + 0x40) & 0xFFF) - 0x40);
     out[1] = e1;

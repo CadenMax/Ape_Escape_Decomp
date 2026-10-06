@@ -12,6 +12,7 @@ extern void func_80033028(Struct800B4DC8 *, s32);
 extern void func_800392BC(void);
 
 void func_80036B98(void) {
+    // register asm("a1"): one copy of the 0xBFFFFFFF mask serves both the AND and the call argument; needed for the byte match
     register s32 mask asm("a1");
     Struct800B4DC8 *s0;
     s32 v0;

@@ -113,6 +113,7 @@ loop:
         if (mx < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
         t = mx; // dead: keeps mx canonical over mn in cse
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i2 = (s16)*(volatile u16 *)&s->idx[2];

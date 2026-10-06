@@ -108,7 +108,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
     }
     switch (D_80144BE8_bossCtl.state) {
     case 1:
-        if (++D_80144BE8_bossCtl.timer < 0x30 && (*(volatile u16 *)&D_80144BE8_bossCtl.timer & 7) == 0) {
+        if (++D_80144BE8_bossCtl.timer < 0x30 && (D_80144BE8_bossCtl.timer % 8) == 0) {
             Sound_PlaySE_800878D0(0x6A);
         }
         if (D_80144BE8_bossCtl.animPlaying == 0) {
@@ -175,7 +175,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
         if (D_80144BE8_bossCtl.animPlaying == 0) {
             SpecterLand_Boss2_ReturnToIdle_801408AC(0x46, 0x1E);
         }
-        if (D_80144BE8_bossCtl.timer < 0x30 && (*(volatile u16 *)&D_80144BE8_bossCtl.timer & 7) == 0) {
+        if (D_80144BE8_bossCtl.timer < 0x30 && (D_80144BE8_bossCtl.timer % 8) == 0) {
             Sound_PlaySE_800878D0(0x6A);
         }
         if (D_80144BF8_stateTimer == 0x1E) {

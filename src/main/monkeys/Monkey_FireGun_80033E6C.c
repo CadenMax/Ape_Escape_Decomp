@@ -56,6 +56,7 @@ void Monkey_FireGun_80033E6C(s16 kind) {
         vel.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     }
     func_80030200(&vel, &vel);
+    // do/while(0) here and below: they steer register allocation (vx/vy in t1/t0); needed for the byte match
     do {
         vel.vx = vx = vel.vx / 64;
         vel.vy = vy = vel.vy / 64;

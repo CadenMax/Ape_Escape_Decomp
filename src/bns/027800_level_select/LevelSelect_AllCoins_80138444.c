@@ -7,6 +7,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0xE];
+    // volatile: keeps the load as lhu + sll/sra instead of lh; needed for the byte match
     volatile u16 coinTotal;             // Info.coinTotal of Level_GetInfo_80097DEC: coins in the level (level table byte 3; levels 0x18-0x1D summed)
 } Pad;
 

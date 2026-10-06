@@ -278,7 +278,8 @@ s32 func_8013606C(void) {
         // Dead stores that never reach the output: they make loop.c hoist
         // %hi(D_800EC410) and &D_800EC410.buf[0].ot (from the pre-loop
         // D_800EC410 pointer) ahead of D_800F4410, which sets the original
-        // preheader schedule and its v1 lo_sum.
+        // preheader schedule and its v1 lo_sum. Needed for the byte match
+        // (without them the lo_sum lands in v0).
         ot = (u32 *)&D_800EC410;
         ot = D_800EC410.buf[0].ot + i;
         func_80013254(2);

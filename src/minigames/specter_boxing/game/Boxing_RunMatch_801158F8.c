@@ -161,6 +161,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                     Boxing_ShowBanner_80104A04(0, 0x25);
                 }
                 i++;
+                // empty do/while (0): moves the not-paused branch target onto the loop test; needed for the byte match
                 do {} while (0);
             }
         } while (i < 100);
@@ -217,6 +218,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                     Boxing_PlaySE_80112038(0xD);
                 }
                 i++;
+                // empty do/while (0): moves the not-paused branch target onto the loop test; needed for the byte match
                 do {} while (0);
             }
         } while (i < 100);
@@ -305,19 +307,18 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_800BCE16_sceneTimer = 0;
         D_800BCE04_gameFlags = (D_800BCE04_gameFlags & 0xD0FF) | 0x800;
     lp2:
-        {
-            if (i == 1 || i == 0xC || i == 0x16 || i == 0x21) {
-                Boxing_PlaySE_80112038(0xD);
-            }
-            Boxing_FightFrame_8011493C();
-            t2->roundChar = D_800BCF1A_round + '1';
-            t2->secTensChar = D_800BCF18_clockSeconds / 10 + '0';
-            t2->secOnesChar = D_800BCF18_clockSeconds % 10 + '0';
-            Boxing_PrintText_80104BA4(t2);
-            if ((u16)(i - 0x29) < 0x3B && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
-                i = 0x64;
-                do {} while (0);
-            }
+        if (i == 1 || i == 0xC || i == 0x16 || i == 0x21) {
+            Boxing_PlaySE_80112038(0xD);
+        }
+        Boxing_FightFrame_8011493C();
+        t2->roundChar = D_800BCF1A_round + '1';
+        t2->secTensChar = D_800BCF18_clockSeconds / 10 + '0';
+        t2->secOnesChar = D_800BCF18_clockSeconds % 10 + '0';
+        Boxing_PrintText_80104BA4(t2);
+        if (i > 0x28 && i < 0x64 && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
+            i = 0x64;
+            // empty do/while (0): lets the branch delay slot take the ++i from the loop tail; needed for the byte match
+            do {} while (0);
         }
         if (++i < 0xC8) goto lp2;
         Boxing_FadeOutBgm_801121B4(0x96);

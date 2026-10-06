@@ -57,6 +57,7 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
         sc->atTargetY = sc->focusY + 0x1E;
         sc->atTargetZ = sc->focusZ;
         Camera_EaseAt_80047578(actor, 2, 0x14, 2);
+        // do/while(0): keeps &m and the later 0x12E0 in the same register (s0); needed for the byte match
         do { k = (s32)&m; } while (0);
         Matrix_Identity_8004639C((MATRIX *)k);
         func_800308B0(0x2D, (MATRIX *)k);

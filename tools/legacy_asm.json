@@ -1,6 +1,6 @@
 {
   "src/main/unsorted/func_80095668.c": {
-    "sha256": "a66a963bd13789fdbcd75ed4b84313d1ab6fd6a65a48128b58ad7ef2a717fa5b",
+    "sha256": "97ad05f48a7f9536d49b6c917aee6c7408f542a899cb01f82a1e9273614db9d6",
     "reason": "Fixed-register variables; compiler allocation has not been recovered in plain C."
   },
   "src/main/unsorted/func_800A0BEC.c": {
@@ -8,11 +8,11 @@
     "reason": "Handwritten division/trap sequence; plain C matches current compatibility path but complete historical assembler scheduling is unresolved."
   },
   "src/main/unsorted/func_80036B98.c": {
-    "sha256": "19f4f43d4306ae777180eb7872aaf4fb3370b4a45ab1124b790328578c50804f",
+    "sha256": "74fd20534d4ab9d66cdac18baa99257cbc9eaec29bc177ca60d032e34db60ece",
     "reason": "Fixed argument-register binding; plain C candidate changes mask allocation."
   },
   "src/main/unsorted/func_80046638.c": {
-    "sha256": "0aa7513091bd62e41a6ceb7d86636c56c2231fe086981452c05405aef6bb910b",
+    "sha256": "c66816fb85ca6aba48192b8dc3c5be268920ba2e13932b13ba2edfeeb6f7294c",
     "reason": "SDK GTE macros plus fixed-register results; source/register interface still needs recovery."
   },
   "src/main/unsorted/func_800965F4.c": {
@@ -20,7 +20,7 @@
     "reason": "Merged span with three apparent entry points; boundary correction must precede a plain C replacement."
   },
   "src/main/unsorted/func_8009640C.c": {
-    "sha256": "023302a9e6361c470b81ed416bb94a0b925794fe613e844548afa992c0635176",
+    "sha256": "44a89b37308a499d7289519e4a2b6459ce2172e6d315011338e8d9349060131e",
     "reason": "Handwritten address calculation; plain C candidate combines signed index shifts differently."
   }
 }

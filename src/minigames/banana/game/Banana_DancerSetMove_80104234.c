@@ -14,6 +14,7 @@ void Banana_DancerSetMove_80104234(Struct80104234 *d, u8 move) {
     s32 one;
 
     one = 1;
+    // volatile: makes the switch reload move from d instead of using the u8 argument; needed for the byte match
     *(volatile u8 *)&d->move = move;
     switch (d->move) {
     case 0:

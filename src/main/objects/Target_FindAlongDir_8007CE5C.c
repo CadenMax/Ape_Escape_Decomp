@@ -23,6 +23,7 @@ loop:
         v.vz = tbl[i]->vz - pos->vz;
         d = func_80030200(&v, &v);
         if (Vec_Length_80046638(v.vx - ref->vx, (v.vy - ref->vy) >> 1, v.vz - ref->vz) < limit && d < best) {
+            // do/while(0): shifts register allocation priority (best/idx get s2/s3); needed for the byte match
             do {
                 best = d;
             } while (0);

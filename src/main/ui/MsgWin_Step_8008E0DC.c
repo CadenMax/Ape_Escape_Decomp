@@ -84,6 +84,7 @@ L:
     if (--D_800F5AC0_msgWin.delay != 0) {
         return;
     }
+    // volatile store and load: keep the delay store ahead of the cursor load (not in the jal delay slot); needed for the byte match
     *(volatile u16 *)&D_800F5AC0_msgWin.delay = 1;
     p = Text_NextGlyph_8008DE48(*(u8 * volatile *)&D_800F5AC0_msgWin.cursor, &glyph);
     { u16 prev = D_800F5AC0_msgWin.lastGlyph;

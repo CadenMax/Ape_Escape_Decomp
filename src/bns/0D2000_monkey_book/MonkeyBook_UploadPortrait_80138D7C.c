@@ -7,17 +7,17 @@ typedef struct {
     s16 h;
 } TRect;
 
-extern volatile u32 *D_80139478_monkeyData;
+extern u32 *D_80139478_monkeyData;
 extern char D_80138EDC_strTimPmode[];
 
-extern void func_8002AE38(TRect *rect, volatile u32 *data);
+extern void func_8002AE38(TRect *rect, u32 *data);
 extern void func_800A3800(char *fmt, u32 arg);
 extern void func_800286EC(s32 arg);
 
 s32 MonkeyBook_UploadPortrait_80138D7C(void) {
     TRect rect1;
     TRect rect2;
-    volatile u32 *p;
+    u32 *p;
     u32 type;
 
     rect2.x = 0x1C0;
@@ -33,23 +33,20 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void) {
     if (*p == 0x10) {
         p++;
         type = *p & 0xF;
-        if (type == 2) {
+        switch (type) {
+        case 2:
             func_8002AE38(&rect1, p + 4);
-        } else if (type >= 2) {
-            if (type < 0xA) {
-                if (type >= 8) {
-                    p++;
-                    func_8002AE38(&rect2, p + 3);
-                    p += (*p >> 2);
-                    func_8002AE38(&rect1, p + 3);
-                } else {
-                    func_800A3800(D_80138EDC_strTimPmode, *p);
-                }
-            } else {
-                func_800A3800(D_80138EDC_strTimPmode, *p);
-            }
-        } else {
+            break;
+        case 8:
+        case 9:
+            p++;
+            func_8002AE38(&rect2, p + 3);
+            p += (*p >> 2);
+            func_8002AE38(&rect1, p + 3);
+            break;
+        default:
             func_800A3800(D_80138EDC_strTimPmode, *p);
+            break;
         }
     }
     func_800286EC(0);

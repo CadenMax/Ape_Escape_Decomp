@@ -106,6 +106,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
+    // do/while(0) here and below: loop notes shift register allocation (scratch base a3, x0 a2); needed for the byte match
     do {
         if (x0 < mn) mn = x0;
     } while (0);

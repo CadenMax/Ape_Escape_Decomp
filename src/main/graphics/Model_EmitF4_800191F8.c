@@ -63,6 +63,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_bm();
+        // do/while(0): loop-depth weight steers the scratch base into t2; needed for the byte match
         do {
         x0 = s->sxy[0].vx;
         // word load + shifts (combine -> lh): no HI temp, so the then-branch reload survives cse
@@ -104,10 +105,12 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
         gte_stopz(&s->opz2);
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         gte_ldsz0_m(&v[i0].sz);
         gte_ldsz1_m(&v[i1].sz);
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[3];
         i0 = (s16)*(volatile u16 *)&s->idx[2];
         gte_ldsz2_m(&v[i0].sz);
@@ -117,7 +120,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         z = s->otz;
         if (z < 0x1B) { p += 0x10; continue; }
         if (!(s->emitFlags & 1) && z - s->fogStart > 0x100) { p += 0x10; continue; }
-        if (*(volatile s32 *)&s->otz >= 0xFC0) {
+        if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {

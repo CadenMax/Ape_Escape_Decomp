@@ -248,6 +248,7 @@ done:
         D_80138CE0_textCursor.target.vy += dy;
         D_80138CE0_textCursor.target.vz += dz;
     }
+    // do/while(0): the extra loop depth swaps the registers of e and the cursor base (s1/s2); needed for the byte match
     do {
     for (e = D_80138BBC_textEvents; e->enabled >= 0; e++) {
         if ((u8)e->enabled == 0) {

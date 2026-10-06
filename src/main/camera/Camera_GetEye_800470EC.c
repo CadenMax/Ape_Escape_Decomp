@@ -12,5 +12,6 @@ extern struct {
 
 void Camera_GetEye_800470EC(UnkStruct8 *out) {
     *out = D_800EC410_game.unk8260;
+    // empty asm label: keeps reorg from moving the last swr into the jr delay slot; needed for the byte match
     __asm__ volatile("0:" : : : "memory");
 }

@@ -255,6 +255,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 D_800BCE24_primCursor->uv1 = uv + w - 1;
                 uv2 = uv + ((h - 1) << 8);
                 D_800BCE24_primCursor->uv2 = uv2;
+                // volatile: pins the uv3 store ahead of the x0/x2 stores; needed for the byte match
                 *(volatile u16 *)&D_800BCE24_primCursor->uv3 = w + uv2 - 1;
                 D_800BCE24_primCursor->x0 = D_800BCE24_primCursor->x2 = ((x * k) >> 4) + 0xA0;
                 D_800BCE24_primCursor->x1 = D_800BCE24_primCursor->x3 = (((x + w) * k) >> 4) + 0xA0;

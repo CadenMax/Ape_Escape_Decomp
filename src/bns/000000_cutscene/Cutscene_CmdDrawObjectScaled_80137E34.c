@@ -18,8 +18,7 @@ typedef struct StructInner {
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 extern CutDrawCmd D_8013C5C0_lastDrawCmd;
-// volatile: preserve the intermediate settings writes before the reset.
-extern volatile CutDrawParams D_8013C5C8_drawParams;
+extern CutDrawParams D_8013C5C8_drawParams;
 extern Game D_800EC410_game;
 
 extern StructInner **Cutscene_GetObject_80139950(s32);
@@ -28,7 +27,7 @@ extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
 extern void func_8002FF70(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
 extern void func_80031600(s32, s32, s32);
-extern void Cutscene_DrawModel_8013BA20(void *, MATRIX *, StructInner **, volatile CutDrawParams *);
+extern void Cutscene_DrawModel_8013BA20(void *, MATRIX *, StructInner **, CutDrawParams *);
 
 void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     MATRIX mtx;

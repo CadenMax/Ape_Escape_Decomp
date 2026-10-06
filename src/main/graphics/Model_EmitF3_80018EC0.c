@@ -107,6 +107,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
         gte_stopz(&s->opz);
         t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
+        // volatile reads: lhu + sll/sra sign extension instead of a folded lh; needed for the byte match
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i2 = (s16)*(volatile u16 *)&s->idx[2];

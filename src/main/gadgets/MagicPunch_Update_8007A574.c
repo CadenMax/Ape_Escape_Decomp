@@ -88,6 +88,7 @@ void MagicPunch_Update_8007A574(void) {
                     pa->u.magicPunch.reachTarget = 0x400;
                 } else {
                     pa->u.magicPunch.state = 1;
+                    // volatile: forces the reload of rightMag after the compare; needed for the byte match
                     pa->u.magicPunch.reachTarget = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
                 }
                 break;

@@ -18,7 +18,7 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     SVECTOR sv;
     Out scr;
     s32 z;
-    s32 margin;
+    s16 margin;
     s16 lim;
     s32 lo;
     u16 x;
@@ -35,9 +35,7 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     y = scr.y;
     if (wide != 0) {
         lim = D_800B4E12_offscreenFarZWide;
-        do {
-            margin = 500;
-        } while (0);
+        margin = 500;
     } else {
         margin = 0;
         lim = D_800B4E10_offscreenFarZ;

@@ -77,10 +77,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             if (w < 0x100) {
                 w = 0x100 - (w >> 2);
                 t = w;
-                // Keep the original scheduling boundary for this sum.
-                do {
-                    s0 += w;
-                } while (0);
+                s0 += w;
                 if (e >= 0) {
                     t = -w;
                 }
@@ -155,9 +152,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         }
         if (o->cpuPunchTimer[i] != 0) {
             t2 = 0x1C - (i << 6);
-            do {
-                t = t2;
-            } while (0);
+            t = t2;
             o->cpuPunchTimer[i] -= 0x10;
             sh = 0xA;
             if (o->slot != 0) {

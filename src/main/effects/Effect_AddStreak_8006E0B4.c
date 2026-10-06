@@ -15,6 +15,7 @@ extern u8 D_800B1C21_streakNext;
 void Effect_AddStreak_8006E0B4(s16 *pos, s16 *vel) {
     s32 i = D_800B1C21_streakNext;
 
+    // do/while(0): makes the streakNext load issue before the array address; needed for the byte match
     do {
         D_800BAF60_streaks[i].life = 6;
         D_800BAF60_streaks[i].x = pos[0];

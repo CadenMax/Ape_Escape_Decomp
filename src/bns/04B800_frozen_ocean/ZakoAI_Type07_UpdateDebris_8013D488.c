@@ -58,6 +58,7 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
         p->velY += 7;
         z = &D_800E6A20_zako[p->owner];
         if (z->homeY < p->y) {
+            // volatile: re-reads velY after the +7 store instead of reusing the register; needed for the byte match
             {
                 s16 v = -(*(volatile s16 *)&p->velY / 2);
                 s32 w = z->posY;

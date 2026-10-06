@@ -85,14 +85,15 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             if ((sh = node->type) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
                 h = h / 3;
             }
-            do { if (dist >= obj->radius + self->shape->radius) goto cont; } while (0);
-            do { sh = abs(h / 2); } while (0);
+            if (dist >= obj->radius + self->shape->radius) goto cont;
+            sh = abs(h / 2);
             dist = self->shape->radius + sh;
             dy = pos[1] - self->shape->y;
+            // do/while(0) nesting on these two gotos and on `type != 8` below: control-flow barriers; needed for the byte match
             if (dy >= 0) {
-                do { do { do { if (dy < dist) goto hit; } while (0); } while (0); } while (0);
+                do { do { if (dy < dist) goto hit; } while (0); } while (0);
             } else {
-                do { do { do { if (self->shape->y - pos[1] < dist) goto hit; } while (0); } while (0); } while (0);
+                do { do { if (self->shape->y - pos[1] < dist) goto hit; } while (0); } while (0);
             }
             continue;
         hit:
@@ -117,8 +118,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                 node->shape->contact = 0xF0000000;
             } else {
                 do { if (type != 8) goto cont; } while (0);
-                {
-                do {} while (0);
+                // the dead dy stores are needed for the byte match
                 if (node->type == 3) {
                     if (node->shape->flags & 0x4000) continue;
                     dy = 0;
@@ -133,7 +133,6 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                     if (self->owner != 0) {
                         self->owner->contact = node->id | nv;
                     }
-                }
                 }
             }
         cont:;

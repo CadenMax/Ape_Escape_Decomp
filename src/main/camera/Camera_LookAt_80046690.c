@@ -69,6 +69,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
         rot.m[0][0] = s;
         rot.m[0][1] = c;
         rot.m[0][2] = 0;
+        // do/while(0): keeps these stores ahead of the memset call's argument setup; needed for the byte match
         do {
             rot.m[1][0] = -c;
             rot.m[1][1] = s;

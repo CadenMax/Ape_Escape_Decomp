@@ -111,6 +111,7 @@ loop:
                 Boxing_FadeOutBgm_801121B4(0x32);
             }
         }
+        // do/while(0) around the frame body: its loop weighting swaps the s5/s6 allocation; needed for the byte match
         do {
             Boxing_BeginFrame_801135E8(1);
             D_800BCDFC_frameCount++;

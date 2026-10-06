@@ -26,6 +26,7 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *z) {
         z->shadowSize = 0x32;
         z->turnSpeed = 0x16;
         e = ((Entry *)z->animTable);
+        // four nested do/while(0) (fewer is not enough): keep z->path loaded here and reloaded for q; needed for the byte match
         do { do { do { do { p = ((s16 *)z->path); } while (0); } while (0); } while (0); } while (0);
         z->pathIdx = 0;
         z->anim = 0;

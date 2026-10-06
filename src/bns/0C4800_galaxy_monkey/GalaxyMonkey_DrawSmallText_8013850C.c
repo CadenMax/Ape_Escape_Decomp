@@ -22,6 +22,7 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
     u32 *ot = D_800EC410_game.ot;
     u32 c;
 
+    // two nested do/while(0) plus the c++; c--; below: loop depth and extra uses set the register order of c and p; needed for the byte match
     do {
     do {
     while ((c = *text) != 0) {

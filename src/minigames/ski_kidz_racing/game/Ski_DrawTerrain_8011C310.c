@@ -175,7 +175,6 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             yt = y0;
             v0t = 0;
         }
-        do { yb = y1; } while (0);
         if (y1 > 0x100) {
             v1b = ((0x100 - y0) << 8) / dv;
             if (v1b >= 0x100) {
@@ -183,6 +182,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             }
             yb = yt + (v1b - v0t) * dv / 256;
         } else {
+            yb = y1;
             v1b = 0xFF;
         }
         ft = pn->ft;
@@ -326,6 +326,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             sv.vy = row[t & 0x1F];
             func_80128C78(&sv, &o, flag);
             k = -1;
+            // do/while (0): extra loop depth swaps the registers of m and row (s1/s4); needed for the byte match
             do { if (o.vz >= lo2 && o.vz < hi2) {
                 q = (o.vz + m) * (D_800BCED8_viewWidth / 2) / D_800BCE66_geomScreen;
                 if (q >= ABS(o.vx) - m && q >= ABS(o.vy) - 0x200) {

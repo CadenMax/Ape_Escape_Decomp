@@ -100,6 +100,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         if (my < 0 || mn > 0x100) goto skip;
         t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
+        // volatile idx reads: lhu + sll/sra sign-extend instead of a plain lh; needed for the byte match
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i2 = (s16)*(volatile u16 *)&s->idx[2];
@@ -187,10 +188,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
-            do {} while (0); // sched1 barrier
+            do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
-            do {} while (0); // sched1 barrier
+            do {} while (0); // sched1 barrier; needed for the byte match
             *(u32 *)(prim + 0xC) = j_;
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;
@@ -249,10 +250,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
-            do {} while (0); // sched1 barrier
+            do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
-            do {} while (0); // sched1 barrier
+            do {} while (0); // sched1 barrier; needed for the byte match
             *(u32 *)(prim + 0xC) = j_;
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;

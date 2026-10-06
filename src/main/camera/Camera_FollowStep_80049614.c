@@ -249,7 +249,6 @@ skip:
         }
         }
     }
-    do {
     if (sc->focusDirDot > 0x7D0 && cam->moveFrames != 0) {
         func_800A3820(&t, 0, 8);
         t.vx = sc->focusX - cam->eye.vx;
@@ -263,7 +262,6 @@ skip:
             cam->clearFrames = 0xFF;
         }
     }
-    } while (0);
     if (flg != 0 && sc->focusDirDot < 0xDAC) {
         cam->swingTimer = 8;
         cam->blockFrames = 0;

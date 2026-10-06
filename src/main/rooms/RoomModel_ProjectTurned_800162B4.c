@@ -55,6 +55,7 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
     x = s->x;
     y = s->y;
     z = s->z;
+    // empty do/while(0): scheduling barrier that keeps the o->flags load after the x/y/z loads; needed for the byte match
     do {} while (0);
 
     switch ((o->flags >> 10) & 3) {
@@ -108,7 +109,6 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
         EP(s->v[0], &p[0], &p[0].vx);
         EP(s->v[1], &p[1], &p[1].vx);
         EP(s->v[2], &p[2], &p[2].vx);
-        do {} while (0);
         for (; i < n; i += 3) {
             gte_ldv3c(&s->v[0]);
             gte_rtpt();

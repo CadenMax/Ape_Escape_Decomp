@@ -107,6 +107,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             if (x0 < 0 || x3 > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz);
             t = x0; // dead: keeps x0 canonical over x3 in cse
+            // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
             if (s->opz < 0 || v[(s16)*(volatile u16 *)&s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             {
                 Vert *q0, *q1, *q2;
@@ -136,6 +137,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             gte_stsxy_mm(12, prim + 0x8);
             gte_stsxy_mm(13, prim + 0x10);
             gte_stsxy_mm(14, prim + 0x18);
+            // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
             *(u32 *)(prim + 0x4) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[0]];
             *(u32 *)(prim + 0xC) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[1]];
             t = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[2]];
@@ -208,6 +210,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             mn = x2;
             if (x0 < mn) mn = x0;
             if (mx < 0 || mn > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
+            // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
             if (v[(s16)*(volatile u16 *)&s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz2);
             if (s->opz < 0 && s->opz2 > 0) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
@@ -243,6 +246,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             gte_stsxy_mm(12, prim + 0x20);
             gte_stsxy_mm(13, prim + 0x10);
             gte_stsxy_mm(14, prim + 0x18);
+            // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
             *(u32 *)(prim + 0x4) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[0]];
             *(u32 *)(prim + 0xC) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[1]];
             *(u32 *)(prim + 0x14) = D_800EA120_vertWork[(s16)*(volatile u16 *)&s->idx[2]];

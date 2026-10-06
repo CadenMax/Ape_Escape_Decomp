@@ -98,6 +98,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         case 4:
             D_800EC410_game.room = (v = *(u16 *)&D_800B36DC_debugDemoIdx) + 0x63;
             { s32 a = D_800EC410_game.room;
+            // do/while(0): keeps the gameMode store after the room store (sched1 barrier); needed for the byte match
             do { D_800EC410_game.gameMode = 0x24; } while (0);
             D_800EC410_game.demoIdx = v;
             Game_ResetActors_80010B50(a, v); }

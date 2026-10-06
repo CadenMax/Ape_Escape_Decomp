@@ -33,6 +33,7 @@ void Banana_DispFlip_80101368(Struct80101368 *disp) {
     func_8010909C(&disp->dispEnv[disp->bufIndex ^ 1]);
     DrawOTag_80108E60(disp->curOt);
     disp->bufIndex = (disp->bufIndex == 0);
+    // volatile: forces bufIndex to be reloaded after the store above; needed for the byte match
     ot = (u8 *)disp + (*(volatile u8 *)&disp->bufIndex << 6);
     disp->curOt = ot;
     ClearOTag_80108C90(ot, 0x10);

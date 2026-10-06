@@ -101,6 +101,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_b();
+        // do/while(0): loop-depth weight steers register allocation; needed for the byte match
         do {
         x0 = s->sxy[0].vx;
         x1 = *(s32 *)&s->sxy[0].vy >> 16;
@@ -148,10 +149,12 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         s->tpage = r1;
         }
         gte_stopz(&s->opz2);
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         gte_ldsz0_m(&v[i0].z.sz);
         gte_ldsz1_m(&v[i1].z.sz);
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[3];
         i0 = (s16)*(volatile u16 *)&s->idx[2];
         gte_ldsz2_m(&v[i0].z.sz);
@@ -293,14 +296,18 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     w = (Quad *)(sp.i | 0x280);
                     {
                     s32 za, zd;
+                    // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
                     i0 = (s16)*(volatile u16 *)&s->idx[2];
                     za = v[i0].z.h.z;
+                    // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
                     i1 = (s16)*(volatile u16 *)&s->idx[3];
                     WK->v[2].zz.f.z = za;
                     za = v[i1].z.h.z;
+                    // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
                     i0 = (s16)*(volatile u16 *)&s->idx[0];
                     WK->v[3].zz.f.z = za;
                     za = v[i0].z.h.z;
+                    // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
                     i1 = (s16)*(volatile u16 *)&s->idx[1];
                     WK->v[0].zz.f.z = za;
                     {

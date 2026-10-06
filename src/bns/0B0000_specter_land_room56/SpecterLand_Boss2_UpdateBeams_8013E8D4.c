@@ -1,47 +1,4 @@
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed char s8;
-typedef signed short s16;
-typedef signed int s32;
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef struct 
-{
-  long vx;
-  long vy;
-  long vz;
-  long pad;
-} VECTOR;
-typedef struct 
-{
-  short vx;
-  short vy;
-  short vz;
-  short pad;
-} SVECTOR;
-typedef struct 
-{
-  unsigned char r;
-  unsigned char g;
-  unsigned char b;
-  unsigned char cd;
-} CVECTOR;
-typedef struct 
-{
-  short vx;
-  short vy;
-} DVECTOR;
-typedef struct 
-{
-  short m[3][3];
-  long t[3];
-} MATRIX;
+#include "ctx.h"
 #include "specterboss2.h"
 typedef struct 
 {

@@ -213,6 +213,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 mats[k].t[1] = m->t[1] + v10.vy / 1024;
                 mats[k].t[2] = m->t[2] + v10.vz / 1024;
             }
+            // do/while(0) around the decrement: swaps the s4/s5 allocation of cnt and m; needed for the byte match
             do { cnt--; } while (0);
         }
     }

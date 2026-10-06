@@ -281,7 +281,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 func_80127F58(t - e[1].z * 4, pt);
             }
             e += 2;
-            do { i += 4; } while (0);
+            i += 4;
         } while (i < 8);
     }
     if (left > 0 || right > 0) {

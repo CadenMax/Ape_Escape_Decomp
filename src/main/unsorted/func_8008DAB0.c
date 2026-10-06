@@ -54,12 +54,16 @@ void func_8008DAB0(u16 ch, s32 pal) {
         return;
     }
     if (!(ch & 0xFF00)) {
+        // the four empty loops raise ch's loop-depth-weighted ref count so it
+        // gets its register first; needed for the byte match (fewer = different regs)
         do { do { do { do { if ((u8)ch < 0x10) return; } while (0); } while (0); } while (0); } while (0);
     }
     x = D_800DF8D0_textPos.x;
     p = D_800EC410_game.prim;
     y = D_800DF8D0_textPos.y;
     ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    // oo is dead: the copy inside an empty loop only adds weight to ot's
+    // register priority; needed for the byte match
     do { oo = ot; } while (0);
     if (ch & 0x100) {
         c = ch & 0xFF;
@@ -84,6 +88,8 @@ void func_8008DAB0(u16 ch, s32 pal) {
         hm = 0xFF000000;
         hh = (u32)(e->h - 0x10) >> 1;
         p->xy = ((ty - hh) << 16) | (u16)x;
+        // empty loop = scheduling barrier: splits this block so the stores
+        // above and below are scheduled separately; needed for the byte match
         do { } while (0);
         p->wh = *(u32 *)&e->w;
         p->uvclut = e->uv | (e->clut << 16);

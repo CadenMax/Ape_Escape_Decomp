@@ -7,5 +7,5 @@ extern u8 D_800DFE98_progressBytes[];
 u32 Save_ProgressByte_8009648C(u32 idx) {
     u32 shift = idx & 3;
     u32 base = (u32)D_800DFE98_progressBytes;
-    return (*(volatile u32 *)(base + (idx & 0x3FFFC)) >> (shift * 8)) & 0xFF;
+    return (*(u32 *)(base + (idx & 0x3FFFC)) >> (shift * 8)) & 0xFF;
 }

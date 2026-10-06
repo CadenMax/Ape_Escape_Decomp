@@ -397,7 +397,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 e2->timer = 0x12C;
                 e2->itemDropped = 0;
                 v48.vz = o->posZ + o->dir.vz / 3;
-                TVTower_Boss_StartChargeFX_8013E53C(&v48, *(volatile u8 *)&e2->attack);
+                TVTower_Boss_StartChargeFX_8013E53C(&v48, e2->attack);
                 Sound_PlaySE_800878D0(0x8E);
                 Sound_PlaySE_800878D0(0x80);
                 Effect_SpawnRings_800702E4(&v48, D_8014394C_chargeRings + e2->attack * 0x54, 3, 6, &o->dir);
@@ -790,9 +790,18 @@ void TVTower_Boss_Update_80140D60(void) {
     o->dir.vy = func_8002FB70(o->pitch);
     u = o->dir.vz * o->prevDir.vx;
     u = (u - o->dir.vx * o->prevDir.vz) >> 12;
+    // do/while(0): the extra loop depth swaps the registers of u and prevDir.vz; needed for the byte match
     do {
     if (o->dir.vx != o->prevDir.vx || o->dir.vz != o->prevDir.vz) {
-        { s32 k = u < 0 ? -0xB : 0xB; s32 w; k += 0x1000; w = o->roll; w += k; o->roll = w % 0x1000; }
+        {
+            s32 k = u < 0 ? -0xB : 0xB;
+            s32 w;
+
+            k += 0x1000;
+            w = o->roll;
+            w += k;
+            o->roll = w % 0x1000;
+        }
         if (o->roll < 0x800) {
             if (o->roll >= 0xE4) {
                 o->roll = 0xE3;

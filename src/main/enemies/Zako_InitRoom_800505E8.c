@@ -106,8 +106,6 @@ void Zako_InitRoom_800505E8(void) {
         if ((bits & 1) && ((o->flags.w >> 4) & 1) && o->type != 0x4C) {
             Zako_Kill_80051EB8(o, 0);
         }
-        do {
-            bits >>= 1;
-        } while (0);
+        bits >>= 1;
     }
 }

@@ -27,20 +27,10 @@ void Model_BindAuto_80015BC0(Out *o, u8 *p) {
     p += (o->model->colourCount + o->model->boneCount * 3) * 4 + 0xC;
     o->verts = p;
     o->colours = o->model->data;
-    {
-        u8 *b;
-        s32 s;
-        if (o->model->unkA != 0) {
-            b = o->verts;
-            s = o->model->vertCount * 16;
-        } else {
-            b = o->verts;
-            s = o->model->vertCount * 8;
-        }
-        b += s;
-        do {
-            o->prims = b;
-        } while (0);
+    if (o->model->unkA != 0) {
+        o->prims = o->verts + o->model->vertCount * 16;
+    } else {
+        o->prims = o->verts + o->model->vertCount * 8;
     }
     o->boneMats = &D_800E9D20_boneMats;
 }

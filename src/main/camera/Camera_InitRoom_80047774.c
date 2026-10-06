@@ -131,6 +131,7 @@ void Camera_InitRoom_80047774(void) {
         if (*cnt != 0) {
             e = &ent[k];
             l = list;
+            // the do/while(0) wrappers in this search keep GCC's register weights and scheduling; needed for the byte match
         loop:
             do { lk = l->name; } while (0);
             if (ek[0] != lk[0] || ek[1] != lk[1] || ek[2] != lk[2] || ek[3] != lk[3] ||

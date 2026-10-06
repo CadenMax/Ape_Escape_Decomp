@@ -5,6 +5,7 @@ extern u8 *D_800BCE6C_curOt;
 extern s16 D_800BCED6_propTextCount;
 extern s16 D_800BCE98_bufIdx;
 extern u16 D_80137F24_propGlyphs[];
+// volatile: keeps the (s8) reads as lbu + sll/sra instead of lb; needed for the byte match
 extern volatile u8 D_80138024_propGlyphsExt[];
 extern Sprt D_801420C8_propTextSprites[][0x40];
 extern void func_80127F58(void *, void *);

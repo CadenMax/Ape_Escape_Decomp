@@ -74,8 +74,9 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
         while (*p != 0) {
+            // do/while(0): the extra loop depth weights p for register allocation; needed for the byte match
             do {
-            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
+                D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             } while (0);
             p += *p;
         }

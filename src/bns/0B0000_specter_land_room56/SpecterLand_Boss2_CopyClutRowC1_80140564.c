@@ -23,6 +23,7 @@ void SpecterLand_Boss2_CopyClutRowC1_80140564(s32 row) {
     DrawBuf *buf;
     Rect r;
 
+    // empty do/while(0): keeps the global base load out of the prologue saves; needed for the byte match
     do {} while (0);
     prim = D_800EC410_game.prim;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

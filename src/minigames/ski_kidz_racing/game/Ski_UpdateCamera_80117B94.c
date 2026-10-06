@@ -157,8 +157,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 for (; i < 5; i++) {
                     D_800BCF58_camRacer = ln[D_800BCF58_camRacer];
                     obj = (SkiRacer *)((D_800BCF58_camRacer << 7) + (s32)lb);
+                    // volatile: forces D_800BCF68_camPoints to be reloaded inside the loop (without it 4 insns go); needed for the byte match
                     p = &(*(Pt * volatile *)&D_800BCF68_camPoints)[lt[obj->node].idx];
-                    do { mode = p->flags & 0xF; } while (0);
+                    mode = p->flags & 0xF;
                     if (lc != mode) {
                         break;
                     }
@@ -212,6 +213,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             h = 0x80;
         }
         if (mode != D_800BCF54_camMode) {
+            // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_800BCE30_camPitch = 0x3000; } while (0);
             D_800BCF10_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
@@ -234,6 +236,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             r.vz = 0;
             r.vx = D_800BCE30_camPitch >> 8;
             r.vy = (D_800BCF10_camHeading >> 6) & 0xFFF;
+            // ten nested do/while (0): loop depth weights mode/r for register allocation (fewer levels do not match); needed for the byte match
             do { do { do { do { do { do { do { do { do { do { 
             if (mode & 1) {
                 r.vy ^= 0x800;
@@ -244,6 +247,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             r.vy = 0;
             r.vz = D_800BCE94_camDist;
             func_801287C8(&D_80142C08_viewMatrix, &r, &v);
+            // do/while (0): keeps this group as its own scheduling block; needed for the byte match
             do { t = Ski_GetTerrainHeight_80117324((s16)(x / 1024 - v.vx), (s16)(z / 1024 - v.vz)); want = y - 0x1000; t = want - t; } while (0);
             if (t < 0) {
                 t = 0;
@@ -253,7 +257,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             }
             t = (t >> 1) + 0x3000;
             k = D_800BCE30_camPitch;
-            do { do { want = t - k; } while (0); } while (0);
+            want = t - k;
             if (want >= 0) {
                 D_800BCE30_camPitch = k + 0x20;
                 D_800BCE30_camPitch += want >> 4;
@@ -296,15 +300,17 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             x = obj->x;
             y = obj->y * 4 - 0x8000;
             z = obj->z;
+            // nested do/while (0): loop depth shifts register allocation for ex/ey/ez; needed for the byte match
             do { do { ex += (x - ex) / 2; } while (0); } while (0);
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
-            do { do { ez += (z - ez) / 2; } while (0); } while (0);
+            do { ez += (z - ez) / 2; } while (0);
             goto adj;
         case 2:
             x = obj->x;
             y = obj->y * 4 - 0x8000;
             z = obj->z;
             ex -= (x - ex) / 2;
+            // do/while (0): loop depth shifts register allocation for ey; needed for the byte match
             do { ey -= (y - ey) / 2; } while (0);
             ez -= (z - ez) / 2;
         adj:
@@ -398,6 +404,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         break;
     case 7:
         if (mode != (u16)D_800BCF54_camMode) {
+            // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_800BCE30_camPitch = 0x3000; } while (0);
             D_800BCF10_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }

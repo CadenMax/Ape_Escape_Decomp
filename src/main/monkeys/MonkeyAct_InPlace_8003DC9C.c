@@ -374,6 +374,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     if (((*ps)[pq->nodeHistory[0]].flags & 0x40) || c == 1) {
     end1:
         Monkey_RestartAnim_800331D0();
+        // do/while(0): stops jump optimisation merging this tail with the other RestartAnim returns; needed for the byte match
         do {
             return;
         } while (0);

@@ -125,9 +125,11 @@ void Ski_InitRaceHud_80102018(void) {
         q1->x0 = x;
         D_800BCE82_courseMapCenterX = x + w / 2;
         D_800BCE84_courseMapCenterY = h / 2 + 0xC;
+        // empty do/while(0): block boundary that keeps the center stores ahead of the sprite setup; needed for the byte match
         do {} while (0);
         j = 0;
         {
+            // volatile: loads w/h ahead of the sprite stores; needed for the byte match
             s16 ww = *(volatile s16 *)&D_800BCE64_courseMapW;
             s16 hh = *(volatile s16 *)&D_800BCE58_courseMapH;
             D_80141D58_courseMapSprites[i].v0 = 0xA0;

@@ -34,6 +34,7 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     ly = 0;
     rx = 0;
     ry = 0;
+    // empty do/while(0): keeps the frame-counter load out of the prologue saves; needed for the byte match
     do {} while (0);
     if (D_800EC410_game.frame < 0x80) goto A;
     if (D_800EC410_game.frame < 0x100) goto B;

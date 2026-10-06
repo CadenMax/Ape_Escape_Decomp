@@ -24,32 +24,23 @@ void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
         diff = 0;
     }
     if (diff == 0) {
-        s16 ang;
-        u16 uang;
-
-        ang = a->rotX;
-        uang = *(volatile u16 *) &a->rotX;
-        if (ang > 0) {
-            a->rotX = uang - 10;
-        } else if (ang < 0) {
-            a->rotX = uang + 10;
+        if (a->rotX > 0) {
+            a->rotX -= 10;
+        } else if (a->rotX < 0) {
+            a->rotX += 10;
         }
     } else {
-        s16 ang2;
-        u16 uang2;
         int v;
 
-        ang2 = a->rotX;
-        uang2 = *(volatile u16 *) &a->rotX;
-        v = ang2;
+        v = a->rotX;
         if (v < 0) {
             v = -v;
         }
         if (v < 0x71) {
             if (diff > 0) {
-                a->rotX = uang2 + 10;
+                a->rotX += 10;
             } else {
-                a->rotX = uang2 - 10;
+                a->rotX -= 10;
             }
         }
     }

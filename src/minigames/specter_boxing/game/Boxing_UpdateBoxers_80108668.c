@@ -348,10 +348,10 @@ void Boxing_UpdateBoxers_80108668(void) {
 
                             q->downTimer = 0x226;
                             D_800BCE28_downTimer = 0x226;
-                            do { do { do { do { r = g - h; } while (0); } while (0); } while (0); } while (0);
+                            // do/while(0): keeps the g - h after the downTimer stores; needed for the byte match
+                            do { r = g - h; } while (0);
                             t = (u16)q->damageBuildup;
-                            do { do { do { do { do { do { r *= 8; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
-                            t += r;
+                            t += r * 8;
                             t += 0x400;
                             q->damageBuildup = t;
                             q->unk334 = 0;

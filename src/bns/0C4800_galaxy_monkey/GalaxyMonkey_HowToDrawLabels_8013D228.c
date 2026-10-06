@@ -103,7 +103,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             ((LineF2 *)prim)->y0 = y - 0x20;
             ((LineF2 *)prim)->x1 = x;
             ((LineF2 *)prim)->y1 = y;
-            { u32 *ot = D_800EC410_game.ot; do { u32 _t = getaddr24(ot); setaddr24m(ot, (u32)prim << 8); setaddr24(prim, _t); } while (0); }
+            addp(D_800EC410_game.ot, prim);
             prim += sizeof(LineF2);
         }
         ((Mode *)prim)->len = 1;

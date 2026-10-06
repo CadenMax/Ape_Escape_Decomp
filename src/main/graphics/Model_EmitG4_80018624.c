@@ -55,6 +55,7 @@ Pkt *Model_EmitG4_80018624(u32 *ot, Pkt *p, Vert *v) {
     k7 = 7;
     cp = prim + 7;
 loop:
+    // do/while(0) around the loop body: its loop notes change register allocation; needed for the byte match
     do {
         w0 = p->w1;
         w1 = p->w2;
@@ -75,6 +76,7 @@ loop:
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_b();
+        // do/while(0) around the screen-bounds test: changes scheduling/allocation of the tests; needed for the byte match
         do {
         x0 = s->sxy[0].vx;
         //  high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
@@ -117,6 +119,7 @@ loop:
         if (mx < 0 || mn > 0x100) goto skip;
         } while (0);
         gte_stopz(&s->opz2);
+        // volatile idx reads: lhu + sll/sra sign-extend instead of a plain lh; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         gte_ldsz0_m(&v[i0].sz);

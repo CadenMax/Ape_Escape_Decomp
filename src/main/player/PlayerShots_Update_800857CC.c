@@ -101,7 +101,7 @@ void PlayerShots_Update_800857CC(void) {
                 v.vx = D_800EC2A0_player.posX - e->posX;
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.posZ - e->posZ;
-                do { k = D_800EC410_game.room; } while (0);
+                k = D_800EC410_game.room;
                 if (k == 0x42) {
                     func_8014263C(&e->posX, &v);
                 } else if (k == 0x38) {

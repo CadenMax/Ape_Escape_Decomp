@@ -96,6 +96,7 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_b();
+        // do/while(0) around the screen-bounds test: changes scheduling of the tests; needed for the byte match
         do {
         x0 = s->sxy[0].vx;
         x1 = *(s32 *)&s->sxy[0].vy >> 16;
@@ -143,6 +144,7 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, Vert *v) {
         s->tpage = r1;
         }
         gte_stopz_m(&s->opz2);
+        // volatile idx reads (here and below): lhu + sll/sra sign-extend instead of a plain lh; needed for the byte match
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         gte_ldsz0_m(&v[i0].z.sz);
@@ -203,6 +205,7 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, Vert *v) {
                         gte_stszn_r(16, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                         gte_lddp_n(zz);
+                        // nested do/while(0): sched1 barrier, keeps this load ahead of the sxy[0] load; needed for the byte match
                         do { do { ta0 = *(u32 *)(p + 0xC); } while (0); } while (0);
                         tb0 = *(u32 *)&s->sxy[0];
                         gte_nop();
@@ -299,7 +302,6 @@ ca = *(u32 *)((k0<<2)+(u32)s);
 cb = *(u32 *)((k1<<2)+(u32)s);
 *(u32 *)(prim + 0x1C) = ca;
 *(u32 *)(prim + 0x28) = cb;
-                    do {} while (0);
                     }
                     {
                         u32 uo, c0, c1, xy;
@@ -318,6 +320,7 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                         gte_stsxy_mm(12, prim + 0x2C);
                         gte_stsxy_mm(13, prim + 0x14);
                         gte_stsxy_mm(14, prim + 0x20);
+                        // do/while(0): sched1 barrier around the prim + 0x30 / code stores; needed for the byte match
                         do {
                         *(u16 *)(prim + 0x30) = (uv >> 16) + uo;
                         prim[3] = 0xC;

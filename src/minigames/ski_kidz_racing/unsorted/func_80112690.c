@@ -3,6 +3,7 @@
 // abs() is the builtin (abssi2 pattern); empty do/while(0) blocks are scheduler barriers.
 // Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
 // at loop depth 2, which reorders local/global register allocation priorities.
+// Every do/while(0) below is needed for the byte match; unwrapping any one changes the output.
 #include "ctx.h"
 #include "skiracer.h"
 
@@ -64,7 +65,7 @@ extern u8 D_801398C8[];
 extern u8 D_801398D4[];
 extern u8 D_801398E0[];
 extern u8 D_801398F0[];
-extern s16 D_8014034C[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+extern s16 D_8014034C[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
 extern Pair D_80140384 __attribute__((section(".data")));
 extern s16 D_80140470 __attribute__((section(".data")));
 extern Seg *D_80140474 __attribute__((section(".data")));
@@ -73,6 +74,8 @@ extern s16 D_8014047A __attribute__((section(".data")));
 extern s16 D_80140484 __attribute__((section(".data")));
 extern s16 D_80140486 __attribute__((section(".data")));
 extern u16 D_801404D8[];
+// declared size must stay <= 8 bytes (D_801404FC is 20 bytes on): a larger one changes the
+// addressing and scheduling at the store below; needed for the byte match
 extern u16 D_801404E8[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
 extern u16 D_801404FC[];
 extern s16 D_8014050A __attribute__((section(".data")));

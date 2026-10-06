@@ -93,6 +93,7 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, Vert *v) {
         if (my < 0 || mn > 0x100) goto skip;
         t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
+        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
         i0 = (s16)*(volatile u16 *)&s->idx[0];
         i1 = (s16)*(volatile u16 *)&s->idx[1];
         i2 = (s16)*(volatile u16 *)&s->idx[2];

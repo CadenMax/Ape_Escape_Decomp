@@ -61,6 +61,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
         goto end;
     }
     for (i = 0; i < 0x18; i++) {
+        // volatile: every read of allocCursor is a separate lbu in the target (no CSE); needed for the byte match
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
             idx = *(volatile u8 *)&g->allocCursor + 1;
         } else {

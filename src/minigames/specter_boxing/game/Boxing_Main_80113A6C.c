@@ -431,6 +431,7 @@ s32 Boxing_Main_80113A6C(void) {
         Boxing_StopCrowdNoise_801104EC();
         func_8011964C(0);
         Boxing_ClearScreen_801119F4();
+        // do/while (0): the extra loop level shifts register allocation (s6/s7); needed for the byte match
         do {
         switch (ret) {
         case 0x100:

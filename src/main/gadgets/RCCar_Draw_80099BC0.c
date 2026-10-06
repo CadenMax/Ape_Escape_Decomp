@@ -45,6 +45,7 @@ void RCCar_Draw_80099BC0(void) {
     s32 tt;
 
     p = &D_800F5AE0_rcCar;
+    // nested do/while(0): loop-depth weight puts p in s1 ahead of o; needed for the byte match
     do { do { do { tt = p->active; } while (0); } while (0); } while (0);
     if (tt == 0) {
         return;

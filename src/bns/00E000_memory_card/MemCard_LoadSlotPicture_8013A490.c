@@ -47,23 +47,20 @@ s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
     if (*p == 0x10) {
         p++;
         type = *p & 0xF;
-        if (type == 2) {
+        switch (type) {
+        case 2:
             func_8002AE38(&rects.r[idx], p + 4);
-        } else if (type >= 2) {
-            if (type < 0xA) {
-                if (type >= 8) {
-                    p++;
-                    func_8002AE38(&rect2, p + 3);
-                    p += (*p >> 2);
-                    func_8002AE38(&rects.r[idx], p + 3);
-                } else {
-                    func_800A3800(D_8013ADE8_strTimPmode, *(volatile u32 *)p);
-                }
-            } else {
-                func_800A3800(D_8013ADE8_strTimPmode, *(volatile u32 *)p);
-            }
-        } else {
-            func_800A3800(D_8013ADE8_strTimPmode, *(volatile u32 *)p);
+            break;
+        case 8:
+        case 9:
+            p++;
+            func_8002AE38(&rect2, p + 3);
+            p += (*p >> 2);
+            func_8002AE38(&rects.r[idx], p + 3);
+            break;
+        default:
+            func_800A3800(D_8013ADE8_strTimPmode, *p);
+            break;
         }
     }
     return 0;

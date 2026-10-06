@@ -204,7 +204,7 @@ s32 Pause_Run_8007FAB0(void) {
         if (D_800BF034_pause.toGadgets != 0) {
             D_800BF034_pause.toGadgets = 0;
             if (Pause_ButtonEnabled_800820C4(0) != 0) {
-                do { do { ret = 0; } while (0); } while (0);
+                ret = 0;
                 cur = 0;
                 D_800BF034_pause.state = 10;
                 D_800BF034_pause.timer = 0;
@@ -221,7 +221,7 @@ s32 Pause_Run_8007FAB0(void) {
             if (D_800BF034_pause.timer < 0x100) {
                 D_800BF034_pause.timer++;
             }
-            do { do { ret = 0; } while (0); } while (0);
+            ret = 0;
             Text_SetPos_8008DE90(0x100, 0xAA);
             Text_Print_8008DEA8(D_800B2774_returnLabel);
             Pause_DrawLabels_80081DE8();
@@ -249,7 +249,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x10) {
                 if (Pause_ButtonEnabled_800820C4(0) != 0) {
-                    do { do { ret = 0; } while (0); } while (0);
+                    ret = 0;
                     cur = 0;
                     D_800BF034_pause.state = 10;
                     D_800BF034_pause.timer = 0;
@@ -259,7 +259,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x40) {
                 if (Pause_ButtonEnabled_800820C4(3) != 0) {
-                    do { do { ret = 0; } while (0); } while (0);
+                    ret = 0;
                     cur = 0;
                     D_800BF034_pause.state = 12;
                     D_800BF034_pause.timer = 0;
@@ -285,7 +285,7 @@ s32 Pause_Run_8007FAB0(void) {
             }
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 3;
-                do { do { ret = 0; } while (0); } while (0);
+                ret = 0;
                 Sound_PlaySE_800878D0(0x10);
             }
             break;
@@ -345,6 +345,8 @@ s32 Pause_Run_8007FAB0(void) {
                 break;
             }
             Pause_DrawCursor_800821B0(0xC0, cur * 20 + 0x8C, w);
+            // volatile: keeps this otherwise dead reload of prim (lw before the window
+            // draw); needed for the byte match
             p = ((volatile Game *)&D_800EC410_game)->prim;
             Pause_DrawWindow_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             Pause_DrawLabels_80081DE8();
@@ -505,6 +507,8 @@ s32 Pause_Run_8007FAB0(void) {
             Text_Print_8008DEA8(D_800B2774_returnLabel);
             b = D_800E53E0_pad.held & D_800E53E0_pad.changed;
             p = D_800EC410_game.prim;
+            // do/while(0) + break: a handled cursor key skips the gadget keys (a goto
+            // version lays the blocks out differently); needed for the byte match
             do {
                 if (b & 0xF000) {
                     Sound_PlaySE_800878D0(0);
@@ -663,6 +667,8 @@ s32 Pause_Run_8007FAB0(void) {
         p = D_800EC410_game.prim;
         func_80012C70(p, 0, 0);
         addp(ot + 0xFFF, p);
+        // the original assembler left the next call's delay slot empty; the fence
+        // stops gas filling it with the swl above, needed for the byte match
         gas_fence();
         Cd_Manage_800125B8();
         Pause_BlurStep_8007FA30();

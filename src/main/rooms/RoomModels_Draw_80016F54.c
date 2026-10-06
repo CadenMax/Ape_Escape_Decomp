@@ -91,8 +91,8 @@ void RoomModels_Draw_80016F54(void) {
             s32 four;
             four = 4;
             st = &D_800F4410_gameHi;
-            // the empty do/while(0) nests only shift loop.c's hoisting thresholds
-            do { do { do { do { do { do { do { do { cam45 = (u8 *)&D_800E7980_viewMatrix + 0x440; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+            // the do/while(0) nest only shifts loop.c's hoisting thresholds; needed for the byte match
+            do { do { cam45 = (u8 *)&D_800E7980_viewMatrix + 0x440; } while (0); } while (0);
             do {
                 gte_SetTransMatrix(&D_800AE920_identityMatrix);
                 sc->v.vz = 0;
@@ -126,11 +126,11 @@ void RoomModels_Draw_80016F54(void) {
                     *(u32 *)&sc->v.vx = *(u32 *)&D_800B4E24_roomModels[i].posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
-                    // do/while(0) nests: loop depth only, for loop.c's hoisting thresholds
+                    // do/while(0) nest: loop depth only, for loop.c's hoisting thresholds; needed for the byte match
                     if (w & 0x1000) {
-                        do { do { do { do { do { do { do { do { camL = (void *)0x1F800080; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+                        do { do { camL = (void *)0x1F800080; } while (0); } while (0);
                     } else {
-                        do { do { do { do { do { do { do { do { camL = D_800E7DC0_projVerts; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+                        camL = D_800E7DC0_projVerts;
                     }
                     gte_stlvnl(&sc->p);
                     { s32 z;
@@ -325,8 +325,7 @@ void RoomModels_Draw_80016F54(void) {
         case 16:
             pv = &sc->v;
             do { s32 *gp0;
-                // do/while(0) nest: loop depth only, for loop.c's hoisting thresholds
-                do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { ((u32 *)&sc->v)[1] = *(u32 *)&D_800B4E24_roomModels[i].posZ; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+                ((u32 *)&sc->v)[1] = *(u32 *)&D_800B4E24_roomModels[i].posZ;
                 gp0 = (s32 *)&D_800EC410_game.frame;
                 *(u32 *)&sc->v.vx = *(u32 *)&D_800B4E24_roomModels[i].posX;
                 gte_ldv0(pv);

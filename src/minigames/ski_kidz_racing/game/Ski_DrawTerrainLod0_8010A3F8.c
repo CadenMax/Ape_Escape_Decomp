@@ -152,10 +152,10 @@ void Ski_DrawTerrainLod0_8010A3F8(s16 x, s16 y, s16 left, s16 right, s16 top, s1
     t = D_800BCE6C_curOt + 0x1004;
     j = 0;
     do {
-        i = 0;
         row0 = D_801458C0_terrainShades[(y + j + 0x80) & 0xFF];
         row1 = D_801458C0_terrainShades[(y + j + 0x81) & 0xFF];
         row2 = D_801458C0_terrainShades[(y + j + 0x82) & 0xFF];
+        i = 0;
         do {
             if (!(e[0].flag & e[1].flag & e[5].flag & e[6].flag)) {
                 xi = x + i + 0x80;
@@ -281,7 +281,7 @@ void Ski_DrawTerrainLod0_8010A3F8(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 func_80127F58(t - e[1].z * 4, pt);
             }
             e += 2;
-            do { i += 4; } while (0);
+            i += 4;
         } while (i < 8);
     }
     if (left > 0 || right > 0) {

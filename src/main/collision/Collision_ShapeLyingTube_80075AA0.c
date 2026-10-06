@@ -91,6 +91,7 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     }
     if (*r0 < 0) {
         if (*r1 > 0) {
+            // do/while(0): its loop weighting tips the register allocation (shape/push/r0 get s8/s7/s4); needed for the byte match
             do {
             push[3] = cyl->y + *r0 - (D_800B2194_collisionPos[1] - shape->height);
             push[4] = *r0;

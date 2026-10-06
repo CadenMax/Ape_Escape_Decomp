@@ -1,13 +1,13 @@
 #include "ctx.h"
 
 typedef struct {
-    volatile u16 moveDiffX;             // 0x00 moveDiff.vx
-    volatile u16 pad1;
-    volatile u16 moveDiffZ;             // 0x04 moveDiff.vz
-    volatile u16 pad2;
-    volatile u16 newDirX;               // 0x08 newDir.vx
-    volatile u16 newDirY;               // 0x0A newDir.vy (cleared)
-    volatile u16 newDirZ;               // 0x0C newDir.vz
+    u16 moveDiffX;             // 0x00 moveDiff.vx
+    u16 pad1;
+    u16 moveDiffZ;             // 0x04 moveDiff.vz
+    u16 pad2;
+    u16 newDirX;               // 0x08 newDir.vx
+    u16 newDirY;               // 0x0A newDir.vy (cleared)
+    u16 newDirZ;               // 0x0C newDir.vz
 } ScratchXZ;
 
 // Player action 10: scratch 0x1F800008 = -(scratch 0x1F800000) (reverses the blocked-movement vector). Walk/run -> 0x26 on cond 21.

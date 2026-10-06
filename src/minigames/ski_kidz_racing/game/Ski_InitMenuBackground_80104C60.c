@@ -137,14 +137,15 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     if ((D_800BCED4_options & 0x4000) && !(D_800BCEC0_raceFlags & 0x400)) {
         theme += 2;
         r.x = 0x1A0;
-    } else {
-        r.x = 0x190;
-    }
-    do {
         r.y = 0x1E3;
         r.w = 0x10;
         r.h = 1;
-    } while (0);
+    } else {
+        r.x = 0x190;
+        r.y = 0x1E3;
+        r.w = 0x10;
+        r.h = 1;
+    }
     func_80125560(&r, 0x230, 0x1E3);
     func_801251F4(0);
     for (i = 0; i < 5; i++) {

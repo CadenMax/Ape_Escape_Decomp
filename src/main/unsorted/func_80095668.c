@@ -11,6 +11,7 @@ typedef struct {
 extern StructEC2A0 D_800EC2A0;
 
 s32 func_80095668(void) {
+    // register bindings: base in a0, value in v1 (plain locals swap them); needed for the byte match
     register StructEC2A0 *p asm("a0");
     register u32 val asm("v1");
     func_8007B3D4(0xB);

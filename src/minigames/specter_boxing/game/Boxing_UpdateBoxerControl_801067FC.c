@@ -106,6 +106,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         if (abs(y2) < abs(t)) {
             y2 = t;
         }
+        // four nested do/while (0): extra loop depth raises i's register priority (a2 vs t0); needed for the byte match
         do { do { do { do { i += 2; } while (0); } while (0); } while (0); } while (0);
     } while (i < 8);
     o->stickHistoryIndex = (o->stickHistoryIndex + 1) & 7;

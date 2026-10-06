@@ -185,20 +185,23 @@ void DashHoop_Update_800987C0(void) {
         o = D_800F51E0_gadgets.u.dashHoop.hoops[0];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            do { p->velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; p->velZ -= t << 5; }
+            p->velX -= o->unk18 << 5;
+            p->velZ -= o->unk1C << 5;
+            D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
         o = D_800F51E0_gadgets.u.dashHoop.hoops[1];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
+            D_800EC2A0_player.velX -= o->unk18 << 5;
+            D_800EC2A0_player.velZ -= o->unk1C << 5;
+            D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
         o = D_800F51E0_gadgets.u.dashHoop.hoops[2];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            do { D_800EC2A0_player.velX -= o->unk18 << 5; } while (0);
-            { s32 u = D_800F51E0_gadgets.u.dashHoop.charge; s32 t = o->unk1C; D_800F51E0_gadgets.u.dashHoop.charge = u - 0x3C; D_800EC2A0_player.velZ -= t << 5; }
+            D_800EC2A0_player.velX -= o->unk18 << 5;
+            D_800EC2A0_player.velZ -= o->unk1C << 5;
+            D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
         if (flag) {
             D_800EC2A0_player.velY += -0x8000;

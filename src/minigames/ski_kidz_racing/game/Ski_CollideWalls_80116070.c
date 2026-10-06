@@ -37,6 +37,7 @@ s16 Ski_CollideWalls_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
         o = b[1];
         n = 0;
         b += o / 4;
+        // empty do/while(0): keeps the cell reload after the table offset add; needed for the byte match
         do {} while (0);
         p = (u16 *)&b[0x1001] + b[cell + 1];
         count = *p++;

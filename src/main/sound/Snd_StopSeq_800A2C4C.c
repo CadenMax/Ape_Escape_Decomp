@@ -34,6 +34,7 @@ void Snd_StopSeq_800A2C4C(s16 ch, s16 mode) {
     case 1:
         flag = 1;
     case 0:
+        // do/while(0): loop-depth weight gives p s1 ahead of i; needed for the byte match
         do {
             p->pos = 0x110;
             p->playing = 0;

@@ -118,11 +118,9 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
             continue;
 
         }
-        do {
         dst->t[0] += sv.vx;
         dst->t[1] += sv.vy;
         dst->t[2] += sv.vz;
-        } while (0);
     }
     dst = &o->bones[i];
     src = &o->bones[D_8012CDA8_boneParents[i]];

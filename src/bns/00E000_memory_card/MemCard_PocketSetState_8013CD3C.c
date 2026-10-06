@@ -89,7 +89,17 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
         p[6] = q[6];
         break;
     case 29:
-if (arg1 == 0) { q = D_800E1A50; D_8013F614_counts[6] = q[6]; D_8013F614_counts[7] = q[0]; D_8013F614_counts[8] = q[4]; D_8013F614_counts[9] = q[3]; D_8013F614_counts[10] = q[2]; D_8013F614_counts[11] = q[1]; D_8013F2B8_transferRow = 0; } break;
+        if (arg1 == 0) {
+            q = D_800E1A50;
+            D_8013F614_counts[6] = q[6];
+            D_8013F614_counts[7] = q[0];
+            D_8013F614_counts[8] = q[4];
+            D_8013F614_counts[9] = q[3];
+            D_8013F614_counts[10] = q[2];
+            D_8013F614_counts[11] = q[1];
+            D_8013F2B8_transferRow = 0;
+        }
+        break;
     case 34:
         D_8013F2C4_countAnimFrame = 0;
         if (D_8013F2B8_transferRow != 0) {
@@ -101,11 +111,9 @@ if (arg1 == 0) { q = D_800E1A50; D_8013F614_counts[6] = q[6]; D_8013F614_counts[
         }
         u = D_800E394C_cardPocketImage;
         p = u->counts;
-        do {
         for (i = 0; i < 7; i++) {
             D_800E1A50[i] = p[i];
         }
-        } while (0);
         break;
     case 24:
     case 31:

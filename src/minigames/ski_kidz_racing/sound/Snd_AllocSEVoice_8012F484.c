@@ -59,15 +59,16 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
         goto end;
     }
     for (i = 0; i < 0x18; i++) {
+        // volatile: makes the +1 below reload allocCursor instead of reusing the compared value; needed for the byte match
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
-            idx = *(volatile u8 *)&g->allocCursor + 1;
+            idx = g->allocCursor + 1;
         } else {
             idx = 0;
         }
         g->allocCursor = idx;
         if (D_8017DB30_sndVoices[g->allocCursor].active == 0) {
-            arg0 = *(volatile u8 *)&g->allocCursor;
             g->seVoices++;
+            arg0 = g->allocCursor;
             goto end;
         }
     }

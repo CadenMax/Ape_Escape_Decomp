@@ -140,6 +140,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 16:
             a = (*pc++ << 12) / 360;
             n = *pc;
+            // volatile: schedules the o->aim load ahead of the *pc load; needed for the byte match
             Camera_GetAimPoint_8004B914(o, *(volatile u8 *)&o->aim, &p20);
             Camera_GetAimDir_8004B8A0(o, o->aim, &p28);
             pc++;
@@ -159,6 +160,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 17:
             a = (*pc++ << 12) / 360;
             n = *pc;
+            // volatile: schedules the o->aim load ahead of the *pc load; needed for the byte match
             Camera_GetAimPoint_8004B914(o, *(volatile u8 *)&o->aim, &p30);
             pc++;
             if (o->aim == 0) {

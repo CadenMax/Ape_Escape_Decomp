@@ -237,6 +237,7 @@ void Player_Update_800607E0(void) {
                     D_800B4E30_idleAnim->file = (s32)h;
                     Cd_FilePos_80012C0C(&s38, 0x13);
                     base = func_80025D84(&s38);
+                    // do/while(0): sched1 barrier, keeps the k * 20 offset computed ahead of the lastIdleAnim test; needed for the byte match
                     do {} while (0);
                     k = D_800EC410_game.frame & 7;
                     if (D_800EC410_game.lastIdleAnim == k) {
@@ -436,6 +437,7 @@ void Player_Update_800607E0(void) {
     if (D_800EC2A0_player.prevVelY - D_800EC2A0_player.moveY >= 8 && D_800EC2A0_player.moveY < 0) {
         D_800EC2A0_player.moveY = D_800EC2A0_player.prevVelY - 7;
     }
+    // do/while(0) around the flags tests: loop notes change instruction scheduling below; needed for the byte match
     do {
     if (D_800EC2A0_player.flags & 8) {
         goto L610D8;

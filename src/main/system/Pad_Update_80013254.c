@@ -345,6 +345,7 @@ void Pad_Update_80013254(s32 mode) {
             D_800E53E0_pad.rightSide = -D_800E53E0_pad.rightDir.vx;
             D_800E53E0_pad.rightFwd = D_800E53E0_pad.rightDir.vz;
         chain:
+            // do/while(0): keeps each dirN store computing its own cur * 2 (no shared CSE); needed for the byte match
             do {
             if (D_800E53E0_pad.rightFwd > 2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir2;
             if (D_800E53E0_pad.rightSide < -2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir4;

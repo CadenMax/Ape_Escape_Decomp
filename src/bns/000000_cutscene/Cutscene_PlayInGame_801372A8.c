@@ -133,6 +133,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     }
     Cutscene_StreamStart_8013644C(func_80025C80(func_80025D84(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
     if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
+        // two nested do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }

@@ -94,10 +94,12 @@ typedef struct { u32 w; } CW;
 #define COL(i) (*(u32 *)&s->cols[i])
 #define Q ((GQuad *)0x1F80033C)
 #define PG ((PolyGT4 *)prim)
-// volatile s16 read: combine leaves it as lhu + sll/sra instead of folding it into an lh
+// volatile s16 read: combine leaves it as lhu + sll/sra instead of folding it into an lh;
+// needed for the byte match
 #define VH(x) (*(volatile s16 *)&(x))
 // three SZ halfwords 8 bytes apart, read by ld_svzyx_m as vz, vy, vx (an asm read: cse can't
-// fold the later >> 2 into the sign extension, and reorg won't pull the q constant past it)
+// fold the later >> 2 into the sign extension, and reorg won't pull the q constant past it);
+// needed for the byte match
 typedef struct {
     s16 vz;
     s16 pad0[3];
@@ -111,10 +113,9 @@ void func_80044F14(s32 mask) {
     s32 m;
 
     {
-        // u8: m = t is then a zero-extension, not a plain copy, so cse keeps t and m apart
+        // u8: m = t is then a zero-extension, not a plain copy, so cse keeps t and m apart;
+        // needed for the byte match
         u8 t = (s->d0 >> 31) & 2;
-        // the d1 load stays below the d0 arithmetic
-        do {} while (0);
         m = t;
         if (s->d1 > 0) {
             m = (t | 1) & mask;
@@ -272,7 +273,8 @@ void func_80044F14(s32 mask) {
                 gte_lddp_n(z);
                 gte_dpcs();
                 gte_strgbn_mm(22, &PG->rgb3);
-                // the original assembler left the jump's delay slot empty here
+                // the original assembler left the jump's delay slot empty here; the fence
+                // stops gas filling it, needed for the byte match
                 gas_fence();
             } else {
                 u32 i0, i1;
@@ -439,7 +441,6 @@ void func_80044F14(s32 mask) {
                 idx = (z2 < idx) ? idx >> 2 : z2 >> 2;
             }
             {
-
                 a = s->v[0].sxy.w;
                 c = s->v[2].sxy.w;
                 b = s->v[1].sxy.w;
@@ -493,20 +494,19 @@ void func_80044F14(s32 mask) {
             qx = sx / n;
             {
                 u8 *p = prim;
-                GQuad *qq = q;
                 qy = sy / n;
                 lvl = 1;
-                qq->v[1].z.f.z = n / 2;
-                qq->code = 0x3C;
+                q->v[1].z.f.z = n / 2;
+                q->code = 0x3C;
                 s->depth = lvl;
                 {
                     u32 *o = s->ot + idx;
-                    qq->t0 = (s->clut << 16) | s->uv[0];
-                    qq->t1 = (s->tpage << 16) | (((s->uv[0] & 0xFEFE) >> 1) + ((s->uv[1] & 0xFEFE) >> 1));
-                    qq->t23 = (s->uv[1] << 16) | s->uv[2];
-                    qq->v[1].sxy.d.x = qx;
-                    qq->v[1].sxy.d.y = qy;
-                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, qq, lvl);
+                    q->t0 = (s->clut << 16) | s->uv[0];
+                    q->t1 = (s->tpage << 16) | (((s->uv[0] & 0xFEFE) >> 1) + ((s->uv[1] & 0xFEFE) >> 1));
+                    q->t23 = (s->uv[1] << 16) | s->uv[2];
+                    q->v[1].sxy.d.x = qx;
+                    q->v[1].sxy.d.y = qy;
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
                 }
             }
             return;
@@ -633,20 +633,19 @@ void func_80044F14(s32 mask) {
             qx = sx / n;
             {
                 u8 *p = prim;
-                GQuad *qq = q;
                 qy = sy / n;
                 lvl = 1;
-                qq->v[1].z.f.z = n / 2;
-                qq->code = 0x3C;
+                q->v[1].z.f.z = n / 2;
+                q->code = 0x3C;
                 s->depth = lvl;
                 {
                     u32 *o = s->ot + idx;
-                    qq->t0 = (s->clut << 16) | s->uv[1];
-                    qq->t1 = (s->tpage << 16) | (((s->uv[1] & 0xFEFE) >> 1) + ((s->uv[3] & 0xFEFE) >> 1));
-                    qq->t23 = (s->uv[3] << 16) | s->uv[2];
-                    qq->v[1].sxy.d.x = qx;
-                    qq->v[1].sxy.d.y = qy;
-                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, qq, lvl);
+                    q->t0 = (s->clut << 16) | s->uv[1];
+                    q->t1 = (s->tpage << 16) | (((s->uv[1] & 0xFEFE) >> 1) + ((s->uv[3] & 0xFEFE) >> 1));
+                    q->t23 = (s->uv[3] << 16) | s->uv[2];
+                    q->v[1].sxy.d.x = qx;
+                    q->v[1].sxy.d.y = qy;
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
                 }
             }
             return;
