@@ -115,7 +115,8 @@ typedef struct Zako {
             u32 hasColl : 1;    // bit 14: has a body collider
             u32 b15 : 1;
             u32 b16 : 1;
-            u32 touchLatch : 1; // bit 17: Spike was touching it last frame
+            u32 attackLatch : 1; // bit 17: contact kind 0xB (hit by an attack shape) was seen last frame; touching Spike
+                                //         (kind 6) does not set it (runtime evidence/exp-zako-attacklatch.json)
             u32 noFallKill : 1; // bit 18: exempt from the fell-below-home kill (homeY + 0x800) in Zako_UpdateAll, its only reader;
                                 //         set by Zako_InitGenerator for types 0x6F, 0x23, 0x57, 0x2E, 0x40, 0x45, 0x3D, 0x1A. Runtime: held
                                 //         0x900 below home, a type-3 enemy died at once without it and survived with it
