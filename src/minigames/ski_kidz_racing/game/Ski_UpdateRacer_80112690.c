@@ -50,9 +50,12 @@ extern s16 D_80140364_activePad;
 extern s16 D_80140374;
 extern s16 D_80140380_player1Char;
 extern u16 D_801403B6_sameCharMode;
-extern s16 D_801403D6;
+extern s16 D_801403D6_replayLength;
 extern s16 D_801403E2_raceFrame;
-extern s16 D_801403E4;
+// Input replay: during a race (raceFlags 0x40, not split screen or time trial) each update appends the stick sample to
+// the buffer and both count up together (PCSX-Redux: +1 per frame in a deciding race); under 0x10 (the replay, which
+// shows the developers' blinking "REPLAY") the samples are read back while replayFrame < replayLength.
+extern s16 D_801403E4_replayFrame;
 extern u16 D_801403F0_leftStickX[2];
 extern u16 D_801403F4_leftStickY[2];
 extern u16 D_801403F8_raceFlags;
@@ -208,19 +211,19 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             sy = -D_801403F4_leftStickY[p];
             rx = -D_80140404_rightStickX[p];
             ry = -D_80140408_rightStickY[p];
-            if (!(D_801403F8_raceFlags & 0x480) && D_801403E4 < 0x2C00) {
-                { s32 i = D_801403E4 * 4; D_80140348_ot2Alloc[i] = sx; }
-                D_80140348_ot2Alloc[D_801403E4 * 4 + 1] = sy;
-                D_80140348_ot2Alloc[D_801403E4 * 4 + 2] = rx;
-                D_80140348_ot2Alloc[D_801403E4 * 4 + 3] = ry;
-                D_801403D6 = ++D_801403E4;
+            if (!(D_801403F8_raceFlags & 0x480) && D_801403E4_replayFrame < 0x2C00) {
+                { s32 i = D_801403E4_replayFrame * 4; D_80140348_ot2Alloc[i] = sx; }
+                D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 1] = sy;
+                D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 2] = rx;
+                D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 3] = ry;
+                D_801403D6_replayLength = ++D_801403E4_replayFrame;
             }
-        } else if (D_801403E4 < D_801403D6) {
-            { s32 i = D_801403E4 * 4; sx = (s8)D_80140348_ot2Alloc[i]; }
-            sy = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 1];
-            rx = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 2];
-            ry = (s8)D_80140348_ot2Alloc[D_801403E4 * 4 + 3];
-            D_801403E4++;
+        } else if (D_801403E4_replayFrame < D_801403D6_replayLength) {
+            { s32 i = D_801403E4_replayFrame * 4; sx = (s8)D_80140348_ot2Alloc[i]; }
+            sy = (s8)D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 1];
+            rx = (s8)D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 2];
+            ry = (s8)D_80140348_ot2Alloc[D_801403E4_replayFrame * 4 + 3];
+            D_801403E4_replayFrame++;
         } else {
             sx = sy = rx = ry = 0;
         }

@@ -18,8 +18,8 @@ extern s16 D_801403B6_sameCharMode;
 extern s16 D_80140380_player1Char;
 extern s16 D_801403A0_player2Char;
 extern s16 D_80140378_racerCount;
-extern s16 D_801403E4;
-extern s16 D_801403D6;
+extern s16 D_801403E4_replayFrame;
+extern s16 D_801403D6_replayLength;
 extern SkiRacer D_80141E30_racers[];
 extern void *D_80173D88_racerPoses[];
 extern u8 D_8016F7C8_racerPoseBufs[][0x58];
@@ -119,9 +119,9 @@ void Ski_InitRacers_80111CC4(void) {
     for (i = D_80140378_racerCount; i < 5; i++) {
         D_80141E30_racers[D_80179D58_gridOrder[i]].lap = -2;
     }
-    D_801403E4 = 0;
+    D_801403E4_replayFrame = 0;
     if (D_801404DE_hasReplay == 0) {
-        D_801403D6 = 0;
+        D_801403D6_replayLength = 0;
     }
     Ski_InitCpuThinkOrder_8010E91C();
 }
