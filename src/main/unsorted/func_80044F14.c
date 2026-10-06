@@ -653,7 +653,7 @@ void func_80044F14(s32 mask) {
     }
     }
     // Never runs ((u16)mask >> 16 is 0) and is deleted, but the second assignment of s keeps s
-    // from being treated as the constant 0x1F800000 (same trick as func_80043AAC): with s known
+    // from being treated as the constant 0x1F800000 (same trick as RoomGrid_Draw_80043AAC): with s known
     // the s16 scratch reads stay lhu/sll/sra and the colour addresses flip their addu operands.
     if ((u16)mask >> 16) {
         s = (Scratch *)mask;

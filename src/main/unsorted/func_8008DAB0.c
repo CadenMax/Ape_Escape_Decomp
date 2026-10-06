@@ -34,7 +34,7 @@ extern Struct800DF8D0 D_800DF8D0_textPos;
 extern Glyph D_800B37F8[];
 extern Glyph D_800B3860;
 extern Glyph D_800B3880;
-extern u8 D_800B3700[];
+extern u8 D_800B3700_textWidths[];
 
 void func_8008DAB0(u16 ch, s32 pal) {
     Prim *p;
@@ -122,13 +122,13 @@ void func_8008DAB0(u16 ch, s32 pal) {
             p->mode = 0xE1000257;
             p->code = 0x67000000;
             p->xy = (y << 16) | ((x + i) & 0xFFFF);
-            p->wh = D_800B3700[ch] | 0x100000;
+            p->wh = D_800B3700_textWidths[ch] | 0x100000;
             p->uvclut = ((ch << 8) & 0x7000) | ((ch % 16) << 4) | ((((pal + (ch >> 7)) << 6) | 0x1C) << 16);
             p->addr = ot->addr;
             ot->addr = (u32)p;
             p++;
         }
-        x += D_800B3700[ch];
+        x += D_800B3700_textWidths[ch];
         if (ch != 0xCC && ch != 0xCE) {
             x++;
         }

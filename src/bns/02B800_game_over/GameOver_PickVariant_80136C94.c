@@ -1,6 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-typedef struct { u16 a,xaTrack; s16 startDelay,d; u16 modelFile,f; } Entry; // file id (0x45-0x49) of the model file loaded to 0x80154000 (load list D_80136E34 entry 1) and bound by GameOver_LoadModels_80136780
+typedef struct { u16 a,xaTrack; s16 startDelay,d; u16 modelFile,f; } Entry; // file id (0x45-0x49) of the model file loaded to 0x80154000 (load list D_80136E34_loadList entry 1) and bound by GameOver_LoadModels_80136780
 typedef struct { char pad[0x48]; s32 variantIndex,xaTrack,d,startDelay; } State; // frames before the character appears
 extern Game D_800EC410_game;
 extern State D_80137010_camera;

@@ -71,12 +71,12 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // per level; pairs[k].unk1 below is level k's first room.
 
 // Per-frame input and state step of the level select, called by the module's
-// main loop (func_8013606C, still asm). Returns 0 to keep running, or a negative
-// code that func_8013606C turns into the next game mode.
+// main loop (LevelSelect_Main_8013606C). Returns 0 to keep running, or a negative
+// code that LevelSelect_Main_8013606C turns into the next game mode.
 //
 // D_80139BBC_menuState:
 //   0  debug era picker: "SELECT MENU" and the 11 era codes printed in a 3x4
-//      grid; d-pad moves, Start picks, L2+R2 exits (-1). func_8013606C starts
+//      grid; d-pad moves, Start picks, L2+R2 exits (-1). LevelSelect_Main_8013606C starts
 //      in state 3, so this looks unreachable in normal play.
 //   1  waits on main's Load_Poll_800116C0, then returns -2.
 //   3  the level select: draws the era title, then Triangle/Square back out
@@ -88,7 +88,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548_padRepeat is the newly-pressed mask.
 // Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
 // 1 = back, 0xB = era change. D_80139BB8_slidePhase / D_80139BB4_slideX drive the sideways
-// slide when the era changes (func_8013606C animates it).
+// slide when the era changes (LevelSelect_Main_8013606C animates it).
 s32 LevelSelect_Update_8013792C(void) {
     u32 pad;
     s32 i;
@@ -235,7 +235,7 @@ draw:
             }
             Sound_StopAndUnload_800870A8(1);
             Sound_PlaySE_800878D0(3);
-            // remembered cursor: func_8013606C restores it from the same
+            // remembered cursor: LevelSelect_Main_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
             D_800EC410_game.selEra = D_80139BA4_selEra;
             D_800EC410_game.selLevel = D_80139BAC_selLevel;

@@ -13,7 +13,7 @@ extern void func_80028370(int);
 extern void func_80028870(Rect *, int, int, int);
 extern void func_800286EC(int);
 
-// Run first by func_8013606C: ResetGraph(1), clear VRAM (0,0)-(384,512) to
+// Run first by LevelSelect_Main_8013606C: ResetGraph(1), clear VRAM (0,0)-(384,512) to
 // black with ClearImage, then DrawSync(0). (SDK names from psyq_names.json.)
 int LevelSelect_ClearScreen_80136000(void)
 {
