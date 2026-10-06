@@ -20,7 +20,7 @@ typedef struct {
     s32 opz;
     s32 opz2;
     u8 w0[4];
-    u16 idx[4];
+    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 mode;
     u16 tpage;
@@ -105,14 +105,12 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
         gte_stopz(&s->opz2);
-        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
-        i1 = (s16)*(volatile u16 *)&s->idx[1];
-        i0 = (s16)*(volatile u16 *)&s->idx[0];
+        i1 = (s16)s->idx[1];
+        i0 = (s16)s->idx[0];
         gte_ldsz0_m(&v[i0].sz);
         gte_ldsz1_m(&v[i1].sz);
-        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
-        i1 = (s16)*(volatile u16 *)&s->idx[3];
-        i0 = (s16)*(volatile u16 *)&s->idx[2];
+        i1 = (s16)s->idx[3];
+        i0 = (s16)s->idx[2];
         gte_ldsz2_m(&v[i0].sz);
         gte_ldsz3_m(&v[i1].sz);
         gte_avsz4();

@@ -35,7 +35,7 @@ typedef struct {
     s32 opz;
     u8 pad3E4[4];
     u8 w0[4];
-    u16 idx[4];
+    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
 } Scratch;
 
@@ -113,10 +113,9 @@ loop:
         if (mx < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
         t = mx; // dead: keeps mx canonical over mn in cse
-        // volatile: forces a fresh lhu of idx with a separate sign extension; needed for the byte match
-        i0 = (s16)*(volatile u16 *)&s->idx[0];
-        i1 = (s16)*(volatile u16 *)&s->idx[1];
-        i2 = (s16)*(volatile u16 *)&s->idx[2];
+        i0 = (s16)s->idx[0];
+        i1 = (s16)s->idx[1];
+        i2 = (s16)s->idx[2];
         gte_ldsz1_m(&v[i0].sz);
         gte_ldsz2_m(&v[i1].sz);
         gte_ldsz3_m(&v[i2].sz);

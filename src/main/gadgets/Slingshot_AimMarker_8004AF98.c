@@ -251,12 +251,11 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
       u32 *ot;
       s32 idx;
       u16 ux;
-      // volatile: keeps the lhu + sign-extend pair instead of a single lh
-      ux = *(volatile u16 *)&out.s.vx;
+      ux = out.s.vx;
       sy = out.s.vy << 16;
-      sx = (s16)ux;
       idx = D_800EC410_game.index;
       pp[3] = 3;
+      sx = (s16)ux;
       ((LineF2 *) pp)->code = 0x43010101;
       ((LineF2 *) pp)->xy0 = sy | ((sx - 7) & 0xFFFF);
       ((LineF2 *) pp)->xy1 = sy | ((sx + 7) & 0xFFFF);

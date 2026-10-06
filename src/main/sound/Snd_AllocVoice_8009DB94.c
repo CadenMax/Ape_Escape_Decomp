@@ -15,9 +15,9 @@ u8 Snd_AllocVoice_8009DB94(void) {
     g = &D_800F7680_sndCtl;
     i = 0;
     do {
-        // volatile reads: force allocCursor to be reloaded for the increment; needed for the byte match
+        // volatile: makes the +1 below reload allocCursor instead of reusing the compared value; needed for the byte match
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
-            idx = *(volatile u8 *)&g->allocCursor + 1;
+            idx = g->allocCursor + 1;
         } else {
             idx = 0;
         }

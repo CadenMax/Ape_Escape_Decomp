@@ -41,7 +41,7 @@ typedef struct {
     s32 opz;
     s32 opz2;
     u8 w0[4];
-    u16 idx[4];
+    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
     u8 clip;
     u16 tpage;
@@ -144,13 +144,12 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, Vert *v) {
         s->tpage = r1;
         }
         gte_stopz_m(&s->opz2);
-        // volatile idx reads (here and below): lhu + sll/sra sign-extend instead of a plain lh; needed for the byte match
-        i1 = (s16)*(volatile u16 *)&s->idx[1];
-        i0 = (s16)*(volatile u16 *)&s->idx[0];
+        i1 = (s16)s->idx[1];
+        i0 = (s16)s->idx[0];
         gte_ldsz0_m(&v[i0].z.sz);
         gte_ldsz1_m(&v[i1].z.sz);
-        i1 = (s16)*(volatile u16 *)&s->idx[3];
-        i0 = (s16)*(volatile u16 *)&s->idx[2];
+        i1 = (s16)s->idx[3];
+        i0 = (s16)s->idx[2];
         gte_ldsz2_m(&v[i0].z.sz);
         gte_ldsz3_m(&v[i1].z.sz);
         gte_avsz4();
@@ -371,10 +370,10 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                     WK->col[0] = ca;
                     ca = *(u32 *)((k0 << 2) + (u32)s);
                     WK->col[1] = cb;
-                    i0 = (s16)*(volatile u16 *)&s->idx[0];
+                    i0 = (s16)s->idx[0];
                     cb = *(u32 *)((k1 << 2) + (u32)s);
                     za = v[i0].z.h.z;
-                    i1 = (s16)*(volatile u16 *)&s->idx[1];
+                    i1 = (s16)s->idx[1];
                     WK->v[0].zz.f.z = za;
                     {
                         u32 q2, q3, q0, q1;
