@@ -118,7 +118,9 @@ static inline void rumble_small(SkiRacer *o, s16 pad, s16 v) {
     }
 }
 
-void func_80112690(SkiRacer *o, s16 id) {
+// One racer's update (physics, walls, gates and laps, sounds), run for each of the five racers by
+// Ski_UpdateRacers_80115C48 every update (PCSX-Redux: 5 calls per update, a0 = D_80141E30_racers + id * 0x80).
+void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 out[4];
     s16 two;
     s16 sx;

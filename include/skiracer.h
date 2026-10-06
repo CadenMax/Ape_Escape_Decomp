@@ -4,28 +4,28 @@
 // MINI1 (the ski minigame): the racers. D_80141E30_racers holds 5 of them, 0x80
 // bytes each, indexed by racer id (grid order D_80179D58_gridOrder, ranking
 // D_80179D38_rankOrder). Ski_InitRacers_80111CC4 places them,
-// Ski_ResetRacer_80111B78 clears them, func_80112690 runs one per
+// Ski_ResetRacer_80111B78 clears them, Ski_UpdateRacer_80112690 runs one per
 // frame from Ski_UpdateRacers_80115C48, Ski_CpuSteer_8010EA44 steers the CPU
 // ones, Ski_CollideRacers_801167E8 bumps them apart and
 // Ski_CompareRacers_80101F3C ranks them. Every 32-bit slot below 0x20 and at
 // 0x38/0x3C is an s32, every other slot up to 0x74 an s16 (from the load and
-// store widths in func_80112690). Evidence: docs/ski.md.
+// store widths in Ski_UpdateRacer_80112690). Evidence: docs/ski.md.
 
 // A loop-sound listener entry, 0x1C bytes (D_80141D80_listeners, counted by
 // D_800BCE74_listenerCount). Each racer points at one or two of them
 // (Ski_AssignListeners_80112214).
 typedef struct SkiListener {
     s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (func_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
-    s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (func_80112690); -1 at reset
+    s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (Ski_UpdateRacer_80112690); -1 at reset
     s16 panAngle;           // 0x08 Atan2 of the camera-relative position (func_8011028C), used as the L/R volume split; 0 at reset
-    s16 unkA;                   // 0x0A probably a skid level: eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (func_80112690)
+    s16 unkA;                   // 0x0A probably a skid level: eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (Ski_UpdateRacer_80112690)
     s16 mixDist;            // 0x0C (camDist >> 6) - 8, 0 out of range; Ski_MixLoopSE_80112454 takes the 4 smallest non-zero entries
     s16 voice0VolL;         // 0x0E first loop voice: volume scales, left / right (Snd_SetSEVolScale_80134D18); unkA times the pan split
     s16 voice0VolR;         // 0x10
     s16 voice0Pitch;        // 0x12 first loop voice: pitch scale, 0x3E00 - ((unkA - 0xC0) << 5)
     s16 voice1VolL;         // 0x14 second loop voice: volume scales, left / right; (push0 + push1) times the pan split
     s16 voice1VolR;         // 0x16
-    s16 voice1Pitch;        // 0x18 second loop voice: pitch scale, (prevCamDist - camDist) + unk30 * 2 + 0xE00 (func_80112690), cap 0x2000
+    s16 voice1Pitch;        // 0x18 second loop voice: pitch scale, (prevCamDist - camDist) + unk30 * 2 + 0xE00 (Ski_UpdateRacer_80112690), cap 0x2000
     u8 pad1A[2];
 } SkiListener;
 
