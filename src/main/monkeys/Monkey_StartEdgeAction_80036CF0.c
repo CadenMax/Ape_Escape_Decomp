@@ -73,7 +73,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
                 if (rnd < 10 &&
                     (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 1) ||
                      !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 1)) &&
-                    (u32)(D_800B4DC8_curMonkey->destDist2 - 300) < 501) {
+                    (u32)(D_800B4DC8_curMonkey->destDist3D - 300) < 501) {
                     Monkey_StartJump_80035A9C();
                 } else {
                     ret = 0;

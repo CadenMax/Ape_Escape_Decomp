@@ -112,8 +112,8 @@ typedef struct Monkey {
     u8 nodeBlocked[50];     // 0x1DA per neighbour node
     s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8_monkeyTarget)
     s32 playerDist;         // 0x210 distance to Spike
-    s32 destDist;               // 0x214 XZ distance to dest
-    s32 destDist2;              // 0x218 3D distance to dest
+    s32 destDist;               // 0x214 XZ distance to dest (runtime evidence/exp-monkey-destdist.json)
+    s32 destDist3D;             // 0x218 3D distance to dest (Vec_Distance), next to the XZ destDist (runtime evidence/exp-monkey-destdist.json)
     s32 targetAngle;        // 0x21C angle from facing to the target
     s16 speed;                  // 0x220 current move speed (200 at spawn; 50 while jumping); arrival radius
     s8 shotsLeft;               // 0x222 attack repeats left (slot count x MON PRM count); the attack action ends at <= 0

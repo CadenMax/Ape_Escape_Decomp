@@ -47,5 +47,5 @@ void Monkey_UpdateDest_80035494(void) {
         }
     }
     D_800B4DC8_curMonkey->destDist = Vec_DistanceXZV_8003475C(&pos, &D_800B4DC8_curMonkey->dest);
-    D_800B4DC8_curMonkey->destDist2 = Vec_Distance_800346A4(&pos, &D_800B4DC8_curMonkey->dest);
+    D_800B4DC8_curMonkey->destDist3D = Vec_Distance_800346A4(&pos, &D_800B4DC8_curMonkey->dest);
 }

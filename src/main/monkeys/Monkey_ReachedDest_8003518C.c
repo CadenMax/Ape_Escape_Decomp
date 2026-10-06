@@ -22,7 +22,7 @@ s32 Monkey_ReachedDest_8003518C(void) {
     }
     ret = 0;
     if (D_800B4DC8_curMonkey->edgeFlags & 2) {
-        if (D_800B4DC8_curMonkey->destDist2 < x) {
+        if (D_800B4DC8_curMonkey->destDist3D < x) {
             goto one;
         }
     } else if (D_800B4DC8_curMonkey->destDist < x) {
