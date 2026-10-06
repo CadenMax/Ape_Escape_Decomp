@@ -108,8 +108,10 @@ typedef struct Monkey {
     s16 animSpan;           // 0x170
     s16 animOfs;            // 0x172
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
-    s16 nodeScore[50];      // 0x176 per neighbour node
-    u8 nodeBlocked[50];     // 0x1DA per neighbour node
+    s16 linkTargetDot[50];  // 0x176 per link slot i of the current node (i < openLinkCount): XZ dot(to target, to link i)
+                            //       (Monkey_ScoreLinks); not per node id: rooms have up to ~200 nodes (Fossil Field goal node 197,
+                            //       runtime evidence/exp-monkey-goal-groups.json)
+    u8 linkBlocked[50];     // 0x1DA per link slot: 1 when link i fails Monkey_CanTakeLink (Monkey_MarkBlockedLinks)
     s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8_monkeyTarget)
     s32 playerDist;         // 0x210 distance to Spike
     s32 destDist;               // 0x214 XZ distance to dest (runtime evidence/exp-monkey-destdist.json)

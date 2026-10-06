@@ -43,6 +43,6 @@ void Monkey_ScoreLinks_8003AC74(s16 node) {
         toLink.x = pos.x - D_800B4DC8_curMonkey->posX;
         toLink.y = pos.y - D_800B4DC8_curMonkey->posY;
         toLink.z = pos.z - D_800B4DC8_curMonkey->posZ;
-        D_800B4DC8_curMonkey->nodeScore[i] = Vec_DotXZ_800348EC(&toTarget, &toLink);
+        D_800B4DC8_curMonkey->linkTargetDot[i] = Vec_DotXZ_800348EC(&toTarget, &toLink);
     }
 }

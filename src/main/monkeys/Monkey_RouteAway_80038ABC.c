@@ -30,7 +30,7 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
     if (D_800B4DC8_curMonkey->alerted == 0) {
         for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
             link = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
-            if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] != 1) {
+            if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->linkBlocked[i] != 1) {
                 goto pick1;
             }
         }
@@ -52,10 +52,10 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
     bestNode = -1;
     for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
         link = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
-        if (link == D_800B4DC8_curMonkey->avoidNode || D_800B4DC8_curMonkey->nodeBlocked[i] == 1) {
+        if (link == D_800B4DC8_curMonkey->avoidNode || D_800B4DC8_curMonkey->linkBlocked[i] == 1) {
             continue;
         }
-        score = D_800B4DC8_curMonkey->nodeScore[i];
+        score = D_800B4DC8_curMonkey->linkTargetDot[i];
         if (score < lim && Monkey_Rand_80032E50() % 100 < 5) {
             goto rand_pick;
         }
@@ -77,7 +77,7 @@ decide:
     }
     for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
         link = Monkey_NodeLink_8003388C((s16)D_800B4DC8_curMonkey->nodeHistory[0], i);
-        if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->nodeBlocked[i] != 1) {
+        if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->linkBlocked[i] != 1) {
             goto pick3;
         }
     }

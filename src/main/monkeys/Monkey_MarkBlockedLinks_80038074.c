@@ -14,19 +14,19 @@ void Monkey_MarkBlockedLinks_80038074(s16 node) {
     s32 count;
 
     m = D_800B4DC8_curMonkey;
-    // q is the monkey shifted by i bytes, so these are m->nodeBlocked[i]
-    // (indexing nodeBlocked directly changes the address arithmetic)
+    // q is the monkey shifted by i bytes, so these are m->linkBlocked[i]
+    // (indexing linkBlocked directly changes the address arithmetic)
     i = 0x31;
     q = (u8 *)m + i;
     do {
-        ((Monkey *)q)->nodeBlocked[0] = 0;
+        ((Monkey *)q)->linkBlocked[0] = 0;
         q--;
     } while (--i >= 0);
     count = D_800B4DC0_monkeyNodes[node].openLinkCount;
     for (i = 0; i < count; i++) {
         if (Monkey_CanTakeLink_80037EAC(node, Monkey_NodeLink_8003388C(node, i)) == 0) {
             q = (u8 *)m + i;
-            ((Monkey *)q)->nodeBlocked[0] = 1;
+            ((Monkey *)q)->linkBlocked[0] = 1;
         }
     }
 }
