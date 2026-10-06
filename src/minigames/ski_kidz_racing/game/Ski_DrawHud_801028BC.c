@@ -61,7 +61,7 @@ extern s16 D_80140380_player1Char;
 extern s16 D_801403B8_lapCount;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_80140346_curLap;
-extern s16 D_8014034C;
+extern s16 D_8014034C_speedKmh;
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
@@ -93,7 +93,7 @@ extern u16 D_8013838C_rankSpriteUV[];
 extern u16 D_80138398_rankSpriteClut[];
 extern u16 D_801383A4_charIconXOffset[];
 extern u8 D_80140270_strLapCountFmt[];
-extern u8 D_80140268[];
+extern u8 D_80140268_strSpeedFmt[];
 extern u8 D_80140260_strLapTimeRowFmt[];
 extern s16 D_80140490_camRacer __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
@@ -279,7 +279,7 @@ next:
             text(0x1C, k * 8 + 0x18, buf, D_80140366_textClut);
         }
     }
-    func_80124588(buf, D_80140268, D_8014034C);
+    func_80124588(buf, D_80140268_strSpeedFmt, D_8014034C_speedKmh);
     text(0x10, 0xE0, buf, D_80140366_textClut);
     for (k = 0; k < 5; k++) {
         id = D_80179D38_rankOrder[k];

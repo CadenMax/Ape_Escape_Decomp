@@ -57,7 +57,7 @@ extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
 extern u16 D_80140278_rankSpriteUV2P[4];
 extern u16 D_80140280_rankSpriteClut2P[4];
-extern s16 D_8014034C[4];
+extern s16 D_8014034C_speedKmh[4];
 extern Glyph D_80140D30_textGlyphs[][0x80];
 extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
@@ -75,7 +75,7 @@ extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_80140270_strLapCountFmt[];
-extern u8 D_80140268[];
+extern u8 D_80140268_strSpeedFmt[];
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
 extern void Ski_DrawPropText_8010147C(s16, s16, u8 *, s16);
@@ -244,7 +244,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
             func_80124588(buf, D_80140270_strLapCountFmt, pl->lap + 1, D_8014050C_courseLaps);
             text(0x38, y + 0x5E, buf, D_80140366_textClut);
         }
-        func_80124588(buf, D_80140268, D_8014034C[j]);
+        func_80124588(buf, D_80140268_strSpeedFmt, D_8014034C_speedKmh[j]);
         text(0x30, y2 + 0x68, buf, D_80140366_textClut);
     }
     func_80127F58(ot, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);

@@ -1,5 +1,5 @@
 // Notes: several D_8014xxxx symbols are declared as small objects with section(".data") because
-// the target uses non-split la / lui-load macros for them (D_8014034C and D_801404E8_record2Holders now too);
+// the target uses non-split la / lui-load macros for them (D_8014034C_speedKmh and D_801404E8_record2Holders now too);
 // abs() is the builtin (abssi2 pattern); empty do/while(0) blocks are scheduler barriers.
 // Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
 // at loop depth 2, which reorders local/global register allocation priorities.
@@ -68,7 +68,7 @@ extern u8 D_801398C8_strWrongWay[];
 extern u8 D_801398D4_strFinalLap[];
 extern u8 D_801398E0_strNewRecord[];
 extern u8 D_801398F0_strReferenceRecord[];
-extern s16 D_8014034C[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+extern s16 D_8014034C_speedKmh[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
 extern Pair D_80140384_lapTimer __attribute__((section(".data")));
 extern s16 D_80140470_gateCount __attribute__((section(".data")));
 extern Gate *D_80140474_gates __attribute__((section(".data")));
@@ -655,9 +655,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
     if (pl >= 0) {
         if (D_8014050A_countdown == 0) {
-            D_8014034C[pl] = (u32)(cr * 0x1B) >> 13;
+            D_8014034C_speedKmh[pl] = (u32)(cr * 0x1B) >> 13;
         } else {
-            D_8014034C[pl] = 0;
+            D_8014034C_speedKmh[pl] = 0;
         }
     }
     {
