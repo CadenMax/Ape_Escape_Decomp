@@ -53,7 +53,7 @@ typedef struct CardSlot {
     s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
     s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone
     s32 raceFlags;          // 0x668 D_800DFE90_raceFlags; 86% save 0x1919: the code's bits for rooms 0x13 and 0x24, and the level select titles
-                                //       room 0x13 \"Buzz Attack Part 1\" (a race; evidence/exp-card-packed-words.json, exp-levelselect-row-titles.json)
+                                //       room 0x13 "Buzz Attack Part 1" and room 0x24 "Buzz Attack Part 2" (the races; evidence/exp-card-packed-words.json, exp-levelselect-row-titles.json)
     s32 progressBytes[8];   // 0x66C D_800DFE98_progressBytes
     s32 briefedEras;        // 0x68C D_800DFEB8_briefedEras
     s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes
