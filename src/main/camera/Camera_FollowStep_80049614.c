@@ -57,7 +57,7 @@ extern s32 SquareRoot0(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Slingshot_AimMarker_8004AF98(CameraActor *);
-extern void Camera_ProbeGroundDrop_8004908C(CameraActor *, s32);
+extern void Camera_ProbeGroundBlock_8004908C(CameraActor *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
 extern int abs(int);
@@ -325,7 +325,7 @@ skip:
     if (cam->blockHold != 0) {
         cam->blockHold--;
     }
-    Camera_ProbeGroundDrop_8004908C(cam, 0);
+    Camera_ProbeGroundBlock_8004908C(cam, 0);
     if (cam->blockHold != 0) {
         if (cam->blockFrames >= 5) {
             cam->dist -= 0x30;
@@ -339,7 +339,7 @@ skip:
         }
         sc->eyeTargetX = cam->at.vx + (rcos(cam->yaw) * cam->dist >> 12);
         sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
-        Camera_ProbeGroundDrop_8004908C(cam, 1);
+        Camera_ProbeGroundBlock_8004908C(cam, 1);
     }
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;

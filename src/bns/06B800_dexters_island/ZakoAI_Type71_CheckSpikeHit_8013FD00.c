@@ -13,7 +13,7 @@ extern void Effect_Hit_8006B42C(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void *Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, void *);
-extern void ZakoAI_Type71_Explode_8013FC78(Zako *);
+extern void ZakoAI_Type71_BreakApart_8013FC78(Zako *);
 extern void ZakoAI_Type71_Wreck_8013FCB4(Zako *);
 
 s32 ZakoAI_Type71_CheckSpikeHit_8013FD00(Zako *z) {
@@ -34,7 +34,7 @@ s32 ZakoAI_Type71_CheckSpikeHit_8013FD00(Zako *z) {
     Obj_PlaySE_80055424(z, 0xB9);
     z->hitFlash = 0x14;
     if (Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16)entry->contact & 0xFFF))) {
-        ZakoAI_Type71_Explode_8013FC78(z);
+        ZakoAI_Type71_BreakApart_8013FC78(z);
         ZakoAI_Type71_Wreck_8013FCB4(z);
     }
     return 1;

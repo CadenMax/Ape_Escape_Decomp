@@ -48,7 +48,7 @@ extern void TVTower_VibrateWeak_8013DAB4(void);
 extern void TVTower_VibrateStrong_8013DADC(void);
 extern void TVTower_SetActorAnim_80140948(TVBossActor *, s32);
 extern void TVTower_Boss_PushBack_80140BF0(TVBossActor *, s32, s32);
-extern void TVTower_Boss_FireFX_80140A90(TVBossActor *);
+extern void TVTower_Boss_RingEffects_80140A90(TVBossActor *);
 extern void TVTower_Boss_StartChargeFX_8013E53C(SVECTOR *, s32);
 extern void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *);
 extern void TVTower_Boss_StartGroundWaves_8013ED18(SVECTOR *);
@@ -378,7 +378,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 o->state = 3;
                 o->timer = o->hp * 30 + 0x48;
                 TVTower_SetActorAnim_80140948(o, 6);
-                TVTower_Boss_FireFX_80140A90(o);
+                TVTower_Boss_RingEffects_80140A90(o);
                 e1->timer = 0x3F;
                 TVTower_LoopSEAStop_8013DBD0(0xBE);
             }
@@ -619,7 +619,7 @@ void TVTower_Boss_Update_80140D60(void) {
         o->posY += 8;
         if (--o->timer == 0x2E) {
             TVTower_SetActorAnim_80140948(o, 8);
-            TVTower_Boss_FireFX_80140A90(o);
+            TVTower_Boss_RingEffects_80140A90(o);
         }
         if (o->timer == 0) {
             TVTower_SetActorAnim_80140948(o, 1);

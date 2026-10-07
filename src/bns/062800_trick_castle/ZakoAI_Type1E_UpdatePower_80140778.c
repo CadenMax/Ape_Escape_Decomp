@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 D_80145D24_type1EPowerTimer;
-extern void ZakoAI_Type1E_SparkSE_801405BC(Zako *, s32);
+extern void ZakoAI_Type1E_RandomSE5B_801405BC(Zako *, s32);
 extern void ZakoAI_Type1E_PowerArcs_80140610(Zako *, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -15,7 +15,7 @@ void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
     u8 state;
 
     if (D_80145D24_type1EPowerTimer != 0) {
-        ZakoAI_Type1E_SparkSE_801405BC(z, 0xF);
+        ZakoAI_Type1E_RandomSE5B_801405BC(z, 0xF);
         ZakoAI_Type1E_PowerArcs_80140610(z, D_80145D24_type1EPowerTimer < 0x1E);
         D_80145D24_type1EPowerTimer -= 1;
         if (z->state != 8) {

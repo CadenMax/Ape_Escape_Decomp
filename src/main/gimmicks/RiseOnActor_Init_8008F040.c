@@ -6,7 +6,7 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 DropDoor_Init_8008F040(SpawnEntry *e) {
+s32 RiseOnActor_Init_8008F040(SpawnEntry *e) {
     RoomObj *obj;
     s16 t;
 

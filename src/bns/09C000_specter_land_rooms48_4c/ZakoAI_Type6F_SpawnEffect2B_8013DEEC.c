@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-void ZakoAI_Type6F_Trail_8013DEEC(s32 z, s32 count) {
+void ZakoAI_Type6F_SpawnEffect2B_8013DEEC(s32 z, s32 count) {
     s32 n;
 
     n = count;

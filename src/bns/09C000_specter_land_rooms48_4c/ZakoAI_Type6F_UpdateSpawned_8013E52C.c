@@ -11,7 +11,7 @@ extern Zako D_800E6A20_zako[];
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void func_80058154(Zako *, s16);
-extern void ZakoAI_Type6F_Trail_8013DEEC(Zako *, s32);
+extern void ZakoAI_Type6F_SpawnEffect2B_8013DEEC(Zako *, s32);
 extern void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *);
 extern s32 ZakoAI_Type6F_CheckHit_8013DFEC(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
@@ -44,7 +44,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
     func_80058154(a, a->radius);
     switch (a->state) {
     case 1:
-        ZakoAI_Type6F_Trail_8013DEEC(a, 2);
+        ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->state = 4;
             Obj_Countdown_800558AC(a, 0xF0);
@@ -52,7 +52,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         break;
     case 4:
         ZakoAI_Type6F_CirclePlayer_8013E05C(a);
-        ZakoAI_Type6F_Trail_8013DEEC(a, 2);
+        ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);
         if (ZakoAI_Type6F_CheckHit_8013DFEC(a) == 0) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
             if (Obj_Countdown_800558AC(a, -1) == 0) {
@@ -61,7 +61,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         }
         break;
     case 6:
-        ZakoAI_Type6F_Trail_8013DEEC(a, 2);
+        ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);
         if (a->animFrame >= ((Entry *)a->animTable)[a->anim].end) {
             Zako_Kill_80051EB8(a, 1);
             Zako_DropItems_8005218C(a);

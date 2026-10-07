@@ -15,7 +15,7 @@ extern void Effect_SpawnRings_800702E4(Rect *, void *, int, int, Rect *);
 extern void TVTower_SpawnSmoke8_8013DE24(Rect *);
 extern void Sound_PlaySE_800878D0(int);
 
-void TVTower_Boss_FireFX_80140A90(TVBossActor *ent, int arg1, int arg2) {
+void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
     Rect dir;
     Rect sp20;
     Rect pos;
