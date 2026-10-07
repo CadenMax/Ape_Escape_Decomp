@@ -100,7 +100,7 @@ typedef struct SpawnEntry {
     s16 unk12;                  // 0x12 per type: a chained entry (Gimmick_EnableChain), a save flag index (type 0x22)
     s16 unk14;                  // 0x14 per type; Gimmick_SaveState keeps the saved state here for types 10, 39, 41, 42, 45-48
     s16 unk16;              // 0x16 per-type slot (was `count`): the count other entries read (CountDisplay, TriggerOnCount and
-                            //      CountLift thresholds, CountSink weights), but also a looped-SE handle, a z position, an entry
+                            //      CountLift thresholds, CountRise weights), but also a looped-SE handle, a z position, an entry
                             //      index or, in per-type views, a tilt angle / x step. Runtime values by handler: 2..20 (CaughtTrigger),
                             //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json)
 } SpawnEntry;

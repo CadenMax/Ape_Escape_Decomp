@@ -9,13 +9,13 @@ typedef struct {
 
 typedef struct {
     s16 type;                           // 0x00 SpawnEntry.type
-    s16 state;                          // 0x02 SpawnEntry.state: 3 up, 5 lowered, 0 past sizeY (hidden)
+    s16 state;                          // 0x02 SpawnEntry.state: 3 at baseY, 5 raised, 0 past sizeY (hidden)
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    s16 entry1;                         // first linked entry; its count lowers the box
+    s16 entry1;                         // first linked entry; its count raises the box
     s16 entry2;                         // second linked entry
     s16 loopSE;                         // looped SE 0x7F handle, -1 = none
 } Arg8F61C;
@@ -29,8 +29,8 @@ extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, Vec16_3_8F61C *);
 
-// Gimmick update: sinks the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
-s32 Gimmick_CountSinkUpdate_8008F61C(Arg8F61C *entry) {
+// Gimmick update: raises the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
+s32 Gimmick_CountRiseUpdate_8008F61C(Arg8F61C *entry) {
     RoomObj *obj;
     SpawnEntry *e;
     s32 idx0;

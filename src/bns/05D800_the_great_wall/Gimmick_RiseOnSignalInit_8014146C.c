@@ -7,14 +7,14 @@ typedef struct Arg {
     s16 unk00;
     s16 state;                          // 0x02 SpawnEntry.state
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
-    s16 lowered;                        // how far below baseY it has sunk
-    s16 watchEntry;                     // spawn entry whose state 2 lowers it (state 3 at init: already lowered)
+    s16 raised;                        // how far below baseY it has sunk
+    s16 watchEntry;                     // spawn entry whose state 2 raises it (state 3 at init: already raised)
 } Arg;
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_LowerOnSignalInit_8014146C(Arg *self) {
+s32 Gimmick_RiseOnSignalInit_8014146C(Arg *self) {
     RoomObj *obj;
     SpawnEntry *signal;
 
@@ -31,7 +31,7 @@ s32 Gimmick_LowerOnSignalInit_8014146C(Arg *self) {
         obj->y -= obj->sizeY;
     } else {
         self->state = 0;
-        self->lowered = 0;
+        self->raised = 0;
     }
     return 0;
 }

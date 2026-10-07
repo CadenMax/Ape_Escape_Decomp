@@ -14,7 +14,7 @@ s32 RiseOnActor_Init_8008F040(SpawnEntry *e) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    // unk6 is how far it has sunk (0 .. sizeY, 0x20 per frame). Type 1: unkE/unk10 are the x/z half-extents of the area Gimmick_ActorInBox_8008EC38 tests, unkC != 0 starts it in state 0 with unk6 = sizeY. Other types: unkC != 0 starts it sunk (state 1, box and model moved down by sizeY, model hidden)
+    // unk6 is how far it has risen (0 .. sizeY, 0x20 per frame). Type 1: unkE/unk10 are the x/z half-extents of the area Gimmick_ActorInBox_8008EC38 tests, unkC != 0 starts it in state 0 with unk6 = sizeY. Other types: unkC != 0 starts it risen (state 1, box and model moved up by sizeY: y -= sizeY, y grows down; model hidden)
     if (e->type == 1) {
         t = e->unk8;
         if (t == 0xA || t == 0xC) {

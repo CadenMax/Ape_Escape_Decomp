@@ -16,7 +16,7 @@ typedef struct EntA {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_RiseAndHideInit_8013D19C(EntA *g) {
+s32 Gimmick_SinkAndHideInit_8013D19C(EntA *g) {
     s16 model;
     SpawnEntry *e;
 

@@ -17,8 +17,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-// Gimmick init paired with Gimmick_CountSinkUpdate_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
-int Gimmick_CountSinkInit_8008F548(Task *task)
+// Gimmick init paired with Gimmick_CountRiseUpdate_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
+int Gimmick_CountRiseInit_8008F548(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x = object->x;

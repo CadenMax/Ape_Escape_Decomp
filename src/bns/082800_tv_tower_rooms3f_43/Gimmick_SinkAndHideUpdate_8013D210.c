@@ -18,7 +18,7 @@ typedef struct Actor {
 extern RoomModel *D_800B4E24_roomModels;
 extern Game D_800EC410_game;
 
-s32 Gimmick_RiseAndHideUpdate_8013D210(Actor *actor) {
+s32 Gimmick_SinkAndHideUpdate_8013D210(Actor *actor) {
     SpawnEntry *entry;
     s16 state;
     s32 next;

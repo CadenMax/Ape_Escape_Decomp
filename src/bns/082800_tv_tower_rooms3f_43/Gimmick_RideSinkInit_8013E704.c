@@ -16,7 +16,7 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern s32 D_80144630_liftLoopSE;
 
-s32 Gimmick_RideRiseInit_8013E704(Actor *g) {
+s32 Gimmick_RideSinkInit_8013E704(Actor *g) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;

@@ -28,7 +28,7 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
 // Lift that rises while Spike (or the chain unk8) rides it and sinks back 30 frames after he leaves. Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
-s32 Gimmick_RideRiseUpdate_8013E774(Arg *g) {
+s32 Gimmick_RideSinkUpdate_8013E774(Arg *g) {
     SpawnEntry *e;
     RoomObj *obj;
 

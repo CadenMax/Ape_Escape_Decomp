@@ -6,7 +6,7 @@
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-s32 Gimmick_DropDoorAltInit_80143BE4(SpawnEntry *e) {
+s32 Gimmick_RiseOnActorAltInit_80143BE4(SpawnEntry *e) {
     RoomObj *obj;
     int state;
     int idx;
