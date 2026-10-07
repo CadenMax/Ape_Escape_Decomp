@@ -41,7 +41,7 @@ Percentages count functions, not bytes.
 
 | names | proven in game | outside source | seen running | code reading only | unnamed | verified |
 |---|---|---|---|---|---|---|
-| functions | 0 | 913 | 0 | 4,219 | 45 | **17.6%** |
+| functions | 0 | 913 | 1,951 | 2,268 | 45 | **17.6%** |
 | struct fields | 37 | 282 | 0 | 1,925 | 493 | **11.6%** |
 | globals | 0 | 0 | 0 | 2,293 | 81 | **0.0%** |
 <!-- verified:end -->
