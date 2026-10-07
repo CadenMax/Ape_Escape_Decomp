@@ -15,7 +15,7 @@ extern s32 rcos(s32 angle);
 extern s32 rsin(s32 angle);
 extern void Effect_SpawnSmoke_8006D5A8(Pos3 *pos);
 
-void ZakoAI_Type3F_DamageFire_8013F240(Zako *z, s32 arg1) {
+void ZakoAI_Type3F_DamageSmoke_8013F240(Zako *z, s32 arg1) {
     Pos3 pos;
     s32 ang;
 

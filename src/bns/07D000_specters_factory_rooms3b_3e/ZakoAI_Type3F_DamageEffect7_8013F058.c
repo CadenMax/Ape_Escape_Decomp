@@ -6,7 +6,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
-void ZakoAI_Type3F_DamageSmoke_8013F058(Zako *actor, s32 arg1) {
+void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *actor, s32 arg1) {
     s16 pos[3];
     s32 angle;
     u16 r;
