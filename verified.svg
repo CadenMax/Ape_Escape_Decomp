@@ -12,26 +12,26 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">names verified · 1,232 / 10,288 · 11.9%</text>
-<text x="770" y="15" text-anchor="end" class="sub">37 proven in game · 1,195 from an outside source</text>
+<text x="0" y="15">names verified · 1,276 / 10,203 · 12.5%</text>
+<text x="770" y="15" text-anchor="end" class="sub">36 proven in game · 1,240 from an outside source</text>
 <text x="0" y="44" class="mono">functions</text>
 <clipPath id="v0"><rect x="112.0" y="35" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v0)"><rect x="112.0" y="35" width="498.0" height="10" fill="#80808026"/>
-<rect x="112.0" y="35" width="87.8" height="10" fill="#58a6ff"/>
-<rect x="199.8" y="35" width="187.7" height="10" fill="#3fb95059"/>
-<rect x="387.5" y="35" width="218.2" height="10" fill="#80808059"/>
+<rect x="112.0" y="35" width="89.9" height="10" fill="#58a6ff"/>
+<rect x="201.9" y="35" width="186.5" height="10" fill="#3fb95059"/>
+<rect x="388.5" y="35" width="217.2" height="10" fill="#80808059"/>
 </g>
-<text x="770" y="44" text-anchor="end">17.6%</text>
-<text x="712" y="44" text-anchor="end" class="sub">913 / 5,177</text>
+<text x="770" y="44" text-anchor="end">18.0%</text>
+<text x="712" y="44" text-anchor="end" class="sub">935 / 5,177</text>
 <text x="0" y="66" class="mono">struct fields</text>
 <clipPath id="v1"><rect x="112.0" y="57" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v1)"><rect x="112.0" y="57" width="498.0" height="10" fill="#80808026"/>
-<rect x="112.0" y="57" width="6.7" height="10" fill="#3fb950"/>
-<rect x="118.7" y="57" width="51.3" height="10" fill="#58a6ff"/>
-<rect x="170.0" y="57" width="350.3" height="10" fill="#80808059"/>
+<rect x="112.0" y="57" width="6.8" height="10" fill="#3fb950"/>
+<rect x="118.8" y="57" width="57.3" height="10" fill="#58a6ff"/>
+<rect x="176.0" y="57" width="343.5" height="10" fill="#80808059"/>
 </g>
-<text x="770" y="66" text-anchor="end">11.6%</text>
-<text x="712" y="66" text-anchor="end" class="sub">319 / 2,737</text>
+<text x="770" y="66" text-anchor="end">12.8%</text>
+<text x="712" y="66" text-anchor="end" class="sub">341 / 2,652</text>
 <text x="0" y="88" class="mono">globals</text>
 <clipPath id="v2"><rect x="112.0" y="79" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v2)"><rect x="112.0" y="79" width="498.0" height="10" fill="#80808026"/>

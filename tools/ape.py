@@ -6753,6 +6753,9 @@ def cmd_progress(args):
 # evidence, note). Keys survive renames: a function or global is keyed by
 # address, a struct field by Struct+0xOFFSET (or Struct.name when the header
 # gives no offset). Coverage comes from experiments/runtime/coverage/*.tsv.
+# Each row also names the exact name it vouches for, and `verified` exits 1 when
+# the source no longer carries it (_verified_guard): evidence-backed names --
+# developer strings, SDK, runtime results -- cannot be overridden silently.
 
 VERIFIED_TSV = ROOT / "experiments/runtime/verified.tsv"
 COVERAGE_DIR = ROOT / "experiments/runtime/coverage"
@@ -6765,48 +6768,48 @@ V_LABEL = {"game": "proven in game", "source": "outside source", "seen": "seen r
 
 
 def _verified_ledger():
+    """{(kind, image, key): (level, protected name, evidence)} from experiments/runtime/verified.tsv."""
     led = {}
     if VERIFIED_TSV.exists():
         for line in VERIFIED_TSV.read_text().splitlines():
             if not line.strip() or line.startswith("#"):
                 continue
-            kind, image, key, level = line.split("\t")[:4]
+            c = line.split("\t")
+            kind, image, key, level = c[:4]
             if level in ("game", "source"):
                 k = (kind, image, key.upper() if kind != "field" else key)
-                if led.get(k) != "game":
-                    led[k] = level
+                if k not in led or led[k][0] != "game":
+                    led[k] = (level, c[5] if len(c) > 5 else "", c[4] if len(c) > 4 else "")
     return led
 
 
 def _header_fields():
-    """(struct, key, name) for every field of every typedef struct in include/*.h."""
+    """(struct, key, name) for every top-level field of every typedef struct in include/*.h.
+    A member of a nested union/struct is not counted on its own; the union is, by the name after its `}`."""
     out = []
+    member = re.compile(r"\s*[\w ]+?[\s*]+(\w+)\s*(\[[^\]]*\])?\s*(:\s*\d+)?;\s*(//\s*(0x[0-9A-Fa-f]+))?")
+    closing = re.compile(r"\s*\}\s*(\w+)\s*(\[[^\]]*\])?;\s*(//\s*(0x[0-9A-Fa-f]+))?")
     for h in sorted((ROOT / "include").glob("*.h")):
         text = h.read_text()
         for m in re.finditer(r"typedef struct \w*\s*\{(.*?)\n\}\s*(\w+);", text, re.S):
+            depth = 0
             for line in m.group(1).split("\n"):
-                f = re.match(r"\s*[\w ]+?[\s*]+(\w+)\s*(\[[^\]]*\])?\s*(:\s*\d+)?;\s*(//\s*(0x[0-9A-Fa-f]+))?", line)
-                if not f or f.group(1) in ("struct", "union"):
-                    continue
-                name = f.group(1)
-                key = f"{m.group(2)}+0x{int(f.group(5), 16):X}" if f.group(5) else f"{m.group(2)}.{name}"
-                out.append((m.group(2), key, name))
-    return out
-
-
-def _audit_source_fields():
-    """Fields the root audit traced to an outside authority (Sony headers, hardware, dev strings,
-    data formats), still under the audited name: {(struct+0xOFF): name}."""
-    out = {}
-    for t in sorted((ROOT / "experiments/runtime/audit").glob("r_*.tsv")):
-        for line in t.read_text().splitlines():
-            c = line.split("\t")
-            if len(c) < 6 or not c[0].startswith("CONFIRMED") or c[-1] not in ("SDK", "HW", "DEV", "DATA"):
-                continue
-            try:
-                out[f"{c[2]}+0x{int(c[3], 16):X}"] = c[4]
-            except ValueError:
-                continue
+                code = line.split("//")[0]
+                f = None
+                if depth == 0:
+                    f = member.match(line)
+                    if f and f.group(1) in ("struct", "union"):
+                        f = None
+                    if f:
+                        name, off = f.group(1), f.group(5)
+                elif depth == 1 and code.count("}") and not code.count("{"):
+                    f = closing.match(line)
+                    if f:
+                        name, off = f.group(1), f.group(4)
+                depth += code.count("{") - code.count("}")
+                if f:
+                    key = f"{m.group(2)}+0x{int(off, 16):X}" if off else f"{m.group(2)}.{name}"
+                    out.append((m.group(2), key, name))
     return out
 
 
@@ -6833,8 +6836,8 @@ def _verified_counts():
             name = src.stem if src is not None else n
             if c in "pP":
                 lvl = "source"
-            elif led.get(("func", key, a)) == "game" or led.get(("func", key, a)) == "source":
-                lvl = led[("func", key, a)]
+            elif ("func", key, a) in led:
+                lvl = led[("func", key, a)][0]
             elif name.startswith("func_"):
                 lvl = "unnamed"
             elif addr is not None and _psyq_json(key, "names").get(f"0x{addr:08X}", {}).get("name") == \
@@ -6848,14 +6851,11 @@ def _verified_counts():
     select_image(saved)
 
     fields = dict.fromkeys(V_LEVELS, 0)
-    audit = _audit_source_fields()
     for struct, key, name in _header_fields():
         if re.match(r"(unk|pad|_)", name):
             lvl = "unnamed"
-        elif led.get(("field", "-", key)):
-            lvl = led[("field", "-", key)]
-        elif audit.get(key) == name:
-            lvl = "source"
+        elif ("field", "-", key) in led:
+            lvl = led[("field", "-", key)][0]
         else:
             lvl = "code"
         fields[lvl] += 1
@@ -6866,9 +6866,52 @@ def _verified_counts():
         syms.update(re.findall(r"\bD_([0-9A-F]{8})(_\w+)?", p.read_text(errors="replace")))
     named = {a for a, s in syms if s}
     for a in sorted({a for a, _ in syms}):
-        lvl = led.get(("global", "-", a)) or ("code" if a in named else "unnamed")
+        lvl = led[("global", "-", a)][0] if ("global", "-", a) in led else ("code" if a in named else "unnamed")
         globs[lvl] += 1
     return {"functions": funcs, "struct fields": fields, "globals": globs}
+
+
+def _verified_guard():
+    """Every ledger row names the exact name it vouches for (column 6). A name that no longer matches
+    has been overridden without its evidence: list them. Renaming one on purpose means updating its
+    ledger row in the same commit, with the evidence that replaces the old one."""
+    led, bad = _verified_ledger(), []
+    fields = {key: f"{st}.{name}" for st, key, name in _header_fields()}
+    funcs = {}
+    for img in images():
+        for key in _segment_keys(img):
+            try:
+                select_image(key)
+            except SystemExit:
+                continue
+            for a, p in src_by_addr().items():
+                funcs[(key, f"{a:08X}")] = re.sub(r"_[0-9A-F]{8}$", "", p.stem)
+    globs = {}
+    for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
+        for a, n in re.findall(r"\bD_([0-9A-F]{8})_(\w+)", p.read_text(errors="replace")):
+            globs.setdefault(a, set()).add(n)
+    for (kind, image, key), (level, want, ev) in sorted(led.items()):
+        if not want:
+            continue
+        if kind == "field" and key not in fields and "." in want:
+            # a member of a nested union/struct: its path is the key (Struct.u.stunClub.outer)
+            st, *path = key.split(".")
+            body = re.search(r"typedef struct \w*\s*\{(.*?)\n\}\s*" + st + ";",
+                             "\n".join(h.read_text() for h in (ROOT / "include").glob("*.h")), re.S)
+            ok = bool(body and path and all(re.search(r"\b" + re.escape(n) + r"\b", body.group(1)) for n in path))
+            have = want if ok else None
+        elif kind == "field":
+            have = fields.get(key)
+            ok = have == want
+        elif kind == "func":
+            have = funcs.get((image, key))
+            ok = have == want
+        else:
+            have = ",".join(sorted(globs.get(key, ()))) or None
+            ok = want in globs.get(key, ())
+        if not ok:
+            bad.append(f"{kind} {image} {key}: ledger vouches for {want!r} ({level}: {ev}), source now has {have!r}")
+    return bad
 
 
 def _verified_svg(rows):
@@ -6903,6 +6946,14 @@ def _verified_svg(rows):
 
 def cmd_verified(args):
     """Regenerate verified.svg and the README's name-verification table (see the block comment above)."""
+    saved = IMAGE_KEY
+    bad = _verified_guard()
+    select_image(saved)
+    if bad:
+        print("verified: names the ledger vouches for were changed without updating it:", file=sys.stderr)
+        for b in bad:
+            print("  " + b, file=sys.stderr)
+        sys.exit(1)
     rows = _verified_counts()
     Path(args.out).write_text(_verified_svg(rows))
     head = ["| names | proven in game | outside source | seen running | code reading only | unnamed | verified |",
