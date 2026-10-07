@@ -9,15 +9,12 @@ s16 Snd_CloseSeq_80127BF4(s16 seq) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq;
-    if (p->playing == 0) {
-        goto zero;
+    if (p->playing != 0) {
+        ret = -1;
+    } else {
+        p->loaded = 0;
+        p->seActive = 0;
+        ret = 0;
     }
-    ret = -1;
-    goto end;
-zero:
-    p->loaded = 0;
-    p->seActive = 0;
-    ret = 0;
-end:
     return ret;
 }

@@ -76,43 +76,34 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         Monkey_SetAction_80033240(0x42);
         ret = 1;
         D_800B4DC8_curMonkey->alerted = savedAlert;
-    } else {
-        if (D_800B4DC0_monkeyNodes[(s16)node].flags & 8) {
-            if (Monkey_StageKind368OrRoom46_80033A0C()) {
-                kind = D_800B4DC8_curMonkey->hitKind;
-                if (kind == Obj_ContactKind_80039304(D_800B4DC8_curMonkey)) {
-                    Monkey_SetAction_80033240(0x26);
-                } else {
-                    Monkey_SetAction_80033240(0x16);
-                }
-                ret = 1;
-                D_800B4DC8_curMonkey->flags.w |= 0x400000;
-                D_800B4DC8_curMonkey->alerted = 0;
-                goto end;
-            }
-            if ((D_800B4DC0_monkeyNodes[(s16)node].flags & 8) && D_800B4DC0_monkeyNodes[(s16)node].param < D_800B4DC8_curMonkey->targetDist) {
-                Monkey_StartRandomInPlace_80036404();
-                ret = 1;
-                D_800B4DC8_curMonkey->flags.w |= 0x400000;
-                D_800B4DC8_curMonkey->alerted = 0;
-                goto end;
-            }
+    } else if ((D_800B4DC0_monkeyNodes[(s16)node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C()) {
+        kind = D_800B4DC8_curMonkey->hitKind;
+        if (kind == Obj_ContactKind_80039304(D_800B4DC8_curMonkey)) {
+            Monkey_SetAction_80033240(0x26);
+        } else {
+            Monkey_SetAction_80033240(0x16);
         }
-        if ((D_800B4DC0_monkeyNodes[(s16)node].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist < 0x5DC) {
+        ret = 1;
+        D_800B4DC8_curMonkey->flags.w |= 0x400000;
+        D_800B4DC8_curMonkey->alerted = 0;
+    } else if ((D_800B4DC0_monkeyNodes[(s16)node].flags & 8) && D_800B4DC0_monkeyNodes[(s16)node].param < D_800B4DC8_curMonkey->targetDist) {
+        Monkey_StartRandomInPlace_80036404();
+        ret = 1;
+        D_800B4DC8_curMonkey->flags.w |= 0x400000;
+        D_800B4DC8_curMonkey->alerted = 0;
+    } else if ((D_800B4DC0_monkeyNodes[(s16)node].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist < 0x5DC) {
+        D_800B4DC8_curMonkey->flags.w |= 0x400000;
+        Monkey_SetAction_80033240(0x42);
+        ret = 1;
+        D_800B4DC8_curMonkey->alerted = 0;
+    } else if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x10000) {
+        if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100) != 2) {
             D_800B4DC8_curMonkey->flags.w |= 0x400000;
-            Monkey_SetAction_80033240(0x42);
+            Monkey_SetAction_80033240(0);
             ret = 1;
             D_800B4DC8_curMonkey->alerted = 0;
-        } else if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x10000) {
-            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100) != 2) {
-                D_800B4DC8_curMonkey->flags.w |= 0x400000;
-                Monkey_SetAction_80033240(0);
-                ret = 1;
-                D_800B4DC8_curMonkey->alerted = 0;
-            }
         }
     }
-end:
     if (ret) {
         D_800B4DC8_curMonkey->flags.w |= 0x100000;
     }

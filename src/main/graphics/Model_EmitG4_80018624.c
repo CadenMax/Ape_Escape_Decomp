@@ -281,7 +281,10 @@ loop:
             p++;
             gte_stsxy_mm(13, cp + 9);
             gte_stsxy_mm(14, cp + 17);
-            goto tail;
+            prim += 0x1C;
+            *cp = s->w0[3] ^ 8;
+            cp += 0x1C;
+            break;
         case 2:
             o2 = (u32)ot;
             *(u32 *)s->ci = p->cols;
@@ -335,17 +338,19 @@ loop:
             gte_stsxy_mm(12, cp + 17);
             gte_stsxy_mm(13, cp + 1);
             gte_stsxy_mm(14, cp + 9);
-        tail:
             prim += 0x1C;
             *cp = s->w0[3] ^ 8;
             cp += 0x1C;
             break;
         case 3:
+        // culled quads from the bounds/depth/fog tests above jump here; a break or continue there would need the
+        // do/while(0) wrappers as targets, which is no plainer
         skip:
             p++;
             break;
         }
     } while (0);
+    // goto rather than a do/while on this test: a real loop's notes change register allocation (byte match)
     if ((p->code & 0xFC) == 0x38) goto loop;
     D_800EC414_gamePrim = prim;
     return p;

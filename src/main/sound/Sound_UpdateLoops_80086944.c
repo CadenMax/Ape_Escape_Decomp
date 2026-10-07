@@ -80,16 +80,15 @@ s32 Sound_UpdateLoops_80086944(void) {
                 e->handle = neg;
                 continue;
             }
-            if (e->playing != 0) {
-                goto play;
+            if (e->playing == 0) {
+                e->handle = Sound_PlayLooped_800879B8(1, e->id);
+                if (e->handle >= 0) {
+                    e->playing = one;
+                } else {
+                    e->playing = 0;
+                }
+                continue;
             }
-            e->handle = Sound_PlayLooped_800879B8(1, e->id);
-            if (e->handle >= 0) {
-                e->playing = one;
-            } else {
-                e->playing = 0;
-            }
-            continue;
         } else if (type == 0x3000 || type == 0x4000) {
             r = Sound_CalcLoopVolume_80087FB8(e, vol);
             if (r == 0) {
@@ -101,56 +100,54 @@ s32 Sound_UpdateLoops_80086944(void) {
                 e->handle = neg;
                 continue;
             }
-            if (e->playing != 0) {
-                goto play;
+            if (e->playing == 0) {
+                e->handle = Sound_PlayLooped_800879B8(1, e->id);
+                if (e->handle >= 0) {
+                    e->playing = one;
+                } else {
+                    e->playing = 0;
+                }
+                continue;
             }
-            e->handle = Sound_PlayLooped_800879B8(1, e->id);
-            if (e->handle >= 0) {
-                e->playing = one;
-            } else {
-                e->playing = 0;
-            }
-            continue;
         } else if (type == 0x5000) {
             continue;
         } else if (type == 0x6000) {
             if (D_800F4410_gameHi.freezeFlags & 2) {
-                goto zero;
-            }
-            pos.vx = D_800E55C0_monkeys[e->rangeOrMonkey].posX;
-            pos.vy = D_800E55C0_monkeys[e->rangeOrMonkey].posY;
-            pos.vz = D_800E55C0_monkeys[e->rangeOrMonkey].posZ;
-            Sound_CalcPosVolume_80087D64(&pos, 0x2000, vol);
-            goto play;
-        } else if (type == 0x7000) {
-            if (D_800F4410_gameHi.freezeFlags & 4) {
-            zero:
                 vol[1] = 0;
                 vol[0] = 0;
-                goto play;
+            } else {
+                pos.vx = D_800E55C0_monkeys[e->rangeOrMonkey].posX;
+                pos.vy = D_800E55C0_monkeys[e->rangeOrMonkey].posY;
+                pos.vz = D_800E55C0_monkeys[e->rangeOrMonkey].posZ;
+                Sound_CalcPosVolume_80087D64(&pos, 0x2000, vol);
             }
-            pos.vx = e->posPtr->vx;
-            pos.vy = e->posPtr->vy;
-            pos.vz = e->posPtr->vz;
-            if (Sound_CalcPosVolume_80087D64(&pos, e->rangeOrMonkey, vol) == 0) {
-                if (e->playing == 0) {
+        } else if (type == 0x7000) {
+            if (D_800F4410_gameHi.freezeFlags & 4) {
+                vol[1] = 0;
+                vol[0] = 0;
+            } else {
+                pos.vx = e->posPtr->vx;
+                pos.vy = e->posPtr->vy;
+                pos.vz = e->posPtr->vz;
+                if (Sound_CalcPosVolume_80087D64(&pos, e->rangeOrMonkey, vol) == 0) {
+                    if (e->playing == 0) {
+                        continue;
+                    }
+                    Sound_StopSE_80088144(e->id, e->handle);
+                    e->playing = 0;
+                    e->handle = neg;
                     continue;
                 }
-                Sound_StopSE_80088144(e->id, e->handle);
-                e->playing = 0;
-                e->handle = neg;
-                continue;
+                if (e->playing == 0) {
+                    e->handle = Sound_PlayLooped_800879B8(1, e->id);
+                    if (e->handle >= 0) {
+                        e->playing = one;
+                    } else {
+                        e->playing = 0;
+                    }
+                    continue;
+                }
             }
-            if (e->playing != 0) {
-                goto play;
-            }
-            e->handle = Sound_PlayLooped_800879B8(1, e->id);
-            if (e->handle >= 0) {
-                e->playing = one;
-            } else {
-                e->playing = 0;
-            }
-            continue;
         } else if (type == 0x1000) {
             if (D_800F4410_gameHi.transitionKind == 0) {
                 continue;
@@ -160,7 +157,6 @@ s32 Sound_UpdateLoops_80086944(void) {
         } else {
             continue;
         }
-    play:
         if (D_800F4410_gameHi.transitionKind - 1 < 4U) {
             k = 0x30 - D_800F4410_gameHi.transitionTimer;
             vol[0] = k * vol[0] / 48;

@@ -304,7 +304,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             do { do { ex += (x - ex) / 2; } while (0); } while (0);
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
             do { ez += (z - ez) / 2; } while (0);
-            goto adj;
+            {
+                s32 t = Ski_GetTerrainHeight_80117324((s16)(ex >> 10), (s16)(ez >> 10)) - 0x10000;
+                if (t < ey) {
+                    ey = t;
+                }
+            }
+            break;
         case 2:
             x = obj->x;
             y = obj->y * 4 - 0x8000;
@@ -313,7 +319,6 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             // do/while (0): loop depth shifts register allocation for ey; needed for the byte match
             do { ey -= (y - ey) / 2; } while (0);
             ez -= (z - ez) / 2;
-        adj:
             {
                 s32 t = Ski_GetTerrainHeight_80117324((s16)(ex >> 10), (s16)(ez >> 10)) - 0x10000;
                 if (t < ey) {
@@ -376,7 +381,14 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = v.vz / 1024 - 0x340;
-            goto clamp;
+            D_8014039E_geomScreen = hh;
+            if (hh < 0x1C0) {
+                D_8014039E_geomScreen = 0x1C0;
+            }
+            if (D_8014039E_geomScreen >= 0x1000) {
+                D_8014039E_geomScreen = 0x1000;
+            }
+            break;
         case 4: {
             s32 t;
             s32 k;
@@ -391,7 +403,6 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             D_801403CC_camDist = v.vz / 1024;
             hh = (k >> 11) - 0x40;
         }
-        clamp:
             D_8014039E_geomScreen = hh;
             if (hh < 0x1C0) {
                 D_8014039E_geomScreen = 0x1C0;

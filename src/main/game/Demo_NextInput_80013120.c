@@ -51,6 +51,7 @@ end:
     D_800E53E0_pad.rightGesture[idx] = 0;
     D_800E53E0_pad.head = idx;
     if (n >= 0xE0F) {
+        // shares the end-of-demo block above; a copy here does not merge. Needed for the byte match
         goto end;
     }
     D_800A8B34_demoInputIdx = n + 1;

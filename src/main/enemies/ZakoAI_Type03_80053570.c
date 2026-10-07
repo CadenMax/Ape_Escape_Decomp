@@ -56,7 +56,8 @@ void ZakoAI_Type03_80053570(Zako *p) {
     switch (p->state) {
     case 1:
         ZakoAI_Type03_Wander_80053324(p);
-        goto common;
+        ZakoAI_Type03_WatchForPlayer_80053284(p);
+        break;
     case 2:
         ZakoAI_Type03_Hop_80053174(p);
         break;
@@ -70,11 +71,9 @@ void ZakoAI_Type03_80053570(Zako *p) {
         break;
     case 5:
         ZakoAI_Type03_WalkHome_80052D90(p);
-        if (Obj_Countdown_800558AC(p, -1) != 0) {
-            break;
+        if (Obj_Countdown_800558AC(p, -1) == 0) {
+            ZakoAI_Type03_WatchForPlayer_80053284(p);
         }
-    common:
-        ZakoAI_Type03_WatchForPlayer_80053284(p);
         break;
     case 6:
         v = D_800E78AC_zakoValue2;

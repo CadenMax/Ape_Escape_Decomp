@@ -38,82 +38,62 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
             node = node->next;
             continue;
         }
-        if (node->type >= 6) {
-            goto adv;
-        }
-        if (node->shape->contact != 0) {
-            goto adv;
-        }
-        if (self->type == 3 && node->type != 1 && node->type != 3 && node->type != 2) {
-            goto adv;
-        }
-        if (self->type == 4) {
-            if (node->type == 3) {
-                goto adv;
-            }
-            if (node->type == 4) {
-                goto adv;
-            }
-        }
-        if (self->type == 5) {
-            if (node->type == 5) {
-                goto adv;
-            }
-            if (node->type == 3) {
-                goto adv;
-            }
-        }
-        obj = node->shape;
-        Collision_GetCenter_80077C88(node->type, obj, pb);
-        for (;;) {
-            Collision_GetCenter_80077C88(self->type, self->shape, pa);
-            d[0] = (s16)pb[0] - (s16)pa[0];
-            d[1] = (s16)pb[1] - (s16)pa[1];
-            d[2] = (s16)pb[2] - (s16)pa[2];
-            if (Vec_Length_80046638(d[0], 0, d[2]) < obj->radius + self->shape->radius) {
-                s32 lim = abs(self->shape->height / 2) + abs(obj->height / 2);
+        // the two self->type == 4 tests stay separate: (3 || 4) folds into a range check (byte match)
+        if (node->type < 6 && node->shape->contact == 0
+            && !(self->type == 3 && node->type != 1 && node->type != 3 && node->type != 2)
+            && !(self->type == 4 && node->type == 3) && !(self->type == 4 && node->type == 4)
+            && !(self->type == 5 && (node->type == 5 || node->type == 3))) {
+            obj = node->shape;
+            Collision_GetCenter_80077C88(node->type, obj, pb);
+            for (;;) {
+                Collision_GetCenter_80077C88(self->type, self->shape, pa);
+                d[0] = (s16)pb[0] - (s16)pa[0];
+                d[1] = (s16)pb[1] - (s16)pa[1];
+                d[2] = (s16)pb[2] - (s16)pa[2];
+                if (Vec_Length_80046638(d[0], 0, d[2]) < obj->radius + self->shape->radius) {
+                    s32 lim = abs(self->shape->height / 2) + abs(obj->height / 2);
 
-                if ((s16)pb[1] - (s16)pa[1] >= 0) {
-                    if ((s16)pb[1] - (s16)pa[1] >= lim) {
+                    if ((s16)pb[1] - (s16)pa[1] >= 0) {
+                        if ((s16)pb[1] - (s16)pa[1] >= lim) {
+                            break;
+                        }
+                    } else if ((s16)pa[1] - (s16)pb[1] < lim) {
+                    } else {
                         break;
                     }
-                } else if ((s16)pa[1] - (s16)pb[1] < lim) {
-                } else {
-                    break;
-                }
-                {
-                    if ((node->type == 5 && self->type == 4) || (node->type == 4 && self->type == 5) || node->type == 1) {
-                        node->shape->contact = (self->type << 28) | self->id;
-                    }
-                    self->shape->contact = (node->type << 28) | node->id;
-                    if (self->type != 3 || node->type != self->type) {
-                        VectorNormalS(d, out);
-                        sx = out[0] >> 10;
-                        sz = out[2] >> 10;
-                        x = sx;
-                        z = sz;
-                        if ((u16)(sx + 3) < 7 && (u16)(sz + 3) < 7) {
-                            x = (x < 0) ? -4 : 4;
-                            z = (z < 0) ? -4 : 4;
+                    {
+                        if ((node->type == 5 && self->type == 4) || (node->type == 4 && self->type == 5) || node->type == 1) {
+                            node->shape->contact = (self->type << 28) | self->id;
                         }
-                        if ((((s16)self->shape->flags & 0x8000) && (u16)(node->type - 1) < 2) || (self->type == 5 && node->type == 4)) {
-                            node->shape->x += x;
-                            node->shape->z += z;
-                            Collision_GetCenter_80077C88(node->type, node->shape, pb);
-                            if (node->type == 1) {
-                                Camera_MoveCurrent_800476B0(x, 0, z);
+                        self->shape->contact = (node->type << 28) | node->id;
+                        if (self->type != 3 || node->type != self->type) {
+                            VectorNormalS(d, out);
+                            sx = out[0] >> 10;
+                            sz = out[2] >> 10;
+                            x = sx;
+                            z = sz;
+                            if ((u16)(sx + 3) < 7 && (u16)(sz + 3) < 7) {
+                                x = (x < 0) ? -4 : 4;
+                                z = (z < 0) ? -4 : 4;
                             }
-                        } else {
-                            self->shape->x -= x;
-                            self->shape->z -= z;
+                            if ((((s16)self->shape->flags & 0x8000) && (u16)(node->type - 1) < 2) || (self->type == 5 && node->type == 4)) {
+                                node->shape->x += x;
+                                node->shape->z += z;
+                                Collision_GetCenter_80077C88(node->type, node->shape, pb);
+                                if (node->type == 1) {
+                                    Camera_MoveCurrent_800476B0(x, 0, z);
+                                }
+                            } else {
+                                self->shape->x -= x;
+                                self->shape->z -= z;
+                            }
+                            continue;
                         }
-                        continue;
                     }
                 }
+                break;
             }
-            break;
         }
-    adv:
         node = node->next;
     }
     return 0;

@@ -16,7 +16,8 @@ void ZakoAI_Type10_Dive_8013DE8C(Zako *e) {
 
     if (Zako_PopHitResult_8005830C(e, 0) == 6) {
         Obj_PlaySE_80055424(e, 0x5F);
-        goto kill;
+        ZakoAI_Type10_StartReturn_8013DCD0(e);
+        return;
     }
     if (e->flags.h[1] & 1) {
         Zako_StepSpeedRamp_80056DE4(e, 0x53, 0x37, 0);
@@ -34,7 +35,6 @@ void ZakoAI_Type10_Dive_8013DE8C(Zako *e) {
         e->hit[0] = Zako_AddHitSphereNear_80058240(e, (s16) (e->radius + 0x32), (s16)e->posX, (s16) (e->posY - 0x1E), (s16)e->posZ, 0x401, 0x103);
     }
     if ((s16) Zako_GetGroundY_80056C78(e, 0, 0, 0) < e->posY) {
-    kill:
         ZakoAI_Type10_StartReturn_8013DCD0(e);
     }
 }

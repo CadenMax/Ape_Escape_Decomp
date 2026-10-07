@@ -12,6 +12,8 @@ s16 Snd_OpenSeq_801279C0(s16 id, u8 *data) {
     u8 j;
     u16 *h;
 
+    // gotos: the shared fail/end exit and the found block placed inside the retry loop
+    // set the block layout; early returns and structured loops move them, needed for the byte match
     if (((s32)data & 3) != 0) {
         goto fail;
     }

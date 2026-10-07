@@ -35,6 +35,8 @@ u8 Snd_AllocVoice_80123780(void) {
         }
     }
 
+    // goto found skips the not-found case (a break plus an i == 0x18 test costs a compare), and goto end
+    // shares the exit (a return there becomes its own epilogue); both needed for the byte match
     if (min == 0x18) {
         for (i = 0; i < 0x18; i++) {
             if (D_8016E370_sndVoices[i].isSE == 0) {

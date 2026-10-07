@@ -106,10 +106,12 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         if (k == 0x52) {
             return 0;
         }
-        if (Vec_Length_80046638(o->x - x, 0, o->z - z) >= o->box.sizeX) {
-            goto ret0;
+        if (Vec_Length_80046638(o->x - x, 0, o->z - z) >= o->box.sizeX || o->y < y) {
+            return 0;
         }
-        goto top;
+        D_800AF3CC_groundSlopeX = 0;
+        D_800AF3D0_groundSlopeZ = 0;
+        return o->box.sizeY;
     case 0x1000:
         if ((u32)((o->type & 0xFF) - 0x4A) < 4) {
             v.x = x;
@@ -143,7 +145,6 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             o->z + o->box.sizeZ < z || z < o->z - o->box.sizeZ) {
             return 0;
         }
-    top:
         if (o->y < y) {
             return 0;
         }
@@ -151,6 +152,4 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         D_800AF3D0_groundSlopeZ = 0;
         return o->box.sizeY;
     }
-ret0:
-    return 0;
 }

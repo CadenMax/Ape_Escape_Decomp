@@ -17,15 +17,13 @@ s32 Collision_ClampFallToGround_80072D88(Struct80072D88 *shape) {
     if (shape->moveY < 0x20) {
         return 0;
     }
-    dy = 0x20;
-loop:
-    if ((shape->moveY - dy) < 0) {
-        return 0;
+    for (dy = 0x20; ; dy += 0x20) {
+        if ((shape->moveY - dy) < 0) {
+            return 0;
+        }
+        if (Ground_GetHeight_80043420(shape->x + shape->moveX, shape->y + dy, shape->z + shape->moveZ) < (shape->y + dy)) {
+            shape->moveY = dy;
+            return 0;
+        }
     }
-    if (Ground_GetHeight_80043420(shape->x + shape->moveX, shape->y + dy, shape->z + shape->moveZ) < (shape->y + dy)) {
-        shape->moveY = dy;
-        return 0;
-    }
-    dy += 0x20;
-    goto loop;
 }

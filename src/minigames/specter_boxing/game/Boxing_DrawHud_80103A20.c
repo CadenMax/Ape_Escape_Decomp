@@ -30,16 +30,13 @@ static inline void text(s16 x, s16 y, s16 id) {
     u8 c;
 
     s = D_8012F044_boxerNames[id];
-    i = 0;
-    do {
+    for (i = 0; i < 15; i++) {
         c = *s++;
         if (c == 0) {
-            goto done;
+            break;
         }
         (&m.posCmd)[i + 3] = c;
-        i++;
-    } while (i < 15);
-done:
+    }
     (&m.posCmd)[i + 3] = -1;
     m.posCmd = -0xFD;
     m.x = x;

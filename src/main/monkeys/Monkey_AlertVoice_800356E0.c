@@ -8,29 +8,19 @@ s32 Monkey_AlertVoice_800356E0(void) {
     s32 temp;
 
     temp = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant;
-    if (temp == 0xC0) {
-        goto ret52;
+    switch (temp) {
+    case 0x40:
+    case 0xC0:
+        return 0x52;
+    // 0x80/0x100/0x180 listed with the default: they move the compare tree's pivot to 0xC0;
+    // needed for the byte match
+    case 0x80:
+    case 0x100:
+    case 0x180:
+    default:
+        return 0x53;
+    case 0:
+    case 0x140:
+        return 0x54;
     }
-    if (temp <= 0xC0) {
-        if (temp == 0x40) {
-            goto ret52;
-        }
-        if (temp > 0x40) {
-            goto ret53;
-        }
-        if (temp == 0) {
-            goto ret54;
-        }
-        goto ret53;
-    }
-    if (temp == 0x140) {
-        goto ret54;
-    }
-    goto ret53;
-ret52:
-    return 0x52;
-ret53:
-    return 0x53;
-ret54:
-    return 0x54;
 }

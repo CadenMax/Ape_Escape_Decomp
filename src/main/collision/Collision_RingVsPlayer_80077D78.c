@@ -18,15 +18,10 @@ s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
 
     pos = (s16 *)0x1F8000F0;
     for (node = D_800B21B8_collisionHead; node != 0; ) {
-        if (node->type != 1) {
+        if (node->type != 1 || (node->shape->contact != 0 && ((u32)node->shape->contact >> 28) != 10)) {
             node = node->next;
             continue;
         }
-        if (node->shape->contact == 0) goto ok;
-        if (((u32)node->shape->contact >> 28) == 10) goto ok;
-        node = node->next;
-        continue;
-ok:
         obj = node->shape;
         Collision_GetCenter_80077C88(node->type, obj, pos);
         dist = Vec_Length_80046638(pos[0] - ring->shape->x, 0, (s16)(u16)pos[2] - ring->shape->z);

@@ -24,6 +24,8 @@ void Ski_Free_8011F0D4(void *ptr) {
 
     blk = (Block *)((u8 *)ptr - 8);
     cur = D_801404B8_heapHead;
+    // goto loop, not while: a real loop lets loop.c hoist the panic address out of
+    // it -- needed for the byte match
 search:
     if (cur == blk) {
         if (cur->size == 0) {
@@ -39,15 +41,11 @@ search:
     goto search;
 merge:
     cur = D_801404B8_heapHead;
-scan:
-    next = cur->next;
-    if (next == 0) {
-        return;
+    while ((next = cur->next) != 0) {
+        if (next->size == 0) {
+            cur->next = next->next;
+        } else {
+            cur = next;
+        }
     }
-    if (next->size == 0) {
-        cur->next = next->next;
-    } else {
-        cur = next;
-    }
-    goto scan;
 }

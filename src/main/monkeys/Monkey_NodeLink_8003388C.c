@@ -24,15 +24,14 @@ s32 Monkey_NodeLink_8003388C(s16 node, s16 nth) {
                 found++;
             }
             if (found == nth) {
-                goto hit;
+                break;
             }
             i++;
             p++;
         } while (i < cnt);
     }
-    if (found != nth) {
-        return -1;
+    if (found == nth) {
+        return D_800B4DC0_monkeyNodes[node].links[i] & 0x3FFF;
     }
-hit:
-    return D_800B4DC0_monkeyNodes[node].links[i] & 0x3FFF;
+    return -1;
 }

@@ -10,25 +10,17 @@ void Snd_CtlNrpnLsb_80125B4C(u8 seq) {
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
     mode = p->nrpnState;
-    if (mode == 1) {
-        goto case12;
+    switch (mode) {
+    case 0:
+        p->nrpnParam = 0;
+        p->dataEntry = p->data2;
+        break;
+    case 1:
+        p->nrpnParam = p->data2;
+        break;
+    case 2:
+        p->nrpnParam = p->data2;
+        break;
     }
-    if (mode < 2) {
-        if (mode == 0) {
-            goto case0;
-        }
-        goto end;
-    }
-    if (mode == 2) {
-        goto case12;
-    }
-    goto end;
-case0:
-    p->nrpnParam = 0;
-    p->dataEntry = p->data2;
-    goto end;
-case12:
-    p->nrpnParam = p->data2;
-end:
     p->pos = p->pos + 3;
 }

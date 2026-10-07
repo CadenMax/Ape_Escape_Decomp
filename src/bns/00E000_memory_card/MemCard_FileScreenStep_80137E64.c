@@ -30,6 +30,8 @@ s32 MemCard_FileScreenStep_80137E64(void) {
     s32 r;
     s32 k;
 
+    // L1/L2/L3/L5 are tails shared with later cases through goto; writing each case out in full lays the
+    // blocks out differently. Needed for the byte match
     switch (D_8013AF7E_state) {
     case 0:
         if (D_800E3940_card.op == 1) {

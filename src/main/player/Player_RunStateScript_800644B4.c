@@ -87,6 +87,8 @@ void Player_RunStateScript_800644B4(AnimEntry *tbl, u8 *script) {
     matrixBase = 0x800F0000LL;
     p = script;
     off = 4;
+    // goto loop, not while: a real loop goes through loop.c and changes the register
+    // allocation -- needed for the byte match
 loop:
     if (p[0] != 0xFF) {
         id = p[0];

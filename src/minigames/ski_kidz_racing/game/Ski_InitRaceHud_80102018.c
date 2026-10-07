@@ -168,6 +168,8 @@ void Ski_InitRaceHud_80102018(void) {
         D_80145898_totalTimeLabelSprites[i].clut = D_80140366_textClut + 5;
         j = 0;
         ii = i;
+        // goto loop, not do/while: a real inner loop goes through loop.c and compiles
+        // differently -- needed for the byte match
     loop3:
         {
             SubA *q3;

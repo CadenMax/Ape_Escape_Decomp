@@ -97,6 +97,7 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_b();
         // do/while(0) around the screen-bounds test: changes scheduling of the tests; needed for the byte match
+        // (its two off-screen tests leave it with goto skip, since continue would only end the do/while(0))
         do {
         x0 = s->sxy[0].vx;
         x1 = *(s32 *)&s->sxy[0].vy >> 16;
@@ -525,7 +526,7 @@ cb = *(u32 *)((k1<<2)+(u32)s);
             prim += 0x28;
             { p += 0x1C; continue; }
         }
-        if (s->opz2 >= 0) goto skip;
+        if (s->opz2 >= 0) { p += 0x1C; continue; }
         if (s->clip) {
             if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                 s->w0[3] |= 2;

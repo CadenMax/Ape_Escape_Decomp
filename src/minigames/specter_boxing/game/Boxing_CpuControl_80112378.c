@@ -300,18 +300,10 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 }
             }
             tt = o->cpuPunchTimer[i];
-            if (i != 0) {
-                if (tt < 0x61) {
-                    goto random_test;
-                } else {
-                    continue;
+            if (i != 0 ? tt < 0x61 : tt <= 0) {
+                if ((Boxing_Rand_80111D38() & 0x1FF) < cfg->otherGloveChance && o->cpuPunchTimer[i ^ 1] == 0) {
+                    o->cpuPunchTimer[i ^ 1] = 0x240;
                 }
-            } else if (tt > 0) {
-                continue;
-            }
-random_test:
-            if ((Boxing_Rand_80111D38() & 0x1FF) < cfg->otherGloveChance && o->cpuPunchTimer[i ^ 1] == 0) {
-                o->cpuPunchTimer[i ^ 1] = 0x240;
             }
         } else if (!(o->cpuTimer & 0x4000)) {
             h = *(s16 *)((i << 1) + (s32)cfg + 4); // cfg->punchChance[i]

@@ -45,33 +45,31 @@ s16 Boxing_RunDemo_80116B00(void) {
         }
         i++;
     } while (i < 100);
-    if (r != 0) {
-        goto end;
-    }
-    Boxing_PlaySE_80112038(0xD);
-    D_80135E1C_clockSeconds = 0;
-    D_80135E44_secondFrames = 0x32;
-    D_80135D1A_sceneTimer = 0;
-    D_80135D08_gameFlags = D_80135D08_gameFlags & 0xFF;
-    do {
-        frame_step_a();
-        sel = Boxing_TitleMenu_801168C0(sel);
-        if (sel & 0xFF00) {
-            r = sel;
-            break;
-        }
-        if (sel == 0) {
-            if (D_80135E44_secondFrames != 0) {
-                D_80135E44_secondFrames--;
-            } else {
-                D_80135E44_secondFrames = 0x32;
-                D_80135E1C_clockSeconds++;
-                if (D_80135E1C_clockSeconds >= 0x3C) {
-                    break;
+    if (r == 0) {
+        Boxing_PlaySE_80112038(0xD);
+        D_80135E1C_clockSeconds = 0;
+        D_80135E44_secondFrames = 0x32;
+        D_80135D1A_sceneTimer = 0;
+        D_80135D08_gameFlags = D_80135D08_gameFlags & 0xFF;
+        do {
+            frame_step_a();
+            sel = Boxing_TitleMenu_801168C0(sel);
+            if (sel & 0xFF00) {
+                r = sel;
+                break;
+            }
+            if (sel == 0) {
+                if (D_80135E44_secondFrames != 0) {
+                    D_80135E44_secondFrames--;
+                } else {
+                    D_80135E44_secondFrames = 0x32;
+                    D_80135E1C_clockSeconds++;
+                    if (D_80135E1C_clockSeconds >= 0x3C) {
+                        break;
+                    }
                 }
             }
-        }
-    } while (!(D_80135D08_gameFlags & 0xC000));
-end:
+        } while (!(D_80135D08_gameFlags & 0xC000));
+    }
     return r;
 }

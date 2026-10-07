@@ -66,6 +66,8 @@ Pkt *Model_EmitG3_80018270(u32 *ot0, Pkt *p, Vert *v) {
 
     prim = D_800EC414_gamePrim;
     cp = prim + 7;
+    // the primitive loop is built from goto loop / goto test rather than while/do-while,
+    // so loop.c does not strength-reduce it; needed for the byte match
 loop:
     do {
         w0 = p->w1;

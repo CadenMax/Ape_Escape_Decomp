@@ -146,7 +146,8 @@ s32 Gimmick_RainUpdate_8013E950(void) {
                     sp->seed0 = sp->seed0 * 5 + 1;
                     sp->seed1 = sp->seed1 * 5 + 1;
                 } else {
-                    goto kill;
+                    d->flag = 0;
+                    continue;
                 }
             }
         }
@@ -204,6 +205,8 @@ kill:
                 p++;
             }
         } else {
+            // off screen: shares the f >= 5 branch's d->flag = 0, which sits between the
+            // other two branches; a separate d->flag = 0 here moves it; needed for the byte match
             goto kill;
         }
     }

@@ -21,12 +21,7 @@ s32 Monkey_ReachedDest_8003518C(void) {
         x = D_800B4DC8_curMonkey->speed;
     }
     ret = 0;
-    if (D_800B4DC8_curMonkey->edgeFlags & 2) {
-        if (D_800B4DC8_curMonkey->destDist3D < x) {
-            goto one;
-        }
-    } else if (D_800B4DC8_curMonkey->destDist < x) {
-one:
+    if ((D_800B4DC8_curMonkey->edgeFlags & 2) ? D_800B4DC8_curMonkey->destDist3D < x : D_800B4DC8_curMonkey->destDist < x) {
         ret = 1;
     }
     return ret;

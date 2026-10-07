@@ -52,30 +52,6 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
         pl->timer--;
         return;
     }
-    goto start;
-hit2:
-    p->active = 0;
-    p->x = p->x >> 1;
-    p->y = p->y >> 1;
-    p->z = p->z >> 1;
-    Effect_Spawn_80069918(0x102, p);
-    GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
-    GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
-    Sound_PlaySE_800878D0(0x6C);
-    goto tail;
-hit3:
-    v = (SVECTOR *)0x1F800000;
-    v->vx = x >> 1;
-    v->vy = y >> 1;
-    v->vz = 0x520;
-    Effect_Spawn_80069918(0x102, v);
-    Sound_PlaySE_800878D0(0x6C);
-    GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
-    GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
-tail:
-    GalaxyMonkey_RespawnShip_8013AEA4(idx);
-    return;
-start:
     p = D_8013FD20_playerShots;
     x = pl->posX;
     y = pl->posY;
@@ -109,7 +85,16 @@ start:
         gte_sqr0();
         gte_stmac12(dx, dy);
         if (dx + dy < 0x4000) {
-            goto hit2;
+            p->active = 0;
+            p->x = p->x >> 1;
+            p->y = p->y >> 1;
+            p->z = p->z >> 1;
+            Effect_Spawn_80069918(0x102, p);
+            GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
+            GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
+            Sound_PlaySE_800878D0(0x6C);
+            GalaxyMonkey_RespawnShip_8013AEA4(idx);
+            return;
         }
     }
     o = D_8013F458_enemies;
@@ -124,7 +109,16 @@ start:
         gte_sqr0();
         gte_stmacv(dx, dy, r);
         if (dx + dy < r) {
-            goto hit3;
+            v = (SVECTOR *)0x1F800000;
+            v->vx = x >> 1;
+            v->vy = y >> 1;
+            v->vz = 0x520;
+            Effect_Spawn_80069918(0x102, v);
+            Sound_PlaySE_800878D0(0x6C);
+            GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
+            GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
+            GalaxyMonkey_RespawnShip_8013AEA4(idx);
+            return;
         }
     }
 }

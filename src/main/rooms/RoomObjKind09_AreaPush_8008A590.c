@@ -64,48 +64,46 @@ s32 RoomObjKind09_AreaPush_8008A590(Thing *a) {
         off = D_800EC2A0_player.height;
     }
     p = &D_800EC2A0_player;
-    if (p->posX < a->x - a->sizeX || a->x + a->sizeX < p->posX ||
-        p->posZ < a->z - a->sizeZ || a->z + a->sizeZ < p->posZ ||
-        p->posY + off < a->y - a->sizeY || a->y < p->posY + off) {
-        goto next;
-    }
-    switch (kind) {
-    case 0x800:
-        func_8013FC18(dx, dz);
-        break;
-    case 0x300:
-        if (D_800EC410_game.room == 0x1D) {
+    if (p->posX >= a->x - a->sizeX && a->x + a->sizeX >= p->posX &&
+        p->posZ >= a->z - a->sizeZ && a->z + a->sizeZ >= p->posZ &&
+        p->posY + off >= a->y - a->sizeY && a->y >= p->posY + off) {
+        switch (kind) {
+        case 0x800:
             func_8013FC18(dx, dz);
-        }
-        if ((p->stateFlags & 0xF0) == 0x80) {
-            p->moveX += dx / 2;
-            p->moveY += dy / 2;
-            p->moveZ += dz / 2;
-        } else {
-            p->moveX += dx;
-            p->moveY += dy;
-            p->moveZ += dz;
-        }
-        Camera_MoveCurrent_800476B0(dx, 0, dz);
-        p = &D_800EC2A0_player;
-        if ((p->stateFlags & 0xF0) == 0x60) {
-            if (Ground_GetHeight_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
-                Player_SetState_80064268(8);
+            break;
+        case 0x300:
+            if (D_800EC410_game.room == 0x1D) {
+                func_8013FC18(dx, dz);
             }
-        }
-        break;
-    case 0x100:
-        if ((p->stateFlags & 0xF0) != 0xC0) {
+            if ((p->stateFlags & 0xF0) == 0x80) {
+                p->moveX += dx / 2;
+                p->moveY += dy / 2;
+                p->moveZ += dz / 2;
+            } else {
+                p->moveX += dx;
+                p->moveY += dy;
+                p->moveZ += dz;
+            }
+            Camera_MoveCurrent_800476B0(dx, 0, dz);
+            p = &D_800EC2A0_player;
+            if ((p->stateFlags & 0xF0) == 0x60) {
+                if (Ground_GetHeight_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
+                    Player_SetState_80064268(8);
+                }
+            }
+            break;
+        case 0x100:
+            if ((p->stateFlags & 0xF0) != 0xC0) {
+                break;
+            }
+        default:
+            D_800EC2A0_player.posX += dx;
+            D_800EC2A0_player.posY += dy;
+            D_800EC2A0_player.posZ += dz;
+            Camera_MoveCurrent_800476B0(dx, dy, dz);
             break;
         }
-    default:
-        D_800EC2A0_player.posX += dx;
-        D_800EC2A0_player.posY += dy;
-        D_800EC2A0_player.posZ += dz;
-        Camera_MoveCurrent_800476B0(dx, dy, dz);
-        break;
     }
-next:
     q = &D_800F5AE0_rcCar;
     if (q->active == 0) {
         return 0;

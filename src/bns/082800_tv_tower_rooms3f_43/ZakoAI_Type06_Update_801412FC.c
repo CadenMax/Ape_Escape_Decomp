@@ -65,10 +65,11 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
             self->countdown--;
         }
         if (Zako_FollowPath_800585F0(self, 0x28, 1, 0) != 0 && self->countdown == 0) {
-            goto start;
-        }
-        if (self->turnLeft == 0) {
-            goto idle;
+            self->state = 2;
+            Obj_Countdown_800558AC(self, 0x28);
+            self->turnLeft = 0;
+        } else if (self->turnLeft == 0) {
+            Obj_ApplyVelocity_80055510(self);
         }
         break;
     case 2:
@@ -121,12 +122,10 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
             self->state = 1;
             Obj_Countdown_800558AC(self, 0x2D);
         } else if (Zako_FollowPath_800585F0(self, 0x28, 1, 0) != 0) {
-        start:
             self->state = 2;
             Obj_Countdown_800558AC(self, 0x28);
             self->turnLeft = 0;
         } else {
-        idle:
             Obj_ApplyVelocity_80055510(self);
         }
         break;

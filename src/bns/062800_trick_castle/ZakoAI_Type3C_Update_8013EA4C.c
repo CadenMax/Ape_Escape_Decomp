@@ -116,7 +116,10 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             switch (z->anim) {
             case 12:
-                goto reset;
+                z->state = 3;
+                z->anim = 0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                break;
             case 13:
                 z->anim = 12;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
@@ -143,12 +146,13 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             } else if (z->flags.w & 1) {
                 ZakoAI_Type3C_StartAttack_8013E4C4(z, 2);
             } else {
-                goto reset;
+                z->state = 3;
+                z->anim = 0;
+                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             }
         }
         break;
     case 5:
-    reset:
         z->state = 3;
         z->anim = 0;
         z->animFrame = ((Entry *)z->animTable)[z->anim].start;

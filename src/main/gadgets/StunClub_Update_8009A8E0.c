@@ -63,6 +63,8 @@ void StunClub_Update_8009A8E0(void) {
     RotTransSV(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
     RotTransSV(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     v = D_800EC2FE_playerState;
+    // goto end: keeps the two state tests separate; as one if (v < 0x8E && v >= 0x8A) / else, combine folds
+    // them into a single range check. Needed for the byte match
     if (v < 0x8E) {
         if (v >= 0x8A) {
             if (f->u.stunClub.voice == -1) {

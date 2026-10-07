@@ -31,6 +31,8 @@ s16 Snd_QueueSpuWrite_801274E4(u32 src, u32 spu, u32 size) {
     }
     Snd_StartSpuDma_80126ED8(0, src, size, spu);
     ret = 1;
+    // one shared fail block and exit; if/else or early returns lay the blocks out
+    // differently -- the gotos are needed for the byte match
     goto end;
 fail:
     ret = -1;
@@ -58,6 +60,8 @@ s16 func_801275E0(u32 spu, u32 dst, u32 size) {
     }
     Snd_StartSpuDma_80126ED8(1, dst, size, spu);
     ret = 1;
+    // one shared fail block and exit; if/else or early returns lay the blocks out
+    // differently -- the gotos are needed for the byte match
     goto end;
 fail:
     ret = -1;

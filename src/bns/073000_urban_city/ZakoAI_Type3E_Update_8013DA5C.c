@@ -56,26 +56,15 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *z) {
         ZakoAI_Type3E_ReturnHome_8013D93C(z);
         if (Math_InSquareXZ_80056E9C(z->homeX - z->posX, z->homeZ - z->posZ, z->areaRadius) != 0) {
             dy = z->homeY - z->posY;
-            if (dy < 0) {
-                goto neg;
+            if (dy >= 0 ? dy < 0x14 : (z->posY - z->homeY) < 0x14) {
+                z->orbitAngle = (Math_AngleXZ_80046360(z->posX - z->homeX, z->posZ - z->homeZ) + 0x1400) % 0x1000;
+                z->state = 1;
+                z->velY = 0;
+                z->turnSpeed = 0x7D;
+                z->posY = z->homeY;
             }
-            if (dy < 0x14) {
-                goto block21;
-            }
-            goto end;
-        neg:
-            if ((z->posY - z->homeY) >= 0x14) {
-                goto end;
-            }
-        block21:
-            z->orbitAngle = (Math_AngleXZ_80046360(z->posX - z->homeX, z->posZ - z->homeZ) + 0x1400) % 0x1000;
-            z->state = 1;
-            z->velY = 0;
-            z->turnSpeed = 0x7D;
-            z->posY = z->homeY;
         }
         break;
     }
-end:
     ZakoAI_Type3E_CheckHit_8013D810(z);
 }

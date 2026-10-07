@@ -12,7 +12,7 @@ void Banana_GlyphFromKrom_80106FA4(void *unused, u8 *name, u16 *dst) {
         p = dst;
         for (i = 0; ; i++) {
             if (i >= 15) {
-                goto tail;
+                goto tail; // leaving straight to tail keeps the row loop's test at the top (a for/while/break gets rotated); needed for the byte match
             }
             for (b = 7; b >= 0; b--) {
                 *p++ = ((*src >> b) & 1) ? 0x7FFF : 0;

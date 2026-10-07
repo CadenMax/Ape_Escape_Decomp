@@ -166,6 +166,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         if (p[1] == 0xFFFF) {
             break;
         }
+        // the frame-limit exit jumps into the skip-button exit below; a separate
+        // EndInGame call and return here changes the code, needed for the byte match
         if (D_8013C2C0_frameLimit != 0 && D_800EC410_game.frame >= D_8013C2C0_frameLimit) {
             goto fail;
         }

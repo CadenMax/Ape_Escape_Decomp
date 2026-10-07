@@ -16,6 +16,7 @@ SVECTOR *Target_FindAlongDir_8007CE5C(VECTOR *pos, SVECTOR *ref, s32 limit) {
     best = 0x40000000;
     idx = -1;
     tbl = D_800F52B0_targets;
+    // goto loop: as a for/do-while loop, loop.c strength-reduces tbl[i] into a walking pointer; needed for the byte match
 loop:
     if (tbl[i] != 0) {
         v.vx = tbl[i]->vx - pos->vx;

@@ -203,10 +203,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     }
     D_800EC410_game.queryMode = 0;
     D_800EC410_game.skipAreaFloor = 0;
-    if (best < floor) {
-        if (bestObj < 0) {
-            goto fail;
-        }
+    if (best < floor && bestObj >= 0) {
         D_800AF3C4_hitRecord->source = 1;
         D_800AF3C4_hitRecord->index = bestObj;
         D_800AF3C4_hitRecord->shape = D_800EC410_game.roomObjs[bestObj].shape;
@@ -217,8 +214,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         D_800AF3C4_hitRecord->slopeZ = c44;
         return best;
     }
-    if (bestNode < 0) {
-    fail:
+    if (best < floor || bestNode < 0) {
         return 0x7FFF;
     }
     D_800AF3C4_hitRecord->source = 0;

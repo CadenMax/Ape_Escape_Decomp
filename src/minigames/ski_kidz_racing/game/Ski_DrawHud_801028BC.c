@@ -174,77 +174,68 @@ void Ski_DrawHud_801028BC(s16 active) {
 
     ot = D_801403A4_curOt + 0x10F8;
     if (active != 0) {
-        if (D_8015DA08_messageTimers[0] == 0) {
-            goto next;
-        }
-        D_8015DA08_messageTimers[0]--;
-        if ((D_8015DA08_messageTimers[0] & 0x3FFF) == 0) {
-            D_8015DA08_messageTimers[0] = 0;
-        }
-        if ((D_8015DA08_messageTimers[0] ^ 0x10) & 0x8010) {
-            p = D_80155920_messageText[0];
-            if (p[0] == 0x18) {
-                Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
-            } else if (p[0] == 0x1F) {
-                AddPrim(ot, &D_801420B0_textDrawModesCopy[D_801403D0_bufIdx]);
-                AddPrim(ot, &D_80141D30_bannerSprites[D_801403D0_bufIdx]);
-                AddPrim(ot, &D_80140518_bannerDrawMode[D_801403D0_bufIdx]);
-            } else {
-                text(D_80144E60_messageX[0], D_80144E70_messageY[0], p, D_80140366_textClut);
-            }
-        }
         if (D_8015DA08_messageTimers[0] != 0) {
-            if (D_8015DA08_messageTimers[2] == 0) {
-                goto next;
+            D_8015DA08_messageTimers[0]--;
+            if ((D_8015DA08_messageTimers[0] & 0x3FFF) == 0) {
+                D_8015DA08_messageTimers[0] = 0;
             }
-            if ((D_8015DA08_messageTimers[0] & 0x3FFF) >= 0x41) {
-                goto next;
+            if ((D_8015DA08_messageTimers[0] ^ 0x10) & 0x8010) {
+                p = D_80155920_messageText[0];
+                if (p[0] == 0x18) {
+                    Ski_DrawPropText_8010147C(D_80144E60_messageX[0], D_80144E70_messageY[0], p + 1, 0);
+                } else if (p[0] == 0x1F) {
+                    AddPrim(ot, &D_801420B0_textDrawModesCopy[D_801403D0_bufIdx]);
+                    AddPrim(ot, &D_80141D30_bannerSprites[D_801403D0_bufIdx]);
+                    AddPrim(ot, &D_80140518_bannerDrawMode[D_801403D0_bufIdx]);
+                } else {
+                    text(D_80144E60_messageX[0], D_80144E70_messageY[0], p, D_80140366_textClut);
+                }
+            }
+            if (D_8015DA08_messageTimers[0] == 0 || (D_8015DA08_messageTimers[2] != 0 && (D_8015DA08_messageTimers[0] & 0x3FFF) < 0x41)) {
+                for (k = 0; k < 6; k++) {
+                    D_8015DA08_messageTimers[k] = D_8015DA08_messageTimers[k + 2];
+                    D_80144E60_messageX[k] = D_80144E60_messageX[k + 2];
+                    D_80144E70_messageY[k] = D_80144E70_messageY[k + 2];
+                    D_80155920_messageText[k] = D_80155920_messageText[k + 2];
+                }
+                D_8015DA08_messageTimers[k] = 0;
+
+                q = D_80155920_messageText[0];
+                if (q[0] == 0x1F) {
+                    e = &D_8013832C_bannerTable[q[1]];
+                    D_80144E60_messageX[0] = e->x;
+                    D_80144E70_messageY[0] = e->y;
+
+                    t0 = e->x;
+                    t2 = e->y;
+                    t4 = e->w;
+                    t6 = e->h;
+                    t8 = e->u;
+                    tA = e->v;
+                    tE = e->clut;
+
+                    SetSprt(&D_80141D30_bannerSprites[0]);
+                    SetSemiTrans(&D_80141D30_bannerSprites[0], 0);
+                    SetShadeTex(&D_80141D30_bannerSprites[0], 1);
+
+                    D_80141D30_bannerSprites[0].r0 = 0x80;
+                    D_80141D30_bannerSprites[0].g0 = 0x80;
+                    D_80141D30_bannerSprites[0].b0 = 0x80;
+                    D_80141D30_bannerSprites[0].x0 = t0;
+                    D_80141D30_bannerSprites[0].y0 = t2;
+                    D_80141D30_bannerSprites[0].w = t4;
+                    D_80141D30_bannerSprites[0].h = t6;
+                    D_80141D30_bannerSprites[0].u0 = t8;
+                    D_80141D30_bannerSprites[0].v0 = tA;
+                    D_80141D30_bannerSprites[0].clut = tE;
+
+                    SetDrawMode(&D_80140518_bannerDrawMode[0], 0, 0, e->tpage, 0);
+
+                    D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
+                    D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
+                }
             }
         }
-        for (k = 0; k < 6; k++) {
-            D_8015DA08_messageTimers[k] = D_8015DA08_messageTimers[k + 2];
-            D_80144E60_messageX[k] = D_80144E60_messageX[k + 2];
-            D_80144E70_messageY[k] = D_80144E70_messageY[k + 2];
-            D_80155920_messageText[k] = D_80155920_messageText[k + 2];
-        }
-        D_8015DA08_messageTimers[k] = 0;
-
-        q = D_80155920_messageText[0];
-        if (q[0] != 0x1F) {
-            goto next;
-        }
-
-        e = &D_8013832C_bannerTable[q[1]];
-        D_80144E60_messageX[0] = e->x;
-        D_80144E70_messageY[0] = e->y;
-
-        t0 = e->x;
-        t2 = e->y;
-        t4 = e->w;
-        t6 = e->h;
-        t8 = e->u;
-        tA = e->v;
-        tE = e->clut;
-
-        SetSprt(&D_80141D30_bannerSprites[0]);
-        SetSemiTrans(&D_80141D30_bannerSprites[0], 0);
-        SetShadeTex(&D_80141D30_bannerSprites[0], 1);
-
-        D_80141D30_bannerSprites[0].r0 = 0x80;
-        D_80141D30_bannerSprites[0].g0 = 0x80;
-        D_80141D30_bannerSprites[0].b0 = 0x80;
-        D_80141D30_bannerSprites[0].x0 = t0;
-        D_80141D30_bannerSprites[0].y0 = t2;
-        D_80141D30_bannerSprites[0].w = t4;
-        D_80141D30_bannerSprites[0].h = t6;
-        D_80141D30_bannerSprites[0].u0 = t8;
-        D_80141D30_bannerSprites[0].v0 = tA;
-        D_80141D30_bannerSprites[0].clut = tE;
-
-        SetDrawMode(&D_80140518_bannerDrawMode[0], 0, 0, e->tpage, 0);
-
-        D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
-        D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
     } else if (D_8015DA08_messageTimers[0] & 0x4000) {
         p = D_80155920_messageText[0];
         if (p[0] == 0x18) {
@@ -257,7 +248,6 @@ void Ski_DrawHud_801028BC(s16 active) {
             text(D_80144E60_messageX[0], D_80144E70_messageY[0], p, D_80140366_textClut);
         }
     }
-next:
     AddPrim(ot, &D_80142AC8_fastestLapLabelSprites[D_801403D0_bufIdx]);
     text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[D_8014043A_course]), D_80140366_textClut);
     if (!(D_801403F8_raceFlags & 0x80)) {

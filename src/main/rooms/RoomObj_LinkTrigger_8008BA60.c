@@ -55,7 +55,10 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             break;
         }
         lo = a->flags & 0xF;
-        goto common;
+        if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
+            a->flags = (a->flags & 0x8000) | 1;
+        }
+        break;
     case 'T':
         if (n->unk4 >= 0) {
             dist = Vec_Length_80046638(D_800EC410_game.roomObjs[n->unk4].x - a->x, D_800EC410_game.roomObjs[n->unk4].y - a->y, D_800EC410_game.roomObjs[n->unk4].z - a->z);
@@ -76,7 +79,6 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             break;
         }
         lo = a->flags & 0x10F;
-    common:
         if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
             a->flags = (a->flags & 0x8000) | 1;
         }
@@ -107,8 +109,8 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             break;
         }
         if (n->unk6 == 0 || (a->kind & 0xF00) == 0x600) {
-            v = n->unk4;
-            goto store;
+            a->unk1C = n->unk4;
+            break;
         }
         c = ++a->unk32;
         if (a->unk34 == 0) {
@@ -123,6 +125,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             if (c > (m = n->unk8)) {
                 a->unk32 = 0;
                 a->unk34 = 0;
+                // shares the unk1C = 0 tail above; written out here it lands in this branch instead; needed for the byte match
                 goto zero;
             } else {
                 if (kind == 0x300) {
@@ -135,7 +138,6 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
                 } else {
                     v = n->unk4;
                 }
-            store:
                 a->unk1C = v;
                 break;
             }

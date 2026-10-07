@@ -14,7 +14,6 @@ extern s16 D_8013AF7E_state;
 // Thread body: never returns; MemCard_ThreadRun switches into it once per frame.
 void MemCard_CardThread_801382B4(void) {
     for (;;) {
-again:
         switch (D_8013AF7E_state) {
         case 0:
             MemCard_OnCheck_801383F8();
@@ -74,8 +73,6 @@ again:
         case 44:
         case 45:
             break;
-        default:
-            goto again;
         }
     }
 }

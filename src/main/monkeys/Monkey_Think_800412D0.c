@@ -383,40 +383,33 @@ void Monkey_Think_800412D0(void) {
             Monkey_CollisionOff_80033088();
             D_800AEC3A_lastCaughtMonkey = D_800B4DC8_curMonkey->id;
         } else if (D_800B4DC8_curMonkey->hitKind == 0xB && D_800B4DC8_curMonkey->hitCooldown == 0 && !(D_800B4DC8_curMonkey->edgeFlags & 0x80000)) {
-            if (!(D_800B4DC8_curMonkey->edgeFlags & 0x8000)) {
-                if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400) {
-                    goto skip;
-                }
-                if (D_800B4DC8_curMonkey->action == 0x1A || D_800B4DC8_curMonkey->action == 0x35 || D_800B4DC8_curMonkey->action == 9) {
-                    goto skip;
-                }
-                if (Monkey_IsSwimming_80033C20()) {
-                    goto skip;
-                }
-            }
-            t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & 3;
-            if (t == 1) {
-                Monkey_SetAction_80033240(0x40);
-            } else if (t >= 2) {
-                switch (Monkey_HitPower_800412A0()) {
-                case 0x10:
-                default:
-                    D_800B4DC8_curMonkey->hp -= 300;
-                    Monkey_TakeHit_80035BF0(0x40);
-                    break;
-                case 0x20:
-                    D_800B4DC8_curMonkey->hp -= 400;
-                    Monkey_TakeHit_80035BF0(5);
-                    break;
-                case 0x30:
-                    D_800B4DC8_curMonkey->hp -= 500;
-                    Monkey_TakeHit_80035BF0(0x41);
-                    break;
+            if ((D_800B4DC8_curMonkey->edgeFlags & 0x8000) ||
+                (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400) &&
+                 D_800B4DC8_curMonkey->action != 0x1A && D_800B4DC8_curMonkey->action != 0x35 && D_800B4DC8_curMonkey->action != 9 &&
+                 !Monkey_IsSwimming_80033C20())) {
+                t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & 3;
+                if (t == 1) {
+                    Monkey_SetAction_80033240(0x40);
+                } else if (t >= 2) {
+                    switch (Monkey_HitPower_800412A0()) {
+                    case 0x10:
+                    default:
+                        D_800B4DC8_curMonkey->hp -= 300;
+                        Monkey_TakeHit_80035BF0(0x40);
+                        break;
+                    case 0x20:
+                        D_800B4DC8_curMonkey->hp -= 400;
+                        Monkey_TakeHit_80035BF0(5);
+                        break;
+                    case 0x30:
+                        D_800B4DC8_curMonkey->hp -= 500;
+                        Monkey_TakeHit_80035BF0(0x41);
+                        break;
+                    }
                 }
             }
         }
     }
-skip:
     if (D_800EC410_game.room == 0x46 && D_800B4DC8_curMonkey->hp < 0) {
         Gimmick_Signal_8005B8A0(10, 0, 0);
         D_800B4DC8_curMonkey->state = 2;

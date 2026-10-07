@@ -50,10 +50,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
             n = PadInfoMode(0, 4, -1);
             for (i = 0; i < n; i++) {
                 if (PadInfoMode(0, 4, i) == 7) {
-                    for (;;) {
-                        if (PadSetMainMode(0, i, 3)) {
-                            break;
-                        }
+                    while (!PadSetMainMode(0, i, 3)) {
                         if (Pad_WaitStable_80012FA4() == -1) {
                             return -1;
                         }
@@ -64,13 +61,12 @@ s32 Pad_Setup_80012CA0(s32 mode) {
             }
             return -1;
         }
-        do {
-            if (PadSetMainMode(0, PadInfoMode(0, 3, 0), 3)) {
-                D_800E53E0_pad.flags = 1;
-                goto next;
+        while (!PadSetMainMode(0, PadInfoMode(0, 3, 0), 3)) {
+            if (Pad_WaitStable_80012FA4() == -1) {
+                return -1;
             }
-        } while (Pad_WaitStable_80012FA4() != -1);
-        return -1;
+        }
+        D_800E53E0_pad.flags = 1;
     }
 next:
     if (Pad_WaitStable_80012FA4() == -1) {

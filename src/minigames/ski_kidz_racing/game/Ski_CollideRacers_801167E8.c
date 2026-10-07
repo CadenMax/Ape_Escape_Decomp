@@ -84,22 +84,20 @@ void Ski_CollideRacers_801167E8(void) {
                     if (k < 0x10) {
                         k = 0x10;
                     }
-                    if (k > 0x100) {
-                        goto skip;
+                    if (k <= 0x100) {
+                        if (w <= 0) {
+                            l = 0x10000 / k;
+                            r = 0x10000 / (k - w);
+                        } else {
+                            l = 0x10000 / (k + w);
+                            r = 0x10000 / k;
+                        }
+                        Ski_PlaySEPan_8011F358(0x12, l, r, 0x1000);
                     }
-                    if (w <= 0) {
-                        l = 0x10000 / k;
-                        r = 0x10000 / (k - w);
-                    } else {
-                        l = 0x10000 / (k + w);
-                        r = 0x10000 / k;
-                    }
-                    Ski_PlaySEPan_8011F358(0x12, l, r, 0x1000);
                 } else {
                     Ski_PlaySEPan_8011F358(0x12, 0x1000, 0x1000, 0x1000);
                 }
             }
-        skip:
             if (a->bumpTimer == 0) {
                 a->velX = (b->velX + ((rvx - px) / 2 - px / 8)) / 2;
                 a->velZ = (b->velZ + ((rvz - pz) / 2 - pz / 8)) / 2;

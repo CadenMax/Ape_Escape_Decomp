@@ -32,6 +32,8 @@ void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
     u16 (*t)[16];
     u16 *q;
 
+    // the three loop exits are gotos, not break or loop conditions: either form moves the end tests;
+    // needed for the byte match
     for (n = self->highlighted; ; n++) {
         if (n >= self->highlighted + *(s8 *)self->listPtr) goto done;
         for (i = 0, t = self->tex[n]; ; i++) {
@@ -41,7 +43,6 @@ void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
                 q = &t[j][i];
                 if (*q != 0) {
                     *q = color;
-
                 }
             }
         nexti:;

@@ -26,37 +26,24 @@ s16 Snd_SetBankSEVolume_80133E20(s16 id, s16 vol) {
     e = &base[id];
     h = e->hdr;
     D_8017EBB0_sndBankHeader = h;
-    if (e->used != 1) {
-        goto fail;
-    }
-    off = h->seProgOff;
-    if (off == -1) {
-        goto fail;
-    }
-    if (id & 0xFF80) {
-        goto fail;
-    }
-    if (vol >= 0x80) {
-        goto fail;
-    }
-    D_80180708_sndCurData = (u8 *)e->hdr + off;
-    ret = *D_80180708_sndCurData;
-    *D_80180708_sndCurData = vol;
-    D_8018070C_sndChannel = (SndChannel *)((u8 *)e->hdr + D_8017EBB0_sndBankHeader->seProgOff + 0x10);
-    for (i = 0; i < 0x18; i++) {
-        D_8018070C_sndChannel->outVol = (D_8018070C_sndChannel->volume * vol) >> 7;
-        D_8018070C_sndChannel++;
-    }
-    for (i = 0; i < 0x18; i++) {
-        t = D_8017DB30_sndVoices[i].active;
-        if (t == 1 && D_8017DB30_sndVoices[i].isSE == t && D_8017DB30_sndVoices[i].bank == id) {
-            Snd_UpdateVoiceVolume_801320C0(i);
+    if (e->used == 1 && (off = h->seProgOff) != -1 && !(id & 0xFF80) && vol < 0x80) {
+        D_80180708_sndCurData = (u8 *)e->hdr + off;
+        ret = *D_80180708_sndCurData;
+        *D_80180708_sndCurData = vol;
+        D_8018070C_sndChannel = (SndChannel *)((u8 *)e->hdr + D_8017EBB0_sndBankHeader->seProgOff + 0x10);
+        for (i = 0; i < 0x18; i++) {
+            D_8018070C_sndChannel->outVol = (D_8018070C_sndChannel->volume * vol) >> 7;
+            D_8018070C_sndChannel++;
         }
+        for (i = 0; i < 0x18; i++) {
+            t = D_8017DB30_sndVoices[i].active;
+            if (t == 1 && D_8017DB30_sndVoices[i].isSE == t && D_8017DB30_sndVoices[i].bank == id) {
+                Snd_UpdateVoiceVolume_801320C0(i);
+            }
+        }
+    } else {
+        ret = -1;
     }
-    goto end;
-fail:
-    ret = -1;
-end:
     return ret;
 }
 
@@ -64,21 +51,18 @@ s16 func_80133FC4(s16 a, s16 b) {
     SndCtl *ctrl = &D_801806C0_sndCtl;
     s16 ret;
 
-    if (a >= 0x100) {
-        goto fail;
+    if (a < 0x100) {
+        ret = -1;
+        if (b < 0x80 && ctrl->fadeOut == 0) {
+            Snd_SetMasterVolume_80133BB8(0, 0);
+            ret = 0;
+            ctrl->fadeIn = 1;
+            ctrl->fadeLen = a;
+            ctrl->fadeInVol = b;
+        }
+    } else {
+        ret = -1;
     }
-    ret = -1;
-    if (b < 0x80 && ctrl->fadeOut == 0) {
-        Snd_SetMasterVolume_80133BB8(0, 0);
-        ret = 0;
-        ctrl->fadeIn = 1;
-        ctrl->fadeLen = a;
-        ctrl->fadeInVol = b;
-    }
-    goto end;
-fail:
-    ret = -1;
-end:
     return ret;
 }
 

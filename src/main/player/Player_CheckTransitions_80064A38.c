@@ -24,6 +24,8 @@ void Player_CheckTransitions_80064A38(Entry *list) {
 
     i = 0;
     cur = D_800EC2FE_playerState;
+    // goto next: both failed conditions share the i++/continue block inside the id test; continue or a
+    // separate i++ per site lays the loop out differently. Needed for the byte match
     while (1) {
         e = (Entry *)(i * 4 + (s32)list);
         if (cur < e->id)

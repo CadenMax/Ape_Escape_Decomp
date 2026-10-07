@@ -40,7 +40,6 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
     TVBossDrone *o;
     s32 i;
     s32 c;
-    s32 snd;
     u16 t;
 
     for (i = 3, o = D_80143AF0_drones; i >= 0; i--, o++) {
@@ -84,12 +83,10 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             o->pos.vz += o->vel.vz;
             if (o->timer > o->limit || (o->shape != 0 && (o->shape->contact >> 28) == 6)) {
                 TVTower_Boss_DroneBurst_8013F838(&v);
-                snd = 0x90;
                 o->timer = 0;
                 o->state = 3;
-                goto play;
-            }
-            if (o->state == 2 && (o->contact >> 28) == 0xB) {
+                Sound_PlaySE_800878D0(0x90);
+            } else if (o->state == 2 && (o->contact >> 28) == 0xB) {
                 Effect_Spawn_80069918(0x113, &v);
                 if (--o->hp == 0) {
                     TVTower_Boss_DroneBurst_8013F838(&v);
@@ -112,9 +109,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     o->vel.vy = -0x20;
                     o->vel.vx >>= 5;
                     o->vel.vz >>= 5;
-                    snd = 0x60;
-                play:
-                    Sound_PlaySE_800878D0(snd);
+                    Sound_PlaySE_800878D0(0x60);
                 }
             }
             Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718_fxScripts, 0);

@@ -44,26 +44,18 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
     D_800B99B0_vramMoveList.ptr = p;
     while (p->type != 0) {
         type = p->type;
+        // one/two in locals: hoists the type constants into saved registers; needed for the byte match
         one = 1;
         two = 2;
-        if (type == one) {
-            goto caseA;
+        if (type == one || type == two) {
+            if (type != one || p->unk1 == type) {
+                rect.x = p->x;
+                rect.y = p->y;
+                rect.w = p->w;
+                rect.h = p->h;
+                MoveImage(&rect, p->x2, p->y2);
+            }
         }
-        if (type == two) {
-            goto caseB;
-        }
-        goto next;
-    caseA:
-        if (p->unk1 != type) {
-            goto next;
-        }
-    caseB:
-        rect.x = p->x;
-        rect.y = p->y;
-        rect.w = p->w;
-        rect.h = p->h;
-        MoveImage(&rect, p->x2, p->y2);
-    next:
         D_800B99B0_vramMoveList.count++;
         p++;
     }

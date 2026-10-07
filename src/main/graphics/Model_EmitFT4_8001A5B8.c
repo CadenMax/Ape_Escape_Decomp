@@ -101,7 +101,8 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_b();
-        // do/while(0): loop-depth weight steers register allocation; needed for the byte match
+        // do/while(0): loop-depth weight steers register allocation; needed for the byte match.
+        // Inside it a continue would only leave the block, hence the goto skip.
         do {
         x0 = s->sxy[0].vx;
         x1 = *(s32 *)&s->sxy[0].vy >> 16;

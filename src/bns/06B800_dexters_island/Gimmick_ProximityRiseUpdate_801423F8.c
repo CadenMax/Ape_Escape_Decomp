@@ -46,7 +46,10 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *e) {
                 e->unk8 = 0x2000;
             }
         }
-        goto update;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].frame = e->unk8;
+        }
+        break;
     case 2:
         if (Gimmick_PlayerNearBase_801426D4(obj, &e->unkE) == 0) {
             if (obj->model >= 0) {
@@ -74,7 +77,6 @@ s32 Gimmick_ProximityRiseUpdate_801423F8(SpawnEntry *e) {
                 e->unk8 = 0;
             }
         }
-    update:
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].frame = e->unk8;
         }

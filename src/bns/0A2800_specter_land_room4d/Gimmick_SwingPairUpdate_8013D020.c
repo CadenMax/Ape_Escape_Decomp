@@ -28,6 +28,7 @@ s32 Gimmick_SwingPairUpdate_8013D020(SpawnEntry *self) {
                 self->state = 2;
             }
         }
+        Gimmick_SwingPairApply_8013D1C4(self);
         break;
     case 2:
         self->unk6 -= self->unkE;
@@ -43,21 +44,19 @@ s32 Gimmick_SwingPairUpdate_8013D020(SpawnEntry *self) {
             }
             self->unk10 = u;
         }
+        Gimmick_SwingPairApply_8013D1C4(self);
         break;
     case 6:
         if (self->unk12 < ++self->unk14) {
             self->state = 2;
         }
+        Gimmick_SwingPairApply_8013D1C4(self);
         break;
     // the explicit cases 1, 3 and 4 make the jump table start at state 1
     case 1:
     case 3:
     case 4:
-        goto end;
-    default:
-        goto end;
+        break;
     }
-    Gimmick_SwingPairApply_8013D1C4(self);
-end:
     return 0;
 }

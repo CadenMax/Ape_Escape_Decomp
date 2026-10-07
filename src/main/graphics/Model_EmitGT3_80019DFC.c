@@ -81,9 +81,9 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             if (mx < x1) mx = x1;
             if (x0 < mn) mn = x0;
         }
-        if (mx < 0 || mn > 0x180) goto skip;
+        if (mx < 0 || mn > 0x180) { p += 0x1C; continue; }
         gte_stopz(&s->opz);
-        if (s->opz < 0) goto skip;
+        if (s->opz < 0) { p += 0x1C; continue; }
         x0 = s->sxy[0].vy;
         x1 = s->sxy[1].vy;
         y2 = s->sxy[2].vy;
@@ -97,7 +97,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             if (my < x1) my = x1;
             if (x0 < mn) mn = x0;
         }
-        if (my < 0 || mn > 0x100) goto skip;
+        if (my < 0 || mn > 0x100) { p += 0x1C; continue; }
         t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
         i0 = (s16)s->idx[0];
@@ -135,7 +135,6 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             s->mode = 3;
         }
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
-        skip:
             p += 0x1C;
             continue;
         }

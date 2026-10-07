@@ -41,7 +41,10 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
             break;
         }
-        goto block_17;
+        if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
+            self->riderLatch = 0;
+        }
+        break;
     case 1:
         if (obj->unk32 == 0xB5) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
@@ -49,6 +52,7 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
         if (obj->unk32 >= ((self->steps * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 2;
+            // shares case 3's latch update; a copy here compiles differently -- needed for the byte match
             goto block_24;
         }
         break;
@@ -62,7 +66,6 @@ s32 Gimmick_StepLiftUpdate_80141874(Arg *self) {
             self->unk16 = obj->z;
             break;
         }
-block_17:
         if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
             self->riderLatch = 0;
         }

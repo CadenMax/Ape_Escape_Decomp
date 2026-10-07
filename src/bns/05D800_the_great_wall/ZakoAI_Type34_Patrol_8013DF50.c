@@ -13,7 +13,6 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
     s32 len;
     s32 idx;
     s32 cur;
-    s32 next;
 
     if (Zako_MoveToPathPoint_80058420(z, z->pathIdx, 1, 0x32) != 0) {
         if ((z->flags.w >> 6) & 1) {
@@ -26,22 +25,20 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
                 z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
                 return;
             }
-            next = idx - 1;
-            goto block_7;
+            z->pathIdx = idx - 1;
+        } else {
+            len = z->pathLen;
+            cur = z->pathIdx;
+            if (cur == len - 1) {
+                z->pathIdx = len - 2;
+                z->state = 4;
+                z->anim = 3;
+                z->flags.w |= 0x40;
+                z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
+                return;
+            }
+            z->pathIdx = cur + 1;
         }
-        len = z->pathLen;
-        cur = z->pathIdx;
-        if (cur == len - 1) {
-            z->pathIdx = len - 2;
-            z->state = 4;
-            z->anim = 3;
-            z->flags.w |= 0x40;
-            z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
-            return;
-        }
-        next = cur + 1;
-block_7:
-        z->pathIdx = next;
     }
     Obj_ApplyVelocity_80055510(z);
 }

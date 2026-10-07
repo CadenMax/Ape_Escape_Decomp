@@ -159,6 +159,8 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
+        k = 0x40 - m;
+        cam->yawDiff = cam->yawDiff * k / (k + 1);
     } else if (cam->stillFrames >= 0x12 && sc->focusDirDot < 0xF3C && D_800EC410_game.playerMode != 10) {
         k = cam->stillFrames - 0x12;
         if (k > 0) {
@@ -170,12 +172,9 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
-    } else {
-        goto skip;
+        k = 0x40 - m;
+        cam->yawDiff = cam->yawDiff * k / (k + 1);
     }
-    k = 0x40 - m;
-    cam->yawDiff = cam->yawDiff * k / (k + 1);
-skip:
     if (cam->swingTimer != 0) {
         cam->swingTimer--;
         cam->yawDiff = cam->yawDiff * 15 / 16;

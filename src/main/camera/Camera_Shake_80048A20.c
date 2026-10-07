@@ -20,47 +20,44 @@ void Camera_Shake_80048A20(s32 level) {
 
     if ((D_800E6A10_camShake.timer == 0) || (level >= (s32)D_800E6A10_camShake.level)) {
         D_800E6A10_camShake.level = level;
-        if (level == 1) {
-            goto lab1;
+        switch (level) {
+        case 0:
+        default:
+            D_800E6A10_camShake.timer = 0xA;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsX = ((rnd >> 8) & 3) - 2;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsY = ((rnd >> 8) & 8) - 4;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 3) - 2;
+            break;
+        case 1:
+            D_800E6A10_camShake.timer = 0xB;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsX = ((rnd >> 8) & 7) - 4;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsY = ((rnd >> 8) & 0x10) - 8;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 7) - 4;
+            break;
+        case 2:
+            D_800E6A10_camShake.timer = 0xC;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsX = ((rnd >> 8) & 0xF) - 8;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsY = ((rnd >> 8) & 0x20) - 0x10;
+            rnd = D_800AE9D0_rand1 * 5 + 1;
+            D_800AE9D0_rand1 = rnd;
+            D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 0xF) - 8;
+            break;
         }
-        if (level > 1) {
-            if (level == 2) {
-                goto lab2;
-            }
-        }
-        D_800E6A10_camShake.timer = 0xA;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsX = ((rnd >> 8) & 3) - 2;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsY = ((rnd >> 8) & 8) - 4;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 3) - 2;
-        return;
-    lab1:
-        D_800E6A10_camShake.timer = 0xB;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsX = ((rnd >> 8) & 7) - 4;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsY = ((rnd >> 8) & 0x10) - 8;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 7) - 4;
-        return;
-    lab2:
-        D_800E6A10_camShake.timer = 0xC;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsX = ((rnd >> 8) & 0xF) - 8;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsY = ((rnd >> 8) & 0x20) - 0x10;
-        rnd = D_800AE9D0_rand1 * 5 + 1;
-        D_800AE9D0_rand1 = rnd;
-        D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 0xF) - 8;
     }
 }

@@ -28,6 +28,8 @@ s32 Ground_ShapeRound_8004EC5C(s16 shape, Struct8004EC5C_A *size, Struct8004EC5C
             *out = height;
             return 1;
         }
+        // jumps into the radius check below; written as early returns the 0x52 and 0x53/0x54
+        // tests merge into one range test. Needed for the byte match
         goto check;
     } else if ((u32) ((u16) (shape - 0x53)) >= 2U) {
         if (shape != 0x52) {

@@ -75,7 +75,6 @@ s32 Player_HandleContact_80067028(void) {
     s32 a_g3, b_g3;
     s32 a_g4, b_g4;
     s32 a_g5, b_g5;
-    s32 code;
     u32 k2;
 
     t = D_800EC38A_playerHurtTimer - 1;
@@ -100,7 +99,7 @@ s32 Player_HandleContact_80067028(void) {
     }
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == 0x4C || D_800EC2A0_player.state == 0x22 || D_800F4E8E_playerBlink > 0) {
         D_800EC390_playerHurtLatch = 0;
-        goto ret0;
+        return 0;
     }
     if (D_800EC410_game.playerMode == 0xA) {
         switch (D_800EC2A0_player.contact >> 28) {
@@ -118,7 +117,7 @@ s32 Player_HandleContact_80067028(void) {
     switch (c->contact >> 28) {
     default:
         c->hurtLatch = 0;
-        goto ret0;
+        return 0;
     case 4:
     case 5:
         if ((c->area >> 12) == 1) {
@@ -177,12 +176,13 @@ s32 Player_HandleContact_80067028(void) {
             if (c->cookies <= 0) {
                 PlayerAct_SegmentLetGo_80066494();
             }
-            goto J;
+            PlayerAct_StartBlink_80066078();
+            Player_PlaySE_800689CC(8);
+            goto r2;
         case 5:
             if (c->cookies <= 0) {
                 PlayerAct_ClimbJumpOff_800663B8();
             }
-        J:
             PlayerAct_StartBlink_80066078();
             Player_PlaySE_800689CC(8);
             goto r2;
@@ -247,14 +247,14 @@ s32 Player_HandleContact_80067028(void) {
         }
         PlayerAct_StartBlink_80066078();
         Player_PlaySE_800689CC(8);
-        goto end;
+        break;
     case 5:
         if (D_800EC388_playerCookies <= 0) {
             PlayerAct_ClimbJumpOff_800663B8();
         }
         PlayerAct_StartBlink_80066078();
         Player_PlaySE_800689CC(8);
-        goto end;
+        break;
     default:
         switch (s5 & 0x3F00) {
         case 0x100: {
@@ -295,7 +295,7 @@ s32 Player_HandleContact_80067028(void) {
             if (s3 == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
-            goto end;
+            break;
         }
         case 0x400:
             s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
@@ -317,7 +317,7 @@ s32 Player_HandleContact_80067028(void) {
             c->velY = a_g4;
             Player_SetState_80064268(0x2B);
             Sound_PlaySE_800878D0(0x5F);
-            goto end;
+            break;
         default:
             c = &D_800EC2A0_player;
             if ((c->stateFlags & 0xF0) == 0xC0) {
@@ -351,16 +351,15 @@ s32 Player_HandleContact_80067028(void) {
                 Player_SetState_80064268(0x1D);
                 Sound_PlaySE_800878D0(0x5F);
             }
-            code = 9;
+            Player_PlaySE_800689CC(9);
             break;
         }
         break;
     }
-call:
-    Player_PlaySE_800689CC(code);
-end:
     Pad_Vibrate_8001418C(1, 0xF0, 5);
     Camera_Shake_80048A20(0);
+    // the remaining goto r1 / r2 / ret0 choose which shared return block a path jumps to;
+    // plain return statements change the branch targets; needed for the byte match
 r2:
     return 1;
 ret0:

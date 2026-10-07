@@ -43,6 +43,8 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
             return 0;
         }
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
+        // every "goto yes" shares this one return 1 inside the switch; plain
+        // return 1 statements lay the function out differently; needed for the byte match
         yes:
             return 1;
         }

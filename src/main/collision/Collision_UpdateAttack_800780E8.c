@@ -85,7 +85,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             if ((sh = node->type) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
                 h = h / 3;
             }
-            if (dist >= obj->radius + self->shape->radius) goto cont;
+            if (dist >= obj->radius + self->shape->radius) continue;
             sh = abs(h / 2);
             dist = self->shape->radius + sh;
             dy = pos[1] - self->shape->y;

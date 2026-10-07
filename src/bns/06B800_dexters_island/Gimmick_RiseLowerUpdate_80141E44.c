@@ -17,6 +17,8 @@ s32 Gimmick_RiseLowerUpdate_80141E44(SpawnEntry *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     state = e->state;
+    // goto dispatch (2 first, then <3 / 4 / 5): a switch builds a different compare
+    // tree and the two bodies share the update tail -- needed for the byte match
     if (state == 2) goto down;
     if (state < 3) goto end;
     if (state == 4) goto end;

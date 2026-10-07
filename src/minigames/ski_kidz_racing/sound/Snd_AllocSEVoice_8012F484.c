@@ -80,6 +80,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
                     arg0 = j;
                 }
             }
+            // skips the fallback scan; a break + index test reorders the blocks, needed for the byte match
             goto shift;
         }
     }

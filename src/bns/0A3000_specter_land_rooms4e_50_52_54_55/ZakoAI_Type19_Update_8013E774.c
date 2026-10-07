@@ -43,51 +43,38 @@ void ZakoAI_Type19_Update_8013E774(Zako *z) {
     z->monkeySignal = 0;
     func_80058154(z, z->radius);
     state = z->state;
-    if (state == 2) {
-        goto case2;
+    switch (state) {
+    case 1:
+        break;
+    case 2:
+        if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
+            z->state = 3;
+            z->anim = state;
+            z->animFrame = ((AnimEntry *)z->animTable)[2].start;
+            z->scaleX = 0x12C;
+            ZakoAI_Type19_StartLoopSE_8013E674(z);
+            ZakoAI_Type19_StartColumnFX_8013E6F8(z);
+        }
+        break;
+    case 3:
+        if (z->scaleX != 0) {
+            z->scaleX--;
+        } else {
+            z->state = 4;
+            z->anim = state;
+            z->animFrame = ((AnimEntry *)z->animTable)[3].start;
+            ZakoAI_Type19_StopLoopSE_8013E6B4(z);
+            Obj_PlaySE_80055424(z, 0x5E);
+        }
+        break;
+    case 4:
+        if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
+            z->state = 1;
+            z->anim = 0;
+            z->animFrame = ((AnimEntry *)z->animTable)[0].start;
+            Zako_LoadModel_80052058(z, 0x19);
+            Zako_DisableCollision_80051E54(z);
+        }
+        break;
     }
-    if (state <= 2) {
-        goto done;
-    }
-    if (state == 3) {
-        goto case3;
-    }
-    if (state == 4) {
-        goto case4;
-    }
-    goto done;
-
-case2:
-    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
-        z->state = 3;
-        z->anim = state;
-        z->animFrame = ((AnimEntry *)z->animTable)[2].start;
-        z->scaleX = 0x12C;
-        ZakoAI_Type19_StartLoopSE_8013E674(z);
-        ZakoAI_Type19_StartColumnFX_8013E6F8(z);
-    }
-    goto done;
-
-case3:
-    if (z->scaleX != 0) {
-        z->scaleX--;
-        goto done;
-    }
-    z->state = 4;
-    z->anim = state;
-    z->animFrame = ((AnimEntry *)z->animTable)[3].start;
-    ZakoAI_Type19_StopLoopSE_8013E6B4(z);
-    Obj_PlaySE_80055424(z, 0x5E);
-    goto done;
-
-case4:
-    if ((u16) z->animFrame >= ((AnimEntry *)z->animTable)[z->anim].end) {
-        z->state = 1;
-        z->anim = 0;
-        z->animFrame = ((AnimEntry *)z->animTable)[0].start;
-        Zako_LoadModel_80052058(z, 0x19);
-        Zako_DisableCollision_80051E54(z);
-    }
-done:
-    ;
 }

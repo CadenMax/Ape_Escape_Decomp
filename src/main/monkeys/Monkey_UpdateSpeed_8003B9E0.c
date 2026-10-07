@@ -59,82 +59,74 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         w.vz = -D_800B4DC8_curMonkey->dir.vz / 16;
         a = w;
         Effect_SpawnStreak_8006E13C(&b, &a, 0);
-        goto apply;
-    }
-    if (m1->action == 0x3D) {
+    } else if (m1->action == 0x3D) {
         spd = D_800B4DB0_monParams[m1->id].speed2 * 6;
         x = D_800B4DB0_monParams[m1->id].speed2 * 2 + m1->actionTime * 3;
         if (x < spd) {
             spd = x;
         }
-        goto apply;
-    }
-    if (m1->action == 0x3E) {
+    } else if (m1->action == 0x3E) {
         n2 = m1->actionTime - 10;
         spd = (m1->actionLen - n2) * D_800B4DB0_monParams[m1->id].speed2 / m1->actionLen;
-        goto apply;
-    }
-    if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
-        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
     } else {
-        m2 = D_800B4DC8_curMonkey;
-        if (m2->action == 0x1E) {
-            spd = 0x168;
-            if ((m2->flags2 >> 2) & 1) {
-                goto post;
-            }
-            if (m2->flags.b[3] & 1) {
-                spd = D_800B4DB0_monParams[m2->id].speed2 * 120 / 100;
-            } else if (m2->flyTime < 0xB4) {
-                t16 = D_800B4DB0_monParams[m2->id].speed2;
-                y = t16;
-                spd = y / 10;
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
+            spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
+        } else {
+            m2 = D_800B4DC8_curMonkey;
+            if (m2->action == 0x1E) {
+                spd = 0x168;
+                if (!((m2->flags2 >> 2) & 1)) {
+                    if (m2->flags.b[3] & 1) {
+                        spd = D_800B4DB0_monParams[m2->id].speed2 * 120 / 100;
+                    } else if (m2->flyTime < 0xB4) {
+                        t16 = D_800B4DB0_monParams[m2->id].speed2;
+                        y = t16;
+                        spd = y / 10;
+                    } else {
+                        spd = rsin(D_800AEC40_monkeyClock * 6) * 50 / 4096 + 0xF0;
+                    }
+                }
+            } else if (m2->action == 0x20) {
+                spd = rsin(D_800AEC40_monkeyClock * 6) * 50 / 4096 + 0xF0;
+            } else if (m2->action == 0x1A || m2->action == 0x35) {
+                if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
+                    spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2 * 2;
+                } else {
+                    spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 80 / 100;
+                }
+            } else if (m2->alerted == 1) {
+                n3 = m2->targetDist;
+                if (n3 >= 0x259) {
+                    n3 = 0x258;
+                }
+                ang = (n3 << 12) / 2400;
+                s = rcos(ang) < 0 ? 0 : rcos(ang);
+                t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
+                spd = t16 + t16 / 2 * s / 4096;
             } else {
-                goto l20;
+                spd = 0;
+                if (m2->alerted == 0) {
+                    spd = D_800B4DB0_monParams[m2->id].speed1;
+                }
             }
-        } else if (m2->action == 0x20) {
-        l20:
-            spd = rsin(D_800AEC40_monkeyClock * 6) * 50 / 4096 + 0xF0;
-        } else if (m2->action == 0x1A || m2->action == 0x35) {
-            if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
-                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2 * 2;
-            } else {
-                spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 80 / 100;
-            }
-        } else if (m2->alerted == 1) {
-            n3 = m2->targetDist;
-            if (n3 >= 0x259) {
-                n3 = 0x258;
-            }
-            ang = (n3 << 12) / 2400;
-            s = rcos(ang) < 0 ? 0 : rcos(ang);
+        }
+        if (Monkey_IsSwimming_80033C20() != 0) {
+            spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 2;
+        } else if (D_800B4DC8_curMonkey->action == 9) {
             t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
-            spd = t16 + t16 / 2 * s / 4096;
-        } else {
-            spd = 0;
-            if (m2->alerted == 0) {
-                spd = D_800B4DB0_monParams[m2->id].speed1;
+            spd = t16 / 2;
+        }
+        m3 = D_800B4DC8_curMonkey;
+        if (m3->turnLeft > 0) {
+            spd = spd * 40 / 100;
+        } else if (m3->turnSteps > 0) {
+            if (m3->alerted == 1) {
+                spd = spd * 85 / 100;
+            } else {
+                spd = spd / 5;
             }
         }
     }
-post:
-    if (Monkey_IsSwimming_80033C20() != 0) {
-        spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 2;
-    } else if (D_800B4DC8_curMonkey->action == 9) {
-        t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
-        spd = t16 / 2;
-    }
-    m3 = D_800B4DC8_curMonkey;
-    if (m3->turnLeft > 0) {
-        spd = spd * 40 / 100;
-    } else if (m3->turnSteps > 0) {
-        if (m3->alerted == 1) {
-            spd = spd * 85 / 100;
-        } else {
-            spd = spd / 5;
-        }
-    }
-apply:
     D_800B4DC8_curMonkey->vel = D_800B4DC8_curMonkey->toDest;
     m4 = D_800B4DC8_curMonkey;
     if (m4->action == 9) {

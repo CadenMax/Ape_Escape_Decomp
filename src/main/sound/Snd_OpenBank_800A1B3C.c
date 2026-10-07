@@ -57,6 +57,7 @@ s16 Snd_OpenBank_800A1B3C(u32 src, SndBankHdr *hdr, u32 spu) {
         }
     }
     ret = i;
+    // shared ret/exit: early returns sign-extend at each return; needed for the byte match
     goto end;
 fail:
     ret = -1;

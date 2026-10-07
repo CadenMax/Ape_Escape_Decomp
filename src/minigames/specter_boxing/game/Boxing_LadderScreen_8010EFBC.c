@@ -159,6 +159,7 @@ loop:
             }
         } while (0);
     }
+    // goto rather than a do/while: a real loop's notes reallocate the frame body's registers; needed for the byte match
     if (!(D_80135D8C_padPressed & 0x860)) goto loop;
     DrawSync(0);
     VSync(0);

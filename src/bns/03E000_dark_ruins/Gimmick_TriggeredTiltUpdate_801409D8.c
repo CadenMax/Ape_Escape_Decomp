@@ -28,37 +28,28 @@ s32 Gimmick_TriggeredTiltUpdate_801409D8(Arg0 *g) {
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
     state = g->state;
-    if (state == 1) {
-        goto state1;
+    switch (state) {
+    case 0:
+        break;
+    case 1:
+        if (g->angle == g->angleUpStep) {
+            Sound_PlaySEAt_80087AF8(0xAF, obj);
+        }
+        g->angle += g->angleUpStep;
+        if (g->angleMax < g->angle) {
+            g->angle = g->angleMax;
+            g->state = 3;
+        }
+        break;
+    case 3:
+        g->angle -= g->angleDownStep;
+        if (g->angle < 0) {
+            g->angle = 0;
+            g->state = 0;
+            g->unk6 = 0;
+        }
+        break;
     }
-    if (state < 2) {
-        goto done;
-    }
-    if (state == 3) {
-        goto state3;
-    }
-    goto done;
-
-state1:
-    if (g->angle == g->angleUpStep) {
-        Sound_PlaySEAt_80087AF8(0xAF, obj);
-    }
-    g->angle += g->angleUpStep;
-    if (g->angleMax < g->angle) {
-        g->angle = g->angleMax;
-        g->state = 3;
-    }
-    goto done;
-
-state3:
-    g->angle -= g->angleDownStep;
-    if (g->angle < 0) {
-        g->angle = 0;
-        g->state = 0;
-        g->unk6 = 0;
-    }
-
-done:
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
     if (g->angleMax / 2 < g->angle) {
         obj->colFlags = 0xE;

@@ -38,12 +38,8 @@ void MsgWin_Step_8008E0DC(void) {
     if (state == 4) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
         Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
-        if (D_800F5AC0_msgWin.state == state && btn) {
-            goto skip;
-        }
     }
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
-    skip:
+    if ((state == 4 && D_800F5AC0_msgWin.state == state && btn) || (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800)) {
         D_800F5AC0_msgWin.state = 5;
         D_800F5AC0_msgWin.slide = 0x80;
         Sound_PlaySE_800878D0(0);
@@ -61,6 +57,8 @@ void MsgWin_Step_8008E0DC(void) {
         }
         return;
     }
+    // the end-of-text (c0) and page-break (cF) exits sit here, ahead of the scan loop, reached by goto from the
+    // glyph checks at the end: that block order is needed for the byte match (inline returns place them last)
     goto L;
 c0:
     D_800F5AC0_msgWin.state = 4;

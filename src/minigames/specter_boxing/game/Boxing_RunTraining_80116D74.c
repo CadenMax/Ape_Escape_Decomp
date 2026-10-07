@@ -84,6 +84,8 @@ s16 Boxing_RunTraining_80116D74(void) {
                     } else {
                         D_80135E44_secondFrames = 0x32;
                         if (++D_80135E1C_clockSeconds >= 60) {
+                            // jump to the in-loop finish; break + a test after the loop adds a
+                            // branch on the pause-menu exit -- needed for the byte match
                             goto fin;
                         }
                     }

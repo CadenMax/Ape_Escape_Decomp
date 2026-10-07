@@ -58,8 +58,11 @@ s32 Game_UpdateExit_8005D8C0(void) {
         break;
     case 4:
         r = Room_CheckTriggerZones_80010D80(0);
-        if (r < 0 || D_800E3950_cd.exitZone != r)
-            goto fail;
+        if (r < 0 || D_800E3950_cd.exitZone != r) {
+            D_800E3950_cd.exitPending = -1;
+            Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
+            break;
+        }
         if (Room_CheckTriggerZones_80010D80(1) >= 0) {
             D_800EC410_game.freezeFlags = -1;
             D_800EC2A0_player.moveZ = 0;
@@ -80,7 +83,6 @@ s32 Game_UpdateExit_8005D8C0(void) {
     case 5:
         r = Room_CheckTriggerZones_80010D80(0);
         if (r < 0 || D_800E3950_cd.exitZone != r) {
-        fail:
             D_800E3950_cd.exitPending = -1;
             Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;

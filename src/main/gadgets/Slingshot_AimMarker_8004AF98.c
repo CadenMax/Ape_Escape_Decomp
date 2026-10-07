@@ -199,6 +199,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
         break;
 
       default:
+        // goto end, not return or a case body: both change the code; needed for the byte match
         mode = 0;
         goto end;
 

@@ -36,6 +36,8 @@ s32 Tank_EngineSound_80072C48(Struct80072C48 *shape) {
             D_800B221E_tankRumbleTimer = D_800B221E_tankRumbleTimer - 1;
         }
         if (shape->moveX != 0 || shape->moveZ != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
+            // jump past the stop path; nesting the play path here or re-testing the mode
+            // compiles differently -- needed for the byte match
             goto play;
         }
     }

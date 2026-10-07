@@ -19,16 +19,7 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
     u8 i;
 
     p = &D_801806C0_sndCtl;
-    if (src & 3) {
-        goto error;
-    }
-    if ((s32)hdr & 3) {
-        goto error;
-    }
-    if (spu > 0x80000) {
-        goto error;
-    }
-    if (spu & 0xF) {
+    if ((src & 3) || ((s32)hdr & 3) || spu > 0x80000 || (spu & 0xF)) {
         goto error;
     }
     size = hdr->sampleSize;

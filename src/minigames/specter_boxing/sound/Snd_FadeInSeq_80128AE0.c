@@ -19,6 +19,8 @@ s32 Snd_FadeInSeq_80128AE0(s16 seq, s16 time, s16 vol) {
     p = &p[idx];
     ptr = p->data;
     D_80170F48_sndCurData = ptr;
+    // every path, -1 included, leaves through the one sign-extending `return ret`;
+    // early returns lay the exits out differently -- the gotos are needed for the byte match
     if (time < 0x100) {
         if (vol < 0x80) {
             if (p->playing != 0) {

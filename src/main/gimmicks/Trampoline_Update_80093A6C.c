@@ -105,27 +105,33 @@ s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
         v.vz = 0x1000;
         if (e->unk8 < 0x80) {
             e->state = 0;
-            goto check;
+        } else {
+            v.vy = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
+            e->unkA += 0x100;
+            if (e->unkA > 0x1000) {
+                e->unkA = 0;
+                e->unk8 /= 2;
+            }
         }
-        v.vy = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
-        goto step;
+        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
+            Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
+        }
+        break;
     case 2:
         v.vx = 0x1000;
         v.vy = 0x1000;
         v.vz = 0x1000;
         if (e->unk8 < 0x80) {
             e->state = 0;
-            goto check;
+        } else {
+            v.vx = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
+            v.vz = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
+            e->unkA += 0x100;
+            if (e->unkA > 0x1000) {
+                e->unkA = 0;
+                e->unk8 /= 2;
+            }
         }
-        v.vx = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
-        v.vz = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
-    step:
-        e->unkA += 0x100;
-        if (e->unkA > 0x1000) {
-            e->unkA = 0;
-            e->unk8 /= 2;
-        }
-    check:
         if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
             Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }

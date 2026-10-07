@@ -33,26 +33,17 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
     if (trig->countMode == 0) {
         caught = Lamp_RoomCaughtCheck_80097534(&count);
         need = trig->threshold;
-        if (need < 0 && caught != 0) {
-            goto call;
+        if ((need < 0 && caught != 0) || (count >= need && need >= 0)) {
+            Gimmick_Trigger_8008FD10(trig->target, trig);
+            trig->fired = 1;
         }
-        if (count < need) {
-            goto done;
-        }
-        if (need < 0) {
-            goto done;
-        }
-        goto call;
     } else {
         count = globalLamp_MonkeyDetect_800975E4();
-        if (count < trig->threshold) {
-            goto done;
+        if (count >= trig->threshold) {
+            Gimmick_Trigger_8008FD10(trig->target, trig);
+            trig->fired = 1;
         }
     }
-call:
-    Gimmick_Trigger_8008FD10(trig->target, trig);
-    trig->fired = 1;
-done:
     trig->count = count;
     return 0;
 }

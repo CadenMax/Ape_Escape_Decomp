@@ -63,7 +63,8 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)&s->sxy[2] = w0;
         *(u32 *)&s->sxy[3] = w1;
         gte_nclip_bm();
-        // do/while(0): loop-depth weight steers the scratch base into t2; needed for the byte match
+        // do/while(0): loop-depth weight steers the scratch base into t2; needed for the byte match.
+        // The two goto skip jump out of it (a continue inside would only end the do/while(0))
         do {
         x0 = s->sxy[0].vx;
         // word load + shifts (combine -> lh): no HI temp, so the then-branch reload survives cse

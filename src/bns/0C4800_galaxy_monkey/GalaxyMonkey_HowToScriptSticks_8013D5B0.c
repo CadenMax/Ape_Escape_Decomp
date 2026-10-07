@@ -36,6 +36,9 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     ry = 0;
     // empty do/while(0): keeps the frame-counter load out of the prologue saves; needed for the byte match
     do {} while (0);
+    // goto layout: places the ly clamp right after the late-frame branch with the earlier
+    // ranges after it in reverse; an if/else chain lays the blocks out in source order.
+    // Needed for the byte match
     if (D_800EC410_game.frame < 0x80) goto A;
     if (D_800EC410_game.frame < 0x100) goto B;
     if (D_800EC410_game.frame < 0x280) goto C;

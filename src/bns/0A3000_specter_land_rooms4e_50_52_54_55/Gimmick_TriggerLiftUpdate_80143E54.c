@@ -18,55 +18,47 @@ s32 Gimmick_TriggerLiftUpdate_80143E54(SpawnEntry *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     mode = e->state;
-    if (mode == 1) {
-        goto case1;
-    }
-    if (mode < 2) {
-        goto ret;
-    }
-    if (mode == 2) {
-        goto case2;
-    }
-    goto ret;
-
-case1:
-    obj->y -= e->unkC;
-    if (obj->y < obj->baseY + e->unkA) {
-        obj->y = obj->baseY + e->unkA;
-        if (e->unk16 >= 0) {
-            Sound_PlaySEAt_80087AF8(0xC1, obj);
-            Sound_StopSE_80088144(0xBF, e->unk16);
-            e->unk16 = -1;
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        obj->y -= e->unkC;
+        if (obj->y < obj->baseY + e->unkA) {
+            obj->y = obj->baseY + e->unkA;
+            if (e->unk16 >= 0) {
+                Sound_PlaySEAt_80087AF8(0xC1, obj);
+                Sound_StopSE_80088144(0xBF, e->unk16);
+                e->unk16 = -1;
+            }
+        } else if (e->unk16 < 0) {
+            e->unk16 = Sound_PlayLooped_800879B8(0, 0xC1);
         }
-        goto tail;
-    }
-    goto shared;
-
-case2:
-    obj->y += e->unkE;
-    if (obj->baseY < obj->y) {
-        obj->y = obj->baseY;
-        if (e->unk16 >= 0) {
-            Sound_PlaySEAt_80087AF8(0xC1, obj);
-            Sound_StopSE_80088144(0xBF, e->unk16);
-            e->unk16 = -1;
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].posY = obj->y;
         }
-        goto tail;
+        if (e->unk8 >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->unk8, obj, &e->unk10);
+        }
+        break;
+    case 2:
+        obj->y += e->unkE;
+        if (obj->baseY < obj->y) {
+            obj->y = obj->baseY;
+            if (e->unk16 >= 0) {
+                Sound_PlaySEAt_80087AF8(0xC1, obj);
+                Sound_StopSE_80088144(0xBF, e->unk16);
+                e->unk16 = -1;
+            }
+        } else if (e->unk16 < 0) {
+            e->unk16 = Sound_PlayLooped_800879B8(0, 0xC1);
+        }
+        if (obj->model >= 0) {
+            D_800B4E24_roomModels[obj->model].posY = obj->y;
+        }
+        if (e->unk8 >= 0) {
+            Gimmick_CarryLinked_80094C4C(e->unk8, obj, &e->unk10);
+        }
+        break;
     }
-
-shared:
-    if (e->unk16 < 0) {
-        e->unk16 = Sound_PlayLooped_800879B8(0, 0xC1);
-    }
-
-tail:
-    if (obj->model >= 0) {
-        D_800B4E24_roomModels[obj->model].posY = obj->y;
-    }
-    if (e->unk8 >= 0) {
-        Gimmick_CarryLinked_80094C4C(e->unk8, obj, &e->unk10);
-    }
-
-ret:
     return 0;
 }

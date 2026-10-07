@@ -105,6 +105,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         if (i == 7) {
             o->vy += res->r3;
             if (res->r3 != 0) {
+                // goto, not an inline block + continue: that shifts the register allocation -- needed for the byte match
                 goto maxcheck;
             }
         }

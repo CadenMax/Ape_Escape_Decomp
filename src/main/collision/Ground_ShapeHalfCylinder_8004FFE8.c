@@ -25,6 +25,8 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct80
     s32 h;
 
     *height = 0;
+    // every failure jumps to the one `return 0` inside the else; separate returns
+    // lay the exits out differently -- the gotos are needed for the byte match
     dz = pos->z;
     rz = box->sizeZ;
     if (rz < abs(dz)) {

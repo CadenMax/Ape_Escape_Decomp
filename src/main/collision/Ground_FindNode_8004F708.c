@@ -30,6 +30,8 @@ Node *Ground_FindNode_8004F708(s16 *p) {
     s32 k;
     s32 t;
 
+    // goto start: puts the shared return 0 between the range tests and the lookup; an early
+    // return flips the last test and moves it. Needed for the byte match
     hx = D_800EC410_game.gridHalfX;
     if (-hx < p[0] && p[0] < hx) {
         hz = D_800EC410_game.gridHalfZ;
@@ -54,6 +56,8 @@ start:
     n = (Node *)(idx * 20 + (s32)D_800B8DB4_groundNodes);
     t = n->y;
     res = 0;
+    // goto loop entered at its test: a while/for loop gets rotated and loop.c hoists the
+    // groundNodes load; needed for the byte match
     goto test;
 body:
     if (y < D_800B8DB4_groundNodes[idx].y) {

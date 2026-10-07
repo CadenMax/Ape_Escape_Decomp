@@ -27,7 +27,8 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
             self->state = 4;
             Obj_Countdown_800558AC(self, 0x14);
             Obj_PlaySE_80055424(self, 0xB1);
-            goto block_8;
+            ZakoAI_Type20_StopLoopSE_8013E5BC(self);
+            break;
         case 2:
             self->state = 5;
             if (D_800E7861_zakoGenLive == 0) {
@@ -38,7 +39,6 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
                 self->unk8F = 0;
                 ZakoAI_Type20_ResetSegmentHomes_8013E600();
             }
-block_8:
             ZakoAI_Type20_StopLoopSE_8013E5BC(self);
             break;
         }

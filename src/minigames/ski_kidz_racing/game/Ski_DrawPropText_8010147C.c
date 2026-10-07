@@ -31,6 +31,8 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
 
         s = str;
         w = 0;
+        // goto done: leaving the loop by goto keeps the c == 0 test where it is (a break gets the test
+        // rotated); needed for the byte match
         for (;;) {
             c = *s++;
             if (c == 0) {

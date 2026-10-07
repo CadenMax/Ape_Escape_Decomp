@@ -317,6 +317,8 @@ void Pad_Update_80013254(s32 mode) {
             VectorNormalSS(&sv, &sv);
             D_800E53E0_pad.leftSide = (sv.vx * D_800E53E0_pad.leftWorld.vz - sv.vz * D_800E53E0_pad.leftWorld.vx) / 4096;
             D_800E53E0_pad.leftFwd = (sv.vx * D_800E53E0_pad.leftWorld.vx + sv.vz * D_800E53E0_pad.leftWorld.vz) / 4096;
+            // gotos: the dirN stores sit between the two rightSide/rightFwd branches and the test chain
+            // jumps back to them; a structured if/else chain lays the blocks out differently. Needed for the byte match
             if (D_800E53E0_pad.actionStickMode != 0) {
                 goto other;
             }

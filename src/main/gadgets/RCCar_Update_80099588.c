@@ -121,19 +121,16 @@ void RCCar_Update_80099588(void) {
     if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.posY >= y) {
             state = D_800EC410_game.playerMode;
-            if (state < 4) {
-                if (state != 0) {
-                    vx = 0;
-                    vz = vx;
-                    goto dir_done;
+            if (state < 4 && state != 0) {
+                vx = 0;
+                vz = 0;
+            } else {
+                if (D_800E53E0_pad.rightMag != 0) {
+                    Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F5B40_rcCarDir, 0x155);
                 }
+                vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
+                vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0_pad.rightMag / 12288;
             }
-            if (D_800E53E0_pad.rightMag != 0) {
-                Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F5B40_rcCarDir, 0x155);
-            }
-            vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
-            vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0_pad.rightMag / 12288;
-dir_done:
             dx = (s16)((Scratch99588 *)0x1F8003F0)->slopeX;
             dz = (s16)((Scratch99588 *)0x1F8003F0)->slopeZ;
             if (dx < -0x200 || dx > 0x200) {

@@ -47,10 +47,12 @@ s32 Gimmick_PathAppearInit_8013EA44(Arg8013EA44 *g) {
         D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
     }
     g->state = 3;
-loop:
-    if (obj->unk32 < g->endStep) {
+    // tested at the top on every pass (a plain while loop gets rotated); needed for the byte match
+    while (1) {
+        if (obj->unk32 >= g->endStep) {
+            break;
+        }
         Gimmick_PathSkipNode_8013ED24(obj);
-        goto loop;
     }
     if (obj->model >= 0) {
         scale.vx = 0x1000;

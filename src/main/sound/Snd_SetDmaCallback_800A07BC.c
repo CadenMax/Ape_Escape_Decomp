@@ -20,6 +20,8 @@ void func_800A07E0(void) {
     D_800E1934_spuRegs->ctrl &= 0xFFCF;
     ctrl = &D_800F7680_sndCtl;
     ctrl->dmaBusy = 0;
+    // goto loop, not while: a structured loop lets loop.c hoist the queue address and
+    // reorders the prologue; needed for the byte match
 loop:
     if (ctrl->dmaQueued != 0) {
         if ((D_800E1840_sndDmaQueue[0][1] & 0x7FFFFFFF) == 0) {

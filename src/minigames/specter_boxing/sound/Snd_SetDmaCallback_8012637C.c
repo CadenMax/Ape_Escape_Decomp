@@ -20,6 +20,8 @@ void func_801263A0(void) {
     D_8016F3F4_spuRegs->ctrl &= 0xFFCF;
     ctrl = &D_80170F00_sndCtl;
     ctrl->dmaBusy = 0;
+    // goto loop, not while/continue: a real loop goes through loop.c and compiles
+    // differently -- needed for the byte match
 loop:
     if (ctrl->dmaQueued != 0) {
         if ((D_8016F300_sndDmaQueue[0][1] & 0x7FFFFFFF) == 0) {

@@ -89,7 +89,10 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
             if (mx < x1) mx = x1;
             if (x0 < mn) mn = x0;
         }
-        if (mx < 0 || mn > 0x180) goto skip;
+        if (mx < 0 || mn > 0x180) {
+            p += 0x10;
+            continue;
+        }
         x0 = s->sxy[0].vy;
         x1 = s->sxy[1].vy;
         y2 = s->sxy[2].vy;
@@ -103,7 +106,10 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
             if (my < x1) my = x1;
             if (x0 < mn) mn = x0;
         }
-        if (my < 0 || mn > 0x100) goto skip;
+        if (my < 0 || mn > 0x100) {
+            p += 0x10;
+            continue;
+        }
         gte_stopz(&s->opz);
         t = mx; // dead: keeps mx/my canonical over mn in cse
         t = my;
@@ -115,10 +121,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, Vert *v) {
         gte_ldsz3_m(&v[i2].sz);
         gte_avsz3();
         gte_stotz_m(&s->otz);
-        if (s->opz < 0) goto skip;
-        if (s->otz < 0x1B) goto skip;
-        if (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100) {
-        skip:
+        if (s->opz < 0 || s->otz < 0x1B || (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100)) {
             p += 0x10;
             continue;
         }

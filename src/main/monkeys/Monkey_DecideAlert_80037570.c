@@ -53,7 +53,10 @@ void Monkey_DecideAlert_80037570(void) {
         Monkey_RestartAnim_800331D0();
     } else {
         if (Monkey_StartEdgeAction_80036CF0() != 0) {
-            goto flagcheck;
+            if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
+                Monkey_Splash_80039268();
+            }
+            return;
         }
         if (Monkey_ActionRunning_80033A5C() != 0) {
             c = D_800B4DC8_curMonkey->action;
@@ -84,7 +87,6 @@ void Monkey_DecideAlert_80037570(void) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
-flagcheck:
     if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
         Monkey_Splash_80039268();
     }

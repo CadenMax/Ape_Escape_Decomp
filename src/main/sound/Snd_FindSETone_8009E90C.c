@@ -29,6 +29,7 @@ s32 Snd_FindSETone_8009E90C(u8 id, u8 prog, u8 key) {
             D_800E1920_sndVelocityTable = (u8 *)h + h->velOff;
             hf = t[prog + 1] >> 1;
             ret = (s32)((u8 *)h + h->seMapOff) + t[key + hf + 1];
+            // goto end rather than return or an else: both change the code; needed for the byte match
             goto end;
         }
     }

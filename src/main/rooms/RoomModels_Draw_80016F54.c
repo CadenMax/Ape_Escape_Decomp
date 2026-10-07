@@ -171,6 +171,8 @@ void RoomModels_Draw_80016F54(void) {
                     gte_stlvnl(&sc->p);
                     z = sc->p.vz;
                     d = z + ((w >> 28) << 9);
+                    // goto next7: folding these tests into the frustum if inverts the
+                    // first branch (bgez/j instead of bltz) -- needed for the byte match
                     if ((w & 0xF00) == 0xF00) {
                         if (d < 0) {
                             goto next7;

@@ -62,6 +62,8 @@ void func_80111E28(void *ptr) {
 
     blk = (Block *)((u8 *)ptr - 8);
     cur = D_80135E0C_heapHead;
+    // goto loops, not while/for: a real loop gets the panic flag's address hoisted out of it;
+    // needed for the byte match
 search:
     if (cur == blk) {
         if (cur->size == 0) {

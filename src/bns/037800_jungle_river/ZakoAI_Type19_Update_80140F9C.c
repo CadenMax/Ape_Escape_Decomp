@@ -44,51 +44,38 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
     p->monkeySignal = 0;
     func_80058154(p, p->radius);
     state = p->state;
-    if (state == 2) {
-        goto state2;
+    switch (state) {
+    case 1:
+        break;
+    case 2:
+        if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
+            p->state = 3;
+            p->anim = state;
+            p->animFrame = ((AnimEntry *)p->animTable)[2].start;
+            p->scaleX = 0x12C;
+            ZakoAI_Type19_StartLoopSE_80140E9C(p);
+            ZakoAI_Type19_Burst_80140F20(p);
+        }
+        break;
+    case 3:
+        if (p->scaleX != 0) {
+            p->scaleX = p->scaleX - 1;
+        } else {
+            p->state = 4;
+            p->anim = state;
+            p->animFrame = ((AnimEntry *)p->animTable)[3].start;
+            ZakoAI_Type19_StopLoopSE_80140EDC(p);
+            Obj_PlaySE_80055424(p, 0x5E);
+        }
+        break;
+    case 4:
+        if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
+            p->state = 1;
+            p->anim = 0;
+            p->animFrame = ((AnimEntry *)p->animTable)[0].start;
+            Zako_LoadModel_80052058(p, 0x19);
+            Zako_DisableCollision_80051E54(p);
+        }
+        break;
     }
-    if (state <= 2) {
-        goto end;
-    }
-    if (state == 3) {
-        goto state3;
-    }
-    if (state == 4) {
-        goto state4;
-    }
-    goto end;
-
-state2:
-    if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
-        p->state = 3;
-        p->anim = state;
-        p->animFrame = ((AnimEntry *)p->animTable)[2].start;
-        p->scaleX = 0x12C;
-        ZakoAI_Type19_StartLoopSE_80140E9C(p);
-        ZakoAI_Type19_Burst_80140F20(p);
-    }
-    goto end;
-
-state3:
-    if (p->scaleX != 0) {
-        p->scaleX = p->scaleX - 1;
-    } else {
-        p->state = 4;
-        p->anim = state;
-        p->animFrame = ((AnimEntry *)p->animTable)[3].start;
-        ZakoAI_Type19_StopLoopSE_80140EDC(p);
-        Obj_PlaySE_80055424(p, 0x5E);
-    }
-    goto end;
-
-state4:
-    if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
-        p->state = 1;
-        p->anim = 0;
-        p->animFrame = ((AnimEntry *)p->animTable)[0].start;
-        Zako_LoadModel_80052058(p, 0x19);
-        Zako_DisableCollision_80051E54(p);
-    }
-end:
-    ;
 }

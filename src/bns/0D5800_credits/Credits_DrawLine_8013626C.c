@@ -55,6 +55,8 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
         ot = (P_TAG *)((fade << 2) + (u32)b->ot);
     }
     p = D_800EC410_game.prim;
+    // the exits are gotos: break (or a while condition) lets the loop's invariant setup move
+    // above the first test; needed for the byte match
     for (;;) {
         c = *str;
         if (c == 0) {

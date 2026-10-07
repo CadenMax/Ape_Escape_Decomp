@@ -83,7 +83,10 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
     if (Monkey_ActionRunning_80033A5C() != 0) {
         if (D_800AEC40_monkeyClock % 5 == 0 && Monkey_DetectTarget_800405E4(1) != 0) {
             Monkey_SelectNode_8003B094(0, 0);
-            goto check;
+            if (D_800B4DC8_curMonkey->action != 9 && Monkey_InNodeAnim_80033C00() == 0) {
+                Monkey_PlanTurn_8003C224();
+            }
+            return;
         }
         if ((D_800B4DC8_curMonkey->animFrame - ((Unk16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 5 == 0 &&
             ((D_800B4DC8_curMonkey->flags.w >> 23) & 1) && D_800B4DC8_curMonkey->action == 8) {
@@ -113,7 +116,6 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
     if (Monkey_DetectTarget_800405E4(0) != 0) {
         Monkey_SelectNode_8003B094(0, 0);
         Monkey_DecideAlert_80037570();
-check:
         if (D_800B4DC8_curMonkey->action != 9 && Monkey_InNodeAnim_80033C00() == 0) {
             Monkey_PlanTurn_8003C224();
         }

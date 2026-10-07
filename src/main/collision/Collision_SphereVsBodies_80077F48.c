@@ -23,6 +23,8 @@ s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body) {
             node = node->next;
             continue;
         }
+        // goto ok: entering the body only by jumps makes it re-read node->shape and
+        // node->type there; an || test reuses them. Needed for the byte match
         if (node->shape->contact == 0) goto ok;
         if (((u32)node->shape->contact >> 28) == 10) goto ok;
         node = node->next;

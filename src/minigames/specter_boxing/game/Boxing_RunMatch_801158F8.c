@@ -142,7 +142,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                 }
             } while (i < 0x1F4);
             if (ret != 0) {
-                goto end;
+                break;
             }
         }
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;
@@ -166,7 +166,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             }
         } while (i < 100);
         if (ret != 0) {
-            goto end;
+            break;
         }
         Boxing_PlaySE_80112038(0xD);
         D_80135E1C_clockSeconds = 0;
@@ -223,11 +223,11 @@ s16 Boxing_RunMatch_801158F8(void) {
             }
         } while (i < 100);
         if (ret != 0) {
-            goto end;
+            break;
         }
     } while (++D_80135E1E_round < 3);
     if (ret != 0) {
-        goto end;
+        return ret;
     }
     Boxing_RefillHealth_8010A234();
     if (D_80135E1E_round >= 3) {
@@ -320,6 +320,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             // empty do/while (0): lets the branch delay slot take the ++i from the loop tail; needed for the byte match
             do {} while (0);
         }
+        // goto rather than a do/while: a real loop's notes change the allocation; needed for the byte match
         if (++i < 0xC8) goto lp2;
         Boxing_FadeOutBgm_801121B4(0x96);
         for (k = 0; k < 2; k++) {
@@ -389,7 +390,5 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135D88_matchResult = 2;
         break;
     }
-    return ret;
-end:
     return ret;
 }

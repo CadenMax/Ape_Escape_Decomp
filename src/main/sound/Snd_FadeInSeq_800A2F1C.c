@@ -19,28 +19,17 @@ s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target) {
     p = &p[idx];
     ptr = p->data;
     D_800B4EA4_sndCurData = ptr;
-    if (frames < 0x100) {
-        if (target < 0x80) {
-            if (p->playing != 0) {
-                if (p->playing != 1) {
-                    ret = -1;
-                    goto done;
-                }
-                if (*ptr >= target) {
-                    ret = -1;
-                    goto done;
-                }
-                p->fadeStop = 0;
-            } else {
-                Snd_SetSeqVolume_800A2508(idx, 0);
-                Snd_PlaySeq_800A2BAC(idx);
-                p->fadeStop = 0;
-            }
-            ret = Snd_StartFade_800A0E90(seq, frames, 0xFFFF, target);
-            goto done;
+    if (frames < 0x100 && target < 0x80 && (p->playing == 0 || (p->playing == 1 && *ptr < target))) {
+        if (p->playing != 0) {
+            p->fadeStop = 0;
+        } else {
+            Snd_SetSeqVolume_800A2508(idx, 0);
+            Snd_PlaySeq_800A2BAC(idx);
+            p->fadeStop = 0;
         }
+        ret = Snd_StartFade_800A0E90(seq, frames, 0xFFFF, target);
+    } else {
+        ret = -1;
     }
-    ret = -1;
-done:
     return ret;
 }

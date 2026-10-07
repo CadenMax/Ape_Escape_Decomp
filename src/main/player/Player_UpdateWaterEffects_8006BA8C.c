@@ -63,21 +63,19 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
         if (v >= 0x11) {
             d = D_800EC2A0_player.groundY - D_800EC2A0_player.posY;
             if (d < 0x90) {
-                if (d < 0x31) {
-                    goto end;
+                if (d >= 0x31) {
+                    memset(&pos2, 0, 8);
+                    pos2.vx = D_800EC2A0_player.posX;
+                    pos2.vy = D_800BAE38_waterFx.surfaceY;
+                    pos2.vz = D_800EC2A0_player.posZ;
+                    pos = pos2;
+                    Effect_Spawn_80069918(0x101, &pos);
+                    Sound_PlaySE_800878D0(0x9D);
+                    D_800BAE38_waterFx.dripTimer = 0;
                 }
-                memset(&pos2, 0, 8);
-                pos2.vx = D_800EC2A0_player.posX;
-                pos2.vy = D_800BAE38_waterFx.surfaceY;
-                pos2.vz = D_800EC2A0_player.posZ;
-                pos = pos2;
-                Effect_Spawn_80069918(0x101, &pos);
-                Sound_PlaySE_800878D0(0x9D);
-                D_800BAE38_waterFx.dripTimer = 0;
             }
         }
     }
-end:
     D_800BAE38_waterFx.inWater = flag;
     if (D_800E69C2_camLookMode == 1) {
         return;

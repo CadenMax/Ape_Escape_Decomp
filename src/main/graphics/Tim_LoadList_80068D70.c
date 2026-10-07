@@ -51,32 +51,31 @@ void Tim_LoadList_80068D70(u32 *p) {
             default:
                 printf(D_800A5CC0_strTimPmode, *p);
                 exit(1);
-                goto tex;
             }
             break;
         case 0x10010:
         case 0x20010:
-        tex:
             p++;
             n++;
             if ((*p & 0xF) == 8) {
-            p++;
-            LoadImage2(p + 1, p + 3);
-            p += *p >> 2;
-            DrawSync(0);
-            sz = ((s16 *)p)[4] * ((s16 *)p)[5];
-            sz2 = sz * 2;
-            if ((id >> 16) == 1)
-                q = Tim_UnpackRle4A_80068F6C(p + 3, sz2, sz2, sz);
-            else
-                q = Tim_UnpackRle4B_8006901C(p + 3, sz2, sz2, sz);
-            LoadImage2(p + 1, q);
-            Mem_Sfree_8008C144(q);
-            break;
+                p++;
+                LoadImage2(p + 1, p + 3);
+                p += *p >> 2;
+                DrawSync(0);
+                sz = ((s16 *)p)[4] * ((s16 *)p)[5];
+                sz2 = sz * 2;
+                if ((id >> 16) == 1)
+                    q = Tim_UnpackRle4A_80068F6C(p + 3, sz2, sz2, sz);
+                else
+                    q = Tim_UnpackRle4B_8006901C(p + 3, sz2, sz2, sz);
+                LoadImage2(p + 1, q);
+                Mem_Sfree_8008C144(q);
+                break;
             }
+            // the error exit sits after the loop body; an inline printf/exit lands here instead.
+            // Needed for the byte match
             goto err;
         }
-    next:
         p += *p >> 2;
         DrawSync(0);
         continue;

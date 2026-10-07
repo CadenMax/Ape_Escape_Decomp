@@ -413,18 +413,6 @@ void Player_Update_800607E0(void) {
     case 13:
         Player_UpdateWarpOut_80068B7C();
         return;
-    L610D8:
-        D_800EC2A0_player.dir = D_800EC2A0_player.pushDir;
-        D_800EC2A0_player.prevVelX = D_800EC2A0_player.pushDir.vx << 5;
-        D_800EC2A0_player.prevVelZ = D_800EC2A0_player.pushDir.vz << 5;
-        Player_SetState_80064268(6);
-        Sound_PlaySE_800878D0(0x27);
-        goto L613A0;
-    L61128:
-        D_800EC2A0_player.prevVelX = D_800E53E0_pad.leftWorld.vx * D_800E53E0_pad.leftMag >> 2;
-        D_800EC2A0_player.prevVelZ = D_800E53E0_pad.leftWorld.vz * D_800E53E0_pad.leftMag >> 2;
-        D_800EC2A0_player.targetDir = D_800E53E0_pad.leftWorld;
-        goto L613A0;
     }
 
     sc->moveDiff.vy = 0;
@@ -440,45 +428,50 @@ void Player_Update_800607E0(void) {
     // do/while(0) around the flags tests: loop notes change instruction scheduling below; needed for the byte match
     do {
     if (D_800EC2A0_player.flags & 8) {
-        goto L610D8;
-    }
-    if (D_800EC2A0_player.flags & 0x40) {
+        D_800EC2A0_player.dir = D_800EC2A0_player.pushDir;
+        D_800EC2A0_player.prevVelX = D_800EC2A0_player.pushDir.vx << 5;
+        D_800EC2A0_player.prevVelZ = D_800EC2A0_player.pushDir.vz << 5;
+        Player_SetState_80064268(6);
+        Sound_PlaySE_800878D0(0x27);
+    } else if (D_800EC2A0_player.flags & 0x40) {
         v = D_800EC2A0_player.posY - 1;
         D_800EC2A0_player.moveY = -0x6E;
         D_800EC2A0_player.posY = v;
         Player_SetState_80064268(0x2C);
         Player_GroundImpact_8006BFE4();
         if (D_800E53E0_pad.state.s.left != 0) {
-            goto L61128;
+            D_800EC2A0_player.prevVelX = D_800E53E0_pad.leftWorld.vx * D_800E53E0_pad.leftMag >> 2;
+            D_800EC2A0_player.prevVelZ = D_800E53E0_pad.leftWorld.vz * D_800E53E0_pad.leftMag >> 2;
+            D_800EC2A0_player.targetDir = D_800E53E0_pad.leftWorld;
+        } else {
+            D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
         }
-        D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
-        goto L613A4;
-    }
-    if (D_800EC2A0_player.flags & 0x20) {
-        switch (D_800EC2A0_player.state) {
-        case 0:
-            v = D_800EC2A0_player.posY - 1;
-            D_800EC2A0_player.moveY = -0x3C;
-            D_800EC2A0_player.posY = v;
-            Player_SetState_80064268(8);
-            break;
-        case 9:
-            v = D_800EC2A0_player.moveY;
-            if (abs(v) < 0x26) {
-                D_800EC2A0_player.moveY = v - 0x14;
-                D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
-                Player_SetState_80064268(0x35);
+    } else {
+        if (D_800EC2A0_player.flags & 0x20) {
+            switch (D_800EC2A0_player.state) {
+            case 0:
+                v = D_800EC2A0_player.posY - 1;
+                D_800EC2A0_player.moveY = -0x3C;
+                D_800EC2A0_player.posY = v;
+                Player_SetState_80064268(8);
+                break;
+            case 9:
+                v = D_800EC2A0_player.moveY;
+                if (abs(v) < 0x26) {
+                    D_800EC2A0_player.moveY = v - 0x14;
+                    D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
+                    Player_SetState_80064268(0x35);
+                }
+                break;
+            case 0x36:
+                Player_SetMode_8007B3D4(0xD);
+                break;
             }
-            break;
-        case 0x36:
-            Player_SetMode_8007B3D4(0xD);
-            break;
         }
-    } } while (0);
-    D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
-    D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
-L613A0:
-L613A4:
+        D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
+        D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
+    }
+    } while (0);
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     if ((D_800EC2A0_player.area >> 12) == 1) {
@@ -893,7 +886,7 @@ L613A4:
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
                     Player_LimitVelChangeXZ_800669FC(0x4000);
                 } else {
-                    goto lim_block;
+                    goto lim_block; // an "s2 >= 6 && s2 < 8" else-if folds into a range test; needed for the byte match
                 }
             } else {
             lim_block:

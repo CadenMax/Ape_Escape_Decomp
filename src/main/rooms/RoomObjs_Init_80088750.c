@@ -64,6 +64,7 @@ s32 RoomObjs_Init_80088750(void) {
         }
         g->roomObjs[i].areaMask = res;
         // do/while(0): stops the constant 3 being hoisted into a saved register for the loop; needed for the byte match
+        // (goto next = continue; a plain continue would bind to the do/while)
         do { if ((g->roomObjs[i].flags & 0xF) == 3) goto next; } while (0);
         if (g->roomObjs[i].model >= 0) {
             { s32 b = (s32)D_800B4E24_roomModels; n = (RoomModel *)(g->roomObjs[i].model * 32 + b); }

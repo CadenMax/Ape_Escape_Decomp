@@ -76,6 +76,8 @@ s32 Gimmick_Trigger_8008FD10(s16 idx, SpawnEntry *other) {
         break;
     // type 2 sub-types 0x2E-0x31 (unk8): toggles state 0 <-> 2 with SE 0x75; binds mesh unk12 on entering state 2, unkE on entering state 0
     case 2:
+        // both branches share the model-swap call at the end of the switch; calling it here
+        // instead duplicates the code, so the gotos are needed for the byte match
         if ((u32)(((u16)s->unk8) - 0x2E) < 4) {
             Sound_PlaySEAt_80087AF8(0x75, e);
             if (s->state == 2) {

@@ -27,17 +27,11 @@ void Monkey_ClassifyEdge_80035390(void) {
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], (UVec *)&pos1);
     dist = Vec_Distance_800346A4(&pos0, &pos1);
     distXZ = Vec_DistanceXZV_8003475C(&pos0, &pos1);
-    if (dist != 0) {
-        if (abs((distXZ * 100) / dist) < 0xB) {
-            goto ok;
-        }
-    }
-    D_800B4DC8_curMonkey->climbDir = 0;
-    return;
-ok:
-    if (pos1.vy > pos0.vy) {
+    if (dist == 0 || abs((distXZ * 100) / dist) >= 0xB) {
+        D_800B4DC8_curMonkey->climbDir = 0;
+    } else if (pos1.vy > pos0.vy) {
         D_800B4DC8_curMonkey->climbDir = 1;
-        return;
+    } else {
+        D_800B4DC8_curMonkey->climbDir = 2;
     }
-    D_800B4DC8_curMonkey->climbDir = 2;
 }

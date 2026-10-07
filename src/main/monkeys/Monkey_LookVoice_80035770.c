@@ -9,6 +9,8 @@ s32 Monkey_LookVoice_80035770(void) {
     s32 temp;
 
     temp = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant;
+    // gotos: a compare tree rooted at 0xC0 with shared return blocks; a switch over the same cases roots
+    // the tree at 0x40 instead. Needed for the byte match
     if (temp == 0xC0) {
         goto ret55;
     }

@@ -57,12 +57,10 @@ void Credits_UpdateParticles_80136E7C(void) {
     s16 h;
     s32 t;
 
-    i = 0x5F;
-    p = D_801380E8_particles;
-    do {
+    for (i = 0x5F, p = D_801380E8_particles; i >= 0; i--, p++) {
         if (p->active == 0) {
             if ((RND() >> 8) & 3) {
-                goto next;
+                continue;
             }
             p->active = (RND() >> 8) & 7;
             p->x = ((RND() >> 7) & 0x1FE) + 0x40;
@@ -77,10 +75,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         if (p->x < -0x20 - p->size || p->y >= 0x121) {
             p->active = 0;
         }
-    next:
-        i--;
-        p++;
-    } while (i >= 0);
+    }
 
     i = 0x5F;
     p = D_801380E8_particles;

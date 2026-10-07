@@ -20,13 +20,7 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
         angle = (self->heading + self->turnStep) + 0x1000;
         rem = angle % 0x1000;
         diff = self->orbitAngle - rem;
-        if (diff >= 0) {
-            if (diff < 0x2AB) {
-            } else {
-                goto clear;
-            }
-        } else if ((rem - self->orbitAngle) >= 0x2AB) {
-clear:
+        if (diff >= 0 ? diff >= 0x2AB : (rem - self->orbitAngle) >= 0x2AB) {
             self->turnLeft = 0;
         }
     }

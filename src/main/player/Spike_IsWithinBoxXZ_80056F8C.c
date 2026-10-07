@@ -19,34 +19,11 @@ s32 Spike_IsWithinBoxXZ_80056F8C(Zako *z, s32 range) {
 
     ret = 0;
     d = D_800EC2C4_playerPosX - z->posX;
-    if (d < 0) {
-        goto neg1;
+    if (d >= 0 ? d < range : (z->posX - D_800EC2C4_playerPosX) < range) {
+        d = D_800EC2CC_playerPosZ - z->posZ;
+        if (d >= 0 ? d < range : (z->posZ - D_800EC2CC_playerPosZ) < range) {
+            ret = 1;
+        }
     }
-    if (d < range) {
-        goto check2;
-    }
-    return ret;
-neg1:
-    if ((z->posX - D_800EC2C4_playerPosX) < range) {
-        goto check2;
-    }
-    goto out;
-check2:
-    d = D_800EC2CC_playerPosZ - z->posZ;
-    if (d < 0) {
-        goto neg2;
-    }
-    if (d < range) {
-        goto set;
-    }
-    goto out;
-neg2:
-    if ((z->posZ - D_800EC2CC_playerPosZ) < range) {
-        goto set;
-    }
-    goto out;
-set:
-    ret = 1;
-out:
     return ret;
 }

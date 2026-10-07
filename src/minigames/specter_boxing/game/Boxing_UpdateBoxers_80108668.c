@@ -483,7 +483,11 @@ void Boxing_UpdateBoxers_80108668(void) {
                     if (j > 0x20) {
                         j = 0x20;
                     }
-                    goto add;
+                    p->maxHealth += j;
+                    if (p->maxHealth >= 0x4000) {
+                        p->maxHealth = 0x4000;
+                    }
+                    inc = j;
                 }
             } else {
                 c = 0x4000 - p->maxHealth;
@@ -495,7 +499,6 @@ void Boxing_UpdateBoxers_80108668(void) {
                     if (j > 0x10) {
                         j = 0x10;
                     }
-                add:
                     p->maxHealth += j;
                     if (p->maxHealth >= 0x4000) {
                         p->maxHealth = 0x4000;
