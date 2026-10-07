@@ -61,6 +61,7 @@ if [ "${1:-}" = "all" ]; then
     done
     if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ]; then
         python3 tools/ape.py progress
+        python3 tools/ape.py verified
     fi
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
     echo "every image is byte-identical"
@@ -301,4 +302,5 @@ $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ] \
         && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
     $APE progress
+    $APE verified
 fi
