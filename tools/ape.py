@@ -6829,6 +6829,32 @@ def _coverage_seen():
     return seen
 
 
+def _global_symbols():
+    """{(image, ADDR): {names}} for every D_ADDR global the source mentions. An address in the overlay range
+    belongs to the image whose files use it: BNS modules (and the minigames) reuse load addresses, so the
+    same address is a different global in each of them."""
+    def img_of(rel):
+        if rel.startswith("src/main/") or rel.startswith("include/"):
+            return "main"
+        m = re.match(r"src/bns/([0-9A-F]{6})_", rel)
+        if m:
+            return "bns." + m.group(1)
+        for k, d in (("mini1", "ski_kidz_racing"), ("mini2", "specter_boxing"), ("mini3", "banana")):
+            if f"/minigames/{d}/" in rel:
+                return k
+        return "main"
+    out = {}
+    for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
+        rel = p.relative_to(ROOT).as_posix()
+        img = img_of(rel)
+        for a, n in re.findall(r"\bD_([0-9A-F]{8})(?:_(\w+))?", p.read_text(errors="replace")):
+            key = ("main" if int(a, 16) < 0x80100000 else img, a)
+            out.setdefault(key, set())
+            if n:
+                out[key].add(n)
+    return out
+
+
 def _verified_counts():
     led, seen = _verified_ledger(), _coverage_seen()
     funcs = dict.fromkeys(V_LEVELS, 0)
@@ -6866,12 +6892,11 @@ def _verified_counts():
         fields[lvl] += 1
 
     globs = dict.fromkeys(V_LEVELS, 0)
-    syms = set()
-    for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
-        syms.update(re.findall(r"\bD_([0-9A-F]{8})(_\w+)?", p.read_text(errors="replace")))
-    named = {a for a, s in syms if s}
-    for a in sorted({a for a, _ in syms}):
-        lvl = led[("global", "-", a)][0] if ("global", "-", a) in led else ("code" if a in named else "unnamed")
+    for (img, a), names in _global_symbols().items():
+        if ("global", img, a) in led:
+            lvl = led[("global", img, a)][0]
+        else:
+            lvl = "code" if names else "unnamed"
         globs[lvl] += 1
     return {"functions": funcs, "struct fields": fields, "globals": globs}
 
@@ -6891,10 +6916,7 @@ def _verified_guard():
                 continue
             for a, p in src_by_addr().items():
                 funcs[(key, f"{a:08X}")] = re.sub(r"_[0-9A-F]{8}$", "", p.stem)
-    globs = {}
-    for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
-        for a, n in re.findall(r"\bD_([0-9A-F]{8})_(\w+)", p.read_text(errors="replace")):
-            globs.setdefault(a, set()).add(n)
+    globs = _global_symbols()
     for (kind, image, key), (level, want, ev) in sorted(led.items()):
         if not want:
             continue
@@ -6912,8 +6934,8 @@ def _verified_guard():
             have = funcs.get((image, key))
             ok = have == want
         else:
-            have = ",".join(sorted(globs.get(key, ()))) or None
-            ok = want in globs.get(key, ())
+            have = ",".join(sorted(globs.get((image, key), ()))) or None
+            ok = want in globs.get((image, key), ())
         if not ok:
             bad.append(f"{kind} {image} {key}: ledger vouches for {want!r} ({level}: {ev}), source now has {have!r}")
     return bad
