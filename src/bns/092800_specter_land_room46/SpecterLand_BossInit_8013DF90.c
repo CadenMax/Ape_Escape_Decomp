@@ -12,9 +12,9 @@ extern void SpecterLand_BindModel_8013D440(s32, B1BossBody *, void *);
 extern void SpecterLand_BossSetAnim_8013EF0C(B1BossBody *, s32);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void SpecterLand_BossSetState_8013EF00(s32);
-extern void SpecterLand_BossBombsInit_8013F544(void);
+extern void SpecterLand_BossMissilesInit_8013F544(void);
 extern void SpecterLand_BossSeekersInit_8013E14C(void);
-extern void SpecterLand_BossFlungPartInit_8013EC5C(void);
+extern void SpecterLand_BossFlungDriverInit_8013EC5C(void);
 extern void SpecterLand_BossDebrisClear_8013D8BC(void);
 extern void SpecterLand_BossLoopSEReset_8013DF28(void);
 // Room 0x46 stage-actor init: skipped (D_800AF920_stageActorOff = 1) once Save_ProgressByte(8) == 5; the fight itself starts from Gimmick_BossGateUpdate after cutscene 7.
@@ -60,9 +60,9 @@ void SpecterLand_BossInit_8013DF90(void) {
     D_801422F8_weakPoint.radius = 0x50;
     D_801422F8_weakPoint.attack = 0;
     D_801422F8_weakPoint.height = 0x80;
-    SpecterLand_BossBombsInit_8013F544();
+    SpecterLand_BossMissilesInit_8013F544();
     SpecterLand_BossSeekersInit_8013E14C();
-    SpecterLand_BossFlungPartInit_8013EC5C();
+    SpecterLand_BossFlungDriverInit_8013EC5C();
     SpecterLand_BossDebrisClear_8013D8BC();
     SpecterLand_BossLoopSEReset_8013DF28();
 }

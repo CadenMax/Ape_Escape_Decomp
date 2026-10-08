@@ -95,7 +95,7 @@ extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Results_CheckAllCleared_80138AF0(void);
-extern void Results_DrawTunnel_80138E74(void);
+extern void Results_DrawSwirl_80138E74(void);
 extern s16 D_80139848_scriptAllLevelsCleared[];
 extern s16 D_801395EC_scriptClear[];
 extern s16 D_80139678_scriptAllClear[];
@@ -276,7 +276,7 @@ s32 Results_Update_801368FC(void) {
         RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         if (D_800EC410_game.gameMode == 0x19) {
-            Results_DrawTunnel_80138E74();
+            Results_DrawSwirl_80138E74();
         } else {
             Results_DrawScanlines_801386B8();
         }

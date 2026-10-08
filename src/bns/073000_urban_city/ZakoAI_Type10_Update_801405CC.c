@@ -24,10 +24,10 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void ZakoAI_Type10_AttachFx_801401DC(Zako *);
 extern void ZakoAI_Type10_Sparks_8014015C(Zako *);
-extern void ZakoAI_Type10_DiveBurst_801400D4(Zako *);
+extern void ZakoAI_Type10_ChargeBurst_801400D4(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type10_Dive_801403E4(Zako *);
-extern void ZakoAI_Type10_DiveTrail_80140110(Zako *);
+extern void ZakoAI_Type10_Charge_801403E4(Zako *);
+extern void ZakoAI_Type10_ChargeTrail_80140110(Zako *);
 extern void ZakoAI_Type10_ReturnToOrbit_80140320(Zako *);
 
 void ZakoAI_Type10_Update_801405CC(Zako *z) {
@@ -83,7 +83,7 @@ void ZakoAI_Type10_Update_801405CC(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_DiveBurst_801400D4(z);
+            ZakoAI_Type10_ChargeBurst_801400D4(z);
         }
         break;
     case 3:
@@ -94,10 +94,10 @@ void ZakoAI_Type10_Update_801405CC(Zako *z) {
                 Obj_PlaySE_80055424(z, 0xA6);
             }
         }
-        ZakoAI_Type10_Dive_801403E4(z);
+        ZakoAI_Type10_Charge_801403E4(z);
         ZakoAI_Type10_AttachFx_801401DC(z);
         ZakoAI_Type10_Sparks_8014015C(z);
-        ZakoAI_Type10_DiveTrail_80140110(z);
+        ZakoAI_Type10_ChargeTrail_80140110(z);
         break;
     case 4:
         ZakoAI_Type10_ReturnToOrbit_80140320(z);

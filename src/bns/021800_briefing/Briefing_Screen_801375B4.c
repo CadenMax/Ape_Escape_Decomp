@@ -60,7 +60,7 @@ extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Briefing_ScreenUpdate_80137C88(void);
-extern void Briefing_InitTunnelMesh_8013A82C(void);
+extern void Briefing_InitSwirlMesh_8013A82C(void);
 extern s32 Room_Level_80010CC0(u16);
 extern s32 Save_LevelStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
@@ -99,7 +99,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC060_roomGrid.unk2C = 0x1000;
     DrawSync(0);
     Mem_Init_8008C0FC();
-    Briefing_InitTunnelMesh_8013A82C();
+    Briefing_InitSwirlMesh_8013A82C();
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:

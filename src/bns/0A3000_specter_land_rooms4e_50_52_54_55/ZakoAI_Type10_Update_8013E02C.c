@@ -24,10 +24,10 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *);
 extern void ZakoAI_Type10_Sparks_8013DBBC(Zako *);
-extern void ZakoAI_Type10_DiveStartFX_8013DB34(Zako *);
+extern void ZakoAI_Type10_ChargeStartFX_8013DB34(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type10_Dive_8013DE44(Zako *);
-extern void ZakoAI_Type10_DiveTrailFX_8013DB70(Zako *);
+extern void ZakoAI_Type10_Charge_8013DE44(Zako *);
+extern void ZakoAI_Type10_ChargeTrailFX_8013DB70(Zako *);
 extern void ZakoAI_Type10_Return_8013DD80(Zako *);
 
 // Main's ZakoAI_Type10_4B runs this for types 0x10 and 0x4B at level 29.
@@ -84,7 +84,7 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_DiveStartFX_8013DB34(z);
+            ZakoAI_Type10_ChargeStartFX_8013DB34(z);
         }
         break;
     case 3:
@@ -95,10 +95,10 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
                 Obj_PlaySE_80055424(z, 0xA6);
             }
         }
-        ZakoAI_Type10_Dive_8013DE44(z);
+        ZakoAI_Type10_Charge_8013DE44(z);
         ZakoAI_Type10_DrawGlow_8013DC3C(z);
         ZakoAI_Type10_Sparks_8013DBBC(z);
-        ZakoAI_Type10_DiveTrailFX_8013DB70(z);
+        ZakoAI_Type10_ChargeTrailFX_8013DB70(z);
         break;
     case 4:
         ZakoAI_Type10_Return_8013DD80(z);

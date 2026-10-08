@@ -3,7 +3,7 @@
 
 // Specter Land room 0x46 (AMUSEB1): the stage-actor boss, stage module
 // bns.092800 (stage actor 4, SpecterLand_BossInit / _BossCamera / _BossUpdate).
-// It fires bomb volleys and homing seekers and charges into the wall.
+// It fires missile volleys and homing seekers and charges into the wall.
 // These types are only valid inside that module: every global here is
 // module-local BSS. Evidence: docs/specter-land.md ("Room 0x46").
 
@@ -50,7 +50,7 @@ typedef struct B1BossBody {
     s16 velY;               // 0x8A (normalised with velX / velZ into dir while charging)
     s16 velZ;               // 0x8C charge z step
     s16 speed;              // 0x8E back-off speed along dir (0x10, +4 per frame up to 0x40)
-    s8 recoil;              // 0x90 one-frame z kick of 0x20 per bomb throw (BossDraw: z -= recoil, recoil += recoilStep, clamped to <= 0)
+    s8 recoil;              // 0x90 one-frame z kick of 0x20 per missile launch (BossDraw: z -= recoil, recoil += recoilStep, clamped to <= 0)
     u8 recoilStep;          // 0x91 added to recoil, +8 per draw; with the only values used (0x20/0x20) recoil clears after one frame
     u8 bodyHitCooldown;     // 0x92 body-hit response suppressed while this or weakHitCooldown > 0 (0x10)
     u8 weakHitCooldown;     // 0x93 no weak-point hits while > 0 (0x10); also blocks body hits
@@ -143,8 +143,8 @@ typedef struct B1BossSeeker {
     u8 pad91[3];
 } B1BossSeeker;
 
-// A bomb: D_801418A0_bombs[8], 0x90 bytes (model 1, BombFire from x -/+ 0xDC, side picked by stateTimer & 8).
-typedef struct B1BossBomb {
+// A missile: D_801418A0_missiles[8], 0x90 bytes (model 1, MissileFire from x -/+ 0xDC, side picked by stateTimer & 8).
+typedef struct B1BossMissile {
     s32 model;              // 0x00 model header
     u8 pad04[0x20];
     s32 posX;               // 0x24 position
@@ -166,11 +166,11 @@ typedef struct B1BossBomb {
     s16 velY;               // 0x8A -0x10 at the throw, +1 per frame
     s16 velZ;               // 0x8C 30-45 at the throw, +3 per frame
     u8 pad8E[2];
-} B1BossBomb;
+} B1BossMissile;
 
-// A flung part: D_801421C0_flungPart, 0xA0 bytes (model 3, FlungPartLaunch at the death from the body's
-// position - 0x100 in y). Probably a part thrown off at the death; only its motion is known.
-typedef struct B1BossFlung {
+// A flung driver: D_801421C0_flungDriver, 0xA0 bytes (model 3, FlungDriverLaunch at the death from the body's
+// position - 0x100 in y). In the running game it is the driver (Specter), shot up out of the wrecked car at the death.
+typedef struct B1BossFlungDriver {
     s32 model;              // 0x00 model header
     u8 pad04[0x20];
     VECTOR pos;             // 0x24 position
@@ -185,7 +185,7 @@ typedef struct B1BossFlung {
     u8 pad79;
     s16 velY;               // 0x7A -0x5A at launch, +2 per frame
     u8 pad7C[0x24];
-} B1BossFlung;
+} B1BossFlungDriver;
 
 // A debris triangle: D_80142368_debris[80], 0xC bytes (DebrisBurst fills all 80).
 typedef struct B1BossDebris {

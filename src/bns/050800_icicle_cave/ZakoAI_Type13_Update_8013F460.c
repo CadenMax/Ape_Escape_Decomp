@@ -19,9 +19,9 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void ZakoAI_Type13_StartAttack_8013F178(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern void ZakoAI_Type13_StartDive_8013F39C(Zako *);
+extern void ZakoAI_Type13_StartCharge_8013F39C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type13_Dive_8013F278(Zako *);
+extern void ZakoAI_Type13_Charge_8013F278(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void ZakoAI_Type13_StartReturn_8013F0EC(Zako *);
 extern void ZakoAI_Type13_ReturnHome_8013F1B0(Zako *);
@@ -69,7 +69,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
     case 2:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - (u16)z->posX, D_800EC2A0_player.posZ - (u16)z->posZ, 0, 0x1000);
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end - 0xA) {
-            ZakoAI_Type13_StartDive_8013F39C(z);
+            ZakoAI_Type13_StartCharge_8013F39C(z);
         }
         break;
     case 3:
@@ -79,7 +79,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
                 Obj_PlaySE_80055424(z, 0xA6);
             }
         }
-        ZakoAI_Type13_Dive_8013F278(z);
+        ZakoAI_Type13_Charge_8013F278(z);
         if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
             ZakoAI_Type13_StartReturn_8013F0EC(z);
         } else if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {

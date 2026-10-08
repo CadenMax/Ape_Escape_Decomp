@@ -7,7 +7,7 @@ extern int Collision_GetShape_800721D0(int);
 extern void Zako_TakeDamage_800525C0(Zako *, int);
 extern void ZakoAI_Type39_StartTurn_8013F5F8(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
-extern void SpecterLand_BurstDebris_8013D180(Zako *, int, int, int);
+extern void SpecterLand_BurstFlashRings_8013D180(Zako *, int, int, int);
 
 void ZakoAI_Type39_CheckHit_8013F64C(Zako *actor)
 {
@@ -19,6 +19,6 @@ void ZakoAI_Type39_CheckHit_8013F64C(Zako *actor)
         actor->turnLeft = 0;
         actor->hitFlash = 20;
         Zako_PlayHitFX_80052884(actor);
-        SpecterLand_BurstDebris_8013D180(actor, 0, 0, 0);
+        SpecterLand_BurstFlashRings_8013D180(actor, 0, 0, 0);
     }
 }

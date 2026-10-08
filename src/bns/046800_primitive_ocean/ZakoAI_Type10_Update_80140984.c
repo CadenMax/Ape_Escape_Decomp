@@ -20,7 +20,7 @@ extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartAttack_801406A8(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type10_Dive_801407DC(Zako *);
+extern void ZakoAI_Type10_Charge_801407DC(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartReturn_8014061C(Zako *);
 extern void ZakoAI_Type10_ReturnToOrbit_80140718(Zako *);
@@ -80,7 +80,7 @@ void ZakoAI_Type10_Update_80140984(Zako *z) {
                 Obj_PlaySE_80055424(z, 0xA6);
             }
         }
-        ZakoAI_Type10_Dive_801407DC(z);
+        ZakoAI_Type10_Charge_801407DC(z);
         if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
             ZakoAI_Type10_StartReturn_8014061C(z);
         } else {

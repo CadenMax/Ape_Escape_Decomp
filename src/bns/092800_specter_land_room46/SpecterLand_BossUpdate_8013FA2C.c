@@ -39,7 +39,7 @@ extern void SpecterLand_BossSetState_8013EF00(s32);
 extern void SpecterLand_BossSetAnim_8013EF0C(B1BossBody *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
-extern void SpecterLand_BossBombFire_8013F5A8(SVECTOR *);
+extern void SpecterLand_BossMissileFire_8013F5A8(SVECTOR *);
 extern void SpecterLand_BossSeekerSpawn_8013E1D0(SVECTOR *, s32, s32);
 extern void SpecterLand_BossToIdle_8013EE74(void);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
@@ -54,7 +54,7 @@ extern void SpecterLand_BossDebrisBurst_8013D8E4(SVECTOR *);
 extern void SpecterLand_AddHitSphere_8013D890(Pos4 *, B1BossBody *, s32, s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void *memset(void *, s32, s32);
-extern void SpecterLand_BossFlungPartLaunch_8013EC94(s16, s16, s16);
+extern void SpecterLand_BossFlungDriverLaunch_8013EC94(s16, s16, s16);
 extern void Effect_GroundImpact_8006B5D0(s16, s16, s16);
 extern void SpecterLand_ScreenFlash_8013F954(u32);
 extern void Collision_Remove_80072078(void *);
@@ -72,14 +72,14 @@ extern void SpecterLand_BossSeekersClear_8013E1AC(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void SpecterLand_BossRumbleHit_8013DE1C(void);
 extern void SpecterLand_BossDebrisUpdate_8013DA4C(void);
-extern void SpecterLand_BossFlungPartUpdate_8013ECD4(void);
-extern void SpecterLand_BossBombsUpdate_8013F6F8(void);
+extern void SpecterLand_BossFlungDriverUpdate_8013ECD4(void);
+extern void SpecterLand_BossMissilesUpdate_8013F6F8(void);
 extern void SpecterLand_BossSeekersUpdate_8013E2BC(void);
 extern void SpecterLand_BossPushSpike_8013F0E0(void);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Room 0x46 boss (stage-actor update hook 4): fires bomb volleys and homing seekers, charges into the wall at z -0xE80 and is stunned; hitting the weak point D_801422F8_weakPoint while stunned costs 1 of 5 hp.
+// Room 0x46 boss (stage-actor update hook 4): fires missile volleys and homing seekers, charges into the wall at z -0xE80 and is stunned; hitting the weak point D_801422F8_weakPoint while stunned costs 1 of 5 hp.
 void SpecterLand_BossUpdate_8013FA2C(void) {
     SVECTOR v18;
     SVECTOR *pv;
@@ -183,7 +183,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             if (t & 8) {
                 v20.vx = x + 0xDC;
             } }
-            SpecterLand_BossBombFire_8013F5A8(&v20);
+            SpecterLand_BossMissileFire_8013F5A8(&v20);
             o->recoilStep = 0x20;
             o->recoil = 0x20;
         }
@@ -497,7 +497,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             v88.vz = o->posZ;
             v80 = v88;
             Effect_Spawn_80069918(0x112, &v80);
-            SpecterLand_BossFlungPartLaunch_8013EC94(o->posX, o->posY - 0x100, o->posZ);
+            SpecterLand_BossFlungDriverLaunch_8013EC94(o->posX, o->posY - 0x100, o->posZ);
             Effect_GroundImpact_8006B5D0(o->posX, o->posY - 0x100, o->posZ);
             Sound_PlaySE_800878D0(0xA8);
             Sound_PlaySE_800878D0(0x6E);
@@ -682,9 +682,9 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         }
     }
     SpecterLand_BossDebrisUpdate_8013DA4C();
-    SpecterLand_BossFlungPartUpdate_8013ECD4();
+    SpecterLand_BossFlungDriverUpdate_8013ECD4();
     if (D_80141881_bossState != 0x19) {
-        SpecterLand_BossBombsUpdate_8013F6F8();
+        SpecterLand_BossMissilesUpdate_8013F6F8();
         SpecterLand_BossSeekersUpdate_8013E2BC();
         SpecterLand_BossPushSpike_8013F0E0();
     }

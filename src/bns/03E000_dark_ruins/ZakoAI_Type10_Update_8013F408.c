@@ -20,13 +20,13 @@ extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartWindup_8013F12C(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type10_Dive_8013F260(Zako *);
+extern void ZakoAI_Type10_Charge_8013F260(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartReturn_8013F0A0(Zako *);
 extern void ZakoAI_Type10_Return_8013F19C(Zako *);
 extern void Zako_PlayCycleSE_80054240(Zako *);
 
-// ZAKO type 0x10 (level 5): flier that orbits home, locks Spike's position and dives at it.
+// ZAKO type 0x10 (level 5): flier that orbits home, locks Spike's position and charges at a point 200 above his feet.
 void ZakoAI_Type10_Update_8013F408(Zako *actor) {
     u8 state;
     u8 count;
@@ -83,7 +83,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                     Obj_PlaySE_80055424(actor, 0xA6);
                 }
             }
-            ZakoAI_Type10_Dive_8013F260(actor);
+            ZakoAI_Type10_Charge_8013F260(actor);
             if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) < actor->posY) {
                 ZakoAI_Type10_StartReturn_8013F0A0(actor);
             } else {

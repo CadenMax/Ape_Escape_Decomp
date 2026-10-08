@@ -45,12 +45,12 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Briefing_DrawOpenWipe_80139FF0(s32, s32);
 extern void Briefing_DrawCloseWipe_8013A144(s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void Briefing_AnimateCityTexture_80136EAC(void);
+extern void Briefing_AnimateFaceTexture_80136EAC(void);
 extern void Briefing_DrawScanlines_8013A3F4(void);
 
 extern Cfg D_8013AF24_textEvents;
 extern void Load_StartTable_80011104(s32, s32);
-extern void Briefing_DrawTunnel_8013AB40(void);
+extern void Briefing_DrawSwirl_8013AB40(void);
 
 s32 Briefing_ScreenUpdate_80137C88(void) {
     SVECTOR sv;
@@ -170,6 +170,6 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
     Briefing_RunScript_801385B0();
     Briefing_LookAt_80136000(&D_8013B9D8_textCursor.eye, &D_8013B9D8_textCursor.target);
     Briefing_UpdateModels_801399DC(D_8013B730_models);
-    Briefing_DrawTunnel_8013AB40();
+    Briefing_DrawSwirl_8013AB40();
     return 0;
 }

@@ -34,7 +34,7 @@ extern void Mem_Init_8008C0FC(void);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
 extern void Results_SelectVoiceAndRank_80138F8C(void);
-extern void Results_InitTunnelMesh_80138B60(void);
+extern void Results_InitSwirlMesh_80138B60(void);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Results_Update_801368FC(void);
@@ -108,7 +108,7 @@ s32 Results_Main_80136208(void) {
     D_800EC410_game.db[0].draw.g0 = 0;
     D_800EC410_game.db[1].draw.b0 = 0;
     D_800EC410_game.db[0].draw.b0 = 0;
-    Results_InitTunnelMesh_80138B60();
+    Results_InitSwirlMesh_80138B60();
     do {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;

@@ -39,7 +39,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Briefing_DrawOpenWipe_80139FF0(s32, s32);
 extern void Briefing_DrawCloseWipe_8013A144(s32, s32);
 extern void Sound_StopAndUnload_800870A8(s32);
-extern void Briefing_AnimateCityTexture_80136EAC(void);
+extern void Briefing_AnimateFaceTexture_80136EAC(void);
 extern void Briefing_DrawScanlines_8013A3F4(void);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -141,7 +141,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
     RoomModels_Draw_80016F54();
     Briefing_UpdateModels_801399DC(D_8013B730_models);
     if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
-        Briefing_AnimateCityTexture_80136EAC();
+        Briefing_AnimateFaceTexture_80136EAC();
     }
     t = D_800EC410_game.prim;
     t->len = 3;
