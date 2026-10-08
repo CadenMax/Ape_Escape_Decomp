@@ -15,7 +15,7 @@ extern Unk88 D_80141950_type40Debris[16];
 extern void ZakoAI_Type40_UpdateDebris_8013DB40(void);
 extern s32 Zako_AddFrameHook_800575A8(void *);
 extern void Zako_SetTypeModel_80052058(Unk88 *, s32);
-extern void Zako_LoadAnims_800520C8(Unk88 *, s32);
+extern void Zako_GetAnimTable_800520C8(Unk88 *, s32);
 
 void ZakoAI_Type40_InitDebris_8013D804(void) {
     s32 i;
@@ -28,7 +28,7 @@ void ZakoAI_Type40_InitDebris_8013D804(void) {
         mode = 3;
         do {
             Zako_SetTypeModel_80052058(&D_80141950_type40Debris[i], 0x40);
-            Zako_LoadAnims_800520C8(&D_80141950_type40Debris[i], 0x40);
+            Zako_GetAnimTable_800520C8(&D_80141950_type40Debris[i], 0x40);
             D_80141950_type40Debris[i].animFrame = 0;
             D_80141950_type40Debris[i].unk62 = 0;
             D_80141950_type40Debris[i].unk60 = 0;

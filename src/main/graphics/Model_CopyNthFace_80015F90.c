@@ -58,7 +58,7 @@ typedef struct {
     u16 uv3;
 } OutB;
 
-// Finds the n-th prim with code `code` (0x2C FT4 or 0x3C GT4) in the model's prim list and copies its vertex xy and uv words into a GPU packet; returns 1 if found. No callers.
+// Finds the n-th prim with code `code` (0x2C FT4 or 0x3C GT4) in the model's prim list and copies its colour words (from obj->colours by the prim's colour indices) and uv words into a GPU packet; returns 1 if found. No callers.
 s32 Model_CopyNthFace_80015F90(Obj *obj, void *pkt, s32 code, s32 n) {
     s32 k;
     s32 i;

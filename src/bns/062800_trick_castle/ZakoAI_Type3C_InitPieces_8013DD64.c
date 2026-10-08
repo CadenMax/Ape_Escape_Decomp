@@ -26,7 +26,7 @@ extern Unk80144F38 D_80144F38_type3CPieces[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Zako_SetTypeModel_80052058(Unk80144F38 *, s32);
-extern void Zako_LoadAnims_800520C8(Unk80144F38 *, s32);
+extern void Zako_GetAnimTable_800520C8(Unk80144F38 *, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
@@ -39,7 +39,7 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
         p = &D_80144F38_type3CPieces[i];
         id = i + 0x79;
         Zako_SetTypeModel_80052058(p, id);
-        Zako_LoadAnims_800520C8(p, id);
+        Zako_GetAnimTable_800520C8(p, id);
         p->animFrame = 0;
         p->dir = *(Unk60 *)&z->dir;
         p->posX = z->posX;

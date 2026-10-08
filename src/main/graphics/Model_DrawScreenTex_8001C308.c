@@ -63,7 +63,7 @@ static inline void addp(u32 *ot, void *p) {
     setaddr24m(p, t);
 }
 
-// Emits every face as FT3/FT4 textured from the other framebuffer (tpage 0x101/0x111 by bufIdx, uv = screen xy / 2 + 0x20): a screen-refraction style effect. No callers.
+// Emits every face as FT3/FT4 textured from the framebuffer being drawn into (tpage 0x101/0x111 = VRAM y 0/0x100 for bufIdx 0/1, db[bufIdx]'s draw area per Gfx_InitBuffers; uv = screen xy / 2 + 0x20). No callers.
 void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
     Scratch *s;
     u8 *p;

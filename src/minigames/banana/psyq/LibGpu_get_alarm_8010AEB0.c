@@ -14,7 +14,7 @@ extern s32 VSync(s32);
 extern void printf(char *, ...);
 extern s32 SetIntrMask(s32);
 
-// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28E4: GPU timeout check: prints 'GPU timeout:que=%d,stat=...' and resets the GPU, returns -1.
+// Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28E4: GPU timeout check: prints 'GPU timeout:que=%d,stat=...' empties the queue, rewrites GPU DMA CHCR (0x401, start bit clear) and sends GP1 0x02 (ack IRQ) and GP1 0x01 (reset command buffer), returns -1; else 0.
 s32 LibGpu_get_alarm_8010AEB0(void) {
     if (D_80116584_gpuTimeout < VSync(-1) || D_80116588_gpuTimeoutCount++ > 0xF0000) {
         *D_80116550_gpuStatus;

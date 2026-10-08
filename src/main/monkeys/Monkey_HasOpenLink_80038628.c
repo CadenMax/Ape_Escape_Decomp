@@ -3,7 +3,7 @@
 
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 
-s16 Monkey_HasLink_80038628(s16 id, s32 target) {
+s16 Monkey_HasOpenLink_80038628(s16 id, s32 target) {
     u16 *p;
     u16 c;
     s32 i;

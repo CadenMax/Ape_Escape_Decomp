@@ -12,7 +12,7 @@ extern s8 D_800E78AC_zakoValue2;
 extern void ZakoAI_Type03_0E_49_Init_8005339C();
 extern void func_80058154(Zako *, s16);
 extern void ZakoAI_Type03_0E_49_LeashToArea_80053508(Zako *);
-extern void ZakoAI_Type03_0E_49_EndLeap_80053460(Zako *);
+extern void ZakoAI_Type03_0E_49_EndKnockback_80053460(Zako *);
 extern void ZakoAI_Type03_0E_49_Wander_80053324(Zako *);
 extern void ZakoAI_Type03_0E_49_WatchForPlayer_80053284(Zako *);
 extern void ZakoAI_Type03_0E_49_Hop_80053174(Zako *);
@@ -53,7 +53,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
     }
     func_80058154(p, p->radius);
     ZakoAI_Type03_0E_49_LeashToArea_80053508(p);
-    ZakoAI_Type03_0E_49_EndLeap_80053460(p);
+    ZakoAI_Type03_0E_49_EndKnockback_80053460(p);
     switch (p->state) {
     case 1:
         ZakoAI_Type03_0E_49_Wander_80053324(p);

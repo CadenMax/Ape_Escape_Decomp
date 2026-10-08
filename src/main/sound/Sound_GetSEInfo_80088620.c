@@ -9,10 +9,10 @@ typedef struct {
 
 extern Struct800B2DC8 D_800B2DC8_seTable[];
 
-// Reads fields +2 and +4 of SE table entry `id`; the Sound Test prints them
-// as "B[n] No[n]" (probably bank and number within it).
-s32 Sound_GetSEInfo_80088620(s32 id, s32 *bank, s32 *num) {
-    *bank = (s32) D_800B2DC8_seTable[id].prog;
-    *num = (s32) D_800B2DC8_seTable[id].key;
+// Reads prog (+2) and key (+4) of SE table entry `id`; the Sound Test prints
+// them as "B[n] No[n]".
+s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key) {
+    *prog = (s32) D_800B2DC8_seTable[id].prog;
+    *key = (s32) D_800B2DC8_seTable[id].key;
     return 0;
 }

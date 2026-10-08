@@ -9,7 +9,7 @@ typedef struct UnkB4DDC {
 
 extern UnkB4DDC *D_800B4DDC_monkeyEdges;
 extern s16 D_800B4DE0_monkeyEdgeCount;
-extern s32 Monkey_HasLink_80038628(s16, s16);
+extern s32 Monkey_HasOpenLink_80038628(s16, s16);
 
 s32 Monkey_FindEdge_8003B8A0(s16 from, s16 to, s32 *param) {
     s16 lo;
@@ -18,7 +18,7 @@ s32 Monkey_FindEdge_8003B8A0(s16 from, s16 to, s32 *param) {
 
     lo = from;
     hi = to;
-    if (Monkey_HasLink_80038628(from, to) == 0) {
+    if (Monkey_HasOpenLink_80038628(from, to) == 0) {
         return 0;
     }
     if (to < from) {

@@ -1,7 +1,6 @@
-//  Name taken verbatim from the Archipelago randomiser's labels for the two
-// addresses it patches inside this function: globalLamp_MonkeyDetect1/2, at
-// +92 and +96. PROVISIONAL -- third-party naming, kept until this is hand
-// reverse-engineered and confirmed.
+// Was globalLamp_MonkeyDetect, after the Archipelago randomiser's labels for the two addresses it
+// patches inside this function (globalLamp_MonkeyDetect1/2, at +92 and +96). Renamed by the
+// 2026-10-08 code audit for what the body does; "Caught" (status 2 or 3) is not yet checked in game.
 //
 // A Monkey Lamp is a real Ape Escape mechanic: a light that opens a door once
 // enough monkeys are caught in a level. Eight levels have one (Crabby Beach,
@@ -24,7 +23,7 @@ extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);
 
-s32 globalLamp_MonkeyDetect_800975E4(void) {
+s32 Level_CountCaughtMonkeys_800975E4(void) {
     s32 monkeyCount[2];
     s32 count;
     s32 i;

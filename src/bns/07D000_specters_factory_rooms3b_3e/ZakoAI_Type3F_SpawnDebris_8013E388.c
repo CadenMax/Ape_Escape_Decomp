@@ -30,7 +30,7 @@ extern Deb D_80142008_type3FDebris[6];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Zako_SetTypeModel_80052058(Deb *, s32);
-extern void Zako_LoadAnims_800520C8(Deb *, s32);
+extern void Zako_GetAnimTable_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
@@ -42,7 +42,7 @@ void ZakoAI_Type3F_SpawnDebris_8013E388(Zako *obj) {
     for (i = 0; i < 6; i++) {
         p = &D_80142008_type3FDebris[i];
         Zako_SetTypeModel_80052058(p, i + 0x72);
-        Zako_LoadAnims_800520C8(p, i + 0x72);
+        Zako_GetAnimTable_800520C8(p, i + 0x72);
         p->unk64 = 0x1000;
         p->animFrame = 0;
         p->unk62 = 0;

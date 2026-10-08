@@ -43,7 +43,7 @@ extern void Room_StoreStateOnExit_8009708C(s32);
 extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
 extern void Load_ReadCurrent_80011208(void);
 extern void Gfx_WaitFlip_8005DEBC(void);
-extern void StageClock_AddSeconds_8005DD74(s32);
+extern void StageClock_Add60Ticks_8005DD74(s32);
 extern void Transition_StageClearInit_8009551C(void);
 extern void Transition_LeaveStageInit_8009554C(void);
 extern void Cd_PlayXA_80011F6C(s32);
@@ -233,7 +233,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             D_800EC410_game.lives--;
         }
         if (D_800EC410_game.gameMode == 0x13) {
-            StageClock_AddSeconds_8005DD74(0xA);
+            StageClock_Add60Ticks_8005DD74(0xA);
         }
         D_800EC410_game.db[1].draw.isbg = 1;
         D_800EC410_game.db[0].draw.isbg = 1;

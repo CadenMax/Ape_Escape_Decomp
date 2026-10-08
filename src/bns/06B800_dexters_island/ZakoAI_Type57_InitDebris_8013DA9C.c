@@ -15,7 +15,7 @@ extern Unk8013 D_80142CE0_type57Debris[];
 extern void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
 extern s32 Zako_AddFrameHook_800575A8(void *);
 extern void Zako_SetTypeModel_80052058(Unk8013 *, s32);
-extern void Zako_LoadAnims_800520C8(Unk8013 *, s32);
+extern void Zako_GetAnimTable_800520C8(Unk8013 *, s32);
 
 void ZakoAI_Type57_InitDebris_8013DA9C(void) {
     s32 v;
@@ -31,7 +31,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
             Unk8013 *p = &D_80142CE0_type57Debris[i];
             v = (i & 1) + 0xA1;
             Zako_SetTypeModel_80052058(p, v);
-            Zako_LoadAnims_800520C8(p, v);
+            Zako_GetAnimTable_800520C8(p, v);
             p->animFrame = 0;
             p->unk62 = 0;
             p->unk60 = 0;

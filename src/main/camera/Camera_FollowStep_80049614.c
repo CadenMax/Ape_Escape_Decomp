@@ -49,7 +49,7 @@ extern void RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern s32 Player_IsUnderwater_8006BA58(void);
 extern void Camera_TrackFocus_80048DF0(CameraActor *);
 extern void Camera_ReadDpad_8004925C(CameraActor *);
-extern s32 RCCar_CameraFollows_8004A998(void);
+extern s32 RCCar_UseAimCamera_8004A998(void);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void memset(void *, s32, s32);
@@ -148,7 +148,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->recenterTimer == 0) {
         cam->yawDiff = cam->yawDiff * 63 / 64;
     }
-    if (cam->rcSwing != 0 && RCCar_CameraFollows_8004A998() != 0) {
+    if (cam->rcSwing != 0 && RCCar_UseAimCamera_8004A998() != 0) {
         k = cam->rcSwing;
         if (k > 0) {
             if (k < 0x31) {

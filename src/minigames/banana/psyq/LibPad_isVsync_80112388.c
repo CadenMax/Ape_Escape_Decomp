@@ -5,7 +5,7 @@ typedef struct {
 } Stat;
 extern Stat *D_80118C60_intrStat;
 extern void (*D_80118C28_padFuncIntGun)(void);
-// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_144 (0x8002C104): libpad per-port helper.
+// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_144 (0x8002C104): checks the VBLANK interrupt (bit 0 of I_MASK and I_STAT); when set, calls D_80118C28_padFuncIntGun if non-null and returns 1.
 s32 LibPad_isVsync_80112388(void) {
     Stat *s = D_80118C60_intrStat;
     if (!(s->mask & 1)) {

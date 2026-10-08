@@ -25,12 +25,12 @@ typedef struct UnkDst {
 } UnkDst;
 
 extern void Zako_SetTypeModel_80052058(UnkDst *, s32);
-extern void Zako_LoadAnims_800520C8(UnkDst *, s32);
+extern void Zako_GetAnimTable_800520C8(UnkDst *, s32);
 
 void ZakoAI_Type42_InitPart_8013D37C(Zako *src, UnkDst *dst, s32 id)
 {
     Zako_SetTypeModel_80052058(dst, id);
-    Zako_LoadAnims_800520C8(dst, id);
+    Zako_GetAnimTable_800520C8(dst, id);
     dst->animFrame = 0;
     dst->dir.h.h6 = 3;
     dst->dir.raw = *(Bytes8 *)&src->dir;

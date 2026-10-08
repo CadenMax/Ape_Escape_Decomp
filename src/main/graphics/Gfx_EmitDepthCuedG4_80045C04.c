@@ -40,7 +40,7 @@ extern Game D_800EC410_game;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) >= (hi) + 1 ? (hi) : (x)))
 
-// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, colours from the scratchpad CLUT, depth-cued (DPCT) by D_800EC060_roomGrid +0x24/+0x28; called 3 times from RoomGrid_Draw_80043AAC
+// emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, vertex colours from the scratchpad colour array (CVECTOR cols[], indexed by ci[]), depth-cued (DPCT) by D_800EC060_roomGrid +0x24/+0x28; called 3 times from RoomGrid_Draw_80043AAC
 void Gfx_EmitDepthCuedG4_80045C04(void) {
     Scr *s = (Scr *)0x1F800000;
     u32 *ot;

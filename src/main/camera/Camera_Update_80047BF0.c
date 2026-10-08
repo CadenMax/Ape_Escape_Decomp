@@ -27,7 +27,7 @@ extern void EventCam_UpdateSequence_8004D7C0(void);
 extern void EventCam_Update_8004D42C(void);
 extern void Camera_DrawZoomBlur_8004CED4(void);
 extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
-extern void Camera_UpdateFlash_80046A98(void);
+extern void Camera_UpdateDarkenFade_80046A98(void);
 
 // Per-frame camera update (Game_InGame). D_800B4E00_cameras holds 12 camera
 // actors: types 4 and 5 run camera scripts (CameraScript_Run, event cameras),
@@ -98,5 +98,5 @@ void Camera_Update_80047BF0(void) {
     p1->vy += dy;
     p1->vz += dz;
     Camera_LookAt_80046690(p0, p1, D_800E7980_viewMatrix, D_800EC3F0_cameraRot, (*(Thing **)((u8 *)&D_800E69A0_camShift - 8))->roll);
-    Camera_UpdateFlash_80046A98();
+    Camera_UpdateDarkenFade_80046A98();
 }

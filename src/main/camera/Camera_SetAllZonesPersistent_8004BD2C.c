@@ -3,7 +3,7 @@
 
 extern CameraCtl D_800E6990_cameraCtl;
 
-void Camera_DisableAllZones_8004BD2C(void) {
+void Camera_SetAllZonesPersistent_8004BD2C(void) {
     s32 i;
     CameraZone *p;
 

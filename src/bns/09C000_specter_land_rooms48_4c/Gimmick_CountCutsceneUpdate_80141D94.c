@@ -22,7 +22,7 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 
 s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *self) {
     s32 state;
@@ -65,7 +65,7 @@ s32 Gimmick_CountCutsceneUpdate_80141D94(Actor *self) {
     } else {
         if (Cutscene_IsActive_8009B880() == 0) {
             self->state = 5;
-            Camera_DisableAllZones_8004BD2C();
+            Camera_SetAllZonesPersistent_8004BD2C();
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }

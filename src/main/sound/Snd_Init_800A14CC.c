@@ -10,7 +10,7 @@ typedef struct {
     s16 unk64;
 } Chan;
 
-extern Buf16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); probably the idle loop block keyed-off voices point at
+extern Buf16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); Snd_Init uploads it to SPU address 0x1010
 extern SpuRegs *D_800E1934_spuRegs;
 extern volatile u32 *D_800E1900_spuDmaMadr;
 extern volatile u32 *D_800E1904_spuDmaBcr;

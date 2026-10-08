@@ -36,8 +36,9 @@ extern Glyph D_800B3860;
 extern Glyph D_800B3880;
 extern u8 D_800B3700_textWidths[];
 
-// Draws one glyph of the game font as a sprite (SPRT, code 0x65) at the text pen D_800DF8D0_textPos, a second sprite
-// for an accent, and advances the pen by D_800B3700_textWidths; 0x0D returns the pen to lineStartX and moves down 0x12.
+// Draws one glyph at the text pen D_800DF8D0_textPos and advances the pen. Plain chars: the font glyph twice as SPRT
+// code 0x67, at x and x+1, advancing by D_800B3700_textWidths; 0x100 / 0x200 codes: one SPRT code 0x65 from the glyph
+// tables D_800B37F8 / D_800B3860-D_800B3880. 0x0D returns the pen to lineStartX and moves down 0x12.
 // Text_Print_8008DEA8, the message window and the cutscene text call it once per glyph.
 void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
     Prim *p;

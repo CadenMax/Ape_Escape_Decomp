@@ -5,18 +5,18 @@ extern SndSeq D_800F5B80_sndSeqs[];
 extern SndBank D_800E1240_sndBanks[];
 extern u8 *D_800E1914_sndSeqData;
 
-s16 Snd_OpenSeq_800A1E90(s16 id, u8 *data) {
+s16 Snd_OpenSeq_800A1E90(s16 bank, u8 *data) {
     SndSeq *p = D_800F5B80_sndSeqs;
     u16 i;
     u16 j;
     u16 *h;
 
     if (((s32)data & 3) == 0) {
-        if (!(id & 0xFF80) && *(s32 *)(data + 0xC) == 0x71735353) {
+        if (!(bank & 0xFF80) && *(s32 *)(data + 0xC) == 0x71735353) {
             i = 0;
             for (; i < 0x18; i++, p++) {
                 if ((*(s32 *)&p->loaded & 0xFF00FF) == 0) {
-                    if (D_800E1240_sndBanks[id].used == 0) {
+                    if (D_800E1240_sndBanks[bank].used == 0) {
                         break;
                     }
                     p->seActive = 0;
@@ -30,7 +30,7 @@ s16 Snd_OpenSeq_800A1E90(s16 id, u8 *data) {
                     p->data1 = D_800E1914_sndSeqData[p->pos + 1];
                     p->data2 = D_800E1914_sndSeqData[p->pos + 2];
                     p->runStatus = p->status;
-                    p->bank = id;
+                    p->bank = bank;
                     for (j = 0; j < 0x10; j++) {
                         D_800E1914_sndSeqData[j * 16 + 0x1E] = (D_800E1914_sndSeqData[0] * D_800E1914_sndSeqData[j * 16 + 0x13]) >> 8;
                     }

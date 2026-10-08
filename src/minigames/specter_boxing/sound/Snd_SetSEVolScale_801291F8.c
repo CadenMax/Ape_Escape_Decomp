@@ -5,7 +5,7 @@ extern SndSeq D_8016F3F8_sndSeqs[];
 extern s32 Snd_WaitTickIdle_80127024(s16 arg0);
 extern s16 Snd_ClampVolume_80126E28(s32 arg0, s16 arg1);
 
-// Sound driver: sets per-sequence left/right volume scale (volScaleL/R, clamped by Snd_ClampVolume) once the tick is idle. The same file sets pitch scale at 0x80129284. MINI1 twin Snd_SetSEVolScale_80134D18 (0.74), main twin Snd_SetSEVolScale_800A3650. Boxing drives the crowd-noise loops through it.
+// Sound driver: sets per-sequence left/right volume scale (volScaleL/R, clamped by Snd_ClampVolume) once the tick is idle. The same file sets pitch scale at 0x80129284. MINI1 twin Snd_SetSEVolScale_80134D18 (0.74), main twin Snd_SetSEVolScale_800A3650.
 void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR) {
     SndSeq *p;
 

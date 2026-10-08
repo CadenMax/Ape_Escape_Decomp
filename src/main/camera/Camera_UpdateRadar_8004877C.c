@@ -30,7 +30,7 @@ extern s32 Radar_CloseUpAvailable_8004690C(void);
 extern s32 Radar_CanTrackMonkey_8009A25C(s32);
 extern void Camera_SetRadarTarget_80047EAC(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void Camera_StartFlash_80046998(s32, s32, s32);
+extern void Camera_StartDarkenFade_80046998(s32, s32, s32);
 extern void Camera_FocusRadarTarget_80047F00(void);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
 extern void func_80046990(void);
@@ -55,7 +55,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
                 D_800E6990_cameraCtl.radarView = 1;
                 Camera_EndSlingshotAim_8004B530();
                 D_800E6990_cameraCtl.lookMode = 0;
-                Camera_StartFlash_80046998(3, 0xC8, -0x3C);
+                Camera_StartDarkenFade_80046998(3, 0xC8, -0x3C);
                 Sound_PlaySE_800878D0(4);
                 Camera_FocusRadarTarget_80047F00();
                 Camera_PlaceBehindSpike_80048D30(cam, &sp->focusX, 0x333);
@@ -68,7 +68,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
             break;
         case 1:
             Camera_EndRadarView_80048768();
-            Camera_StartFlash_80046998(3, 0xC8, -0x3C);
+            Camera_StartDarkenFade_80046998(3, 0xC8, -0x3C);
             Sound_PlaySE_800878D0(5);
             break;
         case 2:

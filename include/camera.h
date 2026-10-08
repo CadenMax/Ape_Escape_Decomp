@@ -61,9 +61,9 @@ typedef struct CameraCtl {
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
     u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView). The game's help text calls it the "Monkey Camera" (PAL .bin 0x2A192E) and the radar's "close-up view" (0xC9D5D)
     u8 pad39;
-    u8 flashCount;              // 0x3A frames of screen darken left (Camera_StartFlash / Camera_UpdateFlash)
-    u8 flashLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
-    s8 flashStep;           // 0x3C added to flashLevel each frame
+    u8 darkenCount;              // 0x3A frames of screen darken left (Camera_StartDarkenFade / Camera_UpdateDarkenFade)
+    u8 darkenLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
+    s8 darkenStep;           // 0x3C added to flashLevel each frame
     u8 pad3D;
     u8 locked;                  // 0x3E 1 = stage-clear shot: skips the zone check, and refuses look mode and recenter (func_8004BC10 sets it; Camera_InitRoom clears)
     u8 useEyeY;             // 0x3F eyeYOverride is active (camera script op 3)

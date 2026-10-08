@@ -24,7 +24,7 @@ typedef struct Pad {
 extern s32 LibPad_padGetActSize_80113030(Pad *);
 extern void _padLoadActInfo(Pad *, u8 *);
 
-// Psy-Q LIBPAD _padRecvAtLoadInfo (main 0x8002CE30 slot, between _padSendAtLoadInfo and _padGetActSize): stores the actuator info the pad answered.
+// Psy-Q LIBPAD _padRecvAtLoadInfo (main 0x8002CE30 slot, between _padSendAtLoadInfo and _padGetActSize): stores the counts (ids, actuators, combinations), the current ExID and the combination sizes from the pad's answers (steps 2-4); after the last combination entry calls _padLoadActInfo when the size is at most 0x80.
 s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
     u8 *q;
 

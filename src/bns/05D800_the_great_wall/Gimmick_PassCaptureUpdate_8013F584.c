@@ -21,7 +21,7 @@ extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 extern void EventCam_Start_8004D3BC(s32);
 
 s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
@@ -109,7 +109,7 @@ s32 Gimmick_PassCaptureUpdate_8013F584(Arg0 *self) {
             entry = &D_800EC410_game.gimmickEntries[idx];
             entry->state = 5;
         }
-        Camera_DisableAllZones_8004BD2C();
+        Camera_SetAllZonesPersistent_8004BD2C();
         self->state = 3;
         if (D_800EC410_game.gameMode != 0x13) {
             EventCam_Start_8004D3BC(0);

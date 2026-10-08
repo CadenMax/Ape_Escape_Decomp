@@ -30,7 +30,7 @@ extern Deb D_80141908_type6AParts[7];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Zako_SetTypeModel_80052058(Deb *, s32);
-extern void Zako_LoadAnims_800520C8(Deb *, s32);
+extern void Zako_GetAnimTable_800520C8(Deb *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
@@ -42,7 +42,7 @@ void ZakoAI_Type6A_ScatterParts_8013DD24(Zako *obj) {
     for (i = 0; i < 7; i++) {
         p = &D_80141908_type6AParts[i];
         Zako_SetTypeModel_80052058(p, i + 0x8F);
-        Zako_LoadAnims_800520C8(p, i + 0x8F);
+        Zako_GetAnimTable_800520C8(p, i + 0x8F);
         p->unk64 = 0x1000;
         p->animFrame = 0;
         p->unk62 = 0;

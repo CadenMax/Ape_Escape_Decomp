@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 
 s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     s32 sub;
@@ -57,7 +57,7 @@ s32 Gimmick_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             }
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
-        Camera_DisableAllZones_8004BD2C();
+        Camera_SetAllZonesPersistent_8004BD2C();
         self->state = 3;
     }
     return 0;

@@ -24,9 +24,9 @@ void Snd_UpdateVoices_8009CEF8(void) {
     s16 i;
     u8 note;
     s8 fine;
-    u8 pan;
-    u8 vol;
-    u8 flag;
+    u8 root;
+    u8 bend;
+    u8 bendRange;
     u8 t;
     s32 v;
     s32 q;
@@ -49,14 +49,14 @@ void Snd_UpdateVoices_8009CEF8(void) {
         if (D_800E08B0_sndVoices[i].vibOn == 1 || D_800E08B0_sndVoices[i].portaOn == 1 || p->pitchScaleOn == 1) {
             fine = D_800E08B0_sndVoices[i].fine;
             note = D_800E08B0_sndVoices[i].note;
-            pan = D_800E08B0_sndVoices[i].root;
-            vol = D_800E08B0_sndVoices[i].bend;
-            flag = D_800E08B0_sndVoices[i].bendRange;
+            root = D_800E08B0_sndVoices[i].root;
+            bend = D_800E08B0_sndVoices[i].bend;
+            bendRange = D_800E08B0_sndVoices[i].bendRange;
             if (D_800E08B0_sndVoices[i].vibOn == 1 || D_800E08B0_sndVoices[i].portaOn == 1) {
-                if (pan <= note) {
-                    pan = 0x78 - (note - pan);
+                if (root <= note) {
+                    root = 0x78 - (note - root);
                 } else {
-                    pan = pan - note + 0x78;
+                    root = root - note + 0x78;
                 }
                 if (D_800E08B0_sndVoices[i].vibOn != 0) {
                     if (c->rate == 0x3C && (D_800E08B0_sndVoices[i].vibRate & 0xFFF) == 0x78) {
@@ -81,9 +81,9 @@ void Snd_UpdateVoices_8009CEF8(void) {
 w = (0x40 - D_800E08B0_sndVoices[i].bend) * D_800E08B0_sndVoices[i].bendRange / 64; note -= w; fb = (0x40 - D_800E08B0_sndVoices[i].bend) * D_800E08B0_sndVoices[i].bendRange / 4; fa = w << 4;
                         }
 fine += fa - fb;
-                        flag = 1;
+                        bendRange = 1;
                     }
-                    vol = (t * D_800E08B0_sndVoices[i].vibDepth) / 255 - (((D_800E08B0_sndVoices[i].vibDepth + 1) >> 1) - 0x40);
+                    bend = (t * D_800E08B0_sndVoices[i].vibDepth) / 255 - (((D_800E08B0_sndVoices[i].vibDepth + 1) >> 1) - 0x40);
                 }
                 if (D_800E08B0_sndVoices[i].portaOn != 0 && D_800E08B0_sndVoices[i].portaLeft != 0) {
                     D_800E08B0_sndVoices[i].portaLeft--;
@@ -110,7 +110,7 @@ note = D_800E08B0_sndVoices[i].pitchNote + ((D_800E08B0_sndVoices[i].portaLen - 
             } else {
                 scale = 0x1000;
             }
-            res = ((u16)Snd_CalcPitch_8009E674(pan, note, fine, vol, flag) * scale) >> 12;
+            res = ((u16)Snd_CalcPitch_8009E674(root, note, fine, bend, bendRange) * scale) >> 12;
             tp = D_800E1934_spuRegs->voice + i;
             tp->pitch = res;
         }

@@ -17,11 +17,11 @@ typedef struct Entity {
 } Entity;
 
 extern void Zako_SetTypeModel_80052058(Entity *, void *);
-extern void Zako_LoadAnims_800520C8(Entity *, void *);
+extern void Zako_GetAnimTable_800520C8(Entity *, void *);
 
 void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *model) {
     Zako_SetTypeModel_80052058(dst, model);
-    Zako_LoadAnims_800520C8(dst, model);
+    Zako_GetAnimTable_800520C8(dst, model);
     dst->animFrame = 0;
     *(s16 *)((u8 *)dst + 0x66) = 3;
     dst->dir = *(Blob8 *)&src->dir;

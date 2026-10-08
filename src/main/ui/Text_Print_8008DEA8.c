@@ -3,8 +3,7 @@
 extern void *Text_NextGlyph_8008DE48(void *arg0, u16 *arg1);
 extern void Text_DrawGlyph_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
 
-// Prints a glyph string (letters = ASCII - 0x31) at the pen position, e.g. the
-// gadget help in the pause menu.
+// Prints a glyph string (letters = ASCII - 0x31) at the pen position.
 void Text_Print_8008DEA8(void *s) {
     u16 glyph;
 

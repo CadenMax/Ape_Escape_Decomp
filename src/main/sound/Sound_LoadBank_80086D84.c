@@ -35,9 +35,11 @@ extern void VSync(s32);
 extern void Sound_OpenBGM_80087460(void);
 extern void Sound_StartBGM_80087534(void);
 
-// Transfers sound bank `bank` from the buffer at 0x80154000 and records its
+// Banks 1 and 3: opens the bank from the buffer at 0x80154000 and records its
 // handle (+0 for bank 1, +4 for bank 3 in D_800BF730_sound), then applies the
-// effects volume (+0x10).
+// effects volume (+0x10). Bank 2: stops all SEs, relocates the file at
+// 0x80146000, opens its two banks (handles at +2/+4), opens the BGM sequence and
+// starts it unless the load room is 0x35/0x18/0x48/0x57/0x4E.
 s32 Sound_LoadBank_80086D84(s32 bank) {
     s16 handle;
     Overlay *ov;

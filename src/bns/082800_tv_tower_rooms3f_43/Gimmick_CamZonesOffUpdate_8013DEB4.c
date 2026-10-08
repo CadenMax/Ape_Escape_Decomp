@@ -16,7 +16,7 @@ typedef struct Actor {
 } Actor;
 
 extern Game D_800EC410_game;
-extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 
 s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
     UnkB *e;
@@ -33,7 +33,7 @@ s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
     case 1:
         if (D_800EC410_game.playerMode == 0) {
             p->state = 2;
-            Camera_DisableAllZones_8004BD2C();
+            Camera_SetAllZonesPersistent_8004BD2C();
         }
         break;
     case 2:

@@ -2587,7 +2587,7 @@ def cmd_mizuchi_prep(args):
     mapping = json.loads(map_json.read_text())
     # Compare by ADDRESS RANGE, not by name. map.json is keyed by the C symbol,
     # which diverges from the 800.s name as soon as a function is renamed
-    # (globalLamp_MonkeyDetect_800975E4 vs func_800975E4) — comparing names then
+    # (Level_CountCaughtMonkeys_800975E4 vs func_800975E4) — comparing names then
     # reports a matched function as unmatched, regenerates its asm/funcs dump and
     # the picker re-offers work already done. Ranges also cover merged spimdisasm
     # spans, where one src file supplies several 800.s functions and only the
@@ -4312,7 +4312,7 @@ def _psyq_match_headerless(args, img, data, mods, names_path, link_path):
 #
 # The names themselves are third-party and UNVERIFIED. They are recorded as
 # leads, exactly like the psyq-match tooltips, and the one function named from
-# this source so far (globalLamp_MonkeyDetect_800975E4.c) carries a PROVISIONAL
+# this source so far (Level_CountCaughtMonkeys_800975E4.c) carries a PROVISIONAL
 # banner and a hand-written account of what its body demonstrably does.
 
 _LOAD_STORE_OPS = {0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B,

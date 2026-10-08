@@ -25,11 +25,11 @@ typedef struct Thing {
 } Thing;
 
 extern void Zako_SetTypeModel_80052058(Thing *, void *);
-extern void Zako_LoadAnims_800520C8(Thing *, void *);
+extern void Zako_GetAnimTable_800520C8(Thing *, void *);
 
 void ZakoAI_Type3F_InitPart_8013D168(Zako *src, Thing *dst, void *model) {
     Zako_SetTypeModel_80052058(dst, model);
-    Zako_LoadAnims_800520C8(dst, model);
+    Zako_GetAnimTable_800520C8(dst, model);
     dst->animFrame = 0;
     dst->dir.f.unk6 = 3;
     dst->dir.blob = *(Blob8 *)&src->dir;

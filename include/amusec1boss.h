@@ -7,7 +7,7 @@
 // Evidence: docs/specter-land.md ("Room 0x47: types 0x56 -> 0x39").
 
 // {first, last} frame of one animation; a satellite's anims points at an array
-// of these (Zako_LoadAnims_800520C8).
+// of these (Zako_GetAnimTable_800520C8).
 typedef struct Type56AnimRange {
     u16 start;              // 0x0 first frame (SatelliteSetAnim jumps here, SatelliteStepAnim wraps back here)
     u16 end;                // 0x2 last frame
@@ -45,7 +45,7 @@ typedef struct Type56Satellite {
     u8 anim;                // 0x71 animation (0 orbit, 1 launched)
     u8 state;               // 0x72 1 orbiting type 0x56, 2 launched at Spike
     u8 size;                // 0x73 drawn scale in tenths (SatelliteDraw); SatelliteEmerge sets 5 - (frames left % 5), 5 adds the collision; 0 = gone
-    Type56AnimRange *anims; // 0x74 anim table (Zako_LoadAnims_800520C8)
+    Type56AnimRange *anims; // 0x74 anim table (Zako_GetAnimTable_800520C8)
     u8 pad78[2];
     s8 hasColl;             // 0x7A collision shape and target registered (SatelliteAddCollision)
     u8 pad7B;

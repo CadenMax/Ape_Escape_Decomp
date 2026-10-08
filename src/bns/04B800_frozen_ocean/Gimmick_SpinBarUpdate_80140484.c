@@ -45,7 +45,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void Effect_Break_8006AAC0(SVECTOR *, s32, s32);
-extern void Camera_DisableAllZones_8004BD2C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern void RotMatrixZYX(SVECTOR *, s32);
 extern u32 Math_PointToLineXZ_800934D8(XZ *, XZ *, s16, VECTOR *);
@@ -90,7 +90,7 @@ s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
         v.vx = D_800B4E24_roomModels[c->model].posX - dx;
         v.vz = D_800B4E24_roomModels[c->model].posZ - dz;
         Effect_Break_8006AAC0(&v, c->model, 1);
-        Camera_DisableAllZones_8004BD2C();
+        Camera_SetAllZonesPersistent_8004BD2C();
         return 0;
     }
     Sound_SetSEPosVolume_80087C0C(0xB1, c->loopSEB1, 0x1800, obj);

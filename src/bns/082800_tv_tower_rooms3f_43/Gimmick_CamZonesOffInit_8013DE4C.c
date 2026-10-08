@@ -18,7 +18,7 @@ typedef struct Entry {
 
 extern Game D_800EC410_game;
 
-extern s32 Camera_DisableAllZones_8004BD2C(s32, Thing *);
+extern s32 Camera_SetAllZonesPersistent_8004BD2C(s32, Thing *);
 
 s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *g) {
     s32 slot;
@@ -31,7 +31,7 @@ s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *g) {
     g->state = 0;
     if (!cond) {
         g->state = 2;
-        Camera_DisableAllZones_8004BD2C(slot, g);
+        Camera_SetAllZonesPersistent_8004BD2C(slot, g);
     }
     return 0;
 }

@@ -13,14 +13,14 @@ extern Pair *D_800B4DDC_monkeyEdges;
 extern s16 D_800B4DE0_monkeyEdgeCount;
 
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
-extern s32 Monkey_HasLink_80038628(s16, s16);
+extern s32 Monkey_HasOpenLink_80038628(s16, s16);
 
 void Monkey_SetEdge_8003B694(s16 from, s16 to) {
     s32 min;
     s32 max;
     s32 i;
 
-    if (Monkey_HasLink_80038628(from, to) == 0) {
+    if (Monkey_HasOpenLink_80038628(from, to) == 0) {
         return;
     }
 

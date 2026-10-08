@@ -21,7 +21,7 @@ typedef struct Thing {
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
-extern void Camera_DisableAllZones_8004BD2C(RoomObj *);
+extern void Camera_SetAllZonesPersistent_8004BD2C(RoomObj *);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 s32 Gimmick_SpinBarInit_8014039C(Thing *self) {
@@ -40,7 +40,7 @@ s32 Gimmick_SpinBarInit_8014039C(Thing *self) {
         self->state = 1;
         D_800B4E24_roomModels[self->model].areaMask = 0;
         obj->flags |= 0x8000;
-        Camera_DisableAllZones_8004BD2C(obj);
+        Camera_SetAllZonesPersistent_8004BD2C(obj);
     } else {
         self->loopSEB1 = Sound_PlayLooped_800879B8(1, 0xB1);
         self->loopSEB2 = Sound_PlayLooped_800879B8(1, 0xB2);

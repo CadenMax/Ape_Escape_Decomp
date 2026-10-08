@@ -4,7 +4,7 @@
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndCtl D_80170F00_sndCtl;
 
-s16 Snd_GetStatus_80128CF0(s16 ch) {
+s16 Snd_GetStatus_80128CF0(s16 seq) {
     SndSeq *p;
     SndCtl *ctrl;
     s16 r;
@@ -12,7 +12,7 @@ s16 Snd_GetStatus_80128CF0(s16 ch) {
     s16 u;
 
     p = D_8016F3F8_sndSeqs;
-    p = &p[ch];
+    p = &p[seq];
     r = p->playing;
     u = r;
     u |= p->paused << 1;

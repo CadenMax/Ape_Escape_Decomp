@@ -1,9 +1,9 @@
 #include "ctx.h"
 extern u16 D_800B3990_sndPitchTable[];
-u16 Snd_CalcPitch_8009E674(u8 note, u8 base, s8 fine, u8 pb, u8 range) {
-    if (base >= note) {
+u16 Snd_CalcPitch_8009E674(u8 root, u8 note, s8 fine, u8 pb, u8 range) {
+    if (note >= root) {
         u16 *tbl = D_800B3990_sndPitchTable;
-        s32 d = base - note;
+        s32 d = note - root;
         s32 oct = d / 12;
         s32 t, r, k1, k2, k3;
         r = d - oct * 12;
@@ -14,7 +14,7 @@ u16 Snd_CalcPitch_8009E674(u8 note, u8 base, s8 fine, u8 pb, u8 range) {
         return tbl[k3] << oct;
     } else {
         u16 *tbl = D_800B3990_sndPitchTable;
-        s32 d = note - base;
+        s32 d = root - note;
         s32 oct = d / 12;
         s32 t, r, k1, k2, k3;
         r = d - oct * 12;

@@ -38,7 +38,7 @@ extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern void Monkey_NodePos_80034F18(u16 arg0, UVec2 *arg1);
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_InRoom29_35_43_800339AC(void);
-extern s32 Monkey_HasLink_80038628(s16, s16);
+extern s32 Monkey_HasOpenLink_80038628(s16, s16);
 extern s32 Monkey_ReverseEdge_800386B4(void);
 extern s16 Vec_DotXZ_800348EC(Vec3s2 *a, Vec3s2 *b);
 extern s32 Monkey_RoomConeAngle_80037D8C(void);
@@ -67,10 +67,10 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     if (m->nodeHistory[1] == m->avoidNode) {
         return 1;
     }
-    if (Monkey_HasLink_80038628(m->nodeHistory[0], m->nodeHistory[1]) == 0) {
+    if (Monkey_HasOpenLink_80038628(m->nodeHistory[0], m->nodeHistory[1]) == 0) {
         return 1;
     }
-    if (Monkey_HasLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
+    if (Monkey_HasOpenLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         return Monkey_ReverseEdge_800386B4();
     }
     if (Monkey_InRoom29_35_43_800339AC() != 0) {

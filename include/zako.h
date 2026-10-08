@@ -12,7 +12,7 @@ typedef struct Zako {
     u8 pad04[0xC];
     u8 *verts;              // 0x10 vertex array
     s32 boneMats;           // 0x14 MATRIX * per bone
-    s32 animData;           // 0x18 animation data (Zako_LoadAnims_800520C8)
+    s32 animData;           // 0x18 animation data (Zako_GetAnimTable_800520C8)
     s16 rootTrans[3];       // 0x1C root-bone translation
     u16 pad22;
     s32 posX;               // 0x24 position
