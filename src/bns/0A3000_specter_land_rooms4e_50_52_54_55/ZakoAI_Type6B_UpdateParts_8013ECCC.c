@@ -32,7 +32,7 @@ extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
 extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Thing *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
 void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
@@ -70,7 +70,7 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
             Model_ProjectVerts_80016A80(p);
             Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
             Effect_Spawn_80069918(7, &pos);
-            Effect_SpawnSmoke_8006D5A8(&pos);
+            Effect_SpawnPuff_8006D5A8(&pos);
         }
     }
 }

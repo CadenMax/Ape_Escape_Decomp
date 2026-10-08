@@ -16,7 +16,7 @@ extern u16 D_800BAE3E_hurtFxTimer;
 extern u8 D_800B4E40_playerFootPoint[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Effect_SpawnSmokeSmall_8006D5E8(void *arg0);
+extern void Effect_SpawnPuffSmall_8006D5E8(void *arg0);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 // Runs the hurt effect started by Player_StartHurtEffect_8006C348 while hurtTimer counts down (kind 1 particles 0x24/3, kind 2 sparks + small smoke, kind 3 zigzags), then restores colourTarget to 0xFFFFFF.
@@ -60,7 +60,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
         }
         Effect_Spawn_80069918(id, &pos);
         if ((D_800BAE3E_hurtFxTimer & 3) == 0) {
-            Effect_SpawnSmokeSmall_8006D5E8(&pos);
+            Effect_SpawnPuffSmall_8006D5E8(&pos);
         }
         break;
     case 3:

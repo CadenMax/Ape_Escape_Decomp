@@ -30,7 +30,7 @@ extern void *memset(void *, s32, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void TVTower_VibrateHit_8013DA8C(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void TVTower_SpawnSmoke8_8013DE24(SVECTOR *);
+extern void TVTower_SpawnPuffs8_8013DE24(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void TVTower_LoopSEBStop_8013DC38(s32);
 extern void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *);
@@ -62,7 +62,7 @@ extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void TVTower_Boss_Draw_8013EBC8(void);
 extern void TVTower_Boss_LaunchMissile_8013DE7C(SVECTOR *);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void TVTower_Boss_UpdateMissiles_8013DF68(TVBossActor *);
 extern void TVTower_UpdateDebris_8013D6BC(void);
@@ -167,8 +167,8 @@ void TVTower_Boss_Update_80140D60(void) {
         } else {
             o->hitCooldown = 0xC;
             v18.vy = o->posY - 0x100;
-            TVTower_SpawnSmoke8_8013DE24(&v18);
-            TVTower_SpawnSmoke8_8013DE24(&v18);
+            TVTower_SpawnPuffs8_8013DE24(&v18);
+            TVTower_SpawnPuffs8_8013DE24(&v18);
             Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x22);
             Sound_PlaySE_800878D0(0x60);
@@ -848,7 +848,7 @@ void TVTower_Boss_Update_80140D60(void) {
             if (o->state >= 0x15) {
                 Effect_Spawn_80069918(((RND() >> 8) & 3) ? 0x27 : 0x102, &v60);
             }
-            Effect_SpawnSmoke_8006D5A8(&v60);
+            Effect_SpawnPuff_8006D5A8(&v60);
         }
         if (o->fxC8Frames != 0) {
             o->fxC8Frames--;

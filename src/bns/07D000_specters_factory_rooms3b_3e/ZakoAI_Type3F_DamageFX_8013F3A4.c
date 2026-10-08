@@ -5,7 +5,7 @@
 extern Game D_800EC410_game;
 
 extern void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *, s32);
-extern void ZakoAI_Type3F_DamageSmoke_8013F240(Zako *, s32);
+extern void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *, s32);
 extern void ZakoAI_Type3F_DamageSparks_8013F1C0(Zako *);
 
 void ZakoAI_Type3F_DamageFX_8013F3A4(Zako *z) {
@@ -17,8 +17,8 @@ void ZakoAI_Type3F_DamageFX_8013F3A4(Zako *z) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 0);
-            ZakoAI_Type3F_DamageSmoke_8013F240(z, 1);
-            ZakoAI_Type3F_DamageSmoke_8013F240(z, 0);
+            ZakoAI_Type3F_DamagePuffs_8013F240(z, 1);
+            ZakoAI_Type3F_DamagePuffs_8013F240(z, 0);
             ZakoAI_Type3F_DamageSparks_8013F1C0(z);
             ZakoAI_Type3F_DamageSparks_8013F1C0(z);
             return;
@@ -26,13 +26,13 @@ void ZakoAI_Type3F_DamageFX_8013F3A4(Zako *z) {
         if (life < 0xAU) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 0);
-            ZakoAI_Type3F_DamageSmoke_8013F240(z, 1);
+            ZakoAI_Type3F_DamagePuffs_8013F240(z, 1);
             ZakoAI_Type3F_DamageSparks_8013F1C0(z);
             return;
         }
         if (life < 0xFU) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
-            ZakoAI_Type3F_DamageSmoke_8013F240(z, 1);
+            ZakoAI_Type3F_DamagePuffs_8013F240(z, 1);
             return;
         }
         if (life < 0x14U) {

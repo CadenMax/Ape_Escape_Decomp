@@ -41,7 +41,7 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, MATRIX *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(void *, void *, void *);
@@ -158,7 +158,7 @@ void TVTower_TankRidden_801428E4(void) {
         r.vx = tank->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = tank->rootTrans[1] - (RAND() >> 9); r.vz = tank->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
         Effect_Spawn_80069918(7, &r);
         if (tank->hp < 3) {
-            Effect_SpawnSmoke_8006D5A8(&r);
+            Effect_SpawnPuff_8006D5A8(&r);
         }
     }
     if (D_800EC410_game.unk815A != 0xB) {

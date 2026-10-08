@@ -42,7 +42,7 @@ extern void RoomModel_StepFrame_80016E88(RoomModel *);
 extern void RoomModel_Draw_80017F1C(void *, void *, RoomModel *, s32);
 extern void Model_DrawFlags7_8001A434(void *, void *, RoomModel *);
 extern void RoomModel_Project_8001610C(RoomModel *, MATRIX *, void *);
-extern void Effect_SpawnSmoke_8006D5A8(void *);
+extern void Effect_SpawnPuff_8006D5A8(void *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 void RoomModels_Draw_80016F54(void) {
@@ -337,7 +337,7 @@ void RoomModels_Draw_80016F54(void) {
                 d = zz + ((w >> 28) << 9);
                 if (d >= 0 && far >= zz && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 &&
                     d >= sc->p.vy * 3 && d >= -sc->p.vy * 3 && (*gp0 & 1)) {
-                    Effect_SpawnSmoke_8006D5A8(&D_800B4E24_roomModels[i].posX);
+                    Effect_SpawnPuff_8006D5A8(&D_800B4E24_roomModels[i].posX);
                 }
                 }
                 i--;

@@ -13,9 +13,9 @@ extern u16 D_800AE9D0_rand1;
 
 extern s32 rcos(s32 angle);
 extern s32 rsin(s32 angle);
-extern void Effect_SpawnSmoke_8006D5A8(Pos3 *pos);
+extern void Effect_SpawnPuff_8006D5A8(Pos3 *pos);
 
-void ZakoAI_Type3F_DamageSmoke_8013F240(Zako *z, s32 arg1) {
+void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *z, s32 arg1) {
     Pos3 pos;
     s32 ang;
 
@@ -30,5 +30,5 @@ void ZakoAI_Type3F_DamageSmoke_8013F240(Zako *z, s32 arg1) {
     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
     pos.y = z->posY - (D_800AE9D2_rand2 >> 9) - 0x12C;
     pos.z = z->posZ + ((rsin(ang) << 8) >> 12);
-    Effect_SpawnSmoke_8006D5A8(&pos);
+    Effect_SpawnPuff_8006D5A8(&pos);
 }

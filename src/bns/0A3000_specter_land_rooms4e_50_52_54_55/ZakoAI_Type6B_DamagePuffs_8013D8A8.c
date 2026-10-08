@@ -4,9 +4,9 @@
 extern unsigned short D_800AE9D0_rand1, D_800AE9D2_rand2;
 extern int rcos(int);
 extern int rsin(int);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 
-void ZakoAI_Type6C_DamageSmoke_8013D8A8(Zako *actor)
+void ZakoAI_Type6B_DamagePuffs_8013D8A8(Zako *actor)
 {
     int angle;
     SVECTOR position;
@@ -14,5 +14,5 @@ void ZakoAI_Type6C_DamageSmoke_8013D8A8(Zako *actor)
     position.vx = actor->posX + ((rcos(angle) * 256) >> 12);
     position.vy = actor->posY - ((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 9) - 200;
     position.vz = actor->posZ + ((rsin(angle) * 256) >> 12);
-    Effect_SpawnSmoke_8006D5A8(&position);
+    Effect_SpawnPuff_8006D5A8(&position);
 }

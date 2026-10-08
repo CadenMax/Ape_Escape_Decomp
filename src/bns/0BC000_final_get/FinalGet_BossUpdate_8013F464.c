@@ -34,7 +34,7 @@ extern void FinalGet_EffectBurst_8013DFB0(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void FinalGet_ChargeLinesSpawn_8013EEC0(FinalGetBoss *, s32);
 extern void FinalGet_ShockwaveFire_8013E044(SVECTOR *);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void FinalGet_ChunksBurst_8013D364(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
@@ -203,7 +203,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         v20.vx = D_80142310_bossCenter.vx + ((RND() >> 8) - 0x80);
         v20.vy = D_80142310_bossCenter.vy + (((RND() >> 8) - 0x80) << 1);
         v20.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
-        Effect_SpawnSmoke_8006D5A8(&v20);
+        Effect_SpawnPuff_8006D5A8(&v20);
         Effect_Spawn_80069918(7, &v20);
         if (((RND() >> 8) & 7) == 0) {
             Effect_Spawn_80069918(0x102, &v20);

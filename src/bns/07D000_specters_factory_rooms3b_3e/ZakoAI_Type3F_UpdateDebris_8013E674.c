@@ -33,7 +33,7 @@ extern void RotMatrixYXZ(s16 *, s32);
 extern void Model_PoseBones_800157A0(Obj *, s32);
 extern void Model_ProjectVerts_80016A80(Obj *);
 extern void Model_DrawEnvOrLit_80016EDC(u8 *, u8 *, Obj *);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 
 void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *z) {
     SVECTOR pos;
@@ -70,7 +70,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *z) {
             Model_ProjectVerts_80016A80(o);
             Model_DrawEnvOrLit_80016EDC((u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, o);
             Effect_Spawn_80069918(7, &pos);
-            Effect_SpawnSmoke_8006D5A8(&pos);
+            Effect_SpawnPuff_8006D5A8(&pos);
         }
     }
 }

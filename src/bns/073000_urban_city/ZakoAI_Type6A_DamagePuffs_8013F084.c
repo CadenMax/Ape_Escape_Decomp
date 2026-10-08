@@ -6,9 +6,9 @@ extern u16 D_800AE9D2_rand2;
 
 extern s32 rcos(s32 angle);
 extern s32 rsin(s32 angle);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *pos);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *pos);
 
-void ZakoAI_Type6A_DamageSmoke_8013F084(Zako *z) {
+void ZakoAI_Type6A_DamagePuffs_8013F084(Zako *z) {
     SVECTOR pos;
     s32 angle;
     s32 t;
@@ -23,5 +23,5 @@ void ZakoAI_Type6A_DamageSmoke_8013F084(Zako *z) {
     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
     pos.vy = z->posY - (D_800AE9D2_rand2 >> 9) - 0xC8;
     pos.vz = z->posZ + ((rsin(angle) * 0x100) >> 12);
-    Effect_SpawnSmoke_8006D5A8(&pos);
+    Effect_SpawnPuff_8006D5A8(&pos);
 }

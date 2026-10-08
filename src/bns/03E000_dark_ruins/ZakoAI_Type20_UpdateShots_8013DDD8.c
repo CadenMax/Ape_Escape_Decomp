@@ -3,7 +3,7 @@
 
 extern ZakoType1AShot D_80141418_type1AShots[];
 
-extern void Effect_SpawnSmoke_8006D5A8(ZakoType1AShot *);
+extern void Effect_SpawnPuff_8006D5A8(ZakoType1AShot *);
 extern void ZakoAI_Type20_ShotHitTest_8013DD24(ZakoType1AShot *);
 
 void ZakoAI_Type20_UpdateShots_8013DDD8(void) {
@@ -16,7 +16,7 @@ void ZakoAI_Type20_UpdateShots_8013DDD8(void) {
             p->x = p->x + p->vx;
             p->y = p->y + p->vy;
             p->z = p->z + p->vz;
-            Effect_SpawnSmoke_8006D5A8(p);
+            Effect_SpawnPuff_8006D5A8(p);
             ZakoAI_Type20_ShotHitTest_8013DD24(p);
         }
     }

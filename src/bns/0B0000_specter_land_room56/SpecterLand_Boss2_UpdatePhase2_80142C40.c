@@ -31,7 +31,7 @@ extern s32 SpecterLand_Boss2_FloorSectionAt_801424A0(s16, s16);
 extern void SpecterLand_Boss2_FireBeam_8013E81C(Boss2Part *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void SpecterLand_Boss2_DronesAttack_8013F964(void);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void SpecterLand_Boss2_ExplodeDrones_8013F9FC(void);
@@ -204,7 +204,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             v20.vx = o->posX + (((RND() >> 8) - 0x80) * 4);
             v20.vy = -0x3000 - (RND() >> 8) * 3;
             v20.vz = o->posZ - (RND() >> 8);
-            Effect_SpawnSmoke_8006D5A8(&v20);
+            Effect_SpawnPuff_8006D5A8(&v20);
             Effect_Spawn_80069918(7, &v20);
             if ((D_80144BE8_bossCtl.timer & 7) == 0) {
                 Effect_Spawn_80069918(0x109, &v20);

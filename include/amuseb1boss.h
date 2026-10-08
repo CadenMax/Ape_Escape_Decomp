@@ -44,7 +44,7 @@ typedef struct B1BossBody {
     s32 savedSpin;          // 0x80 spin of the first back-off turn, reused by the second
     u8 active;              // 0x84 1 from Init; 0 at the end of the explosion (Update returns, the camera lets go)
     u8 pad85;
-    u8 hp;                  // 0x86 5 at Init, -1 per weak-point hit in state 0xE/0x10, 0 = death (state 0x19); effect-7 puffs at 1-3, Effect_SpawnSmoke below 3; BossDraw pulses the tint at 2/1, flickers at 0
+    u8 hp;                  // 0x86 5 at Init, -1 per weak-point hit in state 0xE/0x10, 0 = death (state 0x19); effect-7 puffs at 1-3, Effect_SpawnPuff below 3; BossDraw pulses the tint at 2/1, flickers at 0
     u8 unk87;               // 0x87 5 at Init, never read here; probably max hp
     s16 velX;               // 0x88 charge / knock-back x step (the camera shakes by it in state 0x18)
     s16 velY;               // 0x8A (normalised with velX / velZ into dir while charging)

@@ -3,7 +3,7 @@
 
 extern ZakoType6BPuff D_80144A28_type6BPuffs[];
 
-extern void Effect_SpawnSmokeStill_8006D5C8(ZakoType6BPuff *);
+extern void Effect_SpawnPuffStill_8006D5C8(ZakoType6BPuff *);
 extern void ZakoAI_Type6B_PuffHitTest_8013F018(ZakoType6BPuff *);
 
 void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
@@ -17,7 +17,7 @@ void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
             p->x = p->x + p->vx;
             p->y = p->y + p->vy;
             p->z = p->z + p->vz;
-            Effect_SpawnSmokeStill_8006D5C8(p);
+            Effect_SpawnPuffStill_8006D5C8(p);
             if (p->hurts != 0) {
                 ZakoAI_Type6B_PuffHitTest_8013F018(p);
             }

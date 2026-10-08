@@ -60,7 +60,7 @@ extern void SpecterLand_ScreenFlash_8013F954(u32);
 extern void Collision_Remove_80072078(void *);
 extern void SpecterLand_BossRumbleHigh_8013DE6C(void);
 extern void SpecterLand_BossRumbleLow_8013DE44(void);
-extern void Effect_SpawnSmoke_8006D5A8(SVECTOR *);
+extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void SpecterLand_BossDraw_8013EFCC(B1BossBody *);
 extern void SpecterLand_BossStepAnim_8013EF44(B1BossBody *);
 extern void Matrix_Identity_8004639C(MATRIX *);
@@ -587,7 +587,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             v80.vy = o->posY - (((RND() >> 8) & 0x7F) + 0x80);
             v80.vz = o->posZ + (((u16)RND() >> 8) - 0x80) * 2;
             if (i == 0 && o->hp < 3) {
-                Effect_SpawnSmoke_8006D5A8(&v80);
+                Effect_SpawnPuff_8006D5A8(&v80);
             } else {
                 Effect_Spawn_80069918(7, &v80);
             }

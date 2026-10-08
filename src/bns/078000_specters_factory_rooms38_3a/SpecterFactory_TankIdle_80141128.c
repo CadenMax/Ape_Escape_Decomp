@@ -18,7 +18,7 @@ extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, s16 *);
-extern void Effect_SpawnSmoke_8006D5A8(s16 *);
+extern void Effect_SpawnPuff_8006D5A8(s16 *);
 
 void SpecterFactory_TankIdle_80141128(s32 mode) {
     s16 pos[3];
@@ -78,7 +78,7 @@ void SpecterFactory_TankIdle_80141128(s32 mode) {
         pos[2] = tank->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
         Effect_Spawn_80069918(7, pos);
         if (tank->hp < 3) {
-            Effect_SpawnSmoke_8006D5A8(pos);
+            Effect_SpawnPuff_8006D5A8(pos);
         }
     }
 }

@@ -46,14 +46,14 @@ typedef struct {
 } Scr;
 
 extern Game D_800EC410_game;
-extern Puff D_800BAE60_smokePuffs[32];
+extern Puff D_800BAE60_puffs[32];
 extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Ages and draws the D_800BAE60_smokePuffs smoke puffs as three camera-facing grey semi-transparent FT4s each (5 texture frames); variants other than 1 jitter and rise. Called by Effects_UpdatePools_8006AA58.
-void Effect_UpdateSmoke_8006D608(void) {
+// Ages and draws the D_800BAE60_puffs puffs as three camera-facing textured FT4s each, grey-modulated and additively blended (5 texture frames: the texture sets the look; in Dark Ruins room 0x0C, ZakoAI_Type14's explosion, they show as an orange-white burst, visual-2026-10-08); variants other than 1 jitter and rise. Called by Effects_UpdatePools_8006AA58.
+void Effect_UpdatePuffs_8006D608(void) {
     Scr *scr = (Scr *)0x1F800000;
     Puff *e;
     PolyFT4 *p;
@@ -75,7 +75,7 @@ void Effect_UpdateSmoke_8006D608(void) {
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     scr->seed = D_800AE9D0_rand1;
-    for (i = 31, e = D_800BAE60_smokePuffs; i >= 0; i--, e++) {
+    for (i = 31, e = D_800BAE60_puffs; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;
         }

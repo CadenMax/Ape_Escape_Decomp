@@ -58,7 +58,7 @@ typedef struct ZakoType26Shot {
 // One shot of the type-0x1A stack segment (Dark Ruins 03E000 D_80141418_type1AShots),
 // 32 slots of 0x14 bytes. ZakoAI_Type1A_SpawnShot fills a slot,
 // ZakoAI_Type20_UpdateShots (frame hook of the type-0x20 stack) moves it and
-// draws it as smoke (Effect_SpawnSmoke_8006D5A8 takes the slot as its position).
+// draws it as smoke (Effect_SpawnPuff_8006D5A8 takes the slot as its position).
 typedef struct ZakoType1AShot {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
@@ -77,7 +77,7 @@ typedef struct ZakoType1AShot {
 // One smoke puff of the type-0x6B shooter (Specter Land 0A3000 D_80144A28_type6BPuffs),
 // 8 slots of 0x14 bytes; the same layout as ZakoType1AShot. ZakoAI_Type6B_SpawnPuff
 // fills a slot, ZakoAI_Type6B_UpdatePuffs moves it and draws it
-// (Effect_SpawnSmokeStill_8006D5C8).
+// (Effect_SpawnPuffStill_8006D5C8).
 typedef struct ZakoType6BPuff {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
