@@ -50,7 +50,7 @@ extern void Player_Damage_8005E720(s32);
 extern void PlayerAct_ClimbJumpOff_800663B8(void);
 extern void PlayerAct_SegmentLetGo_80066494(void);
 extern void PlayerAct_StartBlink_80066078(void);
-extern void Player_HitBurst_8006C320(void);
+extern void Player_HitFlash_8006C320(void);
 extern void Player_StartHurtEffect_8006C348(s32);
 extern void Player_SpawnSwimKnockbackFx_8006C264(void);
 extern s32 rcos(s32);
@@ -198,7 +198,7 @@ s32 Player_HandleContact_80067028(void) {
         return 1;
     }
     if ((s5 & 0x3FFF) != 0x100) {
-        Player_HitBurst_8006C320();
+        Player_HitFlash_8006C320();
     }
     c = &D_800EC2A0_player;
     if (c->hurtLatch == 0) {

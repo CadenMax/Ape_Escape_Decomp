@@ -22,7 +22,7 @@ extern void Radar_ResetGadget_80099E00(void);
 extern void Player_SetState_80064268(s32);
 extern void Player_SwapStateForGadget_80067A7C(void);
 extern s32 Pause_GetState_8007F634(void);
-extern void Player_GadgetPuff_8006CE40(void);
+extern void Player_GadgetSwitchGlow_8006CE40(void);
 extern void RCCar_ResetSignal_8006D004(void);
 
 // Switches from gadget `b` to gadget `a`: releases what `b` had running
@@ -120,7 +120,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         Player_SwapStateForGadget_80067A7C();
         if (Pause_GetState_8007F634() == 0) {
-            Player_GadgetPuff_8006CE40();
+            Player_GadgetSwitchGlow_8006CE40();
         }
         if (a == 7) {
             RCCar_ResetSignal_8006D004();

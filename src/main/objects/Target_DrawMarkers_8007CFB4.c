@@ -29,7 +29,7 @@ extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
 extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 
-void Target_DrawDebug_8007CFB4(void) {
+void Target_DrawMarkers_8007CFB4(void) {
     DVECTOR scr[2];
     PolyF3x *poly;
     UnkEntry *entries;

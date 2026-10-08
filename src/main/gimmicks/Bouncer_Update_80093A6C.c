@@ -16,7 +16,7 @@ extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 extern s32 rsin(s32);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 
-s32 Trampoline_Update_80093A6C(SpawnEntry *e) {
+s32 Bouncer_Update_80093A6C(SpawnEntry *e) {
     SVECTOR v;
     SVECTOR push;
     RoomObj *obj;
