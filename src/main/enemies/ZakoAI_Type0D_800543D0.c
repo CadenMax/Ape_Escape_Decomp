@@ -7,7 +7,7 @@ extern void func_8013D2BC(void);
 extern void func_8013D630(void);
 extern void func_801424D4(void);
 extern void func_8013D7AC(void);
-extern void ZakoAI_Default_80055348(void);
+extern void ZakoAI_SetupOnly_80055348(void);
 
 void ZakoAI_Type0D_800543D0(void) {
     switch (D_800EC410_game.level) {
@@ -25,7 +25,7 @@ void ZakoAI_Type0D_800543D0(void) {
         func_8013D7AC();
         break;
     default:
-        ZakoAI_Default_80055348();
+        ZakoAI_SetupOnly_80055348();
         break;
     }
 }
