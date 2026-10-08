@@ -8,13 +8,14 @@ typedef struct Anim {
 
 extern void ZakoAI_Type1E_StepFX_801408C8(Zako *arg0, s32 arg1);
 
-void ZakoAI_Type1E_StepFrames_8014095C(Zako *z, s32 leftFrame, s32 rightFrame) {
+// sidePosFrame / sideNegFrame: anim frames that call StepFX with side 1 / -1
+void ZakoAI_Type1E_StepFrames_8014095C(Zako *z, s32 sidePosFrame, s32 sideNegFrame) {
     s32 diff;
 
     diff = z->animFrame - ((Anim *) z->animTable)[z->anim].start;
-    if (diff == leftFrame) {
+    if (diff == sidePosFrame) {
         ZakoAI_Type1E_StepFX_801408C8(z, 1);
-    } else if (diff == rightFrame) {
+    } else if (diff == sideNegFrame) {
         ZakoAI_Type1E_StepFX_801408C8(z, -1);
     }
 }

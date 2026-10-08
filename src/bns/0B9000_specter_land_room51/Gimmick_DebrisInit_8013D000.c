@@ -2,7 +2,7 @@
 
 typedef struct Unk8013FAD0 {
     s8 pad0[0xB];
-    s8 life;                            // frames left; 0 = free slot (Gimmick_DebrisUpdate's Spark.life)
+    s8 life;                            // frames left; 0 = free slot (Gimmick_DebrisUpdate's Debris.life)
 } Unk8013FAD0;
 
 extern Unk8013FAD0 D_8013FAD0_debris[16];

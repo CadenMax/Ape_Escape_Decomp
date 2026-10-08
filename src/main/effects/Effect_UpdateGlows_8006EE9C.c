@@ -12,7 +12,7 @@ typedef struct Struct8006EE9C {
 extern Struct8006EE9C D_800F50D0_glows[8];
 extern void Effect_DrawTexturedSphere_8006E614(Struct8006EE9C *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-// Updates the D_800F50D0_glows rings, drawing each with Effect_DrawTexturedSphere_8006E614 in a fading grey. Called by Effects_UpdatePools_8006AA58.
+// Updates the 8 D_800F50D0_glows entries, drawing each as a textured sphere with Effect_DrawTexturedSphere_8006E614 in a fading grey. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdateGlows_8006EE9C(void) {
     s32 i;
     s32 r;

@@ -23,7 +23,8 @@ extern s32 SpecterLand_DrawModel_8013D63C(B1BossSeeker *, VECTOR *, s32);
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-// Up to 8 homing seekers: they chase Spike, explode on timeout, and take two slingshot/gadget hits (the first knocks them away).
+// Up to 8 seekers: they chase Spike and burst on timeout or past z -0xC3F. Two attack-shape contacts
+// (contact kind 0xB) destroy one; the first knocks it away from Spike.
 void SpecterLand_BossSeekersUpdate_8013E2BC(void) {
     VECTOR sc;
     SVECTOR v;

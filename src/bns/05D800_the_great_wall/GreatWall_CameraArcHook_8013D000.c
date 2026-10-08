@@ -45,6 +45,7 @@ void GreatWall_CameraArcHook_8013D000(s32 cam) {
         ofs = 0;
     }
     angle = (ofs << 11) / (D_800E6980_camZoneBox.half.vx * 2);
+    // the arc look-at X/Z are overwritten by the player position on the next two lines
     sp->atTargetX = aim[0] + ((rcos(angle) * D_800E6980_camZoneBox.half.vx) / 8 >> 12);
     sp->atTargetZ = aim[2] - ((rsin(angle) * D_800E6980_camZoneBox.half.vz) / 8 >> 12);
     sp->atTargetX = D_800EC2A0_player.posX;

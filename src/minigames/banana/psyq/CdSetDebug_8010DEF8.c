@@ -12,6 +12,7 @@ s32 CdSetDebug_8010DEF8(s32 level) {
     return old;
 }
 
+// libcd CdComstr
 char *func_8010DF0C(u8 com) {
     char *s;
     if (com < 0x1C) {
@@ -22,6 +23,7 @@ char *func_8010DF0C(u8 com) {
     return s;
 }
 
+// libcd CdIntstr
 char *func_8010DF40(u8 intr) {
     char *s;
     if (intr < 7) {
@@ -32,6 +34,7 @@ char *func_8010DF40(u8 intr) {
     return s;
 }
 
+// libcd CdSync(mode, result); both pass through a0/a1 to CD_sync
 s32 func_8010DF74(void) {
     return CD_sync();
 }

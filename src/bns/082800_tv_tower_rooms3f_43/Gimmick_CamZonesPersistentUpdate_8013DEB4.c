@@ -12,7 +12,7 @@ typedef struct Actor {
     s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 count reached, 2 done
     u8 unk04[4];
     s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // count at which the camera zones are disabled
+    s16 threshold;                      // count at which the camera zones are made persistent
 } Actor;
 
 extern Game D_800EC410_game;

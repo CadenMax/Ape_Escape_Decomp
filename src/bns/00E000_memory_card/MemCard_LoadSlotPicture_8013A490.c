@@ -26,24 +26,25 @@ extern s32 MemCard_SlotLastLevel_801399FC(s32);
 extern void LoadImage2(TRect *rect, u32 *data);
 extern void printf(char *fmt, u32 arg);
 
+// SetState also passes the slot's room as a second argument; it is not read.
 s32 MemCard_LoadSlotPicture_8013A490(s32 slotNo) {
     TRect4 rects;
     TRect rect2;
     u32 *p;
     u32 type;
     s32 idx;
-    s32 slot;
+    s32 pic;
 
     rects = D_8013ADC8_slotPictureRects;
     idx = (s16)slotNo;
-    slot = MemCard_SlotLastLevel_801399FC(idx);
-    slot = D_8013B01C_levelPicture[slot];
+    pic = MemCard_SlotLastLevel_801399FC(idx);
+    pic = D_8013B01C_levelPicture[pic];
     rect2.x = 0x1C0;
     rect2.y = slotNo + 0xFC;
     rect2.w = 0x100;
     rect2.h = 1;
 
-    p = &D_80170000_slotPictureTims[slot].id;
+    p = &D_80170000_slotPictureTims[pic].id;
     if (*p == 0x10) {
         p++;
         type = *p & 0xF;

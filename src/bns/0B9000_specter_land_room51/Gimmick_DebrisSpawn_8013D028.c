@@ -8,14 +8,14 @@ typedef struct {
 } Struct8013D6B8;
 
 typedef struct {
-    s16 x;                              // position x (Spark.x)
-    s16 y;                              // position y (Spark.y)
-    s16 z;                              // position z (Spark.z)
-    s16 floor;                          // ground height it bounces on (Spark.floor)
-    s8 vx;                              // x step (Spark.vx)
-    s8 vy;                              // y step (Spark.vy)
-    s8 vz;                              // z step (Spark.vz)
-    u8 life;                            // frames left, 0 = free (Spark.life)
+    s16 x;                              // position x (Debris.x)
+    s16 y;                              // position y (Debris.y)
+    s16 z;                              // position z (Debris.z)
+    s16 floor;                          // ground height it bounces on (Debris.floor)
+    s8 vx;                              // x step (Debris.vx)
+    s8 vy;                              // y step (Debris.vy)
+    s8 vz;                              // z step (Debris.vz)
+    u8 life;                            // frames left, 0 = free (Debris.life)
 } Struct8013FAD0;
 
 extern u16 D_800AE9D0_rand1;

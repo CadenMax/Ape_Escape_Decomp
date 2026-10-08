@@ -3,13 +3,13 @@
 
 typedef struct {
     u16 magic;
-    u8  unk2;                           // probably the third magic byte: must be 0x46 'F' (".EF" with magic 0x452E)
+    u8  unk2;                           // third magic byte: must be 0x46 'F' (".EF" with magic 0x452E)
     u8  unk3;
     u8  count;
     u8  unk5;
     u8  unk6;
     u8  unk7;
-} SndHdr;
+} EfHdr;
 
 typedef struct {
     u16 unk0;
@@ -20,7 +20,7 @@ typedef struct {
     u16 reload;                         // 0x0A frames between drops (copied to the slot's reload)
     u16 unkC;
     u16 unkE;
-} SndEntry;
+} EfEntry;
 
 typedef struct {
     u16 x;                              // 0x00 current position (UpdateDrops Puff.x)
@@ -40,26 +40,26 @@ typedef struct {
     u16 reload;                         // 0x1A timer reload (Puff.reload)
     u16 unk1C;
     u16 unk1E;
-} SndDst;
+} DripSlot;
 
-extern SndDst D_801422E8_dripSources[];
+extern DripSlot D_801422E8_dripSources[];
 extern u8 D_801426E8_dripCount;
 extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
 // Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the stage-object spawner.
 s32 IcicleCave_InitDrops_8013FFC8(void) {
-    SndHdr *hdr;
-    SndEntry *entries;
-    SndEntry *e;
-    SndDst *d;
+    EfHdr *hdr;
+    EfEntry *entries;
+    EfEntry *e;
+    DripSlot *d;
     s32 i;
     s16 groundY;
     u16 t;
 
     D_801426E8_dripCount = 0;
-    hdr = (SndHdr *)D_800EC410_game.effData;
-    entries = (SndEntry *)((u8 *)hdr + 8);
+    hdr = (EfHdr *)D_800EC410_game.effData;
+    entries = (EfEntry *)((u8 *)hdr + 8);
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;
     }

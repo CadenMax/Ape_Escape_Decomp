@@ -25,7 +25,7 @@ typedef struct Ent {
 extern Player D_800EC2A0_player;
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
-s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 arg1) {
+s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 away) {
     SVECTOR toPlayer;
     SVECTOR toNext;
     SVECTOR toPrev;
@@ -62,7 +62,7 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 arg1) {
     VectorNormalSS(&toPrev, &toPrev);
     d1 = ((toPlayer.vx * toNext.vx) + (toPlayer.vz * toNext.vz)) / 4096;
     d2 = ((toPlayer.vx * toPrev.vx) + (toPlayer.vz * toPrev.vz)) / 4096;
-    if (arg1 != 0) {
+    if (away != 0) {
         if (d2 < d1) {
             return self->pathIdx - 1;
         }

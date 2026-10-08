@@ -3,6 +3,7 @@
 extern u32 D_80142504_rc2Start;
 extern u32 D_80142508_rc2Wait;
 
+// Psy-Q LIBMCX symbol: _mcxChkRC2wait
 s32 McxChkRC2wait_80142164(void) {
     u32 t;
 

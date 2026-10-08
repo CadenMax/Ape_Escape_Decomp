@@ -49,11 +49,11 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type09_SelectModel_8013D904(Zako *);
 extern void Effect_SpawnFrom_8006974C(s32, Vec3s *, void *, s32);
 
-// Probably the "something heavy" of room 0x23's letter (message 28, PAL .bin 0x2A62AA / 0x2A62DE: the ice
-// column will break if you launch something heavy and smash it). Room 0x23's .ZED places three type 0x09; its
+// Lead, not proof: room 0x23's letter (message 28, PAL .bin 0x2A62AA / 0x2A62DE) says an ice column breaks if
+// something heavy is launched into it. Room 0x23's .ZED places three type 0x09; its
 // five Breakables (objects 0x12-0x16, 0x400 tall) have unk8[0] = 1, so only contact codes (& 0xFF00) == 0x800
 // break them, and the crash sphere of ZakoAI_Type09_SlideUntilCrash_8013D5BC (Zako_AddHitSphereAttack800_8005838C) is attack 0x800.
-// A brawler. It sleeps until Spike comes close, then chases and punches him. A hit from Spike throws it back, and it slides and spins until it hits a ledge or its area edge and crashes (shockwave, camera shake). States 12, 13 and 17 (a 120-frame down time that resets life to 3) are never entered from this module. In the punch state, a kind-6 contact on frames 25 and 38 (outside player states 0x1D0-0x210) spawns chunks and effect 0x112 at D_800B4E48_playerBodyPoint.
+// It waits with a loop SE (0x70B3) until Spike is inside its area box, then chases him; state 5 swings a hit sphere ahead of it on anim 3 frames 24 and 37. A hit puts it into knockback (state 6), then SlideUntilCrash (state 7) until it reaches a ledge or its area edge. States 12, 13 and 17 (a 120-frame down time that resets life to 3) are never entered from this module. In the punch state, a kind-6 contact on frames 25 and 38 (outside player states 0x1D0-0x210) spawns chunks and effect 0x112 at D_800B4E48_playerBodyPoint.
 void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     Vec3s v;
     s32 frame;

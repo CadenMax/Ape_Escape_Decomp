@@ -34,7 +34,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type56_PlaceUpperCollider_8013EC24(Zako *);
 extern void ZakoAI_Type56_SatellitesUpdate_8013E4E0(Zako *);
 
-// ZAKO type 0x56 (room 0x47): 24 life; summons 3 (5 below 13 life) orbiting satellites that it launches at Spike as homing bombs; at 0 life it becomes type 0x39 in the same slot.
+// ZAKO type 0x56 (room 0x47): 24 life; summons 3 (5 below 13 life) orbiting satellites that it launches at Spike (they chase him and explode); at 0 life it becomes type 0x39 in the same slot.
 void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type56_Init_8013ED4C(z);

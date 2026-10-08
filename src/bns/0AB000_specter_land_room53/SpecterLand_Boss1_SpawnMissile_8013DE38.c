@@ -4,7 +4,7 @@
 extern Boss1Missile D_80140948_missiles[];
 extern Boss1Ctl D_801408C0_bossCtl;
 
-void SpecterLand_Boss1_SpawnMissile_8013DE38(s32 arg0, SVECTOR *src) {
+void SpecterLand_Boss1_SpawnMissile_8013DE38(s32 unused, SVECTOR *src) {
     Boss1Missile *p;
     s32 i;
     s32 n;

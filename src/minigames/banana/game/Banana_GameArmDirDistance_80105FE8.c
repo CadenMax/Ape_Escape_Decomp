@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x8F8];
-    u8 unk8F8[4][11];                   // probably only a byte view of the player dancer's arm-input blocks: unk8F8[i][10] = +0x6D4 + 0x22E + 11i = Ent1.dir of pom-pom i
+    u8 unk8F8[4][11];                   // a byte view of the player dancer's arm-input blocks: unk8F8[i][10] = +0x6D4 + 0x22E + 11i = Ent1.dir of pom-pom i
     u8 pad[0x85DC - 0x8F8 - 44];
     u8 stepIndex;                       // current step of the pattern
     u8 pad85DD[0x85EC - 0x85DD];

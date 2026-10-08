@@ -10,7 +10,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
 // One frame of flying ("tobu"): for the first flyT frames the vertical velocity
 // (player +0x124) rises by tobup, then falls by tobdm, capped at toblt (tighter
-// cap while the stick is pushed). Probably the Propeller gadget; unverified.
+// cap while the stick is pushed).
 void Player_FlyStep_80065F34(void) {
     s32 temp;
 

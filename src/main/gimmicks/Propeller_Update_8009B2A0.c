@@ -14,7 +14,7 @@ typedef struct UnkE9D20 {
 extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern UnkArg80039E70 D_800EC180_propellerModel;
-extern UnkArg80039E70 D_800EC240_propellerFlyModel; // gadgetModels[18], drawn instead of propellerModel in player states 0x83-0x84; probably the spinning-blade model
+extern UnkArg80039E70 D_800EC240_propellerFlyModel; // gadgetModels[18], drawn instead of propellerModel in player states 0x83-0x84
 extern UnkE9D20 D_800E9F00_gadgetBoneMat;
 extern s32 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;

@@ -19,7 +19,7 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 
-// Gimmick update paired with Gimmick_TouchWheelInit_80090A88: while the box is touched (contact >= 0) raises the rate unk14 by 0x60 (max 0xB4), else lets it fall back; accumulates it into count (+0x16, capped at unk6; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
+// Gimmick update paired with Gimmick_TouchWheelInit_80090A88: while the box is touched (contact >= 0) raises the rate by 0x60 (max 0xB4), else lets it fall back; accumulates it into turn (+0x16, capped at turnMax; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
 // It builds turn speed only while something touches its box; when released it keeps turning briefly, then winds
 // count back to 0. Probably the "round handle that looks like a big
 // cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC / 0x2BF71D): that letter (message 72)

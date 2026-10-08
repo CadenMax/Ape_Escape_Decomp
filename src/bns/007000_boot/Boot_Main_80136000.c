@@ -42,7 +42,7 @@ s32 Boot_Main_80136000(void) {
     GRECT r;
     s32 t;
 
-    r = D_80136B40_clearRect;
+    r = D_80136B40_clearRect; // dead: all four fields are overwritten before the first ClearImage
     VSync(0);
     t = VSync(-1);
     Load_StartList_80011194(D_80136B50_bootLoadList);

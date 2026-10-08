@@ -4,6 +4,7 @@
 extern u16 D_800AE9D0_rand1;
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
+// Update calls this with z alone, so the divisor arg1 is whatever a1 holds at the call
 void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 arg1) {
     SVECTOR pos;
     s32 dx;

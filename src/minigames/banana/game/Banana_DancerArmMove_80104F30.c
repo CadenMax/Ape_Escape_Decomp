@@ -15,7 +15,7 @@ typedef struct {
     u8 dy;                              // Y step per frame (u.b.dy)
     s8 count;                           // frames left (ArmStart dur; ArmRotate/ArmUpdate call it count)
     u8 unkD;
-} Fade;
+} ArmMove;
 
 typedef struct {
     u8 prev;                            // state before the shake (ArmInput Ent1.prev)
@@ -25,12 +25,12 @@ typedef struct {
     u8 cnt;                             // shake flips left (Ent1.cnt)
     u8 timer;                           // frames to the next flip (Ent1.timer)
     u8 unk6[5];
-} Blink;
+} ArmInput;
 
 typedef struct {
     u8 pad0[0x210];
-    Fade fade[2];
-    Blink blink[2];
+    ArmMove fade[2];
+    ArmInput blink[2];
     u8 pad242[0x248 - 0x242];
     u8 move;                            // 0 none, 1 lift foot 0, 2 lift foot 1, 3 jump
 } Obj;
@@ -57,6 +57,6 @@ s32 Banana_DancerGetMove_80104FEC(Obj *o) {
     return o->move;
 }
 
-Blink *func_80104FF8(Obj *o, s32 i) {
+ArmInput *func_80104FF8(Obj *o, s32 i) {
     return &o->blink[i];
 }

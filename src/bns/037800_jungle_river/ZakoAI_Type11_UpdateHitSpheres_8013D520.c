@@ -8,6 +8,7 @@ typedef struct {
 extern void ZakoAI_Type11_AddHitSphere_8013D430(Zako *, s32, s32, s32);
 extern void ZakoAI_Type11_CheckGrab_8013D4C8(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
+// declared s32 but has no return statement
 s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
     if (!((obj->flags.w >> 11) & 1)) {
         switch (obj->state) {

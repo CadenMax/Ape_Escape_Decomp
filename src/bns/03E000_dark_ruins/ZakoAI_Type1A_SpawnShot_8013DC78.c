@@ -4,7 +4,7 @@
 extern ZakoType1AShot D_80141418_type1AShots[];
 extern s32 ZakoAI_Type1A_FindFreeShot_8013DC3C(void);
 
-void ZakoAI_Type1A_SpawnShot_8013DC78(SVECTOR *from, SVECTOR *to, s8 owner) {
+void ZakoAI_Type1A_SpawnShot_8013DC78(SVECTOR *from, SVECTOR *vel, s8 owner) {
     s32 idx;
     ZakoType1AShot *shot;
 
@@ -14,9 +14,9 @@ void ZakoAI_Type1A_SpawnShot_8013DC78(SVECTOR *from, SVECTOR *to, s8 owner) {
         shot->x = from->vx;
         shot->y = from->vy;
         shot->z = from->vz;
-        shot->vx = to->vx;
-        shot->vy = to->vy;
-        shot->vz = to->vz;
+        shot->vx = vel->vx;
+        shot->vy = vel->vy;
+        shot->vz = vel->vz;
         shot->life = 6;
         shot->owner = owner;
     }

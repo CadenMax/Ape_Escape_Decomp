@@ -36,7 +36,8 @@ typedef struct CardHeader {
 
 // One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).
 typedef struct CardSlot {
-    s16 room;               // 0x000 room to resume in (Level_FirstRoom_8009772C); negative = empty slot
+    s16 room;               // 0x000 first room of the saved level (Save_Commit_80095C1C, Level_FirstRoom_8009772C); negative = empty slot;
+                            //       Save_Load_80095F60 does not read it
     u16 livesChipsPacked;       // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60);
                                 //       86% save: 0x3139 = 57 lives, 49 chips, as loaded (runtime evidence/exp-card-packed-words.json)
     s32 gadgetsOwned;       // 0x004 Gadgets.owned

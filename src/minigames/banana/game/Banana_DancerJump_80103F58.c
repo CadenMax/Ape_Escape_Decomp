@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    s16 x;
+    s16 x;                              // at +0x1FA + 4k: the part's vertical offset (DancerArmInput's off[k].y), not x
     s16 pad;
 } Pt;
 

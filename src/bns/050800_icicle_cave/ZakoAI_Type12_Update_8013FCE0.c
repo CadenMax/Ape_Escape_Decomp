@@ -26,7 +26,7 @@ extern s32 ZakoAI_Type12_PlayerInBox_8013F91C(Zako *, s32);
 extern void ZakoAI_Type12_AddHitSphere_8013FC4C(Zako *);
 extern void ZakoAI_Type12_Tilt_8013FAB8(Zako *);
 
-// Floats near home and flickers between models 0x12 and 0xA7 with zigzag sparks; chases Spike's head and attacks with a hit sphere for 30 frames.
+// Floats near home and flickers between models 0x12 and 0xA7 with zigzag sparks; moves to Spike's posY + 0xD7 (which puts its posY - 0xD7 hit sphere at his posY) and attacks with a hit sphere for 30 frames.
 void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         z->turnSpeed = 0x5B;

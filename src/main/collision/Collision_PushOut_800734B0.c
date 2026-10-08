@@ -159,6 +159,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     o->x += acc[0];
     o->z += acc[2];
     if (acc[0] != 0 || acc[2] != 0 || flags != 0) {
+        // ownerType 2 pushed more than 0x60 on x or z: RCCar_Remove, SE 0x79 and effect 0x102 at the car
         if (ownerType == 2 && (abs(acc[0]) >= 0x61 || abs(acc[2]) >= 0x61)) {
             acc[2] = 0;
             acc[0] = 0;

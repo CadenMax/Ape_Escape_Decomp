@@ -88,7 +88,7 @@ typedef struct Gadgets {
     s32 savedHeld;              // 0x90 held gadget saved with them
     s16 cursorX;                // 0x94 HUD cursor on the held gadget's button
     s16 cursorY;                // 0x96
-    s16 ammoPanelX;             // 0x98 Slingshot ammo panel x (slides between 300 and 400)
+    s16 ammoPanelX;             // 0x98 Slingshot ammo panel x: slides in by 10 a frame to 300, out as 2x + 10 until past 400 (Hud_DrawSlingshotAmmo_8008146C)
     s16 ammoCycleTimer;          // 0x9A 28 when the Slingshot ammo type cycles (Gadget_Switch), counted down by Hud_DrawSlingshotAmmo; nothing
                                 //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in

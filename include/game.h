@@ -39,7 +39,8 @@ typedef struct DrawBuffer {
     PsxDrawEnv draw;        // 0x00
     PsxDispEnv disp;        // 0x5C
     u32 ot[0x1000];         // 0x70
-    u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (Gfx_SwapBuffers_8005DF78)
+    u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (Gfx_SwapBuffers_8005DF78); HUD, debug and
+                            //      text draws also link prims onto it as the front-most slot, and Pause_Run_8007FAB0 DrawOTags it alone
     void *primBase;         // 0x4074 set by Gfx_InitBuffers_8005D00C (and bns/000000 Cutscene_EndScene_80136A38), loaded into prim by Gfx_SwapBuffers_8005DF78 (and bns/007000 Boot_ShowScreen1_801362A8)
 } DrawBuffer;
 
@@ -91,7 +92,7 @@ typedef struct Game {
     u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
     u8 pad8118[0x10];
     u16 gameMode;                   // 0x8128 docs/game-modes.md
-    u16 stageKind;                  // 0x812A Room_Kind_80010CA4(level)
+    u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
     u16 level;                      // 0x812C
     u16 room;                       // 0x812E room to enter / current room
     u16 roomCount;              // 0x8130 rooms in the level (level table byte 0); 1 in the demo level 0x21
@@ -124,7 +125,7 @@ typedef struct Game {
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
-    u16 zakoKills;              // 0x8168 ZAKO kills in the level (no reader found)
+    u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Gimmick_ZakoKillTriggerUpdate_8013D8A8)
     s16 monkeyBookLevelIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_levelOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
@@ -200,7 +201,7 @@ typedef struct Game {
     u16 unk82C0;                    // 0x82C0
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
     s32 pad82C4;
-    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[level % 9] into it; no gameplay reader (backlog #22)
+    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader (backlog #22)
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
     u8 pad82D2[2];
     s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
@@ -222,7 +223,7 @@ typedef struct RoomDef {
 } RoomDef;
 
 // D_800F5B60_cutsceneReq: a story-cutscene request during play (0x14 bytes; D_800F5B80_sndSeqs follows at +0x20).
-// The setter inside Cutscene_IsActive_8009B880 starts one, Cutscene_UpdateInGame_8009B8DC loads the module and runs
+// Cutscene_Request_8009B890 starts one, Cutscene_UpdateInGame_8009B8DC loads the module and runs
 // Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
 // D_800F5B63_cutsceneScene = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
 typedef struct CutsceneReq {

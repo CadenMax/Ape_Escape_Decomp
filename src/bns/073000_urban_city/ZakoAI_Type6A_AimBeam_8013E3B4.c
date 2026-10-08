@@ -29,6 +29,7 @@ void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *actor)
     D_801418F8_type6ABeam.direction.vy = D_800EC2A0_player.posY - y;
     D_801418F8_type6ABeam.direction.vz = D_800EC2A0_player.posZ - z;
     VectorNormalSS(&D_801418F8_type6ABeam.direction, &D_801418F8_type6ABeam.direction);
+    // only the x component survives: vy/vz are rewritten from it, and UpdateBeam adds all three to x
     step = (D_801418F8_type6ABeam.direction.vx * 15) >> 10;
     D_801418F8_type6ABeam.direction.vx = step;
     D_801418F8_type6ABeam.direction.vy = (step * 15) >> 10;

@@ -5,7 +5,7 @@ extern s16 D_800EC388_playerCookies;
 extern u8 D_800B2970_lifeDropCooldown;
 extern u8 D_800B2971_itemsSpawningRoom;
 extern u8 D_800B2974_dropKinds[];
-extern u8 D_800BF3B8_dropTable;
+extern u8 D_800BF3B8_dropTable; // an index into D_800B2962_dropTables, not a table
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 Stage_IsTimed_80097758(void);

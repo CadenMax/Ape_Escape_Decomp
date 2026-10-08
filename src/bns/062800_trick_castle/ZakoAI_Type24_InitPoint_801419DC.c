@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct Unk80145D40 {
-    u16 x;                              // pylon point x (the zako's posX)
-    u16 y;                              // pylon point y (posY + 0x12C)
-    u16 z;                              // pylon point z
+    u16 x;                              // point x (the zako's posX)
+    u16 y;                              // point y (posY + 0x12C)
+    u16 z;                              // point z
     char pad6[10];
 } Unk80145D40;
 

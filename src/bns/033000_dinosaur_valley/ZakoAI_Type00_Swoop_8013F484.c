@@ -8,6 +8,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 ZakoAI_Type00_IsSpikeInGrab_8013F3A4(Zako *);
 extern void ZakoAI_Type00_FlapSE_8013F100(Zako *);
 
+// arg1..arg3 are never read; the only caller (Update) passes z alone
 void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
     s16 dir[3];
     s16 grab[3];

@@ -99,7 +99,7 @@ typedef union CutRingPt {
 // The unused 15-segment ring: D_8013C600_ring, 0x170 bytes. Cutscene_InitRing_8013A4D0 builds it and
 // Cutscene_DrawRing_8013A6F4 draws it; neither has a caller.
 typedef struct CutRing {
-    CutRingPt a[15];          // 0x000 DrawRing: every point set to the screen position, then func_80031990(a, b) (words read back as screen xy)
+    CutRingPt a[15];          // 0x000 DrawRing: every point set to the screen position, then gteMIMefunc(a, b, 15, arg3) (words read back as screen xy)
     CutRingPt b[15];          // 0x078 InitRing: the inner radius rotated in 15 steps (z = 0)
     CutRingPt c[15];          // 0x0F0 InitRing: the outer points; DrawRing adds the screen position to their x/y
     u32 rgbc;               // 0x168 colour and GPU code: InitRing copies its CVECTOR here, DrawRing sets the code byte to 0x29 (alias D_8013C768_ringColor)

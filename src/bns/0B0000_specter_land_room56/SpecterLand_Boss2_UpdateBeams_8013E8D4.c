@@ -3,7 +3,7 @@
 typedef struct 
 {
   u8 pad0[0x2C];
-  u32 contact;                          // CollisionShape.contact: hitter type in bits 28-31 (6 ends the beam)
+  u32 contact;                          // CollisionShape.contact: kind in bits 28-31; 6 = this beam's own hit sphere touched a body (ends the beam)
 } HitShape;
 extern Boss2Beam D_801452E0_beams[];
 extern Boss2Ctl D_80144BE8_bossCtl;

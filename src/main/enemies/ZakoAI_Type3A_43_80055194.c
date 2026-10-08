@@ -7,7 +7,7 @@ typedef struct Vec8 {
 } Vec8;
 
 extern Game D_800EC410_game;
-// two overlay entry points that share one load address (level 0x51 / 0x52)
+// two overlay entry points that share one load address (Game.room 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
 extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
 extern void D_80141418_type3ABreakBurst(s32, s32, s32);

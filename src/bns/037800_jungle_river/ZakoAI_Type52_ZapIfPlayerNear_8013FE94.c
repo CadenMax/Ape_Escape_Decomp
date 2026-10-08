@@ -4,7 +4,7 @@
 typedef struct {
     s16 x;
     s16 y;                              // muzzle y
-    s16 z;                              // muzzle z (the existing name `y` is wrong)
+    s16 z;                              // muzzle z
     s16 unk6;
 } Unk8013FE94;
 

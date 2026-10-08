@@ -30,6 +30,7 @@ extern void ZakoAI_Type10_Dive_8013DE44(Zako *);
 extern void ZakoAI_Type10_DiveTrailFX_8013DB70(Zako *);
 extern void ZakoAI_Type10_Return_8013DD80(Zako *);
 
+// Main's ZakoAI_Type10_4B runs this for types 0x10 and 0x4B at level 29.
 void ZakoAI_Type10_Update_8013E02C(Zako *z) {
     s16 y;
 

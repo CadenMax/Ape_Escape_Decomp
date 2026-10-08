@@ -13,7 +13,7 @@ typedef struct Ent {
 extern Ent D_80144AD0_type08Bolts[];
 extern s32 ZakoAI_Type08_FindFreeBolt_80140238(void);
 
-void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *vel) {
+void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *end) {
     s32 idx;
     Ent *bolt;
 
@@ -21,7 +21,7 @@ void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *vel) {
     if (idx != -1) {
         bolt = (Ent *)((u8 *)D_80144AD0_type08Bolts + idx * sizeof(Ent));
         bolt->start = *pos;
-        bolt->end = *vel;
+        bolt->end = *end;
         bolt->timer = 3;
     }
 }

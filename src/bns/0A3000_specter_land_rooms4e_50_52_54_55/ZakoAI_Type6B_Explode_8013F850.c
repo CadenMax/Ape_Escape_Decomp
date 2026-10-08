@@ -10,7 +10,7 @@ extern void Effect_Explosion_8006B450(s32, s32, s32);
 
 void ZakoAI_Type6B_Explode_8013F850(Zako *z) {
     z->state = 0xD;
-    ZakoAI_Type6B_ScatterParts_8013E9E0();
+    ZakoAI_Type6B_ScatterParts_8013E9E0(); // takes z; it arrives through a0
     Obj_Countdown_800558AC(z, 0x3C);
     z->size = 0;
     Zako_DisableCollision_80051E54(z);

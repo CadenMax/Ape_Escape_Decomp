@@ -40,6 +40,8 @@ extern void Room_DrawFadeTextures_8005EAE0(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
+// Besides the HUD it first draws two full-width background tiles at OT 0xFFF, coloured from the room
+// header (c1C above, c18 below a split set by the view matrix).
 void Hud_Draw_8005E120(void) {
     Env *env;
     Tile *p;

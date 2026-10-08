@@ -20,7 +20,8 @@ extern Gadgets D_800F51E0_gadgets;
 extern s16 rsin(s32);
 extern s16 rcos(s32);
 
-void StageObj_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Struct80090FEC *arg3) {
+// entry (the caller's spawn entry) is unused
+void StageObj_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Struct80090FEC *entry) {
     StageObj *so;
     RoomObj *obj;
     s16 temp;

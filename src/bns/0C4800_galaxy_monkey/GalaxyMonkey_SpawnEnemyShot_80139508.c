@@ -9,7 +9,7 @@ typedef struct Vec2 {
 extern s32 D_8013F430_level;
 extern GalaxyShot *D_8013FD24_enemyShots;
 
-void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 kind) {
+void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 owner) {
     GalaxyShot *shot;
     s32 i;
     s32 n;
@@ -23,7 +23,7 @@ void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 kind) {
         if (shot->active == 0) {
             shot->vel.w = *(s32 *)dir;
             shot->active = 1;
-            shot->owner = kind;
+            shot->owner = owner;
             shot->x = pos[0];
             shot->y = pos[2];
             shot->z = 0xA40;

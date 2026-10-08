@@ -8,7 +8,7 @@
 // moves every live slot. The same zako type has the same pool layout in every
 // module that carries it. Evidence: docs/zako.md, "Per-type pools".
 
-// One shell of the type-0x42 turret (Specter's Factory 078000 D_80141738_type42Shots,
+// One shot of zako type 0x42 (Specter's Factory 078000 D_80141738_type42Shots,
 // TV Tower 082800 D_80144640_type42Shots), 4 slots of 0x14 bytes.
 // ZakoAI_Type42_FireShot fills a slot, ZakoAI_Type42_UpdateShots moves it.
 typedef struct ZakoType42Shot {
@@ -74,7 +74,7 @@ typedef struct ZakoType1AShot {
     s8 unk13;               // 0x13
 } ZakoType1AShot;
 
-// One smoke puff of the type-0x6B shooter (Specter Land 0A3000 D_80144A28_type6BPuffs),
+// One puff of the type-0x6B shooter (Specter Land 0A3000 D_80144A28_type6BPuffs),
 // 8 slots of 0x14 bytes; the same layout as ZakoType1AShot. ZakoAI_Type6B_SpawnPuff
 // fills a slot, ZakoAI_Type6B_UpdatePuffs moves it and draws it
 // (Effect_SpawnPuffStill_8006D5C8).
@@ -93,7 +93,7 @@ typedef struct ZakoType6BPuff {
     s8 hurts;               // 0x13 nonzero: UpdatePuffs runs the hit test (ZakoAI_Type6B_EmitPuff passes 1 except in anim 5)
 } ZakoType6BPuff;
 
-// One piece of the type-0x57 roller's death burst (Trick
+// One piece of the type-0x57 zako's death burst (Trick
 // Castle 062800 D_80145280_type57Debris), 20 slots of 0x88 bytes. Each piece is
 // a model object (the header shared with Zako, include/zako.h) plus its own
 // motion. ZakoAI_Type57_InitDebris loads models 0xA1/0xA2, ZakoAI_Type57_BurstDebris
@@ -119,7 +119,7 @@ typedef struct ZakoType57Debris {
     s16 rotX;               // 0x7C rotation angles (func_80030FC0)
     s16 rotY;               // 0x7E
     s16 rotZ;               // 0x80
-    u8 owner;               // 0x82 slot of the zako that burst
+    u8 owner;               // 0x82 slot of the zako that burst; never read
     u8 life;                // 0x83 frames left (BurstDebris sets 0x1E); 0 = not drawn
     s16 floorY;                 // 0x84 y the piece bounces on: BurstDebris sets the zako's posY - 0x32 (062800's UpdateDebris never reads it; 06B800's clamps posY to it and halves and reverses velY)
     s16 scale;              // 0x86 model scale ((i % 3 + 2) << 12)

@@ -35,6 +35,7 @@ s32 CdControlB_8010E24C(u8 com, u8 *param, u8 *result) {
     return CD_sync(0, result) == 2;
 }
 
+// libcd CdMix(CdlATV *vol); the vol pointer passes through a0 (CD_vol is declared without it)
 s32 func_8010E398(void) {
     CD_vol_8010F470();
     return 1;

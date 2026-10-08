@@ -9,6 +9,7 @@ void ZakoAI_Type56_SatelliteCheckLaunch_8013E034(Type56Satellite *sat) {
     s32 ready;
     u8 delay;
 
+    // SatellitesUpdate passes (sat, boss); the boss reaches AtLaunchAngle through a1
     ready = ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(sat);
     if (ready != 0) {
         D_80140CF8_nextSatellite = sat->id;

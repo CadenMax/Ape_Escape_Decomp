@@ -13,7 +13,7 @@ extern void ZakoAI_Type4E_ClearChips_8013DF48(void);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type4E_DrawChips_8013E1E0(void);
 
-// Spawns the two type-0x50 parts, sets attach points unk74/unk78 and registers the chip draw hook.
+// Spawns the two type-0x50 parts, sets attach points attach0/attach1 and registers the chip draw hook.
 void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->shadowSize = 0x15E;
     z->radius = 0x12C;

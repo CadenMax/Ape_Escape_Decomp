@@ -12,7 +12,7 @@ typedef struct {
 } Item;
 
 typedef struct {
-    s32 count;
+    s32 count;                          // index of the newest item (Trail_Draw's head)
     Item items[12];
 } Pool;
 

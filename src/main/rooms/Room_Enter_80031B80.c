@@ -97,12 +97,12 @@ extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void Room_BuildFadeTextures_8005E81C(Word8 *, s32, u32);
 extern void RCCar_Remove_8009954C(void);
 
-// Sets up room `level` (a room id) at `entrance`: records its kind
+// Sets up room `room` (a room id) at `entrance`: records its kind
 // (D_800EC410_game+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
 // pickups via Projectiles_Init_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
 // reason 1 (enter a room) and 2.
-s32 Room_Enter_80031B80(s32 level, s32 entrance) {
+s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Word8 buf;
     s32 *tbl;
     s32 *tbl2;
@@ -122,8 +122,8 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     s32 o0, o1, o2, o3, o4;
 
     D_800A8B34_demoInputIdx = 0;
-    if (level < 0x68) {
-        if (level >= 0x63) {
+    if (room < 0x68) {
+        if (room >= 0x63) {
             D_800A8B38_demoPlaying = 1;
             D_800EC410_game.frame = 0;
             D_800AE9D0_rand1 = 0x3039;
@@ -151,9 +151,9 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Mem_SetBumpPtr_8008C138(D_800E39A4_cdLoadEnd);
     old = D_800EC410_game.room;
     p = (LvlHdr *)(D_800EC410_game.roomHeader = (void *)(tbl[3] + 0x80154000));
-    D_800EC410_game.stageKind = Room_Kind_80010CA4(level);
-    D_800EC410_game.level = Room_Level_80010CC0(level);
-    D_800EC410_game.room = level;
+    D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
+    D_800EC410_game.level = Room_Level_80010CC0(room);
+    D_800EC410_game.room = room;
     D_800EC410_game.entrance = entrance;
     D_800EC410_game.playerMode = 0;
     D_800EC410_game.unk815A = 0;
@@ -217,18 +217,18 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     D_800EC410_game.cameraData = base + tbl[5];
     D_800EC410_game.effData = base + tbl[9];
     D_800EC410_game.monkeyData = (s32)(base + tbl[8]);
-    if (Sound_RoomSwapsBGM_80086FD8(level, (s16)old) != 0) {
+    if (Sound_RoomSwapsBGM_80086FD8(room, (s16)old) != 0) {
         dst = (u32 *)D_800EC410_game.bgmSeq;
         src = (s32 *)(base + tbl[0]);
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
             *dst++ = *src++;
         }
         if (D_800EC410_game.transitionReq.b == 2) {
-            if (level == 0x4B || level == 4 || level == 3 || level == 0x21 || level == 0x22 || level == 0x1E ||
-                level == 0x20 || level == 6 || level == 8 || level == 9 || level == 0xA) {
+            if (room == 0x4B || room == 4 || room == 3 || room == 0x21 || room == 0x22 || room == 0x1E ||
+                room == 0x20 || room == 6 || room == 8 || room == 9 || room == 0xA) {
                 Sound_OpenBGM_80087460();
                 Sound_StartBGM_80087534();
-            } else if (level == 0x48) {
+            } else if (room == 0x48) {
                 Sound_OpenBGM_80087460();
             }
         }
@@ -265,7 +265,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     z = *(s32 *)(tbl[4] + 0x80154000);
     D_800EC410_game.gimmickGroupCount = z;
     D_800EC410_game.gimmickEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
-    D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[level % 9];
+    D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[room % 9];
     D_800EC060_roomGrid.fogColour = p->fogColour;
     if (p->fogOn != 0) {
         i = p->fogFar - p->fogNear;

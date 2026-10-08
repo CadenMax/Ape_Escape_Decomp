@@ -2,12 +2,12 @@
 #define MONKEY_H
 
 // One monkey: an entry of D_800E55C0_monkeys[8] (stride 0x250, cleared as 0x94
-// words by func_80010B50). The first 0x60 bytes are the object header shared
+// words by Game_ResetActors_80010B50). The first 0x60 bytes are the object header shared
 // with the player and the RC car (model, position, collision shape).
 // Fields are named only where the code or a PCSX-Redux check proves the
 // meaning (see docs/monkeys.md); the rest keep their offset name, with a
 // comment when there is a likely reading.
-// Monkey.lampTex values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
+// Monkey.lampClut values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
 // modes 0 / 1 / 2, which Effect_DrawGlow_8006AC50 draws blue / yellow / red. The game's help text:
 // blue "all's well", yellow "it's on guard", red "in a panic", and the lamp turns red when the
 // monkeys notice Spike (PAL .bin 0x2C52D1 / 0x2C52E8 / 0x2C5304 / 0x2C5340). Red is the alerted value.
@@ -25,15 +25,15 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide
-    s32 moveY;                  // 0x34
-    s32 moveZ;                  // 0x38
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide; never read for a monkey
+    s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
+    s32 moveZ;                  // 0x38 as moveX
     SVECTOR unk3C;              // 0x3C probably the previous frame's facing: Monkey_Think copies dir here every frame and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
     s16 unk48;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24; Zako names it attack); a monkey only zeroes it
-    s16 collFlags;          // 0x4A collision-shape flags (0x8000 = registered)
-    s16 collNode;           // 0x4C collision node index (Collision_Set)
+    s16 collFlags;          // 0x4A CollisionShape.flags: bit 15 = pushes the player / RC car, bit 14 = type-8 attacks ignore it
+    s16 collNode;           // 0x4C collision node index (Collision_Set); only collision code reads it
     s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for this type-3 body; Monkey_Init zeroes it
     s32 contact;            // 0x50 bits 28-31 kind of object touching, low 12 bits collider index
     u8 pad54[8];
@@ -50,11 +50,12 @@ typedef struct Monkey {
     u8 pad7D;
     s16 animStart;          // 0x7E animation start frame
     s16 screenX;            // 0x80
-    s16 screenY;            // 0x82
+    s16 screenY;            // 0x82 screen y of the point 0x190 above the position (Monkey_IsOffscreen_80039404)
     SVECTOR angVel;         // 0x84 turn per frame (RotMatrix'd into dir)
     s16 unk8C;              // 0x8C
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
-    u16 catchFlash;         // 0x90 capture-flash countdown
+    u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
+                            //      frame and Monkey_Draw's catchFlash % 3 blink never runs
     s16 actionTimer;            // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
@@ -78,8 +79,8 @@ typedef struct Monkey {
     s16 groupPickedMask;      // 0xE8 bit per entry of the current group already picked; cleared when the group advances
     s16 goalAge;                // 0xEA goal-field spread passes since the goal was set (> 0xA8C picks the next goal)
     s16 avoidNode;              // 0xEC node routing must not step back to (the node left by a special edge move; -1 = none)
-    s16 spreadCount;            // 0xEE nodes the last goal-field spread added (1 after a new goal)
-    s16 popStep;                // 0xF0 hide/show scale step: counts up to 1 while flags.h[1]&3 is 1 (show) or 2 (hide); Monkey_Draw scales the bones by it
+    s16 spreadCount;            // 0xEE qualifying links the last goal-field spread found (a node with several counts more than once); 1 after a new goal
+    s16 popStep;                // 0xF0 hide/show scale step: counts up to 1 while flags.h[1]&3 is 1 (show) or 2 (hide); Monkey_Draw scales the bones while it is <= 0; it starts at 0 (Monkey_Init, Monkey_Hide), so the scale lasts one frame
     u16 nodeHistory[6];     // 0xF2
     u16 padFE;
     VECTOR turnFrom;        // 0x100
@@ -92,7 +93,7 @@ typedef struct Monkey {
     u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
-    s32 lampClut;                // 0x14C helmet-lamp colour as a texture offset: LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
+    s32 lampClut;                // 0x14C helmet-lamp colour as a CLUT offset (+ MonParams.variant, Model_DrawWithClut_80017DB4): LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
     s32 unk154;                 // 0x154 probably a sound handle: reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value
@@ -104,7 +105,7 @@ typedef struct Monkey {
     s16 velDamp;            // 0x166 velocity damping
     s16 shadowSize;         // 0x168
     u16 pad16A;
-    void *animTable;        // 0x16C {start, end} per animation id
+    void *animTable;        // 0x16C 8 bytes per animation id: {start, end, framesPerKey, firstKey} (Anim_SampleTable_80014E54)
     s16 animSpan;           // 0x170
     s16 animOfs;            // 0x172
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
@@ -128,7 +129,7 @@ typedef struct Monkey {
     u8 pad22F;
     s32 flyTime;                // 0x230 frames since the fly started (hidden < 30, climbing < 240, hittable > 240)
     s32 flyCenterX;             // 0x234 fly circle centre (the start node's position)
-    s32 flyCenterY;             // 0x238
+    s32 flyCenterY;             // 0x238 written only (the fly paths use X and Z)
     s32 flyCenterZ;             // 0x23C
     s16 flyRadius;              // 0x240 fly circle radius, from the edge parameter
     s16 nodeAnim;               // 0x242 animation id for the node animation (actions 0x32-0x34), +1 per phase
@@ -175,7 +176,7 @@ typedef struct MonAttack {
 // are the developer's labels from the MON PRM debug window
 // (DebugMenu_SetupMonParams_80043110) where it binds the field.
 typedef struct MonParams {
-    u16 variant;            // 0x00 0/0x40/0xC0/0x140: texture offset, voice set and attached model (>> 6)
+    u16 variant;            // 0x00 0/0x40/0xC0/0x140: CLUT offset (added to lampClut in Monkey_Draw_80039EF4), voice set and attached model (>> 6)
     s16 speed1;             // 0x02 "Speed1": move speed (Monkey_UpdateSpeed; both speeds 0 = a monkey that stays in place)
     s16 speed2;             // 0x04 "Speed2": move speed, most Monkey_UpdateSpeed cases; 0 = no foot effects, no walk animation for actions 3/8
     s16 unk06;              // 0x06

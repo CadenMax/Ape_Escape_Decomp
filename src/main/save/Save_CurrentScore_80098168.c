@@ -22,6 +22,7 @@ extern s32 D_800DFE98_progressBytes[];
 
 void Save_CompletionScore_8009824C(Unk8009824C *arg0);
 
+// Declared void, but Pause_HubStatusScreen uses the result: Save_CompletionScore's return is left in v0.
 void Save_CurrentScore_80098168(void) {
     Unk8009824C save;
     s32 i;

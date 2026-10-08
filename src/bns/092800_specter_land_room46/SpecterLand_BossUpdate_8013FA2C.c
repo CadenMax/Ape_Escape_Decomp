@@ -214,6 +214,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             v28.vy = -0xA00;
             v28.vx = o->posX;
             v28.vz = o->posZ + 0x320;
+            // the third argument is not read: SeekerSpawn delays each seeker by its slot index (i << 5)
             SpecterLand_BossSeekerSpawn_8013E1D0(&v28, 1, 0);
             SpecterLand_BossSeekerSpawn_8013E1D0(&v28, 0, 0x20);
             SpecterLand_BossSeekerSpawn_8013E1D0(&v28, 4, 0x40);
@@ -543,7 +544,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
             Effect_SpawnGlow_8006EDD8(&v90, 0, 0x52C, 8);
             Effect_SpawnRings_800702E4(&v90, D_80141804_deathRings, 3, 0, 0);
             v90.vy = -0xA40;
-            Effect_SpawnRings_800702E4(&v90, D_80141804_deathRings - 0x54, 1, 6, 0);
+            Effect_SpawnRings_800702E4(&v90, D_80141804_deathRings - 0x54, 1, 6, 0); // the 0x54-byte template before deathRings
             v90.vy = -0xBA4;
             Effect_SpawnRings_800702E4(&v90, D_80141804_deathRings - 0x54, 1, 0xD, 0);
             v90.vy = -0xD20;

@@ -12,7 +12,7 @@ extern void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *, s32);
 extern void Effect_Spawn_80069918(s32, Struct8013D6B8 *);
 extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
 
-// Main's type 0x3A handler calls this address in room 0x52 only. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
+// Main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) calls this address in room 0x52 only. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
 void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
     Struct8013D6B8 pos;
 

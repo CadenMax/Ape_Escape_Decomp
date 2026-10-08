@@ -82,9 +82,10 @@ extern u8 D_8015F228_textDrawModes[][12];
 extern Spr8 D_80140D30_textGlyphs[][0x80];
 extern u8 D_80139904_recordTimeStr[];
 extern u8 D_80139914_fastestLapStr[];
-// A second lap-time slot, meaning not settled: the course select prints it under FASTEST LAP (another CLUT) when
-// it beats fastestLapTimes; Ski_UpdateRacer_80112690 (still asm) stores a better lap here when the racer's flags & 0x200 and
-// may then show the "REFERENCE RECORD" banner D_801398F0_strReferenceRecord. Probably a reference-run lap record.
+// A second lap-time table: Ski_UpdateRacer_80112690 stores a better lap here instead of in fastestLapTimes when the
+// racer's flags & 0x200 (set when it leaves its gate segment), and shows the "REFERENCE RECORD" banner
+// D_801398F0_strReferenceRecord when that lap also beats fastestLapTimes for player 1's character. The course
+// select prints it under FASTEST LAP (another CLUT) when it beats fastestLapTimes.
 extern u8 D_80179C18_record2Times[][4];
 extern u8 D_80179C38_recordTimes[][4];
 extern u8 D_80179D68_fastestLapTimes[][4];

@@ -14,4 +14,5 @@ s32 Monkey_AttackChance_80037088(s16 attack) {
     if (attack == 7) {
         return D_800B4DB0_monParams[m->id].attacks[7].chance * 100;
     }
+    // other attacks while ignoreTargetCount > 0 fall off the end with no return value
 }

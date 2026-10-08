@@ -24,7 +24,7 @@ extern void ZakoAI_Type5F_Trail_8013D62C(Zako *);
 // ZAKO types 0x5F/0x61/0x63: orbiting flier that homes in on Spike with loop SE 0x70AF and explodes after 0x46 frames or on contact; shot down it drops items.
 void ZakoAI_Type5F_Update_8013D738(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
-        ZakoAI_Type5F_Init_8013D684();
+        ZakoAI_Type5F_Init_8013D684(); // takes z; it arrives through a0
         z->flags.w |= 8;
     }
     func_80058154(z, z->radius);

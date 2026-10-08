@@ -45,6 +45,7 @@ void Boxing_ResetTrainingStats_8010DD78(void) {
     D_80135DEC_trainingHits = 0;
     num_split(D_80168CB0_lastPowerNum, 0);
     num_split(D_80168AD8_hitsNum, D_80135DEC_trainingHits);
+    // the best values go into the same lastPower/hits digit buffers, overwriting the two lines above
     num_split(D_80168CB0_lastPowerNum, D_80135D5C_bestPunchPower >> 1);
     num_split(D_80168AD8_hitsNum, D_80135D54_bestTrainingHits);
     D_80135DF4_newRecordBlink = 0;

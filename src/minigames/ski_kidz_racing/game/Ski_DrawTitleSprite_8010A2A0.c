@@ -19,6 +19,7 @@ void Ski_DrawTitleSprite_8010A2A0(void) {
     AddPrim(t, &D_80142BC8_titleDrawModes[D_801403D0_bufIdx]);
 }
 
+// draws one of three rank sprites when D_801404D0_courseRanks[idx] & 7 is below 3
 void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
     u16 *p;
     s16 k;

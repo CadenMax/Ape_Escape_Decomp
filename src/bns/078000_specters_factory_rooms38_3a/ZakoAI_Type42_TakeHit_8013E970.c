@@ -23,6 +23,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
     SVECTOR pos;
     SVECTOR v;
 
+    // CheckValidHit takes the zako; e reaches it through a0
     if (e->state != 5 && e->state != 2 && ZakoAI_Type42_CheckValidHit_8013E864() != 0) {
         memset(&v, 0, 8);
         v.vx = e->posX;

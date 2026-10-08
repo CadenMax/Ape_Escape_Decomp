@@ -54,7 +54,8 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Frame hook: 64 falling, spinning textured chips in D_80142860_type4EChips (0x24 bytes each), drawn as POLY_FT4.
+// Frame hook: steps the 64 chips in D_80142860_type4EChips (0x24 bytes each: velocity, gravity, spin), deactivates
+// a chip once its y passes its limit, and draws the rest as POLY_FT4.
 void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;

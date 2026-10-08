@@ -45,6 +45,7 @@ typedef struct TextCursor {
                             //      animation entry Results_UpdateModels_80137F48 loops back to. Probably the result reaction anim
     u8 pad54[4];
     u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `unk30` entry
+                            //      (new gadget; results and briefing set bit 1 on every counted frame)
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
 } TextCursor;
 

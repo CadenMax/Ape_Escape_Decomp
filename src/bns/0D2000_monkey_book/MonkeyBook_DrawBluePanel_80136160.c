@@ -27,6 +27,7 @@ extern PolyGT4 *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
+// Six Gouraud pieces: the top row and the middle row (y + 8 .. y + h - 8); no bottom edge is drawn.
 s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
     PolyGT4 *p;
     u32 *ot;

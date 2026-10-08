@@ -15,12 +15,12 @@ extern s32 ZakoAI_Type14_ExplosionStep_8013F4F0(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 
-// ZAKO type 0x14 (level 21): circles home; after being knocked back it explodes with a growing hit sphere.
+// ZAKO type 0x14 (level 21): circles home; once knocked back and falling (velY > 0) it runs StartExplode / ExplosionStep (a growing hit sphere), then dies and drops its items.
 void ZakoAI_Type14_Update_8013F7E0(Zako *z) {
     u16 end;
 
     if (!((z->flags.w >> 3) & 1)) {
-        ZakoAI_Type14_Init_8013F5D4();
+        ZakoAI_Type14_Init_8013F5D4(); // takes z; it arrives through a0
         z->flags.w |= 8;
     }
     func_80058154(z, z->radius);

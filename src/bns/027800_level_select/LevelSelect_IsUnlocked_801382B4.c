@@ -15,7 +15,7 @@ extern s8 D_801399B4_finalGetLevels[];
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
 // names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
 // D_801398F4_eraLevels: per era, byte 0 = number of levels, then {first room, room count}
-// per level; pairs[k].unk1 below is level k's first room.
+// per level; pairs[k].firstRoom below is level k's first room.
 
 // Nonzero when level `level` of era `era` may be selected: its model is drawn
 // full-bright (else dimmed), and Right / R1 only move onto unlocked levels.
@@ -26,8 +26,9 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
     if (Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].firstRoom]) == 1) {
         return 1;
     }
-    // D_80139988_unlockLevels[era][level] / D_801399B4_finalGetLevels hold ids passed to main's
-    // Save_LevelStatus_80096660, which looks like per-level progress; unverified
+    // D_80139988_unlockLevels[era][level] / D_801399B4_finalGetLevels hold level ids for main's
+    // Save_LevelStatus_80096660 (clear status, CLEAR_STATUS_*): eras 0-8 need the listed level's
+    // status > 0; eras 9 and 10 need status 2 for every level in finalGetLevels
     if (era < 9) {
         return Save_LevelStatus_80096660(D_80139988_unlockLevels[level + (era * 4)]) > 0;
     }

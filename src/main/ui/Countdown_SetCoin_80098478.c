@@ -14,7 +14,7 @@ typedef struct {
 
 extern Struct_800E0880 D_800E0880_countdown;
 
-// Loads the Specter Coin sprite (u 0xC0, v 0x80, 0x3E x 0x3E, clut 0x7E2D, tpage 0x1B, 24 frames) into the countdown banner D_800E0880_countdown that Countdown_Draw zooms; Items_Update calls it on a type-4 pickup.
+// Loads the coin sprite (ITEM_COIN; u 0xC0, v 0x80, 0x3E x 0x3E, clut 0x7E2D, tpage 0x1B, 24 frames) into the banner D_800E0880_countdown (also used for the countdown digits) that Countdown_Draw zooms; Items_Update calls it on a type-4 pickup.
 void Countdown_SetCoin_80098478(void) {
     D_800E0880_countdown.state = 1;
     D_800E0880_countdown.timer = 0x18;

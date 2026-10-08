@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x2C];
-    u32 contact;                        // CollisionShape.contact: hitter type << 28 | node
+    u32 contact;                        // CollisionShape.contact: kind << 28 | node; 6 = this beam's own hit sphere touched a body
 } Ent;
 
 typedef struct {
@@ -20,9 +20,9 @@ typedef struct {
     s16 vel[3];
     u8 pad2A[2];
     s32 se;                             // SE id played when it fires
-} Spark;
+} Beam;
 
-extern Spark D_8013FB90_beams[];
+extern Beam D_8013FB90_beams[];
 extern u8 D_800B1D08_ringTemplate1[];
 extern u8 D_8013F990_beamTexture[];
 
@@ -32,12 +32,12 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Obj_PlaySE_80055424(void *, s32);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void ZakoAI_Type6C_BeamHitSphere_8013DB34(Spark *, void *, s32, s32);
+extern void ZakoAI_Type6C_BeamHitSphere_8013DB34(Beam *, void *, s32, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 
 void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
     SVECTOR pts[16];
-    Spark *e;
+    Beam *e;
     s32 i;
     s32 k;
     s16 r;

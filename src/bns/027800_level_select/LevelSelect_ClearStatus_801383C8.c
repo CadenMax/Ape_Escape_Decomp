@@ -25,8 +25,8 @@ extern EntryB D_80138A00_eraTable[];
 // observed in PCSX-Redux on every level of a save with all monkeys caught
 // (stage briefing: monkeys 6/6): the badge reads "All Clear" and the bottom
 // left alternates "Best Time" with "Press START button for Time Attack".
-// 1 draws the other half of the badge texture (v 0..0xF), probably "Clear"
-// without all monkeys; not observed yet.
+// 1 draws the other half of the badge texture (v 0..0xF); not observed yet.
+// Declared void, but Save_LevelStatus's v0 passes through and LevelSelect_Main reads it.
 void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
     Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].firstRoom]));
 }

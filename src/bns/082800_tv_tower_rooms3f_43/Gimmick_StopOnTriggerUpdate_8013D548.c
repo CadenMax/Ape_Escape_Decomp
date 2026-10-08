@@ -9,7 +9,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-// Room 0x41 gimmick update: when entry unk8's state becomes 1, clears its room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
+// Room 0x41 gimmick update: when entry unk8's state becomes 1, clears this gimmick's own room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
 int Gimmick_StopOnTriggerUpdate_8013D548(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];

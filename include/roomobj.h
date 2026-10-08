@@ -27,7 +27,7 @@ typedef struct RoomObj {
     s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
     u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
     u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-module handler (0x8013FE4C, an overlay-slot address modules share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride, probably the only user); bits 8-11 motion axis/mode, bits 12-15 direction
-    u16 colFlags;           // 0x14 collision flags (0x8000 to func_80079A88, 0x2000 = not for query mode 2)
+    u16 colFlags;           // 0x14 collision flags (0x8000 to Collision_ShapeFilter_80079A88, 0x2000 = not for query mode 2)
     u16 surface;            // 0x16 surface code the collision query returns (Collision_QuerySurface_80078CFC); RoomObj_SurfaceSoundId_8005BBB8 maps it to a sound
     u16 flags;                  // 0x18 low nibble mode (1 = links only, 2 = running, 3 = off), bit 8 link latch, bit 15 collision off (skipped by the collision/floor queries, areaMask 0 at room start; doors set it while they move, hidden boxes keep it)
     s16 radius;             // 0x1A orbit radius (kinds 3-5, RoomObjKind03_Orbit_800896D0); no other user found

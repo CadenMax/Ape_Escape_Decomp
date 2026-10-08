@@ -25,6 +25,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
     s32 life;
     s32 left;
 
+    // CheckValidHit takes the zako; self reaches it through a0
     if ((self->state != 5) && (self->state != 2) && (ZakoAI_Type42_CheckValidHit_8014018C() != 0)) {
         memset(&pos, 0, 8);
         pos.x = self->posX;

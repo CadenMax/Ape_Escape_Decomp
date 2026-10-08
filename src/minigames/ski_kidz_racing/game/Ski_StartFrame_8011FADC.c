@@ -62,7 +62,7 @@ extern void DrawOTag(u8 *);
 extern void Ski_StepBGMFade_8011F500(void);
 extern void Snd_Tick_8012D298(void);
 
-// Pressed-button masks: D_801403A8_pad1Held/D_80140450_pad1Pressed for pad 1, D_801403B0_pad2Held/D_80140454_pad2Pressed for pad 2, D_80140394_padHeld/D_80140434_padPressed combined (held/new). Stick-as-dpad when stick != 0.
+// Held and newly-pressed button masks: D_801403A8_pad1Held/D_80140450_pad1Pressed for pad 1, D_801403B0_pad2Held/D_80140454_pad2Pressed for pad 2, D_80140394_padHeld/D_80140434_padPressed combined (held/new). Stick-as-dpad when stick != 0.
 void Ski_StartFrame_8011FADC(s16 stick) {
     s16 i;
     s32 k;

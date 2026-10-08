@@ -52,7 +52,7 @@ extern void ZakoAI_Type1E_SignalDefeat_80140F5C();
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void ZakoAI_Type1E_UpdatePower_80140778(Zako *);
 
-// Shared phase flag D_80145D20_type1EPhase (2 = appearing, 1 = charging) drives the type 0x24 lightning pylons (ZakoAI_Type24_Update_80141AE0); D_80145D24_type1EPowerTimer is the power timer, D_80145D28_type1EFlinch the flinch flag, D_80145D38_type1ECharged set after the first charge.
+// Shared phase flag D_80145D20_type1EPhase (0 from Init; 2 set by CheckAppear; 1 set in state 3 below) is read by the type 0x24 zakos (ZakoAI_Type24_Update_80141AE0 / ArmTimer); D_80145D24_type1EPowerTimer is the power timer, D_80145D28_type1EFlinch the flinch flag, D_80145D38_type1ECharged set after the first charge.
 void ZakoAI_Type1E_Update_80140F84(Zako *z) {
     Vec3s pos;
     s32 i;

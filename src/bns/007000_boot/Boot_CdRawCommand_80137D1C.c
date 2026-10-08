@@ -34,7 +34,7 @@ s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
     *D_8013845C_cdIrqReg = 7;
     wait4();
     *D_80138450_cdIndexReg = 1;
-    *D_80138458_cdParamReg = 0x18;
+    *D_80138458_cdParamReg = 0x18; // with index 1 the parameter port is the interrupt-enable register
     *D_80138450_cdIndexReg = 0;
     for (i = 0; i < D_80138428_cdCmdTable[cmd].paramCount; i++) {
         *D_80138458_cdParamReg = D_80138460_cdParams[i];
@@ -71,7 +71,7 @@ s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
         return -1;
     }
     for (i = 0; i < D_80138428_cdCmdTable[cmd].responseCount; i++) {
-        D_80138468_cdResponse[i] = *D_80138454_cdCmdReg;
+        D_80138468_cdResponse[i] = *D_80138454_cdCmdReg; // read back, the command port is the response FIFO
     }
     *D_80138450_cdIndexReg = 1;
     *D_80138458_cdParamReg = 0x1F;

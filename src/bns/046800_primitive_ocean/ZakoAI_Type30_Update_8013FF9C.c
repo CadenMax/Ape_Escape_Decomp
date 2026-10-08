@@ -10,6 +10,7 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void ZakoAI_Type30_FollowParent_8013FF44(Zako *, Zako *);
 extern void ZakoAI_Type30_AttachFx_8013FEF8(Zako *);
 
+// serves types 0x30 and 0x3B (main's ZakoAI_Type30_3B handler slot); ZakoAI_Type36_Update spawns it as 0x3B
 void ZakoAI_Type30_Update_8013FF9C(Zako *z) {
     Zako *parent;
 

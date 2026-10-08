@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// Coin-table entries plus 5 for each Buzz race won (race flags 0x10, 0x1000).
+// Coin-table entries plus 5 for each of race flags 0x10 and 0x1000.
 int MemCard_SlotCoinCount_801377F8(unsigned char *entry, int flags)
 {
     int count = 0;

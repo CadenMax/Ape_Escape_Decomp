@@ -70,7 +70,7 @@ s32 MemCard_DrawBackground_80139A80(void) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
     Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234_models);
-    if (g->gameMode == 0x15) {
+    if (g->gameMode == 0x15) { // also the mode-0x15 carousel of models[1..3]
         lim = -D_8013AF7A_actionCursor << 9;
         if (D_8013AFA0_carouselAngle < lim - 0x80) {
             D_8013AFA0_carouselAngle += 0x80;

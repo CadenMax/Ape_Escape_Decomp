@@ -6,6 +6,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_NodePos_80034F18(u16 arg0, VECTOR *arg1);
 extern void Monkey_LerpEdgeY_80040BFC(VECTOR *arg0, VECTOR *arg1);
 
+// Declared void, but callers use the result: Monkey_LerpEdgeY's return is left in v0.
 void Monkey_EdgeY_80040D1C(s16 fromJump) {
     VECTOR pos0;
     VECTOR pos1;

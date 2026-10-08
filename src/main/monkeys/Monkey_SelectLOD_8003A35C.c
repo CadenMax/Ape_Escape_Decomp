@@ -14,7 +14,7 @@ extern s32 Vec_DistanceXZ_800345F4(void *, void *);
 // D_800F4670_cameraEye < 1000 -> 0, < 2000 -> 1, else 2 (0 whenever D_800E69C8_camRadarView == 1);
 // actions (+0x78) 0x1E / 0x20 force 3. A change swaps in model
 // D_800EC410_game+0x81AC[lod] and records it at +0xD5. Called every third frame per
-// monkey, staggered by its index.
+// monkey, staggered by its nearSlot (Monkeys_UpdateNear).
 void Monkey_SelectLOD_8003A35C(void) {
     s32 temp;
     u8 old;

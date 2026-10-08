@@ -54,6 +54,7 @@ u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
     return ot;
 }
 
+// libgpu ClearOTagR
 u32 *func_80108D58(u32 *ot, s32 n) {
     u32 *t;
     if (D_80116448_gpuEnv.debug >= 2) {
@@ -66,6 +67,7 @@ u32 *func_80108D58(u32 *ot, s32 n) {
     return ot;
 }
 
+// libgpu DrawPrim
 void func_80108E04(u32 *p) {
     s32 len = ((PTag *)p)->len;
     D_80116440_gpuJtbPtr->sync(0);

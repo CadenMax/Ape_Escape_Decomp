@@ -16,7 +16,7 @@ typedef struct Obj {
     s32 px, py, pz;
     VECTOR v30;
     u8 pad40[0x46 - 0x40];
-    s16 height;                         // Monkey.height (the radar target is a monkey)
+    s16 height;                         // < 0 raises the focus by 0x180
     u8 pad48[0x60 - 0x48];
     SVECTOR rot;
 } Obj;

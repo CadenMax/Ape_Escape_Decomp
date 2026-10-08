@@ -72,7 +72,7 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
         o->dirY = 0;
         o->dirZ = -0x1000;
     }
-    for (i = 4; i < 6; i++) {
+    for (i = 4; i < 6; i++) { // groundModel[4..5] (0x10 each) are D_801379C0_attachModels[0..1]
         Model_BindRigid_80015D30(&D_80137980_groundModel[i], (u32 *)h + h->e[i].ofs);
     }
     for (i = 6; i < 7; i++) {

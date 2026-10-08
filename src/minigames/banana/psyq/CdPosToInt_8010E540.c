@@ -1,5 +1,6 @@
 #include "ctx.h"
 
+// libcd CdlLOC: BCD minute, second, sector (the field names below are off by one unit)
 typedef struct BcdTime {
     u8 hours;
     u8 minutes;
@@ -7,12 +8,12 @@ typedef struct BcdTime {
 } BcdTime;
 
 s32 CdPosToInt_8010E540(BcdTime *pos) {
-    u8 h;
-    u8 m;
-    u8 s;
+    u8 min;
+    u8 sec;
+    u8 sect;
 
-    h = pos->hours;
-    m = pos->minutes;
-    s = pos->seconds;
-    return ((((((h >> 4) * 10) + (h & 0xF)) * 60) + (((m >> 4) * 10) + (m & 0xF))) * 75) + (((s >> 4) * 10) + (s & 0xF)) - 150;
+    min = pos->hours;
+    sec = pos->minutes;
+    sect = pos->seconds;
+    return ((((((min >> 4) * 10) + (min & 0xF)) * 60) + (((sec >> 4) * 10) + (sec & 0xF))) * 75) + (((sect >> 4) * 10) + (sect & 0xF)) - 150;
 }

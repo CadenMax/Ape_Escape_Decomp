@@ -26,6 +26,7 @@ s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
     s32 z;
     s32 temp;
 
+    // room matters only here: Room_GetEntrance ignores its room argument
     if (room == 0x3D) {
         entrance = 0;
     }

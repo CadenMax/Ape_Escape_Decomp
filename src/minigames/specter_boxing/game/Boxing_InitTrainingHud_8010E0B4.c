@@ -54,6 +54,7 @@ extern void SetDrawMode(void *, s32, s32, s32, s32);
 extern void Boxing_InitNumber_8010DC20(void *, s32);
 extern void Boxing_ResetTrainingStats_8010DD78(void);
 
+// Boxing_RunGame calls this for every mode, not only training
 void Boxing_InitTrainingHud_8010E0B4(void) {
     s16 i;
     Tex *t;

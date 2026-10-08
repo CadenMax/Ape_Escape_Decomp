@@ -7,20 +7,20 @@ extern HudPanels D_800F4E70_hudPanels;
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 
 s32 Hud_DrawMonkeyPanel_8009537C(void) {
-    s16 vol;
+    s16 slideY;
     s16 t;
     s32 w;
 
     if (D_800EC410_game.level == 0x1F) {
         return 0;
     }
-    vol = 0;
+    slideY = 0;
     switch (D_800F4E70_hudPanels.monkeyPhase) {
     case 0:
         t = 0x28;
         D_800F4E70_hudPanels.monkeyPhase = 1;
         D_800F4E70_hudPanels.monkeyTimer = t;
-        vol = t;
+        slideY = t;
         break;
     case 1:
         t = D_800F4E70_hudPanels.monkeyTimer - 2;
@@ -29,7 +29,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
             D_800F4E70_hudPanels.monkeyPhase = 2;
             D_800F4E70_hudPanels.monkeyTimer = 0x28;
         } else {
-            vol = t;
+            slideY = t;
         }
         break;
     case 2:
@@ -44,20 +44,20 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         D_800F4E70_hudPanels.monkeyTimer = t;
         if (t < 0) {
             D_800F4E70_hudPanels.monkeyPhase = 4;
-            vol = 0x28 - t;
-            w = vol;
+            slideY = 0x28 - t;
+            w = slideY;
         } else {
-            vol = 0x28 - t;
-            w = vol;
+            slideY = 0x28 - t;
+            w = slideY;
         }
-        if (w < 0) vol = 0;
+        if (w < 0) slideY = 0;
         break;
     case 4:
         D_800F4E70_hudPanels.flags &= ~4;
         return 0;
     }
     if (D_800EC410_game.levelMonkeys > 0) {
-        Hud_DrawMonkeyIcons_8005F310(0x136, vol + 0xD0);
+        Hud_DrawMonkeyIcons_8005F310(0x136, slideY + 0xD0);
     }
     return 0;
 }

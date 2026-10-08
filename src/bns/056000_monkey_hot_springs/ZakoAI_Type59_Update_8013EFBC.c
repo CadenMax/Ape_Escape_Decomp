@@ -35,6 +35,7 @@ void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
         obj->anim = 0;
         obj->flags.w &= ~0x1000;
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
+        // this handler also serves other types: only 0x59..0x5B set flags bit 19 and start mid-anim
         if ((u8)(obj->type - 0x59) < 3) {
             obj->flags.w |= 0x80000;
             obj->animFrame = (((Entry *)obj->animTable)[obj->anim].start + ((Entry *)obj->animTable)[obj->anim].end) >> 1;

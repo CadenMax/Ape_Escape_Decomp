@@ -58,4 +58,5 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
     Obj_PlaySE_80055424(z, 0x15);
     Obj_PlaySE_80055424(z, 0xB8);
     z->hitFlash = 0x14;
+    // falls off the end with no return value; Update tests the result
 }

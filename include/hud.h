@@ -23,7 +23,7 @@ typedef struct HudPanels {
     s16 chipTimer;          // 0x00 chip-counter frame count: 0x4B on show, done at 0x5B (Hud_DrawChipCount_8005FDA0)
     u8 chipPending;         // 0x02 chips not yet counted up; the counter shows Game.energyChips minus this (alias D_800F4E72_hudChipPending)
     u8 chipTickDelay;       // 0x03 frames to the next count-up tick (reset to 3)
-    s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0 or vol - 0x1C)
+    s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0; slide y - 0x1C in Hud_DrawLivesPanel, -0x14 in Hud_ShowLivesPanel, -0x1C in Pause_Run)
     u8 pad06[2];
     s16 monkeyTimer;        // 0x08 monkey panel slide/hold timer (0x28 per phase)
     s16 monkeyPhase;        // 0x0A monkey panel phase: 0 start, 1 slide in, 2 hold, 3 slide out, 4 done

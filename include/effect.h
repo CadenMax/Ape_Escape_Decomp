@@ -30,7 +30,7 @@ typedef union EffectColor {
 // sprite of w x h. The script is a halfword bytecode (the switch in Effects_Update).
 typedef struct EffectParticle {
     u8 type;                // 0x00 script id, 0 = free slot (Effect_Alloc_800695A8); "Type[%d] Illegal command" prints it
-    u8 mode;                // 0x01 0 = moves by its velocity every frame, 1 = holds still during a wait (ops 10/11)
+    u8 mode;                // 0x01 0 = moves by its velocity every frame, 1 = holds still from a wait of ops 10/11 until op 12/13/14
     u8 unk2;                    // 0x02 probably protects a live effect from being stolen by Effect_Alloc_800695A8 (unchanged)
                             //      takes the next one with unk2 == 0, so nonzero probably protects a live effect from being
                             //      stolen. Nothing tells 1 from 2
@@ -60,7 +60,7 @@ typedef struct EffectParticle {
 typedef struct WaterFx {
     u8 splashTimer;         // 0x00 frames of splash particles 0x12/0x15 above Spike: moveY / 2 (max 0x14) on Player_SplashIn_8006B8A8
     u8 dripTimer;           // 0x01 frames of droplets 0x11: 0x34 after Player_SplashOut_8006B9B0, cleared on a splash in
-    u8 hurtKind;            // 0x02 Player_StartHurtEffect_8006C348(kind): 1 particles 0x24+3 and a blue light tint (colourTarget 0xFF0000), 2 particles 2 + 0x1C/7 + small smoke, 3 zigzags
+    u8 hurtKind;            // 0x02 Player_StartHurtEffect_8006C348(kind): 1 particles 0x24+3 and colourTarget 0xFF0000, 2 particles 2 + 0x1C/7 + Effect_SpawnPuffSmall_8006D5E8, 3 zigzags
     u8 inWater;             // 0x03 Spike is in a water area (area >> 12 == 1) (alias D_800BAE3B_playerInWater)
     s16 surfaceY;           // 0x04 water surface y at the entry point (also D_800B4E50_waterSurfaceY; alias D_800BAE3C_waterFxSurfaceY)
     u16 hurtTimer;          // 0x06 50 at the start of a hurt effect, counts down (alias D_800BAE3E_hurtFxTimer)

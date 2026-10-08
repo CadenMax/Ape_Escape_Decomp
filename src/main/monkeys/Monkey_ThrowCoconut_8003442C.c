@@ -24,6 +24,7 @@ void Monkey_ThrowCoconut_8003442C(void) {
     pos.vx = D_800B4DC8_curMonkey->posX;
     pos.vy = D_800B4DC8_curMonkey->posY + 0xC8;
     pos.vz = D_800B4DC8_curMonkey->posZ;
+    // dir.vx is written three times; vy/vz go to Weapon_Spawn unset
     dir.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     dir.vx = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     dir.vx = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;

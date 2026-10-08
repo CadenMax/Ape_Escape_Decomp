@@ -40,6 +40,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
             D_800B4DC8_curMonkey->action = 0x2E;
             Monkey_RestartAnim_800331D0();
             Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
+            // dead branch: action was just set to 0x2E
             if (D_800B4DC8_curMonkey->action == 0x1D) {
                 D_800B4DC8_curMonkey->posX = nodePos.vx;
                 D_800B4DC8_curMonkey->posY = nodePos.vy;

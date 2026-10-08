@@ -15,7 +15,8 @@ typedef struct {
 extern s16 D_8013906C_sinTable[];
 extern void AddPrim(s32, Prim *);
 
-void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 angle) {
+// step: 0..0x3F (the race loop's countdown); sets both the rotation and the size of the squares
+void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 step) {
     s16 x;
     s16 y;
     s16 sc;
@@ -25,12 +26,12 @@ void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 angle) {
     s32 sn;
     s32 cs;
 
-    sc = 0x40 - angle;
+    sc = 0x40 - step;
     tbl = D_8013906C_sinTable;
-    ptr = tbl + (((angle * 4) - 0x80) & 0x3FF);
+    ptr = tbl + (((step * 4) - 0x80) & 0x3FF);
     mul = sc * 0x4F30;
     sn = (*ptr * mul) >> 25;
-    cs = (tbl[((angle * 4) - 0x180) & 0x3FF] * mul) >> 25;
+    cs = (tbl[((step * 4) - 0x180) & 0x3FF] * mul) >> 25;
 
     y = 0x10;
     do {

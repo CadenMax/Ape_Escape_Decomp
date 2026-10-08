@@ -30,7 +30,7 @@ extern void ZakoAI_Type10_Dive_8013DF68(Zako *);
 extern void ZakoAI_Type10_DiveTrailFX_8013DC94(Zako *);
 extern void ZakoAI_Type10_Return_8013DEA4(Zako *);
 
-// ZAKO type 0x10/0x4B (level 21, rooms 0x38-0x3A): orbits home, locks Spike's position and dives at it (same AI as 03E000's type 0x10, plus spark/glow effects).
+// ZAKO type 0x10/0x4B (level 21, rooms 0x38-0x3A): orbits home, locks Spike's position and moves to that point (Dive), then returns (same AI as 03E000's type 0x10, plus the DrawGlow / Sparks / Dive*FX calls).
 void ZakoAI_Type10_Update_8013E150(Zako *z) {
     s16 y;
 

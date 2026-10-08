@@ -76,9 +76,9 @@ extern s32 Monkey_TargetNear_800361D4(void);
 extern s32 Monkey_NodeHasTrigger_80034A14(s16);
 extern int Monkey_AnimId_80032EA4(void);
 
-// AI step for D_800B4DC8_curMonkey (a near monkey). A caught monkey (state 3)
-// only counts down +0x90 (the capture flash). Otherwise it dispatches on the
-// current action +0x78 to behaviour routines (e.g. actions 2/3/8/9/10/12/...
+// AI step for D_800B4DC8_curMonkey (a near monkey). In state 3 it counts down
+// catchFlash (+0x90) instead of the action dispatch (the rest of the step still
+// runs); otherwise it dispatches on the current action +0x78 to behaviour routines (e.g. actions 2/3/8/9/10/12/...
 // -> MonkeyAct_MoveAlert_8003C6F4 or MonkeyAct_MoveCalm_8003D9F4, 0/1/11/22/... -> MonkeyAct_InPlace_8003DC9C,
 // 13/16/19/58 -> MonkeyAct_LookStart_8003F1AC). D_800AEA20_monkeyActionInfo[action] holds
 // per-action flag bits (+4) consulted along the way.

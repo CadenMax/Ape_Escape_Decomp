@@ -14,6 +14,7 @@ typedef struct {
 } Panic;
 
 extern Panic D_801FFFFF_heapPanic;
+// not a variable: a halfword store to an odd address raises an address-error exception (a deliberate crash)
 #define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Ski_Free_8011F0D4(void *ptr) {

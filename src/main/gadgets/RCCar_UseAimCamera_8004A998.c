@@ -7,9 +7,9 @@ extern s32 D_800F5B50_rcCarActive;
 
 extern s32 StageActor_RoomId_8005AB20(void);
 
-// True when the camera should follow the RC Car: gadget 7 held, D_800F5B50_rcCarActive set,
-// no special camera (+0x8158 == 0) and not in rooms 0x35, 0x36, 0x3A, 0x50, 0x52,
-// 0x54 or 0x61.
+// True when Camera_UpdateFollow uses Camera_FollowAimRCCar_8004AA78: no stage actor hook for the room,
+// gadget 7 held, D_800F5B50_rcCarActive set, D_800EC410_game.playerMode == 0, and not in rooms
+// 0x35, 0x36, 0x3A, 0x50, 0x52, 0x54 or 0x61.
 s32 RCCar_UseAimCamera_8004A998(void) {
     if (StageActor_RoomId_8005AB20() != 0) {
         return 0;

@@ -180,7 +180,7 @@ s32 Game_InGame_8005BF90(void) {
             Hud_Draw_8005E120();
             Vram_AnimateTextures_80069258();
             t = VSync(1) - D_800EC410_game.unk82B8;
-            D_800B9870_frameTime = t;
+            D_800B9870_frameTime = t; // frameTime is never read
             if (t <= 0) {
                 D_800B9870_frameTime = t + 0xFFFF;
             }

@@ -35,7 +35,8 @@ typedef struct StageObjOars {
     s16 rightHold;          // 0xA4 frames the right stick is held up (+) / down (-), clamped to +-0xF
     s16 leftHold;           // 0xA6 same for the left stick
     s16 rightAngle;         // 0xA8 right oar sweep angle, +-0x100 per frame while rightHold is saturated
-    s16 leftAngle;          // 0xAA left oar sweep angle
+    s16 leftAngle;          // 0xAA left oar sweep angle; unlike rightAngle not reset when the stick is released (copied from
+                            //      rightAngle when both sticks are held the same way)
 } StageObjOars;
 
 typedef union StageObjExtra {

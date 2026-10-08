@@ -39,7 +39,8 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
-// A model that swings about Z when Spike comes near and shoves him in Z while he is under it.
+// A model that swings about Z when Spike comes near; while he is under it, it places a kind-6
+// attack shape (unk24 = 1, radius 0x100) 0x80 beside him in Z each frame.
 s32 Gimmick_SwingHitUpdate_801420E8(Door *o) {
     SVECTOR rot;
     SVECTOR out;

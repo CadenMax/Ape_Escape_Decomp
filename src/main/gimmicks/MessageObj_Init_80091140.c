@@ -28,7 +28,7 @@ s32 MessageObj_Init_80091140(SpawnEntry *e) {
         pos.x = ent->x;
         pos.y = ent->y;
         pos.z = ent->z;
-        // unkA is the message object's type (0/1 message, 2 cookie jar) and unkC its angle; unk14 keeps the index MessageObj_Add returns
+        // unkA is the message object's type (MessageObj_DrawAll: 0/1 use messageModel, others messageModel2) and unkC its angle; unk14 keeps the index MessageObj_Add returns
         e->unk14 = MessageObj_Add_8007174C(e->unkA, &pos, e->unkC);
         e->unk6 = 0;
         if (((u32) (D_800EC410_game.room - 0x5C) < 7U) || (e->unk8 == 0)) {

@@ -20,6 +20,7 @@ void ZakoAI_Type02_StartLeap_801412C4(Zako *z) {
         dx = z->homeX - z->posX;
         dz = z->homeZ - z->posZ;
     }
+    // the Vec_Length result is discarded; the velocity below uses the current dir
     if (((dx < 0 ? -dx : dx) >= 0x14) || ((dz < 0 ? -dz : dz) >= 0x14)) {
         Vec_Length_80046638(dx, 0, dz);
     }

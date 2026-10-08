@@ -12,12 +12,13 @@ extern Player D_800EC2A0_player;
 
 extern void PlayerAct_ClubSpinBoost_80066088(u32 arg0);
 
-// Player action 32: unk74 = the right stick's world direction turned 90 degrees the other way (z, -x), then action 38.
+// Player action 32: targetDir = the right stick's world direction turned 90 degrees the other way (z, -x), then action 38.
 void PlayerAct_ClubSpinTurn90Pos_8006669C(void) {
     u32 t;
     D_800EC2A0_player.targetDir.vy = 0;
     t = D_800E53E0_pad.unk1A0;
     D_800EC2A0_player.targetDir.vx = D_800E53E0_pad.unk1A0;
     D_800EC2A0_player.targetDir.vz = -(s16) D_800E53E0_pad.unk19C;
+    // PlayerAct_ClubSpinBoost takes no argument; t passed here is ignored
     PlayerAct_ClubSpinBoost_80066088(t);
 }

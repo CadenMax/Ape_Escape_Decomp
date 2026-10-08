@@ -21,7 +21,8 @@ extern Game D_800EC410_game;
 extern s32 Save_RaceFlags_80096590(s32);
 extern void Results_DrawEnvMapModel_80139304(s32, Unk80139304 *);
 
-// First Buzz race win only: five copies of shared model 0xD spin in a row.
+// Five copies of shared model 0xD spin in a row. In rooms 0x13 and 0x24 only once
+// race flags 0x18 are both set; in any other room always.
 void Results_DrawRaceReward_801393F0(void) {
     Unk80139304 obj;
     s32 i;

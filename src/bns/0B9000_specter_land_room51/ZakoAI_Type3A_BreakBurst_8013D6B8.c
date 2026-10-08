@@ -12,6 +12,8 @@ extern void Gimmick_DebrisSpawn_8013D028(Struct8013D6B8 *, s32);
 extern void Effect_Spawn_80069918(s32, Struct8013D6B8 *);
 extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
 
+// Called from main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43). Same code as bns.0A3000's
+// ZakoAI_Type3A_DefeatBurst_8013D6B8 and bns.0AB000's ZakoAI_Type3A_BreakBurst_80141418.
 void ZakoAI_Type3A_BreakBurst_8013D6B8(s16 x, s32 y, s16 z) {
     Struct8013D6B8 pos;
 

@@ -18,6 +18,7 @@ typedef struct AnimTarget {
 extern AnimTarget D_8013F2CC_pocketIcons[];
 extern AnimEntry D_8013F58C_iconAnims[];
 
+// PocketDrawIcons passes 1; it is not read.
 s32 MemCard_PocketAnimateIcons_8013EB4C(void) {
     s32 i;
 

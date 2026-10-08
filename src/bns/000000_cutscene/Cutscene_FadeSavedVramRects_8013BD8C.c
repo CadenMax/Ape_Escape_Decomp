@@ -88,5 +88,5 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     tp->len = 1;
     tp->code = 0xE1000354;
     addq(ot, tp);
-    D_800EC414_gamePrim = (u8 *)t;
+    D_800EC414_gamePrim = (u8 *)t; // the tile itself, not the end of the tpage after it (no caller)
 }

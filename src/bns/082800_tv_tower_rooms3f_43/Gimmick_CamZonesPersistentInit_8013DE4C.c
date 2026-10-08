@@ -8,7 +8,7 @@ typedef struct Thing {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // count at which the camera zones are disabled
+    s16 threshold;                      // count at which the camera zones are made persistent
 } Thing;
 
 typedef struct Entry {

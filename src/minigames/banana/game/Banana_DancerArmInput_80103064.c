@@ -79,7 +79,7 @@ extern void Banana_PadSetMotor_80101844(void *, s32, s32, s32, s32, s32);
     (p)->u3 = (u) + (w);     \
     (p)->v3 = (v) + (h)
 
-void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s32 unused, s32 ang) {
+void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s32 unused, s32 ang) {
     s32 tbl[2] = { 4, 5 };
     u8 dir;
     s32 mag;
@@ -224,7 +224,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 SETUV(&o->prims[1][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
             } else {
                 if (D_80118CD0_armMoved[idx]) {
-                    Banana_PadMotorPulse_80101818(snd, 0, 0, 1);
+                    Banana_PadMotorPulse_80101818(pad, 0, 0, 1);
                 }
                 if (--e->timer < 0) {
                     e->timer = 4;
@@ -253,7 +253,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
         if (d < 0x3C) {
             d = 0x3C;
         }
-        Banana_PadSetMotor_80101844(snd, 0, 1, (u8)d, 4, 0);
+        Banana_PadSetMotor_80101844(pad, 0, 1, (u8)d, 4, 0);
         e->x = x;
         e->y = y;
     }

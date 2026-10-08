@@ -6,6 +6,7 @@ extern int rcos(int);
 extern int rsin(int);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 
+// One puff per call (DamageEffects calls it once or twice).
 void ZakoAI_Type6B_DamagePuffs_8013D8A8(Zako *actor)
 {
     int angle;

@@ -89,7 +89,7 @@ s32 Gimmick_CountStretchUpdate_8014153C(Ctl *self) {
             if (count >= self->scaleMax) {
                 self->scaleZ = self->scaleMax;
                 self->state = 1;
-                self->timer = self->scaleMin;
+                self->timer = self->scaleMin; // scaleMin, not holdFrames (true to the bytes)
             } else {
                 self->state = 0;
             }

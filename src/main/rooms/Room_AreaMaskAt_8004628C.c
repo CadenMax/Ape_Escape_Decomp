@@ -38,6 +38,7 @@ s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
             dx = -dx;
         }
         if (dy < 0) {
+            // dy takes -dx here (in the original code, byte-identical)
             dy = -dx;
         }
         if (dz < 0) {

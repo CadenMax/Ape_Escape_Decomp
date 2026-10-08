@@ -5,7 +5,7 @@ extern void ZakoAI_Type03_0E_49_EnterGoHome_80052EF4(Zako *arg0);
 extern void Zako_SetVelY_8005327C(Zako *, s32);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 
-// ZakoAI type 0x03: after a leap lands (flags bit 20) restore hit size; type 0x49 re-leaps if it sees the player, else return home
+// ZakoAI type 0x03: once the knockback has ended (flags bit 20, set by Zako_UpdateKnockback) clear it and restore the hit size; type 0x49 re-leaps if it sees the player, else return home
 void ZakoAI_Type03_0E_49_EndKnockback_80053460(Zako *z) {
     u32 flags;
 

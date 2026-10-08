@@ -17,7 +17,7 @@ typedef struct Boss2AnimRange {
 // and the phase-2 core D_80144978_core (model 7). The core's hit box
 // D_80144A10_coreBox (StartPhase2) uses the same layout. The first 0x60 bytes are
 // the object header shared with the player (include/player.h); the names match player.h
-// except 0x48, which player.h keeps as unk48 (attack: the CollisionShape.unk24 hit-data offset).
+// except 0x48 (hitWord), which player.h keeps as unk48.
 // Part 0 is the body, parts 3 and 4 are the arms.
 typedef struct Boss2Part {
     s32 model;              // 0x00 model header
@@ -31,7 +31,7 @@ typedef struct Boss2Part {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0x258 body parts, 0x200 core)
     s16 height;             // 0x46 collision height (0x384)
-    s16 hitWord;             // 0x48 attack word (0)
+    s16 hitWord;             // 0x48 set to 0 at Init / StartPhase2; not read in this module
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack, see collision.h), low 12 bits collider index
@@ -46,7 +46,7 @@ typedef struct Boss2Part {
     s32 unk88;              // 0x88 0 at Init
     u8 attach;              // 0x8C 1 attached, 2 detached and falling (DetachPart), 0 landed
     u8 unk8D;               // 0x8D 0 at Init
-    u8 hp;                  // 0x8E hits left: 6 (arms 2, core 3); the slow blink at hp 2 skips the arms (maxHp 2), so the arms blink only at 1 and the core at 2 and 1
+    u8 hp;                  // 0x8E hits left: arms 2, core 3, the only parts that lose hp (the others start at 6, never decremented); the slow blink at hp 2 skips the arms (maxHp 2), so the arms blink only at 1 and the core at 2 and 1
     u8 maxHp;               // 0x8F starting hits
     s16 velX;               // 0x90 fall velocity (DetachPart), velY gains 0xB per frame
     s16 velY;               // 0x92
@@ -117,8 +117,8 @@ typedef struct Boss2Ctl {
     u8 phase;               // 0x0F 0 = seven-part body, 1 = core (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
-    s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (shakeAxis 0) or y (1), eases back to 0
-    s8 recoilVel;            // 0x15 added to shake on each part update (UpdatePart / DrawCore), then +8
+    s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (recoilAxis 0) or y (1), eases back to 0
+    s8 recoilVel;            // 0x15 added to recoil on each part update (UpdatePart / DrawCore), then +8
     u8 recoilAxis;           // 0x16 0 z (beam recoil), 1 y (mortar launch)
     u8 arm;                 // 0x17 active arm, 0 or 1 (SelectArm; part 3 + arm)
     Boss2Part *armPart;     // 0x18 &D_80144460_bossParts[3 + arm]

@@ -13,7 +13,7 @@ extern Vec8 D_800B4E48_playerBodyPoint;
 extern s32 D_800B1B6C;
 extern s32 D_800B1B18;
 extern s32 D_800B1D08_ringTemplate1;
-extern s32 D_800B1A70_warpOutRing;
+extern s32 D_800B1A70_warpOutRing; // the same template as D_800B1A1C_captureEndRings[1] (0x54 bytes each)
 extern s32 D_800EC300_playerDir;
 
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);

@@ -5,8 +5,8 @@ typedef struct Params {u8 a,b;u16 c;} Params;
 extern Pad D_800E53E0_pad;
 extern s32 CdPosToInt(Pos*),CdControl(s32,void*,void*),CdSync(s32,void*),CdReady(s32,void*),CdControlB(s32,void*,void*);
 extern void Pad_Update_80013254(s32);
-void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 mode,s32 restart){
- u8 result[8];Pos pos;Params params={1,mode,0};u32 limit,i;
+void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 channel,s32 restart){
+ u8 result[8];Pos pos;Params params={1,channel,0};u32 limit,i;
  
  CdPosToInt(start);limit=CdPosToInt(end);
  do{

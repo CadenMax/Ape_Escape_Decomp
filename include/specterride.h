@@ -15,10 +15,10 @@ typedef struct RideSndLoop {
                             //      Sound_StopLoop_800881A8; SpecterLand_RideStopSounds_801402F8 stops without testing
 } RideSndLoop;
 
-// One of the 16 pieces a type-0x60 container breaks into: D_80142C40_type60Debris[16], 0x88
+// One of the 16 pieces a type-0x60 zako breaks into: D_80142C40_type60Debris[16], 0x88
 // bytes each. ZakoAI_Type60_InitDebris_8013F380 loads model 0xB5 into each (Zako_LoadModel /
 // Zako_GetAnimTable, so the start is the model header the zako slots have too, include/zako.h),
-// ZakoAI_Type60_BurstDebris_8013F418 throws them from the container and
+// ZakoAI_Type60_BurstDebris_8013F418 throws them from the zako and
 // ZakoAI_Type60_UpdateDebris_8013F618 (a zako frame hook) moves and draws them.
 // bns.050800's D_80141950_type40Debris has the same layout (local structs, scale 0x84, floor 0x86).
 // include/zakoshots.h ZakoType57Debris (bns.062800) stores scale at 0x86 and writes posY-0x32 to
@@ -47,10 +47,10 @@ typedef struct ZakoDebris {
     s16 rotX;               // 0x7C rotation angles (&rotX is the SVECTOR for func_80030FC0)
     s16 rotY;               // 0x7E
     s16 rotZ;               // 0x80
-    u8 owner;               // 0x82 the container's zako slot (no reader found)
+    u8 owner;               // 0x82 the type-0x60 zako's slot (no reader found)
     u8 life;                // 0x83 frames left: 30 at the burst, -1 per frame; 0 = inactive
     s16 scale;              // 0x84 matrix scale: 4096 / (i % 4 + 1)
-    s16 floorY;             // 0x86 bounce height: the container's posY - 50
+    s16 floorY;             // 0x86 bounce height: the type-0x60 zako's posY - 50
 } ZakoDebris;
 
 #endif

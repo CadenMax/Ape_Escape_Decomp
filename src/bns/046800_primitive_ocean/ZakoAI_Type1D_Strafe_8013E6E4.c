@@ -4,6 +4,7 @@
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 
+// turnLeft is used here as a strafe timer (speed scales by turnLeft / 10 below 11) and turnStep only for its sign (side)
 void ZakoAI_Type1D_Strafe_8013E6E4(Zako *z) {
     SVECTOR step;
     s16 speed;

@@ -92,7 +92,7 @@ typedef struct Pad {
     s32 flags;              // 0x174 bit 0 analog mode locked, bit 1 actuators aligned (alias D_800E5554_padFlags)
     PadStickState state;    // 0x178 stick classes (alias D_800E5558_padLeftState)
     u16 unk17C;             // 0x17C only copied to the scratchpad by Player_Update
-    u16 rightFlick;         // 0x17E flick bits (4 / 8) raised this frame (alias D_800E555E_padRightFlick)
+    u16 rightFlick;         // 0x17E bits raised this frame when the stick reaches full deflection: 8 after a fast jump, 4 otherwise (alias D_800E555E_padRightFlick)
     u16 leftMag;            // 0x180 left stick deflection 0-127 after a dead zone of 21 (alias D_800E5560_padLeftMag)
     u16 rightMag;           // 0x182 right stick deflection 0-127 (alias D_800E5562_padRightMag)
     SVECTOR leftDir;        // 0x184 left stick unit direction (func_80030200)
@@ -101,7 +101,7 @@ typedef struct Pad {
     SVECTOR rightWorld;     // 0x19C rightDir rotated by the camera matrix
     s32 rightTurn;          // 0x1A4 cross product of the last two right samples (alias D_800E5584_padRightTurn)
     s32 leftTurn;           // 0x1A8 same for the left stick (alias D_800E5588_padLeftTurn)
-    s16 rightFwd;           // 0x1AC right stick along the player's facing (raw Y in the subjective mode)
+    s16 rightFwd;           // 0x1AC right stick along the player's facing (the unrotated rightDir.vz in the subjective mode)
     s16 rightSide;          // 0x1AE right stick across the player's facing
     s16 leftFwd;            // 0x1B0 left stick along the player's facing
     s16 leftSide;           // 0x1B2 left stick across the player's facing

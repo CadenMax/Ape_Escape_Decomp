@@ -70,6 +70,7 @@ extern void Boxing_RefillHealth_8010A234(void);
 extern s32 Boxing_NameplateWidth_80104D10(s32);
 extern void Boxing_StartCameraOrbit_80110364(s32);
 
+// takes no parameter; Boxing_RunGame passes one, which is ignored
 s16 Boxing_RunMatch_801158F8(void) {
     s16 i;
     s16 ret;

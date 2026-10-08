@@ -19,7 +19,7 @@ extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type00_UpdateCarry_8013F5FC(Zako *);
 
-// Type 0x00 circles above home. When Spike is in range it swoops to where he stood and grabs him, then carries him to (-0xEC2, homeY, 0x731) and drops him there. Shaking a stick (rightTravel/leftTravel >= 0x321) breaks free in state 7.
+// Type 0x00 circles below home (homeY + 0x1F4; y grows down). When Spike is in range it swoops to where he stood; if he is in the grab box (flags bit 0) it rises and flies to (-0xEC2, homeY, 0x731), clearing bit 0 on arrival, and UpdateCarry keeps a grab hit sphere on it while bit 0 is set. In state 7, stick travel (rightTravel/leftTravel >= 0x321) clears bit 0 and returns it to circling.
 void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     u16 t;
 

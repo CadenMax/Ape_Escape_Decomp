@@ -203,6 +203,6 @@ void MonkeyAct_Fly_8003CDA4(void) {
             }
         }
     }
-    D_800B8D60_flyMonkeyLastX = D_800B4DC8_curMonkey->posX;
+    D_800B8D60_flyMonkeyLastX = D_800B4DC8_curMonkey->posX; // LastX/LastZ are written, never read
     D_800B8D62_flyMonkeyLastZ = D_800B4DC8_curMonkey->posZ;
 }

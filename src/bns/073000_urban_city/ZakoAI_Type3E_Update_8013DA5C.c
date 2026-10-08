@@ -23,7 +23,7 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *z) {
     u16 rnd;
 
     if (!((z->flags.w >> 3) & 1)) {
-        ZakoAI_Type3E_Init_8013D9C4();
+        ZakoAI_Type3E_Init_8013D9C4(); // takes z; it arrives through a0
         z->flags.w |= 8;
     }
     switch (z->state) {

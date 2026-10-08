@@ -18,6 +18,6 @@ typedef struct Unk8013E730 {
 
 extern s32 D_80142798_loopSE;
 
-void FinalGet_LoopSEInit_8013D9A8(Unk8013E730 *arg0) {
+void FinalGet_LoopSEInit_8013D9A8(Unk8013E730 *unused) {
     D_80142798_loopSE = -1;
 }

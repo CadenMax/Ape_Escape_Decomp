@@ -9,7 +9,8 @@ extern void Zako_Draw_80051C20(Zako *);
 extern void Zako_UpdateHidden_80051A48(Zako *);
 
 // For each enemy: visibility test on its position and radius (Obj_IsOffscreen_80051430),
-// then draws it (Zako_UpdateHidden_80051A48); hidden ones with +0xC8 set go to Zako_Draw_80051C20.
+// on screen with a nonzero size it is drawn (Zako_Draw_80051C20); otherwise Zako_UpdateHidden_80051A48
+// only poses it (when flags bit 13 and size are set) and updates its room object.
 void Zako_DrawAll_80051554(void) {
     Zako *p;
     s32 i;

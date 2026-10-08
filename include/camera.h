@@ -38,7 +38,8 @@ typedef struct CameraCtl {
     u16 curIdx;                 // 0x04 camera actor driving the view (Camera_SetCurrent_80046DCC)
     u16 curType;            // 0x06 its type (D_800E6996_camCurType)
     struct CameraActor *cur;    // 0x08 &D_800B4E00_cameras[curIdx]; Camera_Blend reads its eye/at
-    u8 zoneDelay;               // 0x0C zone-change debounce (Camera_UpdateZone_8004BF40)
+    u8 zoneDelay;               // 0x0C zone-change countdown (Camera_UpdateZone_8004BF40); only 0 and 1 are written, so a change is
+                                //      taken the same frame
     u8 zone;                // 0x0D zone Spike is in, 0xFF = none (D_800E699D_camZone)
     u8 selIdx;                  // 0x0E camera chosen by Camera_Select_80046E08
     u8 selKind;             // 0x0F its kind (1 follow, 2 look, 3 radar, 4/5 zone camera)
@@ -54,7 +55,7 @@ typedef struct CameraCtl {
     s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)
     u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
-    u16 blend;                  // 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
+    u16 blend;                  // 0x30 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
     u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8, L2; D_800E69C2_camLookMode). The game's help text calls it the "Moveable Camera" / "Look Around camera" (PAL .bin 0x2A0FF9 / 0x2ABEF1), and the follow camera the "Normal Camera" (0x2A1077)
     u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
@@ -63,12 +64,12 @@ typedef struct CameraCtl {
     u8 pad39;
     u8 darkenCount;              // 0x3A frames of screen darken left (Camera_StartDarkenFade / Camera_UpdateDarkenFade)
     u8 darkenLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
-    s8 darkenStep;           // 0x3C added to flashLevel each frame
+    s8 darkenStep;           // 0x3C added to darkenLevel each frame
     u8 pad3D;
-    u8 locked;                  // 0x3E 1 = stage-clear shot: skips the zone check, and refuses look mode and recenter (func_8004BC10 sets it; Camera_InitRoom clears)
+    u8 locked;                  // 0x3E 1 = stage-clear shot: skips the zone check, and refuses look mode and recenter (Camera_StartStageClearShot_8004BC10 sets it; Camera_InitRoom clears)
     u8 useEyeY;             // 0x3F eyeYOverride is active (camera script op 3)
     u8 useDist;             // 0x40 distOverride is active (camera script op 4)
-    u8 forced;              // 0x41 a scripted camera was forced (func_8004BC10/BC7C/BCBC)
+    u8 forced;              // 0x41 a scripted camera was forced (Camera_StartStageClearShot_8004BC10/BC7C/BCBC)
     u8 forceFollow;             // 0x42 1 = select the follow camera over the zone camera (Camera_ForceFollow_8004B5A0, stage camera hooks); Camera_UpdateZone clears (D_800E69D2_camForceFollow)
     u8 unk43;                   // 0x43 only cleared (Camera_InitRoom); nothing reads it
     u8 unk44;                   // 0x44 only cleared (Camera_InitRoom); nothing reads it
@@ -83,12 +84,12 @@ typedef struct CameraCtl {
     CameraScriptRef *tblList;  // 0x58 Game.cameraTable + 8
     CameraScriptRef *dataList; // 0x5C dataBase + 8 bytes
     u8 *eventCams;          // 0x60 32-byte event cameras (EventCam_Start)
-    u8 *seqCams;                // 0x64 32-byte entries played in order: the stage intro fly-through (EventCam_StartSequence / EventCam_UpdateSequence; D_800E69F4_camSeqCams)
+    u8 *seqCams;                // 0x64 32-byte entries played in order (EventCam_StartSequence / EventCam_UpdateSequence; D_800E69F4_camSeqCams)
     u16 eventCamCount;      // 0x68
     u16 seqCamCount;        // 0x6A
     SVECTOR focus;              // 0x6C point the cameras track (Spike, or the radar target: Camera_FocusSpike / Camera_FocusRadarTarget)
     SVECTOR focusDir;       // 0x74 facing of that point
-} CameraCtl;                // 0x7C: func_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
+} CameraCtl;                // 0x7C: Game_ResetActors_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
 
 // A camera actor: D_800B4E00_cameras[12], 0xB0 bytes each.
 // Types: 1 follow (Camera_UpdateFollow_800482E0), 2 look/aim (Camera_UpdateLook_80048474), 3 radar close-up
@@ -115,8 +116,8 @@ typedef struct CameraActor {
     u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter on an L1 press; the game's help text calls it the "Back Camera", PAL .bin 0x2A10A9); ends early when within 0xB of the target
     u8 snap;                    // 0x33 nonzero = switch to this camera with a cut (Camera_Select); the follow step then places eye/at directly and clears it
     u8 swingTimer;              // 0x34 frames (5 or 8) after the eye hits terrain: yawDiff decays 15/16 per frame, and d-pad yaw, the baseDist restore and the velocity lead are held off
-    u8 blockHold;               // 0x35 frames (6) left after the ground between eye and focus rose over 0x100 above the eye target; while nonzero the follow camera re-probes and pulls in
-    u8 blockFrames;             // 0x36 frames the eye-to-focus ground probe was blocked (capped 0xFF); >= 5 pulls dist in by 0x30 to 0x180 and copies it to baseDist
+    u8 blockHold;               // 0x35 frames (6) left after the ground between the eye and the eye target rose over 0x100 above the eye target; while nonzero the follow camera re-probes and pulls in
+    u8 blockFrames;             // 0x36 frames the eye-to-eye-target ground probe was blocked (capped 0xFF); >= 5 pulls dist in by 0x30 to 0x180 and copies it to baseDist
     u8 clearFrames;             // 0x37 frames the probe found no block while the focus moves (capped 0xFF); >= 0xD eases baseDist back to 0x460
     s32 dist;               // 0x38 distance from the focus (orbit radius in script mode 5)
     s32 unk3C;              // 0x3C
@@ -154,7 +155,7 @@ typedef struct CameraActor {
                             //      stage-exit script it stays length 0x1000 while it turns (runtime evidence/exp-camera-lookdir.json)
     SVECTOR vel;            // 0x9C per-frame step (mode 7; mode 5 uses vx for dist, vy for height)
     s16 aimFwd;                 // 0xA4 aim distance ahead of Spike (Camera_GetAimPoint_8004B914; script op 13)
-    s16 aimOfsY;              // 0xA6 aim height
+    s16 aimOfsY;              // 0xA6 y offset added to the aim point (y grows down)
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 

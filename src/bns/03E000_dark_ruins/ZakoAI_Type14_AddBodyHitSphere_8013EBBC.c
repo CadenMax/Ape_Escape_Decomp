@@ -4,6 +4,7 @@
 extern void Effect_SpawnPuff_8006D5A8(s16 *);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 
+// also spawns a puff (Effect_SpawnPuff) at the point on every call
 void ZakoAI_Type14_AddBodyHitSphere_8013EBBC(Zako *self, s16 x, s16 y, s16 z) {
     s16 pos[3];
 

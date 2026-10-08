@@ -41,6 +41,7 @@ DrawEnv *PutDrawEnv_80108ED0(DrawEnv *env) {
     return env;
 }
 
+// libgpu DrawOTagEnv
 void func_80108F90(u32 *ot, DrawEnv *env) {
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_80100440_drawOTagEnvFmt, ot, env);
@@ -51,6 +52,7 @@ void func_80108F90(u32 *ot, DrawEnv *env) {
     func_8010B510(&D_80116448_gpuEnv.draw, env, 0x5C);
 }
 
+// libgpu GetDrawEnv
 DrawEnv *func_80109068(DrawEnv *env) {
     func_8010B510(env, &D_80116448_gpuEnv.draw, 0x5C);
     return env;

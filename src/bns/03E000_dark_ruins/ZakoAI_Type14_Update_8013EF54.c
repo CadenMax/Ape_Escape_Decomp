@@ -15,7 +15,8 @@ extern s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 
-// ZAKO type 0x14 (level 5): circles home; after being knocked back it explodes with a growing hit sphere.
+// ZAKO type 0x14 (level 5): circles home; once velY > 0 during knockback it runs StartExplode, then grows a hit
+// sphere each frame (ExplosionStep) and is killed when that finishes.
 void ZakoAI_Type14_Update_8013EF54(Zako *self) {
     u16 endFrame;
 

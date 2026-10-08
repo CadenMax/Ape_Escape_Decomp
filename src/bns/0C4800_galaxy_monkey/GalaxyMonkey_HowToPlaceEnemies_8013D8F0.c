@@ -17,6 +17,7 @@ typedef struct Entity {
 
 extern GalaxyBody D_8013FEA0_enemyTemplates[5];
 
+// HowTo calls it with no arguments; neither parameter is read.
 void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *arg0, s32 arg1) {
     D_8013FEA0_enemyTemplates[0].posX = 0x600;
     D_8013FEA0_enemyTemplates[0].posY = -0x300;

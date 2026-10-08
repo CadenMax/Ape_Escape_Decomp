@@ -3,7 +3,7 @@
 
 typedef struct Struct80084990 {
     u8 room;                            // room whose coin was taken; 0xFF ends
-    u8 unk1;                            // probably a 'taken' flag: set 1 when a room is added, 0 by Save_ClearCoins; no reader found
+    u8 unk1;                            // set 1 when a room is added, 0 by Save_ClearCoins; no reader found
 } Struct80084990;
 
 extern Game D_800EC410_game;

@@ -142,7 +142,7 @@ typedef struct GalaxyShot {
 typedef struct GalaxyPowerUp {
     s16 x;                  // 0x0
     s16 y;                  // 0x2
-    s16 z;                  // 0x4
+    s16 z;                  // 0x4 0xA40 at spawn; never read
     s16 kind;               // 0x6 0 = free; only kind 1 exists (kill drop, how-to demo); collecting it raises the ship power (+500 at max)
     s16 vx;                 // 0x8
     s16 vy;                 // 0xA

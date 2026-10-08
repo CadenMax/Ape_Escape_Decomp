@@ -42,7 +42,12 @@ extern void ZakoAI_Type6A_Stomp_8013E6F4(Zako *);
 extern void ZakoAI_Type6A_SwingHitSpheres_8013EC88(Zako *);
 extern void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *);
 
-// A large enemy with life 20 that drops in from 0xBB8 above its path start. Near Spike it swings (four hit spheres between its hands); in 0x200 it stomps (0x258 sphere); in 0x800 it charges and fires a beam between its hands. If the beam hits, it holds Spike until he shakes a stick (>= 0x641). It smokes and sparks more as life falls, and on death breaks into 7 parts (models 0x8F-0x95).
+// Life 20; waits 0xBB8 above its path start and drops when Spike comes near. Within 0x400 it
+// swings (four 0xC8 hit spheres between its attach points); within 0x800 it fires the beam
+// (states 5-7). A beam hit sends it to the chase (state 2), where the bolt stays drawn while the
+// hit holds and no stick has travelled >= 0x641; from the chase it stomps (0x258 sphere) once
+// Spike is within 0x200. Below life 20 it spawns more sparks, puffs and zigzags as life falls;
+// on death it scatters 7 parts (models 0x8F-0x95).
 void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type6A_Init_8013F3D0(z);

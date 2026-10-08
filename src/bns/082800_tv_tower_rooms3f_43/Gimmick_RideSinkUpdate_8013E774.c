@@ -27,7 +27,8 @@ extern s32 Gimmick_ChainRidden_80094B28(s32);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
-// Lift that rises while Spike (or the chain unk8) rides it and sinks back 30 frames after he leaves. Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
+// Lift that sinks (y grows, up to rideLimit) while Spike stands on it or its linked chain is ridden,
+// and rises back to baseY 30 frames after he leaves (at once while the watched entry's state is 1). Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
 s32 Gimmick_RideSinkUpdate_8013E774(Arg *g) {
     SpawnEntry *e;
     RoomObj *obj;

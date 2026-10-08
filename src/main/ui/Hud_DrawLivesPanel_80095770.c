@@ -9,24 +9,24 @@ extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 
 s32 Hud_DrawLivesPanel_80095770(void) {
-    s16 vol;
+    s16 slideY;
     s16 t;
     s32 w;
     s32 t2;
     s32 f;
-    s16 pitch;
+    s16 numberY;
     s32 lim;
     s32 base;
     s16 n;
     HudPanels *p;
 
-    vol = 0;
+    slideY = 0;
     switch (D_800F4E70_hudPanels.livesPhase) {
     case 0:
         t = 0x28;
         D_800F4E70_hudPanels.livesPhase = 1;
         D_800F4E70_hudPanels.livesTimer = t;
-        vol = t;
+        slideY = t;
         break;
     case 1:
         t = D_800F4E70_hudPanels.livesTimer - 2;
@@ -35,7 +35,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
             D_800F4E70_hudPanels.livesPhase = 2;
             D_800F4E70_hudPanels.livesTimer = 0x28;
         } else {
-            vol = t;
+            slideY = t;
         }
         break;
     case 2:
@@ -52,39 +52,39 @@ s32 Hud_DrawLivesPanel_80095770(void) {
             D_800F4E70_hudPanels.livesPhase = 4;
         }
         w = 0x28 - t2;
-        vol = w;
+        slideY = w;
         if ((s16)w < 0) {
-            vol = 0;
+            slideY = 0;
         }
         break;
     case 4:
         D_800F4E70_hudPanels.flags &= ~8;
         return 0;
     }
-    Hud_DrawDigit_8005F7A0(0x34, vol + 0xD8, -1);
+    Hud_DrawDigit_8005F7A0(0x34, slideY + 0xD8, -1);
     f = 1;
-    pitch = vol + 0xD8;
+    numberY = slideY + 0xD8;
     base = D_800EC410_game.lives;
     lim = base - 1;
     if (D_800F4E70_hudPanels.livesFlash != 0) {
         D_800F4E70_hudPanels.livesFlash--;
         lim = base - 2;
         if (D_800F4E70_hudPanels.livesFlash < 9) {
-            pitch = vol + 0xD7;
+            numberY = slideY + 0xD7;
             n = f;
-            pitch += (D_800F4E70_hudPanels.livesFlash & n) << n;
+            numberY += (D_800F4E70_hudPanels.livesFlash & n) << n;
             lim = base - 1;
         } else if (D_800F4E70_hudPanels.livesFlash < 0x1A) {
             f = D_800F4E70_hudPanels.livesFlash & 2;
         }
     }
     if (f) {
-        Hud_DrawNumber_8005F8AC(0x4C, pitch, lim);
+        Hud_DrawNumber_8005F8AC(0x4C, numberY, lim);
     }
-    Hud_DrawLivesIcon_8005F62C(0x14, vol + 0xD0);
+    Hud_DrawLivesIcon_8005F62C(0x14, slideY + 0xD0);
     p = &D_800F4E70_hudPanels;
-    if (vol < 0x1C) {
-        p->hintsOffsetY = vol - 0x1C;
+    if (slideY < 0x1C) {
+        p->hintsOffsetY = slideY - 0x1C;
     } else {
         p->hintsOffsetY = 0;
     }

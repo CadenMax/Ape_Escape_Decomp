@@ -7,7 +7,8 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-s32 Room_GetEntrance_80010C3C(s32 arg0, s32 idx, Struct24 *dst) {
+// room is unused: entrance idx is read from the loaded stage data
+s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, Struct24 *dst) {
     *dst = ((Struct24 *)D_800EC410_game.stageData)[idx];
     return 0;
 }

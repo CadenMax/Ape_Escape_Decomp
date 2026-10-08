@@ -22,8 +22,8 @@ typedef struct {
 
 
 typedef struct {
-    u8 name[0x10]; // stage code, e.g. "AWORLD"
-    u8 name2[8]; // "KIDZ02" etc., probably its music; unverified
+    u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
+    u8 name2[8]; // second name printed beside it, e.g. "KIDZ13", "LAB02"
     u16 val; // id handed to main's loader Load_StartList_80011194
 } Rec;
 

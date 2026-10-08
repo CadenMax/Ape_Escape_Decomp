@@ -101,9 +101,9 @@ typedef struct SndSeq {
     u8 pad109[3];
     s32 tickRem;            // 0x10C remainder carried to the next wait
     u32 tickTotal;          // 0x110 scaled delta time
-    s32 wait;               // 0x114 frames until the next event (delta time)
-    u8 portaNote;           // 0x118 note reached by the last portamento
-    u8 dataEntry;           // 0x119 last data entry value (the NRPN 30 loop count)
+    s32 wait;               // 0x114 driver ticks until the next event (delta time; SndCtl.rate ticks per second)
+    u8 portaNote;           // 0x118 current note of a running portamento, written every tick (Snd_UpdateVoices_8009CEF8)
+    u8 dataEntry;           // 0x119 last data entry (controller 6) or controller 98 value (the NRPN 30 loop count)
     u8 nrpnState;           // 0x11A 0 none, 1 after NRPN 0x10, 2 after a tone select
     u8 nrpnParam;           // 0x11B parameter data entry (controller 6) edits: 4-11 ADSR, 15-19 reverb
     u8 nrpnTone;            // 0x11C tone whose ADSR is edited, 0xFF = all
@@ -127,14 +127,14 @@ typedef struct SndVoice {
     u16 vibPhase;           // 0x12
     u16 vibOn;              // 0x14 set by modulation (controller 1)
     u16 vibDepth;           // 0x16 modulation value
-    u16 damperHeld;         // 0x18 note off arrived while the damper pedal was down
+    u16 damperHeld;         // 0x18 set at note on while the damper is down (0x7F); the next note off clears it instead of releasing
     u16 isSE;               // 0x1A voice belongs to a sound effect
     u16 unk1C;                  // 0x1C probably a voice-kind code (4 = SE, 0 = sequence note); nonzero skips the bend term in vibrato
     u16 sePriority;         // 0x1E tone byte 1; a new SE may steal a voice of lower or equal priority
     u16 seGroup;            // 0x20 tone byte 0; a new SE of the same nonzero group replaces it
     u16 bank;               // 0x22 SndSeq.bank at note on
-    u16 seProg;             // 0x24 SndSeq.seProg
-    u16 seKey;              // 0x26 SndSeq.seKey
+    u16 seProg;             // 0x24 SndSeq.seProg; never read
+    u16 seKey;              // 0x26 SndSeq.seKey; never read
     u16 volChan;            // 0x28 channel volume x master (channel record +0xE)
     u16 volProg;            // 0x2A program volume
     u16 volVel;             // 0x2C velocity curve (D_800E1920_sndVelocityTable[velocity + 2])
@@ -188,7 +188,7 @@ typedef struct SndCtl {
     s32 spuEvent;           // 0x18 OpenEvent(HwSPU) handle (Snd_Init_800A14CC)
     u16 dmaBusy;            // 0x1C an SPU DMA is running (Snd_StartSpuDma_800A132C); D_800F769C_sndDmaBusy
     u8 sePending;           // 0x1E the next SE takes sePitch / seVolL / seVolR (Snd_PlaySEEx_800A3298)
-    u8 seReverb;            // 0x1F the next SE forces reverb (SE id bit 7)
+    u8 seReverb;            // 0x1F the next SE forces reverb (bit 7 of Snd_PlaySEEx_800A3298's bank argument)
     u16 sePitch;            // 0x20
     u16 seVolL;             // 0x22
     u16 seVolR;             // 0x24
@@ -226,7 +226,7 @@ typedef struct SndChannel {
     u8 damper;              // 0x0B controller 64 (Snd_CtlDamper_8009F988): 0 releases the sustained notes; a note on sets damperHeld only when 0x7F; reset to 0x40 by a program change
     u8 vibRate;             // 0x0C controller 2 (Snd_CtlVibratoRate_8009EF08); SndVoice.vibRate
     u8 pad0D;
-    u8 outVol;              // 0x0E volume x master volume (data +0) >> 7; SndVoice.volChan
+    u8 outVol;              // 0x0E volume x master volume (data +0) >> 7 (>> 8 in Snd_OpenSeq_800A1E90); SndVoice.volChan
     u8 pad0F;
 } SndChannel;
 
@@ -324,11 +324,11 @@ typedef struct SndTone {
 // Game-side sound state, main D_800BF730_sound (0x18 bytes). Aliases inside it:
 // D_800BF732_soundBgmBank = bank[1], D_800BF734_soundStageBank = bank[2].
 typedef struct SoundState {
-    s16 bank[3];            // 0x00 bank handles, -1 = none: [0] common SEs (Sound_LoadBank_80086D84 1), [1] stage bank with the BGM (2), [2] stage SEs (3, or the stage file's second bank); SE ids pick one by their first byte
+    s16 bank[3];            // 0x00 bank handles, -1 = none: [0] Sound_LoadBank_80086D84(1), [1] the bank Sound_OpenBGM_80087460 opens the BGM on (2), [2] Sound_LoadBank_80086D84(3), or the second bank of the (2) file; SE ids pick one by their first byte
     s16 bgmSeq;             // 0x06 BGM sequence handle (Sound_OpenBGM_80087460), -1 = none
     s16 layered;            // 0x08 the BGM crossfade layer is on (Sound_UpdateBGMLayers_8008772C)
     s16 masterVol;          // 0x0A 0x7F at init; Sound_Init_80086110 passes it (alias D_800BF73A_soundMasterVol) to Snd_SetMasterVolume_800A24C0, which writes the SPU main-volume register (SpuRegs.mainVolL/R)
-    s16 layerVol;           // 0x0C volume of the faded-in layer channels
+    s16 layerVol;           // 0x0C volume the layer channels fade in to, and the original channels fade back to when the layer ends
     s16 bgmVol;             // 0x0E BGM volume 0..0x7F, default 0x4B (Sound_ResetVolume_80086500)
     s16 seVol;              // 0x10 SE volume 0..0x7F, default 0x7F
     s16 savedBgmVol;        // 0x12 Sound_SaveVolume_800865B4 / Sound_RestoreVolume_800865D4

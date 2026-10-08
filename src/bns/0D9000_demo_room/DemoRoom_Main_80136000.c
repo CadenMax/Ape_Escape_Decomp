@@ -32,7 +32,7 @@ extern s32 Game_InGame_8005BF90(void);
 // Entry of module file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays
 // demo room 0x63 + game.cutscene (+0x8162, not demoIdx) with this module's own load lists, allocating the
 // recorded-input buffer like Game_ResetActors; Room_Enter starts input replay for rooms 0x63-0x67. Returns to
-// the title (mode 3). Probably an older entry to the title's demo rooms.
+// the title (mode 3).
 s32 DemoRoom_Main_80136000(void) {
     LoadEntry *list;
     void *buf;

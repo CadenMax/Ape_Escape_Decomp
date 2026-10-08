@@ -13,6 +13,7 @@ typedef struct Thing {
     u16 flags;                          // RoomObj.flags (bit 15 = collision off)
 } Thing;
 
+// Also called by Gimmick_Trigger_8008FD10 for entry type 101 (0x65).
 s32 SwingDoor_RotateBox_8008EDDC(Thing *box, s16 dir, s16 mode) {
     s32 x;
     s32 z;

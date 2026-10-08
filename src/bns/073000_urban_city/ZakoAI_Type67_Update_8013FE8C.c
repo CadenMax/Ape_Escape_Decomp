@@ -23,7 +23,7 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
     u8 state;
 
     if (!((z->flags.w >> 3) & 1)) {
-        if (ZakoAI_Type67_ParentAlive_8013FBD4() != 0) {
+        if (ZakoAI_Type67_ParentAlive_8013FBD4() != 0) { // takes z; it arrives through a0
             Zako_Kill_80051EB8(z, 0);
             return;
         }

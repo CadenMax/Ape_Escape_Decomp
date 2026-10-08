@@ -4,6 +4,7 @@
 extern int Zako_PopHitResult_8005830C(Zako *, int);
 extern void Zako_DisableCollision_80051E54(Zako *);
 
+// declared int but has no return statement
 int ZakoAI_Type11_CheckGrab_8013D4C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         z->state = 2;

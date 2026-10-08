@@ -35,7 +35,7 @@ typedef struct CdManager {
                             //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
     s32 exitPending;        // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started; only ever -1 or 0
                             //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json)
-    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0/1 loading, 2 done (alias D_800E3958_cdLoadPhase)
+    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0 loading (case 1 shares it, but 1 is never written), 2 done (alias D_800E3958_cdLoadPhase)
     s32 exitDest;           // 0x0C Game_UpdateExit: trigger zone (room << 8 | entrance) of transition 6
     s32 seekSector;         // 0x10 Load_RoomStartSector_80010D04 of the room last sought; -1 = none (alias D_800E3960_cdSeekSector)
     s32 exitZone;           // 0x14 Game_UpdateExit: trigger zone of the pending exit
@@ -46,7 +46,7 @@ typedef struct CdManager {
     s32 unk28;              // 0x28 cleared by Load_StartTable_80011104 (alias D_800E3978)
     s32 ticks;              // 0x2C Cd_Manage call count: it runs Cd_XAManage on every 5th; XAManage reads the status on every 10th
     s32 xaSector;           // 0x30 XA: current sector (CdlGetlocP), start sector at Cd_PlayXA_80011F6C
-    s32 wait;               // 0x34 frames before XAManage polls again (2 or 0x14 after a command)
+    s32 wait;               // 0x34 Cd_XAManage_80012110 calls (every 5th Cd_Manage tick) before it polls again (2 or 0x14 after a command)
     s32 modeTail;           // 0x38 ring tail when the last CdlSetmode was issued
     s32 issueTime;          // 0x3C VSync(-1) at the last issue; a read times out after 0x259
     u16 xaTrack;            // 0x40 XA track playing (D_800A8610_xaTracks index)

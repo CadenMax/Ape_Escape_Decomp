@@ -3,6 +3,7 @@
 
 extern MATRIX D_8012CC88_identityMatrix;
 
+// Boxing_ResetRound passes a second argument (0 / 1) that this ignores
 void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
     s16 i;
 

@@ -27,6 +27,7 @@ extern void Effect_DrawBolt_8006F2D4(void *, Sprite *, u16);
 
 void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *from) {
     if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].end) {
+        // all three steps go to x (true to the bytes): y and z never move
         D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirX;
         D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirY;
         D_801418F8_type6ABeam.x += D_801418F8_type6ABeam.dirZ;

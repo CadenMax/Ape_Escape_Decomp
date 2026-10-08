@@ -40,7 +40,7 @@ typedef struct SkiRacer {
     s32 headingVel;         // 0x1C on the ground this frame's heading change; in the air eased toward the turn term and heading += headingVel * 6 / 5; 0 at reset
     s16 push0;              // 0x20 left-stick push 0..0x40 (0 when pulled back), scales the thrust along angleSmooth0; CPU racers: copied from cpuPush0 by Ski_CpuSteer_8010EA44
     s16 push1;              // 0x22 the same from the right stick, thrust along angleSmooth1; CPU racers: copied from cpuPush1
-    s16 angle0;             // 0x24 angle offset eased toward angleTarget0 (Ski_CpuSteer); the cameras turn off heading by (angle0 + angle1) << 6; probably one ski's angle
+    s16 angle0;             // 0x24 angle offset eased toward angleTarget0 (Ski_CpuSteer), or for the player toward the left-stick angle (Ski_UpdateRacer); the cameras turn off heading by (angle0 + angle1) << 6; probably one ski's angle
     s16 angle1;             // 0x26 angle offset eased toward angleTarget1; the CPU pushes the two targets in opposite directions, probably the other ski
     s16 angleSmooth0;       // 0x28 eased 1/4 toward angle0; the ski direction used for thrust and drag
     s16 angleSmooth1;       // 0x2A eased 1/4 toward angle1
@@ -48,7 +48,7 @@ typedef struct SkiRacer {
     s16 unk2E;                  // 0x2E probably a boost charge: += (0x90 - unk2C) / 2 while push0 + push1 >= 0x20, decays 1/64; >= 0xC80 with both pushes > 0x30 raises unk30; also divides the drag
     s16 unk30;                  // 0x30 probably a boost, bit 0x8000 = active: multiplies both pushes by 1 + (unk30 & 0x7FFF) / 512; +3 per frame while charged, at 0x100 becomes 0x8100 (SE 0x13 + rumble), -2 per frame; Ski_CpuSetTargets_8010CD7C zeroes it
     s16 unk32;                  // 0x32 probably a boost pulse: 0x200 when unk30 goes active, 0x100 at random while active, -0x10 per frame; drives the rumble and is subtracted in the render record
-    u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, & 0xF camera mode (Ski_UpdateCamera); 1 at reset
+    u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, 0x1 on the ground; 1 at reset
     u8 pad36[2];
     s32 unk38;                  // 0x38 probably a sprung body height: follows y through unk3C, clamped to y +- 0x2000; y at the start; render record +0x10 = unk38 - y
     s32 unk3C;                  // 0x3C probably the spring velocity of unk38; its change drives a rumble; 0 at reset
@@ -76,7 +76,7 @@ typedef struct SkiRacer {
     s16 cpuPush0;           // 0x66 the CPU planner's left push (Ski_CpuSetTargets_8010CD7C), copied to push0 by Ski_CpuSteer_8010EA44
     s16 cpuPush1;           // 0x68 the same for push1
     s16 unk6A;                  // 0x6A probably the target of unk2C; CPU racers set it from the planned speed or 0x180 (Ski_CpuSetTargets_8010CD7C)
-    s16 wobblePhase;        // 0x6C += wobbleStep each frame (& 0xFFF); its sine is added to the CPU's targets
+    s16 wobblePhase;        // 0x6C += wobbleStep each frame (& 0xFFF); its sine varies the CPU's planned speed and push limit (Ski_CpuSetTargets)
     s16 wobbleStep;         // 0x6E step of wobblePhase, random 4..35 at reset
     s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8 ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
     s16 character;          // 0x72 character id (the racer id, or the player's pick)

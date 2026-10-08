@@ -19,7 +19,7 @@ extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *);
 
-// A large path walker with a collision shape and slingshot target on its back (D_80140B80_type07BackCollider / D_80140BB8_type07BackTarget). Only hits on the back shape take life; the rider (type 0x1B) shoots while it is stunned (state 4).
+// A large path walker with a collision shape and a target shape on its back (D_80140B80_type07BackCollider / D_80140BB8_type07BackTarget). Only hits on the back shape take life; the rider (type 0x1B) shoots while it is in state 4.
 void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
     s32 frame;
     s32 start;

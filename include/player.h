@@ -1,7 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-// Spike: D_800EC2A0_player, 0x14C bytes (func_80010B50 clears 0x53 words).
+// Spike: D_800EC2A0_player, 0x14C bytes (Game_ResetActors_80010B50 clears 0x53 words).
 // The first 0x60 bytes are the object header shared with the monkeys
 // (include/monkey.h) and the RC car; the names there match. Several fields are
 // also reached through absolute aliases (D_800EC2C4_playerPosX = posX, D_800EC2FE_playerState,
@@ -64,7 +64,8 @@ typedef struct Player {
     u32 flags;                  // 0xE0 requests for the next Player_Update, cleared each frame: 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the stage object, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
     u32 prevFlags;          // 0xE4 last frame's flags
     s16 cookies;            // 0xE8 health (D_800EC388_playerCookies)
-    s16 hurtTimer;          // 0xEA 60 frames of invulnerability after a hit
+    s16 hurtTimer;          // 0xEA 60 after a hit (Player_Damage), counted down by Player_HandleContact; no damage check reads it,
+                            //      the Monkey_Pick*Attack functions hold their attacks while it runs
     s16 surface;                // 0xEC ground surface kind ((ground cell flags >> 1) & 7), index into the D_800AF040_surfaceGrip grip table; -1 in the air
     u8 velSettled;              // 0xEE 1 once the velocity has settled on the current surface (Player_LimitVelChangeXZ_800669FC did not clamp); while 0 the slope keeps adding to the velocity. Verified in PCSX-Redux: 0 while Spike speeds up or slows down, 1 when running steadily or standing
     u8 knockbackHits;           // 0xEF hits taken while already in knockback states 0x1B/0x1C (Player_HandleContact); on the 7th the contact becomes 0x202, a launch into state 0x1D with D_800B0330_contactKnockback[2]; cleared only by the next hit taken outside 0x1B/0x1C (alias D_800EC38F_playerKnockbackHits)
@@ -85,7 +86,7 @@ typedef struct Player {
     s32 accelX;                 // 0x108 velocity added this frame (pushes, knockback); between frames it holds the sub-unit remainder of velX
     s32 accelY;                 // 0x10C vertical velocity added this frame (gravity gravt << 7, buoyancy); between frames the sub-unit remainder of velY
     s32 accelZ;                 // 0x110 z counterpart of accelX
-    s32 prevVelX;               // 0x114 last frame's x velocity (<< 12): the base the new velX is eased from (func_800669FC limits velX - prevVelX); jump/landing actions scale it
+    s32 prevVelX;               // 0x114 last frame's x velocity (<< 12): the base the new velX is eased from (Player_LimitVelChangeXZ_800669FC limits velX - prevVelX); jump/landing actions scale it
     s32 prevVelY;               // 0x118 last frame's y velocity (pairs with velY at 0x124)
     s32 prevVelZ;               // 0x11C last frame's z velocity (see prevVelX)
     s32 velX;                   // 0x120 this frame's x velocity (<< 12): set by the state code, eased from prevVelX, + accelX, clamped +-0x40000; moveX = velX / 4096

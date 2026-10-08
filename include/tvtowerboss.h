@@ -59,7 +59,7 @@ typedef struct TVBossActor {
     u8 dead;                // 0xAD 1 at the end of the explosion: Update returns at once
     u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a damaging hit, 0xC after a hit that did no damage: anim not 1/3/6/8, or hitter kind 0xD/0xF)
     u8 hp;                  // 0xAF 6 at Init; Draw blinks it red at 2 and below
-    u16 fxC8Frames;         // 0xB0 frames left of effect 0xC8 spawned either side of the boss (0x7530 = until cleared); probably thruster exhaust
+    u16 fxC8Frames;         // 0xB0 frames left of effect 0xC8 spawned either side of the boss (0x7530 = until cleared)
     u16 timer;              // 0xB2 state timer
     s16 velX;               // 0xB4 knock-back velocity (state 20)
     s16 velY;               // 0xB6 vertical speed (rise, dive, fall)

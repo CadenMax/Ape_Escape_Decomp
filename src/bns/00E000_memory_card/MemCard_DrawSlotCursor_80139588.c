@@ -52,6 +52,7 @@ extern TexEnt D_8013AFD4_fileScreenTex[];
         setaddr24(D_800EC410_game.prim, t); \
     }
 
+// DrawFileScreen draws it at the chosen slot; DrawSavedSlot also uses it as a fixed frame at (0x38, 0x48).
 s32 MemCard_DrawSlotCursor_80139588(s32 x, s32 y) {
     s32 i;
 

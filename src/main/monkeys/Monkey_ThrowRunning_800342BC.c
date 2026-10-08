@@ -17,7 +17,8 @@ extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, s32 d);
 extern u16 Monkey_Rand_80032E50(void);
 
-void Monkey_ThrowRunning_800342BC(s16 kind) {
+// slot is the attack slot from Monkey_PickRunAttack (MonkeyAct_MoveAlert): slot 6 spawns weapon kind 10, any other kind 5.
+void Monkey_ThrowRunning_800342BC(s16 slot) {
     SVECTOR pos;
     SVECTOR dir;
     Monkey *m;
@@ -27,9 +28,10 @@ void Monkey_ThrowRunning_800342BC(s16 kind) {
     pos.vx = m->posX;
     pos.vy = m->posY - 200;
     pos.vz = m->posZ;
-    if (kind == 6) {
+    if (slot == 6) {
         Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 10, Monkey_Rand_80032E50() % 3);
     } else {
+        // dir.vx is written three times; vy/vz go to Weapon_Spawn unset
         dir.vx = D_800B4DB8_monkeyTarget->posX - m->posX;
         dir.vx = D_800B4DB8_monkeyTarget->posY - m->posY;
         dir.vx = D_800B4DB8_monkeyTarget->posZ - m->posZ;

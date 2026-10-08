@@ -16,6 +16,7 @@ void ZakoAI_Type52_ReturnToStart_80140150(Zako *self) {
     delta.vy = 0;
     dz = target->vz - self->posZ;
     delta.vz = dz;
+    // dz * 2, not dz * dz: that is what the matched code computes
     if (dz * 2 + dx * dx < 0x190) {
         self->pathIdx = 1;
         self->flags.w &= ~0x40;

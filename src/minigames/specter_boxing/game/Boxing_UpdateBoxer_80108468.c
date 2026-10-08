@@ -17,7 +17,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
     s16 s;
 
     if (o->id >= 0x14) {
-        Boxing_UpdateTrainingTarget_8010806C();
+        Boxing_UpdateTrainingTarget_8010806C(); // no argument: a0 still holds o
     } else {
         Boxing_UpdateBoxerControl_801067FC(o);
     }

@@ -81,6 +81,7 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
         scale.y = D_800B2140_debrisPieces[i].scaleY;
         scale.z = D_800B2140_debrisPieces[i].scaleZ;
         Matrix_FromScale_800147F0(&scale, p);
+        // advanced but never used to pick the slot: slots 0-5 are always the ones filled
         D_800B213D_debrisNext = (D_800B213D_debrisNext + 1) % 12;
         i++;
         p++;

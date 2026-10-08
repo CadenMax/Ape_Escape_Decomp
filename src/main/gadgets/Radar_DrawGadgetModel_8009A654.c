@@ -95,5 +95,6 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 poseMat, Unk9A654 *dir, s32
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[12], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel.unk10[12]);
+    // part 14 is projected but never drawn
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel.unk10[14], (UnkE9D20 *)&m, D_800E7DC0_projVerts);
 }

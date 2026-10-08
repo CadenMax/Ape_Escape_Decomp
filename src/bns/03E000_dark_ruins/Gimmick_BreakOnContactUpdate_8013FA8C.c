@@ -26,8 +26,8 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     RoomObj *a;
     RoomObj *b;
     s32 dx;
-    s32 dy;
     s32 dz;
+    s32 dy;
 
     idx = g->roomObj2;
     if (idx >= 0 &&
@@ -39,13 +39,13 @@ s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
             return 0;
         }
 
-        dy = b->z - a->z;
-        if (((dy < 0) ? -dy : dy) >= a->sizeZ) {
+        dz = b->z - a->z;
+        if (((dz < 0) ? -dz : dz) >= a->sizeZ) {
             return 0;
         }
 
-        dz = b->y - a->y;
-        if (((dz < 0) ? -dz : dz) >= a->sizeY + 0x80) {
+        dy = b->y - a->y;
+        if (((dy < 0) ? -dy : dy) >= a->sizeY + 0x80) {
             return 0;
         }
 

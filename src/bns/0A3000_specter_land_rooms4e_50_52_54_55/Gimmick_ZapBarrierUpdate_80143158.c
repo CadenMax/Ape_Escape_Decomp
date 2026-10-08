@@ -102,6 +102,7 @@ s32 Gimmick_ZapBarrierUpdate_80143158(Ctrl *p) {
         if (p->timer % 9 == 0) {
             Sound_PlaySE_800878D0(0x75);
         }
+        // fixed world spot (x 0x800, z -0x600..-0xA00), not this object's position as in state 0
         for (i = 0; i < 8 - p->timer / 9; i++) {
             a.vx = b.vx = 0x800;
             a.vz = -0x600;

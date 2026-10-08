@@ -61,8 +61,8 @@ extern Game D_800EC410_game;
 extern Chunk D_800BB500_chunks[32];
 extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800B20A4_chunkVerts[];
-extern SVECTOR D_800B20BC_chunkVerts3[];
-extern SVECTOR D_800B20D4_chunkVerts6[];
+extern SVECTOR D_800B20BC_chunkVerts3[]; // = &D_800B20A4_chunkVerts[3]
+extern SVECTOR D_800B20D4_chunkVerts6[]; // = &D_800B20A4_chunkVerts[6]
 extern u32 D_800B20E4_chunkVertColors[];
 extern Face D_800B2104_chunkFaces[];
 extern void RotMatrix(SVECTOR *, MATRIX *);
@@ -95,7 +95,7 @@ void Effect_UpdateChunks_800705C0(void) {
             continue;
         }
         e->rot.vx += e->drx;
-        e->rot.vy += e->drx;
+        e->rot.vy += e->drx;            // vy also steps by drx (the struct has no y rate)
         e->rot.vz += e->drz;
         RotMatrix(&e->rot, &scr->m);
         sc.vx = e->scale << 6;

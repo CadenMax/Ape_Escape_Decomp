@@ -104,6 +104,8 @@ static inline void squash(Player *p) {
     ScaleMatrix(p->boneMats, &tmp);
 }
 
+// Not the shadow (that is Shadow_Draw below): draws the player env-mapped plus a grey textured sphere,
+// used instead of the normal draw while unk102 != 0.
 static inline void shadow(Player *p, Scratch *sc) {
     VECTOR pad; // unused: places tmp/s1 at sp+0x20/0x28
     SVECTOR tmp;

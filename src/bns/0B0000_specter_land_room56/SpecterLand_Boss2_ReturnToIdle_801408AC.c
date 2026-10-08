@@ -22,7 +22,7 @@ void SpecterLand_Boss2_ReturnToIdle_801408AC(s32 base, s32 range) {
     u16 r;
 
     D_80144BE8_bossCtl.state = 0;
-    SpecterLand_Boss2_SetAnim_801406F8((Actor *)0);
+    SpecterLand_Boss2_SetAnim_801406F8((Actor *)0); // SetAnim takes an s32 anim: this is anim 0
     r = (D_800AE9D0_rand1 * 5) + 1;
     D_80144BE8_bossCtl.timer = base + (((s32) ((u32) r >> 8) * range) >> 8);
     D_800AE9D0_rand1 = r;

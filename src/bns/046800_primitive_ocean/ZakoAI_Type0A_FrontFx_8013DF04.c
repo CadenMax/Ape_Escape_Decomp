@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
+// memory order is x, y, z: the field named z is the y slot and the one named y the z slot
 typedef struct Pos3 {
     s16 x;
     s16 z;

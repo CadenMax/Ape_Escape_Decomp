@@ -18,6 +18,7 @@ typedef struct Vec3s {
 extern RoomModel *D_800B4E24_roomModels;
 extern void RotMatrixZYX(Vec3s *, s32);
 
+// Turns the model by angle: about y for types 1/0x65, about x or z for types 3/0x14 (not only swing doors).
 s32 SwingDoor_SetModelAngle_8008F3E8(Unk8008F3E8_Obj *e, s32 modelIdx) {
     Vec3s rot;
     s32 kind;

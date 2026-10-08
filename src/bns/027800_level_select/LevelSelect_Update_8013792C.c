@@ -112,7 +112,7 @@ s32 LevelSelect_Update_8013792C(void) {
                 D_80139BBC_menuState = 3;
                 D_80139BA8_selRoom = 0;
                 D_80139BC8_lastRoom = 0;
-                while (1) {
+                while (1) { // lastRoom ends on the era's last roomIds index; nothing reads it afterwards
                     if (D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_80139BC8_lastRoom] == -2) {
                         D_80139BC8_lastRoom--;
                         break;
@@ -223,7 +223,7 @@ draw:
             idx = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].firstRoom;
             // room id of the chosen level's first room
             D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
-            D_80139BA8_selRoom = idx;
+            D_80139BA8_selRoom = idx; // an index into roomIds, not a room id; never read
             r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0_pad.repeat);
             if (D_800E53E0_pad.repeat == 0x800) {
                 if (r != 3) {

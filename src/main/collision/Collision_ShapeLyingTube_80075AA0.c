@@ -22,7 +22,7 @@ extern s32 SquareRoot0(s32 arg0);
 extern s32 Collision_ShapeLyingCylinder_80075690(s16 *arg0, StructC *arg1, s32 *arg2);
 extern int abs(int);
 
-// Cylinder sub-shapes 0x53/0x54 (from Collision_ShapeCylinder): inside radius-0x100 it pushes along the axis, otherwise falls back to Collision_ShapeLyingCylinder with the radius enlarged by 0x100.
+// Cylinder sub-shapes 0x53/0x54 (from Collision_ShapeCylinder): with the mover inside the bore it pushes ACROSS the axis (0x53: axis x, z kept within cyl.z +- r; 0x54: axis z, x within cyl.x +- r; r from radius-0x100), otherwise falls back to Collision_ShapeLyingCylinder with the radius enlarged by 0x100.
 s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     s32 *d = (s32 *)0x1F800124;
     s32 *r0 = (s32 *)0x1F800130;

@@ -80,7 +80,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
     if (aimed != 0) {
         if (dist > 0x400) {
             speed = 100;
-            if (((D_800E78B0_zakoTime + 6) << 9) < dist) {
+            if (((D_800E78B0_zakoTime + 6) << 9) < dist) { // the ZAKO menu's "time" byte, used as a distance here
                 speed = 50;
             }
             v.x = pl->posX - p->x;

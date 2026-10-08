@@ -42,14 +42,15 @@ typedef struct FinalGetBoss {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
     s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
-    s16 hitWord;             // 0x48 attack word (1; 0 once caught-able)
+    s16 hitWord;             // 0x48 1 at Init, 0 once caught-able; not read in this module
     s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
     u16 pad5E;
-    SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at Init), turned toward Spike
+    SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at Init): toward Spike in phase 1, toward (velX, velZ) in phase 2;
+                            //      BossDraw spins it during the capture
     u8 pad68[0xC];
     FinalGetAnim *anims;    // 0x74 anim table (BindModel)
     u16 anim;               // 0x78 current animation (SetBossAnim)
@@ -66,13 +67,13 @@ typedef struct FinalGetBoss {
     u8 point;               // 0x88 current teleport point (index into D_80141CC0_teleportPoints, never the same twice)
     u8 idleMode;            // 0x89 nonzero: count idleTimer down, then teleport (state 4 clears it); 0: roll 1/64 per frame for the attack (state 10). Init 2, after an attack 1; only zero/nonzero matters
     s16 idleTimer;          // 0x8A frames until the next teleport (0x5A, then 0x3C-0x5B)
-    u8 pulse;               // 0x8C phase-2 frame counter, drives the shield pulse
+    u8 pulse;               // 0x8C frame counter in phase-2 state 0x15 only, drives the shield pulse
     u8 pad8D;
     s16 timer;              // 0x8E phase-2 timer: orb launches every 0x14, 0x12C after a failed spawn, shield down time
     u16 invuln;             // 0x90 no hit counts while > 0 (0xFFFF after a phase-1 hit)
     s16 shield;             // 0x92 15, -1 per orb launch attempt (even with no free slot), -2 per Spike hit; hp only drops while 0
     s16 targetX;            // 0x94 phase-2 wander target around (-0x100, -0x100)
-    s16 targetY;            // 0x96 0
+    s16 targetY;            // 0x96 0; never read
     s16 targetZ;            // 0x98
     s16 pad9A;
     s16 knockX;             // 0x9C phase-2 knock-back velocity, * 7 / 8 per frame
@@ -113,7 +114,7 @@ typedef struct FinalGetShockwave {
     FinalGetXYZ pos;        // 0x04
     u8 state;               // 0x0A 0 free, 1 flying to the floor, 2 on the floor: ring + hit sphere (radius 400, shrinking over the last 20 frames)
     u8 timer;               // 0x0B state 1: frames in flight (counts up); state 2: 0x41 counting down to 0; the ring shrinks below 20
-    SVECTOR start;          // 0x0C the fire point
+    SVECTOR start;          // 0x0C the fire point; never read
     s16 vx;                 // 0x14 direction to (-0x100, -0xA00, -0x100), normalised
     s16 vy;                 // 0x16
     s16 vz;                 // 0x18
@@ -137,7 +138,7 @@ typedef struct FinalGetChargeLine {
 typedef struct FinalGetOrb {
     FinalGetShape *shape;   // 0x00 hit sphere (OrbHitSphere while homing)
     FinalGetXYZ pos;        // 0x04
-    u8 timer;               // 0x0A frames alive (stops at 0xFF): circles until 0x80
+    u8 timer;               // 0x0A frames alive (stops at 0xFF): circles while <= 0x80
     u8 state;               // 0x0B 0 free, 1 circling the boss, 2 homing on Spike
     s16 vx;                 // 0x0C
     s16 vy;                 // 0x0E

@@ -18,8 +18,8 @@ typedef struct Arg {
     s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
     s16 unkA;                           // probably the saved state: non-zero starts already turned (state 2, angle 0x400); include/roomobj.h:96 says Gimmick_SaveState keeps the saved state in unkA for most stateful types
     u16 boxIds;                         // room objects solid at angle 0 (high byte) and at 0x400 (low byte)
-    u16 touchIds1;                      // pair of room objects (high/low byte) whose touch starts the turn 0 -> 0x400
-    u16 touchIds2;                      // pair of room objects whose touch starts the turn 0x400 -> 0x800
+    u16 touchIds1;                      // pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
+    u16 touchIds2;                      // pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800
     s16 model;                          // room model it turns
 } Arg;
 

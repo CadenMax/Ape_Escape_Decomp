@@ -2,7 +2,7 @@
 #define ZAKO_H
 
 // A ZAKO (regular enemy) slot: D_800E6A20_zako[16], 0xE4 bytes each
-// (func_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
+// (Game_ResetActors_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
 // Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in
 // main (0x80053570..0x80055348) and in every BNS stage module. The first 0x60
 // bytes are the object header shared with the player and the monkeys
@@ -28,13 +28,13 @@ typedef struct Zako {
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
     u8 pad54[8];
     u16 animFrame;          // 0x5C
-    s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = touched by Spike this frame
+    s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = hit by an attack (contact kind 0xB) on the first latched frame (Zako_UpdateAttackLatch_80052BE8)
     SVECTOR dir;            // 0x60 facing (sin/cos of heading)
     u8 pad68[8];
     u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410_game.roomObjs index from the spawn entry, 0xFFFF = none)
     u8 unk72;               // 0x72
     s8 unk73;               // 0x73
-    s32 attach0;                // 0x74 attach point 0 (D_800E78C0_zakoAttachPoints record from func_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
+    s32 attach0;                // 0x74 attach point 0 (D_800E78C0_zakoAttachPoints record from Zako_AllocAttachPoint_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
     s32 attach1;                // 0x78 attach point 1 (second D_800E78C0_zakoAttachPoints record; see attach0)
     s8 loopSE;                  // 0x7C looping sound slot (Sound_AddLoopEntry; -1 = none)
     u8 weight;              // 0x7D knockback scale
@@ -45,7 +45,7 @@ typedef struct Zako {
     u8 kbMode;              // 0x82 knockback mode (0 none, 4 airborne, 5 slide)
     u8 kbIndex;             // 0x83 index into the D_800AF410_knockbackTable knockback table
     u8 hitFlash;            // 0x84 0x14 on a hit
-    u8 kbFrames;                // 0x85 frames since the knockback started
+    u8 kbFrames;                // 0x85 frames since the knockback started; never read
     s16 groundY;            // 0x86 ground height cache
     u16 *animTable;         // 0x88 {start, end} frames per animation
     u16 pathLen;            // 0x8C patrol point count
@@ -59,7 +59,7 @@ typedef struct Zako {
     s16 homeY;              // 0x9C
     s16 homeZ;              // 0x9E
     s16 shadowSize;             // 0xA0 shadow size (0 = no shadow)
-    s16 viewAngle;              // 0xA2 view-cone angle (4096 = 360 deg) for the sight tests
+    s16 viewAngle;              // 0xA2 view-cone angle (4096 = 360 deg); only Zako_DebugDrawAreas_80058974 reads it
     s16 searchRadius;           // 0xA4 detection radius around home (player-in-range tests), from the spawn entry
     s16 areaRadius;             // 0xA6 territory radius around home (area limit, orbit radius), from the spawn entry
     s16 unkA8;              // 0xA8 probably a speed in 1/8 units for most types (Zako_StepSpeedRamp_80056DE4 caps it at maxSpeed*8; callers pass >>3 to the move helpers); mixed use: Type38 a 0/1 hop value, Type1D an unshifted speed. Type 3 reads it only in states 3 (chase), 6 and 12 (knockback slides) (backlog #17)
@@ -82,7 +82,7 @@ typedef struct Zako {
     u8 spawner;             // 0xCC spawn-point index (0xFF = none)
     u8 hitAnim;                 // 0xCD animation played when hit
     u8 prevAnim;            // 0xCE animation restored after knockback
-    u8 monkeySignal;            // 0xCF signal from the monkey code (func_80052CC0): 1 EnterNode, 3 InPlace, 4 RestoreStates; handlers clear it
+    u8 monkeySignal;            // 0xCF signal from the monkey code (Zako_SignalBySpawn_80052CC0): 1 EnterNode, 3 InPlace, 4 RestoreStates; handlers clear it
     s32 groundTilt;             // 0xD0 ground slope under the zako (scratch 0x1F8003FC from Ground_GetHeight: x in the low half, z in the high half); tilts the shadow
     s16 rotX;               // 0xD4 Euler x (flags bits 22-23 == 1)
     s16 rotZ;               // 0xD6 Euler z
@@ -171,7 +171,8 @@ typedef struct ZakoSpawn {
     u16 spawnCount;         // 0x10 spawn point: spawns left (Zako_RunSpawners, -1 per spawn; shown by Zako_DebugDrawAreas)
     u16 spawnRadius;        // 0x12 spawn point: spawns once Spike is farther than this in x/z
     u8 pad14[2];
-    u8 spawned;             // 0x16 1 once a zako was spawned from it (Zako_Spawn); Zako_SaveRoomKills_800509EC reads it
+    u8 spawned;             // 0x16 1 while it has a live zako: set by Zako_Spawn, cleared by Zako_Kill_80051EB8;
+                            //      Zako_SaveRoomKills_800509EC records 0 as killed
     u8 pad17[9];
 } ZakoSpawn;
 

@@ -6,7 +6,7 @@
 #include "boxer.h"
 
 extern u16 D_80135D08_gameFlags;
-extern BoxerCpuParams func_8012EB84[];
+extern BoxerCpuParams func_8012EB84[]; // data, not a function: the BoxerCpuParams table (include/boxer.h)
 
 void Boxing_InitCpuParams_8011311C(Boxer *o, s32 arg1) {
     s16 i;

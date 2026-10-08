@@ -22,7 +22,7 @@ extern void Card_Request_80010000(s32, s32);
 extern void MemCard_SetState_8013784C(s32, s16);
 
 s32 MemCard_FileScreenInput_80139FE0(void) {
-    s32 sfx;
+    s32 nextState;
 
     if (D_8013AF8E_fadeState != 1) {
         return 0;
@@ -91,35 +91,35 @@ s32 MemCard_FileScreenInput_80139FE0(void) {
         if (D_8013AF7A_actionCursor == 1) {
             Sound_PlaySE_800878D0(3);
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room >= 0) {
-                sfx = 0xD;
+                nextState = 0xD;
             } else if (D_8013AF8C_unformatted != 0) {
-                sfx = 4;
+                nextState = 4;
             } else {
                 Card_Request_80010000(0, 0);
-                sfx = 6;
+                nextState = 6;
             }
         } else if (D_8013AF7A_actionCursor == 2) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);
-            sfx = 5;
+            nextState = 5;
         } else if (D_8013AF7A_actionCursor == 3) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);
-            sfx = 0xF;
+            nextState = 0xF;
         } else if (D_8013AF7A_actionCursor == 4) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
             Sound_PlaySE_800878D0(3);
-            sfx = 7;
+            nextState = 7;
         } else {
             return 0;
         }
-        MemCard_SetState_8013784C(sfx, 0);
+        MemCard_SetState_8013784C(nextState, 0);
         return 0;
 bad:
         Sound_PlaySE_800878D0(0x30);

@@ -9,7 +9,7 @@ typedef struct {
 extern Struct800F50D0 D_800F50D0_glows[];
 extern u8 D_800B1C54_glowNext;
 
-// Clears the 8 rings of D_800F50D0_glows and the cursor D_800B1C54_glowNext. Called by Effects_ClearPools_8006AA10.
+// Clears the 8 glow entries of D_800F50D0_glows and the cursor D_800B1C54_glowNext. Called by Effects_ClearPools_8006AA10.
 void Effect_ClearGlows_8006EDAC(void) {
     s32 i;
     u8 *base;

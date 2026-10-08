@@ -2,7 +2,7 @@
 #include "game.h"
 #include "roomobj.h"
 
-typedef struct SoundObj {
+typedef struct GrowObj {
     s16 unk0;
     s16 state;
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
@@ -14,16 +14,16 @@ typedef struct SoundObj {
     s16 scaleMin;                       // smallest (rest) scale; the loop SE runs while scale != scaleMin
     s16 timer;                          // hold countdown in state 1
     s16 loopSE;                         // handle of loop SE 0x7F, -1 = none
-} SoundObj;
+} GrowObj;
 
 extern Game D_800EC410_game;
 
 extern s16 Sound_PlayLooped_800879B8(s32 a, s32 b);
 extern void Sound_SetSEPosVolume_80087C0C(s32 a, s32 b, s32 c, RoomObj *d);
 extern void Sound_StopSE_80088144(s32 a, s32 b);
-extern void TrickCastle_CountGrowApply_80143E94(RoomObj *a, SoundObj *b);
+extern void TrickCastle_CountGrowApply_80143E94(RoomObj *a, GrowObj *b);
 
-s32 Gimmick_CountGrowUpdate_80143CC0(SoundObj *self, s32 count) {
+s32 Gimmick_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
     s32 cur;
     RoomObj *obj;
     SpawnEntry *ent;

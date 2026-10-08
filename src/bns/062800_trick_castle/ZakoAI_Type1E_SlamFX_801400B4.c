@@ -20,16 +20,16 @@ extern void Items_Drop_80083B78(s32, Vec3s *, s32, s32);
 
 void ZakoAI_Type1E_SlamFX_801400B4(Zako *z, s32 withRings) {
     Vec3s pos;
-    Vec3s *hand;
+    Vec3s *attach;
 
-    hand = (Vec3s *) z->attach0;
-    pos.x = hand->x;
+    attach = (Vec3s *) z->attach0;
+    pos.x = attach->x;
     pos.y = z->posY - 0x5A;
-    pos.z = hand->z;
+    pos.z = attach->z;
     Effect_SpawnChunks_80070310(&pos, D_801449D8_slamChunks);
     Obj_PlaySE_80055424(z, 0x79);
     Zako_ShakeCamera_800553EC(z, 2);
-    Effect_GroundImpact_8006B5D0(hand->x, hand->y, hand->z);
+    Effect_GroundImpact_8006B5D0(attach->x, attach->y, attach->z);
     if (withRings != 0) {
         Effect_SpawnRings_800702E4(&pos, &D_801449F0_slamRings[0], 1, 0, 0);
         Effect_SpawnRings_800702E4(&pos, &D_801449F0_slamRings[0x54], 1, 0, 0);

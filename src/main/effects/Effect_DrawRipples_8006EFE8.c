@@ -46,7 +46,7 @@ extern Ring D_800F4F50_ripples[];
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Draws the D_800F4F50_ripples water ripples as flat textured quads on the surface, fading with life. Called by Player_UpdateEffects_8006B860.
+// Draws the D_800F4F50_ripples slots as flat textured quads (what they look like in game is open); the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawRipples_8006EFE8(void) {
     Scr *scr;
     Ring *e;

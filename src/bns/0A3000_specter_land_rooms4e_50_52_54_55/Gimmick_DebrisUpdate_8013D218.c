@@ -29,7 +29,7 @@ typedef struct {
     s8 vy;
     s8 vz;
     u8 life;
-} Spark;
+} Debris;
 
 typedef struct {
     SVECTOR v[3];
@@ -49,7 +49,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Spark D_80144590_debris[];
+extern Debris D_80144590_debris[];
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -59,7 +59,7 @@ extern void Sound_PlaySE_800878D0(s32);
 
 s32 Gimmick_DebrisUpdate_8013D218(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Spark *p;
+    Debris *p;
     PolyG3 *prim;
     Tag *ot;
     s32 i;

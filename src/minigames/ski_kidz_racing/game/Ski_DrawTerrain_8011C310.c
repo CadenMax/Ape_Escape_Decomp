@@ -313,6 +313,8 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         lo2 = (D_8014039E_geomScreen >> 1) - m;
         hi2 = D_8014039E_geomScreen + 0x3600 + m;
     }
+    // grid cell = distance band k (-1 = skip): base + (vz >= mid1) + (vz >= mid2), so 0 (near) / 1 without
+    // raceFlags 0x400 and 2 (near) / 3 / 4 with it; Ski_DrawTerrainLod0..4 are numbered by this band, not by detail
     g = grid[0];
     y = GRID(D_80140360_camZ);
     sv.vz = (y << 7) + 0x200;

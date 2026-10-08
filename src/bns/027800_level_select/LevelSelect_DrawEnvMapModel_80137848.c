@@ -21,7 +21,7 @@ extern void Model_EnvMapUVsRigid_80016D80(void *a);
 extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
 
 // Like LevelSelect_DrawModel_801376F0 but draws through a different main-EXE path
-// (Model_ProjectRigid_800161E0 / Model_DrawEnvMap_8001CE74); used for the spinning centre model.
+// (Model_ProjectRigid_800161E0 / Model_DrawEnvMap_8001CE74); LevelSelect_Main draws models[2] with it.
 void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *rot, void *model) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;

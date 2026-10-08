@@ -4,6 +4,7 @@
 extern void Zako_SetForwardVel_80056220(Zako *, s32);
 extern void ZakoAI_Type0A_CheckStopMove_8013DCF8(Zako *, s32, s32, s32);
 
+// declared void, but CheckStopMove's v0 passes through and ZakoAI_Type0A_Update tests it
 void ZakoAI_Type0A_Lunge_8013DDA8(Zako *z, s16 speed) {
     s32 vx;
     s32 vz;

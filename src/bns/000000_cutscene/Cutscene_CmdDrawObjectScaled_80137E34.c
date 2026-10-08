@@ -42,7 +42,7 @@ void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     D_8013C5C8_drawParams.uvOffset = 4;
     D_8013C5C8_drawParams.emitFlags = 1;
     D_8013C5C8_drawParams.clutOffset = 0;
-    D_8013C5C8_drawParams.unk6 = 2;
+    D_8013C5C8_drawParams.unk6 = 2; // the four stores above are overwritten at once below
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;

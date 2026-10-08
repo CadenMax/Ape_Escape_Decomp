@@ -16,6 +16,7 @@ extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 // The zako model itself is not drawn here: only a hit sphere and a shadow that circle it, 797 units out, in step with its animation.
+// Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at level 29; types 0x59-0x5B take the branch below.
 void ZakoAI_Type59_Update_8013E340(Zako *obj) {
     VECTOR v;
     Entry *e;

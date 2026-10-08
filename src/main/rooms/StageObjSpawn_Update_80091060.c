@@ -31,6 +31,7 @@ s32 StageObjSpawn_Update_80091060(SpawnEntry *e) {
     if (y < D_800EC2A0_player.posY) {
         return 0;
     }
+    // StageObj_RequestBoard takes no argument; the 0 is ignored
     StageObj_RequestBoard_8009B490(0);
     return 0;
 }

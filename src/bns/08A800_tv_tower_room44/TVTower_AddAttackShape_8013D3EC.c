@@ -27,7 +27,7 @@ extern Player D_800EC2A0_player;
 extern Obj *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Obj *, s32);
 
-void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 arg3, s16 collFlags) {
+void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hitWord, s16 collFlags) {
     s32 dx;
     s32 dz;
     Obj *obj;
@@ -45,7 +45,7 @@ void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 arg
         em->obj->y = em->y;
         em->obj->z = em->z;
         em->obj->radius = radius;
-        em->obj->unk24 = arg3 | 1;
+        em->obj->unk24 = hitWord | 1;
         em->obj->flags = collFlags;
         Collision_Set_80071EA4(7, em->obj, owner);
     }

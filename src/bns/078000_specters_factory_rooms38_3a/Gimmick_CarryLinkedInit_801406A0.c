@@ -5,6 +5,7 @@
 extern Game D_800EC410_game;
 
 // Unreferenced: sets the room object's mode to 2, state 1, and saves its x/y/z in unkE/unk10/unk12 (the fields Gimmick_CarryLinkedUpdate reads).
+// An Init by shape only: room 0x39 pairs CarryLinkedUpdate with Gimmick_DefaultInit.
 s32 Gimmick_CarryLinkedInit_801406A0(SpawnEntry *e) {
     RoomObj *obj;
 

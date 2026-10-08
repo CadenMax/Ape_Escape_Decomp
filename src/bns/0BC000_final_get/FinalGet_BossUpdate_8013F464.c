@@ -246,7 +246,7 @@ void FinalGet_BossUpdate_8013F464(void) {
                 v20.vz = (RND() >> 4) & 0xFF0;
                 Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_801421A8_chargeRing, 1, 0, &v20);
             }
-            if ((D_80142320_bossCtl.timer & 3) == 0) {
+            if ((D_80142320_bossCtl.timer & 3) == 0) { // the teleport-in template also serves the charge state
                 v20.vx = (RND() >> 4) & 0xFF0;
                 v20.vy = (RND() >> 4) & 0xFF0;
                 v20.vz = (RND() >> 4) & 0xFF0;

@@ -3,15 +3,15 @@
 typedef struct {
     u8 len;                             // step length in 24-frame units
     u8 move;                            // step's foot/jump move for Banana_DancerSetMove_80104234
-    u8 r0, g0, b0;
-    u8 r1, g1, b1;
-} ColorSet;
+    u8 r0, g0, b0;                      // arm 0 (dst, mode, dur) for Banana_DancerSetArms_80104390
+    u8 r1, g1, b1;                      // arm 1 (dst, mode, dur)
+} DanceStep;
 
 typedef struct {
     u8 pad0[0x85DC];
     u8 stepIndex;                       // current step of the pattern
     u8 pad85DD[0x85EC - 0x85DD];
-    ColorSet *pattern;                  // current dance pattern (array of 8-byte steps)
+    DanceStep *pattern;                  // current dance pattern (array of 8-byte steps)
 } Obj;
 
 extern void Banana_DancerSetArms_80104390(void *, u8, u8, u8, u8, u8, u8);

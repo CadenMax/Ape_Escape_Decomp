@@ -29,6 +29,7 @@ extern s32 Save_LevelStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
+// Blinks only while the shown level's status is >= 2: every monkey caught (1 = the required ones).
 s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     Sprt *t;
 
