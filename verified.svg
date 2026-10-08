@@ -12,19 +12,19 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 .sub{font-weight:400;font-size:12px}
 .mono{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<text x="0" y="15">names verified · 8,759 / 10,450 · 83.8%</text>
-<text x="770" y="15" text-anchor="end" class="sub">458 in game · 1,379 outside source · 6,922 by code</text>
+<text x="0" y="15">names verified · 8,769 / 10,450 · 83.9%</text>
+<text x="770" y="15" text-anchor="end" class="sub">468 in game · 1,379 outside source · 6,922 by code</text>
 <text x="0" y="44" class="mono">functions</text>
 <clipPath id="v0"><rect x="112.0" y="35" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v0)"><rect x="112.0" y="35" width="498.0" height="10" fill="#80808026"/>
-<rect x="112.0" y="35" width="36.3" height="10" fill="#3fb950"/>
-<rect x="148.3" y="35" width="103.3" height="10" fill="#58a6ff"/>
-<rect x="251.6" y="35" width="293.0" height="10" fill="#a371f7"/>
-<rect x="544.6" y="35" width="20.3" height="10" fill="#3fb95059"/>
-<rect x="564.9" y="35" width="40.8" height="10" fill="#80808059"/>
+<rect x="112.0" y="35" width="37.1" height="10" fill="#3fb950"/>
+<rect x="149.1" y="35" width="103.3" height="10" fill="#58a6ff"/>
+<rect x="252.4" y="35" width="293.0" height="10" fill="#a371f7"/>
+<rect x="545.5" y="35" width="20.3" height="10" fill="#3fb95059"/>
+<rect x="565.8" y="35" width="39.9" height="10" fill="#80808059"/>
 </g>
-<text x="770" y="44" text-anchor="end">86.8%</text>
-<text x="712" y="44" text-anchor="end" class="sub">4,497 / 5,177</text>
+<text x="770" y="44" text-anchor="end">87.0%</text>
+<text x="712" y="44" text-anchor="end" class="sub">4,506 / 5,177</text>
 <text x="0" y="66" class="mono">struct fields</text>
 <clipPath id="v1"><rect x="112.0" y="57" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v1)"><rect x="112.0" y="57" width="498.0" height="10" fill="#80808026"/>
@@ -38,12 +38,12 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <text x="0" y="88" class="mono">globals</text>
 <clipPath id="v2"><rect x="112.0" y="79" width="498.0" height="10" rx="5.0"/></clipPath>
 <g clip-path="url(#v2)"><rect x="112.0" y="79" width="498.0" height="10" fill="#80808026"/>
-<rect x="112.0" y="79" width="8.4" height="10" fill="#3fb950"/>
-<rect x="120.4" y="79" width="398.6" height="10" fill="#a371f7"/>
-<rect x="519.0" y="79" width="68.2" height="10" fill="#80808059"/>
+<rect x="112.0" y="79" width="8.6" height="10" fill="#3fb950"/>
+<rect x="120.6" y="79" width="398.6" height="10" fill="#a371f7"/>
+<rect x="519.2" y="79" width="68.0" height="10" fill="#80808059"/>
 </g>
 <text x="770" y="88" text-anchor="end">81.7%</text>
-<text x="712" y="88" text-anchor="end" class="sub">2,142 / 2,621</text>
+<text x="712" y="88" text-anchor="end" class="sub">2,143 / 2,621</text>
 <rect x="0" y="108" width="10" height="10" rx="2" fill="#3fb950"/>
 <text x="15" y="117" class="sub">proven in game</text>
 <rect x="117" y="108" width="10" height="10" rx="2" fill="#58a6ff"/>
