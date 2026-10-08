@@ -96,7 +96,7 @@ extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
 extern void Ski_ShowBanner_8010A25C(u8 *, s32, s16);
 extern void Ski_CpuSteer_8010EA44(SkiRacer *, s16);
 extern void Ski_PlayRacerSE_8010EE00(SkiRacer *, s16);
-extern s32 Ski_CollideWalls_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
+extern s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 extern void Ski_PlayPlayerSE_8011E8FC(s16, s16);
 extern s16 Ski_CompareTime_8011ED9C(Pair *, Pair *);
@@ -838,9 +838,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     if (o->wallHitTimer < 0x3D) {
         hit = 0;
         if (Ski_Dist2D_8011EDE0(o->velX, o->velZ) > 0x7FFF) {
-            hit = Ski_CollideWalls_80116070((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
+            hit = Ski_CollideObstacles_80116070((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
         }
-        if (hit != 0 || (s16)Ski_CollideWalls_80116070(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
+        if (hit != 0 || (s16)Ski_CollideObstacles_80116070(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
             s32 n_1 = (o->velX * out[1] - o->velZ * out[0]) >> 12;
             s32 nx = (out[1] * n_1) >> 12;
             s32 nz = (-out[0] * n_1) >> 12;

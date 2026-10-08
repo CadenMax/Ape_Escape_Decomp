@@ -5,7 +5,7 @@ extern s16 D_8013906C_sinTable[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 
-s16 Ski_CollideWalls_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
+s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
     s16 unused[4];
     s16 iter;
     u16 cell;

@@ -7,7 +7,7 @@ extern unsigned char D_8013F248_spikeAccelFx[];
 extern void Effect_SpawnFrom_8006974C(int, SVECTOR *, void *, int);
 
 // The RNG loop runs 3–10 times, but only the last position is used, so it spawns one effect per call.
-void RainingLake_SpikeStepEffect_8013F0C0(void)
+void RainingLake_SpikeAccelEffect_8013F0C0(void)
 {
     int i;
     SVECTOR position;
