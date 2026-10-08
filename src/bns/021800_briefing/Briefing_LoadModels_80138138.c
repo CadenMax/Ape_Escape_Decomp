@@ -31,7 +31,7 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern Item D_8013B730_models[];
 
-extern void Ground_SetData_800433A0(s32);
+extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, u32 *);
 extern void Model_Bind_80015AE0(Item *, u32 *);
@@ -46,7 +46,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     D_800EC410_game.modelTable = base + (u16)base[11];
     D_800EC410_game.modelPlacements = base + (u16)base[12] + 1;
     D_800EC410_game.modelCount = *(base + (u16)base[12]);
-    Ground_SetData_800433A0(0);
+    Room_SetAreaBoxes_800433A0(0);
     D_800B4E24_roomModels = arr = Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
         D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;

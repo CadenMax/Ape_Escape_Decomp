@@ -16,7 +16,7 @@ typedef struct {
     Unk8004628C *items;
 } Unk800B4DF0;
 
-extern Unk800B4DF0 D_800B4DF0_ground;
+extern Unk800B4DF0 D_800B4DF0_areaBoxes;
 
 s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
     s32 i;
@@ -28,8 +28,8 @@ s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
     Unk8004628C *p;
 
     result = 0;
-    count = D_800B4DF0_ground.count;
-    p = D_800B4DF0_ground.items;
+    count = D_800B4DF0_areaBoxes.count;
+    p = D_800B4DF0_areaBoxes.items;
     for (i = 0; i < count; i++) {
         dx = p->x - x;
         dy = p->y - y;

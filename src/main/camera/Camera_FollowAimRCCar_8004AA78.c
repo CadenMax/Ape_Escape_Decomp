@@ -32,7 +32,7 @@ extern s32 SquareRoot0(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_FollowStep_80049614(Actor *, s32);
 
-void Camera_FollowRCCar_8004AA78(Actor *a) {
+void Camera_FollowAimRCCar_8004AA78(Actor *a) {
     Scratch *sp = (Scratch *)0x1F800000;
     SVECTOR v;
     Out o;

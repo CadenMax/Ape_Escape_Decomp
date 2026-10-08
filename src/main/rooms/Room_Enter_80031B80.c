@@ -59,7 +59,7 @@ extern s32 Room_Level_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void StageObj_ClearFlags_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
-extern void Ground_SetData_800433A0(void *);
+extern void Room_SetAreaBoxes_800433A0(void *);
 extern void MessageObj_ClearAll_80071600(void);
 extern void Cutscene_SetRoomData_8009B8A8(void *);
 extern void StageObj_Init_8009B4AC(void *, s32);
@@ -169,7 +169,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
     Matrix_Identity_8004639C(&D_800EC3F0_cameraRot);
     StageObj_ClearFlags_8007B018();
     Vram_MoveList_80069148(0);
-    Ground_SetData_800433A0(0);
+    Room_SetAreaBoxes_800433A0(0);
     MessageObj_ClearAll_80071600();
     Cutscene_SetRoomData_8009B8A8(0);
     for (i = 0; i < 8; i++) {
@@ -197,7 +197,7 @@ s32 Room_Enter_80031B80(s32 level, s32 entrance) {
             MessageObj_BindType2Model_800716F4(a);
             break;
         case 8:
-            Ground_SetData_800433A0(a);
+            Room_SetAreaBoxes_800433A0(a);
             break;
         case 48:
             Cutscene_SetRoomData_8009B8A8(a);

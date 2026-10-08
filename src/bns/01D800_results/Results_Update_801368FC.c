@@ -89,7 +89,7 @@ extern Pad D_800E53E0_pad;
 
 extern s32 Load_Poll_800116C0(void);
 extern void Sound_StopSEResetVolume_80086248(void);
-extern void Ground_SetData_800433A0(s32);
+extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
@@ -137,7 +137,7 @@ s32 Results_Update_801368FC(void) {
             return 0;
         }
         D_80139A02_waitTimer = 0;
-        Ground_SetData_800433A0(0);
+        Room_SetAreaBoxes_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
         D_800EC410_game.modelTable = (Table *)((u8 *)base + base->ent[10].off * 4);
