@@ -14,7 +14,7 @@ extern Offs D_8013840C_signQuadOffsets;
 extern u8 D_80138470_signRingTable[][2];
 extern void DrawPrim(void *);
 
-void Boot_DrawNoEntrySign_80138244(void) {
+void Boot_DrawProhibitionSign_80138244(void) {
     Quad q;
     Offs o;
     s32 i, j, k;

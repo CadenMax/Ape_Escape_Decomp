@@ -7,7 +7,7 @@ extern s16 D_80140420_bgmFadeStep;
 extern u16 D_80140430_bgmVolume;
 extern u8 *D_8014043C_sndTables;
 extern u8 *D_80140440_courseData;
-extern void Snd_StopSeq_80134340(s32, s32);
+extern void Snd_StopOrPauseSeq_80134340(s32, s32);
 extern s32 Snd_CloseSeq_80133714(s32);
 extern void VSync(s32);
 extern s16 Snd_OpenSeq_801334E0(s32, u8 *);
@@ -19,7 +19,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
     u8 *p;
 
     if (D_80140372_bgmSeq >= 0) {
-        Snd_StopSeq_80134340(D_80140372_bgmSeq, 0);
+        Snd_StopOrPauseSeq_80134340(D_80140372_bgmSeq, 0);
         while (Snd_CloseSeq_80133714(D_80140372_bgmSeq) < 0) {
             VSync(0);
         }

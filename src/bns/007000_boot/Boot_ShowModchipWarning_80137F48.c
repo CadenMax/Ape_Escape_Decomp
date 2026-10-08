@@ -36,7 +36,7 @@ extern void PutDrawEnv(DRAWENV *);
 extern void PutDispEnv(DISPENV *);
 extern void DrawPrim(u32 *);
 extern void Boot_DrawKanjiText_80138090(u8 *, GRECT *);
-extern void Boot_DrawNoEntrySign_80138244(void);
+extern void Boot_DrawProhibitionSign_80138244(void);
 extern void SetDispMask(s32);
 extern void exit(void);
 
@@ -79,7 +79,7 @@ void Boot_ShowModchipWarning_80137F48(void) {
         Boot_DrawKanjiText_80138090(T_801383D0, &r);
         D_801384A0_glyphColor = 0x8000;
     }
-    Boot_DrawNoEntrySign_80138244();
+    Boot_DrawProhibitionSign_80138244();
     SetDispMask(1);
     exit();
 }

@@ -10,7 +10,7 @@ extern SndChannel *D_80170F4C_sndChannel;
 extern void Snd_SetKeyOffBit_8012418C(s32, s32);
 extern void Snd_SpinDelay_80123490(s32);
 
-void Snd_StopSeq_80128820(s16 seq, s16 mode) {
+void Snd_StopOrPauseSeq_80128820(s16 seq, s16 mode) {
     SndSeq *p;
     u8 flag;
     u8 i;

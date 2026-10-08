@@ -18,7 +18,7 @@ extern u8 D_80138468_cdResponse[];
 typedef union { volatile s32 *p; float f; } PF;
 static inline void wait4(void) { s32 i; PF u; for (i = 0, u.f = 0; i < 4; i++) *u.p = i; }
 
-// Probably reached from the decrypted code in D_80136B70_keySectors or not at all: nothing in the module or main references it.
+// Nothing in the module or main references it. (D_80136B70_checkSectors is only XOR-decoded and compared by func_80136920, never run.)
 s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
     s32 cmd = cmdIndex;
     s32 i;

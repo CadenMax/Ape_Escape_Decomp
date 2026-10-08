@@ -8,7 +8,7 @@ extern u16 *D_8017EBAC_sndSEProgramTable;
 extern u8 *D_8017EB98_sndProgramTable;
 extern u8 *D_8017EBA0_sndVelocityTable;
 
-s32 Snd_FindSETone_80130000(u8 id, u8 prog, u8 key) {
+s32 Snd_FindSEData_80130000(u8 id, u8 prog, u8 key) {
     SndCtl *s;
     SndBankHdr *h;
     u16 *t;

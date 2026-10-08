@@ -16,7 +16,7 @@ extern SndChannel *D_8018070C_sndChannel;
 extern u8 Snd_LerpU8_801322CC(u8, u8, u8, u8);
 extern void Snd_SetSeqVolume_80133C00(u8, u8);
 extern void Snd_SetChannelVolume_801327D0(s16, u8, u8);
-extern void Snd_StopSeq_80134340(u8, s32);
+extern void Snd_StopOrPauseSeq_80134340(u8, s32);
 
 void Snd_StepFades_80132328(u8 seq) {
     SndSeq *p;
@@ -68,7 +68,7 @@ void Snd_StepFades_80132328(u8 seq) {
         }
         if (p->fadeStop != 0) {
             p->fadeStop = 0;
-            Snd_StopSeq_80134340(seq, 1);
+            Snd_StopOrPauseSeq_80134340(seq, 1);
         }
         p->fading = 0;
     }

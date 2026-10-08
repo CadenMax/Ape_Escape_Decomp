@@ -11,7 +11,7 @@ extern SpuRegs *D_8016F3F4_spuRegs;
 extern u16 D_80170F32_sndMono;
 extern void Snd_UpdateVoiceVolume_801265A0(u8);
 extern void Snd_SetMasterVolume_80128098(s32, s32);
-extern s16 Snd_MonoMix_80126E00(s16, s16);
+extern s16 Snd_MaxVolume_80126E00(s16, s16);
 
 s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
     SndBank *e;
@@ -136,7 +136,7 @@ void func_801286C8(s16 l, s16 r) {
     volL = l << 8;
     volR = r << 8;
     if (D_80170F32_sndMono != 0) {
-        volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
+        volR = Snd_MaxVolume_80126E00((s8) l << 8, (s8) r << 8);
         volL = volR;
     }
     D_8016F3F4_spuRegs->cdVolL = volL;
@@ -150,7 +150,7 @@ void func_80128724(s16 l, s16 r) {
     volL = l << 8;
     volR = r << 8;
     if (D_80170F32_sndMono != 0) {
-        volR = Snd_MonoMix_80126E00((s8) l << 8, (s8) r << 8);
+        volR = Snd_MaxVolume_80126E00((s8) l << 8, (s8) r << 8);
         volL = volR;
     }
     D_8016F3F4_spuRegs->extVolL = volL;

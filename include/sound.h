@@ -53,7 +53,7 @@ typedef struct SndSeq {
     s32 pos;                // 0x0C read offset into data; 0x110 = first event of an SSsq file
     u8 *data;               // 0x10 sequence data: +0 master volume, +0x10 16 x 16-byte channel records
     u8 pad14[4];
-    s32 stopped;            // 0x18 1 after a stop (Snd_StopSeq_800A2C4C); pause/resume refuse to restart it
+    s32 stopped;            // 0x18 1 after a stop (Snd_StopOrPauseSeq_800A2C4C); pause/resume refuse to restart it
     u8 pad1C;
     u8 seProg;              // 0x1D SE program (Snd_StartSE_8009EA20 arg1)
     u8 pad1E;
@@ -84,7 +84,7 @@ typedef struct SndSeq {
     u16 keyOffHi;           // 0xE0
     u8 seLoop;              // 0xE2 the loop came from controller 96 (an SE loop), not NRPN 20/30
     u8 seDone;              // 0xE3 the SE reached end of track (meta 0x2F); freed when its voices are
-    u8 paused;              // 0xE4 (Snd_StopSeq_800A2C4C modes 2/3)
+    u8 paused;              // 0xE4 (Snd_StopOrPauseSeq_800A2C4C modes 2/3)
     u8 seScaled;            // 0xE5 apply pitchScale / volScale to new notes (Snd_PlaySEEx_800A3298)
     u8 seReverb;            // 0xE6 force reverb on for this SE's voices
     u8 padE7;
@@ -176,7 +176,7 @@ typedef struct SndCtl {
     u8 seVoiceMax;          // 0x03 voices sound effects may use (8; Snd_SetSEVoiceLimit_800A206C)
     u8 eventOk;             // 0x04 the current event was read (not skipped)
     u8 pad05[3];
-    u8 *bank;               // 0x08 current bank header ("SShd"; Snd_FindSETone_8009E90C)
+    u8 *bank;               // 0x08 current bank header ("SShd"; Snd_FindSEData_8009E90C)
     u8 singleTone;          // 0x0C stop after the first matching tone (Snd_EvNoteOn_8009C85C)
     u8 seVoices;            // 0x0D voices sound effects use now
     u8 pad0E;
@@ -199,7 +199,7 @@ typedef struct SndCtl {
     u16 fadeOutL;           // 0x2C volume at the start of a fade out
     u16 fadeOutR;           // 0x2E
     u16 reverbType;         // 0x30 0 = off (Snd_SetReverbType_800A2110); D_800F76B0_sndReverbType
-    u16 mono;               // 0x32 mix left and right (Snd_MonoMix_800A1254); D_800F76B2_sndMono
+    u16 mono;               // 0x32 mix left and right (Snd_MaxVolume_800A1254); D_800F76B2_sndMono
     u8 dmaCallbackOn;       // 0x34 call D_800B4EAC_sndDmaCallback after the transfer queue drains
     u8 dmaQueued;           // 0x35 transfers waiting in D_800E1840_sndDmaQueue (max 0x20)
     u16 keyOnLo;            // 0x36 all slots' key-on bits this tick, written to SPU KON
@@ -238,7 +238,7 @@ typedef struct SpuVoiceRegs {
     s16 volR;               // 0x02 right volume
     s16 pitch;              // 0x04 sample rate, 0x1000 = 44.1 kHz (Snd_CalcPitch_8009E674 result)
     u16 addr;               // 0x06 sample start / 8: SndTone.addr + SndBank.spuAddr
-    u16 adsr1;              // 0x08 SndTone.adsr1; 0 at a hard stop (Snd_StopSeq_800A2C4C)
+    u16 adsr1;              // 0x08 SndTone.adsr1; 0 at a hard stop (Snd_StopOrPauseSeq_800A2C4C)
     u16 adsr2;              // 0x0A SndTone.adsr2
     u16 adsrVol;            // 0x0C current envelope level; 0 = the voice can be freed (Snd_FreeVoices_800A056C)
     u16 repeatAddr;         // 0x0E loop address / 8 (not written by the driver)
@@ -281,7 +281,7 @@ typedef struct SpuRegs {
 // A bank header ("SShd" data), passed to Snd_OpenBank_800A1B3C. The offsets are from the
 // header start. The driver keeps the current one in main D_800E1930_sndBankHeader,
 // MINI1 D_8017EBB0_sndBankHeader, MINI2 D_8016F3F0_sndBankHeader (Snd_SelectSlot_8009D8A8,
-// Snd_FindSETone_8009E90C) and in SndCtl.bank.
+// Snd_FindSEData_8009E90C) and in SndCtl.bank.
 typedef struct SndBankHdr {
     s32 unk00;              // 0x00
     s32 sampleSize;         // 0x04 bytes of sample data DMA'd to the SPU (Snd_OpenBank_800A1B3C)

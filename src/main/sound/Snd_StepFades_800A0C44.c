@@ -8,7 +8,7 @@ extern u8 *D_800B4EA4_sndCurData;
 extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 extern void Snd_SetChannelVolume_800A10F8(s16, u8, u8);
 extern void Snd_SetSeqVolume_800A2508(s16, s16);
-extern void Snd_StopSeq_800A2C4C(s16, s16);
+extern void Snd_StopOrPauseSeq_800A2C4C(s16, s16);
 
 void Snd_StepFades_800A0C44(u8 seq) {
     SndSeq *p;
@@ -55,7 +55,7 @@ void Snd_StepFades_800A0C44(u8 seq) {
             }
             if (p->fadeStop != 0) {
                 p->fadeStop = 0;
-                Snd_StopSeq_800A2C4C(seq, 1);
+                Snd_StopOrPauseSeq_800A2C4C(seq, 1);
             }
             p->fading = 0;
         }

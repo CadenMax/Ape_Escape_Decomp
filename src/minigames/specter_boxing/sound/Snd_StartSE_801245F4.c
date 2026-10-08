@@ -3,7 +3,7 @@
 
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern SndCtl D_80170F00_sndCtl;
-extern u8 *Snd_FindSETone_801244E0(u8, u8, u8);
+extern u8 *Snd_FindSEData_801244E0(u8, u8, u8);
 
 s16 Snd_StartSE_801245F4(s32 bank, s32 prog, s32 key) {
     SndSeq *base = D_8016F3F8_sndSeqs;
@@ -13,7 +13,7 @@ s16 Snd_StartSE_801245F4(s32 bank, s32 prog, s32 key) {
     s16 ret = -1;
     s16 i;
 
-    data = Snd_FindSETone_801244E0(bank, prog, key);
+    data = Snd_FindSEData_801244E0(bank, prog, key);
     if (data != 0) {
     p = base;
     for (i = 0; i < 0x18; i++, p++) {

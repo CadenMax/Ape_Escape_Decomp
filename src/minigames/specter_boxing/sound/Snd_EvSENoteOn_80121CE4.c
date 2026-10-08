@@ -18,7 +18,7 @@ extern u8 Snd_CalcPan_80124438(u8, u8);
 extern u16 Snd_CalcNoteVolume_80124368(u8, u32, u8);
 extern s16 Snd_CalcPitch_80124248(s32, s32, s32, s32, s32);
 extern s16 Snd_ApplyVolScale_80126E88(u16, s32);
-extern s16 Snd_MonoMix_80126E00(s16, s16);
+extern s16 Snd_MaxVolume_80126E00(s16, s16);
 extern void Snd_SetKeyOnBit_801240E8(u8, u8);
 extern void Snd_SetNoiseBit_80124144(s32, u32);
 
@@ -145,7 +145,7 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
         D_8016E370_sndVoices[id].useScale = 0;
     }
     if (g->mono) {
-        l = r = Snd_MonoMix_80126E00(l, r);
+        l = r = Snd_MaxVolume_80126E00(l, r);
     }
     o = &D_8016F3F4_spuRegs->voice[id];
     k = id;

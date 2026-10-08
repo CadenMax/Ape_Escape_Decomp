@@ -12,7 +12,7 @@ extern u8 D_800B4250_panTable[][2];
 extern s16 Snd_CalcPitch_8009E674(s32, s32, s32, s32, s32);
 extern s16 Snd_VoiceSpuVolume_800A0B44(u16, u16);
 extern s16 Snd_ApplyVolScale_800A12DC(u16, s32);
-extern s16 Snd_MonoMix_800A1254(s16, s16);
+extern s16 Snd_MaxVolume_800A1254(s16, s16);
 extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 
 void Snd_UpdateVoices_8009CEF8(void) {
@@ -149,7 +149,7 @@ note = D_800E08B0_sndVoices[i].pitchNote + ((D_800E08B0_sndVoices[i].portaLen - 
                     r = Snd_ApplyVolScale_800A12DC(r, p->volScaleR);
                 }
                 if (c->mono != 0) {
-                    l = r = Snd_MonoMix_800A1254(l, r);
+                    l = r = Snd_MaxVolume_800A1254(l, r);
                 }
                 tq = D_800E1934_spuRegs->voice + i;
                 tq->volL = l;

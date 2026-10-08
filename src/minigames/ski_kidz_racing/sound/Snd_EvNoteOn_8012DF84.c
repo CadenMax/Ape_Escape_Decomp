@@ -18,7 +18,7 @@ extern u8 Snd_AllocVoice_8012F2A0(void);
 extern u8 Snd_CalcPan_8012FF58(u8, u8);
 extern u16 Snd_CalcNoteVolume_8012FE88(u8, u32, u8);
 extern s16 Snd_CalcPitch_8012FD68(s32, s32, s32, s32, s32);
-extern s16 Snd_MonoMix_80132920(s16, s16);
+extern s16 Snd_MaxVolume_80132920(s16, s16);
 extern void Snd_SetKeyOnBit_8012FC08(u8, u8);
 
 static inline void setvol(s16 val, s16 ch) {
@@ -135,7 +135,7 @@ void Snd_EvNoteOn_8012DF84(u8 seq) {
             l = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, 0), 0);
             r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, 0), 1);
             if (g->mono) {
-                l = r = Snd_MonoMix_80132920(l, r);
+                l = r = Snd_MaxVolume_80132920(l, r);
             }
             k = id;
             o = &D_8017EBB4_spuRegs->voice[k];

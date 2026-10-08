@@ -11,7 +11,7 @@ extern s16 D_80135DC8_bgmBank;
 extern s16 D_80135DCA_bgmFadeStep;
 extern u16 D_80135DCC_bgmVolume;
 extern Hdr *D_80135DBC_sndHeaders;
-extern void Snd_StopSeq_80128820(s32, s32);
+extern void Snd_StopOrPauseSeq_80128820(s32, s32);
 extern s16 Snd_CloseSeq_80127BF4(s32);
 extern void VSync(s32);
 extern s16 Snd_OpenSeq_801279C0(s32, u8 *);
@@ -22,7 +22,7 @@ void Boxing_PlayBgm_8011187C(s16 idx) {
     s16 r;
 
     if (D_80135DC0_bgmSeq >= 0) {
-        Snd_StopSeq_80128820(D_80135DC0_bgmSeq, 0);
+        Snd_StopOrPauseSeq_80128820(D_80135DC0_bgmSeq, 0);
         while (Snd_CloseSeq_80127BF4(D_80135DC0_bgmSeq) < 0) {
             VSync(0);
         }

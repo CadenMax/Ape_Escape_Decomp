@@ -2,7 +2,7 @@
 #include "sound.h"
 
 extern void Snd_SetSeqVolume_800A2508(s16, s16);
-extern void Snd_StopSeq_800A2C4C(s16, s16);
+extern void Snd_StopOrPauseSeq_800A2C4C(s16, s16);
 extern s16 Snd_CloseSeq_800A201C(s16);
 extern s16 Snd_CloseBank_800A1DAC(s16);
 extern void Snd_SetReverbType_800A2110(s32);
@@ -15,7 +15,7 @@ extern SoundState D_800BF730_sound;
 s32 Sound_Shutdown_80087334(void) {
     if (D_800BF730_sound.bgmSeq >= 0) {
         Snd_SetSeqVolume_800A2508(D_800BF730_sound.bgmSeq, 0);
-        Snd_StopSeq_800A2C4C(D_800BF730_sound.bgmSeq, 0);
+        Snd_StopOrPauseSeq_800A2C4C(D_800BF730_sound.bgmSeq, 0);
         while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
         }
         D_800BF730_sound.bgmSeq = -1;
