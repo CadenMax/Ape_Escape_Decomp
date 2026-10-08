@@ -7,7 +7,7 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 
 // Unreferenced: no handler table in this module or in main points here.
-s32 Gimmick_BreakOnTouchInit_8013F1D8(SpawnEntry *e) {
+s32 Gimmick_BreakOnHitInit_8013F1D8(SpawnEntry *e) {
     RoomObj *obj;
     s16 idx;
 

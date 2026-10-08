@@ -4,7 +4,7 @@
 extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void ZakoAI_Type09_AtLedge_8013D230(Zako *);
+extern void ZakoAI_Type09_GroundStepAhead_8013D230(Zako *);
 
 void ZakoAI_Type09_Slide_8013D2FC(Zako *z, s16 ramp, s32 reverse) {
     Zako_StepSpeedRamp_80056DE4(z, 0, 0, ramp);
@@ -14,5 +14,5 @@ void ZakoAI_Type09_Slide_8013D2FC(Zako *z, s16 ramp, s32 reverse) {
         z->velX = z->velX * -1;
         z->velZ = z->velZ * -1;
     }
-    ZakoAI_Type09_AtLedge_8013D230(z);
+    ZakoAI_Type09_GroundStepAhead_8013D230(z);
 }

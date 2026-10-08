@@ -19,7 +19,7 @@ extern Unk20 D_800E9D40_boneMat1[];
 extern void CompMatrix(Unk20 *, Unk20 *, Unk20 *);
 extern void Model_ProjectVerts_80016A80(Unk80139888 *);
 
-void Cutscene_CopyBoneMatrices_80139888(Unk20 *bones, Unk80139888 *obj) {
+void Cutscene_ComposeBoneMatrices_80139888(Unk20 *bones, Unk80139888 *obj) {
     s32 i;
 
     for (i = 0; i < obj->model->boneCount; i++) {

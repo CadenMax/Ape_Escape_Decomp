@@ -11,7 +11,7 @@ typedef struct Sub {
     s16 z1;                             // path point 1 z
 } Sub;
 
-s32 ZakoAI_Type52_PastFirstPathPoint_80140044(Zako *self) {
+s32 ZakoAI_Type52_PastPathPoint1_80140044(Zako *self) {
     Sub *pt;
     s16 x;
     s16 y;

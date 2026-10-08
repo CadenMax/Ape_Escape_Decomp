@@ -6,7 +6,7 @@ extern CutRect D_8013C820_savedVramRects[];
 extern void StoreImage(CutRect *, u32 *);
 extern void LoadImage(CutRect *, u32 *);
 
-void Cutscene_SaveVram_8013BAF0(s32 restore) {
+void Cutscene_SaveRestoreVram_8013BAF0(s32 restore) {
     u32 *p = (u32 *)0x80196000;
     s32 i;
 

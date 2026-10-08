@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-void ZakoAI_Type67_UpdateViewRadius_8013D378(Zako *z) {
+void ZakoAI_Type67_UpdateHeight_8013D378(Zako *z) {
     s32 base;
 
     if (z->type == 0x67) {

@@ -5,7 +5,7 @@ extern void ZakoAI_Type0A_Bob_8013DAD8(Zako *);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void ZakoAI_Type0A_StartDecelerate_8013DB6C(Zako *);
 
-s32 ZakoAI_Type0A_CheckArrived_8013DCF8(Zako *z, s32 radius) {
+s32 ZakoAI_Type0A_CheckStopMove_8013DCF8(Zako *z, s32 radius) {
     s32 dx;
     s32 dz;
     s32 hit;

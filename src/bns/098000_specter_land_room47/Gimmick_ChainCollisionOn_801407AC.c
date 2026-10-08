@@ -4,7 +4,7 @@
 
 extern Game D_800EC410_game;
 
-s32 Gimmick_ChainClearBusy_801407AC(s16 entryIdx, s16 objIdx) {
+s32 Gimmick_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx) {
     RoomObj *obj;
 
     if (objIdx >= 0) {
@@ -14,7 +14,7 @@ s32 Gimmick_ChainClearBusy_801407AC(s16 entryIdx, s16 objIdx) {
     if (entryIdx < 0) {
         return 0;
     }
-    Gimmick_ChainClearBusy_801407AC(D_800EC410_game.gimmickEntries[entryIdx].unk8,
+    Gimmick_ChainCollisionOn_801407AC(D_800EC410_game.gimmickEntries[entryIdx].unk8,
                   D_800EC410_game.gimmickEntries[entryIdx].unkA);
     return 0;
 }

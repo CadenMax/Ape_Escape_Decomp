@@ -12,7 +12,7 @@ extern s32 rcos(s32 angle);
 extern s32 rsin(s32 angle);
 extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
 
-void ZakoAI_Type2C_SinkEffects_8013EB6C(Zako *z) {
+void ZakoAI_Type2C_SpawnBodyEffects_8013EB6C(Zako *z) {
     Vec3s pos;
     Vec3s *base;
     s32 i;

@@ -18,7 +18,7 @@ extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern void ZakoAI_Type3E_CheckHit_801405AC(Zako *);
 
-// ZAKO type 0x3E (level 4): flier with a loop SE that circles home and swoops at Spike when he is above it.
+// ZAKO type 0x3E (level 4): flier with a loop SE that circles home and swoops at Spike when he is below it (homeY < Spike's y; y grows down).
 void ZakoAI_Type3E_Update_801407F8(Zako *z) {
     s32 dy;
     u16 r;

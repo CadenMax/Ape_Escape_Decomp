@@ -8,7 +8,7 @@ typedef struct EntityA {
     s16 state;
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
     s16 raised;                         // how far above baseY it has risen (y grows down: y = baseY - raised)
-    s16 watchEntry;                     // spawn entry whose state 2 lowers it
+    s16 watchEntry;                     // spawn entry whose state 2 raises it (y grows down)
 } EntityA;
 
 extern Game D_800EC410_game;

@@ -34,7 +34,7 @@ extern s32 ZakoAI_Type09_CheckAttack_8013DA9C(Zako *);
 extern s32 ZakoAI_Type09_CheckHit_8013D100(Zako *);
 extern void ZakoAI_Type09_CheckReturnHome_8013D578(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
-extern void ZakoAI_Type09_BlendToAnim_8013D9EC(Zako *, s32);
+extern void ZakoAI_Type09_FinishOrRewindToAnim_8013D9EC(Zako *, s32);
 extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Effect_SpawnChunks_80070310(void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -128,7 +128,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         Zako_TurnToPlayer_8005698C(z);
         if (ZakoAI_Type09_CheckHit_8013D100(z) == 0) {
             if (z->anim != 3) {
-                ZakoAI_Type09_BlendToAnim_8013D9EC(z, 3);
+                ZakoAI_Type09_FinishOrRewindToAnim_8013D9EC(z, 3);
             } else {
                 frame = z->animFrame - ((Entry *)z->animTable)[z->anim].start;
                 if (frame == 20 || frame == 33) {

@@ -4,7 +4,7 @@
 extern Zako D_800E6A20_zako[];
 extern void Zako_Kill_80051EB8(s32, s32);
 
-s32 ZakoAI_Type4F_KillIfThrowerGone_8013EBE8(s32 z, Zako *thrower) {
+s32 ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(s32 z, Zako *thrower) {
     Zako *p;
 
     p = &D_800E6A20_zako[thrower->parent];

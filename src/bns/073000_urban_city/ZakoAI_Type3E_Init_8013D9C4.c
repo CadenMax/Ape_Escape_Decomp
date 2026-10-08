@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void ZakoAI_Type3E_StartLoopSE_8013D7B0(void);
+extern void ZakoAI_Type3E_Nop_8013D7B0(void);
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 
 void ZakoAI_Type3E_Init_8013D9C4(Zako *obj) {
@@ -18,7 +18,7 @@ void ZakoAI_Type3E_Init_8013D9C4(Zako *obj) {
     obj->orbitAngle = 0;
     obj->drops = 0;
     obj->flags.w &= ~0x1000;
-    ZakoAI_Type3E_StartLoopSE_8013D7B0();
+    ZakoAI_Type3E_Nop_8013D7B0();
     Zako_InitOrbit_80055F3C(obj, n);
     obj->anim = 0;
     obj->animFrame = *obj->animTable;

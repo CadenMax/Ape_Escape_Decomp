@@ -19,7 +19,7 @@ extern int Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(void *, void *, s32, s16);
+extern void SpecterLand_Boss2_AddHitSphereNoAttack_8013D450(void *, void *, s32, s16);
 extern void SpecterLand_Boss2_DropItem_8013DA54(SVECTOR *);
 extern void SpecterLand_Boss2_BreakFloorAt_80142528(SVECTOR *);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
@@ -140,7 +140,7 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
       }
       else
       {
-        SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(s, D_80144460_bossParts, 0x50, 0x200);
+        SpecterLand_Boss2_AddHitSphereNoAttack_8013D450(s, D_80144460_bossParts, 0x50, 0x200);
       }
         break;
 

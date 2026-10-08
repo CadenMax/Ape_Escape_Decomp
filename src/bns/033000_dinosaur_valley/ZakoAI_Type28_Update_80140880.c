@@ -16,7 +16,7 @@ extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s16, s32, s16, s32);
 extern void ZakoAI_Type28_StartEmerge_80140658(Zako *);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
-extern s32 ZakoAI_Type28_CheckAttacked_80140824(Zako *);
+extern s32 ZakoAI_Type28_CheckShotHit_80140824(Zako *);
 extern void ZakoAI_Type28_Fire_801406E8(Zako *);
 extern void ZakoAI_Type28_SpawnEffect_8014059C(Zako *);
 extern void Zako_DisableCollision_80051E54(Zako *);
@@ -65,7 +65,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
         }
         break;
     case 4:
-        if (ZakoAI_Type28_CheckAttacked_80140824(z) == 0) {
+        if (ZakoAI_Type28_CheckShotHit_80140824(z) == 0) {
             if (z->animFrame == ((AnimEntry *)z->animTable)[z->anim].start + 0x14) {
                 ZakoAI_Type28_Fire_801406E8(z);
             }

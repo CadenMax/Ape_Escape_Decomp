@@ -3,7 +3,7 @@
 
 extern s32 Zako_AddGrabHitSphere_80058344(Zako *, SVECTOR *, s16);
 
-void ZakoAI_Type04_AddHitSphereRaised_8013D208(Zako *z, s16 radius) {
+void ZakoAI_Type04_AddHitSphereLowered_8013D208(Zako *z, s16 radius) {
     SVECTOR pos;
     SVECTOR *att;
 

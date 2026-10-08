@@ -4,7 +4,7 @@
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void ZakoAI_Type28_SpawnEffect_8013DC70(Zako *);
 
-s32 ZakoAI_Type28_CheckAttacked_8013DEF8(Zako *z) {
+s32 ZakoAI_Type28_CheckShotHit_8013DEF8(Zako *z) {
     u32 hitType;
 
     Zako_TurnToPlayer_8005698C(z);

@@ -6,7 +6,7 @@ extern int rsin(int);
 extern short Zako_GetGroundY_80056C78(Zako *, short, short, short);
 extern int abs(int);
 
-int ZakoAI_Type09_AtLedge_8013D230(Zako *actor)
+int ZakoAI_Type09_GroundStepAhead_8013D230(Zako *actor)
 {
     int x = (rcos(actor->orbitAngle) * 200) >> 12;
     int z = (rsin(actor->orbitAngle) * 200) >> 12;

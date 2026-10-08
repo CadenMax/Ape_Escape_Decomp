@@ -26,7 +26,7 @@ extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Boxing_SetVibSmallTimer_80117FB8(s32, s32);
 extern void Boxing_SetVibLargeTimer_80117FD0(s32, s32);
-extern void Boxing_SpawnClashSparks_8010C554(s16, s16, s16, SVECTOR *);
+extern void Boxing_SpawnLightImpactParticles_8010C554(s16, s16, s16, SVECTOR *);
 extern void Boxing_SpawnHitSparks_8010C88C(s16, s16, s16, s16, SVECTOR *);
 extern s32 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySEPan_801120A0(s16, s16, s16, s16);
@@ -196,7 +196,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         Boxing_SetVibSmallTimer_80117FB8(q->padPort, n);
                     }
                     if (p->clashCooldown[i] == 0 || q->clashCooldown[j] == 0) {
-                        Boxing_SpawnClashSparks_8010C554((b[0].vx + a[0].vx) / 2, (b[0].vy + a[0].vy) / 2, (b[0].vz + a[0].vz) / 2, &d);
+                        Boxing_SpawnLightImpactParticles_8010C554((b[0].vx + a[0].vx) / 2, (b[0].vy + a[0].vy) / 2, (b[0].vz + a[0].vz) / 2, &d);
                         if ((s16)dd >= 0x10) {
                             s16 e1 = (s16)dd * 32 + 0x400;
                             s16 f1 = (0x10 - (s16)dd) * 32 + 0x1800;
@@ -438,7 +438,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         Boxing_SetVibLargeTimer_80117FD0(q->padPort, h / 32 + 8);
                         n = (u8)(g >> 4);
                         if (n < 4) {
-                            Boxing_SpawnClashSparks_8010C554((q->head[0].vx + sg[0].vx) / 2, (q->head[0].vy + sg[0].vy) / 2, (q->head[0].vz + sg[0].vz) / 2, &u);
+                            Boxing_SpawnLightImpactParticles_8010C554((q->head[0].vx + sg[0].vx) / 2, (q->head[0].vy + sg[0].vy) / 2, (q->head[0].vz + sg[0].vz) / 2, &u);
                         } else {
                             Boxing_SpawnHitSparks_8010C88C((q->head[0].vx + sg[0].vx) / 2, (q->head[0].vy + sg[0].vy) / 2, (q->head[0].vz + sg[0].vz) / 2, n, &u);
                         }

@@ -10,7 +10,7 @@ extern void ZakoAI_Type4F_Explode_8013E994(Zako *);
 extern void ZakoAI_Type4F_SpawnTrailEffect_8013E7D8(Zako *);
 extern void ZakoAI_Type4F_KnockBack_8013EB8C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern s32 ZakoAI_Type4F_KillIfThrowerGone_8013EBE8(Zako *, Zako *);
+extern s32 ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(Zako *, Zako *);
 extern void ZakoAI_Type4F_PlaceAtThrower_8013E934(Zako *, Zako *);
 extern void ZakoAI_Type4F_Bounce_8013E82C(Zako *);
 extern s32 rcos(s32);
@@ -48,7 +48,7 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
         }
         break;
     case 1:
-        if (ZakoAI_Type4F_KillIfThrowerGone_8013EBE8(z, thrower) == 0) {
+        if (ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(z, thrower) == 0) {
             if (z->countdown != 0) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934(z, thrower);
                 count = z->countdown - 1;

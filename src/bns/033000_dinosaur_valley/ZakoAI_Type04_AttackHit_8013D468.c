@@ -4,7 +4,7 @@
 
 extern Player D_800EC2A0_player;
 
-extern void ZakoAI_Type04_AddHitSphereRaised_8013D208(Zako *, s32);
+extern void ZakoAI_Type04_AddHitSphereLowered_8013D208(Zako *, s32);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -16,7 +16,7 @@ void ZakoAI_Type04_AttackHit_8013D468(Zako *z) {
 
     base = z->animTable[z->anim * 2];
     if ((s32) z->animFrame < (s32) (base + 0x2C)) {
-        ZakoAI_Type04_AddHitSphereRaised_8013D208(z, 300);
+        ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 300);
         return;
     }
     if (z->animFrame == base + 0x2D) {

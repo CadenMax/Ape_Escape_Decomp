@@ -26,7 +26,7 @@ extern void Mem_Sfree_8008C144(void *);
 extern void VSyncCallback(s32);
 extern void SetGeomScreen(s32);
 extern void Cutscene_RestoreTextClut_8013AAE0(void);
-extern void Cutscene_SaveVram_8013BAF0(s32);
+extern void Cutscene_SaveRestoreVram_8013BAF0(s32);
 extern void DrawSync(s32);
 
 void Cutscene_EndScene_80136A38(s32 arg0) {
@@ -69,6 +69,6 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     p->backColour = D_8013C508_savedBackColor;
     p->fogColour = D_8013C50C_savedFogColor;
     Cutscene_RestoreTextClut_8013AAE0();
-    Cutscene_SaveVram_8013BAF0(1);
+    Cutscene_SaveRestoreVram_8013BAF0(1);
     DrawSync(0);
 }

@@ -15,7 +15,7 @@ extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
 extern s32 Cutscene_GetObject_80139950(s32);
-extern void Cutscene_CopyBoneMatrices_80139888(void *, s32);
+extern void Cutscene_ComposeBoneMatrices_80139888(void *, s32);
 extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
 
 void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
@@ -24,7 +24,7 @@ void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
     obj = Cutscene_GetObject_80139950(cmd->object);
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = args;
-    Cutscene_CopyBoneMatrices_80139888(args, obj);
+    Cutscene_ComposeBoneMatrices_80139888(args, obj);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 2;

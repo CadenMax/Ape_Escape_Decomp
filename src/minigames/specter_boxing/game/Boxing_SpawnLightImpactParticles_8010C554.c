@@ -68,7 +68,7 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
     return p;
 }
 
-void Boxing_SpawnClashSparks_8010C554(s16 x, s16 y, s16 z) {
+void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z) {
     SVECTOR v;
     s16 r;
     Part *p;

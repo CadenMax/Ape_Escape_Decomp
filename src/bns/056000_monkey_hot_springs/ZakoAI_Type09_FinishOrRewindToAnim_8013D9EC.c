@@ -6,7 +6,7 @@ typedef struct {
     u16 end;                            // Zako.animTable entry: last frame
 } Range;
 
-void ZakoAI_Type09_BlendToAnim_8013D9EC(Zako *z, s32 nextAnim) {
+void ZakoAI_Type09_FinishOrRewindToAnim_8013D9EC(Zako *z, s32 nextAnim) {
     s32 len = ((Range *)z->animTable)[z->anim].end - ((Range *)z->animTable)[z->anim].start;
     s32 cur = z->animFrame;
     s32 elapsed = cur - ((Range *)z->animTable)[z->anim].start;

@@ -18,7 +18,7 @@ typedef struct Actor {
 extern Game D_800EC410_game;
 extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 
-s32 Gimmick_CamZonesOffUpdate_8013DEB4(Actor *p) {
+s32 Gimmick_CamZonesPersistentUpdate_8013DEB4(Actor *p) {
     UnkB *e;
 
     switch (p->state) {

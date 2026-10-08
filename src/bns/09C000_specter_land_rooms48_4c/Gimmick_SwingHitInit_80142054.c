@@ -14,7 +14,7 @@ typedef struct {
 extern RoomModel *D_800B4E24_roomModels;
 extern void RotMatrixZYX(SVECTOR *, void *);
 
-int Gimmick_SwingPushInit_80142054(Task *task)
+int Gimmick_SwingHitInit_80142054(Task *task)
 {
     SVECTOR rotation;
 

@@ -6,7 +6,7 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void ZakoAI_Type67_InitSize_8013D000(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void ZakoAI_Type67_Split_8013D2DC(Zako *);
-extern void ZakoAI_Type67_UpdateViewRadius_8013D378(Zako *);
+extern void ZakoAI_Type67_UpdateHeight_8013D378(Zako *);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s16, s32, s16, s16);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
 extern void Zako_Wander_80055DE0(Zako *, s32, s32);
@@ -37,7 +37,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
         entity->flags.w &= 0xFFEFFFFF;
     }
 
-    ZakoAI_Type67_UpdateViewRadius_8013D378(entity);
+    ZakoAI_Type67_UpdateHeight_8013D378(entity);
 
     switch (entity->state) {
     case 1:

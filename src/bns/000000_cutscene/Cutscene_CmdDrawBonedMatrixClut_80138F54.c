@@ -11,7 +11,7 @@ typedef struct UnkArg80138F54 {
 
 extern s32 Cutscene_GetObject_80139950(s32);
 extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
-extern void Cutscene_CopyBoneMatrices_80139888(void *, s32);
+extern void Cutscene_ComposeBoneMatrices_80139888(void *, s32);
 extern void Cutscene_CmdDrawBonedMatrix_8013864C(void);
 extern CutDrawCmd D_8013C5C0_lastDrawCmd;
 extern CutDrawParams D_8013C5C8_drawParams;
@@ -27,7 +27,7 @@ void Cutscene_CmdDrawBonedMatrixClut_80138F54(UnkArg80138F54 *cmd, u16 *packet) 
     obj = Cutscene_GetObject_80139950(cmd->object);
     D_8013C5C0_lastDrawCmd.handler = (void *)Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = bones;
-    Cutscene_CopyBoneMatrices_80139888(bones, obj);
+    Cutscene_ComposeBoneMatrices_80139888(bones, obj);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = *packet << 6;
     D_8013C5C8_drawParams.emitFlags = 2;

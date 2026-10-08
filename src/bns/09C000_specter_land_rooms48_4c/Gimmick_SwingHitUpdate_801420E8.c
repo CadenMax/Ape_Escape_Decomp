@@ -40,7 +40,7 @@ extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
 // A model that swings about Z when Spike comes near and shoves him in Z while he is under it.
-s32 Gimmick_SwingPushUpdate_801420E8(Door *o) {
+s32 Gimmick_SwingHitUpdate_801420E8(Door *o) {
     SVECTOR rot;
     SVECTOR out;
     MATRIX m;

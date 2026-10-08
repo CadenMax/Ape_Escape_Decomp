@@ -16,7 +16,7 @@ extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Arg *);
 extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
-s32 Gimmick_BreakOnTouchUpdate_8013F264(Arg *g) {
+s32 Gimmick_BreakOnHitUpdate_8013F264(Arg *g) {
     RoomObj *obj;
     s16 idx;
 

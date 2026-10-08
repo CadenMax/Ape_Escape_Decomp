@@ -15,7 +15,7 @@ extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void SpecterLand_Boss2_DropItem_8013DA54(void *);
 extern void Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
-extern void SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(Boss2Mortar *, void *, s32, s32);
+extern void SpecterLand_Boss2_AddHitSphereNoAttack_8013D450(Boss2Mortar *, void *, s32, s32);
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 
 void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
@@ -65,7 +65,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
-            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
+            SpecterLand_Boss2_AddHitSphereNoAttack_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         case 3:
             if (--p->timer == 0) {
@@ -77,7 +77,7 @@ void SpecterLand_Boss2_UpdateMortars_8013F198(void) {
             }
             Effect_SpawnFrom_8006974C(0xCB, &p->x, D_80143F00_fxScripts, 0);
             Effect_SpawnFrom_8006974C(0xCC, &p->x, D_80143F00_fxScripts, 0);
-            SpecterLand_Boss2_AddHitSphereNoFlags_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
+            SpecterLand_Boss2_AddHitSphereNoAttack_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         }
         if (p->state != 3) {

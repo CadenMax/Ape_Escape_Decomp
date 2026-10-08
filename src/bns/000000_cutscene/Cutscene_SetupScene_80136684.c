@@ -6,7 +6,7 @@ extern Scene *D_8013C4F4_scene;
 extern s32 D_8013C520_sceneVSyncRate;
 extern s32 D_8013C524_vsyncRate;
 
-extern void Cutscene_SaveVram_8013BAF0(s32);
+extern void Cutscene_SaveRestoreVram_8013BAF0(s32);
 extern void Cutscene_SaveRenderState_801365FC(void);
 extern void Cutscene_ClearWords_8013AB38(void *, s32);
 extern void Mem_Init_8008C0FC(void);
@@ -25,7 +25,7 @@ extern void Cutscene_LoadText_8013A910(void *);
 s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
     u8 temp;
 
-    Cutscene_SaveVram_8013BAF0(0);
+    Cutscene_SaveRestoreVram_8013BAF0(0);
     Cutscene_SaveRenderState_801365FC();
     Cutscene_ClearWords_8013AB38((void *)0x80193000, 0x800);
     Mem_Init_8008C0FC();

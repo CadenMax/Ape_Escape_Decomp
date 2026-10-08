@@ -16,7 +16,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, u16 *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type04_SmashEffect_8013D040(Zako *);
-extern void ZakoAI_Type04_AddHitSphereRaised_8013D208(Zako *, s32);
+extern void ZakoAI_Type04_AddHitSphereLowered_8013D208(Zako *, s32);
 extern void ZakoAI_Type04_AddHitSphere_8013D1B8(Zako *);
 extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -61,7 +61,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
             z->state = 8;
             z->anim = 7;
             z->animFrame = ((SubD *)z->animTable)->anim7Start;
-            ZakoAI_Type04_AddHitSphereRaised_8013D208(z, 0x78);
+            ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 0x78);
             memset(&pos, 0, 8);
             pos.vx = z->posX + (s16) z->dir.vx / 6;
             pos.vy = z->posY - 0x100;
@@ -73,7 +73,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         break;
     default:
         if (z->state == 3) {
-            ZakoAI_Type04_AddHitSphereRaised_8013D208(z, 0x78);
+            ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 0x78);
         } else {
             ZakoAI_Type04_AddHitSphere_8013D1B8(z);
         }

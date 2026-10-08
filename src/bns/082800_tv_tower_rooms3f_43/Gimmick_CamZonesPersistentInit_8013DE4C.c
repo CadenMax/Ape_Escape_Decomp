@@ -20,7 +20,7 @@ extern Game D_800EC410_game;
 
 extern s32 Camera_SetAllZonesPersistent_8004BD2C(s32, Thing *);
 
-s32 Gimmick_CamZonesOffInit_8013DE4C(Thing *g) {
+s32 Gimmick_CamZonesPersistentInit_8013DE4C(Thing *g) {
     s32 slot;
     s32 cond;
     Entry *p;

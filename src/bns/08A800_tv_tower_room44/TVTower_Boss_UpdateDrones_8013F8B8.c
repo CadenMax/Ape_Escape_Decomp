@@ -21,7 +21,7 @@ extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void TVTower_AddAttackShapeFlat_8013D500(TVBossShape **, TVBossDrone *, s32, s16);
+extern void TVTower_AddAttackShapeNoAttack_8013D500(TVBossShape **, TVBossDrone *, s32, s16);
 extern void memset(void *, s32, s32);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern s32 TVTower_DrawActorModel_8013E9C8(TVBossDrone *, VECTOR *, s32, s32);
@@ -183,7 +183,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
         o->cur.vz = o->pos.vz;
         if (o->state == 2) {
             if (ABS(D_800EC2A0_player.posX - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.posZ - o->pos.vz) < 0x200) {
-                TVTower_AddAttackShapeFlat_8013D500(&o->shape, o, 0x50, 0x200);
+                TVTower_AddAttackShapeNoAttack_8013D500(&o->shape, o, 0x50, 0x200);
             }
         }
         if (o->hp == 1 && (o->timer & 3) == 0) {

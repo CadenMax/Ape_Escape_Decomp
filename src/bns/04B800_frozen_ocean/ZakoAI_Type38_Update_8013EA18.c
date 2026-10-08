@@ -20,7 +20,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern void func_80058154(Zako *, s16);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void ZakoAI_Type38_SetViewRadius_8013E970(Zako *);
+extern void ZakoAI_Type38_UpdateHeight_8013E970(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void ZakoAI_Type38_Hop_8013E7CC(Zako *);
 extern void ZakoAI_Type38_Flee_8013E92C(Zako *);
@@ -45,7 +45,7 @@ void ZakoAI_Type38_Update_8013EA18(Zako *z) {
         Obj_Countdown_800558AC(z, RND() >> 9);
         z->flags.w |= 8;
     }
-    ZakoAI_Type38_SetViewRadius_8013E970(z);
+    ZakoAI_Type38_UpdateHeight_8013E970(z);
     func_80058154(z, z->radius);
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~0x100000;

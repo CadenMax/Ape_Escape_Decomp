@@ -18,7 +18,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void TVTower_Boss_DropItem_8013DB04(void *);
-extern void TVTower_AddAttackShapeFlat_8013D500(TVBossMissile *, void *, s32, s32);
+extern void TVTower_AddAttackShapeNoAttack_8013D500(TVBossMissile *, void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, MATRIX *);
@@ -86,7 +86,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             break;
         }
         if (p->pos.active != 0) {
-            TVTower_AddAttackShapeFlat_8013D500(p, owner, 0x50, 0x200);
+            TVTower_AddAttackShapeNoAttack_8013D500(p, owner, 0x50, 0x200);
             if (p->pos.timer & 1) {
                 Effect_Spawn_80069918(5, &D_801442D0_missiles[i].pos);
             }
