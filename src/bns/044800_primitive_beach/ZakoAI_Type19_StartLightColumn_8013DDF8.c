@@ -11,7 +11,7 @@ typedef struct Vec3s {
 extern void *memset(void *dst, s32 val, s32 len);
 extern void Effect_StartLightColumn_8006B37C(Vec3s *arg0);
 
-void ZakoAI_Type19_BurstFx_8013DDF8(Zako *z) {
+void ZakoAI_Type19_StartLightColumn_8013DDF8(Zako *z) {
     Vec3s pos;
     Vec3s tmp;
 
