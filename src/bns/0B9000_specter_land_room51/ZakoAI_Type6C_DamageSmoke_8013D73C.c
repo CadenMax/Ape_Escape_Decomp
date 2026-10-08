@@ -6,7 +6,7 @@ extern int rcos(int);
 extern int rsin(int);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
 
-void ZakoAI_Type6C_DamageSpark_8013D73C(Zako *actor)
+void ZakoAI_Type6C_DamageSmoke_8013D73C(Zako *actor)
 {
     int angle;
     SVECTOR position;

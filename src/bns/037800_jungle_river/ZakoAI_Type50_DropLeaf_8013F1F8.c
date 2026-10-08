@@ -2,10 +2,10 @@
 #include "zako.h"
 
 extern void memset(void *, int, int);
-extern void ZakoAI_Type4E_SpawnChip_8013DF6C(SVECTOR *, SVECTOR *, s16);
+extern void ZakoAI_Type4E_SpawnLeaf_8013DF6C(SVECTOR *, SVECTOR *, s16);
 extern u16 D_800AE9D0_rand1;
 
-void ZakoAI_Type50_DropChip_8013F1F8(Zako *z, Zako *body) {
+void ZakoAI_Type50_DropLeaf_8013F1F8(Zako *z, Zako *body) {
     SVECTOR pos;
     SVECTOR tmp;
     SVECTOR vel;
@@ -25,6 +25,6 @@ void ZakoAI_Type50_DropChip_8013F1F8(Zako *z, Zako *body) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         vel.vz = ((D_800AE9D0_rand1 >> 8) & 0xF) - 7;
         tmp = vel;
-        ZakoAI_Type4E_SpawnChip_8013DF6C(&pos, &tmp, (s16)body->posY);
+        ZakoAI_Type4E_SpawnLeaf_8013DF6C(&pos, &tmp, (s16)body->posY);
     }
 }

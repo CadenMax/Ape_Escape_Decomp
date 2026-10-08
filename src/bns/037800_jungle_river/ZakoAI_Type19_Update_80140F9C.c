@@ -13,7 +13,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void ZakoAI_Type19_StartLoopSE_80140E9C(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_80140EDC(Zako *);
-extern void ZakoAI_Type19_Burst_80140F20(Zako *);
+extern void ZakoAI_Type19_StartLightColumn_80140F20(Zako *);
 
 // ZAKO type 0x19 (level 4): hidden until a monkey signal (monkeySignal == 1); then bursts out and stays active 300 frames before retracting.
 void ZakoAI_Type19_Update_80140F9C(Zako *p) {
@@ -54,7 +54,7 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
             p->animFrame = ((AnimEntry *)p->animTable)[2].start;
             p->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_80140E9C(p);
-            ZakoAI_Type19_Burst_80140F20(p);
+            ZakoAI_Type19_StartLightColumn_80140F20(p);
         }
         break;
     case 3:

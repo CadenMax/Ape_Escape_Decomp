@@ -4,12 +4,12 @@
 
 extern u16 D_800AE9D0_rand1;
 extern Game D_800EC410_game;
-extern u8 D_801426C0_dustPuffFx[];
+extern u8 D_801426C0_fxSpawnParams[];
 extern u8 D_801426CC_type11DeathChunks[];
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 
-s32 ZakoAI_Type11_SpawnDeathDust_8013D660(Zako *obj, s32 chunks) {
+s32 ZakoAI_Type11_SpawnDeathGlow_8013D660(Zako *obj, s32 chunks) {
     SVECTOR pos;
     s32 i;
     u16 r;
@@ -22,7 +22,7 @@ s32 ZakoAI_Type11_SpawnDeathDust_8013D660(Zako *obj, s32 chunks) {
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;
         pos.vz = (s16)obj->posZ + ((s32)((r >> 8) - 0x80) / 2);
-        Effect_SpawnFrom_8006974C(0xCA, &pos, D_801426C0_dustPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xCA, &pos, D_801426C0_fxSpawnParams, 0);
     }
     if (chunks != 0 && !(D_800EC410_game.frame & 1)) {
         pos.vx = obj->posX;

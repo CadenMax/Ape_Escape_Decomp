@@ -11,7 +11,7 @@ typedef struct {
 } Unk84;
 
 extern Unk12 D_8013FC68_bonePoint2[];
-extern Unk84 D_8013F998_emitterRings[];
+extern Unk84 D_8013F998_footJetFx[];
 
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, Unk84 *, s32, s32, SVECTOR *);
@@ -19,7 +19,7 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, Unk84 *, s32, s32, SVECTOR *);
 void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
     SVECTOR axis;
     SVECTOR pos;
-    Unk84 *ring;
+    Unk84 *jet;
     Unk12 *a;
     Unk12 *b;
     Unk12 *c;
@@ -34,15 +34,15 @@ void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
         axis.vz = c->z - b->z;
         VectorNormalSS(&axis, &axis);
 
-        ring = &D_8013F998_emitterRings[idx];
+        jet = &D_8013F998_footJetFx[idx];
         dx = -((z->dir.vz * 75) >> 11);
         dz = (z->dir.vx * 75) >> 11;
         pos.vx = (a->x + b->x) / 2 + dx;
         pos.vy = (a->y + b->y) / 2;
         pos.vz = (a->z + b->z) / 2 + dz;
-        Effect_SpawnRings_800702E4(&pos, ring, 1, 0, &axis);
+        Effect_SpawnRings_800702E4(&pos, jet, 1, 0, &axis);
         pos.vx = (a->x + b->x) / 2 - dx;
         pos.vz = (a->z + b->z) / 2 - dz;
-        Effect_SpawnRings_800702E4(&pos, ring, 1, 0, &axis);
+        Effect_SpawnRings_800702E4(&pos, jet, 1, 0, &axis);
     }
 }

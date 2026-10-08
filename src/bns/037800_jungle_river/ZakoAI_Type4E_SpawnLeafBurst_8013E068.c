@@ -3,15 +3,15 @@
 typedef struct {
     u8 active;                          // 0 = free slot
     u8 tick;                            // counts up each frame
-    s16 limit;                          // chip dies when y passes this
+    s16 limit;                          // leaf dies when y passes this
     SVECTOR pos;                        // position x, y, z
     s16 vx;                             // x velocity
     s16 vy;                             // y velocity
     s16 vz;                             // z velocity
     s16 unk12;
-    s16 rotX;                           // rotation (rot.vx in DrawChips)
-    s16 rotY;                           // rotation (rot.vy in DrawChips)
-    s16 rotZ;                           // rotation (rot.vz in DrawChips)
+    s16 rotX;                           // rotation (rot.vx in DrawLeaves)
+    s16 rotY;                           // rotation (rot.vy in DrawLeaves)
+    s16 rotZ;                           // rotation (rot.vz in DrawLeaves)
     s16 unk1A;
     s16 drx;                            // per-frame rot.vx step
     s16 dry;                            // per-frame rot.vy step
@@ -20,9 +20,9 @@ typedef struct {
 } Particle;
 
 extern u16 D_800AE9D0_rand1;
-extern Particle D_80142860_type4EChips[];
+extern Particle D_80142860_type4ELeaves[];
 
-void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *pos, s16 limit) {
+void ZakoAI_Type4E_SpawnLeafBurst_8013E068(SVECTOR *pos, s16 limit) {
     Particle *p;
     s32 i;
     s32 count;
@@ -30,7 +30,7 @@ void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *pos, s16 limit) {
 
     count = 20;
     i = 0;
-    p = D_80142860_type4EChips;
+    p = D_80142860_type4ELeaves;
     one = 1;
     for (; i < 0x40; i++, p++) {
         if (p->active == 0) {

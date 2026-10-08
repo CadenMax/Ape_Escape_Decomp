@@ -18,7 +18,7 @@ extern void ZakoAI_Type11_StartDeath_8013D608(Zako *);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s16 rcos(s16);
 extern s16 rsin(s16);
-extern void ZakoAI_Type11_SpawnDeathDust_8013D660(Zako *, s32);
+extern void ZakoAI_Type11_SpawnDeathGlow_8013D660(Zako *, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 
@@ -117,7 +117,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             if (z->countdown < 13) {
                 z->shadowSize -= 10;
             }
-            ZakoAI_Type11_SpawnDeathDust_8013D660(z, z->countdown >= 6);
+            ZakoAI_Type11_SpawnDeathGlow_8013D660(z, z->countdown >= 6);
         } else {
             z->size = 0;
             z->state = 9;

@@ -22,7 +22,7 @@ extern u8 D_80141150_type09SlidePuffFx[];
 
 extern void ZakoAI_Type09_Init_8013DD5C(Zako *);
 extern void func_80058154(Zako *, s16);
-extern void ZakoAI_Type09_FootDust_8013D7AC(Zako *, s32);
+extern void ZakoAI_Type09_MouthPuff_8013D7AC(Zako *, s32);
 extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern s32 Zako_IsSpikeInBoxXZ_80057084(Zako *, s32);
 extern void Sound_FreeLoopSlot_800881F8(s32);
@@ -69,7 +69,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     } else {
         z->turnSpeed = 0x16;
     }
-    ZakoAI_Type09_FootDust_8013D7AC(z, z->attach0);
+    ZakoAI_Type09_MouthPuff_8013D7AC(z, z->attach0);
     switch (z->state) {
     case 1:
         if (z->loopSE == -1) {

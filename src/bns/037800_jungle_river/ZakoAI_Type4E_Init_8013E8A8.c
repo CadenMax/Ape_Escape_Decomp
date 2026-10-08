@@ -9,11 +9,11 @@ extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
-extern void ZakoAI_Type4E_ClearChips_8013DF48(void);
+extern void ZakoAI_Type4E_ClearLeaves_8013DF48(void);
 extern void Zako_AddFrameHook_800575A8(void *);
-extern void ZakoAI_Type4E_DrawChips_8013E1E0(void);
+extern void ZakoAI_Type4E_DrawLeaves_8013E1E0(void);
 
-// Spawns the two type-0x50 parts, sets attach points attach0/attach1 and registers the chip draw hook.
+// Spawns the two type-0x50 parts, sets attach points attach0/attach1 and registers the leaf draw hook.
 void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->shadowSize = 0x15E;
     z->radius = 0x12C;
@@ -40,6 +40,6 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->anim = 4;
     z->animFrame = z->animTable[9] - 1;
     Zako_SetTypeModel_80052058(z, 0x78);
-    ZakoAI_Type4E_ClearChips_8013DF48();
-    Zako_AddFrameHook_800575A8(ZakoAI_Type4E_DrawChips_8013E1E0);
+    ZakoAI_Type4E_ClearLeaves_8013DF48();
+    Zako_AddFrameHook_800575A8(ZakoAI_Type4E_DrawLeaves_8013E1E0);
 }

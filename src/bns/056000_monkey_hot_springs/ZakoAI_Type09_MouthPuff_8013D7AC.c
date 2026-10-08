@@ -6,7 +6,7 @@ extern Game D_800EC410_game;
 extern u16 D_800AE9D2_rand2;
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
-void ZakoAI_Type09_FootDust_8013D7AC(Zako *o, SVECTOR *pos) {
+void ZakoAI_Type09_MouthPuff_8013D7AC(Zako *o, SVECTOR *pos) {
     SVECTOR v;
     s32 n;
     s16 t;

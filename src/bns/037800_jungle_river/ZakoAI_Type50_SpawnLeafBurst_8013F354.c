@@ -3,9 +3,9 @@
 
 extern u16 D_800AE9D0_rand1;
 extern void memset(void *, int, int);
-extern void ZakoAI_Type4E_SpawnChipBurst_8013E068(SVECTOR *, s16);
+extern void ZakoAI_Type4E_SpawnLeafBurst_8013E068(SVECTOR *, s16);
 
-void ZakoAI_Type50_SpawnChipBurst_8013F354(Zako *z, Zako *body) {
+void ZakoAI_Type50_SpawnLeafBurst_8013F354(Zako *z, Zako *body) {
     SVECTOR pos;
     SVECTOR tmp;
 
@@ -17,5 +17,5 @@ void ZakoAI_Type50_SpawnChipBurst_8013F354(Zako *z, Zako *body) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     tmp.vz = ((u16)z->posZ + (D_800AE9D0_rand1 >> 8)) - 0x80;
     pos = tmp;
-    ZakoAI_Type4E_SpawnChipBurst_8013E068(&pos, (s16)body->posY);
+    ZakoAI_Type4E_SpawnLeafBurst_8013E068(&pos, (s16)body->posY);
 }

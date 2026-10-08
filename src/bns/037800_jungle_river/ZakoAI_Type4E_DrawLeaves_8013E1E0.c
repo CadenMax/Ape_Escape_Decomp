@@ -34,7 +34,7 @@ typedef struct {
     SVECTOR rot;
     s16 drx, dry, drz;
     s16 pad22;
-} Chip;
+} Leaf;
 
 typedef struct {
     s32 unk0;
@@ -46,20 +46,20 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern Chip D_80142860_type4EChips[];
-extern SVECTOR D_801426D8_chipQuadVerts[];
-extern SVECTOR D_801426F0_chipQuadVert3;
+extern Leaf D_80142860_type4ELeaves[];
+extern SVECTOR D_801426D8_leafQuadVerts[];
+extern SVECTOR D_801426F0_leafQuadVert3;
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Frame hook: steps the 64 chips in D_80142860_type4EChips (0x24 bytes each: velocity, gravity, spin), deactivates
-// a chip once its y passes its limit, and draws the rest as POLY_FT4.
-void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
+// Frame hook: steps the 64 leaves in D_80142860_type4ELeaves (0x24 bytes each: velocity, gravity, spin), deactivates
+// a leaf once its y passes its limit, and draws the rest as POLY_FT4.
+void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
-    Chip *p;
+    Leaf *p;
     PolyFT4 *prim;
     Tag *ot;
     s32 i;
@@ -69,7 +69,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
     prim = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sp->base = D_800E7980_viewMatrix;
-    for (i = 0, p = D_80142860_type4EChips; i < 64; i++, p++) {
+    for (i = 0, p = D_80142860_type4ELeaves; i < 64; i++, p++) {
         p->tick++;
         p->x += p->vx;
         p->y += p->vy;
@@ -92,7 +92,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         CompMatrix(&sp->base, &m, &sp->out);
         SetRotMatrix(&sp->out);
         SetTransMatrix(&sp->out);
-        gte_ldv3c(D_801426D8_chipQuadVerts);
+        gte_ldv3c(D_801426D8_leafQuadVerts);
         gte_rtpt();
         gte_stsxy3c(&sp->sxy[0]);
         gte_stszotz(&sp->otz);
@@ -110,7 +110,7 @@ void ZakoAI_Type4E_DrawChips_8013E1E0(void) {
         if (sy > 0x120) {
             continue;
         }
-        gte_ldv0(&D_801426F0_chipQuadVert3);
+        gte_ldv0(&D_801426F0_leafQuadVert3);
         gte_rtps();
         gte_stsxy(&sp->sxy[3]);
         prim->tag.len = 9;

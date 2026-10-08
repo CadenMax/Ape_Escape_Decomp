@@ -9,7 +9,7 @@ typedef struct Pos8013E560 {
 } Pos8013E560;
 
 extern Game D_800EC410_game;
-extern u8 D_801426C0_dustPuffFx[];
+extern u8 D_801426C0_fxSpawnParams[];
 
 extern s32 Zako_SeesPlayer_800567D8(void *, s32, s32, s32);
 extern s32 Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
@@ -27,11 +27,11 @@ void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
         pos.y = (u16)z->posY - 0x2C6;
         pos.z = (u16)z->posZ + ((vz * 15) >> 10);
         if (D_800EC410_game.room == 9) {
-            Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_dustPuffFx, 0);
-            Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_dustPuffFx, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_fxSpawnParams, 0);
+            Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_fxSpawnParams, 0);
         } else {
-            Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_dustPuffFx, 0);
-            Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_dustPuffFx, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_fxSpawnParams, 0);
+            Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_fxSpawnParams, 0);
         }
         if (z->loopSE == -1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x7065, 0x1000, &z->posX);

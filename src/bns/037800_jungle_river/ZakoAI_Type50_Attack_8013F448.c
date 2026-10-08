@@ -5,7 +5,7 @@ extern s32 D_80143164_type4EAttackSide;
 
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s16, s32, s32);
 extern void ZakoAI_Type50_Slam_8013EEB8(Zako *);
-extern void ZakoAI_Type50_DropChip_8013F1F8(Zako *, Zako *);
+extern void ZakoAI_Type50_DropLeaf_8013F1F8(Zako *, Zako *);
 
 void ZakoAI_Type50_Attack_8013F448(Zako *z, Zako *body, s32 from, s32 to) {
     s32 frame;
@@ -24,6 +24,6 @@ void ZakoAI_Type50_Attack_8013F448(Zako *z, Zako *body, s32 from, s32 to) {
                 ZakoAI_Type50_Slam_8013EEB8(z);
             }
         }
-        ZakoAI_Type50_DropChip_8013F1F8(z, body);
+        ZakoAI_Type50_DropLeaf_8013F1F8(z, body);
     }
 }
