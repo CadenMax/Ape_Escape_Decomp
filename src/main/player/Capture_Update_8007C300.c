@@ -46,7 +46,7 @@ extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F5234_captureTimer;
 extern s32 D_800F5194[];
 
-extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void Anim_DecodeFrame_80014D90(MainStruct *);
 extern void Model_BuildBoneMats_80015524(MainStruct *, s32);
 extern void Model_ProjectVerts_80016A80(MainStruct *);
@@ -64,7 +64,7 @@ void Capture_Update_8007C300(void) {
 
     base = D_800EC300_playerDir.dir;
     p = (MainStruct *)((u8 *)base - 0x60);
-    Matrix_FromDirUp_80014AA4(base, D_800EC300_playerDir.up, p->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, p->boneMats, 0);
     Anim_DecodeFrame_80014D90(p);
     Model_BuildBoneMats_80015524(p, 3);
     Model_ProjectVerts_80016A80(p);

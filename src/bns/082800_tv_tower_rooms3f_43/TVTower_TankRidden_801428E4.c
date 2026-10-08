@@ -33,7 +33,7 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
@@ -114,9 +114,9 @@ void TVTower_TankRidden_801428E4(void) {
     v.vx = -D_800EC2A0_player.slopeX;
     v.vz = -D_800EC2A0_player.slopeZ;
     VectorNormalSS(&v, &v);
-    v.vx = Math_StepToward_800463C4(D_800EC2A0_player.up.vx, v.vx, 0x40);
-    v.vy = Math_StepToward_800463C4(D_800EC2A0_player.up.vy, v.vy, 0x40);
-    v.vz = Math_StepToward_800463C4(D_800EC2A0_player.up.vz, v.vz, 0x40);
+    v.vx = Math_StepToward_800463C4(D_800EC2A0_player.yAxis.vx, v.vx, 0x40);
+    v.vy = Math_StepToward_800463C4(D_800EC2A0_player.yAxis.vy, v.vy, 0x40);
+    v.vz = Math_StepToward_800463C4(D_800EC2A0_player.yAxis.vz, v.vz, 0x40);
     D_800EC2A0_player.velX += D_800EC2A0_player.accelX;
     D_800EC2A0_player.velY += D_800EC2A0_player.accelY;
     D_800EC2A0_player.velZ += D_800EC2A0_player.accelZ;
@@ -129,9 +129,9 @@ void TVTower_TankRidden_801428E4(void) {
     D_800EC2A0_player.prevVelX = D_800EC2A0_player.moveX;
     D_800EC2A0_player.prevVelZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
-    VectorNormalSS(&v, &D_800EC2A0_player.up);
+    VectorNormalSS(&v, &D_800EC2A0_player.yAxis);
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, tank->boneMats, 0);
+        Matrix_FromDirYAxis_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.yAxis, tank->boneMats, 0);
         tank->posX = D_800EC2A0_player.posX;
         tank->posY = D_800EC2A0_player.posY;
         tank->posZ = D_800EC2A0_player.posZ;

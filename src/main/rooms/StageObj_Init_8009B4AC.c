@@ -45,9 +45,9 @@ void StageObj_Init_8009B4AC(void *data, s32 kind) {
     o->dir.vy = 0;
     o->dir.vx = 0;
     o->dir.vz = 0x1000;
-    o->up.vz = 0;
-    o->up.vx = 0;
-    o->up.vy = 0x1000;
+    o->yAxis.vz = 0;
+    o->yAxis.vx = 0;
+    o->yAxis.vy = 0x1000;
     o->animData = (s32)((u32 *)hdr + (hdr->animOfs + 1));
     o->boneMats = (s32)D_800E9D20_boneMats;
     o->remountDelay = 0;

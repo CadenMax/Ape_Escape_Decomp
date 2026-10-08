@@ -70,9 +70,9 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     dir.y = entrance.dirY;
     dir.z = entrance.dirZ;
     VectorNormalSS(&dir, &dir);
-    D_800EC2A0_player.up.vy = 0x1000;
-    D_800EC2A0_player.up.vx = 0;
-    D_800EC2A0_player.up.vz = 0;
+    D_800EC2A0_player.yAxis.vy = 0x1000;
+    D_800EC2A0_player.yAxis.vx = 0;
+    D_800EC2A0_player.yAxis.vz = 0;
     D_800EC2A0_player.boneMats = (s32)D_800E9D20_boneMats;
     D_800EC2A0_player.dir.vx = dir.x;
     D_800EC2A0_player.dir.vy = dir.y;

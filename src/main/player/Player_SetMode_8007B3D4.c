@@ -210,7 +210,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             e16->roomObj->y = D_800EC2A0_player.posY;
             e16->roomObj->z = D_800EC2A0_player.posZ;
             e16->dir = D_800EC2A0_player.dir;
-            e16->up = D_800EC2A0_player.up;
+            e16->yAxis = D_800EC2A0_player.yAxis;
         }
         e16->remountDelay = 10;
         Player_SetState_80064268(8);

@@ -30,7 +30,7 @@ extern s32 D_800E7DC0_projVerts;
 extern s32 *D_800EC418_gameOt;
 
 extern void Anim_DecodeFrame_80014D90(Player *);
-extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void ScaleMatrixL(UnkB *, Vec3 *);
 extern void Model_BuildBoneMats_80015524(Player *, s32);
 extern void Model_ProjectVerts_80016A80(Player *);
@@ -46,7 +46,7 @@ void Player_DrawWarp_80068A50(void) {
     timer = D_800EC2A0_player.flyWarpTimer;
     if (timer < 8) {
         Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
-        Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, (UnkB *)D_800EC2A0_player.boneMats, 0);
+        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (UnkB *)D_800EC2A0_player.boneMats, 0);
         t = 0x1000 - (timer << 9);
         scale.x = t;
         scale.y = (timer << 11) + 0x1000;

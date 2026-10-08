@@ -8,7 +8,7 @@ extern State D_8013F442_mode;
 extern GalaxyTargets D_8013FC18_enemyTargets;
 
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Model_PoseBones_800157A0(GalaxyBody *, s32);
 extern void Model_ProjectVerts_80016A80(GalaxyBody *);
@@ -52,7 +52,7 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
         }
     }
     it->posZ = 0xA40;
-    Matrix_FromDirUp_80014AA4(&it->dir, &it->up, it->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
     if (D_8013F442_mode.mode != 1) {
         s = ((0x10 - it->hits) << 12) / 3 + 0x1000;
     } else {

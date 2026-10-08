@@ -27,7 +27,7 @@ extern u8 D_800E7DC0_projVerts[];
 extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
 
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, Mat *, s32);
 extern void CompMatrix(Mat *, Mat *, Mat *);
 extern void Model_ProjectRigid_800161E0(UnkEC1D0 *, Mat *, u8 *);
 extern void Model_RainbowColours_8001D4C8(u8 *, s32);
@@ -50,7 +50,7 @@ void RCCar_Draw_80099BC0(void) {
     if (tt == 0) {
         return;
     }
-    Matrix_FromDirUp_80014AA4(&p->dir, &p->up, &m, 0);
+    Matrix_FromDirYAxis_80014AA4(&p->dir, &p->yAxis, &m, 0);
     m.t[0] = p->posX;
     m.t[1] = p->posY;
     m.t[2] = p->posZ;

@@ -72,7 +72,7 @@ typedef struct StageObj {
     u16 unk5C;                  // 0x5C same evidence as unk30
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing direction (sin, 0, cos of the spawn angle; Spike takes it when boarding)
-    SVECTOR up;             // 0x68 up vector ((0, 0x1000, 0) at spawn; Matrix_FromDirUp_80014AA4(dir, up))
+    SVECTOR yAxis;             // 0x68 the model's Y axis ((0, 0x1000, 0) at spawn = world down; Matrix_FromDirYAxis_80014AA4(dir, yAxis))
     RoomObj *roomObj;       // 0x70 &D_800EC410_game.roomObjs[roomObjIdx]: its position follows the object, flags bit 15 while ridden
     s32 roomObjIdx;         // 0x74
     s16 savedX;             // 0x78 restore position: the spawn position; the boat updates it while in water

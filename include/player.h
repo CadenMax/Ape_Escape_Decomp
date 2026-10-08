@@ -34,7 +34,7 @@ typedef struct Player {
     u16 animFrame;          // 0x5C
     u16 state;              // 0x5E Player_SetState (D_800EC2FE_playerState)
     SVECTOR dir;            // 0x60 facing direction
-    SVECTOR up;                 // 0x68 up vector: (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirUp
+    SVECTOR yAxis;                 // 0x68 the model's Y axis, which points from head to feet (world down: y grows down; holding it at (0,-0x1000,0) draws Spike upside down, in-game check 2026-10-08): (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirYAxis
     s32 stateFlags;         // 0x70
     SVECTOR targetDir;          // 0x74 direction dir turns toward (Vec_TurnTowardXZ, 0x155 per step) in turn mode 7 and while climbing; set from the stick by the aim / jump-off actions
     s32 swimPitch;              // 0x7C swim pitch angle: steps by 0x20 toward a target (Player_Update_800607E0): 0x300 while L3 is held, -0x300 with R1/R2 and no left stick, 0 with neither, else leftMag * 6 - 0x300; 0 on entering water. The help text: dive by pushing the left stick in (PAL .bin 0x29FD88 / 0x2A9A0A)

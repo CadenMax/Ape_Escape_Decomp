@@ -11,7 +11,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern void TVTower_TankReset_8014283C(void);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
@@ -59,7 +59,7 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     e->rootTrans[0] = e->posX;
     e->rootTrans[1] = e->posY - 0x80;
     e->rootTrans[2] = e->posZ;
-    Matrix_FromDirUp_80014AA4(&e->dir, &e->up, e->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&e->dir, &e->yAxis, e->boneMats, 0);
     D_800F4BF0_boneAngles[0] = 0;
     D_800F4BF0_boneAngles[1] = 0;
     D_800F4BF0_boneAngles[2] = 0;

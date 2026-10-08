@@ -19,7 +19,7 @@ extern void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(s32 *, u16 *, s32);
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void GalaxyMonkey_TurnToward_8013C514(SVECTOR *, SVECTOR *, s32);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(GalaxyBody *, MATRIX *, u8 *);
 
@@ -58,7 +58,7 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
         sp->scl.vy = 0;
         sp->scl.vz = 0x1000;
     }
-    Matrix_FromDirUp_80014AA4(&sp->rot, &sp->scl, &D_800E9D20_boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&sp->rot, &sp->scl, &D_800E9D20_boneMats, 0);
     D_800E9D20_boneMats.t[0] = actor->posX;
     D_800E9D20_boneMats.t[1] = actor->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;

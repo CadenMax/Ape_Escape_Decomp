@@ -995,32 +995,32 @@ L62CC8:
     v = sc->states[D_800EC2A0_player.state & 0x7F].flags.b[0];
     switch ((u32)v >> 4) {
     case 0:
-        D_800EC2A0_player.up.vz = 0;
-        D_800EC2A0_player.up.vx = 0;
-        D_800EC2A0_player.up.vy = 0x1000;
+        D_800EC2A0_player.yAxis.vz = 0;
+        D_800EC2A0_player.yAxis.vx = 0;
+        D_800EC2A0_player.yAxis.vy = 0x1000;
         break;
     case 1:
         sv10.vx /= 4;
         sv10.vz /= 4;
-        sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
-        sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
+        sv10.vx = (sv10.vx + D_800EC2A0_player.yAxis.vx) >> 1;
+        sv10.vz = (sv10.vz + D_800EC2A0_player.yAxis.vz) >> 1;
+        VectorNormalSS(&sv10, &D_800EC2A0_player.yAxis);
         break;
     case 2:
         sv10.vx /= 2;
         sv10.vz /= 2;
-        sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
-        sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
+        sv10.vx = (sv10.vx + D_800EC2A0_player.yAxis.vx) >> 1;
+        sv10.vz = (sv10.vz + D_800EC2A0_player.yAxis.vz) >> 1;
+        VectorNormalSS(&sv10, &D_800EC2A0_player.yAxis);
         break;
     case 3:
-        sv10.vx = (sv10.vx + D_800EC2A0_player.up.vx) >> 1;
-        sv10.vz = (sv10.vz + D_800EC2A0_player.up.vz) >> 1;
-        VectorNormalSS(&sv10, &D_800EC2A0_player.up);
+        sv10.vx = (sv10.vx + D_800EC2A0_player.yAxis.vx) >> 1;
+        sv10.vz = (sv10.vz + D_800EC2A0_player.yAxis.vz) >> 1;
+        VectorNormalSS(&sv10, &D_800EC2A0_player.yAxis);
         break;
     case 4:
         sv10.vy = 0x1000;
-        D_800EC2A0_player.up.vy = 0x1000;
+        D_800EC2A0_player.yAxis.vy = 0x1000;
         if (D_800EC2A0_player.state == 0x46) {
             sv10.vx = 0;
             sv10.vz = 0;
@@ -1029,26 +1029,26 @@ L62CC8:
             sv10.vz = -(D_800E53E0_pad.rightWorld.vz * D_800E53E0_pad.rightMag) >> 8;
         }
         { u32 dd;
-        v = sv10.vx - (dd = D_800EC2A0_player.up.vx);
+        v = sv10.vx - (dd = D_800EC2A0_player.yAxis.vx);
         if (abs(v) > 0x80) {
             if (v > 0) {
-                D_800EC2A0_player.up.vx = dd + 0x80;
+                D_800EC2A0_player.yAxis.vx = dd + 0x80;
             } else {
-                D_800EC2A0_player.up.vx = dd - 0x80;
+                D_800EC2A0_player.yAxis.vx = dd - 0x80;
             }
         } else {
-            D_800EC2A0_player.up.vx = sv10.vx;
+            D_800EC2A0_player.yAxis.vx = sv10.vx;
         } }
         { u32 dd;
-        v = sv10.vz - (dd = D_800EC2A0_player.up.vz);
+        v = sv10.vz - (dd = D_800EC2A0_player.yAxis.vz);
         if (abs(v) > 0x80) {
             if (v > 0) {
-                D_800EC2A0_player.up.vz = dd + 0x80;
+                D_800EC2A0_player.yAxis.vz = dd + 0x80;
             } else {
-                D_800EC2A0_player.up.vz = dd - 0x80;
+                D_800EC2A0_player.yAxis.vz = dd - 0x80;
             }
         } else {
-            D_800EC2A0_player.up.vz = sv10.vz;
+            D_800EC2A0_player.yAxis.vz = sv10.vz;
         } }
         break;
     }

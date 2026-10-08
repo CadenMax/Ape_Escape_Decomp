@@ -55,7 +55,7 @@ extern s32 Anim_FramePtr_80015260(Player *, s32);
 extern void Anim_BlendFramePtrs_8001528C(Player *, s32, s32, s32);
 extern void Anim_DecodeFrame_80014D90(Player *);
 extern void Matrix_Copy_80015F44(s32, void *);
-extern void Matrix_FromDirUp_80014AA4(void *, void *, s32, s32);
+extern void Matrix_FromDirYAxis_80014AA4(void *, void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern s32 rsin(s32);
 extern void ScaleMatrix(s32, VECTOR *);
@@ -154,10 +154,10 @@ void Player_Draw_80063688(void) {
         case 0x46:
         case 0x47:
         case 0x4C:
-            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.swimDir, &D_800EC2A0_player.up, D_800EC2A0_player.boneMats, 1);
+            Matrix_FromDirYAxis_80014AA4(&D_800EC2A0_player.swimDir, &D_800EC2A0_player.yAxis, D_800EC2A0_player.boneMats, 1);
             break;
         default:
-            Matrix_FromDirUp_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.up, D_800EC2A0_player.boneMats, 0);
+            Matrix_FromDirYAxis_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.yAxis, D_800EC2A0_player.boneMats, 0);
             break;
         }
     }

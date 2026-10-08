@@ -12,8 +12,8 @@ void SpecterFactory_TankReset_801407B4(void) {
     p->posZ = p->roomObj->z = p->savedZ;
     p->roomObj->flags &= 0x7FFF;
     p->dir = p->savedDir;
-    p->up.vy = 0x1000;
-    p->up.vx = 0;
-    p->up.vz = 0;
+    p->yAxis.vy = 0x1000;
+    p->yAxis.vx = 0;
+    p->yAxis.vz = 0;
     p->hp = 6;
 }

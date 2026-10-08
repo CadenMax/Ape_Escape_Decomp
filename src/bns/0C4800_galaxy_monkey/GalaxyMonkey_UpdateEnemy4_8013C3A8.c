@@ -16,7 +16,7 @@ extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, int);
 extern void Matrix_Identity_8004639C(Scratch *);
 extern void RotMatrixX(s32, Scratch *);
 extern void MulMatrix(MATRIX *, Scratch *);
@@ -42,7 +42,7 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     sc->scale.vx = 0;
     sc->scale.vy = 0;
     sc->scale.vz = 0x1000;
-    Matrix_FromDirUp_80014AA4(&sc->rot, &sc->scale, &D_800E9D20_boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&sc->rot, &sc->scale, &D_800E9D20_boneMats, 0);
     Matrix_Identity_8004639C(sc);
     RotMatrixX(D_800EC410_game.frame * 32, sc);
     MulMatrix(&D_800E9D20_boneMats, sc);

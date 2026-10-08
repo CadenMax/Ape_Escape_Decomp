@@ -44,7 +44,7 @@ extern void Camera_TrackFocus_80048DF0(Entity *);
 extern void Camera_ReadDpad_8004925C(Entity *);
 extern u32 D_800E5538_padHeld;
 extern u8 D_800EC300_playerDir[];
-extern void Matrix_FromDirUp_80014AA4(void *, void *, MATRIX *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(void *, void *, MATRIX *, s32);
 extern void ApplyMatrixSV(MATRIX *, MyVec *, MyVec *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -71,7 +71,7 @@ void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
     a->yaw = (a->facing + d) % 0x1000;
     a->swingTimer = 0;
     a->recenterTimer = 0;
-    Matrix_FromDirUp_80014AA4(D_800EC300_playerDir, D_800EC300_playerDir + 8, &mtx, 0);
+    Matrix_FromDirYAxis_80014AA4(D_800EC300_playerDir, D_800EC300_playerDir + 8, &mtx, 0);
     vec.vx = 0;
     vec.vy = 0;
     vec.vz = -a->dist;

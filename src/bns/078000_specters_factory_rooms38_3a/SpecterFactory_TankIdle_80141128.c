@@ -11,7 +11,7 @@ extern u16 D_800AE9D0_rand1;
 
 extern void SpecterFactory_TankReset_801407B4(void);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void Model_BuildBoneMats_80015524(StageObj *, s32);
 extern void Model_ProjectVerts_80016A80(StageObj *);
 extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
@@ -59,7 +59,7 @@ void SpecterFactory_TankIdle_80141128(s32 mode) {
     tank->rootTrans[0] = tank->posX;
     tank->rootTrans[1] = tank->posY - 0x80;
     tank->rootTrans[2] = tank->posZ;
-    Matrix_FromDirUp_80014AA4(&tank->dir, &tank->up, tank->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&tank->dir, &tank->yAxis, tank->boneMats, 0);
     D_800F4BF0_boneAngles[0] = 0;
     D_800F4BF0_boneAngles[1] = 0;
     D_800F4BF0_boneAngles[2] = 0;

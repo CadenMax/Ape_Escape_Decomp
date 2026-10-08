@@ -65,7 +65,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -101,7 +101,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     w->b.vx = -(rot << 16 >> 16);
     w->b.vy = 0x200;
     w->b.vz = -(rot >> 16);
-    Matrix_FromDirUp_80014AA4(&w->a, &w->b, &w->m, 0);
+    Matrix_FromDirYAxis_80014AA4(&w->a, &w->b, &w->m, 0);
     w->m.t[0] = pos[0];
     w->m.t[1] = floorY;
     w->m.t[2] = pos[2];

@@ -99,10 +99,10 @@ void RCCar_Update_80099588(void) {
     y = Ground_GetHeight_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (Scratch99588 *)0x1F8003F0;
-        D_800F5AE0_rcCar.up.vy = 0x200;
-        D_800F5AE0_rcCar.up.vx = -(s16)scr->slopeX;
-        D_800F5AE0_rcCar.up.vz = -(s16)scr->slopeZ;
-        VectorNormalSS(&D_800F5AE0_rcCar.up, &D_800F5AE0_rcCar.up);
+        D_800F5AE0_rcCar.yAxis.vy = 0x200;
+        D_800F5AE0_rcCar.yAxis.vx = -(s16)scr->slopeX;
+        D_800F5AE0_rcCar.yAxis.vz = -(s16)scr->slopeZ;
+        VectorNormalSS(&D_800F5AE0_rcCar.yAxis, &D_800F5AE0_rcCar.yAxis);
         if (scr->colFlags & 1) {
             idx = (scr->colFlags >> 1) & 7;
             if (idx < 4) {

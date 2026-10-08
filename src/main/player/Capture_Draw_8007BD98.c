@@ -32,8 +32,8 @@ typedef struct {
     u8 pad30[0x5C - 0x30];
     u16 animFrame;                      // 0x5C animation frame, wraps between captureAnims->min and max
     u16 animId;                         // 0x5E index into D_800B4E60_captureAnims (monkey.h animId)
-    SVECTOR dir;                        // 0x60 facing direction (first vector of Matrix_FromDirUp)
-    SVECTOR up;                         // 0x68 up vector (second vector of Matrix_FromDirUp, as Player.up)
+    SVECTOR dir;                        // 0x60 facing direction (first vector of Matrix_FromDirYAxis)
+    SVECTOR up;                         // 0x68 up vector (second vector of Matrix_FromDirYAxis, as Player.up)
 } Main;
 
 typedef struct {
@@ -76,7 +76,7 @@ extern void SetTransMatrix(MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, s32 *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void Anim_SampleEntry_80014F10(Main *, Range *);
@@ -157,7 +157,7 @@ void Capture_Draw_8007BD98(void) {
     }
     VectorNormalSS(&d1, &D_800F5170_captureModel.up);
     VectorNormalSS(&d2, &D_800F5170_captureModel.dir);
-    Matrix_FromDirUp_80014AA4(&D_800F5170_captureModel.dir, &D_800F5170_captureModel.up, D_800F5170_captureModel.boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&D_800F5170_captureModel.dir, &D_800F5170_captureModel.up, D_800F5170_captureModel.boneMats, 0);
     if (D_800F5234_captureTimer > 0) {
         if (D_800F5234_captureTimer < 9) {
             k = (D_800F5234_captureTimer << 12) / 9;

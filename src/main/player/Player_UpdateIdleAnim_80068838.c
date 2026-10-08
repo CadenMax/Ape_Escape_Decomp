@@ -63,7 +63,7 @@ extern u8 D_800E7DC0_projVerts[];
 
 extern void Player_CheckTransitions_80064A38(s32);
 extern void Model_Draw_80017CF4(UnkEC410Entry *, s32 *, UnkArg80039E70 *);
-extern void Matrix_FromDirUp_80014AA4(s32 *, s32 *, UnkB *, s32);
+extern void Matrix_FromDirYAxis_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void Model_ProjectVerts_80016A80(Unk6A20 *);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(Unk6A20 *, s32);
@@ -89,7 +89,7 @@ void Player_UpdateIdleAnim_80068838(void) {
     D_800B4E30_idleAnim->posY = D_800EC2A0_player.posY;
     D_800B4E30_idleAnim->posZ = D_800EC2A0_player.posZ;
     D_800B4E30_idleAnim->animFrame = D_800EC2A0_player.animFrame;
-    Matrix_FromDirUp_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.up, D_800B4E30_idleAnim->boneMats, 1);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, D_800B4E30_idleAnim->boneMats, 1);
     Model_PoseBones_800157A0((Unk6A20 *)((u8 *)D_800B4E30_idleAnim + 0x10), 1);
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30_idleAnim + 0x10));
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (s32 *)D_800E7DC0_projVerts,

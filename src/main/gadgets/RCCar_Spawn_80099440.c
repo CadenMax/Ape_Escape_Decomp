@@ -28,7 +28,7 @@ void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
         p->moveY = 0;
         p->moveZ = 0;
         p->dir = D_800EC2A0_player.dir;
-        p->up = D_800EC2A0_player.up;
+        p->yAxis = D_800EC2A0_player.yAxis;
         p->radius = 0x40;
         p->height = 0x40;
         p->contact = 0;

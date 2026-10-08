@@ -13,7 +13,7 @@ extern SVECTOR D_800F4BF0_boneAngles[3];
 extern Game D_800EC410_game;
 extern u8 D_800E7DC0_projVerts[];
 
-extern void Matrix_FromDirUp_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
+extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void Model_BuildBoneMats_80015524(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Thing *);
 extern void Model_Draw_80017CF4(void *, u8 *, Thing *);
@@ -21,7 +21,7 @@ extern void Model_Draw_80017CF4(void *, u8 *, Thing *);
 void GalaxyMonkey_DrawShip_8013AF54(Thing *ship) {
     s32 frame;
 
-    Matrix_FromDirUp_80014AA4(&ship->dir, &ship->up, ship->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&ship->dir, &ship->up, ship->boneMats, 0);
     frame = D_800EC410_game.frame;
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = frame * 8;

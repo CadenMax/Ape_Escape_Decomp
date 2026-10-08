@@ -29,7 +29,7 @@ typedef struct GalaxyAnimRange {
 typedef struct GalaxyBody {
     u32 *model;             // 0x00 model header
     u8 pad04[0x10];
-    MATRIX *boneMats;       // 0x14 MATRIX * per bone (Matrix_FromDirUp_80014AA4 writes the root)
+    MATRIX *boneMats;       // 0x14 MATRIX * per bone (Matrix_FromDirYAxis_80014AA4 writes the root)
     u32 *animData;          // 0x18 animation data
     u8 pad1C[8];
     s32 posX;               // 0x24 position; x -0x540..0x540 and y -0x400..0x400 for a ship
@@ -51,7 +51,7 @@ typedef struct GalaxyBody {
     u8 pad58[4];
     u16 animFrame;          // 0x5C
     u16 anim;               // 0x5E index into ranges
-    SVECTOR dir;            // 0x60 facing direction (Matrix_FromDirUp_80014AA4); types 4 / 5 move by dir.vx / dir.vy >> 8
+    SVECTOR dir;            // 0x60 facing direction (Matrix_FromDirYAxis_80014AA4); types 4 / 5 move by dir.vx / dir.vy >> 8
     SVECTOR up;             // 0x68 up vector; a ship tilts up.vx / up.vy with the stick
     GalaxyAnimRange *ranges; // 0x70 animation range table
 } GalaxyBody;

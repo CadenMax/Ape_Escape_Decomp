@@ -9,7 +9,10 @@ typedef struct UnkB {
 
 extern void VectorNormalSS(void *, SVECTOR *);
 
-void Matrix_FromDirUp_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
+// Builds a rotation matrix from a facing direction (Z column, negated) and a Y-axis vector (Y column); mode
+// 0 re-derives the facing, mode 1 the Y axis, to keep them perpendicular. Was Matrix_FromDirUp: the Y axis
+// points world-DOWN at rest (y grows down) - in game, holding Spike's at (0,-0x1000,0) draws him upside down.
+void Matrix_FromDirYAxis_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
     SVECTOR c;
     SVECTOR b;
     SVECTOR a;

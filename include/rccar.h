@@ -39,7 +39,7 @@ typedef struct RCCar {
     u16 unk5C;                  // 0x5C unused by the car (same evidence as unk00)
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing direction (the player's at spawn, turned by the right stick; alias D_800F5B40_rcCarDir)
-    SVECTOR up;             // 0x68 up vector: the ground normal (-slopeX, 0x200, -slopeZ) normalised
+    SVECTOR yAxis;             // 0x68 the model's Y axis (world down at rest; y grows down): the ground normal (-slopeX, 0x200, -slopeZ) normalised
     s32 active;             // 0x70 1 while the car is out (alias D_800F5B50_rcCarActive)
     u16 prevArea;           // 0x74 last frame's area
     u16 area;               // 0x76 Room_AreaAt_80079858(pos); area kind (>> 12) 1 = water
