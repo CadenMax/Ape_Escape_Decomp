@@ -16,7 +16,7 @@ extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
 extern u8 D_800B1E04_waterRing[];
 
-extern void Effect_SpawnRipple_8006EF68(Vec3h *arg0);
+extern void Effect_SpawnWaterGlow_8006EF68(Vec3h *arg0);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
@@ -32,7 +32,7 @@ void Boat_UpdateSplashes_8006C018(void) {
         mask = ((D_800E53E0_pad.leftMag | D_800E53E0_pad.rightMag) != 0) * 8;
         pos.x = boat->posX - (D_800EC2A0_player.dir.vx / 64);
         pos.z = boat->posZ - (D_800EC2A0_player.dir.vz / 64);
-        Effect_SpawnRipple_8006EF68(&pos);
+        Effect_SpawnWaterGlow_8006EF68(&pos);
         if (!(D_800EC410_game.frame & (mask + 7))) {
             pos.x = boat->posX;
             pos.z = boat->posZ;

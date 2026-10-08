@@ -42,12 +42,13 @@ typedef struct {
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Ring D_800F4F50_ripples[];
+extern Ring D_800F4F50_waterGlows[];
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Draws the D_800F4F50_ripples slots as flat textured quads (what they look like in game is open); the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
-void Effect_DrawRipples_8006EFE8(void) {
+// Draws the D_800F4F50_waterGlows slots as flat textured quads: in game a soft pale patch of light on the water
+// (under the boat; with this stubbed the patch goes and the ring effects stay; in-game check 2026-10-09). Was DrawRipples; the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
+void Effect_DrawWaterGlows_8006EFE8(void) {
     Scr *scr;
     Ring *e;
     PolyFT4 *p;
@@ -65,24 +66,24 @@ void Effect_DrawRipples_8006EFE8(void) {
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
     for (; i >= 0; i--) {
-        if (D_800F4F50_ripples[i].t == 0) {
+        if (D_800F4F50_waterGlows[i].t == 0) {
             continue;
         }
-        t = D_800F4F50_ripples[i].t;
-        D_800F4F50_ripples[i].t = t - 1;
+        t = D_800F4F50_waterGlows[i].t;
+        D_800F4F50_waterGlows[i].t = t - 1;
         r = t * 12 + 0x18;
-        scr->v[0].vx = D_800F4F50_ripples[i].x - r;
-        scr->v[0].vy = D_800F4F50_ripples[i].y;
-        scr->v[0].vz = D_800F4F50_ripples[i].z - r;
-        scr->v[1].vx = D_800F4F50_ripples[i].x + r;
-        scr->v[1].vy = D_800F4F50_ripples[i].y;
-        scr->v[1].vz = D_800F4F50_ripples[i].z - r;
-        scr->v[2].vx = D_800F4F50_ripples[i].x - r;
-        scr->v[2].vy = D_800F4F50_ripples[i].y;
-        scr->v[2].vz = D_800F4F50_ripples[i].z + r;
-        scr->v[3].vx = D_800F4F50_ripples[i].x + r;
-        scr->v[3].vy = D_800F4F50_ripples[i].y;
-        scr->v[3].vz = D_800F4F50_ripples[i].z + r;
+        scr->v[0].vx = D_800F4F50_waterGlows[i].x - r;
+        scr->v[0].vy = D_800F4F50_waterGlows[i].y;
+        scr->v[0].vz = D_800F4F50_waterGlows[i].z - r;
+        scr->v[1].vx = D_800F4F50_waterGlows[i].x + r;
+        scr->v[1].vy = D_800F4F50_waterGlows[i].y;
+        scr->v[1].vz = D_800F4F50_waterGlows[i].z - r;
+        scr->v[2].vx = D_800F4F50_waterGlows[i].x - r;
+        scr->v[2].vy = D_800F4F50_waterGlows[i].y;
+        scr->v[2].vz = D_800F4F50_waterGlows[i].z + r;
+        scr->v[3].vx = D_800F4F50_waterGlows[i].x + r;
+        scr->v[3].vy = D_800F4F50_waterGlows[i].y;
+        scr->v[3].vz = D_800F4F50_waterGlows[i].z + r;
         gte_ldv3c(&scr->v[0]);
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[0]);
@@ -105,7 +106,7 @@ void Effect_DrawRipples_8006EFE8(void) {
             continue;
         }
         {
-        s32 c = D_800F4F50_ripples[i].t;
+        s32 c = D_800F4F50_waterGlows[i].t;
         p->tag.len = 9;
         p->c0 = (c << 20) | ((c * 3) << 10) | (c << 3) | 0x2E000000;
         }

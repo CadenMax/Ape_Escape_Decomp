@@ -27,7 +27,7 @@ extern s32 SquareRoot0(s32);
 
 extern s32 Gimmick_FallingFloorMonkeyOn_80141034(RoomObj *);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
-extern void Effect_SpawnRipple_8006EF68(RoomObj *);
+extern void Effect_SpawnWaterGlow_8006EF68(RoomObj *);
 extern void Effect_SpawnRings_800702E4(RoomObj *, void *, s32, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern u8 D_800B1E04_waterRing[];
@@ -61,7 +61,7 @@ s32 Gimmick_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
             ctrl->fallOffset = 0;
             if (ctrl->unk10 != 0) {
                 Effect_Spawn_80069918(0x100, o);
-                Effect_SpawnRipple_8006EF68(o);
+                Effect_SpawnWaterGlow_8006EF68(o);
                 Effect_SpawnRings_800702E4(o, D_800B1E04_waterRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x72);
             }

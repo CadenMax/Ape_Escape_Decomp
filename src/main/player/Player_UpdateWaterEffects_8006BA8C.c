@@ -35,7 +35,7 @@ extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SplashOut_8006B9B0(void);
-extern void Effect_SpawnRipple_8006EF68(void *);
+extern void Effect_SpawnWaterGlow_8006EF68(void *);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
 // Per-frame water effects: tracks entering a water zone (area >> 12 == 1; splash 0x101 + SE 0x9D on a fast fall), Player_SplashOut, droplets 0x11, surface ripples/rings at waterY and wake 0x14 while moving.
@@ -114,7 +114,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                 ringTmp.vy = D_800EC2A0_player.waterY;
                 ringTmp.vz = D_800EC2A0_player.posZ;
                 ringPos = ringTmp;
-                Effect_SpawnRipple_8006EF68(&ringPos);
+                Effect_SpawnWaterGlow_8006EF68(&ringPos);
                 rnd = D_800AE9D0_rand1 * 5 + 1;
                 D_800AE9D0_rand1 = rnd;
                 if (((rnd >> 8) & 3) == 0) {

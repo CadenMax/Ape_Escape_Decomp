@@ -49,7 +49,10 @@ extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
-s32 Bumper_Init_80093820(Obj *o) {
+// Was Bumper_Init. In game (in-game check 2026-10-09) the paired update (func_80093868 below) carries Spike
+// along through its box at about twice walking speed with the stick released (in the stub run he stops), so
+// the object pushes, it does not bounce him back.
+s32 PushBox_Init_80093820(Obj *o) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[o->roomObj];

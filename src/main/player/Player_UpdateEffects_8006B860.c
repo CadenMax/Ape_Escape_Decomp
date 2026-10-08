@@ -6,6 +6,6 @@ void Player_UpdateEffects_8006B860(void) {
     if (Game_PlayerInControl_8005DCA8() != 0) {
         Player_UpdateWaterEffects_8006BA8C();
         Player_UpdateHurtEffect_8006C394();
-        Effect_DrawRipples_8006EFE8();
+        Effect_DrawWaterGlows_8006EFE8();
     }
 }
