@@ -19,7 +19,7 @@ typedef struct Ctrl {
 
 extern Game D_800EC410_game;
 extern s16 D_800EC2F8_playerFloorObj;
-extern void *D_80142320_liftLoopSE;
+extern void *D_80142320_platformLoopSE;
 
 extern void Gimmick_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 extern void Gimmick_StartLinked_8014173C(s32, s32);
@@ -29,7 +29,7 @@ extern void Sound_StopSE_80088144(s32, void *);
 extern void Sound_SetSEPosVolume_80087C0C(s32, void *, s32, RoomObj *);
 
 // Two-way path platform: each new step by Spike (D_800EC2F8_playerFloorObj = player.unk58) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
-s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
+s32 Gimmick_RidePlatformUpdate_80141494(Ctrl *e) {
     s16 idx;
     RoomObj *obj;
 
@@ -48,7 +48,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
             if (e->linked >= 0) {
                 Gimmick_StartLinked_8014173C(e->linked, 1);
             }
-            D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
+            D_80142320_platformLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
             e->riderLatch = 0;
         }
@@ -64,9 +64,9 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
                 Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
             e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
-            Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
+            Sound_StopSE_80088144(0xB3, D_80142320_platformLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
         }
         break;
     case 2:
@@ -80,7 +80,7 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
             if (e->linked >= 0) {
                 Gimmick_StartLinked_8014173C(e->linked, 3);
             }
-            D_80142320_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
+            D_80142320_platformLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
             e->riderLatch = 0;
         }
@@ -96,9 +96,9 @@ s32 Gimmick_RideLiftUpdate_80141494(Ctrl *e) {
                 Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
             e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
-            Sound_StopSE_80088144(0xB3, D_80142320_liftLoopSE);
+            Sound_StopSE_80088144(0xB3, D_80142320_platformLoopSE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_liftLoopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
         }
         break;
     }
