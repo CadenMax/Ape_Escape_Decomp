@@ -21,7 +21,7 @@ typedef struct CardIcon {
 typedef struct CardHeader {
     u8 magic[2];            // 0x00 'S' 'C'
     u8 iconFlag;            // 0x02 0x11 = one icon frame
-    u8 blocks;              // 0x03 blocks used (1; 3 in Card_BuildProtoHeader_80010A10)
+    u8 blocks;              // 0x03 blocks used (1; 3 in Card_BuildKidzHeader_80010A10)
     u8 title[0x40];         // 0x04 SJIS title (D_800A39D8_cardTitle, "Ape Escape")
     u8 reserved44[12];      // 0x44 zeroed
     u16 mcIconCount;        // 0x50 PocketStation MC icon count (1)
