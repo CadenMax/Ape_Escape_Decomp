@@ -8,9 +8,9 @@ typedef struct Ctl {
     s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
-    s16 watchEntry;                     // spawn entry whose count the lift's level follows (-1 = none, count 0)
+    s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
     s16 threshold;                      // count at which the level stops (clamped to it) and holds for holdFrames; Init writes it into the watched entry's unk6
-    s16 holdFrames;                     // frames the lift holds at threshold (loaded into holdTimer)
+    s16 holdFrames;                     // frames the platform holds at threshold (loaded into holdTimer)
     s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it, :47)
     s16 levelStepY;                     // y offset per level: y = baseY + levelStepY * level (added to y, which grows down; sign not shown)
     s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest); y = baseY + levelStepY * level
@@ -25,8 +25,8 @@ extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
 extern RoomModel *D_800B4E24_roomModels;
 
-// A lift whose height follows another entry's count: y = baseY + levelStepY * level, level capped at threshold, held holdFrames frames, then decays by decayStep per frame.
-s32 Gimmick_CountLiftUpdate_80140D60(Ctl *e) {
+// A platform whose height (up or down, by the sign of levelStepY) follows another entry's count: y = baseY + levelStepY * level, level capped at threshold, held holdFrames frames, then decays by decayStep per frame.
+s32 Gimmick_CountMoveUpdate_80140D60(Ctl *e) {
     RoomObj *obj;
     SpawnEntry *pb;
     s32 count;

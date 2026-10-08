@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-int Gimmick_CountLiftInit_80140CDC(Task *task)
+int Gimmick_CountMoveInit_80140CDC(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x = object->x;

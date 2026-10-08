@@ -26,7 +26,7 @@ typedef struct Ctrl {
     s16 state;
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 angle;                          // bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-    s16 initY;                          // the model's posY at init; SpinBar never reads it (Gimmick_CountLiftUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+    s16 initY;                          // the model's posY at init; SpinBar never reads it (Gimmick_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
     s16 speed;                          // angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
     s16 model;                          // index into D_800B4E24_roomModels (the bar's model); < 0 = no update
     s16 hitRadius;                      // hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius

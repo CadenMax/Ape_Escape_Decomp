@@ -21,7 +21,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type36_FireShot_8013F878(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void ZakoAI_Type36_WeakPointSphere_8013F790(Zako *);
+extern void ZakoAI_Type36_PushSphere_8013F790(Zako *);
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
@@ -95,5 +95,5 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         }
         break;
     }
-    ZakoAI_Type36_WeakPointSphere_8013F790(obj);
+    ZakoAI_Type36_PushSphere_8013F790(obj);
 }

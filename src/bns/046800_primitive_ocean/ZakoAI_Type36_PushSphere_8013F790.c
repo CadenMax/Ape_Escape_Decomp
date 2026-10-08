@@ -4,7 +4,7 @@
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 
-void ZakoAI_Type36_WeakPointSphere_8013F790(Zako *z) {
+void ZakoAI_Type36_PushSphere_8013F790(Zako *z) {
     u8 cooldown;
 
     if (z->state == 3) {

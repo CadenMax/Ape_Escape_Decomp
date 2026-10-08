@@ -8,25 +8,25 @@ typedef struct Ctrl {
     s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
-    s16 watchEntry;                     // spawn entry whose count the lift's level follows (-1 = none, count 0)
+    s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
     s16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
-    s16 holdFrames;                     // frames the lift holds at threshold (loaded into holdTimer)
+    s16 holdFrames;                     // frames the platform holds at threshold (loaded into holdTimer)
     s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it)
     s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; sign not shown)
     s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
     s16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-    s16 carryEntry;                     // spawn entry whose model moves with the lift (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; probably the SpinBar entry (Gimmick_SpinBarInit stores model posY in unk8, model in unkC), room data not checked
+    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; probably the SpinBar entry (Gimmick_SpinBarInit stores model posY in unk8, model in unkC), room data not checked
 } Ctrl;
 
 extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
-extern s16 D_80141B3C_countLiftSe;
+extern s16 D_80141B3C_countMoveSe;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
-s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
+s32 Gimmick_CountMoveUpdate_801400C4(Ctrl *p) {
     RoomObj *sp;
     SpawnEntry *ep;
     s32 val;
@@ -81,14 +81,14 @@ s32 Gimmick_CountLiftUpdate_801400C4(Ctrl *p) {
     }
 
     if (p->level > 0) {
-        if (D_80141B3C_countLiftSe < 0) {
-            D_80141B3C_countLiftSe = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (D_80141B3C_countMoveSe < 0) {
+            D_80141B3C_countMoveSe = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C_countLiftSe, 0x2000, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C_countMoveSe, 0x2000, sp);
         }
-    } else if (D_80141B3C_countLiftSe >= 0) {
-        Sound_StopSE_80088144(0x7F, D_80141B3C_countLiftSe);
-        D_80141B3C_countLiftSe = -1;
+    } else if (D_80141B3C_countMoveSe >= 0) {
+        Sound_StopSE_80088144(0x7F, D_80141B3C_countMoveSe);
+        D_80141B3C_countMoveSe = -1;
     }
 
     sp->y = p->restY + p->levelStepY * p->level;
