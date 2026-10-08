@@ -3,7 +3,7 @@
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 
 void ZakoAI_Type09_SelectModel_8013D904(Zako *e) {
     s32 anim;
@@ -20,7 +20,7 @@ void ZakoAI_Type09_SelectModel_8013D904(Zako *e) {
     }
 
     if (anim != e->unkDD) {
-        Zako_LoadModel_80052058(e, anim);
+        Zako_SetTypeModel_80052058(e, anim);
         e->unkDD = anim;
     }
 }

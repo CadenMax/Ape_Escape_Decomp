@@ -24,7 +24,7 @@ extern s32 D_8013F8B0_type16ShotCount;
 extern Thing *D_8013F8B4_type16Shots;
 extern Obj D_8013F8B8_type16ShotModel;
 
-extern void Zako_LoadModel_80052058(Obj *, int);
+extern void Zako_SetTypeModel_80052058(Obj *, int);
 extern void Zako_LoadAnims_800520C8(Obj *, int);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void ZakoAI_Type16_UpdateShots_8013DAFC(void);
@@ -43,7 +43,7 @@ void ZakoAI_Type16_InitShots_8013D77C(void) {
         D_8013F8B4_type16Shots[i].unk11 = 0;
         D_8013F8B4_type16Shots[i].owner = -1;
     }
-    Zako_LoadModel_80052058(&D_8013F8B8_type16ShotModel, 0x6D);
+    Zako_SetTypeModel_80052058(&D_8013F8B8_type16ShotModel, 0x6D);
     Zako_LoadAnims_800520C8(&D_8013F8B8_type16ShotModel, 0x6D);
     D_8013F8B8_type16ShotModel.animFrame = 0;
     D_8013F8B8_type16ShotModel.unk66 = 3;

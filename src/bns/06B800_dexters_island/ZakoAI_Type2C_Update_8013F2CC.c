@@ -5,7 +5,7 @@ typedef struct Anim {
 } Anim;
 extern s32 D_80143898_childrenCleared,D_8014389C_childrenAway;
 extern u16 D_800AE9D0_rand1;
-extern void ZakoAI_Type2C_Init_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),ZakoAI_Type2C_RandomizeFacing_8013F010(Zako*),Zako_LoadModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),ZakoAI_Type2C_SinkEffects_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),Gimmick_Signal_8005B8A0(s32,s32,s32),ZakoAI_Type2C_UpdateBody_8013ECF8(Zako*),ZakoAI_Type2C_RemoveBodyOnDeath_8013F138(Zako*);
+extern void ZakoAI_Type2C_Init_8013F1D0(Zako*),Zako_TurnToPlayer_8005698C(Zako*),Obj_PlaySE_80055424(Zako*,s32),ZakoAI_Type2C_RandomizeFacing_8013F010(Zako*),Zako_SetTypeModel_80052058(Zako*,s32),Zako_ClampAnimFrame_800570F4(Zako*,s32),ZakoAI_Type2C_SinkEffects_8013EB6C(Zako*),Zako_Kill_80051EB8(Zako*,s32),Gimmick_Signal_8005B8A0(s32,s32,s32),ZakoAI_Type2C_UpdateBody_8013ECF8(Zako*),ZakoAI_Type2C_RemoveBodyOnDeath_8013F138(Zako*);
 extern s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako*),Obj_Countdown_800558AC(Zako*,s32),Player_WithinXZ_80057114(s32,s32,s32);
 // Shared by types 0x2C and 0x70. The four type-0x70 children of Type 0x71 drop in from above once their parent has risen away. Each hit knocks one back up, and when all four are knocked away (D_8014389C_childrenAway back to 4) D_80143898_childrenCleared brings the parent down. Type 0x2C is a stand-alone variant with life 0xC that signals gimmick entry 2 when it dies.
 void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
@@ -87,7 +87,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
     case 8:
         a->hitFlash=1;
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
-            Zako_LoadModel_80052058(a,0xA6);
+            Zako_SetTypeModel_80052058(a,0xA6);
             a->state=9;
             Obj_PlaySE_80055424(a,0x3B);
             Obj_Countdown_800558AC(a,40);

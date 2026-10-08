@@ -6,7 +6,7 @@ extern Player D_800EC2A0_player;
 
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 
 void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
     s32 angle;
@@ -32,6 +32,6 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
             self->animFrame = self->animTable[6];
         }
         self->turnSpeed = 0x16;
-        Zako_LoadModel_80052058(self, 0x52);
+        Zako_SetTypeModel_80052058(self, 0x52);
     }
 }

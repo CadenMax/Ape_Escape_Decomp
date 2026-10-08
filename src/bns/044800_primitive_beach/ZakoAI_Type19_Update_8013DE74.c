@@ -8,7 +8,7 @@ typedef struct {
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_EnableCollision_80051DEC(Zako *);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void func_80058154(Zako *, s32);
 extern void ZakoAI_Type19_StartLoopSE_8013DD74(Zako *);
@@ -28,7 +28,7 @@ void ZakoAI_Type19_Update_8013DE74(Zako *z) {
         z->flags.w &= ~0x1000;
         z->animFrame = ((AnimEntry *)z->animTable)->start;
         Zako_DisableCollision_80051E54(z);
-        Zako_LoadModel_80052058(z, 0x84);
+        Zako_SetTypeModel_80052058(z, 0x84);
         z->scaleX = 0;
         z->flags.w |= 8;
     }
@@ -37,7 +37,7 @@ void ZakoAI_Type19_Update_8013DE74(Zako *z) {
         z->anim = 1;
         z->animFrame = ((AnimEntry *)z->animTable)[1].start;
         Zako_EnableCollision_80051DEC(z);
-        Zako_LoadModel_80052058(z, 0x84);
+        Zako_SetTypeModel_80052058(z, 0x84);
         Obj_PlaySE_80055424(z, 0x5C);
     }
     z->monkeySignal = 0;
@@ -72,7 +72,7 @@ void ZakoAI_Type19_Update_8013DE74(Zako *z) {
             z->state = 1;
             z->anim = 0;
             z->animFrame = ((AnimEntry *)z->animTable)->start;
-            Zako_LoadModel_80052058(z, 0x19);
+            Zako_SetTypeModel_80052058(z, 0x19);
             Zako_DisableCollision_80051E54(z);
         }
         break;

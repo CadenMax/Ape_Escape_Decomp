@@ -7,13 +7,13 @@ typedef struct Unk8013D088 {
     u16 anim2Start;                     // animTable[2].start
 } Unk8013D088;
 
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_SetAnimSet_80052154(Zako *, s32);
 
 void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
     s32 type;
 
-    Zako_LoadModel_80052058(z, 0x69);
+    Zako_SetTypeModel_80052058(z, 0x69);
     Zako_SetAnimSet_80052154(z, 0x69);
     type = z->type;
     z->turnSpeed = 0x5B;

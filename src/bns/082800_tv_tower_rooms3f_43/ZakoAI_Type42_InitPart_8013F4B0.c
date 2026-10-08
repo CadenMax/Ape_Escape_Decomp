@@ -18,11 +18,11 @@ typedef struct UnkD80144690 {
     u8 unk6A[6];
 } UnkD80144690;
 
-extern void Zako_LoadModel_80052058(UnkD80144690 *, s32);
+extern void Zako_SetTypeModel_80052058(UnkD80144690 *, s32);
 extern void Zako_LoadAnims_800520C8(UnkD80144690 *, s32);
 
 void ZakoAI_Type42_InitPart_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
-    Zako_LoadModel_80052058(part, model);
+    Zako_SetTypeModel_80052058(part, model);
     Zako_LoadAnims_800520C8(part, model);
     part->animFrame = 0;
     *(s16 *)&part->dir.b[6] = 3;

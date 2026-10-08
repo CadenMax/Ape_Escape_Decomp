@@ -10,7 +10,7 @@ typedef struct AnimEntry {
 extern Zako D_800E6A20_zako[];
 extern Player D_800EC2A0_player;
 
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
@@ -37,7 +37,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         actor->state = 1;
         actor->anim = 0;
         actor->animFrame = ((AnimEntry *)actor->animTable)->start;
-        Zako_LoadModel_80052058(actor, 0xB2);
+        Zako_SetTypeModel_80052058(actor, 0xB2);
         actor->posX = other->posX;
         actor->posZ = other->posZ;
         actor->posY = other->posY - 0x96;
@@ -67,7 +67,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
             actor->flags.w |= 0x10000;
             actor->animFrame = frame;
             Obj_Countdown_800558AC(actor, 0x14, frame);
-            Zako_LoadModel_80052058(actor, 0xB0);
+            Zako_SetTypeModel_80052058(actor, 0xB0);
         }
         break;
     case 4:
@@ -95,13 +95,13 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         switch ((u8) phase) {
         case 0:
             actor->size = 0xA;
-            Zako_LoadModel_80052058(actor, 0xB0);
+            Zako_SetTypeModel_80052058(actor, 0xB0);
             break;
         case 1:
-            Zako_LoadModel_80052058(actor, 0xB1);
+            Zako_SetTypeModel_80052058(actor, 0xB1);
             break;
         case 2:
-            Zako_LoadModel_80052058(actor, 0xB2);
+            Zako_SetTypeModel_80052058(actor, 0xB2);
             break;
         case 3:
             Zako_Kill_80051EB8(actor, 0);

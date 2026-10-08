@@ -16,7 +16,7 @@ extern s32 ZakoAI_Type42_CheckValidHit_8013E864(void);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 
 s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
@@ -53,7 +53,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
                 e->anim = 1;
                 e->flags.w = (e->flags.w & 0xFF3FFFFF) | 0x400000;
                 e->animFrame = ((Sub88 *)e->animTable)->anim1Start;
-                Zako_LoadModel_80052058(e, 0x8D);
+                Zako_SetTypeModel_80052058(e, 0x8D);
             }
             Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.posX - e->posX), (s16)(D_800EC2A0_player.posZ - e->posZ), 0, 0x1000);
             return 1;

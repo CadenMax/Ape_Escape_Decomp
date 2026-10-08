@@ -24,7 +24,7 @@ typedef struct RideSndLoop {
 // include/zakoshots.h ZakoType57Debris (bns.062800) stores scale at 0x86 and writes posY-0x32 to
 // 0x84, but has no floor bounce, so 0x84 is never read.
 typedef struct ZakoDebris {
-    u8 pad00[0x14];         // 0x00 model header (Zako_LoadModel_80052058)
+    u8 pad00[0x14];         // 0x00 model header (Zako_SetTypeModel_80052058)
     void *boneMats;         // 0x14 the matrix UpdateDebris rotates (func_80030FC0) and scales (func_80030E80); Zako's boneMats offset
     u8 pad18[0xC];
     s32 posX;               // 0x24 position (passed to Obj_IsOffscreen_80051430 as &posX)

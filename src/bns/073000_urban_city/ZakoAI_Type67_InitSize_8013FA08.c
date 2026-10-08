@@ -9,13 +9,13 @@ typedef struct SubB {
     u16 anim2Start;                     // animTable[2].start
 } SubB;
 
-extern void Zako_LoadModel_80052058(Zako *, int);
+extern void Zako_SetTypeModel_80052058(Zako *, int);
 extern void Zako_SetAnimSet_80052154(Zako *, int);
 
 void ZakoAI_Type67_InitSize_8013FA08(Zako *z) {
     int type;
 
-    Zako_LoadModel_80052058(z, 0x69);
+    Zako_SetTypeModel_80052058(z, 0x69);
     Zako_SetAnimSet_80052154(z, 0x69);
     type = z->type;
     z->turnSpeed = 0x5B;

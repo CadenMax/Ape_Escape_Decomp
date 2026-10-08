@@ -13,7 +13,7 @@ extern Unk8013E688 *Collision_GetShape_800721D0(int);
 extern void Effect_Hit_8006B42C(u16 *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_TakeDamage_800525C0(Zako *, Unk8013E688 *);
-extern void Zako_LoadModel_80052058(Zako *, int);
+extern void Zako_SetTypeModel_80052058(Zako *, int);
 
 void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
     u16 pos[3];
@@ -32,7 +32,7 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
             z->state = 6;
             z->anim = 4;
             z->animFrame = z->animTable[8];
-            Zako_LoadModel_80052058(z, 0x78);
+            Zako_SetTypeModel_80052058(z, 0x78);
             Obj_PlaySE_80055424(z, 0xB8);
         } else {
             Obj_PlaySE_80055424(z, 0xB6);

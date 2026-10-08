@@ -14,7 +14,7 @@ extern s32 D_80140D44_rearmTimer;
 extern void Zako_TakeHit_80052600(Zako *);
 extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type56_SpawnType39_8013E83C(Zako *);
 extern void ZakoAI_Type56_Remove_8013E88C(Zako *);
 extern void ZakoAI_Type56_StartWindup_8013E7C8(Zako *);
@@ -45,10 +45,10 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
             obj->prevAnim = 4;
         }
         D_80140D40_hittable = 0;
-        Zako_LoadModel_80052058(obj, 0xA5);
+        Zako_SetTypeModel_80052058(obj, 0xA5);
     } else if ((obj->flags.w >> 20) & 1) {
         obj->flags.w &= 0xFFEFFFFF;
-        Zako_LoadModel_80052058(obj, 0x56);
+        Zako_SetTypeModel_80052058(obj, 0x56);
         if (obj->life == 0) {
             ZakoAI_Type56_SpawnType39_8013E83C(obj);
             ZakoAI_Type56_Remove_8013E88C(obj);

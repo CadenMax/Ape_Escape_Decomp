@@ -41,7 +41,7 @@ extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void TrickCastle_AddFx_8013D54C(s32, s32, s32, s32, s32);
 extern void ZakoAI_Type1E_FlickerModel_80140554(Zako *);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type1E_Attack_801403FC(Zako *);
 extern void ZakoAI_Type1E_StartChase_8014006C(Zako *);
 extern void ZakoAI_Type1E_HandSparks_801403C0(Zako *);
@@ -142,7 +142,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             }
             ZakoAI_Type1E_FlickerModel_80140554(z);
         } else if (z->animFrame == ((Entry *) z->animTable)[z->anim].start + 0x30) {
-            Zako_LoadModel_80052058(z, 0x1E);
+            Zako_SetTypeModel_80052058(z, 0x1E);
         }
         ZakoAI_Type1E_Attack_801403FC(z);
         if (ZakoAI_Type1E_CheckHit_80140244(z) == 0) {
@@ -215,7 +215,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             D_80145D20_type1EPhase = 0;
             if (D_80145D24_type1EPowerTimer != 0) {
                 D_80145D24_type1EPowerTimer = 0;
-                Zako_LoadModel_80052058(z, 0x1E);
+                Zako_SetTypeModel_80052058(z, 0x1E);
             }
         }
         break;

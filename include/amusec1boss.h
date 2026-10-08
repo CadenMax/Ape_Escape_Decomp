@@ -18,7 +18,7 @@ typedef struct Type56AnimRange {
 // once type 0x56 is below 13 life. D_80140CF8_nextSatellite is the next one to launch.
 // The first 0x70 bytes follow the zako header (include/zako.h); the names match.
 typedef struct Type56Satellite {
-    s32 model;              // 0x00 model header (Zako_LoadModel_80052058)
+    s32 model;              // 0x00 model header (Zako_SetTypeModel_80052058)
     u8 pad04[0xC];
     u8 *verts;              // 0x10 vertex array (SatelliteTrail spawns its effects at vertex 0x5E)
     s32 boneMats;           // 0x14 MATRIX * per bone

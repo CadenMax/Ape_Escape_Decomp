@@ -34,7 +34,7 @@ extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Zako_SetForwardVel_80056220(Zako *, s32);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type39_StopLoopSE_8013F490(Zako *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -107,7 +107,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             z->velZ /= -2;
             z->turnLeft = 0;
             Zako_ShakeCamera_800553EC(z, 1);
-            Zako_LoadModel_80052058(z, 0x39);
+            Zako_SetTypeModel_80052058(z, 0x39);
             Obj_PlaySE_80055424(z, 0xB2);
             ZakoAI_Type39_StopLoopSE_8013F490(z);
             D_80140D50_regroupFlag = 1;

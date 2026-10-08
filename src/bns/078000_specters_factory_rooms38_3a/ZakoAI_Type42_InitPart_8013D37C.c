@@ -24,12 +24,12 @@ typedef struct UnkDst {
     } dir;                              // 0x60 facing, copied from the zako's dir
 } UnkDst;
 
-extern void Zako_LoadModel_80052058(UnkDst *, s32);
+extern void Zako_SetTypeModel_80052058(UnkDst *, s32);
 extern void Zako_LoadAnims_800520C8(UnkDst *, s32);
 
 void ZakoAI_Type42_InitPart_8013D37C(Zako *src, UnkDst *dst, s32 id)
 {
-    Zako_LoadModel_80052058(dst, id);
+    Zako_SetTypeModel_80052058(dst, id);
     Zako_LoadAnims_800520C8(dst, id);
     dst->animFrame = 0;
     dst->dir.h.h6 = 3;

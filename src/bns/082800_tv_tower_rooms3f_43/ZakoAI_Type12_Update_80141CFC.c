@@ -16,7 +16,7 @@ extern Game D_800EC410_game;
 extern s32 D_80144850_type12HeightGate;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 ZakoAI_Type12_ShouldChase_80141840(Zako *, s32);
 extern void ZakoAI_Type12_StartChase_801419F0(Zako *);
 extern void ZakoAI_Type12_ReturnHome_80141C1C(Zako *);
@@ -38,7 +38,7 @@ void ZakoAI_Type12_Update_80141CFC(Zako *z) {
         z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;
         z->animFrame = ((Entry *)z->animTable)[0].start;
         z->animFrame = (((Entry *)z->animTable)[z->anim].end * (RND() >> 8)) / 255;
-        Zako_LoadModel_80052058(z, 0xA9);
+        Zako_SetTypeModel_80052058(z, 0xA9);
         Obj_Countdown_800558AC(z, (RND() >> 9) + 0x40);
         z->flags.w |= 8;
     }

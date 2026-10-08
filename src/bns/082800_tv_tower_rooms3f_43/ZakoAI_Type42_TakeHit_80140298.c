@@ -16,7 +16,7 @@ extern void *memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, Vec3u *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 
 s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
@@ -56,7 +56,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
                 self->anim = 1;
                 self->flags.w = (self->flags.w & 0xFF3FFFFF) | 0x400000;
                 self->animFrame = self->animTable[2];
-                Zako_LoadModel_80052058(self, 0x8D);
+                Zako_SetTypeModel_80052058(self, 0x8D);
             }
             Obj_TurnToward_8005687C(self, D_800EC2A0_player.posX - self->posX, D_800EC2A0_player.posZ - self->posZ, 0, 0x1000);
             return 1;

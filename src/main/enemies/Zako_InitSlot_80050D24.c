@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void Zako_SetAnimSet_80052154(Zako *, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Collision_Set_80071EA4(s32, void *, void *);
 extern void Target_Add_8007CDE8(void *);
 
@@ -21,7 +21,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->homeZ = z->posZ;
     z->homeY = z->posY;
     Zako_SetAnimSet_80052154(z, type);
-    Zako_LoadModel_80052058(z, type);
+    Zako_SetTypeModel_80052058(z, type);
     z->dir.pad = 3;
     t = z->type;
     if (t != 0xAD && t != 0x18 && t != 0x30 && t != 0x3B && t != 0x70 && t != 0x8E && t != 0x69 &&

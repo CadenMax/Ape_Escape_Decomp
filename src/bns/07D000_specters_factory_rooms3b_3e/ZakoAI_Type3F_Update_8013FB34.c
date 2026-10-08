@@ -40,7 +40,7 @@ extern void ZakoAI_Type3F_StartLoopSE_8013E884(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void ZakoAI_Type3F_StopLoopSE_8013E8C4(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
 extern void ZakoAI_Type3F_LandFX_8013E908(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
@@ -284,7 +284,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         }
         break;
     case 20:
-        Zako_LoadModel_80052058(a, 0x3F);
+        Zako_SetTypeModel_80052058(a, 0x3F);
         ZakoAI_Type3F_StartJump_8013EB94(a, 5);
         a->state = 6;
         a->contact = 0;

@@ -8,7 +8,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s32, s32, s32);
 extern void ZakoAI_Type1E_FlickerModel_80140554(Zako *);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
 void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
@@ -38,7 +38,7 @@ void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
                 return;
             }
         }
-        Zako_LoadModel_80052058(z, 0x1E);
+        Zako_SetTypeModel_80052058(z, 0x1E);
         Obj_Countdown_800558AC(z, 0x78);
     }
 }

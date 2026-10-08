@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void Zako_LoadModel_80052058(Zako *arg0, s32 arg1);
+extern void Zako_SetTypeModel_80052058(Zako *arg0, s32 arg1);
 
 void ZakoAI_Type3F_KnockbackBlink_8013F010(Zako *z) {
     u8 timer;
@@ -17,5 +17,5 @@ void ZakoAI_Type3F_KnockbackBlink_8013F010(Zako *z) {
     } else {
         model = 0x3F;
     }
-    Zako_LoadModel_80052058(z, model);
+    Zako_SetTypeModel_80052058(z, model);
 }

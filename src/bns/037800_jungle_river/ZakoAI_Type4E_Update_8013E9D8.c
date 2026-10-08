@@ -19,7 +19,7 @@ extern void ZakoAI_Type4E_Init_8013E8A8(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type4E_Blow_8013E560(Zako *);
 extern s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *);
@@ -62,7 +62,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             z->state = 2;
             z->anim = 0;
             z->animFrame = ((Entry *)z->animTable)[0].start;
-            Zako_LoadModel_80052058(z, 0x4E);
+            Zako_SetTypeModel_80052058(z, 0x4E);
             z->monkeySignal = 0;
         }
         break;

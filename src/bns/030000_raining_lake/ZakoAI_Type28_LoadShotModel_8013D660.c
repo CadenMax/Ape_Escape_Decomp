@@ -4,11 +4,11 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern void Zako_LoadModel_80052058(u8 *a, s32 b);
+extern void Zako_SetTypeModel_80052058(u8 *a, s32 b);
 extern void Zako_LoadAnims_800520C8(u8 *a, s32 b);
 
 void ZakoAI_Type28_LoadShotModel_8013D660(s32 src, u8 *model, s32 modelId) {
-    Zako_LoadModel_80052058(model, modelId);
+    Zako_SetTypeModel_80052058(model, modelId);
     Zako_LoadAnims_800520C8(model, modelId);
     *(s16 *)(model + 0x5C) = 0;
     *(s16 *)(model + 0x66) = 3;

@@ -18,11 +18,11 @@ typedef struct Unk8013F2EC {
     Unk60 dir;                          // 0x60 Zako.dir (SVECTOR facing)
 } Unk8013F2EC;
 
-extern void Zako_LoadModel_80052058(Unk8013F2EC *, void *);
+extern void Zako_SetTypeModel_80052058(Unk8013F2EC *, void *);
 extern void Zako_LoadAnims_800520C8(Unk8013F2EC *, void *);
 
 void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, Unk8013F2EC *dst, void *asset) {
-    Zako_LoadModel_80052058(dst, asset);
+    Zako_SetTypeModel_80052058(dst, asset);
     Zako_LoadAnims_800520C8(dst, asset);
     dst->animFrame = 0;
     dst->dir.unk6 = 3;

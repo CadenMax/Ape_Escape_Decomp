@@ -27,7 +27,7 @@ extern void Zako_WalkSnap_80055480(Zako *);
 extern void ZakoAI_Type16_StepSE_8013E004(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern void Zako_LoadModel_80052058(Zako *, s32);
+extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_SetAnimSet_80052154(Zako *, s32);
 
 // Burrowing thrower. It pops out of the ground next to Spike, throws three shots that reach his height in 20 frames, runs away and digs back in. A non-lethal hit flips it out of the ground (model 0x6E) for 60 frames before it burrows again.
@@ -230,7 +230,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 1;
             Obj_Countdown_800558AC(z, 0x3C);
-            Zako_LoadModel_80052058(z, 0x16);
+            Zako_SetTypeModel_80052058(z, 0x16);
             Zako_SetAnimSet_80052154(z, 0x16);
             z->rotX = 0;
             z->flags.w &= ~0xC00000;
