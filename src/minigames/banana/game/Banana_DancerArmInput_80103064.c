@@ -60,7 +60,7 @@ typedef struct {
 
 #define E(o, i) ((Ent *)((u8 *)(o) + (i) * 11))
 
-extern u8 D_80118CD0_armTurning[4];
+extern u8 D_80118CD0_armMoved[4];
 extern u8 D_80118CD4_armStill[4];
 extern s8 D_80118CD8_armShakeTimer[4];
 
@@ -147,11 +147,11 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
             o->ent[idx].dir2 = dir;
             o->ent[idx].flag = 0;
         }
-        D_80118CD0_armTurning[idx] = 0;
+        D_80118CD0_armMoved[idx] = 0;
         o->ent[idx].dir = dir;
         break;
     case 4:
-        D_80118CD0_armTurning[idx] = 1;
+        D_80118CD0_armMoved[idx] = 1;
         if (dir != o->ent[idx].dir && mag > 0x1000) {
             u8 prev, next;
 
@@ -223,7 +223,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *snd, s32 idx, s32 x, s32 y, s3
                 SETUV(&o->prims[0][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
                 SETUV(&o->prims[1][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
             } else {
-                if (D_80118CD0_armTurning[idx]) {
+                if (D_80118CD0_armMoved[idx]) {
                     Banana_PadMotorPulse_80101818(snd, 0, 0, 1);
                 }
                 if (--e->timer < 0) {

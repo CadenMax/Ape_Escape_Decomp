@@ -7,7 +7,7 @@ typedef struct {
 } P;
 
 extern s16 D_80135E08_deadzoneInner;
-extern s16 D_80135E0A_deadzoneOuter;
+extern s16 D_80135E0A_stickRange;
 extern s16 D_8012E354_sinTable[];
 extern s32 D_80169030_deadzoneScale[];
 extern P D_80169238_deadzoneRing[];
@@ -27,7 +27,7 @@ void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
         b = 0x400;
     }
     D_80135E08_deadzoneInner = a;
-    D_80135E0A_deadzoneOuter = b;
+    D_80135E0A_stickRange = b;
     for (i = 0; i < 0x81; i++) {
         q = (D_8012E354_sinTable[i] << 7) / D_8012E354_sinTable[(i - 0x100) & 0x3FF];
         w = dist2d(q, 0x80);

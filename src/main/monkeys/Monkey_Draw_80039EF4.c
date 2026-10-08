@@ -73,7 +73,7 @@ void Monkey_Draw_80039EF4(void) {
             Monkey_UpdateLamp_80039C58();
             a = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey,
-                          D_800B4DC8_curMonkey->lampTex + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
+                          D_800B4DC8_curMonkey->lampClut + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
         if (D_800EC410_game.room == 0x46) {
             Monkey_DrawAttached_80039E70(&D_800F4770_monkeyAttachModel8);

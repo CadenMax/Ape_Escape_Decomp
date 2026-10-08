@@ -19,7 +19,7 @@ typedef struct {
 } Pos;
 
 extern Ent *D_800B2190_collisionProbes;
-extern u8 *D_800B21A0_collisionNear;
+extern u8 *D_800B21A0_collisionSkip;
 extern Game D_800EC410_game;
 extern Obj *Ground_FindNode_8004F708(Ent *);
 extern void Collision_OffsetProbes_8007343C(s32, s32);
@@ -82,15 +82,15 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, Pos *pos) {
         }
     }
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
-        D_800B21A0_collisionNear[i] = 0;
+        D_800B21A0_collisionSkip[i] = 0;
         if (D_800EC410_game.roomObjs[i].flags & 0x8000) {
-            D_800B21A0_collisionNear[i] = 1;
+            D_800B21A0_collisionSkip[i] = 1;
         } else if (D_800EC410_game.roomObjs[i].kind != 14) {
             if (ownerType == 1 && D_800EC410_game.roomObjs[i].kind == 1) {
                 D_800EC410_game.roomObjs[i].unk32 = -1;
             }
             if (Collision_BoxOutOfRange_80073B00(&D_800EC410_game.roomObjs[i], pos)) {
-                D_800B21A0_collisionNear[i] = 1;
+                D_800B21A0_collisionSkip[i] = 1;
             }
         }
     }

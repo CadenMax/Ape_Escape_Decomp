@@ -12,7 +12,7 @@ extern s16 D_80140378_racerCount;
 extern s16 D_801403B4_rankChangeTimer;
 extern s16 D_80140346_curLap;
 extern s16 D_801403B8_lapCount;
-extern P2 D_80140384_lapTimer;
+extern P2 D_80140384_lastLapTime;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_80179D38_rankOrder[];
 extern SkiRacer D_80141E30_racers[];
@@ -152,7 +152,7 @@ void Ski_UpdateRanking_80104280(void) {
             }
         }
     }
-    D_80142B18_lapTimes[D_80140346_curLap] = D_80140384_lapTimer;
+    D_80142B18_lapTimes[D_80140346_curLap] = D_80140384_lastLapTime;
     if (D_801403F8_raceFlags & 4) {
         D_80140428_lapFlash[D_80140346_curLap] = 0x100;
         D_801403F8_raceFlags &= ~4;

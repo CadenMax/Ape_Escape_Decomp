@@ -57,7 +57,7 @@ typedef struct {
     s16 yb[4];
 } Work;
 
-extern s32 D_801403FC_skyBuf;
+extern s32 D_801403FC_terrainPrimBufs;
 extern s32 *D_80140354_hubMenuPack;
 extern u16 D_801403F8_raceFlags;
 extern s16 D_80140380_player1Char;
@@ -222,9 +222,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         count = 5;
         ofs = 7;
     }
-    if (D_801403FC_skyBuf != 0) {
-        Ski_Free_8011F0D4(D_801403FC_skyBuf);
-        D_801403FC_skyBuf = 0;
+    if (D_801403FC_terrainPrimBufs != 0) {
+        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        D_801403FC_terrainPrimBufs = 0;
     }
     for (i = (*D_80140354_hubMenuPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_80140354_hubMenuPack + D_80140354_hubMenuPack[i]);

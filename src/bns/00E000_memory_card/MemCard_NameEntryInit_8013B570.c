@@ -8,8 +8,8 @@ extern s16 D_8013C5CE_pageBase;
 extern s16 D_8013C5D0_pageSize;
 extern s16 D_8013C5D2_pageColumns;
 extern s16 D_8013C5D4_savedFileListMode;
-extern s16 D_8013C560_nameTabs[];
-extern s16 D_8013C5F0_buttonFlash[];
+extern s16 D_8013C560_nameLabelShown[];
+extern s16 D_8013C5F0_buttonPressTimers[];
 extern u8 D_8013C5E0_name[];
 extern u16 D_8013AF78_fileListMode;
 extern CardFile D_800E1940_cardFile;
@@ -26,9 +26,9 @@ s32 MemCard_NameEntryInit_8013B570(void) {
     D_8013C5CC_charPage = 4;
     D_8013C5D2_pageColumns = 0xB;
     D_8013C5D0_pageSize = 0x2C;
-    D_8013C560_nameTabs[2] = 1;
-    D_8013C560_nameTabs[3] = -1;
-    D_8013C560_nameTabs[4] = -1;
+    D_8013C560_nameLabelShown[2] = 1;
+    D_8013C560_nameLabelShown[3] = -1;
+    D_8013C560_nameLabelShown[4] = -1;
     D_8013C5D4_savedFileListMode = D_8013AF78_fileListMode;
     if (D_800E1940_cardFile.slot[D_800E3940_card.slot].name[0] == 0) {
         p = MemCard_GetDefaultName_8013FD74();
@@ -42,7 +42,7 @@ s32 MemCard_NameEntryInit_8013B570(void) {
         }
     }
     for (i = 4; i >= 0; i--) {
-        D_8013C5F0_buttonFlash[i] = 0;
+        D_8013C5F0_buttonPressTimers[i] = 0;
     }
     return 0;
 }

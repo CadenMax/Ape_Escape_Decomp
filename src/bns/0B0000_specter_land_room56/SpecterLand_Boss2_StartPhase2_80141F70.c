@@ -25,7 +25,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     a->collFlags = -0x4000;
     a->radius = 0x100;
     a->height = 0x100;
-    a->attack = 0;
+    a->hitWord = 0;
     a = &D_80144978_core;
     SpecterLand_Boss2_BindPartModel_8013D000(7, a, &a->animTable);
     a->maxHp = 3;
@@ -51,7 +51,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     s->animTable = a->animTable;
     s->state = 0;
     SpecterLand_Boss2_SetAnim_801406F8(0);
-    s->shake = 0;
+    s->recoil = 0;
     s->hitTimer = 0;
     s->timer = 0x5A;
     s->flashTimer = 0;

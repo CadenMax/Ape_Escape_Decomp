@@ -58,7 +58,7 @@ extern s32 D_80140358_camX;
 extern s32 D_80140360_camZ;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
-extern u8 *D_801403FC_skyBuf;
+extern u8 *D_801403FC_terrainPrimBufs;
 extern s16 D_80140460_modelPrimWords;
 extern u8 *D_80140464_modelPrimCursor;
 extern s16 D_80140410_viewWidth;
@@ -67,7 +67,7 @@ extern s16 D_80140414_geomOffsetY;
 extern Panel D_80177F00_skyPanels[];
 extern MATRIX D_80142C08_viewMatrix;
 extern u16 D_80140530_terrainBlockAvg[32][32];
-extern u8 D_80173E00_modelPrimBufs[];
+extern u8 D_80173E00_cellShapePrimBufs[];
 
 extern s16 Ski_Atan2_8011DD7C(s32, s32);
 extern void AddPrim(u8 *, void *);
@@ -267,21 +267,21 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140398_terrainPrimIdx = 0x1520;
         D_80140460_modelPrimWords = 0;
-        pp = D_801403FC_skyBuf;
+        pp = D_801403FC_terrainPrimBufs;
         if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
         D_80140388_terrainPrims = (u32 *)pp;
-        D_80140464_modelPrimCursor = &D_80173E00_modelPrimBufs[D_801403D0_bufIdx << 13];
+        D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
     } else {
         D_80140398_terrainPrimIdx = 0xA90;
         D_80140460_modelPrimWords = 0x400;
-        pp = D_801403FC_skyBuf;
+        pp = D_801403FC_terrainPrimBufs;
         if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
         D_80140388_terrainPrims = (u32 *)pp;
-        D_80140464_modelPrimCursor = &D_80173E00_modelPrimBufs[D_801403D0_bufIdx << 13];
+        D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
         if (view) {
             D_80140388_terrainPrims = (u32 *)(pp + 0x2A40);
             D_80140464_modelPrimCursor = D_80140464_modelPrimCursor + 0x1000;

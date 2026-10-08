@@ -117,7 +117,7 @@ extern u16 D_8014040C_options;
 extern s16 D_80140438_frameCount;
 extern s32 D_801403C0_models;
 extern s32 D_80140440_courseData;
-extern s32 D_801403FC_skyBuf;
+extern s32 D_801403FC_terrainPrimBufs;
 extern s16 D_8014043A_course;
 extern s16 D_80140508_loadedCourse;
 extern s16 D_801403A0_player2Char;
@@ -134,7 +134,7 @@ extern s32 *D_80140510_skfix;
 extern s32 *D_8014043C_sndTables;
 extern s16 D_8014037A_bgmBank;
 extern s16 D_80140370_seBank;
-extern s32 D_80140348_ot2Alloc;
+extern s32 D_80140348_replayOt2Buf;
 extern s16 D_80140344_textTpage;
 extern u16 D_80140366_textClut;
 
@@ -251,7 +251,7 @@ s32 Ski_Main_801200C0(void) {
     D_80140438_frameCount = 0;
     D_801403C0_models = 0;
     D_80140440_courseData = 0;
-    D_801403FC_skyBuf = 0;
+    D_801403FC_terrainPrimBufs = 0;
     D_80140354_hubMenuPack = 0;
     D_8014038C_courseSelectPack = 0;
     D_8014037C_charSelectPack = 0;
@@ -356,7 +356,7 @@ s32 Ski_Main_801200C0(void) {
     Snd_SetBankSEVolume_80133E20(D_80140370_seBank, 0x7F);
     Ski_ApplySoundMode_8011F464();
     Ski_ResetBGM_8011F4E4();
-    if ((D_80140348_ot2Alloc = Ski_Alloc_8011F054(0xB000)) == 0) {
+    if ((D_80140348_replayOt2Buf = Ski_Alloc_8011F054(0xB000)) == 0) {
         Ski_Fatal_8011F598();
     }
     D_80140344_textTpage = GetTPage(0, 0, 0x140, 0);

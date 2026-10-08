@@ -91,7 +91,7 @@ extern void DrawSync(s32);
 extern u16 D_801403F8_raceFlags;
 extern u16 D_80140350_raceSeed;
 extern u16 D_801403BE_sessionSeed;
-extern u8 *D_80140348_ot2Alloc;
+extern u8 *D_80140348_replayOt2Buf;
 extern u8 *D_80140418_ot2Bufs;
 extern u8 *D_8014041C_ot2Buf1;
 extern s16 D_80140378_racerCount;
@@ -121,10 +121,10 @@ extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
 extern Pair8 D_80179C28_padAct[];
 extern u8 D_80142C28_otBufs[];
-extern s16 D_80139AB4_rivalOrderHard[];
-extern s16 D_80139A94_rivalOrder[][5];
-extern s16 D_80139AA8_rivalOrder2[];
-extern s16 D_80179D48_racerRivalOrder[];
+extern s16 D_80139AB4_rivalTypesUnlocked[];
+extern s16 D_80139A94_rivalTypes[][5];
+extern s16 D_80139AA8_rivalTypesAttract[];
+extern s16 D_80179D48_racerCpuTypes[];
 extern u16 D_80139BF0_menuActions[][6];
 extern s16 D_80139C74_menuStartCursor[];
 extern s16 D_80179BD0_padBufs[][17];
@@ -185,8 +185,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         D_801403BE_sessionSeed = D_80140350_raceSeed = Ski_Rand_8011EF80();
         break;
     }
-    D_80140418_ot2Bufs = D_80140348_ot2Alloc;
-    D_8014041C_ot2Buf1 = D_80140348_ot2Alloc + 0x1100;
+    D_80140418_ot2Bufs = D_80140348_replayOt2Buf;
+    D_8014041C_ot2Buf1 = D_80140348_replayOt2Buf + 0x1100;
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140378_racerCount = 5;
         SetDefDispEnv(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
@@ -269,22 +269,22 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     switch (D_801403F8_raceFlags & 0x70) {
     case 0x40:
         if (D_8014040C_options & 0x4000) {
-            src = D_80139AB4_rivalOrderHard;
+            src = D_80139AB4_rivalTypesUnlocked;
         } else {
-            src = D_80139A94_rivalOrder[D_8014043A_course];
+            src = D_80139A94_rivalTypes[D_8014043A_course];
         }
         for (i = 0; i < 5; i++) {
-            D_80179D48_racerRivalOrder[i] = src[i];
+            D_80179D48_racerCpuTypes[i] = src[i];
         }
         break;
     case 0x20:
         if (D_8014040C_options & 0x4000) {
-            src = D_80139AB4_rivalOrderHard;
+            src = D_80139AB4_rivalTypesUnlocked;
         } else {
-            src = D_80139AA8_rivalOrder2;
+            src = D_80139AA8_rivalTypesAttract;
         }
         for (i = 0; i < 5; i++) {
-            D_80179D48_racerRivalOrder[i] = src[i];
+            D_80179D48_racerCpuTypes[i] = src[i];
         }
         break;
     case 0x10:

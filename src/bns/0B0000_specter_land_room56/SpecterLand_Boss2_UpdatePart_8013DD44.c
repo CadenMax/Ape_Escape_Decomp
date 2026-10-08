@@ -27,16 +27,16 @@ void SpecterLand_Boss2_UpdatePart_8013DD44(Boss2Part *self) {
     UnkMtx *m;
     u8 *base;
 
-    if (D_80144BE8_bossCtl.shake != 0) {
-        if (D_80144BE8_bossCtl.shakeAxis == 0) {
-            self->posZ -= D_80144BE8_bossCtl.shake;
+    if (D_80144BE8_bossCtl.recoil != 0) {
+        if (D_80144BE8_bossCtl.recoilAxis == 0) {
+            self->posZ -= D_80144BE8_bossCtl.recoil;
         } else {
-            self->posY -= D_80144BE8_bossCtl.shake;
+            self->posY -= D_80144BE8_bossCtl.recoil;
         }
-        D_80144BE8_bossCtl.shake += D_80144BE8_bossCtl.shakeVel;
-        D_80144BE8_bossCtl.shakeVel += 8;
-        if (D_80144BE8_bossCtl.shake > 0) {
-            D_80144BE8_bossCtl.shake = 0;
+        D_80144BE8_bossCtl.recoil += D_80144BE8_bossCtl.recoilVel;
+        D_80144BE8_bossCtl.recoilVel += 8;
+        if (D_80144BE8_bossCtl.recoil > 0) {
+            D_80144BE8_bossCtl.recoil = 0;
         }
     }
 

@@ -18,11 +18,11 @@ extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
 extern TextCursor D_8013B9D8_textCursor;
 extern u8 D_8013B2B0_introScriptDefault[];
-extern u8 D_8013B2EC_introScriptJungle[];
+extern u8 D_8013B2EC_introScriptKind2[];
 extern u8 D_8013B328_introScriptKind4[];
 extern u8 D_8013B364_introScriptKind5[];
 extern u8 D_8013B3A0_introScriptKind7[];
-extern u8 D_8013B3DC_introScriptCity[];
+extern u8 D_8013B3DC_introScriptKind10[];
 extern u8 D_8013B450_introScriptPark[];
 extern Unk8013AF04 D_8013AF04_introLoadList;
 extern s32 D_8013AEE0_state;
@@ -71,7 +71,7 @@ s32 Briefing_Intro_80136A1C(void) {
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
     case 2:
         n = 2;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B2EC_introScriptJungle;
+        D_8013B9D8_textCursor.pc = (u16 *)D_8013B2EC_introScriptKind2;
         break;
     case 4:
         n = 4;
@@ -87,7 +87,7 @@ s32 Briefing_Intro_80136A1C(void) {
         break;
     case 10:
         n = 0xA;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B3DC_introScriptCity;
+        D_8013B9D8_textCursor.pc = (u16 *)D_8013B3DC_introScriptKind10;
         break;
     case 11:
         n = 0xC;

@@ -3,7 +3,7 @@
 #include "player.h"
 
 extern Player D_800EC2A0_player;
-extern WaterFx D_800BAE38_waterFx;
+extern WaterFx D_800BAE38_playerFx;
 extern u16 D_800BAE3C_waterFxSurfaceY;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -27,6 +27,6 @@ void Player_SplashOut_8006B9B0(void) {
         se = 0x9D;
     }
     Sound_PlaySE_800878D0(se);
-    D_800BAE38_waterFx.dripTimer = 0x34;
-    D_800BAE38_waterFx.splashTimer = 0;
+    D_800BAE38_playerFx.dripTimer = 0x34;
+    D_800BAE38_playerFx.splashTimer = 0;
 }

@@ -194,10 +194,10 @@ typedef struct GalaxyStar {
 typedef struct GalaxyTally {
     s16 step;               // 0x00 frame counter; GalaxyMonkey_ResetBonusTally_8013DFB4 clears it
     s16 pad02;
-    s32 lives1;             // 0x04 player 1 lives x 10000, counted into the score
-    s32 level1;             // 0x08 player 1 level x 1000
-    s32 lives2;             // 0x0C player 2
-    s32 level2;             // 0x10
+    s32 livesBonus1;             // 0x04 player 1 lives x 10000, counted into the score
+    s32 levelBonus1;             // 0x08 player 1 level x 1000
+    s32 livesBonus2;             // 0x0C player 2
+    s32 levelBonus2;             // 0x10
 } GalaxyTally;
 
 // D_8013FD70_howToPointer: the how-to screen's pointer (GalaxyMonkey_HowToMovePointer_8013D07C), 0xC bytes.

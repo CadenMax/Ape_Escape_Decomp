@@ -4,7 +4,7 @@
 extern SndBank D_800E1240_sndBanks[];
 extern SndCtl D_800F7680_sndCtl;
 extern SndBankHdr *D_800E1930_sndBankHeader;
-extern u16 *D_800E192C_sndSEProgramTable;
+extern u16 *D_800E192C_sndSEMap;
 extern u8 *D_800E1918_sndProgramTable;
 extern u8 *D_800E1920_sndVelocityTable;
 
@@ -20,7 +20,7 @@ s32 Snd_FindSEData_8009E90C(u8 id, u8 prog, u8 key) {
     s->bank = h;
     D_800E1930_sndBankHeader = h;
     off = h->seProgOff;
-    D_800E192C_sndSEProgramTable = t = (u16 *)((u8 *)h + h->seMapOff);
+    D_800E192C_sndSEMap = t = (u16 *)((u8 *)h + h->seMapOff);
     if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_800E1240_sndBanks[id].used == 1 && t[0] >= prog) {
         u32 sh = 1;
         u32 hf;

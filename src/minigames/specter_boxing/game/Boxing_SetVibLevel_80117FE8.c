@@ -18,7 +18,7 @@ extern s16 D_80135E3C_vibLevel[2];
 extern s16 D_80135E2C_padState[2];
 extern Pad22 D_8016A3A0_padBufs[];
 extern s16 D_80135E20_loadedModel[2];
-extern Msg D_8012EE60_bxsaruRecord[];
+extern Msg D_8012EE60_bxsaruPackEntry[];
 extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern s32 D_80135D04_options;
 extern u8 *D_80135D90_curOt;
@@ -67,9 +67,9 @@ void func_80118050(s16 n) {
 void func_80118094(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {
         D_80135E20_loadedModel[i] = v;
-        D_8012EE60_bxsaruRecord[0].b0 = 0;
-        D_8012EE60_bxsaruRecord[0].b1 = v;
-        Boxing_LoadFile_801112FC(D_8012EE60_bxsaruRecord, D_8014B7A0_boxerModelBufs[i]);
+        D_8012EE60_bxsaruPackEntry[0].b0 = 0;
+        D_8012EE60_bxsaruPackEntry[0].b1 = v;
+        Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, D_8014B7A0_boxerModelBufs[i]);
     }
 }
 

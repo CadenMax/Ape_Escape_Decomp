@@ -9,7 +9,7 @@ typedef struct Vec8 {
 extern Game D_800EC410_game;
 // two overlay entry points that share one load address (level 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
-extern void D_8013D6B8_lvl52(s32, s32, s32);
+extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
 extern void D_80141418_type3ABreakBurst(s32, s32, s32);
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -48,7 +48,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         if (D_800EC410_game.room == 0x51) {
             fn = D_8013D6B8_room51BreakBurst;
         } else if (D_800EC410_game.room == 0x52) {
-            fn = D_8013D6B8_lvl52;
+            fn = D_8013D6B8_room52DefeatBurst;
         } else {
             fn = D_80141418_type3ABreakBurst;
         }

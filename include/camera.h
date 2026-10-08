@@ -154,7 +154,7 @@ typedef struct CameraActor {
                             //      stage-exit script it stays length 0x1000 while it turns (runtime evidence/exp-camera-lookdir.json)
     SVECTOR vel;            // 0x9C per-frame step (mode 7; mode 5 uses vx for dist, vy for height)
     s16 aimFwd;                 // 0xA4 aim distance ahead of Spike (Camera_GetAimPoint_8004B914; script op 13)
-    s16 aimUp;              // 0xA6 aim height
+    s16 aimOfsY;              // 0xA6 aim height
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 

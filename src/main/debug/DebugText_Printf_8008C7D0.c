@@ -22,10 +22,10 @@ typedef struct {
     s32 unk4;
     s32 offsetX;                        // pixels printed on the current line
     s32 line;                           // line number; glyph y = y + line*8
-} D_800DF898_t;
+} DebugTextState;
 
 extern Game D_800EC410_game;
-extern D_800DF898_t D_800DF898_debugText;
+extern DebugTextState D_800DF898_debugText;
 extern s32 D_800DF8BC_debugTextColour;
 extern s32 D_800DF8C0_debugTextTpage;
 

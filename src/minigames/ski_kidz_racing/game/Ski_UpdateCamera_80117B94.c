@@ -20,7 +20,7 @@ extern u16 D_801403F8_raceFlags;
 extern s32 D_80140434_padPressed;
 extern s16 D_80140490_camRacer;
 extern s16 D_8014048C_camMode;
-extern s16 D_8014049E_camShotTimer;
+extern s16 D_8014049E_camCutCount;
 extern s16 D_8014043A_course;
 extern Rec *D_80140474_gates;
 extern Pt *D_801404A0_camPoints;
@@ -146,8 +146,8 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         mode = p->flags & 0xF;
         cmp = D_8014048C_camMode;
         if (cmp != mode) {
-            D_8014049E_camShotTimer++;
-            if (D_8014049E_camShotTimer - D_8014043A_course >= 6) {
+            D_8014049E_camCutCount++;
+            if (D_8014049E_camCutCount - D_8014043A_course >= 6) {
                 i = 0;
                 {
                     s16 lc = cmp;
@@ -166,7 +166,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 }
                 }
                 if (i < 4) {
-                    D_8014049E_camShotTimer = 0;
+                    D_8014049E_camCutCount = 0;
                 }
             }
         }

@@ -21,7 +21,7 @@ typedef struct RideCar {
     s32 driftZ;             // 0x10 added / 2 to offZ
     s32 velY;               // 0x14 vertical speed: -0x80 at a hop, +0x10 per frame; also rolls the car (velY * 30 / 128 degrees)
     s32 pitch;              // 0x18 pitch angle when nonzero; also squashes the car's matrix (alias D_800E7958_rideCarPitch); only ever cleared
-    s32 onBranch;           // 0x1C -1 on the main track, 0 on the branch track (RideStep)
+    s32 branchState;           // 0x1C -1 on the main track, 0 on the branch track (RideStep)
     s32 branchStart;        // 0x20 'P' marker: a hop within 15 nodes after this node counter takes the branch
     s32 branchReturn;       // 0x24 'P' marker: node the branch's end returns to
     s32 branchNode;         // 0x28 'P' marker: first node of the branch

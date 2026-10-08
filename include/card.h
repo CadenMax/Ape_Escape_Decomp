@@ -31,7 +31,7 @@ typedef struct CardHeader {
     s32 unk58;              // 0x58 zeroed
     s32 unk5C;              // 0x5C zeroed
     CardClut clut;          // 0x60 icon CLUT (D_800A6B90_cardIconClut)
-    CardIcon icon[2];       // 0x80 icon frames (D_800A6BB0_cardIconFrames, D_800A6C30_cardIconFrame2)
+    CardIcon icon[2];       // 0x80 icon frames (D_800A6BB0_cardIconFrame1, D_800A6C30_cardIconFrame2)
 } CardHeader;
 
 // One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).

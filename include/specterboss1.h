@@ -28,7 +28,7 @@ typedef struct Boss1Part {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0x230)
     s16 height;             // 0x46 collision height (0x384)
-    s16 attack;             // 0x48 attack word (0)
+    s16 hitWord;            // 0x48 CollisionShape.unk24 of this body: copied into the contact of whatever hits it (Collision_SphereVsBodies); Init writes 0, nothing here reads it
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack; Update ignores hit kinds 0xD/0xF and RC Car type 2), low 12 bits collider index

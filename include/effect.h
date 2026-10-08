@@ -54,7 +54,7 @@ typedef struct EffectParticle {
     EffectColor color;      // 0x30 FT4 colour + code (0x2C000000 at spawn; bit 1 of the code = semi-transparent, bit 0 = raw texture)
 } EffectParticle;
 
-// D_800BAE38_waterFx: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureFx follows).
+// D_800BAE38_playerFx: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureFx follows).
 // Player_ResetEffects_8006B83C clears it. Aliases kept as they are: D_800BAE3B_playerInWater = inWater,
 // D_800BAE3C_waterFxSurfaceY = surfaceY, D_800BAE3E_hurtFxTimer = hurtTimer.
 typedef struct WaterFx {

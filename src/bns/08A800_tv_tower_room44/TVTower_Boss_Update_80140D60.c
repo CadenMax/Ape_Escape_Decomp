@@ -14,8 +14,8 @@ extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern s16 D_800E6A7E_zako0Status;
 extern SVECTOR D_80143AC4_divePoints[];
-extern u8 D_80143850_hitRing[];
-extern u8 D_80143754_impactRing[];
+extern u8 D_80143850_frontRing[];
+extern u8 D_80143754_shakeRing[];
 extern u8 D_801437A8_explodeRings[];
 extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
@@ -147,7 +147,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v28.vx = D_800EC2A0_player.dir.vx;
             v28.vz = D_800EC2A0_player.dir.vz;
             v20 = v28;
-            Effect_SpawnRings_800702E4(&v18, D_80143850_hitRing, 1, 0, &v20);
+            Effect_SpawnRings_800702E4(&v18, D_80143850_frontRing, 1, 0, &v20);
             v18.vy = 0;
             v18.vx = D_800EC2A0_player.posX - o->posX;
             v18.vz = D_800EC2A0_player.posZ - o->posZ;
@@ -249,7 +249,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 v28.vx = o->posX;
                 v28.vz = o->posZ;
                 v20 = v28;
-                Effect_SpawnRings_800702E4(&v20, D_80143754_impactRing, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&v20, D_80143754_shakeRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x4D);
             }
             Camera_Shake_80048A20(1);
@@ -471,7 +471,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v58.vy = o->posY + 0x100;
             v58.vz = o->posZ;
             v50 = v58;
-            Effect_SpawnRings_800702E4(&v50, D_80143754_impactRing, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v50, D_80143754_shakeRing, 1, 0, 0);
             Camera_Shake_80048A20(1);
             Sound_PlaySE_800878D0(0x80);
             Sound_PlaySE_800878D0(0x79);
@@ -571,7 +571,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v60.vy = o->posY;
             v60.vz = o->posZ;
             v58 = v60;
-            Effect_SpawnRings_800702E4(&v58, D_80143754_impactRing, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&v58, D_80143754_shakeRing, 1, 0, 0);
             Effect_Explosion_8006B450(v58.vx, v58.vy, v58.vz);
             Camera_Shake_80048A20(2);
             o->velY = -0xF0;
@@ -729,7 +729,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v60.vx = o->posX;
             v60.vz = o->posZ;
             v58 = v60;
-            Effect_SpawnRings_800702E4(&v58, D_80143754_impactRing, 2, 0, 0);
+            Effect_SpawnRings_800702E4(&v58, D_80143754_shakeRing, 2, 0, 0);
             o->timer = 0x50;
             o->state = 0;
             TVTower_SetActorAnim_80140948(o, 4);

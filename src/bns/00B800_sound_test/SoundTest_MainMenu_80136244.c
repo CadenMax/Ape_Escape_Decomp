@@ -32,12 +32,12 @@ extern Pad D_800E53E0_pad;
 extern u8 D_80136AA0_strMainMenu[];
 extern u8 D_80136AB8_strFmtS[];
 extern s32 D_80136FC4_menuItems[];
-extern s32 D_80136B40_sightStage;
+extern s32 D_80136B40_sightSet;
 extern s32 D_80136B44_seId;
 extern s32 D_80136B48_bgmMuted;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
-extern Rec D_80136B54_sightStages[];
+extern Rec D_80136B54_sightSets[];
 extern u16 D_80136FB4_sightLoadList;
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
@@ -63,9 +63,9 @@ s32 SoundTest_MainMenu_80136244(void) {
         DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136FC4_menuItems[i]);
     }
     DebugText_SetPosThunk_8008CD40(0xBE, 0x96);
-    DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightStages[D_80136B40_sightStage].name);
+    DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name);
     DebugText_SetPosThunk_8008CD40(0x104, 0x96);
-    DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightStages[D_80136B40_sightStage].name2);
+    DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name2);
     ((PolyG4 *)D_800EC410_game.prim)->len = 8;
     ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
     ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
@@ -105,7 +105,7 @@ s32 SoundTest_MainMenu_80136244(void) {
         } else {
             D_80136B4C_page = 2;
             D_80136B44_seId = 0xAC;
-            D_80136FB4_sightLoadList = D_80136B54_sightStages[D_80136B40_sightStage].val;
+            D_80136FB4_sightLoadList = D_80136B54_sightSets[D_80136B40_sightSet].val;
             D_80136B48_bgmMuted = 0;
             Load_StartList_80011194(&D_80136FB4_sightLoadList);
             while (Load_Poll_800116C0() >= 0) {
@@ -127,13 +127,13 @@ s32 SoundTest_MainMenu_80136244(void) {
             }
         } else if (btn & 0x8000) {
             Sound_PlaySE_800878D0(0);
-            if (--D_80136B40_sightStage < 0) {
-                D_80136B40_sightStage = 0x2A;
+            if (--D_80136B40_sightSet < 0) {
+                D_80136B40_sightSet = 0x2A;
             }
         } else if (btn & 0x2000) {
             Sound_PlaySE_800878D0(0);
-            if (++D_80136B40_sightStage >= 0x2B) {
-                D_80136B40_sightStage = 0;
+            if (++D_80136B40_sightSet >= 0x2B) {
+                D_80136B40_sightSet = 0;
             }
         }
     }

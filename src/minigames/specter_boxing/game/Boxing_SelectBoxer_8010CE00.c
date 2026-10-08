@@ -35,7 +35,7 @@ extern s32 D_8014B7A0_boxerModelBufs[];
 extern u8 D_8015DBA0_headModelBufs[][0x2A00];
 extern u8 D_801473D0_hudOts[];
 extern MATRIX D_801360E0_camMatrix;
-extern s16 D_8012CF24_carouselOffsets[];
+extern s16 D_8012CF24_selectSlideOffsets[];
 extern s16 D_8012CF48_selectNameText[];
 extern s16 D_8012CF70_bestKoTimeText[];
 extern u8 *D_8012F044_boxerNames[];
@@ -182,9 +182,9 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         D_801360E0_camMatrix.t[2] = 0xAF0;
         D_801360E0_camMatrix.t[0] = 0;
         if (dir >= 0) {
-            d = D_8012CF24_carouselOffsets[dir];
+            d = D_8012CF24_selectSlideOffsets[dir];
         } else {
-            d = -D_8012CF24_carouselOffsets[-dir];
+            d = -D_8012CF24_selectSlideOffsets[-dir];
         }
         ofs = d;
         D_801360E0_camMatrix.t[0] = ofs - 0x80;

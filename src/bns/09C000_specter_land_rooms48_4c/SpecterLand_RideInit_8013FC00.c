@@ -83,7 +83,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     D_800E7940_rideCar.pitch = 0;
     D_800E7940_rideCar.markS = 0;
     D_800E7940_rideCar.markE = 0xFFFF;
-    D_800E7940_rideCar.onBranch = -1;
+    D_800E7940_rideCar.branchState = -1;
     SpecterLand_RideReadMarkers_801409E8(&D_800EC410_game.roomObjs[objIdx], &D_800E7940_rideCar.branchStart, &D_800E7940_rideCar, (u8 *)&D_800EC410_game + 0x8000);
     return 0;
 }

@@ -15,7 +15,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern CollisionNode *D_800B21B8_collisionHead;
-extern s16 D_800B21A4_collisionHitCount;
+extern s16 D_800B21A4_collisionObjTests;
 extern s16 D_800B21A8_segmentObj;
 extern s16 D_800B21AA_climbObj;
 extern s16 D_800B21AC_collisionKind;
@@ -58,7 +58,7 @@ s32 Collision_Update_800724DC(void) {
         return 0;
     }
     n = D_800B21B8_collisionHead;
-    D_800B21A4_collisionHitCount = 0;
+    D_800B21A4_collisionObjTests = 0;
     g = &D_800EC410_game;
     g->floorIgnoreObj = -1;
     for (i = g->roomObjCount - 1; i >= 0; i--) {

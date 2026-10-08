@@ -9,9 +9,9 @@ typedef struct {
     u8 r;                               // glyph colour r
     u8 g;                               // glyph colour g
     u8 b;                               // glyph colour b
-} D_800DF898_t;
+} DebugTextState;
 
-extern D_800DF898_t D_800DF898_debugText;
+extern DebugTextState D_800DF898_debugText;
 
 void DebugText_Reset_8008C470(void) {
     D_800DF898_debugText.x = 0;

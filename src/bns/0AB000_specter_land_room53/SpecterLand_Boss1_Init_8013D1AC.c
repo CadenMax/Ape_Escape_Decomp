@@ -49,7 +49,7 @@ void SpecterLand_Boss1_Init_8013D1AC(void) {
         a->dir.vz = -0x1000;
         if (e[i].type == 0xD4) {
             Collision_Set_80071EA4(5, &a->posX, a);
-            a->attack = 0;
+            a->hitWord = 0;
             a->collFlags = -0x4000;
             a->radius = 0x230;
             a->height = 0x384;

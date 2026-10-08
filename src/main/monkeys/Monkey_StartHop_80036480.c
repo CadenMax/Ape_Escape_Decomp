@@ -12,7 +12,7 @@ void Monkey_StartHop_80036480(void) {
     if (p->action != 0x2A) {
         p->action = 0x2A;
         Monkey_RestartAnim_800331D0(0x2A);
-        D_800B4DC8_curMonkey->hopCount = 0;
+        D_800B4DC8_curMonkey->hopFrame = 0;
         p = D_800B4DC8_curMonkey;
         p->hopBaseY = p->posY;
         Monkey_Show_80036B98();

@@ -7,7 +7,7 @@ typedef struct Unk8 {
 
 extern Game D_800EC410_game;
 extern Unk8 D_80136A80_clearRect;
-extern s32 D_80136B40_sightStage;
+extern s32 D_80136B40_sightSet;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
 
@@ -39,7 +39,7 @@ s32 SoundTest_Main_80136000(void) {
     DrawSync(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
-    D_80136B40_sightStage = 0;
+    D_80136B40_sightSet = 0;
     D_800EC410_game.bufIdx = 0;
     D_80136B4C_page = 0;
     D_80136B50_menuRow = 0;

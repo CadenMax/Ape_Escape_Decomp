@@ -260,9 +260,9 @@ void SpecterLand_Boss2_Update_80140A60(void) {
         pv7 = &a7->tip;
         if ((D_80144BE8_bossCtl.timer & 3) == 0) {
             SpecterLand_Boss2_LaunchMortar_8013F0A4(a7);
-            D_80144BE8_bossCtl.shakeVel = -0x18;
-            D_80144BE8_bossCtl.shake = -0x18;
-            D_80144BE8_bossCtl.shakeAxis = 1;
+            D_80144BE8_bossCtl.recoilVel = -0x18;
+            D_80144BE8_bossCtl.recoil = -0x18;
+            D_80144BE8_bossCtl.recoilAxis = 1;
             v->vx = pv7->vx + (((u16)RND() >> 8) - 0x80) * 4;
             v->vy = pv7->vy + (((u16)RND() >> 8) - 0x80) * 4;
             v->vz = pv7->vz + (((u16)RND() >> 8) - 0x80) * 4;

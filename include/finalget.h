@@ -42,7 +42,7 @@ typedef struct FinalGetBoss {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
     s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
-    s16 attack;             // 0x48 attack word (1; 0 once caught-able)
+    s16 hitWord;             // 0x48 attack word (1; 0 once caught-able)
     s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index

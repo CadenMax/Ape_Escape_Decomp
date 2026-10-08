@@ -4,7 +4,7 @@
 extern CardFile D_800E1940_cardFile;
 extern s32 D_800A39D8_cardTitle[6];
 extern CardClut D_800A6B90_cardIconClut;
-extern CardIcon D_800A6BB0_cardIconFrames;
+extern CardIcon D_800A6BB0_cardIconFrame1;
 extern CardIcon D_800A6C30_cardIconFrame2;
 extern CardIcon D_800E1A40_cardFileIconFrame2;
 
@@ -36,7 +36,7 @@ s32 Card_BuildHeader_8001088C(void) {
     D_800E1940_cardFile.hdr.unk58 = 0;
     D_800E1940_cardFile.hdr.unk5C = 0;
     D_800E1940_cardFile.hdr.clut = D_800A6B90_cardIconClut;
-    D_800E1940_cardFile.hdr.icon[0] = D_800A6BB0_cardIconFrames;
+    D_800E1940_cardFile.hdr.icon[0] = D_800A6BB0_cardIconFrame1;
     D_800E1A40_cardFileIconFrame2 = D_800A6C30_cardIconFrame2;
     return 0;
 }

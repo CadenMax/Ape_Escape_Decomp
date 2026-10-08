@@ -72,7 +72,7 @@ typedef struct Monkey {
     u8 groupGoalsTaken;      // 0xD9 goals taken from the current group; at groupGoalCount[goalGroup] the group advances
     u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (runtime evidence/exp-monkey-goal-groups.json)
     u8 hitCooldown;             // 0xE2 frames an attack hit (contact 0xB) is ignored after a hit or fall (30, 90 for action 0x30)
-    u8 hopCount;            // 0xE3
+    u8 hopFrame;            // 0xE3
     s16 hopBaseY;               // 0xE4 hop base height; also the fall start height (posY + 0x80, action 0x2F)
     s16 goalNode;           // 0xE6
     s16 groupPickedMask;      // 0xE8 bit per entry of the current group already picked; cleared when the group advances
@@ -92,7 +92,7 @@ typedef struct Monkey {
     u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
-    s32 lampTex;                // 0x14C helmet-lamp colour as a texture offset: LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
+    s32 lampClut;                // 0x14C helmet-lamp colour as a texture offset: LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
     s32 unk154;                 // 0x154 probably a sound handle: reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value

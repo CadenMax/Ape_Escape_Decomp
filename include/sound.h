@@ -290,7 +290,7 @@ typedef struct SndBankHdr {
     s32 progOff;            // 0x10 program table for BGM sequences; -1 = none (Snd_LookupProgram_8009D950)
     s32 velOff;             // 0x14 velocity curve (D_800E1920_sndVelocityTable)
     s32 vibOff;             // 0x18 vibrato waveforms (D_800E1924_sndVibWaveIndex)
-    s32 seMapOff;           // 0x1C SE map: u16 count, then per program the offset of its key list (D_800E192C_sndSEProgramTable)
+    s32 seMapOff;           // 0x1C SE map: u16 count, then per program the offset of its key list (D_800E192C_sndSEMap)
     s32 seProgOff;          // 0x20 SE program table; its channel records start at +0x10; -1 = no SEs
 } SndBankHdr;
 

@@ -56,7 +56,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         p->dir.vz = -0x1000;
         if (*e == 0xD4) {
             Collision_Set_80071EA4(5, &p->posX, p);
-            p->attack = 0;
+            p->hitWord = 0;
             p->collFlags = -0x4000;
             p->radius = 0x258;
             p->height = 0x384;
@@ -67,7 +67,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
         Collision_Set_80071EA4(5, &q->posX, q);
         q->stump.vx = 0x180 - i * 0x300;
         q->collFlags = -0x4000;
-        q->attack = 0;
+        q->hitWord = 0;
         q->radius = 0x62;
         q->height = 0xA0;
         q->stump.vy = -0x3334;
@@ -82,7 +82,7 @@ void SpecterLand_Boss2_Init_8013DAE8(void) {
     SpecterLand_Boss2_SetAnim_801406F8(0);
     D_80144BE8_bossCtl.timer = 0x5A;
     D_80144BE8_bossCtl.lastAttack = 3;
-    D_80144BE8_bossCtl.shake = 0;
+    D_80144BE8_bossCtl.recoil = 0;
     D_80144BE8_bossCtl.hitTimer = 0;
     D_80144BE8_bossCtl.state = 0;
     D_80144BE8_bossCtl.flashTimer = 0;

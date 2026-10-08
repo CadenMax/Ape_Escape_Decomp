@@ -266,7 +266,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
                 Collision_Set_80071EA4(3, &o->posX, o);
                 o->collFlags = -0x8000;
                 o->radius = 0x80;
-                o->attack = 0;
+                o->hitWord = 0;
                 o->height = 0x100;
             }
             FinalGet_RumbleStrong_8013D89C();

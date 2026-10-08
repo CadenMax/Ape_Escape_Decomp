@@ -5,7 +5,7 @@ typedef struct { char pad[0x48]; s32 variantIndex,xaTrack,d,startDelay; } State;
 extern Game D_800EC410_game;
 extern State D_80137010_camera;
 extern Entry D_80136E4C_variants[];
-extern u16 D_80136E3C_modelLoadList;
+extern u16 D_80136E3C_loadListModelFile;
 extern s32 Save_LevelStatus_80096660(s32);
 extern s32 Save_ProgressByte_8009648C(s32);
 // Chooses one of 14 game-over variants (XA line, delay, animation, model file), adjusted by story progress.
@@ -30,5 +30,5 @@ void GameOver_PickVariant_80136C94(void) {
     D_80137010_camera.xaTrack = D_80136E4C_variants[index].xaTrack;
     D_80137010_camera.d = D_80136E4C_variants[index].d;
     D_80137010_camera.startDelay = D_80136E4C_variants[index].startDelay;
-    D_80136E3C_modelLoadList = D_80136E4C_variants[index].modelFile;
+    D_80136E3C_loadListModelFile = D_80136E4C_variants[index].modelFile;
 }

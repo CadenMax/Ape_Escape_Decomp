@@ -6,7 +6,7 @@ typedef struct {
 } Hdr;
 
 extern s16 D_8014043A_course;
-extern u8 *D_801403FC_skyBuf;
+extern u8 *D_801403FC_terrainPrimBufs;
 extern u16 D_8014030C_courseLapCounts[4];
 extern s16 D_8014050C_courseLaps;
 extern s16 D_80140508_loadedCourse;
@@ -40,9 +40,9 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
         base += 3;
     }
     Ski_PlayBGM_8011E9FC(-1);
-    if (D_801403FC_skyBuf != 0) {
-        Ski_Free_8011F0D4(D_801403FC_skyBuf);
-        D_801403FC_skyBuf = 0;
+    if (D_801403FC_terrainPrimBufs != 0) {
+        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        D_801403FC_terrainPrimBufs = 0;
     }
     D_8014050C_courseLaps = D_8014030C_courseLapCounts[D_8014043A_course];
     if (D_80140508_loadedCourse != D_8014043A_course + (s16)off || D_80140440_courseData == 0) {

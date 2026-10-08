@@ -1,16 +1,16 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct D_801413F0_s {
+typedef struct Type20Stack {
     s32 hitState;                       // +0x00 of D_801413F0_type20Stack: 0 none, 1 a segment was hit, 2 a segment was knocked out
     s32 hitCooldown;                    // +0x04 of D_801413F0_type20Stack: frames during which segment hits are ignored
     s32 dropVel;                        // +0x08 of D_801413F0_type20Stack: fall speed of the segments above a knocked-out one (+4 per frame; reversed to -dropVel/4 each time dropOffset reaches 0x118)
     s32 dropOffset;                     // +0x0C of D_801413F0_type20Stack: y offset of the segments above the knocked-out one, up to 0x118 (one segment)
     s32 hitSegment;                     // +0x10 of D_801413F0_type20Stack: segment number (Zako.unk8F) of the segment hit last
     s32 newHit;                         // +0x14 of D_801413F0_type20Stack: 1 when a segment hit has not been handled yet
-} D_801413F0_s;
+} Type20Stack;
 
-extern D_801413F0_s D_801413F0_type20Stack;
+extern Type20Stack D_801413F0_type20Stack;
 extern u8 D_800E7861_zakoGenLive;
 
 extern void Obj_Countdown_800558AC(Zako *, s32);

@@ -14,7 +14,7 @@ extern Boss2FloorSection D_80145430_floorSections[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern s16 D_800E6A7C[];
-extern u8 D_80143F18_attackCueRing[];
+extern u8 D_80143F18_facingRing[];
 extern u8 D_80143F00_fxScripts[];
 extern u8 D_80144308[];
 extern u8 D_801442B4_deathRings[];
@@ -156,7 +156,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             v18.vx = 0;
             v18.vy = -0x3300;
             v18.vz = 0xEB8;
-            Effect_SpawnRings_800702E4(&v18, D_80143F18_attackCueRing, 1, 0, &o->dir);
+            Effect_SpawnRings_800702E4(&v18, D_80143F18_facingRing, 1, 0, &o->dir);
             D_80144BE8_bossCtl.state = 5;
             SpecterLand_Boss2_SetAnim_801406F8(5);
             SpecterLand_Boss2_FixedPointBurst_8014081C();

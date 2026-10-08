@@ -31,7 +31,7 @@ typedef struct Boss2Part {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0x258 body parts, 0x200 core)
     s16 height;             // 0x46 collision height (0x384)
-    s16 attack;             // 0x48 attack word (0)
+    s16 hitWord;             // 0x48 attack word (0)
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack, see collision.h), low 12 bits collider index
@@ -64,7 +64,7 @@ typedef struct Boss2TipBox {
     u8 pad30[0x14];
     s16 radius;             // 0x44 0x62
     s16 height;             // 0x46 0xA0
-    s16 attack;             // 0x48 0
+    s16 hitWord;             // 0x48 0
     s16 collFlags;          // 0x4A -0x4000
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack), low 12 bits collider index
@@ -117,9 +117,9 @@ typedef struct Boss2Ctl {
     u8 phase;               // 0x0F 0 = seven-part body, 1 = core (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
-    s8 shake;               // 0x14 body recoil offset: subtracted from every part's z (shakeAxis 0) or y (1), eases back to 0
-    s8 shakeVel;            // 0x15 added to shake on each part update (UpdatePart / DrawCore), then +8
-    u8 shakeAxis;           // 0x16 0 z (beam recoil), 1 y (mortar launch)
+    s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (shakeAxis 0) or y (1), eases back to 0
+    s8 recoilVel;            // 0x15 added to shake on each part update (UpdatePart / DrawCore), then +8
+    u8 recoilAxis;           // 0x16 0 z (beam recoil), 1 y (mortar launch)
     u8 arm;                 // 0x17 active arm, 0 or 1 (SelectArm; part 3 + arm)
     Boss2Part *armPart;     // 0x18 &D_80144460_bossParts[3 + arm]
     u8 flashTimer;          // 0x1C tint flash frames (9-16)

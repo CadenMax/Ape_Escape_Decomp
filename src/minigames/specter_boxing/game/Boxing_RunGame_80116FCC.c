@@ -13,7 +13,7 @@ typedef struct {
 
 extern Boxer D_80146380_boxers[];
 extern s16 D_80135E20_loadedModel[2];
-extern Req D_8012EE60_bxsaruRecord[];
+extern Req D_8012EE60_bxsaruPackEntry[];
 extern Buf D_8014B7A0_boxerModelBufs[];
 extern Buf D_80159FA0_boxerModelCopies[];
 extern s16 D_80135D0A_playerFlags;
@@ -73,9 +73,9 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         }
         if (D_80135E20_loadedModel[i] != k) {
             D_80135E20_loadedModel[i] = k;
-            D_8012EE60_bxsaruRecord[0].b0 = 0;
-            D_8012EE60_bxsaruRecord[0].b1 = k;
-            Boxing_LoadFile_801112FC(D_8012EE60_bxsaruRecord, &D_8014B7A0_boxerModelBufs[i]);
+            D_8012EE60_bxsaruPackEntry[0].b0 = 0;
+            D_8012EE60_bxsaruPackEntry[0].b1 = k;
+            Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, &D_8014B7A0_boxerModelBufs[i]);
         }
         bcopy(&D_8014B7A0_boxerModelBufs[i], &D_80159FA0_boxerModelCopies[i], 0x7400);
     }

@@ -26,7 +26,7 @@ extern StructB *D_800B2194_collisionPos;
 extern StructB *D_800B2198_collisionPrev;
 extern Game D_800EC410_game;
 extern s16 D_800B21AA_climbObj;
-extern s16 D_800B21A6_collisionHitShape;
+extern s16 D_800B21A6_collisionCurObj;
 extern s16 D_800B21AC_collisionKind;
 extern s16 D_800EC2F8_playerFloorObj;
 
@@ -96,8 +96,8 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x3B:
     case 0x59:
         if (D_800EC410_game.playerMode == 5) {
-            if (D_800B21AA_climbObj == D_800B21A6_collisionHitShape && D_800B21AC_collisionKind == 1) {
-                D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
+            if (D_800B21AA_climbObj == D_800B21A6_collisionCurObj && D_800B21AC_collisionKind == 1) {
+                D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
             }
             break;
         }
@@ -118,7 +118,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             } else {
                 Player_SetClimb_80066E88(cyl->x, cyl->y, cyl->z, cyl->sizeX, cyl->sizeY, 0);
             }
-            D_800EC2F8_playerFloorObj = D_800B21A6_collisionHitShape;
+            D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
         }
         dx = (r + cyl->sizeX) * (D_800B2194_collisionPos->x - cyl->x) * 100 / dist / 100;
         dz = (r + cyl->sizeX) * (D_800B2194_collisionPos->z - cyl->z) * 100 / dist / 100;

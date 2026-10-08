@@ -19,7 +19,7 @@ extern s32 EnterCriticalSection(void);
 extern s32 OpenTh(s32, s32, s32);
 extern s32 ExitCriticalSection(void);
 
-extern Holder *D_80141BA0_processTable;
+extern Holder *D_80141BA0_sysToT;
 extern s32 *D_80141BB0_mainTcb;
 extern s32 **D_80141BB4_currentTcbSlot;
 extern s32 D_80141BB8_threadId;
@@ -35,9 +35,9 @@ s32 MemCard_ThreadStart_80141A40(s32 entry) {
     D_80141BB8_threadId = OpenTh(entry, 0x801EFFF0, gp);
     ExitCriticalSection();
     D_80141BBC_threadActive = 1;
-    p = (Entry *) ((s32) D_80141BA0_processTable->tcb + (u16) D_80141BB8_threadId * sizeof(Entry));
+    p = (Entry *) ((s32) D_80141BA0_sysToT->tcb + (u16) D_80141BB8_threadId * sizeof(Entry));
     p->sr = 0x404;
-    tcbSlot = D_80141BA0_processTable->tcbh;
+    tcbSlot = D_80141BA0_sysToT->tcbh;
     D_80141BB4_currentTcbSlot = tcbSlot;
     D_80141BB0_mainTcb = *tcbSlot;
     return 0;

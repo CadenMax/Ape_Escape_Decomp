@@ -61,7 +61,7 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
     cur = &((Node *)D_800EC410_game.pathNodes)[i];
     nxt = &((Node *)D_800EC410_game.pathNodes)[o->node = cur->next];
     o->nodeCounter++;
-    if (D_800E7940_rideCar.onBranch == -1) {
+    if (D_800E7940_rideCar.branchState == -1) {
         if (nxt->duration <= 0) {
             o->nodeCounter = 0;
         } else if ((s16)o->nodeCounter >= D_800E7940_rideCar.branchStart && D_800E7940_rideCar.branchStart + 15 >= (s16)o->nodeCounter &&
@@ -69,12 +69,12 @@ s32 SpecterLand_RideStep_80140430(Obj *o) {
             D_80142C3C_vibeStrength = 0xF0;
             D_80142C3E_vibeLength = 5;
             o->node = D_800E7940_rideCar.branchNode;
-            D_800E7940_rideCar.onBranch = 0;
+            D_800E7940_rideCar.branchState = 0;
         }
     } else if (nxt->duration <= 0) {
         D_80142C3C_vibeStrength = 0xF0;
         o->node = D_800E7940_rideCar.branchReturn;
-        D_800E7940_rideCar.onBranch = -1;
+        D_800E7940_rideCar.branchState = -1;
         D_80142C3E_vibeLength = 5;
         d = (s16)(((Node *)D_800EC410_game.pathNodes)[o->node].y - ((Node *)D_800EC410_game.pathNodes)[i].y);
         if (d > 0) {

@@ -8,7 +8,7 @@ typedef struct Rect {
     s16 h;
 } Rect;
 
-extern u8 D_80143850_hitRing[];
+extern u8 D_80143850_frontRing[];
 
 extern void *memset(void *, int, int);
 extern void Effect_SpawnRings_800702E4(Rect *, void *, int, int, Rect *);
@@ -32,7 +32,7 @@ void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
     if (ent->pitch > 0) {
         sp20.y += ent->pitch;
     }
-    Effect_SpawnRings_800702E4(&sp20, D_80143850_hitRing, 1, 0, &dir);
+    Effect_SpawnRings_800702E4(&sp20, D_80143850_frontRing, 1, 0, &dir);
     TVTower_SpawnPuffs8_8013DE24(&sp20);
     TVTower_SpawnPuffs8_8013DE24(&sp20);
     Sound_PlaySE_800878D0(0x27);

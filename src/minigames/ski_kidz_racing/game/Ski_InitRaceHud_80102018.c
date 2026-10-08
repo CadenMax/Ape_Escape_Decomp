@@ -42,7 +42,7 @@ extern s16 D_801403BC_courseMapCenterY;
 extern s16 D_80140366_textClut;
 extern s16 D_801403B8_lapCount;
 extern s16 D_80140346_curLap;
-extern P2 D_80140384_lapTimer;
+extern P2 D_80140384_lastLapTime;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_8014040E_propTextCount;
 extern s16 D_801403D8_textGlyphCount;
@@ -209,10 +209,10 @@ void Ski_InitRaceHud_80102018(void) {
         D_801403B8_lapCount = D_8014050C_courseLaps;
     }
     D_80140346_curLap = 0;
-    D_80140384_lapTimer.a = 0x3E8;
-    D_80140384_lapTimer.b = 0;
+    D_80140384_lastLapTime.a = 0x3E8;
+    D_80140384_lastLapTime.b = 0;
     for (i = 0; i < 4; i++) {
-        D_80142B18_lapTimes[i] = D_80140384_lapTimer;
+        D_80142B18_lapTimes[i] = D_80140384_lastLapTime;
         D_80140428_lapFlash[i] = 0;
     }
     for (i = 0; i < 5; i++) {

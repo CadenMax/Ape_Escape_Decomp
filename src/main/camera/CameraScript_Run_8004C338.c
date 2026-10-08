@@ -74,22 +74,22 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             break;
         case 10:
             o->aim = 0;
-            o->aimUp = 0;
+            o->aimOfsY = 0;
             o->aimFwd = 0;
             break;
         case 11:
             o->aim = 1;
-            o->aimUp = 0;
+            o->aimOfsY = 0;
             o->aimFwd = 0;
             break;
         case 12:
             o->aim = 2;
-            o->aimUp = 0;
+            o->aimOfsY = 0;
             o->aimFwd = 0;
             break;
         case 13:
             o->aimFwd = *pc++;
-            o->aimUp = *pc++;
+            o->aimOfsY = *pc++;
             break;
         case 14:
             o->unk92 = 0;

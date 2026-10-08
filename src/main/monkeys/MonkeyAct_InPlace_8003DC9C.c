@@ -139,9 +139,9 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         } else if (p2->action == 0x2A) {
             s16 ground;
             s32 hop;
-            hop = p2->hopCount;
+            hop = p2->hopFrame;
             p2->posY = p2->hopBaseY - hop * 100 + hop * 4 * hop;
-            p2->hopCount++;
+            p2->hopFrame++;
             q1 = D_800B4DC8_curMonkey;
             ground = Ground_GetHeight_80043420(q1->posX, q1->posY, q1->posZ);
             if (ground < q1->posY) {

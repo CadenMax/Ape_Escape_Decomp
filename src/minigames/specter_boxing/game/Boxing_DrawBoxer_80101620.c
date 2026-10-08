@@ -31,7 +31,7 @@ typedef struct {
     u16 uv3, pad3;
 } PolyFT4;
 
-extern s32 *D_80135D24_boneData;
+extern s32 *D_80135D24_altBoneVerts;
 extern s16 D_80135D98_bufIdx;
 extern u16 D_8012E354_sinTable[];
 
@@ -81,7 +81,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     if (o->altHeadIndex == 0) {
         useAltHead = 0;
     }
-    alt = (u8 *)D_80135D24_boneData + D_80135D24_boneData[o->altHeadIndex - 1] + 4;
+    alt = (u8 *)D_80135D24_altBoneVerts + D_80135D24_altBoneVerts[o->altHeadIndex - 1] + 4;
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
     cnt = *pc;

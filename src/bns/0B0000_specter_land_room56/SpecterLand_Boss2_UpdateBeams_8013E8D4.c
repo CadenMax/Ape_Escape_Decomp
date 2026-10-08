@@ -62,8 +62,8 @@ void SpecterLand_Boss2_UpdateBeams_8013E8D4(void)
         s->width = 0x16;
         if (s->kind == 0)
       {
-        D_80144BE8_bossCtl.shake = (D_80144BE8_bossCtl.shakeVel = -0x20);
-        D_80144BE8_bossCtl.shakeAxis = 0;
+        D_80144BE8_bossCtl.recoil = (D_80144BE8_bossCtl.recoilVel = -0x20);
+        D_80144BE8_bossCtl.recoilAxis = 0;
       }
         Effect_Spawn_80069918(0x114 - s->kind, &s->tail);
         Effect_SpawnRings_800702E4(&s->tail, D_80143F6C_beamRings[s->kind], 1, 0, &s->vel);

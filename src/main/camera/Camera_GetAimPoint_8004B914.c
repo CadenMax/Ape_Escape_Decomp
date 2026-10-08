@@ -17,7 +17,7 @@ void Camera_GetAimPoint_8004B914(CameraActor *cam, s32 mode, SVECTOR *out) {
         Camera_GetAimDir_8004B8A0(cam, 0, &dir);
         out->vx += (dir.vx * cam->aimFwd) >> 12;
         out->vz += (dir.vz * cam->aimFwd) >> 12;
-        out->vy += cam->aimUp;
+        out->vy += cam->aimOfsY;
         break;
     case 1:
         break;

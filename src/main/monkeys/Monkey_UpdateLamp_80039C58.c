@@ -19,10 +19,10 @@ void Monkey_UpdateLamp_80039C58(void) {
     s32 b;
 
     r = Monkey_LampColour_80039BB0();
-    if (D_800B4DC8_curMonkey->lampTex != r) {
+    if (D_800B4DC8_curMonkey->lampClut != r) {
         D_800B4DC8_curMonkey->lampFlash = 10;
     }
-    D_800B4DC8_curMonkey->lampTex = r;
+    D_800B4DC8_curMonkey->lampClut = r;
     switch (r) {
     case LAMP_YELLOW:
         a = 1;

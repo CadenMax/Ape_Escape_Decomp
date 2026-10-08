@@ -29,7 +29,7 @@ typedef struct TVBossActor {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0x4E2)
     s16 height;             // 0x46 collision height (0x300)
-    s16 attack;             // 0x48 attack word (1)
+    s16 hitWord;             // 0x48 attack word (1)
     s16 collFlags;          // 0x4A collision flags (-0x7EFE)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
@@ -155,7 +155,7 @@ typedef struct TVBossDrone {
     u8 pad34[0x10];
     s16 radius;             // 0x44 collision radius (0x80)
     s16 height;             // 0x46 (0x80)
-    s16 attack;             // 0x48 (1)
+    s16 hitWord;             // 0x48 (1)
     s16 collFlags;          // 0x4A (0x200)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape)

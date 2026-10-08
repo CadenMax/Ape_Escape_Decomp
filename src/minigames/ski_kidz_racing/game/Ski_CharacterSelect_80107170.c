@@ -51,7 +51,7 @@ typedef struct {
     u8 pad[0x40];
 } DrawEnv;
 
-extern s32 D_801403FC_skyBuf;
+extern s32 D_801403FC_terrainPrimBufs;
 extern s32 *D_8014037C_charSelectPack;
 extern s32 D_80140394_padHeld;
 extern u8 *D_801403A4_curOt;
@@ -187,9 +187,9 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         cur = 4;
     }
     Ski_PlayMenuBGM_8010A094(chr);
-    if (D_801403FC_skyBuf != 0) {
-        Ski_Free_8011F0D4(D_801403FC_skyBuf);
-        D_801403FC_skyBuf = 0;
+    if (D_801403FC_terrainPrimBufs != 0) {
+        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        D_801403FC_terrainPrimBufs = 0;
     }
     for (i = (*D_8014037C_charSelectPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_8014037C_charSelectPack + D_8014037C_charSelectPack[i]);

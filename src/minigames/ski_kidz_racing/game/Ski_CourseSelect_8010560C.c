@@ -59,7 +59,7 @@ typedef struct {
     u8 pad[0x40];
 } DrawEnv;
 
-extern s32 D_801403FC_skyBuf;
+extern s32 D_801403FC_terrainPrimBufs;
 extern s32 D_80140440_courseData;
 extern s32 *D_8014038C_courseSelectPack;
 extern s32 D_80140394_padHeld;
@@ -240,9 +240,9 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
 
     cur = D_8014043A_course;
     Ski_PlayMenuBGM_8010A094();
-    if (D_801403FC_skyBuf != 0) {
-        Ski_Free_8011F0D4(D_801403FC_skyBuf);
-        D_801403FC_skyBuf = 0;
+    if (D_801403FC_terrainPrimBufs != 0) {
+        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        D_801403FC_terrainPrimBufs = 0;
     }
     if (D_80140440_courseData != 0) {
         Ski_FreeIfSet_8011F198(D_80140440_courseData);

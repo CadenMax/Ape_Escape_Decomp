@@ -63,7 +63,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             o->state = 2;
             Collision_Set_80071EA4(5, &o->pos, o);
             o->collFlags = 0x200;
-            o->attack = 1;
+            o->hitWord = 1;
             o->radius = 0x80;
             o->height = 0x80;
             Target_Add_8007CDE8(&o->cur);

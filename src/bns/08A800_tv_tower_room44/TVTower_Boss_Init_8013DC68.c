@@ -72,7 +72,7 @@ void TVTower_Boss_Init_8013DC68(void) {
             o->dead = 0;
             o->hitCooldown = 0;
             Collision_Set_80071EA4(5, &o->posX, o);
-            o->attack = 1;
+            o->hitWord = 1;
             o->collFlags = -0x7EFE;
             o->radius = 0x4E2;
             o->height = 0x300;
