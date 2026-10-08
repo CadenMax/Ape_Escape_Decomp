@@ -9,7 +9,7 @@ typedef struct {
 } Vec3s;
 
 extern void *memset(void *dst, int c, int n);
-extern void Effect_BigBurst_8006B37C(Vec3s *v);
+extern void Effect_StartLightColumn_8006B37C(Vec3s *v);
 
 void ZakoAI_Type19_Burst_80140F20(Zako *z) {
     Vec3s pos;
@@ -20,5 +20,5 @@ void ZakoAI_Type19_Burst_80140F20(Zako *z) {
     v.y = z->posY;
     v.z = z->posZ;
     pos = v;
-    Effect_BigBurst_8006B37C(&pos);
+    Effect_StartLightColumn_8006B37C(&pos);
 }

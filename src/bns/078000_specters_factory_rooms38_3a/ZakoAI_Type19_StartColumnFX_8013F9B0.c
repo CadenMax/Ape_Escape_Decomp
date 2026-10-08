@@ -9,7 +9,7 @@ typedef struct Vec4s {
 } Vec4s;
 
 extern void *memset(void *dst, s32 c, s32 n);
-extern void Effect_BigBurst_8006B37C(Vec4s *v);
+extern void Effect_StartLightColumn_8006B37C(Vec4s *v);
 
 void ZakoAI_Type19_StartColumnFX_8013F9B0(Zako *self) {
     Vec4s b;
@@ -20,5 +20,5 @@ void ZakoAI_Type19_StartColumnFX_8013F9B0(Zako *self) {
     a.y = self->posY;
     a.z = self->posZ;
     b = a;
-    Effect_BigBurst_8006B37C(&b);
+    Effect_StartLightColumn_8006B37C(&b);
 }
