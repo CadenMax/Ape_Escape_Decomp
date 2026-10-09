@@ -6,8 +6,8 @@
 // new gadget, so the per-gadget views overlap in `u`. Gadget ids: 0 Stun Club, 1 Time Net,
 // 2 Monkey Radar, 3 Slingshot, 4 Dash Hoop, 5 Magic Punch, 6 Propeller, 7 RC Car.
 // Several fields are also reached through absolute aliases, which stay as they are:
-// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkL, u.stunClub.mat), D_800F51E6_punchReach = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
-// D_800F51EC_slingForkR/F4 = u.slingshot.forkR/pouch, D_800F5204_slingPouchSet = u.slingshot.pouchSet,
+// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkR, u.stunClub.mat), D_800F51E6_punchReach = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
+// D_800F51EC_slingForkL/F4 = u.slingshot.forkL/pouch, D_800F5204_slingPouchSet = u.slingshot.pouchSet,
 // D_800F5224_clubSpinHold = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240_netPosX = netPos.vx,
 // D_800F526B_gadgetButtonCross = buttons[3], D_800F527C_ammoPanelIn = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,
 // D_800F5283_gadgetShown = shown, D_800F5284_gadgetsOwned = owned. Evidence: docs/gadgets.md.
@@ -45,8 +45,8 @@ typedef struct Gadgets {
             s32 hasTarget;          // 0x1C 1 when target is set
         } radar;
         struct {                // gadget 3
-            SVECTOR forkL;          // 0x04 band end on the fork (model vertex 1)
-            SVECTOR forkR;          // 0x0C band end on the fork (model vertex 5)
+            SVECTOR forkR;          // 0x04 band end on the fork (model vertex 1); Spike's right tine: in the running game raising +0x0C moves the band end on his left
+            SVECTOR forkL;          // 0x0C band end on the fork (model vertex 5)
             SVECTOR pouch;          // 0x14 band middle: Spike's hand while pulling, else eased to the fork midpoint
             u8 pad1C[8];
             s16 pouchSet;           // 0x24 0 until pouch is first set (Gadget_Switch clears it)

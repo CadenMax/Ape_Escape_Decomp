@@ -7,7 +7,7 @@ typedef struct Hit {
     s16 unk24;
 } Hit;
 
-extern Boss2Part D_80144978_core;
+extern Boss2Part D_80144978_phase2Body;
 extern Boss2Part D_80144A10_coreBox;
 extern Boss2Ctl D_80144BE8_bossCtl;
 extern Boss2FloorSection D_80145430_floorSections[];
@@ -43,7 +43,7 @@ extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void SpecterLand_Boss2_RumbleMid_8013DA2C(void);
 extern void SpecterLand_Boss2_RumbleWeak_8013DA04(void);
-extern void SpecterLand_Boss2_DrawCore_801420BC(Boss2Part *);
+extern void SpecterLand_Boss2_DrawPhase2Body_801420BC(Boss2Part *);
 extern void SpecterLand_Boss2_AdvanceAnim_80140738(void);
 extern Hit *Collision_GetShape_800721D0(s32);
 extern void SpecterLand_Boss2_RumbleStrong_8013D9DC(void);
@@ -77,7 +77,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
     s32 i;
     u8 c;
 
-    o = &D_80144978_core;
+    o = &D_80144978_phase2Body;
     if (o->hp == 0) {
         Camera_EndSlingshotAim_8004B530();
     }
@@ -235,7 +235,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         }
         if ((u16)D_80144BE8_bossCtl.timer - 0x7D < 6U) {
             SpecterLand_Boss2_DrawScreenFlash_80142310(0xE6F0FF);
-            D_80144BE8_bossCtl.coreGone = 1;
+            D_80144BE8_bossCtl.phase2BodyGone = 1;
             D_80144BE8_bossCtl.screenFlash = 0xDC;
             D_80144BE8_bossCtl.state = 9;
         }
@@ -287,7 +287,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
         return;
     }
     o->animFrame = D_80144BE8_bossCtl.animFrame;
-    SpecterLand_Boss2_DrawCore_801420BC(o);
+    SpecterLand_Boss2_DrawPhase2Body_801420BC(o);
     o->posY = -0x3000;
     o->posX = 0;
     o->posZ = 0x10B8;

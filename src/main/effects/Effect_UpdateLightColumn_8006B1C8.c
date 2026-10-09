@@ -14,12 +14,12 @@ typedef struct {
 
 extern Thing D_800BAE28_lightColumn;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1974_bigBurstRings[];
+extern u8 D_800B1974_lightColumnRings[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
-// While D_800BAE28_lightColumn.timer counts down (0x10F from Effect_StartLightColumn_8006B37C), spawns rising effects 5 / 0x2B and, every 4th frame, the two ring templates D_800B1974_bigBurstRings (Effect_SpawnRings_800702E4) at D_800BAE28_lightColumn's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
+// While D_800BAE28_lightColumn.timer counts down (0x10F from Effect_StartLightColumn_8006B37C), spawns rising effects 5 / 0x2B and, every 4th frame, the two ring templates D_800B1974_lightColumnRings (Effect_SpawnRings_800702E4) at D_800BAE28_lightColumn's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
 void Effect_UpdateLightColumn_8006B1C8(void) {
     Vec4h pos;
 
@@ -29,10 +29,10 @@ void Effect_UpdateLightColumn_8006B1C8(void) {
         if ((D_800BAE28_lightColumn.timer & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstRings[0], 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&pos, &D_800B1974_bigBurstRings[0x54], 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0x54], 1, 0, 0);
         }
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.x = D_800BAE28_lightColumn.vec.x + ((D_800AE9D0_rand1 >> 8) - 128);

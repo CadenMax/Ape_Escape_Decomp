@@ -14,7 +14,8 @@ typedef struct Boss2AnimRange {
 } Boss2AnimRange;
 
 // One body part: D_80144460_bossParts[7] (0x98 bytes each; D_801444F8_bossParts1 = &[1])
-// and the phase-2 core D_80144978_core (model 7). The core's hit box
+// and the phase-2 body D_80144978_phase2Body (model 7: the whole armless boss, head, torso and pedestal;
+// halving its scale shrinks all of it in the running game). The core's hit box (the chest orb)
 // D_80144A10_coreBox (StartPhase2) uses the same layout. The first 0x60 bytes are
 // the object header shared with the player (include/player.h); the names match player.h
 // except 0x48 (hitWord), which player.h keeps as unk48.
@@ -110,11 +111,11 @@ typedef struct Boss2Ctl {
     u16 animFrame;          // 0x04 copied into every part's animFrame
     u8 animPlaying;         // 0x06 1 on SetAnim, 0 once the frame reaches the anim's end (states wait on it)
     u8 animHold;            // 0x07 1: stop on the last frame instead of looping
-    Boss2AnimRange *animTable; // 0x08 the body's, then the core's (phase 2)
+    Boss2AnimRange *animTable; // 0x08 the body's, then the phase-2 body's
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
     u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
     u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller probably room 0x56's gimmick, 0B7000, not dumped); the camera hook is off meanwhile
-    u8 phase;               // 0x0F 0 = seven-part body, 1 = core (StartPhase2)
+    u8 phase;               // 0x0F 0 = seven-part body, 1 = phase-2 body (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
     s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (recoilAxis 0) or y (1), eases back to 0
@@ -123,10 +124,10 @@ typedef struct Boss2Ctl {
     u8 arm;                 // 0x17 active arm, 0 or 1 (SelectArm; part 3 + arm)
     Boss2Part *armPart;     // 0x18 &D_80144460_bossParts[3 + arm]
     u8 flashTimer;          // 0x1C tint flash frames (9-16)
-    u8 flashKind;           // 0x1D tint kind: 0 boss beam fired (white-ish on parts, reddish on the core), 1 mortar-charge zaps (blue)
+    u8 flashKind;           // 0x1D tint kind: 0 boss beam fired (white-ish on parts, reddish on the phase-2 body), 1 mortar-charge zaps (blue)
     u8 lastAttack;          // 0x1E previous attack k (0 beams, 1 mortars, 2 slam, 3 drones); never picked twice in a row
     u8 itemDropped;         // 0x1F set when a drone beam or a mortar drops an item (DropItem); only the mortar drop checks it, so mortars drop at most one per attack
-    u8 coreGone;            // 0x20 phase-2 death: the core is no longer drawn
+    u8 phase2BodyGone;            // 0x20 phase-2 death: the phase-2 body is no longer drawn
     u8 beamsLeft;           // 0x21 UpdatePhase2: set to 2 (core hp < 2) or 1 as an attack starts; each state-2 pass
                             //      fires one beam (FireBeam_8013E81C) then decrements it: nonzero = charge again, 0 = state 3
     u16 screenFlash;        // 0x22 phase-2 death screen flash, 0xDC down by 4

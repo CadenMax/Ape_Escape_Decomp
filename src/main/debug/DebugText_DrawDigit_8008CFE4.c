@@ -38,7 +38,7 @@ extern Game D_800EC410_game;
 extern Unk800DF898 D_800DF898_debugText;
 
 // Draws one 24x24 icon n (5 per row, clut 0x3FDC) at the debug-print position. No callers.
-void DebugText_DrawIcon_8008CFE4(s16 n) {
+void DebugText_DrawDigit_8008CFE4(s16 n) {
     Sprt *p;
     OTag *ot;
 

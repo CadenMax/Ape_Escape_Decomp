@@ -44,7 +44,7 @@ extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F5204_slingPouchSet;
 extern SVECTOR D_800F51E4;
-extern SVECTOR D_800F51EC_slingForkR;
+extern SVECTOR D_800F51EC_slingForkL;
 extern SVECTOR D_800F51F4_slingPouch;
 
 extern void Gadget_Switch_8007ACC4(s32, s32);
@@ -86,23 +86,23 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_rtv0tr();
     gte_ReadIR1(ax);
     gte_ReadIR2(ay);
-    D_800F51E0_gadgets.u.slingshot.forkL.vx = ax;
+    D_800F51E0_gadgets.u.slingshot.forkR.vx = ax;
     gte_ReadIR3(ax);
-    D_800F51E0_gadgets.u.slingshot.forkL.vy = ay;
-    D_800F51E0_gadgets.u.slingshot.forkL.vz = ax;
+    D_800F51E0_gadgets.u.slingshot.forkR.vy = ay;
+    D_800F51E0_gadgets.u.slingshot.forkR.vz = ax;
     gte_ldv0(D_800EC150_slingshotModel.verts + 0x28);
     gte_rtv0tr();
     gte_ReadIR1(bx);
     gte_ReadIR2(by);
-    D_800F51E0_gadgets.u.slingshot.forkR.vx = bx;
+    D_800F51E0_gadgets.u.slingshot.forkL.vx = bx;
     gte_ReadIR3(bx);
-    D_800F51E0_gadgets.u.slingshot.forkR.vy = by;
-    D_800F51E0_gadgets.u.slingshot.forkR.vz = bx;
+    D_800F51E0_gadgets.u.slingshot.forkL.vy = by;
+    D_800F51E0_gadgets.u.slingshot.forkL.vz = bx;
     if (D_800F51E0_gadgets.u.slingshot.pouchSet == 0) {
-        D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.forkR.vy + D_800F51E0_gadgets.u.slingshot.forkL.vy) >> one;
-        D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.forkR.vz + D_800F51E0_gadgets.u.slingshot.forkL.vz) >> one;
+        D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.forkL.vy + D_800F51E0_gadgets.u.slingshot.forkR.vy) >> one;
+        D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.forkL.vz + D_800F51E0_gadgets.u.slingshot.forkR.vz) >> one;
         D_800F51E0_gadgets.u.slingshot.pouchSet = one;
-        D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.forkR.vx + D_800F51E0_gadgets.u.slingshot.forkL.vx) >> one;
+        D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.forkL.vx + D_800F51E0_gadgets.u.slingshot.forkR.vx) >> one;
     } else {
         switch (D_800EC2A0_player.state) {
         case 0x81:
@@ -122,9 +122,9 @@ void Slingshot_UpdateGadget_8009AE40(void) {
             D_800F51E0_gadgets.u.slingshot.pouch.vz = a;
             break;
         default:
-            D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.pouch.vx + ((D_800F51E0_gadgets.u.slingshot.forkR.vx + D_800F51E0_gadgets.u.slingshot.forkL.vx) >> 1)) >> 1;
-            D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.pouch.vy + ((D_800F51E0_gadgets.u.slingshot.forkR.vy + 0x40 + D_800F51E0_gadgets.u.slingshot.forkL.vy) >> 1)) >> 1;
-            D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.pouch.vz + ((D_800F51E0_gadgets.u.slingshot.forkR.vz + D_800F51E0_gadgets.u.slingshot.forkL.vz) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.pouch.vx + ((D_800F51E0_gadgets.u.slingshot.forkL.vx + D_800F51E0_gadgets.u.slingshot.forkR.vx) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.pouch.vy + ((D_800F51E0_gadgets.u.slingshot.forkL.vy + 0x40 + D_800F51E0_gadgets.u.slingshot.forkR.vy) >> 1)) >> 1;
+            D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.pouch.vz + ((D_800F51E0_gadgets.u.slingshot.forkL.vz + D_800F51E0_gadgets.u.slingshot.forkR.vz) >> 1)) >> 1;
             break;
         }
         D_800F5204_slingPouchSet = 1;
@@ -132,7 +132,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = (LineG3 *)D_800EC410_game.prim;
-    gte_ldv3(&D_800F51EC_slingForkR, &D_800F51F4_slingPouch, &D_800F51E4);
+    gte_ldv3(&D_800F51EC_slingForkL, &D_800F51F4_slingPouch, &D_800F51E4);
     gte_rtpt();
     p->c0 = 0x667788;
     p->c1 = 0xCCBBBB;

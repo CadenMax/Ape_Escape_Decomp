@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "specterboss2.h"
 
-extern Boss2Part D_80144A10_coreBox, D_80144978_core;
+extern Boss2Part D_80144A10_coreBox, D_80144978_phase2Body;
 extern Boss2Ctl D_80144BE8_bossCtl;
 extern void Collision_Set_80071EA4(s32, void *, Boss2Part *);
 extern void SpecterLand_Boss2_BindPartModel_8013D000(s32, Boss2Part *, void *);
@@ -26,7 +26,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     a->radius = 0x100;
     a->height = 0x100;
     a->hitWord = 0;
-    a = &D_80144978_core;
+    a = &D_80144978_phase2Body;
     SpecterLand_Boss2_BindPartModel_8013D000(7, a, &a->animTable);
     a->maxHp = 3;
     a->hp = 3;
@@ -57,7 +57,7 @@ void SpecterLand_Boss2_StartPhase2_80141F70(void) {
     s->flashTimer = 0;
     s->frameCount = 0;
     s->itemDropped = 0;
-    s->coreGone = 0;
+    s->phase2BodyGone = 0;
     SpecterLand_Boss2_RestoreFloor_801423E8();
     SpecterLand_Boss2_InitFloorPieces_801428A4();
 }

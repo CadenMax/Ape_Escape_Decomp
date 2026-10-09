@@ -22,7 +22,7 @@ extern StateAE40 D_800BAE40_captureFx;
 extern s32 D_800B1B6C;
 extern s32 D_800B1BC0_captureStartRing;
 extern s32 D_800B1B18;
-extern Tmpl D_800B1A1C_captureEndRings[];
+extern Tmpl D_800B1A1C_captureEndColumn[];
 
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -74,8 +74,8 @@ void Capture_UpdateEffects_8006C734(void) {
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x109, &pos);
         Effect_Spawn_80069918(0x108, &pos);
-        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndRings[0], 1, 2, 0);
-        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndRings[1], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[0], 1, 2, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[1], 1, 0, 0);
         Sound_PlaySE_800878D0(0x3A);
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x3C);

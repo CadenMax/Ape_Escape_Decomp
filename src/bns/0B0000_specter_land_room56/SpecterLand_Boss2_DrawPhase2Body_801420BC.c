@@ -13,16 +13,16 @@ typedef struct UnkMtx {
 
 extern Boss2Ctl D_80144BE8_bossCtl;
 extern UnkMtx D_800F48B0_poseMat6;
-extern u8 D_80144394_coreScale[];
+extern u8 D_80144394_phase2BodyScale[];
 
 extern s32 SpecterLand_Boss2_DrawPart_8013D1FC(Boss2Part *, u8 *, s32);
 extern void ApplyMatrixSV(UnkMtx *, u8 *, SVECTOR *);
 
-void SpecterLand_Boss2_DrawCore_801420BC(Boss2Part *self) {
+void SpecterLand_Boss2_DrawPhase2Body_801420BC(Boss2Part *self) {
     s32 color;
     s32 x;
 
-    if (D_80144BE8_bossCtl.coreGone != 0) {
+    if (D_80144BE8_bossCtl.phase2BodyGone != 0) {
         return;
     }
 
@@ -67,7 +67,7 @@ void SpecterLand_Boss2_DrawCore_801420BC(Boss2Part *self) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Boss2_DrawPart_8013D1FC(self, D_80144394_coreScale, color) != 0) {
+    if (SpecterLand_Boss2_DrawPart_8013D1FC(self, D_80144394_phase2BodyScale, color) != 0) {
         return;
     }
 

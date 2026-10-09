@@ -17,7 +17,7 @@ extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void RCCar_Spawn_80099440(s32, s32, s32);
 extern void Camera_AimAtRCCar_8004AA44(void);
 extern void Camera_EndSlingshotAim_8004B530(void);
-extern void DashHoop_ClearSparks_8006DB28(void);
+extern void DashHoop_ClearRingGlow_8006DB28(void);
 extern void Radar_ResetGadget_80099E00(void);
 extern void Player_SetState_80064268(s32);
 extern void Player_SwapStateForGadget_80067A7C(void);
@@ -89,7 +89,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         D_800F51E0_gadgets.u.dashHoop.hoops[2] = 0;
         D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
         D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
-        DashHoop_ClearSparks_8006DB28();
+        DashHoop_ClearRingGlow_8006DB28();
         break;
     case 2:
         if (b != 2) {
