@@ -61,6 +61,7 @@ if [ "${1:-}" = "all" ]; then
     done
     if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ]; then
         python3 tools/ape.py progress
+        if command -v clang >/dev/null; then python3 tools/ape.py field-uses; fi
         python3 tools/ape.py verified
     fi
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
@@ -302,5 +303,6 @@ $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ] \
         && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
     $APE progress
+    if command -v clang >/dev/null; then $APE field-uses; fi
     $APE verified
 fi
