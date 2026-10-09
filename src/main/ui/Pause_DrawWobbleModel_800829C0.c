@@ -26,7 +26,7 @@ extern void Model_ProjectRigid_800161E0(void *, MATRIX *, void *);
 extern void Model_EnvMapUVsRigid_80016D80(void *);
 extern void Model_DrawEnvMap_8001CE74(s32, void *, void *);
 
-void Pause_DrawSpinModel_800829C0(s32 x, s32 y) {
+void Pause_DrawWobbleModel_800829C0(s32 x, s32 y) {
     SVECTOR *r;
     s32 *mdl;
     MATRIX m;

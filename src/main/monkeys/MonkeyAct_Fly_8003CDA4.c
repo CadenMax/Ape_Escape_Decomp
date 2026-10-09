@@ -16,7 +16,7 @@ extern Unk4DB8 *D_800B4DB8_monkeyTarget;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 extern Game D_800EC410_game;
 extern u32 D_800AEC40_monkeyClock;
-extern s8 D_800AECE8_flyChaseMode[];
+extern s8 D_800AECE8_flyCircleSign[];
 extern s8 D_800AECEC_flyOrbitDir[];
 extern s16 D_800AECE0_monkeyFlyAttack[];
 extern s16 D_800B8D60_flyMonkeyLastX;
@@ -129,8 +129,8 @@ void MonkeyAct_Fly_8003CDA4(void) {
             if (D_800EC410_game.frame % 300 == 0) {
                 m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
                 if (m % 300 == 0) {
-                    D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] = -D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot];
-                    if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == -1) {
+                    D_800AECE8_flyCircleSign[D_800B4DC8_curMonkey->nearSlot] = -D_800AECE8_flyCircleSign[D_800B4DC8_curMonkey->nearSlot];
+                    if (D_800AECE8_flyCircleSign[D_800B4DC8_curMonkey->nearSlot] == -1) {
                         sA = D_800B4DC8_curMonkey->flyRadius * (rsin((D_800AEC40_monkeyClock * 5) & 0xFFF) + 0x1000) / 8192;
                         D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sA * rsin((D_800AEC40_monkeyClock * 5) & 0xFFF) / 4096;
                         D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->posY - 500;
@@ -138,7 +138,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
                     }
                 }
             }
-            if (D_800AECE8_flyChaseMode[D_800B4DC8_curMonkey->nearSlot] == 1) {
+            if (D_800AECE8_flyCircleSign[D_800B4DC8_curMonkey->nearSlot] == 1) {
                 if (D_800B4DC8_curMonkey->flyRadius > Vec_DistanceXZV_8003475C(&D_800B4DC8_curMonkey->flyCenterX, &D_800B4DB8_monkeyTarget->posX)) {
                     m = Monkey_Rand_80032E50() * Monkey_Rand_80032E50();
                     if (m % 600 == 0) {

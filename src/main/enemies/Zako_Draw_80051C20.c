@@ -16,7 +16,7 @@ extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void Zako_CalcMatrix_800518CC(Zako *);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void Zako_UpdateAttachPoints_800516F8(Zako *);
-extern void Zako_UpdateRoomObj_80051760(Zako *);
+extern void Zako_PlaceRoomObjAtRidePoint_80051760(Zako *);
 extern void Model_ProjectVerts_80016A80(Zako *);
 extern void Model_RainbowColours_8001D4C8(s32 *, u16);
 extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Zako *);
@@ -37,7 +37,7 @@ void Zako_Draw_80051C20(Zako *z) {
         Zako_UpdateAttachPoints_800516F8(z);
     }
     if (z->roomObj != 0xFFFF) {
-        Zako_UpdateRoomObj_80051760(z);
+        Zako_PlaceRoomObjAtRidePoint_80051760(z);
     }
     Model_ProjectVerts_80016A80(z);
     if ((z->flags.w >> 0x1A) & 1) {

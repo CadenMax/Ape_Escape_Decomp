@@ -48,7 +48,7 @@ extern void memcpy(void *, void *, s32);
 extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
 extern void Cutscene_AllocObjectFlags_80139F8C(s32);
 
-void Cutscene_LoadObjects_8013998C(u32 *data) {
+void Cutscene_BindObjects_8013998C(u32 *data) {
     PrimSet ps;
     u8 *buf;
     CutObjEntry *e;

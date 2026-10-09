@@ -6,7 +6,7 @@ typedef struct {
     short field20, field22, field24, flags26;
 } Effect;
 
-extern int D_80140D40_hittable, D_80140D44_rearmTimer, D_80140D48_type39Active;
+extern int D_80140D40_hittable, D_80140D44_rearmTimer, D_80140D48_type39Spawned;
 extern Effect D_80140D00_upperCollider;
 extern SVECTOR D_80140D38_upperTarget;
 extern void ZakoAI_Type56_PlaceUpperCollider_8013EC24(Zako *);
@@ -28,7 +28,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     actor->hitAnim = 1;
     D_80140D40_hittable = 1;
     D_80140D44_rearmTimer = 0;
-    D_80140D48_type39Active = 0;
+    D_80140D48_type39Spawned = 0;
     actor->flags.w = (actor->flags.w & ~0x1000) | 0x200000;
     D_80140D00_upperCollider.field20 = 160;
     D_80140D00_upperCollider.field22 = 360;

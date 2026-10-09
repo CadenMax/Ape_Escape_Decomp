@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern s32 D_800EC2C8_playerPosY;
 extern s32 D_80140D50_regroupFlag;
-extern s32 D_80140D48_type39Active;
+extern s32 D_80140D48_type39Spawned;
 
 extern s32 SpecterLand_FightOver_8013D280(void);
 extern void Zako_Kill_80051EB8(Zako *, s32);
@@ -51,7 +51,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
     switch (obj->state) {
     case 1:
         Zako_TurnToPlayer_8005698C(obj);
-        if (D_80140D48_type39Active != 0) {
+        if (D_80140D48_type39Spawned != 0) {
             ZakoAI_Type22_JoinOrbit_8013FF58(obj);
         }
         break;

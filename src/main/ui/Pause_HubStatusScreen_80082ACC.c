@@ -4,7 +4,7 @@
 extern Game D_800EC410_game;
 extern u8 D_800B27A8_successRateLabel[];
 extern u8 D_800B2774_returnLabel[];
-extern void Pause_DrawSpinModel_800829C0(s32, s32);
+extern void Pause_DrawWobbleModel_800829C0(s32, s32);
 extern s32 Save_LevelStatus_80096660(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
@@ -23,7 +23,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     u8 *p2;
     Game *g = &D_800EC410_game;
 
-    Pause_DrawSpinModel_800829C0(0x114, 0x70);
+    Pause_DrawWobbleModel_800829C0(0x114, 0x70);
     d = (s16)(g->coins / 10);
     buf = (u8 *)0x1F800000;
     if (d == 0) {

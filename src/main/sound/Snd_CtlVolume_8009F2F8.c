@@ -36,7 +36,7 @@ void Snd_CtlVolume_8009F2F8(u8 seq) {
                 e->volSlideOn = u;
                 e->volSlideTarget = D_800E1914_sndSeqData[p->pos + 3];
                 e->volSlideFrom = e->volVel;
-                e->volSlideLeft = ((D_800E1914_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
+                e->volSlideRemain = ((D_800E1914_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
                 e->volSlideLen = ((D_800E1914_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
             }
         }

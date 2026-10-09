@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 (*D_80118C0C_padFuncCurrLimit)();
 extern s32 D_80118C4C_padModeMtap;
-extern s32 D_80118C78_sioReadSize;
+extern s32 D_80118C78_sioBytesLeft;
 extern s32 D_80118C40_padSioChan;
 extern s32 D_80118C58_padFixResult[];
 extern Port *D_80118C34_padPorts;
@@ -47,7 +47,7 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
     }
     if (flag) {
         for (i = -1; i < 4; i++) {
-            if (--D_80118C78_sioReadSize <= 0) {
+            if (--D_80118C78_sioBytesLeft <= 0) {
                 break;
             }
             if (i >= 0) {
@@ -64,7 +64,7 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
         }
     }
     idx = D_80118C40_padSioChan == 0;
-    if (D_80118C78_sioReadSize >= 2) {
+    if (D_80118C78_sioBytesLeft >= 2) {
         tb = D_80118C58_padFixResult;
         st = &tb[idx];
 
@@ -100,13 +100,13 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
             if (!_padClrIntSio0()) {
                 return -3;
             }
-            if (--D_80118C78_sioReadSize < 2) {
+            if (--D_80118C78_sioBytesLeft < 2) {
                 break;
             }
         }
     }
 out:
-    while (--D_80118C78_sioReadSize > 0) {
+    while (--D_80118C78_sioBytesLeft > 0) {
         r = LibPad_padSioRW_8011295C(p, (u8)D_80118C08_padFuncGetTxd(p, flag));
         if (r < 0) {
             return r;

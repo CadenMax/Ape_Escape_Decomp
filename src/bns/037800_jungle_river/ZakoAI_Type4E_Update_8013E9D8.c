@@ -23,7 +23,7 @@ extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type4E_Blow_8013E560(Zako *);
 extern s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *);
-extern void ZakoAI_Type4E_EndFlinch_8013E848(Zako *);
+extern void ZakoAI_Type4E_EndHitReaction_8013E848(Zako *);
 extern void ZakoAI_Type4E_CheckHit_8013E688(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *);
@@ -101,7 +101,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             }
         }
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
-            ZakoAI_Type4E_EndFlinch_8013E848(z);
+            ZakoAI_Type4E_EndHitReaction_8013E848(z);
         }
         break;
     case 9:

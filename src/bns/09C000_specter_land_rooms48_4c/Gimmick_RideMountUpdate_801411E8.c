@@ -25,7 +25,7 @@ extern s16 D_800EC2F8_playerFloorObj;
 extern RideCar D_800E7940_rideCar;
 
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
-extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
+extern s16 Sound_PlayLoopedAddSlot_80088590(s32, s32);
 extern void Sound_StopSE_80088144(s32, s32);
 
 s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
@@ -47,9 +47,9 @@ s32 Gimmick_RideMountUpdate_801411E8(Arg0 *self) {
                     self->state = 1;
                     D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8_boardSE.active = 1;
-                    D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+                    D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
                     D_801434C0_rideLoopSE_50AD.active = 1;
-                    D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+                    D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
                     D_801434C4_rideLoopSE_50AE.active = 1;
                     D_800B4E70_rideSEPitch.prevPitch = 0x1000;
                     D_800B4E70_rideSEPitch.pitch = 0x1000;

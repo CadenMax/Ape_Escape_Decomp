@@ -20,7 +20,7 @@ extern s32 D_80118C3C_padGunExec;
 extern void (*D_80118C30_padFuncGetGunPos)(void);
 extern void (*D_80118C2C_padFuncSetGunPort)(void);
 extern s32 D_80118C4C_padModeMtap;
-extern s32 D_80118C78_sioReadSize;
+extern s32 D_80118C78_sioBytesLeft;
 extern s32 (*D_80118C08_padFuncGetTxd)(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
@@ -40,9 +40,9 @@ s32 LibPad_intFuncSize_801138BC(Port *p) {
     if (!(r & 0xF0)) {
         return -9;
     }
-    D_80118C78_sioReadSize = (r & 0xF) << 1;
-    if (D_80118C78_sioReadSize == 0) {
-        D_80118C78_sioReadSize = 0x20;
+    D_80118C78_sioBytesLeft = (r & 0xF) << 1;
+    if (D_80118C78_sioBytesLeft == 0) {
+        D_80118C78_sioBytesLeft = 0x20;
     }
     return 0;
 }

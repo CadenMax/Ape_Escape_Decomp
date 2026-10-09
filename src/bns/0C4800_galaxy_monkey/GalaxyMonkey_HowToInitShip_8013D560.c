@@ -3,7 +3,7 @@
 
 extern u8 D_8013FC55_pl0State;
 extern GalaxyBody D_8013FDB0_ships[2];
-extern s16 D_8013F442_mode;
+extern s16 D_8013F442_playMode;
 
 void GalaxyMonkey_HowToInitShip_8013D560(void) {
     D_8013FC55_pl0State = 3;
@@ -16,5 +16,5 @@ void GalaxyMonkey_HowToInitShip_8013D560(void) {
     D_8013FDB0_ships[0].dir.vz = 0;
     D_8013FDB0_ships[0].up.vx = 0;
     D_8013FDB0_ships[0].up.vy = 0;
-    D_8013F442_mode = 1;
+    D_8013F442_playMode = 1;
 }

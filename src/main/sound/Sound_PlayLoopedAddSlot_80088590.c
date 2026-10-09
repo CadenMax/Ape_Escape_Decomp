@@ -17,7 +17,7 @@ extern void printf(char *, s16);
 extern char D_800A635C_strSndLoopGetErrorAdd[];
 
 // Plays SE id with Sound_PlayLooped, then claims a second loop-table slot for the same id and handle; stage-module callers only.
-s32 Sound_PlayLoopedTracked_80088590(s16 quietStart, s16 sound) {
+s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound) {
     s32 idx;
     UnkStruct8008850C *slot;
 

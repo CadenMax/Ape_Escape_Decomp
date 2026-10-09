@@ -25,7 +25,7 @@ extern u8 D_800B27BC_ultraTimeLabel[];
 extern u8 D_800F4518_stageName[];
 
 extern s32 Save_LevelStatus_80096660(s32);
-extern void Pause_DrawSpinModel_800829C0(s32, s32);
+extern void Pause_DrawWobbleModel_800829C0(s32, s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_LevelCoins_80098090(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
@@ -98,7 +98,7 @@ void Pause_StatusScreen_8008242C(void) {
     addp(ot, sp);
     sp = (Sprt *)((u8 *)sp + 8);
     D_800EC410_game.prim = (u8 *)sp;
-    Pause_DrawSpinModel_800829C0(0x114, 0xB4);
+    Pause_DrawWobbleModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;
     switch (D_800EC410_game.level) {
     case 7:

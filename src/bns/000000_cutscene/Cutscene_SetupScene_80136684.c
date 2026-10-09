@@ -12,7 +12,7 @@ extern void Cutscene_ClearWords_8013AB38(void *, s32);
 extern void Mem_Init_8008C0FC(void);
 extern void func_800A3830(s32);
 extern s32 Cutscene_LoadSceneFiles_80136898(s32);
-extern void Cutscene_LoadObjects_8013998C(void *);
+extern void Cutscene_BindObjects_8013998C(void *);
 extern void Cutscene_AllocWork_80137DA0(void);
 extern void Cutscene_StreamInit_80136000(void *, s16);
 extern void Cutscene_SetXAChannel_80136ED0(s32);
@@ -37,7 +37,7 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
     temp = D_8013C4F4_scene->vsyncRate;
     D_8013C524_vsyncRate = temp;
     D_8013C520_sceneVSyncRate = temp;
-    Cutscene_LoadObjects_8013998C((void *)0x80148000);
+    Cutscene_BindObjects_8013998C((void *)0x80148000);
     Cutscene_AllocWork_80137DA0();
     Cutscene_StreamInit_80136000(0, D_8013C4F4_scene->ringSectors);
     *mode = 0x120;

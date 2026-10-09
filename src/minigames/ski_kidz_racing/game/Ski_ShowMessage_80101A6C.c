@@ -50,7 +50,7 @@ extern Entry D_8013832C_bannerTable[];
 extern StructA D_80141D30_bannerSprites;
 extern StructB D_80140518_bannerDrawMode;
 
-extern s16 D_801558C0_messagePrio[];
+extern s16 D_801558C0_messageKey[];
 extern u8 D_80137F24_propGlyphs[];
 extern u8 D_80138024_propGlyphsExt[];
 extern void SetSprt(StructA *);
@@ -58,7 +58,7 @@ extern void SetSemiTrans(StructA *, s32);
 extern void SetShadeTex(StructA *, s32);
 extern void SetDrawMode(StructB *, s32, s32, s32, s32);
 
-void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
+void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     Entry *e;
     u16 t0;
     u16 t2;
@@ -79,7 +79,7 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
         if (D_8015DA08_messageTimers[slot] == 0) {
             break;
         }
-        if (prio != 0 && D_801558C0_messagePrio[slot] == prio) {
+        if (key != 0 && D_801558C0_messageKey[slot] == key) {
             break;
         }
     }
@@ -159,6 +159,6 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 prio) {
         D_80144E70_messageY[slot] = 0x70 - flag * 4;
     }
     D_80155920_messageText[slot] = msg;
-    D_801558C0_messagePrio[slot] = prio;
+    D_801558C0_messageKey[slot] = key;
     D_8015DA08_messageTimers[slot] = time;
 }

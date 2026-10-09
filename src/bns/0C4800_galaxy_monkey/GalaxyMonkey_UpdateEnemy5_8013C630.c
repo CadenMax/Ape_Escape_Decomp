@@ -8,7 +8,7 @@ typedef struct Scratch {
     SVECTOR vec;
 } Scratch;
 
-extern s16 D_8013F442_mode;
+extern s16 D_8013F442_playMode;
 extern u16 D_800AE9D0_rand1;
 extern GalaxyTargets D_8013FC18_enemyTargets;
 extern MATRIX D_800E9D20_boneMats;
@@ -28,7 +28,7 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
 
     sp = (Scratch *)0x1F800000;
     actor->posZ = 0xA40;
-    if (D_8013F442_mode != 1) {
+    if (D_8013F442_playMode != 1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         if ((D_800AE9D0_rand1 >> 8) < 2) {
             GalaxyMonkey_SpawnEnemyShot3Way_801395F8(&actor->posX, (u16 *)&actor->dir, 1);

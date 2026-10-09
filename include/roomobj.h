@@ -54,7 +54,7 @@ typedef struct RoomObj {
                             //   9: push direction, times unk1C; Room_AreaAt_80079858 copies it out times 0x1000
                             //   10: facing copied to the player's dir.vx/vy/vz while he stands on it (if any is non-zero)
                             //   12/14 with model type 3: per-axis divisor in the model scale (node.unk6/8/A << 12) / unk2A/2C/2E
-                            //   Zako_UpdateRoomObj_80051760 writes (cos, 0, sin) here and moves x/y/z itself: probably a kind-10 object
+                            //   Zako_PlaceRoomObjAtRidePoint_80051760 writes (cos, 0, sin) here and moves x/y/z itself: probably a kind-10 object
                             //   gimmicks: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 SpinBar rewrite the spin periods
     s16 unk2C;              // 0x2C
     s16 unk2E;              // 0x2E

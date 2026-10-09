@@ -4,7 +4,7 @@
 extern GalaxyGameOver D_8013FD98_gameOverState;
 extern GalaxyPlayState D_8013F420_playState;
 extern GalaxyPlayers D_8013FC38_players;
-extern s16 D_8013F442_mode;
+extern s16 D_8013F442_playMode;
 extern char D_8013EFFC_strGameOver[];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
@@ -43,7 +43,7 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
             Sound_PlaySE_800878D0(0x6C);
         }
     }
-    if (D_8013F442_mode == 3) {
+    if (D_8013F442_playMode == 3) {
         if (timer < 0x1E8) {
             GalaxyMonkey_ResetBonusTally_8013DFB4();
         } else {

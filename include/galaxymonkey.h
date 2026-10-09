@@ -8,7 +8,7 @@
 // load their own code and data at the same addresses. Several fields are also
 // reached through absolute aliases, which stay as they are:
 // D_8013F424 = playState.spawnDirX/Y as one word, D_8013F430_level = playState.level,
-// D_8013F442_mode = playState.mode, D_8013FC20 = enemyTargets.centre,
+// D_8013F442_playMode = playState.mode, D_8013FC20 = enemyTargets.centre,
 // D_8013FC30 = enemyTargets.kills, D_8013FC48 = players.pl, D_8013FC55 = pl[0].state,
 // D_8013FCAC = pl[1].level, D_8013FCD8_scorePopups = text.popups,
 // D_8013FD36 = powerUps[0].kind, D_8013FD74 = howToPointer.state,
@@ -114,7 +114,7 @@ typedef struct GalaxyPlayState {
     s32 clock;              // 0x18 time-attack clock in frames, 9000 at start, -1 when out
     s32 delay;              // 0x1C frames before the script runs (300 at reset); the play loop tests 0xF0 / 0x78
     s16 paused;             // 0x20 set by START in the play loop, cleared by the pause menu
-    s16 mode;               // 0x22 1 how-to demo, 2 NORMAL PLAY, 3 TIME ATTACK, 4 EXIT from pause (alias D_8013F442_mode)
+    s16 mode;               // 0x22 1 how-to demo, 2 NORMAL PLAY, 3 TIME ATTACK, 4 EXIT from pause (alias D_8013F442_playMode)
     s32 joined;             // 0x24 bit 0 player 1, bit 1 player 2 (GalaxyMonkey_JoinScreen_80136744)
     s32 hiScore;            // 0x28 the high score shown in the HUD (the current mode's)
     s32 hiNormal;           // 0x2C NORMAL PLAY high score (save word 1)

@@ -13,7 +13,7 @@ extern s32 rcos(s32 arg0);
 extern s32 rsin(s32 arg0);
 
 // Moves the zako's room object (roomObj) to D_800E7860_zakoGen+8..C and turns it to the player's facing (+turnStep while turnLeft); from Zako_Draw / Zako_UpdateHidden
-void Zako_UpdateRoomObj_80051760(Zako *z) {
+void Zako_PlaceRoomObjAtRidePoint_80051760(Zako *z) {
     s32 angle;
     s32 temp;
 

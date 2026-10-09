@@ -59,6 +59,10 @@ project. Each one is counted by the strongest evidence behind it:
   compiles to the game's exact bytes, so an audit of the code is proof. A name that
   says anything about the game world (a character, a level, how something looks or
   moves) can never be proven this way.
+  This tier was spot-checked on 2026-10-09: a fixed random sample of 200 names (100
+  functions, 50 fields, 50 globals) was re-read blind against the code. 2 were wrong
+  (1%) and 17 had a vague word; both wrong names and 12 of the vague ones were renamed. The sample and verdicts are in
+  [`experiments/runtime/verify/audit-2026-10-09/`](experiments/runtime/verify/audit-2026-10-09/).
 - **Seen running**: the function ran in a recorded game scene, but what it does
   there has not been checked yet.
 - **Code reading only**: inferred from the code. Not yet verified.

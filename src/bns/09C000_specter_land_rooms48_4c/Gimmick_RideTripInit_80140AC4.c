@@ -21,7 +21,7 @@ extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 
 extern void RotMatrixZYX(SVECTOR *, void *);
-extern s16 Sound_PlayLoopedTracked_80088590(s32, s32);
+extern s16 Sound_PlayLoopedAddSlot_80088590(s32, s32);
 
 s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
     SVECTOR rot;
@@ -62,11 +62,11 @@ s32 Gimmick_RideTripInit_80140AC4(SpawnEntry *self) {
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = 2;
         if (D_801434C0_rideLoopSE_50AD.handle < 0) {
-            D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AD);
+            D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
             D_801434C0_rideLoopSE_50AD.active = 1;
         }
         if (D_801434C4_rideLoopSE_50AE.handle < 0) {
-            D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedTracked_80088590(0, 0x50AE);
+            D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
             D_801434C4_rideLoopSE_50AE.active = 1;
         }
     }

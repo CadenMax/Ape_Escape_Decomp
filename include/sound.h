@@ -157,7 +157,7 @@ typedef struct SndVoice {
     u16 pitchNote;          // 0x4E pitch centre after portamento, 0x78 = none
     u16 volSlideTarget;     // 0x50
     u16 volSlideFrom;       // 0x52
-    u16 volSlideLeft;       // 0x54 frames left
+    u16 volSlideRemain;       // 0x54 frames left
     u16 volSlideLen;        // 0x56 total frames
     u16 panSlideTarget;     // 0x58
     u16 panSlideFrom;       // 0x5A

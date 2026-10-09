@@ -10,7 +10,7 @@ typedef struct {
     VECTOR sv;
 } Scratch;
 
-extern s16 D_8013F442_mode;
+extern s16 D_8013F442_playMode;
 extern MATRIX D_800E9D20_boneMats;
 extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
@@ -28,7 +28,7 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     Scratch *sc = (Scratch *)0x1F800000;
 
     e->posZ = 0xA40;
-    if (D_8013F442_mode != 1) {
+    if (D_8013F442_playMode != 1) {
         e->posX += (s16)e->dir.vx >> 8;
         e->posY += (s16)e->dir.vy >> 8;
         sc->rot.vx = e->dir.vx;
@@ -49,7 +49,7 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     D_800E9D20_boneMats.t[0] = e->posX;
     D_800E9D20_boneMats.t[1] = e->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;
-    if (D_8013F442_mode == 1) {
+    if (D_8013F442_playMode == 1) {
         sc->sv.vx = 0x800;
         sc->sv.vy = 0x800;
         sc->sv.vz = 0x800;

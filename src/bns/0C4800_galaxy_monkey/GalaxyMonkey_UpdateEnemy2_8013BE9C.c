@@ -4,7 +4,7 @@
 typedef struct {
     s16 mode;                           // GalaxyPlayState.mode: 1 = how-to demo
 } State;
-extern State D_8013F442_mode;
+extern State D_8013F442_playMode;
 extern GalaxyTargets D_8013FC18_enemyTargets;
 
 extern s32 GalaxyMonkey_ClaimGridCell_80138998(s32, s32);
@@ -37,7 +37,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
     it->dir.vz = 0;
     it->up.vx = 0;
     it->up.vy = 0;
-    if (D_8013F442_mode.mode != 1) {
+    if (D_8013F442_playMode.mode != 1) {
         if ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
             s32 *p = D_8013FC18_enemyTargets.target[it->target];
             sv.vx = p[0] - it->posX;
@@ -65,7 +65,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
     }
     it->posZ = 0xA40;
     Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
-    if (D_8013F442_mode.mode != 1) {
+    if (D_8013F442_playMode.mode != 1) {
         s = 0x2000;
     } else {
         s = 0x1000;

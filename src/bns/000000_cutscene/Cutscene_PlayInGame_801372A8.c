@@ -41,7 +41,7 @@ extern void exit(s32);
 extern void Cd_FilePos_80012C0C(void *, s32);
 extern void Cutscene_SetLetterboxClip_801378D8(void);
 extern void Cutscene_StreamInit_80136000(s32, s32);
-extern void Cutscene_LoadObjects_8013998C(void *);
+extern void Cutscene_BindObjects_8013998C(void *);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void Cutscene_LoadText_8013A910(s32);
 extern void Cutscene_CmdSetCameraScaled_80138114(void);
@@ -103,7 +103,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
-    Cutscene_LoadObjects_8013998C(D_800F5B60_cutsceneReq.objects);
+    Cutscene_BindObjects_8013998C(D_800F5B60_cutsceneReq.objects);
     switch (scene) {
     case 1:
     case 3:

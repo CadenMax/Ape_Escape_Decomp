@@ -10,7 +10,7 @@
 // noise). SpecterLand_RideInit_8013FC00 and Gimmick_RideTripInit_80140AC4 reset those two loops
 // (handle -1, active 0); boardSE is not reset there.
 typedef struct RideSndLoop {
-    s16 handle;             // 0x00 handle from Sound_PlayLoopedTracked_80088590 (Sound_PlayLooped_800879B8 for 0xAC); -1 = none
+    s16 handle;             // 0x00 handle from Sound_PlayLoopedAddSlot_80088590 (Sound_PlayLooped_800879B8 for 0xAC); -1 = none
     s16 active;             // 0x02 1 while playing; Gimmick_RideObstacleUpdate (and SpecterLand_RideStep) test it before
                             //      Sound_StopLoop_800881A8; SpecterLand_RideStopSounds_801402F8 stops without testing
 } RideSndLoop;
