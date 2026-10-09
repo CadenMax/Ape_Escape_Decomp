@@ -29,7 +29,7 @@ extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 ZakoAI_Type3C_PlayerInArea_8013E888(Zako *);
-extern void ZakoAI_Type3C_StepSE_8013E654(Zako *, s32, s32);
+extern void ZakoAI_Type3C_FrameSE_8013E654(Zako *, s32, s32);
 extern s16 ZakoAI_Type3C_MoveSpeed_8013E308(Zako *);
 extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
@@ -81,7 +81,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         }
         break;
     case 2:
-        ZakoAI_Type3C_StepSE_8013E654(z, 0x20, -1);
+        ZakoAI_Type3C_FrameSE_8013E654(z, 0x20, -1);
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 10;
             z->anim = 0;
@@ -93,7 +93,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             z->state = 3;
         }
         Obj_ApplyVelocity_80055510(z);
-        ZakoAI_Type3C_StepSE_8013E654(z, 0, 0x12);
+        ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         break;
     case 3:
         if (ZakoAI_Type3C_PlayerInArea_8013E888(z) == 0) {
@@ -193,7 +193,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             Obj_TurnToward_8005687C(z, ((Point *)z->path)[1].x - z->posX, ((Point *)z->path)[1].z - z->posZ, 0, z->turnSpeed);
         }
         Obj_ApplyVelocity_80055510(z);
-        ZakoAI_Type3C_StepSE_8013E654(z, 0, 0x12);
+        ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
         break;
     case 8:

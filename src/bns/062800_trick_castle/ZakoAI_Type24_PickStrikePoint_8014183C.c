@@ -10,7 +10,7 @@ typedef struct Particle {
 
 extern u16 D_800AE9D0_rand1;
 extern Particle D_80145D30_type1EArcPoint;
-extern Particle D_80145D48_pylonStrikePoints[];
+extern Particle D_80145D48_boltStrikePoints[];
 
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -22,7 +22,7 @@ void ZakoAI_Type24_PickStrikePoint_8014183C(Zako *z) {
 
     seed = (D_800AE9D0_rand1 * 5) + 1;
     angle = (s32) ((seed >> 8) << 12) / 255;
-    p = &D_80145D48_pylonStrikePoints[z->unk8F];
+    p = &D_80145D48_boltStrikePoints[z->unk8F];
     D_800AE9D0_rand1 = seed;
     p->x = D_80145D30_type1EArcPoint.x + ((rcos(angle) * 100) >> 12);
     D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;

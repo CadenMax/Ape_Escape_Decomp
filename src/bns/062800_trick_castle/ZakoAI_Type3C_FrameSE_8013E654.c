@@ -8,7 +8,7 @@ typedef struct EntityAnim {
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type3C_StepSE_8013E654(Zako *z, s32 frameA, s32 frameB) {
+void ZakoAI_Type3C_FrameSE_8013E654(Zako *z, s32 frameA, s32 frameB) {
     s32 frame;
 
     frame = (u16)z->animFrame - ((EntityAnim *)z->animTable)[z->anim].start;

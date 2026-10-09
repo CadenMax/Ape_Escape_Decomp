@@ -3,12 +3,12 @@
 #include "game.h"
 
 extern void Effect_DrawBolt_8006F2D4(void *, void *, u16);
-extern u8 D_80145D48_pylonStrikePoints[];
+extern u8 D_80145D48_boltStrikePoints[];
 extern Game D_800EC410_game;
 
 void ZakoAI_Type24_DrawBolt_8014194C(Zako *z) {
     s32 idx;
 
     idx = z->unk8F * 16;
-    Effect_DrawBolt_8006F2D4(&D_80145D48_pylonStrikePoints[idx], &D_80145D48_pylonStrikePoints[idx - 8], D_800EC410_game.frame);
+    Effect_DrawBolt_8006F2D4(&D_80145D48_boltStrikePoints[idx], &D_80145D48_boltStrikePoints[idx - 8], D_800EC410_game.frame);
 }
