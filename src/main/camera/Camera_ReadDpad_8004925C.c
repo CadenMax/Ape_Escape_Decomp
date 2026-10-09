@@ -25,31 +25,31 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
             stickX = D_800E53E0_pad.stick.b[2];
             stickY = D_800E53E0_pad.stick.b[3];
         }
-        cam->padYaw = 0;
+        cam->inputYaw = 0;
         if ((stickX != 0) || ((cam->swingTimer == 0) && (cam->recenterTimer == 0))) {
             if ((D_800E5538_padHeld.held & 0x2000) || (stickX > 0)) {
-                cam->padYaw = 0x22;
+                cam->inputYaw = 0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
             } else if ((D_800E5538_padHeld.held & 0x8000) || (stickX < 0)) {
-                cam->padYaw = -0x22;
+                cam->inputYaw = -0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
             }
         }
-        cam->padEyeY = 0;
+        cam->inputEyeY = 0;
         if ((D_800E5538_padHeld.held & 0x1000) || (stickY > 0)) {
             limit = scratch[0xD] - 0x404;
-            cam->padEyeY = -0x30;
+            cam->inputEyeY = -0x30;
             if ((cam->eye.vy - 0x30) < limit) {
-                cam->padEyeY = limit - (u16)cam->eye.vy;
+                cam->inputEyeY = limit - (u16)cam->eye.vy;
             }
         }
         if ((D_800E5538_padHeld.held & 0x4000) || (stickY < 0)) {
             limit = scratch[0xD] + 0x100;
-            cam->padEyeY = 0x30;
+            cam->inputEyeY = 0x30;
             if ((cam->eye.vy + 0x30) > limit) {
-                cam->padEyeY = limit - (u16)cam->eye.vy;
+                cam->inputEyeY = limit - (u16)cam->eye.vy;
             }
         }
     }

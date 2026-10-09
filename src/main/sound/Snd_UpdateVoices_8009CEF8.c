@@ -74,7 +74,7 @@ void Snd_UpdateVoices_8009CEF8(void) {
                     }
                     note = D_800E08B0_sndVoices[i].pitchNote;
                     t = D_800E1928_sndVibWaveData[D_800E1924_sndVibWaveIndex[D_800E08B0_sndVoices[i].vibWave + 1] + (D_800E08B0_sndVoices[i].vibPhase >> 2)];
-                    if (D_800E08B0_sndVoices[i].unk1C == 0) {
+                    if (D_800E08B0_sndVoices[i].noteKind == 0) {
                         if (D_800E08B0_sndVoices[i].bend >= 0x40) {
                             q = (D_800E08B0_sndVoices[i].bend - 0x40) * D_800E08B0_sndVoices[i].bendRange / 64; note += q; fa = (D_800E08B0_sndVoices[i].bend - 0x40) * D_800E08B0_sndVoices[i].bendRange / 4; fb = q << 4;
                         } else {

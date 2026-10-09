@@ -112,7 +112,7 @@ void DashHoop_Update_800987C0(void) {
         DashHoop_Draw_80098EAC();
         return;
     }
-    if (D_800EC410_game.unk815A == 0xB || D_800EC388_playerCookies == 0) {
+    if (D_800EC410_game.inputLock == 0xB || D_800EC388_playerCookies == 0) {
         sc->rightMag = 0;
         sc->rightTravel = 0;
         sc->rightSpin = 0;

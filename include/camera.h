@@ -133,8 +133,8 @@ typedef struct CameraActor {
     u8 pad5C[4];
     s32 turnRate;               // 0x60 cross product of focusDir with last frame's (>>12): how fast the focus turns; the auto swing-behind needs |turnRate| < 0x640
     SVECTOR prevFocusDir;       // 0x64 focusDir as of the last Camera_TrackFocus
-    s16 padEyeY;                // 0x6C eye y added per frame from d-pad up/down or the radar left stick (+-0x30, clamped to the focus y band)
-    s16 padYaw;                 // 0x6E yaw added per frame from d-pad left/right or the radar left stick (+-0x22)
+    s16 inputEyeY;                // 0x6C eye y added per frame from d-pad up/down or the radar left stick (+-0x30, clamped to the focus y band)
+    s16 inputYaw;                 // 0x6E yaw added per frame from d-pad left/right or the radar left stick (+-0x22)
     s32 recenterYaw;            // 0x70 yaw during a recenter, eased 7/8 toward recenterTo each frame
     s32 recenterTo;             // 0x74 recenter target yaw (facing when it started)
     u8 pad78[8];

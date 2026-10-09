@@ -50,7 +50,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.groundY = temp;
     D_800EC2A0_player.posY = temp;
     D_800EC2A0_player.radius = 0x40;
-    D_800EC2A0_player.unk48 = 1;
+    D_800EC2A0_player.attack = 1;
     D_800EC2A0_player.animFrame = 0;
     D_800EC2A0_player.state = 0;
     D_800EC2A0_player.blendTimer = 0;
@@ -64,7 +64,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.accelZ = 0;
     D_800EC2A0_player.collFlags = 0x200;
     D_800EC2A0_player.floorObj = -1;
-    D_800EC2A0_player.unk102 = 0;
+    D_800EC2A0_player.envMapDraw = 0;
     D_800EC2A0_player.animData = D_800EC410_game.playerAnim;
     dir.x = entrance.dirX;
     dir.y = entrance.dirY;

@@ -107,7 +107,7 @@ typedef struct Game {
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
-    u16 unk813E;                    // 0x813E probably the first frame of the room-change hold: Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
+    u16 showCurBufOnce;                    // 0x813E probably the first frame of the room-change hold: Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
     u8 vibration;               // 0x8140 vibration option (1 = on)
     u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
     u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
@@ -118,7 +118,7 @@ typedef struct Game {
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
     s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
     u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out (docs/player.md)
-    u16 unk815A;                    // 0x815A probably an input/event lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
+    u16 inputLock;                    // 0x815A probably an input/event lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
     u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save

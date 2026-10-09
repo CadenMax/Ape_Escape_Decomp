@@ -99,7 +99,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
         hit:
             if (type == 6 || type == 7 || type == 12 || type == 13) {
                 self->shape->contact = 0x60000000;
-                obj = (CollisionShape *)(s32)self->shape->unk24;
+                obj = (CollisionShape *)(s32)self->shape->attack;
                 obj = (CollisionShape *)((s32)obj << 12);
                 if (node->type == 1 && func_80098400() != 0) {
                     self->shape->contact = ((s32)obj & 0xFFFF000) | mkB(node->id);
@@ -146,7 +146,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
         mode = 1;
     } else if (kind == 3 && type == 7) {
         mode = 2;
-    } else if (kind == 4 && (self->shape->unk24 & 0xC00)) {
+    } else if (kind == 4 && (self->shape->attack & 0xC00)) {
         mode = 3;
     }
     if (mode != 0) {
@@ -164,7 +164,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
         q[4] = self->shape->radius * 2;
         D_800B21AC_collisionKind = 6;
         q[0] = x;
-        r = Collision_QuerySurface_80078CFC((mode << 16) | self->shape->unk24, q, &hit);
+        r = Collision_QuerySurface_80078CFC((mode << 16) | self->shape->attack, q, &hit);
         if (r >= 0) {
             if (self->shape->contact == 0) {
                 self->shape->contact = 0xA0000000;

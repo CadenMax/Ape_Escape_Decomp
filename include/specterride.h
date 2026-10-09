@@ -31,7 +31,7 @@ typedef struct ZakoDebris {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];
-    s16 unk5C;              // 0x5C cleared at init (Zako's animFrame offset)
+    s16 animFrame;              // 0x5C cleared at init (Zako's animFrame offset)
     u8 pad5E[2];
     s16 unk60;              // 0x60 cleared at init
     s16 unk62;              // 0x62 cleared at init

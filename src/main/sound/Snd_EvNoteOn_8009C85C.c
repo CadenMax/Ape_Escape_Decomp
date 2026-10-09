@@ -87,7 +87,7 @@ void Snd_EvNoteOn_8009C85C(u8 seq) {
             v->tone = i;
             v->vibPhase = 0;
             v->isSE = 0;
-            v->unk1C = 0;
+            v->noteKind = 0;
             v->sePriority = 0;
             v->seGroup = 0;
             v->bank = c->bank;

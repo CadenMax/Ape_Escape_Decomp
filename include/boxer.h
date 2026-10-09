@@ -119,7 +119,7 @@ typedef struct Boxer {
     s16 knockdowns;         // 0x32E +1 per knock-down
     s16 unk330;             // 0x330
     u8 pad332[2];
-    s32 unk334;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (unk334 * 1.5); probably the down struggle-anim clock
+    s32 downAnimClock;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (unk334 * 1.5); probably the down struggle-anim clock
     s16 unk338;             // 0x338 fallVelX-unk368: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
     s16 fallVelX;           // 0x33A fall velocity of pose[1] (root offset): decays 1 / 32, pose[1] += fallVel / 16, zeroed on landing
     s16 fallVelY;           // 0x33C += 0x14 per frame (gravity), bounces (-v / 2 + 4) when pose[1].vy > 0
@@ -142,9 +142,9 @@ typedef struct Boxer {
     s16 pose9VelY;              // 0x35E knock-down fall: the same as pose8VelY for pose[9] (named by the pose component it moves, not a world axis; which joint is open)
     s16 unk360;             // 0x360
     s16 fallAngle;          // 0x362 Boxing_Atan2_80110B90 of the knock-down blow (vx, |vz|); pose[0].vy (root rotation) eases toward it while down, and Boxing_UpdateBoxer_80108468 passes it to Boxing_PoseFromAnim_8010A720 as the angle
-    s16 unk364;                 // 0x364 probably the fall velocity of pose[2].vy / pose[3].vy (+0x20 gravity, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
+    s16 pose23VelY;                 // 0x364 probably the fall velocity of pose[2].vy / pose[3].vy (+0x20 gravity, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
     s16 unk366;             // 0x366
-    s16 unk368;                 // 0x368 probably a fall twist angle: blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, unk368) >> 4
+    s16 blowPose4Z;                 // 0x368 probably a fall twist angle: blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, unk368) >> 4
     s16 gloveGapSum;            // 0x36A += hypot(stick target - glove offset) >> 12 per glove per frame (damped when the glove is further out than its target), -2 per frame, clamped 0..0x6000, doubled at a knock-down; probably exertion / fatigue
     s16 gloveGapLevel;          // 0x36C (gloveGapSum - 0x1000) >> 8, doubled-minus-0x10 above 0x10, 0 below; divides the get-up drain and maxHealth regen, picks the KO-win script (0 / > 0 / >= 0x21); probably a fatigue level
     s16 phase;                  // 0x36E += phaseStep each frame and copied to pose[16].vz; sinTable[(phase >> 2) & 0x3FF] sets the lowHealthFx brightness; probably a pulse/breathing phase

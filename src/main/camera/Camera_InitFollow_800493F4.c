@@ -37,7 +37,7 @@ typedef struct {
     s16 unk5C;
     s16 unk5E;
     u8 pad60[0x6E - 0x60];
-    s16 padYaw;                         // CameraActor.padYaw
+    s16 inputYaw;                         // CameraActor.inputYaw
     u8 pad70[0x80 - 0x70];
     s8 rcSwing;                         // CameraActor.rcSwing
     s8 rcAim;                           // CameraActor.rcAim (1 here)
@@ -49,7 +49,7 @@ extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 void Camera_InitFollow_800493F4(Struct800493F4 *cam) {
     cam->yaw = Math_AngleXZ_80046360(-D_800EC2A0_player.dir.vx, -D_800EC2A0_player.dir.vz);
     cam->dist = 0x460;
-    cam->padYaw = 0;
+    cam->inputYaw = 0;
     cam->stillFrames = 0;
     cam->moveFrames = 0;
     cam->recenterTimer = 0;

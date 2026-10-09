@@ -31,7 +31,7 @@ typedef struct Monkey {
     SVECTOR unk3C;              // 0x3C probably the previous frame's facing: Monkey_Think copies dir here every frame and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
-    s16 unk48;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24; Zako names it attack); a monkey only zeroes it
+    s16 attack;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24; Zako names it attack); a monkey only zeroes it
     s16 collFlags;          // 0x4A CollisionShape.flags: bit 15 = pushes the player / RC car, bit 14 = type-8 attacks ignore it
     s16 collNode;           // 0x4C collision node index (Collision_Set); only collision code reads it
     s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for this type-3 body; Monkey_Init zeroes it
@@ -133,7 +133,7 @@ typedef struct Monkey {
     s32 flyCenterZ;             // 0x23C
     s16 flyRadius;              // 0x240 fly circle radius, from the edge parameter
     s16 nodeAnim;               // 0x242 animation id for the node animation (actions 0x32-0x34), +1 per phase
-    s16 unk244;                 // 0x244 probably a loop-forever switch for the node animation: node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
+    s16 nodeAnimEndless;                 // 0x244 probably a loop-forever switch for the node animation: node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
     s16 nodeAnimLoops;          // 0x246 loops of the node animation (node +0x12 % 100), counted in flags.b[0]
     union {
         u32 w;              // bit 30 collision off, bit 31 hidden

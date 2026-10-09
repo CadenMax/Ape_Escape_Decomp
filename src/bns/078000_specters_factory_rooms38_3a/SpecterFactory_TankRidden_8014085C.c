@@ -96,7 +96,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         m.m[2][0] = rsin(ang);
         m.m[2][1] = 0;
         m.m[2][2] = rcos(ang);
-        if (D_800EC410_game.unk815A != 0xB) {
+        if (D_800EC410_game.inputLock != 0xB) {
             ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
         Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, &m);
@@ -104,7 +104,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         v.vx = 0;
         v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
         ApplyMatrixSV(&m, &v, &v);
-        if (D_800EC410_game.unk815A != 0xB) {
+        if (D_800EC410_game.inputLock != 0xB) {
             D_800EC2A0_player.accelX += v.vx << 10;
             D_800EC2A0_player.accelZ += v.vz << 10;
         }
@@ -160,7 +160,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
             Effect_SpawnPuff_8006D5A8(&r);
         }
     }
-    if (D_800EC410_game.unk815A != 0xB) {
+    if (D_800EC410_game.inputLock != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
             if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
@@ -213,7 +213,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     }
     if (tank->hp <= 0) {
         Player_SetMode_8007B3D4(0);
-    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.unk815A != 0xB) {
+    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.inputLock != 0xB) {
         pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
         if (pressed & 0xA) {
             Player_SetMode_8007B3D4(0);

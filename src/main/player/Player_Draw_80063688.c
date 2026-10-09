@@ -189,7 +189,7 @@ void Player_Draw_80063688(void) {
     }
 
     w = &D_800EC2A0_player;
-    if (w->unk102 != 0) {
+    if (w->envMapDraw != 0) {
         shadow(w, sc);
     } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
         if (D_800F4E8E_playerBlink <= 0 || !(D_800F4E8E_playerBlink & 1)) {

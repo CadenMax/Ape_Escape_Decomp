@@ -19,7 +19,7 @@ void ZakoAI_Type60_InitDebris_8013F380(void) {
         for (; i < 0x10; i++) {
             Zako_SetTypeModel_80052058(&D_80142C40_type60Debris[i], 0xB5);
             Zako_GetAnimTable_800520C8(&D_80142C40_type60Debris[i], 0xB5);
-            D_80142C40_type60Debris[i].unk5C = 0;
+            D_80142C40_type60Debris[i].animFrame = 0;
             D_80142C40_type60Debris[i].unk62 = 0;
             D_80142C40_type60Debris[i].unk60 = 0;
             D_80142C40_type60Debris[i].unk64 = scale;

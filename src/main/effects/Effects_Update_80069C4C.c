@@ -192,13 +192,13 @@ void Effects_Update_80069C4C(void) {
                 p->vz = p->vz * *pc++ >> 12;
                 break;
             case 25:
-                p->unk2 = 0;
+                p->noEvict = 0;
                 break;
             case 26:
-                p->unk2 = 1;
+                p->noEvict = 1;
                 break;
             case 27:
-                p->unk2 = 2;
+                p->noEvict = 2;
                 break;
             case 33:
                 p->w = *(u8 *)pc;

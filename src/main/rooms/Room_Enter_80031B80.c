@@ -156,7 +156,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.room = room;
     D_800EC410_game.entrance = entrance;
     D_800EC410_game.playerMode = 0;
-    D_800EC410_game.unk815A = 0;
+    D_800EC410_game.inputLock = 0;
     D_800EC410_game.unk82C0 = 0;
     D_800EC410_game.debugText = 0;
     D_800EC410_game.unk8270 = 0;

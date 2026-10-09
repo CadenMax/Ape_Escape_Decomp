@@ -93,7 +93,7 @@ void Ski_InitRacers_80111CC4(void) {
             if (j < 5) {
                 p->x = D_80173DD0_gridX[j] << 10;
                 p->z = D_80173DF0_gridZ[j] << 10;
-                p->unk38 = p->y = D_80173DE0_gridY[j] << 8;
+                p->ySpring = p->y = D_80173DE0_gridY[j] << 8;
                 p->heading = D_80173DC0_gridAngle[j] << 6;
                 p->cpuNode = last;
             }
@@ -111,7 +111,7 @@ void Ski_InitRacers_80111CC4(void) {
             p->x = (n->x + n->w / 2) << 10;
             p->z = (n->z + n->d / 2) << 10;
             p->y = Ski_GetTerrainHeight_80117324(p->x >> 10, p->z >> 10) >> 2;
-            p->unk38 = p->y;
+            p->ySpring = p->y;
             p->heading = (0x800 - (s16)Ski_Atan2_8011DD7C((D_801404A8_courseNodes[nx].x + D_801404A8_courseNodes[nx].w / 2) - (D_801404A8_courseNodes[r].x + D_801404A8_courseNodes[r].w / 2), (D_801404A8_courseNodes[nx].z + D_801404A8_courseNodes[nx].d / 2) - (D_801404A8_courseNodes[r].z + D_801404A8_courseNodes[r].d / 2))) << 6;
             p->cpuNode = nx;
         }

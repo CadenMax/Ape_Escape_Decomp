@@ -199,7 +199,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     }
     {
         s32 t = cam->yawDiff + 0x1000;
-        cam->yaw = (cam->behindYaw + t + cam->padYaw) % 0x1000;
+        cam->yaw = (cam->behindYaw + t + cam->inputYaw) % 0x1000;
     }
     if (cam->recenterTimer != 0) {
         cam->recenterTimer--;
@@ -397,7 +397,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             cam->eye.vy = ((s16)sc->eyeTargetY + cam->eye.vy * 31) / 32;
         }
-        cam->eye.vy += cam->padEyeY;
+        cam->eye.vy += cam->inputEyeY;
         cam->eye.vy += cam->eyeNudgeY;
         cam->eyeNudgeY = cam->eyeNudgeY * 7 / 8;
     }

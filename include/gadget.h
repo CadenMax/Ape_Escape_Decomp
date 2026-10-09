@@ -102,11 +102,11 @@ typedef struct Gadgets {
 
 // Model header of a rigid model (Model_BindRigid_80015D30).
 typedef struct RigidModelHdr {
-    u32 unk0;                   // 0x00 probably per-vertex normals: read as a u16 word offset from the header to vertCount SVECTORs (Model_EnvMapUVsRigid_80016D80); env-mapped models only
+    u32 normalOfs;                   // 0x00 probably per-vertex normals: read as a u16 word offset from the header to vertCount SVECTORs (Model_EnvMapUVsRigid_80016D80); env-mapped models only
     u16 bone;                   // 0x04 bone the model hangs on (D_800E9D20_boneMats / D_800F47F0_poseMats index)
     u16 vertCount;              // 0x06 vertex count (Model_ProjectRigid_800161E0); verts are 8 bytes, so it also spaces the prim data in Model_BindRigid
     u16 colourCount;            // 0x08 CVECTOR colours lit by Model_Draw_80017CF4; also the words between the header (+0xC) and the vertex array
-    u16 unkA;                   // 0x0A nonzero: Items_DrawModel / Items_DrawEnvModel project into the scratchpad (0x1F800080), but Model_DrawEnvOrLit picks the env-map path; no single meaning
+    u16 projToScratch;                   // 0x0A nonzero: Items_DrawModel / Items_DrawEnvModel project into the scratchpad (0x1F800080), but Model_DrawEnvOrLit picks the env-map path; no single meaning
 } RigidModelHdr;
 
 // The gadget models: D_800EC120_gadgetModels[D_800EC410_game.gadgetModelCount], 0x10 bytes each,

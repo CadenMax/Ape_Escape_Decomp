@@ -135,7 +135,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     } else {
         D_800B4DC8_curMonkey->collFlags = -0x8000;
     }
-    D_800B4DC8_curMonkey->unk48 = 0;
+    D_800B4DC8_curMonkey->attack = 0;
     D_800B4DC8_curMonkey->actionTimer = 0;
     D_800B4DC8_curMonkey->goalAge = 0;
     D_800B4DC8_curMonkey->spreadCount = 0;

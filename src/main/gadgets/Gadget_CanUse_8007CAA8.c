@@ -17,7 +17,7 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if (D_800EC410_game.playerMode == 6) {
         return 0;
     }
-    if (D_800EC410_game.unk815A == 0xB) {
+    if (D_800EC410_game.inputLock == 0xB) {
         return 0;
     }
     state = D_800EC2A0_player.state;

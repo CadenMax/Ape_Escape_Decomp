@@ -75,7 +75,7 @@ void Snd_UpdateVoices_8012E654(void) {
                     }
                     note = D_8017DB30_sndVoices[i].pitchNote;
                     t = D_8017EBA8_sndVibWaveData[D_8017EBA4_sndVibWaveIndex[D_8017DB30_sndVoices[i].vibWave + 1] + (D_8017DB30_sndVoices[i].vibPhase >> 2)];
-                    if (D_8017DB30_sndVoices[i].unk1C == 0) {
+                    if (D_8017DB30_sndVoices[i].noteKind == 0) {
                         if (D_8017DB30_sndVoices[i].bend >= 0x40) {
                             q = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 64; note += q; fa = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 4; fb = q << 4;
                         } else {

@@ -168,7 +168,7 @@ s32 Results_Update_801368FC(void) {
         }
         if (D_800EC410_game.room == 0xFF) {
             D_80139B70_textCursor.pc = (u16 *)D_80139848_scriptAllLevelsCleared;
-            D_80139B70_textCursor.unk30 = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
+            D_80139B70_textCursor.counterLimits = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
             case 0xC:

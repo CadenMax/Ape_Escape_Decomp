@@ -65,7 +65,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
     s32 t;
 
     if (mode == 0xB || mode == 0xE) {
-        D_800EC410_game.unk815A = 0xB;
+        D_800EC410_game.inputLock = 0xB;
         D_800F4E70_hudPanels.flags &= ~0x10;
         if (mode == 0xB) {
             D_800EC410_game.freezeFlags = 0xE;
@@ -185,7 +185,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             break;
         case 0:
             D_800EC410_game.playerMode = mode;
-            D_800EC410_game.unk815A = 0;
+            D_800EC410_game.inputLock = 0;
             D_800EC410_game.freezeFlags = 0;
             break;
         case 13:

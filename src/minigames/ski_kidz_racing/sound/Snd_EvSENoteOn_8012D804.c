@@ -84,7 +84,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
     v->vibPhase = 0;
     v->damperHeld = 0;
     v->isSE = 1;
-    v->unk1C = 4;
+    v->noteKind = 4;
     v->sePriority = D_80180704_sndTone->keyHi;
     v->seGroup = D_80180704_sndTone->keyLo;
     v->bank = c->bank;

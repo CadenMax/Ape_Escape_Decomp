@@ -21,7 +21,7 @@ EffectParticle *Effect_Alloc_800695A8(void) {
         if (D_800BAE10_effectNext >= 100) {
             D_800BAE10_effectNext = 0;
         }
-        if (D_800B99C0_effects[D_800BAE10_effectNext].unk2 == 0) {
+        if (D_800B99C0_effects[D_800BAE10_effectNext].noEvict == 0) {
             return &D_800B99C0_effects[D_800BAE10_effectNext];
         }
     }

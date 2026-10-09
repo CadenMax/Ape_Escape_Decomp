@@ -15,7 +15,7 @@ void Player_SwimSound_80068C20(void) {
     s32 id = 0;
 
     if (D_800EC2A0_player.state == 0x47) {
-        if (D_800EC410_game.unk815A != 0xB) {
+        if (D_800EC410_game.inputLock != 0xB) {
             id = 0x73;
             if (D_800E5538_padHeld & 0xA)
                 id = 0x3F;

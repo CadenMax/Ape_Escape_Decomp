@@ -18,7 +18,7 @@ typedef struct SkiListener {
     s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (func_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
     s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (Ski_UpdateRacer_80112690); -1 at reset
     s16 panAngle;           // 0x08 Atan2 of the camera-relative position (func_8011028C), used as the L/R volume split; 0 at reset
-    s16 unkA;                   // 0x0A probably a skid level: eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (Ski_UpdateRacer_80112690)
+    s16 voice0Level;                   // 0x0A probably a skid level: eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (Ski_UpdateRacer_80112690)
     s16 mixDist;            // 0x0C (camDist >> 6) - 8, 0 out of range; Ski_MixLoopSE_80112454 takes the 4 smallest non-zero entries
     s16 voice0VolL;         // 0x0E first loop voice: volume scales, left / right (Snd_SetSEVolScale_80134D18); unkA times the pan split
     s16 voice0VolR;         // 0x10
@@ -45,18 +45,18 @@ typedef struct SkiRacer {
     s16 angleSmooth0;       // 0x28 eased 1/4 toward angle0; the ski direction used for thrust and drag
     s16 angleSmooth1;       // 0x2A eased 1/4 toward angle1
     s16 unk2C;                  // 0x2C probably a crouch / stance value: eased toward unk6A (Ski_CpuSteer_8010EA44, 1/8 + 8); the player's target comes from the stick, clamp 0x180; render record +0x16 = unk2C + 0x60 bends the pose and sets the ski-quad width
-    s16 unk2E;                  // 0x2E probably a boost charge: += (0x90 - unk2C) / 2 while push0 + push1 >= 0x20, decays 1/64; >= 0xC80 with both pushes > 0x30 raises unk30; also divides the drag
-    s16 unk30;                  // 0x30 probably a boost, bit 0x8000 = active: multiplies both pushes by 1 + (unk30 & 0x7FFF) / 512; +3 per frame while charged, at 0x100 becomes 0x8100 (SE 0x13 + rumble), -2 per frame; Ski_CpuSetTargets_8010CD7C zeroes it
-    s16 unk32;                  // 0x32 probably a boost pulse: 0x200 when unk30 goes active, 0x100 at random while active, -0x10 per frame; drives the rumble and is subtracted in the render record
+    s16 pushBoostCharge;                  // 0x2E probably a boost charge: += (0x90 - unk2C) / 2 while push0 + push1 >= 0x20, decays 1/64; >= 0xC80 with both pushes > 0x30 raises pushBoost; also divides the drag
+    s16 pushBoost;                  // 0x30 probably a boost, bit 0x8000 = active: multiplies both pushes by 1 + (unk30 & 0x7FFF) / 512; +3 per frame while charged, at 0x100 becomes 0x8100 (SE 0x13 + rumble), -2 per frame; Ski_CpuSetTargets_8010CD7C zeroes it
+    s16 pushBoostPulse;                  // 0x32 probably a boost pulse: 0x200 when unk30 goes active, 0x100 at random while active, -0x10 per frame; drives the rumble and is subtracted in the render record
     u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, 0x1 on the ground; 1 at reset
     u8 pad36[2];
-    s32 unk38;                  // 0x38 probably a sprung body height: follows y through unk3C, clamped to y +- 0x2000; y at the start; render record +0x10 = unk38 - y
-    s32 unk3C;                  // 0x3C probably the spring velocity of unk38; its change drives a rumble; 0 at reset
-    s16 unk40;                  // 0x40 probably ski tilt inputs: cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (unk42: heading - angleSmooth1, unk44: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (func_8011028C)
-    s16 unk42;              // 0x42
-    s16 unk44;              // 0x44
+    s32 ySpring;                  // 0x38 probably a sprung body height: follows y through unk3C, clamped to y +- 0x2000; y at the start; render record +0x10 = unk38 - y
+    s32 ySpringVel;                  // 0x3C probably the spring velocity of ySpring; its change drives a rumble; 0 at reset
+    s16 groundSlope0;                  // 0x40 probably ski tilt inputs: cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (unk42: heading - angleSmooth1, unk44: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (func_8011028C)
+    s16 groundSlope1;              // 0x42
+    s16 groundSlopeAcross;              // 0x44
     s16 unk46;              // 0x46
-    s16 unk48;                  // 0x48 probably side slip: += lateral velocity across both skis (0x1000 dead zone) >> 4, decays 1/8, clamp +-0x2000; the CPU corrects its turn by it (Ski_CpuSetTargets_8010CD7C); render record +0x2A
+    s16 lateralVel;                  // 0x48 probably side slip: += lateral velocity across both skis (0x1000 dead zone) >> 4, decays 1/8, clamp +-0x2000; the CPU corrects its turn by it (Ski_CpuSetTargets_8010CD7C); render record +0x2A
     s16 wallHitTimer;       // 0x4A 0x40 after a wall collision, -1 per frame; walls tested again below 0x3D, hit SE 0x11 only below 0x30; fades both pushes while >= 0x1F
     s16 bumpTimer;          // 0x4C 8 after a racer-racer bump, counts down; no bump sound or push while set
     s16 lapLineNet;             // 0x4E net crossings of the lap line (D_80140478_startLineX segment, tested when gate goes last <-> 0 inside its extent): +1 forward, -1 back (only when D_8014050A_countdown == 0, min -0x40); > 0 -> 0 and lap++; ranked as lap + lapLineNet; -1 at reset
@@ -80,7 +80,7 @@ typedef struct SkiRacer {
     s16 wobbleStep;         // 0x6E step of wobblePhase, random 4..35 at reset
     s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8 ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
     s16 character;          // 0x72 character id (the racer id, or the player's pick)
-    s16 unk74;                  // 0x74 probably a rumble counter: with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA
+    s16 rumbleCounter;                  // 0x74 probably a rumble counter: with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA
     u8 pad76[2];
     SkiListener *listeners[2]; // 0x78 loop-sound listener entries (Ski_AssignListeners_80112214)
 } SkiRacer;

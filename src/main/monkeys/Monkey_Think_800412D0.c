@@ -225,7 +225,7 @@ void Monkey_Think_800412D0(void) {
                 }
                 D_800B4DC8_curMonkey->flags.b[0]++;
                 if (D_800B4DC8_curMonkey->flags.b[0] < D_800B4DC8_curMonkey->nodeAnimLoops ||
-                    D_800B4DC8_curMonkey->unk244 >= D_800B4DC8_curMonkey->nodeAnimLoops) {
+                    D_800B4DC8_curMonkey->nodeAnimEndless >= D_800B4DC8_curMonkey->nodeAnimLoops) {
                     Monkey_RestartAnim_800331D0();
                     break;
                 }

@@ -216,7 +216,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             D_800EC2A0_player.heldGadget = D_800EC2A0_player.prevGadget;
         }
         Gfx_WaitFlip_8005DEBC();
-        D_800EC410_game.unk813E = 1;
+        D_800EC410_game.showCurBufOnce = 1;
         D_800EC410_game.savedBufIdx = D_800EC410_game.bufIdx;
         break;
     case 10:

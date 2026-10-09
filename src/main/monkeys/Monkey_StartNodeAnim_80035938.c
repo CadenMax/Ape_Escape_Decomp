@@ -20,7 +20,7 @@ void Monkey_StartNodeAnim_80035938(s16 node) {
     Monkey *m;
 
     D_800B4DC8_curMonkey->action = 0x32;
-    Monkey_NodeAnimParams_80034C28(node, &D_800B4DC8_curMonkey->nodeAnim, &dir8, &D_800B4DC8_curMonkey->unk244, &D_800B4DC8_curMonkey->nodeAnimLoops);
+    Monkey_NodeAnimParams_80034C28(node, &D_800B4DC8_curMonkey->nodeAnim, &dir8, &D_800B4DC8_curMonkey->nodeAnimEndless, &D_800B4DC8_curMonkey->nodeAnimLoops);
     m = D_800B4DC8_curMonkey;
     m->animData = D_800EC410_game.monkeyAnimB;
     m->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableBOfs);

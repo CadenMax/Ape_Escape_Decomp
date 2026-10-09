@@ -22,7 +22,7 @@ typedef struct CollisionShape {
     u8 pad18[8];            // 0x18 (the RC Car's prevDir)
     s16 radius;             // 0x20 radius (types 16 ring: the ring radius)
     s16 height;             // 0x22 height (type 16 ring: the ring's half width)
-    s16 unk24;              // 0x24 read in a different role per type: the item id for Item_Collect_80078A78 (type 9,
+    s16 attack;              // 0x24 read in a different role per type: the item id for Item_Collect_80078A78 (type 9,
                             //      Item_CheckPickup_80078918); otherwise shifted << 12 into the contact word of the shape it
                             //      touches (Collision_SphereVsBodies_80077F48, Collision_UpdateAttack_800780E8,
                             //      Collision_RingVsPlayer_80077D78). Probably a per-hitter kind or strength; stage modules

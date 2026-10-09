@@ -98,7 +98,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
             timer = 0x10;
         } else if (Ground_GetHeight_80043420(x, y, z) < y) {
             timer = 0x10;
-        } else if (D_800EC410_game.unk815A != 0xB) {
+        } else if (D_800EC410_game.inputLock != 0xB) {
             if (D_800EC2A0_player.cookies > 0) {
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {

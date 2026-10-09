@@ -12,7 +12,7 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->velY = 0;
     o->velZ = 0;
     o->headingVel = 0;
-    o->unk3C = 0;
+    o->ySpringVel = 0;
     o->flags = 1;
     o->push0 = 0;
     o->cpuPush0 = 0;
@@ -27,16 +27,16 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->wobblePhase = 0;
     t = id << 8;
     o->wobbleStep = (Ski_ScrambleSeed_8011F004(D_801403BE_sessionSeed + t) & 0x1F) + 4;
-    o->unk2E = 0;
-    o->unk32 = 0;
-    o->unk30 = 0;
+    o->pushBoostCharge = 0;
+    o->pushBoostPulse = 0;
+    o->pushBoost = 0;
     o->angleSmooth1 = 0;
     o->angleSmooth0 = 0;
-    o->unk42 = 0;
-    o->unk40 = 0;
-    o->unk44 = 0;
+    o->groundSlope1 = 0;
+    o->groundSlope0 = 0;
+    o->groundSlopeAcross = 0;
     o->unk46 = 0;
-    o->unk48 = 0;
+    o->lateralVel = 0;
     o->wallHitTimer = 0;
     o->bumpTimer = 0;
     o->lapLineNet = -1;
@@ -49,11 +49,11 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->gate = 0;
     o->gateSearchOfs = 0;
     o->wrongWayTimer = 0;
-    o->unk74 = 0;
+    o->rumbleCounter = 0;
     for (i = 0; i < 2; i++) {
         o->listeners[i]->panAngle = 0;
         o->listeners[i]->camDist = o->listeners[i]->prevCamDist = -1;
-        o->listeners[i]->unkA = 0;
+        o->listeners[i]->voice0Level = 0;
         o->listeners[i]->mixDist = 0;
     }
 }

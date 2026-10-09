@@ -15,7 +15,7 @@ typedef struct Entity {
     s32 facing;                         // 0x48 CameraActor.facing
     s32 yawDiff;                        // 0x4C CameraActor.yawDiff
     u8 pad50[0x6C - 0x50];
-    u16 padEyeY;                        // 0x6C CameraActor.padEyeY
+    u16 inputEyeY;                        // 0x6C CameraActor.inputEyeY
 } Entity;
 
 typedef struct MyVec {
@@ -87,7 +87,7 @@ void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
     sp->eyeTargetZ = sp->atTargetZ + ((rsin(a->yaw) * a->dist) >> 12);
     Camera_EaseAt_80047578(a, 2, 8, 2);
     Camera_EaseEye_80047484(a, 2, 4, 2);
-    a->eyeY += a->padEyeY;
+    a->eyeY += a->inputEyeY;
     Camera_KeepEyeAboveGround_80048F8C(a);
     a->prevYaw = a->yaw;
 }

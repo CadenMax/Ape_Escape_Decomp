@@ -16,7 +16,7 @@ s32 Radar_CloseUpAvailable_8004690C(void) {
     if ((u32) (D_800EC410_game.room - 0x58) < 0xBU) {
         return 0;
     }
-    if (D_800EC410_game.unk815A == 0xB) {
+    if (D_800EC410_game.inputLock == 0xB) {
         return 0;
     }
     if (Player_IsSwimming_80068BDC() != 0) {

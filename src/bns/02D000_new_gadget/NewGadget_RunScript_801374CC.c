@@ -84,8 +84,8 @@ void NewGadget_RunScript_801374CC(void) {
     found = 0;
     if (s->counterFlags & 1) {
         v = s->counter;
-        cnt = ((TTab *)s->unk30)->count;
-        t = ((TTab *)s->unk30)->ents;
+        cnt = ((TTab *)s->counterLimits)->count;
+        t = ((TTab *)s->counterLimits)->ents;
         if (v <= 0xFFFE) {
             v++;
         }

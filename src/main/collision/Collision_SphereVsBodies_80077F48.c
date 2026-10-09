@@ -35,7 +35,7 @@ ok:
         if (Vec_Length_80046638(pos[0] - body->shape->x, 0, pos[2] - body->shape->z) < obj->radius + body->shape->radius) {
             r = body->shape->radius + abs(obj->height / 2);
             if (ABS(pos[1] - body->shape->y) < r) {
-                node->shape->contact = mk((body->shape->unk24 << 12) & 0xFFFF000, (body->id & 0xFFF) | 0xB0000000);
+                node->shape->contact = mk((body->shape->attack << 12) & 0xFFFF000, (body->id & 0xFFF) | 0xB0000000);
                 body->shape->contact = 0x60000000;
             }
         }

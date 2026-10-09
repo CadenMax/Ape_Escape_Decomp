@@ -150,7 +150,7 @@ void Results_RunScript_801374C4(void) {
         case 0x400:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
-                D_80139BD0_models[n].loopAnim = (u16)D_80139B70_textCursor.unk50;
+                D_80139BD0_models[n].loopAnim = (u16)D_80139B70_textCursor.resultLoopAnim;
             }
             break;
         case 0x180:

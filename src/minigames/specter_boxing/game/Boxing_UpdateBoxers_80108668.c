@@ -354,7 +354,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             t += r * 8;
                             t += 0x400;
                             q->damageBuildup = t;
-                            q->unk334 = 0;
+                            q->downAnimClock = 0;
                             q->knockdownBuildup = t;
                             r = (u16)q->knockdowns;
                             q->knockdowns = r + 1;
@@ -392,7 +392,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             } else {
                                 m &= 0xFFF;
                             }
-                            q->unk368 = (s16)m * c / 2;
+                            q->blowPose4Z = (s16)m * c / 2;
                             an = (q->fallAngle >> 2) + (s16)((Boxing_Rand_80111D38() & 0x7F) + 0xC0);
                             q->pose12VelX = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
                             q->pose12VelY = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
@@ -401,7 +401,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             q->pose13VelX = q->fallVelX * 3 / 4 + D_8012E354_sinTable[an & 0x3FF] / 32;
                             q->pose13VelY = q->fallVelZ * 3 / 4 + D_8012E354_sinTable[(an + 0x100) & 0x3FF] / 32;
                             q->pose13VelZ = ((-0xAF0 - (Boxing_Rand_80111D38() & 0x1FF)) * c) / 256;
-                            q->unk364 = -(c * 4000) / 256;
+                            q->pose23VelY = -(c * 4000) / 256;
                             q->unk366 = -(c * 4400) / 256;
                             {
                                 s32 rr = (Boxing_Rand_80111D38() & 0x7F) + 0x140;

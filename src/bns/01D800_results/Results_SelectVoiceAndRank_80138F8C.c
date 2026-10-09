@@ -19,7 +19,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
 
     D_80139B70_textCursor.unk48 = 0;
     D_80139B70_textCursor.xaTrack = 0;
-    D_80139B70_textCursor.unk50 = 0;
+    D_80139B70_textCursor.resultLoopAnim = 0;
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
         if (Save_LevelStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
@@ -47,7 +47,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         a3 = 0;
         a1 = 0;
         if (p[0] < (u32)D_800EC410_game.stageClock) {
-            D_80139B70_textCursor.unk50 = 4;
+            D_80139B70_textCursor.resultLoopAnim = 4;
             if (!(D_80139B70_textCursor.unk48 & 2)) {
                 D_80139B70_textCursor.xaTrack = 0x25;
             }
@@ -75,24 +75,24 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
                     if (!(D_80139B70_textCursor.unk48 & 2)) {
                         D_80139B70_textCursor.xaTrack = 0x24;
                     }
-                    D_80139B70_textCursor.unk50 = 3;
+                    D_80139B70_textCursor.resultLoopAnim = 3;
                 } else {
                     D_80139B70_textCursor.xaTrack = 0;
-                    D_80139B70_textCursor.unk50 = 8;
+                    D_80139B70_textCursor.resultLoopAnim = 8;
                 }
             } else {
                 switch (a1) {
                 case 1:
                     D_80139B70_textCursor.xaTrack = 0x21;
-                    D_80139B70_textCursor.unk50 = 5;
+                    D_80139B70_textCursor.resultLoopAnim = 5;
                     break;
                 case 2:
                     D_80139B70_textCursor.xaTrack = 0x22;
-                    D_80139B70_textCursor.unk50 = 6;
+                    D_80139B70_textCursor.resultLoopAnim = 6;
                     break;
                 case 3:
                     D_80139B70_textCursor.xaTrack = 0x23;
-                    D_80139B70_textCursor.unk50 = 7;
+                    D_80139B70_textCursor.resultLoopAnim = 7;
                     break;
                 }
                 if (D_80139B70_textCursor.unk48 & 2) {

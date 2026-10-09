@@ -218,7 +218,7 @@ void Player_Update_800607E0(void) {
     s32 d;
 
     if (D_800EC410_game.playerMode == 0) {
-        if (D_800EC410_game.unk815A != 0xB && D_800E53E0_pad.state.any == 0 &&
+        if (D_800EC410_game.inputLock != 0xB && D_800E53E0_pad.state.any == 0 &&
             !(D_800E53E0_pad.held & 0xEFF) && D_800EC2A0_player.posX == D_800EC2A0_player.lastPos[0] &&
             D_800EC2A0_player.posY == D_800EC2A0_player.lastPos[1] && D_800EC2A0_player.posZ == D_800EC2A0_player.lastPos[2] &&
             D_800E6990_cameraCtl.radarView != 1) {
@@ -269,8 +269,8 @@ void Player_Update_800607E0(void) {
     }
 
     if (D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
-        D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
-        if (D_800EC410_game.unk815A == 0xB || D_800EC2A0_player.cookies == 0) {
+        D_800EC410_game.inputLock == 0xB || D_800EC2A0_player.cookies == 0) {
+        if (D_800EC410_game.inputLock == 0xB || D_800EC2A0_player.cookies == 0) {
             sc->held = 0;
             sc->changed = 0;
         } else {
@@ -285,7 +285,7 @@ void Player_Update_800607E0(void) {
         }
         sc->leftState = 0;
         sc->leftMag = 0;
-        if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410_game.unk815A != 0xB) {
+        if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410_game.inputLock != 0xB) {
             sc->rightState = D_800E53E0_pad.state.s.right;
             sc->rightMag = D_800E53E0_pad.rightMag;
         } else {
@@ -989,7 +989,7 @@ L62CC8:
         u32 w = sc->states[D_800EC2A0_player.state & 0x7F].flags.w;
         D_800EC2A0_player.stateFlags = ((w >> 24) & 0xF) | ((w >> 28) << 4);
     }
-    if (D_800EC2A0_player.unk102 != 0) {
+    if (D_800EC2A0_player.envMapDraw != 0) {
         D_800EC2A0_player.stateFlags &= 0xF0;
     }
     v = sc->states[D_800EC2A0_player.state & 0x7F].flags.b[0];
@@ -1077,7 +1077,7 @@ L62CC8:
                 D_800EC2A0_player.animFrac = v;
             }
         }
-        if (D_800EC410_game.unk815A != 0xB) {
+        if (D_800EC410_game.inputLock != 0xB) {
             if (D_800EC2A0_player.cookies > 0 && (D_800EC2A0_player.groundY > D_800EC2A0_player.posY || D_800E53E0_pad.rightTravel >= 0x29)) {
                 Eff *f = Collision_AllocShape_80072280();
                 if (f) {
@@ -1120,7 +1120,7 @@ L62CC8:
             }
         }
     }
-    if (D_800EC2A0_player.heldGadget == 7 && D_800EC410_game.unk815A != 0xB &&
+    if (D_800EC2A0_player.heldGadget == 7 && D_800EC410_game.inputLock != 0xB &&
         (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {
         Gadget_Switch_8007ACC4(7, 7);
     }

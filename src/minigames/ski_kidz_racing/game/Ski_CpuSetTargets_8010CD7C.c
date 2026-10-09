@@ -104,7 +104,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             spd = 0x1000;
         }
         d = -Ski_Atan2_8011DD7C(k->velX >> 4, k->velZ >> 4) + 0x800;
-        turn = k->unk48 >> 4;
+        turn = k->lateralVel >> 4;
         if (turn < 0) {
             turn = -turn;
         }
@@ -272,12 +272,12 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     st = side;
     // extra k refs (k must outrank the w/d temps to get $t4)
     do {
-        if ((s16)(side ^ k->unk48) >= 0) {
-            if (k->unk48 > 0x800) {
-                side += (k->unk48 - 0x800) / 1024;
+        if ((s16)(side ^ k->lateralVel) >= 0) {
+            if (k->lateralVel > 0x800) {
+                side += (k->lateralVel - 0x800) / 1024;
             }
-            if (k->unk48 < -0x800) {
-                side += (k->unk48 + 0x800) / 1024;
+            if (k->lateralVel < -0x800) {
+                side += (k->lateralVel + 0x800) / 1024;
             }
         }
     } while (0);
@@ -544,7 +544,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     } while (0);
     switch (type) {
     default:
-        k->unk30 = 0;
+        k->pushBoost = 0;
         lim = 0x38;
         if (type == 8) {
             lim = 0x34;
@@ -560,7 +560,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
 
     case 5:
     case 9:
-        k->unk30 = 0;
+        k->pushBoost = 0;
         if (type == 9) {
             lim = (D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6) + 0x34;
         } else {
@@ -576,7 +576,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         break;
     case 1:
     case 7:
-        k->unk30 = 0;
+        k->pushBoost = 0;
         lim = 0x3C;
         if (type == 7) {
             lim = 0x30;
@@ -590,7 +590,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         break;
     case 6:
-        k->unk30 = 0;
+        k->pushBoost = 0;
         lim = (D_8013906C_sinTable[(k->wobblePhase >> 1) & 0x3FF] >> 7) + 0x3C;
         if (pw > 0x40) {
             amt = pw - 0x40;
@@ -602,7 +602,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         break;
     case 2:
-        k->unk30 = 0;
+        k->pushBoost = 0;
     case 4:
         lim = 0x40;
         if (pw > 0x20) {
@@ -615,7 +615,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
         break;
     case 3:
-        k->unk30 = 0;
+        k->pushBoost = 0;
         lim = 0x44;
         if (pw > 0x20) {
             amt = (pw - 0x20) * 7 / 4;

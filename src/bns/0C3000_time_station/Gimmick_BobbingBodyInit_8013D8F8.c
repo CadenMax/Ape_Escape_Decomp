@@ -28,7 +28,7 @@ s32 Gimmick_BobbingBodyInit_8013D8F8(SpawnEntry *spawn) {
     d->shape.moveX = 0;
     d->shape.moveY = 0;
     d->shape.moveZ = 0;
-    d->shape.unk24 = 0;
+    d->shape.attack = 0;
     d->shape.flags = 0;
     d->unk60 = 0x1000;
     d->unk62 = 0;

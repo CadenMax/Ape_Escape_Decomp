@@ -185,7 +185,7 @@ s32 Game_InGame_8005BF90(void) {
                 D_800B9870_frameTime = t + 0xFFFF;
             }
         }
-        if (Game_PlayerInControl_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410_game.unk815A != 0xB && (D_800EC2F0_playerContact >> 28) != 8) {
+        if (Game_PlayerInControl_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410_game.inputLock != 0xB && (D_800EC2F0_playerContact >> 28) != 8) {
             pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
             if (pad & 0x800) {
                 Pause_StopSounds_8007298C();
@@ -200,10 +200,10 @@ s32 Game_InGame_8005BF90(void) {
         if ((D_800EC410_game.transitionReq.h & 0xFF) == 6) {
             DrawSync(0);
             VSync(2);
-            if (D_800EC410_game.unk813E != 0) {
+            if (D_800EC410_game.showCurBufOnce != 0) {
                 PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-                D_800EC410_game.unk813E = 0;
+                D_800EC410_game.showCurBufOnce = 0;
             } else {
                 PutDispEnv(&D_800EC410_game.db[D_800EC410_game.savedBufIdx].disp);
                 PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.savedBufIdx ^ 1].draw);

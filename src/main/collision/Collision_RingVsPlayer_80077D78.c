@@ -27,7 +27,7 @@ s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
         dist = Vec_Length_80046638(pos[0] - ring->shape->x, 0, (s16)(u16)pos[2] - ring->shape->z);
         if (ABS(dist - ring->shape->radius) < ring->shape->height) {
         if (obj->y - obj->height - 0x40 < ring->shape->y && ring->shape->y < obj->y + 0x40) {
-            k = ring->shape->unk24;
+            k = ring->shape->attack;
             k <<= 12;
             if (func_80098400() == 0) {
                 node->shape->contact = mk(k & 0xFFFF000, ((u16)ring->id & 0xFFF) | 0xB0000000);

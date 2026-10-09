@@ -29,7 +29,7 @@ s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item) {
                 obj = node->shape;
                 Collision_GetCenter_80077C88(node->type, obj, pos);
                 if (Vec_Length_80046638(pos[0] - item->shape->x, pos[1] - item->shape->y, pos[2] - item->shape->z) < obj->radius + item->shape->radius) {
-                    Item_Collect_80078A78(item->shape->unk24);
+                    Item_Collect_80078A78(item->shape->attack);
                     item->shape->contact = (node->type << 28) | (node->id & 0xFFF);
                     return 0;
                 }

@@ -217,7 +217,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->lookAt.vy = -0x1000;
             o->velY = -0xA;
             o->timer = 2;
-            o->unkC0 = 0x38;
+            o->spinOrTint = 0x38;
         }
         if (((RND() >> 8) & 7) == 0) {
             o->fxC8Frames = 4;
@@ -231,13 +231,13 @@ void TVTower_Boss_Update_80140D60(void) {
         break;
     case 22:
         Camera_EndSlingshotAim_8004B530();
-        { s32 k = o->unkC0 + 0x1000; o->pitch = (o->pitch + k) % 0x1000; }
-        { s32 k = o->unkC0 + 0x1000; o->roll = (o->roll + k) % 0x1000; }
+        { s32 k = o->spinOrTint + 0x1000; o->pitch = (o->pitch + k) % 0x1000; }
+        { s32 k = o->spinOrTint + 0x1000; o->roll = (o->roll + k) % 0x1000; }
         o->posY += o->velY;
         o->velY += 0x28;
         if (o->posY >= -0xFFF) {
             o->posY = -0x1000;
-            o->unkC0 = -o->unkC0;
+            o->spinOrTint = -o->spinOrTint;
             o->velY = -o->velY / 3;
             if (--o->timer == 0) {
                 o->state = 0x17;
@@ -263,14 +263,14 @@ void TVTower_Boss_Update_80140D60(void) {
         }
         if ((u16)(o->timer - 0xAF) < 4) {
             TVTower_ScreenTint_8013E464(0xE6F0FF);
-            o->unkC0 = 0xA0;
+            o->spinOrTint = 0xA0;
             o->hidden = 1;
             Sound_PlaySE_800878D0(0xBD);
             Sound_PlaySE_800878D0(0x79);
         }
-        if (o->timer < 0xAE && o->unkC0 != 0) {
-            { u8 a8 = o->unkC0; TVTower_ScreenTint_8013E464(((a8 >> 2) << 16) | ((a8 >> 1) << 8) | a8); }
-            o->unkC0--;
+        if (o->timer < 0xAE && o->spinOrTint != 0) {
+            { u8 a8 = o->spinOrTint; TVTower_ScreenTint_8013E464(((a8 >> 2) << 16) | ((a8 >> 1) << 8) | a8); }
+            o->spinOrTint--;
         }
         if (o->timer == 0xAF) {
             memset(&v30, 0, 8);

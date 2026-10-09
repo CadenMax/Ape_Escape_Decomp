@@ -67,7 +67,7 @@ typedef struct TVBossActor {
     u8 hidden;              // 0xBA 1 once it blows up: Draw skips it
     u8 animPlaying;         // 0xBB 1 on SetActorAnim, 0 once the frame passes the anim's end
     s32 frameCount;         // 0xBC +1 per frame, drives the blinks and the missile timing
-    s32 unkC0;              // 0xC0 state 22 spin speed (0x38, sign flips per bounce), then the state 23 screen tint level (0xA0 counting down)
+    s32 spinOrTint;              // 0xC0 state 22 spin speed (0x38, sign flips per bounce), then the state 23 screen tint level (0xA0 counting down)
 } TVBossActor;
 
 // The boss controller: D_80143EF8_bossCtl, 0xE bytes. Its last two bytes are

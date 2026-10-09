@@ -50,7 +50,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
             if (s < 8) {
                 s = 8;
             }
-            o->unk334 += s;
+            o->downAnimClock += s;
             if (o->downTimer < 0x1F5) {
                 Boxing_PoseFromAnim_8010A720(o, o->x, 0, o->z, o->facing, o->fallAngle);
                 Boxing_UpdateBodyPoints_8010B960(o);
