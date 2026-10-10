@@ -36,7 +36,7 @@ extern void Player_EndFreeze_8007BCFC(void);
 extern void MessageObj_FreeText_80071614(void);
 extern void MsgWin_SetText_8008E000(s32);
 
-// Game_InGame per frame: animates and draws the up-to-4 message objects D_800BBD10_messageObjs with the models of room sections 16/17, shows the text once loaded (MsgWin_SetText), and ends the playback when the window closes.
+// Called by Game_InGame on every non-exit frame (transitionReq != 6): animates and draws the up-to-4 message objects D_800BBD10_messageObjs with the models of room sections 16/17, shows the text once loaded (MsgWin_SetText), and ends the playback when the window closes.
 void MessageObj_DrawAll_80071A58(void) {
     MessageObjEntry *e;
     MessageObjModel *o;

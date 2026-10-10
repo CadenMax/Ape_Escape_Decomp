@@ -169,7 +169,7 @@ extern u8 *LevelSelect_NthString_801387D8(u8 *, s32);
 extern s32 LevelSelect_TextWidth_80138808(u8 *);
 extern void LevelSelect_DrawText_801386DC(u8 *);
 extern s32 Room_Level_80010CC0(s32);
-extern void func_80097DEC(s32, void *);
+extern void Level_GetInfo_80097DEC(s32, void *);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
@@ -577,7 +577,7 @@ s32 LevelSelect_Main_8013606C(void) {
             spA++;
             D_800EC410_game.prim = (u8 *)spA;
             res = Room_Level_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].arr[D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1]);
-            func_80097DEC(res, (void *)0x1F800000);
+            Level_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;
             if (LevelSelect_ClearStatus_801383C8(D_80139BA4_selEra, D_80139BAC_selLevel) == 2 && res != 0x1E) {
                 if ((D_80139BC0_statusBlinkTimer++ >> 6) & 1) {

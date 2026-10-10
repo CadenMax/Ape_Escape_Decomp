@@ -18,8 +18,8 @@ extern void printf();
 extern void Monkey_ClearGoalField_80040810(void);
 extern u16 Monkey_Rand_80032E50(void);
 
-// Picks D_800B4DC8_curMonkey's next goal node (+0xE6): a random not-yet-picked entry of the current goal
-// group (+0xD8), moving to the next group (mod +0xD7) once groupGoalCount[group] goals were taken; a random node
+// Picks D_800B4DC8_curMonkey's next goal node (+0xE6): a random entry of the current goal
+// group (+0xD8) (if that one was already picked, the first not-yet-picked one; entry 0 if all were), moving to the next group (mod +0xD7) once groupGoalCount[group] goals were taken; a random node
 // when there are no groups or the group is empty. With the debug flag D_800AEC39_monkeyGoalDebug it prints the
 // developers' "goal: id=%d; gnode=%d, grp=%d ->" (monkey id +0x7C, the old goal node and group) before the pick
 // and " gnode=%d, grp=%d" (the new ones) after it.

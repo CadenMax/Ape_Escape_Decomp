@@ -32,10 +32,10 @@ extern void RotMatrixZYX(SVECTOR *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
-// A fan: while either linked entry (unk8 / unkA, the two FloorSwitches in room 0x0C) is in state 1 it
-// ramps the spin up over rampFrames, holds topSpeed for holdFrames and ramps down, spinning model unkC about z
+// A fan: while either linked entry (watchEntry / watchEntry2; in room 0x0C floor switches: in the game Spike landing on switch 0 started it, ledger wq4-2026-10-09 S5 dr-fan-cam) is in state 1 it
+// ramps the spin up over rampFrames, holds topSpeed for holdFrames and ramps down, spinning room model `model` about z
 // with loop SE 0xAD and puff effects. Room object unk1C = spd * pushAtTop / topSpeed is the push strength that
-// RoomObjKind09_AreaPush_8008A590 multiplies: room 0x0C's fan box (object 0x16) is a kind-9 area box, kind word
+// RoomObjKind09_AreaPush_8008A590 multiplies: in room 0x0C's data the fan box (object 0x16) is a kind-9 area box, kind word
 // 0x309. The game's help text names it (PAL .bin 0x2A34AA / 0x2A34DD, room 0x0C's letter, message 23): the
 // monkey turns on the fan if they see you, and the wind is strong enough to blow you away.
 s32 Gimmick_FanUpdate_8013FC64(Ctrl *c) {

@@ -10,7 +10,7 @@ extern void ZakoAI_Type05_21_31_EnterCharge_80053CD4(Zako *);
 extern s16 rcos(s16);
 extern s16 rsin(s16);
 
-// ZakoAI type 0x05: if the player is inside the home area enter state 2 (arg1) or state 3 facing the player; SE 0x6F/0x63
+// ZakoAI types 0x05/0x21/0x31: if the player is inside the home area enter state 2 (arg1) or state 3 facing the player; SE 0x6F/0x63
 s32 ZakoAI_Type05_21_31_SpotPlayer_80053D08(Zako *z, s32 delayCharge) {
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->areaRadius) != 0) {
         return 0;

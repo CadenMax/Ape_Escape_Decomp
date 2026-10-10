@@ -29,7 +29,7 @@ extern void Camera_DrawZoomBlur_8004CED4(void);
 extern void Camera_LookAt_80046690(SVECTOR *, SVECTOR *, void *, void *, s32);
 extern void Camera_UpdateDarkenFade_80046A98(void);
 
-// Per-frame camera update (Game_InGame). D_800B4E00_cameras holds 12 camera
+// Camera update, called by Game_InGame on every non-exit frame (transitionReq != 6). D_800B4E00_cameras holds 12 camera
 // actors: types 4 and 5 run camera scripts (CameraScript_Run, event cameras),
 // type 1 goes to Camera_UpdateFollow_800482E0, type 2 to Camera_UpdateLook_80048474 (handles the shoulder
 // buttons; Slingshot / radar aware), type 3 to Camera_UpdateRadar_8004877C. It then produces the

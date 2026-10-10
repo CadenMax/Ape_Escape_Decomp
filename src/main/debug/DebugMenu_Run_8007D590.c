@@ -142,8 +142,8 @@ typedef struct {
 #define FT4 ((PFT4 *) D_800EC410_game.prim)
 #define SP ((SPR *) D_800EC410_game.prim)
 
-// Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
-// by Game_InGame; does nothing unless windows were opened
+// Developer value-editor menu (docs/debug-menus.md). Called on every non-exit frame
+// (transitionReq != 6) by Game_InGame; does nothing unless windows were opened
 // (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select,
 // a transition 7 request, or a confirm on a row with no action:
 // items {flags, name, value, callback, min, max, initValue, step, type} are edited with

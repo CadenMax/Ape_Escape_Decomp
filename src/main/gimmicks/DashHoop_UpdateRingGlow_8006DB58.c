@@ -65,7 +65,7 @@ extern s32 rsin(s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Dash Hoop ring glow: with gadget 4 held and the player in control, counts down and draws the 40 D_800F4F90_hoopRingGlow particles; while u.dashHoop.dashing == 1 it respawns expired ones on a circle of radius u.dashHoop.charge/6 + 0x5A around Spike. Seen in the running game as a white-cyan glow band on the hoop's ring. Called by Effects_UpdatePools_8006AA58.
+// Dash Hoop ring glow: with gadget 4 held and the player in control, counts down and draws the 40 D_800F4F90_hoopRingGlow particles; while u.dashHoop.dashing == 1 it respawns expired ones on a circle of radius u.dashHoop.charge/6 + 0x5A around Spike. Seen in the running game as a white-cyan glow band on the hoop's ring (ledger: wq3-2026-10-09 R0, hoop vs hoop-stub). Called by Effects_UpdatePools_8006AA58.
 void DashHoop_UpdateRingGlow_8006DB58(void) {
     Scr *scr = (Scr *)0x1F800000;
     Part *p;

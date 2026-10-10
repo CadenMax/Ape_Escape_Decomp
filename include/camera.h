@@ -6,7 +6,7 @@
 // D_800E6990_cameraCtl (CameraCtl, 0x7C bytes) picks which camera actor drives the
 // view and blends between them. D_800B4E00_cameras is a POINTER to 12 camera actors
 // (CameraActor, 0xB0 bytes each) that Camera_InitRoom_80047774 allocates with
-// Mem_BumpAlloc_8008C298(0x840) when a room loads. Camera_Update_80047BF0 runs them each frame
+// Mem_BumpAlloc_8008C298(0x840) when a room loads. Camera_Update_80047BF0 runs them on each non-exit frame of Game_InGame
 // and writes Game.cameraEye / Game.cameraAt.
 //
 // Several CameraCtl fields also have their own alias symbols (D_800E6996_camCurType,
@@ -60,7 +60,7 @@ typedef struct CameraCtl {
     u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
-    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView). The game's help text calls it the "Monkey Camera" (PAL .bin 0x2A192E) and the radar's "close-up view" (0xC9D5D)
+    u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView). The game's help text calls it the "Monkey Camera" (PAL .bin 0x2A192E) and the radar's "close-up view" (0xC9D5C)
     u8 pad39;
     u8 darkenCount;              // 0x3A frames of screen darken left (Camera_StartDarkenFade / Camera_UpdateDarkenFade)
     u8 darkenLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)

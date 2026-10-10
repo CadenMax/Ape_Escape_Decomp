@@ -10,7 +10,7 @@ extern s32 Zako_IsOutsideArea_80055390(Zako *arg0, s32 arg1);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *arg0, s32 arg1, s16 arg2, s16 arg3);
 extern void ZakoAI_Type03_0E_49_EnterGoHome_80052EF4(Zako *arg0);
 
-// ZakoAI type 0x03 state 3: chase the player at unkA8, return home when outside area or speed ramp ends
+// ZakoAI types 0x03/0x0E/0x49 state 3: chase the player at unkA8, return home when outside area or speed ramp ends (type 0x49 ramps to 0x14 instead of 0x28, and skips the ramp while flags bit 16, 0x10000, is clear)
 void ZakoAI_Type03_0E_49_Chase_80053008(Zako *z) {
     s32 speed;
 

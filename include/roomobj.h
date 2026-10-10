@@ -84,7 +84,7 @@ typedef struct RoomObj {
 // A gimmick entry: D_800EC410_game.gimmickEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
 // one as a 12-halfword struct). The entries come in groups (SpawnGroup); group i
 // belongs to handler i of the room's table D_800AF948_gimmickTables[room], and Gimmicks_StartRoom_8005B558
-// (room start) / Gimmicks_UpdateRoom_8005B6AC (every frame) call that handler with each entry of
+// (room start) / Gimmicks_UpdateRoom_8005B6AC (each non-exit frame of Game_InGame) call that handler with each entry of
 // the group. So the gimmick handlers in main and in the stage modules take a
 // SpawnEntry *. Gimmick_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
 typedef struct SpawnEntry {

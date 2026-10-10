@@ -5,8 +5,8 @@
 //
 // D_800BBE60_collisionNodes[256] is the node pool (Collision_Init_80071D9C clears it). Collision_Set_80071EA4
 // takes a free node (Collision_AllocNode_8007203C) and appends it to the active list D_800B21B8_collisionHead ..
-// D_800B21BC_collisionTail; Collision_Remove_80072078(shape) unlinks it again. Collision_Update_800724DC walks
-// the list every frame and runs the test for each node's type.
+// D_800B21BC_collisionTail; Collision_Remove_80072078(shape) unlinks it again. Collision_Update_800724DC (called by Game_InGame on non-exit frames unless playerMode is 8 or 0xD or freezeFlags & 1) walks
+// the list and runs the test for each node's type.
 
 // A collision shape (0x38 bytes; Collision_Update_800724DC copies one whole to D_800B2198_collisionPrev).
 // For the player, the monkeys and the RC Car it is the object itself from +0x24 (posX) on, so an object's

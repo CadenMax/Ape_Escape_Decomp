@@ -25,7 +25,7 @@ extern s32 (*D_80118C08_padFuncGetTxd)(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
-// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_BE8 run: small command-setup helper.
+// Psy-Q LIBPAD padcmd.obj internal, same logic as main's LIBPAD_PADCMD_BE8 run, with the port-struct byte fields one lower (0x36/0x35 vs main's 0x37/0x36), a different LIBPAD build: small command-setup helper.
 void LibPad_cmdNext_80113784(Port *p) {
     p->cmd = 0x4B;
     p->cmdData = 0;

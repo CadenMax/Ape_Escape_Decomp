@@ -62,7 +62,7 @@ extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void memset(void *, s32, s32);
 
-// The RC Car (gadget 7) while it is out: Game_InGame calls it every frame
+// The RC Car (gadget 7) while it is out: Game_InGame calls it on every non-exit frame
 // while D_800F5B50_rcCarActive (= rcCar.active) is set and freezeFlags & 1 is
 // clear. It drives D_800F5AE0_rcCar from the right stick (magnitude
 // D_800E53E0_pad+0x182, direction +0x19C) with gravity, registers an attack

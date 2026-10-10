@@ -31,7 +31,7 @@ typedef struct {
 
 extern Unk8006968C *Effect_Alloc_800695A8(void);
 
-// Starts one particle script `id` at the given position in a free effect slot.
+// Starts one particle script `id` (scripts[id], or scripts[id - 200] for id >= 200) at the given position in the slot Effect_Alloc_800695A8 returns (a free one, else the next one with noEvict clear, else slot 0).
 void Effect_SpawnOne_8006968C(s32 id, Unk8006968CSub *pos, s32 *scripts) {
     Unk8006968C *p;
 

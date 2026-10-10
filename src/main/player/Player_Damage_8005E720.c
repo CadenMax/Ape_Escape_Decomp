@@ -4,14 +4,14 @@
 // This body subtracts n from the signed halfword at D_800EC2A0_player+0xE8,
 // clamps negative results to zero, then makes a call and writes other state.
 // Archipelago labels the low byte cookieAddress and the next byte
-// instakillAddress. PAL runtime: a Fossil Field enemy hit called this with 1
+// instakillAddress. PAL runtime: a Ancient Plain enemy hit called this with 1
 // from 0x80067450 (Player_HandleContact_80067028), changing this halfword from 5 to 4;
 // the idle controls did not call it. The hit reproduced from a saved scene.
 // This supports a damage role, but not the byte labels or an exclusive role.
 // The function was named Player_Damage on 2026-09-29 and the halfword is now
 // Player.cookies; other damage sources and lethal hits were not part of this trace.
 // Pinned references, input-preparation caveat and runtime evidence:
-// docs/function-identification.md#mainfunc_8005e720
+// docs/function-identification.md#mainplayer_damage_8005e720
 //
 #include "ctx.h"
 #include "hud.h"

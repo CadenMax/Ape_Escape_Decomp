@@ -19,9 +19,9 @@ extern void Camera_Shake_80048A20(s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 
-// Breaks two room objects once object unkA enters object unk04's box (camera shake, pad vibration, Effect_Break on both).
+// Breaks two room objects once room object roomObj2 comes within roomObj's x/z half-sizes and sizeY + 0x80 in y (state 1, camera shake, pad vibration; both get flags 0x8000, their models hidden and Effect_Break).
 // Seen in the running game in room 0x0B: the block with the green hand print and the floor panel it sits in burst apart
-// and leave a hole (build/wq4/out/S5-verdicts.tsv). That the block gets there by Gimmick_ToppleUpdate_8013F6FC is unverified.
+// and leave a hole (experiments/runtime/verify/wq4-2026-10-09/S5-verdicts.tsv; ledger bns.03E000 8013FA8C). That the block gets there by Gimmick_ToppleUpdate_8013F6FC is unverified.
 s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s16 idx;
     RoomObj *a;

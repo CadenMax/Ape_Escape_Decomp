@@ -20,8 +20,8 @@ text{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,s
 <rect x="112.0" y="35" width="72.5" height="10" fill="#3fb950"/>
 <rect x="184.5" y="35" width="103.3" height="10" fill="#58a6ff"/>
 <rect x="287.8" y="35" width="294.2" height="10" fill="#a371f7"/>
-<rect x="582.0" y="35" width="6.7" height="10" fill="#3fb95059"/>
-<rect x="588.7" y="35" width="16.9" height="10" fill="#80808059"/>
+<rect x="582.0" y="35" width="6.8" height="10" fill="#3fb95059"/>
+<rect x="588.8" y="35" width="16.9" height="10" fill="#80808059"/>
 </g>
 <text x="770" y="44" text-anchor="end">94.3%</text>
 <text x="712" y="44" text-anchor="end" class="sub">4,886 / 5,177</text>

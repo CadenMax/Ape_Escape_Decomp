@@ -10,7 +10,7 @@ extern void Player_PlaySE_800689CC(s32 arg0);
 extern void Player_GroundImpact_8006BFE4(void);
 extern void Player_Damage_8005E720(s32);
 
-// Player action 12, landing (on the PlayerCond_OnGround edges, e.g. airborne 9 -> idle 0).
+// Player action 12, landing: in the loaded player transition table (set 0, read from RAM) it runs on PlayerCond_OnGround (condition 19) edges such as 9 -> 0.
 // After a long fall (fallFrames +0xFC >= 6, frames at the terminal falling speed) Spike loses a cookie
 // (Player_Damage(1)), a strong rumble, Player_PlaySE(9) and SE 0x43 play and he enters state 0x4B
 // (with squashTimer 0x3C), or 0x18 when landing in the hip-drop state 0x45. Otherwise state 0x45 gives a

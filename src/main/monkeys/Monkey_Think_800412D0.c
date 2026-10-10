@@ -51,7 +51,7 @@ extern void MonkeyAct_AfterFall_8004004C(void);
 extern void Monkey_StartLookAtTarget_800363C4(void);
 extern void Monkey_TurnToTarget_8003CC5C(s32);
 extern void Monkey_Hide_80036B44(void);
-extern void Monkey_Show_80036B98(void);
+extern void func_80036B98(void);
 extern s32 Monkey_IsJumping_80033C54(void);
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_EdgeY_80040D1C(s32);
@@ -332,7 +332,7 @@ void Monkey_Think_800412D0(void) {
             Monkey_Hide_80036B44();
         }
     } else if ((D_800B4DC8_curMonkey->flags.w >> 30) & 1) {
-        Monkey_Show_80036B98();
+        func_80036B98();
     }
     if (D_800B4DC8_curMonkey->bodyHitCooldown > 0) {
         D_800B4DC8_curMonkey->bodyHitCooldown--;

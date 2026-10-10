@@ -3,7 +3,7 @@
 
 extern Monkey *D_800B4DC8_curMonkey;
 extern void Monkey_RestartAnim_800331D0(s32);
-extern void Monkey_Show_80036B98(void);
+extern void func_80036B98(void);
 
 void Monkey_StartHop_80036480(void) {
     Monkey *p;
@@ -15,6 +15,6 @@ void Monkey_StartHop_80036480(void) {
         D_800B4DC8_curMonkey->hopFrame = 0;
         p = D_800B4DC8_curMonkey;
         p->hopBaseY = p->posY;
-        Monkey_Show_80036B98();
+        func_80036B98();
     }
 }

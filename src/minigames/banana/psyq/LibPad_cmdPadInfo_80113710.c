@@ -8,7 +8,7 @@ typedef struct S_80113710 {
     u8 cmd;                             // pending command byte, 0 = plain read
 } S_80113710;
 
-// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_B74 run: small command-setup helper.
+// Psy-Q LIBPAD padcmd.obj internal, same logic as main's LIBPAD_PADCMD_B74 run, with the port-struct byte fields one lower (0x36/0x35 vs main's 0x37/0x36), a different LIBPAD build: small command-setup helper.
 void LibPad_cmdPadInfo_80113710(S_80113710 *p) {
     p->cmd = 0x45;
     p->cmdData = 0;

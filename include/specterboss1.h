@@ -90,7 +90,7 @@ typedef struct Boss1Shockwave {
     MATRIX m;               // 0x20 identity each frame
     Boss1Shape *shape;      // 0x40 type-0x10 collision shape (the ring's band)
     u8 state;               // 0x44 0 off, 1 wait (0x32 frames), 2 charge (0x1F frames), 3 ring (0x29 frames)
-    u8 addShape;            // 0x45 1: register the collision shape each frame; 0 once an attack touched it
+    u8 addShape;            // 0x45 1: register the collision shape each frame; 0 once the shape itself touched a body or Spike (contact kind 6 on its own shape)
     s16 timer;              // 0x46
 } Boss1Shockwave;
 

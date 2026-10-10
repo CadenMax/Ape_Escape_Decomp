@@ -4,7 +4,7 @@
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 
-// ZakoAI type 0x05: radius 0xA0 hit sphere at posY-0x72; on result 6 makes a positive unkA8 negative and adds no sphere that frame
+// ZakoAI types 0x05/0x21/0x31: radius 0xA0 hit sphere at posY-0x72; on result 6 makes a positive unkA8 negative and adds no sphere that frame
 void ZakoAI_Type05_21_31_UpdateHitSphere_80053AE0(Zako *z) {
     s32 speed;
 

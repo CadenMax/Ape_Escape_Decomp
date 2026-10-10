@@ -61,7 +61,7 @@ typedef struct Player {
     s16 segLen;                 // 0xCE segment length
     SVECTOR segDir;             // 0xD0 segment direction A -> B, normalised
     SVECTOR pushDir;            // 0xD8 push direction (flags & 8, Player_SetPush); .pad is the push timer (PlayerCond_PushTimerDone counts it down)
-    u32 flags;                  // 0xE0 requests for the next Player_Update, cleared each frame: 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the stage object, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
+    u32 flags;                  // 0xE0 requests for the next Player_Update, cleared near the end of each Player_Update pass that gets that far (Player_Update_800607E0.c:1138; Game_InGame skips Player_Update on exit frames and while freezeFlags & 1): 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the stage object, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
     u32 prevFlags;          // 0xE4 last frame's flags
     s16 cookies;            // 0xE8 health (D_800EC388_playerCookies)
     s16 hurtTimer;          // 0xEA 60 after a hit (Player_Damage), counted down by Player_HandleContact; no damage check reads it,

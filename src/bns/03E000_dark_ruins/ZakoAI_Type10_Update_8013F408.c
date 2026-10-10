@@ -26,7 +26,7 @@ extern void ZakoAI_Type10_StartReturn_8013F0A0(Zako *);
 extern void ZakoAI_Type10_Return_8013F19C(Zako *);
 extern void Zako_PlayCycleSE_80054240(Zako *);
 
-// ZAKO type 0x10 (level 5): flier that orbits home, locks Spike's position and charges at a point 200 above his feet.
+// ZAKO types 0x10/0x4B (main's ZakoAI_Type10_4B runs this for both at level 5): flier that orbits home, locks Spike's position and charges at a point 200 above his feet.
 void ZakoAI_Type10_Update_8013F408(Zako *actor) {
     u8 state;
     u8 count;

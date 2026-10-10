@@ -11,7 +11,7 @@ typedef struct Pad {
     u8 unk51[0xC];
     u8 actAlign[6];                     // actuator alignment table, 6 bytes, 0xFF = unused
 } Pad;
-// Psy-Q LIBPAD padcmd.obj internal, same code as main's LIBPAD_PADCMD_AA0: command-sequence step.
+// Psy-Q LIBPAD padcmd.obj internal, same logic as main's LIBPAD_PADCMD_AA0 but with cmd/cmdLen one byte lower in the port struct (0x36/0x35 vs main's 0x37/0x36), a different LIBPAD build: command-sequence step.
 void LibPad_sendAtMainMode_8011363C(Pad *p) {
     s32 m = p->step;
     switch (m) {

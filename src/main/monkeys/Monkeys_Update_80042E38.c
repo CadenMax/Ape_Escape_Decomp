@@ -20,7 +20,7 @@ extern void func_8003A354(void);
 extern void Monkeys_UpdateVoiceQueue_800337E4(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
-// Per-frame monkey driver, called by Game_InGame. Sets D_800AEC40_monkeyClock (its own
+// Monkey driver, called by Game_InGame on every non-exit frame (transitionReq != 6). Sets D_800AEC40_monkeyClock (its own
 // tick in the Monkey_StageKind368OrRoom46 mode, else Game.frame), walks the 8 slots of
 // D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, when there is monkey data and
 // D_800EC410_game+0x818C > 0: Monkeys_ThinkNear (unless freezeFlags bit 1), Monkeys_UpdateNear,

@@ -149,7 +149,7 @@ typedef struct ZakoGen {
     u8 burstLeft;           // 0x04 Generator3: spawns left in the current burst (2 when zakoCtl+0x12 triggers, -1 per spawn)
     u8 hookCount;           // 0x05 number of D_800B8DE0_zakoFrameHooks registered (max 2). Alias D_800E7865_zakoFrameHookCount
     u16 timer;              // 0x06 generator frames until the next spawn
-    s16 rideX;              // 0x08 ride point (types 0x0B/0x29 carriers write it; Zako_UpdateRoomObj moves the carried room object here)
+    s16 rideX;              // 0x08 ride point (types 0x0B/0x29 carriers write it; Zako_PlaceRoomObjAtRidePoint_80051760 moves the carried room object here)
     s16 rideY;              // 0x0A
     s16 rideZ;              // 0x0C
     u16 pad0E;

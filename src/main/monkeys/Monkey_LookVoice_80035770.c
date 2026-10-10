@@ -4,7 +4,7 @@
 extern MonParams *D_800B4DB0_monParams;
 extern Monkey *D_800B4DC8_curMonkey;
 
-// Returns sound 0x55/0x56/0x57 by the param set's word 0 (0/0x40/0xC0/0x140); queued when an idle monkey with flags bit19 turns to look toward the target.
+// Returns voice 0x55 for MonParams.variant (u16 +0x00) 0x40 or 0xC0, 0x57 for 0 or 0x140, else 0x56; queued when an idle monkey with flags bit19 turns to look toward the target.
 s32 Monkey_LookVoice_80035770(void) {
     s32 temp;
 

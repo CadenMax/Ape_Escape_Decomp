@@ -74,7 +74,7 @@
 //
 // because a plain "=r" lets GCC pick $2/$3 for the first two results, while the
 // original keeps all three in the argument registers the inputs just vacated.
-// func_80046638 is the worked example: identical structure, and only the pinning
+// Vec_Length_80046638 is the worked example: identical structure, and only the pinning
 // makes it byte-identical.
 #define gte_ldirv( r0, r1, r2 ) __asm__ volatile ( \
         "mtc2   %0, $9;"                           \

@@ -15,7 +15,7 @@ extern s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 
-// ZAKO type 0x14 (level 5): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
+// ZAKO type 0x14 (level 5: D_800A8290_rooms gives level 5 for rooms 0x0B-0x0E; the explosion was run in the game in Dark Ruins, ledger wq2-2026-10-08 L8): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
 // animation reaches the last frame (it is put back one frame) runs one ExplosionStep, a hit sphere of radius
 // step * 0x118 / 8; after step 8 it is killed and drops its items.
 void ZakoAI_Type14_Update_8013EF54(Zako *self) {

@@ -13,7 +13,7 @@ extern UnkB4E30 *D_800B4E30_idleAnim;
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Player_SetEyeTexture_80067C68(s32);
 
-// Chooses Spike's eye strip for Player_SetEyeTexture_80067C68: 0 (open) in cutscenes, 1 with no cookies, 2 in idle animation 7, else a blink on a 120-frame cycle (1, 2, 1 at frames 0x72/0x74/0x76, 0 at 0). Called by Game_InGame.
+// Chooses Spike's eye strip for Player_SetEyeTexture_80067C68: 0 (open) in cutscenes, 1 with no cookies, 2 in idle animation 7, else a blink on a 120-frame cycle (1, 2, 1 at frames 0x72/0x74/0x76, 0 at 0). Called by Game_InGame on every non-exit frame (transitionReq != 6).
 void Player_UpdateEyes_80067B50(void) {
     s32 eye;
     u32 temp;
