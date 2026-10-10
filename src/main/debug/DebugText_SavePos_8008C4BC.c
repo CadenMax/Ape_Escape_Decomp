@@ -2,7 +2,7 @@
 
 typedef struct {
     s32 x; s32 y; s32 offsetX; s32 line; // line number; glyph y = y + line*8
-    s32 savedX; s32 savedY; s32 savedOffsetX; s32 savedLine; // line saved by DebugText_SavePos
+    s32 savedX; s32 savedY; s32 savedOffsetX; s32 savedLine; // x, y, offsetX, line saved by DebugText_SavePos
 } UnkStruct_800DF898;
 
 extern UnkStruct_800DF898 D_800DF898_debugText;

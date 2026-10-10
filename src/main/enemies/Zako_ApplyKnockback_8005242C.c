@@ -4,7 +4,7 @@
 typedef struct StructAF410 {
     u8 speed;                           // launch speed (kbMode 4)
     s8 angle;                           // launch angle in degrees (kbMode 4): (angle << 12) / 360 feeds rsin/rcos for velY/velZ in Zako_StartKnockback_800522C8
-    u8 gravity;                         // added to velY every frame of the airborne knockback
+    u8 gravity;                         // added to velY every frame of the airborne knockback (debug kbMode 1 adds zakoCtl value3 instead)
     u8 unk3;
 } StructAF410;
 

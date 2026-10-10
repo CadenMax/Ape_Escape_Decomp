@@ -44,7 +44,7 @@ extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
-// Draws a camera-facing textured quad (1 or 4 layers by distance to the camera eye) that rotates with the frame counter. Used by the title scene and many stage modules.
+// Draws screen-aligned textured quads 0xD6 above pos (y grows down): 1 layer, or 4 when flag is set and the camera eye is within 0x335 of pos vertically; each layer is a pair of quads offset to either side along a direction that turns with the frame counter, randomly sized and tinted by mode (0 blue, 1 yellow-orange, 2 red). Callers: Title_DrawScene, Monkey_UpdateLamp_80039C58 and zako types 0x10/0x1B/0x30/0x42 in stage modules.
 void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     Scr *scr = (Scr *)0x1F800000;
     PolyFT4 *p;

@@ -14,8 +14,8 @@ extern s32 D_800EC0E0_jump3;
 
 // Player action 19, the mid-air second jump (the game's help text calls it the "2-step jump", PAL .bin
 // 0x2A0733): vertical velocity = jump3, and a
-// horizontal velocity steered by the stick (x runsp x jusp3), or the current
-// facing when the stick is neutral.
+// horizontal velocity steered by the stick (x runsp x jusp3) that also sets targetDir; with the stick
+// neutral it keeps the previous horizontal velocity and only sets targetDir to the current facing.
 void PlayerAct_TwoStepJump_80066234(void) {
     Scratch *p;
     s16 x;

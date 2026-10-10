@@ -6,13 +6,13 @@
 // with the player and the RC car (model, position, collision shape).
 // Fields are named only where the code or a PCSX-Redux check proves the
 // meaning (see docs/monkeys.md); the rest keep their offset name, with a
-// comment when there is a likely reading.
+// comment on what the code does with them.
 // Monkey.lampClut values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
 // modes 0 / 1 / 2, which Effect_DrawGlow_8006AC50 draws blue / yellow / red. The game's help text:
 // blue "all's well", yellow "it's on guard", red "in a panic", and the lamp turns red when the
 // monkeys notice Spike (PAL .bin 0x2C52D1 / 0x2C52E8 / 0x2C5304 / 0x2C5340). Red is the alerted value.
 #define LAMP_BLUE 0         // calm
-#define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with fewer than 2 lost-sight checks
+#define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with the lost-sight count flags.b[1] within 1 of Monkey_LostSightLimit (limit - b[1] < 2; the limit is always 2, so at least one lost-sight check)
 #define LAMP_RED 0x380      // alerted
 
 typedef struct Monkey {
@@ -28,10 +28,10 @@ typedef struct Monkey {
     s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide; never read for a monkey
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
-    SVECTOR unk3C;              // 0x3C probably the previous frame's facing: Monkey_Think copies dir here every frame and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
+    SVECTOR unk3C;              // 0x3C Monkey_Think copies dir here every frame and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
-    s16 attack;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24; Zako names it attack); a monkey only zeroes it
+    s16 attack;                  // 0x48 the collision shape's attack word (shape+0x24, CollisionShape.attack); a monkey only zeroes it
     s16 collFlags;          // 0x4A CollisionShape.flags: bit 15 = pushes the player / RC car, bit 14 = type-8 attacks ignore it
     s16 collNode;           // 0x4C collision node index (Collision_Set); only collision code reads it
     s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for this type-3 body; Monkey_Init zeroes it
@@ -96,7 +96,7 @@ typedef struct Monkey {
     s32 lampClut;                // 0x14C helmet-lamp colour as a CLUT offset (+ MonParams.variant, Model_DrawWithClut_80017DB4): LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
     u16 pad152;
-    s32 unk154;                 // 0x154 probably a sound handle: reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value
+    s32 unk154;                 // 0x154 reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value
     s16 unk158;                 // 0x158 50-frame countdown started with the hit sound 0x4E (flags bit 21); only counted down
     u16 pad15A;
     s32 loopSnd0;           // 0x15C looping-sound handle (sound 0x6050)
@@ -133,7 +133,7 @@ typedef struct Monkey {
     s32 flyCenterZ;             // 0x23C
     s16 flyRadius;              // 0x240 fly circle radius, from the edge parameter
     s16 nodeAnim;               // 0x242 animation id for the node animation (actions 0x32-0x34), +1 per phase
-    s16 nodeAnimEndless;                 // 0x244 probably a loop-forever switch for the node animation: node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
+    s16 nodeAnimEndless;                 // 0x244 node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
     s16 nodeAnimLoops;          // 0x246 loops of the node animation (node +0x12 % 100), counted in flags.b[0]
     union {
         u32 w;              // bit 30 collision off, bit 31 hidden
@@ -158,7 +158,7 @@ typedef struct MonkeyNode {
     u8 openLinkCount;       // 0x0B links with bit 0x4000 (the ones Monkey_NodeLink counts and the pickers roll over)
     u16 *links;             // 0x0C node index in the low 14 bits, 0x4000 = can be taken; sorted by node index
     s16 param;              // 0x10 flag-dependent: wait frames, trigger distance, room object, zako spawn (x100 with 0x400/0x10000), gimmick id, node animation (anim*100 + dir)
-    u16 param2;             // 0x12 second parameter: zako vertex (flag 0x400); with flag 0x80000 two counts, /100 and %100 (Monkey.unk244, nodeAnimLoops)
+    u16 param2;             // 0x12 second parameter: zako vertex (flag 0x400); with flag 0x80000 two counts, /100 and %100 (Monkey.nodeAnimEndless, nodeAnimLoops)
     u8 goalField[4];        // 0x14 goal-routing field, one byte per near slot (Monkey.nearSlot)
 } MonkeyNode;
 

@@ -31,9 +31,9 @@ typedef union EffectColor {
 typedef struct EffectParticle {
     u8 type;                // 0x00 script id, 0 = free slot (Effect_Alloc_800695A8); "Type[%d] Illegal command" prints it
     u8 mode;                // 0x01 0 = moves by its velocity every frame, 1 = holds still from a wait of ops 10/11 until op 12/13/14
-    u8 noEvict;                    // 0x02 probably protects a live effect from being stolen by Effect_Alloc_800695A8 (unchanged)
-                            //      takes the next one with unk2 == 0, so nonzero probably protects a live effect from being
-                            //      stolen. Nothing tells 1 from 2
+    u8 noEvict;                    // 0x02 script ops 25/26/27 set 0/1/2 (Effects_Update_80069C4C); when no slot is free,
+                            //      Effect_Alloc_800695A8 takes the next one with noEvict == 0, so nonzero keeps a live effect
+                            //      from being reused (slot 0 is returned if every slot is nonzero). Nothing tells 1 from 2
     s8 sp;                  // 0x03 loop stack depth, -1 = empty ("LoopDepth error" at 2)
     s16 *pc;                // 0x04 script cursor
     s16 *ret[2];            // 0x08 loop start per depth (ops 1/2, op 3 jumps back)

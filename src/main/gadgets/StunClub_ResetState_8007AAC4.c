@@ -7,8 +7,8 @@ extern Gadgets D_800F51E0_gadgets;
 void StunClub_ResetState_8007AAC4(void) {
     D_800F51E0_gadgets.u.stunClub.voice = -1;
     D_800F51E0_gadgets.u.stunClub.unk24 = 0;
-    D_800F51E0_gadgets.u.stunClub.angle = 0;
-    D_800F51E0_gadgets.u.stunClub.speed = 0;
+    D_800F51E0_gadgets.u.stunClub.stretch = 0;
+    D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
     D_800F51E0_gadgets.u.stunClub.accel = 0;
     D_800F51E0_gadgets.u.stunClub.unk4A = 0x1000;
     D_800F51E0_gadgets.u.stunClub.hitA = 0;

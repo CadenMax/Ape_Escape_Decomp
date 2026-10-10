@@ -22,7 +22,7 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Debug draw (callers gate it on ZAKO debug 'AreaDisp' D_800E78A5_zakoAreaDisp >= 2): flat semi-transparent red POLY_F4, 2*w wide and h tall standing on pos, oriented by D_800EC3F0_cameraRot and the view matrix
+// Debug draw (callers gate it on ZAKO debug 'AreaDisp' D_800E78A5_zakoAreaDisp >= 2): flat red POLY_F4 (code 0x29: the semi-transparency bit 0x02 is clear), 2*w wide and h tall standing on pos, oriented by D_800EC3F0_cameraRot and the view matrix
 void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     SVECTOR v[4];
     u32 sxy[4];

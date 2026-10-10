@@ -18,7 +18,7 @@ extern Game D_800EC410_game;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 extern s32 D_800EC310_playerStateFlags[];
 
-// Debug bar at (10, 0x28) whose length and colour follow the low nibble of the player's stateFlags (D_800EC310_playerStateFlags = player +0x70). No C caller.
+// Debug bar at (10, 0x28), 8 px tall, (8 - n) * 32 long for the low nibble n of the player's stateFlags (D_800EC310_playerStateFlags = player +0x70; none when n is 0), green at the left, its right end redder the longer it is. Nothing in the game calls it; redirecting Countdown_Draw's call to it drew the bar in the running game.
 void Hud_DebugStateBar_8005E624(void) {
     Prim *p = D_800EC410_game.prim;
     s32 k;

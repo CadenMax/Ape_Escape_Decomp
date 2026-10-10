@@ -88,7 +88,7 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
 // Handler for every in-game mode (0xB stage, 0xD Time Station, 0x11, 0x13 time
-// attack, 0x18 race briefing follow-up, 0x22, 0x24 demo). Enters room
+// attack, 0x18 Buzz Attack race, 0x22, 0x24 demo); DemoRoom_Main (bns.0D9000) also calls it. Enters room
 // D_800EC410_game+0x812E, runs frames (pause via Pause_Update / Pause_Open on Start
 // or Select) until the transition started by Game_Transition_8005D130 ends,
 // then turns the exit reason into the next game mode, e.g. 8 -> results

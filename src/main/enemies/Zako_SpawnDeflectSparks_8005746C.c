@@ -12,7 +12,7 @@ extern void *memset(void *dst, s32 val, s32 len);
 extern void Zako_SpawnDeflectRing_8005740C(Vec8 *arg0);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Deflected-hit sparks: effect 0x117 plus the Zako_SpawnDeflectRing_8005740C burst at pos + offset; every caller pairs it with SE 0x67 on a Spike hit that does no damage
+// Deflected-hit sparks: the Zako_SpawnDeflectRing_8005740C ring burst, then effect 0x117, at pos + (dx, -dy, dz); every caller pairs it with SE 0x67 on an attack hit (contact kind 0xB) that does no damage
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
     Vec8 burstPos;
     Vec8 pos;

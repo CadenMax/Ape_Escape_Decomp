@@ -18,7 +18,7 @@ typedef struct Boss2AnimRange {
 // halving its scale shrinks all of it in the running game). The core's hit box (the chest orb)
 // D_80144A10_coreBox (StartPhase2) uses the same layout. The first 0x60 bytes are
 // the object header shared with the player (include/player.h); the names match player.h
-// except 0x48 (hitWord), which player.h keeps as unk48.
+// except 0x48 (hitWord), which player.h names attack.
 // Part 0 is the body, parts 3 and 4 are the arms.
 typedef struct Boss2Part {
     s32 model;              // 0x00 model header
@@ -114,7 +114,7 @@ typedef struct Boss2Ctl {
     Boss2AnimRange *animTable; // 0x08 the body's, then the phase-2 body's
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
     u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
-    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller probably room 0x56's gimmick, 0B7000, not dumped); the camera hook is off meanwhile
+    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller: Gimmick_Boss2EventUpdate_80145684 in bns.0B7000, room 0x56's gimmick module); the camera hook is off meanwhile
     u8 phase;               // 0x0F 0 = seven-part body, 1 = phase-2 body (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
@@ -129,7 +129,7 @@ typedef struct Boss2Ctl {
     u8 itemDropped;         // 0x1F set when a drone beam or a mortar drops an item (DropItem); only the mortar drop checks it, so mortars drop at most one per attack
     u8 phase2BodyGone;            // 0x20 phase-2 death: the phase-2 body is no longer drawn
     u8 beamsLeft;           // 0x21 UpdatePhase2: set to 2 (core hp < 2) or 1 as an attack starts; each state-2 pass
-                            //      fires one beam (FireBeam_8013E81C) then decrements it: nonzero = charge again, 0 = state 3
+                            //      fires one beam (SpecterLand_Boss2_FireBeam_8013E81C) then decrements it: nonzero = charge again, 0 = state 3
     u16 screenFlash;        // 0x22 phase-2 death screen flash, 0xDC down by 4
     u16 paletteFlash;       // 0x24 fast palette cycle frames (SetPaletteFlash)
     u16 knockTimer;         // 0x26 frames of Spike's knockback left (KnockbackPlayer: 0x14, 4 in phase 2)

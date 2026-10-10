@@ -55,7 +55,7 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 
-// Draws a textured ribbon through n (max 16) projected points, k/otz pixels wide. Called by Effect_DrawBolt_8006F2D4, the RC car signal and boss zaps.
+// Draws a textured ribbon through n (max 16) projected points, k * 164 / otz pixels to each side of the line. Callers include Effect_DrawBolt_8006F2D4, Effect_UpdateZigzags_80070DF4, Effects_Update_80069C4C, Projectiles_Move_80084D64, RCCar_DrawSignal_8006D0A4 and the Specter Land bosses' beams, zaps and missile trails.
 void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     Scr *scr = (Scr *)0x1F800000;
     s32 prev;

@@ -6,7 +6,7 @@ typedef struct Unk80090E74 {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 fired;                          // 1 once unkC has been triggered
     s16 countMode;                      // 0 = the room's caught count (Lamp_RoomCaughtCheck), else Level_CountCaughtMonkeys
-    s16 threshold;                      // count that fires the trigger (< 0: any catch in the room)
+    s16 threshold;                      // count that fires the trigger (< 0: fires when Lamp_RoomCaughtCheck reports all of the room's monkeys caught)
     s16 target;                         // spawn entry triggered
     s16 unkE;
     s16 unk10;

@@ -3,7 +3,7 @@
 
 typedef struct StructE7894 {
     u8 pad0[0x1C];
-    s32 animOfs;                        // .ZED offset of this type's animation block (u16 count, then the {start, end} table)
+    s32 animOfs;                        // .ZED offset of this type's animation block (u16 count, a second u16, then count {start, end} pairs)
 } StructE7894;
 
 typedef struct Struct520C8 {

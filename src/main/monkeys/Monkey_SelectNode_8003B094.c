@@ -22,8 +22,9 @@ extern void Monkey_EnterNode_80040DB0(s16);
 extern void Monkey_SetEdge_8003B694(s16, s16);
 extern void printf(u8 *, s16);
 
-// Picks the current monkey's next navigation node toward (force, arg1); its path
-// is kept in +0xF2[6]. A failure prints "select node failed(%d)".
+// Picks the current monkey's next navigation node through Monkey_RouteGoal, else
+// Monkey_RouteAway (`force` and `arg1` are passed on); the node history is kept in
+// +0xF2[6]. A failure with arg1 != 0 prints "select node failed(%d)".
 u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
     u16 saved[6];
     s32 others[10];

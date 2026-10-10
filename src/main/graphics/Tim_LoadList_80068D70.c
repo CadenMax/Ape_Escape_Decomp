@@ -12,9 +12,10 @@ extern void *Tim_UnpackRle4A_80068F6C(u32 *, s32, s32, s32);
 extern void *Tim_UnpackRle4B_8006901C(u32 *, s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
 
-// Uploads a list of TIM images (id 0x10) to VRAM with LoadImage2 according to
-// their pixel mode; an unknown mode prints "Tim Pmode %d". Used by Load_Poll's
-// entry finisher (Load_HandleFile_80011970), the boot sequence and cutscenes.
+// Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
+// Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode
+// prints "Tim Pmode" and exits. Callers: Load_HandleFile_80011970, Load_NowLoading_80011754, the boot module
+// (Boot_ShowPadNotice) and the cutscene module (Cutscene_LoadSceneFiles).
 void Tim_LoadList_80068D70(u32 *p) {
     s32 n = 0;
     u32 id;

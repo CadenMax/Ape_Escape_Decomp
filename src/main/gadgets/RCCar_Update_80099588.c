@@ -24,7 +24,7 @@ typedef struct Unk8005815CSub {
     s32 moveX;                          // CollisionShape.moveX (velocity)
     s32 moveY;                          // CollisionShape.moveY
     s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    SVECTOR unk18;                      // set to the car's dir here; include/collision.h keeps it as pad18
     s16 radius;                         // CollisionShape.radius (radius)
     s16 height;                         // CollisionShape.height (height)
     s16 unk24;
@@ -62,10 +62,15 @@ extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void memset(void *, s32, s32);
 
-// The RC Car (gadget 7) while it is out: Game_InGame calls it whenever
-// D_800F5B50_rcCarActive (= rcCar.active) is set. It drives D_800F5AE0_rcCar from the stick (magnitude
-// D_800E53E0_pad+0x182, direction +0x19C), registers it for collision (type 6) and
-// spawns dust / plays sounds. From code; not yet seen at runtime.
+// The RC Car (gadget 7) while it is out: Game_InGame calls it every frame
+// while D_800F5B50_rcCarActive (= rcCar.active) is set and freezeFlags & 1 is
+// clear. It drives D_800F5AE0_rcCar from the right stick (magnitude
+// D_800E53E0_pad+0x182, direction +0x19C) with gravity, registers an attack
+// shape (Collision_Set type 6) while it moves fast enough, spawns effect 4
+// every other frame while its speed is changing, and removes it (effect 0x102,
+// SE 0x79) on a floor whose colFlags have bit 0 and type < 4, after 0x1F
+// frames in water (area kind 1), or on contact 0xB (which also fires
+// PlayerShot_Fire mode 6).
 void RCCar_Update_80099588(void) {
     Vec3s16 pos;
     Vec8 shotPos;

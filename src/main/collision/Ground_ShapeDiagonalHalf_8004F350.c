@@ -18,7 +18,7 @@ extern s32 D_800AF3CC_groundSlopeX;
 extern s32 D_800AF3D0_groundSlopeZ;
 extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 
-// D_800AF260_groundShapes shapes 0x26-0x29: inside the box and Collision_DiagonalDistance_80077518(shape | D_800A4ED0_diagonalOrients[shape - 0x26]) <= 0 -> height box[1], slope 0 (probably a diagonal half-tile)
+// D_800AF260_groundShapes shapes 0x26-0x29: inside the box and Collision_DiagonalDistance_80077518(shape | D_800A4ED0_diagonalOrients[shape - 0x26]) <= 0 -> height box[1], slope 0: the part of the box on one side of a diagonal
 s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, Struct6 *box, VECTOR *pos, s32 *height) {
     Struct10 orients;
     u8 foot[16];

@@ -37,9 +37,9 @@ extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void Sound_PlaySE_800878D0(s32);
 
 // Per-frame step of the debug MINI GAME menu (mode 6). Also holds the dead
-// scene picker ("DEMO OP", "INTER", "TITLE", "TAKEOFF", "END1".."END3",
-// "JUNGLE", "SFIN_D2", "END_TEST" = cutscene scenes 0..9) and demo picker
-// ("PLAY DEMO1".."5").
+// scene picker ("DEMO   OP", "DEMO   INTER", "DEMO   TITLE", "DEMO   TAKEOFF",
+// "DEMO   END1".."END3", "DEMO   JUNGLE", "DEMO   SFIN_D2", "DEMO   END_TEST" =
+// scene indexes 0..9) and demo picker ("PLAY   DEMO1".."5"); the cursor never reaches them.
 s32 DebugMinigameMenu_Update_8008D5EC(void) {
     s32 i;
     s32 btn;

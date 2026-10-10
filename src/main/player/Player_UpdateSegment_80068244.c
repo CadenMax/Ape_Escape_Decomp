@@ -12,7 +12,7 @@ typedef struct {
     u8 pad5C[0x64 - 0x5C];
     u16 leftMag;                        // 0x64 copy of Pad.leftMag (0-127)
     u8 pad66[0x80 - 0x66];
-    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.unk815A == 0xB, no cookies), else 0
+    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.inputLock == 0xB, no cookies), else 0
 } Scratch;
 
 extern Player D_800EC2A0_player;

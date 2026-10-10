@@ -6,9 +6,9 @@ typedef struct {
     s16 posX;                           // source position X (Sound_CalcPosVolume reads +4 as an SVECTOR)
     s16 posY;                           // source position Y
     s16 posZ;                           // source position Z
-    s16 rangeXY;                        // type 0x4000 (any line type but 0x3000): cutoff distance measured in the X-Y plane from (posX, posY - offsetY), i.e. from a line along Z; full volume within 0x800, silent beyond it
+    s16 rangeXY;                        // type 0x4000 (any line type but 0x3000): cutoff distance measured in the X-Y plane from (posX, posY - offsetY), i.e. from a line along Z; full volume within 0x800, fading linearly to silent at this distance, silent beyond it
     s16 offsetY;                        // subtracted from posY by the line types
-    s16 rangeYZ;                        // type 0x3000: cutoff distance measured in the Y-Z plane from (posY - offsetY, posZ), i.e. from a line along X; full volume within 0x800, silent beyond it
+    s16 rangeYZ;                        // type 0x3000: cutoff distance measured in the Y-Z plane from (posY - offsetY, posZ), i.e. from a line along X; full volume within 0x800, fading linearly to silent at this distance, silent beyond it
 } Unk80087FB8;
 
 typedef struct {

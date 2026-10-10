@@ -11,7 +11,7 @@ typedef struct Unk80059A74Sub {
     s32 unk1C;
     s16 radius;                         // sphere radius (arg1)
     s16 unk22;
-    s16 unk24;                          // probably the attack word (as Zako.attack): arg2 (callers pass 0x600, 1, 0); Collision_UpdateAttack_800780E8 shifts a type-6 shape's +0x24 << 12 into the contact word of the body it hits
+    s16 unk24;                          // CollisionShape.attack (arg2; callers pass 0x600, 1, 0); Collision_UpdateAttack_800780E8 shifts a type-6 shape's +0x24 << 12 into the contact word of the body it hits
     s16 flags;                          // CollisionShape.flags (arg3; callers pass 0, 0x200, 0x102, 0x201)
 } Unk80059A74Sub;
 

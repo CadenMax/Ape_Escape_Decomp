@@ -15,7 +15,7 @@ typedef struct UnkStruct8008850C {
     s16 rangeOrMonkey;                  // Sound_CalcPosVolume range for types 0x2000/0x7000 (room loops copy their range here); for type 0x6000 the D_800E55C0_monkeys index (Monkey_Draw / Monkey_StartFly pass curMonkey->id via Sound_StartLoop)
     s16 playing;                        // 1 while the handle plays, 0 after it is stopped or failed to start
     s16 slot;                           // own index in the table; -1 = free
-    s16 quietStart;                     // 1 = Sound_PlayLooped(1, ...) started it through Snd_PlaySEEx at volume 1/1 (of 0x1000), and Sound_SetLoopsAudible(1) leaves its volume alone; only plain (type 0) ids store it; probably positional: most callers passing 1 then set the volume with Sound_SetSEPosVolume
+    s16 quietStart;                     // 1 = Sound_PlayLooped(1, ...) started it through Snd_PlaySEEx at volume 1/1 (of 0x1000), and Sound_SetLoopsAudible(1) leaves its volume alone; only plain (type 0) ids store it; 16 of the 25 files that call Sound_PlayLooped(1, ...) also call Sound_SetSEPosVolume
     s32 posPtr;                         // position the sound follows (type 0x7000)
 } UnkStruct8008850C;
 
@@ -30,7 +30,8 @@ extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern void printf();
 
 // Starts a looping sound and returns its handle (error text: "Sound Loop Table
-// Get Error ADD"). Monkey_Draw uses it for sound 0x602D; Sound_StopLoop ends it.
+// Get Error ADD"). Callers: Monkey_Draw for sound 0x602D and Monkey_StartFly for 0x6050 (both with the
+// monkey id as rangeOrMonkey); Sound_StopLoop ends them.
 s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
     s16 *tbl;
     SoundEntry8 *base;

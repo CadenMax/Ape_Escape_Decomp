@@ -12,7 +12,7 @@ extern UnkAF040 D_800AF040_surfaceGrip[];
 extern s32 PlayerCond_JumpPressed_80064B68(void);
 extern int abs(int);
 
-// Player condition 49: jump pressed and either (water area and room-object contact) or |slopeX|, |slopeZ| within D_800AF040_surfaceGrip[surface].unkC. Slide states 0x2F / 0x42 (Player_StartSlide) -> 8 with action 1 (jump).
+// Player condition 49: jump pressed and either (water area and contact kind 0xA) or, on a surface (surface >= 0), |slopeX|, |slopeZ| within D_800AF040_surfaceGrip[surface].slideJumpSlope. Slide states 0x2F / 0x42 (Player_StartSlide) -> 8 with action 1 (jump).
 s32 PlayerCond_SlideJumpPressed_80065A84(void) {
     s32 lim;
 

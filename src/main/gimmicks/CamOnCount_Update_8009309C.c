@@ -7,7 +7,7 @@ typedef struct Arg8009309C {
     s16 state;                          // 0x02 SpawnEntry.state
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count is compared with unkA
+    s16 watchEntry;                     // spawn entry whose count (unk16) is compared with threshold
     s16 threshold;                      // count at which the camera starts
     s16 eventCam;                       // event camera number + 1
     s16 unkE;

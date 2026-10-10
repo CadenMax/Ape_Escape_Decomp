@@ -11,7 +11,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern TILE *D_800EC414_gamePrim;
 
-// Debug bar at y 0xE6, width = the argument; blue under 200, yellow under 400, red above. No C caller.
+// Debug bar at y 0xE6, 4 px tall, width = the argument; blue under 200, yellow under 400, red above. Nothing in the game calls it (no call or pointer in any image); redirecting Countdown_Draw's call to it drew the bar in the running game.
 void Hud_DebugBar_8005E038(s32 width) {
     TILE *p;
     u32 *ot;

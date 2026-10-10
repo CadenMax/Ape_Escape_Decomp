@@ -37,7 +37,7 @@ typedef struct GalaxyBody {
     s32 posZ;               // 0x2C depth: 0xA40 for enemies, 0x3D8 for a respawned ship
     s32 moveX;              // 0x30 enemy velocity, clamped to +-0x10 by types 1-3
     s32 moveY;              // 0x34
-    s32 unk38;              // 0x38 probably moveZ (the player.h layout); never read or written in this module
+    s32 unk38;              // 0x38 player.h's moveZ slot; never read or written in this module
     u8 pad3C[8];
     s16 radius;             // 0x44 hit radius: GalaxyMonkey_CheckEnemyHits_8013A308; types 1-3 set it from their scale
     s16 pad46;
@@ -68,7 +68,7 @@ typedef struct GalaxyPlayer {
     PadRecv *recv;          // 0x00 libpad receive buffer (&D_800E5390_padBufs[i], GalaxyMonkey_ReadPads_801360F0)
     u8 actAlign[6];         // 0x04 DualShock actuator alignment (func_8002B88C), 0xFF = unused
     u8 motor[2];            // 0x0A actuator values: small / large motor (GalaxyMonkey_Vibrate_8013E8AC)
-    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (func_8002B8C4, probably PadSetMainMode), bit 1 actuator alignment accepted (func_8002B88C); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
+    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (func_8002B8C4 = libpad PadSetMainMode, tools/psyq_names.json), bit 1 actuator alignment accepted (func_8002B88C); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
     u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
     u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
     u8 pad0F;
@@ -187,7 +187,7 @@ typedef struct GalaxyStar {
     s16 y;                  // 0x2 scrolls down by vy; respawns at the top past 0x100
     s16 vy;                 // 0x4 1..4
     s16 pad6;
-    u32 unk8;               // 0x8 probably a colour (0xFFFFFF at init, random | 0xFF00FF on respawn); written but never read
+    u32 unk8;               // 0x8 0xFFFFFF at init, random | 0xFF00FF on respawn; written but never read
 } GalaxyStar;
 
 // D_8013FD80_bonusTally: the time-attack bonus count-up (GalaxyMonkey_BonusTally_8013DFC0), 0x14 bytes.
@@ -218,7 +218,7 @@ typedef struct GalaxyPointer {
 typedef struct GalaxyGameOver {
     s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in
     s16 unk2;               // 0x2
-    s32 loopHandle;         // 0x4 handle of the looped SE 0x50 from Sound_PlayLooped_800879B8 (GameOver_8013E754), -1 = none;
+    s32 loopHandle;         // 0x4 handle of the looped SE 0x50 from Sound_PlayLooped_800879B8 (GalaxyMonkey_GameOver_8013E754), -1 = none;
                                 //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json)
 } GalaxyGameOver;
 

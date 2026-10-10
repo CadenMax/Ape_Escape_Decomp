@@ -14,7 +14,7 @@ typedef struct Trig {
     s16 y;                              // sphere centre
     s16 z;                              // sphere centre
     s16 radius;                         // sphere radius: nothing happens while Spike is farther than this from (x, y, z); also the hit shape's radius
-    s16 unk10;                          // probably the hurt kind: 1 -> hit word 0x301 (Player_StartHurtEffect kind 1, SE 0x34), 2 -> 0x401 (kind 3, SE 0x35), else 0x201 (kind 2, SE 0x33); damage is 1 in every case
+    s16 unk10;                          // hurt kind: 1 -> hit word 0x301 (Player_StartHurtEffect kind 1, SE 0x34), 2 -> 0x401 (kind 3, SE 0x35), else 0x201 (kind 2, SE 0x33); damage is 1 in every case
 } Trig;
 
 typedef struct Eff {
@@ -65,7 +65,7 @@ s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     return r;
 }
 
-// // Gimmick update: while Spike is within `radius` of the entry's point (x, y, z), registers a type-6 attack shape there (flags 0x202, hit word 0x201/0x301/0x401 by unk10); Player_HandleContact turns it into 1 damage and a knockback away from the centre. The sphere twin of Gimmick_HazardBox_80091E04
+// Gimmick update: while Spike is within `radius` of the entry's point (x, y, z), registers a type-6 attack shape there (flags 0x202, hit word 0x201/0x301/0x401 by unk10); Player_HandleContact turns it into 1 damage and a knockback away from the centre. The sphere twin of Gimmick_HazardBox_80091E04
 s32 HazardSphere_Update_800936D0(Trig *t) {
     Player *c;
     SVECTOR v;

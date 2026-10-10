@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 texture;                         // 0x00 index into D_800B1C58_stripTextures
-    u8 width;                           // 0x01 strip width (Effect_DrawStrip_8006F430's k: k / otz pixels)
+    u8 width;                           // 0x01 strip width (Effect_DrawStrip_8006F430's k: k * 164 / otz pixels to each side)
     u16 jitter;                         // 0x02 amplitude of the random offset of the inner points
 } Tmpl;
 

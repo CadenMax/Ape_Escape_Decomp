@@ -16,8 +16,9 @@ extern char D_800A6240_strItemSightOverflow[];
 extern s32 Level_FirstRoom_8009772C(s32);
 extern void printf(char *);
 
-// On leaving a room: records which of its 32 pickups (D_800BF060_items) are gone
-// as a bit mask in D_800BF378_itemsCollected[sight_idx].
+// On leaving a room (Room_StoreStateOnExit): stores a 32-bit mask in
+// D_800BF378_itemsCollected[sight_idx] with bit i set when item slot i
+// (D_800BF060_items) is empty or did not come from the room's item file.
 void Items_StoreCollected_800848BC(void) {
     s32 idx;
     s32 i;

@@ -29,8 +29,9 @@ extern s32 rsin(s32);
 extern s32 Pause_ButtonEnabled_800820C4(s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 
-// Draws face-button i of the pause ring at (x, y); called four times per
-// frame by Pause_Run.
+// Draws face-button i of the pause ring (model D_800F4D60_itemModel7[n], greyed when
+// Pause_ButtonEnabled is 0) at (x, y) from the screen centre; Pause_Run calls it
+// four times per frame in ring states 1-3.
 s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) {
     ScratchPad7F644 *scr = (ScratchPad7F644 *)0x1F800000;
     Vec3s16 pos;

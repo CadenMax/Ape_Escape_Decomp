@@ -4,18 +4,18 @@
 #include "player.h"
 #include "roomgrid.h"
 
-// gte_SetTransVector with the SetTransMatrix interleave (lw,lw,ctc2,lw,ctc2,ctc2)
+// gte_SetTransVectorI (include/gte_extra.h): gte_SetTransVector with the SetTransMatrix interleave (lw,lw,ctc2,lw,ctc2,ctc2)
 
 typedef struct St4410 {
     u8 pad0[0x262];
-    u16 cameraEyeY;                     // Game.cameraEye.vy (game.h:171)
+    u16 cameraEyeY;                     // Game.cameraEye.vy (game.h:179)
 } St4410;
 
 typedef struct Scratch {
     u8 pad0[0x3C0];
     u16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale for the prim emitters
     u16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
-    u16 unk3C4;                         // probably the clut offset added to textured prims (0 here)
+    u16 unk3C4;                         // clut offset the emitters add to textured prims (0 here)
     u16 unk3C6;
     SVECTOR v;
     VECTOR p;

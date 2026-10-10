@@ -27,7 +27,7 @@ typedef struct {
 } ScratchA;
 
 typedef struct {
-    s16 source;                         // 0x00 -1 neither (Ground_GetHeight_80043420 resets it; the room heightmap or nothing won), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
+    s16 source;                         // 0x00 -1 no floor node or room object found (Ground_GetHeight_80043420 resets it; it is left as 0/1 when the heightmap beats the one found), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
     s16 unk2;
     u16 shape;                          // 0x04 shape word
 } ScratchB;
@@ -113,7 +113,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
 
 //  PAL runtime evidence (Fossil Field, 2026-09-10): a write watchpoint at
 // 0x800EC2C8 reached this function with s0=0x800EC2C4. The idle control hit
-// 0x80072EE0 (the spA->unkC assignment); an R1 jump also hit 0x80072EEC
+// 0x80072EE0 (the shape->y = spA->unkC store); an R1 jump also hit 0x80072EEC
 // (the y + dy + arg2 assignment). This supports a vertical-position role
 // for this invocation, not a name for the whole function or every caller.
 // See experiments/runtime/README.md and its recorded jump evidence.

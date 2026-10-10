@@ -38,7 +38,8 @@ extern void printf(u8 *);
 extern void exit(s32);
 
 // Room_Enter step: sets up the room's placed models (list D_800EC410_game+0x8230,
-// count +0x8288) into D_800B4E24_roomModels; too many prints "RT Model Over!!".
+// count +0x8288) into D_800B4E24_roomModels, and the ground grid of D_800EC060_roomGrid unless header bit 1 is set;
+// more than 0x20 type-3 (own matrix) models prints "RT Model Over!!" and exits.
 s32 Room_SetupModels_8003246C(void) {
     s32 i;
     s32 cnt;

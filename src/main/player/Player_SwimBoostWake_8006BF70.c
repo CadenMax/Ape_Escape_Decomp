@@ -5,7 +5,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 extern Player D_800EC2A0_player;
 
-// Swim-boost wake: effects 0x14 and 0x15 just behind Spike (dir / 64) at y - 0x30. Player_Update calls it while the boost timer D_800F5290_swim.boostTimer >= 0xB.
+// Swim-boost wake: effects 0x14 and 0x15 just behind Spike (dir / 64) at y - 0x30. Player_Update calls it while the boost timer D_800F5290_swim.boostFxTimer >= 0xB.
 void Player_SwimBoostWake_8006BF70(void) {
     s16 buf[3];
 

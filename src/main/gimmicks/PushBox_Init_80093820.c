@@ -33,7 +33,7 @@ typedef struct Obj {
     s16 type;                           // 0x00 SpawnEntry.type
     s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 pushed
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
-    s16 timer;                          // 0x1E-frame wait after a push
+    s16 timer;                          // set to 0x1E at a push; state 1 counts it below 0 (31 frames) before it can push again
     s16 axis;                           // push axis: 1 = z, else x (Gimmick_PushDirInBox)
 } Obj;
 
@@ -49,7 +49,7 @@ extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
-// Was Bumper_Init. In game (in-game check 2026-10-09) the paired update (func_80093868 below) carries Spike
+// Was Bumper_Init. In game (in-game check 2026-10-08) the paired update (func_80093868 below) carries Spike
 // along through its box at about twice walking speed with the stick released (in the stub run he stops), so
 // the object pushes, it does not bounce him back.
 s32 PushBox_Init_80093820(Obj *o) {

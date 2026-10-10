@@ -18,8 +18,10 @@ extern s32 CdControl(s32, s32, u8 *);
 extern void Cd_Issue_80012A0C(CdCommand *);
 extern void Cd_ReadyCallback_800128C8(s32);
 
-// CD read state machine in D_800E3950_cd, serviced once per frame: issues reads,
-// times out and retries. Its debug messages name it: "CdManage: Read Retry",
+// CD command state machine in D_800E3950_cd, called from the per-frame loops and
+// from the Cd_Sync_8001256C / Cd_Flush_80012964 wait loops: issues queued commands,
+// times out and retries data reads, and runs Cd_XAManage every 5th call while XA
+// streams. Its debug messages name it: "CdManage: Read Retry",
 // "Cd ReadRetry started(RD)...".
 void Cd_Manage_800125B8(void) {
     CdManager *p;

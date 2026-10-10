@@ -29,7 +29,7 @@ typedef struct Thing {
 } Thing;
 
 extern Game D_800EC410_game;
-typedef struct { u8 pad[0x214]; Thing *roomObjs; u8 pad8218[0x28C - 0x218]; s16 roomObjCount; } Hi; // Game.roomObjCount (game.h:177)
+typedef struct { u8 pad[0x214]; Thing *roomObjs; u8 pad8218[0x28C - 0x218]; s16 roomObjCount; } Hi; // Game.roomObjCount (game.h:185)
 extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800B3444_kind13Obj;
 extern s32 D_800B3448_pushBlockSeTimer;

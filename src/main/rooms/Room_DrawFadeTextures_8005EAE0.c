@@ -33,7 +33,10 @@ static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(o
 static inline void addp7(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 static inline void addpu(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Draws the 7 faded copies made by Room_BuildFadeTextures_8005E81C for rect n into the OT at depths spread between the room header's unk30 and unk32 (depth fog layers). Called by Hud_Draw when roomHeader->unk2A != 0.
+// Queues 8 DrawMove primitives that copy the fade textures of Room_BuildFadeTextures_8005E81C back over rect n's own VRAM
+// position (D_800B9990_fadeTexRects[n]): the most faded copy (slot 7) at ot[4095], then slots 0-6 (0 = unfaded) at OT
+// depths spread from the header's fadeDepthStart (+0x30) to fadeDepthEnd (+0x32), capped at 0x1000. Called by Hud_Draw
+// (n = 0) when the header's fadeTex (+0x2A) is set.
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
     u8 *p = D_800EC410_game.prim;
     Rect r = D_800A5AE8_fadeTexMoveRect;

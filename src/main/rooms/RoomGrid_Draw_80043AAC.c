@@ -2,9 +2,9 @@
 #include "game.h"
 #include "roomgrid.h"
 
-// SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
+// gte_stsxy3_s8 / gte_stsz3_s8 / gte_ldsxy3_s8 (include/gte_extra.h): SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
 
-// the same register written to all three far-colour components
+// gte_ldfc1 (include/gte_extra.h): the same register written to all three far-colour components
 
 typedef struct {
     u32 cols[0x80];

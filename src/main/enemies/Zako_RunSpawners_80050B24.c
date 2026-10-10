@@ -9,7 +9,7 @@ extern s32 Zako_FindFreeSlot_80050CD0();
 extern void Zako_Spawn_800508D8(s32, ZakoSpawn *, s32);
 
 // Enemy spawn points (list in D_800E7890_zakoCtl+4): each has a remaining count
-// (+0x10) and radius (+0x12); when the player is beyond that radius it spawns
+// (+0x10) and radius (+0x12); when it has no live zako (+0x16), the player is beyond that radius in x/z and a slot is free it spawns
 // (Zako_Spawn_800508D8) and uses one up.
 void Zako_RunSpawners_80050B24(void) {
     ZakoSpawn *e;

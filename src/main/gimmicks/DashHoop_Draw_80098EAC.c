@@ -24,8 +24,8 @@ typedef struct {
 } Scr;
 
 // Draws the Dash Hoop (called from DashHoop_Update_800987C0): model 4 on the right-stick
-// offset while idle, model 12 spun by the frame counter and scaled by the charge while dashing. Model 12 is
-// the help text's dash shield: "Spin the Dash Hoop round and round to create a shield" (PAL .bin 0xC9E20).
+// offset while idle, model 12 spun by the frame counter and scaled by the charge while dashing. While dashing a green
+// ring is seen round Spike (wq3-2026-10-09 R0, hoop-stub); the help text calls it a shield: "Spin the Dash Hoop round and round to create a shield" (PAL .bin 0xC9E20).
 void DashHoop_Draw_80098EAC(void) {
     Scr *sc = (Scr *)0x1F800000;
     Gadgets *g = &D_800F51E0_gadgets;

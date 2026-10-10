@@ -1,10 +1,10 @@
 #include "ctx.h"
 
-//  VXY0-VXY2 written from general registers (with the hazard nops between the
-// writes), and VZ0-VZ2 loaded from an SVECTOR[3] -- local, gte_extra.h style
+// gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
+// nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]
 
 
-// SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved
+// gte_stsxysz3c (include/gte_extra.h): SXY0/SZ1, SXY1/SZ2, SXY2/SZ3 stored interleaved
 
 typedef struct {
     u8 pad0[0x4];

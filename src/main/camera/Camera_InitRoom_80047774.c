@@ -11,7 +11,7 @@ typedef struct {
     u16 eventCamCount;                  // number of event cameras
     u16 seqCamsOfs;                     // byte offset of the sequence cameras from the header
     u16 eventCamsOfs;                   // byte offset of the event cameras from the header
-    u16 dataOfs;                        // byte offset of the data script list (u16 count, then entries)
+    u16 dataOfs;                        // byte offset of the data script list (u16 count; the entries start 8 bytes after it)
 } Hdr;
 
 extern CameraCtl D_800E6990_cameraCtl;

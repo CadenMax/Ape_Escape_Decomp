@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
     u8 type;                            // entry type (1, 2, 3; 0 ends the list)
-    u8 unk1;                            // probably 'copy once at load': type 1 is copied by Vram_MoveList only when 1, and per frame by Vram_AnimateTextures only when 0
+    u8 unk1;                            // type 1 is copied by Vram_MoveList only when 1, and per frame by Vram_AnimateTextures only when 0
     u8 unk2[2];
     u16 x;                              // VRAM x: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
     u16 y;                              // VRAM y: copy source (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); copy destination of Vram_AnimateTextures type 2
@@ -24,8 +24,8 @@ typedef struct {
     u16 y2;                             // second VRAM y: copy destination (Vram_MoveList types 1/2, Vram_AnimateTextures types 1/3); scroll source of Vram_AnimateTextures type 2
     u8 w;                               // rect width
     u8 h;                               // rect height (also the type-2 scroll period)
-    u8 unkE;                            // probably per-type: type 2 scroll direction (0 = reversed), type 1 frame phase
-    u8 unkF;                            // probably per-type: type 2 scroll speed (frame * unkF / 4), type 1 period in frames
+    u8 unkE;                            // per type: type 2 scroll direction (0 = reversed), type 1 frame phase
+    u8 unkF;                            // per type: type 2 scroll speed (frame * unkF / 4), type 1 period in frames
 } Entry;
 
 typedef struct {
@@ -37,7 +37,9 @@ extern Game D_800EC410_game;
 extern List D_800B99B0_vramMoveList;
 extern void SetDrawMove(void *, Rect *, s32, s32);
 
-// Walks the texture-animation list D_800B99B0_vramMoveList and adds VRAM-copy (MoveImage) packets, e.g. type 2 scrolls a rect by frame * speed. Called by Game_InGame and bns/007000.
+// Walks the texture-animation list D_800B99B0_vramMoveList and links DrawMove (SetDrawMove) packets at ot[4095]: type 2
+// scrolls a rect by frame * speed / 4, type 1 copies every unkF frames, type 3 copies from the current draw buffer's
+// half (y + 0x100 for bufIdx 1). Callers: Game_InGame, the level select module (bns 027800) and Cutscene_PlayInGame (bns 000000).
 void Vram_AnimateTextures_80069258(void) {
     Rect r;
     Entry *e;

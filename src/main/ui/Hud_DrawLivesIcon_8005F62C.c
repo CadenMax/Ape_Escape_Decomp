@@ -13,8 +13,9 @@ extern Game D_800EC410_game;
 
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-// 32x32 icon of the lives counter; the pause screen follows it
-// with Hud_DrawDigit(-1) and Hud_DrawNumber(lives - 1).
+// 32x32 icon of the lives counter; both callers, Hud_DrawLivesPanel and
+// the pause screen (Pause_Run), draw Hud_DrawDigit(-1) and
+// Hud_DrawNumber(lives - 1) beside it.
 void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     Game *g = &D_800EC410_game;
     Packet *p = g->prim;

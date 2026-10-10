@@ -44,7 +44,7 @@ extern s32 D_800B3448_pushBlockSeTimer;
 extern Player D_800EC2A0_player;
 extern struct StructEC410 {
     s8 pad0[0x812E];
-    u16 room;                           // Game.room (game.h:96)
+    u16 room;                           // Game.room (game.h:97)
 } D_800EC410_game;
 
 extern void Sound_PlaySE_800878D0(s32);
@@ -52,7 +52,7 @@ extern void RoomObj_MoveRiders_8008AB4C(Struct8008900C *, Vec3s16 *, s16);
 extern s16 RoomObj_AreaMask_80088ACC(Struct8008900C *);
 extern s32 RoomObj_ProbeGround_8008B484(Struct8008900C *, s16, s16, s16 *);
 
-// D_800B3404_roomObjHandlers[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround; while player stateFlags & 0xF0 == 0x70 and unk32 (the pusher) >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE / 0xB1 by Game.unk812E every 0x18 frames.
+// D_800B3404_roomObjHandlers[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround, sliding on by last frame's move (unk34/unk36) while the ground there is lower; while player stateFlags & 0xF0 == 0x70 and unk32 >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE (room 0xB) or 0xB1 (rooms 0xF, 0x65) at most every 0x18 frames. Below y 0xC00 it hides its model and switches to mode 1.
 s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
     Vec3s16 move;
     s16 groundY;

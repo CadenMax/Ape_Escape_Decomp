@@ -70,7 +70,7 @@ typedef struct {
     s16 w;
     s16 h;
     u8 mode;                            // 0 skipped, 1 has a selectable row and takes input, 2 no selectable row (display only)
-    u8 drawState;                       // 2 = draw the background and border next pass, then 1; while nonzero the window is cleared to openH and the row names redrawn; 0 once openH reaches h; an item callback returning 1 sets it back to 1
+    u8 drawState;                       // 2 = draw the background and border next pass, then 1; while nonzero the window rect (openH rows) is copied in VRAM from the drawing area to the display area (SetDrawMove) and the row names redrawn; 0 once openH reaches h; an item callback returning 1 sets it back to 1
     s8 itemCount;                       // rows up to the 0-flag terminator
     s8 cursor;                          // selected row index, -1 if none is selectable
     u16 frame;                          // counts up every pass, drives the animations
@@ -80,13 +80,13 @@ typedef struct {
     s16 textX;                          // row text x offset from the window x (0x11, +0x12 when a row is selectable)
     s16 textY;                          // first row y offset from the window y (0xF); rows are 10 px apart
     s16 cursorScale;                    // ScaleMatrix scale of the cursor model (0x5C2)
-    s8 linkedWindow;                    // index of the extra window opened over D_800B22B0 (one 0x2006 row) for a 0x8003 sub-window, -1 = none; on each d-pad repeat tick and when opened it gets redraw = 1 and shownValue = items[cursor].initValue
+    s8 linkedWindow;                    // index of the extra window opened over D_800B22B0 (one 0x2006 row) for a 0x8003 sub-window, -1 = none; when opened it gets redraw = 1 and shownValue = items[0].initValue, on each d-pad repeat tick redraw = 1 and shownValue = items[cursor].initValue
     s8 redraw;                          // 1 = draw the rows this pass even when the window is not focused; cleared after a pass with drawState 0
     s16 unk20;
     s16 cursorX;                        // screen x of the cursor model
     s16 cursorY;                        // screen y of the cursor row
     s16 unk26;
-    s32 shownValue;                     // the number a 0x2006 row prints; copied from items[cursor].initValue of the window whose linkedWindow is this one
+    s32 shownValue;                     // the number a 0x2006 row prints; copied from items[0].initValue (on open) or items[cursor].initValue (d-pad repeat) of the window whose linkedWindow is this one
 } Win;
 
 extern Game D_800EC410_game;
@@ -144,10 +144,11 @@ typedef struct {
 
 // Developer value-editor menu (docs/debug-menus.md). Called every in-game frame
 // by Game_InGame; does nothing unless windows were opened
-// (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select:
-// items {flags, name, value, callback, min, max, step, type} are edited with
-// the d-pad; flag 0x8003 opens a sub-window, 0x8004 ("RESET") starts exit
-// reason 7.
+// (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select,
+// a transition 7 request, or a confirm on a row with no action:
+// items {flags, name, value, callback, min, max, initValue, step, type} are edited with
+// the d-pad; flags 0x8002 / 0x8003 open a sub-window (0x8003 also a value window),
+// 0x8004 ("RESET") starts exit reason 7.
 void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;

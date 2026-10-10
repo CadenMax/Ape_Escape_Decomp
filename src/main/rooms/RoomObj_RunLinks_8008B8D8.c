@@ -25,10 +25,10 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x214];
-    Thing *roomObjs;                    // Game.roomObjs (game.h:151)
+    Thing *roomObjs;                    // Game.roomObjs (game.h:156)
     u8 pad218[4];
-    Elem *pathNodes;                    // Game.pathNodes (game.h:153)
-    Node *links;                        // Game.links (game.h:154)
+    Elem *pathNodes;                    // Game.pathNodes (game.h:158)
+    Node *links;                        // Game.links (game.h:159)
 } Unk800F4410;
 
 typedef struct {

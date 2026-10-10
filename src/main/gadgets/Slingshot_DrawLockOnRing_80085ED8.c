@@ -31,7 +31,7 @@ extern Game D_800EC410_game;
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
-// Draws a lock-on ring of rotated textured quads centred at screen (x, y), shrinking with n; Slingshot_UpdateLockOn_8007A38C calls it for each D_800F5150_slingLockOns entry (the targets PlayerShot_Fire mode 3 aims at).
+// Draws the lock-on marker centred at screen (x, y): textured squares rotated by i and sized i * 3 + 0x14 for i = n + 4, n + 2, n (just i = 0 when n is 0), the outer two dimmer, so it shrinks as n counts down (in the running game it closes in onto the target). Slingshot_UpdateLockOn_8007A38C calls it for each D_800F5150_slingLockOns entry (the targets PlayerShot_Fire mode 3 aims at).
 void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
     Poly *p;
     DrawBuf *b;

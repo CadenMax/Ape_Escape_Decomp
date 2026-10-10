@@ -1,4 +1,4 @@
-// Monkey_IsFlying_800339EC - verified byte-identical
+// True while the current monkey's action is 0x1E, 0x1F or 0x20.
 #include "ctx.h"
 #include "monkey.h"
 

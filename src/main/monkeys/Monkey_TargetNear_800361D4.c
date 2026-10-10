@@ -12,7 +12,7 @@ extern MonParams *D_800B4DB0_monParams;
 extern Unk800B4DB8 *D_800B4DB8_monkeyTarget;
 extern Monkey *D_800B4DC8_curMonkey;
 
-// True when the target is within the param-set distance +0xC[1] (target posture 0/1) or +0x1A (3x in action 0x33); 0 in the Monkey_StageKind368OrRoom46_80033A0C mode and while looking with flags bit19.
+// True when the target is within the param-set distance +0xC[1] (target posture 0/1) or +0x1A (3x in action 0x33); 0 in the Monkey_StageKind368OrRoom46_80033A0C mode and while idle or looking (Monkey_IsIdleOrLooking) with flags bit19.
 s32 Monkey_TargetNear_800361D4(void) {
     s32 flag;
 

@@ -11,7 +11,8 @@ extern s32 Save_RoomCoinTaken_800849D4(s32);
 // Coins collected in `level`: the level's rooms (first room +
 // room count from the per-level table at 0x80102400) that pass
 // Save_RoomCoinTaken. Levels 0x18..0x1D (Specter Land) count together.
-// LevelSelect_AllCoins compares this with the level's coin total.
+// Callers: LevelSelect_AllCoins (compares it with the level's coin total), Briefing_DrawCounts
+// and Pause_StatusScreen (draw it).
 s32 Save_LevelCoins_80098090(s32 level) {
     StageInfo *tbl;
     s32 start;

@@ -15,7 +15,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
     u16 w;
     u8 idx;
 
-    // group doubles as the return value: the chosen voice index (0xFF = none free)
+    // group doubles as the return value: the chosen voice index (0xFF when the SE voice limit is reached and no SE voice can be taken at this priority)
     // goto end: a plain return in place of these jumps becomes its own jr ra instead of the shared exit; needed for the byte match
     found = 0;
     g = &D_800F7680_sndCtl;

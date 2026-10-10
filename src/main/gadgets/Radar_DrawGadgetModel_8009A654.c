@@ -21,7 +21,7 @@ typedef struct UnkEC140 {
 
 typedef struct Unk9A654 {
     s16 unk0;
-    s16 vy;                             // vy of the direction argument (u.radar.dir from Radar_UpdateGadget; Pause_Run passes 0 or 0x800); > 0 scales the model at radarModel + 12 by it
+    s16 vy;                             // vy of the direction argument (u.radar.dir from Radar_UpdateGadget via Radar_DrawGadget; Pause_Run passes 0 or 0x800; bns.02D000 NewGadget_DrawGadget also calls it); > 0 scales the model at radarModel + 12 by it
 } Unk9A654;
 
 extern Game D_800EC410_game;

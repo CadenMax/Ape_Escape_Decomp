@@ -12,7 +12,7 @@ typedef struct {
     u16 animFrame;                      // current animation frame
     u16 animId;                         // animation id, index into animTable
     u8 unk60[0x10C];
-    UnkAnimEntry *unk16C;               // probably unused here; Anim_SampleTable_80014E54 reads animTable at this offset of a monkey, but this function's only caller passes D_800F5170_captureModel
+    UnkAnimEntry *unk16C;               // unused here (the entry comes in as e); Anim_SampleTable_80014E54 reads animTable at this offset, and this function's only caller (Capture_Draw) passes D_800F5170_captureModel
 } UnkAnimObj;
 
 extern void Anim_BlendFrames_80014FC0(UnkAnimObj *, s32, s32, s32);

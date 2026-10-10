@@ -7,7 +7,7 @@ typedef struct {
     u8 padC[0x22 - 0xC];
     u8 gravity;                         // added to the projectile's y velocity each frame (motion mode 1)
     u8 pad23[0x2A - 0x23];
-    s16 unk2A;                          // probably the attack word of the projectile's hit shape (as Zako.attack): Projectiles_Move_80084D64 copies it to the type-7 shape's +0x24 each frame; 0xC01 here
+    s16 unk2A;                          // Projectiles_Move_80084D64 copies it to the type-7 shape's +0x24 (CollisionShape.attack) each frame; 0xC01 here
 } Fx;
 
 typedef struct {
@@ -31,12 +31,12 @@ typedef struct {
     s16 y;
     s16 z;
     s16 unk22;
-    s16 vx;                             // velocity, added to the position every frame
-    s16 vy;                             // velocity, added to the position every frame
-    s16 vz;                             // velocity, added to the position every frame
+    s16 vx;                             // velocity, added to the position each frame by kinds 5-9 (kind 5 only while airborne)
+    s16 vy;                             // velocity, added to the position each frame by kinds 5-9 (kind 5 only while airborne)
+    s16 vz;                             // velocity, added to the position each frame by kinds 5-9 (kind 5 only while airborne)
     s16 ground;                         // ground height under the weapon (Ground_GetHeight_80043420)
     u8 pad2C[2];
-    s16 timer;                          // frame counter, cleared at spawn (the banana jumps it to 0x3C when it pops up, stones/coconuts to 0x400 on the first bounce)
+    s16 timer;                          // frame counter, cleared at spawn (kind 5, the banana, jumps it to 0x3C when it pops up; kinds 7-9 to 0x400 on the first bounce)
 } Elem;
 
 typedef struct {

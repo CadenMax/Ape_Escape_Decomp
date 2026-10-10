@@ -21,7 +21,7 @@ typedef struct Scratch {
     s16 clutOffset;                     // added to each textured prim's clut (0 here)
     s16 unk3C6;
     u8 pad3C8[0x2C];
-    u8 emitFlags;                       // model emitters' flags byte (2 for boned models)
+    u8 emitFlags;                       // model emitters' flags byte (2 here)
 } Scratch;
 
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);

@@ -4,7 +4,7 @@
 
 typedef struct Out {
     u16 unk0;
-    s16 unk2;                           // probably the area push strength: the box unk1C, which kind 9 multiplies its push direction by (roomobj.h:34-41)
+    s16 unk2;                           // the box unk1C, which kind 9 multiplies its push direction by (RoomObjKind09_AreaPush_8008A590; roomobj.h:34-41)
     s16 colFlags;                       // box colFlags of the area box found
     s16 surface;                        // box surface of the area box found
     s16 x;                              // box x of the area box found
@@ -13,7 +13,7 @@ typedef struct Out {
     s16 sizeX;                          // box sizeX of the area box found
     s16 sizeY;                          // box sizeY of the area box found
     s16 sizeZ;                          // box sizeZ of the area box found
-    s16 unk14;                          // probably the area push direction x * 0x1000 (with unk16/unk18 for y/z): box unk2A..2E, kind 9 push direction (roomobj.h:52-58)
+    s16 unk14;                          // box unk2A * 0x1000 (unk16/unk18: unk2C/unk2E * 0x1000), the kind-9 push direction (RoomObjKind09_AreaPush_8008A590; roomobj.h:52-58)
     s16 unk16;
     s16 unk18;
 } Out;

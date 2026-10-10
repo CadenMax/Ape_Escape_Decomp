@@ -9,11 +9,11 @@ typedef struct {
     u16 edgeCount;                      // edges in the edge table
     s16 edgesOfs;                       // offset of the edge table (D_800B4DDC_monkeyEdges)
     s16 startNodes[8][8];               // [monkey][8] candidate start nodes, -1 terminated; the number of non-empty rows is the room's monkey count
-    s16 goalNodes[8][8][8];             // [monkey][route step][8] goal-node candidates, -1 terminated
+    s16 goalNodes[8][8][8];             // [monkey][goal group][8] goal-node candidates, -1 terminated
 } Tbl;
 
 typedef struct {
-    s32 unk0;                           // probably a format id/version of the room monkey data: must be 0x11
+    s32 unk0;                           // must be 0x11, otherwise the room gets no monkeys (D_800B4DB4_noMonkeyData = 1)
     s32 routesOfs;                      // offset of the route block (D_800B4DCC_monkeyRoutes) from the data start
     s32 lod0Ofs;                        // offset of the LOD 0 monkey model (Game.monkeyLods[0])
     s32 lod1Ofs;                        // offset of the LOD 1 monkey model (Game.monkeyLods[1])

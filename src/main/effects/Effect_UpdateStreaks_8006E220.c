@@ -52,7 +52,7 @@ extern void Effect_SpawnStreak_8006E13C(Vec8 *, Vec8 *, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Updates and draws the 8 D_800BAF60_streaks streaks (Gouraud triangles trailing along their velocity); spawns them behind Spike in state 6 (pushed). Called by Effects_UpdatePools_8006AA58.
+// Updates and draws the 8 D_800BAF60_streaks streaks (two Gouraud triangles each, apex at pos + 6 * velocity, fading to black); while Spike is in state 6 (pushed) spawns one each frame at his position with velocity -move. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdateStreaks_8006E220(void) {
     Vec8 pos;
     Vec8 v;

@@ -27,7 +27,7 @@ typedef struct TextCursor {
     void *counterLimits;            // 0x30 a section of the file at 0x80154000 (results: entry 12, Results_Update_801368FC; new gadget:
                             //      the section at +0x1C, func_801383B4). Only NewGadget_RunScript_801374CC reads it, as
                             //      {count; {u16, u16} ents[]}: once `counter` passes every entry's second halfword it sets
-                            //      counterFlags bit 1. Probably a list of counter thresholds; what the entries mean is not known
+                            //      counterFlags bit 1. What the entries mean is not known
     s16 eyeToX;             // 0x34 camera eye lerp destination (op 0x40 n=19) ...
     s16 eyeToY;             // 0x36
     s16 eyeToZ;             // 0x38
@@ -42,9 +42,9 @@ typedef struct TextCursor {
     s32 resultLoopAnim;              // 0x50 results only (Results_SelectVoiceAndRank_80138F8C): 0, or for time attack 4 = slower than
                             //      the rank-time table's first entry, 5-7 = this run's rank 1-3 when it beats the best time's
                             //      rank, else 3 = new best time, 8 = not; script op 0x400 copies it into models[n].unk70, the
-                            //      animation entry Results_UpdateModels_80137F48 loops back to. Probably the result reaction anim
+                            //      animation entry Results_UpdateModels_80137F48 loops back to
     u8 pad54[4];
-    u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `unk30` entry
+    u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `counterLimits` entry
                             //      (new gadget; results and briefing set bit 1 on every counted frame)
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
 } TextCursor;

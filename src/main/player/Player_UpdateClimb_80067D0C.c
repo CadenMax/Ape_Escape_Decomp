@@ -10,7 +10,7 @@ typedef struct Scratch {
     s32 held;                           // 0x54 copy of Pad.held (0 or masked while input is blocked)
     s32 changed;                        // 0x58 copy of Pad.changed; held & changed = newly pressed
     u8 pad5C[0x80 - 0x5C];
-    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.unk815A == 0xB, no cookies), else 0
+    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.inputLock == 0xB, no cookies), else 0
 } Scratch;
 
 extern Player D_800EC2A0_player;

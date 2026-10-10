@@ -23,7 +23,7 @@ extern s32 CdPosToInt(u8 *);
 extern void printf();
 extern void Cd_PlayXA_80011F6C(s32);
 
-// XA audio stream manager, called from Cd_Manage every 5 frames while streaming;
+// XA audio stream manager, called from Cd_Manage on every 5th call while streaming;
 // its messages call it "XAmanage".
 s32 Cd_XAManage_80012110(void) {
     u8 result[8];

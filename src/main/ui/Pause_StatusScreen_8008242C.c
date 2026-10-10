@@ -40,8 +40,9 @@ extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 #define DIG(d) (((d) < 6) ? (d) + 0x6A : (d) + 0x74)
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
-// Draws the pause STATUS page (stage number and name, best time, monkeys).
-// Pause_Run uses Pause_HubStatusScreen_80082ACC instead when D_800EC410_game+0x812A == 0xD.
+// Draws the pause STATUS page: the monkey icons, the coin count, the era-level number and stage name,
+// the best time with its rank icon, and the Time Attack target or ultra time when set.
+// Pause_Run uses Pause_HubStatusScreen_80082ACC instead when stageKind (D_800EC410_game+0x812A) == 0xD.
 void Pause_StatusScreen_8008242C(void) {
     Game *g;
     Game *g2;

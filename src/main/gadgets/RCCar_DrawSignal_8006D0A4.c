@@ -52,7 +52,7 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// RC car signal: with the RC car held, draws strips (Effect_DrawStrip_8006F430) from the remote point D_800BAE50_rcSignalEmitter to the car and a glow sprite at D_800BAE50_rcSignalEmitter. Called by RCCar_Draw.
+// RC car signal: with the RC car held (and not in playerMode 0xA, look mode, swimming or out of control), on odd frames draws two short strips (Effect_DrawStrip_8006F430) stepping along the line from the remote's antenna D_800BAE50_rcSignalEmitter to the car, and on even frames a small sparkle sprite at the antenna (both seen in the running game). Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {
     SVECTOR v[2];
     Scr *scr = (Scr *)0x1F800000;

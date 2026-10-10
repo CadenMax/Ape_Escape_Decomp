@@ -123,7 +123,7 @@ extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
 extern void StunClub_DrawModel_8009ACD4(MATRIX *, MATRIX *, s16);
 extern void printf(u8 *, ...);
 
-// GAS 2.6 forgot the previous instruction at #NO_APP: no delay-slot fill from an asm block
+// gas_fence() (include/gte_extra.h, used below): GAS 2.6 forgets the previous instruction at #NO_APP, so no delay slot is filled from before an asm block
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -135,8 +135,8 @@ static inline u32 mk(u32 a, u32 b) { return a | b; }
 //   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
 //                                             (+ Retry when Stage_IsTimed_80097758())
 //  10  SELECT GADGET (Triangle, or Select from gameplay)
-//  11  STATUS (Circle): stage number and name, best time, monkeys
-//  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume
+//  11  STATUS (Circle): stage number and name, best time, monkeys, coins (hub: success rate)
+//  12  OPTIONS (Cross): vibration, stereo/mono, music, SFX volume, default settings
 // Returns 3 for QUIT/Yes and 2 for Retry; the in-game loop Game_InGame_8005BF90 then
 // calls Game_Transition_8005D130 with 7 or 0x1C.
 // Gadget ids 0-7: Stun Club, Time Net, Monkey Radar, Slingshot, Dash Hoop,

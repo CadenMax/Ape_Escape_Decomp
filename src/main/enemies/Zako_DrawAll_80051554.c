@@ -8,7 +8,7 @@ extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Zako_Draw_80051C20(Zako *);
 extern void Zako_UpdateHidden_80051A48(Zako *);
 
-// For each enemy: visibility test on its position and radius (Obj_IsOffscreen_80051430),
+// For each active enemy (flags bit 4): visibility test on the point half its height above its position (Obj_IsOffscreen_80051430; flags bit 2 set while off screen);
 // on screen with a nonzero size it is drawn (Zako_Draw_80051C20); otherwise Zako_UpdateHidden_80051A48
 // only poses it (when flags bit 13 and size are set) and updates its room object.
 void Zako_DrawAll_80051554(void) {

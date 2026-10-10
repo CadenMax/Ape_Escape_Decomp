@@ -76,7 +76,7 @@ typedef struct Bytes4 {
 #define ITEM_COOKIE 1           // Player_AddCookies(1); "cookies ... show your health" (PAL .bin 0x2B91C4)
 #define ITEM_LIFE 2             // lives + 1 (capped at 100); name from the code, no help text
 #define ITEM_ENERGY_CHIP 3      // energyChips + 1 ("Energy Chips", 0x2BA44B); in Time Attack (game mode 0x13) adds clock-freeze time instead
-#define ITEM_COIN 4             // coins + 1 (capped at 60) and Save_AddRoomCoin; probably the "Specter Coins" of the help text (0x2BB686), not tied by code
+#define ITEM_COIN 4             // coins + 1 (capped at 60) and Save_AddRoomCoin; the help text has "Specter Coins" (0x2BB686), not tied to this item by code
 #define ITEM_ENERGY_CHIP_5 5    // energyChips + 5; in Time Attack adds clock-freeze time instead
 #define ITEM_FLASH_BULLET 6     // slingAmmoFlash + 1 (up to slingFlashMax); help text 0x2986E7: other bullets are refilled from items
 #define ITEM_GUIDED_BULLET 7    // slingAmmoGuided + 1 (up to slingGuidedMax)
@@ -107,7 +107,7 @@ typedef struct Game {
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
-    u16 showCurBufOnce;                    // 0x813E probably the first frame of the room-change hold: Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
+    u16 showCurBufOnce;                    // 0x813E Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
     u8 vibration;               // 0x8140 vibration option (1 = on)
     u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
     u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
@@ -118,7 +118,7 @@ typedef struct Game {
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
     s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
     u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out (docs/player.md)
-    u16 inputLock;                    // 0x815A probably an input/event lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
+    u16 inputLock;                    // 0x815A input lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
     u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
@@ -130,14 +130,14 @@ typedef struct Game {
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
-    s16 coins;                  // 0x8172 Specter Coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686)
+    s16 coins;                  // 0x8172 coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686); the link to this counter is not tied by code
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];
     s16 totalMonkeys;               // 0x818C developer menu "total monkeys"
     s16 levelMonkeys;           // 0x818E monkeys in the level (Level_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
-    s16 levelCoins;             // 0x8192 Specter Coins in the level (level table byte 3; summed over levels 0x18-0x1D)
-    u8 *unk8194;                // 0x8194 probably the stage-file section holding the per-room monkey counts (0x80154000 + [0x801544CC]); no reader
+    s16 levelCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
+    u8 *unk8194;                // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Level_EnterRoom_80096794; no reader
     s32 unk8198;                    // 0x8198
     void *roomHeader;               // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (runtime
@@ -196,7 +196,7 @@ typedef struct Game {
     s32 gridH;                      // 0x82AC
     s32 gridHalfX;                  // 0x82B0 << 8
     s32 gridHalfZ;                  // 0x82B4 << 8
-    s32 unk82B8;                // 0x82B8 probably a VSync count base for D_800B9870_frameTime that nothing writes (reads 0 in play)
+    s32 unk82B8;                // 0x82B8 Game_InGame subtracts it from VSync(1) for D_800B9870_frameTime (never read); nothing writes it (reads 0 in play)
     s32 pad82BC;
     u16 unk82C0;                    // 0x82C0
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2

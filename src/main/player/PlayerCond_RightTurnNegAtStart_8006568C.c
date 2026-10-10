@@ -11,7 +11,7 @@ typedef struct {
 extern Player D_800EC2A0_player;
 extern Pad D_800E53E0_pad;
 
-// Player condition 52: on the first frame of the state's animation, the newest rightGesture is 0x20. Not used by the lists in the player data.
+// Player condition 52: when animFrame is the state's start frame + 1, the newest rightGesture is 0x20. No transition list uses it (RAM dump of the animation sets).
 s32 PlayerCond_RightTurnNegAtStart_8006568C(void) {
     StructEntry8 *tbl;
     Pad *p;

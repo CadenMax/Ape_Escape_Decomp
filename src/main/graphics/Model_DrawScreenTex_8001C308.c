@@ -63,7 +63,10 @@ static inline void addp(u32 *ot, void *p) {
     setaddr24m(p, t);
 }
 
-// Emits every face as FT3/FT4 textured from the framebuffer being drawn into (tpage 0x101/0x111 = VRAM y 0/0x100 for bufIdx 0/1, db[bufIdx]'s draw area per Gfx_InitBuffers; uv = screen xy / 2 + 0x20). No callers.
+// Emits each visible face (faces with every vertex past x 0x180 or y 0x100, back-facing ones and ones whose first vertex
+// has sz < 0x1B are skipped) as FT3/FT4 textured from the framebuffer being drawn into (tpage 0x101/0x111 = VRAM y
+// 0/0x100 for bufIdx 0/1, db[bufIdx]'s draw area per Gfx_InitBuffers; u = screen x / 2 + 0x20, v = screen y). Stops at
+// the first prim code outside 0x20-0x3C. No callers.
 void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
     Scratch *s;
     u8 *p;

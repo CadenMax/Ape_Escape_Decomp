@@ -11,7 +11,7 @@ typedef struct {
     s16 unkE;
     u8 subShape;                        // 0x10 low byte of RoomObj.shape
     u8 pad11[0x1B];
-    s16 unk2C;                          // probably a facing in degrees: 0 (sub-shapes 0x4A/0x4C) or 0x5A = 90 (0x4B/0x4D) picks which end of the ramp is high; RoomObj +0x2C is the per-kind unk2C
+    s16 unk2C;                          // compared with 0 (sub-shapes 0x4A/0x4C) or 0x5A (0x4B/0x4D) to pick which end of the ramp is high (a facing in degrees: unverified); RoomObj +0x2C is the per-kind unk2C
 } Ent;
 
 typedef struct {

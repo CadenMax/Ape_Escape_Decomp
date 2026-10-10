@@ -27,7 +27,7 @@ typedef struct RCCar {
     s32 moveZ;              // 0x38 (alias D_800F5B18_rcCarMoveZ)
     SVECTOR unk3C;              // 0x3C never written; only read inside Collision_Update's whole-shape copy to D_800B2198_collisionPrev (runtime evidence/exp-rccar-header-slots*.json)
     s16 radius;                 // 0x44 collision radius (0x40 at spawn)
-    s16 height;             // 0x46 collision height (0x40 at spawn); the dust spawns at posY - height / 2
+    s16 height;             // 0x46 collision height (0x40 at spawn); RCCar_Update places its attack collision shape at posY - height / 2
     s16 unk48;              // 0x48
     s16 unk4A;                  // 0x4A shape-flags slot: never written for the car; only read inside Collision_Update's whole-shape copy (same evidence)
     s16 collNode;           // 0x4C collision node index (Collision_Set)

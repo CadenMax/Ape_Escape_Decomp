@@ -11,7 +11,7 @@
 // The ride the game's help text calls the "Terror Coaster" (PAL .bin 0x2A5967): its letter (message 27) is
 // the MessageObj of room 0x48, the ride's first room (Gimmick_RideTrip boarding). The letter says to jump off
 // with the jump button or crash (0x2A59A3 / 0x2A59D3). The code only shows a jump press while riding making
-// the car hop, not leaving the ride. A crash is probably SpecterLand_RideFall_801408CC's or
+// the car hop, not leaving the ride. Which code is the crash is unverified; candidates are SpecterLand_RideFall_801408CC's and
 // Gimmick_RideObstacleUpdate_801415E0's (rooms 0x49 / 0x4A) Game_Transition(0xA). Evidence: docs/specter-land.md.
 typedef struct RideCar {
     s32 offX;               // 0x00 x offset from the path node (RideUpdate adds the low 16 bits)

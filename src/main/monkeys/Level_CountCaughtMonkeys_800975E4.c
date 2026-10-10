@@ -1,17 +1,11 @@
 // Was globalLamp_MonkeyDetect, after the Archipelago randomiser's labels for the two addresses it
-// patches inside this function (globalLamp_MonkeyDetect1/2, at +92 and +96). Renamed by the
-// 2026-10-08 code audit for what the body does; "Caught" (status 2 or 3) is not yet checked in game.
+// patches inside this function (globalLamp_MonkeyDetect1/2, at +92 and +96; tools/archipelago_pal.json).
+// Renamed by the 2026-10-08 code audit for what the body does.
 //
-// A Monkey Lamp is a real Ape Escape mechanic: a light that opens a door once
-// enough monkeys are caught in a level. Eight levels have one (Crabby Beach,
-// Dark Ruins, Crumbling Castle, City Park, Specter's Factory, TV Tower lobby
-// and tank, Monkey Madness).
-//
-// What the body demonstrably does, independent of the name: loops every room
-// in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose
-// status byte satisfies (u32)(status - 2) < 2, i.e. status 2 or 3. The
-// randomiser's caughtStatus enum is Unloaded=0, OutOfRender=1, PrevCaught=2,
-// Caught=3, Uncaught=4 -- so the test selects exactly PrevCaught and Caught.
+// Loops every room in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose
+// state byte satisfies (u32)(state - 2) < 2, i.e. state 2 or 3: the live slots D_800E55C0_monkeys for
+// the current room, Room_MonkeyStates_80097F68 for the others. In the live slots Monkey_Think sets 3 on
+// a net hit and 2 when the monkey is removed; a net catch was seen going 4 -> 3 -> 2 in the running game.
 //
 #include "ctx.h"
 #include "monkey.h"

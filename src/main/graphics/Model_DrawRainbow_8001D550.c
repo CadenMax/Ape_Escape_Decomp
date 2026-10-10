@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "tag24.h"
 
-// CPU-side average of the vertex sz words (the `add`s can only come from asm)
+// avsz2_cpu / avsz3_cpu / avsz4_cpu (include/gte_extra.h): CPU-side average of the vertex sz words (the `add`s can only come from asm)
 
 typedef struct {
     u32 sxy;
@@ -32,7 +32,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
-    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
+    u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Scratch;
 
 extern u8 *D_800EC414_gamePrim;

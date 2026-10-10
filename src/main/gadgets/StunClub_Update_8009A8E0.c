@@ -28,21 +28,21 @@ void StunClub_Update_8009A8E0(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & 1) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
     v = D_800EC2FE_playerState;
     if (v < 0x8C) {
-        if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.angle < 0x2000) {
+        if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.stretch < 0x2000) {
             D_800F51E0_gadgets.u.stunClub.accel = -0x40;
-            D_800F51E0_gadgets.u.stunClub.speed += abs(D_800E5594_padRightSpin) * 4;
+            D_800F51E0_gadgets.u.stunClub.stretchSpeed += abs(D_800E5594_padRightSpin) * 4;
         }
     }
-    D_800F51E0_gadgets.u.stunClub.angle += D_800F51E0_gadgets.u.stunClub.speed;
-    D_800F51E0_gadgets.u.stunClub.speed += D_800F51E0_gadgets.u.stunClub.accel;
-    if (D_800F51E0_gadgets.u.stunClub.angle < 0) {
-        D_800F51E0_gadgets.u.stunClub.angle = 0;
-        D_800F51E0_gadgets.u.stunClub.speed = 0;
+    D_800F51E0_gadgets.u.stunClub.stretch += D_800F51E0_gadgets.u.stunClub.stretchSpeed;
+    D_800F51E0_gadgets.u.stunClub.stretchSpeed += D_800F51E0_gadgets.u.stunClub.accel;
+    if (D_800F51E0_gadgets.u.stunClub.stretch < 0) {
+        D_800F51E0_gadgets.u.stunClub.stretch = 0;
+        D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
         D_800F51E0_gadgets.u.stunClub.accel = 0;
     }
     k = D_800F51E0_gadgets.u.stunClub.spinHold;
@@ -53,7 +53,7 @@ void StunClub_Update_8009A8E0(void) {
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
     f = &D_800F51E0_gadgets;
-    z = f->u.stunClub.angle;
+    z = f->u.stunClub.stretch;
     if (z > 0x800) {
         z = 0x800;
     }
@@ -90,25 +90,25 @@ void func_8009AB08(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & 1) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
     v = D_800EC2FE_playerState;
     if (v < 0x8C) {
-        if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.angle < 0x2000) {
+        if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.stretch < 0x2000) {
             D_800F51E0_gadgets.u.stunClub.accel = -0x40;
-            D_800F51E0_gadgets.u.stunClub.speed += abs(D_800E5594_padRightSpin) * 4;
+            D_800F51E0_gadgets.u.stunClub.stretchSpeed += abs(D_800E5594_padRightSpin) * 4;
         }
     }
-    D_800F51E0_gadgets.u.stunClub.angle += D_800F51E0_gadgets.u.stunClub.speed;
-    D_800F51E0_gadgets.u.stunClub.speed += D_800F51E0_gadgets.u.stunClub.accel;
-    if (D_800F51E0_gadgets.u.stunClub.angle < 0) {
-        D_800F51E0_gadgets.u.stunClub.angle = 0;
-        D_800F51E0_gadgets.u.stunClub.speed = 0;
+    D_800F51E0_gadgets.u.stunClub.stretch += D_800F51E0_gadgets.u.stunClub.stretchSpeed;
+    D_800F51E0_gadgets.u.stunClub.stretchSpeed += D_800F51E0_gadgets.u.stunClub.accel;
+    if (D_800F51E0_gadgets.u.stunClub.stretch < 0) {
+        D_800F51E0_gadgets.u.stunClub.stretch = 0;
+        D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
         D_800F51E0_gadgets.u.stunClub.accel = 0;
-    } else if (D_800F51E0_gadgets.u.stunClub.angle > 0x960) {
-        D_800F51E0_gadgets.u.stunClub.angle = 0x960;
-        D_800F51E0_gadgets.u.stunClub.speed = 0;
+    } else if (D_800F51E0_gadgets.u.stunClub.stretch > 0x960) {
+        D_800F51E0_gadgets.u.stunClub.stretch = 0x960;
+        D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
     }
     k = D_800F51E0_gadgets.u.stunClub.spinHold;
     if (k > 0) {
@@ -117,7 +117,7 @@ void func_8009AB08(void) {
         }
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
-    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.angle + 0x800);
+    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
     f = &D_800F51E0_gadgets;
     SetRotMatrix(&f->u.stunClub.mat);
     SetTransMatrix(&f->u.stunClub.mat);

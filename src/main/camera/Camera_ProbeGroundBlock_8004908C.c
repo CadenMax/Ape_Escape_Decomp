@@ -11,7 +11,7 @@ extern s32 VectorNormalSS(SVECTOR *arg0, SVECTOR *arg1);
 extern s32 SquareRoot0(s32 arg0);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-// Probes the ground from the eye toward the scratchpad eye target (Ground_GetHeight at (dir*step)>>10 and >>11, dir normalised, step = distance capped at 0x40: at most 0x100 and 0x80 units out); ground rising more than 0x100 above the eye target (y grows down) sets blockHold = 6, counts blockFrames and restores prevYaw (if restoreYaw), else counts clearFrames.
+// Probes the ground from the eye toward the scratchpad eye target (Ground_GetHeight at (dir*step)>>10 and >>11, dir normalised, step = distance capped at 0x40: at most 0x100 and 0x80 units out); ground rising more than 0x100 above the eye target (y grows down) sets blockHold = 6, clears clearFrames, counts blockFrames and restores prevYaw (if restoreYaw and swingTimer is 0); else clears blockFrames once blockHold is 0 and counts clearFrames while stillFrames is 0.
 void Camera_ProbeGroundBlock_8004908C(CameraActor *cam, s32 restoreYaw) {
     SVECTOR dir;
     Scratch8004908C *sc;

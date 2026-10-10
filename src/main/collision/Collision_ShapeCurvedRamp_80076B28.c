@@ -7,8 +7,8 @@ typedef struct StructA {
     s16 sizeX;                          // 0x06 half-width
     s16 sizeY;                          // 0x08 height
     u8 padA[0x24 - 0xA];
-    s16 unk24;                          // probably a band parameter of the curved ramp: the band test uses sizeX - unk24 as half-width around radius sizeX + unk24 from the corner (so it spans 2*unk24 .. 2*sizeX); RoomObj +0x24 is baseX in roomobj.h, so this is a per-shape reuse
-    s16 unk26;                          // probably the ramp height at the start of the quarter turn: the height is unk26 + (sizeY - unk26) * (angle % 0x400) / 0x400, and min(unk26, sizeY) is the band's thickness; RoomObj +0x26 is baseY in roomobj.h
+    s16 unk24;                          // band parameter of the curved ramp: the band test uses sizeX - unk24 as half-width around radius sizeX + unk24 from the corner (so it spans 2*unk24 .. 2*sizeX); RoomObj +0x24 is baseX in roomobj.h, so this is a per-shape reuse
+    s16 unk26;                          // ramp height at the start (ang[0]) of the quarter turn: the height is unk26 + (sizeY - unk26) * (angle % 0x400) / 0x400, and min(unk26, sizeY) is the band's thickness; RoomObj +0x26 is baseY in roomobj.h
 } StructA;
 
 typedef struct {
@@ -34,7 +34,7 @@ extern s32 Ground_CurvedRampHeight_8004F9A4(StructA *, Pl *, StructC *, XZ *);
 extern void Ground_CurvedRampCentre_8004FE68(StructA *, XZ *);
 extern s32 SquareRoot0(s32);
 
-// Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; pushes off the curved band (radius sizeX ± unk24) or reports its top in out->unkC.
+// Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; inside the curved band (2*unk24 .. 2*sizeX from the corner) it reports the vertical overlap in out->unkC, outside it pushes the point to the band's nearer edge (out x/z).
 s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *out) {
     XZ centre;
     XZ q;

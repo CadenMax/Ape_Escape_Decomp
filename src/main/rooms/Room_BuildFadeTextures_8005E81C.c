@@ -23,7 +23,7 @@ extern void StoreImage(Rect8 *rect, u16 *buf);
 extern void LoadImage(Rect8 *rect, u16 *buf);
 extern void DrawSync(s32 arg0);
 
-// Room_Enter (roomHeader unk2A set): StoreImages the rect and LoadImages 7 copies faded toward the header's colour (bytes 0x24-0x27) in 1/8 steps at x 0x240+, keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures draws them.
+// Room_Enter (header fadeTex +0x2A set): StoreImages the rect, LoadImages it unchanged to D_800A5AE0_fadeTexDstRect (0x240,0x100, slot 0) and 7 copies faded i/8 (i = 1..7) toward the header's colour (bytes 0x24-0x26) to slots 1-7 at x 0x240+ (pixels of value 0 stay unchanged), keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures uses them.
 void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
     Rect8 dstRect;
     u16 *src;

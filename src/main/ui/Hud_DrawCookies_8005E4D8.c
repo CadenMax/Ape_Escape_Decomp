@@ -19,7 +19,7 @@ extern s16 D_800EC388_playerCookies;
 extern Pos D_800B02C0_cookiePos[];
 
 // The cookie (health) display: one 32x32 cookie per point of the halfword
-// D_800EC388_playerCookies at positions D_800B02C0_cookiePos[i], plus the arc frame at top left.
+// D_800EC388_playerCookies at positions D_800B02C0_cookiePos[i], plus a 0x47 x 0x3F frame sprite at (0x18, 0x26).
 // D_800EC388_playerCookies is the value the damage routine Player_Damage_8005E720 subtracts from.
 void Hud_DrawCookies_8005E4D8(void) {
     s32 i;

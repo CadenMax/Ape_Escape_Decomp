@@ -25,7 +25,7 @@ typedef struct Scratch {
     s16 waterPointZ;                    // 0x14 Player.posZ
     u8 pad16[2];
     s32 shadowX;                        // 0x18 position passed to Shadow_Draw_8001F624: rootTrans[0], minus dir.vx >> 8 in states 0xE / 0xF
-    s32 shadowY;                        // 0x1C rootTrans[1] (Shadow_Draw fades by floorY - it)
+    s32 shadowY;                        // 0x1C rootTrans[1] (Shadow_Draw shrinks the shadow by (floorY - it) / 20 and skips it when this is below floorY)
     s32 shadowZ;                        // 0x20 rootTrans[2], minus dir.vz >> 8 in states 0xE / 0xF
     u8 pad24[0x3F4 - 0x24];
     u8 unk3F4;
@@ -105,7 +105,7 @@ static inline void squash(Player *p) {
 }
 
 // Not the shadow (that is Shadow_Draw below): draws the player env-mapped plus a grey textured sphere,
-// used instead of the normal draw while unk102 != 0.
+// 0xC0 above his position, used instead of the normal draw while envMapDraw != 0.
 static inline void shadow(Player *p, Scratch *sc) {
     VECTOR pad; // unused: places tmp/s1 at sp+0x20/0x28
     SVECTOR tmp;

@@ -38,7 +38,7 @@ extern void Player_SplashOut_8006B9B0(void);
 extern void Effect_SpawnWaterGlow_8006EF68(void *);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
-// Per-frame water effects: tracks entering a water zone (area >> 12 == 1; splash 0x101 + SE 0x9D on a fast fall), Player_SplashOut, droplets 0x11, surface ripples/rings at waterY and wake 0x14 while moving.
+// Per-frame water effects: tracks entering a water zone (area >> 12 == 1; splash 0x101 + SE 0x9D when |moveY| >= 0x11 with the ground 0x31-0x8F below), splash effects 0x12/0x15 while splashTimer runs, droplets 0x11 while dripTimer runs, Player_SplashOut, water glows (Effect_SpawnWaterGlow) and rings at waterY, and wake 0x14 at the feet while moving.
 void Player_UpdateWaterEffects_8006BA8C(void) {
     UnkStruct1F8003D4 *p = (UnkStruct1F8003D4 *)0x1F8003D4;
     Vec8 pos;

@@ -19,10 +19,10 @@ typedef struct Gadgets {
     union {
         struct {                // gadget 0
             MATRIX mat;             // 0x04 club matrix; its points are transformed into outer/inner
-            s32 unk24;              // 0x24 zeroed by StunClub_ResetState (probably spin state)
-            s16 angle;              // 0x28 spin angle (0..0x960), StunClub_InitSpin sets 0
-            s16 speed;              // 0x2A added to angle each frame
-            s16 accel;              // 0x2C added to speed each frame
+            s32 unk24;              // 0x24 zeroed by StunClub_ResetState
+            s16 stretch;            // 0x28 club stretch: StunClub_Update passes stretch + 0x800 to StunClub_DrawModel as the y-scale of the club model; StunClub_InitSpin sets 0
+            s16 stretchSpeed;       // 0x2A added to stretch each frame
+            s16 accel;              // 0x2C added to stretchSpeed each frame
             s16 pad2E;
             u8 pad30[4];
             SVECTOR outer;          // 0x34 club point from model 9 vertex 8: the end farther from Spike, sweeping ~1.8x wider in a swing
@@ -31,7 +31,7 @@ typedef struct Gadgets {
             s16 spinHold;           // 0x44 5 at spin start (PlayerAct_ClubSpinStart), counts down; the spin continues while nonzero
             s16 unk46;
             s16 voice;              // 0x48 SE 0x3D voice while spinning (-1 = none)
-            s16 unk4A;              // 0x4A 0x1000 after StunClub_ResetState (probably a scale)
+            s16 unk4A;              // 0x4A 0x1000 after StunClub_ResetState
             void *hitA;             // 0x4C collision shapes from Gadget_SpawnHitSpheres (Player_Update rumbles on a hit)
             void *hitB;             // 0x50
         } stunClub;
@@ -61,7 +61,7 @@ typedef struct Gadgets {
             s16 stickZ;             // 0x1C
             s16 pad1E;
             s16 voiceSpin;          // 0x20 SE 0x2C voice (-1 = none)
-            s16 voiceDash;          // 0x22 SE 0x2D voice (-1 = none)
+            s16 voiceDash;          // 0x22 handle of the looped SE 0x2D started by DashHoop_Update (-1 = none); Gadget_StopSounds stops it with id 0x2C
         } dashHoop;
         struct {                // gadget 5
             s16 reachTarget;        // 0x04 arm extension target (0x400 rest .. 0x1000)
@@ -102,7 +102,7 @@ typedef struct Gadgets {
 
 // Model header of a rigid model (Model_BindRigid_80015D30).
 typedef struct RigidModelHdr {
-    u32 normalOfs;                   // 0x00 probably per-vertex normals: read as a u16 word offset from the header to vertCount SVECTORs (Model_EnvMapUVsRigid_80016D80); env-mapped models only
+    u32 normalOfs;                   // 0x00 read as a u16 word offset from the header to vertCount SVECTORs (Model_EnvMapUVsRigid_80016D80); env-mapped models only
     u16 bone;                   // 0x04 bone the model hangs on (D_800E9D20_boneMats / D_800F47F0_poseMats index)
     u16 vertCount;              // 0x06 vertex count (Model_ProjectRigid_800161E0); verts are 8 bytes, so it also spaces the prim data in Model_BindRigid
     u16 colourCount;            // 0x08 CVECTOR colours lit by Model_Draw_80017CF4; also the words between the header (+0xC) and the vertex array

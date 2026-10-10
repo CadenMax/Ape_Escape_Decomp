@@ -20,7 +20,7 @@ typedef struct Unk800F5AC0 {
     u8 *pageStart;                      // text pointer: first glyph of the current page
     u8 padC[4];
     u16 slide;                          // slide-in/out amount: 0x80, halved every frame; shifts the frame x
-    u16 delay;                          // countdown gating Step's glyph read after the page is revealed: --delay != 0 returns; reset to 1 (0xD after two 0x0D glyphs in a row, which the skip-to-page-end loop probably never lets happen)
+    u16 delay;                          // countdown gating Step's glyph read after the page is revealed: --delay != 0 returns; reset to 1 (0xD after two 0x0D glyphs in a row, which cannot happen: the scan loop before the read always leaves the cursor on a 0x00/0x0F byte)
     u16 lastGlyph;                      // the glyph processed last
     u8 hasText;                         // 1 once MsgWin_SetText gave it text; sliding in only finishes into state 2 when set
 } Unk800F5AC0;

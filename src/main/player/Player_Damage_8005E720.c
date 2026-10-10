@@ -8,8 +8,9 @@
 // from 0x80067450 (Player_HandleContact_80067028), changing this halfword from 5 to 4;
 // the idle controls did not call it. The hit reproduced from a saved scene.
 // This supports a damage role, but not the byte labels or an exclusive role.
-// Function/field names remain provisional; other sources and lethal hits are
-// untested. Pinned references, input-preparation caveat and runtime evidence:
+// The function was named Player_Damage on 2026-09-29 and the halfword is now
+// Player.cookies; other damage sources and lethal hits were not part of this trace.
+// Pinned references, input-preparation caveat and runtime evidence:
 // docs/function-identification.md#mainfunc_8005e720
 //
 #include "ctx.h"

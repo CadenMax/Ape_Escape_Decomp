@@ -133,11 +133,12 @@ extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 typedef struct { u32 addr : 24; u32 len : 8; } Tag;
-// Slingshot aim marker (callers run it only with the Slingshot held). In the target view (camSlingshotAim) it
-// draws a textured sprite at the screen centre (0xC0, 0x80), pulsing in player states 0x82-0x84 / 0x86.
+// Slingshot aim marker. Camera_FirstPerson calls it in the target view (camSlingshotAim); Camera_FollowStep and
+// four stage-module cameras call it outside it with the Slingshot held. In the target view it draws a textured
+// sprite (the same quad twice) at the screen centre (0xC0, 0x80), pulsing in player states 0x82-0x84 / 0x86.
 // Otherwise, only in those states, the left stick turns the camera actor's yaw (o->yaw) and its Y moves
-// scratchpad[1], and the sprite is drawn at half size at a point ahead of Spike, with a short line at the
-// ground below it.
+// scratchpad[1], and the sprite is drawn at half size at a point ahead of Spike and 0x80 above his feet, with
+// a short line at the ground below it.
 void Slingshot_AimMarker_8004AF98(Obj *o)
 {
   s16 *scr = (s16 *) 0x1F800000;

@@ -2,7 +2,7 @@
 
 typedef struct UnkArgSub {
     s8 unk0[0xA];
-    u16 unkA;                           // probably 'draw env-mapped' (nonzero picks Model_EnvMapUVs + Model_DrawEnvMap)
+    u16 unkA;                           // nonzero picks Model_EnvMapUVs + Model_DrawEnvMap, 0 Model_Draw
 } UnkArgSub;
 
 typedef struct UnkArg80039E70 {

@@ -11,9 +11,9 @@ extern void Zako_DrawAll_80051554(void);
 extern void Zako_RunSpawners_80050B24(void);
 
 // Per-frame driver for the minor enemies ("ZAKO" in the developer menu), called
-// by Game_InGame. Skipped entirely while D_800E78A4_zakoMask (the menu's "Mask")
-// is set. Otherwise: update (Zako_UpdateAll, unless D_800EC410_game+0x8100 bit 2),
-// draw (Zako_DrawAll) and spawn points (Zako_RunSpawners).
+// by Game_InGame. Always runs the weapons (Weapons_UpdateAndDraw_80059B28); the rest is
+// skipped while D_800E78A4_zakoMask (the menu's "Mask") is set: update (Zako_UpdateAll,
+// unless Game.freezeFlags bit 2), draw (Zako_DrawAll) and spawn points (Zako_RunSpawners).
 void Zako_Update_80050C54(void) {
     Weapons_UpdateAndDraw_80059B28();
     if (D_800E78A4_zakoMask == 0) {

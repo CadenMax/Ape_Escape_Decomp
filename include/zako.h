@@ -50,7 +50,7 @@ typedef struct Zako {
     u16 *animTable;         // 0x88 {start, end} frames per animation
     u16 pathLen;            // 0x8C patrol point count
     u8 pathIdx;             // 0x8E current patrol point
-    u8 unk8F;                   // 0x8F probably a per-type scratch byte: mostly a repeat counter (Type10/13/28 count to 3, Type11 to 5, Type57 2/5), also a hit cooldown (Type0B reload 0xA, Type39/56 0x1E, Type4A/6C 0x3C), an index (Type24 pylon point and Type50 side from zakoGen.live, Type1A segment number), and for Type06/6B a toggle
+    u8 unk8F;                   // 0x8F per-type scratch byte: mostly a repeat counter (Type10/13/28 count to 3, Type11 to 5, Type57 2/5), also a hit cooldown (Type0B reload 0xA, Type39/56 0x1E, Type4A/6C 0x3C), an index (Type24 pylon point and Type50 side from zakoGen.live, Type1A segment number), and for Type06/6B a toggle
     void *path;             // 0x90 patrol points
     s16 velX;               // 0x94 added to the position (Obj_ApplyVelocity)
     s16 velY;               // 0x96
@@ -62,16 +62,16 @@ typedef struct Zako {
     s16 viewAngle;              // 0xA2 view-cone angle (4096 = 360 deg); only Zako_DebugDrawAreas_80058974 reads it
     s16 searchRadius;           // 0xA4 detection radius around home (player-in-range tests), from the spawn entry
     s16 areaRadius;             // 0xA6 territory radius around home (area limit, orbit radius), from the spawn entry
-    s16 unkA8;              // 0xA8 probably a speed in 1/8 units for most types (Zako_StepSpeedRamp_80056DE4 caps it at maxSpeed*8; callers pass >>3 to the move helpers); mixed use: Type38 a 0/1 hop value, Type1D an unshifted speed. Type 3 reads it only in states 3 (chase), 6 and 12 (knockback slides) (backlog #17)
+    s16 unkA8;              // 0xA8 for most types a speed in 1/8 units (Zako_StepSpeedRamp_80056DE4 caps it at maxSpeed*8; callers pass >>3 to the move helpers); mixed use: Type38 a 0/1 hop value, Type1D an unshifted speed. Type 3 reads it only in states 3 (chase), 6 and 12 (knockback slides) (backlog #17)
     s16 orbitAngle;             // 0xAA orbit angle around home (per type also a bob/sway phase)
     s16 heading;            // 0xAC Obj_TurnToward
     s16 turnLeft;           // 0xAE turn steps remaining
     s16 turnSpeed;          // 0xB0 max turn step
     s16 turnStep;           // 0xB2 signed step per frame
     s32 hit[2];             // 0xB4 hit-sphere records (SLOT())
-    s16 unkBC;                  // 0xBC probably a target point X (Type10/13 dive, Type0A patrol, Type6C aim); mixed use: Type0D shot position, Type12/07 previous position
-    s16 unkBE;                  // 0xBE probably target point Y (Type10/13: Spike posY - 0xC8); mixed use as unkBC (Type0D shot Y, Type07 previous Y)
-    s16 unkC0;                  // 0xC0 probably target point Z; mixed use as unkBC
+    s16 unkBC;                  // 0xBC per type: a target point X (Type10/13 dive, Type0A patrol, Type6C aim), also Type0D shot position, Type12/07 previous position
+    s16 unkBE;                  // 0xBE per type: target point Y (Type10/13: Spike posY - 0xC8), mixed use as unkBC (Type0D shot Y, Type07 previous Y)
+    s16 unkC0;                  // 0xC0 per type: target point Z, mixed use as unkBC
     s16 scaleX;             // 0xC2 per-axis scale when size == 0xFF
     s16 scaleY;             // 0xC4
     s16 scaleZ;             // 0xC6
@@ -90,8 +90,8 @@ typedef struct Zako {
     u8 kbSlideDecel;            // 0xDA slide knockback deceleration per frame
     u8 kbForce;                 // 0xDB forced knockback mode (nonzero overrides the kind from the hit)
     u8 drops;               // 0xDC drop table index (D_800AF3E0_zakoDropTables)
-    u8 unkDD;                   // 0xDD probably a per-type scratch byte: Type38 hop flag (Leap clears, Hop sets 1), Type57 random 0/1 mode, Type6A/6B a flag cleared on a hit, Type09 the current model (0xFF at init, compared with anim)
-    u8 unkDE;                   // 0xDE probably a per-type scratch byte: Type36/42/6B a body hit-sphere cooldown (counts down, reloads 0xA), Type1E/3C the handle returned by TrickCastle_AddFx_8013D54C
+    u8 unkDD;                   // 0xDD per-type scratch byte: Type38 hop flag (Leap clears, Hop sets 1), Type57 random 0/1 mode, Type6A/6B a flag cleared on a hit, Type09 the current model (0xFF at init, compared with anim)
+    u8 unkDE;                   // 0xDE per-type scratch byte: Type36/42/6B a body hit-sphere cooldown (counts down, reloads 0xA), Type1E/3C the handle returned by TrickCastle_AddFx_8013D54C
     u8 orbitStep;               // 0xDF orbit angle step (from speed / areaRadius)
     union {
         u32 w;              // bit 3 initialised, bit 4 active, bits 22-23 rotation mode

@@ -17,8 +17,10 @@ extern void Effect_SpawnOne_8006968C(s32 a0, void *a1, void *a2);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 
-// Effect ids < 0x100 start one particle (Effect_SpawnOne); ids >= 0x100 are
-// composites from table: a list of {particle, height offset, count + random count}.
+// Effect ids < 0x100 start one particle (Effect_SpawnOne); ids >= 0x100 are composites from table (entry
+// id - 0x100, or id - 0x1C8 from 0x1C8 up): a 0-terminated list of {cmd, height offset, args}. cmd 0x32 spawns
+// ring templates (Effect_SpawnRings), 0x33 a glow (Effect_SpawnGlow), any other cmd starts particle cmd
+// count + random extra times.
 void Effect_SpawnFrom_8006974C(s32 id, Vec3s16_80069944 *pos, void *scripts, s16 **table) {
     Vec3s16_80069944 pt;
     s16 *p;

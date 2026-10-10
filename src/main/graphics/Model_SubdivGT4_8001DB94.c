@@ -58,14 +58,14 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
+    u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Scratch;
 
 typedef union { Scratch *p; u32 i; } SP;
 
-//  New GTE macros (not yet in gte_extra.h): SXY0-2 loaded from three memory operands,
-// SXY0-2 stored with the load->store hazard nop in front, and the light-matrix rows
-// L11L12 / L31L32 (ctc2 $8 / $11) that this midpoint code borrows for mvmva sums.
+// GTE macros from include/gte_extra.h: gte_ldsxy3_m (SXY0-2 loaded from three memory operands), gte_stsxy3_nmm
+// (SXY0-2 stored with the load->store hazard nop in front), and gte_ldL11L12 / gte_ldL31L32, the light-matrix rows
+// (ctc2 $8 / $11) that this midpoint code borrows for mvmva sums.
 
 static inline void addp(u32 *ot, void *p) {
     u32 t = getaddr24(ot);

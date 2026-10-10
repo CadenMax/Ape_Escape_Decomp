@@ -14,7 +14,7 @@ extern u16 D_800AE9D0_rand1;
 
 // Starts a camera shake of strength `level` (0..2; a weaker one does not override
 // a stronger one still running): random offsets in D_800E6A10_camShake for 10 /
-// 11 / 12 frames. 54 callers.
+// 11 / 12 frames. 54 calling functions (94 call sites), main and the overlays.
 void Camera_Shake_80048A20(s32 level) {
     u32 rnd;
 

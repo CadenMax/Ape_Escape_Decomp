@@ -8,7 +8,7 @@ extern void Cd_ReadFile_800112E4(u16, s32);
 // Polled every frame during a load: when the CD is idle it finishes the entry
 // that arrived (Load_HandleFile_80011970) and starts the next one. Returns -1 once the list
 // is done, else 0, so callers loop on `Load_Poll() >= 0` or `== 0` while
-// calling Cd_Manage.
+// calling Cd_Manage, or test `< 0` / `!= 0` once per frame.
 s32 Load_Poll_800116C0(void) {
     LoadEntry *e;
     LoadEntry *e2;

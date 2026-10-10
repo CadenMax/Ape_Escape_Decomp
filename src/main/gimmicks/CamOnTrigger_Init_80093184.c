@@ -23,7 +23,7 @@ s32 CamOnTrigger_Init_80093184(Unk93030 *e) {
     s32 st;
 
     e->unk6 = 0;
-    // probably a saved 'already shown' state: unk14 != 0 starts in state 1 (done); Gimmick_SaveState_8005B150 keeps saved states in unk14 for types 10/39/41/42/45-48
+    // unk14 != 0 starts in state 1 (done). Gimmicks_RestoreStates_8005AF6C restores unk14 from a save slot for types 10/39/41/42/45-48, where Gimmick_SaveState_8005B150 stores a nonzero value when the state was set
     if (e->unk14 == 0) {
         target = D_800EC410_game.gimmickEntries + e->watchEntry;
         st = target->state;

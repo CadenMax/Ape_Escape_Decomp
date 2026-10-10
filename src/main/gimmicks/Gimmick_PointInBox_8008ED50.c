@@ -6,7 +6,7 @@ typedef struct {
 
 typedef struct {
     unsigned char pad0[8];
-    short sizeY;                        // RoomObj.sizeY (the test spans y +- sizeY)
+    short sizeY;                        // RoomObj.sizeY (the test spans baseY +- sizeY)
     unsigned char padA[0x1A];
     short baseX, baseY, baseZ;          // RoomObj.baseZ
 } Bounds;

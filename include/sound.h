@@ -129,7 +129,7 @@ typedef struct SndVoice {
     u16 vibDepth;           // 0x16 modulation value
     u16 damperHeld;         // 0x18 set at note on while the damper is down (0x7F); the next note off clears it instead of releasing
     u16 isSE;               // 0x1A voice belongs to a sound effect
-    u16 noteKind;                  // 0x1C probably a voice-kind code (4 = SE, 0 = sequence note); nonzero skips the bend term in vibrato
+    u16 noteKind;                  // 0x1C 4 for an SE note (Snd_EvSENoteOn), 0 for a sequence note (Snd_EvNoteOn); nonzero skips the bend term in vibrato
     u16 sePriority;         // 0x1E tone byte 1; a new SE may steal a voice of lower or equal priority
     u16 seGroup;            // 0x20 tone byte 0; a new SE of the same nonzero group replaces it
     u16 bank;               // 0x22 SndSeq.bank at note on

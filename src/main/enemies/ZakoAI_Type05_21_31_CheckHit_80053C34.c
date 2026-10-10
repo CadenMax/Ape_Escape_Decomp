@@ -3,7 +3,7 @@
 
 typedef struct Struct80053C34Sub {
     char unk00[0x24];
-    s16 attack;                         // hitter's attack word; only 0x800 hurts type 5
+    s16 attack;                         // hitter's attack word; only (attack & 0xFF00) == 0x800 hurts types 0x05/0x21/0x31
 } Struct80053C34Sub;
 
 extern Struct80053C34Sub *Collision_GetShape_800721D0(s32 arg0);
@@ -12,7 +12,7 @@ extern void Zako_PlayHitFX_80052884(Zako *);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-// ZakoAI type 0x05 hit check: only a hit record with kind 0x800 hurts (Zako_TakeHit_80052600+80052884); other Spike hits spark (Zako_SpawnDeflectSparks_8005746C), SE 0x67, bounce back
+// ZakoAI type 0x05 hit check: on contact kind 0xB only a hitter with (attack & 0xFF00) == 0x800 hurts (Zako_TakeHit_80052600 + Zako_PlayHitFX_80052884); other attack hits spark (Zako_SpawnDeflectSparks_8005746C), SE 0x67, push it back (unkA8 = -0x140) and add 1 to unk8F
 s32 ZakoAI_Type05_21_31_CheckHit_80053C34(Zako *z) {
     if ((z->contact >> 28) == 0xB) {
         if ((Collision_GetShape_800721D0((u16) z->contact & 0xFFF)->attack & 0xFF00) == 0x800) {

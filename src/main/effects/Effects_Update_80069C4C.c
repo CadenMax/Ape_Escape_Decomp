@@ -26,8 +26,9 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)
 
-// Per-frame effects update (called by Game_InGame): anchors D_800B4E40_playerFootPoint / D_800B4E48_playerBodyPoint
-// at Spike's feet and 0x80 above, then steps each of the 100 particles in
+// Per-frame effects update (called by Game_InGame, GalaxyMonkey's Play / HowTo and the cutscene players): anchors
+// D_800B4E40_playerFootPoint / D_800B4E48_playerBodyPoint at Spike's position and 0x80 above, draws the particles
+// (Effects_Draw_80069980), then steps each of the 100 particles in
 // D_800B99C0_effects through its bytecode (waits, random waits, loops, ...). A
 // bad opcode prints "Type[%d] Illegal command...", too-deep loops "*** type[%d]
 // LoopDepth error!! (cmd: %d)".

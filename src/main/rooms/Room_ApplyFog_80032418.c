@@ -11,7 +11,7 @@ typedef struct {
 
 extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
 
-// Applies the room fog: SetFarColor with D_800EC060_roomGrid +0x1C..+0x1E and copies fog scale/start +0x24/+0x28 into scratchpad +0x3C0/+0x3C2 (clut offset +0x3C4 and +0x3C6 zeroed). Callers: Room_Enter, Title_Main, MemCard_Init, MonkeyBook_Init.
+// Applies the room fog: SetFarColor with D_800EC060_roomGrid +0x1C..+0x1E and copies fog scale/start +0x24/+0x28 into scratchpad +0x3C0/+0x3C2 (clut offset +0x3C4 and +0x3C6 zeroed). Callers: Room_Enter, Title_Main, LevelSelect_Main, MemCard_Init, MonkeyBook_Init.
 void Room_ApplyFog_80032418(void) {
     u16 scale;
     u16 start;

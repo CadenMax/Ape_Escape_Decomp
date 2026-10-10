@@ -15,10 +15,12 @@ extern PlayerAnimState *D_800F4EA4_playerStateTable;
 
 extern s32 Anim_FramePtr_80015260(Player *, u16);
 
-// Switches Spike to state `newState` and starts blending into its animation.
+// Switches Spike to state `newState`: animSpeed 0x1000, animFrac 0, animFrame = the state's start frame,
+// animData and stateFlags from the tables. Only some changes (to 0 before the old animation ended, into
+// 0x24 from most states, 0x46 <-> 0x47) start the 5-frame blend from the current pose; others clear blendTimer.
 // States below 0x80 come from the common table D_800F4EA4_playerStateTable, 0x80 and above from
-// the held gadget's own table (D_800F4EA0_playerAnimSets[gadget + 1]); both are loaded from
-// the player data at 0x80103000 by Player_Init_8003274C.
+// the held gadget's own table (D_800F4EA0_playerAnimSets[gadget + 1]); sets 0-9 are loaded from
+// the player data at 0x80103000 by Player_Init_8003274C, set 10 (gadget 9, idle animation mode 10) by Player_SetIdleAnim_80032AFC.
 void Player_SetState_80064268(s32 newState) {
     Scratch64268 *sp = (Scratch64268 *)0x1F800000;
     PlayerAnimState *p;

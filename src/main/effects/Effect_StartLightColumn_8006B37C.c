@@ -18,7 +18,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 
 // Was Effect_BigBurst. Starts the light column at a point (in game, Jungle River: a tall blue-white column of
-// light rises from the type-0x19 platform for 0x10F frames; in-game check 2026-10-09): 40 x effect 0x29, effect 0x112, emitter D_800B1D08_ringTemplate1, starts Effect_UpdateLightColumn_8006B1C8's 0x10F-frame trail, Camera_Shake(1), SE 0xA7.
+// light rises from the type-0x19 platform for 0x10F frames; in-game check 2026-10-09): 40 x effect 0x29, effect 0x112, 2 copies of ring template D_800B1D08_ringTemplate1, starts Effect_UpdateLightColumn_8006B1C8's 0x10F-frame timer, Camera_Shake(1), SE 0xA7.
 void Effect_StartLightColumn_8006B37C(Blob8 *pos) {
     s32 i;
 

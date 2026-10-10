@@ -29,7 +29,7 @@ typedef struct {
 
 typedef struct {
     s32 tag;
-    s32 rgb0;                           // POLY_FT4 +4 colour word (existing name xy0 is wrong)
+    s32 rgb0;                           // POLY_FT4 +4 colour word
     s32 pad8;
     s32 uv0;
     s32 xy1;
@@ -43,17 +43,17 @@ typedef struct {
 
 typedef struct {
     s32 tag;
-    s32 rgb0;                           // POLY_GT4 colour word (existing name xy0 is wrong)
+    s32 rgb0;                           // POLY_GT4 colour word
     s32 pad8;
     s32 uv0;
-    s32 rgb1;                           // POLY_GT4 colour word (existing name xy1 is wrong)
+    s32 rgb1;                           // POLY_GT4 colour word
     s32 pad14;
     s32 uv1;
-    s32 rgb2;                           // POLY_GT4 colour word (existing name xy2 is wrong)
+    s32 rgb2;                           // POLY_GT4 colour word
     s32 pad20;
     u16 uv2;
     u16 pad26;
-    s32 rgb3;                           // POLY_GT4 colour word (existing name xy3 is wrong)
+    s32 rgb3;                           // POLY_GT4 colour word
     s32 pad2C;
     u16 uv3;
 } OutB;

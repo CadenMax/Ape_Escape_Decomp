@@ -29,7 +29,7 @@ extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 
 // Queues a CD read of file `file` (an index into the KKIIDDZZ.HED sector
 // table built by Cd_LoadFileTable_80011CF8) to address `dst`. Returns immediately;
-// callers wait with Cd_Sync_8001256C(0).
+// callers wait with Cd_Sync_8001256C(0) or poll for the idle state (Load_Poll_800116C0).
 s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
     Struct10 pos;
     StructC2 req;

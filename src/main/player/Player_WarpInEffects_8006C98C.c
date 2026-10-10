@@ -23,7 +23,7 @@ extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void Sound_PlaySE_800878D0(s32 arg0);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, u8 arg1, s32 arg2, s32 arg3);
 
-// Warp-in effects for player mode 12 (arriving in a stage room, dropped from 0x200 above), keyed on flyWarpTimer: zigzags, SE 8 + 9 at 29, rings at 20, glow + ring at 18 and 10, 40 x effect 0x29 at 6.
+// Warp-in effects for player mode 12 (arriving in a stage room, dropped from 0x200 above), keyed on flyWarpTimer: zigzags (and effect 0x112 every 4th frame) at 17-29, SE 8 + 9 at 29, rings at 20, glow + ring at 18 and at 10 (with SE 0xC), 40 x effect 0x29 and SE 0xB at 6, SE 10 at 1.
 void Player_WarpInEffects_8006C98C(void) {
     Vec8 v;
     s32 t;

@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-//  IRGB (data reg 28) written from a general register, IR1-IR3 read back into
-// general registers, and ORGB (data reg 29) read after the IR writes settle.
-// Local, gte_extra.h style.
+// Blurs one row of the saved screen at 0x801A8000: each pixel becomes a weighted 9-tap sum
+// (D_800B27D0_pauseBlurTaps) >> 4, written 2 rows further down. The GTE steps (IRGB written from a
+// general register, IR1-IR3 read back, ORGB read after the IR writes) are gte_extra.h macros.
 
 
 typedef struct {

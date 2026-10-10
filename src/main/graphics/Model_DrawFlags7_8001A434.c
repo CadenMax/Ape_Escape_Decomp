@@ -12,7 +12,7 @@ typedef struct {
     u16 unk3C4;
     u16 unk3C6;
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
+    u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Scratch;
 
 typedef struct {

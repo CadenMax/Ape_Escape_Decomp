@@ -14,7 +14,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_IsSwimming_80033C20(void);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Every 3rd frame spawns effect 9 at the feet (pos, y-0x20) while the param set's Speed2 is non-zero, except in actions 0x1A/0x35/0xC/0x24; called on jump/run starts and in running actions 3/8.
+// Every 3rd frame spawns effect 9 at the monkey's position with y - 0x20 while the param set's Speed2 is non-zero, except in actions 0x1A/0x35/0xC/0x24;
+// called by Monkey_StartJump, Monkey_StartJumpPhased, Monkey_StartJumpUp, Monkey_SolveJump, Monkey_StartNotice and MonkeyAct_MoveAlert (actions 3/8).
 void Monkey_SpawnFootEffect_80038F20(void) {
     Vec3s16 pos;
     Monkey *m;

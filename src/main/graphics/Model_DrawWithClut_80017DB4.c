@@ -19,12 +19,12 @@ typedef struct Scratch17DB4 {
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
     s8 pad3C8[0x3F4 - 0x3C8];
-    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
+    u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Scratch17DB4;
 
 extern void Model_EmitPrims_800180D8(void *, void *, void *, s32);
 
-// Model_Draw_80017CF4 with emit flags 6 (scratch +0x3F4) and clut offset clut (scratch +0x3C4, added into each textured prim's clut word). Callers: Monkey_Draw (lampTex + variant), Capture_Draw, Title_DrawScene, MessageObj_DrawAll_80071A58.
+// Model_Draw_80017CF4 with emit flags 6 (scratch +0x3F4) and clut offset clut (scratch +0x3C4, added into each textured prim's clut word). Callers: Monkey_Draw (lampClut + variant, or 0 at lod 3), Capture_Draw, Title_DrawScene, MessageObj_DrawAll_80071A58.
 void Model_DrawWithClut_80017DB4(void *ot, void *verts, UnkA17DB4 *mdl, s32 clut) {
     Scratch17DB4 *s;
     CVECTOR *src;

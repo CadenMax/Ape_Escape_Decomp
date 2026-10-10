@@ -15,7 +15,7 @@ typedef struct {
 } Node;
 
 typedef struct {
-    s16 source;                         // 0x00 -1 neither (Ground_GetHeight_80043420 resets it; the room heightmap or nothing won), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
+    s16 source;                         // 0x00 -1 no floor node or room object found (Ground_GetHeight_80043420 resets it; it is left as 0/1 when the heightmap beats the one found), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
     s16 index;                          // 0x02 index of the room object or grid node
     u16 shape;                          // 0x04 shape word
     u16 kind;                           // 0x06 RoomObj.kind; 0 for a floor node or the heightmap

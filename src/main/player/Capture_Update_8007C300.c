@@ -36,7 +36,7 @@ typedef struct MainStruct {
 
 typedef struct Unk800EC300 {
     s32 dir[2];                         // 0x00 Player.dir (0x800EC300 = player + 0x60)
-    s32 up[38];                         // 0x08 Player.up (player + 0x68)
+    s32 up[38];                         // 0x08 Player.yAxis (player + 0x68)
 } Unk800EC300;
 
 extern Game D_800EC410_game;

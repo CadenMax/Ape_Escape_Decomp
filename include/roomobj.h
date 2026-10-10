@@ -26,7 +26,7 @@ typedef struct RoomObj {
                             //   bns/062800 spin gimmicks redo the Init conversion as phase * 2 / 360
     s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
     u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
-    u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-module handler (0x8013FE4C, an overlay-slot address modules share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride, probably the only user); bits 8-11 motion axis/mode, bits 12-15 direction
+    u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-module handler (0x8013FE4C, an overlay-slot address modules share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride; other users unverified); bits 8-11 motion axis/mode, bits 12-15 direction
     u16 colFlags;           // 0x14 collision flags (0x8000 to Collision_ShapeFilter_80079A88, 0x2000 = not for query mode 2)
     u16 surface;            // 0x16 surface code the collision query returns (Collision_QuerySurface_80078CFC); RoomObj_SurfaceSoundId_8005BBB8 maps it to a sound
     u16 flags;                  // 0x18 low nibble mode (1 = links only, 2 = running, 3 = off), bit 8 link latch, bit 15 collision off (skipped by the collision/floor queries, areaMask 0 at room start; doors set it while they move, hidden boxes keep it)
@@ -37,8 +37,8 @@ typedef struct RoomObj {
                             //   3-5: orbit period in frames (RoomObjs_Init doubles the file value)
                             //   6: turn period in frames (same Init conversion)
                             //   9: push multiplier: the move is (unk2A, unk2C, unk2E) * unk1C; Room_AreaAt_80079858 copies it out
-                            //   'Z' link (any kind, mode 2): a pulsing speed, on/off timed, ramped up and down for sub-kind 0x300; probably meant for kind-9 areas (0x300 is the sub-kind kind 9 adds to the move vector)
-                            //   gimmicks: TiltPanel_Update looping-SE handle (-1 = none), bns/03E000 Fan push strength (probably a kind-9 area), bns/062800 SpinRamp/SpinStart/SpinOnFlag set 2, bns/04B800 HitBreak adds 1
+                            //   'Z' link (any kind, mode 2): a pulsing speed, on/off timed, ramped up and down for sub-kind 0x300 (0x300 is also the sub-kind kind 9 adds to the move vector)
+                            //   gimmicks: TiltPanel_Update looping-SE handle (-1 = none), bns/03E000 Fan push strength, bns/062800 SpinRamp/SpinStart/SpinOnFlag set 2, bns/04B800 HitBreak adds 1
     s16 contact;            // 0x1E -1 each frame (Collision_Update_800724DC), else the query code of what touched it (Collision_QuerySurface_80078CFC)
     u16 areaMask;           // 0x20 OR of the area bits under the footprint corners (RoomObj_AreaMask_80088ACC)
     s16 unk22;              // 0x22 per kind:
@@ -54,21 +54,21 @@ typedef struct RoomObj {
                             //   9: push direction, times unk1C; Room_AreaAt_80079858 copies it out times 0x1000
                             //   10: facing copied to the player's dir.vx/vy/vz while he stands on it (if any is non-zero)
                             //   12/14 with model type 3: per-axis divisor in the model scale (node.unk6/8/A << 12) / unk2A/2C/2E
-                            //   Zako_PlaceRoomObjAtRidePoint_80051760 writes (cos, 0, sin) here and moves x/y/z itself: probably a kind-10 object
+                            //   Zako_PlaceRoomObjAtRidePoint_80051760 writes (cos, 0, sin) here and moves x/y/z itself
                             //   gimmicks: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 SpinBar rewrite the spin periods
     s16 unk2C;              // 0x2C
     s16 unk2E;              // 0x2E
     s16 link;               // 0x30 first node in D_800EC410_game.links (RoomObj_RunLinks_8008B8D8), -1 = none
     s16 unk32;              // 0x32 per kind (RoomObj_ResetToBase zeroes it):
                             //   0: shake frames; while >0 it counts down and moves y +-32 alternately; set by the links ('M' node.unk4, 'S' node.unk6, 'T' 0)
-                            //   1: probably the pusher: Collision_PushOut stores the touching mover's unk28, Collision_GatherNearby sets -1; the block follows the player only while >= 0
+                            //   1: Collision_PushOut stores the touching mover's node (shape+0x28, Collision_PushOut_800734B0.c:155), Collision_GatherNearby sets -1; the block follows the player only while >= 0
                             //   2, 8/12/14: path step counter, +1 per frame, 0 at a node with unkC <= 0; 8/12/14 start at phase (RoomObjs_Init); the 'M'/'T' links stop kinds 2/8/12 (not 14) when it is 0
                             //   5: second orbit phase, wraps mod unk34 (RoomObjs_Init: phase / 5); applied (to y only) only for axis 0x100 (kind bits 8-11), else stepped but unused
                             //   13 (bns.09C000): ride node counter, compared with marker values by the ride gimmicks
                             //   'Z' link (any kind): frames in the current on/off phase
-                            //   gimmicks: sizeX backup (GrowBox_Init, TiltPanel_Init, BNS grow/sink/tilt inits); others compare it with step values, probably on path kinds
+                            //   gimmicks: sizeX backup (GrowBox_Init, TiltPanel_Init, BNS grow/sink/tilt inits); others compare it with step values
     s16 unk34;              // 0x34 per kind:
-                            //   0: set to 1 when triggered (by the links, with the shake countdown), cleared on landing (probably 'falling or about to fall'); 'M' puts a mode-2 object the player stands on back to mode 1 when it is 0
+                            //   0: set to 1 when triggered (by the links, with the shake countdown), cleared on landing; 'M' puts a mode-2 object the player stands on back to mode 1 when it is 0
                             //   1: last frame's x move (push or slide); the block keeps sliding by it when not pushed and the ground ahead is lower
                             //   5: second orbit period (RoomObjs_Init: unk1C / 5)
                             //   13 (bns.09C000): zeroed by SpecterLand_RideInit_8013FC00, no reader found
@@ -77,7 +77,7 @@ typedef struct RoomObj {
     s16 unk36;              // 0x36 per kind:
                             //   1: last frame's z move (push or slide)
                             //   2, 3-5 with shape 0x3000: spin phase in frames, wraps mod the active unk2A/2C/2E (RoomObj_StepSpin); RoomObjs_Init zeroes it for kinds 2 and 3
-                            //   13 (bns.09C000): ride mode: 0 ride, 1 falling (RideFall; ends in Game_Transition 0xA, probably a death), 2 fall step, 3 stopped, 4 runs without carrying the player (RideRunEmpty); SpecterLand_RideInit zeroes it
+                            //   13 (bns.09C000): ride mode: 0 ride, 1 falling (RideFall; ends in Game_Transition 0xA, the death exit reason 10 that costs a life, docs/game-modes.md), 2 fall step, 3 stopped, 4 runs without carrying the player (RideRunEmpty); SpecterLand_RideInit zeroes it
                             //   gimmicks: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
 } RoomObj;
 

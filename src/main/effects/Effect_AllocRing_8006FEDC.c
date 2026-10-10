@@ -15,7 +15,7 @@ typedef struct UnkStruct800BAFC0 {
 extern u8 D_800B1CB0_ringNext;
 extern UnkStruct800BAFC0 D_800BAFC0_rings[];
 
-// Returns the next D_800BAFC0_rings slot (16-slot ring) after resetting it. Called by Effect_SpawnRingsStep_80070190.
+// Returns the next D_800BAFC0_rings slot (16-slot ring) after resetting n (0x10), delay, cx, cy and angle. Only caller Effect_SpawnRingsStep_80070190.
 UnkStruct800BAFC0 *Effect_AllocRing_8006FEDC(void) {
     UnkStruct800BAFC0 *ptr;
 

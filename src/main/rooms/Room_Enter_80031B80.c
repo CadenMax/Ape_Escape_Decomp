@@ -19,7 +19,7 @@ typedef struct {
     s32 roomMapOfs;                     // word offset of the room map
     s32 modelTableOfs;                  // word offset of the model table
     s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
-    s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: area grid, floor nodes, room objects, path nodes, links (Room_Enter)
+    s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: floor grid, floor nodes, room objects, path nodes, links (Room_Enter)
     u8 pad14[0xC];
     RoomColour fogColour;               // fog colour, copied to D_800EC060_roomGrid.fogColour
     u8 fadeR;                           // fade texture target colour r
@@ -100,8 +100,8 @@ extern void RCCar_Remove_8009954C(void);
 // Sets up room `room` (a room id) at `entrance`: records its kind
 // (D_800EC410_game+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
-// pickups via Projectiles_Init_80084B30 / Items_SpawnRoom, ...). Game_Transition calls it for
-// reason 1 (enter a room) and 2.
+// Projectiles_Init_80084B30, Items_SpawnRoom, ...). Game_Transition calls it for
+// reasons 1, 2 and 0xD; the cutscene viewer module (bns 00D000) calls it too.
 s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Word8 buf;
     s32 *tbl;

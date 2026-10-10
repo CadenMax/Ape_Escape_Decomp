@@ -20,7 +20,7 @@ extern void Effect_SpawnWaterGlow_8006EF68(Vec3h *arg0);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Boat splashes (the three BoatRidden callbacks): ripples behind the ridden object D_800B4E84_stageObj every other frame, and splash 0x10F + water ring D_800B1E04_waterRing at an offset to either side (perpendicular to the player's dir) for each of unk8D/unk8C with bit 0x10 set.
+// Boat splashes (the three BoatRidden callbacks): every other frame a water glow (Effect_SpawnWaterGlow) behind the ridden object D_800B4E84_stageObj, plus a water ring D_800B1E04_waterRing at it every 8th frame (every 16th while a stick is pushed); and splash 0x10F + water ring at an offset to either side (perpendicular to the player's dir) for each of unk8D/unk8C with bit 0x10 set.
 void Boat_UpdateSplashes_8006C018(void) {
     Vec3h pos;
     StageObj *boat;

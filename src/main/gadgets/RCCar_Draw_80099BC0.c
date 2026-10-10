@@ -35,8 +35,10 @@ extern void Model_DrawRainbow_8001D550(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void Model_Draw_80017CF4(GfxBuf *, u8 *, UnkEC1D0 *);
 extern void RCCar_DrawSignal_8006D0A4(void);
 
-// Draws the RC Car (D_800F5AE0_rcCar) when it is active; called right
-// after RCCar_Update.
+// Draws the RC Car (D_800F5AE0_rcCar) when it is active (rainbow colours
+// while spawnTimer > 0), then RCCar_DrawSignal. While gadget 7 is not held it
+// also zeroes moveX/moveZ and adds 7 to moveY. Game_InGame calls it right
+// after RCCar_Update (which it skips while freezeFlags & 1).
 void RCCar_Draw_80099BC0(void) {
     Mat m;
     RCCar *p;

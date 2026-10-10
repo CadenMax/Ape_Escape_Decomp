@@ -11,7 +11,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-// One 24x24 HUD digit at (x, y); -1 draws the "x" sign (lives shows as "x4").
+// One 24x24 HUD digit at (x, y); -1 draws cell 10, which the lives panel puts before the count (the "x" of "x4"; the glyph is unverified).
 void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit) {
     u32 u, v;
     Packet *p = D_800EC410_game.prim;

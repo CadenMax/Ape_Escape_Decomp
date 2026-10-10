@@ -80,7 +80,7 @@ extern s32 CdPosToInt(Struct10 *);
 extern void CdIntToPos(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
-// MessageObj_Update calls it when Spike reaches the object. Types 0/1: opens MsgWin, streams CD file 0x14 + msgNo into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (freeze), 0x1D-frame animation. Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown). SE 0xF.
+// MessageObj_Update calls it when Spike comes within range (or hits the object, in its later states). Types 0/1: opens MsgWin, reads sector msgNo of CD file 0x14 into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (input freeze), and starts the model animation at frame 0x1D (MessageObj_DrawAll plays it to 0x58, then back to the 0-0x1C idle loop). Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown), animation from frame 0x3A. SE 0xF.
 void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     Struct8 cdMode;
     Struct25C80 readReq;

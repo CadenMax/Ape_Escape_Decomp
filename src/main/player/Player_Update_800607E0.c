@@ -62,7 +62,7 @@ typedef struct Scratch {
     u16 unk7A;
     u16 rightTravel;                    // 0x7C copy of Pad.rightTravel (right stick shaking)
     u16 leftTravel;                     // 0x7E copy of Pad.leftTravel
-    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.unk815A == 0xB, no cookies), else 0
+    s32 padMasked;                      // 0x80 1 while Player_Update masks or blanks the pad copy (look mode, radar view, slingshot aim, Game.inputLock == 0xB, no cookies), else 0
 } Scratch;
 
 typedef struct Snd {
@@ -201,10 +201,10 @@ extern void Player_Draw_80063688(void);
 extern void Player_RunStateScript_800644B4(s32, s32);
 
 // Spike's per-frame update in stages and the Time Station, called by
-// Game_InGame_8005BF90 unless D_800EC410_game+0x8100 bit 0 is set (then
+// Game_InGame_8005BF90 unless Game.freezeFlags (+0x8100) bit 0 is set (then
 // Player_Draw_80063688 runs instead). Works on D_800EC2A0_player (position +0x24/28/2C,
-// cookies +0xE8) and the controller. When the held object's kind
-// (D_800EC2A0_player.contact >> 28) is 8 and Game_NoQuitPending_8005DD14() agrees, it reports a
+// cookies +0xE8) and the controller. When the contact kind
+// (D_800EC2A0_player.contact >> 28) is 8 (a monkey in the net) and Game_NoQuitPending_8005DD14() agrees, it reports a
 // capture: exit reason 16 (0x21 in room 0x57).
 void Player_Update_800607E0(void) {
     Scratch *sc = (Scratch *)0x1F800000;

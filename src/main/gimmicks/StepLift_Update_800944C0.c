@@ -10,7 +10,7 @@ typedef struct Arg {
     s16 riderLatch;                     // set 1 when a run starts and a run starts only while it is 0; StepLift_Update clears it when the player floorObj < 0, func_8009476C when nothing rides the box or chain; set at the end of a run to whether the player stands on it
     s16 unk8;
     s16 linked;                         // linked spawn entry (-1 = none): moved with StepLift, ridden chain / carried entry in the others
-    s16 steps;                          // run ends when the box's unk32 step counter reaches unkC * 2 (+1)
+    s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 (+1)
     s16 unkE;
     s16 unk10;
     s16 unk12;

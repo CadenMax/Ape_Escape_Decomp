@@ -9,7 +9,9 @@ extern void Sound_StopSE_80088144(s32, s16);
 
 // Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey
-// Radar) with Sound_StopSE. Pause_Update calls it for the held gadget.
+// Radar) with Sound_StopSE, then for any gadget the swim voice D_800F5290_swim.
+// Callers: Gadget_Switch, Pause_Update (for the held gadget), Player_Draw and
+// PlayerCond_EnterWater.
 void Gadget_StopSounds_8007A1E0(s32 gadget) {
     switch (gadget) {
     case 6:

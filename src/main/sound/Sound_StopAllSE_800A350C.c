@@ -7,8 +7,9 @@ extern SndVoice D_800E08B0_sndVoices[];
 extern SpuRegs *D_800E1934_spuRegs;
 extern SndSeq D_800F5B80_sndSeqs[];
 
-// Stops every active voice (24 = SPU voice count). The Sound Test binds it to
-// Select, labelled "Select  All Se Stop". A nonzero `clear` also clears state.
+// Keys off every SE voice (of the 24 SPU voices) and clears the SE state of every sequence slot holding an
+// SE. The Sound Test binds it to Select, labelled "Select  All Se Stop". A nonzero `clear` also zeroes those
+// voices' ADSR and marks them inactive.
 void Sound_StopAllSE_800A350C(s16 clear) {
     SndSeq *p = D_800F5B80_sndSeqs;
     u8 i;

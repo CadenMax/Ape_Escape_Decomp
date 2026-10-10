@@ -9,9 +9,9 @@ extern s32 D_800E3978;
 
 extern void Cd_ReadFile_800112E4(u16, s32);
 
-// Starts loading a predefined file list: kind 0 -> D_800A7200_loadTables[n], kind 1 -> the
-// list for room n (D_800A8290_rooms[n]). Each entry is {file id, destination}; the
-// load then proceeds through Load_Poll_800116C0.
+// Starts loading a predefined file list: kind 0 -> D_800A7200_loadTables from entry n,
+// kind 1 -> the list for room n (D_800A8290_rooms[n]). Each entry is {file id, kind,
+// destination} (LoadEntry); the load then proceeds through Load_Poll_800116C0.
 s32 Load_StartTable_80011104(s32 kind, s32 n) {
     LoadEntry *p;
     u16 file;

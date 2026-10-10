@@ -11,7 +11,7 @@ extern u8 D_800B1C70_boltStripTex[];
 
 void Effect_DrawStrip_8006F430(Vec8 *arg0, s32 arg1, u8 *arg2, s32 arg3);
 
-// Electric bolt: 17 points between two positions with random vertical jitter, drawn with Effect_DrawStrip_8006F430 (texture D_800B1C70_boltStripTex). Shock fences, zap barriers and zako beams.
+// Electric bolt: 17 points from `from` to `to`, all but the last two jittered vertically by the seed, drawn with Effect_DrawStrip_8006F430 (16 points, texture D_800B1C70_boltStripTex, width 16). Callers include the shock fence, the zap barriers, zako types 0x08/0x24/0x52/0x6A and the cutscene jitter-line command.
 void Effect_DrawBolt_8006F2D4(Vec8 *from, Vec8 *to, u16 seed) {
     Vec8 pts[17];
     Vec8 *p;

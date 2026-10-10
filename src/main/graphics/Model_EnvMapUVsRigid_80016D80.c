@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    u16 unk0;                           // probably the word offset of per-vertex normals (as gadget.h RigidModelHdr.unk0's comment)
+    u16 unk0;                           // RigidModelHdr.normalOfs (include/gadget.h:105): word offset of the vertCount SVECTORs this function rotates into the UVs
     u16 pad2[2];
     u16 vertCount;                      // vertex count
 } ModelHdr;

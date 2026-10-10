@@ -15,7 +15,7 @@ typedef struct Eff {
     s32 moveX;                          // CollisionShape.moveX (velocity)
     s32 moveY;                          // CollisionShape.moveY
     s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    SVECTOR unk18;                      // set to the player's dir here; include/collision.h keeps it as pad18
     s16 radius;                         // CollisionShape.radius (radius)
     s16 height;                         // CollisionShape.height (height)
     s16 unk24;

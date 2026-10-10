@@ -23,7 +23,7 @@ typedef struct Player {
     SVECTOR prevDir;        // 0x3C facing direction last frame
     s16 radius;                 // 0x44 collision radius (0x40): summed with the other body's in the push-out tests
     s16 height;             // 0x46 collision height (0x100)
-    s16 attack;                  // 0x48 probably the collision shape's hit word (shape+0x24, CollisionShape.unk24); Player_PlaceAtEntrance sets it to 1
+    s16 attack;                  // 0x48 the collision shape's attack word (the shape starts at posX, so this is shape+0x24, CollisionShape.attack); Player_PlaceAtEntrance sets it to 1
     s16 collFlags;          // 0x4A collision-shape flags
     s16 collNode;           // 0x4C collision node index (Collision_Set)
     s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for the type-1 player shape; nothing else touches it
@@ -80,7 +80,7 @@ typedef struct Player {
     s16 flyWarpTimer;       // 0x100 frame counter shared by flying (compared with the KAKERU FLY_T) and the warp-in / warp-out modes
                             //       12 / 13 (runtime: 0x1E at a stage arrival, counting down to 0 as play starts;
                             //       evidence/exp-player-flywarptimer.json)
-    s16 envMapDraw;                 // 0x102 probably a draw-mode flag: nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
+    s16 envMapDraw;                 // 0x102 nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
     s16 slopeX;                 // 0x104 ground slope along x (height change per 0x200; Ground_GetHeight nrm[0])
     s16 slopeZ;                 // 0x106 ground slope along z (Ground_GetHeight nrm[1])
     s32 accelX;                 // 0x108 velocity added this frame (pushes, knockback); between frames it holds the sub-unit remainder of velX

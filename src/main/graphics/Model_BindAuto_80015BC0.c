@@ -5,7 +5,7 @@ typedef struct Hdr {
     u16 boneCount;                      // bone count (bone records, boneAngles, matrices)
     u16 vertCount;                      // vertex count (8-byte verts; 16-byte in Model_BindWide / BindAuto with +0xA set)
     u16 colourCount;                    // CVECTOR colour words after the header (+0xC)
-    u16 unkA;                           // probably the env-map flag: nonzero selects 16-byte verts (Model_BindAuto) and the env-map path (Model_DrawEnvOrLit)
+    u16 unkA;                           // nonzero selects 16-byte verts (Model_BindAuto) and the env-map path (Model_DrawEnvOrLit); include/gadget.h:109 notes other uses
     s32 data[1];
 } Hdr;
 

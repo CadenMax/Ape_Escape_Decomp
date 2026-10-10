@@ -2,7 +2,7 @@
 
 extern u8 *Mem_Smalloc_8008C17C();
 
-// Unpacks 4-bit run-length data (count in the low nibble, value in the high nibble) into a new Mem_Smalloc buffer of size bytes. Called by Tim_LoadList_80068D70.
+// Unpacks 4-bit run-length data (each byte writes its high nibble count + 1 times, count = the low nibble) into a new Mem_Smalloc buffer of size bytes. Called by Tim_LoadList_80068D70.
 u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size) {
     u8 *dst;
     u32 i;

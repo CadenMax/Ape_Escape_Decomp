@@ -109,10 +109,11 @@ typedef struct {
 } ZTrip;
 
 // The textured counterpart of Gfx_EmitDepthCuedG4_80045C04: emits the ground-grid quad set up in the scratchpad
-// (4 vertices, UVs, CLUT/tpage) as a GT4 (code 0x3C, 0x3E semi-transparent) with each vertex colour depth-cued by
-// the GTE (dpcs), adds a depth-cued fog G4 over it when it reaches the fog range, and splits near quads through
-// Model_SubdivGT4_8001DB94; `mask` limits which of those paths may run. PCSX-Redux: called only by
-// RoomGrid_Draw_80043AAC, for the textured cell halves, 60-113 times per frame in rooms 0x01 / 0x0B.
+// (4 vertices, UVs, CLUT/tpage). The signs of the two NCLIP results (d0/d1), masked by `mask`, pick the path:
+// both halves -> a GT4 (0x3C) with raw vertex colours; in the fog range it first links a depth-cued G4 (0x3A)
+// and then the GT4 as semi-transparent 0x3E with dpcs-cued colours, both in the same OT slot (G4 ahead of the GT4).
+// One half only -> that half as a GT3 (0x34). Quads past the d0/d1 limits (5000) go through Model_SubdivGT4_8001DB94.
+// Called only by RoomGrid_Draw_80043AAC (also seen in PCSX-Redux).
 void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
     Scratch *s = (Scratch *)0x1F800000;
     s32 m;

@@ -10,8 +10,9 @@ typedef struct {
 
 extern Player D_800EC2A0_player;
 
-// Player condition 30: the state's animation has reached its end (frame +0x5C vs
-// the state entry's end frame). It closes every state's transition list.
+// Player condition 30: the state's animation has passed its end (animFrame +0x5C, plus 1 while animFrac > 0,
+// is past the state entry's end frame). Every state in the shared list has an AnimDone edge, the last one
+// except in state 0x47; many gadget-list states have none.
 s32 PlayerCond_AnimDone_80065BCC(void) {
     UnkStruct8 *base;
     s32 idx;

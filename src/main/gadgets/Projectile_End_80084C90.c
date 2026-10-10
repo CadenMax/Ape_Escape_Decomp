@@ -27,8 +27,8 @@ typedef struct Unk84D64 {
     u8 trailWidth;                      // trail strip width (Effect_DrawStrip's k)
     u8 trailLength;                     // trail length: the strip runs from pos back along -dir * trailLength >> 8
     u16 unk26;
-    u16 area;                           // last Room_AreaAt result; entering area kind (>> 12) 1 (water, as Player_IsUnderwater) spawns effect 0x100 at the surface, plays SE 0x72 and halves the velocity
-    s16 unk2A;                          // probably the hit kind/strength the shape passes on: copied to the collision shape's unk24
+    u16 area;                           // last Room_AreaAt result; entering area kind (>> 12) 1 (water, as in Player_UpdateWaterEffects) spawns effect 0x100 at the surface, plays SE 0x72 and halves the velocity
+    s16 unk2A;                          // copied to the collision shape's unk24 (1 by default)
     s16 collFlags;                      // copied into the collision shape's flags each frame
     s16 unk2E;
     s16 radius;                         // collision radius (0x40 by default)

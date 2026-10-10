@@ -15,7 +15,7 @@ extern void memset(void *a0, s32 a1, s32 a2);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// 2-step jump burst: emitter D_800B1F54_twoStepJumpRing moving with Spike plus effects 4 and 3 at his chest. Called by PlayerCond_TwoStepJumpPressed when it fires.
+// 2-step jump burst: emitter D_800B1F54_twoStepJumpRing moving with Spike plus two each of effects 4 and 3, all 0x50 above his position (posY - 0x50). Called by PlayerCond_TwoStepJumpPressed when it fires.
 void Player_TwoStepJumpBurst_8006C5EC(void) {
     Vec8 pos;
     Vec8 sp20;

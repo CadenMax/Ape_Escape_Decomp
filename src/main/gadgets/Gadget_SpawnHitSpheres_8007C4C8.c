@@ -9,7 +9,7 @@ typedef struct Unk8005815CSub {
     s32 moveX;                          // CollisionShape.moveX (velocity)
     s32 moveY;                          // CollisionShape.moveY
     s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    SVECTOR unk18;                      // set to the player's dir here; include/collision.h keeps it as pad18
     s16 radius;                         // CollisionShape.radius (radius)
     s16 height;                         // CollisionShape.height (height)
     s16 unk24;
@@ -22,7 +22,7 @@ extern Gadgets D_800F51E0_gadgets;
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 
-// arg0 is unused (Player_RunStateScript passes &sv); the spheres sit on the u.stunClub points.
+// arg0 is unused (Player_RunStateScript passes &sv). The two spheres sit between the u.stunClub inner and outer points, 1/8 and 5/8 of the way out; the first is 0x20 wider.
 void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags) {
     Unk8005815CSub *shape;
 

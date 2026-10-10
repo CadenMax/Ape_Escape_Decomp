@@ -21,15 +21,16 @@ typedef struct {
 typedef struct {
     s16 x;
     s16 y;
-    s16 w;                              // RECT.w (existing name z is wrong)
-    s16 h;                              // RECT.h (existing name w is wrong)
+    s16 w;                              // RECT.w
+    s16 h;                              // RECT.h
 } Vec80069148;
 
 extern Struct800B99B0 D_800B99B0_vramMoveList;
 extern void MoveImage(Vec80069148 *, u16, u16);
 
-// Runs a list of VRAM rectangle copies (MoveImage); room-file section type 32
-// via Room_Enter, NULL clears the list (D_800B99B0_vramMoveList).
+// Runs a list of VRAM rectangle copies (MoveImage: type 2 always, type 1 only when unk1 is 1) and keeps the list
+// and its entry count in D_800B99B0_vramMoveList for Vram_AnimateTextures; room-file section type 32 via Room_Enter
+// (also the level select module). NULL clears the list.
 void Vram_MoveList_80069148(Struct80069148 *p) {
     Vec80069148 rect;
     s32 type;

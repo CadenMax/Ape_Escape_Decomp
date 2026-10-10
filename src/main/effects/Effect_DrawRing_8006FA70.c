@@ -65,7 +65,7 @@ extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
-// Draws a D_800BAFC0_rings ring: n textured quads of an annulus between radii r1 and r2 around (cx, cy), rotated by angle and its matrix. Called by Effect_UpdateRings_8006FF48 and bns SpecterLand_Boss1_UpdateShockwave.
+// Draws a D_800BAFC0_rings ring: n textured quads between a radius-r1 circle centred on (cx, cy) at local z r1Z and a radius-r2 circle centred on the origin at z 0, rotated by angle about Z and by its matrix, at (x, y, z). Called by Effect_UpdateRings_8006FF48 and SpecterLand_Boss1_UpdateShockwave_8013D860 (Specter Land room 53).
 void Effect_DrawRing_8006FA70(Ring *t) {
     Scr *scr = (Scr *)0x1F800000;
     s16 cx, cy;

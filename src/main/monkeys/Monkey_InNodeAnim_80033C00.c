@@ -1,4 +1,4 @@
-// Monkey_InNodeAnim_80033C00 - verified byte-identical
+// True while the current monkey's action is 0x32, 0x33 or 0x34 (the bank-B node animations, Monkey_SetAction).
 #include "ctx.h"
 #include "monkey.h"
 

@@ -6,7 +6,7 @@ typedef struct Struct800BF430 {
     s16 unk4[7];
     s16 playing;                        // 1 while the handle plays, 0 after it is stopped or failed to start
     s16 slot;                           // own index in the table; -1 = free
-    s16 quietStart;                     // 1 = Sound_PlayLooped(1, ...) started it through Snd_PlaySEEx at volume 1/1 (of 0x1000), and Sound_SetLoopsAudible(1) leaves its volume alone; only plain (type 0) ids store it; probably positional: most callers passing 1 then set the volume with Sound_SetSEPosVolume
+    s16 quietStart;                     // 1 = Sound_PlayLooped(1, ...) started it through Snd_PlaySEEx at volume 1/1 (of 0x1000), and Sound_SetLoopsAudible(1) leaves its volume alone; only plain (type 0) ids store it; 16 of the 25 files that call Sound_PlayLooped(1, ...) also call Sound_SetSEPosVolume
     s16 unk18[2];
 } Struct800BF430;
 

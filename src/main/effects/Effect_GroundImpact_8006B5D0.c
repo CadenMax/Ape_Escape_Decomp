@@ -15,7 +15,7 @@ extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Camera_Shake_80048A20(s32 arg0);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-// Ground impact at (x, y, z) snapped to the ground height: emitter D_800B1CB4_ringTemplates, Camera_Shake(1), 25 scattered effect 0x16.
+// Ground impact at (x, z), 0x10 above the ground height under (x, y, z): ring template D_800B1CB4_ringTemplates (Effect_SpawnRings_800702E4, laid flat), Camera_Shake(1), 25 scattered effect 0x16.
 void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
     Vec8 pos;
     s16 gy;

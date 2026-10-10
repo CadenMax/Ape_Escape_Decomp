@@ -11,7 +11,7 @@ typedef struct {
 extern StructBAF60 D_800BAF60_streaks[];
 extern u8 D_800B1C21_streakNext;
 
-// Fills the next D_800BAF60_streaks entry (type 6) with a position and three bytes. Called by Effect_SpawnStreak_8006E13C.
+// Fills the next D_800BAF60_streaks entry (8-slot ring) with life 6, a position and the three velocity bytes. Only caller Effect_SpawnStreak_8006E13C.
 void Effect_AddStreak_8006E0B4(s16 *pos, s16 *vel) {
     s32 i = D_800B1C21_streakNext;
 

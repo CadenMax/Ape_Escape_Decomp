@@ -4,8 +4,9 @@
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern int abs(int);
 
-// Turns object `z` (heading +0xAC, 0..0xFFF) toward direction (dx, dz)
-// plus `offset`, the short way round, by a limited step.
+// Sets up a turn of object `z` (heading +0xAC) toward direction (dx, dz) plus
+// `offset`, the short way round: turnStep (+0xB2) = signed step of at most
+// maxStep, turnLeft (+0xAE) = angle difference / step. Leaves the heading unchanged.
 void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep) {
     s32 diff;
     s32 sign;

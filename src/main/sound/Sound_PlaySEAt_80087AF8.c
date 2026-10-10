@@ -31,6 +31,7 @@ extern void printf(u8 *, s32, s16, s16);
 
 // Positional Sound_PlaySE: plays sound `se` only if position `pos` is within
 // hearing range (Sound_CalcPosVolume_80087D64, range 0x2000), with the volume / pan that gives.
+// Returns 0, or -1 when the SE's bank is not loaded; the handle goes only into the SE table entry.
 s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
     Struct80087AF8 vol;
     s16 *tbl;

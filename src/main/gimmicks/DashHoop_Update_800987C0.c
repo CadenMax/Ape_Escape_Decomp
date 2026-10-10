@@ -8,7 +8,7 @@ typedef struct Scr {
     u8 pad0[0x28];
     MATRIX m;
     u8 pad48[0x1E];
-    u16 rightMag;                       // copy of pad.rightMag (0 when Game.unk815A == 0xB or with no cookies)
+    u16 rightMag;                       // copy of pad.rightMag (0 when Game.inputLock == 0xB or with no cookies)
     u8 pad68[0x10];
     s16 rightSpin;                      // copy of pad.rightSpin
     u8 pad7A[2];

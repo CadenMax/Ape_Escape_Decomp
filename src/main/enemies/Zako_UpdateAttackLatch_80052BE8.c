@@ -2,8 +2,9 @@
 #include "zako.h"
 
 // Each frame: an attack hit (contact kind 0xB; the Stun Club gives 0xB, walking into Spike gives 6, runtime
-// evidence/exp-zako-attacklatch.json) sets status = 2 on its first frame (flags&0x28000 == 0x8000) else 0 and
-// latches flags bit 17 (attackLatch); any other contact clears status and the latch
+// evidence/exp-zako-attacklatch.json) sets status = 2 when flags bit 15 is set and the latch is not (flags&0x28000 == 0x8000)
+// else 0, clears the contact if already latched, and latches flags bit 17 (attackLatch); no contact or another kind
+// clears status and the latch
 void Zako_UpdateAttackLatch_80052BE8(Zako *z) {
     if ((z->contact >> 28) == 0xB) {
         if ((z->flags.w & 0x28000) == 0x8000) {

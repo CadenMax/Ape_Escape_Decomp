@@ -22,8 +22,8 @@ typedef struct RoomGrid {
     u16 d;                  // 0x02 cells along Z
     s32 colourCount;            // 0x04 words in colours (room map header n)
     u32 *cells;             // 0x08 w * d cell words: bit 0 tested by Room_BuildHalfMap; bit 11 adds bits 12-14 to the triangle type and bits 16+ go to scratchpad +0x3F8 (Ground_GetHeight)
-    u32 *colours;               // 0x0C unk4 colour words, lit into the scratchpad colour table by RoomGrid_Draw
-    u32 *unk10;                 // 0x10 probably the per-cell colour indices into colours, two words per cell (one per triangle half)
+    u32 *colours;               // 0x0C colourCount colour words, lit into the scratchpad colour table by RoomGrid_Draw
+    u32 *unk10;                 // 0x10 w * d * 2 words after the cell words (Room_SetupModels_8003246C.c:55); RoomGrid_Draw reads them two per cell into its per-quad ci word and rearranges their bytes as UVs (RoomGrid_Draw_80043AAC.c:243-461); meaning unverified
     s16 *heights;           // 0x14 (w + 1) * (d + 1) corner heights, then w * d centre heights (Ground_GetHeight)
     u8 *halfMap;            // 0x18 (w / 2) * (d / 2) bytes, 0xFF where none of the 2x2 cells has bit 0 (Room_BuildHalfMap)
     RoomColour fogColour;   // 0x1C far (fog) colour: SetFarColor (func_80031650, Room_ApplyFog) and the GTE RFC/GFC/BFC (Model_EmitPrims)

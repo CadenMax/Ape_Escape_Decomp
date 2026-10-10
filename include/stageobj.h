@@ -20,7 +20,7 @@
 // Evidence: docs/stage-object.md.
 
 // One stick sample (PadSample, include/pad.h) as four bytes. The boat module
-// copies D_800E5480_padStick into StageObj.oar.sticks as a byte-aligned struct (lwl/lwr).
+// copies D_800E5480_padStick into StageObj.extra.oar.sticks as a byte-aligned struct (lwl/lwr).
 typedef struct PadSampleBytes {
     s8 rightX;              // 0x0
     s8 rightY;              // 0x1

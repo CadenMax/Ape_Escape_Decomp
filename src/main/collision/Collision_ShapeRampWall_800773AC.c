@@ -28,7 +28,7 @@ extern StructB *D_800B2194_collisionPos;
 extern s32 Ground_RampObjHeight_8004F568(StructA *arg0, StructB *arg1);
 extern s32 Collision_OverlapsHeight_800504B0(void *arg0, s32 arg1, s16 arg2, s32 arg3);
 
-// Room-object shape 1 (D_800B21E8_objShapeFns): thin wall along x (along z for sub-types 0x4A/0x4C) whose height is Ground_RampObjHeight_8004F568's; pushes out to radius + 0xC.
+// Room-object shape 1 (D_800B21E8_objShapeFns): thin wall along z (along x for sub-types 0x4A/0x4C) whose height is Ground_RampObjHeight_8004F568's; pushes out to radius + 0xC.
 s32 Collision_ShapeRampWall_800773AC(StructA *obj, StructC *body, StructC *push) {
     StructB *p;
     s32 dist;

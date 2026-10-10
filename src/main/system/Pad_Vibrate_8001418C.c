@@ -8,7 +8,7 @@ extern s32 PadGetState(s32);
 
 // Controller vibration: (motor, power, frames). The title's debug OPTION MENU
 // "Vibration TEST" calls it with motor 1 and the power it prints as "VibPow";
-// motor 0 is the small on/off motor.
+// every caller gives motor 0 power 1 (on/off), motor 1 a variable power.
 void Pad_Vibrate_8001418C(s32 motor, s32 power, s32 frames) {
     if (D_800EC410_game.vibration != 0) {
         if (PadGetState(0) == 6) {

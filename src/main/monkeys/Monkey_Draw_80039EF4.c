@@ -33,10 +33,12 @@ extern void Monkey_DrawAttached_80039E70(Snd *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 
-// Animates and draws D_800B4DC8_curMonkey (state 4, or state 3 on every third
-// frame): steps the animation, builds its matrices and renders the model for
-// its level of detail (+0xD5). While the action (+0x78) is 0x1A it keeps sound
-// 0x602D playing.
+// Draws D_800B4DC8_curMonkey (state 4, or state 3 when catchFlash % 3 == 0): builds
+// its bone matrices (scaled while popStep <= 0), projects and draws the model (with the
+// helmet-lamp CLUT unless LOD (+0xD5) is 3 or in the Monkey_StageKind368OrRoom46 mode),
+// then the attached models: model 8 in room 0x46, a propeller model in room 0x24, one per
+// attack slot with a nonzero count (not in actions 0x1E/0x20) and the variant's model.
+// In room 0x24 it keeps loop sound 0x602D playing while the action (+0x78) is 0x1A.
 void Monkey_Draw_80039EF4(void) {
     VECTOR v;
     Snd *snd;

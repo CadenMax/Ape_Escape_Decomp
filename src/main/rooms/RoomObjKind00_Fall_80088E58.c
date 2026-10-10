@@ -43,7 +43,7 @@ typedef struct Regs {
 extern RoomModel *D_800B4E24_roomModels;
 extern struct StructEC410 {
     s8 pad0[0x82A0];
-    s16 skipAreaFloor;                  // Game.skipAreaFloor (game.h:185)
+    s16 skipAreaFloor;                  // Game.skipAreaFloor (game.h:193)
 } D_800EC410_game;
 
 extern s32 RoomObj_ProbePoint_8008BF2C(Struct80088E58 *, SVECTOR *);

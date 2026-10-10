@@ -26,8 +26,12 @@ extern void Player_GadgetSwitchGlow_8006CE40(void);
 extern void RCCar_ResetSignal_8006D004(void);
 
 // Switches from gadget `b` to gadget `a`: releases what `b` had running
-// (Gadget_StopSounds) and sets up `a`. The gadget screen calls it when the
-// held gadget's button is reassigned.
+// (Gadget_StopSounds) and sets up `a`; returns 1 when the gadget changed.
+// With a == b it acts on the held gadget instead: the Slingshot cycles its
+// ammo row, the RC Car is spawned (unless stateFlags & 0xF0 is 0xC0).
+// Callers: Gadget_SwitchOnPress, Pause_Run (the gadget screen),
+// Gadget_SetupOnRoomEnter, Player_SetMode, Player_Update, Save_Load and
+// Slingshot_UpdateGadget.
 s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     switch (b) {
     case 6:

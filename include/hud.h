@@ -31,11 +31,11 @@ typedef struct HudPanels {
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 arg1)
     u8 pad12[2];
-    s16 unk14;                  // 0x14 probably the cookies lost by the last hit: Player_Damage_8005E720 stores n, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json); alias D_800F4E84_hudPanelsUnk14
-    s16 unk16;                  // 0x16 probably a display timer for unk14: set to 12 by Player_Damage_8005E720, never read or counted down (same evidence)
+    s16 unk14;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json); alias D_800F4E84_hudPanelsUnk14
+    s16 unk16;                  // 0x16 set to 12 by Player_Damage_8005E720 together with unk14, never read or counted down (same evidence)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills
-    s16 unk1C;                  // 0x1C probably a slide timer for the cookie arc; set 0/capped at 0x14 but no C reader
+    s16 unk1C;                  // 0x1C Hud_ShowCookies_8005E45C zeroes it (or caps it at 0x14 when the cookie panel is already up), Pause_Run sets 0x14; no C reader
     s16 playerBlink;        // 0x1E Spike's blink frames after a hit (alias D_800F4E8E_playerBlink)
     s32 flags;              // 0x20 HUD_* panel bits; 0x32 on room entry (alias D_800F4E90_hudPanelFlags)
 } HudPanels;

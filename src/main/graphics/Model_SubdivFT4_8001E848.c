@@ -67,7 +67,7 @@ typedef struct {
     s32 opz2;
     u8 w0[4];
     u16 idx[4];
-    u8 emitFlags;                       // emitter flags byte; Model_EmitFT4 / Model_EmitGT4 test bits 1 / 2 / 4
+    u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Scratch;
 
 typedef union { Scratch *p; u32 i; } SP;

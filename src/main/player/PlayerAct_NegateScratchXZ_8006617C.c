@@ -10,7 +10,7 @@ typedef struct {
     u16 newDirZ;               // 0x0C newDir.vz
 } ScratchXZ;
 
-// Player action 10: scratch 0x1F800008 = -(scratch 0x1F800000) (reverses the blocked-movement vector). Walk/run -> 0x26 on cond 21.
+// Player action 10: sets this frame's facing (scratch newDir, 0x1F800008) to -moveDiff (scratch 0x1F800000) in x / z, y 0. Run on the PlayerCond_PushingObject (21) edges 3/4/5/7 -> 0x26.
 void PlayerAct_NegateScratchXZ_8006617C(void) {
     ScratchXZ *reg = (ScratchXZ *)0x1F800000;
     u16 v1 = reg->moveDiffX;

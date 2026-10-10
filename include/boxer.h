@@ -18,10 +18,10 @@ typedef struct BoxerCpuParams {
     s16 punchEaseShift;     // 0x00 shift easing stick[i] toward the punch direction while cpuPunchTimer[i] runs; 0 = snap
     s16 guardEaseShift;     // 0x02 shift easing the sticks toward the guard targets when no punch runs
     s16 punchChance[2];     // 0x04 per glove: (rand & 0x1FF) < punchChance[i] starts cpuPunchTimer[i] = 0x240 (only while cpuTimer & 0x4000 is clear)
-    u16 guardStickY;            // 0x08 stick-Y guard target is -guardStickY (minus the 0x2000 weave); 0x40 - guardStickY caps the dodge; probably guard depth
+    u16 guardStickY;            // 0x08 stick-Y guard target is -guardStickY (minus the 0x2000 weave); 0x40 - guardStickY caps the dodge
     u16 unkA;               // 0x0A 0 in all four table sets
-    u16 timerReload;        // 0x0C Boxer.cpuTimer reload at init, while down, and when the running value had 0x8000 set; probably phase A (sets 0/1: 0x61E0 = no punches + weave, 0x1E0 frames)
-    u16 timerReloadAlt;     // 0x0E Boxer.cpuTimer reload when the running value had 0x8000 clear, so the two alternate; probably phase B, punching (sets 0/1: 0x8168)
+    u16 timerReload;        // 0x0C Boxer.cpuTimer reload at init, while down, and when the running value had 0x8000 set (sets 0/1: 0x61E0 = no punches + weave, 0x1E0 frames)
+    u16 timerReloadAlt;     // 0x0E Boxer.cpuTimer reload when the running value had 0x8000 clear, so the two alternate (sets 0/1: 0x8168)
     s16 repunchChance;      // 0x10 when cpuPunchTimer[i] runs out, (rand & 0x1FF) < repunchChance re-arms the same glove (0x240)
     s16 otherGloveChance;   // 0x12 (rand & 0x1FF) < otherGloveChance starts the other glove's punch (cpuPunchTimer[i ^ 1] = 0x240)
     u8 pad14[4];
@@ -114,19 +114,19 @@ typedef struct Boxer {
     s16 stunTimer;          // 0x324 set after a hard hit
     s16 stunLevel;          // 0x326 slows the sticks and drives the vibration
     s16 downTimer;          // 0x328 0x226 on a knock-down, counts down; -1 = counted out
-    s16 damageBuildup;      // 0x32A +h*16 per hit while not down, decays while up, +bonus at the knock-down, drains while down (get up below 0); probably a knock-down/recovery meter
+    s16 damageBuildup;      // 0x32A +h*16 per hit while not down, decays while up, +bonus at the knock-down, drains while down (get up below 0)
     s16 knockdownBuildup;   // 0x32C damageBuildup at the knock-down; picks fall anim 4 (< 0x4268) or 5 (Boxing_UpdateDowned_8010559C)
     s16 knockdowns;         // 0x32E +1 per knock-down
     s16 unk330;             // 0x330
     u8 pad332[2];
-    s32 downAnimClock;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (unk334 * 1.5); probably the down struggle-anim clock
-    s16 unk338;             // 0x338 fallVelX-unk368: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
+    s32 downAnimClock;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (downAnimClock * 1.5)
+    s16 unk338;             // 0x338 fallVelX-blowPose4Z: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
     s16 fallVelX;           // 0x33A fall velocity of pose[1] (root offset): decays 1 / 32, pose[1] += fallVel / 16, zeroed on landing
     s16 fallVelY;           // 0x33C += 0x14 per frame (gravity), bounces (-v / 2 + 4) when pose[1].vy > 0
     s16 fallVelZ;           // 0x33E
     s16 unk340;             // 0x340
     s16 pose12VelX;             // 0x342 knock-down fall: -= /16 from pose[12].vx and pose[10].vx; decays 1/16; zeroed on landing (named by the pose component it moves, not a world axis; which joint is open)
-    s16 pose12VelZ;             // 0x344 knock-down fall: pose[12].vz -= (pose12VelZ - fallVelY) / 16; +0x10 per frame (probably gravity); bounces -v/2+4 when pose[12].vz reaches pose[1].vy (named by the pose component it moves, not a world axis; which joint is open)
+    s16 pose12VelZ;             // 0x344 knock-down fall: pose[12].vz -= (pose12VelZ - fallVelY) / 16; +0x10 per frame; bounces -v/2+4 when pose[12].vz reaches pose[1].vy (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose12VelY;             // 0x346 knock-down fall: -= /16 from pose[12].vy and pose[10].vy; seeded from fallVelZ; zeroed on landing (named by the pose component it moves, not a world axis; which joint is open)
     s16 unk348;             // 0x348
     s16 pose13VelX;             // 0x34A knock-down fall: the same as pose12VelX for pose[13] / pose[11] (named by the pose component it moves, not a world axis; which joint is open)
@@ -134,7 +134,7 @@ typedef struct Boxer {
     s16 pose13VelY;             // 0x34E knock-down fall: the same as pose12VelY for pose[13] / pose[11] (named by the pose component it moves, not a world axis; which joint is open)
     s16 unk350;             // 0x350
     s16 pose8VelX;              // 0x352 knock-down fall: pose[8].vx += pose8VelX / 16 (pose[8] takes the left glove), decays 1/16 (named by the pose component it moves, not a world axis; which joint is open)
-    s16 pose8VelZ;              // 0x354 knock-down fall: pose[8].vz -= (pose8VelZ - unk364 / 2) / 16; +0x10 per frame (probably gravity); bounces when pose[8].vz < pose[1].vy - 0x10 (named by the pose component it moves, not a world axis; which joint is open)
+    s16 pose8VelZ;              // 0x354 knock-down fall: pose[8].vz -= (pose8VelZ - pose23VelY / 2) / 16; +0x10 per frame; bounces when pose[8].vz < pose[1].vy - 0x10 (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose8VelY;              // 0x356 knock-down fall: pose[8].vy += pose8VelY / 16, decays 1/16 (named by the pose component it moves, not a world axis; which joint is open)
     s16 unk358;             // 0x358
     s16 pose9VelX;              // 0x35A knock-down fall: the same as pose8VelX for pose[9] (right glove) (named by the pose component it moves, not a world axis; which joint is open)
@@ -142,12 +142,12 @@ typedef struct Boxer {
     s16 pose9VelY;              // 0x35E knock-down fall: the same as pose8VelY for pose[9] (named by the pose component it moves, not a world axis; which joint is open)
     s16 unk360;             // 0x360
     s16 fallAngle;          // 0x362 Boxing_Atan2_80110B90 of the knock-down blow (vx, |vz|); pose[0].vy (root rotation) eases toward it while down, and Boxing_UpdateBoxer_80108468 passes it to Boxing_PoseFromAnim_8010A720 as the angle
-    s16 pose23VelY;                 // 0x364 probably the fall velocity of pose[2].vy / pose[3].vy (+0x20 gravity, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
+    s16 pose23VelY;                 // 0x364 moves pose[2].vy / pose[3].vy during the fall (+0x20 per frame, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
     s16 unk366;             // 0x366
-    s16 blowPose4Z;                 // 0x368 probably a fall twist angle: blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, unk368) >> 4
-    s16 gloveGapSum;            // 0x36A += hypot(stick target - glove offset) >> 12 per glove per frame (damped when the glove is further out than its target), -2 per frame, clamped 0..0x6000, doubled at a knock-down; probably exertion / fatigue
-    s16 gloveGapLevel;          // 0x36C (gloveGapSum - 0x1000) >> 8, doubled-minus-0x10 above 0x10, 0 below; divides the get-up drain and maxHealth regen, picks the KO-win script (0 / > 0 / >= 0x21); probably a fatigue level
-    s16 phase;                  // 0x36E += phaseStep each frame and copied to pose[16].vz; sinTable[(phase >> 2) & 0x3FF] sets the lowHealthFx brightness; probably a pulse/breathing phase
+    s16 blowPose4Z;                 // 0x368 blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, blowPose4Z) >> 4
+    s16 gloveGapSum;            // 0x36A += hypot(stick target - glove offset) >> 12 per glove per frame (damped when the glove is further out than its target), -2 per frame, clamped 0..0x6000, doubled at a knock-down
+    s16 gloveGapLevel;          // 0x36C (gloveGapSum - 0x1000) >> 8, doubled-minus-0x10 above 0x10, 0 below; divides the get-up drain and maxHealth regen, picks the KO-win script (0 / > 0 / >= 0x21)
+    s16 phase;                  // 0x36E += phaseStep each frame and copied to pose[16].vz; sinTable[(phase >> 2) & 0x3FF] sets the lowHealthFx brightness
     s16 phaseStep;              // 0x370 per-frame step of phase: eased to 0x100 when maxHealth < 0x1800 else 0x40; while down to clamp(damageBuildup >> 6, 0x40, 0x100)
     s16 stickSpin[2];       // 0x372 per stick: += |stickAngleVel|, decays 1 / 8; stickSpin[0] + stickSpin[1] speeds the get-up drain of damageBuildup
     s16 stickAngle[2];      // 0x376 per stick (left, right): last frame's Atan2 of the stick pair

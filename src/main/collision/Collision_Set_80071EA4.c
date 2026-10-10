@@ -16,7 +16,7 @@ extern CollisionNode *D_800B21BC_collisionTail;
 
 // Registers a collision node {type, shape, owner} in the active list (head
 // D_800B21B8_collisionHead, tail D_800B21BC_collisionTail). Out of nodes prints the developers' "Collision_set
-// Error %d". 55 callers.
+// Error %d".
 s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner) {
     CollisionNode *node;
     CollisionNode *last;

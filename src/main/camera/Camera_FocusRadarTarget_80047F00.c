@@ -16,7 +16,7 @@ typedef struct Obj {
     s32 px, py, pz;
     VECTOR v30;
     u8 pad40[0x46 - 0x40];
-    s16 height;                         // < 0 raises the focus by 0x180
+    s16 height;                         // < 0 adds 0x180 to the focus y (y grows down, so the focus is lowered)
     u8 pad48[0x60 - 0x48];
     SVECTOR rot;
 } Obj;

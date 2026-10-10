@@ -11,7 +11,9 @@ extern s32 Monkey_IsIdleOrLooking_80033B30(void);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 
-// Updates lampTex from Monkey_LampColour_80039BB0 (lampFlash = 10 on change) and calls Effect_DrawGlow_8006AC50 with colour 0/1/2 and a flash flag at head height (bone D_800F47F0_poseMats[6] + 100, or pos for LOD 3+); from Monkey_Draw.
+// Updates lampClut from Monkey_LampColour_80039BB0 (lampFlash = 10 on change) and calls Effect_DrawGlow_8006AC50 with colour 0/1/2 and a flash flag
+// (lampFlash > 0, action flag bit 3, hit reaction, or idle/looking) at bone D_800F47F0_poseMats[6] (+ (0,100,0) rotated, y + 0xDC) for LOD 0-2,
+// pos with y + 10 for LOD 3, else pos; from Monkey_Draw.
 void Monkey_UpdateLamp_80039C58(void) {
     SVECTOR v;
     s32 r;

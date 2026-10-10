@@ -21,7 +21,7 @@ extern void printf(void *, s32, s32, s32);
 // slot Snd_PlaySE gave it (also kept in the entry's handle; -1 when the bank is
 // not loaded or the play fails, 0 when it was already played this frame). Evidence: the Sound Test
 // (bns.00B800) passes the selected "SE [n]" straight to this and prints the
-// result as "V[n]". Menus call it on every cursor move / confirm / cancel.
+// result as "V[n]".
 s32 Sound_PlaySE_800878D0(s32 id) {
     s16 *tbl;
     SoundEntry *base;

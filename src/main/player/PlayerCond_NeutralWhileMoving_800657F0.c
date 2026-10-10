@@ -3,7 +3,7 @@
 
 extern Player D_800EC2A0_player;
 
-// Player condition 42: left stick neutral while moveX^2 + moveZ^2 > 0x400 (still sliding). Not used by the lists in the player data.
+// Player condition 42: left stick neutral while moveX^2 + moveZ^2 > 0x400. No transition list uses it (RAM dump of the animation sets).
 s32 PlayerCond_NeutralWhileMoving_800657F0(void) {
     s32 ret;
 

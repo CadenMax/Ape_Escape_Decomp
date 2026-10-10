@@ -58,8 +58,9 @@ extern void Matrix_Identity_8004639C(MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 
 // Builds a model's bone matrices for its current animation frame (+0x5C):
-// per-bone rotation (type 1) and translation (type 2) keys, identity where a bone
-// has none; bone 0 is placed at the model position (+0x24) in view space.
+// per-bone rotation (type 1, identity if none), translation (type 2, else the bone's rest
+// offset) and scale (type 3) keys; with flags & 2 also the model-space D_800F47F0_poseMats.
+// bone 0 is placed at the model position (+0x24) in view space.
 void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
     SVECTOR r;
     VECTOR s;

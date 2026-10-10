@@ -5,7 +5,7 @@ extern SoundState D_800BF730_sound;
 extern void Snd_SetSeqVolume_800A2508(s16, s16);
 extern void Snd_SetBankSEVolume_800A2720(s16, s16);
 
-// Sets two volumes, each clamped to 0..0x7F. bgmVol is the BGM volume: the Sound
+// Sets two volumes, each capped at 0x7F; the driver is called only for a changed value. bgmVol is the BGM volume: the Sound
 // Test's "R1 bgm Mute on/off" toggles it between 0 and 0x30 (with seVol 0x7F).
 // seVol is the sound-effect volume: it goes to the effect banks whose handles
 // Sound_LoadBank stores at D_800BF730_sound +0 / +4.

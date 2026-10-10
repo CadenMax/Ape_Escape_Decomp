@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[2];
-    s8 gravity;                         // added to velY every frame of the airborne knockback
+    s8 gravity;                         // added to velY every frame of the airborne knockback (debug kbMode 1 adds zakoCtl value3 instead)
     u8 pad3;
 } Struct800AF410;
 

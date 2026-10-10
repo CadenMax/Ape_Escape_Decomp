@@ -62,7 +62,7 @@ s32 Level_UpdateClearStatus_80097CDC(void) {
     return 0;
 }
 
-// // Fills *out with a level's info record (best time, monkeys caught / to catch / total, Time Attack count, coins, coin total, clear status); -1 if idx >= 0x20, else 0
+// Fills *out with a level's info record (best time, monkeys caught / to catch / total, Time Attack count, coins, coin total, clear status); -1 if idx >= 0x20, else 0
 s32 Level_GetInfo_80097DEC(u32 idx, Info *out) {
     Entry *e;
     s32 i;

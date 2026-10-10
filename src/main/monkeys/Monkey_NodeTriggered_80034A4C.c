@@ -6,7 +6,9 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
 
-// Unused copy of the node-trigger test at the end of Monkey_Think (flag 4 wait, 8 near, 0x8000 far, 0x10000 object state 2).
+// Unreferenced. Node-trigger test: flag 4 with nodeWait 0, flag 8 with targetDist < node param (not in the
+// Monkey_StageKind368OrRoom46 mode), 0x8000 with targetDist >= 0x5DD, 0x10000 with the spawn's zako status 2.
+// Monkey_Think's tail tests only the flag 4 and 8 cases, inline.
 s32 Monkey_NodeTriggered_80034A4C(s16 node) {
     s32 ret;
 

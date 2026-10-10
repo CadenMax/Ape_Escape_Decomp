@@ -18,9 +18,9 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 
-// Of the unk8 models starting at model unkC, rebinds the first gimmickEntries[unkA].unk16 from table unkE. In room
-// 0x14 entry 5 reads CaughtTrigger entry 4, with 3 models from 0x54 (table 0x61): probably the lamps of that room's
-// letter (message 25, the number of monkeys written on the lamp).
+// Of the modelCount models from firstModel, rebinds the first gimmickEntries[watchEntry].unk16 to mesh `mesh`. In room
+// 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game, judge-2026-10-08
+// v-m5-room14-caught); that these are the lamps of that room's letter (message 25) is unverified: the lit look was not judged.
 s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {
     s16 idx;
     s32 count;

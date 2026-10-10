@@ -4,7 +4,7 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern s32 Monkey_SetAction_80033240(s32 a);
 
-// Action 1 with no wait and flags bit19 set: the next look turns toward the target with voice Monkey_LookVoice_80035770. Used after getting up (actions 6/0x40) and by Monkey_Think's node-trigger tail.
+// Action 1 with no wait and flags bit19 set: the next look turns toward the target with voice Monkey_LookVoice_80035770. Used by Monkey_Think when actions 6 and 0x40 end with the monkey not alerted, and by its node-trigger tail.
 void Monkey_StartLookAtTarget_800363C4(void) {
     Monkey *m;
 

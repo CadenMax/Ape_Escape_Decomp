@@ -33,7 +33,7 @@ typedef struct {
     u16 animFrame;                      // 0x5C animation frame, wraps between captureAnims->min and max
     u16 animId;                         // 0x5E index into D_800B4E60_captureAnims (monkey.h animId)
     SVECTOR dir;                        // 0x60 facing direction (first vector of Matrix_FromDirYAxis)
-    SVECTOR up;                         // 0x68 up vector (second vector of Matrix_FromDirYAxis, as Player.up)
+    SVECTOR up;                         // 0x68 Y axis (second vector of Matrix_FromDirYAxis, as Player.yAxis)
 } Main;
 
 typedef struct {

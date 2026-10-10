@@ -28,8 +28,10 @@ extern void Zako_Defeat_80051F3C(Zako *);
 extern void Zako_RunFrameHooks_8005762C(void);
 extern void Zako_DebugDrawAreas_80058974(void);
 
-// Updates every active enemy in D_800E6A20_zako (count in D_800E7890_zakoCtl):
-// animation frame, turning, then its AI (Zako_UpdateAttackLatch_80052BE8 / Zako_UpdateKnockback_80052A44).
+// Runs the generator handler (D_800AF654_zakoGenHandlers[mode]), then for every active enemy in D_800E6A20_zako
+// (count in D_800E7890_zakoCtl): animation frame, turning, Zako_UpdateAttackLatch_80052BE8, knockback
+// (Zako_UpdateKnockback_80052A44), the fell-0x800-below-home defeat, then its AI D_800AF430_zakoHandlers[type]
+// (not during a knockback unless flags bit 21); finally the frame hooks and the debug area draw.
 void Zako_UpdateAll_800511C4(void) {
     Zako *p;
     s32 i;

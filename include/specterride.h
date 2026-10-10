@@ -6,8 +6,7 @@
 
 // A looping sound effect the ride keeps: D_801434C0_rideLoopSE_50AD (SE 0x50AD), D_801434C4_rideLoopSE_50AE
 // (SE 0x50AE) and D_801434C8_boardSE (SE 0xAC). The two 0x50AD/0x50AE loops start when the player
-// boards, run for the whole ride and stop at obstacles and at the end (probably the car's running
-// noise). SpecterLand_RideInit_8013FC00 and Gimmick_RideTripInit_80140AC4 reset those two loops
+// boards, run for the whole ride and stop at obstacles and at the end. SpecterLand_RideInit_8013FC00 and Gimmick_RideTripInit_80140AC4 reset those two loops
 // (handle -1, active 0); boardSE is not reset there.
 typedef struct RideSndLoop {
     s16 handle;             // 0x00 handle from Sound_PlayLoopedAddSlot_80088590 (Sound_PlayLooped_800879B8 for 0xAC); -1 = none

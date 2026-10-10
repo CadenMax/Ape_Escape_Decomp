@@ -19,13 +19,13 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 
-// Gimmick update paired with Gimmick_TouchTurnerInit_80090A88: while the box is touched (contact >= 0) raises the rate by 0x60 (max 0xB4), else lets it fall back; accumulates it into turn (+0x16, capped at turnMax; frozen-ocean's Gimmick_CountLift reads it) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
+// Gimmick update paired with Gimmick_TouchTurnerInit_80090A88: while the box is touched (contact >= 0) raises the rate by 0x60 (max 0xB4), else lets it fall back; accumulates it into turn (+0x16, capped at turnMax; readers include Gimmick_CountRiseUpdate_8008F61C (seen in room 0x15) and the Frozen Ocean and Specter's factory Gimmick_CountMoveUpdate (seen in rooms 0x1D, 0x3B, 0x3C), all in the running game) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
 // It builds turn speed only while something touches its box; when released it keeps turning briefly, then winds
-// count back to 0. Was TouchWheel. In game (room 0x2A, in-game check 2026-10-09) what turns with it is a tall
-// wooden structure that tips from upright to flat; the round spoked object beside it does not move. The room's
-// help letter speaks of a "round handle that looks like a big cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC / 0x2BF71D): that letter (message 72)
-// is room 0x2A's, whose table has one TouchWheel (sub-type 0x39, models 0x2E-0x31). Room 0x08 has two (sub-types
-// 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08).
+// turn back to 0. Was TouchWheel. In game (room 0x2A, in-game check 2026-10-08) what moves as turn rises is a tall
+// wooden structure that tips from upright to flat; the round spoked object beside it does not move. A help letter speaks
+// of a "round handle that looks like a big cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC /
+// 0x2BF71D); that it is room 0x2A's letter (message 72) is unverified. Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
+// the in-game run). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are from room data (unverified).
 s32 Gimmick_TouchTurnerUpdate_80090ADC(Struct90ADC *e) {
     SVECTOR rot;
     RoomObj *obj;

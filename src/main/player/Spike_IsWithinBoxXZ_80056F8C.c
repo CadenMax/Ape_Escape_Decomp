@@ -1,5 +1,5 @@
-//  Name PROVISIONAL -- see Spike_IsWithinBoxXYZ_80056ECC.c for the naming
-// evidence; this function reads the same third-party-labelled globals.
+//  See Spike_IsWithinBoxXYZ_80056ECC.c for the naming evidence; this function reads
+// the same globals (Player.posX / posZ).
 //
 // What the body demonstrably does: the same per-axis box test as
 // Spike_IsWithinBoxXYZ_80056ECC, minus the Y axis -- it compares only

@@ -42,7 +42,7 @@ static __inline__ s32 dist2d(s32 x, s32 y) {
 
 
 // The menu cursor step shipped standalone as func_801182B8 and inlined by
-// func_801168C0 (the game's header declared it inline): advance the frame
+// func_801168C0: advance the frame
 // counter, move the cursor with the pad, clamp it to the table's entry count,
 // draw the cursor and report -1 when a confirm/cancel button fired.
 //

@@ -9,7 +9,7 @@ typedef struct Unk8005815CSub {
     s32 moveX;                          // CollisionShape.moveX (velocity)
     s32 moveY;                          // CollisionShape.moveY
     s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // probably the shape's direction (every writer stores one); include/collision.h keeps it as pad18
+    SVECTOR unk18;                      // set to the shot's dir here; include/collision.h keeps it as pad18
     s16 radius;                         // CollisionShape.radius (radius)
     s16 height;                         // CollisionShape.height (height)
     s16 unk24;
@@ -40,8 +40,11 @@ extern Unk8005815CSub *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Effect_Spawn_80069918(s32, void *);
 
-// Moves the Water Net shot for 16 frames, draws D_800EC1F0_waterNetShotModel and registers a type-8 (capture)
-// collision shape of radius shotTimer << 4.
+// Water Net shot, once per frame (timer = swim.shotTimer, 1 at the start): grows and draws
+// D_800EC1F0_waterNetShotModel (fading after timer 10, blinking from 0x10). While timer < 0x10 (at most 15
+// frames) it moves by dir >> 6; it stops once it leaves the water (area kind 1) or goes below the ground,
+// otherwise it registers a type-8 (capture) collision shape of radius shotTimer << 4 (with cookies, and
+// inputLock != 0xB). Effects 0x14/0x12/0x15 spawn at it while it moves; the timer is cleared after 0x15.
 void WaterNet_ShotUpdate_8007C72C(void) {
     MATRIX mtx;
     MATRIX rotMtx;

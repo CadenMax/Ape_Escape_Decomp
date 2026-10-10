@@ -11,8 +11,8 @@ typedef struct Unk8005815CSub {
     SVECTOR dir;                        // copy of the zako's dir (SVECTOR); Zako_ApplyKnockback_8005242C hands a hitter shape's +0x18 to Matrix_FromDirXZ_80014824 via Zako_StartKnockback
     s16 radius;                         // sphere radius
     s16 height;                         // 0 for a sphere
-    s16 unk24;                          // probably the attack word (as Zako.attack): the parameter named attack (callers pass 1, 0x201, 0x801, 0xB00, 0x800); Collision_UpdateAttack_800780E8 shifts a type-6 shape's +0x24 << 12 into the hit body's contact word
-    s16 flags;                          // CollisionShape.flags (the parameter collFlags; callers pass 0x201-0x204)
+    s16 unk24;                          // CollisionShape.attack (the parameter attack; values passed include 0, 1, 0x201, 0x800, 0x801, 0xB00); Collision_UpdateAttack_800780E8 shifts a type-6 shape's +0x24 << 12 into the hit body's contact word
+    s16 flags;                          // CollisionShape.flags (the parameter collFlags; values passed include 0x100, 0x101, 0x200-0x204)
 } Unk8005815CSub;
 
 extern Unk8005815CSub *Collision_AllocShape_80072280(void);

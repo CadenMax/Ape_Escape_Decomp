@@ -8,7 +8,7 @@ typedef struct {
 
 extern Struct800DF8D0 D_800DF8D0_textPos;
 
-// Sets the pen position for Text_Print_8008DEA8.
+// Sets the pen position (and the line start) that Text_DrawGlyph_8008DAB0 draws at; callers include Text_Print users, the message window and the pause screens.
 void Text_SetPos_8008DE90(s16 x, s16 y) {
     D_800DF8D0_textPos.x = x;
     D_800DF8D0_textPos.lineStartX = x;

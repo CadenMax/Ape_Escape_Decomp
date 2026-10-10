@@ -56,7 +56,7 @@ extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
-// Draws a D_800F50D0_glows glow: a 12x12 lat/long sphere of scale around pos, projected through the GTE,
+// Draws a textured sphere (the D_800F50D0_glows glows, Player_Draw and stage-module bosses / zakos): a 12x12 lat/long sphere of scale around pos, spun about Y with the frame counter and projected through the GTE,
 // then (kind & 0x100 clear) a textured shell of FT4s at its depth and (kind & 0x200) a back-facing
 // shell between two GPU 0xE6 (mask-bit) command packets. kind & 0xFF indexes D_800B1C24_sphereTextures for the texture.
 void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color) {
