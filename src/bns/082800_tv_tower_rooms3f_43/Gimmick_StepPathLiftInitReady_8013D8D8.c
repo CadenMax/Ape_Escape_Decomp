@@ -10,7 +10,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    s16 targetEntry;                    // spawn entry whose state this sets: 5 here (armed); the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
+    s16 targetEntry;                    // spawn entry whose state this sets: 5 here; the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
 } Arg;
 
 extern Game D_800EC410_game;

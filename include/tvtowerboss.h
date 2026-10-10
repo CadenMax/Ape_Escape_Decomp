@@ -164,7 +164,7 @@ typedef struct TVBossDrone {
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing (follows vel)
     u8 pad68[8];
-    TVBossShape *shape;     // 0x70 attack shape from AddAttackShapeFlat (emitter at +0x70; its contact at +0x2C: 6 destroys the drone)
+    TVBossShape *shape;     // 0x70 attack shape from TVTower_AddAttackShapeNoAttack_8013D500 (emitter at +0x70; its contact at +0x2C: 6 destroys the drone)
     SVECTOR cur;            // 0x74 position as shorts (emitter position, lock-on target)
     TVBossAnimRange *anims; // 0x7C written by BindActorModel
     u8 pad80[2];

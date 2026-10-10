@@ -11,7 +11,7 @@ typedef struct Actor {
     s16 watchEntry;                     // spawn entry whose state 1 starts the slide
     s16 duration;                       // slide length in frames
     s16 offsetZ;                        // z distance both objects slide from baseZ
-    s16 rampEnd;                        // end value of the RoomObj.unk2E ramp on both objects (runs from 360 down to it); the Init writes it straight in when already triggered; probably a spin period
+    s16 rampEnd;                        // end value of the RoomObj.unk2E ramp on both objects (runs from 360 down to it); the Init writes it straight in when already triggered; unk2E is a spin period in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
     s16 rampDuration;                   // length in frames of the unk2E ramp (state 2; state 3 when the timer passes it)
     s16 unk12;
     s16 loopSE;                         // handle of loop SE 0x7F while sliding

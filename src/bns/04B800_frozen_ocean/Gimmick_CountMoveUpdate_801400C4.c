@@ -5,17 +5,17 @@
 
 typedef struct Ctrl {
     s16 type;                           // 0x00 SpawnEntry.type
-    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
+    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at threshold, 2 level decays toward the count / 0
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
-    s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
+    s16 holdTimer;                      // frames left holding at threshold (state 1); state 2 when < 0
     s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
     s16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
     s16 holdFrames;                     // frames the platform holds at threshold (loaded into holdTimer)
     s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it)
-    s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; sign not shown)
+    s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
     s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
     s16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; probably the SpinBar entry (Gimmick_SpinBarInit stores model posY in unk8, model in unkC), room data not checked
+    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Gimmick_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here (which entry room 0x1D links is unverified)
 } Ctrl;
 
 extern Game D_800EC410_game;

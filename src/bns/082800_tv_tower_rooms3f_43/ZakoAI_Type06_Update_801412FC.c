@@ -31,7 +31,7 @@ extern void ZakoAI_Type06_Fire_80141214(Zako *);
 extern void ZakoAI_Type06_ResetModel_80141290(Zako *);
 extern void ZakoAI_Type06_CheckHit_8014124C(Zako *);
 
-// ZAKO type 6 (level 22 only): patrols its path; when Spike comes in range it turns to him, flashes between models 6 and 0xC, and fires one Weapon_Spawn shot (SE 0xA0).
+// ZAKO type 6 (level 22 only): follows its path; at each path point it stops, turns toward Spike, sweeps its heading back and forth and turns to the next point (states 2/4/5/6). Only while stopped, if Spike is within searchRadius of its home (SE 0x9E), it turns to him, flashes between models 6 and 0xC for 30 frames and fires one Weapon_Spawn kind-2 shot (SE 0xA0).
 void ZakoAI_Type06_Update_801412FC(Zako *self) {
     Point *p;
     s16 d;

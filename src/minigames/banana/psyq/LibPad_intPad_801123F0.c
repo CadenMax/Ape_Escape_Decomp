@@ -13,7 +13,7 @@ extern s32 D_8011CAF0_padRestPeriod[];
 extern void (*D_80118C00_padFuncNextPort)(s32);
 extern s32 LibPad_padInitSioMode_80112680(s32);
 extern void LibPad_execIntState_80112894(s32);
-// Psy-Q LIBPAD padmain.obj internal, same code as main's LIBPAD_PADMAIN_1AC (0.94 op match): the libpad VSync-time port service.
+// Psy-Q LIBPAD padmain.obj internal, a close variant of main's LIBPAD_PADMAIN_1AC (0.94 op match; 91 vs 100 instructions): the libpad VSync-time port service.
 s32 LibPad_intPad_801123F0(void) {
     s32 *q;
     s32 v;

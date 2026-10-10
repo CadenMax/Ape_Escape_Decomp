@@ -7,7 +7,7 @@ typedef struct Arg801436A8 {
     s16 unk0;
     u16 state;                          // 0x02 SpawnEntry.state
     s16 unk4;
-    s16 timer;                          // outro frame counter
+    s16 timer;                          // frame counter of BossRoomUpdate's state 4 (Game_Transition(0x12) once it passes limit)
     u16 startState;                     // state the gimmick starts in (copied to state); 5 sets entry `index` from 4 to 5 and hides that entry's object
     s16 unkA;
     s16 index;                          // spawn entry BossRoomUpdate sets from state 4 to 5 (SE 0xB3) once `ready` is set; Init does the same and hides its object when starting in state 5 or in Time Attack (game mode 0x13)

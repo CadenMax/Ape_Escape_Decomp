@@ -8,7 +8,7 @@ typedef struct Actor {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 watchEntry;                     // spawn entry whose nonzero state starts the ease
-    s16 easeTarget;                     // value both room objects' unk2A are eased to over 30 frames (probably their spin period: roomobj.h unk2A for spin shapes)
+    s16 easeTarget;                     // value both room objects' unk2A are eased to over 30 frames: their spin period (roomobj.h unk2A for spin shapes; seen in the running game, the spin phase wraps at the new value after the ease)
     s16 unkC;
     s16 unkE;
     s16 unk10;

@@ -11,7 +11,7 @@ typedef struct Actor {
     s16 unkA;
     s32 unkC;
     s32 unk10;
-    s16 unk14;                          // probably a saved 'already shown' state: nonzero starts in state 2 (done); Gimmick_SaveState_8005B150 keeps saved states in unk14 for several types
+    s16 unk14;                          // nonzero starts in state 2 (done); what sets it is unverified (this is type 7 in room 0x41's table, and Gimmick_SaveState_8005B150 saves type 7's state in unkA, not unk14)
     s16 unk16;
 } Actor;
 

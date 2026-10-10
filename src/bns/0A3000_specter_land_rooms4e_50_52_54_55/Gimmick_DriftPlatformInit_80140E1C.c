@@ -13,7 +13,7 @@ typedef struct WorkArg {
     s16 unkE;
     s16 endX;                           // x at which the drift restarts: the bounce object's baseX
     s16 unk12;
-    u16 moveZ;                          // state 0: z offset reached at endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
+    u16 moveZ;                          // state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
 } WorkArg;
 
 extern Game D_800EC410_game;

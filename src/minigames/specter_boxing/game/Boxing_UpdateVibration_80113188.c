@@ -3,7 +3,7 @@
 
 typedef struct Vib {
     u8 pad0[2];
-    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &unk2, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_80135E38_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
+    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &smallMotor, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_80135E38_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
     u8 largeMotor;                      // actuator byte 1 (DualShock; PadSetActAlign table 00 01 FF..): D_80135E3C_vibLevel, which D_80135E40_vibLargeTimer raises to timer + 0x80 (max 0xFF)
     u8 pad4[4];
 } Vib;

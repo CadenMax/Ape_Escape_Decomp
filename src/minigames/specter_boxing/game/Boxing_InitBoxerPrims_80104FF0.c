@@ -27,7 +27,7 @@ extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 #define setlen(p, l) ((p)->len = (l))
 #define setcode(p, c) ((p)->code = (c))
 
-// also resets flags, health/maxHealth, hitsTaken, knockdowns and the anim
+// also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altHeadIndex
 void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
     s16 i;
     s16 j;

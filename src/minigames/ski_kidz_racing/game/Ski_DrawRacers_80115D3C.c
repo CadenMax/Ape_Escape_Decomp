@@ -40,9 +40,9 @@ extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
 extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);
 extern void AddPrim(u8 *, void *);
 
-// Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 of a race with a course map,
-// places each racer's map dot (red for player 1, green for the others). PCSX-Redux: Ski_RaceLoop calls it once per
-// update, and it calls Ski_DrawRacer five times.
+// Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 when raceFlags & 0x140 (a race, or a replay with the HUD shown),
+// places each racer's map dot (red for player 1, green for the others). Ski_RaceLoop calls it once per view (views 0
+// and 1 in split screen), and it calls Ski_DrawRacer once for each of the racerCount racers.
 void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
     s16 i;
     s16 id;

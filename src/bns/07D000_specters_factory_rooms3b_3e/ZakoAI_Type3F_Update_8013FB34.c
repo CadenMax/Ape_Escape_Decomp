@@ -52,7 +52,7 @@ extern void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *);
 extern void ZakoAI_Type3F_DamageFX_8013F3A4(Zako *);
 extern void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *);
 
-// ZAKO type 0x3F (level 21, rooms 0x3B-0x3E): 20 life, hurt only from behind; dashes (SE 0xA8), grabs Spike (kind 0xB00) and throws him, jumps on jets (loop SE 0x7065) and stomps (SE 0x95), fires shell pairs; dies in 6 debris pieces.
+// ZAKO type 0x3F (level 21, rooms 0x3B-0x3E): 20 life, hurt only from behind; dashes (SE 0xA8), grabs Spike (attack 0xB00) and carries him toward home (throw unverified), jumps on jets (loop SE 0x7065) and stomps (SE 0x95), fires shell pairs; dies in 6 debris pieces.
 void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     s32 t;
     s32 y;

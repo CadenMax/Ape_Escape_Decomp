@@ -8,10 +8,10 @@ typedef struct Ctrl {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 riderLatch;                     // set 1 when a trip starts, and a trip starts only while it is 0; cleared when the player stands on no room object; at the end of a trip set to whether he stands on it
     s16 endSE;                          // SE id played at the room object when a trip ends (-1 = none)
-    s16 linked;                         // spawn entry started with the lift (-1 = none): Gimmick_StartLinked(linked, 1 or 3)
+    s16 linked;                         // spawn entry started with the platform (-1 = none): Gimmick_StartLinked(linked, 1 or 3)
     s16 steps;                          // the outward trip ends when the room object's path step counter (unk32) reaches steps * 2 + 1
     s16 unk0E; // 0x0E
-    s16 carryEntry;                     // spawn entry moved along with the lift (-1 = none), via Gimmick_CarryLinked
+    s16 carryEntry;                     // spawn entry moved along with the platform (-1 = none), via Gimmick_CarryLinked
     s16 prevX;                          // the room object's position at the last carry step (CarryLinked's prevPos)
     s16 prevY;                          // see prevX
     s16 prevZ;                          // see prevX
@@ -28,7 +28,7 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Sound_StopSE_80088144(s32, void *);
 extern void Sound_SetSEPosVolume_80087C0C(s32, void *, s32, RoomObj *);
 
-// Two-way path platform: each new step by Spike (D_800EC2F8_playerFloorObj = player.unk58) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
+// Two-way path platform: each new step by Spike (D_800EC2F8_playerFloorObj = player.floorObj) sends it to the other end (state 0 -> 1 -> 2 -> 3 -> 0).
 s32 Gimmick_RidePlatformUpdate_80141494(Ctrl *e) {
     s16 idx;
     RoomObj *obj;

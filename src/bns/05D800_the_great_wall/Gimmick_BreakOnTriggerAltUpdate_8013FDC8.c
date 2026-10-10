@@ -18,7 +18,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32, Actor *);
 extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
 extern void Camera_Shake_80048A20(s32);
 
-// Not in any handler table or call: when spawn entry unkC reaches state 1 it hides its object's model, sets flags 0x8000, Pad_Vibrate, Effect_Break_8006AAC0(variant 1) debris and Camera_Shake(0) -- the same break as Gimmick_BreakOnTriggerUpdate_801412C4.
+// Not in any handler table or call: when the spawn entry in its +0xC field (watchEntry) reaches state 1 it sets its object's flags 0x8000, sets its own state to 2 and calls Pad_Vibrate, and if the object has a model hides it, spawns Effect_Break_8006AAC0(variant 1) debris and calls Camera_Shake(0). Gimmick_BreakOnTriggerUpdate_801412C4 is the same break except that it reads the watched entry from +8, sets state 1 and shakes the camera even without a model.
 s32 Gimmick_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
     RoomObj *obj;
     SpawnEntry *entry;

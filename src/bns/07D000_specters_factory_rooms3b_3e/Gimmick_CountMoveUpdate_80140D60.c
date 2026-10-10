@@ -5,13 +5,13 @@
 
 typedef struct Ctl {
     s16 type;                           // 0x00 SpawnEntry.type
-    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at the top, 2 sink
+    s16 state;                          // 0x02 SpawnEntry.state: 0 follow the count, 1 hold at threshold, 2 decay by decayStep
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
-    s16 holdTimer;                      // frames left at the top level (state 1); state 2 when < 0
+    s16 holdTimer;                      // hold countdown at the threshold level (state 1); state 2 when < 0
     s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
     s16 threshold;                      // count at which the level stops (clamped to it) and holds for holdFrames; Init writes it into the watched entry's unk6
-    s16 holdFrames;                     // frames the platform holds at threshold (loaded into holdTimer)
-    s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it, :47)
+    s16 holdFrames;                     // hold length, loaded into holdTimer when the level reaches threshold
+    s16 decayStep;                      // amount level drops per frame in state 2 (and on the frame the count falls below level in state 0, :47)
     s16 levelStepY;                     // y offset per level: y = baseY + levelStepY * level (added to y, which grows down; sign not shown)
     s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest); y = baseY + levelStepY * level
     s16 unk14;
@@ -25,7 +25,7 @@ extern s32 Sound_SetSEPosVolume_80087C0C(s32, s32, s32, RoomObj *);
 extern s32 Sound_StopSE_80088144(s32, s32);
 extern RoomModel *D_800B4E24_roomModels;
 
-// A platform whose height (up or down, by the sign of levelStepY) follows another entry's count: y = baseY + levelStepY * level, level capped at threshold, held holdFrames frames, then decays by decayStep per frame.
+// A platform whose height (up or down, by the sign of levelStepY) follows another entry's count: y = baseY + levelStepY * level, level capped at threshold and held there until holdTimer (from holdFrames) runs below 0, then lowered by decayStep per frame until it meets the count again (or 0); loops SE 0x7F while level > 0.
 s32 Gimmick_CountMoveUpdate_80140D60(Ctl *e) {
     RoomObj *obj;
     SpawnEntry *pb;

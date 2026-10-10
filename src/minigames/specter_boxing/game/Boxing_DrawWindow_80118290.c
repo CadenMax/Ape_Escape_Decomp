@@ -27,7 +27,7 @@ extern void Boxing_PlaySE_80112038(s32);
 extern void Boxing_DrawMenu_801154EC(u16 *, s32, Rect *);
 extern void Boxing_PrintText_80104BA4(Txt *);
 
-// Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the main OT. Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
+// Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0x38). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(Rect *r) {
     Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0x38, 0xF);
 }

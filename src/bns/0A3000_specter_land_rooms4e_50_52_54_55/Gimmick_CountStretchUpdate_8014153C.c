@@ -23,7 +23,7 @@ typedef struct Ctl {
     s16 scaleMax;                       // largest z scale; reaching it starts the hold
     s16 scaleMin;                       // smallest (rest) z scale
     s16 shrinkStep;                     // subtracted from the scale per frame in state 2
-    s16 holdFrames;                     // hold length loaded on reaching scaleMax from state 0
+    s16 holdFrames;                     // loaded into timer on reaching scaleMax from state 0; the hold (state 1) lasts holdFrames + 1 frames
     s16 scaleZ;                         // current z scale
     s16 baseSizeZ;                      // the object's sizeZ at scale 1
     s16 loopSE;                         // handle of loop SE 0x7F, -1 = none

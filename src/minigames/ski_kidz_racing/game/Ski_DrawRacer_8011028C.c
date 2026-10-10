@@ -5,14 +5,14 @@ typedef struct {
     s32 x;                              // racer x
     s32 z;                              // racer z
     s32 y;                              // racer y << 2
-    s32 unkC;                           // probably the terrain height under the racer (<< 2)
-    s32 unk10;                          // probably the sprung body offset: racer unk38 - y
+    s32 unkC;                           // terrain height under the racer (<< 2), bilinear from the height map (Ski_UpdateRacer_80112690)
+    s32 unk10;                          // racer ySpring - y (the spring-follower offset)
     u16 heading;                        // racer heading >> 8
     s16 unk16;
     s16 angleSmooth0;                   // racer angleSmooth0 (wrapped to +-0x200)
     s16 angleSmooth1;                   // racer angleSmooth1 (wrapped to +-0x200)
     s16 angleAvg;                       // (angle0 + angle1) / 2
-    u16 push0;                          // racer push0 scaled by 1 + (unk30 & 0x7FFF) / 512 while unk30 & 0x8000, then + itself >> 4 or >> 2 under a $fp flag
+    u16 push0;                          // racer push0 scaled by 1 + (pushBoost & 0x7FFF) / 512 while pushBoost & 0x8000; in split screen, a racer not in first place adds itself >> 4 (boost) or >> 2 (no boost)
     u16 push1;                          // racer push1, scaled the same way
     u8 pad22[2];
     s16 unk24;

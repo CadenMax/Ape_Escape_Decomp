@@ -16,7 +16,7 @@ typedef struct {
     s16 speedCentre;                    // return x speed after a centre hit
     s16 endX;                           // x at which the drift restarts (the bounce object's baseX, Init)
     s16 pad12;
-    s16 moveZ;                          // state 0: z offset reached at endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
+    s16 moveZ;                          // state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
     s16 moveX;                          // x step per frame in state 2 (the SpawnEntry.unk16 slot)
 } Ctrl;
 

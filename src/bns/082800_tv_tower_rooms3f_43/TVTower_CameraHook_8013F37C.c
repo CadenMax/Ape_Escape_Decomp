@@ -28,7 +28,7 @@ extern void Camera_GetAimPoint_8004B914(s32, s32, LocalVec *);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 
-// Stage camera motion hook (D_800AF220_camMotionHooks entry 9 = 0x8013F37C): at = midpoint of Spike and the camera aim point, 0x190 above Spike; eye 0x800 to Spike's +x, another 0x190 up.
+// Stage camera motion hook (D_800AF220_camMotionHooks entry 9 = 0x8013F37C): at = midpoint of Spike and the camera aim point in x/z, 0x190 above Spike; eye 0x800 to Spike's +x, 3/4 of the way from Spike to the aim point in z, another 0x190 up.
 void TVTower_CameraHook_8013F37C(s32 cam) {
     ScratchPad *sp;
     LocalVec vec;

@@ -1,7 +1,7 @@
 #include "ctx.h"
 typedef struct {
     s32 idTable; s32 actInfo; s32 combInfo; u8 padC[8]; s32 sendFunc; s32 recvFunc; // command-sequence receive step
-    u8 pad1C[0x46 - 0x1C]; u8 step; u8 pad47[2]; u8 state; // PadState* value returned by PadGetState
+    u8 pad1C[0x46 - 0x1C]; u8 step; u8 pad47[2]; u8 state; // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 pad4A[0x5D - 0x4A]; u8 actAlign[6]; // actuator alignment table, 6 bytes, 0xFF = unused
     u8 pad63[0xE3 - 0x63]; u8 idCount; u8 curExOffs; u8 padE5; u16 curExId; u8 padE8; u8 actCount; u8 combCount; // combination entries (PadInfoComb with a < 0)
 } P;

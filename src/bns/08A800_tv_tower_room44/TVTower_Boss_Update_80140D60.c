@@ -73,7 +73,7 @@ extern void TVTower_Boss_UpdateGroundWaves_8013EE1C(TVBossActor *);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Room 0x44 stage actor: a flying boss with 6 hp. It takes off, orbits, launches missiles, drones or ground waves, dives at Spike and drops a bomb at the bottom of the dive (y -0x1258), then retreats and lands. Its death sets D_800E6A7E_zako0Status = 1, which the room gimmick turns into the ending cutscene and a stage clear.
+// Room 0x44 stage actor: a flying boss with 6 hp. While landed (state 2) it charges twice, each charge launching drones or ground waves at random; then it takes off and orbits, firing missiles or diving at Spike and dropping a bomb at the bottom of the dive (y -0x1258), then retreats to the far end and lands. Its death sets D_800E6A7E_zako0Status = 1, which the room gimmick turns into cutscene 1 and Game_Transition(0x12) (stage clear).
 void TVTower_Boss_Update_80140D60(void) {
     SVECTOR v18;
     SVECTOR v20;

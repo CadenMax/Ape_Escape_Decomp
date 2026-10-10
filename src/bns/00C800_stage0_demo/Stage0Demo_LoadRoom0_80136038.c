@@ -25,7 +25,7 @@ extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 
 // Unused (no caller). Starts loading room 0's file list (Load_StartTable(1, 0)) and presents frames until
-// Load_Poll < 0, then clears game.room. Probably the unfinished loader behind the "STAGE0 Demo" screen.
+// Load_Poll < 0, then clears game.room.
 s32 Stage0Demo_LoadRoom0_80136038(void) {
     Unk8 rect;
     s32 idx;

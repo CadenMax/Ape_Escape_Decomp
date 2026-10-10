@@ -27,8 +27,10 @@ extern void SetTransMatrix(MATRIX *);
 extern void RoomModel_ProjectTurned_800162B4(u8 *, u8 *);
 extern void RoomModel_Draw_80017F1C(u32 *, u8 *, u8 *, s32);
 
-// Scrolling ground: 16x16 grass tiles moving towards the camera, plus the sky
-// sprite at the back of the ordering table.
+// Scrolling ground: a 16x16 grid of the ground model in the y=0 plane, every
+// tile's z moved by 0x40 per frame (wrapping at 0x400), plus one 384x128 sprite
+// (the sky, unverified) at the back of the ordering table whose y follows the
+// view matrix and whose u scrolls with the frame counter.
 void Title_DrawBackground_8013654C(void) {
     SVECTOR *v;
     ModeSprite *p;

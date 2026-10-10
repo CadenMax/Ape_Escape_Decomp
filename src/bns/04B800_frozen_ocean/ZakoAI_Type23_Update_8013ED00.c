@@ -17,7 +17,7 @@ extern void memset(void *, s32, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
-// A falling hazard: its shadow grows for 50 frames, then it drops to the ground and breaks into chunks. It decrements the generator's live count, so a generator spawns it.
+// A falling hazard: its shadow grows for 50 frames, then it drops to the ground and breaks into chunks. On breaking it decrements the generator's live count (D_800E7860_zakoGen.live).
 void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
     SVECTOR b;
     SVECTOR a;

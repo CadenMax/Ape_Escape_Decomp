@@ -8,7 +8,7 @@ typedef struct Pad {
     u8 pad40[0x46 - 0x40];
     u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 pad47[2];
-    u8 state;                           // PadState* value returned by PadGetState
+    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 failCount;                       // consecutive failed exchanges
     u8 pad4B;
     s32 failTotal;                      // failed exchanges ever (PadInfoMode 100)

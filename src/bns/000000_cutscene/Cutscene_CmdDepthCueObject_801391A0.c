@@ -9,7 +9,7 @@ typedef struct Ent {
     SubA *model;                        // model header (colour count at +8)
     s32 *colours;                       // the CVECTOR colours drawn; DpqColor writes the cued colours here
     u8 pad8[0x10];
-    s32 *srcColours;                    // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(unk18 -> unk4)); Cutscene_BindModel/BindRoomModel point it at the same colours as unk4, and Cutscene_LoadObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) a private copy
+    s32 *srcColours;                    // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(srcColours -> colours)); Cutscene_BindModel/BindRoomModel set it equal to colours, and Cutscene_BindObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) private colours and srcColours buffers
 } Ent;
 
 typedef struct Arg0 {

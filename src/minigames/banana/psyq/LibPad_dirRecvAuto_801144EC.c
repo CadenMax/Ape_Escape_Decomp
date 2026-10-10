@@ -17,7 +17,7 @@ typedef struct Pad {
     u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 entryIndex;                      // index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
     u8 pad48;
-    u8 state;                           // PadState* value returned by PadGetState
+    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 failCount;                       // consecutive failed exchanges
     u8 pad4B[0x50 - 0x4B];
     u8 unk50;
@@ -29,7 +29,7 @@ extern void (*D_80118C04_padFuncClrInfo)(Pad *);
 extern s32 LibPad_dirChkEngCmd_8011482C(Pad *);
 extern s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *);
 
-// Psy-Q LIBPAD padseqd.obj internal, same code as main's LIBPAD_PADSEQD_144 (0.78 op match): direct-mode sequence step.
+// Psy-Q LIBPAD padseqd.obj internal, a variant of main's LIBPAD_PADSEQD_144 (0.78 op match, not the same code): direct-mode sequence step.
 void LibPad_dirRecvAuto_801144EC(Pad *p) {
     s32 old;
     s32 i;

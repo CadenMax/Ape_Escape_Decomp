@@ -10,7 +10,7 @@ typedef struct Col {
 typedef struct Hdr {
     u8 pad0[4];
     s16 nodesOfs;                       // halfword offset of the course node table
-    u16 unk6;                           // probably the count of the table at unk4 (stored to the never-read D_801404A4)
+    u16 unk6;                           // stored to D_801404A4; a racer that has run all laps gets cpuNode = it - 2 (Ski_CpuSetTargets_8010CD7C)
     s16 gatesOfs;                       // halfword offset of the gate table (12-byte gate lines; byte +0xA = camera point index)
     u16 gateCount;
     s16 camPointsOfs;                   // halfword offset of the camera points

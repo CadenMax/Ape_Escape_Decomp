@@ -34,7 +34,7 @@ extern s32 CdFlush_8010DED8(void);
 extern s32 CdMode_8010DE40(void);
 extern s32 CdPosToInt_8010E540(s32);
 
-// Psy-Q LIBCD cdread.obj internal, same code as main's LIBCD_CDREAD_378 (0.95 op match): the read (re)start routine; prints 'CdRead: Shell open...' and 'CdRead: retry...'.
+// Psy-Q LIBCD cdread.obj internal, a close variant of main's LIBCD_CDREAD_378 (0.95 op match, 124 vs 122 instructions): the read (re)start routine; prints 'CdRead: Shell open...' and 'CdRead: retry...'.
 s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
     u8 buf[8];
     u8 m;

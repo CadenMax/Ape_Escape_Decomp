@@ -16,7 +16,7 @@ typedef struct Shot {
     s16 vz;                             // 0x0A
     u16 timer;                          // 0x0C frames alive; 0 = free
     s16 owner;                          // 0x0E slot of the firing zako (D_800E6A20_zako index)
-    s16 gravity;                        // 0x10 added to vy every frame: 0 aimed straight at Spike, 1 lob at long range, 2 fixed lob (not aimed)
+    s16 gravity;                        // 0x10 added to vy every frame: 0 aimed straight at Spike, 1 lob at long range (> 0x400), 2 lob along the heading, vy from Spike's distance (aimed 0; FirePair, the only caller here, always passes 1)
     s16 mayDropItem;                    // nonzero: when the shot hits the ground, EndShot drops item 1 with a 1 in 2 chance (FireShot's last argument; FirePair passes 1 for the side +0xC8 shot, 0 for -0xC8)
 } Shot;
 

@@ -3,11 +3,11 @@ typedef struct { u8 b[5]; } Mode;
 typedef struct { u8 n; u8 pad[3]; u8 *data; } Act;
 typedef struct {
     u16 *idTable; Mode *actInfo; Act *combInfo; u8 padC[0x3C - 0xC]; u8 *rxRaw; // raw received bytes (D_8011CB10_rxrawdata[port])
-    u8 pad40[0x46 - 0x40]; u8 step; u8 entryIndex; u8 combBytesLeft; u8 state; // PadState* value returned by PadGetState
+    u8 pad40[0x46 - 0x40]; u8 step; u8 entryIndex; u8 combBytesLeft; u8 state; // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 pad4A[0xE3 - 0x4A]; u8 idCount; u8 padE4[0xE9 - 0xE4]; u8 actCount; u8 combCount; // combination entries (PadInfoComb with a < 0)
 } Port;
 extern u8 *D_8011CB00_actDataCursor[];
-// Psy-Q LIBPAD padcmd.obj, main's LIBPAD_PADCMD_4C4 slot (after PADCMD_41C, before _padLoadActInfo/_padSetActAlign): command-sequence step.
+// Psy-Q LIBPAD padcmd.obj, main's LIBPAD_PADCMD_4C4 slot (after PADCMD_41C, before _padSetActAlign): command-sequence step.
 s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
     Mode *m;
     Act *a;

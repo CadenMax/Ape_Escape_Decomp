@@ -7,7 +7,7 @@ typedef struct UnkEntry {
     u8 unk3;
 } UnkEntry;
 
-// Walks a prim list (byte 1 = words per prim) until the running word total reaches words and returns that total; Cutscene_LoadObjects uses it for copies of type-2 objects.
+// Walks a prim list (byte 1 = words per prim) until the running word total reaches words and returns that total; Cutscene_BindObjects_8013998C uses it for copies of type-2 objects and passes this word total to Cutscene_SetPrimFlags_8013B940 as the prim count.
 u32 Cutscene_PrimListSpan_80139FEC(UnkEntry *list, u32 words) {
     UnkEntry *p;
     u32 total;

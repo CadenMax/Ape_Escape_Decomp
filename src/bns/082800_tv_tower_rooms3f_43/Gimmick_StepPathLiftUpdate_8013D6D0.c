@@ -10,7 +10,7 @@ typedef struct Ctrl {
     s16 steppedOn;                      // 1 once the player has stood on it (playerFloorObj == the room object); cleared when he stands on no room object; a run starts only from 0
     s16 unk8;
     s16 unkA;
-    s16 endStep;                        // the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C at the halfway step)
+    s16 endStep;                        // the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C when the run starts, at the halfway step and when it stops)
     s16 targetEntry;                    // spawn entry whose state this sets: 2 when a run starts (its room object's model is shown), 5 when it ends
 } Ctrl;
 

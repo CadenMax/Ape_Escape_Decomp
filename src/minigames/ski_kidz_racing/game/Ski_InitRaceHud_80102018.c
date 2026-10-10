@@ -1,4 +1,4 @@
-// Initializes MINI1 drawing primitives and the associated display state.
+// Sets up the race HUD: the course map sprite and dots, rank sprites, the three time labels, the racer icons, and resets the lap count, lap times, flash timers and message queue.
 #include "ctx.h"
 #include "skiracer.h"
 

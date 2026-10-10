@@ -12,7 +12,7 @@ typedef struct {
     short threshold;                    // count that opens it
     unsigned char padE[4];
     short field12;
-    short field14;                      // probably the saved state (non-zero = already open, state 2); include/roomobj.h:101 says Gimmick_SaveState keeps saved states in unk14 for some types
+    short field14;                      // non-zero starts it in state 2 (already open); Gimmick_SaveState_8005B150 writes a saved state into unk14 for types 10, 39, 41, 42, 45-48, but this entry's type comes from room data (unverified)
     short field16;
 } Task;
 

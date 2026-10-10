@@ -15,7 +15,7 @@ typedef struct Anim {
 extern Game D_800EC410_game;
 extern s16 D_800AFB00_slideZFlag;
 
-// D_800AFB00_slideZFlag (cleared by Gimmicks_ClearSavedStates) carries this across rooms: Gimmick_HideOnFlagInit (room 0x2D) and Gimmick_SpinOnFlagInit (room 0x2E) read it.
+// D_800AFB00_slideZFlag (cleared by Gimmicks_ClearSavedStates, and by Gimmick_HideOnFlagInit when room 0x2D is entered by entrance 0) carries this across rooms: Gimmick_HideOnFlagInit (room 0x2D) and Gimmick_SpinOnFlagInit (room 0x2E) read it.
 s32 Gimmick_SlideZUpdate_80143068(Anim *self) {
     RoomObj *obj;
     SpawnEntry *trigger;

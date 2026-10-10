@@ -4,7 +4,7 @@
     "0x800A3740": "crt0 entry: clears BSS with an `addi`/`$at` loop, sets $sp/$gp/$fp, jumps to func_8005BDE0"
   },
   "mini3": {
-    "0x801075F4": "crt0 entry: clears BSS with a raw `$at` compare loop, loads $gp, jumps into func_80100DB8's body"
+    "0x801075F4": "crt0 entry: clears BSS with a raw `$at` compare loop, loads $gp, jumps to the start of main() (0x80100DB8)"
   },
   "bns.007000": {
     "0x80136920": "C around an inline COP0 block: mfc0 $3 (BPC) keys an `addi` loop that XOR-decodes 0x200 words at D_80136B70",

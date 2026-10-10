@@ -11,7 +11,7 @@ typedef struct Thing {
     s32 posY;                           // position
     s32 posZ;                           // position
     char pad30[0x5C - 0x30];
-    u16 animFrame;                      // animation frame, cycled 0-3 (4-0x11 in state 5)
+    u16 animFrame;                      // animation frame, cycled 0-3 (4-0x12 in state 5)
     u16 unk5E;
     Blk8 dir;                           // facing (the zako's)
     char pad68[0x80 - 0x68];

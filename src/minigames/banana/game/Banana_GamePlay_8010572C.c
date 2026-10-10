@@ -26,7 +26,7 @@ typedef struct {
     u8 match1;                          // "RIGHT MOVE / POS" in the debug overlay (Banana_GameDrawDebug_80106298)
     u8 pad5E5;
     s16 sum;                            // "SUM" in the debug overlay (Banana_GameDrawDebug_80106298)
-    s16 pointLast;                      // "POINTLAST" in the debug overlay (Banana_GameDrawDebug_80106298)
+    s16 pointLast;                      // "POINT LAST" in the debug overlay (Banana_GameDrawDebug_80106298)
     u8 level;                           // "LEVEL" in the debug overlay (Banana_GameDrawDebug_80106298)
     s8 phase;                           // "PHASE" in the debug overlay (Banana_GameDrawDebug_80106298)
     DanceStep *pattern;                  // current dance pattern (array of 8-byte steps)

@@ -17,7 +17,7 @@ extern void SpecterLand_BossSeekersInit_8013E14C(void);
 extern void SpecterLand_BossFlungDriverInit_8013EC5C(void);
 extern void SpecterLand_BossDebrisClear_8013D8BC(void);
 extern void SpecterLand_BossLoopSEReset_8013DF28(void);
-// Room 0x46 stage-actor init: skipped (D_800AF920_stageActorOff = 1) once Save_ProgressByte(8) == 5; the fight itself starts from Gimmick_BossGateUpdate after cutscene 7.
+// Room 0x46 stage-actor init: skipped (D_800AF920_stageActorOff = 1) once Save_ProgressByte(8) == 5; the boss stays dormant until Gimmick_BossGateUpdate calls SpecterLand_BossStartFight (after cutscene 7, or at once from gate state 2).
 void SpecterLand_BossInit_8013DF90(void) {
     s32 i;
     B1BossBody *p;

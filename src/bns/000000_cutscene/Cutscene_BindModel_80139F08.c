@@ -7,7 +7,7 @@ typedef struct Unk80139F08 {
     s32 bones;                          // bone records (Model_Bind_80015AE0)
     s32 verts;                          // vertex array (Model_Bind_80015AE0)
     s32 boneMats;                       // bone matrices (Model_Bind_80015AE0)
-    s32 srcColours;                     // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(unk18 -> unk4)); Cutscene_BindModel/BindRoomModel point it at the same colours as unk4, and Cutscene_LoadObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) a private copy
+    s32 srcColours;                     // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(srcColours -> colours)); Cutscene_BindModel/BindRoomModel set it equal to colours, and Cutscene_BindObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) private colours and srcColours buffers
 } Unk80139F08;
 
 extern void Model_Bind_80015AE0(void);

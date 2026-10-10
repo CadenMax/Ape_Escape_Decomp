@@ -3,7 +3,7 @@
 typedef struct {
     u8 x;                               // x offset of the nameplate glyph
     u8 pad1[3];
-    union { s16 h; u8 b; } e;           // union {term, w/h}: 0x202 ends a line, else byte 0 = w
+    union { s16 h; u8 b; } e;           // union {term, w/h}: 0x202 ends one name's glyph run, else byte 0 = w
     s16 unk6;
 } E;
 

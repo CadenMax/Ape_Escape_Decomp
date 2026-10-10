@@ -14,7 +14,7 @@ extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_BossStartFight_8013EEB8(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 
-// Shows its object and plays cutscene 7 when Spike enters the arena (x >= -0x1BF), starts the boss, and hides it with cutscene 8 when the boss dies (D_800E6A7E_zako0Status == 1).
+// Shows its object and plays cutscene 7 when Spike reaches x >= -0x1BF, then starts the boss when the cutscene ends (state 2 does the same without the cutscene); hides the object, calls Sound_StopAndUnload(2) and plays cutscene 8 when the boss sets D_800E6A7E_zako0Status = 1 (end of its death sequence).
 s32 Gimmick_BossGateUpdate_8013D06C(SpawnEntry *e) {
     RoomObj *obj;
 

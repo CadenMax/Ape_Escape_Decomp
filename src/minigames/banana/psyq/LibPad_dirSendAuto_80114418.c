@@ -5,7 +5,7 @@ typedef struct Port {
 } Port;
 extern void LibPad_padCmdParaMode_801136F0(Port *, s32);
 extern void LibPad_padSendAtLoadInfo_80112E60(Port *);
-// Psy-Q LIBPAD padseqd.obj, main's LIBPAD_PADSEQD_34 slot (after _padInitDirSeq): direct-mode sequence step. Name from the v4.3 LIBPAD symbols by slot: the offset matches but this build's code is only ~51% similar and 0xD4 bytes against 0x100, so this library version differs.
+// Psy-Q LIBPAD padseqd.obj, main's LIBPAD_PADSEQD_34 slot (after _padInitDirSeq): direct-mode sequence step. Name from the v4.3 LIBPAD symbols by slot: the offset matches but this build's code is 0xD4 bytes against 0x110 with a 0.66 op match, so this library version differs.
 s32 LibPad_dirSendAuto_80114418(Port *p) {
     if (*p->rxRaw == 0xF3 && p->curId == 0) {
         LibPad_padCmdParaMode_801136F0(p, 0);

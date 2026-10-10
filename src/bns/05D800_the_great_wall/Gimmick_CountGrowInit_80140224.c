@@ -8,7 +8,7 @@ typedef struct {
     short roomObj;                      // 0x04 SpawnEntry.roomObj
     short holdTimer;                    // hold countdown (state 1), zeroed at init
     short watchEntry;                   // spawn entry whose count drives the growth
-    short threshold;                    // count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6 (a TouchWheel's turnMax count cap, probably the watched type)
+    short threshold;                    // count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6, the slot Gimmick_TouchTurnerUpdate_80090ADC uses as its turn cap (turnMax); room 0x2B's table has a TouchTurner, but that it is the watched entry is unverified
     unsigned char padC[6];
     short scale;                        // current scale value passed to GreatWall_CountGrowApply
     short loopSE;                       // Sound_PlayLooped handle for SE 0x7F, -1 = none

@@ -3,7 +3,7 @@
 typedef struct {
     u8 pad0[2];
     u8 motor0;                          // 0 / 1 from D_80139B38_rumblePatterns; PadSetAct byte [0] on a PadStateStable pad (options 0x100), [1] on a FindCTP1 pad (0x200)
-    u8 motor1;                          // 0, or a level 0x40..0xC0 from D_801404F4_rumbleLarge on a PadStateStable pad (options 0x100); 0 on a FindCTP1 pad (0x200)
+    u8 motor1;                          // 0, or a level 0x60..0xC0 from D_801404F4_rumbleLarge on a PadStateStable pad (options 0x100); 0 on a FindCTP1 pad (0x200)
     u8 pad4[4];
 } Ch;
 

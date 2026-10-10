@@ -9,7 +9,7 @@ typedef struct Actor {
     s16 stepLatch;                      // 1 after the lift started until Spike's floor object goes < 0; blocks restarting while he stays on
     s16 loopSE;                         // handle of loop SE 0xAE while it runs
     s16 unkA;
-    s16 stopStep;                       // the lift stops (mode 1, SE 0xAE stopped) when RoomObj.unk32 reaches stopStep * 2 + 1; probably a path-node duration (unk32 is the path step counter only on path kinds)
+    s16 stopStep;                       // the lift stops (mode 1, SE 0xAE stopped) when RoomObj.unk32 reaches stopStep * 2 + 1 (unk32 is the path step counter on kinds 2 and 8/12/14, include/roomobj.h)
     s16 startX;                         // object position when it started (written, no reader in this module)
     s16 startY;                         // see startX
     s16 startZ;                         // see startX

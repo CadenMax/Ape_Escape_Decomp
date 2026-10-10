@@ -29,7 +29,7 @@ extern void setRC2wait(s32);
 extern s32 _padClrIntSio0(void);
 extern void LibPad_padWaitRXready_80112DF8(void);
 
-// Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_290 (0.92 op match): the per-port read state machine.
+// Psy-Q LIBPAD padif.obj internal, a variant of main's LIBPAD_PADIF_290 (0.85 op match; 223 vs 229 instructions): the per-port read state machine.
 s32 LibPad_intFuncData_80113A08(Port *p) {
     s32 flag;
     s32 i;

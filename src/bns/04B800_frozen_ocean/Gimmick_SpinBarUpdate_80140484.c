@@ -14,7 +14,7 @@ typedef struct Spawn {
     s32 y;                              // CollisionShape.y
     s32 z;                              // CollisionShape.z
     u8 padC[0xC];
-    SVECTOR unk18;                      // probably the hit direction: the unit vector from the bar's closest point to Spike (the header leaves +0x18 as pad18)
+    SVECTOR unk18;                      // the unit vector from the bar's closest point (Math_PointToLineXZ's foot point) to Spike (:129-135; the header leaves +0x18 as pad18)
     s16 radius;                         // CollisionShape.radius
     u8 pad22[2];
     s16 unk24;
@@ -53,8 +53,9 @@ extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
-// Probably the "Propeller" of room 0x1D's letter (message 30, PAL .bin 0x2A7508), which the HitBreak machine
-// (entry 4, unk14 = 5 = this entry) keeps moving; its bar hits Spike through Collision_Set(6, ...).
+// In room 0x1D this is entry 5, which the HitBreak machine (entry 4, targetEntry = 5) winds down when broken
+// (in-game record, verified.tsv 8013FD2C); that it is the "Propeller" of the letter text at PAL .bin 0x2A7508 is
+// unverified. Its bar hits Spike through Collision_Set(6, ...).
 s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     SVECTOR v;
     VECTOR w;

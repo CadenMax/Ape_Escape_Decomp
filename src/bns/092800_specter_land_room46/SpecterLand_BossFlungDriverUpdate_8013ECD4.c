@@ -2,9 +2,9 @@
 #include "amuseb1boss.h"
 
 typedef struct {
-    s32 vx;                             // x scale (VECTOR for ScaleMatrix, ScaleMatrix)
-    s32 vy;                             // y scale (VECTOR for ScaleMatrix, ScaleMatrix)
-    s32 vz;                             // z scale (VECTOR for ScaleMatrix, ScaleMatrix)
+    s32 vx;                             // x scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
+    s32 vy;                             // y scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
+    s32 vz;                             // z scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
     s32 unkC;
 } Struct16;
 

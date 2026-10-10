@@ -13,7 +13,7 @@ typedef struct {
     u8 debug;
     u8 pad3[5];
     s32 unk8;
-    s32 drawSyncCb;                     // DrawSync callback (GetGraphDebug / ResetGraph GEnv.drawSyncCb)
+    s32 drawSyncCb;                     // DrawSync callback (set by DrawSyncCallback, func_80108774 in GetGraphDebug_80108764.c; cleared by ResetGraph)
 } GEnv;
 
 extern GEnv D_80116448_gpuEnv;

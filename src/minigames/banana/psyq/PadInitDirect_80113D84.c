@@ -2,8 +2,8 @@
 
 typedef struct Pad {
     u8 pad0[0xC];
-    s32 unkC;                           // probably the base of the multitap sub-port blocks (stride 0xF0)
-    struct Pad *unk10;                  // probably the port block's own address, compared in PadGetState
+    s32 unkC;                           // base of further 0xF0-byte port blocks (unkC + n * 0xF0 goes to the send/receive steps); 0 here; multitap use unverified
+    struct Pad *unk10;                  // set to the port block's own address here; PadGetState compares it with the block
     u8 pad14[0x30 - 0x14];
     u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
     u8 pad34[0x3C - 0x34];

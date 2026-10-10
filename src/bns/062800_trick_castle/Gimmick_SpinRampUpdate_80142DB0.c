@@ -9,7 +9,7 @@ typedef struct Anim {
     s16 timer;                          // ramp frame counter
     s16 watchEntry;                     // spawn entry whose state 2 starts the ramp
     s16 mode;                           // 1 ramps RoomObj.unk2E; 2 also switches the object to kind 3 (kind |= 0x103, mode 2, unk1C = 2, unk36 = 0, phase converted) and ramps unk2C
-    s16 rampEnd;                        // end value of the ramp (360 down to abs(rampEnd)), negated when rampEnd < 0; the Init writes it straight in when already done; probably a spin period
+    s16 rampEnd;                        // end value of the ramp (360 down to abs(rampEnd)), negated when rampEnd < 0; the Init writes it straight in when the watched entry is already at state 3; unk2C/unk2E are spin periods in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
     s16 duration;                       // ramp length in frames
 } Anim;
 

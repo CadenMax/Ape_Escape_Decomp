@@ -22,7 +22,7 @@ extern void CdReadyCallback_8010DFC8(s32);
 extern void CdDataCallback_8010E3F8(s32);
 extern s32 CdControlF_8010E118(s32, s32);
 
-// Psy-Q LIBCD cdread.obj: restores the saved sync/ready/data callbacks and issues CdControlF(CdlPause). Twin of main's CdReadBreak at 0x80027D70 (tools/psyq_names.json); the v41 LIBCD cdread.o symbol table names it CdReadBreak too.
+// Psy-Q LIBCD cdread.obj: restores the saved sync/ready/data callbacks and issues CdControlF(CdlPause). Main's CdReadBreak at 0x80027D70 (tools/psyq_names.json) is a different, longer version (0x1A0 bytes against 0x94, with VSync wait loops); the v41 LIBCD cdread.o symbol table names it CdReadBreak too.
 void CdReadBreak_80110CFC(void) {
     CdState *p;
     if (D_80117A2C_cdReadState.readMode & 1) {

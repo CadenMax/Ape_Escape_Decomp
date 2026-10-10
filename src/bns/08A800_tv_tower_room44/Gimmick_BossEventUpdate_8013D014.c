@@ -17,7 +17,7 @@ extern void Cutscene_Request_8009B890(s32);
 extern void TVTower_Boss_Start_80140760(void);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
-// Room 0x44 event: intro cutscene 0 when Spike reaches z -0x7FF, starts the boss, then cutscene 1 and Game_Transition(0x12) after the boss dies.
+// Room 0x44 event: once Spike reaches z -0x7FF, state 0 plays cutscene 0 and starts the boss when it ends, state 2 starts the boss at once; when zako 0's status becomes 1 (the boss dies) it plays cutscene 1, then calls Game_Transition(0x12).
 s32 Gimmick_BossEventUpdate_8013D014(Arg *ev) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;

@@ -64,7 +64,7 @@ extern void GalaxyMonkey_SaveHighScores_801360C8(void);
 
 static inline void addpm(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Return value drives Main: 0 = a player joined (join screen, then play), 1 = HOW TO or 600 idle frames (how-to / attract loop), -1 = EXIT (back to the Time Station, mode 0xD).
+// Return value drives Main: 0 = a player joined (join screen, then play), 1 = HOW TO or 601 frames without a new button press (how-to / attract loop), -1 = EXIT (back to the Time Station, mode 0xD).
 s32 GalaxyMonkey_TitleMenu_80136F70(void) {
     s32 sel;
     s32 idle;

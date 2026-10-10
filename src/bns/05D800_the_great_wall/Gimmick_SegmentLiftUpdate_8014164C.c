@@ -12,9 +12,9 @@ typedef struct Obj {
     s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 + 1
     s16 unkE; // 0x0E
     s16 unk10; // 0x10
-    s16 unk12;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's x when a run starts, never read
-    s16 unk14;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's y when a run starts, never read
-    s16 unk16;                          // probably the box's last position kept for a carried entry, as in main StepLift_Update (Gimmick_CarryLinked); here only written: the box's z when a run starts, never read
+    s16 unk12;                          // the box's x when a run starts; this handler only writes it (main's StepLift_Update_800944C0 passes the same slots to Gimmick_CarryLinked_80094C4C as the box's last position)
+    s16 unk14;                          // the box's y when a run starts; this handler only writes it (main's StepLift_Update_800944C0 passes the same slots to Gimmick_CarryLinked_80094C4C as the box's last position)
+    s16 unk16;                          // the box's z when a run starts; this handler only writes it (main's StepLift_Update_800944C0 passes the same slots to Gimmick_CarryLinked_80094C4C as the box's last position)
 } Obj;
 
 extern Game D_800EC410_game;

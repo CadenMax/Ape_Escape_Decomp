@@ -13,7 +13,7 @@ typedef struct {
     Sub250 sub[3];
     u8 pad924[0x85D4 - 0x924];
     u8 state;                           // 0 demo, 1 play (Banana_GameUpdate_8010527C also has an empty case 2)
-    s8 beatTimer;                       // frames left in the 0x30-frame beat
+    s8 beatTimer;                       // beat timer; here reloaded to 0x30 when it drops below 0 (a new random move every 49 frames), GamePlay reloads it at 0 (48)
     u8 pad85D6[0x85DA - 0x85D6];
     u16 loop;
     u8 pad85DC[0x85DF - 0x85DC];

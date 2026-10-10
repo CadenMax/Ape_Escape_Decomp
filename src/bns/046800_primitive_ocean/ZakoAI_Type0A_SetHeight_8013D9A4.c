@@ -15,7 +15,7 @@ extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(Vec3s *, u8 *, s32, s32, s32);
 
-// Type0A height (called by ZakoAI_Type0A_Bob_8013DAD8 with the clamped player-height step and a target y): if Room_AreaAt(x, y, z) >> 12 == 1 and the step is small, posY = min(ground - 0x96, target + 0x12C); otherwise every 30 frames (frame % 30 == 0 or 5) spawns Effect_SpawnRings_800702E4(D_800B1E04_waterRing) at (x, -0x8E4, z). -0x8E4 is also the height ZakoAI_Type0A_FrontFx uses, probably the water surface.
+// Type0A height (only caller: ZakoAI_Type0A_Bob_8013DAD8, with the player-height step clamped to -5..5 and a target y): y = target + step; if Room_AreaAt(x, y, z) >> 12 == 1 and |velY + step| < 0x300, posY = min(ground - 0x96, y + 0x12C) (velY += step when y + 0x12C is used); otherwise, on frames where frame % 30 is 0 or 5 (twice per 30 frames), spawns Effect_SpawnRings_800702E4(D_800B1E04_waterRing) at (x, -0x8E4, z). ZakoAI_Type0A_FrontFx uses the same -0x8E4 height.
 void ZakoAI_Type0A_SetHeight_8013D9A4(Zako *actor, s32 step, s32 targetY) {
     Vec3s pos;
     s32 y;

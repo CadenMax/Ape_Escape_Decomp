@@ -79,7 +79,7 @@ extern void SpecterLand_BossPushSpike_8013F0E0(void);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Room 0x46 boss (stage-actor update hook 4): fires missile volleys and homing seekers, charges into the wall at z -0xE80 and is stunned; hitting the weak point D_801422F8_weakPoint while stunned costs 1 of 5 hp.
+// Room 0x46 boss (stage-actor update hook 4): fires missile volleys and homing seekers and charges into the wall at z -0xE80; a hit on the weak point D_801422F8_weakPoint in the states after the crash (0xE, 0x10), by an attack whose word is not 0xDxx/0xFxx, costs 1 of its 5 hp.
 void SpecterLand_BossUpdate_8013FA2C(void) {
     SVECTOR v18;
     SVECTOR *pv;

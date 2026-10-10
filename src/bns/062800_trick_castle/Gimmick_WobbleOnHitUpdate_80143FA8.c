@@ -9,7 +9,7 @@ typedef struct Actor {
     s16 idx;
     s16 timer;
     s16 unk8;
-    s16 unkA;                           // probably the wobble length in frames; the code also uses it as the first room model index (rotated by +angle), so the two roles share one slot
+    s16 unkA;                           // used both as the wobble length in frames (timer start and divisor, :40/:55) and as the first room model index (rotated by +angle, :60-65)
     s16 model2;                         // room model wobbled the opposite way (-angle), < 0 = none
     s16 unkE;
 } Actor;

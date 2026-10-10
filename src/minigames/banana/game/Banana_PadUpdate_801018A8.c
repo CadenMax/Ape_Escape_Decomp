@@ -19,7 +19,7 @@ typedef struct {
     u8 connected[2];                    // per port, set by Banana_PadSetConnected_8010180C
     u8 pad4E[2];
     u8 motor[2][2];                     // PadSetAct actuator bytes, 2 per port
-    s32 motorTimer[2][2];               // frames left per motor; the motor byte is cleared at 0
+    s32 motorTimer[2][2];               // frames left per motor; when it counts down below 0 it is held at 0 and the motor byte cleared
     u16 held[2];                        // buttons down per port, PAD_* bits (include/pad.h)
     u8 leftStick[2][2];                 // left stick X/Y per port (recv bytes 6/7)
     u8 rightStick[2][2];                // right stick X/Y per port (recv bytes 4/5)

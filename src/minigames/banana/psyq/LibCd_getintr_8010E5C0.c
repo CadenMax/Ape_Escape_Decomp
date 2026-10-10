@@ -8,7 +8,7 @@ extern u8 D_80117711_cdLastCom;
 extern s32 D_801178B8[];
 extern s32 D_801177B8_ComAttr[];
 extern s32 D_80117700_cdStatus;
-extern s32 D_80117704_cdStatus1; // result byte 1 of every CD interrupt, not only errors (libcd CD_status1)
+extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt that also set D_80117700_cdStatus (libcd CD_status1)
 extern s32 D_80117708_cdShellOpenCount;
 extern s32 D_801176FC_cdDebugLevel;
 extern char *D_80117718_cdComNames[];
@@ -33,7 +33,7 @@ static inline void cd_memcpy(u8 *dst, volatile u8 *src, s32 n)
     }
 }
 
-// Psy-Q LIBCD bios.obj internal, same code as main's LIBCD_BIOS_0 (0x80024510, 0.99 op match): the CD-ROM interrupt handler that fills the result and status bytes.
+// Psy-Q LIBCD bios.obj internal, nearly the same code as main's LIBCD_BIOS_0 (0x80024510, 0.99 op match): reads and acknowledges one pending CD-ROM interrupt, updates the status bytes and copies the result bytes; returns 0 when none is pending. The interrupt handler func_8010FC48 calls it in a loop.
 s32 LibCd_getintr_8010E5C0(void)
 {
     volatile u8 intr;

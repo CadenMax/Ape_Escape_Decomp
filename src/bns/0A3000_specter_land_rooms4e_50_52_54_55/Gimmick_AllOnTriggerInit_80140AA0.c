@@ -6,7 +6,7 @@ typedef struct Unk80140AA0 {
     s16 unk4;
     s16 unk6;
     s16 unk8;
-    s16 unkA;                           // probably the saved state: nonzero starts in state 1 with the target triggered
+    s16 unkA;                           // nonzero starts in state 1 with the target triggered (that it holds a saved state is unverified)
     s16 target;                         // spawn entry triggered
 } Unk80140AA0;
 

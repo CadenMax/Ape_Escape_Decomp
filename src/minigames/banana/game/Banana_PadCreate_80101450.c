@@ -6,10 +6,10 @@ typedef struct {
     u8 recvBuf[0x44];                   // both PadInitDirect receive buffers (0x22 bytes each, port 2 at +0x2A)
     s32 connected;                      // per port (Banana_PadSetConnected_8010180C)
     u8 motor[4];                        // PadSetAct actuator bytes (bzeroed)
-    s32 port0MotorTimer0;               // frames left for pad 0 motor 0 (Banana_PadUpdate_801018A8 unk54[0][0]); zeroed here
-    s32 port0MotorTimer1;               // frames left for pad 0 motor 1 (Banana_PadUpdate_801018A8 unk54[0][1]); zeroed here
-    s32 port1MotorTimer0;               // frames left for pad 1 motor 0 (Banana_PadUpdate_801018A8 unk54[1][0]); zeroed here
-    s32 port1MotorTimer1;               // frames left for pad 1 motor 1 (Banana_PadUpdate_801018A8 unk54[1][1]); zeroed here
+    s32 port0MotorTimer0;               // frames left for pad 0 motor 0 (Banana_PadUpdate_801018A8 motorTimer[0][0]); zeroed here
+    s32 port0MotorTimer1;               // frames left for pad 0 motor 1 (Banana_PadUpdate_801018A8 motorTimer[0][1]); zeroed here
+    s32 port1MotorTimer0;               // frames left for pad 1 motor 0 (Banana_PadUpdate_801018A8 motorTimer[1][0]); zeroed here
+    s32 port1MotorTimer1;               // frames left for pad 1 motor 1 (Banana_PadUpdate_801018A8 motorTimer[1][1]); zeroed here
     u8 held[0xC];                       // held[2] (PAD_* bits), bzeroed 4 bytes here; the declared array runs on over leftStick/rightStick
     u8 *vtable;                         // C++ vtable pointer (D_80100010_padVtable)
 } Obj;

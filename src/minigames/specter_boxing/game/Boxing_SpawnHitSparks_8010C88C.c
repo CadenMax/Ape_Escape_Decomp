@@ -18,8 +18,8 @@ typedef struct Part {
     s32 pz;                             // z << 8
     s32 pad1C;
     u8 type;                            // particle type: indexes D_8012CEC4_particleLife and D_8012CED4_particleTex; type 3 grows instead of shrinking
-    u8 life;                            // frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness = life * 16 + 0x20
-    u8 size;                            // base size (spawn arg); drawn size = (scale * size >> 4 << 11) / z
+    u8 life;                            // frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness = life * 16 + 0x20, capped at 0x80
+    u8 size;                            // base size (spawn arg); drawn size = (scale * size >> 4 << 11) / (screen z / 4), capped at 0x60
     u8 scale;                           // size multiplier: life + 1, or 4 - life for type 3
     Tex16 *tex;                         // D_80135EA0_textures entry for the type
 } Part;

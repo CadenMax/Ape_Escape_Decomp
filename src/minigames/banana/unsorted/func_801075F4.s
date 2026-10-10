@@ -2,8 +2,9 @@
  * crt0 entry point of MINI3.EXE (the overlay's initial PC).
  *
  * Handwritten assembly, not compiler output: it clears .bss with a raw
- * `sltu $at` compare loop, loads the overlay's own $gp, then jumps into the
- * middle of the startup code at 0x80100DB8. Listed in
+ * `sltu $at` compare loop, loads the overlay's own $gp, then jumps to main()
+ * at 0x80100DB8 (code inside the data block before the first split function;
+ * it starts with main's 0x8820-byte frame setup). Listed in
  * tools/handwritten_asm.json.
  */
 

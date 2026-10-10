@@ -11,7 +11,7 @@ typedef struct Anim {
     s16 blocked;                        // set when the shrink ends with Spike still on the object; stepping on starts no growth while set; cleared when Spike stands on no room object
     s16 growFrames;                     // frames to full height
     s16 growHeight;                     // height added at full growth
-    s16 holdFrames;                     // frames held at full height
+    s16 holdFrames;                     // state 2 (held at full height) ends once holdTimer passes it: holdFrames + 1 frames
     s16 loopSE;                         // handle of loop SE 0xB1
     s16 unk10;
     s16 growFrame;                      // growth frame: up in state 1, down in state 3

@@ -2,8 +2,8 @@
 #include "boxer.h"
 #include "gte_extra.h"
 
-//  rtps with the previous vertex's SZ3 (+ bias) clamped into 0..0xFFC and
-// stored as a u16 -- same block as MINI2 Boxing_DrawModel_80104818
+// gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias) stored as a u16 if it is in
+// 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- same block as MINI2 Boxing_DrawModel_80104818
 
 typedef struct {
     u16 vertCount;                      // vertex count: the rtps loop runs this many times

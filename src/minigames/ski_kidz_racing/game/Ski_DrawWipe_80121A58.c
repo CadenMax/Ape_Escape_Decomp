@@ -15,7 +15,7 @@ typedef struct {
 extern s16 D_8013906C_sinTable[];
 extern void AddPrim(s32, Prim *);
 
-// step: 0..0x3F (the race loop's countdown); sets both the rotation and the size of the squares
+// step: 0..0x3F (Ski_RaceLoop's local exit timer while it is below 0x40); sets both the rotation and the size of the squares
 void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 step) {
     s16 x;
     s16 y;

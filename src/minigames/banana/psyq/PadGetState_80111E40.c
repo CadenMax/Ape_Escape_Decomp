@@ -8,7 +8,7 @@ typedef struct Pad {
     u32 unk34;
     u8 unk38;
     u8 pad39[0x49 - 0x39];
-    u8 state;                           // PadState* value returned by PadGetState
+    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
 } Pad;
 
 extern Pad *(*D_80118C14_padFuncPort2Info)(s32);

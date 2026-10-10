@@ -14,7 +14,7 @@ typedef struct {
     u8 subState;                        // play phase (Banana_GamePlay_8010572C): 0/1 pick a pattern, 2 dancers +0x234/+0x484 step through it, 3 set up the pad turn, 4 pad turn scored by Banana_GameScoreStep_80105DC0
     u8 pad5E0[6];
     s16 sum;                            // "SUM" in the debug overlay (Banana_GameDrawDebug_80106298)
-    s16 pointLast;                      // "POINTLAST" in the debug overlay (Banana_GameDrawDebug_80106298)
+    s16 pointLast;                      // "POINT LAST" in the debug overlay (Banana_GameDrawDebug_80106298)
     u8 level;                           // "LEVEL" in the debug overlay (Banana_GameDrawDebug_80106298)
     u8 pad5EB;
     s32 pattern;                        // current dance pattern (array of 8-byte steps)

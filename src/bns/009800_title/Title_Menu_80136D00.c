@@ -26,7 +26,8 @@ extern void Sound_PlaySE_800878D0(s32);
 
 // LOAD GAME / NEW GAME menu. D_8013786C_cursor: 0 = LOAD GAME, 1 = NEW GAME
 // (checked at runtime). Up/Down move and reset the idle timer; Circle, Cross or
-// Start confirm once the fade-in is done.
+// Start confirm. Input is read only once the fade-in is done (fade state 1) and
+// only while game.libCryptFailed is 0.
 s32 Title_Menu_80136D00(void) {
     TSprt *p;
     u32 *ot;

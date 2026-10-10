@@ -51,7 +51,7 @@ typedef struct Scene {
 // points at the first. The low 24 bits of the whole word are the object's data offset in words.
 typedef struct CutObjEntry {
     u16 flags;              // 0x00 bit 0: set prim byte-3 bit 1 and prim byte-2 bits 3-4 = flags bits 1-2; bit 3: clear prim byte-3 bit 0;
-                            //      bit 4: private copy of the vertex/colour buffers (unk4/unk18) (Cutscene_BindObjects_8013998C via Cutscene_SetPrimFlags_8013B940)
+                            //      bit 4: private copy of the colour buffers (colours +0x4, srcColours +0x18) (Cutscene_BindObjects_8013998C via Cutscene_SetPrimFlags_8013B940)
     u8 ref;                 // 0x02 type 4: the object it copies
     u8 type;                // 0x03 2 = room-format model, 3 = boned model, 4 = copy of object ref (Cutscene_GetObjectType)
 } CutObjEntry;

@@ -70,7 +70,7 @@ extern void DrawOTag(void *);
 extern void Pad_Update_80013254(s32);
 extern void Cutscene_EndInGame_80137950(s32, u8 *);
 
-// In-game scene table D_8013C2B4_inGameScenes (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 ring sectors 0x1E, +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
+// In-game scene table D_8013C2B4_inGameScenes (0x28 bytes): +0 HED file id (0x1C6-0x1CB, 0x1CE, 0x1CC, ...), +4 0x1E in all 14 entries (not read: this function calls Cutscene_StreamInit(0, 0), i.e. 0x28 sectors), +8 flags (bit 1 XA audio), +0xC end frame, +0x10 CdlFILE filled by Cd_FilePos.
 s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     u16 *cmds;
     s32 header;

@@ -8,7 +8,7 @@ typedef struct Anim {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 timer;                          // frame counter in states 1, 2 and 4
     s16 watchEntry;                     // spawn entry whose state 1 starts state 1 (event camera 0, target triggered, loop SE 0xC0)
-    s16 powerFrames;                    // frames of state 1 (loop SE 0xC0) before state 3
+    s16 powerFrames;                    // state 1 (loop SE 0xC0) ends, to state 3, once timer passes it: powerFrames + 1 frames
     s16 target;                         // spawn entry triggered when powered
     s16 runFrames;                      // frames the object runs (flags mode 2) after Spike steps on, then back to mode 1
     s16 unk10;

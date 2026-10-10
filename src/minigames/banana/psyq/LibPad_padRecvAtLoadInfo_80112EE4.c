@@ -7,7 +7,7 @@ typedef struct Pad {
     u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 entryIndex;                      // index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
     u8 unk48;
-    u8 state;                           // PadState* value returned by PadGetState
+    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 pad4A[0x63 - 0x4A];
     u8 unk63[0xE3 - 0x63];
     u8 idCount;                         // entries in idTable (PadInfoMode InfoModeIdTable, b < 0)

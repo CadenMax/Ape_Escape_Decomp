@@ -1,7 +1,7 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 state;                           // 0 idle, 1 linear move, 2/3 turn (ArmStart Ent.state)
+    u8 state;                           // 0 idle, 1 linear move, 2 turn (ArmStart Ent.state; 3 is also dispatched to ArmRotate but nothing sets it)
     u8 cur;                             // current pose index (ArmStart Ent.cur)
     u8 dst;                             // target pose index (ArmStart Ent.dst)
     u8 posX;                            // pom-pom offset X x4, output of the move

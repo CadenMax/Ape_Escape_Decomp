@@ -46,7 +46,7 @@ extern CamZoneBox D_800E6980_camZoneBox;
 
 #define SP ((ScratchPad *)0x1F800000)
 
-// Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): a follow-camera step, at = Spike - 0x100 in y, eye eased toward the Camera_GetAimPoint aim point 2.
+// Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): a follow-camera step: at eased toward Spike - 0x100 in y; eye eased toward x = 7/8 of Camera_GetAimPoint point 2 + 1/8 of Spike's x, y = that point's y - camZoneBox.half.vy, z = Spike's z - 1/3 of the unit eye-to-Spike z.
 void SpecterFactory_CameraHook_8013D000(Obj *cam) {
     SVECTOR aim;
 

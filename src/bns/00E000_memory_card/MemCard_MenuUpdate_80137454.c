@@ -29,7 +29,7 @@ s16 MemCard_MenuUpdate_80137454(void) {
             Sound_PlaySE_800878D0(3);
             return D_8013AF7A_actionCursor;
         }
-        minCursor = D_8013AF94_pocketEnabled == 0; // pocketEnabled is only ever set to 0 in this build
+        minCursor = D_8013AF94_pocketEnabled == 0; // pocketEnabled is only ever set to 0 in this build; held at 1 the PocketStation entry (cursor 0) becomes selectable (seen in the running game)
         if (D_800E5548_padRepeat == 0x8000) {
             prev = (u16)D_8013AF7A_actionCursor - 1;
             D_8013AF7A_actionCursor = prev;

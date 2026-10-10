@@ -11,7 +11,7 @@ typedef struct Obj8013EB94 {
     u8 pad8[2];
     s16 watchEntry;                     // spawn entry whose state 1 starts the object (< 0 = none)
     s16 endStep;                        // RoomObj.unk32 step count at which the path run stops (Init fast-forwards to it with Gimmick_PathSkipNode)
-    s16 useSE;                          // > 0 plays loop SE 0xB1 and SE 0x9B while it runs
+    s16 useSE;                          // > 0: loop SE 0xB1 while it runs, plus SE 0x9B when it starts and when it stops
     u8 pad10[4];
     s16 loopSE;                         // loop SE 0xB1 handle
 } Obj8013EB94;

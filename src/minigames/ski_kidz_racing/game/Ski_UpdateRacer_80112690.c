@@ -52,9 +52,9 @@ extern s16 D_80140380_player1Char;
 extern u16 D_801403B6_sameCharMode;
 extern s16 D_801403D6_replayLength;
 extern s16 D_801403E2_raceFrame;
-// Input replay: during a race (raceFlags 0x40, not split screen or time trial) each update appends the stick sample to
-// the buffer and both count up together (PCSX-Redux: +1 per frame in a deciding race); under 0x10 (the replay, which
-// shows the developers' blinking "REPLAY") the samples are read back while replayFrame < replayLength.
+// Input replay: during a race (raceFlags 0x40, not split screen 0x400 or time trial 0x80) each update appends the stick sample to
+// the buffer (up to 0x2C00 samples) and both count up together; under 0x10 (the replay, which
+// shows "REPLAY", unverified) the samples are read back while replayFrame < replayLength.
 extern s16 D_801403E4_replayFrame;
 extern u16 D_801403F0_leftStickX[2];
 extern u16 D_801403F4_leftStickY[2];
@@ -121,8 +121,8 @@ static inline void rumble_small(SkiRacer *o, s16 pad, s16 v) {
     }
 }
 
-// One racer's update (physics, walls, gates and laps, sounds), run for each of the five racers by
-// Ski_UpdateRacers_80115C48 every update (PCSX-Redux: 5 calls per update, a0 = D_80141E30_racers + id * 0x80).
+// One racer's update (physics, walls, gates and laps, sounds), run by Ski_UpdateRacers_80115C48 for
+// all five racers, or for racerCount racers in grid order in split screen (raceFlags 0x400).
 void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 out[4];
     s16 two;

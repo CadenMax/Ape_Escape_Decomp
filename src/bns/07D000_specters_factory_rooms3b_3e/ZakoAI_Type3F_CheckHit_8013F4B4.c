@@ -3,7 +3,7 @@
 #include "zako.h"
 
 typedef struct Anim { u16 start; u16 unk2; } Anim; // first frame of the animation
-typedef struct Pos3 { u16 x; u16 unk2; u16 y; u16 unk6; u16 z; u16 unkA; } Pos3; // 0x08 CollisionShape.z (low half)
+typedef struct Pos3 { u16 x; u16 unk2; u16 y; u16 unk6; u16 z; u16 unkA; } Pos3; // x / y / z: low halves of CollisionShape.x / y / z (0x00 / 0x04 / 0x08)
 
 extern Player D_800EC2A0_player;
 extern Pos3 *Collision_GetShape_800721D0(int);

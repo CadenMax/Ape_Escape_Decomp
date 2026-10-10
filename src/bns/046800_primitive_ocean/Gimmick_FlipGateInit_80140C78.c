@@ -8,9 +8,9 @@ typedef struct Arg {
     s16 type;                           // 0x00 SpawnEntry.type
     s16 state;                          // 0x02 SpawnEntry.state: 0 at angle 0 (waits for touchBox0), 1 turning to 0x400, 2 at 0x400 (waits for touchBox400), 3 turning back to 0
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
-    s16 angle;                          // rotation of both models (RoomModel_RotateByDir angle): 0 in state 0, 0x400 in state 2, +0x20 per frame in state 1, -0x20 in state 3
+    s16 angle;                          // rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
     s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;                           // probably the restored saved state (0 = start closed, else start open)
+    s16 unkA;                           // start position: 0 = state 0 at angle 0, else state 2 at angle 0x400 (where the value comes from is unverified)
     s16 box0;                           // room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
     s16 box400;                         // room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
     s16 touchBox0;                      // room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0

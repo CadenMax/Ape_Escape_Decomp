@@ -61,7 +61,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     D_8013C218_ringBuf = 0;
     VSyncCallback(D_8013C4F8_savedVSyncCallback);
     SetGeomScreen(D_8013C4FC_savedGeomScreen);
-    D_800EC410_game.db[0].primBase = (void *)0x801A8000; // the word after each OT
+    D_800EC410_game.db[0].primBase = (void *)0x801A8000; // DrawBuffer.primBase, each buffer's packet-area base (Cutscene_InitDisplay set 0x801C6000 / 0x801DF000; main's Gfx_InitBuffers uses 0x801A8000 / 0x801D0000)
     D_800EC410_game.db[1].primBase = (void *)0x801C1000;
     p = &D_800EC060_roomGrid;
     p->fogScale = D_8013C500_savedDepthCue24;

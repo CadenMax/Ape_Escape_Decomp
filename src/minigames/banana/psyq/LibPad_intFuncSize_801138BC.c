@@ -25,7 +25,7 @@ extern s32 (*D_80118C08_padFuncGetTxd)(Port *, s32);
 extern s32 LibPad_padSioRW_8011295C(Port *, s32);
 extern s32 LibPad_padSioRW2_80112B34(Port *, s32);
 
-// Psy-Q LIBPAD padif.obj internal, same code as main's LIBPAD_PADIF_120 (0.95 op match): port-interface helper.
+// Psy-Q LIBPAD padif.obj internal, a close variant of main's LIBPAD_PADIF_120 (0.95 op match; 48 vs 43 instructions): port-interface helper.
 s32 LibPad_intFuncSize_801138BC(Port *p) {
     s32 r;
 
