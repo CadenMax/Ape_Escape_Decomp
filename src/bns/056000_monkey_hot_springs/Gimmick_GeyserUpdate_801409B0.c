@@ -22,7 +22,7 @@ typedef struct {
     s32 unk0C;
     s32 unk10;
     s32 unk14;
-    SVECTOR unk18;                      // probably the hit direction: the unit vector from the geyser base to Spike (the header leaves +0x18 as pad18)
+    SVECTOR unk18;                      // the unit vector from the geyser base to Spike (:90-96); its reader is unverified (include/collision.h leaves +0x18 as pad18)
     s16 radius;                         // CollisionShape.radius
     s16 unk22;
     s16 unk24;

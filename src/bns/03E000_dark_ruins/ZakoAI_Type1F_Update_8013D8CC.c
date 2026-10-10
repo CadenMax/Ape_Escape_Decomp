@@ -22,7 +22,7 @@ extern void ZakoAI_Type1F_RandomSE_8013D6EC(Zako *);
 extern void ZakoAI_Type1F_ReturnToStart_8013D764(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 
-// ZAKO type 0x1F (D_800AF430_zakoHandlers[0x1F]): runs along its path when Spike comes in range, attacks on touch, then walks back to its start.
+// ZAKO type 0x1F (D_800AF430_zakoHandlers[0x1F]): runs along its path with a hit sphere when Spike comes within searchRadius of home; at the path end, or after touching Spike (hit result 6: anim 2, SE 0xB1), it walks back to its start and waits 60 frames.
 void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 0x50;

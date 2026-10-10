@@ -29,7 +29,9 @@ extern s32 Save_LevelStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
-// Blinks only while the shown level's status is >= 2: every monkey caught (1 = the required ones).
+// Two 48x48 marks (x 0x32 and 0x11E, y 0x10) drawn on 21 of every 40 frames, only while the shown level's Save_LevelStatus is
+// >= 2 (completed: every monkey caught, except levels 0x11, 0x16 and 0x18-0x1D, where the required ones are enough, and 0x1E,
+// which is 2 on any clear; Level_UpdateClearStatus_80097CDC).
 s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     Sprt *t;
 

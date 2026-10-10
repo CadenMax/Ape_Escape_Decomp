@@ -10,7 +10,7 @@ typedef struct Msg {
     s16 timer;                          // 0x06 frames counted up in state 0
     s16 delay;                          // 0x08 frames before the model is shown and the box set to mode 2
     s16 chunkIdx;                       // 0x0A index into D_801414C8_boxChunks, the record given to Effect_SpawnChunks_80070310
-    s16 unkC;                           // probably a path step: chunks spawn when the box's unk32 (path step counter for kinds 2/8/12/14, roomobj.h) equals unkC*2+1
+    s16 unkC;                           // chunks spawn when the box's unk32 (path step counter for kinds 2/8/12/14, roomobj.h) equals unkC*2+1
 } Msg;
 
 typedef struct Anim {

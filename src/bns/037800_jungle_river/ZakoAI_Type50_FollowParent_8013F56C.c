@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-// the two attach points at 0x74/0x78 (Zako unk74/unk78)
+// the two attach points at 0x74/0x78 (Zako attach0/attach1)
 typedef struct AttachPoints {
     SVECTOR *p[2];
 } AttachPoints;

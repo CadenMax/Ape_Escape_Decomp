@@ -8,7 +8,8 @@ extern void func_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_Wa
 extern s32 Obj_Countdown_800558AC(Zako*,s32),Zako_SeesPlayer_800567D8(Zako*,s32,s32,s32),Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
 // Moves away from Spike with collision off and no shadow; Emerge then turns collision on and the shadow grows. It looks for
 // him and fires shots (8 slots in D_801421D0_type26Shots, model 0x83), then shrinks the shadow, turns collision off and
-// repeats (BurrowFX at each switch).
+// repeats. BurrowFX plays at Emerge, at the end of state 6, and when state 6 starts from states 4 and 8, from state 5's
+// anim-end test or from flag bit 20; state 2's anim-end time-out and state 5's first test start state 6 without it.
 void ZakoAI_Type26_Update_8013E778(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
         ZakoAI_Type26_Init_8013E698(a);

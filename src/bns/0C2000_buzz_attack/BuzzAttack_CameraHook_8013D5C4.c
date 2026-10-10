@@ -46,8 +46,9 @@ extern CamZoneBox D_800E6980_camZoneBox;
 
 #define SP ((ScratchPad *)0x1F800000)
 
-// Camera motion hook D_800AF220_camMotionHooks[7]: the same follow-camera step as PrimitiveBeach_CameraHook_8013D000,
-// at = Spike - 0x100 in y, eye eased toward the Camera_GetAimPoint aim point 2.
+// Camera motion hook D_800AF220_camMotionHooks[7]: the same C as PrimitiveBeach_CameraHook_8013D000.
+// at = Spike with y - 0x100; eye target x = 7/8 of the way from Spike to Camera_GetAimPoint point 2,
+// y = that point's y - the zone box half height, z = Spike z - (unit eye-to-Spike XZ vector).z / 3.
 void BuzzAttack_CameraHook_8013D5C4(Obj *cam) {
     SVECTOR aim;
 

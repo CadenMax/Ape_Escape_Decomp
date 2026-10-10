@@ -35,7 +35,7 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
-// "Shock fence" describes the code: jittered lines plus a hit shape that pushes Spike out of the box. It has not been checked in the emulator.
+// Seen in the running game: stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt (Gimmick_ShockFenceHit). Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of the box middle.
 s32 Gimmick_ShockFenceUpdate_8013F370(Ctrl *p) {
     RoomObj *sp;
     St st;

@@ -15,7 +15,7 @@ extern void ZakoAI_Type19_StartLoopSE_8013EC60(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_8013ECA0(Zako *);
 extern void ZakoAI_Type19_StartColumnFX_8013ECE4(Zako *);
 
-// Woken by a monkey entering its node (monkeySignal == 1); runs a 300-frame effect column with a looping sound, then goes dormant again.
+// Woken by a monkey entering its node (monkeySignal == 1): collision on, model 0x84, SE 0x5C, anim 1. At the end of anim 1 it starts the light column (ZakoAI_Type19_StartColumnFX; the column's own timer is 0x10F frames) and loop SE 0x705D; about 300 frames later (scaleX counts 0x12C down) it stops the loop, plays SE 0x5E and anim 3, then goes dormant again (model 0x19, collision off).
 void ZakoAI_Type19_Update_8013ED60(Zako *z) {
     s32 state;
 

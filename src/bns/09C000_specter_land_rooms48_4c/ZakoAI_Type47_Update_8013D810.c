@@ -27,7 +27,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
 
-// ZAKO type 0x47 (level 27): hovers above home; when it sees Spike it chases him with a sine bob for a random 40+ frames (SE 0x70/0x71), then returns home. The room 0x33 test is shared with Trick Castle's copy.
+// ZAKO type 0x47 (level 27): waits at home y + 0x32 (0x32 below home, y grows down); when Spike is below home (by less than 0x800) and it sees him it chases him with a sine bob for 40-59 frames, or until its hit sphere touches a body (SE 0x70/0x71), then returns home. The room 0x33 test is shared with Trick Castle's copy (identical C body).
 void ZakoAI_Type47_Update_8013D810(Zako *a) {
     s32 d;
 

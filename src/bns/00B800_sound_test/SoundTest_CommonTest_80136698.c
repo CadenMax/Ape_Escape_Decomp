@@ -21,7 +21,8 @@ extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 
 // "Common Test": Up/Down choose SE 0..0xAB, Circle/Square play it, Select
 // stops all SEs, Start returns to the main menu. Prints
-// "SE [id] B[..] No[..] V[voice]". SE 0..0xAB are always-loaded sounds.
+// "SE [id] B[prog] No[key] V[handle]": Sound_GetSEInfo's prog / key of the SE table entry and
+// the handle the last Sound_PlaySE returned. Nothing is loaded for this page.
 s32 SoundTest_CommonTest_80136698(void) {
     s32 temp;
 

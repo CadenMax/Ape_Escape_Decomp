@@ -21,7 +21,7 @@ extern Player D_800EC2A0_player;
 extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
-// Room 0x58 (SELECT1) pad, object 0x14: standing on it starts exit reason 0x17 (game mode 0x15, the PocketStation / Memory Card / Monkey Book menu) and pins Spike in place during the fade. Twin of TimeStation_LevelSelectPadUpdate_8013DE28.
+// Room 0x58 (SELECT1) pad, object 0x14: standing on it while game.inputLock (0x815A) is not 0xB starts exit reason 0x17 (game mode 0x15, the PocketStation / Memory Card / Monkey Book menu) and pins Spike in place during the fade. Twin of TimeStation_LevelSelectPadUpdate_8013DE28.
 s32 TimeStation_MemCardPadUpdate_8013E014(SpawnEntry *spawn) {
     u32 base = (u32)D_800EC410_game;
     Extra *hi = (Extra *)(base + 0x8000);

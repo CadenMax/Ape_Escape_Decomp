@@ -13,7 +13,7 @@ typedef struct Entity {
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;                          // probably the restored saved state: nonzero starts in state 1 with the target already set to 5
+    s16 unk14;                          // nonzero: starts in state 1 with the target already set to 5 (where the value comes from is unverified)
 } Entity;
 
 extern Game D_800EC410_game;

@@ -19,7 +19,7 @@ extern void Zako_RunFromPlayer_80056148(Zako *, s32);
 extern s32 Zako_UpdateLeap_800572EC(Zako *);
 extern void ZakoAI_Type67_StepEffects_8013D3D8(Zako *);
 
-// ZAKO types 0x67/0x68/0x69 (level 5): a splitting enemy; a hit 0x67 splits into two 0x68, a 0x68 into two 0x69, and a 0x69 dies.
+// ZAKO types 0x67/0x68/0x69 (level 5): a splitting enemy; when its knockback ends (flags bit 20) a 0x67 becomes a 0x68 and respawns a reserve 0x68 twin, a 0x68 likewise two 0x69 (ZakoAI_Type67_Split_8013D2DC); touching Spike (hit result 6) kills a 0x69 and sends a 0x67/0x68 running from him for 60 frames.
 void ZakoAI_Type67_Update_8013D484(Zako *entity) {
     if (((entity->flags.w >> 3) & 1) == 0) {
         if (ZakoAI_Type67_ParentAlive_8013D1CC() != 0) {

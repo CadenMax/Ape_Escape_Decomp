@@ -7,8 +7,8 @@ extern s16 D_800EC2F8_playerFloorObj;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-// Pad lift: standing on the object starts it along its path (flags mode 2); it stops (mode 1) once
-// unk32 reaches unkC * 2 + 1 and plays sound unk8 there (none when negative).
+// Standing on the object starts it along its path (flags mode 2), once; it stops (mode 1) once
+// unk32 reaches unkC * 2 + 1 and plays sound unk8 there (none when negative). Listed in the tables of rooms 0x58 and 0x5B.
 s32 TimeStation_RunOnStandUpdate_8013E334(SpawnEntry *spawn) {
     RoomObj *obj;
     s32 idx;

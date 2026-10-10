@@ -8,7 +8,7 @@ typedef struct Arg0 {
     s16 state;                          // 0x02 SpawnEntry.state: 0 falls, 1 holds at 0, 2 rises
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 holdTimer;                      // frames held at angle 0 (state 1)
-    s16 dir;                            // TiltPanel_UpdateBox_80092404 dir (it tests 4-7 and 6-7); not read in this file, which always rotates with RotateByDir dir 3
+    s16 dir;                            // TiltPanel_UpdateBox_80092404 dir, 0-7 (it shapes the box differently for 0-3 / 4-7 and switches on all eight); not read in this file, which always rotates with RotateByDir dir 3
     s16 angleMax;                       // largest tilt angle
     s16 model;                          // room model rotated (RoomModel_RotateByDir idx)
     s16 angleUpStep;                    // added to angle per frame while it rises

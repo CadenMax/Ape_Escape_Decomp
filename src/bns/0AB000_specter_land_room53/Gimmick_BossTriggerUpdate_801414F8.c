@@ -33,7 +33,7 @@ extern void SpecterLand_Boss1_Activate_8013FC74(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
-// Exit reason 31 goes to game mode 0x1A with story scene 8 (SFIN_D2). State 4 is only reached from a saved initial state: it opens a door to room 0x56 at Spike's position.
+// State 3 calls Game_Transition(0x1F): Game_InGame turns exit reason 31 into game mode 0x1A with cutscene 8 (SFIN_D2). Nothing here sets state 4 (it comes from the entry's initial state unk8, or Gimmick_Signal 9 with value 3); once no cutscene is active it turns the first type-3 trigger zone into a type-0 zone at Spike's position that leads to room 0x56, entrance 0.
 s32 Gimmick_BossTriggerUpdate_801414F8(Obj *self) {
     Effect *e;
     s32 i, n;

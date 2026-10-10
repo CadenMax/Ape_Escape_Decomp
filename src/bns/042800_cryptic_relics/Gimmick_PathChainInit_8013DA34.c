@@ -8,13 +8,13 @@ typedef struct EntA {
     s16 state;                          // 0x02 SpawnEntry.state
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 unk8;                           // probably 'model always shown': 0 hides the room model (areaMask 0) until the chain starts it
+    s16 unk8;                           // 0 hides the room model (areaMask 0) until the chain starts it (PathChainStart / PathChainUpdate show it only when this is 0)
     s16 unkA;
     s16 unkC;
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;                          // probably the saved/start state: copied to state at init, and 1 shows the model and puts the box in mode 2 (running)
+    s16 unk14;                          // start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running) (where the value comes from is unverified)
     s16 unk16;
 } EntA;
 

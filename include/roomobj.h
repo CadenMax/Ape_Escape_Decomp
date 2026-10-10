@@ -71,7 +71,7 @@ typedef struct RoomObj {
                             //   0: set to 1 when triggered (by the links, with the shake countdown), cleared on landing; 'M' puts a mode-2 object the player stands on back to mode 1 when it is 0
                             //   1: last frame's x move (push or slide); the block keeps sliding by it when not pushed and the ground ahead is lower
                             //   5: second orbit period (RoomObjs_Init: unk1C / 5)
-                            //   13 (bns.09C000): zeroed by SpecterLand_RideInit_8013FC00, no reader found
+                            //   13 (bns.09C000): zeroed by SpecterLand_RideInit_8013FC00; read by SpecterLand_RideCamFollow_8013D000 through the &unk32 pointer SpecterLand_RideGetNode returns
                             //   'Z' link (any kind): 0 = off phase, 1 = on phase
                             //   gimmicks: sizeY backup
     s16 unk36;              // 0x36 per kind:

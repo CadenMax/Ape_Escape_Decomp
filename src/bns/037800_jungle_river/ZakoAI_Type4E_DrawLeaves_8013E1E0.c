@@ -54,8 +54,8 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Frame hook: steps the 64 leaves in D_80142860_type4ELeaves (0x24 bytes each: velocity, gravity, spin), deactivates
-// a leaf once its y passes its limit, and draws the rest as POLY_FT4.
+// Frame hook: steps all 64 entries of D_80142860_type4ELeaves (0x24 bytes each: velocity, gravity +1 per frame held at 0xC, spin) without
+// reading active, clears active once an entry's y passes its limit, and draws each entry still above its limit that is on screen as a POLY_FT4.
 void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;

@@ -2,9 +2,9 @@
 #include "zako.h"
 
 typedef struct {
-    s16 vx;                             // burst centre x (SVECTOR.vx)
-    s16 vy;                             // burst centre y
-    s16 vz;                             // burst centre z
+    s16 vx;                             // column base x (SVECTOR.vx), passed to Effect_StartLightColumn_8006B37C
+    s16 vy;                             // column base y
+    s16 vz;                             // column base z
     s16 unk6;
 } Vec4s;
 

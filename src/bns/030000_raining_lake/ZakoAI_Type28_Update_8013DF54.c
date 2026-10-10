@@ -22,7 +22,7 @@ extern void ZakoAI_Type28_SpawnEffect_8013DC70(Zako *);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void ZakoAI_Type28_CheckSpikeHit_8013DC9C(Zako *);
 
-// Type 0x28 hides (size 0, shadow only) until Spike comes within 0x5DC of home. It then emerges facing him, fires three lobbed shots (one real shot, then SE 0x48), and hides again after the volley or on contact kind 6 (ZakoAI_Type28_CheckShotHit).
+// Type 0x28 hides (size 0, shadow only) until its countdown ends and Spike comes within 0x5DC of home. It then emerges facing him and calls Fire three times (anim 3 frame start + 0x14): the first launches one lobbed shot with SE 0x4B, the other two only play SE 0x48. It hides again after the third call, or at once on contact kind 6 (ZakoAI_Type28_CheckShotHit).
 void ZakoAI_Type28_Update_8013DF54(Zako *z) {
     s32 anim;
     s32 state;

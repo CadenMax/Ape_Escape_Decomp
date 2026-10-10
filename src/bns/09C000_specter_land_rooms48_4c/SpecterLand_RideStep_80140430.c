@@ -42,7 +42,7 @@ extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 
-// One node per frame. Pressing jump while riding (moveY < 0, set by RidePlayerUpdate) hops the car: y offset -0x80 then gravity 0x10/frame, loops 0x50AD/0x50AE stop in the air and restart on landing (SE 0x19, Camera_Shake). A hop inside the 'P' marker's 15-node window takes the branch track, whose end returns to the marker's other node.
+// One node per frame. An R1/R2 press while riding (moveY < 0, set by RidePlayerUpdate) hops the car unless noHop is set or the car runs empty (mode 4): y offset -0x80 then gravity 0x10/frame, loops 0x50AD/0x50AE stop in the air and restart on landing (SE 0x19, Camera_Shake). Being in the air while the node counter is within branchStart..branchStart+15 (the 'P' marker) takes the branch track, whose end returns to the marker's branchReturn node.
 s32 SpecterLand_RideStep_80140430(Obj *o) {
     Node *cur;
     Node *nxt;

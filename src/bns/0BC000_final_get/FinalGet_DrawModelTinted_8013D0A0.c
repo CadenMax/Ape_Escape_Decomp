@@ -15,7 +15,7 @@ typedef struct Actor {
 } Actor;
 
 typedef struct Scratch {
-    u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): GTE-lit model colours, plus the tint when nonzero
+    u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): the model colours through the GTE at full intensity, or at half (0x800) plus the tint when tint is nonzero
     s16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale
     s16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
     s16 clutOffset;                     // clut offset (0 here)

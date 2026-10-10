@@ -63,7 +63,7 @@ extern void SpecterLand_Boss2_KnockbackPlayer_8013F598(Boss2Part *);
 #define RGB(x) ((u8)(x) << 16 | (u8)(x) << 8 | (u8)(x))
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Phase 2: the core aims beams at the floor section Spike stands on and breaks it; it opens in state 5, and 3 attack hits on the D_80144A10_coreBox box end the fight (D_800E6A7E_zako0Status = 1). Room 0x56's gimmick then plays in-stage cutscene 11 and calls Game_Transition(0x12) (stage clear).
+// Phase 2: the phase-2 body (D_80144978_phase2Body, model 7) charges and fires one beam, or two once it has fewer than 2 hits left, with the anim FloorSectionAt picks from Spike's x/z, but only while that floor section is intact (else it waits 0x5A frames); a boss beam that ends calls BreakFloorAt where its head is. In state 5 the chest orb is open (seen in the running game), and 3 attack hits (hit data not 0xD00/0xF00) on its box D_80144A10_coreBox start the death sequence, which sets D_800E6A7E_zako0Status = 1 after 0xBE frames. Room 0x56's gimmick (bns.0B7000) then plays in-stage cutscene 11 and calls Game_Transition(0x12) (stage clear).
 void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
     Boss2Part *o;
     Boss2Part *p;

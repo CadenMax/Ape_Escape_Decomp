@@ -24,7 +24,7 @@ extern void ZakoAI_Type57_AddHitSphere_8013E19C(Zako *);
 
 // Drops in 0x7D0 above path point 0 and follows the path; its end point breaks it into 20 debris pieces (models 0xA1/0xA2).
 // Each type-0x57 zako picks unkDD at random: 0 lands at once and shakes the camera whenever its animFrame is 0;
-// 1 bounces 5 times (camera shake each bounce), then starts loop SE 0x707C.
+// 1 hits the ground 5 times (bouncing back up after the first 4, camera shake on each), then starts loop SE 0x707C.
 void ZakoAI_Type57_Update_8013E200(Zako *z) {
     s16 groundY;
     s32 hitFlags;

@@ -5,8 +5,8 @@ extern s32 SquareRoot0(s32 arg0);
 extern s32 rsin(s32 arg0);
 extern s32 rcos(s32 arg0);
 
-// Returns (x, y) moved away from the point (0xC0, 0x80), packed as a DVECTOR.
-// Nothing in this module calls it.
+// Returns (x + (rsin(a) >> 16), y + (rcos(a) >> 16)) packed as a DVECTOR, a = 32 x the distance
+// from (x, y) to (0xC0, 0x80). rsin/rcos stay within +-4096, so each offset is 0 or -1. Nothing in this module calls it.
 s32 func_80138918(s32 x, s32 y) {
     SVECTOR d;
     DVECTOR out;

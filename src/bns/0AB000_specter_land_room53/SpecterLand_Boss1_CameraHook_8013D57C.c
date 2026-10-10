@@ -17,7 +17,7 @@ extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
 
-// The camera sits at the boss and looks down at Spike, so the fight is seen through the boss's eyes; DrawHud / DrawReadout draw its targeting screen over it.
+// Off (returns 0) while dormant. Otherwise the eye target is boss part 0 raised by Spike's XZ distance / 8 + 0x280 and the look-at target is Spike (y - 0x80), so the camera looks down at Spike from above the boss; DrawHud / DrawReadout draw a screen overlay on top. The camera roll follows bossCtl.roll.
 s32 SpecterLand_Boss1_CameraHook_8013D57C(Actor *cam) {
     SVECTOR *p = (SVECTOR *)0x1F800000;
     Boss1Part *obj = &D_80140470_bossParts;

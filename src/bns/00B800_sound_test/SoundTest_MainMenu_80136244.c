@@ -24,7 +24,7 @@ typedef struct {
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
     u8 name2[8]; // second name printed beside it, e.g. "KIDZ13", "LAB02"
-    u16 val; // id handed to main's loader Load_StartList_80011194
+    u16 val; // HED file id written into D_80136FB4_sightLoadList (kind 2) for main's Load_StartList_80011194
 } Rec;
 
 extern Game D_800EC410_game;
@@ -47,9 +47,9 @@ extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
 // "Sound Test Main Menu": rows RETURN / COMMON / SIGHT (Up/Down), with
-// Left/Right choosing one of 43 stages for SIGHT. Start on RETURN leaves the
-// menu (-1); on COMMON opens Common Test; on SIGHT loads that stage's
-// sound data (file id from the table) and opens Sight Test.
+// Left/Right choosing one of the 43 D_80136B54_sightSets rows for SIGHT (stage codes plus SELECT,
+// END1/2, TITLE, ...). Start on RETURN leaves the menu (-1); on COMMON opens Common Test; on SIGHT
+// loads that row's file (sound bank, load kind 2), waits for it, and opens Sight Test.
 s32 SoundTest_MainMenu_80136244(void) {
     s32 i;
     s32 btn;

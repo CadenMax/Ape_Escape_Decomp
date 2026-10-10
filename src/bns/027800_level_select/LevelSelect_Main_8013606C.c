@@ -183,7 +183,8 @@ extern void Save_StoreLevelCursor_80095F2C(void);
 
 // The level select's main loop (game mode 9): resets memory and the screen, loads and binds the model pack at
 // 0x80154000, restores the cursor from Game.selEra / selLevel, then each update reads the pad, swaps buffers, draws
-// the era ring, names and scanlines and calls LevelSelect_Update_8013792C until it returns a negative code, which is
+// the rotating room model and side models, the era's level models on a ring, badges, the level name and a band of
+// random-brightness horizontal lines (y 0x20-0x5B), and calls LevelSelect_Update_8013792C until it returns a negative code, which is
 // turned into the next Game.gameMode. PCSX-Redux: LevelSelect_Update returns to 0x80137360, inside this loop.
 s32 LevelSelect_Main_8013606C(void) {
     MATRIX m;

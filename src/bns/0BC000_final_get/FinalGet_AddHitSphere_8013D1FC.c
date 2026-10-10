@@ -18,9 +18,9 @@ typedef struct Obj {
 
 typedef struct Emitter {
     Obj *shape;                         // 0x00 hit sphere from Collision_AllocShape (0 when Spike is far)
-    s16 x;                              // position (FinalGetShockwave.pos.vx)
-    s16 y;                              // position (FinalGetShockwave.pos.vy)
-    s16 z;                              // position (FinalGetShockwave.pos.vz)
+    s16 x;                              // position (FinalGetShockwave / FinalGetOrb pos.vx)
+    s16 y;                              // position (FinalGetShockwave / FinalGetOrb pos.vy)
+    s16 z;                              // position (FinalGetShockwave / FinalGetOrb pos.vz)
 } Emitter;
 
 extern Player D_800EC2A0_player;

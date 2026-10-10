@@ -37,7 +37,7 @@ extern Tables D_800F4410_gameHi;
 extern RoomModel *D_800B4E24_roomModels;
 extern u16 D_800AE9D0_rand1;
 
-// Room 0x4A randomises its obstacles: keeps unkA of the unk8 obstacle entries (spawn entries 1..unk8). The first loop indexes gimmickEntries with b[i] (still -1) instead of the new index, so its reset of state goes to entry -1.
+// Room 0x4A randomises its obstacles: keeps keepCount of the entryCount obstacle entries (spawn entries 1..entryCount); the others go to state 3 (which RideObstacleUpdate ignores) and their obstacleObj is hidden. The first loop indexes gimmickEntries with b[i] (still -1) instead of the new index, so its reset of state goes to entry -1.
 s32 Gimmick_RandomObstaclesInit_801419AC(Ctrl *p) {
     s16 a[20];
     s16 b[20];

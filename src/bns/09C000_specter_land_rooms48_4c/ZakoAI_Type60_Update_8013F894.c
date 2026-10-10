@@ -14,7 +14,7 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void ZakoAI_Type60_CheckHit_8013F818(Zako *);
 
-// ZAKO type 0x60 (level 27): 6-life container that opens when Spike is within 0x600 and releases a type 0x18; any attack-shape contact (kind 0xB) whose shape's unk24 & 0xFF00 is not 0xD00 breaks it, into 16 model-0xB5 pieces.
+// ZAKO type 0x60 (level 27): when Spike is within 0x600 (xz) it plays anim 1 and at its end spawns a type 0x18, then waits until the 0x18 re-arms it (flag bit 0). It is set up with life 6, but any attack-shape contact (kind 0xB) whose shape's unk24 & 0xFF00 is not 0xD00 sets life 0 and breaks it into 16 model-0xB5 pieces (SE 0x15, 0x69).
 void ZakoAI_Type60_Update_8013F894(Zako *z) {
     s32 state;
     s32 angle;

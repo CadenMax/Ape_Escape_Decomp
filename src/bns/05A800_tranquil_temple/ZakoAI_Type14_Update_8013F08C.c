@@ -15,7 +15,7 @@ extern s32 ZakoAI_Type14_Explode_8013ED9C(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 
-// Orbits its home. During knockback it starts the explosion as soon as velY > 0 (a growing hit sphere over 8 frames), then removes itself, dropping items.
+// Orbits its home. During knockback, once velY > 0 (falling), it starts the explosion: anim 3 plays to its end, then a hit sphere grows over 8 frames, then it removes itself and drops its items.
 void ZakoAI_Type14_Update_8013F08C(Zako *z) {
     u16 end;
 

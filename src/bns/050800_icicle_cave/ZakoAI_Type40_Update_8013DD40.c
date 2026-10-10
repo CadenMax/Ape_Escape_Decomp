@@ -22,7 +22,7 @@ extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
-// Follows its patrol path with a loop SE and a hit sphere, then spawns debris (BurstDebris) and dies at the last point; decrements the generator's live count, so a generator spawns it.
+// Follows its patrol path with a hit sphere (loop SE 0x707C from path point 2), then within 0x64 of the last point spawns debris (BurstDebris), plays SE 0xBD and dies; it decrements D_800E7860_zakoGen.live, the generator's live count.
 void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x5B;

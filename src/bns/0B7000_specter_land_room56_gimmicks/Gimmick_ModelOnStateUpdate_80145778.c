@@ -7,8 +7,8 @@ extern Game D_800EC410_game;
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *arg0, s32 arg1);
 
-// Hides room model unkC while spawn entry unk8 is in state 2 or 4; otherwise shows it with mesh unkE,
-// or unk10 when spawn entry unk12 is in state 2 or 4.
+// While its own state is 0: hides room model unkC (areaMask 0) while spawn entry unk8 is in state 2 or 4;
+// otherwise shows it (areaMask 0xFFFF) with mesh unkE, or unk10 when spawn entry unk12 is in state 2 or 4.
 s32 Gimmick_ModelOnStateUpdate_80145778(SpawnEntry *e) {
     SpawnEntry *src = &D_800EC410_game.gimmickEntries[e->unk8];
 

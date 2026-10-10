@@ -8,12 +8,12 @@ typedef struct Ctrl {
     s16 type;                           // 0x00 SpawnEntry.type
     s16 state;
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
-    s16 unk6;                           // probably two uses: state 1 frame counter up to delayFrames, state 2 fall speed (+fallAccel per frame)
+    s16 unk6;                           // two uses: state 1 frame counter up to delayFrames, state 2 fall speed (+fallAccel per frame)
     s16 delayFrames;                    // frames between being stood on and the drop
     s16 fallAccel;                      // added to the fall speed (unk6) per frame
     s16 fallDepth;                      // how far it drops below baseY
     s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
-    s16 unk10;                          // probably 'sinks into water': nonzero = when the drop starts it spawns splash effects (Effect_Spawn 0x100, ripple, D_800B1E04_waterRing, SE 0x72) and the floor stays at baseY + fallDepth until it resets; zero = at fallDepth it vanishes (flags 0x8000, model areaMask 0, y back to baseY) and reappears on reset
+    s16 unk10;                          // nonzero = when the drop starts it spawns Effect_Spawn 0x100, Effect_SpawnWaterGlow, D_800B1E04_waterRing rings and SE 0x72, and the floor stays at baseY + fallDepth until it resets (y back to baseY); zero = past fallDepth it vanishes (flags 0x8000, model areaMask 0, y back to baseY) and reappears on reset
     s16 unk12;
     s16 fallOffset;                     // current drop below baseY (the SpawnEntry unk14 slot)
 } Ctrl;

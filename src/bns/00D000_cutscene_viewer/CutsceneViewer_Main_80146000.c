@@ -4,7 +4,7 @@ extern s32 D_80146770_state;
 extern s32 CutsceneViewer_Menu_8014607C(void);
 extern void CutsceneViewer_Play_80146500(void);
 
-// Debug in-stage cutscene viewer: 12 entries of {room, scene}. No game mode is known to load this module.
+// In-stage cutscene viewer menu: 12 entries of {room, scene, load list} (CutsceneViewer_Play_80146500). No game mode is known to load this module.
 s32 CutsceneViewer_Main_80146000(void) {
     D_80146770_state = 0;
     while (1) {

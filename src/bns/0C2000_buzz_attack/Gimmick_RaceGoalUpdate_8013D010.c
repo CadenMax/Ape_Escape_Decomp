@@ -15,7 +15,7 @@ extern s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32, s16);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 // Race goal box (centre unk8/unkC, half sizes unkE/unk10). State 0: Spike inside -> state 1, entrance 2,
-// Game_Transition(0x12) and kind-0xF shapes on every active monkey; else an active monkey inside -> state 2,
+// Game_Transition(0x12) and kind-0xF shapes on every state-4 monkey; else a state-4 monkey inside -> state 2,
 // unk14 = its index, kind-0xE shape on it. State 1 repeats the 0xF shapes every frame; states 2/3 the 0xE
 // shape on monkey unk14, and in state 2 Spike reaching the box -> state 3, Game_Transition(0x1A).
 s32 Gimmick_RaceGoalUpdate_8013D010(SpawnEntry *s) {

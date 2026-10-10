@@ -30,7 +30,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_SetAnimSet_80052154(Zako *, s32);
 
-// Thrower. PlaceNearPlayer puts it 0x400 above the ground near Spike and state 2 drops it onto the ground with gravity; it throws three shots that reach his height in 20 frames, then flees him. A non-lethal hit (StartHurt) switches it to model 0x6E for 60 frames.
+// Thrower. PlaceNearPlayer puts it 0x400 above the ground near Spike and state 2 drops it onto the ground with gravity; it throws three shots (one every 10 frames) whose y step is (Spike's y - its y) / 20 and that live 20 frames, then flees him. A non-lethal hit (StartHurt) switches it to model 0x6E for 60 frames.
 void ZakoAI_Type16_Update_8013E134(Zako *z) {
     s16 ground;
     s32 floorY;

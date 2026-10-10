@@ -32,7 +32,7 @@ extern s32 D_80142A60_type71CamFlag;
 
 extern void VectorNormalSS(s16 *, s16 *);
 
-// 062800 also has a function at 0x8013D0C8. This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. It assumes the type-0x71 zako is in slot 5 (D_800E6E94_zako5).
+// D_800AF220_camMotionHooks[13] (062800 also has a function at 0x8013D0C8). This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. While that flag is set and zako slot 5 (D_800E6E94_zako5) is active it follows slot 5's posY; which zako slot 5 holds is unverified (in a runtime run in room 0x1B the type 0x71 was in slot 1).
 void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
     s16 rel[3];
     Struct800E6E94 *p;

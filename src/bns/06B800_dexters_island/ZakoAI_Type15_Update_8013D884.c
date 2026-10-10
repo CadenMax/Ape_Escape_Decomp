@@ -17,7 +17,7 @@ extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(u32, u32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 
-// A large collision box (radius 700, height 1436) with a slingshot target. A hit from Spike opens it for 240 frames, and it closes again once he is 0x600 away. Loop SE 0x70B5 plays while it is closed.
+// A large collision box (radius 700, height 1436) with a slingshot target. A hit (contact kind 0xB on the box) opens it; after the opening anim it stays open for 240 frames and then closes once Spike is not within 0x600 (x/z). Loop SE 0x70B5 plays while it is closed.
 void ZakoAI_Type15_Update_8013D884(Zako *z) {
     u16 frame;
 

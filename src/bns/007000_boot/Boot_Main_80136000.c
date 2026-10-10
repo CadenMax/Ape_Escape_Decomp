@@ -33,11 +33,12 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void Load_StartTable_80011104(s32, s32);
 
-// Boot sequence, game mode 0 (module bns.007000). Waits 240 VSyncs, then runs
-// Boot_ShowScreen1_801362A8 and Boot_ShowScreen2_80136538 (each starts stream 0 / 6 with
-// Load_StartTable_80011104 and waits on it; both are still images, TIM lists from HED files 0x11 / 0x12), then
-// Boot_ShowPadNotice_801366FC only when the pad's type nibble is not 7 (7 = analog), then
-// sets mode 0x1A (opening cutscene).
+// Boot sequence, game mode 0 (module bns.007000). Loads D_80136B50_bootLoadList, waits until 240 VSyncs
+// have passed since entry, clears VRAM, runs the func_80136920 check and Boot_InitDisplay_80136428, then
+// Boot_ShowScreen1_801362A8 and Boot_ShowScreen2_80136538 (each starts load-table entry 0 / 6 with
+// Load_StartTable_80011104 and waits on it; both lists start with a TIM list, HED files 0x11 / 0x12), then
+// Boot_ShowPadNotice_801366FC unless pad 0 reads OK with type nibble 7 (analog), loads load-table entry 0xC,
+// and sets mode 0x1A with cutscene 2 (TITLE in docs/cutscenes.md) and demoIdx 4.
 s32 Boot_Main_80136000(void) {
     GRECT r;
     s32 t;

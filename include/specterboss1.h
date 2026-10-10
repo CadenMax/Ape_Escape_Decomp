@@ -9,7 +9,7 @@
 // Collision shape from Collision_AllocShape_80072280 (the missiles' and the shockwave's hit shapes).
 typedef struct Boss1Shape {
     u8 pad00[0x2C];
-    u32 contact;            // 0x2C bits 28-31 kind of object touching (6 = an attack: destroys a missile, removes the ring's shape)
+    u32 contact;            // 0x2C bits 28-31 kind of object touching (6 = this attack shape itself touched a body or Spike, per Collision_UpdateAttack and Collision_RingVsPlayer: a missile is then destroyed and the ring's shape removed)
 } Boss1Shape;
 
 // One body part: D_80140470_bossParts[8], 0x80 bytes each (D_801407F0_bossPart7 = &[7],

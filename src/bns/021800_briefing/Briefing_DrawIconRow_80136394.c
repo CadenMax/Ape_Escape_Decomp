@@ -32,7 +32,7 @@ extern Poly *D_800EC414_gamePrim;
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-// Unreferenced: draws n 24x24 icons in a row, the first k with u 0x80 and the rest with u 0xA0, two-frame blink (frame & 0xF).
+// Unreferenced: draws n 24x24 icons 16 px apart, the first k with u 0x80 and the rest with u 0xA0; the texture row flips between v 0 and v 0x20 on a 16-frame cycle (frame & 0xF >= 9).
 s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
     s32 i;
     Poly *p;

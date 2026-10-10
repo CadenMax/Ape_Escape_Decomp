@@ -25,7 +25,7 @@ extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
 
-// A camera script selects it with op 23 (CameraActor.unk3 = 10). When the eye comes within 1400 of the aim point, it also moves the actor's eye and at X/Z onto that line.
+// A camera script selects it with op 23 (CameraActor.motionHook = 11, D_800AF220_camMotionHooks[11]). It eases the eye and look-at onto the line from aim point 2 through Spike. When the eye comes within 1400 of the aim point, it also sets the actor's eye and at X/Z to (aim + dir * 1400) >> 12 and (aim + dir * 350) >> 12; the >> 12 applies to the aim point too, so these land on that line only when the aim point is near (0, 0) (it was (0, 0) in the running game).
 void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     SVECTOR pos;
     SVECTOR dir;

@@ -36,7 +36,7 @@ extern s32 D_801391C0_spinAngle;
 extern s32 D_801391C4_spinSpeed;
 extern u8 D_80139200_levelOrder[];
 extern u8 D_80139214_selToLevel[];
-extern u8 D_80139340_levelAllCaught[]; // [level] = 1 when Save_LevelStatus >= 2 (every monkey caught; 1 = the required ones)
+extern u8 D_80139340_levelAllCaught[]; // [level] = 1 when Save_LevelStatus >= 2 (levels 1-24; see Level_UpdateClearStatus_80097CDC for when 2 is set)
 extern u8 D_80139468_caughtDigits[];
 extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;

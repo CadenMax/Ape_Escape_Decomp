@@ -16,8 +16,9 @@ extern void ZakoAI_Type4F_Bounce_8013E82C(Zako *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
-// The bomb the type 0x30 rider throws; Spike can knock it back into the type 0x01 mount, the
-// Triceratops of the game's help text (PAL .bin 0x2C24D5; the letter is room 0x05's, whose .ZED is 01 30 4F 4F 4F).
+// The bomb the type 0x30 rider throws; Spike can knock it back (contact kind 0xB) into the type 0x01 mount's body box
+// (contact kind 5). The help text (PAL .bin 0x2C24D5) says to hit the bombs back at the Triceratops; that room 0x05's
+// letter and .ZED (01 30 4F 4F 4F) tie the Triceratops to type 0x01 is unverified.
 void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     Zako *thrower;
     s16 ang;

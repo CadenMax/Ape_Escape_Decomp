@@ -9,7 +9,7 @@ typedef struct Ctrl {
     s16 state;
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
-    s16 delayFrames;                    // frames between being stood on and the drop
+    s16 delayFrames;                    // state 1 (stood on) lasts delayFrames + 1 frames before the drop
     s16 fallAccel;                      // added to the fall speed (unk6) per frame
     s16 fallEndSpeed;                   // state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
     s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
@@ -22,10 +22,12 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern s32 SquareRoot0(s32);
 
-// Once Spike stands on its object it waits delayFrames frames (SE 0xB1), falls (speed unk6 grows by fallAccel per frame until it
-// passes fallEndSpeed), then hides; it comes back once Spike is further than resetDist away. In room 0x21 its 17 entries
-// (delayFrames = 2, resetDist = 0x19CE-0x1D52) are the ice bridge of that room's letter (message 62, PAL .bin 0x2B9AF5 / 0x2B9B42):
-// get over quickly before the ice breaks under your feet.
+// Once Spike stands on its object (playerFloorObj) it waits delayFrames + 1 frames, plays SE 0xB1 and falls (speed unk6 grows
+// by fallAccel per frame until it passes fallEndSpeed), then hides at baseY with collision off; it comes back once Spike is
+// further than resetDist away (3D distance). In room 0x21 its 17 entries (delayFrames = 2, resetDist = 0x19CE-0x1D52, read
+// from build/runtime/room-21.state) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
+// ice ahead ... before the ice breaks under your feet"; message 62 = room 0x21's MessageObj entry 24); that these entries
+// are that bridge is unverified.
 s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
     RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;

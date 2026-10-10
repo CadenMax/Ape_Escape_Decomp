@@ -13,11 +13,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[4];
-    s16 unk4;                           // probably text event 0's string index (+4 of the 8-byte record); nothing in the briefing reads it
+    s16 unk4;                           // text event 0's +4 field (Event.unk4 in Briefing_RunScript_801385B0); written here only, nothing in the briefing reads it
     u8 pad6[6];
-    s16 unkC;                           // probably text event 1's string index (+4 of the 8-byte record); nothing in the briefing reads it
+    s16 unkC;                           // text event 1's +4 field (Event.unk4 in Briefing_RunScript_801385B0); written here only, nothing in the briefing reads it
     u8 padE[6];
-    s16 unk14;                          // probably text event 2's string index (+4 of the 8-byte record); nothing in the briefing reads it
+    s16 unk14;                          // text event 2's +4 field (Event.unk4 in Briefing_RunScript_801385B0); written here only, nothing in the briefing reads it
     u8 pad16[8];
     s8 event3Type;                      // type of text event 3 (-1 = draw nothing)
 } Cfg;

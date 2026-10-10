@@ -4,10 +4,10 @@ typedef struct Unk88 {
     u8 pad[0x5C];
     s16 animFrame;                      // 0x5C animation frame posed by Model_PoseBones_800157A0 (zeroed)
     s16 unk5E;
-    s16 unk60;                          // probably dir.vx of the object header (zako.h 0x60 SVECTOR dir): InitDebris sets dir = (0, 0, 0x1000), pad 3
+    s16 unk60;                          // 0x60, where a Zako keeps SVECTOR dir (zako.h); InitDebris sets 0x60-0x66 to (0, 0, 0x1000, 3), but UpdateDebris turns the pieces with rotX..rotZ (RotMatrixYXZ) and nothing in this module reads 0x60-0x66
     s16 unk62;
-    s16 unk64;                          // probably dir.vz (0x1000, a unit vector); the local passed is called scale but nothing reads it as one
-    s16 unk66;                          // probably SVECTOR dir.pad; 3 here and in Type26 BindShotModel (u60.h.d = 3)
+    s16 unk64;                          // 0x64 (dir.vz in a Zako): 0x1000; the local passed is called scale but nothing in this module reads the field
+    s16 unk66;                          // 0x66 (dir.pad in a Zako): 3; ZakoAI_Type26_BindShotModel also writes 3 there but then overwrites 0x60-0x67 with the source's dir (u60.blk copy)
     u8 pad68[0x20];
 } Unk88;
 

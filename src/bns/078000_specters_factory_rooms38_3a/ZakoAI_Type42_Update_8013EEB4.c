@@ -44,7 +44,7 @@ extern void ZakoAI_Type42_AddBodyHitSphere_8013EC50(Zako *);
 extern void ZakoAI_Type42_DrawPart_8013D41C(s32);
 extern void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *);
 
-// ZAKO type 0x42/0x4C (level 21): hides in the floor until a monkey signal (monkeySignal == 1) raises it; turns to Spike and lobs shells; only hits whose shape has unk24 & 0xFF00 == 0x800 hurt it (5 life), others play SE 0x67.
+// ZAKO type 0x42/0x4C (level 21): hides in the floor until a monkey signal (monkeySignal == 1) raises it (the next signal lowers it again); turns to Spike and lobs shells. Hits count only outside states 2/5 and while Spike is within 0x1200 (XZ): those whose shape has unk24 & 0xFF00 == 0x800 cost one of 5 life, others play SE 0x67.
 void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
     Vec3s pos;
 

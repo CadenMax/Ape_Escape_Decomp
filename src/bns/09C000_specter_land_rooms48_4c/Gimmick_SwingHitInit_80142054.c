@@ -5,7 +5,7 @@ typedef struct {
     short type;                         // 0x00 SpawnEntry.type
     short state;
     short roomObj;                      // 0x04 SpawnEntry.roomObj
-    short timer;                        // frame counter (see Gimmick_SwingPushUpdate)
+    short timer;                        // frame counter (see Gimmick_SwingHitUpdate_801420E8)
     unsigned char pad8[4];
     short model;                        // D_800B4E24_roomModels index; < 0 = state 4
     short restAngle;                    // Z angle in degrees at rest

@@ -8,7 +8,7 @@ extern Monkey D_800E55C0_monkeys[8];
 extern u16 D_800AE9D0_rand1;
 
 // Clears all eight monkeys, then places monkeys 0-2 (state 4, active) on one of two spawn entries each, picked by
-// one random bit apiece: unkC or unk12, unkE or unk14, unk10 or count. The chosen entry gets unk8 = monkey + 1
+// one random bit apiece: unkC or unk12, unkE or unk14, unk10 or unk16. The chosen entry gets unk8 = monkey + 1
 // (Gimmick_RandomMonkeysUpdate_8013D7E8 reads it back).
 s32 Gimmick_RandomMonkeysInit_8013D5C0(SpawnEntry *spawn) {
     s32 i;

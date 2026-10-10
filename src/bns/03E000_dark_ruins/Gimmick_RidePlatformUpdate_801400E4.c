@@ -27,7 +27,8 @@ extern void Sound_StopSE_80088144(s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Gimmick_RidePlatformStepPath_80140368(RoomObj *);
 
-// D_800EC2F8_playerFloorObj is player.unk58, the room object Spike stands on.
+// D_800EC2F8_playerFloorObj is player.floorObj (+0x58), the room object Spike stands on. In state 0, if Spike is at
+// posY >= -0xBFF and posZ >= -0x1FFF, the platform is stepped straight to the end of its outbound run (state 2).
 s32 Gimmick_RidePlatformUpdate_801400E4(Obj *g) {
     RoomObj *obj;
     s16 idx;

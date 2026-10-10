@@ -11,7 +11,7 @@ typedef struct Header {
 typedef struct Elem {
     s32 pad[6];
     s32 modelOfs;                       // .ZED offset of this entry's model data
-    s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count, then the {start, end} table)
+    s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count at +0, the {start, end} table from +4)
 } Elem;
 
 extern Game D_800EC410_game;

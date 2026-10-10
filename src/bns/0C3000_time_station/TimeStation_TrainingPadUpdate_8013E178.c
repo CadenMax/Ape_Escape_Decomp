@@ -8,7 +8,7 @@ extern Player D_800EC2A0_player;
 
 extern s32 Training_IsDone_800979C0(s32);
 
-// Room 0x5A (SELECT3) update: once training unk8 is done, standing on the object starts it moving along its path (flags mode 2) and pins Spike to the spot (unk14 / count keep his x / z).
+// Room 0x5A (SELECT3) update: once training unk8 is done, standing on the object starts it moving along its path (flags mode 2) and pins Spike to the spot (unk14 / unk16 keep his x / z).
 s32 TimeStation_TrainingPadUpdate_8013E178(SpawnEntry *spawn) {
     RoomObj *obj;
     s32 idx;

@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad[6];
-    u16 vertCount;                      // model header vertex count (rainbow colour count)
+    u16 vertCount;                      // model header vertex count, read here from Spike's model (D_800EC2A0_player.model, :72), not the boss's, as the rainbow colour count
 } CamInfo;
 
 extern MATRIX D_800E7980_viewMatrix;

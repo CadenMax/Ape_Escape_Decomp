@@ -6,7 +6,7 @@ extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 
-// ZAKO type 0x32 (level 4 / 33): circles home, speeding up while Spike is inside its box.
+// ZAKO type 0x32 (level 4 / 33): circles home; when Spike is inside its box (0x15E) and its search range it speeds up once (unkA8 up to 0xA0, orbit step (unkA8 >> 3) + 4) and slows back to 0, then waits for him again.
 void ZakoAI_Type32_Update_801411B8(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         z->shadowSize = 0x32;

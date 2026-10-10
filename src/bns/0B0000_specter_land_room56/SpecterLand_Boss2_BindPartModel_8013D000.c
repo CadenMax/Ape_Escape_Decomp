@@ -9,7 +9,7 @@ typedef struct AnimHdr {
 typedef struct AnimEntry {
     s8 pad0[0x18]; // 0x00
     s32 modelOfs;                       // .ZED offset of this entry's model data
-    s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count, then the {start, end} table)
+    s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count at +0, the {start, end} table from +4)
 } AnimEntry;
 
 typedef struct AnimTarget {

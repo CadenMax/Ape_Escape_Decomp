@@ -55,11 +55,14 @@ extern void Sound_StopAndUnload_800870A8(s32);
 extern void Load_StartTable_80011104(s32, u16);
 extern s32 Load_Poll_800116C0(void);
 
-// The Professor hands over a new gadget (mode 0x10; module bns.02D000). Its
-// text: "I've invented a new gadget," "It's called Water Net / Monkey Radar /
-// SlingShot / Dash Hoop / Propeller / RC Car," "Try it out in the training
-// room." Then goes to mode 0x11 (training room, presumably). Reached from
-// the level select when LevelSelect_EntryKind_80097798 returns 2. Not yet seen at runtime.
+// The new-gadget scene (mode 0x10; module bns.02D000). Its text: "I've
+// invented a new gadget," "It's called Water Net / Monkey Radar / SlingShot /
+// Dash Hoop / Propeller / RC Car," "Try it out in the training room." It sets
+// mode 0x11 and, from the room it was entered with (2, 6, 15, 20, 30, 53, any
+// other), loads room 0x62 / 0x5C / 0x5D / 0x5E / 0x60 / 0x61 / 0x5F. Reached
+// from the level select when LevelSelect_EntryKind_80097798 returns 2. Seen in
+// the running game: a level-select pick went mode 9 -> 0x10 -> 0x11 in room
+// 0x5F, the training room (ledger Training_Pending_8009789C).
 s32 NewGadget_Main_80136208(void) {
     Unk8 rect;
     s32 k;

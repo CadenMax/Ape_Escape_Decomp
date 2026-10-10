@@ -23,7 +23,7 @@ typedef struct Boss2AnimRange {
 typedef struct Boss2Part {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];
-    u8 *verts;              // 0x10 vertex array (UpdatePart / DrawCore transform single vertices of it into base / tip)
+    u8 *verts;              // 0x10 vertex array (UpdatePart / DrawPhase2Body transform single vertices of it into base / tip)
     MATRIX *boneMats;       // 0x14 matrix per bone
     u8 pad18[0xC];
     s32 posX;               // 0x24 position (also the start of the collision shape)
@@ -119,7 +119,7 @@ typedef struct Boss2Ctl {
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
     s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (recoilAxis 0) or y (1), eases back to 0
-    s8 recoilVel;            // 0x15 added to recoil on each part update (UpdatePart / DrawCore), then +8
+    s8 recoilVel;            // 0x15 added to recoil on each part update (UpdatePart / DrawPhase2Body), then +8
     u8 recoilAxis;           // 0x16 0 z (beam recoil), 1 y (mortar launch)
     u8 arm;                 // 0x17 active arm, 0 or 1 (SelectArm; part 3 + arm)
     Boss2Part *armPart;     // 0x18 &D_80144460_bossParts[3 + arm]

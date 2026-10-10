@@ -15,7 +15,7 @@ extern void ZakoAI_Type19_StartLoopSE_80140E9C(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_80140EDC(Zako *);
 extern void ZakoAI_Type19_StartLightColumn_80140F20(Zako *);
 
-// ZAKO type 0x19 (level 4): hidden until a monkey signal (monkeySignal == 1); then bursts out and stays active 300 frames before retracting.
+// ZAKO type 0x19 (level 4): collision off until a monkey signal (monkeySignal == 1); then plays anim 1 (SE 0x5C), starts a light column and loop SE 0x705D, holds while scaleX counts down from 0x12C (300), then retracts (SE 0x5E) and goes back to model 0x19 with collision off.
 void ZakoAI_Type19_Update_80140F9C(Zako *p) {
     s32 state;
 

@@ -19,8 +19,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Dot *D_800EC414_gamePrim;
 
-// Draws 300 white dots at pseudo-random screen positions (a starfield or
-// noise effect). Nothing in this module calls it.
+// Draws 300 white 1x1 tiles at positions from a 9-bit LCG (x, y in 0..511,
+// the same sequence every call), at ot[4095]. Nothing in this module calls it.
 void LevelSelect_DrawDots_80138848(void) {
     s32 state = 0, i = 0;
     Dot *p = D_800EC410_game.prim;

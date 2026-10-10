@@ -48,7 +48,7 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 #define RAND8() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 #define RAND9() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 9)
 
-// ZAKO type 0x39, the second form of type 0x56: 14 life; charges at Spike until it hits the arena edge, then is open to hits; its death signals the end of the fight (cutscene 3).
+// ZAKO type 0x39, the second form of type 0x56: 14 life; it starts on its back, open to hits; after a hit, or when Spike is level with it and more than 0x600 away, it turns and charges at him until it leaves its area, bounces back and lies open to hits again for 0x3C frames; its death signals the end of the fight (cutscene 3).
 void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     Vec3s v;
     s32 i;

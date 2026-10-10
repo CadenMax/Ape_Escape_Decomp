@@ -4,7 +4,7 @@
 
 typedef struct Actor {
     s16 type;                           // 0x00 SpawnEntry.type
-    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 count reached, 2 fired
+    s16 state;                          // 0x02 SpawnEntry.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6;
     s16 watchEntry;                     // spawn entry whose count is compared with threshold
@@ -18,7 +18,7 @@ extern Game D_800EC410_game;
 extern void Gimmick_Trigger_8008FD10(s32, Actor *);
 extern void EventCam_Start_8004D3BC(s32);
 
-// Like CamOnCount_Update_8009309C, but also triggers entries unkE and unk10, and skips the camera in gameMode 0x13.
+// Like CamOnCount_Update_8009309C, but the count must exceed threshold (CamOnCount: reach it), there is no negative-watchEntry check, it also triggers target1 / target2 (unkE / unk10), eventCam 0 starts no camera, and in gameMode 0x13 it skips the camera and the freeze.
 s32 Gimmick_CountEventUpdate_80140590(Actor *e)
 {
     SpawnEntry *counter;

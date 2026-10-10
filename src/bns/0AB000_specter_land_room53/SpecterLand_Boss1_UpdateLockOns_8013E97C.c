@@ -49,7 +49,7 @@ extern void SpecterLand_Boss1_SpawnMissile_8013DE38(void *, Boss1LockOn *);
 extern void Camera_Shake_80048A20(s32);
 extern void SpecterLand_Boss1_StartShockwave_8013D810(SVECTOR *);
 
-// A lock-on marker shrinks on Spike's position for 0x1B frames; when it runs out a homing missile is fired at that spot.
+// Each active lock-on marker is drawn at the spot StartLockOn recorded (Spike's position then, not his current one), its size * 3 / 4 per frame; after 0x1B frames SpawnMissile fires a homing missile at that spot, and once the lock-on count exceeds 0x11 + rand(0..7) StartShockwave runs.
 void SpecterLand_Boss1_UpdateLockOns_8013E97C(void) {
     SVECTOR v;
     SVECTOR tv;

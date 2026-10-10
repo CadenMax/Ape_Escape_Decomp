@@ -53,7 +53,7 @@ extern void Results_DrawText_801372CC(u8 *);
 extern void Results_DrawRaceReward_801393F0(void);
 extern void Results_DrawTimeAttack_8013849C(void);
 
-// Runs the u16 results script (0x3FC0 ends a frame's run), steps the eye/target lerps, then draws every enabled text event.
+// Runs the u16 results script until the 0x3FC0 end op or an op that waits (0x200 wait, 0x380 counter wait, 0x280 loop jump), steps the eye/target lerps, then draws every enabled text event.
 void Results_RunScript_801374C4(void) {
     TextCursor *s;
     u16 *pc;

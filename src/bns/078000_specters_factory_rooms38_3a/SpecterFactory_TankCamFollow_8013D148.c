@@ -12,7 +12,7 @@ typedef struct Entity {
     s32 unk3C;
     s32 yaw;                            // 0x40 CameraActor.yaw
     s32 prevYaw;                        // 0x44 CameraActor.prevYaw
-    s32 facing;                         // 0x48 CameraActor.facing
+    s32 facing;                         // 0x48 CameraActor.behindYaw
     s32 yawDiff;                        // 0x4C CameraActor.yawDiff
     u8 pad50[0x6C - 0x50];
     u16 inputEyeY;                        // 0x6C CameraActor.inputEyeY

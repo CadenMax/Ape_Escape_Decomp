@@ -17,7 +17,7 @@ extern void Model_BuildBoneMats_80015524();
 extern void Model_ProjectVerts_80016A80();
 extern void Model_Draw_80017CF4();
 
-// Player update for stage sub-mode 2 (Player_Update's case 2): fixed riding pose, jump press (R1/R2, held & changed & 0xA) becomes the hop request in moveY.
+// Player update for playerMode 2 (Player_Update's case 2): loops anim set 0's first animation, turns a new R1 or R2 press (held & changed & 0xA) into the hop request moveY = -1, and draws Spike on his root matrix (the car's, set by SpecterLand_RideUpdate).
 void SpecterLand_RidePlayerUpdate_80142808(void) {
     SVECTOR sv;
 

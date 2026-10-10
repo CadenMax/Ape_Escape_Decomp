@@ -26,7 +26,7 @@ typedef struct SndEntry {
 
 typedef struct SndHeader {
     u16 magic;                          // 0x00 0x452E (".E"), checked with unk2 == 0x46 ('F'): a ".EF" list
-    u8 unk2;                            // probably the third magic byte: must be 0x46 'F' (".EF" with unk0)
+    u8 unk2;                            // must be 0x46 'F' (".EF" with magic), else the init returns 1 with no drips
     u8 unk3; // 0x3
     u8 count;                           // 0x04 drip sources in the list (clamped to 0x20)
     u8 pad5[3]; // 0x5

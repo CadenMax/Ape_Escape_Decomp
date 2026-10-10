@@ -8,7 +8,7 @@ typedef struct Arg0 {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj
     s16 unk6; // 0x06
     s16 unk8; // 0x08
-    s16 startState;                     // start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); probably the restored saved state (roomobj.h: Gimmick_SaveState keeps it in unkA for most stateful types)
+    s16 startState;                     // start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); whether it is the restored saved state is unverified (roomobj.h: Gimmick_SaveState keeps the saved state in unkA for most stateful types)
     s16 target;                         // entry triggered by the first touch
     s16 mesh0;                          // mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0
     s16 mesh1;                          // mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0

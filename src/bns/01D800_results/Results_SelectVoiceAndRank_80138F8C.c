@@ -11,7 +11,7 @@ extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern s16 *TimeAttack_RankTimes_80097F40(s32);
 
-// Picks the XA voice track (ctl+0x4C) and the time-attack result (ctl+0x50) for this results screen.
+// Sets the model-hide bits (ctl+0x48), the XA voice track (ctl+0x4C; D_80139BBC_voiceTrack in race mode 0x19) and the time-attack loop animation (ctl+0x50) for this results screen.
 void Results_SelectVoiceAndRank_80138F8C(void) {
     s16 *p;
     s32 a3;

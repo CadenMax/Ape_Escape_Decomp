@@ -52,12 +52,15 @@ extern s32 Save_CutsceneSeen_80096648(s32);
 // Stage results (modes 0xC, 0x14, 0x19; module bns.01D800). Identified from
 // its text ("Monkeys Captured", "Clear Time", "Best Time", "Your time ranked",
 // "New Record.", "Spike wins." / "Buzz wins."). Seen in PCSX-Redux: leaving
-// Raining Lake gave mode 0xC and "ALL CLEAR! Monkeys Captured" at the lab
-// desk, with bns.030000 also loaded in the second slot (0x8013D000).
-// Afterwards: time-attack results (0x14) go back to the level select (9),
-// others to the Time Station (0xD). The first clear of level 6 or 13 goes
-// instead to the Buzz Attack race briefing (0x17, rooms 0x13 / 0x24), and
-// some levels start a cutscene (0x1A with scene 4 or 1).
+// Raining Lake gave mode 0xC and "ALL CLEAR!" (docs/game-modes.md), with
+// bns.030000 also loaded in the second slot (0x8013D000).
+// Afterwards: when allCleared is set it sets room 0xFF and keeps the mode,
+// so the results run again with the all-cleared load list; otherwise
+// time-attack results (0x14) go to the level select (9) and the rest to the
+// Time Station (0xD). After level 6 or 13, while bit 0 of race room 0x13 /
+// 0x24's Save_RaceFlags is clear, it goes instead to the Buzz Attack race
+// briefing (0x17); after levels 24-29 / 17 it starts cutscene 4 / 1 (mode
+// 0x1A) unless Save_CutsceneSeen says that scene was seen.
 s32 Results_Main_80136208(void) {
     Unk8 rect;
     s32 k;

@@ -17,7 +17,7 @@ typedef struct {
     u16 y;                              // 0x04
     u16 z;                              // 0x06
     u16 unk8;
-    u16 reload;                         // 0x0A frames between drops (copied to the slot's reload)
+    u16 reload;                         // 0x0A wait in frames before the next drop (copied to the slot's reload); UpdateDrops counts it down only while no drop is falling or splashing, so it runs from the end of one drop to the start of the next
     u16 unkC;
     u16 unkE;
 } EfEntry;

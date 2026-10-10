@@ -26,7 +26,7 @@ extern void SpecterLand_Boss2_ClearChargeSparks_8013E070(void);
 extern void SpecterLand_Boss2_ClearBeams_8013E7F8(void);
 extern void SpecterLand_Boss2_ClearMortars_8013F080(void);
 
-// Room 0x56 (AMUSEF9) stage actor. Once story byte 3 is 5 (boss beaten) the whole actor is switched off through D_800AF920_stageActorOff.
+// Room 0x56 (AMUSEF9) stage actor. Once story byte 3 (Save_ProgressByte(3)) is 5 the whole actor is switched off through D_800AF920_stageActorOff (that 5 means the boss was beaten is unverified).
 void SpecterLand_Boss2_Init_8013DAE8(void) {
     MapHdr *hdr;
     u16 *e;

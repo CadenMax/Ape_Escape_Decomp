@@ -23,9 +23,9 @@ extern void Sound_SetVolume_800863BC(s32, s32);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
 
-// "Sight Test": like the Common Test but for SE 0xAC..0xC4, the stage's own
-// sounds, plus R1 to mute/unmute the BGM. Start returns and calls main's
-// Sound_StopAndUnload_800870A8(1), which stops the BGM and releases sound data.
+// "Sight Test": like the Common Test but for SE 0xAC..0xC4, after MainMenu loaded the chosen
+// set's file as sound bank kind 2, plus R1 to mute/unmute the BGM (volume 0 / 0x30). Start returns and
+// calls main's Sound_StopAndUnload_800870A8(1), which stops the BGM, SEs and loops and closes the banks.
 s32 SoundTest_SightTest_8013684C(void) {
     s32 temp;
 

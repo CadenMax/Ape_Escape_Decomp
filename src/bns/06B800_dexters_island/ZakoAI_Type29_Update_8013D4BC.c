@@ -17,7 +17,7 @@ extern void ZakoAI_Type29_Restart_8013D4A8(Zako *);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void ZakoAI_Type29_SetRidePoint_8013D3D0(Zako *);
 
-// A path-following carrier with the same ride-point code as 030000's Type 0x0B. It waits for the ZAKO generator trigger (Gimmick_GeneratorTriggerUpdate), stops at path point 3 until Spike is aboard, then carries on and loops from point 2.
+// A path-following carrier. Like 030000's Type 0x0B it writes a ride point to D_800E7860_zakoGen, but at its own x/z and rootTrans y - 0xAA (Type 0x0B's is 150 behind it, y - 0xB4). It waits for the ZAKO generator trigger D_800E78A2_zakoGenTrigger (set by Zako_TriggerGenerator; callers include Gimmick_GeneratorTriggerUpdate), stops on reaching path point 2 (pathIdx then 3) until Spike is aboard, then follows the path to its last point and heads back to point 2.
 void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->turnSpeed = 0x16;

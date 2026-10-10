@@ -9,9 +9,9 @@ typedef struct Unk8 {
 
 typedef struct {
     u8 pad0[8];
-    u16 file1;                          // file id of load-list entry 1 (plus the era offset)
+    u16 file1;                          // file id of load-list entry 1 (plus n, picked by Room_Kind: 0/2/4/6/8/0xA/0xC)
     u8 padA[6];
-    u16 file2;                          // file id of load-list entry 2 (plus the era offset)
+    u16 file2;                          // file id of load-list entry 2 (plus the same n)
 } Unk8013AF04;
 
 extern Unk8 D_8013AE30_clearRect;
@@ -48,7 +48,9 @@ extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
-// Era intro, shown once per era (Room_Kind bit in D_800DFEB8_briefedEras) before the first briefing.
+// The mode-8 intro screen Briefing_Main runs before the briefing. On exit it sets this room's Room_Kind bit in
+// D_800DFEB8_briefedEras (func_800965BC); LevelSelect_EntryKind_80097798 returns 0 only while that bit is clear and the
+// room's level is D_800B38B0_briefingLevelByKind[kind].
 s32 Briefing_Intro_80136A1C(void) {
     Unk8 rect;
     s32 n;

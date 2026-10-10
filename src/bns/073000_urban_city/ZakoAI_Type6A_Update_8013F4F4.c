@@ -43,7 +43,7 @@ extern void ZakoAI_Type6A_SwingHitSpheres_8013EC88(Zako *);
 extern void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *);
 
 // Life 20; waits 0xBB8 above its path start and drops when Spike comes near. Within 0x400 it
-// swings (four 0xC8 hit spheres between its attach points); within 0x800 it fires the beam
+// swings (0xC8 hit spheres on attach0 and attach1 and at the x/z midpoints between the body and each); within 0x800 it fires the beam
 // (states 5-7). A beam hit sends it to the chase (state 2), where the bolt stays drawn while the
 // hit holds and no stick has travelled >= 0x641; from the chase it stomps (0x258 sphere) once
 // Spike is within 0x200. Below life 20 it spawns more sparks, puffs and zigzags as life falls;

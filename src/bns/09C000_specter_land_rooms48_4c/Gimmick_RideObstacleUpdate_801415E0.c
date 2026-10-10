@@ -26,7 +26,7 @@ extern void Sound_StopLoop_800881A8(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
 
-// An obstacle on the ride's track: passing its node without hopping costs a cookie; at none left it is the death transition. The obstacle model is destroyed either way.
+// An obstacle on the ride's track: when the node counter reaches unk8 while the car is less than 0x100 up (rideCarOffY >= -0xFF, so early in a hop it still hits) and the player is in control: Player_Damage(1), then SE 0x8B, or at 0 cookies Game_Transition(0xA), XA 0xD or 0xF and the crash (spinning car). Either way room object unkA's model is hidden with effect 0x102 and SE 0x4D/0x5F.
 s32 Gimmick_RideObstacleUpdate_801415E0(SpawnEntry *self) {
     RoomObj *obj;
     s16 mdl;

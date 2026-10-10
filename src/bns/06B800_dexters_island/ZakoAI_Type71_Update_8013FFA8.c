@@ -15,7 +15,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
 
-// Life 0x18. It hangs 2000 above home while its four type-0x70 children are active, drops when they have all been knocked away, and is open to hits for 150 frames before it rises again. On death it breaks into 16 pieces (models 0xA3/0xA4), becomes model 0x82 and calls Gimmick_Signal(13, 0, 0).
+// Life 0x18. When Spike comes within 0x800 (x/z) it rises to homeY - 2000 (y grows down: 2000 above home) and waits there until its four type-0x70 children have all been knocked away (D_80143898_childrenCleared); then it drops to home and is open to hits for 150 frames before it rises again. The hit that takes its last life breaks it into 16 pieces (models 0xA3/0xA4) and makes it model 0x82 (Wreck); in state 6 it calls Gimmick_Signal(13, 0, 0) every frame.
 void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
     if (!((a->flags.w >> 3) & 1)) {
         ZakoAI_Type71_Init_8013FE88(a);

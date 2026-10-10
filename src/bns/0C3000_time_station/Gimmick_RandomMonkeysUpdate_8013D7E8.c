@@ -8,8 +8,8 @@ extern Monkey D_800E55C0_monkeys[8];
 
 extern void Gimmick_Trigger_8008FD10(s16, SpawnEntry *);
 
-// Reads the six entries listed in unkC..count: each one that has left state 0 marks monkey unk8 - 1 (when set) as
-// state 2 (removed); when exactly three have, triggers entry unkA.
+// Reads the six entries listed in unkC..unk16: each one that has left state 0 marks monkey unk8 - 1 (when set) as
+// state 2 (empty/removed, include/monkey.h); when exactly three have, triggers entry unkA (every frame while the count is 3).
 s32 Gimmick_RandomMonkeysUpdate_8013D7E8(SpawnEntry *spawn) {
     s32 n;
     s32 i;

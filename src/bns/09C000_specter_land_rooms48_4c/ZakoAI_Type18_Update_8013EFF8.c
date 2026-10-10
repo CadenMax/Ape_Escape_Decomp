@@ -22,7 +22,7 @@ extern void ZakoAI_Type18_AttackHit_8013ED00(Zako *, Zako *);
 extern void ZakoAI_Type18_CheckRange_8013EE30(Zako *, Zako *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
-// ZAKO type 0x18: comes out of its type-0x60 spawner (models 0xB2 -> 0xB0 with effect 0x2D), flies at Spike, attacks when within 0x200 (SE 0x1A, hit sphere 0x12C), and shrinks back (models 0xB0-0xB2) when Spike is beyond 0x600 or the spawner is dead, which re-arms the spawner.
+// ZAKO type 0x18: comes out of its type-0x60 spawner (models 0xB2, 0xB1, 0x18, 0xB3, then 0xB0, with effect 0x2D each frame), flies at Spike, attacks when within 0x200 (SE 0x1A, hit sphere 0x12C), and after the attack, or when Spike is beyond 0x600 or the spawner's life is 0, steps through models 0xB0-0xB2 and is killed, which re-arms the spawner.
 void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     s32 state;
     Zako *other;

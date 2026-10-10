@@ -23,8 +23,8 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 
-// Shows image file 0x22 for 0xF0 frames. Boot_Main only calls it when the
-// controller is not analog, so it is probably the DualShock notice.
+// Shows image file 0x22 (a TIM list) for 0xF0 frames. Boot_Main calls it unless pad 0
+// reads OK as analog (type 7); what the image shows has not been seen yet (unverified).
 s32 Boot_ShowPadNotice_801366FC(void) {
     Rect16 rect;
     s32 i;

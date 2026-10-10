@@ -68,7 +68,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
 // names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
 // D_801398F4_eraLevels: per era, byte 0 = number of levels, then {first room, room count}
-// per level; pairs[k].unk1 below is level k's first room.
+// per level; pairs[k].firstRoom below is level k's first room.
 
 // Per-frame input and state step of the level select, called by the module's
 // main loop (LevelSelect_Main_8013606C). Returns 0 to keep running, or a negative
@@ -76,16 +76,16 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 //
 // D_80139BBC_menuState:
 //   0  debug era picker: "SELECT MENU" and the 11 era codes printed in a 3x4
-//      grid; d-pad moves, Start picks, L2+R2 exits (-1). LevelSelect_Main_8013606C starts
-//      in state 3, so this looks unreachable in normal play.
-//   1  waits on main's Load_Poll_800116C0, then returns -2.
-//   3  the level select: draws the era title, then Triangle/Square back out
+//      grid; d-pad moves, Start picks, L2+R2 exits (-1).
+//   1  returns -2 once main's Load_Poll_800116C0 goes negative.
+//      Nothing in this module sets 0 or 1: LevelSelect_Main_8013606C starts in state 3.
+//   3  the level select: draws the era title (eras 0-9), then Triangle/Square back out
 //      (-7), Circle/Cross pick the level (Start only when LevelSelect_EntryKind_80097798
-//      returns 3: Time Attack), Left/Right step between levels,
-//      L1/R1 change era.
+//      returns 3, Time Attack, and the room is not 0x57), Left/Right step between
+//      levels and past the ends change era, L1/R1 change era.
 // Buttons use the standard PS1 pad bits (0x10 Triangle, 0x20 Circle, 0x40 Cross,
 // 0x80 Square, 0x800 Start, 0x1000 Up, 0x2000 Right, 0x4000 Down, 0x8000 Left,
-// 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548_padRepeat is the newly-pressed mask.
+// 1 L2, 2 R2, 4 L1, 8 R1). D_800E5548_padRepeat is Pad.repeat: newly pressed plus d-pad auto-repeat.
 // Menu sounds: Sound_PlaySE 0 = cursor move, 2 = debug pick, 3 = confirm,
 // 1 = back, 0xB = era change. D_80139BB8_slidePhase / D_80139BB4_slideX drive the sideways
 // slide when the era changes (LevelSelect_Main_8013606C animates it).
@@ -239,9 +239,9 @@ draw:
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
             D_800EC410_game.selEra = D_80139BA4_selEra;
             D_800EC410_game.selLevel = D_80139BAC_selLevel;
-            // checked in PCSX-Redux on a completed stage: Cross -> -4 (mode 0xA,
-            // briefing "This stage has been COMPLETED"), Start -> -8 (mode
-            // 0x12, "TIME ATTACK!"); both load bns.021800
+            // kind 1 -> -4 (mode 0xA, the briefing; seen in the running game for Circle,
+            // ledger LevelSelect_EntryKind), kind 3 -> -8 (mode 0x12, Time Attack); the
+            // briefing texts and the bns.021800 load for both are unverified
             if (r == 0) {
                 return -3;
             }

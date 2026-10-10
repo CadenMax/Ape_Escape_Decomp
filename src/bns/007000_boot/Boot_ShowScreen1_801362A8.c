@@ -23,7 +23,9 @@ extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 
-// Replaces the old "logo movies" guess: D_800A7200_loadTables list entries are {file, kind, dest} and kind 1 = TIM list (Load_HandleFile), so screens 1 and 2 are still images from HED files 0x11 and 0x12.
+// Starts D_800A7200_loadTables entry 0 (entries are {file, kind, dest}; entry 0 is HED file 0x11, kind 1 = TIM list
+// in Load_HandleFile), then shows it until the list has moved past that file, 0xD3 frames have passed and the
+// rest of the list has loaded. Screen 2 does the same with entry 6 (HED file 0x12).
 s32 Boot_ShowScreen1_801362A8(void) {
     Rect rect;
     s32 timer;

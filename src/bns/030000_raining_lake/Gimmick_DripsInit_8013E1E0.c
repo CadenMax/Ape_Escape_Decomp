@@ -23,11 +23,11 @@ typedef struct {
 
 typedef struct {
     s16 unk0;
-    s16 x;                              // 0x02 drip source position (PrimitiveOcean SndEntry.x)
-    s16 y;                              // 0x04 (SndEntry.y)
-    s16 z;                              // 0x06 (SndEntry.z)
+    s16 x;                              // 0x02 drip source position (same 0x10-byte record as Primitive Ocean's EfEntry and Urban City's SndEntry)
+    s16 y;                              // 0x04
+    s16 z;                              // 0x06
     s16 unk8;
-    s16 reload;                         // 0x0A frames between drips (SndEntry.reload)
+    s16 reload;                         // 0x0A wait in frames before the next drip; DripsUpdate counts it down only while no drip is falling or splashing, so it runs from the end of one drip to the start of the next
     s16 unkC;
     s16 unkE;
 } Src;

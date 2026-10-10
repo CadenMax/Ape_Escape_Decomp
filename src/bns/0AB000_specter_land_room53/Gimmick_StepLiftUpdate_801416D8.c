@@ -6,7 +6,7 @@ typedef struct Actor {
     s16 type;                           // SpawnEntry.type
     s16 state;
     s16 index;
-    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared whenever Spike stands on another object (state 0); at the end of a run = whether he stands on it
+    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared whenever Spike is not standing on it (state 0); at the end of a run = whether he stands on it
     s16 unk8;
     s16 unkA;
     s16 unkC;

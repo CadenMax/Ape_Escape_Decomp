@@ -15,7 +15,8 @@ extern s32 rsin(s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
-// Nothing is drawn for the zako itself here: only a hit sphere and a shadow that circle it, so the model does the visuals.
+// Nothing is drawn for the zako itself here: unless flags bit 2 is set it only adds a hit sphere (radius 0x78) and draws a
+// shadow, both circling it at 797 units with the angle taken from its anim frame.
 void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
     VECTOR v;
     Entry *e;

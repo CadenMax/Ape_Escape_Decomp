@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     s16 unk0;
-    s16 unk2;                           // probably unused in practice: RoomObj.unk34 of the ride, only ever set to 0 (SpecterLand_RideInit_8013FC00); half of it is added to the eye target y
+    s16 unk2;                           // RoomObj.unk34 of the ride (RideGetNode returns &unk32); half of it is added to the eye target y. In this module only SpecterLand_RideInit_8013FC00 writes it (0); main's link code (RoomObj_LinkTrigger_8008BA60) can write unk34 of any room object, so whether it stays 0 is unverified
 } Obj2;
 
 typedef struct {
@@ -20,8 +20,8 @@ typedef struct {
 } Cam;
 
 typedef struct {
-    s16 eyeTargetX, eyeTargetY, eyeTargetZ, pad0; // eye target z
-    s16 atTargetX, atTargetY, atTargetZ, pad1; // look-at target z
+    s16 eyeTargetX, eyeTargetY, eyeTargetZ, pad0; // eye target (scratchpad 0x1F800000, eased toward by Camera_EaseEye_80047484)
+    s16 atTargetX, atTargetY, atTargetZ, pad1; // look-at target (scratchpad 0x1F800008, eased toward by Camera_EaseAt_80047578)
 } Scr;
 
 extern void SpecterLand_RideGetNode_8013FA8C(Obj **, Obj2 **);
@@ -33,7 +33,7 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
 
-// Follow camera while riding (Game.unk8158 == 2, rooms 0x48-0x4C): eye and target behind the ride's current path node, with a roll (camera roll) that follows the turn.
+// Follow camera while riding (Game.playerMode == 2 in rooms 0x48-0x4C, Camera_IsSpecterLandRide_8004A960; called from Camera_UpdateFollow_800482E0): eases the look-at point toward d/4 ahead of the ride's current path node (0x12C up) and the eye toward d/3 behind it (0x226 up), d being the node's rotated direction; the roll eases with the turn, clamped +-0x2BC.
 void SpecterLand_RideCamFollow_8013D000(Cam *cam) {
     Scr *sc = (Scr *)0x1F800000;
     SVECTOR v;

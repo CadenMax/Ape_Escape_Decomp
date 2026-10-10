@@ -10,7 +10,7 @@ typedef struct {
     s16 timer;                          // frame counter of states 1-3
     s16 triggerDist;                    // z distance from the model within which Spike (x < -0x200) starts the swing
     s16 padA;
-    s16 model;                          // D_800B4E24_roomModels index of the swinging model; < 0 = no push
+    s16 model;                          // D_800B4E24_roomModels index of the swinging model; < 0 = no attack shape (and Init puts the entry in state 4)
     s16 restAngle;                      // Z angle in degrees at rest (state 0)
     s16 swingAngle;                     // Z angle in degrees held in state 2
     s16 swingFrames;                    // frames of the swing out (state 1) and back (state 3)
@@ -39,7 +39,7 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Eff *, s32);
 
-// A model that swings about Z when Spike comes near; while he is under it, it places a kind-6
+// A model that swings about Z (SE 0x1A, then 0x60 at full swing) when Spike is within triggerDist of it in z and at x < -0x200; while he is under it, it places a kind-6
 // attack shape (unk24 = 1, radius 0x100) 0x80 beside him in Z each frame.
 s32 Gimmick_SwingHitUpdate_801420E8(Door *o) {
     SVECTOR rot;
