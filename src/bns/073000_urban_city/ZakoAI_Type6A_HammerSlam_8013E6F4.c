@@ -11,7 +11,7 @@ extern void Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32)
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Sound_PlaySE_800878D0(s32);
 
-void ZakoAI_Type6A_Stomp_8013E6F4(Zako *z) {
+void ZakoAI_Type6A_HammerSlam_8013E6F4(Zako *z) {
     s16 pos[3];
 
     if (z->animFrame < ((Unk88Entry *)z->animTable)[z->anim].start + 0x3F) {

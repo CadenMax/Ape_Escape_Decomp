@@ -4,8 +4,8 @@
 extern Monkey *D_800B4DC8_curMonkey;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Spawns the swim wake (effect 0x14) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
-void Monkey_SpawnSwimWake_80039220(void) {
+// Spawns small bubbles (effect 0x14, seen rising from the underwater monkey in the running game, wq4 S0 wake) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
+void Monkey_SpawnSwimBubbles_80039220(void) {
     u16 pos[3];
 
     pos[0] = D_800B4DC8_curMonkey->posX;

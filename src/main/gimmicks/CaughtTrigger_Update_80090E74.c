@@ -15,7 +15,7 @@ typedef struct Unk80090E74 {
     s16 count;                          // 0x16 SpawnEntry.unk16: the caught count
 } Unk80090E74;
 
-extern s32 Lamp_RoomCaughtCheck_80097534(s32 *);
+extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
 extern s32 Level_CountCaughtMonkeys_800975E4(void);
 extern void Gimmick_Trigger_8008FD10(s16, Unk80090E74 *);
 
@@ -29,7 +29,7 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
         return 0;
     }
     if (trig->countMode == 0) {
-        caught = Lamp_RoomCaughtCheck_80097534(&count);
+        caught = Monkey_RoomCaughtCheck_80097534(&count);
         need = trig->threshold;
         if ((need < 0 && caught != 0) || (count >= need && need >= 0)) {
             Gimmick_Trigger_8008FD10(trig->target, trig);

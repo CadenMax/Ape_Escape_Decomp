@@ -28,7 +28,7 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern s32 Zako_FallToGround_800564AC(Zako *);
-extern void ZakoAI_Type6A_LandingDust_8013DCD4(Zako *);
+extern void ZakoAI_Type6A_LandingRing_8013DCD4(Zako *);
 extern void ZakoAI_Type6A_ToIdle_8013E980(Zako *);
 extern s32 ZakoAI_Type6A_IsAtHome_8013EABC(Zako *);
 extern void ZakoAI_Type6A_ChooseAttack_8013E99C(Zako *);
@@ -38,7 +38,7 @@ extern void ZakoAI_Type6A_StartLoopSE_8013E220(Zako *);
 extern void ZakoAI_Type6A_AimBeam_8013E3B4(Zako *);
 extern void ZakoAI_Type6A_Chase_8013EBD4(Zako *);
 extern void ZakoAI_Type6A_NextChaseAnim_8013EB58(Zako *);
-extern void ZakoAI_Type6A_Stomp_8013E6F4(Zako *);
+extern void ZakoAI_Type6A_HammerSlam_8013E6F4(Zako *);
 extern void ZakoAI_Type6A_SwingHitSpheres_8013EC88(Zako *);
 extern void ZakoAI_Type6A_SwingNextAnim_8013EE4C(Zako *);
 
@@ -106,7 +106,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
             z->state = 10;
             Obj_PlaySE_80055424(z, 0x4B);
             Obj_PlaySE_80055424(z, 0x8D);
-            ZakoAI_Type6A_LandingDust_8013DCD4(z);
+            ZakoAI_Type6A_LandingRing_8013DCD4(z);
         }
         break;
     case 10:
@@ -166,7 +166,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
         break;
     case 3:
         z->animFrame++;
-        ZakoAI_Type6A_Stomp_8013E6F4(z);
+        ZakoAI_Type6A_HammerSlam_8013E6F4(z);
         ZakoAI_Type6A_Beam_8013E580(z);
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type6A_StopLoopSE_8013E260(z);

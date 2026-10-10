@@ -11,8 +11,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern u16 Monkey_Rand_80032E50(void);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Spawns 6 sparks (effect 7) at random offsets around the monkey (x/z -99..+100, y -149..+50); MonkeyAct_Fly while damaged (hp <= 400) and in action 0x20.
-void Monkey_SpawnSparks_80038FF8(void) {
+// Spawns 6 smoke puffs (effect 7: a dense dark cloud in the running game, wq4 S0 flysparks) at random offsets around the monkey (x/z -99..+100, y -149..+50); MonkeyAct_Fly while damaged (hp <= 400) and in action 0x20.
+void Monkey_SpawnSmokeBurst_80038FF8(void) {
     Vec3sL pos;
     Vec3sL at;
     s32 i;

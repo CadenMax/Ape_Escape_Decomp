@@ -11,8 +11,8 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 Monkey_Rand_80032E50(void);
 
-// Spawns one spark (effect 7) at a random offset around the monkey; MonkeyAct_Fly while hp < 1000.
-void Monkey_SpawnSpark_80039118(void) {
+// Spawns one smoke puff (effect 7: dark smoke in the running game, wq4 S0 flyspark) at a random offset around the monkey; MonkeyAct_Fly while hp < 1000.
+void Monkey_SpawnSmoke_80039118(void) {
     Vec3s pos;
     Vec3s at;
 

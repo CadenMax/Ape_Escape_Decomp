@@ -7,7 +7,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 
-void ZakoAI_Type6A_DamageSpark_8013EF18(Zako *z) {
+void ZakoAI_Type6A_DamageSmoke_8013EF18(Zako *z) {
     SVECTOR pos;
     s32 angle;
 

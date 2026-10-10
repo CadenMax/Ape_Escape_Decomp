@@ -9,7 +9,7 @@ typedef struct Entry {
 extern u16 D_800AE9D0_rand1, D_800AE9D2_rand2;
 extern u8 D_8013DF28_type2FFlameFx[];
 extern u8 D_8013DDE0_type2FRingFx[];
-extern u8 D_800B1FFC_explosionRings[];
+extern u8 D_800B1FFC_explosionDisc[];
 
 extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
@@ -56,7 +56,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
             pos.vy = z->homeY;
             pos.vz = z->posZ;
             Effect_SpawnRings_800702E4(&pos, D_8013DDE0_type2FRingFx, 1, 0, 0);
-            Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionRings, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionDisc, 1, 0, 0);
             for (i = 0; i < 16; i++) {
                 Effect_SpawnFrom_8006974C(0xCA, &pos, D_8013DF28_type2FFlameFx, 0);
             }

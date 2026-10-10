@@ -57,7 +57,7 @@ extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_EdgeY_80040D1C(s32);
 extern s32 Monkey_IsHitReacting_80033CA0(void);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void Monkey_SpawnSwimWake_80039220(void);
+extern void Monkey_SpawnSwimBubbles_80039220(void);
 extern void Monkey_UpdateSpeed_8003B9E0(void);
 extern void Monkey_CollisionOn_80033028(void);
 extern void Monkey_CollisionOff_80033088(void);
@@ -355,7 +355,7 @@ void Monkey_Think_800412D0(void) {
         }
     }
     if (Monkey_IsSwimming_80033C20() && (t = D_800AEC40_monkeyClock % 50) < 10) {
-        Monkey_SpawnSwimWake_80039220();
+        Monkey_SpawnSwimBubbles_80039220();
     }
     Monkey_UpdateSpeed_8003B9E0();
     if (D_800B4DC8_curMonkey->nodeWait != 0) {

@@ -13,7 +13,7 @@ extern s32 Level_FirstRoom_8009772C(s32);
 // state 2 or 3, and returns whether that count reaches the room's monkey count
 // D_800E00A0_roomMonkeyCounts[room - level's first room] (Archipelago labels this area "local lamp"). State 3 was seen
 // at the moment of a capture in PCSX-Redux (roaming monkeys read 4).
-s32 Lamp_RoomCaughtCheck_80097534(s32 *outCount) {
+s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
     s32 count;
     s32 i;
     s16 idx;

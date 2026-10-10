@@ -29,7 +29,7 @@ extern s32 Gimmick_CarryLinked_80094C4C(s16, RoomObj *, s16 *);
 extern s32 Gimmick_ChainRidden_80094B28(s32);
 
 // StepLift: unk10 is the carried entry and unk12/14/16 the box's last x/y/z; func_8009476C keeps the last x/y/z in unkE/10/12; func_80094930 starts in state unk14 and hides the model when unk8 is 0
-s32 StepLift_Update_800944C0(Arg *a) {
+s32 StepPlatform_Update_800944C0(Arg *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
