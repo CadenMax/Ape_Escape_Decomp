@@ -4,7 +4,7 @@
 extern void *D_800EC418_gameOt;
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80143F00_fxScripts[];
-extern u8 D_80144068_dustRing[];
+extern u8 D_80144068_impactRing[];
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800E7DC0_projVerts[];
 extern Boss2FloorPiece D_80145458_floorPieces[];
@@ -43,7 +43,7 @@ void SpecterLand_Boss2_UpdateFloorPieces_80142A48(void) {
             for (j = 0; j < 16; j++) {
                 Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00_fxScripts, 0);
             }
-            Effect_SpawnRings_800702E4(p->pos, D_80144068_dustRing, 1, 0, 0);
+            Effect_SpawnRings_800702E4(p->pos, D_80144068_impactRing, 1, 0, 0);
             Sound_PlaySE_800878D0(0xBA);
             SpecterLand_Boss2_RumbleStrong_8013D9DC();
             p->active = 0;

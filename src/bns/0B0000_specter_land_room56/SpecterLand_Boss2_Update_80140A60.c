@@ -396,7 +396,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                 v->vy -= ((u16)RND() >> 9) + 0x60;
                 Effect_SpawnRings_800702E4(v, D_801440BC_partLandRing, 1, (RND() >> 8) & 7, 0);
                 v->vy -= 0x60;
-                Effect_SpawnRings_800702E4(v, D_801440BC_partLandRing - 0x54, 2, (RND() >> 8) & 3, 0); // = D_80144068_dustRing
+                Effect_SpawnRings_800702E4(v, D_801440BC_partLandRing - 0x54, 2, (RND() >> 8) & 3, 0); // = D_80144068_impactRing
                 Effect_SpawnGlow_8006EDD8(v, 0, 0x578, 0);
                 Effect_Spawn_80069918(0x109, &o->base);
                 for (j = 0; j < 0xF; j++) {

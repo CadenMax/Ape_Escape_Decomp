@@ -18,7 +18,7 @@ extern u16 D_800EC2FE_playerState;
 extern u8 D_800B4E48_playerBodyPoint[];
 extern u8 D_80141158_type09HitChunks[];
 extern u8 D_800B1CB4_ringTemplates[];
-extern u8 D_80141150_type09SlidePuffFx[];
+extern u8 D_80141150_type09HeadStarFx[];
 
 extern void ZakoAI_Type09_Init_8013DD5C(Zako *);
 extern void func_80058154(Zako *, s16);
@@ -267,9 +267,9 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         v.y = z->posY - 0x1B8;
         v.z = z->posZ + z->dir.vz / 16;
         if (phase == 0) {
-            Effect_SpawnFrom_8006974C(200, &v, D_80141150_type09SlidePuffFx, 0);
+            Effect_SpawnFrom_8006974C(200, &v, D_80141150_type09HeadStarFx, 0);
         } else if (phase == 2) {
-            Effect_SpawnFrom_8006974C(201, &v, D_80141150_type09SlidePuffFx, 0);
+            Effect_SpawnFrom_8006974C(201, &v, D_80141150_type09HeadStarFx, 0);
         }
     }
 }

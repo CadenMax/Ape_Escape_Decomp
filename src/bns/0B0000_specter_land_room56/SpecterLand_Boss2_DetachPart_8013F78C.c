@@ -2,7 +2,7 @@
 #include "specterboss2.h"
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80144068_dustRing[];
+extern u8 D_80144068_impactRing[];
 
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, s16 *);
@@ -22,6 +22,6 @@ void SpecterLand_Boss2_DetachPart_8013F78C(Boss2Part *part, s16 velX, s16 velY, 
     rot[0] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
     rot[1] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
     rot[2] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
-    Effect_SpawnRings_800702E4(pos, D_80144068_dustRing, 1, 0, rot);
+    Effect_SpawnRings_800702E4(pos, D_80144068_impactRing, 1, 0, rot);
     Effect_Spawn_80069918(0x109, pos);
 }
