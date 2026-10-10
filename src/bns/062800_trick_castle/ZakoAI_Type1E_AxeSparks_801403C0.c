@@ -3,7 +3,7 @@
 
 extern void ZakoAI_Type1E_Zigzag_80140398(s32 arg0, s32 arg1);
 
-void ZakoAI_Type1E_HandSparks_801403C0(Zako *z) {
+void ZakoAI_Type1E_AxeSparks_801403C0(Zako *z) {
     s32 attach1;
 
     attach1 = z->attach1;

@@ -44,7 +44,7 @@ extern void ZakoAI_Type1E_FlickerModel_80140554(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type1E_Attack_801403FC(Zako *);
 extern void ZakoAI_Type1E_StartChase_8014006C(Zako *);
-extern void ZakoAI_Type1E_HandSparks_801403C0(Zako *);
+extern void ZakoAI_Type1E_AxeSparks_801403C0(Zako *);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, Vec3s *);
 extern void Effect_SpawnRings_800702E4(Vec3s *, void *, s32, s32, s32);
@@ -174,7 +174,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
         }
         break;
     case 3:
-        ZakoAI_Type1E_HandSparks_801403C0(z);
+        ZakoAI_Type1E_AxeSparks_801403C0(z);
         D_80145D24_type1EPowerTimer = 0xF0;
         D_80145D20_type1EPhase = 1;
         if (z->anim == 9) {
