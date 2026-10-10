@@ -13,7 +13,9 @@ extern s32 D_801409FC_fxScripts;
 
 extern void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s *arg1, s32 *arg2, s32 arg3);
 
-void ZakoAI_Type39_Exhaust_8013F6FC(Zako *z) {
+// Was Exhaust. Called only in states 1 and 2, while the clown lies on its back (anim 3, when Spike can hit it): in
+// the running game it draws small yellow twinkles above its head, nothing from its rear (wq4-2026-10-09/S5-verdicts.tsv).
+void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *z) {
     Vec3s pos;
     s32 phase;
 

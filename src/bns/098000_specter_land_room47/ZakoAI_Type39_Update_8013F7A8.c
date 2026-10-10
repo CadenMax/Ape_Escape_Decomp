@@ -23,7 +23,7 @@ extern u8 D_800B1DB0_ringTemplate3[];
 extern void ZakoAI_Type39_Init_8013F528(Zako *);
 extern void func_80058154(Zako *, s16);
 extern void ZakoAI_Type39_BodyHitSphere_8013F37C(Zako *);
-extern void ZakoAI_Type39_Exhaust_8013F6FC(Zako *);
+extern void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void ZakoAI_Type39_CheckHit_8013F64C(Zako *);
 extern void ZakoAI_Type39_StartTurn_8013F5F8(Zako *);
@@ -62,7 +62,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     ZakoAI_Type39_BodyHitSphere_8013F37C(z);
     switch (z->state) {
     case 1:
-        ZakoAI_Type39_Exhaust_8013F6FC(z);
+        ZakoAI_Type39_DownedSparkles_8013F6FC(z);
         if (((D_800EC2C8_playerPosY - z->posY) < 0 ? -(D_800EC2C8_playerPosY - z->posY) : (D_800EC2C8_playerPosY - z->posY)) < 30 &&
             Player_WithinXZ_80057114(z->posX, z->posZ, 0x600) == 0) {
             ZakoAI_Type39_StartTurn_8013F5F8(z);
@@ -71,7 +71,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         }
         break;
     case 2:
-        ZakoAI_Type39_Exhaust_8013F6FC(z);
+        ZakoAI_Type39_DownedSparkles_8013F6FC(z);
         ZakoAI_Type39_CheckHit_8013F64C(z);
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type39_StartTurn_8013F5F8(z);
