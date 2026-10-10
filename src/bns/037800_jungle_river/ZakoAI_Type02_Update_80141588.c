@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern void func_80058154(Zako *, s32);
-extern void ZakoAI_Type02_StepDust_801413F8(Zako *);
+extern void ZakoAI_Type02_SnoutPuff_801413F8(Zako *);
 extern void ZakoAI_Type02_FacePlayerOrHome_80141504(Zako *);
 extern void ZakoAI_Type02_StartLeap_801412C4(Zako *);
 extern void ZakoAI_Type02_PlaySENear_801413AC(Zako *, s32);
@@ -33,7 +33,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
     func_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
-        ZakoAI_Type02_StepDust_801413F8(obj);
+        ZakoAI_Type02_SnoutPuff_801413F8(obj);
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 2;

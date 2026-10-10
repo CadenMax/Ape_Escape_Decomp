@@ -9,7 +9,7 @@ typedef struct Actor {
 extern u8 D_80143718_fxScripts[];
 extern void Effect_SpawnFrom_8006974C(s32, Actor *, u8 *, s32);
 
-void TVTower_SpawnPuffs8_8013DE24(Actor *pos, s32 arg1, s32 arg2) {
+void TVTower_SpawnStreaks8_8013DE24(Actor *pos, s32 arg1, s32 arg2) {
     s32 i;
 
     i = 8;

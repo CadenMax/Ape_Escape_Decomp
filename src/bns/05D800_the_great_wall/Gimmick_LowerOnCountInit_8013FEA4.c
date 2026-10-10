@@ -9,16 +9,16 @@ typedef struct {
     short counter;
     short steps;                        // the run ends when the box's unk32 step counter reaches steps * 2 + 1
     short watchEntry;                   // spawn entry whose count is compared with threshold
-    short threshold;                    // count that opens it
+    short threshold;                    // count that starts the lowering
     unsigned char padE[4];
     short field12;
-    short field14;                      // non-zero starts it in state 2 (already open); Gimmick_SaveState_8005B150 writes a saved state into unk14 for types 10, 39, 41, 42, 45-48, but this entry's type comes from room data (unverified)
+    short field14;                      // non-zero starts it in state 2 (already lowered); Gimmick_SaveState_8005B150 writes a saved state into unk14 for types 10, 39, 41, 42, 45-48, but this entry's type comes from room data (unverified)
     short field16;
 } Task;
 
 extern Game D_800EC410_game;
 
-int Gimmick_OpenOnCountInit_8013FEA4(Task *task)
+int Gimmick_LowerOnCountInit_8013FEA4(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     SpawnEntry *entry;

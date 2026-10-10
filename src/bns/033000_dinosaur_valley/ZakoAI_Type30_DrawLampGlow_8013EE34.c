@@ -9,7 +9,7 @@ typedef struct Vec3s {
 
 extern void Effect_DrawGlow_8006AC50(Vec3s *, s32, s32);
 
-void ZakoAI_Type30_DrawMarker_8013EE34(Zako *z) {
+void ZakoAI_Type30_DrawLampGlow_8013EE34(Zako *z) {
     Vec3s pos;
     Vec3s *att;
 

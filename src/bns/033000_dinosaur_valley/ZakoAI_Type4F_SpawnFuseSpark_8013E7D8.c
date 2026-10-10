@@ -9,7 +9,7 @@ typedef struct {
 
 extern void Effect_Spawn_80069918(int, Vec3s *);
 
-void ZakoAI_Type4F_SpawnTrailEffect_8013E7D8(Zako *z) {
+void ZakoAI_Type4F_SpawnFuseSpark_8013E7D8(Zako *z) {
     Vec3s pos;
 
     if (z->size != 0) {

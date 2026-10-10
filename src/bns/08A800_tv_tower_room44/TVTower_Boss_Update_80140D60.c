@@ -30,7 +30,7 @@ extern void *memset(void *, s32, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void TVTower_VibrateHit_8013DA8C(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void TVTower_SpawnPuffs8_8013DE24(SVECTOR *);
+extern void TVTower_SpawnStreaks8_8013DE24(SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void TVTower_LoopSEBStop_8013DC38(s32);
 extern void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *);
@@ -167,8 +167,8 @@ void TVTower_Boss_Update_80140D60(void) {
         } else {
             o->hitCooldown = 0xC;
             v18.vy = o->posY - 0x100;
-            TVTower_SpawnPuffs8_8013DE24(&v18);
-            TVTower_SpawnPuffs8_8013DE24(&v18);
+            TVTower_SpawnStreaks8_8013DE24(&v18);
+            TVTower_SpawnStreaks8_8013DE24(&v18);
             Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x22);
             Sound_PlaySE_800878D0(0x60);

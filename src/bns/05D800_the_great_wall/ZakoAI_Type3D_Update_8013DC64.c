@@ -11,7 +11,7 @@ extern ZakoGen D_800E7860_zakoGen;
 extern void func_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
-extern void ZakoAI_Type3D_EmergeDust_8013D3BC(s32, s32, s32);
+extern void ZakoAI_Type3D_LandDust_8013D3BC(s32, s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_DisableCollision_80051E54(Zako *);
@@ -44,7 +44,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
             Obj_PlaySE_80055424(e, 0x79);
             e->flags.w &= ~1;
             e->hit[0] = Zako_AddHitSphereNear_80058240(e, 0xFA, (s16)e->posX, (s16)e->posY, (s16)e->posZ, 0xA01, 0x203);
-            ZakoAI_Type3D_EmergeDust_8013D3BC((s16)e->posX, (s16)e->posY, (s16)e->posZ);
+            ZakoAI_Type3D_LandDust_8013D3BC((s16)e->posX, (s16)e->posY, (s16)e->posZ);
         }
         break;
     case 2:

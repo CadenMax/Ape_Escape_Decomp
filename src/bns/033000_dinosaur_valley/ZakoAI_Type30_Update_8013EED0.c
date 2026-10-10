@@ -9,7 +9,7 @@ typedef struct AnimEntry {
 extern Zako D_800E6A20_zako[];
 
 extern void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *, Zako *);
-extern void ZakoAI_Type30_DrawMarker_8013EE34(Zako *);
+extern void ZakoAI_Type30_DrawLampGlow_8013EE34(Zako *);
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
@@ -39,7 +39,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         e->flags.w |= 8;
     }
     ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
-    ZakoAI_Type30_DrawMarker_8013EE34(e);
+    ZakoAI_Type30_DrawLampGlow_8013EE34(e);
     if (other->life == 0) {
         Zako_Kill_80051EB8(e, 0);
     }

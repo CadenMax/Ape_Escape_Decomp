@@ -4,7 +4,7 @@
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type02_PlaySENear_801413AC(Zako *, s32);
 
-void ZakoAI_Type02_StepDust_801413F8(Zako *z) {
+void ZakoAI_Type02_SnoutPuff_801413F8(Zako *z) {
     s16 dirX;
     s16 dirZ;
     s32 fwdX;
