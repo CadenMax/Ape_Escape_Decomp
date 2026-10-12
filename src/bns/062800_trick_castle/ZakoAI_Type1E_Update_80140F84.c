@@ -23,7 +23,7 @@ extern void ZakoAI_Type1E_Init_80140A18(Zako *);
 extern void func_80058154(Zako *, s16);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void ZakoAI_Type1E_OnDamage_801402D8(Zako *);
-extern void ZakoAI_Type1E_CheckStun_801401F8(Zako *);
+extern void ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *);
 extern void ZakoAI_Type1E_AppearFX_80140B40(Zako *);
@@ -72,7 +72,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
         return;
     }
     ZakoAI_Type1E_OnDamage_801402D8(z);
-    ZakoAI_Type1E_CheckStun_801401F8(z);
+    ZakoAI_Type1E_OnTouchSpike_801401F8(z);
     switch (z->state) {
     case 1:
         Zako_ClampAnimFrame_800570F4(z, ((Entry *) z->animTable)[z->anim].end);
