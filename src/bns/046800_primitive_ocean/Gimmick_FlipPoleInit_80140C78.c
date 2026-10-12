@@ -21,58 +21,58 @@ typedef struct Arg {
 
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 
-s32 Gimmick_FlipGateInit_80140C78(Arg *gate) {
+s32 Gimmick_FlipPoleInit_80140C78(Arg *pole) {
     s16 idx;
     RoomObj *obj;
 
-    if (gate->unkA == 0) {
-        gate->state = 0;
-        idx = gate->box0;
+    if (pole->unkA == 0) {
+        pole->state = 0;
+        idx = pole->box0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
-        idx = gate->box400;
+        idx = pole->box400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
-        idx = gate->touchBox0;
+        idx = pole->touchBox0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
-        idx = gate->touchBox400;
+        idx = pole->touchBox400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
-        gate->angle = 0;
+        pole->angle = 0;
     } else {
-        gate->state = 2;
-        idx = gate->box0;
+        pole->state = 2;
+        idx = pole->box0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
-        idx = gate->box400;
+        idx = pole->box400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
-        idx = gate->touchBox0;
+        idx = pole->touchBox0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
-        idx = gate->touchBox400;
+        idx = pole->touchBox400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
-        gate->angle = 0x400;
-        RoomModel_RotateByDir_80091CE4(gate->dir, gate->model, 0x400);
-        RoomModel_RotateByDir_80091CE4(gate->dir, gate->model2, gate->angle);
+        pole->angle = 0x400;
+        RoomModel_RotateByDir_80091CE4(pole->dir, pole->model, 0x400);
+        RoomModel_RotateByDir_80091CE4(pole->dir, pole->model2, pole->angle);
     }
     return 0;
 }

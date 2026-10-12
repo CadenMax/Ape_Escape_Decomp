@@ -21,7 +21,7 @@ extern Game D_800EC410_game;
 extern void Sound_PlaySE_800878D0(s32);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
-s32 Gimmick_FlipGateUpdate_80140EF8(Ctrl *ctrl) {
+s32 Gimmick_FlipPoleUpdate_80140EF8(Ctrl *ctrl) {
     RoomObj *obj;
 
     switch (ctrl->state) {
