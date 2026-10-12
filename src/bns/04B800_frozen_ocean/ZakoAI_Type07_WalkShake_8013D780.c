@@ -8,7 +8,7 @@ extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
-void ZakoAI_Type07_FootstepShake_8013D780(Zako *z) {
+void ZakoAI_Type07_WalkShake_8013D780(Zako *z) {
     s32 frame;
 
     frame = z->animFrame - z->animTable[z->anim * 2];
