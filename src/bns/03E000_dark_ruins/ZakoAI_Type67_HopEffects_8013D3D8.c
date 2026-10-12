@@ -10,7 +10,7 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 
-void ZakoAI_Type67_StepEffects_8013D3D8(Zako *z) {
+void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
     s32 frame;
 
     if (z->state != 2) {

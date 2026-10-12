@@ -6,7 +6,7 @@ typedef struct Entity1 {
     u16 anim4Start;                     // animTable[4].start
 } Entity1;
 
-void ZakoAI_Type56_StartWindup_8013E7C8(Zako *z) {
+void ZakoAI_Type56_StartJuggle_8013E7C8(Zako *z) {
     z->turnSpeed = 0x38;
     z->state = 2;
     z->anim = 4;

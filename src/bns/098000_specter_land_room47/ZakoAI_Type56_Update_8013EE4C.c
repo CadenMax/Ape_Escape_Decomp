@@ -25,7 +25,7 @@ extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern s32 Zako_WalkToXZ_80055AC0(Zako *, s16, s16, s32);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
-extern void ZakoAI_Type56_StartWindup_8013E7C8(Zako *);
+extern void ZakoAI_Type56_StartJuggle_8013E7C8(Zako *);
 extern void ZakoAI_Type56_StartSummon_8013E814(Zako *);
 extern void ZakoAI_Type56_SatelliteEmerge_8013E650(Zako *, s32);
 extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
@@ -102,7 +102,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
             if (z->life >= 13) {
                 ZakoAI_Type56_StartChase_8013E7F0(z);
             } else {
-                ZakoAI_Type56_StartWindup_8013E7C8(z);
+                ZakoAI_Type56_StartJuggle_8013E7C8(z);
             }
         } else {
             Obj_ApplyVelocity_80055510(z);
@@ -111,7 +111,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
     case 1:
         Zako_TurnToPlayer_8005698C(z);
         if (z->anim == 3 && z->animFrame == ((Entry *)z->animTable)[z->anim].start + 0x29) {
-            ZakoAI_Type56_StartWindup_8013E7C8(z);
+            ZakoAI_Type56_StartJuggle_8013E7C8(z);
         }
         break;
     case 2:

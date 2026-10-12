@@ -17,7 +17,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type56_SpawnType39_8013E83C(Zako *);
 extern void ZakoAI_Type56_Remove_8013E88C(Zako *);
-extern void ZakoAI_Type56_StartWindup_8013E7C8(Zako *);
+extern void ZakoAI_Type56_StartJuggle_8013E7C8(Zako *);
 void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
     if (D_80140D40_hittable != 0 && (D_80140D2C_upperContact >> 28) == 0xB) {
         obj->contact = D_80140D2C_upperContact;
@@ -58,7 +58,7 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         } else if (obj->state == 6 || obj->state == 7) {
             D_80140D44_rearmTimer = 30;
         } else {
-            ZakoAI_Type56_StartWindup_8013E7C8(obj);
+            ZakoAI_Type56_StartJuggle_8013E7C8(obj);
         }
     }
     if (D_80140D44_rearmTimer != 0) {
