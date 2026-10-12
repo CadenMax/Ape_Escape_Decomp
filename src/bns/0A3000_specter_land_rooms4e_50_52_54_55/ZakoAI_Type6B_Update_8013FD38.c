@@ -25,7 +25,7 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern s32 Zako_FallToGround_800564AC(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type6B_LandingDust_8013E990(Zako *);
+extern void ZakoAI_Type6B_LandingRing_8013E990(Zako *);
 extern s32 ZakoAI_Type6B_ChooseAttack_8013F318(Zako *);
 extern void ZakoAI_Type6B_FireMissile_8013F390(Zako *, s32, s32);
 extern s32 ZakoAI_Type6B_CheckPlayerClose_8013FAD4(Zako *);
@@ -90,7 +90,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
             z->state = 5;
             Obj_PlaySE_80055424(z, 0x4B);
             Obj_PlaySE_80055424(z, 0x8D);
-            ZakoAI_Type6B_LandingDust_8013E990(z);
+            ZakoAI_Type6B_LandingRing_8013E990(z);
         }
         break;
     case 5:

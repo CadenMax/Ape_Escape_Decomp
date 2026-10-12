@@ -15,7 +15,7 @@ extern Boss2TipBox D_80144888_armTipBoxes[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern s16 D_801444A4_bodyRadius;
-extern u8 D_80144378_armSparkChunks[];
+extern u8 D_80144378_armChunks[];
 extern u8 D_80144164_slamRing[];
 extern u8 D_8014436C_slamChunks[];
 extern u8 D_801440BC_partLandRing[];
@@ -188,7 +188,7 @@ void SpecterLand_Boss2_Update_80140A60(void) {
                 *v = D_80144460_bossParts[i + 3].tip;
                 Effect_Spawn_80069918(6, v);
                 if (((RND() >> 8) & 3) == 0) {
-                    Effect_SpawnChunks_80070310(v, D_80144378_armSparkChunks);
+                    Effect_SpawnChunks_80070310(v, D_80144378_armChunks);
                 }
             }
         } else if (D_80144BE8_bossCtl.timer == 0x2D) {
