@@ -25,7 +25,7 @@ typedef struct Arg {
 
 extern void RoomModel_RotateByDir_80091CE4(s16, s16, s16);
 
-s32 Gimmick_RotateDoorInit_80140B58(Arg *self) {
+s32 Gimmick_RotateBarInit_80140B58(Arg *self) {
     s32 t;
     s32 u;
     s32 c0 = self->boxIds >> 8;

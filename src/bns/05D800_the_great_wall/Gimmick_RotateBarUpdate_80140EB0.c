@@ -19,7 +19,7 @@ extern Game D_800EC410_game;
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
-s32 Gimmick_RotateDoorUpdate_80140EB0(Ctrl *ctrl) {
+s32 Gimmick_RotateBarUpdate_80140EB0(Ctrl *ctrl) {
     RoomObj *a;
     RoomObj *b;
     RoomObj *c;
