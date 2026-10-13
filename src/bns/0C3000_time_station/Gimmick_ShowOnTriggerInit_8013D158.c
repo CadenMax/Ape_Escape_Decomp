@@ -9,7 +9,7 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 
 // Init: binds the object model to table entry unkE (unk8 == 0) or unk10, and starts it hidden (areaMask 0).
-s32 Gimmick_BurstOnTriggerInit_8013D158(SpawnEntry *spawn) {
+s32 Gimmick_ShowOnTriggerInit_8013D158(SpawnEntry *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];

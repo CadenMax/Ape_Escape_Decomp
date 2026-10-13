@@ -19,8 +19,9 @@ extern void Cd_PlayXA_80011F6C(s32);
 // Once entry unkC reaches state 1: shows the object model, shakes the camera and the pad, then either (unk8 != 0)
 // throws effect 0x103 with sound 0x7A every 5 frames for 20 frames, or (unk8 == 0) turns collision off and, over
 // 40 frames, hides the model at frame 20 (Player_SetState 0x22 and XA 0xD / 0xF) and throws effect 0x102 with
-// sounds 0x4D / 0x5F every 5 frames from there. Ends in state 3.
-s32 Gimmick_BurstOnTriggerUpdate_8013D208(SpawnEntry *spawn) {
+// sounds 0x4D / 0x5F every 5 frames from there. Ends in state 3. In game (Time Station, room 0x5C) the shown models
+// are the three panels above the door turning from red to cyan, with flashes and sparkles by the cages.
+s32 Gimmick_ShowOnTriggerUpdate_8013D208(SpawnEntry *spawn) {
     RoomObj *obj;
     SpawnEntry *e;
     SVECTOR pos;
