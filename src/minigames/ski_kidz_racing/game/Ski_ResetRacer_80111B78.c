@@ -51,9 +51,9 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->wrongWayTimer = 0;
     o->rumbleCounter = 0;
     for (i = 0; i < 2; i++) {
-        o->listeners[i]->panAngle = 0;
-        o->listeners[i]->camDist = o->listeners[i]->prevCamDist = -1;
-        o->listeners[i]->voice0Level = 0;
-        o->listeners[i]->mixDist = 0;
+        o->loopSounds[i]->panAngle = 0;
+        o->loopSounds[i]->camDist = o->loopSounds[i]->prevCamDist = -1;
+        o->loopSounds[i]->voice0Level = 0;
+        o->loopSounds[i]->mixDist = 0;
     }
 }

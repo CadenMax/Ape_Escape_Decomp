@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
 } DrMode;
 
 extern Game D_800EC410_game;
-extern TextCursor D_80139B70_textCursor;
+extern ScriptCtl D_80139B70_scriptCtl;
 extern Sprt *D_800EC414_gamePrim;
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -30,8 +30,8 @@ void Results_DrawMonkeyIcons_80137DC0(void) {
     n = D_800EC410_game.monkeysCaught;
     for (i = 0; i < n; i++) {
         s32 x, y;
-        x = D_80139B70_textCursor.x + (i % 8) * 24;
-        y = D_80139B70_textCursor.y;
+        x = D_80139B70_scriptCtl.x + (i % 8) * 24;
+        y = D_80139B70_scriptCtl.y;
         p->x = x;
         y += (i / 8) * 24;
         p->y = y;

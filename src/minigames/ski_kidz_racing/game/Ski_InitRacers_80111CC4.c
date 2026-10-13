@@ -28,7 +28,7 @@ extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
 extern s16 D_80173DE0_gridY[];
 extern s16 D_80173DC0_gridAngle[];
-extern void Ski_AssignListeners_80112214(void);
+extern void Ski_AssignLoopSounds_80112214(void);
 extern void Ski_InitModels_8010F10C(void);
 extern void Ski_ResetRacer_80111B78(SkiRacer *, s16);
 extern s32 Ski_Rand_8011EF80(void);
@@ -59,7 +59,7 @@ void Ski_InitRacers_80111CC4(void) {
             t0 = t;
         }
     }
-    Ski_AssignListeners_80112214();
+    Ski_AssignLoopSounds_80112214();
     Ski_InitModels_8010F10C();
     for (i = 0; i < 5; i++) {
         p = &D_80141E30_racers[i];

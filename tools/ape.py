@@ -196,6 +196,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       code only, unnamed); ledger experiments/runtime/verified.tsv,
                                       coverage experiments/runtime/coverage/*.tsv; an unnamed
                                       field no code references is counted apart (never referenced)
+                                      ; an overlay global in a shared header counts under its users' images
   field-uses                          experiments/runtime/field-uses.tsv: every (struct, field)
                                       some C file reads or writes by name, from clang's AST
                                       (build.sh runs it before verified when clang is installed)
@@ -6897,22 +6898,29 @@ def _global_symbols():
     def img_of(rel):
         if rel.startswith("src/main/") or rel.startswith("include/"):
             return "main"
-        m = re.match(r"src/bns/([0-9A-F]{6})_", rel)
+        m = re.match(r"src/bns/([0-9A-F]{6})(?:_|/)", rel)
         if m:
             return "bns." + m.group(1)
         for k, d in (("mini1", "ski_kidz_racing"), ("mini2", "specter_boxing"), ("mini3", "banana")):
             if f"/minigames/{d}/" in rel:
                 return k
         return "main"
-    out = {}
+    out, headers = {}, {}
     for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
         rel = p.relative_to(ROOT).as_posix()
         img = img_of(rel)
         for a, n in re.findall(r"\bD_([0-9A-F]{8})(?:_(\w+))?", p.read_text(errors="replace")):
+            if rel.startswith("include/") and int(a, 16) >= 0x80100000:
+                headers.setdefault(a, set()).update([n] if n else [])   # an overlay global declared in a shared header
+                continue
             key = ("main" if int(a, 16) < 0x80100000 else img, a)
             out.setdefault(key, set())
             if n:
                 out[key].add(n)
+    for a, names in headers.items():   # belongs to the images whose files use it, not to main
+        users = [k for k in out if k[1] == a] or [("main", a)]
+        for k in users:
+            out.setdefault(k, set()).update(names)
     return out
 
 

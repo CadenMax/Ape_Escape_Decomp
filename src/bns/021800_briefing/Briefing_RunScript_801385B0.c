@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 typedef struct Entry {
@@ -38,7 +38,7 @@ typedef struct Sys {
     u16 room;                           // Game.room seen through the +0x8000 alias
 } Sys;
 
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 extern Obj D_8013B730_models[];
 extern Event D_8013AF24_textEvents[];
 extern Sys D_800F4410_gameHi;
@@ -52,7 +52,7 @@ extern void Sound_PlaySE_800878D0(s32);
 
 // Runs the u16 briefing script, steps the eye/target lerps, then draws the enabled events.
 void Briefing_RunScript_801385B0(void) {
-    TextCursor *s;
+    ScriptCtl *s;
     u16 *pc;
     u16 op;
     s16 n;
@@ -67,7 +67,7 @@ void Briefing_RunScript_801385B0(void) {
     s32 w;
     s32 m;
 
-    s = &D_8013B9D8_textCursor;
+    s = &D_8013B9D8_scriptCtl;
     pc = s->pc;
     if (s->counterFlags & 1) {
         v = s->counter;
@@ -96,29 +96,29 @@ void Briefing_RunScript_801385B0(void) {
                 break;
             case 17:
                 pc++;
-                D_8013B9D8_textCursor.eye.vx = *pc++;
-                D_8013B9D8_textCursor.eye.vy = *pc++;
-                D_8013B9D8_textCursor.eye.vz = *pc;
+                D_8013B9D8_scriptCtl.eye.vx = *pc++;
+                D_8013B9D8_scriptCtl.eye.vy = *pc++;
+                D_8013B9D8_scriptCtl.eye.vz = *pc;
                 break;
             case 16:
                 pc++;
-                D_8013B9D8_textCursor.target.vx = *pc++;
-                D_8013B9D8_textCursor.target.vy = *pc++;
-                D_8013B9D8_textCursor.target.vz = *pc;
+                D_8013B9D8_scriptCtl.target.vx = *pc++;
+                D_8013B9D8_scriptCtl.target.vy = *pc++;
+                D_8013B9D8_scriptCtl.target.vz = *pc;
                 break;
             case 19:
                 pc++;
-                D_8013B9D8_textCursor.eyeToX = *pc++;
-                D_8013B9D8_textCursor.eyeToY = *pc++;
-                D_8013B9D8_textCursor.eyeToZ = *pc++;
-                D_8013B9D8_textCursor.eyeSteps = *pc;
+                D_8013B9D8_scriptCtl.eyeToX = *pc++;
+                D_8013B9D8_scriptCtl.eyeToY = *pc++;
+                D_8013B9D8_scriptCtl.eyeToZ = *pc++;
+                D_8013B9D8_scriptCtl.eyeSteps = *pc;
                 break;
             case 18:
                 pc++;
-                D_8013B9D8_textCursor.targetToX = *pc++;
-                D_8013B9D8_textCursor.targetToY = *pc++;
-                D_8013B9D8_textCursor.targetToZ = *pc++;
-                D_8013B9D8_textCursor.targetSteps = *pc;
+                D_8013B9D8_scriptCtl.targetToX = *pc++;
+                D_8013B9D8_scriptCtl.targetToY = *pc++;
+                D_8013B9D8_scriptCtl.targetToZ = *pc++;
+                D_8013B9D8_scriptCtl.targetSteps = *pc;
                 break;
             }
             break;
@@ -158,11 +158,11 @@ void Briefing_RunScript_801385B0(void) {
             break;
         case 0x1C0:
             pc++;
-            D_8013B9D8_textCursor.wait = (s16)*pc;
+            D_8013B9D8_scriptCtl.wait = (s16)*pc;
             break;
         case 0x200:
-            if (D_8013B9D8_textCursor.wait != 0) {
-                D_8013B9D8_textCursor.wait--;
+            if (D_8013B9D8_scriptCtl.wait != 0) {
+                D_8013B9D8_scriptCtl.wait--;
                 goto done;
             }
             break;
@@ -171,22 +171,22 @@ void Briefing_RunScript_801385B0(void) {
             D_8013AF24_textEvents[(s16)*pc].enabled = 1;
             break;
         case 0x240:
-            D_8013B9D8_textCursor.loopPc = pc + 1;
+            D_8013B9D8_scriptCtl.loopPc = pc + 1;
             break;
         case 0x280:
-            pc = D_8013B9D8_textCursor.loopPc;
+            pc = D_8013B9D8_scriptCtl.loopPc;
             goto done;
         case 0x300:
-            D_8013B9D8_textCursor.counterFlags = 1;
+            D_8013B9D8_scriptCtl.counterFlags = 1;
             break;
         case 0x340:
-            if (!(D_8013B9D8_textCursor.counterFlags & 2)) {
-                D_8013B9D8_textCursor.wait--;
+            if (!(D_8013B9D8_scriptCtl.counterFlags & 2)) {
+                D_8013B9D8_scriptCtl.wait--;
                 goto done;
             }
             break;
         case 0x380:
-            if ((u32)D_8013B9D8_textCursor.counter < (s16)pc[1]) {
+            if ((u32)D_8013B9D8_scriptCtl.counter < (s16)pc[1]) {
                 goto done;
             }
             pc++;
@@ -224,35 +224,35 @@ void Briefing_RunScript_801385B0(void) {
         pc++;
     }
 done:
-    D_8013B9D8_textCursor.pc = pc;
-    d = D_8013B9D8_textCursor.eyeSteps;
+    D_8013B9D8_scriptCtl.pc = pc;
+    d = D_8013B9D8_scriptCtl.eyeSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_8013B9D8_textCursor.eyeToX - D_8013B9D8_textCursor.eye.vx) / d;
-        dy = (D_8013B9D8_textCursor.eyeToY - D_8013B9D8_textCursor.eye.vy) / d;
-        dz = (D_8013B9D8_textCursor.eyeToZ - D_8013B9D8_textCursor.eye.vz) / d;
-        D_8013B9D8_textCursor.eyeSteps = --d;
-        D_8013B9D8_textCursor.eye.vx += dx;
-        D_8013B9D8_textCursor.eye.vy += dy;
-        D_8013B9D8_textCursor.eye.vz += dz;
+        dx = (D_8013B9D8_scriptCtl.eyeToX - D_8013B9D8_scriptCtl.eye.vx) / d;
+        dy = (D_8013B9D8_scriptCtl.eyeToY - D_8013B9D8_scriptCtl.eye.vy) / d;
+        dz = (D_8013B9D8_scriptCtl.eyeToZ - D_8013B9D8_scriptCtl.eye.vz) / d;
+        D_8013B9D8_scriptCtl.eyeSteps = --d;
+        D_8013B9D8_scriptCtl.eye.vx += dx;
+        D_8013B9D8_scriptCtl.eye.vy += dy;
+        D_8013B9D8_scriptCtl.eye.vz += dz;
     }
-    d = D_8013B9D8_textCursor.targetSteps;
+    d = D_8013B9D8_scriptCtl.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_8013B9D8_textCursor.targetToX - D_8013B9D8_textCursor.target.vx) / d;
-        dy = (D_8013B9D8_textCursor.targetToY - D_8013B9D8_textCursor.target.vy) / d;
-        dz = (D_8013B9D8_textCursor.targetToZ - D_8013B9D8_textCursor.target.vz) / d;
-        D_8013B9D8_textCursor.targetSteps = --d;
-        D_8013B9D8_textCursor.target.vx += dx;
-        D_8013B9D8_textCursor.target.vy += dy;
-        D_8013B9D8_textCursor.target.vz += dz;
+        dx = (D_8013B9D8_scriptCtl.targetToX - D_8013B9D8_scriptCtl.target.vx) / d;
+        dy = (D_8013B9D8_scriptCtl.targetToY - D_8013B9D8_scriptCtl.target.vy) / d;
+        dz = (D_8013B9D8_scriptCtl.targetToZ - D_8013B9D8_scriptCtl.target.vz) / d;
+        D_8013B9D8_scriptCtl.targetSteps = --d;
+        D_8013B9D8_scriptCtl.target.vx += dx;
+        D_8013B9D8_scriptCtl.target.vy += dy;
+        D_8013B9D8_scriptCtl.target.vz += dz;
     }
     for (e = D_8013AF24_textEvents; e->enabled >= 0; e++) {
         if ((u8)e->enabled == 0) {
             continue;
         }
-        D_8013B9D8_textCursor.x = e->x;
-        D_8013B9D8_textCursor.y = e->y;
+        D_8013B9D8_scriptCtl.x = e->x;
+        D_8013B9D8_scriptCtl.y = e->y;
         switch (e->type) {
         case 0:
             Briefing_DrawStageInfo_80139248();

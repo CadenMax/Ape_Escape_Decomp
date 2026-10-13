@@ -18,11 +18,11 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern s32 D_80138D3C_textCursorCounter;
+extern s32 D_80138D3C_scriptCtlCounter;
 extern void SetDrawMove(u8 *, Rect *, s32, s32);
 
 void NewGadget_AnimateTexture_801373A0(void) {
-    s32 n = D_80138D3C_textCursorCounter;
+    s32 n = D_80138D3C_scriptCtlCounter;
     s32 k = 0;
     u8 *prim;
     DrawBuf *buf;

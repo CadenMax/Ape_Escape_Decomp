@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 typedef struct Pair {
@@ -40,7 +40,7 @@ typedef struct Item {
     s16 posSteps;                       // frames left in the position lerp
 } Item;
 
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 extern u8 D_8013B090_script[];
 extern s32 D_800EA120_vertWork;
 extern s32 D_800E9D40_boneMat1;
@@ -109,7 +109,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             if (D_800EC410_game.gameMode == 0x17) {
                 continue;
             }
-            if (D_8013B9D8_textCursor.pc == (u16 *)D_8013B090_script) {
+            if (D_8013B9D8_scriptCtl.pc == (u16 *)D_8013B090_script) {
                 k = rsin(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
                 k = rsin(D_800EC410_game.frame << 4) / 50 + 0x8C;
@@ -121,7 +121,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             Briefing_CopySplitRow_80139E44(k);
         } else {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
-            if (D_8013B9D8_textCursor.unk48 != 0) {
+            if (D_8013B9D8_scriptCtl.unk48 != 0) {
                 RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x80, &D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
                 RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x80, 0);
             }

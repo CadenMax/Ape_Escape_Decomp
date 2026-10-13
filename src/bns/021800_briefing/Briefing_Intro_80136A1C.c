@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "roomgrid.h"
 #include "game.h"
 
@@ -16,7 +16,7 @@ typedef struct {
 
 extern Unk8 D_8013AE30_clearRect;
 extern Game D_800EC410_game;
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 extern u8 D_8013B2B0_introScriptDefault[];
 extern u8 D_8013B2EC_introScriptKind2[];
 extern u8 D_8013B328_introScriptKind4[];
@@ -67,42 +67,42 @@ s32 Briefing_Intro_80136A1C(void) {
     D_800EC060_roomGrid.unk2C = 0x1000;
     DrawSync(0);
     Mem_Init_8008C0FC();
-    D_8013B9D8_textCursor.pc = (u16 *)D_8013B2B0_introScriptDefault;
-    D_8013B9D8_textCursor.unk48 = 0;
+    D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2B0_introScriptDefault;
+    D_8013B9D8_scriptCtl.unk48 = 0;
     n = 0;
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
     case 2:
         n = 2;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B2EC_introScriptKind2;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2EC_introScriptKind2;
         break;
     case 4:
         n = 4;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B328_introScriptKind4;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B328_introScriptKind4;
         break;
     case 5:
         n = 6;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B364_introScriptKind5;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B364_introScriptKind5;
         break;
     case 7:
         n = 8;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B3A0_introScriptKind7;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B3A0_introScriptKind7;
         break;
     case 10:
         n = 0xA;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B3DC_introScriptKind10;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B3DC_introScriptKind10;
         break;
     case 11:
         n = 0xC;
-        D_8013B9D8_textCursor.pc = (u16 *)D_8013B450_introScriptPark;
-        D_8013B9D8_textCursor.unk48 = 1;
+        D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B450_introScriptPark;
+        D_8013B9D8_scriptCtl.unk48 = 1;
         break;
     }
     D_8013AF04_introLoadList.file1 += n;
     D_8013AF04_introLoadList.file2 += n;
     Load_StartList_80011194(&D_8013AF04_introLoadList);
-    D_8013B9D8_textCursor.clut = 0x3FDF;
-    D_8013B9D8_textCursor.tpage = 6;
-    D_8013B9D8_textCursor.scale = 0x10;
+    D_8013B9D8_scriptCtl.clut = 0x3FDF;
+    D_8013B9D8_scriptCtl.tpage = 6;
+    D_8013B9D8_scriptCtl.scale = 0x10;
     // DRAWENV isbg (0x18) and r0/g0/b0 (0x19-0x1B)
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
@@ -123,21 +123,21 @@ s32 Briefing_Intro_80136A1C(void) {
         VSync(2);
         D_800EC410_game.frame++;
         if (D_8013AEE0_state == 1 || D_8013AEE0_state == 3) {
-            k = D_8013B9D8_textCursor.wipePhase;
+            k = D_8013B9D8_scriptCtl.wipePhase;
             if (k == 0) {
                 Briefing_DrawBlackBackground_80139748();
                 PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-                D_8013B9D8_textCursor.wipePhase = 1;
-                D_8013B9D8_textCursor.wipeBuf = D_800EC410_game.bufIdx;
+                D_8013B9D8_scriptCtl.wipePhase = 1;
+                D_8013B9D8_scriptCtl.wipeBuf = D_800EC410_game.bufIdx;
             } else if (k == 1) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_scriptCtl.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_scriptCtl.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
-                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_textCursor.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_textCursor.wipeBuf ^ 1)].draw);
+                PutDispEnv(&D_800EC410_game.db[D_8013B9D8_scriptCtl.wipeBuf].disp);
+                PutDrawEnv(&D_800EC410_game.db[(s16)(D_8013B9D8_scriptCtl.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
                 D_8013AEE0_state = k;

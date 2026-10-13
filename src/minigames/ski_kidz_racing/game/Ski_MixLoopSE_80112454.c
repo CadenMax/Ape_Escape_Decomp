@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-// A SkiListener (include/skiracer.h) as this file sees it.
+// A SkiLoopSound (include/skiracer.h) as this file sees it.
 typedef struct {
     u8 pad0[0xC];
     s16 mixDist;
@@ -18,8 +18,8 @@ typedef struct {
     s16 b;
 } P;
 
-extern s16 D_801403AC_listenerCount;
-extern E D_80141D80_listeners[];
+extern s16 D_801403AC_loopSoundCount;
+extern E D_80141D80_loopSounds[];
 extern P D_8016F258_loopSEVoices[];
 extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
 extern void Snd_SetSEPitchScale_80134DA4(s32, s32);
@@ -37,12 +37,12 @@ void Ski_MixLoopSE_80112454(void) {
     for (k = 3; k >= 0; k--) {
         best = -1;
         bi = -1;
-        for (j = D_801403AC_listenerCount - 1; j >= 0; j--) {
+        for (j = D_801403AC_loopSoundCount - 1; j >= 0; j--) {
             if ((mask >> j) & 1) {
                 continue;
             }
-            if (D_80141D80_listeners[j].mixDist != 0 && (u16)D_80141D80_listeners[j].mixDist < (u16)best) {
-                best = D_80141D80_listeners[j].mixDist;
+            if (D_80141D80_loopSounds[j].mixDist != 0 && (u16)D_80141D80_loopSounds[j].mixDist < (u16)best) {
+                best = D_80141D80_loopSounds[j].mixDist;
                 bi = j;
             }
         }
@@ -59,7 +59,7 @@ void Ski_MixLoopSE_80112454(void) {
         if (sel[k] < 0) {
             break;
         }
-        e = &D_80141D80_listeners[sel[k]];
+        e = &D_80141D80_loopSounds[sel[k]];
         Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, e->voice0VolL, e->voice0VolR);
         Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].a, e->voice0Pitch);
         Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, e->voice1VolL, e->voice1VolR);

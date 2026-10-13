@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 typedef struct Pair {
@@ -37,7 +37,7 @@ typedef struct Item {
 extern Game D_800EC410_game;
 extern s32 D_800E7DC0_projVerts;
 
-extern TextCursor D_80139B70_textCursor;
+extern ScriptCtl D_80139B70_scriptCtl;
 
 extern void VectorNormalSS(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
@@ -61,7 +61,7 @@ void Results_UpdateModels_80137F48(Item *arr) {
             continue;
         }
         bit = 1 << i;
-        if (D_80139B70_textCursor.unk48 & bit) {
+        if (D_80139B70_scriptCtl.unk48 & bit) {
             continue;
         }
         if ((m1 = p->dirSteps) > 0) {

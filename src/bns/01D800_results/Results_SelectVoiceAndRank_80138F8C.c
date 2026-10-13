@@ -1,9 +1,9 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 extern Game D_800EC410_game;
-extern TextCursor D_80139B70_textCursor;
+extern ScriptCtl D_80139B70_scriptCtl;
 extern s32 D_80139BBC_voiceTrack;
 
 extern s32 Save_LevelStatus_80096660(s32);
@@ -17,28 +17,28 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     s32 a3;
     s32 a1;
 
-    D_80139B70_textCursor.unk48 = 0;
-    D_80139B70_textCursor.xaTrack = 0;
-    D_80139B70_textCursor.resultLoopAnim = 0;
+    D_80139B70_scriptCtl.unk48 = 0;
+    D_80139B70_scriptCtl.xaTrack = 0;
+    D_80139B70_scriptCtl.resultLoopAnim = 0;
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
         if (Save_LevelStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
-                D_80139B70_textCursor.unk48 |= 1;
+                D_80139B70_scriptCtl.unk48 |= 1;
             }
         }
         if (Save_LevelStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(5) != 5) {
-                D_80139B70_textCursor.unk48 |= 2;
+                D_80139B70_scriptCtl.unk48 |= 2;
             }
         }
     }
     switch (D_800EC410_game.gameMode) {
     case 0xC:
-        if (!(D_80139B70_textCursor.unk48 & 2)) {
+        if (!(D_80139B70_scriptCtl.unk48 & 2)) {
             if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
-                D_80139B70_textCursor.xaTrack = 0x20;
+                D_80139B70_scriptCtl.xaTrack = 0x20;
             } else {
-                D_80139B70_textCursor.xaTrack = 0x1F;
+                D_80139B70_scriptCtl.xaTrack = 0x1F;
             }
         }
         break;
@@ -47,9 +47,9 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         a3 = 0;
         a1 = 0;
         if (p[0] < (u32)D_800EC410_game.stageClock) {
-            D_80139B70_textCursor.resultLoopAnim = 4;
-            if (!(D_80139B70_textCursor.unk48 & 2)) {
-                D_80139B70_textCursor.xaTrack = 0x25;
+            D_80139B70_scriptCtl.resultLoopAnim = 4;
+            if (!(D_80139B70_scriptCtl.unk48 & 2)) {
+                D_80139B70_scriptCtl.xaTrack = 0x25;
             }
         } else {
             if (p[0] >= (u32)D_800EC410_game.bestTime) {
@@ -72,31 +72,31 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
             }
             if (a3 >= a1) {
                 if ((u32)D_800EC410_game.stageClock < D_800EC410_game.bestTime) {
-                    if (!(D_80139B70_textCursor.unk48 & 2)) {
-                        D_80139B70_textCursor.xaTrack = 0x24;
+                    if (!(D_80139B70_scriptCtl.unk48 & 2)) {
+                        D_80139B70_scriptCtl.xaTrack = 0x24;
                     }
-                    D_80139B70_textCursor.resultLoopAnim = 3;
+                    D_80139B70_scriptCtl.resultLoopAnim = 3;
                 } else {
-                    D_80139B70_textCursor.xaTrack = 0;
-                    D_80139B70_textCursor.resultLoopAnim = 8;
+                    D_80139B70_scriptCtl.xaTrack = 0;
+                    D_80139B70_scriptCtl.resultLoopAnim = 8;
                 }
             } else {
                 switch (a1) {
                 case 1:
-                    D_80139B70_textCursor.xaTrack = 0x21;
-                    D_80139B70_textCursor.resultLoopAnim = 5;
+                    D_80139B70_scriptCtl.xaTrack = 0x21;
+                    D_80139B70_scriptCtl.resultLoopAnim = 5;
                     break;
                 case 2:
-                    D_80139B70_textCursor.xaTrack = 0x22;
-                    D_80139B70_textCursor.resultLoopAnim = 6;
+                    D_80139B70_scriptCtl.xaTrack = 0x22;
+                    D_80139B70_scriptCtl.resultLoopAnim = 6;
                     break;
                 case 3:
-                    D_80139B70_textCursor.xaTrack = 0x23;
-                    D_80139B70_textCursor.resultLoopAnim = 7;
+                    D_80139B70_scriptCtl.xaTrack = 0x23;
+                    D_80139B70_scriptCtl.resultLoopAnim = 7;
                     break;
                 }
-                if (D_80139B70_textCursor.unk48 & 2) {
-                    D_80139B70_textCursor.xaTrack = 0;
+                if (D_80139B70_scriptCtl.unk48 & 2) {
+                    D_80139B70_scriptCtl.xaTrack = 0;
                 }
             }
         }

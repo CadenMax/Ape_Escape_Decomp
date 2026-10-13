@@ -1,15 +1,15 @@
-#ifndef TEXTCURSOR_H
-#define TEXTCURSOR_H
+#ifndef SCRIPTCTL_H
+#define SCRIPTCTL_H
 
 // The control block of the scripted screens (docs/script-screens.md): one per module,
-// D_80139B70_textCursor (results, bns.01D800), D_8013B9D8_textCursor (briefing,
-// bns.021800) and D_80138CE0_textCursor (new gadget, bns.02D000). 0x60 bytes: the
+// D_80139B70_scriptCtl (results, bns.01D800), D_8013B9D8_scriptCtl (briefing,
+// bns.021800) and D_80138CE0_scriptCtl (new gadget, bns.02D000). 0x60 bytes: the
 // next symbol (the five animated models, e.g. D_80139BD0_models / D_80138D40_models)
 // starts at +0x60. The first 0x10 bytes are the glyph cursor read by *_DrawText
 // (x, y, clut, tpage, ot, scale); the rest is the script, camera and wipe state
 // of *_RunScript, *_Update and *_Main. The results module also reaches `clut`
 // through the absolute alias D_80139B74, which stays as it is.
-typedef struct TextCursor {
+typedef struct ScriptCtl {
     s16 x;                  // 0x00 text position; *_DrawText advances it; *_RunScript sets it from each text event
     s16 y;                  // 0x02
     u16 clut;               // 0x04 glyph CLUT (0x3FDF, or 0x1B in the race and briefing screens)
@@ -47,6 +47,6 @@ typedef struct TextCursor {
     u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `counterLimits` entry
                             //      (new gadget; results and briefing set bit 1 on every counted frame)
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
-} TextCursor;
+} ScriptCtl;
 
 #endif

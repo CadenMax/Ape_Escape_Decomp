@@ -76,8 +76,8 @@ void Ski_CollideRacers_801167E8(void) {
             pz = d * dz / 1024;
             if (a->bumpTimer == 0 || b->bumpTimer == 0) {
                 if (!(D_801403F8_raceFlags & 0x400)) {
-                    SkiListener *ea = a->listeners[0];
-                    SkiListener *eb = b->listeners[0];
+                    SkiLoopSound *ea = a->loopSounds[0];
+                    SkiLoopSound *eb = b->loopSounds[0];
                     s32 k = ((ea->camDist + eb->camDist) >> 7) - 8;
                     s16 l, r;
                     s32 w = (ea->panAngle + eb->panAngle) >> 1;

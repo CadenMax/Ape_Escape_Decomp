@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 
 typedef struct {
     u8 tag[3], len;
@@ -19,14 +19,14 @@ typedef struct {
 } PolyFT4;
 
 extern PolyFT4 *D_800EC414_gamePrim;
-extern TextCursor D_80138CE0_textCursor;
+extern ScriptCtl D_80138CE0_scriptCtl;
 extern u8 D_80138BD0_glyphWidths[];
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 void NewGadget_DrawText_80137210(u8 *text) {
     PolyFT4 *p = D_800EC414_gamePrim;
-    s32 x = D_80138CE0_textCursor.x, y = D_80138CE0_textCursor.y;
-    s32 scale = D_80138CE0_textCursor.scale;
+    s32 x = D_80138CE0_scriptCtl.x, y = D_80138CE0_scriptCtl.y;
+    s32 scale = D_80138CE0_scriptCtl.scale;
     u32 ch;
 
     for (; (ch = *text) != 0; text++) {
@@ -53,12 +53,12 @@ void NewGadget_DrawText_80137210(u8 *text) {
         p->u3 = u + 15;
         p->v2 = v + 15;
         p->v3 = v + 15;
-        p->clut = D_80138CE0_textCursor.clut;
-        p->tpage = D_80138CE0_textCursor.tpage;
-        addp(D_80138CE0_textCursor.ot, p);
+        p->clut = D_80138CE0_scriptCtl.clut;
+        p->tpage = D_80138CE0_scriptCtl.tpage;
+        addp(D_80138CE0_scriptCtl.ot, p);
         p++;
         x += (D_80138BD0_glyphWidths[ch] * scale) / 16;
     }
-    D_80138CE0_textCursor.x = x;
+    D_80138CE0_scriptCtl.x = x;
     D_800EC414_gamePrim = p;
 }

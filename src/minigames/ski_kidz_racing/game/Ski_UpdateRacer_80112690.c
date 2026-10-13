@@ -1165,7 +1165,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
     }
     {
-        SkiListener *s;
+        SkiLoopSound *s;
         s16 bias;
         s32 n_3;
         s16 ka;
@@ -1176,7 +1176,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             if ((D_801403E2_raceFrame ^ id) & 3) {
                 goto done;
             }
-            s = o->listeners[0];
+            s = o->loopSounds[0];
             bias = s->panAngle;
         } else {
             s16 w = id != D_80179D58_gridOrder[0];
@@ -1188,7 +1188,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             if ((fr ^ w) & 3) {
                 goto done;
             }
-            s = o->listeners[w & 1];
+            s = o->loopSounds[w & 1];
             if (D_8014040C_options & 2) {
                 bias = 0x40;
                 if ((w & 1) == 0) {
@@ -1263,6 +1263,6 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         } while (0); // ref weight: ka's sign-extension outranks m2
     }
 done:
-    o->listeners[0]->prevCamDist = o->listeners[0]->camDist;
-    o->listeners[1]->prevCamDist = o->listeners[1]->camDist;
+    o->loopSounds[0]->prevCamDist = o->loopSounds[0]->camDist;
+    o->loopSounds[1]->prevCamDist = o->loopSounds[1]->camDist;
 }

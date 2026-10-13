@@ -18,7 +18,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
-extern s32 D_8013BA34_textCursorCounter;
+extern s32 D_8013BA34_scriptCtlCounter;
 
 extern void SetDrawMove(u8 *, RECT16 *, s32, s32);
 
@@ -31,7 +31,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
     DrawBuf *buf;
 
     p = D_800EC410_game.prim;
-    t = D_8013BA34_textCursorCounter;
+    t = D_8013BA34_scriptCtlCounter;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     if (t == 4) {

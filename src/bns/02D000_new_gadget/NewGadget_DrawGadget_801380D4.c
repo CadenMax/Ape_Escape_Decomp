@@ -29,7 +29,7 @@ extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
 extern void RotMatrixX(s32, MATRIX *);
 
-// Draws the gadget being handed over (id = D_80138D28, i.e. D_80138CE0_textCursor.unk48 at 0x80138CE0 + 0x48, set from the room in NewGadget_Main).
+// Draws the gadget being handed over (id = D_80138D28, i.e. D_80138CE0_scriptCtl.unk48 at 0x80138CE0 + 0x48, set from the room in NewGadget_Main).
 void NewGadget_DrawGadget_801380D4(void) {
     MATRIX m;
     SVECTOR v2;

@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 
 typedef struct {
     s16 message;                        // index into D_8013B4CC_messages; negative ends the list
@@ -7,7 +7,7 @@ typedef struct {
     s16 y;                              // line y
 } TriEntry;
 
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 extern u8 D_8013B4CC_messages[];
 
 extern void *Briefing_NthString_801361D8(void *, s16);
@@ -20,16 +20,16 @@ extern void Briefing_DrawText_80139660(void *);
 // which is '.': the EXE's "Now Loading" ends in AC AC AC; 0x7E is '!'), 11 "Go catch Specter.", 12 "Monkey", 13 "Specter Coin".
 void Briefing_DrawLines_8013912C(TriEntry *lines, s32 n) {
     if ((n > 0) && (lines[0].message >= 0)) {
-        D_8013B9D8_textCursor.x = lines[0].x;
-        D_8013B9D8_textCursor.y = lines[0].y;
+        D_8013B9D8_scriptCtl.x = lines[0].x;
+        D_8013B9D8_scriptCtl.y = lines[0].y;
         Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[0].message));
         if ((n >= 2) && (lines[1].message >= 0)) {
-            D_8013B9D8_textCursor.x = lines[1].x;
-            D_8013B9D8_textCursor.y = lines[1].y;
+            D_8013B9D8_scriptCtl.x = lines[1].x;
+            D_8013B9D8_scriptCtl.y = lines[1].y;
             Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[1].message));
             if ((n >= 3) && (lines[2].message >= 0)) {
-                D_8013B9D8_textCursor.x = lines[2].x;
-                D_8013B9D8_textCursor.y = lines[2].y;
+                D_8013B9D8_scriptCtl.x = lines[2].x;
+                D_8013B9D8_scriptCtl.y = lines[2].y;
                 Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[2].message));
             }
         }

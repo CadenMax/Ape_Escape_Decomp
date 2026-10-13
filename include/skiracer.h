@@ -11,10 +11,10 @@
 // 0x38/0x3C is an s32, every other slot up to 0x74 an s16 (from the load and
 // store widths in Ski_UpdateRacer_80112690). Evidence: docs/ski.md.
 
-// A loop-sound listener entry, 0x1C bytes (D_80141D80_listeners, counted by
-// D_801403AC_listenerCount). Each racer points at one or two of them
-// (Ski_AssignListeners_80112214).
-typedef struct SkiListener {
+// A racer's loop-sound source, 0x1C bytes: its distance and pan from the camera and its two loop voices (D_80141D80_loopSounds, counted by
+// D_801403AC_loopSoundCount). Each racer points at one or two of them
+// (Ski_AssignLoopSounds_80112214).
+typedef struct SkiLoopSound {
     s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (func_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
     s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (Ski_UpdateRacer_80112690); -1 at reset
     s16 panAngle;           // 0x08 Atan2 of the camera-relative position (func_8011028C), used as the L/R volume split; 0 at reset
@@ -27,7 +27,7 @@ typedef struct SkiListener {
     s16 voice1VolR;         // 0x16
     s16 voice1Pitch;        // 0x18 second loop voice: pitch scale, (prevCamDist - camDist) + pushBoost * 2 + 0xE00 (Ski_UpdateRacer_80112690), cap 0x2000
     u8 pad1A[2];
-} SkiListener;
+} SkiLoopSound;
 
 typedef struct SkiRacer {
     s32 x;                  // 0x00 position, fixed point (>> 10 = course units)
@@ -82,7 +82,7 @@ typedef struct SkiRacer {
     s16 character;          // 0x72 character id (the racer id, or the player's pick)
     s16 rumbleCounter;                  // 0x74 with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA
     u8 pad76[2];
-    SkiListener *listeners[2]; // 0x78 loop-sound listener entries (Ski_AssignListeners_80112214)
+    SkiLoopSound *loopSounds[2]; // 0x78 the racer's loop-sound sources; both point at the same entry except for the two grid-order racers when raceFlags & 0x400 (Ski_AssignLoopSounds_80112214)
 } SkiRacer;
 
 #endif

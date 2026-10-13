@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
 } DrawBuf;
 
 extern Game D_800EC410_game;
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 
 void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     Poly *p = D_800EC410_game.prim;
@@ -52,7 +52,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8_textCursor.wipeBuf ? 0x190 : 0x180;
+    p->tpage = D_8013B9D8_scriptCtl.wipeBuf ? 0x190 : 0x180;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;
@@ -74,7 +74,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     p->y2 = 128+y;
     p->x3 = 192+x;
     p->y3 = 128+y;
-    p->tpage = D_8013B9D8_textCursor.wipeBuf ? 0x193 : 0x183;
+    p->tpage = D_8013B9D8_scriptCtl.wipeBuf ? 0x193 : 0x183;
     p->u0 = 0;
     p->v0 = 0;
     p->u1 = 192;

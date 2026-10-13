@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 #include "game.h"
 #include "tag24.h"
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -25,7 +25,7 @@ typedef struct {
 } Scratch;
 
 extern Game D_800EC410_game;
-extern TextCursor D_8013B9D8_textCursor;
+extern ScriptCtl D_8013B9D8_scriptCtl;
 extern void Briefing_DrawText_80139660(u8 *);
 extern s32 Room_Level_80010CC0(s32);
 extern s32 Save_LevelCoins_80098090(s32);
@@ -84,12 +84,12 @@ void Briefing_DrawCounts_80138E04(void) {
     n = sc->monkeysCaught;
     buf = sc->buf;
     FMT2(buf, n, sc->levelMonkeys);
-    D_8013B9D8_textCursor.x = 0x40;
-    D_8013B9D8_textCursor.y = 0xC8;
+    D_8013B9D8_scriptCtl.x = 0x40;
+    D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
     FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410_game.room)), sc->coinTotal);
-    D_8013B9D8_textCursor.x = 0xB4;
-    D_8013B9D8_textCursor.y = 0xC8;
+    D_8013B9D8_scriptCtl.x = 0xB4;
+    D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
     p = D_800EC410_game.prim;
     p->len = 5;
@@ -102,7 +102,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p->clut = 0x7177;
     p->w = 0x20;
     p->h = 0x20;
-    addp(D_8013B9D8_textCursor.ot, p);
+    addp(D_8013B9D8_scriptCtl.ot, p);
     p++;
     p->mode = 0xE100022F;
     p->u = 0xA0;
@@ -114,7 +114,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p->clut = 0x3A7F;
     p->w = 0x20;
     p->h = 0x20;
-    addp(D_8013B9D8_textCursor.ot, p);
+    addp(D_8013B9D8_scriptCtl.ot, p);
     p++;
     D_800EC410_game.prim = p;
 }

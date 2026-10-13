@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "textcursor.h"
+#include "scriptctl.h"
 
 typedef struct Entry {
     u16 start;                          // first frame of the animation
@@ -49,7 +49,7 @@ typedef struct Sys {
     u16 unk128;
 } Sys;
 
-extern TextCursor D_80138CE0_textCursor;
+extern ScriptCtl D_80138CE0_scriptCtl;
 extern Obj D_80138D40_models[];
 extern Event D_80138BBC_textEvents[];
 extern u8 D_80138AEC_strings[];
@@ -63,7 +63,7 @@ extern void NewGadget_DrawText_80137210(u8 *);
 extern void NewGadget_AnimateTexture_801373A0(void);
 
 void NewGadget_RunScript_801374CC(void) {
-    TextCursor *s;
+    ScriptCtl *s;
     u16 *pc;
     u16 op;
     s16 n;
@@ -79,7 +79,7 @@ void NewGadget_RunScript_801374CC(void) {
     s32 cnt;
     TEnt *t;
 
-    s = &D_80138CE0_textCursor;
+    s = &D_80138CE0_scriptCtl;
     pc = s->pc;
     found = 0;
     if (s->counterFlags & 1) {
@@ -94,9 +94,9 @@ void NewGadget_RunScript_801374CC(void) {
                 found = 1;
             }
         }
-        D_80138CE0_textCursor.counter = v;
+        D_80138CE0_scriptCtl.counter = v;
         if (!found) {
-            D_80138CE0_textCursor.counterFlags |= 2;
+            D_80138CE0_scriptCtl.counterFlags |= 2;
         }
     }
     while ((s16)*pc != 0x3FC0) {
@@ -118,29 +118,29 @@ void NewGadget_RunScript_801374CC(void) {
                 break;
             case 17:
                 pc++;
-                D_80138CE0_textCursor.eye.vx = *pc++;
-                D_80138CE0_textCursor.eye.vy = *pc++;
-                D_80138CE0_textCursor.eye.vz = *pc;
+                D_80138CE0_scriptCtl.eye.vx = *pc++;
+                D_80138CE0_scriptCtl.eye.vy = *pc++;
+                D_80138CE0_scriptCtl.eye.vz = *pc;
                 break;
             case 16:
                 pc++;
-                D_80138CE0_textCursor.target.vx = *pc++;
-                D_80138CE0_textCursor.target.vy = *pc++;
-                D_80138CE0_textCursor.target.vz = *pc;
+                D_80138CE0_scriptCtl.target.vx = *pc++;
+                D_80138CE0_scriptCtl.target.vy = *pc++;
+                D_80138CE0_scriptCtl.target.vz = *pc;
                 break;
             case 19:
                 pc++;
-                D_80138CE0_textCursor.eyeToX = *pc++;
-                D_80138CE0_textCursor.eyeToY = *pc++;
-                D_80138CE0_textCursor.eyeToZ = *pc++;
-                D_80138CE0_textCursor.eyeSteps = *pc;
+                D_80138CE0_scriptCtl.eyeToX = *pc++;
+                D_80138CE0_scriptCtl.eyeToY = *pc++;
+                D_80138CE0_scriptCtl.eyeToZ = *pc++;
+                D_80138CE0_scriptCtl.eyeSteps = *pc;
                 break;
             case 18:
                 pc++;
-                D_80138CE0_textCursor.targetToX = *pc++;
-                D_80138CE0_textCursor.targetToY = *pc++;
-                D_80138CE0_textCursor.targetToZ = *pc++;
-                D_80138CE0_textCursor.targetSteps = *pc;
+                D_80138CE0_scriptCtl.targetToX = *pc++;
+                D_80138CE0_scriptCtl.targetToY = *pc++;
+                D_80138CE0_scriptCtl.targetToZ = *pc++;
+                D_80138CE0_scriptCtl.targetSteps = *pc;
                 break;
             }
             break;
@@ -180,11 +180,11 @@ void NewGadget_RunScript_801374CC(void) {
             break;
         case 0x1C0:
             pc++;
-            D_80138CE0_textCursor.wait = (s16)*pc;
+            D_80138CE0_scriptCtl.wait = (s16)*pc;
             break;
         case 0x200:
-            if (D_80138CE0_textCursor.wait != 0) {
-                D_80138CE0_textCursor.wait--;
+            if (D_80138CE0_scriptCtl.wait != 0) {
+                D_80138CE0_scriptCtl.wait--;
                 goto done;
             }
             break;
@@ -197,21 +197,21 @@ void NewGadget_RunScript_801374CC(void) {
             D_80138BBC_textEvents[(s16)*pc].enabled = 0;
             break;
         case 0x240:
-            D_80138CE0_textCursor.loopPc = pc + 1;
+            D_80138CE0_scriptCtl.loopPc = pc + 1;
             break;
         case 0x280:
-            pc = D_80138CE0_textCursor.loopPc;
+            pc = D_80138CE0_scriptCtl.loopPc;
             goto done;
         case 0x2C0:
             pc++;
             NewGadget_CopyVramTile_80137D48((s16)*pc++);
             continue;
         case 0x300:
-            D_80138CE0_textCursor.counterFlags = 1;
+            D_80138CE0_scriptCtl.counterFlags = 1;
             break;
         case 0x340:
-            if (!(D_80138CE0_textCursor.counterFlags & 2)) {
-                D_80138CE0_textCursor.wait--;
+            if (!(D_80138CE0_scriptCtl.counterFlags & 2)) {
+                D_80138CE0_scriptCtl.wait--;
                 goto done;
             }
             break;
@@ -222,31 +222,31 @@ void NewGadget_RunScript_801374CC(void) {
         pc++;
     }
 done:
-    D_80138CE0_textCursor.pc = pc;
-    if (D_80138CE0_textCursor.unk48 != 7) {
+    D_80138CE0_scriptCtl.pc = pc;
+    if (D_80138CE0_scriptCtl.unk48 != 7) {
         NewGadget_AnimateTexture_801373A0();
     }
-    d = D_80138CE0_textCursor.eyeSteps;
+    d = D_80138CE0_scriptCtl.eyeSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80138CE0_textCursor.eyeToX - D_80138CE0_textCursor.eye.vx) / d;
-        dy = (D_80138CE0_textCursor.eyeToY - D_80138CE0_textCursor.eye.vy) / d;
-        dz = (D_80138CE0_textCursor.eyeToZ - D_80138CE0_textCursor.eye.vz) / d;
-        D_80138CE0_textCursor.eyeSteps = --d;
-        D_80138CE0_textCursor.eye.vx += dx;
-        D_80138CE0_textCursor.eye.vy += dy;
-        D_80138CE0_textCursor.eye.vz += dz;
+        dx = (D_80138CE0_scriptCtl.eyeToX - D_80138CE0_scriptCtl.eye.vx) / d;
+        dy = (D_80138CE0_scriptCtl.eyeToY - D_80138CE0_scriptCtl.eye.vy) / d;
+        dz = (D_80138CE0_scriptCtl.eyeToZ - D_80138CE0_scriptCtl.eye.vz) / d;
+        D_80138CE0_scriptCtl.eyeSteps = --d;
+        D_80138CE0_scriptCtl.eye.vx += dx;
+        D_80138CE0_scriptCtl.eye.vy += dy;
+        D_80138CE0_scriptCtl.eye.vz += dz;
     }
-    d = D_80138CE0_textCursor.targetSteps;
+    d = D_80138CE0_scriptCtl.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
-        dx = (D_80138CE0_textCursor.targetToX - D_80138CE0_textCursor.target.vx) / d;
-        dy = (D_80138CE0_textCursor.targetToY - D_80138CE0_textCursor.target.vy) / d;
-        dz = (D_80138CE0_textCursor.targetToZ - D_80138CE0_textCursor.target.vz) / d;
-        D_80138CE0_textCursor.targetSteps = --d;
-        D_80138CE0_textCursor.target.vx += dx;
-        D_80138CE0_textCursor.target.vy += dy;
-        D_80138CE0_textCursor.target.vz += dz;
+        dx = (D_80138CE0_scriptCtl.targetToX - D_80138CE0_scriptCtl.target.vx) / d;
+        dy = (D_80138CE0_scriptCtl.targetToY - D_80138CE0_scriptCtl.target.vy) / d;
+        dz = (D_80138CE0_scriptCtl.targetToZ - D_80138CE0_scriptCtl.target.vz) / d;
+        D_80138CE0_scriptCtl.targetSteps = --d;
+        D_80138CE0_scriptCtl.target.vx += dx;
+        D_80138CE0_scriptCtl.target.vy += dy;
+        D_80138CE0_scriptCtl.target.vz += dz;
     }
     // do/while(0): the extra loop depth swaps the registers of e and the cursor base (s1/s2); needed for the byte match
     do {
@@ -254,8 +254,8 @@ done:
         if ((u8)e->enabled == 0) {
             continue;
         }
-        D_80138CE0_textCursor.x = e->x;
-        D_80138CE0_textCursor.y = e->y;
+        D_80138CE0_scriptCtl.x = e->x;
+        D_80138CE0_scriptCtl.y = e->y;
         switch (e->type) {
         case 0:
             NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->stringIdx));
