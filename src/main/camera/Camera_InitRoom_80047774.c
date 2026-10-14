@@ -126,8 +126,6 @@ void Camera_InitRoom_80047774(void) {
     for (k = 0; k < D_800E6990_cameraCtl.zoneCount; k++) {
         j = 0;
         ek = ent[k].name;
-        off = k;
-        r = k;
         if (*cnt != 0) {
             e = &ent[k];
             l = list;

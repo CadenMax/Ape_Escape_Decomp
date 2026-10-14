@@ -37,6 +37,8 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
         return -1;
     }
     zones = D_800EC410_game.triggerZones;
+    // dead store (the loop sets z first); it changes the register allocation; needed for the byte match
+    z = zones;
     for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
         z = zones + i;
         if (mode == 0) {
@@ -74,6 +76,5 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
             return (z->room << 8) | z->entrance;
         }
     }
-    z = zones;
     return -1;
 }

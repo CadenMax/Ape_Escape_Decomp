@@ -161,6 +161,7 @@ draw:
             } else {
                 t = 0;
             }
+            // u is never read; the assignment in the argument is needed for the byte match
             DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
             DebugText_Printf_8008C7D0(D_801389F8_strFmtS, &D_80138A00_eraTable[i]);
         }

@@ -75,7 +75,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     u32 bg;
     Scratch *sc = (Scratch *)0x1F800000;
 
-    q = D_8013C0C0_doubleBufferRect; // copied, never used
+    q = D_8013C0C0_doubleBufferRect; // copied, never used; the original performs the copy, needed for the byte match
     memset(buf, 0, 0x20);
     SetGeomScreen(0x148);
     SetGeomOffset(0xC0, 0x80);

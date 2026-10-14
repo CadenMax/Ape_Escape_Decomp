@@ -20,6 +20,7 @@ s16 Snd_StartSpuDma_801329F8(u8 dir, u32 addr, u32 size, u32 spuAddr) {
     if (dir != 0) {
         ctl = 0x70;
         dpcr = 0x22000000;
+        // the repeated store gives chcr its own register; needed for the byte match
         chcr = v;
         chcr = v;
     } else {

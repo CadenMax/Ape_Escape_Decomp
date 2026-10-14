@@ -19,7 +19,7 @@ void Player_StartHurtEffect_8006C348(int kind) {
         D_800EC398_playerColourTarget = 0xFF0000;
         break;
     default:
-        kind = 0;
+        kind = 0; // dead store, but it shapes the switch code; needed for the byte match
         break;
     }
 }

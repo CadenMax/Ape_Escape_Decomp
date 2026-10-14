@@ -51,6 +51,8 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
 
     p = o->v;
     n = o->model->n;
+    // dead store: the extra definition of x makes GCC load s->x..z as lhu + sign-extend
+    // and changes the scheduling; needed for the byte match
     if (p) x = 0;
     x = s->x;
     y = s->y;

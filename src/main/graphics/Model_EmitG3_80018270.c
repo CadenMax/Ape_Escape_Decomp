@@ -114,7 +114,6 @@ loop:
         }
         if (mx < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
-        t = mx; // dead: keeps mx canonical over mn in cse
         i0 = (s16)s->idx[0];
         i1 = (s16)s->idx[1];
         i2 = (s16)s->idx[2];
@@ -183,7 +182,7 @@ loop:
         prim += 0x1C;
         *cp = s->w0[3];
         cp += 0x1C;
-        t = mx; // dead, as above
+        t = mx; // dead: keeps mx canonical over mn in cse; needed for the byte match
     } while (0); // loop notes: weights refs without loop.c strength reduction
 test:
     if ((p->code & 0xFC) == 0x30) goto loop;

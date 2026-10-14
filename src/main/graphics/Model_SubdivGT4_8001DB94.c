@@ -90,7 +90,9 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
     gte_stsxy3_nmm(&s->sxy[0], &s->sxy[1], &s->sxy[2]);
     *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
     gte_nclip_b();
-    if (prim) x0 = 0; // dead; its label gives combine a new label_tick -> lh below
+    // dead store: any conditional here works (its label gives combine a new label_tick, so the
+    // sxy loads below stay lh); needed for the byte match
+    if (prim) x0 = 0;
     x0 = s->sxy[0].vx;
     x1 = *(s32 *)&s->sxy[0].vy >> 16;
     if (x1 < x0) {

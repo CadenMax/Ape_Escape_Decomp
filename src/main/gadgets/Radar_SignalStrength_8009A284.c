@@ -87,6 +87,8 @@ s32 Radar_SignalStrength_8009A284(void) {
                 v.vx = o->x - D_800EC2A0_player.posX;
                 v.vy = 0;
                 v.vz = o->z - D_800EC2A0_player.posZ;
+                // d is not used here (same as the block above); dropping the
+                // assignment changes the register allocation; needed for the byte match
                 d = Math_Sqrt_800465A4(VectorNormalSS(&v, &v));
                 dot = (v.vx * D_800F51E0_gadgets.u.radar.dir.vx + v.vz * D_800F51E0_gadgets.u.radar.dir.vz) >> 12;
                 if (dot >= 0xDDC) {

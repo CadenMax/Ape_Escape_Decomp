@@ -300,6 +300,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         }
         sc->atTargetX = sc->focusX + bx + sc->moveX * d;
         sc->atTargetZ = sc->focusZ + bz + sc->moveZ * d;
+        // dead copies: keep dx/dz live so bx/bz get their own registers; needed for the byte match
         k = dx;
         m = dz;
     }

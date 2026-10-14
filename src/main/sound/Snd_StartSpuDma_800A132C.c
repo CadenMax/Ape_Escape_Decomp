@@ -20,6 +20,8 @@ s16 Snd_StartSpuDma_800A132C(u8 dir, u32 addr, u32 size, u32 spuAddr) {
     if (dir != 0) {
         ctl = 0x70;
         dpcr = 0x22000000;
+        // the repeated copy keeps v's 0 in a saved register (chcr copies it rather
+        // than loading 0); needed for the byte match
         chcr = v;
         chcr = v;
     } else {

@@ -72,7 +72,7 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     }
     for (i = 0; i < h; i++) {
         for (j = 0; j < w; j++) {
-            { s32 t; D_8015F240_heightMap[oz + i][ox + j] = src[(h - (t = i + 1)) * w + j] + 0x80; }
+            D_8015F240_heightMap[oz + i][ox + j] = src[(h - 1 - i) * w + j] + 0x80;
         }
     }
     for (i = 0; i < 256; i += 8) {

@@ -203,6 +203,8 @@ s16 Boxing_RunMatch_801158F8(void) {
         if (D_80135D08_gameFlags & 0xC000) {
             break;
         }
+        // eight dead stores to m: none is read, but all eight are needed for the byte match
+        // (fewer changes register allocation in the rest of the function)
         m = D_80135E1C_clockSeconds * 3 + D_80135E44_secondFrames; m = D_80135E34_menuCursor * 5 + D_80135E36_menuTimer; m = D_80135D1A_sceneTimer * 7 + D_80135E32_championKOs; m = D_80135E46_ladderPlace * 9 + D_80135D88_matchResult; m = D_80135E4A_notPaused * 11 + D_80135E1E_round; m = D_80135D08_gameFlags * 13 + D_80135E34_menuCursor; m = D_80135E36_menuTimer * 15 + D_80135E1C_clockSeconds; m = D_80135E44_secondFrames * 17 + D_80135E32_championKOs;
         i = 0;
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;

@@ -99,6 +99,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     dir = 0;
     for (i = 0; i < 4; i++) {
         bufs[i] = D_8015DBA0_headModelBufs[i];
+        // m is never read; the assignment orders the i - 1 add; needed for the byte match
         d = D_80135E78_roster[(sel + D_80135D18_rosterCount + (m = i - 1)) % D_80135D18_rosterCount];
         Boxing_Decompress_801116E0(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[d] / 4, bufs[(base + i) & 3]);
     }

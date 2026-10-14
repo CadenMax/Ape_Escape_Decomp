@@ -52,7 +52,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
     s32 ux;
     s32 uz;
     StructB *p;
-    s32 e1, e2, e3;
+    s32 e1, e3;
 
     dirs = D_800A5E64_diagonalDirs;
     w = shape->sizeX + query->radius;
@@ -69,6 +69,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
         return 0;
     }
     e1 = ABS(foot[0] - shape->x);
+    // e3 is never read, but the assignment inside the test is needed for the byte match
     if (shape->sizeX + shape->sizeZ >= (e3 = e1 + ABS(foot[2] - shape->z))) {
         side = Collision_DiagonalOrient_800777AC(query->shape);
         dx = D_800B2194_collisionPos->x - shape->x;

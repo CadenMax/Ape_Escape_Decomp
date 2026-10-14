@@ -93,6 +93,7 @@ void Weapons_Draw_80059B74(void) {
     PolyFT4 *p;
     Tag *ot;
 
+    // dead store (y is set before every use); needed for the byte match
     y = 0;
     i = 15;
     e = D_800B8DF0_weapons;

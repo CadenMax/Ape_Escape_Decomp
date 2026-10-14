@@ -157,6 +157,8 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         dg = c->g1 - c->g0;
         db = c->b1 - c->b0;
         for (j = 0; j < 15; j++) {
+            // dead block (pa/pb never read): its register pressure keeps 0x8000 in the loop
+            // instead of hoisted; needed for the byte match
             { s32 pa, pb; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; }
             { s32 _k = 2; u16 v = (((r0 + dr * j / 14) & 0xF8) >> 3) | ((((g0 + dg * j / 14) & 0xF8) << _k) | 0x8000) | (((b0 + db * j / 14) & 0xF8) << 7); clut[j] = v; }
         }

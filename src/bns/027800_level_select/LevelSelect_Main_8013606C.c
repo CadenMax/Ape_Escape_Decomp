@@ -227,6 +227,7 @@ s32 LevelSelect_Main_8013606C(void) {
     u32 *ot3;
     u32 *ot2;
 
+    // sp48 is never read, but the original performs this copy; needed for the byte match
     sp48 = D_801389B8;
     Mem_Init_8008C0FC();
     LevelSelect_ClearScreen_80136000();
@@ -265,6 +266,7 @@ s32 LevelSelect_Main_8013606C(void) {
             break;
         }
     }
+    // p is reloaded before use; this dead load is needed for the byte match (register allocation)
     p = (PolyFT4 *)D_800EC410_game.prim;
     ang = 0;
     speed = 0x10;

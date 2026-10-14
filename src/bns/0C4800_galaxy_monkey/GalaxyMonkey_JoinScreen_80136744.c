@@ -94,6 +94,9 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
     Model *mb = D_8013FE10_shipDir;
 
     while (1) {
+        // dead stores: they raise f's reference count so the register allocation
+        // comes out as the original (fewer than 11 = different registers; the
+        // f = 0 below is needed too); needed for the byte match
         f = 1; f = 2; f = 3; f = 4; f = 5; f = 6; f = 7; f = 8; f = 9; f = 10; f = 11;
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();

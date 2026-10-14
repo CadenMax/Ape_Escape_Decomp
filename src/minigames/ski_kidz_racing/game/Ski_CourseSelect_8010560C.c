@@ -378,6 +378,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         }
         idx = -1;
         for (i = j = 0; i < 5; i++) {
+            // vb is never read; the assignment keeps h2 - 0xBC a separate add; needed for the byte match
             tt = (i << 7) + (vb = h2 - 0xBC);
             t = tt;
             x = tt + 0x78;
@@ -409,7 +410,6 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 }
             } else {
                 idx = i;
-                vb = 0;
             }
         }
         buf = buf0;

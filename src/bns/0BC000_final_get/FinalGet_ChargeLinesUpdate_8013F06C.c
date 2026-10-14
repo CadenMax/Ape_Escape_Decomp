@@ -83,6 +83,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 ot[otz].addr = (u32)prim;
                 prim++;
             } else {
+                // t3 is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
                 t3 = 0xE1000220;
                 Effect_SpawnFrom_8006974C(0xCF, p, D_80141F88_fxScripts, 0);
             }

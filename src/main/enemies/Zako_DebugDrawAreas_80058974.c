@@ -82,6 +82,7 @@ void Zako_DebugDrawAreas_80058974(void) {
         DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnCount);
         DebugText_SetPos_8008C4A0(0x64, y);
         DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnRadius);
+        // t and k are overwritten unread; the copies of i are needed for the byte match
         t = i; k = i;
     }
     SetRotMatrix(D_800E7980_viewMatrix);

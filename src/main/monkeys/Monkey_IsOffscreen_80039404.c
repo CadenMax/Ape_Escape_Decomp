@@ -50,6 +50,7 @@ s32 Monkey_IsOffscreen_80039404(void) {
     pos.y = D_800B4DC8_curMonkey->posY - 0x190;
     pos.z = D_800B4DC8_curMonkey->posZ;
     RotTransPers(&pos, &scr, &scr.a, &scr.b);
+    // y2 is never read; the s32 store makes scr.y a signed lh, needed for the byte match
     D_800B4DC8_curMonkey->screenY = y2 = scr.y;
     if ((u16)(x + 0x32) < 0x1E5 && (s16)y >= -0x19 && (s16)y < 0x11A && temp > 0) {
         return 0;

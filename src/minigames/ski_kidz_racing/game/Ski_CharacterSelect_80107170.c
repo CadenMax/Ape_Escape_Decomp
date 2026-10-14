@@ -317,6 +317,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         }
         idx = -1;
         for (i = j = 0; i < 5; i++) {
+            // vb is never read; the assignment orders the add's operands, needed for the byte match
             tt = (i << 7) + (vb = h2 - 0xBC);
             t = tt;
             x = tt + 0x78;
@@ -350,7 +351,6 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
                 }
             } else {
                 idx = i;
-                vb = 0;
             }
         }
         D_80142C08_viewMatrix.t[0] = 0;

@@ -47,6 +47,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     D_800EC410_game.modelPlacements = base + (u16)base[12] + 1;
     D_800EC410_game.modelCount = *(base + (u16)base[12]);
     Room_SetAreaBoxes_800433A0(0);
+    // arr is never read; the extra temp changes register allocation, needed for the byte match
     D_800B4E24_roomModels = arr = Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
         D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;

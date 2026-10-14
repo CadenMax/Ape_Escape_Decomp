@@ -285,7 +285,7 @@ void SpecterLand_BossUpdate_8013FA2C(void) {
         v50.vz = o->posZ - 0x5E8;
         v48.vx -= o->velX;
         for (i = 0, pv = &v40; i < 2; i++) {
-            k = 0;
+            k = 0; // dead store (k is set before its read further down); needed for the byte match
             Effect_Spawn_80069918(4, &v50);
             Effect_Spawn_80069918(5, &v50);
             if ((D_80141880_bossCtl.stateTimer & 3) == 1) {

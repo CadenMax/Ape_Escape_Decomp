@@ -62,6 +62,7 @@ s32 Sound_UpdateLoops_80086944(void) {
     }
     for (i = 0; i < 0x18; i++) {
         e = &D_800BF430_soundLoops[i];
+        // pv is never read; it puts the loop-invariant base setup ahead of the -1/1 constants, needed for the byte match
         pv = &D_800BF430_soundLoops[i].pos;
         neg = -1;
         one = 1;

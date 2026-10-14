@@ -96,7 +96,8 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     gte_nclip();
     *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
     // dead (flow deletes it), but its label survives until combine
-    // and starts a new label_tick: the scratch loads below then narrow to lh
+    // and starts a new label_tick: the scratch loads below then narrow to lh;
+    // needed for the byte match
     if (prim) x0 = 0;
     x0 = s->sxy[0].vx;
     x1 = *(s32 *)&s->sxy[0].vy >> 16;

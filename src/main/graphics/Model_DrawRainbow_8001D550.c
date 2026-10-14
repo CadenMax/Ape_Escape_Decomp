@@ -106,7 +106,6 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             }
             if (x0 < 0 || x3 > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz);
-            t = x0; // dead: keeps x0 canonical over x3 in cse
             if (s->opz < 0 || v[(s16)s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             {
                 Vert *q0, *q1, *q2;
@@ -143,7 +142,6 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             prim[7] = 0x30;
             *(u32 *)(prim + 0x14) = t;
             prim += 0x1C;
-            t = x0; // dead, as above
             p = (Pkt *)((u8 *)p + (p->len << 2));
             continue;
         case 8:

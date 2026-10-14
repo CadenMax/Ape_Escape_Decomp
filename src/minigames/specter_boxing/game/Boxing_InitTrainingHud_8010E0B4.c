@@ -143,6 +143,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         D_80168920_bestHitsPanel[i] = D_80168E10_hitsPanel[i];
         D_80168920_bestHitsPanel[i].x0 = 0xE8;
         D_80168920_bestHitsPanel[i].y0 = zv;
+        // dead resets: keep loop.c from hoisting the five constants out of the loop; needed for the byte match
         code = 0; tag = 0; xv = 0; yv = 0; zv = 0;
     }
     Boxing_InitNumber_8010DC20(D_80168CB0_lastPowerNum, 0);

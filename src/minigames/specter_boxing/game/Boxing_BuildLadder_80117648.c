@@ -26,7 +26,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         ids[i] = i;
         r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
-        keys[i] = k + (r = (r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
+        keys[i] = k + (s16)((r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
     }
     for (i = 0; i < 19; i++) {
         for (k = i + 1; k < 20; k++) {

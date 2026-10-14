@@ -82,6 +82,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             }
             dist = Vec_Length_80046638(d->vx, 0, d->vz);
             h = obj->height;
+            // sh is overwritten unread below; the store shapes register use, needed for the byte match
             if ((sh = node->type) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
                 h = h / 3;
             }

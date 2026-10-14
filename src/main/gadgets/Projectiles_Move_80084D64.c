@@ -181,6 +181,7 @@ void Projectiles_Move_80084D64(void) {
             Collision_Set_80071EA4(7, p->shape, p->owner);
         }
         if (p->flags & 0x10) {
+            // prevPos is never read, but the original performs this copy; needed for the byte match
             prevPos = *pos;
             VectorNormalSS(&p->velX, &trailEnd);
             trailEnd.vx = pos->vx + ((-trailEnd.vx * p->trailLength) >> 8);

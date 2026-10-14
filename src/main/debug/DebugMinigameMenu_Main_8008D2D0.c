@@ -98,6 +98,8 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             D_800EC410_game.gameMode = 3;
             break;
         case 4:
+            // v assigned inside the room store and room re-read into a: keeps the demo index's
+            // address in this case instead of hoisted above the switch; needed for the byte match
             D_800EC410_game.room = (v = *(u16 *)&D_800B36DC_debugDemoIdx) + 0x63;
             { s32 a = D_800EC410_game.room;
             // do/while(0): keeps the gameMode store after the room store (sched1 barrier); needed for the byte match

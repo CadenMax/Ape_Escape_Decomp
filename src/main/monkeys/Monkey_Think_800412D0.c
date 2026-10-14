@@ -354,8 +354,11 @@ void Monkey_Think_800412D0(void) {
             D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ);
         }
     }
-    if (Monkey_IsSwimming_80033C20() && (t = D_800AEC40_monkeyClock % 50) < 10) {
-        Monkey_SpawnSwimBubbles_80039220();
+    if (Monkey_IsSwimming_80033C20()) {
+        t = D_800AEC40_monkeyClock % 50;
+        if (t < 10) {
+            Monkey_SpawnSwimBubbles_80039220();
+        }
     }
     Monkey_UpdateSpeed_8003B9E0();
     if (D_800B4DC8_curMonkey->nodeWait != 0) {

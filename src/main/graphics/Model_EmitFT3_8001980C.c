@@ -100,7 +100,7 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, Vert *v) {
             p += 0x1C;
             continue;
         }
-        t = mx; // dead: keeps mx/my canonical over mn in cse
+        t = mx; // dead: keeps mx/my canonical over mn in cse; needed for the byte match
         t = my;
         i0 = (s16)s->idx[0];
         i1 = (s16)s->idx[1];

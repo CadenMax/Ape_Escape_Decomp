@@ -66,6 +66,7 @@ void MagicPunch_Update_8007A574(void) {
     s32 snd;
     s32 y;
 
+    // sv is never read, but the original performs this copy; needed for the byte match
     sv = D_800A5FD0;
     sc->unk48 = D_800F4EF4;
     pa = &D_800F51E0_gadgets;

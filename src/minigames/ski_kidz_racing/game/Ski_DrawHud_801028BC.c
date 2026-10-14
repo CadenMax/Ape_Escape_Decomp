@@ -277,8 +277,8 @@ void Ski_DrawHud_801028BC(s16 active) {
         if (id == D_80140490_camRacer && (D_80141E30_racers[id].flags & 0x6000)) {
             Box *pv = D_801558D0_rankSprites;
             *(u16 *)((u8 *)pd + D_801403D0_bufIdx * 20) = D_8013838C_rankSpriteUV[k];
-            D_801558D0_rankSprites[D_801403D0_bufIdx].clut = D_80138398_rankSpriteClut[k];
-            AddPrim(ot, &D_801558D0_rankSprites[D_801403D0_bufIdx]);
+            pv[D_801403D0_bufIdx].clut = D_80138398_rankSpriteClut[k];
+            AddPrim(ot, &pv[D_801403D0_bufIdx]);
         }
         if (active != 0) {
             s16 *b = D_80179C48_timeFlash;
