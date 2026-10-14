@@ -100,7 +100,7 @@ typedef struct Player {
     u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8_playerArea)
     u16 prevArea;               // 0x13A last frame's area
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
-    s16 unk13E;                 // 0x13E bottom of the water area box (box y), written with waterY, never read
+    s16 waterBoxY;                 // 0x13E bottom of the water area box (box y), written with waterY, never read
     u8 pad140[8];
     u16 idleTimer;              // 0x148 counts up while idle; at 0x385 an idle animation (one of 8 from disc file 0x13) is loaded and played in mode 10
     u8 idleAnimQueued;          // 0x14A 1 once the idle animation's disc load is queued

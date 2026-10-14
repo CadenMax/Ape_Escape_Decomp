@@ -3,7 +3,7 @@
 
 extern CutRing D_8013C600_ring;
 extern s32 D_8013C76C_ringInited;
-extern s16 D_800AF1A8;
+extern s16 D_800AF1A8_invAspectScaleY;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800AE920_identityMatrix;
 
@@ -31,7 +31,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     rot = D_800AF180_aspectMatrix;
     step = D_800AE920_identityMatrix;
     *(CVECTOR *)&p->rgbc = *color;
-    inner.vx = (h * D_800AF1A8) >> 13;
+    inner.vx = (h * D_800AF1A8_invAspectScaleY) >> 13;
     outer.vx = h + (SquareRoot0(w * w + h * h) >> 1);
     RotMatrixZ(0x111, &step);
     SetTransMatrix(&step);

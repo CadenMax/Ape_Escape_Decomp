@@ -78,7 +78,7 @@ extern SubA D_80142AC8_fastestLapLabelSprites[];
 extern SubA D_80145898_totalTimeLabelSprites[];
 extern SubA D_80142AF0_lapTimeLabelSprites[];
 extern Box D_801558D0_rankSprites[];
-extern u16 D_801558DC[];
+extern u16 D_801558DC_rankSpritesUv[];
 extern SubA D_8015D940_rankIconSprites[];
 #define SPR2(i, b) (&((SubA (*)[2])D_8015D940_rankIconSprites)[i][b])
 extern s16 D_80179D38_rankOrder[];
@@ -273,7 +273,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     text(0x10, 0xE0, buf, D_80140366_textClut);
     for (k = 0; k < 5; k++) {
         id = D_80179D38_rankOrder[k];
-        pd = D_801558DC;
+        pd = D_801558DC_rankSpritesUv;
         if (id == D_80140490_camRacer && (D_80141E30_racers[id].flags & 0x6000)) {
             Box *pv = D_801558D0_rankSprites;
             *(u16 *)((u8 *)pd + D_801403D0_bufIdx * 20) = D_8013838C_rankSpriteUV[k];

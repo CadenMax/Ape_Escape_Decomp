@@ -6,7 +6,7 @@
 #include "camera.h"
 #include "gadget.h"
 
-extern void *func_8008C0E0(s32);
+extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern void *D_800A8B30_demoInput;
 extern RoomDef D_800A8290_rooms[];
@@ -17,14 +17,14 @@ extern CamZoneBox D_800E6980_camZoneBox;
 extern Gadgets D_800F51E0_gadgets;
 extern Player D_800EC2A0_player;
 
-// Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (func_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
+// Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (Mem_GetBufBelowBumpPtrVar_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
 s32 Game_ResetActors_80010B50(s32 room) {
     void *buf;
     s32 i;
     Monkey *m;
     u8 *zako;
 
-    buf = func_8008C0E0(0x7800);
+    buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
     D_800A8B30_demoInput = buf;
     D_800A8290_rooms[room].files[3].dest = (s32)buf;
     i = 0;

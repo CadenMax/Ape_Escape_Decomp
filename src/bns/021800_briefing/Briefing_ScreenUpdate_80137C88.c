@@ -36,7 +36,7 @@ extern void Sound_StopSEResetVolume_80086248(void);
 extern s32 Room_Kind_80010CA4(s32);
 extern void Briefing_LoadModels_80138138(s32);
 extern void Briefing_BindExtraModel_801380DC(void);
-extern void func_80138118(void);
+extern void Briefing_SetCounterLimits_80138118(void);
 extern void Briefing_RunScript_801385B0(void);
 extern void Briefing_LookAt_80136000(SVECTOR *, SVECTOR *);
 extern void RoomModels_Draw_80016F54(void);

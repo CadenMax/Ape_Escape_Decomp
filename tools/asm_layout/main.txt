@@ -2943,9 +2943,9 @@
 =7
 |endlabel func_8001F974
 |
-|nonmatching func_8001FBB8, 0x478
+|nonmatching Gadget_SmoothAndProjectHeldPts_8001FBB8, 0x478
 |
-|glabel func_8001FBB8
+|glabel Gadget_SmoothAndProjectHeldPts_8001FBB8
 =43
 |  .L8001FC64:
 =26
@@ -2957,7 +2957,7 @@
 =49
 |  .L8001FFB4:
 =31
-|endlabel func_8001FBB8
+|endlabel Gadget_SmoothAndProjectHeldPts_8001FBB8
 |
 |nonmatching func_80020030, 0x1FC
 |
@@ -9516,11 +9516,11 @@
 =8
 |endlabel func_80039404
 |
-|nonmatching func_80039550, 0x5C
+|nonmatching Monkey_GetBankAAndAnim25Range_80039550, 0x5C
 |
-|glabel func_80039550
+|glabel Monkey_GetBankAAndAnim25Range_80039550
 =23
-|endlabel func_80039550
+|endlabel Monkey_GetBankAAndAnim25Range_80039550
 |
 |nonmatching func_800395AC, 0x5A4
 |
@@ -18237,9 +18237,9 @@
 =2
 |endlabel func_80065344
 |
-|nonmatching func_80065378, 0xA8
+|nonmatching PlayerCond_GroundWithin3VelSteps_80065378, 0xA8
 |
-|glabel func_80065378
+|glabel PlayerCond_GroundWithin3VelSteps_80065378
 =15
 |  .L800653B4:
 =12
@@ -18249,7 +18249,7 @@
 =1
 |  .L8006540C:
 =5
-|endlabel func_80065378
+|endlabel PlayerCond_GroundWithin3VelSteps_80065378
 |
 |nonmatching func_80065420, 0x7C
 |
@@ -21052,9 +21052,9 @@
 =12
 |endlabel func_800734B0
 |
-|nonmatching func_80073A5C, 0xA4
+|nonmatching Collision_TopInOrSpansHeight_80073A5C, 0xA4
 |
-|glabel func_80073A5C
+|glabel Collision_TopInOrSpansHeight_80073A5C
 =23
 |  .L80073AB8:
 =15
@@ -21062,7 +21062,7 @@
 =1
 |  .L80073AF8:
 =2
-|endlabel func_80073A5C
+|endlabel Collision_TopInOrSpansHeight_80073A5C
 |
 |nonmatching func_80073B00, 0xC4
 |
@@ -25753,11 +25753,11 @@
 |endlabel func_8008BF2C
 =2
 |
-|nonmatching func_8008C0E0, 0x1C
+|nonmatching Mem_GetBufBelowBumpPtrVar_8008C0E0, 0x1C
 |
-|glabel func_8008C0E0
+|glabel Mem_GetBufBelowBumpPtrVar_8008C0E0
 =7
-|endlabel func_8008C0E0
+|endlabel Mem_GetBufBelowBumpPtrVar_8008C0E0
 |
 |nonmatching func_8008C0FC, 0x3C
 |
@@ -30633,13 +30633,13 @@
 =1
 |
 |/* Handwritten function: crt0 entry point (EXE initial PC) */
-|nonmatching func_800A3740, 0x40
+|nonmatching Crt0_Start_800A3740, 0x40
 |
-|glabel func_800A3740
+|glabel Crt0_Start_800A3740
 =4
 |  .L800A3750:
 =12
-|endlabel func_800A3740
+|endlabel Crt0_Start_800A3740
 |
 |nonmatching func_800A3780, 0x14
 |

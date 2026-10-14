@@ -31,7 +31,7 @@ extern ScriptCtl D_80138CE0_scriptCtl;
 extern Unk801389F4 D_801389F4_loadList;
 extern s16 D_801389F0_state;
 extern s16 D_80138A04_gadgetFile;
-extern s32 D_80138D28;
+extern s32 D_80138D28_gadgetId;
 extern Gadgets D_800F51E0_gadgets;
 
 extern void Gfx_InitBuffers_8005D00C(void);
@@ -76,9 +76,9 @@ s32 NewGadget_Main_80136208(void) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.modelFarZ = 0x1000;
     DrawSync(0);
-    D_80138D28 = 0;
+    D_80138D28_gadgetId = 0;
     switch (D_800EC410_game.room) {
     case 2:
         D_800EC410_game.room = 0x62;

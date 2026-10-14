@@ -4,8 +4,8 @@
 extern u8 *D_80135D84_anims;
 extern u16 D_80135D08_gameFlags;
 extern s16 D_8012CCF0_basePose[];
-extern s16 D_8012CD10[];
-extern s16 D_8012CD12[];
+extern s16 D_8012CD10_basePose4X[];
+extern s16 D_8012CD12_basePose4Y[];
 extern s16 Boxing_Length3_801109D0(s16, s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void Boxing_PlaySE_80112038(s32);
@@ -192,12 +192,12 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         if (o->pose[3].vy < -0x10) {
             o->pose[3].vy = -0x10;
         }
-        s = o->pose23VelY + (D_8012CD10[0] - (o->headSwayY >> 4));
+        s = o->pose23VelY + (D_8012CD10_basePose4X[0] - (o->headSwayY >> 4));
         if (s < o->pose[1].vy * 16) {
             s = o->pose[1].vy * 16;
         }
         o->pose[4].vx = angdiff((u16)o->pose[4].vx, s) >> 3;
-        o->pose[4].vy = D_8012CD12[0] + (o->headSwayX >> 4);
+        o->pose[4].vy = D_8012CD12_basePose4Y[0] + (o->headSwayX >> 4);
         o->blowPose4Z -= o->blowPose4Z >> 5;
         o->pose[4].vz = angdiff(0, o->blowPose4Z) >> 4;
         s = (s < 0) ? -s : s;

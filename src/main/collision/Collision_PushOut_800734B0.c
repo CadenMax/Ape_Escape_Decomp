@@ -50,7 +50,7 @@ extern s32 (*D_800B21C0_gridShapeFns[])(Ent *, s32 *, s32 *);
 extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
 extern Game D_800EC410_game;
 extern RCCar D_800F5AE0_rcCar;
-extern s32 func_80073A5C(s16, s16, s16, s16);
+extern s32 Collision_TopInOrSpansHeight_80073A5C(s16, s16, s16, s16);
 extern void RCCar_Remove_8009954C(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
@@ -139,7 +139,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             continue;
         }
         if (z < res->r3 &&
-            func_80073A5C(D_800B2194_collisionPos[1], o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
+            Collision_TopInOrSpansHeight_80073A5C(D_800B2194_collisionPos[1], o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;

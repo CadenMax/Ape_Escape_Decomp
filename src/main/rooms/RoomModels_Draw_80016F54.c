@@ -29,7 +29,7 @@ extern s32 D_800E7DC0_projVerts[];
 extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800AE920_identityMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800EC090;
+extern MATRIX D_800EC090_viewCameraRotMatrix;
 extern St4410 D_800F4410_gameHi;
 extern u16 D_800EC084_fogScale;
 
@@ -62,7 +62,7 @@ void RoomModels_Draw_80016F54(void) {
     MATRIX *vm; // the view matrix for case 3; never gets a register, so each use reloads the constant
 
     base = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    far = D_800EC060_roomGrid.unk2C;
+    far = D_800EC060_roomGrid.modelFarZ;
     SetRotMatrix((MATRIX *)(D_800E7DC0_projVerts - 0x110));
     SetTransMatrix((MATRIX *)(D_800E7DC0_projVerts - 0x110));
     {
@@ -254,7 +254,7 @@ void RoomModels_Draw_80016F54(void) {
                     d = zz + ((w >> 28) << 9);
                     if (d >= 0 && far >= zz && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 &&
                         d >= sc->p.vy * 3 && d >= -sc->p.vy * 3) {
-                        gte_SetRotMatrix(&D_800EC090);
+                        gte_SetRotMatrix(&D_800EC090_viewCameraRotMatrix);
                         gte_SetTransVectorI(pv);
                         sc->v.vz = 0;
                         sc->v.vy = 0;

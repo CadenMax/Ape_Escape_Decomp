@@ -29,7 +29,7 @@ extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 
 // Takes 6 vertices of the held gadget's model (D_800EC120_gadgetModels[heldGadget]), averages them with last frame's (+0x50 on y), derives 6 trailing points (averaged with last frame's, +0x40 on y, pulled 1/3 toward their centre) and writes the 12 projections into D_800E7DC0_projVerts. No callers.
-void func_8001FBB8(void) {
+void Gadget_SmoothAndProjectHeldPts_8001FBB8(void) {
     SVECTOR avg;
     SVECTOR tmp;
     s32 i;

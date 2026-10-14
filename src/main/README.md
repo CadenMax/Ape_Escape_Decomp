@@ -33,5 +33,5 @@ on the disc records the original source files.
 | `debug/` | the developers' debug menus and debug text |
 | `unsorted/` | functions not named yet (`func_XXXXXXXX.c`) |
 
-`func_800A3740.s` in `unsorted/` is the crt0 entry point, which is hand-written assembly
+`Crt0_Start_800A3740.s` in `unsorted/` is the crt0 entry point, which is hand-written assembly
 (`tools/handwritten_asm.json`).

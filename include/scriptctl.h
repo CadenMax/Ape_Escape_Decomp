@@ -8,7 +8,7 @@
 // starts at +0x60. The first 0x10 bytes are the glyph cursor read by *_DrawText
 // (x, y, clut, tpage, ot, scale); the rest is the script, camera and wipe state
 // of *_RunScript, *_Update and *_Main. The results module also reaches `clut`
-// through the absolute alias D_80139B74, which stays as it is.
+// through the absolute alias D_80139B74_scriptCtlClut, which stays as it is.
 typedef struct ScriptCtl {
     s16 x;                  // 0x00 text position; *_DrawText advances it; *_RunScript sets it from each text event
     s16 y;                  // 0x02
@@ -25,7 +25,7 @@ typedef struct ScriptCtl {
     s16 wipeBuf;            // 0x2C draw buffer frozen on screen during the wipe; picks tpage 0x180/0x190
     u8 pad2E[2];
     void *counterLimits;            // 0x30 a section of the file at 0x80154000 (results: entry 12, Results_Update_801368FC; new gadget:
-                            //      the section at +0x1C, func_801383B4). Only NewGadget_RunScript_801374CC reads it, as
+                            //      the section at +0x1C, NewGadget_SetCounterLimits_801383B4). Only NewGadget_RunScript_801374CC reads it, as
                             //      {count; {u16, u16} ents[]}: once `counter` passes every entry's second halfword it sets
                             //      counterFlags bit 1. What the entries mean is not known
     s16 eyeToX;             // 0x34 camera eye lerp destination (op 0x40 n=19) ...

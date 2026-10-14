@@ -10,9 +10,9 @@
 .set noat
 
 .text
-.globl	func_800A3740
-.ent	func_800A3740
-func_800A3740:
+.globl	Crt0_Start_800A3740
+.ent	Crt0_Start_800A3740
+Crt0_Start_800A3740:
 	lui     $t0, %hi(D_800B4D20_bssStart)
 	addiu   $t0, $t0, %lo(D_800B4D20_bssStart)
 	lui     $t1, %hi(D_800F76CC_bssEnd)
@@ -30,4 +30,4 @@ func_800A3740:
 	nop
 	j       Game_Main_8005BDE0
 	 nop
-.end	func_800A3740
+.end	Crt0_Start_800A3740

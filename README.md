@@ -41,9 +41,9 @@ Percentages count functions, not bytes.
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,075 | 3,064 | 3 | 7 | 44 | **98.9%** | – |
-| struct fields | 43 | 306 | 1,853 | 0 | 1 | 84 | **96.2%** | 365 |
-| globals | 193 | 1 | 2,140 | 0 | 3 | 89 | **96.2%** | – |
+| functions | 984 | 1,075 | 3,075 | 3 | 7 | 33 | **99.1%** | – |
+| struct fields | 43 | 306 | 1,858 | 0 | 1 | 79 | **96.5%** | 365 |
+| globals | 193 | 1 | 2,178 | 0 | 3 | 51 | **97.7%** | – |
 <!-- verified:end -->
 
 A byte match proves the code, not the names. Ape Escape shipped without symbols, so

@@ -20,7 +20,7 @@ extern void ResetGraph(s32);
 extern void SetGraphDebug(s32);
 extern void ClearImage(GRECT *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void func_80136920(void);
+extern void Boot_CheckLibCrypt_80136920(void);
 extern s32 Boot_InitDisplay_80136428(void);
 extern void Sound_StopSEResetVolume_80086248(void);
 extern s32 Boot_ShowScreen1_801362A8(void);
@@ -34,7 +34,7 @@ extern void PutDrawEnv(void *);
 extern void Load_StartTable_80011104(s32, s32);
 
 // Boot sequence, game mode 0 (module bns.007000). Loads D_80136B50_bootLoadList, waits until 240 VSyncs
-// have passed since entry, clears VRAM, runs the func_80136920 check and Boot_InitDisplay_80136428, then
+// have passed since entry, clears VRAM, runs the Boot_CheckLibCrypt_80136920 check and Boot_InitDisplay_80136428, then
 // Boot_ShowScreen1_801362A8 and Boot_ShowScreen2_80136538 (each starts load-table entry 0 / 6 with
 // Load_StartTable_80011104 and waits on it; both lists start with a TIM list, HED files 0x11 / 0x12), then
 // Boot_ShowPadNotice_801366FC unless pad 0 reads OK with type nibble 7 (analog), loads load-table entry 0xC,
@@ -71,7 +71,7 @@ s32 Boot_Main_80136000(void) {
     DrawSync(0);
     VSync(0);
     D_800EC410_game.libCryptFailed = 0;
-    func_80136920();
+    Boot_CheckLibCrypt_80136920();
     r.x = 0;
     r.y = 0;
     r.w = 0x280;

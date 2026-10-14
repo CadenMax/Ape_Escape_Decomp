@@ -279,7 +279,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         D_800EC060_roomGrid.fogScale = 0;
     }
     D_800EC060_roomGrid.fogScale = 0xF000;
-    D_800EC060_roomGrid.unk2C = D_800EC060_roomGrid.fogStart * 4 + 0x400;
+    D_800EC060_roomGrid.modelFarZ = D_800EC060_roomGrid.fogStart * 4 + 0x400;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);
     Sound_StartRoomLoops_80086618();

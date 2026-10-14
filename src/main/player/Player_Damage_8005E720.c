@@ -38,7 +38,7 @@ void Player_Damage_8005E720(s32 n) {
             D_800EC2A0_player.cookies = 0;
         }
         Hud_ShowCookies_8005E45C(1);
-        D_800F4E70_hudPanels.unk14 = n;
+        D_800F4E70_hudPanels.lastDamage = n;
         D_800F4E70_hudPanels.unk16 = 0xC;
         D_800EC2A0_player.hurtTimer = 0x3C;
         D_800EC2A0_player.hurtLatch = 1;

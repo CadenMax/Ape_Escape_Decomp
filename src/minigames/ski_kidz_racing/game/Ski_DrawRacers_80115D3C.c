@@ -32,7 +32,7 @@ extern u8 D_8016F980_modelPrimBufs[];
 extern s16 D_80179D58_gridOrder[];
 extern Obj D_80173980_racerRender[];
 extern void *D_80173D88_racerPoses[];
-extern SVECTOR D_8016F298[][8][4];
+extern SVECTOR D_8016F298_racerPointHistory[][8][4];
 extern u8 D_80144E98_modelOts[][2][0x100];
 extern Line D_80142B28_courseMapDots[][5];
 extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
@@ -67,7 +67,7 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
             id = D_80179D58_gridOrder[i];
             x = D_80179D58_gridOrder[i + view * 2];
         }
-        Ski_DrawRacer_8011028C(&D_80173980_racerRender[id], id, D_8016F298[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
+        Ski_DrawRacer_8011028C(&D_80173980_racerRender[id], id, D_8016F298_racerPointHistory[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
                                D_80173D88_racerPoses[id]);
         if ((D_801403F8_raceFlags & 0x140) && view == 0) {
             if (id == D_80140380_player1Char) {

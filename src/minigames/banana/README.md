@@ -12,4 +12,4 @@ every function.
 | `game/` | the game itself (`Banana_*`) |
 | `psyq/` | Psy-Q library functions (libgpu, libpad, libcd, libetc) from an older SDK than the main EXE's, decompiled as C |
 | `system/` | the C runtime entry (`Gcc_main`) |
-| `unsorted/` | `func_801075F4.s`, the crt0 entry point, which is hand-written assembly (`tools/handwritten_asm.json`) |
+| `unsorted/` | `Crt0_Start_801075F4.s`, the crt0 entry point, which is hand-written assembly (`tools/handwritten_asm.json`) |

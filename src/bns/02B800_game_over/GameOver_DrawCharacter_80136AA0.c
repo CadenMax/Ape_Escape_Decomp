@@ -42,7 +42,7 @@ typedef struct UnkD {
 
 extern UnkA D_80136F88_character;
 extern UnkB D_80137010_camera;
-extern s32 D_80137060;
+extern s32 D_80137060_variantCharacterY;
 extern u8 D_800E7DC0_projVerts;
 extern Game D_800EC410_game;
 
@@ -79,7 +79,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
         } else {
             p->posX = 0x40;
             p->posZ = -0x12C;
-            p->posY = (p->posY + D_80137060 + 0x30) >> 1;
+            p->posY = (p->posY + D_80137060_variantCharacterY + 0x30) >> 1;
         }
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);

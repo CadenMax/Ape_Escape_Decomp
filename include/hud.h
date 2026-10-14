@@ -7,7 +7,7 @@
 // the Hud_Show* functions start a panel and its Hud_Draw* function slides it in,
 // holds it and slides it out, then clears its bit. Several fields are also
 // reached through absolute aliases, which stay as they are:
-// D_800F4E72_hudChipPending = chipPending, D_800F4E84_hudPanelsUnk14 = unk14, D_800F4E88_hudOxygen = oxygen,
+// D_800F4E72_hudChipPending = chipPending, D_800F4E84_hudLastDamage = lastDamage, D_800F4E88_hudOxygen = oxygen,
 // D_800F4E8C = unk1C, D_800F4E8E_playerBlink = playerBlink,
 // D_800F4E90_hudPanelFlags = flags. Evidence: docs/hud.md.
 
@@ -31,7 +31,7 @@ typedef struct HudPanels {
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 arg1)
     u8 pad12[2];
-    s16 unk14;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json); alias D_800F4E84_hudPanelsUnk14
+    s16 lastDamage;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json); alias D_800F4E84_hudLastDamage
     s16 unk16;                  // 0x16 set to 12 by Player_Damage_8005E720 together with unk14, never read or counted down (same evidence)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills

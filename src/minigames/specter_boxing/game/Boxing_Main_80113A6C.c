@@ -74,7 +74,7 @@ extern volatile u16 D_80135E28_vsyncCount;
 extern s16 D_80135D1C_textTpage;
 extern s16 D_80135D30_textClut;
 extern s32 D_80135D04_options;
-extern s16 D_80135D06;
+extern s16 D_80135D06_optionsHigh;
 extern s16 D_80135D18_rosterCount;
 extern s16 D_80135D5C_bestPunchPower;
 extern s16 D_80135D54_bestTrainingHits;
@@ -102,7 +102,7 @@ extern s16 D_80135D0C_menuPadPort;
 extern s16 D_80135DC2_bgmIndex;
 
 extern Pad8 D_8016A468_padAct[];
-extern u8 D_8016A46A[];
+extern u8 D_8016A46A_padActSmallMotor[];
 extern u8 D_8016A3A0_padBufs[];
 extern DispEnv D_8016A478_dispEnvs[];
 extern DrawEnv D_8016A4D0_drawEnvs[];
@@ -247,8 +247,8 @@ s32 Boxing_Main_80113A6C(void) {
         D_8016A468_padAct[i].f = 0;
     }
     PadInitDirect(D_8016A3A0_padBufs, D_8016A3A0_padBufs + 0x22);
-    PadSetAct(0, D_8016A46A, 2);
-    PadSetAct(0x10, D_8016A46A + 8, 2);
+    PadSetAct(0, D_8016A46A_padActSmallMotor, 2);
+    PadSetAct(0x10, D_8016A46A_padActSmallMotor + 8, 2);
     PadStartCom();
     ChangeClearPAD(0);
     D_80135E2E_padStateP2 = 0;

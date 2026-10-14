@@ -476,7 +476,7 @@ void Player_Update_800607E0(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     if ((D_800EC2A0_player.area >> 12) == 1) {
         Spad3D4 *q = (Spad3D4 *)0x1F8003D4;
-        D_800EC2A0_player.unk13E = q->y;
+        D_800EC2A0_player.waterBoxY = q->y;
         D_800EC2A0_player.waterY = q->y - q->sizeY;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0x100 && D_800EC2A0_player.cookies > 0) {
             HudPanels *r = &D_800F4E70_hudPanels;

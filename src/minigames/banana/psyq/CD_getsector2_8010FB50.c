@@ -8,7 +8,7 @@ extern volatile s32 *D_801179F0_dmaDpcrCd;
 extern volatile s32 *D_801179F4_cdDmaMadr;
 extern volatile s32 *D_801179F8_cdDmaBcr;
 extern volatile s32 *D_801179FC_cdDmaChcr;
-extern s32 D_8011799C;
+extern s32 D_8011799C_testParmNum;
 extern u8 D_801179D0_cdIntrStatus[];
 extern void (*D_801176F4_cdReadyCallback)(u8, u8 *);
 extern void (*D_801176F0_cdSyncCallback)(u8, u8 *);
@@ -34,7 +34,7 @@ s32 CD_getsector2_8010FB50(s32 addr, s32 size) {
 }
 
 void func_8010FC3C(s32 arg0) {
-    D_8011799C = arg0;
+    D_8011799C_testParmNum = arg0;
 }
 
 void func_8010FC48(void) {

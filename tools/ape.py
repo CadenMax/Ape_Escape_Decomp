@@ -6988,6 +6988,10 @@ def _verified_guard():
                 continue
             for a, p in src_by_addr().items():
                 funcs[(key, f"{a:08X}")] = re.sub(r"_[0-9A-F]{8}$", "", p.stem)
+            for vram in _handwritten(key):      # handwritten assembly is named by its .s file, as in the progress grid
+                hs = sorted((ROOT / image_by_key(key)["src"]).rglob(f"*{vram:08X}.s"))
+                if hs:
+                    funcs[(key, f"{vram:08X}")] = re.sub(r"_?[0-9A-F]{8}$", "", hs[0].stem) or hs[0].stem
     globs = _global_symbols()
     for (kind, image, key), (level, want, ev) in sorted(led.items()):
         if not want:

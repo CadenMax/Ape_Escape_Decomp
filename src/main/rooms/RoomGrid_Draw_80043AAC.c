@@ -240,7 +240,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 goto half2;
                             }
                         }
-                        s->ci = D_800EC060_roomGrid.unk10[(s->w * (y * 2 + r) + x * 2 + c) * 2];
+                        s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2];
                         if ((s->cell >> 1) & 1) {
                             *(u32 *)&s->uv[0] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2];
                             *(u32 *)&s->uv[2] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2 + 1];
@@ -309,7 +309,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
-                        s->ci = D_800EC060_roomGrid.unk10[(s->w * (y * 2 + r) + x * 2 + c) * 2 + 1];
+                        s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2 + 1];
                         if ((s->cell >> 1) & 1) {
                             *(u32 *)&s->uv[0] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2];
                             *(u32 *)&s->uv[2] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2 + 1];
@@ -447,12 +447,12 @@ void RoomGrid_Draw_80043AAC(void) {
                         s32 j = s->w * (y * 2 + r) + x * 2 + c;
                         switch ((s->cell >> 2) & 1) {
                         case 0:
-                            s->ci = *(u16 *)&D_800EC060_roomGrid.unk10[j * 2];
-                            s->ci |= D_800EC060_roomGrid.unk10[j * 2 + 1] & 0xFFFF0000;
+                            s->ci = *(u16 *)&D_800EC060_roomGrid.colourIndices[j * 2];
+                            s->ci |= D_800EC060_roomGrid.colourIndices[j * 2 + 1] & 0xFFFF0000;
                             break;
                         case 1: {
-                            u32 w0 = D_800EC060_roomGrid.unk10[j * 2];
-                            u32 w1 = D_800EC060_roomGrid.unk10[j * 2 + 1];
+                            u32 w0 = D_800EC060_roomGrid.colourIndices[j * 2];
+                            u32 w1 = D_800EC060_roomGrid.colourIndices[j * 2 + 1];
                             // rotate the UVs through the spare slot uv[4], stored back after ci
                             s->uv[4] = s->uv[0];
                             s->uv[0] = s->uv[1];

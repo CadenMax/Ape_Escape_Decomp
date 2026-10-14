@@ -55,5 +55,5 @@ void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
     PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     D_800EC060_roomGrid.fogScale = D_8013C510_inGameSavedDepthCue24;
     D_800EC060_roomGrid.fogStart = D_8013C514_inGameSavedDepthCue28;
-    D_800EC060_roomGrid.unk2C = (D_8013C514_inGameSavedDepthCue28 * 4) + 0x400;
+    D_800EC060_roomGrid.modelFarZ = (D_8013C514_inGameSavedDepthCue28 * 4) + 0x400;
 }

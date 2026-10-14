@@ -12,9 +12,9 @@
 .set noat
 
 .text
-.globl	func_801075F4
-.ent	func_801075F4
-func_801075F4:
+.globl	Crt0_Start_801075F4
+.ent	Crt0_Start_801075F4
+Crt0_Start_801075F4:
 	lui     $v0, %hi(D_80118CF0_bssStart)
 	addiu   $v0, $v0, %lo(D_80118CF0_bssStart)
 	lui     $v1, %hi(D_8011CD88_bssEnd)
@@ -29,4 +29,4 @@ func_801075F4:
 	addiu   $gp, $gp, %lo(D_80118CA8_gp)
 	j       .L80100DB8
 	 nop
-.end	func_801075F4
+.end	Crt0_Start_801075F4

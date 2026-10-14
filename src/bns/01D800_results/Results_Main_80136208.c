@@ -18,7 +18,7 @@ typedef struct {
 extern Unk8 D_801394C0_clearRect;
 extern Game D_800EC410_game;
 extern ScriptCtl D_80139B70_scriptCtl;
-extern s16 D_80139B74;
+extern s16 D_80139B74_scriptCtlClut;
 extern u8 D_801395D4_loadListRace[];
 extern u8 D_801395B4_loadListAllCleared[];
 extern u8 D_80139594_loadList[];
@@ -74,15 +74,15 @@ s32 Results_Main_80136208(void) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.modelFarZ = 0x1000;
     Mem_Init_8008C0FC();
     DrawSync(0);
-    D_80139B74 = 0x3FDF;
+    D_80139B74_scriptCtlClut = 0x3FDF;
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
         Load_StartList_80011194(D_801395D4_loadListRace);
-        D_80139B74 = 0x1B;
+        D_80139B74_scriptCtlClut = 0x1B;
         break;
     case 0xFF:
         Load_StartList_80011194(D_801395B4_loadListAllCleared);

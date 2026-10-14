@@ -46,7 +46,7 @@ s32 MemCard_Init_80136D90(void) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 4096;
-    D_800EC060_roomGrid.unk2C = 4096;
+    D_800EC060_roomGrid.modelFarZ = 4096;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Matrix_Identity_8004639C(D_800E7980_viewMatrix);

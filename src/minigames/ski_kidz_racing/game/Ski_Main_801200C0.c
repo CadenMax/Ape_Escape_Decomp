@@ -144,7 +144,7 @@ extern s32 D_8014037C_charSelectPack __attribute__((section(".data")));
 
 extern Pair8 D_80179C28_padAct[];
 extern u8 D_80179BD0_padBufs[];
-extern u8 D_80179C2A[];
+extern u8 D_80179C2A_padActMotor0[];
 extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
 extern u8 D_8010044C_skloadName[];
@@ -160,7 +160,7 @@ extern XY D_80179D68_fastestLapTimes[];
 extern XY D_80179C18_record2Times[];
 // Printed under "RECORD TIME" (MINI1.EXE D_80139904_recordTimeStr): the whole-race record; save words 4/5.
 extern XY D_80179C38_recordTimes[];
-extern s16 D_80139BB4[];
+extern s16 D_80139BB4_textClutTints[];
 
 s32 Ski_Main_801200C0(void) {
     struct {
@@ -207,8 +207,8 @@ s32 Ski_Main_801200C0(void) {
         ((s16 *)D_80179C28_padAct)[i * 4 + 2] = 0;
     }
     PadInitDirect(D_80179BD0_padBufs, D_80179BD0_padBufs + 0x22);
-    PadSetAct(0, D_80179C2A, 2);
-    PadSetAct(0x10, D_80179C2A + 8, 2);
+    PadSetAct(0, D_80179C2A_padActMotor0, 2);
+    PadSetAct(0x10, D_80179C2A_padActMotor0 + 8, 2);
     PadStartCom();
     ChangeClearPAD(0);
     D_80140506 = 0;
@@ -369,8 +369,8 @@ s32 Ski_Main_801200C0(void) {
     DrawSync(0);
     {
         s16 j, k;
-        s16 *t0 = D_80139BB4;
-        s16 *t1 = D_80139BB4 + 15;
+        s16 *t0 = D_80139BB4_textClutTints;
+        s16 *t1 = D_80139BB4_textClutTints + 15;
         for (j = 1; j < 6; j++) {
             for (k = 0; k < 16; k++) {
                 s16 c = *(k + w.pal0);

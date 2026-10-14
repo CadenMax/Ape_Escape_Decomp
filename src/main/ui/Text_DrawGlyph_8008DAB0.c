@@ -31,14 +31,14 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Struct800DF8D0 D_800DF8D0_textPos;
-extern Glyph D_800B37F8[];
-extern Glyph D_800B3860;
-extern Glyph D_800B3880;
+extern Glyph D_800B37F8_esc0AGlyphs[];
+extern Glyph D_800B3860_esc0BGlyph1to10;
+extern Glyph D_800B3880_esc0BGlyphOther;
 extern u8 D_800B3700_textWidths[];
 
 // Draws one glyph at the text pen D_800DF8D0_textPos and advances the pen. Plain chars: the font glyph twice as SPRT
 // code 0x67, at x and x+1, advancing by D_800B3700_textWidths + 1 (no +1 for 0xCC / 0xCE); other bytes below 0x10 draw
-// nothing. 0x100 / 0x200 codes: one SPRT code 0x65 from the glyph tables D_800B37F8 / D_800B3860-D_800B3880. 0x0D returns
+// nothing. 0x100 / 0x200 codes: one SPRT code 0x65 from the glyph tables D_800B37F8_esc0AGlyphs / D_800B3860_esc0BGlyph1to10-D_800B3880_esc0BGlyphOther. 0x0D returns
 // the pen to lineStartX and moves down 0x12. Text_Print_8008DEA8, the message window, the cutscene module (bns.000000)
 // and Galaxy Monkey (bns.0C4800) call it once per glyph.
 void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
@@ -72,7 +72,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
     do { oo = ot; } while (0);
     if (ch & 0x100) {
         c = ch & 0xFF;
-        e = &D_800B37F8[c];
+        e = &D_800B37F8_esc0AGlyphs[c];
         yy = y;
         if (c == 0xB) {
             yy = y - 5;
@@ -107,9 +107,9 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
         x = x + (e->w + 2 + n); }
     } else if (ch & 0x200) {
         if ((ch & 0xFF) - 1 < 10U) {
-            e = &D_800B3860;
+            e = &D_800B3860_esc0BGlyph1to10;
         } else {
-            e = &D_800B3880;
+            e = &D_800B3880_esc0BGlyphOther;
         }
         p->len = 5;
         p->mode = 0xE1000217;

@@ -13,9 +13,9 @@
 .set noat
 
 .text
-.globl	func_80136920
-.ent	func_80136920
-func_80136920:
+.globl	Boot_CheckLibCrypt_80136920
+.ent	Boot_CheckLibCrypt_80136920
+Boot_CheckLibCrypt_80136920:
 	addiu   $sp, $sp, -0x20
 	sw      $ra, 0x18($sp)
 	jal     func_801384B0
@@ -33,7 +33,7 @@ func_80136920:
 	 addu    $a0, $zero, $zero
 	jal     func_8002E540
 	 addiu   $a0, $zero, 0xC
-	jal     func_80138520
+	jal     Boot_ReadLibCryptKey_80138520
 	 nop
 	lui     $a0, %hi(D_800A6D98_CD_cbsync)
 	lui     $a2, %hi(D_800A6D9C_CD_cbready)
@@ -99,4 +99,4 @@ func_80136920:
 	nop
 	jr      $ra
 	 addiu   $sp, $sp, 0x20
-.end	func_80136920
+.end	Boot_CheckLibCrypt_80136920

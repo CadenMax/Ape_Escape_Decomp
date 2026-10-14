@@ -66,7 +66,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.stateFlags = 1;
     if ((D_800EC2A0_player.area >> 12) == 1) {
-        D_800EC2A0_player.unk13E = ((HwBlk *)0x1F8003D4)->y;
+        D_800EC2A0_player.waterBoxY = ((HwBlk *)0x1F8003D4)->y;
         D_800EC2A0_player.waterY = ((HwBlk *)0x1F8003D4)->y - ((HwBlk *)0x1F8003D4)->sizeY;
         if (D_800EC2A0_player.posY - D_800EC2A0_player.waterY > 0x20) {
             D_800EC2A0_player.accelY -= 0x3000;

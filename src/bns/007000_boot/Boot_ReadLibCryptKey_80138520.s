@@ -12,9 +12,9 @@
 .set noat
 
 .text
-.globl	func_80138520
-.ent	func_80138520
-func_80138520:
+.globl	Boot_ReadLibCryptKey_80138520
+.ent	Boot_ReadLibCryptKey_80138520
+Boot_ReadLibCryptKey_80138520:
 	sw      $ra, 0x0($sp)
 	ori     $a0, $zero, 0x1
 	move    $a1, $zero
@@ -202,4 +202,4 @@ T_80138770:
 .L801387B0:
 	mtc0    $a2, $3
 	jr      $ra
-.end	func_80138520
+.end	Boot_ReadLibCryptKey_80138520

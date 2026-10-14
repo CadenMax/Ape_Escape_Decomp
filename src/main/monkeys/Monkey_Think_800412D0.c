@@ -425,7 +425,7 @@ void Monkey_Think_800412D0(void) {
         ApplyMatrixSV(&mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
         VectorNormalSS(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
-    D_800B4DC8_curMonkey->unk3C = D_800B4DC8_curMonkey->dir;
+    D_800B4DC8_curMonkey->dirCopy = D_800B4DC8_curMonkey->dir;
     if (((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) && D_800B4DC8_curMonkey->popStep <= 0) {
         D_800B4DC8_curMonkey->popStep++;
     } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) && Monkey_TargetNear_800361D4()) {

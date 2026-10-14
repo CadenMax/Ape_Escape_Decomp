@@ -141,7 +141,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     t28 = D_800EC060_roomGrid.fogStart;
     D_800EC060_roomGrid.fogScale = 0xF000;
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x4400;
+    D_800EC060_roomGrid.modelFarZ = 0x4400;
     D_8013C510_inGameSavedDepthCue24 = t24;
     D_8013C514_inGameSavedDepthCue28 = t28;
     Cutscene_ClearScreens_80137AC4();

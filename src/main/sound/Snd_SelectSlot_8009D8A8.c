@@ -10,7 +10,7 @@ extern u8 *D_800E1924_sndVibWaveIndex[];
 extern u8 *D_800E1928_sndVibWaveData[];
 extern u8 *D_800E1920_sndVelocityTable[];
 extern u8 *D_800E1918_sndProgramTable[];
-extern u8 *D_800E191C[];
+extern u8 *D_800E191C_sndProgramTableCopy[];
 SndBankHdr *Snd_SelectSlot_8009D8A8(u32 seq) {
     SndSeq *p;
     SndBank *e;
@@ -27,6 +27,6 @@ SndBankHdr *Snd_SelectSlot_8009D8A8(u32 seq) {
     D_800E1928_sndVibWaveData[0] = D_800E1924_sndVibWaveIndex[0] = (u8 *)h + h->vibOff;
     q = &(&h->progOff)[p->sePlaying * 4]; // progOff, or seProgOff for an SE
     D_800E1920_sndVelocityTable[0] = (u8 *)h + h->velOff;
-    D_800E191C[0] = D_800E1918_sndProgramTable[0] = (u8 *)h + *q;
+    D_800E191C_sndProgramTableCopy[0] = D_800E1918_sndProgramTable[0] = (u8 *)h + *q;
     return h;
 }

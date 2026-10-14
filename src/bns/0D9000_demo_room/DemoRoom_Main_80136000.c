@@ -14,7 +14,7 @@ extern LoadEntry D_80136270_room64LoadList[];
 extern LoadEntry D_801362A0_room65LoadList[];
 extern LoadEntry D_801362D0_room66LoadList[];
 extern LoadEntry D_80136300_room67LoadList[];
-extern void *func_8008C0E0(s32);
+extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern void *D_800A8B30_demoInput;
 extern Monkey D_800E55C0_monkeys[];
@@ -63,7 +63,7 @@ s32 DemoRoom_Main_80136000(void) {
         list = D_80136300_room67LoadList;
         break;
     }
-    buf = func_8008C0E0(0x7800);
+    buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
     list[3].dest = (s32)buf;
     D_800A8B30_demoInput = buf;
     i = 0;

@@ -53,8 +53,8 @@ s32 Room_SetupModels_8003246C(void) {
         D_800EC060_roomGrid.colourCount = ((MapHdr *)D_800EC410_game.roomMap)->n;
         D_800EC060_roomGrid.cells = ((MapHdr *)D_800EC410_game.roomMap)->data;
         D_800EC060_roomGrid.colours = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d];
-        D_800EC060_roomGrid.unk10 = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d] + D_800EC060_roomGrid.colourCount;
-        D_800EC060_roomGrid.heights = (s16 *)(D_800EC060_roomGrid.unk10 + D_800EC060_roomGrid.w * D_800EC060_roomGrid.d * 2);
+        D_800EC060_roomGrid.colourIndices = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d] + D_800EC060_roomGrid.colourCount;
+        D_800EC060_roomGrid.heights = (s16 *)(D_800EC060_roomGrid.colourIndices + D_800EC060_roomGrid.w * D_800EC060_roomGrid.d * 2);
     }
     D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {

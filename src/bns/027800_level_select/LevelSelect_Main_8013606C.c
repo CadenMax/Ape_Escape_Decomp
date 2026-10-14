@@ -110,12 +110,12 @@ extern Unk16 D_801389B8;
 extern TextState D_80139CD0_textCursor;
 extern GameView D_800EC410_game;
 extern RoomGridView D_800EC060_roomGrid;
-extern u8 D_80139B80[];
+extern u8 D_80139B80_loadList[];
 extern s32 D_80139BA0;
 extern s32 D_80139BA4_selEra;
 extern s32 D_80139BA8_selRoom;
 extern s32 D_80139BAC_selLevel;
-extern s32 D_80139BB0;
+extern s32 D_80139BB0_selLevelAngle;
 extern s32 D_80139BB4_slideX;
 extern s32 D_80139BB8_slidePhase;
 extern s32 D_80139BBC_menuState;
@@ -242,7 +242,7 @@ s32 LevelSelect_Main_8013606C(void) {
     D_800EC060_roomGrid.unk2C = 0x1000;
     D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
-    Load_StartList_80011194(D_80139B80);
+    Load_StartList_80011194(D_80139B80_loadList);
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         VSync(2);
@@ -274,7 +274,7 @@ s32 LevelSelect_Main_8013606C(void) {
     D_80139BBC_menuState = 3;
     D_80139BA4_selEra = D_800F4410_gameHi.selEra;
     D_80139BAC_selLevel = D_800F4410_gameHi.selLevel;
-    D_80139BB0 = -D_800F4410_gameHi.selLevel << 9;
+    D_80139BB0_selLevelAngle = -D_800F4410_gameHi.selLevel << 9;
     D_800F4410_gameHi.debugText |= 2;
     Sound_StopSEResetVolume_80086248();
     Player_Init_8003274C();
@@ -402,17 +402,17 @@ s32 LevelSelect_Main_8013606C(void) {
             } else {
                 mp = &models[4];
             }
-            if (D_80139BB0 < (-D_80139BAC_selLevel << 9) - 0x80) {
-                D_80139BB0 += 0x80;
-            } else if ((-D_80139BAC_selLevel << 9) + 0x80 < D_80139BB0) {
-                D_80139BB0 -= 0x80;
+            if (D_80139BB0_selLevelAngle < (-D_80139BAC_selLevel << 9) - 0x80) {
+                D_80139BB0_selLevelAngle += 0x80;
+            } else if ((-D_80139BAC_selLevel << 9) + 0x80 < D_80139BB0_selLevelAngle) {
+                D_80139BB0_selLevelAngle -= 0x80;
             } else {
-                D_80139BB0 = -D_80139BAC_selLevel << 9;
+                D_80139BB0_selLevelAngle = -D_80139BAC_selLevel << 9;
             }
             for (i = 0; i < D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0; i++) {
-                sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0 + (i << 9)) >> 1);
-                sp38.vy = (rcos(D_80139BB0 + (i << 9)) >> 2) - 0x12C;
-                sp38.vz = 0xED8 - (rcos(D_80139BB0 + (i << 9)) >> 1);
+                sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selLevelAngle + (i << 9)) >> 1);
+                sp38.vy = (rcos(D_80139BB0_selLevelAngle + (i << 9)) >> 2) - 0x12C;
+                sp38.vz = 0xED8 - (rcos(D_80139BB0_selLevelAngle + (i << 9)) >> 1);
                 sp40.vx = 0x80;
                 sp40.vy = -(u16)D_800EC410_game.frame * 8;
                 sp40.vz = 0;
@@ -519,7 +519,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 D_80139BB4_slideX -= 0x320;
                 if (D_80139BB4_slideX < -0x1F40) {
                     D_80139BAC_selLevel = 0;
-                    D_80139BB0 = 0;
+                    D_80139BB0_selLevelAngle = 0;
                     D_80139BB4_slideX = 0x1F40;
                     D_80139BB8_slidePhase = -2;
                     D_80139BA4_selEra = (D_80139BA4_selEra + 1) % 11;
@@ -539,7 +539,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     D_80139BAC_selLevel = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 - 1;
                     D_80139BB4_slideX = -0x1F40;
                     D_80139BB8_slidePhase = 2;
-                    D_80139BB0 = -D_80139BAC_selLevel << 9;
+                    D_80139BB0_selLevelAngle = -D_80139BAC_selLevel << 9;
                 }
                 break;
             case 2:

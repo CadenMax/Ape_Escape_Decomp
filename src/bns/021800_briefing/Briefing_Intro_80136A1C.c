@@ -64,7 +64,7 @@ s32 Briefing_Intro_80136A1C(void) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.modelFarZ = 0x1000;
     DrawSync(0);
     Mem_Init_8008C0FC();
     D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2B0_introScriptDefault;

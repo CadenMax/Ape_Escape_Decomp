@@ -93,7 +93,7 @@ s32 Title_Main_80136000(void) {
     Effects_Init_80069560();
     D_800EC060_roomGrid.fogScale = 0xF000;
     D_800EC060_roomGrid.fogStart = 0x600;
-    D_800EC060_roomGrid.unk2C = 0x4000;
+    D_800EC060_roomGrid.modelFarZ = 0x4000;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Light_SetMode_80015D78(0, 0, 0, 0);

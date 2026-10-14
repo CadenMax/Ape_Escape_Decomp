@@ -3,7 +3,7 @@
 
 extern Game D_800EC410_game;
 extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800EC090;
+extern MATRIX D_800EC090_viewCameraRotMatrix;
 
 extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
@@ -83,6 +83,6 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     }
     ApplyMatrixLV(m, (VECTOR *)m->t, (VECTOR *)m->t);
     CompMatrix(&D_800AF180_aspectMatrix, m, m);
-    MulMatrix0(m, m2, &D_800EC090);
+    MulMatrix0(m, m2, &D_800EC090_viewCameraRotMatrix);
     D_800EC410_game.cameraArea = Room_AreaAt_80079858(eye->vx, eye->vy, eye->vz);
 }

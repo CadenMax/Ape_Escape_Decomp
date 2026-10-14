@@ -4,12 +4,12 @@
 
 typedef struct {
     u8 pad[0x110];
-    s32 counts[7];                      // PocketStation counts (same layout as D_800E1A50 = card buffer +0x110): [0] lives, [1] slingAmmoGuided, [2] slingAmmoFlash, [3] slingGuidedMax, [4] slingFlashMax, [5] unknown (copied through), [6] monkeys caught
+    s32 counts[7];                      // PocketStation counts (same layout as D_800E1A50_cardFilePocketCounts = card buffer +0x110): [0] lives, [1] slingAmmoGuided, [2] slingAmmoFlash, [3] slingGuidedMax, [4] slingFlashMax, [5] unknown (copied through), [6] monkeys caught
 } Unk394C;
 
 extern s16 D_8013AF7E_state;
 extern s32 D_8013F2C8_downloadStartTime;
-extern s32 D_800E1A50[];
+extern s32 D_800E1A50_cardFilePocketCounts[];
 extern Unk394C *D_800E394C_cardPocketImage;
 extern s32 D_8013F2B8_transferRow;
 extern s16 D_8013F620;
@@ -38,7 +38,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
         D_8013F2C8_downloadStartTime = VSync(-1);
         break;
     case 32:
-        q = D_800E1A50;
+        q = D_800E1A50_cardFilePocketCounts;
         u = D_800E394C_cardPocketImage;
         p = u->counts;
         if (D_8013F2B8_transferRow == 0) {
@@ -90,7 +90,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
         break;
     case 29:
         if (arg1 == 0) {
-            q = D_800E1A50;
+            q = D_800E1A50_cardFilePocketCounts;
             D_8013F614_counts[6] = q[6];
             D_8013F614_counts[7] = q[0];
             D_8013F614_counts[8] = q[4];
@@ -112,7 +112,7 @@ s32 MemCard_PocketSetState_8013CD3C(s32 state, s32 arg1) {
         u = D_800E394C_cardPocketImage;
         p = u->counts;
         for (i = 0; i < 7; i++) {
-            D_800E1A50[i] = p[i];
+            D_800E1A50_cardFilePocketCounts[i] = p[i];
         }
         break;
     case 24:

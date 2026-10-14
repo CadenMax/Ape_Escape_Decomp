@@ -92,7 +92,7 @@ extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
-extern void func_801383B4(void);
+extern void NewGadget_SetCounterLimits_801383B4(void);
 extern void NewGadget_RunScript_801374CC(void);
 extern void NewGadget_LookAt_80136000(void *, void *);
 extern void RoomModels_Draw_80016F54(void);
@@ -158,7 +158,7 @@ s32 NewGadget_Update_80136954(void) {
             t->loopAnim = 0;
             t->flags = 0;
         }
-        func_801383B4();
+        NewGadget_SetCounterLimits_801383B4();
         if (D_80138CE0_scriptCtl.unk48 == 7) {
             D_80138CE0_scriptCtl.pc = (u16 *)D_80138AA4_scriptGadget7;
         } else {

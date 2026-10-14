@@ -28,7 +28,7 @@ typedef struct Monkey {
     s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide; never read for a monkey
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
-    SVECTOR unk3C;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0.c:428) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
+    SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0.c:428) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
     s16 attack;                  // 0x48 the collision shape's attack word (shape+0x24, CollisionShape.attack); a monkey only zeroes it

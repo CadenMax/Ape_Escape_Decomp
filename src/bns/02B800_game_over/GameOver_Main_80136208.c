@@ -109,7 +109,7 @@ s32 GameOver_Main_80136208(void) {
     SetGeomScreen(0x148);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.modelFarZ = 0x1000;
     D_800EC060_roomGrid.fogScale = 0;
     D_80137010_camera.pos.vx = 0;
     D_80137010_camera.pos.vy = -0x100;

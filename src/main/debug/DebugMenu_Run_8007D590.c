@@ -80,7 +80,7 @@ typedef struct {
     s16 textX;                          // row text x offset from the window x (0x11, +0x12 when a row is selectable)
     s16 textY;                          // first row y offset from the window y (0xF); rows are 10 px apart
     s16 cursorScale;                    // ScaleMatrix scale of the cursor model (0x5C2)
-    s8 linkedWindow;                    // index of the extra window opened over D_800B22B0 (one 0x2006 row) for a 0x8003 sub-window, -1 = none; when opened it gets redraw = 1 and shownValue = items[0].initValue, on each d-pad repeat tick redraw = 1 and shownValue = items[cursor].initValue
+    s8 linkedWindow;                    // index of the extra window opened over D_800B22B0_linkedWindowItems (one 0x2006 row) for a 0x8003 sub-window, -1 = none; when opened it gets redraw = 1 and shownValue = items[0].initValue, on each d-pad repeat tick redraw = 1 and shownValue = items[cursor].initValue
     s8 redraw;                          // 1 = draw the rows this pass even when the window is not focused; cleared after a pass with drawState 0
     s16 unk20;
     s16 cursorX;                        // screen x of the cursor model
@@ -98,7 +98,7 @@ extern u16 D_800BF024_debugRepeatTimer;
 extern s8 D_800A6194_strFmtColour3SNl[];
 extern s8 D_800A619C_strFmtSNl[];
 extern s8 D_800A61A0_strFmtS5DNl[];
-extern Item D_800B22B0[];
+extern Item D_800B22B0_linkedWindowItems[];
 extern s32 D_800F4D10_itemModel2[];
 extern s32 D_800E7DC0_projVerts[];
 
@@ -531,7 +531,7 @@ void DebugMenu_Run_8007D590(void) {
                         if (win->items[win->cursor].flags == 0x8003) {
                             h.x = win->x + 4;
                             h.y = win->y + win->h + 8;
-                            h.items = D_800B22B0;
+                            h.items = D_800B22B0_linkedWindowItems;
                             D_800F5330_debugWindows[n].linkedWindow = m = DebugMenu_AddWindow_8007D338(&h);
                             D_800F5330_debugWindows[(s8) m].redraw = 1;
                             D_800F5330_debugWindows[D_800F5330_debugWindows[n].linkedWindow].shownValue =

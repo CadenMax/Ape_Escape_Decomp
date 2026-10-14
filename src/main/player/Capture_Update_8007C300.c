@@ -44,7 +44,7 @@ extern Unk800EC300 D_800EC300_playerDir;
 extern s32 D_800E7DC0_projVerts[];
 extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F5234_captureTimer;
-extern s32 D_800F5194[];
+extern s32 D_800F5194_captureModelPos[];
 
 extern void Matrix_FromDirYAxis_80014AA4(s32 *, s32 *, UnkB *, s32);
 extern void Anim_DecodeFrame_80014D90(MainStruct *);
@@ -81,7 +81,7 @@ void Capture_Update_8007C300(void) {
     case 0x26:
         Player_PlaySE_800689CC(5);
         Camera_StartCaptureShot_8004BCBC();
-        Capture_StartEffects_8006C704(D_800F5194);
+        Capture_StartEffects_8006C704(D_800F5194_captureModelPos);
         break;
     case 0x25:
         D_800EC410_game.freezeFlags |= 0xE;

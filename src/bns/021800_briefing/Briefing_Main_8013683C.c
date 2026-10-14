@@ -8,7 +8,7 @@ typedef struct {
 extern Game D_800EC410_game;
 extern Buf8 D_8013AE30_clearRect;
 extern s32 D_8013AEE0_state;
-extern s32 D_8013BA20;
+extern s32 D_8013BA20_scriptCtlExtraModel;
 extern s8 D_8013B48C_levelNameIndex[];
 extern u8 D_8013AF50_levelNames[];
 extern u8 D_800F4518_stageName[];
@@ -42,7 +42,7 @@ s32 Briefing_Main_8013683C(void) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
         D_800EC410_game.gameMode = 0xA;
         D_8013AEE0_state = 0;
-        D_8013BA20 = 0;
+        D_8013BA20_scriptCtlExtraModel = 0;
     }
     if (D_800EC410_game.room == 6) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {

@@ -13,10 +13,10 @@ extern Boss2Ctl D_80144BE8_bossCtl;
 extern Boss2FloorSection D_80145430_floorSections[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
-extern s16 D_800E6A7C[];
+extern s16 D_800E6A7C_zako0AnimFrame[];
 extern u8 D_80143F18_facingRing[];
 extern u8 D_80143F00_fxScripts[];
-extern u8 D_80144308[];
+extern u8 D_80144308_deathRings1[];
 extern u8 D_801442B4_deathRings[];
 extern u8 D_80144014_blastRing[];
 
@@ -193,7 +193,7 @@ void SpecterLand_Boss2_UpdatePhase2_80142C40(void) {
             D_800EC2A0_player.posY = -0x3000;
         }
         if (--D_80144BE8_bossCtl.timer == 0) {
-            D_800E6A7C[1] = 1;
+            D_800E6A7C_zako0AnimFrame[1] = 1;
             D_80144BE8_bossCtl.state = 0xA;
         }
         if (D_80144BE8_bossCtl.timer == 0xB2) {

@@ -96,7 +96,7 @@ s32 Briefing_Screen_801375B4(void) {
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
-    D_800EC060_roomGrid.unk2C = 0x1000;
+    D_800EC060_roomGrid.modelFarZ = 0x1000;
     DrawSync(0);
     Mem_Init_8008C0FC();
     Briefing_InitSwirlMesh_8013A82C();

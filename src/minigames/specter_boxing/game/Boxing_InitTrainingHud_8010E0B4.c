@@ -38,8 +38,8 @@ typedef struct {
 extern Tex D_80135EA0_textures[];
 extern PolyG4 D_80168C20_gaugeNeedlePoly[];
 extern PolyG4 D_80168C68_bestPowerNeedlePoly[];
-extern DrMode D_80168DF8[];
-extern DrMode D_80168908[];
+extern DrMode D_80168DF8_tex15DrawModes[];
+extern DrMode D_80168908_tex16DrawModes[];
 extern Sprt D_80168E38[];
 extern Sprt D_80168E60[];
 extern Sprt D_80168E10[];
@@ -96,7 +96,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         D_80168C68_bestPowerNeedlePoly[i].b3 = 0;
         zv = 0xE0;
         yv = 0xC4;
-        SetDrawMode(&D_80168DF8[i], 0, 0, t[15].tpage, 0);
+        SetDrawMode(&D_80168DF8_tex15DrawModes[i], 0, 0, t[15].tpage, 0);
         xv = 0x10;
         tag = 0x04000000;
 
@@ -126,7 +126,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         *(u16 *)&D_80168E10[i].u0 = t[16].uv0 + 0x1840;
         D_80168E10[i].w = 0x48;
         D_80168E10[i].h = 0x18;
-        SetDrawMode(&D_80168908[i], 0, 0, t[16].tpage, 0);
+        SetDrawMode(&D_80168908_tex16DrawModes[i], 0, 0, t[16].tpage, 0);
 
         D_80168AB0_newRecordSprites[i].code = code;
         D_80168AB0_newRecordSprites[i].tag = tag;
