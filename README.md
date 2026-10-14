@@ -124,7 +124,11 @@ bash tools/setup_toolchain.sh
 ```
 
 It installs the period-accurate PlayStation GCC compilers (2.8.1 and 2.7.2), a
-MIPS assembler and linker, `maspsx`, and a MIPS `gdb` for debugging.
+MIPS assembler and linker, `maspsx`, and a MIPS `gdb` for debugging. It also
+fetches Sony's original Psy-Q 4.1 compiler (`CC1PSX.EXE`), which 24 MINI3
+functions need, from the public compiler image that [decomp.me](https://decomp.me)
+uses, checks it by SHA-1, and sets up `win32emu`, the small x86 emulator in
+`tools/win32emu/` that runs it on any machine.
 
 ### 5. Build
 
@@ -158,12 +162,6 @@ menu module such as `bns.000000`.
 | `MINI1.EXE` | `6c6d1196cd4950033b380e59326a3b4b20353773` |
 | `MINI2.EXE` | `3168ecc0b9b510f46d756c2296c6ad47e24dc251` |
 | `MINI3.EXE` | `4b2e8b8288dd9e041c89c290a38acc7b91e58918` |
-
-**MINI3 needs one more compiler.** Some of its functions were built with Sony's
-original Psy-Q 4.1 compiler (`CC1PSX.EXE`), and only that compiler reproduces
-them. The setup script doesn't install it. See
-[How the build works](docs/build.md) for where it goes. The other images build
-without it.
 
 **The Psy-Q SDK is optional.** If you have the Psy-Q 4.5 libraries, point
 `PSYQ_LIBS` at their `LIB` folder, which defaults to `~/ape-tools/psyq/v45/LIB`.

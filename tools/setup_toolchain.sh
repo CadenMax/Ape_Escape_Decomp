@@ -7,7 +7,11 @@
 #   binutils-mips   GNU as/ld 2.42 built from source for target mips-linux-gnu
 #   maspsx          ASPSX-compatible assembler shim (needs python >= 3.10, via uv)
 #   gdb-mips        cross gdb for mipsel-none-elf, for APE_DEBUG=1 source debugging
+#   win32emu        runs 32-bit Windows console tools on Unicorn (tools/win32emu/win32emu.py)
+#   psyq-orig/4.1   Sony's original PsyQ 4.1 CC1PSX.EXE (24 MINI3 functions are pinned to it),
+#                   fetched from decomp.me's public compiler image, checked by SHA-1
 set -euo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
 mkdir -p "$APE_TOOLS"
 cd "$APE_TOOLS"
@@ -17,6 +21,7 @@ BINUTILS_VER=2.42
 MASPSX_COMMIT=42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763
 GDB_VER=12.1
 GMP_VER=6.3.0
+PSYQ41_SHA1=866836bdfd1752ccbd07405ebaa904fc92ebc0c1
 
 # --- GCC PSX (cc1 + cpp): both versions are selected by audited assignments ---
 for ver in 2.8.1 2.7.2; do
@@ -62,6 +67,51 @@ if [ ! -x "$HOME/.local/bin/uv" ]; then
     curl -LsSf https://astral.sh/uv/install.sh | sh -s -- -q
 fi
 "$HOME/.local/bin/uv" python install 3.12 -q
+
+# --- win32emu + the original PsyQ 4.1 compiler (MINI3's pinned functions) ---
+# Sony's CC1PSX.EXE is not ours to ship: it comes from the image decomp.me itself downloads
+# (ghcr.io/decompme/compilers/ps1/psyq4.1), and is checked against the copy every MINI3 match was made with.
+if [ ! -x win32emu/win32emu ]; then
+    echo "== setting up win32emu (unicorn + pefile) =="
+    mkdir -p win32emu
+    "$HOME/.local/bin/uv" venv -q --python 3.12 win32emu/venv
+    "$HOME/.local/bin/uv" pip install -q --python win32emu/venv/bin/python unicorn==2.1.4 pefile==2024.8.26
+    cat > win32emu/win32emu <<'SH'
+#!/bin/bash
+# Run a 32-bit Windows console tool (Unicorn x86 emulation + Python KERNEL32): win32emu TOOL.EXE args...
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$here/venv/bin/python" "$here/win32emu.py" "$@"
+SH
+    chmod +x win32emu/win32emu
+fi
+cp "$REPO/tools/win32emu/win32emu.py" win32emu/win32emu.py
+if [ ! -f psyq-orig/4.1/CC1PSX.EXE ]; then
+    echo "== downloading PsyQ 4.1 CC1PSX.EXE (decomp.me compiler image) =="
+    mkdir -p psyq-orig/4.1 && tmp="$(mktemp -d)"
+    reg=https://ghcr.io/v2/decompme/compilers/ps1/psyq4.1
+    tok="$(curl -s "https://ghcr.io/token?scope=repository:decompme/compilers/ps1/psyq4.1:pull" | python3 -c 'import sys, json; print(json.load(sys.stdin)["token"])')"
+    hdr=(-H "Authorization: Bearer $tok" -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json")
+    man="$(curl -s "${hdr[@]}" "$reg/manifests/latest" | python3 -c 'import sys, json
+m = json.load(sys.stdin)
+print(next(x["digest"] for x in m["manifests"] if x["platform"]["os"] == "linux"))')"
+    for layer in $(curl -s "${hdr[@]}" "$reg/manifests/$man" | python3 -c 'import sys, json; [print(l["digest"]) for l in json.load(sys.stdin)["layers"]]'); do
+        curl -sL "${hdr[@]}" "$reg/blobs/$layer" | tar xz -C "$tmp"
+    done
+    cp "$tmp/compilers/ps1/psyq4.1/CC1PSX.EXE" psyq-orig/4.1/CC1PSX.EXE && rm -rf "$tmp"
+    if [ "$(shasum psyq-orig/4.1/CC1PSX.EXE | cut -d' ' -f1)" != "$PSYQ41_SHA1" ]; then
+        echo "PsyQ 4.1 CC1PSX.EXE does not match $PSYQ41_SHA1; MINI3 would not build byte-identical" >&2
+        rm -f psyq-orig/4.1/CC1PSX.EXE; exit 1
+    fi
+fi
+cat > psyq-orig/4.1/cc1 <<'SH'
+#!/bin/bash
+# Original PsyQ CC1PSX.EXE of this directory, run through win32emu (no Rosetta).
+# Same calling convention as the native cc1 wrappers: cc1 [flags] -quiet in.i -o out.s
+# Output keeps the CRT's CRLF line ends, exactly as under Wibo.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$here/../../win32emu/win32emu" "$here/CC1PSX.EXE" "$@"
+SH
+chmod +x psyq-orig/4.1/cc1
 
 # --- cross gdb (only the APE_DEBUG=1 debug build needs it) ---
 # Pinned at 12.1 because it reads the stabs these compilers emit, which is where
