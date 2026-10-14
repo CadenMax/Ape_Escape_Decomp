@@ -34,9 +34,9 @@ extern Boxer D_80146380_boxers[];
 extern u16 D_8012EEE0_introAnimScript[];
 extern u16 func_8012EF08[];
 extern Txt D_8012EEC0_roundClockText;
-extern u16 D_8012EF4C[];
-extern u16 D_8012EF68[];
-extern u16 D_8012EF84[];
+extern u16 D_8012EF4C_decisionLossCloseScript[];
+extern u16 D_8012EF68_decisionLossScriptA[];
+extern u16 D_8012EF84_decisionLossScriptB[];
 extern u16 D_8012EF2C_decisionWinScript[];
 extern u16 D_8012EFA0_koWinScript[];
 extern u16 D_8012EFB0[];
@@ -255,11 +255,11 @@ s16 Boxing_RunMatch_801158F8(void) {
         for (k = 0; k < 2; k++) {
             if (D_80135D08_gameFlags & (0x4000 << k)) {
                 if (i == -1 || i == 1) {
-                    p = D_8012EF4C;
+                    p = D_8012EF4C_decisionLossCloseScript;
                 } else if ((k ^ cnt) & 1) {
-                    p = D_8012EF68;
+                    p = D_8012EF68_decisionLossScriptA;
                 } else {
-                    p = D_8012EF84;
+                    p = D_8012EF84_decisionLossScriptB;
                 }
             } else {
                 p = D_8012EF2C_decisionWinScript;

@@ -23,11 +23,11 @@ extern u8 D_80135C48_hitsDigitWidths[];
 extern E36 D_80168C20_gaugeNeedlePoly[];
 extern E36 D_80168C68_bestPowerNeedlePoly[];
 extern E20 D_80168AB0_newRecordSprites[];
-extern E20 D_80168948[];
-extern E20 D_80168920[];
-extern E20 D_80168E38[];
-extern E20 D_80168E60[];
-extern E20 D_80168E10[];
+extern E20 D_80168948_bestPowerPanel[];
+extern E20 D_80168920_bestHitsPanel[];
+extern E20 D_80168E38_gaugeDialSprites[];
+extern E20 D_80168E60_lastPowerPanel[];
+extern E20 D_80168E10_hitsPanel[];
 extern E12 D_80168908_tex16DrawModes[];
 extern E12 D_80168DF8_tex15DrawModes[];
 extern u8 D_801687C0_bestPowerNum[];
@@ -66,11 +66,11 @@ void Boxing_DrawTrainingHud_8010EAFC(void) {
     if (D_80135DF4_newRecordBlink & 8) {
         AddPrim(D_80135D50_hudOt + 0x34, &D_80168AB0_newRecordSprites[D_80135D98_bufIdx]);
     }
-    AddPrim(D_80135D50_hudOt + 0x34, &D_80168948[D_80135D98_bufIdx]);
-    AddPrim(D_80135D50_hudOt + 0x34, &D_80168920[D_80135D98_bufIdx]);
-    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E38[D_80135D98_bufIdx]);
-    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E60[D_80135D98_bufIdx]);
-    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E10[D_80135D98_bufIdx]);
+    AddPrim(D_80135D50_hudOt + 0x34, &D_80168948_bestPowerPanel[D_80135D98_bufIdx]);
+    AddPrim(D_80135D50_hudOt + 0x34, &D_80168920_bestHitsPanel[D_80135D98_bufIdx]);
+    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E38_gaugeDialSprites[D_80135D98_bufIdx]);
+    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E60_lastPowerPanel[D_80135D98_bufIdx]);
+    AddPrim(D_80135D50_hudOt + 0x34, &D_80168E10_hitsPanel[D_80135D98_bufIdx]);
     AddPrim(D_80135D50_hudOt + 0x34, &D_80168908_tex16DrawModes[D_80135D98_bufIdx]);
     draw_num(D_801687C0_bestPowerNum, 0xEC, 0xC8, D_80135C44_powerDigitWidths);
     draw_num(D_80168E88_bestHitsNum, 0xEC, 0xE4, D_80135C48_hitsDigitWidths);

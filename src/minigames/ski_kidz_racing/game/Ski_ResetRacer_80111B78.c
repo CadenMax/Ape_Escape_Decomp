@@ -22,8 +22,8 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->angleTarget0 = 0;
     o->angle1 = 0;
     o->angleTarget1 = 0;
-    o->unk2C = 0;
-    o->unk6A = 0;
+    o->skiSpread = 0;
+    o->skiSpreadTarget = 0;
     o->wobblePhase = 0;
     t = id << 8;
     o->wobbleStep = (Ski_ScrambleSeed_8011F004(D_801403BE_sessionSeed + t) & 0x1F) + 4;

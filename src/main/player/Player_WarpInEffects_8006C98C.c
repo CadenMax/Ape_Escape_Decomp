@@ -12,8 +12,8 @@ extern u16 D_800AE9D0_rand1;
 extern Player D_800EC2A0_player;
 extern Vec8 D_800BAE20_warpInBoltPos;
 extern Vec8 D_800B4E48_playerBodyPoint;
-extern s32 D_800B1B6C;
-extern s32 D_800B1B18;
+extern s32 D_800B1B6C_tiltedRingsTemplate;
+extern s32 D_800B1B18_lateRingsTemplate;
 extern s32 D_800B1D08_ringTemplate1;
 extern s32 D_800EC300_playerDir;
 
@@ -59,7 +59,7 @@ void Player_WarpInEffects_8006C98C(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(p, &D_800B1B6C, 1, i * 2, &v);
+            Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
     }
     if (t == 18) {
@@ -68,7 +68,7 @@ void Player_WarpInEffects_8006C98C(void) {
     }
     if (t == 10) {
         Effect_SpawnGlow_8006EDD8(p, 1, 0xF0, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1B18, 1, 4, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 1, 4, 0);
         Sound_PlaySE_800878D0(0xC);
     }
     if (t == 6) {

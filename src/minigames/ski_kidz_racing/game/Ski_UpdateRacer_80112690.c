@@ -333,15 +333,15 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 }
             }
         }
-        if (m < o->unk2C) {
-            { s16 t = o->unk2C - 8; o->unk2C = t + (m - o->unk2C) / 8; }
-            if (o->unk2C < m) {
-                o->unk2C = m;
+        if (m < o->skiSpread) {
+            { s16 t = o->skiSpread - 8; o->skiSpread = t + (m - o->skiSpread) / 8; }
+            if (o->skiSpread < m) {
+                o->skiSpread = m;
             }
         } else {
-            { s16 t = o->unk2C + 8; o->unk2C = t + (m - o->unk2C) / 8; }
-            if (m < o->unk2C) {
-                o->unk2C = m;
+            { s16 t = o->skiSpread + 8; o->skiSpread = t + (m - o->skiSpread) / 8; }
+            if (m < o->skiSpread) {
+                o->skiSpread = m;
             }
         }
         {
@@ -409,8 +409,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         a1 &= 0x1FF;
     }
     mid = (a0 + a1) / 2;
-    if (o->push0 + o->push1 >= 0x20 && o->unk2C < 0x90) {
-        o->pushBoostCharge += (0x90 - o->unk2C) >> 1;
+    if (o->push0 + o->push1 >= 0x20 && o->skiSpread < 0x90) {
+        o->pushBoostCharge += (0x90 - o->skiSpread) >> 1;
     }
     o->pushBoostCharge -= o->pushBoostCharge >> 6;
     if (o->pushBoostCharge >= 0xC80 && o->push0 >= 0x31 && o->push1 >= 0x31 && o->wallHitTimer == 0) {
@@ -453,7 +453,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     cs = COS(th - a0);
     acc = 0;
     fwd = (sn * o->velX + cs * o->velZ) / 0x40000;
-    m = (o->unk2C >> 2) + 0x18;
+    m = (o->skiSpread >> 2) + 0x18;
     if (m < 0x28) {
         m = 0x28;
     }
@@ -682,7 +682,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         } else {
             m &= 0xFFF;
         }
-        m = m * Ski_Dist2D_8011EDE0(gx - fx, gz - fz) * (o->unk2C + 0x100) / 0x4000;
+        m = m * Ski_Dist2D_8011EDE0(gx - fx, gz - fz) * (o->skiSpread + 0x100) / 0x4000;
         if (m >= 0x1001) {
             m = 0x1000;
         }
@@ -879,7 +879,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     r->unkC = ground * 4;
     r->unk10 = o->ySpring - o->y;
     r->unk14 = o->heading / 256;
-    r->unk16 = o->unk2C + 0x60;
+    r->unk16 = o->skiSpread + 0x60;
     r->unk18 = a0;
     r->unk1A = a1;
     r->unk1C = (o->angle0 + o->angle1) / 2;
