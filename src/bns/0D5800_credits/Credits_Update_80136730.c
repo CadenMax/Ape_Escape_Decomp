@@ -53,14 +53,14 @@ extern u16 D_8013798C_pictureCluts[];
 
 extern void Credits_UpdateParticles_80136E7C(void);
 extern void Credits_DrawMesh_801376EC(void);
-extern void Credits_DrawDivider_80136624(s16);
+extern void Credits_DrawSonyCaption_80136624(s16);
 extern u8 *Credits_DrawLine_8013626C(u8 *, s32, s16, s32);
 extern void Credits_LoadPicture_80136494(s32, s32);
 extern void Sound_FadeOutBGM_800876E4(void);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Text bytes: a-z = 0x1A-0x5B (row = high nibble, column = low nibble - 0xA), 0xEF space, 0x0D line gap, 1 heading, 2 subheading, 3 divider bar, 0 end.
+// Text bytes: a-z = 0x1A-0x5B (row = high nibble, column = low nibble - 0xA), 0xEF space, 0x0D line gap, 1 heading, 2 subheading, 3 the "Sony Computer Entertainment Inc." caption sprite (Credits_DrawSonyCaption), 0 end.
 s32 Credits_Update_80136730(void) {
     u8 *s;
     s16 y;
@@ -104,7 +104,7 @@ s32 Credits_Update_80136730(void) {
             s++;
         }
         if (*s == 3) {
-            Credits_DrawDivider_80136624(y);
+            Credits_DrawSonyCaption_80136624(y);
             s++;
             continue;
         }

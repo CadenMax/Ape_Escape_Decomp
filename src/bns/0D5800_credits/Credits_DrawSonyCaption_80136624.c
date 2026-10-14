@@ -14,12 +14,12 @@ typedef struct {
     u32 xy;
     u32 uv;
     u32 wh;
-} BarPrim;
+} CaptionPrim;
 
 extern Game D_800EC410_game;
 
-void Credits_DrawDivider_80136624(s32 y) {
-    BarPrim *p;
+void Credits_DrawSonyCaption_80136624(s32 y) {
+    CaptionPrim *p;
     P_TAG *ot;
 
     p = D_800EC410_game.prim;
