@@ -104,7 +104,7 @@ extern u8 *D_80140464_modelPrimCursor;
 extern s32 *D_8014047C_cellIndex;
 extern s16 *D_80140480_cellShapes;
 extern u32 *D_80140498_cellOtBase;
-extern SVECTOR D_8014028C;
+extern SVECTOR D_8014028C_sphereLightDir;
 extern TexQ D_801000F0_cellShapeTex[][2];
 extern s16 D_8013906C_sinTable[];
 extern MATRIX D_80142C08_viewMatrix;
@@ -401,7 +401,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
-            ApplyMatrixSV(&D_80142C08_viewMatrix, &D_8014028C, (SVECTOR *)sz);
+            ApplyMatrixSV(&D_80142C08_viewMatrix, &D_8014028C_sphereLightDir, (SVECTOR *)sz);
             if (((SVECTOR *)sz)->vz >= 0) {
                 w = 0x400 - ((SVECTOR *)sz)->vz;
                 if (w >= 0x400) {

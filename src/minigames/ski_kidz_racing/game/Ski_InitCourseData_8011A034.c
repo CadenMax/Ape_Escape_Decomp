@@ -10,7 +10,7 @@ typedef struct Col {
 typedef struct Hdr {
     u8 pad0[4];
     s16 nodesOfs;                       // halfword offset of the course node table
-    u16 unk6;                           // stored to D_801404A4; a racer that has run all laps gets cpuNode = it - 2 (Ski_CpuSetTargets_8010CD7C)
+    u16 unk6;                           // stored to D_801404A4_courseNodeTotal; a racer that has run all laps gets cpuNode = it - 2 (Ski_CpuSetTargets_8010CD7C)
     s16 gatesOfs;                       // halfword offset of the gate table (12-byte gate lines; byte +0xA = camera point index)
     u16 gateCount;
     s16 camPointsOfs;                   // halfword offset of the camera points
@@ -40,7 +40,7 @@ extern s16 D_80140478_startLineX;
 extern s16 D_8014047A_startLineZ;
 extern s16 D_80140484_startLineDX;
 extern s16 D_80140486_startLineDZ;
-extern u16 D_801404A4;
+extern u16 D_801404A4_courseNodeTotal;
 extern s16 *D_801404A0_camPoints;
 extern u16 D_80140472_courseNodeCount;
 extern u16 D_80140470_gateCount;
@@ -111,7 +111,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_80140478_startLineX + D_80140484_startLineDX / 2 - D_80173DD0_gridX[i], D_8014047A_startLineZ + D_80140486_startLineDZ / 2 - D_80173DF0_gridZ[i]) + 0x800;
     }
     q2 = D_801404A8_courseNodes;
-    D_801404A4 = q2->unk6;
+    D_801404A4_courseNodeTotal = q2->unk6;
     D_80140472_courseNodeCount = q2->nodeCount;
     D_80140470_gateCount = q2->gateCount;
     D_8014049C = q2->unkE;

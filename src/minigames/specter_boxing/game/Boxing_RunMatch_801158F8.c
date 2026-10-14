@@ -40,8 +40,8 @@ extern u16 D_8012EF84_decisionLossScriptB[];
 extern u16 D_8012EF2C_decisionWinScript[];
 extern u16 D_8012EFA0_koWinScript[];
 extern u16 D_8012EFB0[];
-extern u16 D_8012EFC0[];
-extern u16 D_8012EFD0[];
+extern u16 D_8012EFC0_koWinCrouchScript[];
+extern u16 D_8012EFD0_koWinJumpScript[];
 extern Txt D_8012F0B4_winnerText;
 extern Txt func_8012F0C8;
 
@@ -333,10 +333,10 @@ s16 Boxing_RunMatch_801158F8(void) {
                     p = D_8012EFB0;
                 }
                 if (m >= 0x21) {
-                    p = D_8012EFC0;
+                    p = D_8012EFC0_koWinCrouchScript;
                 }
                 if (!(f & 0x1000) && k == 0 && D_80135E46_ladderPlace < 2) {
-                    p = D_8012EFD0;
+                    p = D_8012EFD0_koWinJumpScript;
                 }
                 Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], p);
             }

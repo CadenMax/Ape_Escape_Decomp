@@ -21,7 +21,7 @@ typedef struct {
 
 extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern u16 D_801404A4 __attribute__((section(".data")));
+extern u16 D_801404A4_courseNodeTotal __attribute__((section(".data")));
 extern u16 D_801403F8_raceFlags;
 extern s16 D_80140458_cpuLookaheadBonus;
 extern s16 D_8013906C_sinTable[];
@@ -652,7 +652,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     }
     do {
         if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
-            k->cpuNode = D_801404A4 - 2;
+            k->cpuNode = D_801404A4_courseNodeTotal - 2;
         }
     } while (0);
 }
