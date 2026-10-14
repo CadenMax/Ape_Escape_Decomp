@@ -77,7 +77,9 @@ The first three count as verified.
 ## Getting started
 
 Development happens on macOS. The setup script also knows the Linux download
-names, but Linux isn't regularly tested.
+names, but Linux isn't regularly tested. The two emulator helpers, `tools/debug.sh`
+and `tools/trace.sh`, start PCSX-Redux with macOS's `open -a` and only run on macOS;
+the build itself does not need them.
 
 ### 1. Install the basics
 
@@ -85,7 +87,8 @@ You need `git`, `curl`, `python3` (3.9 or newer) and a C compiler with `make`.
 The C compiler is used to build the MIPS assembler and linker from source.
 
 - **macOS:** `xcode-select --install`
-- **Debian/Ubuntu:** `sudo apt install git curl python3 build-essential`
+- **Debian/Ubuntu:** `sudo apt install git curl python3 build-essential zlib1g-dev xz-utils`
+  (zlib's headers are needed because the assembler and gdb are built against the system zlib)
 
 ### 2. Clone the repository
 

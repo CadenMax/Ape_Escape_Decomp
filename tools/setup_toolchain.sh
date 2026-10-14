@@ -98,7 +98,7 @@ print(next(x["digest"] for x in m["manifests"] if x["platform"]["os"] == "linux"
         curl -sL "${hdr[@]}" "$reg/blobs/$layer" | tar xz -C "$tmp"
     done
     cp "$tmp/compilers/ps1/psyq4.1/CC1PSX.EXE" psyq-orig/4.1/CC1PSX.EXE && rm -rf "$tmp"
-    if [ "$(shasum psyq-orig/4.1/CC1PSX.EXE | cut -d' ' -f1)" != "$PSYQ41_SHA1" ]; then
+    if [ "$(python3 -c "import hashlib, sys; print(hashlib.sha1(open(sys.argv[1], 'rb').read()).hexdigest())" psyq-orig/4.1/CC1PSX.EXE)" != "$PSYQ41_SHA1" ]; then
         echo "PsyQ 4.1 CC1PSX.EXE does not match $PSYQ41_SHA1; MINI3 would not build byte-identical" >&2
         rm -f psyq-orig/4.1/CC1PSX.EXE; exit 1
     fi
