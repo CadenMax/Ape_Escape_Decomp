@@ -127,7 +127,7 @@ extern MATRIX D_800E7DC0_projVerts;
 extern StructA D_801398F4_eraLevels[];
 extern s8 D_80139958_levelNameIndex[][4];
 extern StructB D_80138A00_eraTable[];
-extern u8 D_801399C8[];
+extern u8 D_801399C8_levelNames[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Mem_Init_8008C0FC(void);
@@ -506,7 +506,7 @@ s32 LevelSelect_Main_8013606C(void) {
             }
             i = D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel];
             if (i != -1) {
-                s = LevelSelect_NthString_801387D8(D_801399C8, i);
+                s = LevelSelect_NthString_801387D8(D_801399C8_levelNames, i);
                 w = LevelSelect_TextWidth_80138808(s);
                 D_80139CD0_textCursor.x = 0xC0 - w / 2;
                 D_80139CD0_textCursor.y = 0x40;
@@ -658,7 +658,7 @@ s32 LevelSelect_Main_8013606C(void) {
         Cd_Manage_800125B8();
     }
     {
-        u8 *str = LevelSelect_NthString_801387D8(D_801399C8, D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel]);
+        u8 *str = LevelSelect_NthString_801387D8(D_801399C8_levelNames, D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel]);
         s32 c;
         for (c = 0; c < 0x10; c++) {
             D_800EC410_game.stageName[c] = str[c];

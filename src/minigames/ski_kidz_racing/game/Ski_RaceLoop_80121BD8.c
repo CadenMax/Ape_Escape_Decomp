@@ -142,7 +142,7 @@ extern u8 *D_80139968_pauseMenuItems[];
 extern u8 D_801402C0_replayStr[];
 extern u8 D_8015F228_textDrawModes[][12];
 
-// Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; 0x100 / 0x800 are replay HUD toggles.
+// Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; in a replay 0x100 toggles the HUD and 0x800 switches Ski_UpdateCamera to camera mode 7.
 s16 Ski_RaceLoop_80121BD8(u16 mode) {
     u8 buf[2][0x2D0];
     DR_AREA a0[2];

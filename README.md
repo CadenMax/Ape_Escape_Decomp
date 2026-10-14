@@ -74,6 +74,12 @@ project. Each one is counted by the strongest evidence behind it:
 
 The first three count as verified.
 
+Comments are measured the same way. On 2026-10-15 the comments of 150 randomly picked functions were re-read blind
+against the code: 137 were fully correct, 3 were wrong (2%), 2 named something that had since been renamed, and 8
+claimed more than the code shows (2 of those are backed by in-game records). The wrong and stale ones were fixed. The
+sample and verdicts are in
+[`experiments/runtime/verify/caudit4-2026-10-15/`](experiments/runtime/verify/caudit4-2026-10-15/).
+
 ## Getting started
 
 Development happens on macOS. The setup script also knows the Linux download

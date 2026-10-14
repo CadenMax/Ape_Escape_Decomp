@@ -25,7 +25,7 @@ extern s32 SquareRoot0(s32);
 // Once Spike stands on its object (playerFloorObj) it waits delayFrames + 1 frames, plays SE 0xB1 and falls (speed unk6 grows
 // by fallAccel per frame until it passes fallEndSpeed), then hides at baseY with collision off; it comes back once Spike is
 // further than resetDist away (3D distance). In room 0x21 its 17 entries (delayFrames = 2, resetDist = 0x19CE-0x1D52, read
-// from build/runtime/room-21.state) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
+// from a PCSX-Redux save state of room 0x21) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
 // ice ahead ... before the ice breaks under your feet"; message 62 = room 0x21's MessageObj entry 24); that these entries
 // are that bridge is unverified.
 s32 Gimmick_FallingFloorUpdate_80140730(Ctrl *ctrl) {
