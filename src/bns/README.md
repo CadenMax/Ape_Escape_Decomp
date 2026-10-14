@@ -20,7 +20,7 @@ The load address and how it is known come from `tools/bns_segments.json` (`ape.p
 |---|---|---|
 | [`000000_cutscene`](000000_cutscene) | 0x80136000 (proven) | Cutscene player: the story scenes of mode 0x1A and the cutscenes stages request |
 | [`007000_boot`](007000_boot) | 0x80136000 (proven) | Boot (modes 0/1): boot screens, disc check, controller notice; also mode 2 |
-| [`009800_title`](009800_title) | 0x80136000 (likely) | Title screen (mode 3): NEW GAME / LOAD GAME |
+| [`009800_title`](009800_title) | 0x80136000 (likely; ran there in PCSX-Redux) | Title screen (mode 3): NEW GAME / LOAD GAME |
 | [`00B800_sound_test`](00B800_sound_test) | 0x80136000 (likely) | Sound Test (mode 5), "Sound Test Main Menu" |
 | [`00C800_stage0_demo`](00C800_stage0_demo) | 0x80136000 (runtime) | "STAGE0 Demo" screen (mode 7); nothing in the game sets mode 7 |
 | [`00D000_cutscene_viewer`](00D000_cutscene_viewer) | 0x80146000 (likely) | Debug cutscene viewer: a 12-row menu that plays in-stage cutscenes; no mode loads it |
@@ -28,7 +28,7 @@ The load address and how it is known come from `tools/bns_segments.json` (`ape.p
 | [`01D800_results`](01D800_results) | 0x80136000 (proven) | Results after a stage (modes 0xC/0x14/0x19): "ALL CLEAR!", Time Attack times, race result |
 | [`021800_briefing`](021800_briefing) | 0x80136000 (proven) | Briefing before a stage (modes 8/0xA/0x12/0x17): era intro, rules, Time Attack goal |
 | [`027800_level_select`](027800_level_select) | 0x80136000 (proven) | Level select (mode 9) |
-| [`02B800_game_over`](02B800_game_over) | 0x80136000 (likely) | Screen shown when lives run out (mode 0xF, set by `Game_InGame`); not yet seen in-game |
+| [`02B800_game_over`](02B800_game_over) | 0x80136000 (likely; ran there in PCSX-Redux) | Screen shown when lives run out (mode 0xF, set by `Game_InGame`): GAME OVER with Specter standing over the knocked-out Spike, seen in PCSX-Redux (in-game tests round 10) |
 | [`02D000_new_gadget`](02D000_new_gadget) | 0x80136000 (proven) | New gadget screen (mode 0x10): spins the gadget just won, then its training room |
 | [`030000_raining_lake`](030000_raining_lake) | 0x8013D000 (proven) | Raining Lake (room 0x02) |
 | [`033000_dinosaur_valley`](033000_dinosaur_valley) | 0x8013D000 (proven) | Dinosaur Valley (rooms 0x03-0x05; demo room 0x63) |
@@ -65,6 +65,6 @@ The load address and how it is known come from `tools/bns_segments.json` (`ape.p
 | [`0C4800_galaxy_monkey`](0C4800_galaxy_monkey) | 0x80136000 (proven) | Galaxy Monkey arcade game (mode 0x21) |
 | [`0CF000_fmv_player`](0CF000_fmv_player) | 0x80136000 (relink) | FMV player (mode 0x1B): an MDEC stream player |
 | [`0D2000_monkey_book`](0D2000_monkey_book) | 0x80136000 (proven) | Monkey Book (mode 0x1C) |
-| [`0D5800_credits`](0D5800_credits) | 0x80136000 (likely) | Credits (modes 0x1D/0x1E) |
-| [`0D8000`](0D8000) | 0x80136000 (likely) | Unknown: modes 0x1F/0x20 point at it but nothing sets them; shows a "Training Room" notice page and full-screen pictures |
+| [`0D5800_credits`](0D5800_credits) | 0x80136000 (likely; ran there in PCSX-Redux) | Credits (modes 0x1D/0x1E): the staff roll, ending on the "Sony Computer Entertainment Inc." caption |
+| [`0D8000`](0D8000) | 0x80136000 (likely; ran there in PCSX-Redux) | Not reached by any game route: modes 0x1F/0x20 point at it but nothing sets them. Forced in PCSX-Redux, mode 0x1F shows a notice ("Take a sneak peek at three other gadgets in the Training Room!", with the Time Station map) and mode 0x20 a "Thanks for playing" picture (in-game tests round 10) |
 | [`0D9000_demo_room`](0D9000_demo_room) | 0x80136000 (runtime) | Demo-room handler: plays demo room 0x63 + n; never loaded by the retail game |
