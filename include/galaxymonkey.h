@@ -219,7 +219,7 @@ typedef struct GalaxyGameOver {
     s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in
     s16 unk2;               // 0x2
     s32 loopHandle;         // 0x4 handle of the looped SE 0x50 from Sound_PlayLooped_800879B8 (GalaxyMonkey_GameOver_8013E754), -1 = none;
-                                //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json)
+                                //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json.gz)
 } GalaxyGameOver;
 
 #endif

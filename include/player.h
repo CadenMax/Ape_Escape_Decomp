@@ -79,7 +79,7 @@ typedef struct Player {
     s16 squashTimer;            // 0xFE 0x3C after a hard landing or a crush hit (0xA00); while > 0 the model is squashed vertically
     s16 flyWarpTimer;       // 0x100 frame counter shared by flying (compared with the KAKERU FLY_T) and the warp-in / warp-out modes
                             //       12 / 13 (runtime: 0x1E at a stage arrival, counting down to 0 as play starts;
-                            //       evidence/exp-player-flywarptimer.json)
+                            //       evidence/exp-player-flywarptimer.json.gz)
     s16 envMapDraw;                 // 0x102 nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
     s16 slopeX;                 // 0x104 ground slope along x (height change per 0x200; Ground_GetHeight nrm[0])
     s16 slopeZ;                 // 0x106 ground slope along z (Ground_GetHeight nrm[1])
@@ -96,7 +96,7 @@ typedef struct Player {
     s16 lastPos[3];         // 0x130 position last frame (idle test)
     s16 notInPit;           // 0x136 1, or 0 once Spike reaches the floor of a ground cell whose colFlags low nibble is 1 (the
                             //       bottomless pit: all cookies lost, state 0x2D); stays 1 in mid-air. Gates the shadow and
-                            //       PlayerCond_OnGround (runtime evidence/exp-player-onground-pit.json, exp-player-onground-hold0-atdraw.json)
+                            //       PlayerCond_OnGround (runtime evidence/exp-player-onground-pit.json.gz, exp-player-onground-hold0-atdraw.json.gz)
     u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8_playerArea)
     u16 prevArea;               // 0x13A last frame's area
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
@@ -121,7 +121,7 @@ typedef struct SwimState {
     s32 shotTimer;              // 0x10 Water Net shot frame counter: 1 at the start, 0 = no shot (cleared on entering water and after frame 0x15); the hit radius is shotTimer << 4
     s16 boostFxTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
                                 //      (rumble, SE 0x3E at 0x1C, wake while >= 0xB). The speed burst comes from the press itself: with this
-                                //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (evidence/exp-swim-boostfxtimer.json)
+                                //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (evidence/exp-swim-boostfxtimer.json.gz)
     s16 pad16;
     s16 voice;                  // 0x18 looping swim SE voice (Sound_PlayLooped), -1 = none
     s16 voiceSe;                // 0x1A SE id playing on voice, -1 = none

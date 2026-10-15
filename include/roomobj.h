@@ -102,7 +102,7 @@ typedef struct SpawnEntry {
     s16 unk16;              // 0x16 per-type slot (was `count`): the count other entries read (CountDisplay, TriggerOnCount and
                             //      CountLift thresholds, CountRise weights), but also a looped-SE handle, a z position, an entry
                             //      index or, in per-type views, a tilt angle / x step. Runtime values by handler: 2..20 (CaughtTrigger),
-                            //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json)
+                            //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json.gz)
 } SpawnEntry;
 
 // D_800EC410_game.gimmickGroups[gimmickGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
@@ -140,7 +140,7 @@ typedef struct MessageObjEntry {
     s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 cookie jar (MSGOBJ_COOKIE_JAR: drops three cookies)
     s16 angle;              // 0x02 facing
     SVECTOR pos;            // 0x04 position; pos.pad is the type-2 drop cooldown (90 frames, counted down by MessageObj_DrawAll_80071A58)
-    SVECTOR dir;                // 0x0C facing direction (sin(angle), 0, cos(angle)): a unit vector, length 0x1000, in all 74 message objects of the room library (runtime evidence/exp-roommodel-rot-and-msgobj-dir.json)
+    SVECTOR dir;                // 0x0C facing direction (sin(angle), 0, cos(angle)): a unit vector, length 0x1000, in all 74 message objects of the room library (runtime evidence/exp-roommodel-rot-and-msgobj-dir.json.gz)
     u16 timer;              // 0x14 animation frame
     u16 state;              // 0x16 1 = activated (MessageObj_Activate_80071814), back to 0 when the animation ends
 } MessageObjEntry;

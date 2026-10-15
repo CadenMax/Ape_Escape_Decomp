@@ -116,11 +116,11 @@ typedef struct Zako {
             u32 b15 : 1;
             u32 b16 : 1;
             u32 attackLatch : 1; // bit 17: contact kind 0xB (hit by an attack shape) was seen last frame; touching Spike
-                                //         (kind 6) does not set it (runtime evidence/exp-zako-attacklatch.json)
+                                //         (kind 6) does not set it (runtime evidence/exp-zako-attacklatch.json.gz)
             u32 noFallKill : 1; // bit 18: exempt from the fell-below-home kill (homeY + 0x800) in Zako_UpdateAll, its only reader;
                                 //         set by Zako_InitGenerator for types 0x6F, 0x23, 0x57, 0x2E, 0x40, 0x45, 0x3D, 0x1A. Runtime: held
                                 //         0x900 below home, a type-3 enemy died at once without it and survived with it
-                                //         (evidence/exp-zako-nofallkill.json)
+                                //         (evidence/exp-zako-nofallkill.json.gz)
             u32 orbitRev : 1;   // bit 19: orbit runs backwards
             u32 kbDone : 1;     // bit 20: knockback motion finished
             u32 b21 : 1;
@@ -192,7 +192,7 @@ typedef struct ZakoCtl {
     ZakoSpawn *spawns;      // 0x04 spawn entries (file + header +8)
     void *paths;            // 0x08 patrol paths (file + header +0xC; Zako_SetPath_800583DC)
     s16 spawnCount;         // 0x0C number of spawn entries (header +4)
-    s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it (runtime: only Zako_InitRoom writes it, evidence/exp-zakoctl-pathcount.json)
+    s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it (runtime: only Zako_InitRoom writes it, evidence/exp-zakoctl-pathcount.json.gz)
     s16 count;              // 0x10 zako slots in use: one per placed entry (Zako_UpdateAll / Zako_DrawAll loop bound)
     u8 genTrigger;          // 0x12 1 arms generator mode 3 (Zako_TriggerGenerator_80052D0C); Zako_Generator3_80057CD0 clears it
     u8 unk13;               // 0x13 set by Unused_SetZakoCtl13_80052D18 (no callers), cleared per room

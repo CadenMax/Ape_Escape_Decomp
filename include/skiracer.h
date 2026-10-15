@@ -68,7 +68,7 @@ typedef struct SkiRacer {
     s16 gate;               // 0x5C last gate line passed: index into D_80140474_gates (D_80140470_gateCount lines across the course),
                             //      +1 as the racer crosses the next line, -1 when back behind the current one; whose byte +0xA gives the
                             //      camera point (Ski_UpdateCamera); second rank key. Runtime: all 268 forward steps in a race were line crossings
-                            //      (evidence/exp-ski-gates.json)
+                            //      (evidence/exp-ski-gates.json.gz)
     u16 gateDist;               // 0x5E signed distance past the current gate line: (pos - gate) cross gate direction >> 10, set when the node search moves; third rank key (Ski_CompareRacers_80101F3C)
     s16 gateSearchOfs;          // 0x60 0 while inside the current gate's extent, else the gate offset being tried (+1, -1, +2, -2 ...); setting it sets flags 0x200; reset to 0 when a gate is found
     s16 angleTarget0;       // 0x62 target of angle0

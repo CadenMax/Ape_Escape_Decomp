@@ -334,7 +334,7 @@ typedef struct SoundState {
     s16 savedBgmVol;        // 0x12 Sound_SaveVolume_800865B4 / Sound_RestoreVolume_800865D4
     s16 savedSeVol;         // 0x14
     s16 startedBgmSeq;      // 0x16 sequence Sound_StartBGM_80087534 started, -1 = none; -1 already while a fade-out runs
-                            //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json); alias D_800BF746_soundStartedBgm
+                            //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json.gz); alias D_800BF746_soundStartedBgm
 } SoundState;
 
 #endif

@@ -26,7 +26,7 @@ typedef struct Gadgets {
             s16 pad2E;
             u8 pad30[4];
             SVECTOR outer;          // 0x34 club point from model 9 vertex 8: the end farther from Spike, sweeping ~1.8x wider in a swing
-                                    //      (runtime evidence/exp-stunclub-ends.json); trail lo point, hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
+                                    //      (runtime evidence/exp-stunclub-ends.json.gz); trail lo point, hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
             SVECTOR inner;          // 0x3C club point from model 9 vertex 9: the end nearer Spike (same evidence); trail hi point
             s16 spinHold;           // 0x44 5 at spin start (PlayerAct_ClubSpinStart), counts down; the spin continues while nonzero
             s16 unk46;
@@ -90,7 +90,7 @@ typedef struct Gadgets {
     s16 cursorY;                // 0x96
     s16 ammoPanelX;             // 0x98 Slingshot ammo panel x: slides in by 10 a frame to 300, out as 2x + 10 until past 400 (Hud_DrawSlingshotAmmo_8008146C)
     s16 ammoCycleTimer;          // 0x9A 28 when the Slingshot ammo type cycles (Gadget_Switch), counted down by Hud_DrawSlingshotAmmo; nothing
-                                //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json)
+                                //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json.gz)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;
     u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoCycleTimer 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)

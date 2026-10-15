@@ -28,7 +28,7 @@ typedef struct Monkey {
     s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide; never read for a monkey
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
-    SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0.c:428) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json)
+    SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0.c:428) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json.gz)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
     s16 attack;                  // 0x48 the collision shape's attack word (shape+0x24, CollisionShape.attack); a monkey only zeroes it
@@ -59,7 +59,7 @@ typedef struct Monkey {
     s16 actionTimer;            // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
-                            //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json)
+                            //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json.gz)
     s16 lookTime;               // 0x98 frames left in a look hold (10-29); target checked every 8 frames
     s16 idleWait;               // 0x9A frames of idle (action 1) before the next look
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
@@ -68,10 +68,10 @@ typedef struct Monkey {
     s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
-    u8 goalGroupCount;      // 0xD7 goal groups in this monkey's table (the -1-terminated rows of goalNodes[id]) (runtime evidence/exp-monkey-goal-groups.json)
+    u8 goalGroupCount;      // 0xD7 goal groups in this monkey's table (the -1-terminated rows of goalNodes[id]) (runtime evidence/exp-monkey-goal-groups.json.gz)
     u8 goalGroup;           // 0xD8 current goal group; the developers' goal debug printf calls it 'grp'
     u8 groupGoalsTaken;      // 0xD9 goals taken from the current group; at groupGoalCount[goalGroup] the group advances
-    u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (runtime evidence/exp-monkey-goal-groups.json)
+    u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (runtime evidence/exp-monkey-goal-groups.json.gz)
     u8 hitCooldown;             // 0xE2 frames an attack hit (contact 0xB) is ignored after a hit or fall (30, 90 for action 0x30)
     u8 hopFrame;            // 0xE3
     s16 hopBaseY;               // 0xE4 hop base height; also the fall start height (posY + 0x80, action 0x2F)
@@ -111,12 +111,12 @@ typedef struct Monkey {
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
     s16 linkTargetDot[50];  // 0x176 per link slot i of the current node (i < openLinkCount): XZ dot(to target, to link i)
                             //       (Monkey_ScoreLinks); not per node id: rooms have up to ~200 nodes (Ancient Plain goal node 197,
-                            //       runtime evidence/exp-monkey-goal-groups.json)
+                            //       runtime evidence/exp-monkey-goal-groups.json.gz)
     u8 linkBlocked[50];     // 0x1DA per link slot: 1 when link i fails Monkey_CanTakeLink (Monkey_MarkBlockedLinks)
     s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8_monkeyTarget)
     s32 playerDist;         // 0x210 distance to Spike
-    s32 destDist;               // 0x214 XZ distance to dest (runtime evidence/exp-monkey-destdist.json)
-    s32 destDist3D;             // 0x218 3D distance to dest (Vec_Distance), next to the XZ destDist (runtime evidence/exp-monkey-destdist.json)
+    s32 destDist;               // 0x214 XZ distance to dest (runtime evidence/exp-monkey-destdist.json.gz)
+    s32 destDist3D;             // 0x218 3D distance to dest (Vec_Distance), next to the XZ destDist (runtime evidence/exp-monkey-destdist.json.gz)
     s32 targetAngle;        // 0x21C angle from facing to the target
     s16 speed;                  // 0x220 current move speed (200 at spawn; 50 while jumping); arrival radius
     s8 shotsLeft;               // 0x222 attack repeats left (slot count x MON PRM count); the attack action ends at <= 0
@@ -139,7 +139,7 @@ typedef struct Monkey {
         u32 w;              // bit 30 collision off, bit 31 hidden
         u16 h[2];
         u8 b[4];            // b[0] node-animation loop count (code only), b[1] lost-sight count (runtime: counts to
-                            // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json).
+                            // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json.gz).
                             // One union because the flag bits (>= 0x10000) are read and written as the whole word
     } flags;                // 0x248
     u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over actionLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
