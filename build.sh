@@ -73,7 +73,7 @@ fi
 # The positional arg wins, but an inherited $APE_IMAGE is honoured when it is
 # absent: this export used to clobber the caller's $APE_IMAGE with "main", so
 # `APE_IMAGE=mini3 <anything that shells out to build.sh>` silently built the
-# main EXE (mizuchi-batch's per-round baseline did exactly that).
+# main EXE (the removed AI batch workflow's per-round baseline did exactly that).
 IMAGE="${1:-${APE_IMAGE:-main}}"
 export APE_IMAGE="$IMAGE"
 eval "$(python3 tools/ape.py image-vars "$IMAGE")"   # ORIG_FILE, ENTRY, SRC_DIR
@@ -166,7 +166,7 @@ for src in $SRCS; do
         ASFLAGS+=("-G0")
         continue
     fi
-    # set -- splits the config into $1=version, $2..=flags (see mizuchi.yaml)
+    # set -- splits the config into $1=version, $2..=flags
     set -- $(awk -v b="$base" '$1==b {print; exit}' "$OUT/gen/ccconfig.txt")
     [ $# -ge 3 ] || { echo "error: no compiler config for $base" >&2; exit 1; }
     shift; ver="$1"; shift
@@ -223,12 +223,10 @@ for src in $SRCS; do
         $APE expand-macros ${gas_g[@]+"${gas_g[@]}"} < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
     elif [ "$assembler" = "maspsx" ]; then
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
-        # cannot see the end of (build.sh spawned as a subprocess -- which is
-        # every build mizuchi-batch and mizuchi-merge run) it blocks forever on
-        # the first 2.7.2 unit. A merge verification sat there for 40 minutes on
-        # func_80012358 before anyone looked. mizuchi.yaml's compilerScript has
-        # carried this redirect since the Speed Freaks hang; build.sh never did,
-        # and only ever ran interactively, where stdin is already at EOF.
+        # cannot see the end of (build.sh spawned as a subprocess, as the
+        # removed AI batch workflow ran it) it blocks forever on the first 2.7.2
+        # unit. A merge verification sat there for 40 minutes on func_80012358
+        # before anyone looked; interactively stdin is already at EOF.
         # a gp unit needs its small-data macros left for the assembler's -G8;
         # maspsx otherwise expands them as if -G0 (see cc-config's "gp" camp)
         maspsx_g=(); [ "$asflags" = "-G8" ] && maspsx_g=(--dont-force-G0)
@@ -288,8 +286,9 @@ done
 "$LD" -EL -T "$OUT/gen/link.ld" --entry="$ENTRY" -o "$ELF"
 "$OBJCOPY" -O binary "$ELF" "$OUT/$ORIG_FILE"
 
-# 5. regenerate Mizuchi pipeline inputs (asm/funcs, build/funcs target objects,
-# build/mizuchi.map) -- incremental, only reassembles what changed. Skipped for
+# 5. per-function asm of open functions (asm/funcs), their target objects
+# (build/funcs) and build/mizuchi.map, named after the removed Mizuchi AI
+# workflow they fed -- incremental, only reassembles what changed. Skipped for
 # the debug build: those inputs describe the ordinary tree, which it must not touch
 if [ "$APE_DEBUG" != "1" ]; then
     $APE mizuchi-prep --as "$AS"
@@ -298,8 +297,8 @@ fi
 # 6. verify
 $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 
-# 7. refresh the README progress grid -- main checkout only: mizuchi worktrees
-# commit with `git add -A`, and per-branch grid deltas would collide on merge
+# 7. refresh the README progress grid -- main checkout only: worktrees commit
+# with `git add -A`, and per-branch grid deltas would collide on merge
 if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ] \
         && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
     $APE progress
