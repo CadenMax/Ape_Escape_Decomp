@@ -144,7 +144,7 @@
         "-O2",
         "-G0"
       ],
-      "evidence": "docs/toolchain-audit.md: bns.050800:func_8013FA40 matches original PsyQ 4.3/4.4 and native 2.8.1; early returns differ under native 2.7.2."
+      "evidence": "docs/history/toolchain-audit.md: bns.050800:func_8013FA40 matches original PsyQ 4.3/4.4 and native 2.8.1; early returns differ under native 2.7.2."
     }
   },
   "bns.073000": {
@@ -154,7 +154,7 @@
         "-O2",
         "-G0"
       ],
-      "evidence": "docs/toolchain-audit.md: bns.073000:func_8013E824 matches original PsyQ 4.3/4.4 and native 2.8.1; native 2.7.2 merges the byte-store returns."
+      "evidence": "docs/history/toolchain-audit.md: bns.073000:func_8013E824 matches original PsyQ 4.3/4.4 and native 2.8.1; native 2.7.2 merges the byte-store returns."
     },
     "0x8013E3B4": {
       "compiler": "2.8.1",
@@ -163,7 +163,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.073000:func_8013E3B4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match sequential midpoint stores and signed-short coordinate/step locals."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.073000:func_8013E3B4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match sequential midpoint stores and signed-short coordinate/step locals."
     },
     "0x8013D9C4": {
       "compiler": "2.8.1",
@@ -202,7 +202,7 @@
         "-O2",
         "-G0"
       ],
-      "evidence": "docs/toolchain-audit.md: main:func_800774F0 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 emits an extra instruction."
+      "evidence": "docs/history/toolchain-audit.md: main:func_800774F0 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 emits an extra instruction."
     },
     "0x80034A14": {
       "compiler": "2.8.1",
@@ -210,7 +210,7 @@
         "-O2",
         "-G0"
       ],
-      "evidence": "docs/toolchain-audit.md: main:func_80034A14 matches plain C with original PsyQ 4.1/4.3/4.4 and native 2.8.1; correct compiler selection removes the need for inline assembly and fixed registers."
+      "evidence": "docs/history/toolchain-audit.md: main:func_80034A14 matches plain C with original PsyQ 4.1/4.3/4.4 and native 2.8.1; correct compiler selection removes the need for inline assembly and fixed registers."
     },
     "0x8009636C": {
       "compiler": "2.8.1",
@@ -219,7 +219,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: main:func_8009636C matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: main:func_8009636C matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80096378": {
       "compiler": "2.8.1",
@@ -228,7 +228,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: main:func_80096378 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: main:func_80096378 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80096384": {
       "compiler": "2.8.1",
@@ -237,7 +237,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: main:func_80096384 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: main:func_80096384 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x800963C8": {
       "compiler": "2.8.1",
@@ -246,7 +246,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: main:func_800963C8 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: main:func_800963C8 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80097F40": {
       "compiler": "2.8.1",
@@ -255,7 +255,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: post-cleanup main:func_80097F40 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 merges the returns."
+      "evidence": "docs/history/matching-notes.md: post-cleanup main:func_80097F40 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 merges the returns."
     },
     "0x8009D87C": {
       "compiler": "2.8.1",
@@ -264,7 +264,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: post-cleanup main:func_8009D87C matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 adds loop setup and cleanup instructions."
+      "evidence": "docs/history/matching-notes.md: post-cleanup main:func_8009D87C matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 adds loop setup and cleanup instructions."
     },
     "0x80014160": {
       "compiler": "2.8.1",
@@ -273,7 +273,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns."
+      "evidence": "docs/history/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns."
     },
     "0x80033BBC": {
       "compiler": "2.8.1",
@@ -282,7 +282,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80033BBC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80033BBC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
     },
     "0x80033C54": {
       "compiler": "2.8.1",
@@ -291,7 +291,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80033C54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match; native 2.7.2 combines adjacent state comparisons into a range check."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80033C54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match; native 2.7.2 combines adjacent state comparisons into a range check."
     },
     "0x80033CA0": {
       "compiler": "2.8.1",
@@ -300,7 +300,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80033CA0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80033CA0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the state predicate; native 2.7.2 leaves additional branch-delay nops."
     },
     "0x8006DB28": {
       "compiler": "2.8.1",
@@ -309,7 +309,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_8006DB28; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the flag-clearing loop; native 2.7.2 folds the field offset into the symbolic address."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_8006DB28; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the flag-clearing loop; native 2.7.2 folds the field offset into the symbolic address."
     },
     "0x80084AD4": {
       "compiler": "2.8.1",
@@ -318,7 +318,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80084AD4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded two-byte-entry counter; ordinary locals preserve setup order and the break branch delay nop."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80084AD4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded two-byte-entry counter; ordinary locals preserve setup order and the break branch delay nop."
     },
     "0x800A127C": {
       "compiler": "2.8.1",
@@ -327,7 +327,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_800A127C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match signed-short clamping with the sign flag; comparison operand order reproduces shift scheduling."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800A127C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match signed-short clamping with the sign flag; comparison operand order reproduces shift scheduling."
     },
     "0x800A230C": {
       "compiler": "2.8.1",
@@ -336,7 +336,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_800A230C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update, including division by 127 and preserved register-base setup."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800A230C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update, including division by 127 and preserved register-base setup."
     },
     "0x800A2264": {
       "compiler": "2.8.1",
@@ -345,7 +345,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_800A2264; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU halfword writes and both division-by-127 calculations from ordinary C temporaries."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800A2264; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU halfword writes and both division-by-127 calculations from ordinary C temporaries."
     },
     "0x800527AC": {
       "compiler": "2.8.1",
@@ -354,7 +354,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result."
     },
     "0x80087C0C": {
       "compiler": "2.8.1",
@@ -363,7 +363,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80087C0C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed channel guard and conditional volume calls."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80087C0C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed channel guard and conditional volume calls."
     },
     "0x80092B48": {
       "compiler": "2.8.1",
@@ -372,7 +372,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80092B48; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the task reset and signed half-angle matrix setup."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80092B48; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the task reset and signed half-angle matrix setup."
     },
     "0x8008ED50": {
       "compiler": "2.8.1",
@@ -381,7 +381,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_8008ED50; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match direct standard abs expressions and the nested bounds comparisons."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_8008ED50; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match direct standard abs expressions and the nested bounds comparisons."
     },
     "0x800909FC": {
       "compiler": "2.8.1",
@@ -390,7 +390,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_800909FC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six ordered bounds comparisons and shared return."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800909FC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six ordered bounds comparisons and shared return."
     },
     "0x8008F548": {
       "compiler": "2.8.1",
@@ -399,7 +399,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_8008F548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 212 target bytes with local entry pointers."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_8008F548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 212 target bytes with local entry pointers."
     },
     "0x80057C14": {
       "compiler": "2.8.1",
@@ -408,7 +408,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80057C14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with a short actor argument and unsigned random arithmetic."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80057C14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with a short actor argument and unsigned random arithmetic."
     },
     "0x80055DE0": {
       "compiler": "2.8.1",
@@ -417,7 +417,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80055DE0; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 172 target bytes with signed-short call arguments and the conditional random fallback."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80055DE0; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 172 target bytes with signed-short call arguments and the conditional random fallback."
     },
     "0x80071D9C": {
       "compiler": "2.8.1",
@@ -426,7 +426,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets."
+      "evidence": "docs/history/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets."
     },
     "0x800154FC": {
       "compiler": "2.7.2",
@@ -1662,7 +1662,7 @@
         "-O2",
         "-G8"
       ],
-      "evidence": "docs/toolchain-audit.md: mini3:func_80101818 matches native 2.7.2 and original PsyQ 4.1; the heuristic selects 2.8.1, whose return delay slot differs."
+      "evidence": "docs/history/toolchain-audit.md: mini3:func_80101818 matches native 2.7.2 and original PsyQ 4.1; the heuristic selects 2.8.1, whose return delay slot differs."
     },
     "0x80105268": {
       "compiler": "2.8.1",
@@ -1670,7 +1670,7 @@
         "-O2",
         "-G0"
       ],
-      "evidence": "docs/toolchain-audit.md: mini3:func_80105268 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 expands the large-offset store to six instructions instead of five."
+      "evidence": "docs/history/toolchain-audit.md: mini3:func_80105268 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 expands the large-offset store to six instructions instead of five."
     },
     "0x8010DE60": {
       "compiler": "2.8.1",
@@ -1679,7 +1679,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DE60 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: mini3:func_8010DE60 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x8010DFB4": {
       "compiler": "2.7.2",
@@ -1688,7 +1688,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DFB4 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: mini3:func_8010DFB4 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x8010DFC8": {
       "compiler": "2.7.2",
@@ -1697,7 +1697,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: mini3:func_8010DFC8 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: mini3:func_8010DFC8 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80110F58": {
       "compiler": "2.7.2",
@@ -1706,7 +1706,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: mini3:func_80110F58 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: mini3:func_80110F58 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x8011255C": {
       "compiler": "2.7.2",
@@ -1715,7 +1715,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: mini3:func_8011255C matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: mini3:func_8011255C matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80112DF8": {
       "compiler": "2.7.2",
@@ -1724,7 +1724,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: post-cleanup mini3:func_80112DF8 matches native 2.7.2/GNU and original PsyQ 4.1 compiler + GAS 2.6 port; MASPSX places the loop label before the load-delay nop."
+      "evidence": "docs/history/matching-notes.md: post-cleanup mini3:func_80112DF8 matches native 2.7.2/GNU and original PsyQ 4.1 compiler + GAS 2.6 port; MASPSX places the loop label before the load-delay nop."
     },
     "0x80101E48": {
       "compiler": "2.7.2",
@@ -2950,7 +2950,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_8013FC50 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: bns.00E000:func_8013FC50 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x8013FD74": {
       "compiler": "2.8.1",
@@ -2959,7 +2959,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_8013FD74 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: bns.00E000:func_8013FD74 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x80142144": {
       "compiler": "2.7.2",
@@ -2968,7 +2968,7 @@
         "-G8"
       ],
       "assembler": "gas",
-      "evidence": "docs/toolchain-readiness.md: bns.00E000:func_80142144 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
+      "evidence": "docs/history/toolchain-readiness.md: bns.00E000:func_80142144 matches original PsyQ 4.1 compiler + GAS 2.6 port; native compiler + GNU assembler path matches without delay-slot rewriting."
     },
     "0x801377F8": {
       "compiler": "2.8.1",
@@ -2977,7 +2977,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_801377F8; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded entry count and flag bonuses, using explicit count/index initialization."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.00E000:func_801377F8; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the bounded entry count and flag bonuses, using explicit count/index initialization."
     },
     "0x8013FE14": {
       "compiler": "2.8.1",
@@ -2986,7 +2986,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.00E000:func_8013FE14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with separate coordinate/text traversal and a short active-state local."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.00E000:func_8013FE14; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 188 target bytes with separate coordinate/text traversal and a short active-state local."
     },
     "0x80141C30": {
       "compiler": "2.7.2",
@@ -3164,7 +3164,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_80141A20; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the sign classifier; native 2.7.2 merges returns."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.082800:func_80141A20; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the sign classifier; native 2.7.2 merges returns."
     },
     "0x8013F000": {
       "compiler": "2.8.1",
@@ -3173,7 +3173,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013F000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.082800:func_8013F000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
     },
     "0x8013E59C": {
       "compiler": "2.8.1",
@@ -3182,7 +3182,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013E59C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed task state and conditional linked-entry update."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.082800:func_8013E59C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed task state and conditional linked-entry update."
     },
     "0x8013D46C": {
       "compiler": "2.8.1",
@@ -3191,7 +3191,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013D46C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 220 target bytes with separate entry assignment and a two-entry flags loop."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.082800:func_8013D46C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 220 target bytes with separate entry assignment and a two-entry flags loop."
     },
     "0x8013D548": {
       "compiler": "2.8.1",
@@ -3200,7 +3200,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.082800:func_8013D548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 216 target bytes for the adjacent task activation callback."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.082800:func_8013D548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 216 target bytes for the adjacent task activation callback."
     },
     "0x8013FB40": {
       "compiler": "2.8.1",
@@ -3260,7 +3260,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_8012EFB0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini1:func_8012EFB0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
     },
     "0x801311D8": {
       "compiler": "2.8.1",
@@ -3269,7 +3269,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_801311D8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini1:func_801311D8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
     },
     "0x80132948": {
       "compiler": "2.8.1",
@@ -3278,7 +3278,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80132948; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini1:func_80132948; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
     },
     "0x8013395C": {
       "compiler": "2.8.1",
@@ -3287,7 +3287,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_8013395C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini1:func_8013395C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
     },
     "0x80133A04": {
       "compiler": "2.8.1",
@@ -3296,7 +3296,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini1:func_80133A04; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini1:func_80133A04; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
     },
     "0x8011F198": {
       "compiler": "2.8.1",
@@ -3355,7 +3355,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80123490; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini2:func_80123490; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the delay loop; counterpart main:func_8009D87C supplied the verified C."
     },
     "0x801256B8": {
       "compiler": "2.8.1",
@@ -3364,7 +3364,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: next easy batch mini2:func_801256B8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini2:func_801256B8; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 match; GNU as places the join label after its load-delay nop."
     },
     "0x80126E28": {
       "compiler": "2.8.1",
@@ -3373,7 +3373,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80126E28; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini2:func_80126E28; Verified counterpart of main:800A127C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the signed-short clamp."
     },
     "0x80127EE4": {
       "compiler": "2.8.1",
@@ -3382,7 +3382,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80127EE4; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini2:func_80127EE4; Verified counterpart of main:800A230C; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the SPU register update."
     },
     "0x80127E3C": {
       "compiler": "2.8.1",
@@ -3391,7 +3391,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch mini2:func_80127E3C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
+      "evidence": "docs/history/matching-notes.md: next easy batch mini2:func_80127E3C; Verified counterpart of main:800A2264; native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the six SPU writes and two scaled quotients."
     },
     "0x80111EF0": {
       "compiler": "2.8.1",
@@ -3440,7 +3440,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:Unused_GimmickCounter_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.06B800:Unused_GimmickCounter_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
     },
     "0x80141A54": {
       "compiler": "2.8.1",
@@ -3449,7 +3449,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_80141A54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed state transition; an ordinary entry pointer local preserves target pointer registers."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.06B800:func_80141A54; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the indexed state transition; an ordinary entry pointer local preserves target pointer registers."
     },
     "0x8013FDD0": {
       "compiler": "2.8.1",
@@ -3458,7 +3458,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_8013FDD0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match chained coordinate assignments and conditional effect rendering."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.06B800:func_8013FDD0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match chained coordinate assignments and conditional effect rendering."
     },
     "0x80140CAC": {
       "compiler": "2.8.1",
@@ -3489,7 +3489,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.098000:func_8013D8F0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation-index setter; native 2.7.2 uses different index/table registers."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.098000:func_8013D8F0; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation-index setter; native 2.7.2 uses different index/table registers."
     },
     "0x8013ED4C": {
       "compiler": "2.8.1",
@@ -3498,7 +3498,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.098000:func_8013ED4C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 256 target bytes; early actor state and flag assignments preserve shared constants and store scheduling."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.098000:func_8013ED4C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 256 target bytes; early actor state and flag assignments preserve shared constants and store scheduling."
     },
     "0x8013D180": {
       "compiler": "2.8.1",
@@ -3519,7 +3519,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_801380F4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the reset loop; native 2.7.2 emits separate symbolic addresses instead of sharing the structure base."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.0C4800:func_801380F4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the reset loop; native 2.7.2 emits separate symbolic addresses instead of sharing the structure base."
     },
     "0x8013DF34": {
       "compiler": "2.8.1",
@@ -3528,7 +3528,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_8013DF34; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the eight-character decimal formatting loop."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.0C4800:func_8013DF34; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the eight-character decimal formatting loop."
     },
     "0x801378B4": {
       "compiler": "2.8.1",
@@ -3537,7 +3537,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.0C4800:func_801378B4; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 192 target bytes; a separate buffer-base local resolves the previously commuted address operands."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.0C4800:func_801378B4; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 192 target bytes; a separate buffer-base local resolves the previously commuted address operands."
     },
     "0x8013628C": {
       "compiler": "2.8.1",
@@ -3768,7 +3768,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.033000:func_8013EE80; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the actor-field copy; native 2.7.2 chooses different registers for the SVECTOR copy."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.033000:func_8013EE80; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the actor-field copy; native 2.7.2 chooses different registers for the SVECTOR copy."
     },
     "0x8013DF3C": {
       "compiler": "2.8.1",
@@ -3777,7 +3777,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.033000:func_8013DF3C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match four fixed-point products, each shifted when initialized, followed by scalar vector assignments."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.033000:func_8013DF3C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match four fixed-point products, each shifted when initialized, followed by scalar vector assignments."
     },
     "0x801403C0": {
       "compiler": "2.8.1",
@@ -3798,7 +3798,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: next easy batch bns.078000:func_8013D000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.078000:func_8013D000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the SVECTOR copy; GNU as fills it with the final store."
     },
     "0x8013DA0C": {
       "compiler": "2.8.1",
@@ -3829,7 +3829,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.046800:func_8013FF44; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the scalar position and SVECTOR copy; 2.7.2 allocates different unaligned-copy registers."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.046800:func_8013FF44; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the scalar position and SVECTOR copy; 2.7.2 allocates different unaligned-copy registers."
     },
     "0x8013E004": {
       "compiler": "2.8.1",
@@ -3838,7 +3838,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.046800:func_8013E004; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the timer-scaled position update; plain short timer and full product locals reproduce load widths and multiply scheduling."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.046800:func_8013E004; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the timer-scaled position update; plain short timer and full product locals reproduce load widths and multiply scheduling."
     },
     "0x8013F044": {
       "compiler": "2.8.1",
@@ -3869,7 +3869,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013FD9C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation transition, including storing the new animation index before loading its table."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.037800:func_8013FD9C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the animation transition, including storing the new animation index before loading its table."
     },
     "0x8013F56C": {
       "compiler": "2.8.1",
@@ -3878,7 +3878,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.037800:func_8013F56C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the side-dependent position offset; initializing the position pointer before fixed-point offsets reproduces scheduling."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.037800:func_8013F56C; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the side-dependent position offset; initializing the position pointer before fixed-point offsets reproduces scheduling."
     },
     "0x80140760": {
       "compiler": "2.8.1",
@@ -3887,7 +3887,7 @@
         "-G0",
         "-fno-schedule-insns"
       ],
-      "evidence": "docs/matching-notes.md: 2026-09-19 counterpart matches. Instruction-identical to bns.073000:0x8013D9C4 except its overlay-local call target. Uses the same audited scheduling assignment; default -O2 -G0 changes the unkE0 load and 0x32 temporary allocation at +0x40. Complete-image verification with -fno-schedule-insns is byte-identical."
+      "evidence": "docs/history/matching-notes.md: 2026-09-19 counterpart matches. Instruction-identical to bns.073000:0x8013D9C4 except its overlay-local call target. Uses the same audited scheduling assignment; default -O2 -G0 changes the unkE0 load and 0x32 temporary allocation at +0x40. Complete-image verification with -fno-schedule-insns is byte-identical."
     },
     "0x8013D660": {
       "compiler": "2.8.1",
@@ -3918,7 +3918,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.0B9000:func_8013E1C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the five-entry initializer, preserving its walking pointer and shared constant; 2.7.2 emits separate symbolic stores."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.0B9000:func_8013E1C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the five-entry initializer, preserving its walking pointer and shared constant; 2.7.2 emits separate symbolic stores."
     },
     "0x8013D218": {
       "compiler": "2.8.1",
@@ -3958,7 +3958,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.07D000:func_8013EBF4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the transform using full product temporaries and short coordinate accumulators; 2.7.2 changes allocation and load widths."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.07D000:func_8013EBF4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the transform using full product temporaries and short coordinate accumulators; 2.7.2 changes allocation and load widths."
     },
     "0x80140CDC": {
       "compiler": "2.8.1",
@@ -3967,7 +3967,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.07D000:func_80140CDC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match typed object-coordinate copies, task resets, and the optional entry update."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.07D000:func_80140CDC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match typed object-coordinate copies, task resets, and the optional entry update."
     },
     "0x8013D974": {
       "compiler": "2.8.1",
@@ -4006,7 +4006,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.05D800:func_80140224; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the object flags, saved coordinates, and task reset using ordinary typed fields."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.05D800:func_80140224; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the object flags, saved coordinates, and task reset using ordinary typed fields."
     },
     "0x8013FEA4": {
       "compiler": "2.8.1",
@@ -4015,7 +4015,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.05D800:func_8013FEA4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the conditional task transition and object flags update."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.05D800:func_8013FEA4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the conditional task transition and object flags update."
     },
     "0x8013EDD0": {
       "compiler": "2.8.1",
@@ -4035,7 +4035,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: next easy batch bns.027800:func_80136000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the local rectangle copy; GNU fills it with the final store."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.027800:func_80136000; Native 2.8.1/MASPSX 2.79 and original PsyQ 4.4/ASPSX 2.79 preserve the call-delay nop after the local rectangle copy; GNU fills it with the final store."
     },
     "0x801386DC": {
       "compiler": "2.8.1",
@@ -4076,7 +4076,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.09C000:func_80142054; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the rotation callback, including degrees-to-fixed-angle division and local vector initialization order."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.09C000:func_80142054; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the rotation callback, including degrees-to-fixed-angle division and local vector initialization order."
     },
     "0x801409E8": {
       "compiler": "2.8.1",
@@ -4116,7 +4116,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.0A3000:func_80140C00; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the coordinate save, flags update and two optional task-entry assignments."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.0A3000:func_80140C00; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the coordinate save, flags update and two optional task-entry assignments."
     },
     "0x8013F1F4": {
       "compiler": "2.8.1",
@@ -4125,7 +4125,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "docs/matching-notes.md: 2026-09-19 individual matches. Native GCC 2.8.1 plus MASPSX 2.79 reproduces all 176 target bytes. GNU as schedules the final halfword store into the return delay slot and emits 172 bytes; MASPSX preserves the target store/jr/nop sequence. No instruction rewriting or boundary changes."
+      "evidence": "docs/history/matching-notes.md: 2026-09-19 individual matches. Native GCC 2.8.1 plus MASPSX 2.79 reproduces all 176 target bytes. GNU as schedules the final halfword store into the return delay slot and emits 172 bytes; MASPSX preserves the target store/jr/nop sequence. No instruction rewriting or boundary changes."
     },
     "0x8013D218": {
       "compiler": "2.8.1",
@@ -4176,7 +4176,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.062800:func_80142840; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 300 target bytes with paired-object updates and indexing the adjacent object as index plus one."
+      "evidence": "docs/history/matching-notes.md: next easy batch bns.062800:func_80142840; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 300 target bytes with paired-object updates and indexing the adjacent object as index plus one."
     },
     "0x8013DAFC": {
       "compiler": "2.8.1",

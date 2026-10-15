@@ -115,3 +115,4 @@ emulator such as DuckStation. For the rebuilt disc to play, also put your dump's
 | [Running and debugging](docs/debugging.md) | Playing the rebuilt disc with source-level debugging |
 | [Repository layout](docs/layout.md) | What lives where |
 | [All tools](tools/readme_tool_info.md) | Every script in `tools/` |
+| [Project history](docs/history/README.md) | How the matching was done, and what was learned |
