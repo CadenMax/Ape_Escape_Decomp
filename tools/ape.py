@@ -6848,6 +6848,7 @@ def _field_uses_one(f):
                 bt = n["inner"][0].get("type", {})
                 for q in (bt.get("qualType", ""), bt.get("desugaredQualType", "")):
                     s = re.sub(r"\b(struct|union|const|volatile)\b", "", q.split("*")[0].split("[")[0]).strip()
+                    s = s.replace(str(ROOT) + "/", "")   # clang names an anonymous struct by its file path: keep it repo-relative
                     if s:
                         uses.add((s, n.get("name", "")))
             stack.extend(n.values())
