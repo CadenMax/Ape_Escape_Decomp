@@ -33,7 +33,7 @@ extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Camera_StartDarkenFade_80046998(s32, s32, s32);
 extern void Camera_FocusRadarTarget_80047F00(void);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
-extern void func_80046990(void);
+extern void Camera_EmptyStub_80046990(void);
 extern void Radar_DrawMonkeyInfo_80060468(s32);
 
 void Camera_UpdateRadar_8004877C(CameraActor *cam) {
@@ -72,7 +72,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
             Sound_PlaySE_800878D0(5);
             break;
         case 2:
-            func_80046990();
+            Camera_EmptyStub_80046990();
             break;
         }
     }

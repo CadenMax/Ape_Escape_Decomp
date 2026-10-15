@@ -12,7 +12,7 @@ extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 
 extern void ZakoAI_Type3F_Init_8013FA24(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void ZakoAI_Type3F_KnockbackBlink_8013F010(Zako *);
 extern void Zako_WalkSnap_80055480(Zako *);
@@ -67,7 +67,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[9].unk0;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     if (a->monkeySignal == 4) {
         Zako_Kill_80051EB8(a, 1);
         return;

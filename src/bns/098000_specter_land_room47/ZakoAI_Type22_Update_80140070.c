@@ -12,7 +12,7 @@ extern s32 D_80140D48_type39Spawned;
 
 extern s32 SpecterLand_FightOver_8013D280(void);
 extern void Zako_Kill_80051EB8(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type22_CheckRegroup_8014001C(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         Zako_Kill_80051EB8(obj, 0);
         return;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type22_CheckRegroup_8014001C(obj);
     switch (obj->state) {
     case 1:

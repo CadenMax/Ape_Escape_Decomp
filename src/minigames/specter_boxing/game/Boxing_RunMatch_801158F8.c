@@ -65,7 +65,7 @@ extern void Boxing_ResetRound_8010A19C(void);
 extern s16 Boxing_FightFrame_8011493C(void);
 extern void Boxing_PlaySE_80112038(s32);
 extern void Boxing_PrintText_80104BA4(Txt *);
-extern void func_8010A22C(void);
+extern void Boxing_EmptyStub_8010A22C(void);
 extern void Boxing_RefillHealth_8010A234(void);
 extern s32 Boxing_NameplateWidth_80104D10(s32);
 extern void Boxing_StartCameraOrbit_80110364(s32);
@@ -209,7 +209,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         i = 0;
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;
         D_80135D9C_roundScores[D_80135E1E_round] = D_80135DC4_scoreBalance;
-        func_8010A22C();
+        Boxing_EmptyStub_8010A22C();
         do {
             Boxing_FightFrame_8011493C();
             ret = Boxing_PauseMenu_80115728();

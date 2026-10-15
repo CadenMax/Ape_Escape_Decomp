@@ -8,7 +8,7 @@ typedef struct {
 
 extern void ZakoAI_Type28_InitStats_8013F3D0(Zako *);
 extern void ZakoAI_Type28_InitShots_8013EDA0(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -35,7 +35,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
         ZakoAI_Type28_InitShots_8013EDA0(z);
         z->flags.w = z->flags.w | 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
     case 1:

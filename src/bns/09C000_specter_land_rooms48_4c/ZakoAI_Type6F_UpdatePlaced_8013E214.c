@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern void Zako_DisableCollision_80051E54(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type6F_ResetWhenAway_8013E1B4(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
@@ -38,7 +38,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[2].start;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     ZakoAI_Type6F_ResetWhenAway_8013E1B4(a);
     switch (a->state) {
     case 1:

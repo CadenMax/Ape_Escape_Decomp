@@ -6,7 +6,7 @@ typedef struct Entry {
     u16 end;                            // Zako.animTable entry: last frame
 } Entry;
 
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type02_SnoutPuff_801413F8(Zako *);
 extern void ZakoAI_Type02_FacePlayerOrHome_80141504(Zako *);
 extern void ZakoAI_Type02_StartLeap_801412C4(Zako *);
@@ -30,7 +30,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[obj->anim].start + (obj->slot * 17) % (((Entry *)obj->animTable)[obj->anim].end - ((Entry *)obj->animTable)[obj->anim].start);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         ZakoAI_Type02_SnoutPuff_801413F8(obj);

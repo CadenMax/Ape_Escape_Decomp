@@ -3,7 +3,7 @@
 
 extern ZakoCtl D_800E7890_zakoCtl;
 
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s16, s16);
@@ -21,7 +21,7 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *z) {
         z->animFrame = *z->animTable;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, (z->unkA8 >> 3) + 4);
     state = z->state;
     switch (state) {

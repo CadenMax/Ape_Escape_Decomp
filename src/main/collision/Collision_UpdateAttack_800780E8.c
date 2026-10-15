@@ -13,7 +13,7 @@ extern s16 D_800B21AC_collisionKind;
 extern s32 Collision_OwnerType_800788C4(CollisionOwner *);
 extern s32 Collision_GetCenter_80077C88(s16, CollisionShape *, s16 *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 func_80098400(void);
+extern s32 Collision_ReturnZero_80098400(void);
 extern s32 Collision_QuerySurface_80078CFC(s32, s32 *, s16 *);
 extern s32 Collision_HitSurfaceSE_80078868(s16, s16);
 extern void Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
@@ -102,7 +102,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                 self->shape->contact = 0x60000000;
                 obj = (CollisionShape *)(s32)self->shape->attack;
                 obj = (CollisionShape *)((s32)obj << 12);
-                if (node->type == 1 && func_80098400() != 0) {
+                if (node->type == 1 && Collision_ReturnZero_80098400() != 0) {
                     self->shape->contact = ((s32)obj & 0xFFFF000) | mkB(node->id);
                     if (self->owner != 0) {
                         self->owner->contact = self->shape->contact;

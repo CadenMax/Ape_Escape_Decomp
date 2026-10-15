@@ -3440,7 +3440,7 @@
         "-G0"
       ],
       "assembler": "gas",
-      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:func_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
+      "evidence": "docs/matching-notes.md: next easy batch bns.06B800:Unused_GimmickCounter_801427C4; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match the counter update; native 2.7.2 leaves an additional branch-delay nop."
     },
     "0x80141A54": {
       "compiler": "2.8.1",

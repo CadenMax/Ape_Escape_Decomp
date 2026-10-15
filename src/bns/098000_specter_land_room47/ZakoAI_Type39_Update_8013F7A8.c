@@ -21,7 +21,7 @@ extern s32 D_80140D40_hittable;
 extern u8 D_800B1DB0_ringTemplate3[];
 
 extern void ZakoAI_Type39_Init_8013F528(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type39_BodyHitSphere_8013F37C(Zako *);
 extern void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -58,7 +58,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         ZakoAI_Type39_Init_8013F528(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type39_BodyHitSphere_8013F37C(z);
     switch (z->state) {
     case 1:

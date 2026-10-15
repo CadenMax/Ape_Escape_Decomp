@@ -8,7 +8,7 @@ typedef struct AnimFrame {
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32 *, s32);
 extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -30,7 +30,7 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
         z->animFrame = ((AnimFrame *)z->animTable)[2].start;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
 
     switch (z->monkeySignal) {
     case 1:

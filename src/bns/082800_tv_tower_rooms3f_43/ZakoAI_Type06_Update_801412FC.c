@@ -17,7 +17,7 @@ typedef struct Point {
 extern Player D_800EC2A0_player;
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
@@ -58,7 +58,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         self->animFrame = ((Entry *)self->animTable)[0].start;
         self->flags.w |= 8;
     }
-    func_80058154(self, self->radius);
+    Zako_EmptyStub_80058154(self, self->radius);
     switch (self->state) {
     case 1:
         if (self->countdown != 0) {

@@ -15,7 +15,7 @@ extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
@@ -44,7 +44,7 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[1].start;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         if (D_800EC410_game.room != 0x33 || D_800E78A2_zakoGenTrigger == 1) {

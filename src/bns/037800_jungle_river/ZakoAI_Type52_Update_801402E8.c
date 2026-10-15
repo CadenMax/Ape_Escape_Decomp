@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern void ZakoAI_Type52_Init_80140214(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type52_UpdateCollider_8013F844(Zako *);
 extern void ZakoAI_Type52_CheckPlayerInArea_8013FDF0(Zako *);
 extern void ZakoAI_Type52_Charge_801400B0(Zako *);
@@ -36,7 +36,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         ZakoAI_Type52_Init_80140214(obj);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type52_UpdateCollider_8013F844(obj);
     switch (obj->state) {
     case 1:

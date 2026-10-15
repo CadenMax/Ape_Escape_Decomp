@@ -9,7 +9,7 @@ typedef struct Entry {
 extern s32 D_80141154_type04SmashPending;
 
 extern void ZakoAI_Type04_Init_8013D95C(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type04_StepSounds_8013D5A4(Zako *);
 extern void ZakoAI_Type04_Nop_8013D1B0(Zako *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
@@ -39,7 +39,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_Init_8013D95C(obj);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if (obj->monkeySignal == 4) {
         obj->life = 0;
         obj->monkeySignal = 0;

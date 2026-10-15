@@ -9,7 +9,7 @@ typedef struct {
 extern s32 D_80140BC0_type07BackTargetOn;
 
 extern void ZakoAI_Type07_Init_8013DA40(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type07_RemoveBackTarget_8013D81C(Zako *);
 extern void ZakoAI_Type07_CheckBackHit_8013D870(Zako *);
 extern void ZakoAI_Type07_Walk_8013DC58(Zako *);
@@ -29,7 +29,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
         ZakoAI_Type07_Init_8013DA40();
         e->flags.w |= 8;
     }
-    func_80058154(e, e->radius);
+    Zako_EmptyStub_80058154(e, e->radius);
     if (e->monkeySignal == 4) {
         ZakoAI_Type07_RemoveBackTarget_8013D81C(e);
         e->monkeySignal = 0;

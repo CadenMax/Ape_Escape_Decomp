@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
 extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
@@ -18,7 +18,7 @@ void ZakoAI_Type32_Update_801411B8(Zako *z) {
         z->animFrame = *z->animTable;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius,
                   (((s32) (u16) z->unkA8 << 16) >> 19) + 4);
     switch (z->state) {

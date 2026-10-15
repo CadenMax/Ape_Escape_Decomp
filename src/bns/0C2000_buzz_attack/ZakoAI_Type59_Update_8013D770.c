@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 rcos(s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         Obj_Countdown_800558AC(obj, 0);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if (obj->countdown != 0) {
         obj->countdown--;
     } else {

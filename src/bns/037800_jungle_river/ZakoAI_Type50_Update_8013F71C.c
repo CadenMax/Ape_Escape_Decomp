@@ -4,7 +4,7 @@
 extern Zako D_800E6A20_zako[];
 
 extern void ZakoAI_Type50_Init_8013F608(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type50_FollowParent_8013F56C(Zako *, Zako *);
 extern void ZakoAI_Type50_Attack_8013F448(Zako *, Zako *, s32, s32);
 extern void ZakoAI_Type50_CheckHit_8013F020(Zako *);
@@ -20,7 +20,7 @@ void ZakoAI_Type50_Update_8013F71C(Zako *z) {
         ZakoAI_Type50_Init_8013F608(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type50_FollowParent_8013F56C(z, body);
     switch (body->state) {
     case 2:

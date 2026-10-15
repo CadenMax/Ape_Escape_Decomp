@@ -25,7 +25,7 @@ extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type3C_Init_8013E930(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern s32 ZakoAI_Type3C_PlayerInArea_8013E888(Zako *);
@@ -57,7 +57,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         ZakoAI_Type3C_Init_8013E930(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         return;
     }

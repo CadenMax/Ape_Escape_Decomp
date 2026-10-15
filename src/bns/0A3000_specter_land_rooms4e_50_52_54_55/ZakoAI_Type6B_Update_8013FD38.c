@@ -11,7 +11,7 @@ extern s32 D_80144650_type6BDropCount;
 extern u8 D_800E7861_zakoGenLive;
 
 extern void ZakoAI_Type6B_Init_8013FBDC(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type6B_DamageEffects_8013F718(Zako *);
 extern s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
@@ -42,7 +42,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
         ZakoAI_Type6B_Init_8013FBDC(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type6B_DamageEffects_8013F718(z);
     if (ZakoAI_Type6B_CheckHit_8013F8BC(z) != 0) {
         return;

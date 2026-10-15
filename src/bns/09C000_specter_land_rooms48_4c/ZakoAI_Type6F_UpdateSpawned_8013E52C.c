@@ -10,7 +10,7 @@ extern Zako D_800E6A20_zako[];
 
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type6F_SpawnEffect2B_8013DEEC(Zako *, s32);
 extern void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *);
 extern s32 ZakoAI_Type6F_CheckHit_8013DFEC(Zako *);
@@ -41,7 +41,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[2].start;
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);

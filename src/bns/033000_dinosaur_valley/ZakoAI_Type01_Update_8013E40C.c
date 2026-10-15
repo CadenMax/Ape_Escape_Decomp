@@ -11,7 +11,7 @@ extern s32 D_8014115C_type01OrbitRadius;
 extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type01_Init_8013E320(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type01_CheckRiderCaught_8013E2D8(Zako *);
 extern void ZakoAI_Type01_StepSounds_8013E1C4(Zako *);
 extern void ZakoAI_Type01_StepPuff_8013E010(Zako *);
@@ -39,7 +39,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         ZakoAI_Type01_Init_8013E320(obj);
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type01_CheckRiderCaught_8013E2D8(obj);
     ZakoAI_Type01_StepSounds_8013E1C4(obj);
     ZakoAI_Type01_StepPuff_8013E010(obj);

@@ -11,7 +11,7 @@ extern ZakoGen D_800E7860_zakoGen;
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type40_InitDebris_8013D804(void);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s8 Sound_AddLoopEntry_8008850C(s32, s32, s32 *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern s16 Zako_IsNearPathPoint_8005848C(Zako *, s32 *, s32, s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {

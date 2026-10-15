@@ -4,7 +4,7 @@
 extern ZakoGen D_800E7860_zakoGen;
 
 extern void ZakoAI_Type1C_Respawn_80140590(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
@@ -36,7 +36,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
         z->animFrame = z->animTable[0];
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     switch (z->state) {
     case 1:
         z->animFrame = z->animTable[z->anim * 2];

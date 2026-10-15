@@ -8,7 +8,7 @@ typedef struct AnimEntry {
 
 extern void ZakoAI_Type28_InitStats_8013DE20(void);
 extern void ZakoAI_Type28_InitShots_8013D7C8(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(s32 *, s16, s16, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -36,7 +36,7 @@ void ZakoAI_Type28_Update_8013DF54(Zako *z) {
         ZakoAI_Type28_InitShots_8013D7C8(z);
         z->flags.w = z->flags.w | 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
     case 1:

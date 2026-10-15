@@ -7,7 +7,7 @@ typedef struct Anim {
 } Anim;
 
 extern void ZakoAI_Type14_Init_8013ED0C(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type14_AddBodyHitSphere_8013EBBC(Zako *, s16, s16, s16);
 extern void ZakoAI_Type14_StartExplode_8013ED7C(Zako *);
 extern void ZakoAI_Type14_Circle_8013EE70(Zako *);
@@ -25,7 +25,7 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
         ZakoAI_Type14_Init_8013ED0C();
         self->flags.w |= 8;
     }
-    func_80058154(self, self->radius);
+    Zako_EmptyStub_80058154(self, self->radius);
     if (!((self->flags.w >> 2) & 1)) {
         ZakoAI_Type14_AddBodyHitSphere_8013EBBC(self, self->rootTrans[0], self->rootTrans[1], self->rootTrans[2]);
     }

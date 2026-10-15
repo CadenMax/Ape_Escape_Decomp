@@ -17,7 +17,7 @@ typedef struct Player {
 
 
 extern void ZakoAI_Type1D_InitStats_8013E834(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_Defeat_80051F3C(Zako *);
 extern void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *);
@@ -32,7 +32,7 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
         ZakoAI_Type1D_InitStats_8013E834(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         if (((z->flags.w >> 10) & 1) == 0) {
             z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;

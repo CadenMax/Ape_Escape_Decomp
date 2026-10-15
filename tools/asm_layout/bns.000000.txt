@@ -559,23 +559,23 @@
 =5
 |endlabel func_801396E4
 |
-|nonmatching func_801397A0, 0x8
+|nonmatching Unused_EmptyStub_801397A0, 0x8
 |
-|glabel func_801397A0 # 55
+|glabel Unused_EmptyStub_801397A0 # 55
 =2
-|endlabel func_801397A0
+|endlabel Unused_EmptyStub_801397A0
 |
-|nonmatching func_801397A8, 0x8
+|nonmatching Unused_EmptyStub_801397A8, 0x8
 |
-|glabel func_801397A8 # 56
+|glabel Unused_EmptyStub_801397A8 # 56
 =2
-|endlabel func_801397A8
+|endlabel Unused_EmptyStub_801397A8
 |
-|nonmatching func_801397B0, 0x8
+|nonmatching Unused_EmptyStub_801397B0, 0x8
 |
-|glabel func_801397B0 # 57
+|glabel Unused_EmptyStub_801397B0 # 57
 =2
-|endlabel func_801397B0
+|endlabel Unused_EmptyStub_801397B0
 |
 |nonmatching func_801397B8, 0xD0
 |

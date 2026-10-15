@@ -10,7 +10,7 @@ typedef struct Entry {
 extern Player D_800EC2A0_player;
 
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type13_EndKnockback_801402D4(Zako *);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
@@ -49,7 +49,7 @@ void ZakoAI_Type13_Update_80140348(Zako *z) {
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         z->flags.w &= ~0xC00000;
         ZakoAI_Type13_EndKnockback_801402D4(z);

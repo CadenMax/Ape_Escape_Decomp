@@ -18,7 +18,7 @@ typedef struct Player {
 extern u16 D_800AE9D0_rand1;
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type38_UpdateHeight_8013D474(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -46,7 +46,7 @@ void ZakoAI_Type38_Update_8013D51C(Zako *z) {
         z->flags.w |= 8;
     }
     ZakoAI_Type38_UpdateHeight_8013D474(z);
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~0x100000;
         z->state = 3;

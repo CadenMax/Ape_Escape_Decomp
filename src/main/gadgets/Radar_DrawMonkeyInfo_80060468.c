@@ -25,7 +25,7 @@ extern char D_800B0304_strAttack[];
 extern char D_800B030C_strAlert[];
 extern char D_800B0314_strMonkeyLevel[];
 
-extern void func_80082310(s32);
+extern void SetUnreadGlobal_80082310(s32);
 extern void Font_DrawString_8008231C(char *, s32, s32, s32);
 extern s32 Font_StringWidth_800822C4(char *);
 extern void Radar_DrawStatPips_80060244(s32, s32);
@@ -45,7 +45,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     if (a == 0) {
         return;
     }
-    func_80082310(0);
+    SetUnreadGlobal_80082310(0);
     r = &D_800B4DB0_monParams[a->id];
     Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
     Font_DrawString_8008231C(r->radarName, 0x20, 0x30, 2);

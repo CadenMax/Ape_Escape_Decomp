@@ -4,7 +4,7 @@
 extern Zako D_800E6A20_zako[];
 
 extern void ZakoAI_Type4F_Init_8013EA8C(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type4F_CheckHitMount_8013EA38(Zako *);
 extern void ZakoAI_Type4F_Explode_8013E994(Zako *);
 extern void ZakoAI_Type4F_SpawnFuseSpark_8013E7D8(Zako *);
@@ -31,7 +31,7 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
         ZakoAI_Type4F_Init_8013EA8C(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         ZakoAI_Type4F_CheckHitMount_8013EA38(z);
         z->hitFlash = 0;

@@ -7,7 +7,7 @@ typedef struct Anim {
 } Anim;
 
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 
 void ZakoAI_Type44_Update_8013EF7C(Zako *z) {
@@ -26,7 +26,7 @@ void ZakoAI_Type44_Update_8013EF7C(Zako *z) {
         }
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->monkeySignal == 1) {
         Zako_SetStateAnim_80056E70(z, 2, 1);
         z->countdown = 0x32;

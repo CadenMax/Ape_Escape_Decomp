@@ -195,7 +195,7 @@ typedef struct ZakoCtl {
     s16 pathCount;              // 0x0E header +6: the number of 8-byte entries in the paths table (measured on all 84 .ZED files of the PAL disc: the table always ends at 8 x this, and every ZakoSpawn.path is below it); no code reads it (runtime: only Zako_InitRoom writes it, evidence/exp-zakoctl-pathcount.json)
     s16 count;              // 0x10 zako slots in use: one per placed entry (Zako_UpdateAll / Zako_DrawAll loop bound)
     u8 genTrigger;          // 0x12 1 arms generator mode 3 (Zako_TriggerGenerator_80052D0C); Zako_Generator3_80057CD0 clears it
-    u8 unk13;               // 0x13 set by func_80052D18 (no callers), cleared per room
+    u8 unk13;               // 0x13 set by Unused_SetZakoCtl13_80052D18 (no callers), cleared per room
     u8 mask;                // 0x14 "Mask": nonzero stops Zako_Update_80050C54
     u8 areaDisp;            // 0x15 "AreaDisp": 1 or more draws spawn areas (Zako_DebugDrawAreas), 2 or more body boxes too
     u8 walkSpd;             // 0x16 "Walk  spd"

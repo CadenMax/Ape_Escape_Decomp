@@ -12,7 +12,7 @@ extern s32 D_8013F7F4_type4AChargeSe[];
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
@@ -53,7 +53,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         z->unk8F = 0;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     switch (z->state) {
     case 1:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {

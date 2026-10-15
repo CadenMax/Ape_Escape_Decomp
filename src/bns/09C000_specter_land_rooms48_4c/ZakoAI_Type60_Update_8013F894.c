@@ -9,7 +9,7 @@ typedef struct AnimFrame {
 extern s16 rcos(s16);
 extern s16 rsin(s16);
 extern void ZakoAI_Type60_InitDebris_8013F380(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void ZakoAI_Type60_CheckHit_8013F818(Zako *);
@@ -39,7 +39,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         z->animFrame = ((AnimFrame *)z->animTable)[0].start;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
     case 1:

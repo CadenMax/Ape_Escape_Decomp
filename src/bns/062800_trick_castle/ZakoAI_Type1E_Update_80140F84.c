@@ -20,7 +20,7 @@ extern s32 D_80145D38_type1ECharged;
 extern u8 D_800B1DB0_ringTemplate3[];
 
 extern void ZakoAI_Type1E_Init_80140A18(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
 extern void ZakoAI_Type1E_OnDamage_801402D8(Zako *);
 extern void ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *);
@@ -63,7 +63,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
         ZakoAI_Type1E_Init_80140A18(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
             z->velZ = 0;

@@ -19,7 +19,7 @@ extern State D_801413F0_type20Stack;
 
 extern void ZakoAI_Type1A_SetHeading_8013E22C(Zako *, Zako *);
 extern void ZakoAI_Type1A_Die_8013DE6C(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type1A_CheckHit_8013E020(Zako *);
 extern void ZakoAI_Type1A_Fire_8013DF40(Zako *);
 extern void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *);
@@ -58,7 +58,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         ZakoAI_Type1A_Die_8013DE6C(obj);
         return;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type1A_CheckHit_8013E020(obj);
     switch (obj->state) {
     case 1:

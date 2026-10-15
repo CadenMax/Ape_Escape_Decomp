@@ -9,8 +9,8 @@ extern s32 Level_FirstRoom_8009772C(s32);
 extern s32 Room_Level_80010CC0(s32);
 extern void Gimmicks_ClearSavedStates_8005ADB0(void);
 extern void Level_EnterRoom_80096794(s32);
-extern void func_80084980(void);
-extern void func_80050B1C(void);
+extern void Room_EmptyStub_80084980(void);
+extern void Room_EmptyStub_80050B1C(void);
 
 s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
     s16 i;
@@ -37,7 +37,7 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
     for (i = 0; i < 8; i++) {
         D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_levelMonkeyStates[roomIdx][i];
     }
-    func_80084980();
-    func_80050B1C();
+    Room_EmptyStub_80084980();
+    Room_EmptyStub_80050B1C();
     return 0;
 }

@@ -7,7 +7,7 @@ typedef struct Anim88 {
 } Anim88;
 
 
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type0D_AimAtPlayer_8013D254(Zako *);
 extern void ZakoAI_Type0D_StartAttack_8013D200(Zako *);
 extern void ZakoAI_Type0D_FireShot_8013D0D0(Zako *);
@@ -38,7 +38,7 @@ void ZakoAI_Type0D_Update_8013D2BC(Zako *z) {
         z->animFrame = z->animTable[0];
         z->flags.bits.init = 1;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type0D_AimAtPlayer_8013D254(z);
     state = z->state;
     switch (state) {

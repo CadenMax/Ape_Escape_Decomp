@@ -7,7 +7,7 @@ typedef struct Frame {
 } Frame;
 
 extern void ZakoAI_Type14_Init_8013F5D4(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type14_AddBodyHitSphere_8013F484(Zako *, s16, s16, s16);
 extern void ZakoAI_Type14_StartExplode_8013F644(Zako *);
 extern void ZakoAI_Type14_Circle_8013F738(Zako *);
@@ -23,7 +23,7 @@ void ZakoAI_Type14_Update_8013F7E0(Zako *z) {
         ZakoAI_Type14_Init_8013F5D4(); // takes z; it arrives through a0
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (!((z->flags.w >> 2) & 1)) {
         ZakoAI_Type14_AddBodyHitSphere_8013F484(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
     }

@@ -9,7 +9,7 @@ typedef struct {
 extern u16 D_800AE9D0_rand1;
 
 extern void ZakoAI_Type05_21_31_Init_80053E1C(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 ZakoAI_Type05_21_31_CheckHit_80053C34(Zako *);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s32, s32, s32, s32);
 extern void Zako_WalkSnap_80055480(Zako *);
@@ -37,7 +37,7 @@ void ZakoAI_Type05_21_31_80053EB8(Zako *o) {
         ZakoAI_Type05_21_31_Init_80053E1C(o);
         o->flags.w |= 8;
     }
-    func_80058154(o, o->radius);
+    Zako_EmptyStub_80058154(o, o->radius);
     if (ZakoAI_Type05_21_31_CheckHit_80053C34(o) != 0)
         return;
     switch (o->state) {

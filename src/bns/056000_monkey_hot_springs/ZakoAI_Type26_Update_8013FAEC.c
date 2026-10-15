@@ -4,14 +4,14 @@ typedef struct Anim {
     u16 start,end;
 } Anim;
 extern void ZakoAI_Type26_Init_8013FA0C(Zako*),ZakoAI_Type26_BurrowFX_8013F89C(Zako*),ZakoAI_Type26_CheckHit_8013F8C8(Zako*),ZakoAI_Type26_UpdateShots_8013F6D4(Zako*),ZakoAI_Type26_Emerge_8013F958(Zako*),ZakoAI_Type26_Fire_8013F9E8(Zako*);
-extern void func_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_WalkSnap_80055480(Zako*),Zako_EnableCollision_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),Zako_TurnToPlayer_8005698C(Zako*),Zako_DisableCollision_80051E54(Zako*),Zako_SetRandomDir_80055D48(Zako*,s32,s32);
+extern void Zako_EmptyStub_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_WalkSnap_80055480(Zako*),Zako_EnableCollision_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),Zako_TurnToPlayer_8005698C(Zako*),Zako_DisableCollision_80051E54(Zako*),Zako_SetRandomDir_80055D48(Zako*,s32,s32);
 extern s32 Obj_Countdown_800558AC(Zako*,s32),Zako_SeesPlayer_800567D8(Zako*,s32,s32,s32),Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
 void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
     if(!((a->flags.w>>3)&1)) {
         ZakoAI_Type26_Init_8013FA0C(a);
         a->flags.w|=8;
     }
-    func_80058154(a,a->radius);
+    Zako_EmptyStub_80058154(a,a->radius);
     if((a->flags.w>>20)&1) {
         a->flags.w&=~0x100000;
         a->state=6;

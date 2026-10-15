@@ -6,7 +6,7 @@ extern u8 D_800E78A4_zakoMask;
 
 extern void Weapons_UpdateAndDraw_80059B28(void);
 extern void Zako_UpdateAll_800511C4(void);
-extern void func_8005E030(s32, s32);
+extern void EmptyStub_8005E030(s32, s32);
 extern void Zako_DrawAll_80051554(void);
 extern void Zako_RunSpawners_80050B24(void);
 
@@ -20,7 +20,7 @@ void Zako_Update_80050C54(void) {
         if (!(D_800EC410_game.freezeFlags & 4)) {
             Zako_UpdateAll_800511C4();
         }
-        func_8005E030(1, 0x10A0F0);
+        EmptyStub_8005E030(1, 0x10A0F0);
         Zako_DrawAll_80051554();
         Zako_RunSpawners_80050B24();
     }

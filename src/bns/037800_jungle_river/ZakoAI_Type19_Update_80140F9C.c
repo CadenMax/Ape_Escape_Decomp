@@ -10,7 +10,7 @@ extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type19_StartLoopSE_80140E9C(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_80140EDC(Zako *);
 extern void ZakoAI_Type19_StartLightColumn_80140F20(Zako *);
@@ -42,7 +42,7 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
         Obj_PlaySE_80055424(p, 0x5C);
     }
     p->monkeySignal = 0;
-    func_80058154(p, p->radius);
+    Zako_EmptyStub_80058154(p, p->radius);
     state = p->state;
     switch (state) {
     case 1:

@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type1F_Die_8013D868(Zako *);
 extern void ZakoAI_Type1F_HitSE_8013D834(Zako *);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         }
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if (obj->kbMode != 0) {
         return;
     }

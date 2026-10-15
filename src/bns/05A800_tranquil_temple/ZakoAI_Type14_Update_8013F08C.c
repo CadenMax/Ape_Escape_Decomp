@@ -7,7 +7,7 @@ typedef struct SubEntry {
 } SubEntry;
 
 extern void ZakoAI_Type14_Init_8013EE80();
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type14_AddHitSphere_8013ED30(Zako *, s16, s16, s16);
 extern void ZakoAI_Type14_StartExplode_8013EEF0(Zako *);
 extern void ZakoAI_Type14_Orbit_8013EFE4(Zako *);
@@ -23,7 +23,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
         ZakoAI_Type14_Init_8013EE80();
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (((z->flags.w >> 2) & 1) == 0) {
         ZakoAI_Type14_AddHitSphere_8013ED30(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
     }

@@ -347,11 +347,11 @@
 =34
 |endlabel func_80138848
 |
-|nonmatching func_80138918, 0x94
+|nonmatching Unused_SinCosNudge_80138918, 0x94
 |
-|glabel func_80138918 # 14
+|glabel Unused_SinCosNudge_80138918 # 14
 =37
-|endlabel func_80138918
+|endlabel Unused_SinCosNudge_80138918
 =1
 |  alabel T_801389B0
 =1

@@ -8,7 +8,7 @@ typedef struct AnimEntry {
 
 extern ZakoGen D_800E7860_zakoGen;
 
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void ZakoAI_Type3D_LandDust_8013D3BC(s32, s32, s32);
@@ -33,7 +33,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
         e->animFrame = ((AnimEntry *)e->animTable)->start;
         e->flags.w |= 8;
     }
-    func_80058154(e, e->radius);
+    Zako_EmptyStub_80058154(e, e->radius);
     state = e->state;
     switch (state) {
     case 1:

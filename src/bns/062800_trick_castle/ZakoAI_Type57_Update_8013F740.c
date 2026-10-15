@@ -12,7 +12,7 @@ extern u16 D_800AE9D0_rand1;
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type57_InitDebris_8013F124(Zako *);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_ShakeCamera_800553EC(Zako *, s32);
@@ -61,7 +61,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
         ZakoAI_Type57_InitDebris_8013F124(z);
         z->flags.w = z->flags.w | 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     height = (z->posY - z->rootTrans[1]) * 100;
     if (height < 0) {
         height += 0x3FF;

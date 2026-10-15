@@ -13,7 +13,7 @@ extern u16 D_800AE9D2_rand2;
 
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type36_CheckSignal_8013FB40(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *);
@@ -46,7 +46,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         obj->unkDE = 0;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type36_CheckSignal_8013FB40(obj);
     switch (obj->state) {
     case 1:

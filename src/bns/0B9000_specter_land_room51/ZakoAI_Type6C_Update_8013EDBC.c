@@ -17,7 +17,7 @@ extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1D08_ringTemplate1[];
 
 extern void ZakoAI_Type6C_Init_8013ECE8(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type6C_UpdateBonePoints_8013E134(Zako *);
 extern void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
@@ -50,7 +50,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
         ZakoAI_Type6C_Init_8013ECE8(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type6C_UpdateBonePoints_8013E134(z);
     ZakoAI_Type6C_CheckHit_8013EB3C(z);
     switch (z->state) {

@@ -16,7 +16,7 @@ extern s32 Monkey_StageKind368OrRoom46_80033A0C(void);
 extern s32 Monkey_IsHitReacting_80033CA0(void);
 extern void Monkeys_ThinkNear_800424F4(void);
 extern void Monkeys_UpdateNear_80042B88(void);
-extern void func_8003A354(void);
+extern void Monkeys_ReturnZero_8003A354(void);
 extern void Monkeys_UpdateVoiceQueue_800337E4(void);
 extern void Monkeys_SelectNearest_800426E4(void);
 
@@ -24,7 +24,7 @@ extern void Monkeys_SelectNearest_800426E4(void);
 // tick in the Monkey_StageKind368OrRoom46 mode, else Game.frame), walks the 8 slots of
 // D_800E55C0_monkeys (setting D_800B4DC8_curMonkey), then, when there is monkey data and
 // D_800EC410_game+0x818C > 0: Monkeys_ThinkNear (unless freezeFlags bit 1), Monkeys_UpdateNear,
-// func_8003A354 and the voice queue, and re-picks the near set with Monkeys_SelectNearest
+// Monkeys_ReturnZero_8003A354 and the voice queue, and re-picks the near set with Monkeys_SelectNearest
 // when the total or alive count changes or every 30 frames.
 s32 Monkeys_Update_80042E38(void) {
     s16 i;
@@ -52,7 +52,7 @@ s32 Monkeys_Update_80042E38(void) {
             Monkeys_ThinkNear_800424F4();
         }
         Monkeys_UpdateNear_80042B88();
-        func_8003A354();
+        Monkeys_ReturnZero_8003A354();
         Monkeys_UpdateVoiceQueue_800337E4();
         if (D_800AECF0_prevTotalMonkeys != D_800EC410_game.totalMonkeys || D_800AECF2_prevAliveMonkeys != D_800AEC46_aliveMonkeys || D_800AEC40_monkeyClock % 30 == 0) {
             Monkeys_SelectNearest_800426E4();

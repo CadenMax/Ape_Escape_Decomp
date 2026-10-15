@@ -9,7 +9,7 @@ typedef struct Unk8013D88 {
 extern s32 D_800EC2C8_playerPosY;
 
 extern void ZakoAI_Type5F_Init_8013D684(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void ZakoAI_Type5F_CheckHit_8013D4D8(Zako *);
 extern void Zako_OrbitPoint_80056258(Zako *, s16, s16, s16, s32);
@@ -27,7 +27,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
         ZakoAI_Type5F_Init_8013D684(); // takes z; it arrives through a0
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
         z->size = 5;
     } else {

@@ -286,22 +286,22 @@
 @w
 |enddlabel D_8013DB30
 |
-|nonmatching func_8013DD50, 0x14
+|nonmatching Unused_GimmickInitFromUnk8_8013DD50, 0x14
 |
-|glabel func_8013DD50
+|glabel Unused_GimmickInitFromUnk8_8013DD50
 =5
-|endlabel func_8013DD50
+|endlabel Unused_GimmickInitFromUnk8_8013DD50
 |
 |
-|nonmatching func_8013DD64, 0x78
+|nonmatching Unused_WaitThenCutscene_8013DD64, 0x78
 |
-|glabel func_8013DD64 # 10
+|glabel Unused_WaitThenCutscene_8013DD64 # 10
 =19
 |  .L8013DDB0:
 =5
 |  .L8013DDC4:
 =6
-|endlabel func_8013DD64
+|endlabel Unused_WaitThenCutscene_8013DD64
 |
 |nonmatching func_8013DDDC, 0x4C
 |

@@ -6,7 +6,7 @@ extern CollisionNode *D_800B21B8_collisionHead;
 
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void Collision_GetCenter_80077C88(s16, CollisionShape *, s16 *);
-extern s32 func_80098400(void);
+extern s32 Collision_ReturnZero_80098400(void);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
@@ -29,7 +29,7 @@ s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
         if (obj->y - obj->height - 0x40 < ring->shape->y && ring->shape->y < obj->y + 0x40) {
             k = ring->shape->attack;
             k <<= 12;
-            if (func_80098400() == 0) {
+            if (Collision_ReturnZero_80098400() == 0) {
                 node->shape->contact = mk(k & 0xFFFF000, ((u16)ring->id & 0xFFF) | 0xB0000000);
                 ring->shape->contact = 0x60000000;
                 if (ring->owner != 0) {

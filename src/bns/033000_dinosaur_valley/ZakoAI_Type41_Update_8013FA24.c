@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern u16 D_800AE9D2_rand2;
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 
@@ -27,7 +27,7 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if ((obj->contact >> 28) == 0xB && obj->anim != 4) {
         obj->flags.w &= ~1;
         Zako_SetStateAnim_80056E70(obj, 2, 4);

@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void ZakoAI_Type16_InitShots_8013D77C();
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 ZakoAI_Type16_CheckHit_8013E058(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s16, s16, s16);
@@ -53,7 +53,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->kbMode != 0) {
         if (z->life == 0 && z->anim == 2 && z->animFrame == ((Entry *)z->animTable)[z->anim].start + 5) {
             z->anim = 3;

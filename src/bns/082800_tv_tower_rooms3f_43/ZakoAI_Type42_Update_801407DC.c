@@ -22,7 +22,7 @@ extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void ZakoAI_Type42_LoadParts_8013FD8C(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 ZakoAI_Type42_TakeHit_80140298(Zako *);
 extern void ZakoAI_Type42_HandleSignal_8014020C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -72,7 +72,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         ZakoAI_Type42_LoadParts_8013FD8C(a);
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     if (ZakoAI_Type42_TakeHit_80140298(a) == 0) {
         ZakoAI_Type42_HandleSignal_8014020C(a);
         a->monkeySignal = 0;

@@ -10,7 +10,7 @@ typedef struct AnimEntry {
 extern Player D_800EC2A0_player;
 
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 ZakoAI_Type10_CheckHit_8013F384(Zako *);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Zako_ReturnToHomeY_80055BBC(Zako *, s32);
@@ -49,7 +49,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
         Zako_InitOrbit_80055F3C(actor, 8);
         actor->flags.w |= 8;
     }
-    func_80058154(actor, actor->radius);
+    Zako_EmptyStub_80058154(actor, actor->radius);
     if (ZakoAI_Type10_CheckHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {

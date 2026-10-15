@@ -5,7 +5,7 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern s32 TrickCastle_BossIntroDone_8013D0C8(void);
 extern void Zako_Kill_80051EB8(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 
 void ZakoAI_Type51_Update_80141C90(Zako *z) {
@@ -25,7 +25,7 @@ void ZakoAI_Type51_Update_80141C90(Zako *z) {
         Zako_Kill_80051EB8(z, 0);
         return;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (z->pathLen == 0) {
         Zako_TurnToPlayer_8005698C(z);
     }

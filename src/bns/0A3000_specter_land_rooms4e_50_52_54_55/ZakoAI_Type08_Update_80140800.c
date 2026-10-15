@@ -7,7 +7,7 @@ typedef struct Entry {
 } Entry;
 
 extern void ZakoAI_Type08_ClearBolts_801401F4();
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 ZakoAI_Type08_CheckHit_80140730(Zako *);
 extern void ZakoAI_Type08_AimAtPlayer_80140694(Zako *);
 extern s32 ZakoAI_Type08_PlayerNearHome_801406FC(Zako *);
@@ -34,7 +34,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if (ZakoAI_Type08_CheckHit_80140730(obj) != 0) {
         return;
     }

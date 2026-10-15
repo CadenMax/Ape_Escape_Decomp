@@ -12,7 +12,7 @@ extern s32 D_80140D40_hittable;
 
 extern void ZakoAI_Type56_Init_8013ED4C(Zako *);
 extern void ZakoAI_Type56_SatellitesInit_8013D910();
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s32 ZakoAI_Type56_UpdateKnockback_8013EC70(Zako *);
 extern void ZakoAI_Type56_CheckHit_8013E8CC(Zako *);
 extern void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *);
@@ -46,7 +46,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
         z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (ZakoAI_Type56_UpdateKnockback_8013EC70(z) != 0) {
         return;
     }

@@ -5,6 +5,6 @@
 extern Game D_800EC410_game;
 
 // No caller found in the module or main: returns gimmickEntries[1].state >= 4.
-s32 func_8013D174(void) {
+s32 Unused_Gimmick1StateAtLeast4_8013D174(void) {
     return D_800EC410_game.gimmickEntries[1].state >= 4;
 }

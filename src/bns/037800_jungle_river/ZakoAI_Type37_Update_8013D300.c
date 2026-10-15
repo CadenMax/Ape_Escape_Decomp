@@ -7,7 +7,7 @@ typedef struct Unk88 {
 } Unk88;
 
 extern void ZakoAI_Type37_Init_8013D274(void);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *);
 extern s32 Player_WithinXZ_80057114(s16, s16, s32);
 extern void ZakoAI_Type37_SetAnim_8013D080(Zako *, s32);
@@ -20,7 +20,7 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
         ZakoAI_Type37_Init_8013D274();
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type37_HandleSignals_8013D0EC(z);
     switch (z->state) {
     case 1:

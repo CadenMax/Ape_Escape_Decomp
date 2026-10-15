@@ -9,7 +9,7 @@ extern u16 D_800AE9D2_rand2;
 
 extern u8 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Zako_InitOrbit_80055F3C(Zako *, s32);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
 extern void Obj_ApplyVelocity_80055510(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
@@ -44,7 +44,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->animFrame = a->animTable[0];
         a->flags.w |= 8;
     }
-    func_80058154(a, a->radius);
+    Zako_EmptyStub_80058154(a, a->radius);
     switch (a->state) {
     case 1:
         Zako_OrbitHome_80055E8C(a, 0x32);

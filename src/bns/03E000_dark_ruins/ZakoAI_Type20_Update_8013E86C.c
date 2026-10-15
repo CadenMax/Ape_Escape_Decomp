@@ -27,7 +27,7 @@ extern u16 D_800AE9D0_rand1;
 extern void ZakoAI_Type20_SpawnSegments_8013E74C(Zako *);
 extern void ZakoAI_Type20_ClearShots_8013DBF8(void);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type20_HandleHit_8013E680(Zako *);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -62,7 +62,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     if (D_801413F0_type20Stack.hitCooldown != 0) {
         D_801413F0_type20Stack.hitCooldown--;
     }

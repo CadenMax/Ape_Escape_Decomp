@@ -8,7 +8,7 @@ typedef struct {
 } CounterState;
 
 // Gimmick-shaped update. In state 1 it counts unk6 up to unkA, then goes back to state 0. No pointer to it was found in the module or the main EXE.
-int func_801427C4(CounterState *object)
+int Unused_GimmickCounter_801427C4(CounterState *object)
 {
     if (object->state != 0) {
         if (object->state == 1) {

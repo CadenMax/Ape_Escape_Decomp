@@ -7,7 +7,7 @@ typedef struct AnimEntry {
 } AnimEntry;
 
 
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void ZakoAI_Type0D_AimAtPlayer_8013D744(Zako *);
 extern void ZakoAI_Type0D_StartAttack_8013D6F0(Zako *);
 extern void ZakoAI_Type0D_FireShot_8013D5C0(Zako *);
@@ -37,7 +37,7 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
         z->animFrame = ((AnimEntry *)z->animTable)[0].start;
         z->flags.bits.init = 1;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type0D_AimAtPlayer_8013D744(z);
     state = z->state;
     switch (state) {

@@ -5,7 +5,7 @@ typedef struct {
     u16 a, b;
 } Key;
 
-extern void func_80058154(Zako *, s32);
+extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 ZakoAI_Type0F_CheckTrigger_80141D64(Zako *);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s16, s16);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
@@ -29,7 +29,7 @@ void ZakoAI_Type0F_Update_80141FDC(Zako *obj) {
         obj->posY = obj->homeY + 0x100;
         obj->flags.w |= 8;
     }
-    func_80058154(obj, obj->radius);
+    Zako_EmptyStub_80058154(obj, obj->radius);
     switch (obj->state) {
     case 1:
         if (ZakoAI_Type0F_CheckTrigger_80141D64(obj)) {

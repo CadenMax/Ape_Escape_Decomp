@@ -29,7 +29,7 @@ extern s16 Boxing_PauseMenu_80115728();
 extern void Boxing_ShowBanner_80104A04(s32, s32);
 extern void Boxing_PlaySE_80112038(s32);
 extern void Boxing_PrintText_80104BA4(Txt *);
-extern void func_8010A22C(void);
+extern void Boxing_EmptyStub_8010A22C(void);
 
 s16 Boxing_RunTraining_80116D74(void) {
     s16 i;
@@ -100,7 +100,7 @@ s16 Boxing_RunTraining_80116D74(void) {
                 Boxing_PlaySE_80112038(0xD);
                 i = 0;
                 Boxing_FadeOutBgm_801121B4(0x96);
-                func_8010A22C();
+                Boxing_EmptyStub_8010A22C();
                 do {
                     Boxing_FightFrame_8011493C();
                     i++;

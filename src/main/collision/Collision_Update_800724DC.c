@@ -31,7 +31,7 @@ extern s32 Collision_GatherNearby_800730AC(s16, CollisionShape *);
 extern void Tank_EngineSound_80072C48(CollisionShape *);
 extern void RCCar_EngineSound_80072A74(CollisionShape *);
 extern void Collision_ClampFallToGround_80072D88(CollisionShape *);
-extern void func_80072E24(CollisionShape *);
+extern void Collision_ReturnZero_80072E24(CollisionShape *);
 extern s32 Collision_PushOut_800734B0(s16, CollisionShape *);
 extern void Collision_MoveVertical_80072E2C(CollisionShape *, s16, s32);
 extern void Player_TryLedgeGrab_80063F24(void);
@@ -109,7 +109,7 @@ s32 Collision_Update_800724DC(void) {
             o->floorObj = -1;
             Tank_EngineSound_80072C48(o);
             Collision_ClampFallToGround_80072D88(o);
-            func_80072E24(o);
+            Collision_ReturnZero_80072E24(o);
             Collision_GatherNearby_800730AC(1, o);
             Collision_MoveVertical_80072E2C(o, n->type, Collision_PushOut_800734B0(n->type, o));
             Player_TryLedgeGrab_80063F24();
@@ -120,7 +120,7 @@ s32 Collision_Update_800724DC(void) {
             o->floorObj = -1;
             RCCar_EngineSound_80072A74(o);
             Collision_ClampFallToGround_80072D88(o);
-            func_80072E24(o);
+            Collision_ReturnZero_80072E24(o);
             Collision_GatherNearby_800730AC(2, o);
             Collision_MoveVertical_80072E2C(o, n->type, Collision_PushOut_800734B0(n->type, o));
             Collision_FindObjUnder_80079328(o, 2);

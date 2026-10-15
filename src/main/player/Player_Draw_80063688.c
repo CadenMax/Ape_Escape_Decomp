@@ -85,7 +85,7 @@ extern void RCCar_DrawRemote_80099D24(void);
 extern void MagicPunch_Update_8007A574(void);
 extern void Propeller_Update_8009B2A0(void);
 extern void Radar_UpdateGadget_80099E50(void);
-extern void func_8005E030(s32, s32);
+extern void EmptyStub_8005E030(s32, s32);
 extern void Shadow_Draw_8001F624(void *, s32, s32, s32);
 
 static inline void squash(Player *p) {
@@ -262,7 +262,7 @@ void Player_Draw_80063688(void) {
             break;
         }
     }
-    func_8005E030(1, 0xFFFFFF);
+    EmptyStub_8005E030(1, 0xFFFFFF);
 
     u = &D_800EC2A0_player;
     sc->shadowX = u->rootTrans[0];

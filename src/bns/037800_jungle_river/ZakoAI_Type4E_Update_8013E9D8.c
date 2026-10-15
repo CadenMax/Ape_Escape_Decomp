@@ -16,7 +16,7 @@ extern s32 D_80143164_type4EAttackSide;
 extern s32 D_80143160_type4EPartHits;
 
 extern void ZakoAI_Type4E_Init_8013E8A8(Zako *);
-extern void func_80058154(Zako *, s16);
+extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
@@ -36,7 +36,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         ZakoAI_Type4E_Init_8013E8A8(z);
         z->flags.w |= 8;
     }
-    func_80058154(z, z->radius);
+    Zako_EmptyStub_80058154(z, z->radius);
     if (D_80143168_type4EHitCooldown != 0) {
         D_80143168_type4EHitCooldown--;
     }

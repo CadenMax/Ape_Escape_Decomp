@@ -102,7 +102,7 @@ extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
 extern s32 Pause_ButtonEnabled_800820C4(s32);
 extern u8 *Pause_DrawCursor_800821B0(s32, s32, s32);
 extern s32 Font_StringWidth_800822C4(u8 *);
-extern void func_80082310(s32);
+extern void SetUnreadGlobal_80082310(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_StatusScreen_8008242C(void);
 extern void Pause_HubStatusScreen_80082ACC(void);
@@ -187,7 +187,7 @@ s32 Pause_Run_8007FAB0(void) {
     }
     Pause_SetLabelLayout_80081C30(0);
     Pause_SetLabelLayout_80081C30(1);
-    func_80082310(1);
+    SetUnreadGlobal_80082310(1);
     DrawSync(0);
     VSync(2);
     do {
