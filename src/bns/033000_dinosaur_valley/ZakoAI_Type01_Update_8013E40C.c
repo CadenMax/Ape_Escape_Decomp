@@ -27,8 +27,9 @@ extern void ZakoAI_Type01_PlaceBodyBox_8013DE98(Zako *);
 
 // Type 0x01 orbits its home and carries a Collision_Set(5) body box. It spawns a type 0x30 rider, and the rider throws type 0x4F bombs. A bomb that Spike knocks back into the box (contact 5) damages it (life 3).
 // The game's help text says to hit the bombs back at "that Triceratops" to knock the monkey off his back
-// (PAL .bin 0x2C24D5 / 0x2C24F4). That this type is that Triceratops rests on room data: the letter (message 77)
-// being room 0x05's MessageObj and room 0x05's .ZED placing exactly types 0x01, 0x30 and three 0x4F (unverified).
+// (PAL .bin 0x2C24D5 / 0x2C24F4). This type is that Triceratops: seen in PCSX-Redux in room 0x05, where a poked bomb hit
+// makes it rear (in-game tests round 4, wq4-2026-10-09/S3-verdicts.tsv). The room data agrees: the letter (message 77)
+// is room 0x05's MessageObj and room 0x05's .ZED places exactly types 0x01, 0x30 and three 0x4F.
 // Whether Type 0x30 is that monkey is unverified.
 void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     u16 t;

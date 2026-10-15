@@ -27,8 +27,10 @@ extern void ZakoAI_Type04_AttackHit_8013D468(Zako *);
 
 // A path walker (life 4) that charges Spike on sight. The help text says the T-Rex "won't be hurt by your
 // weapons" (PAL .bin 0x2AB55B), and here only hit result 0xA takes a life (ZakoAI_Type04_HandleHits_8013D260).
-// That this type is the T-Rex rests on room data: the T-Rex letter (message 37) being room 0x04's MessageObj and
-// room 0x04's .ZED placing only type 0x04 plus three type 0x2F (unverified). At life 0 it sets status 1.
+// This type is the T-Rex: seen in PCSX-Redux in room 0x04, where it charges and rams its head into the rock step,
+// and HandleHits plays the smash (in-game tests round 4, wq4-2026-10-09/S3-verdicts.tsv). The room data agrees: the
+// T-Rex letter (message 37) is room 0x04's MessageObj and room 0x04's .ZED places only type 0x04 plus three type 0x2F.
+// At life 0 it sets status 1.
 void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     s32 t;
     s32 t2;
