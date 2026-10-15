@@ -252,10 +252,8 @@ done
 $APE gen-link ${UNITS[@]+"${UNITS[@]}"}
 
 # 3. assemble
-# main has a hand-written, fully commented header; gen-link emits an
-# overlay's verbatim from the original bytes
-HEADER_S="asm/header.s"
-[ "$IMAGE" != "main" ] && HEADER_S="$OUT/gen/header.s"
+# gen-link copies the PS-EXE header verbatim from the original EXE
+HEADER_S="$OUT/gen/header.s"
 "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/header.o" "$HEADER_S"
 # the dump contains data disassembled as MIPS III-looking instructions, so it
 # needs a laxer -march and warnings silenced; the final hash verifies every byte

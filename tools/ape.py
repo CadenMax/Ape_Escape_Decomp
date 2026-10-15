@@ -1464,14 +1464,13 @@ def _psyq_carveouts(funcs, c_extents, libdir, gp0):
     return items
 
 
-def _emit_overlay_header(gen_dir):
-    """Write the selected overlay's 0x800-byte PS-EXE header as asm.
+def _emit_exe_header(gen_dir):
+    """Write the selected image's 0x800-byte PS-EXE header as asm, copied verbatim from the original bytes.
 
-    asm/header.s is hand-written for the main EXE, with every field commented.
-    An overlay's header is emitted verbatim from the original bytes instead:
-    nothing in the build needs to vary those fields, and copying words is both
-    simpler and impossible to get subtly wrong (a mistyped .text size would
-    only show up as a link-time ASSERT much later)."""
+    Sony's linker wrote these headers, not the developers, and nothing in the build needs to vary their fields,
+    so they come from the user's own disc like the data does (the main EXE's used to be a hand-written
+    asm/header.s). Copying words is both simpler and impossible to get subtly wrong (a mistyped .text size
+    would only show up as a link-time ASSERT much later)."""
     img = image_by_key(IMAGE_KEY)
     head = (ROOT / "orig" / img["file"]).read_bytes()[:FILE_BASE]
     # a carved BNS module is header-less (FILE_BASE 0): the file starts at the
@@ -1519,8 +1518,7 @@ def cmd_gen_link(args):
     check_c_sources(src_files())
     gen_dir = BUILD / "gen"
     gen_dir.mkdir(parents=True, exist_ok=True)
-    if IMAGE_KEY != "main":
-        _emit_overlay_header(gen_dir)
+    _emit_exe_header(gen_dir)
 
     lines, funcs, total = parse_800()
     span_list = sorted(funcs.items(), key=lambda kv: kv[1]["start_off"])
@@ -1860,7 +1858,7 @@ def cmd_gen_link(args):
     (gen_dir / "link.ld").write_text("\n".join(ld) + "\n")
 
     # ---- map for diff reporting ----
-    mapping = {"__header__": {"vram": VRAM_BASE - FILE_BASE, "offset": 0, "size": FILE_BASE, "source": "asm/header.s"}}
+    mapping = {"__header__": {"vram": VRAM_BASE - FILE_BASE, "offset": 0, "size": FILE_BASE, "source": "build/gen/header.s (copied from the original EXE)"}}
     psyq_meta = {f"psyq_{int(a, 16):08X}": v for a, v in
                  json.loads(PSYQ_LINK.read_text()).items()
                  if a != "__gp0__"} if psyq_items else {}
