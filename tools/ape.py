@@ -3448,6 +3448,16 @@ def cmd_asm_sync(args):
         st = stamps.get(key, {})
         if have == json.loads(lay.split("\n", 1)[0])["sha1"]:
             if st != {"layout": lay_sha, "dump": have}:
+                if st.get("layout") not in (None, lay_sha):
+                    # the layout's body changed but its recorded sha1 did not (a hand edit to the layout itself):
+                    # decoding it must still give this dump, or a fresh clone's first build fails
+                    try:
+                        same = layout_decode(key, lay) == text
+                    except SystemExit:
+                        same = False
+                    if not same:
+                        sys.exit(f"asm-sync: {lp.relative_to(ROOT)} was edited but no longer reproduces "
+                                 f"{dump.relative_to(ROOT)}; edit the dump and let asm-sync capture it instead")
                 _stamp(key, lay, text)
             continue
         if st.get("layout") == lay_sha:

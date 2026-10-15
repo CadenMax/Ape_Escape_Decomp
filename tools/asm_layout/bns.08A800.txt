@@ -34,11 +34,11 @@
 =4
 |endlabel func_8013D014
 |
-|nonmatching Unused_Gimmick1StateAtLeast4_8013D174, 0x2C
+|nonmatching func_8013D174, 0x2C
 |
-|glabel Unused_Gimmick1StateAtLeast4_8013D174 # 2
+|glabel func_8013D174 # 2
 =11
-|endlabel Unused_Gimmick1StateAtLeast4_8013D174
+|endlabel func_8013D174
 |
 |nonmatching jtbl_8013D1A0
 |

@@ -6,6 +6,7 @@
 #   gcc-2.7.2-psx   pinned compiler for remaining older-codegen units
 #   binutils-mips   GNU as/ld 2.42 built from source for target mips-linux-gnu
 #   maspsx          ASPSX-compatible assembler shim (needs python >= 3.10, via uv)
+#   spimdisasm      disassembler that turns the disc's code into asm/ on the first build (pinned, in a venv)
 #   gdb-mips        cross gdb for mipsel-none-elf, for APE_DEBUG=1 source debugging
 #   win32emu        runs 32-bit Windows console tools on Unicorn (tools/win32emu/win32emu.py)
 #   psyq-orig/4.1   Sony's original PsyQ 4.1 CC1PSX.EXE (24 MINI3 functions are pinned to it),
@@ -21,6 +22,8 @@ BINUTILS_VER=2.42
 MASPSX_COMMIT=42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763
 GDB_VER=12.1
 GMP_VER=6.3.0
+SPIMDISASM_VER=1.42.2
+RABBITIZER_VER=1.16.2
 PSYQ41_SHA1=866836bdfd1752ccbd07405ebaa904fc92ebc0c1
 
 # --- GCC PSX (cc1 + cpp): both versions are selected by audited assignments ---
@@ -67,6 +70,14 @@ if [ ! -x "$HOME/.local/bin/uv" ]; then
     curl -LsSf https://astral.sh/uv/install.sh | sh -s -- -q
 fi
 "$HOME/.local/bin/uv" python install 3.12 -q
+
+# --- spimdisasm (pinned): build.sh's first run disassembles the disc into asm/ with it ---
+if [ ! -x spimdisasm-venv/bin/singleFileDisasm ]; then
+    echo "== installing spimdisasm $SPIMDISASM_VER =="
+    "$HOME/.local/bin/uv" venv -q --python 3.12 spimdisasm-venv
+    "$HOME/.local/bin/uv" pip install -q --python spimdisasm-venv/bin/python \
+        "spimdisasm==$SPIMDISASM_VER" "rabbitizer==$RABBITIZER_VER"
+fi
 
 # --- win32emu + the original PsyQ 4.1 compiler (MINI3's pinned functions) ---
 # Sony's CC1PSX.EXE is not ours to ship: it comes from the image decomp.me itself downloads

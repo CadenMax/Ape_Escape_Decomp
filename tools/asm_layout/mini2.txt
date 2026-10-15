@@ -1971,11 +1971,11 @@ b80100933 4
 =36
 |endlabel func_8010A19C
 |
-|nonmatching Boxing_EmptyStub_8010A22C, 0x8
+|nonmatching func_8010A22C, 0x8
 |
-|glabel Boxing_EmptyStub_8010A22C # 36
+|glabel func_8010A22C # 36
 =2
-|endlabel Boxing_EmptyStub_8010A22C
+|endlabel func_8010A22C
 |
 |nonmatching func_8010A234, 0x20
 |

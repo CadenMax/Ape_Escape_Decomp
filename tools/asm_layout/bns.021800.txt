@@ -353,11 +353,11 @@
 =15
 |endlabel func_801380DC
 |
-|nonmatching Briefing_SetCounterLimits_80138118, 0x20
+|nonmatching func_80138118, 0x20
 |
-|glabel Briefing_SetCounterLimits_80138118 # 12
+|glabel func_80138118 # 12
 =8
-|endlabel Briefing_SetCounterLimits_80138118
+|endlabel func_80138118
 |
 |nonmatching func_80138138, 0x238
 |

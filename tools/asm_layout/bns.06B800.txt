@@ -1007,19 +1007,19 @@
 =2
 |endlabel func_801426D4
 |
-|nonmatching Unused_GimmickSetFlag8000_8014277C, 0x48
+|nonmatching func_8014277C, 0x48
 |
-|glabel Unused_GimmickSetFlag8000_8014277C # 84
+|glabel func_8014277C # 84
 =18
-|endlabel Unused_GimmickSetFlag8000_8014277C
+|endlabel func_8014277C
 |
-|nonmatching Unused_GimmickCounter_801427C4, 0x4C
+|nonmatching func_801427C4, 0x4C
 |
-|glabel Unused_GimmickCounter_801427C4 # 85
+|glabel func_801427C4 # 85
 =17
 |  .L80142808:
 =2
-|endlabel Unused_GimmickCounter_801427C4
+|endlabel func_801427C4
 |
 |nonmatching func_80142810, 0x1D0
 |

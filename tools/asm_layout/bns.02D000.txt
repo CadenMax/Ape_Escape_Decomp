@@ -355,11 +355,11 @@
 =7
 |endlabel func_801380D4
 |
-|nonmatching NewGadget_SetCounterLimits_801383B4, 0x20
+|nonmatching func_801383B4, 0x20
 |
-|glabel NewGadget_SetCounterLimits_801383B4 # 12
+|glabel func_801383B4 # 12
 =8
-|endlabel NewGadget_SetCounterLimits_801383B4
+|endlabel func_801383B4
 |
 |nonmatching func_801383D4, 0x90
 |

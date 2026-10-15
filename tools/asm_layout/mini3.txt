@@ -1814,13 +1814,13 @@ b80100C57 4
 |endlabel func_8010754C
 |
 |/* Handwritten function: crt0 entry point (overlay initial PC) */
-|nonmatching Crt0_Start_801075F4, 0x34
+|nonmatching func_801075F4, 0x34
 |
-|glabel Crt0_Start_801075F4
+|glabel func_801075F4
 =4
 |  .L80107604:
 =9
-|endlabel Crt0_Start_801075F4
+|endlabel func_801075F4
 |
 |nonmatching func_80107628, 0x8
 |

@@ -98,9 +98,9 @@
 |endlabel func_801368A4
 |
 |/* Handwritten function */
-|nonmatching Boot_CheckLibCrypt_80136920, 0x130
+|nonmatching func_80136920, 0x130
 |
-|glabel Boot_CheckLibCrypt_80136920 # 6
+|glabel func_80136920 # 6
 =7
 |  .L8013693C:
 =20
@@ -116,7 +116,7 @@
 =6
 |  .L80136A40:
 =4
-|endlabel Boot_CheckLibCrypt_80136920
+|endlabel func_80136920
 |
 |nonmatching func_80136A50, 0xE4
 |
@@ -316,9 +316,9 @@ b8013842B 4
 |enddlabel T_801384B0
 |
 |/* Handwritten function */
-|nonmatching Boot_ReadLibCryptKey_80138520, 0x298
+|nonmatching func_80138520, 0x298
 |
-|glabel Boot_ReadLibCryptKey_80138520 # 16
+|glabel func_80138520 # 16
 =9
 |  .L80138544:
 =9
@@ -348,5 +348,5 @@ b8013842B 4
 =16
 |  .L801387B0:
 =2
-|endlabel Boot_ReadLibCryptKey_80138520
+|endlabel func_80138520
 |

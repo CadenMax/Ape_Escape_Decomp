@@ -571,11 +571,11 @@
 =5
 |endlabel func_8013FC44
 |
-|nonmatching Unused_EmptyStub_8013FC90, 0x8
+|nonmatching func_8013FC90, 0x8
 |
-|glabel Unused_EmptyStub_8013FC90 # 52
+|glabel func_8013FC90 # 52
 =2
-|endlabel Unused_EmptyStub_8013FC90
+|endlabel func_8013FC90
 |
 |nonmatching func_8013FC98, 0x2EC
 |

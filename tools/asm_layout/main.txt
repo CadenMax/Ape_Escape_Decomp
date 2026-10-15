@@ -480,11 +480,11 @@
 =4
 |endlabel func_8001231C
 |
-|nonmatching Unused_ReturnZero_80012358, 0x8
+|nonmatching func_80012358, 0x8
 |
-|glabel Unused_ReturnZero_80012358
+|glabel func_80012358
 =2
-|endlabel Unused_ReturnZero_80012358
+|endlabel func_80012358
 |
 |nonmatching func_80012360, 0x20C
 |
@@ -941,13 +941,13 @@
 =2
 |endlabel func_800140D8
 |
-|nonmatching Unused_CompareToPlusMinus_80014140, 0x20
+|nonmatching func_80014140, 0x20
 |
-|glabel Unused_CompareToPlusMinus_80014140
+|glabel func_80014140
 =6
 |  .L80014158:
 =2
-|endlabel Unused_CompareToPlusMinus_80014140
+|endlabel func_80014140
 |
 |nonmatching func_80014160, 0x2C
 |
@@ -2943,9 +2943,9 @@
 =7
 |endlabel func_8001F974
 |
-|nonmatching Gadget_SmoothAndProjectHeldPts_8001FBB8, 0x478
+|nonmatching func_8001FBB8, 0x478
 |
-|glabel Gadget_SmoothAndProjectHeldPts_8001FBB8
+|glabel func_8001FBB8
 =43
 |  .L8001FC64:
 =26
@@ -2957,7 +2957,7 @@
 =49
 |  .L8001FFB4:
 =31
-|endlabel Gadget_SmoothAndProjectHeldPts_8001FBB8
+|endlabel func_8001FBB8
 |
 |nonmatching func_80020030, 0x1FC
 |
@@ -9516,11 +9516,11 @@
 =8
 |endlabel func_80039404
 |
-|nonmatching Monkey_GetBankAAndAnim25Range_80039550, 0x5C
+|nonmatching func_80039550, 0x5C
 |
-|glabel Monkey_GetBankAAndAnim25Range_80039550
+|glabel func_80039550
 =23
-|endlabel Monkey_GetBankAAndAnim25Range_80039550
+|endlabel func_80039550
 |
 |nonmatching func_800395AC, 0x5A4
 |
@@ -9694,11 +9694,11 @@
 =9
 |endlabel func_80039EF4
 |
-|nonmatching Monkeys_ReturnZero_8003A354, 0x8
+|nonmatching func_8003A354, 0x8
 |
-|glabel Monkeys_ReturnZero_8003A354
+|glabel func_8003A354
 =2
-|endlabel Monkeys_ReturnZero_8003A354
+|endlabel func_8003A354
 |
 |nonmatching func_8003A35C, 0xD8
 |
@@ -11761,11 +11761,11 @@
 =4
 |endlabel func_8004690C
 |
-|nonmatching Camera_EmptyStub_80046990, 0x8
+|nonmatching func_80046990, 0x8
 |
-|glabel Camera_EmptyStub_80046990
+|glabel func_80046990
 =2
-|endlabel Camera_EmptyStub_80046990
+|endlabel func_80046990
 |
 |nonmatching func_80046998, 0x18
 |
@@ -13853,11 +13853,11 @@
 =7
 |endlabel func_800509EC
 |
-|nonmatching Room_EmptyStub_80050B1C, 0x8
+|nonmatching func_80050B1C, 0x8
 |
-|glabel Room_EmptyStub_80050B1C
+|glabel func_80050B1C
 =2
-|endlabel Room_EmptyStub_80050B1C
+|endlabel func_80050B1C
 |
 |nonmatching func_80050B24, 0x130
 |
@@ -14368,11 +14368,11 @@
 =3
 |endlabel func_80052D0C
 |
-|nonmatching Unused_SetZakoCtl13_80052D18, 0xC
+|nonmatching func_80052D18, 0xC
 |
-|glabel Unused_SetZakoCtl13_80052D18
+|glabel func_80052D18
 =3
-|endlabel Unused_SetZakoCtl13_80052D18
+|endlabel func_80052D18
 |
 |nonmatching func_80052D24, 0x68
 |
@@ -15747,11 +15747,11 @@
 =4
 |endlabel func_80057FF0
 |
-|nonmatching Zako_EmptyStub_80058154, 0x8
+|nonmatching func_80058154, 0x8
 |
-|glabel Zako_EmptyStub_80058154
+|glabel func_80058154
 =2
-|endlabel Zako_EmptyStub_80058154
+|endlabel func_80058154
 |
 |nonmatching func_8005815C, 0xE4
 |
@@ -16541,11 +16541,11 @@
 =13
 |endlabel func_8005BF90
 |
-|nonmatching Unused_CallEmptyStub_8005C9AC, 0x28
+|nonmatching func_8005C9AC, 0x28
 |
-|glabel Unused_CallEmptyStub_8005C9AC
+|glabel func_8005C9AC
 =10
-|endlabel Unused_CallEmptyStub_8005C9AC
+|endlabel func_8005C9AC
 |
 |nonmatching func_8005C9D4, 0x60
 |
@@ -16608,11 +16608,11 @@
 =43
 |endlabel func_8005CD70
 |
-|nonmatching Unused_ReturnZero_8005CE1C, 0x8
+|nonmatching func_8005CE1C, 0x8
 |
-|glabel Unused_ReturnZero_8005CE1C
+|glabel func_8005CE1C
 =2
-|endlabel Unused_ReturnZero_8005CE1C
+|endlabel func_8005CE1C
 |
 |nonmatching func_8005CE24, 0xBC
 |
@@ -16842,18 +16842,18 @@
 =37
 |endlabel func_8005DF78
 |
-|nonmatching Unused_GetGame8104_8005E00C, 0x1C
+|nonmatching func_8005E00C, 0x1C
 |
-|glabel Unused_GetGame8104_8005E00C
+|glabel func_8005E00C
 =7
-|endlabel Unused_GetGame8104_8005E00C
+|endlabel func_8005E00C
 =2
 |
-|nonmatching EmptyStub_8005E030, 0x8
+|nonmatching func_8005E030, 0x8
 |
-|glabel EmptyStub_8005E030
+|glabel func_8005E030
 =2
-|endlabel EmptyStub_8005E030
+|endlabel func_8005E030
 |
 |nonmatching func_8005E038, 0xDC
 |
@@ -18237,9 +18237,9 @@
 =2
 |endlabel func_80065344
 |
-|nonmatching PlayerCond_GroundWithin3VelSteps_80065378, 0xA8
+|nonmatching func_80065378, 0xA8
 |
-|glabel PlayerCond_GroundWithin3VelSteps_80065378
+|glabel func_80065378
 =15
 |  .L800653B4:
 =12
@@ -18249,7 +18249,7 @@
 =1
 |  .L8006540C:
 =5
-|endlabel PlayerCond_GroundWithin3VelSteps_80065378
+|endlabel func_80065378
 |
 |nonmatching func_80065420, 0x7C
 |
@@ -20926,11 +20926,11 @@
 =5
 |endlabel func_80072D88
 |
-|nonmatching Collision_ReturnZero_80072E24, 0x8
+|nonmatching func_80072E24, 0x8
 |
-|glabel Collision_ReturnZero_80072E24
+|glabel func_80072E24
 =2
-|endlabel Collision_ReturnZero_80072E24
+|endlabel func_80072E24
 |
 |nonmatching func_80072E2C, 0x280
 |
@@ -21052,9 +21052,9 @@
 =12
 |endlabel func_800734B0
 |
-|nonmatching Collision_TopInOrSpansHeight_80073A5C, 0xA4
+|nonmatching func_80073A5C, 0xA4
 |
-|glabel Collision_TopInOrSpansHeight_80073A5C
+|glabel func_80073A5C
 =23
 |  .L80073AB8:
 =15
@@ -21062,7 +21062,7 @@
 =1
 |  .L80073AF8:
 =2
-|endlabel Collision_TopInOrSpansHeight_80073A5C
+|endlabel func_80073A5C
 |
 |nonmatching func_80073B00, 0xC4
 |
@@ -23626,11 +23626,11 @@
 =2
 |endlabel func_800822C4
 |
-|nonmatching SetUnreadGlobal_80082310, 0xC
+|nonmatching func_80082310, 0xC
 |
-|glabel SetUnreadGlobal_80082310
+|glabel func_80082310
 =3
-|endlabel SetUnreadGlobal_80082310
+|endlabel func_80082310
 |
 |nonmatching func_8008231C, 0x110
 |
@@ -24081,11 +24081,11 @@
 =12
 |endlabel func_800848BC
 |
-|nonmatching Room_EmptyStub_80084980, 0x8
+|nonmatching func_80084980, 0x8
 |
-|glabel Room_EmptyStub_80084980
+|glabel func_80084980
 =2
-|endlabel Room_EmptyStub_80084980
+|endlabel func_80084980
 =2
 |
 |nonmatching func_80084990, 0x44
@@ -24583,11 +24583,11 @@
 =20
 |endlabel func_80086944
 |
-|nonmatching Unused_ReturnZero_80086D7C, 0x8
+|nonmatching func_80086D7C, 0x8
 |
-|glabel Unused_ReturnZero_80086D7C
+|glabel func_80086D7C
 =2
-|endlabel Unused_ReturnZero_80086D7C
+|endlabel func_80086D7C
 |
 |nonmatching func_80086D84, 0x254
 |
@@ -25753,11 +25753,11 @@
 |endlabel func_8008BF2C
 =2
 |
-|nonmatching Mem_GetBufBelowBumpPtrVar_8008C0E0, 0x1C
+|nonmatching func_8008C0E0, 0x1C
 |
-|glabel Mem_GetBufBelowBumpPtrVar_8008C0E0
+|glabel func_8008C0E0
 =7
-|endlabel Mem_GetBufBelowBumpPtrVar_8008C0E0
+|endlabel func_8008C0E0
 |
 |nonmatching func_8008C0FC, 0x3C
 |
@@ -28270,11 +28270,11 @@
 =4
 |endlabel func_80097700
 |
-|nonmatching Unused_GetTableB38D0_80097710, 0x1C
+|nonmatching func_80097710, 0x1C
 |
-|glabel Unused_GetTableB38D0_80097710
+|glabel func_80097710
 =7
-|endlabel Unused_GetTableB38D0_80097710
+|endlabel func_80097710
 |
 |nonmatching func_8009772C, 0x1C
 |
@@ -28510,11 +28510,11 @@
 =5
 |endlabel func_8009824C
 |
-|nonmatching Collision_ReturnZero_80098400, 0x8
+|nonmatching func_80098400, 0x8
 |
-|glabel Collision_ReturnZero_80098400
+|glabel func_80098400
 =2
-|endlabel Collision_ReturnZero_80098400
+|endlabel func_80098400
 =2
 |
 |nonmatching func_80098410, 0x68
@@ -30633,13 +30633,13 @@
 =1
 |
 |/* Handwritten function: crt0 entry point (EXE initial PC) */
-|nonmatching Crt0_Start_800A3740, 0x40
+|nonmatching func_800A3740, 0x40
 |
-|glabel Crt0_Start_800A3740
+|glabel func_800A3740
 =4
 |  .L800A3750:
 =12
-|endlabel Crt0_Start_800A3740
+|endlabel func_800A3740
 |
 |nonmatching func_800A3780, 0x14
 |

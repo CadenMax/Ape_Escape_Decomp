@@ -133,7 +133,7 @@ bash tools/setup_toolchain.sh
 ```
 
 It installs the period-accurate PlayStation GCC compilers (2.8.1 and 2.7.2), a
-MIPS assembler and linker, `maspsx`, and a MIPS `gdb` for debugging. It also
+MIPS assembler and linker, `maspsx`, `spimdisasm` (which turns your disc's code into the `asm/` files on the first build), and a MIPS `gdb` for debugging. It also
 fetches Sony's original Psy-Q 4.1 compiler (`CC1PSX.EXE`), which 24 MINI3
 functions need, from the public compiler image that [decomp.me](https://decomp.me)
 uses, checks it by SHA-1, and sets up `win32emu`, the small x86 emulator in
