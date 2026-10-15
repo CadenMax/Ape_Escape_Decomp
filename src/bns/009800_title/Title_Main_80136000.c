@@ -58,7 +58,8 @@ extern void Load_StartTable_80011104(s32, u16);
 //   -6  LOAD GAME   -> mode 0xE  (memory card screen, bns.00E000) (*)
 //   -3  NEW GAME    -> mode 0x1A (opening cutscene, bns.000000), fades to white (*)
 //   -9  idle for 0x709 loop passes (each is 2 VSyncs) -> mode 0x24 with the next
-//       of 5 rooms 0x63..0x67 (the attract demo, unverified)
+//       of 5 rooms 0x63..0x67 (the attract demo: a level plays itself under a
+//       'DEMO' label, seen in PCSX-Redux, in-game tests round 14)
 //   -4/-5/-8/-10 -> modes 6 / 5 (Sound Test) / 0x1B / 0x22, reachable only from
 //       sub-states nothing in this module sets (debug leftovers).
 //   -1/-2 -> modes 0xD / 0xB are never returned: Title_Update returns -1 only

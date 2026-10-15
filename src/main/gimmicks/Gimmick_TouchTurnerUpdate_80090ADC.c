@@ -24,8 +24,8 @@ extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 // turn back to 0. Was TouchWheel. In game (room 0x2A, in-game check 2026-10-08) what moves as turn rises is a tall
 // wooden structure that tips from upright to flat; the round spoked object beside it does not move. A help letter speaks
 // of a "round handle that looks like a big cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC /
-// 0x2BF71D); that it is room 0x2A's letter (message 72) is unverified. Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
-// the in-game run). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are from room data (unverified).
+// 0x2BF71D); it is room 0x2A's letter, message 72 (seen in PCSX-Redux, in-game tests round 14). Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
+// the in-game run). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are the room data's (entry 0: object 47, models 66-69; entry 1: object 48, models 62-65), updated every frame; touching object 47 turns only its own device (seen in PCSX-Redux, in-game tests round 14).
 s32 Gimmick_TouchTurnerUpdate_80090ADC(Struct90ADC *e) {
     SVECTOR rot;
     RoomObj *obj;

@@ -54,7 +54,7 @@ extern s16 D_801403D6_replayLength;
 extern s16 D_801403E2_raceFrame;
 // Input replay: during a race (raceFlags 0x40, not split screen 0x400 or time trial 0x80) each update appends the stick sample to
 // the buffer (up to 0x2C00 samples) and both count up together; under 0x10 (the replay, which
-// shows "REPLAY", unverified) the samples are read back while replayFrame < replayLength.
+// blinks "REPLAY" at the top-left, 16 frames on / 16 off, seen in PCSX-Redux, in-game tests round 14) the samples are read back while replayFrame < replayLength.
 extern s16 D_801403E4_replayFrame;
 extern u16 D_801403F0_leftStickX[2];
 extern u16 D_801403F4_leftStickY[2];

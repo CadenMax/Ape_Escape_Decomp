@@ -25,7 +25,8 @@ extern EntryB D_80138A00_eraTable[];
 // first room (CLEAR_STATUS_*, include/game.h: 1 cleared, 2 every monkey caught). LevelSelect_Main
 // draws a badge above the level for 1 (texture v 0..0xF) and, blinking every 15 frames, for 2
 // (v 0x10..0x1F); for the cursor level at 2 it also alternates two bottom-left sprites, one with
-// the best time and rank icon. Badge text "All Clear" seen in PCSX-Redux (unverified).
+// the best time and rank icon. The badge is a steady 'Clear' for 1 and a blinking 'All Clear' for 2
+// (seen in PCSX-Redux, in-game tests round 14).
 // Declared void, but Save_LevelStatus's v0 passes through and LevelSelect_Main reads it.
 void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
     Save_LevelStatus_80096660(Room_Level_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraLevels[era].pairs[level].firstRoom]));

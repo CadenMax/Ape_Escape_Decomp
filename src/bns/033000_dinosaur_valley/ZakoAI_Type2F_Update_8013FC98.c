@@ -20,7 +20,7 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type2F_PlaySENearSpike_8013FC44(Zako *, s32);
 
-// Type 0x2F is an endless projectile. It is launched upward from near home, lands with emitters, effect 0xCA and SE 0x94/0x43 (played only near Spike), and relaunches at once from a random point around home (the 30-frame countdown only skips the landing test). main's ZakoAI_Type2F_80054C7C calls this address for levels 3 and 33; which module level 33 loads is unverified.
+// Type 0x2F is an endless projectile. It is launched upward from near home, lands with emitters, effect 0xCA and SE 0x94/0x43 (played only near Spike), and relaunches at once from a random point around home (the 30-frame countdown only skips the landing test). main's ZakoAI_Type2F_80054C7C calls this address for levels 3 and 33; level 33 (attract demo 0, room 0x63) loads this module, bns.033000, and calls it (seen in PCSX-Redux, in-game tests round 14).
 void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
     SVECTOR pos;
     s32 groundY;

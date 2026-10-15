@@ -35,7 +35,7 @@ s32 Breakable_Update_800914CC(Arg *e) {
         // unk8[0] = 1: only contact codes with (& 0xFF00) == 0x800 count. Attack words 0x8xx in C include the
         // Magic Punch's 0x836 (MagicPunch_Update_8007A574, also PlayerShot_Spawn_80085324 case 5) and the zako crash sphere
         // 0x800 (Zako_AddHitSphereAttack800_8005838C). Room 0x5F's help text reads "Walls that look strange may be breakable
-        // with the Magic Punch" (PAL .bin 0x2B1B23); that its three Breakables all have unk8[0] = 1 is unverified.
+        // with the Magic Punch" (PAL .bin 0x2B1B23), and its three Breakables all have unk8[0] = 1 (seen in PCSX-Redux, in-game tests round 14).
         if (e->unk8[0] == 1 && (hit & 0xFF00) != 0x800) {
             return 0;
         }

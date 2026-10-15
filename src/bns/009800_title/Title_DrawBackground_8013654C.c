@@ -29,7 +29,7 @@ extern void RoomModel_Draw_80017F1C(u32 *, u8 *, u8 *, s32);
 
 // Scrolling ground: a 16x16 grid of the ground model in the y=0 plane, every
 // tile's z moved by 0x40 per frame (wrapping at 0x400), plus one 384x128 sprite
-// (the sky, unverified) at the back of the ordering table whose y follows the
+// (the sky: the blue, cloudy band above the horizon, seen in PCSX-Redux, in-game tests round 14) at the back of the ordering table whose y follows the
 // view matrix and whose u scrolls with the frame counter.
 void Title_DrawBackground_8013654C(void) {
     SVECTOR *v;

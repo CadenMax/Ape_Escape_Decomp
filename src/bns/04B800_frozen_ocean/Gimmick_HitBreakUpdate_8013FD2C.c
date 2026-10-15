@@ -28,7 +28,7 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 // Breaking it winds down the linked Gimmick_SpinBar entry (gimmickEntries[targetEntry].unkA is the bar's speed) over 90 frames.
 // In room 0x1D this entry (4) has targetEntry = 5, the SpinBar entry; there the machine's panels tumble apart and the
 // bar's speed drops 10 -> 5 -> 4 -> 3 (seen in the running game). A letter's text at PAL .bin 0x2A7508 / 0x2A753D reads
-// "this machine is moving the Propeller", "destroy this hazardous thing" (that it is room 0x1D's letter, message 30, is unverified).
+// "this machine is moving the Propeller", "destroy this hazardous thing"; it is room 0x1D's letter, message 30 (seen in PCSX-Redux, in-game tests round 14).
 s32 Gimmick_HitBreakUpdate_8013FD2C(Ctrl *c) {
     RoomObj *obj;
     RoomObj *o2;

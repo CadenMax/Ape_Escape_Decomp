@@ -241,8 +241,8 @@ draw:
             D_800EC410_game.selEra = D_80139BA4_selEra;
             D_800EC410_game.selLevel = D_80139BAC_selLevel;
             // kind 1 -> -4 (mode 0xA, the briefing; seen in the running game for Circle,
-            // ledger LevelSelect_EntryKind), kind 3 -> -8 (mode 0x12, Time Attack); the
-            // briefing texts and the bns.021800 load for both are unverified
+            // ledger LevelSelect_EntryKind), kind 3 -> -8 (mode 0x12, the Time Attack
+            // briefing); both load bns.021800 (seen in PCSX-Redux, in-game tests round 14)
             if (r == 0) {
                 return -3;
             }

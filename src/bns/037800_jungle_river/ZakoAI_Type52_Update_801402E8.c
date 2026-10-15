@@ -25,9 +25,10 @@ extern void ZakoAI_Type52_ReturnToStart_80140150(Zako *);
 // winds up (state 4), then calls Zap (D_801431B0_type52Bolts, 12 x 0x14) each frame he stays in range, stopping 0x1E frames after
 // its hit sphere connects; it returns to path point 0 when he leaves its search area. Seen in the running game: Zap draws
 // blue-white lightning bolts from it to Spike and hurts him (ledger rows ZakoAI_Type52_Zap / DrawBolts). Message 22 (PAL .bin
-// 0x2A2B6A / 0x2A2BAD) warns of a strange fish in the river that shocks Spike if he is swimming; that this is room 0x08's letter
-// and that type 0x52 is the only zapping type in room 0x08's .ZED (52 8A 11 32 32 32; 0x8A is a generator entry:
-// zakoHandlers[0x8A] = Zako_Generator1_8005795C) is unverified.
+// 0x2A2B6A / 0x2A2BAD) warns of a strange fish in the river that shocks Spike if he is swimming; it is room 0x08's letter,
+// and type 0x52 is that fish: it zaps and hurts Spike while he swims, but its zaps do not hurt him in the boat (the code
+// has no swim test; the boat state stops the damage) (seen in PCSX-Redux, in-game tests round 14). Room 0x08's .ZED: 52 8A 11 32 32 32 (0x8A is a generator
+// entry: zakoHandlers[0x8A] = Zako_Generator1_8005795C).
 void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     SVECTOR v;
 

@@ -14,7 +14,7 @@ typedef struct EntA {
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 unk14;                          // start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running) (where the value comes from is unverified)
+    s16 unk14;                          // start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running); Gimmicks_RestoreStates_8005AF6C writes it from the saved state (1 if the chain was in state 3 when Spike left) (seen in PCSX-Redux, in-game tests round 14)
     s16 unk16;
 } EntA;
 

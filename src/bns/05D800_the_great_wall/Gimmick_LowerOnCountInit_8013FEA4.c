@@ -12,7 +12,7 @@ typedef struct {
     short threshold;                    // count that starts the lowering
     unsigned char padE[4];
     short field12;
-    short field14;                      // non-zero starts it in state 2 (already lowered); Gimmick_SaveState_8005B150 writes a saved state into unk14 for types 10, 39, 41, 42, 45-48, but this entry's type comes from room data (unverified)
+    short field14;                      // non-zero starts it in state 2 (already lowered); room 0x2C's entry 3 is type 10, so Gimmick_SaveState_8005B150 saves it on exit and Gimmicks_RestoreStates_8005AF6C writes 1 here on re-entry before this init (seen in PCSX-Redux, in-game tests round 14)
     short field16;
 } Task;
 

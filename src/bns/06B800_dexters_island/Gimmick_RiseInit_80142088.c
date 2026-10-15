@@ -14,7 +14,7 @@ typedef struct Actor {
     s16 unkE;
     s16 unk10;
     s16 unk12;
-    s16 startState;                     // 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). Gimmick_SaveState keeps the saved state at this offset (0x14) for some types; whether this value comes from a save is unverified
+    s16 startState;                     // 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). on room re-entry Gimmicks_RestoreStates_8005AF6C writes the room's saved state here, so a risen entry stays risen (seen in PCSX-Redux, in-game tests round 14)
 } Actor;
 
 extern Game D_800EC410_game;

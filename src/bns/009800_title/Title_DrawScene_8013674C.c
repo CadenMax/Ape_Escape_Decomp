@@ -59,7 +59,8 @@ extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Title_DrawBackground_8013654C(void);
 
 // Sways the camera, then animates and draws the title's two characters at
-// z 0x200 and -0x200 (Spike with his net and a monkey, unverified), each with
+// z 0x200 and -0x200 (Spike with his net, and a monkey in a red siren helmet;
+// seen in PCSX-Redux, in-game tests round 14), each with
 // an attached rigid model and a shadow, a glow near the second one's pose
 // matrix 6, and the background.
 void Title_DrawScene_8013674C(void) {

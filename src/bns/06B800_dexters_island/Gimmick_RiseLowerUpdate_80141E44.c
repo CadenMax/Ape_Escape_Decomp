@@ -8,7 +8,7 @@ extern RoomModel *D_800B4E24_roomModels;
 
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
-// Gimmick_Signal cmds 12 and 13 move an entry from state 4 to 5; Type 0x71 sends (13, 0, 0) and Type 0x2C (12, 2, 0). This handler starts in state 4 and rises in state 5, but which handlers gimmick entries 0 and 2 belong to in each room (and so whether either signal reaches this one) is unverified.
+// Gimmick_Signal cmds 12 and 13 move an entry from state 4 to 5; Type 0x71 sends (13, 0, 0) and Type 0x2C (12, 2, 0). Neither reaches this handler: in room 0x1C entry 2 is Gimmick_Rise, in 0x1B the signal leaves entry 0 alone, and room 0x1A (RiseLower) has no sender (seen in PCSX-Redux, in-game tests round 14).
 s32 Gimmick_RiseLowerUpdate_80141E44(SpawnEntry *e) {
     RoomObj *obj;
     s16 val;

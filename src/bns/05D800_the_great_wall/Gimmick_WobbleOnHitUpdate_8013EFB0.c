@@ -13,7 +13,7 @@ extern void Zako_TriggerGenerator_80052D0C(s32);
 extern s32 rsin(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 
-// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this module's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its emerge animation, 0x45 after its path); which types the generator spawns here comes from room data (unverified).
+// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this module's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its emerge animation, 0x45 after its path); in room 0x29 (generator mode 3) the hit triggers Zako_Generator3, which spawns type 0x3D in pairs (seen in PCSX-Redux, in-game tests round 14).
 s32 Gimmick_WobbleOnHitUpdate_8013EFB0(SpawnEntry *se) {
     MATRIX mtx;
     SVECTOR rot;

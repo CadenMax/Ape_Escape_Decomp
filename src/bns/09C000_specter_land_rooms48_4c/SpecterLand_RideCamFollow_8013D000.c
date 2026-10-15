@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     s16 unk0;
-    s16 unk2;                           // RoomObj.unk34 of the ride (RideGetNode returns &unk32); half of it is added to the eye target y. In this module only SpecterLand_RideInit_8013FC00 writes it (0); main's link code (RoomObj_LinkTrigger_8008BA60) can write unk34 of any room object, so whether it stays 0 is unverified
+    s16 unk2;                           // RoomObj.unk34 of the ride (RideGetNode returns &unk32); half of it is added to the eye target y. In this module only SpecterLand_RideInit_8013FC00 writes it (0), and it stays 0 over full rides in rooms 0x49 and 0x4A (no RoomObj_LinkTrigger_8008BA60 call) (seen in PCSX-Redux, in-game tests round 14)
 } Obj2;
 
 typedef struct {

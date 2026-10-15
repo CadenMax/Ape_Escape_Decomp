@@ -54,8 +54,8 @@ extern Spawn *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, Spawn *, s32);
 
 // In room 0x1D this is entry 5, which the HitBreak machine (entry 4, targetEntry = 5) winds down when broken
-// (in-game record, verified.tsv 8013FD2C); that it is the "Propeller" of the letter text at PAL .bin 0x2A7508 is
-// unverified. Its bar hits Spike through Collision_Set(6, ...).
+// (in-game record, verified.tsv 8013FD2C); it is the "Propeller" of the letter text at PAL .bin 0x2A7508, a long
+// blade on a hub around the column that slows and breaks apart once the machine breaks (seen in PCSX-Redux, in-game tests round 14). Its bar hits Spike through Collision_Set(6, ...).
 s32 Gimmick_SpinBarUpdate_80140484(Ctrl *c) {
     SVECTOR v;
     VECTOR w;

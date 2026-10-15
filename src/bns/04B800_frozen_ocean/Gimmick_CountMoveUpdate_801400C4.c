@@ -15,7 +15,7 @@ typedef struct Ctrl {
     s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
     s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
     s16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Gimmick_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here (which entry room 0x1D links is unverified)
+    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Gimmick_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in PCSX-Redux, in-game tests round 14)
 } Ctrl;
 
 extern Game D_800EC410_game;

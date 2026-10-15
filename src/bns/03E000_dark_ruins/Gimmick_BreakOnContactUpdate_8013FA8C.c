@@ -21,7 +21,7 @@ extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 
 // Breaks two room objects once room object roomObj2 comes within roomObj's x/z half-sizes and sizeY + 0x80 in y (state 1, camera shake, pad vibration; both get flags 0x8000, their models hidden and Effect_Break).
 // Seen in the running game in room 0x0B: the block with the green hand print and the floor panel it sits in burst apart
-// and leave a hole (experiments/runtime/verify/wq4-2026-10-09/S5-verdicts.tsv; ledger bns.03E000 8013FA8C). That the block gets there by Gimmick_ToppleUpdate_8013F6FC is unverified.
+// and leave a hole (experiments/runtime/verify/wq4-2026-10-09/S5-verdicts.tsv; ledger bns.03E000 8013FA8C). It gets there by falling off the walkway's end after Spike pushes it: Gimmick_ToppleUpdate_8013F6FC tips it over the edge first, but with Topple stubbed the pushed block still slides off upright, falls onto the panel and breaks it (seen in PCSX-Redux, in-game tests round 14).
 s32 Gimmick_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s16 idx;
     RoomObj *a;

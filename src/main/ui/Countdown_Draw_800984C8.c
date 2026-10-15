@@ -2,7 +2,7 @@
 #include "game.h"
 
 typedef struct Fade {
-    u8 state;                           // 0 = hidden, 5 = closing (8 frames: fades, flattening while it widens), else showing: the digit from Countdown_SetDigit, or 1 (SetDigit's wide 0x9F cell after the digits, or the coin; that the wide cell reads GO is unverified)
+    u8 state;                           // 0 = hidden, 5 = closing (8 frames: fades, flattening while it widens), else showing: the digit from Countdown_SetDigit, or 1 (SetDigit's wide 0x9F cell after the digits, which reads "START!" when the countdown reaches 0 (seen in PCSX-Redux, in-game tests round 14), or the coin)
     u8 timer;                           // frames left in the current state; 0x10 for a digit, 0x18 for the coin, 8 when closing
     s16 extraSize;                      // size term: 0xFA at start, halved each frame and per copy; showing: added to the quad w/h; closing (state 5): reset to 0xFF and width = (0xFF - it) * 2 + 0x100
     u8 u;                               // texture u of the image

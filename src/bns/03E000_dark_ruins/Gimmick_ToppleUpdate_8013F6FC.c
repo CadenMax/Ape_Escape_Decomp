@@ -7,9 +7,9 @@ extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
 
 // Tips its room object over by 90 degrees (unk6 += 0x80 per frame to 0x400) once unk34 / unk36 (a kind-1 box's
 // last x / z move) become non-zero, and re-lays the collision box on its side. It always tips in direction 7 (it sets
-// unk8 = 7 when it starts; cases 2, 3 and 6 are reached only if something else writes unk8). That it is the pushable
+// unk8 = 7 when it starts; cases 2, 3 and 6 are reached only if something else writes unk8). It is the pushable
 // block of room 0x0B's letter (message 79, PAL .bin 0x2C3735 / 0x2C3777, "Try pushing a block that looks out of
-// place") is unverified: in room 0x0B its box (object 0x50) is kind 1, 0x100 x 0x200 x 0x100, and the BreakOnContact
+// place"): Spike pushing the green hand-print block starts it and it tips the block over (seen in PCSX-Redux, in-game tests round 14). In room 0x0B its box (object 0x50) is kind 1, 0x100 x 0x200 x 0x100, and the BreakOnContact
 // entry (box 0x3C, unkA = 0x50) breaks when that object enters its box.
 s32 Gimmick_ToppleUpdate_8013F6FC(SpawnEntry *g) {
     RoomObj *e;

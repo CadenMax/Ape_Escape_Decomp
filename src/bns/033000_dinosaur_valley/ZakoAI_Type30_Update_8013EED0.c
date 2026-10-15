@@ -19,9 +19,10 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 
 // The rider: copies its mount's (type 0x01, zako[parent]) pose and plays the mount's anim + 4; when it sees Spike
 // (tested on the mount's animFrame 0) it spawns a type 0x4F bomb at its hand (SE 0x53); it is killed (not knocked off)
-// when the mount's life reaches 0. The help text (PAL .bin 0x2C24F4) puts a monkey on the Triceratops's back; whether
-// this rider is that monkey, or the catchable monkey is a separate Monkey released through Type01's status (it sets
-// 1 / 2), is unverified, as are room 0x05's letter (message 77) and .ZED (types 0x01, 0x30 and three 0x4F).
+// when the mount's life reaches 0. The help text (PAL .bin 0x2C24F4) puts a monkey on the Triceratops's back; this
+// rider is a zako, not that catchable monkey: in room 0x05 the Monkey slot does not move with the Triceratops
+// (seen in PCSX-Redux, in-game tests round 14). Room 0x05's letter (message 77) and .ZED (types 0x01, 0x30 and
+// three 0x4F) are unverified.
 void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     Zako *other;
 

@@ -16,7 +16,7 @@ typedef struct Arg {
     s16 roomObj;                        // 0x04 SpawnEntry.roomObj (index into D_800EC410_game.roomObjs)
     s16 angle;                          // model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
     s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;                           // non-zero starts it already turned (state 2, angle 0x400); Gimmick_SaveState_8005B150 writes a saved state into unkA for types 2, 3, 5-7, 9, 12, 13, 23, 24, 32-35, but this entry's type comes from room data (unverified)
+    s16 unkA;                           // non-zero starts it already turned (state 2, angle 0x400); Gimmicks_RestoreStates_8005AF6C writes the saved state into it on re-entry (room 0x2B) (seen in PCSX-Redux, in-game tests round 14)
     u16 boxIds;                         // room objects solid at angle 0 (high byte) and at 0x400 (low byte)
     u16 touchIds1;                      // pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
     u16 touchIds2;                      // pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800

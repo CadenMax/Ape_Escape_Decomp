@@ -11,9 +11,9 @@ typedef struct {
 
 extern Game D_800EC410_game;
 
-// Animated 16x16 icon (frame >> 3 picks one of 8 cells) that Hud_Draw and
-// Pause_Run draw next to the stage clock (Hud_DrawTime) in timed stages; that
-// the cells show a clock is unverified.
+// Animated 16x16 alarm-clock icon (frame >> 3 picks one of 8 cells) that
+// Hud_Draw and Pause_Run draw next to the stage clock (Hud_DrawTime) in timed
+// stages (seen in PCSX-Redux, in-game tests round 14).
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     Packet *p = D_800EC410_game.prim;
     u32 *ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
