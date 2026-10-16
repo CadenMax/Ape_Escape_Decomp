@@ -14,7 +14,7 @@ extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void ZakoAI_Type3C_TakeHit_8013E1D0(Zako *);
 
 void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *z, s32 swinging) {
@@ -32,7 +32,7 @@ void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *z, s32 swinging) {
             z->flags.w = z->flags.w & ~1;
             return;
         }
-        Zako_PlayHitFX_80052884(z);
+        Zako_PlayHitEffect_80052884(z);
         z->state = 5;
         z->anim = 6;
         z->animFrame = ((Obj88 *)z->animTable)->start6;

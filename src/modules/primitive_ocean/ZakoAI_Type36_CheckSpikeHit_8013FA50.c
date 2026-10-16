@@ -14,7 +14,7 @@ extern void Zako_TakeDamage_800525C0(Zako *, Unk800721D0 *);
 extern void Zako_SpawnHitEffect_800573C0(Zako *, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type36_Wreck_8013F984(Zako *);
-extern void ZakoAI_Type36_WreckFx_8013F9D4(Zako *);
+extern void ZakoAI_Type36_WreckEffect_8013F9D4(Zako *);
 
 s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
     Unk800721D0 *shape;
@@ -33,7 +33,7 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
         z->animFrame = z->animTable[4];
     } else {
         ZakoAI_Type36_Wreck_8013F984(z);
-        ZakoAI_Type36_WreckFx_8013F9D4(z);
+        ZakoAI_Type36_WreckEffect_8013F9D4(z);
     }
     return 1;
 }

@@ -34,7 +34,7 @@ extern void ZakoAI_Type3F_StartJump_8013EB94(Zako *, s32);
 extern void ZakoAI_Type3F_FirePair_8013EE38(Zako *, s32);
 extern void ZakoAI_Type3F_SideEffectStep_8013ED10(Zako *, s16);
 extern void Obj_ApplyVelocity_80055510(Zako *);
-extern void ZakoAI_Type3F_JetFX_8013E9D8(Zako *);
+extern void ZakoAI_Type3F_JetEffect_8013E9D8(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void ZakoAI_Type3F_StartLoopSE_8013E884(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
@@ -42,14 +42,14 @@ extern void ZakoAI_Type3F_StopLoopSE_8013E8C4(Zako *);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
-extern void ZakoAI_Type3F_LandFX_8013E908(Zako *);
+extern void ZakoAI_Type3F_LandEffect_8013E908(Zako *);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 ZakoAI_Type3F_GrabHitSphere_8013F80C(Zako *);
 extern void ZakoAI_Type3F_DeathBursts_8013F860(Zako *);
 extern void ZakoAI_Type3F_Explode_8013EADC(Zako *);
 extern void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *);
 extern void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *);
-extern void ZakoAI_Type3F_DamageFX_8013F3A4(Zako *);
+extern void ZakoAI_Type3F_DamageEffect_8013F3A4(Zako *);
 extern void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *);
 
 // ZAKO type 0x3F (level 21, rooms 0x3B-0x3E): 20 life, hurt only from behind; dashes (SE 0xA8), grabs Spike (attack 0xB00) and carries him toward home, then throws him and he lands hurt (seen in PCSX-Redux, in-game tests round 4, wq4 S3), jumps on jets (loop SE 0x7065) and stomps (SE 0x95), fires shell pairs; dies in 6 debris pieces.
@@ -229,7 +229,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     case 12:
         if (((Entry *)a->animTable)[a->anim].unk2 - 5 < a->animFrame) {
             Obj_ApplyVelocity_80055510(a);
-            ZakoAI_Type3F_JetFX_8013E9D8(a);
+            ZakoAI_Type3F_JetEffect_8013E9D8(a);
             a->velY += 2;
             Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->posX, D_800EC2A0_player.posZ - a->posZ, 0, a->turnSpeed);
         }
@@ -243,7 +243,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         break;
     case 14:
         Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->posX, D_800EC2A0_player.posZ - a->posZ, 0, a->turnSpeed);
-        ZakoAI_Type3F_JetFX_8013E9D8(a);
+        ZakoAI_Type3F_JetEffect_8013E9D8(a);
         Obj_ApplyVelocity_80055510(a);
         a->velY += 2;
         if (a->velY >= 0) {
@@ -257,7 +257,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     case 13:
         Zako_ClampAnimFrame_800570F4(a, ((Entry *)a->animTable)[a->anim].unk2);
         if (a->countdown != 0) {
-            ZakoAI_Type3F_JetFX_8013E9D8(a);
+            ZakoAI_Type3F_JetEffect_8013E9D8(a);
             if (a->countdown >= 0xB) {
                 Obj_TurnToward_8005687C(a, D_800EC2A0_player.posX - a->posX, D_800EC2A0_player.posZ - a->posZ, 0, a->turnSpeed);
             } else if (a->countdown == 0xA) {
@@ -314,7 +314,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             Obj_PlaySE_80055424(a, 0x95);
             Zako_ShakeCamera_800553EC(a, 0);
             Zako_WalkSnap_80055480(a);
-            ZakoAI_Type3F_LandFX_8013E908(a);
+            ZakoAI_Type3F_LandEffect_8013E908(a);
         }
         break;
     case 8:
@@ -386,7 +386,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     case 15:
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             Obj_ApplyVelocity_80055510(a);
-            ZakoAI_Type3F_JetFX_8013E9D8(a);
+            ZakoAI_Type3F_JetEffect_8013E9D8(a);
             if (a->posY < a->homeY - 0x400) {
                 Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x50);
                 a->state = 0x10;
@@ -436,6 +436,6 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         break;
     }
     ZakoAI_Type3F_AddBodyHitSphere_8013EF34(a);
-    ZakoAI_Type3F_DamageFX_8013F3A4(a);
+    ZakoAI_Type3F_DamageEffect_8013F3A4(a);
     ZakoAI_Type3F_CheckHit_8013F4B4(a);
 }

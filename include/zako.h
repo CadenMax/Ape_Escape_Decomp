@@ -91,7 +91,7 @@ typedef struct Zako {
     u8 kbForce;                 // 0xDB forced knockback mode (nonzero overrides the kind from the hit)
     u8 drops;               // 0xDC drop table index (D_800AF3E0_zakoDropTables)
     u8 unkDD;                   // 0xDD per-type scratch byte: Type38 hop flag (Leap clears, Hop sets 1), Type57 random 0/1 mode, Type6A/6B a flag cleared on a hit, Type09 the current model (0xFF at init, compared with anim)
-    u8 unkDE;                   // 0xDE per-type scratch byte: Type36/42/6B a body hit-sphere cooldown (counts down, reloads 0xA), Type1E/3C the handle returned by TrickCastle_AddFx_8013D54C
+    u8 unkDE;                   // 0xDE per-type scratch byte: Type36/42/6B a body hit-sphere cooldown (counts down, reloads 0xA), Type1E/3C the handle returned by TrickCastle_AddEffect_8013D54C
     u8 orbitStep;               // 0xDF orbit angle step (from speed / areaRadius)
     union {
         u32 w;              // bit 3 initialised, bit 4 active, bits 22-23 rotation mode
@@ -125,7 +125,7 @@ typedef struct Zako {
             u32 kbDone : 1;     // bit 20: knockback motion finished
             u32 b21 : 1;
             u32 rotMode : 2;    // bits 22-23 (1 = rotX/rotZ Euler)
-            u32 b24 : 2;        // bits 24-25, read as a pair (Zako_Defeat_80051F3C, Zako_PlayHitFX_80052884)
+            u32 b24 : 2;        // bits 24-25, read as a pair (Zako_Defeat_80051F3C, Zako_PlayHitEffect_80052884)
             u32 rainbow : 1;    // bit 26: draw with the rainbow colour cycle
             u32 lockOn : 1;     // bit 27: registered as a lock-on target with its collider
             u32 b28 : 1;

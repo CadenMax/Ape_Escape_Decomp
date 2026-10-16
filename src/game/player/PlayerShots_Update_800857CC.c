@@ -40,7 +40,7 @@ typedef struct {
     s16 velY;                           // 0x16 velocity y (+0xC gravity per frame)
     s16 velZ;                           // 0x18 velocity z
     u8 pad1A[2];
-} Fx;
+} PlayerShot;
 
 typedef struct {
     s8 unk0[16504];
@@ -52,7 +52,7 @@ typedef struct {
 
 extern Game D_800EC410_game;
 extern Player D_800EC2A0_player;
-extern Fx D_800BF3C0_playerShots[];
+extern PlayerShot D_800BF3C0_playerShots[];
 extern u8 D_800B2A2C_playerShotModels[];
 extern Model D_800F4CF0_itemModels[];
 extern s32 D_800E7DC0_projVerts[];
@@ -79,7 +79,7 @@ void PlayerShots_Update_800857CC(void) {
     MATRIX m;
     MATRIX m2;
     SVECTOR v;
-    Fx *e;
+    PlayerShot *e;
     s32 i;
     s32 y;
     s16 t;

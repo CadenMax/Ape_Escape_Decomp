@@ -24,7 +24,7 @@ extern void ZakoAI_Type38_UpdateHeight_8013E970(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void ZakoAI_Type38_Hop_8013E7CC(Zako *);
 extern void ZakoAI_Type38_Flee_8013E92C(Zako *);
-extern void ZakoAI_Type38_LandFX_8013E640(Zako *);
+extern void ZakoAI_Type38_LandEffect_8013E640(Zako *);
 extern void ZakoAI_Type38_CheckHit_8013E9B0(Zako *);
 
 void ZakoAI_Type38_Update_8013EA18(Zako *z) {
@@ -94,6 +94,6 @@ void ZakoAI_Type38_Update_8013EA18(Zako *z) {
         }
         break;
     }
-    ZakoAI_Type38_LandFX_8013E640(z);
+    ZakoAI_Type38_LandEffect_8013E640(z);
     ZakoAI_Type38_CheckHit_8013E9B0(z);
 }

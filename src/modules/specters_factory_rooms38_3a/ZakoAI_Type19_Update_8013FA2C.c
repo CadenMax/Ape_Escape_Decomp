@@ -13,7 +13,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type19_StartLoopSE_8013F92C(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_8013F96C(Zako *);
-extern void ZakoAI_Type19_StartColumnFX_8013F9B0(Zako *);
+extern void ZakoAI_Type19_StartColumnEffect_8013F9B0(Zako *);
 
 void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
     s32 state;
@@ -53,7 +53,7 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
             z->animFrame = ((AnimEntry *)z->animTable)[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013F92C(z);
-            ZakoAI_Type19_StartColumnFX_8013F9B0(z);
+            ZakoAI_Type19_StartColumnEffect_8013F9B0(z);
         }
         break;
     case 3:

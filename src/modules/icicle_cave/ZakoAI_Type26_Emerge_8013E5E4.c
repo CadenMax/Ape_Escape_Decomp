@@ -9,7 +9,7 @@ typedef struct SubA {
 
 extern Player D_800EC2A0_player;
 
-extern void ZakoAI_Type26_BurrowFX_8013E528(Zako *);
+extern void ZakoAI_Type26_BurrowEffect_8013E528(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 
 void ZakoAI_Type26_Emerge_8013E5E4(Zako *z) {
@@ -22,6 +22,6 @@ void ZakoAI_Type26_Emerge_8013E5E4(Zako *z) {
     z->velY = 0;
     z->velX = 0;
     z->animFrame = frame;
-    ZakoAI_Type26_BurrowFX_8013E528(z);
+    ZakoAI_Type26_BurrowEffect_8013E528(z);
     Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - (s16)z->posX, D_800EC2A0_player.posZ - (s16)z->posZ, 0, 0x1000);
 }

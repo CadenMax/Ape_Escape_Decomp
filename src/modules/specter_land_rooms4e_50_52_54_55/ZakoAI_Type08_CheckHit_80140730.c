@@ -13,7 +13,7 @@ typedef struct Ent80140730 {
 
 extern Ent80140730 *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 extern void Obj_PlaySE_80055424(Zako *, int);
 
@@ -24,7 +24,7 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
         shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
         if ((z->state != 1) || ((shape->unk24 & 0xFF00) == 0x800)) {
             Zako_TakeHit_80052600(z);
-            Zako_PlayHitFX_80052884(z);
+            Zako_PlayHitEffect_80052884(z);
             return 1;
         }
         Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->x - z->posX), (s16)(z->posY - shape->y), (s16)(shape->z - z->posZ));

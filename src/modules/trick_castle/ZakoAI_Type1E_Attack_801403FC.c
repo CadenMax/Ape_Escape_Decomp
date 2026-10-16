@@ -17,8 +17,8 @@ extern s32 D_80145D38_type1ECharged;
 extern void ZakoAI_Type1E_Zigzag_80140398(s32 arg0, s32 arg1);
 extern void Zako_AddHitSphereNear_80058240(Zako *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 extern void Obj_PlaySE_80055424(Zako *arg0, s32 arg1);
-extern void ZakoAI_Type1E_SlamFX_801400B4(Zako *arg0, s32 arg1);
-extern u8 TrickCastle_AddFx_8013D54C(s32 arg0, s32 arg1, Vec3s *arg2, Vec3s *arg3, s32 arg4);
+extern void ZakoAI_Type1E_SlamEffect_801400B4(Zako *arg0, s32 arg1);
+extern u8 TrickCastle_AddEffect_8013D54C(s32 arg0, s32 arg1, Vec3s *arg2, Vec3s *arg3, s32 arg4);
 
 void ZakoAI_Type1E_Attack_801403FC(Zako *self) {
     s32 frame;
@@ -38,8 +38,8 @@ void ZakoAI_Type1E_Attack_801403FC(Zako *self) {
             Obj_PlaySE_80055424(self, 0x1A);
         }
         if (frame == 0x41) {
-            ZakoAI_Type1E_SlamFX_801400B4(self, D_80145D38_type1ECharged);
+            ZakoAI_Type1E_SlamEffect_801400B4(self, D_80145D38_type1ECharged);
         }
-        self->unkDE = TrickCastle_AddFx_8013D54C(0, self->slot, p0, p1, self->unkDE);
+        self->unkDE = TrickCastle_AddEffect_8013D54C(0, self->slot, p0, p1, self->unkDE);
     }
 }

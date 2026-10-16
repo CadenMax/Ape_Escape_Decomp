@@ -13,7 +13,7 @@ extern s32 ZakoAI_Type16_CheckHit_8013E058(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s16, s16, s16);
 extern void ZakoAI_Type16_PlaceNearPlayer_8013DD94(Zako *);
-extern void ZakoAI_Type16_BurstFX_8013DC70(s16, s16, s16);
+extern void ZakoAI_Type16_BurstEffect_8013DC70(s16, s16, s16);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
@@ -73,7 +73,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             z->anim = 1;
             z->animFrame = ((Entry *)z->animTable)[z->anim].start + 15;
             ZakoAI_Type16_PlaceNearPlayer_8013DD94(z);
-            ZakoAI_Type16_BurstFX_8013DC70(z->posX, z->posY, z->posZ);
+            ZakoAI_Type16_BurstEffect_8013DC70(z->posX, z->posY, z->posZ);
             Zako_EnableCollision_80051DEC(z);
             z->size = 5;
         }
@@ -207,7 +207,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         break;
     case 8:
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end - 0x17) {
-            ZakoAI_Type16_BurstFX_8013DC70(z->posX, z->posY, z->posZ);
+            ZakoAI_Type16_BurstEffect_8013DC70(z->posX, z->posY, z->posZ);
             z->state = 1;
             Obj_Countdown_800558AC(z, 0x3C);
         }
@@ -220,7 +220,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             z->posY = floorY - 0x96;
         }
         if (z->countdown >= 0x39) {
-            ZakoAI_Type16_BurstFX_8013DC70(z->posX, floorY - (0x3C - z->countdown) * 100, z->posZ);
+            ZakoAI_Type16_BurstEffect_8013DC70(z->posX, floorY - (0x3C - z->countdown) * 100, z->posZ);
         }
         if (z->countdown < 20 && !(z->countdown & 1)) {
             z->size = 0;

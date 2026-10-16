@@ -10,7 +10,7 @@ extern Pos3 *Collision_GetShape_800721D0(int);
 extern int Collision_GetType_80072214(int);
 extern int Zako_PlayerBehind_80056734(Zako *, int, int, int);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void ZakoAI_Type3F_StopLoopSE_8013E8C4(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, int);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, int);
@@ -34,7 +34,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         z->unk8F = 0;
         z->turnSpeed = 0x5B;
         Zako_TakeHit_80052600(z);
-        Zako_PlayHitFX_80052884(z);
+        Zako_PlayHitEffect_80052884(z);
         ZakoAI_Type3F_StopLoopSE_8013E8C4(z);
         if (z->life != 0) {
             z->state = 0x14;

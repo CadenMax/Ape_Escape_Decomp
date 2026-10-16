@@ -14,7 +14,7 @@ extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
-extern void ZakoAI_Type18_EmergeFX_8013ECA8(Zako *, s32);
+extern void ZakoAI_Type18_EmergeEffect_8013ECA8(Zako *, s32);
 extern void ZakoAI_Type18_EmergeModels_8013EF94(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32, s32);
 extern void ZakoAI_Type18_Fly_8013EEF4(Zako *, s32, s32);
@@ -57,7 +57,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         Zako_TurnToPlayer_8005698C(actor);
         tmp = actor->unk8F;
         actor->unk8F = tmp + 2;
-        ZakoAI_Type18_EmergeFX_8013ECA8(actor, (u8) (tmp + 1));
+        ZakoAI_Type18_EmergeEffect_8013ECA8(actor, (u8) (tmp + 1));
         ZakoAI_Type18_EmergeModels_8013EF94(actor);
         if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
             actor->state = 4;

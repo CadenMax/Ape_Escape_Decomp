@@ -26,7 +26,7 @@ extern Shot D_80141758_type28Shots[];
 extern Zako D_800E6A20_zako[];
 extern ShotTarget D_801417F8_type28ShotModel;
 
-extern void ZakoAI_Type28_ShotTrailFx_8013EFA4(Shot *);
+extern void ZakoAI_Type28_ShotTrailEffect_8013EFA4(Shot *);
 extern void ZakoAI_Type28_ShotBurst_8013EFE4(Shot *);
 extern s32 ZakoAI_Type28_ShotBelowGround_8013EF68(Shot *);
 extern void ZakoAI_Type28_DrawShot_8013ECD8(s32, s32);
@@ -47,7 +47,7 @@ void ZakoAI_Type28_UpdateShots_8013F044(void) {
             p->timer++;
             p->vy += 4;
             owner = &D_800E6A20_zako[p->owner];
-            ZakoAI_Type28_ShotTrailFx_8013EFA4(p);
+            ZakoAI_Type28_ShotTrailEffect_8013EFA4(p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;

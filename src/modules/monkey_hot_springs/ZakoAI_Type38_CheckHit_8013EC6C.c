@@ -7,7 +7,7 @@ typedef struct SubStruct {
 } SubStruct;
 
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 
 void ZakoAI_Type38_CheckHit_8013EC6C(Zako *z) {
     if ((z->state != 1) && ((z->contact >> 0x1C) == 0xB)) {
@@ -15,6 +15,6 @@ void ZakoAI_Type38_CheckHit_8013EC6C(Zako *z) {
         z->anim = 5;
         z->animFrame = ((SubStruct *)z->animTable)->anim5Start;
         Zako_TakeHit_80052600(z);
-        Zako_PlayHitFX_80052884(z);
+        Zako_PlayHitEffect_80052884(z);
     }
 }

@@ -8,12 +8,12 @@ typedef struct {
     u8 gravity;                         // added to the projectile's y velocity each frame (motion mode 1)
     u8 pad23[0x2A - 0x23];
     s16 unk2A;                          // Projectiles_Move_80084D64 copies it to the type-7 shape's +0x24 (CollisionShape.attack) each frame; 0xC01 here
-} Fx;
+} Projectile;
 
 typedef struct {
     s32 shape;                          // hit shape from EnemyShot_AddHitSphere (CollisionShape *), 0 at spawn
     s32 owner;                          // owning object (EnemyShot_Spawn arg1), passed to Collision_Set
-    Fx *projectile;                     // Projectile * for kinds 1, 2 and 10 (Projectile_Alloc_80084B98)
+    Projectile *projectile;             // the projectile of kinds 1, 2 and 10 (Projectile_Alloc_80084B98)
     u8 type;
     u8 steerDelay;                      // missile: frames before it starts homing on Spike (effect 0x10B when it reaches 0)
     u8 startDelay;                      // frames the shot stays hidden and still before it moves
@@ -56,11 +56,11 @@ extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, Tbl *, SVECTOR *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void *memset(void *, s32, s32);
-extern Fx *Projectile_Alloc_80084B98(void);
-extern void Projectile_SetLife_80084C88(Fx *, s32);
-extern void Projectile_Set_80084C18(Fx *, s16 *, SVECTOR *, s32);
-extern void Projectile_SetTrail_80084C44(Fx *, s32);
-extern void Projectile_SetHitEffect_80084D48(Fx *, s32, s32, s32);
+extern Projectile *Projectile_Alloc_80084B98(void);
+extern void Projectile_SetLife_80084C88(Projectile *, s32);
+extern void Projectile_Set_80084C18(Projectile *, s16 *, SVECTOR *, s32);
+extern void Projectile_SetTrail_80084C44(Projectile *, s32);
+extern void Projectile_SetHitEffect_80084D48(Projectile *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
 s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {

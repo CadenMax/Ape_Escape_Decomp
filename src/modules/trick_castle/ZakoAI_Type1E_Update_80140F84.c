@@ -26,7 +26,7 @@ extern void ZakoAI_Type1E_OnDamage_801402D8(Zako *);
 extern void ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *);
-extern void ZakoAI_Type1E_AppearFX_80140B40(Zako *);
+extern void ZakoAI_Type1E_AppearEffect_80140B40(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type1E_GrowIn_80140C54(Zako *);
 extern void Sound_PlaySE_800878D0(s32);
@@ -39,7 +39,7 @@ extern void ZakoAI_Type1E_StepFrames_8014095C(Zako *, s32, s32);
 extern s32 ZakoAI_Type1E_CheckHit_80140244(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void TrickCastle_AddFx_8013D54C(s32, s32, s32, s32, s32);
+extern void TrickCastle_AddEffect_8013D54C(s32, s32, s32, s32, s32);
 extern void ZakoAI_Type1E_FlickerModel_80140554(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type1E_Attack_801403FC(Zako *);
@@ -79,7 +79,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
         ZakoAI_Type1E_CheckAppear_80140EE0(z);
         break;
     case 11:
-        ZakoAI_Type1E_AppearFX_80140B40(z);
+        ZakoAI_Type1E_AppearEffect_80140B40(z);
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 10;
             z->anim = 6;
@@ -137,7 +137,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
                 Obj_PlaySE_80055424(z, 0x5B);
                 if (z->animFrame < ((Entry *) z->animTable)[z->anim].start + 0x18) {
                     hand = z->attach0;
-                    TrickCastle_AddFx_8013D54C(2, z->slot, hand, hand, 0);
+                    TrickCastle_AddEffect_8013D54C(2, z->slot, hand, hand, 0);
                 }
             }
             ZakoAI_Type1E_FlickerModel_80140554(z);

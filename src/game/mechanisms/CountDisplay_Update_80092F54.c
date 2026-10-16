@@ -9,7 +9,7 @@ typedef struct Arg80092F54 {
     s16 roomObj;                        // 0x04 Mechanism.roomObj
     s16 unk6;
     s16 modelCount;                     // models in the display
-    s16 watchEntry;                     // spawn entry whose count is shown
+    s16 watchEntry;                     // mechanism whose count is shown
     s16 firstModel;                     // first room model of the display
     s16 mesh;                           // mesh bound to the counted models (RoomModel_BindFromTable)
 } Arg80092F54;

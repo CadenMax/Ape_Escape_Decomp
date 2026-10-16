@@ -13,7 +13,7 @@ extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern void ZakoAI_Type30_FollowParent_80140234(Zako *, Zako *);
-extern void ZakoAI_Type30_AttachFx_801401E8(Zako *);
+extern void ZakoAI_Type30_AttachEffect_801401E8(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
 void ZakoAI_Type30_Update_80140264(Zako *z) {
@@ -42,7 +42,7 @@ void ZakoAI_Type30_Update_80140264(Zako *z) {
     }
     Zako_TurnToPlayer_8005698C(z);
     ZakoAI_Type30_FollowParent_80140234(z, parent);
-    ZakoAI_Type30_AttachFx_801401E8(z);
+    ZakoAI_Type30_AttachEffect_801401E8(z);
     if (z->countdown != 0) {
         z->countdown--;
         return;

@@ -19,7 +19,7 @@ typedef struct AnimEntry {
 
 extern EntityB *Collision_GetShape_800721D0(int);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, int);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 
@@ -33,7 +33,7 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
             z->anim = z->hitAnim;
             z->animFrame = ((AnimEntry *)z->animTable)[z->anim].start;
             Zako_TakeHit_80052600(z);
-            Zako_PlayHitFX_80052884(z);
+            Zako_PlayHitEffect_80052884(z);
             return;
         }
         Obj_PlaySE_80055424(z, 0x67);

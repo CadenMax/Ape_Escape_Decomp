@@ -18,7 +18,7 @@ extern s32 ZakoAI_Type0A_Lunge_8013DDA8(Zako *, s16);
 extern void ZakoAI_Type0A_HitSphereAhead_8013DE0C(Zako *, s32, s32);
 extern void ZakoAI_Type0A_AttackSE_8013DEA8(Zako *);
 extern void ZakoAI_Type0A_Decelerate_8013DF8C(Zako *);
-extern void ZakoAI_Type0A_FrontFx_8013DF04(Zako *);
+extern void ZakoAI_Type0A_FrontEffect_8013DF04(Zako *);
 extern void ZakoAI_Type0A_BackOff_8013E004(Zako *);
 
 void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
@@ -88,7 +88,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
     case 2:
         ZakoAI_Type0A_Decelerate_8013DF8C(obj);
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].start + 0x23) {
-            ZakoAI_Type0A_FrontFx_8013DF04(obj);
+            ZakoAI_Type0A_FrontEffect_8013DF04(obj);
             obj->state = 5;
             obj->unkA8 = 0x280;
         }

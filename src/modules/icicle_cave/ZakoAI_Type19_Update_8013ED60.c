@@ -13,9 +13,9 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern void ZakoAI_Type19_StartLoopSE_8013EC60(Zako *);
 extern void ZakoAI_Type19_StopLoopSE_8013ECA0(Zako *);
-extern void ZakoAI_Type19_StartColumnFX_8013ECE4(Zako *);
+extern void ZakoAI_Type19_StartColumnEffect_8013ECE4(Zako *);
 
-// Woken by a monkey entering its node (monkeySignal == 1): collision on, model 0x84, SE 0x5C, anim 1. At the end of anim 1 it starts the light column (ZakoAI_Type19_StartColumnFX; the column's own timer is 0x10F frames) and loop SE 0x705D; about 300 frames later (scaleX counts 0x12C down) it stops the loop, plays SE 0x5E and anim 3, then goes dormant again (model 0x19, collision off).
+// Woken by a monkey entering its node (monkeySignal == 1): collision on, model 0x84, SE 0x5C, anim 1. At the end of anim 1 it starts the light column (ZakoAI_Type19_StartColumnEffect; the column's own timer is 0x10F frames) and loop SE 0x705D; about 300 frames later (scaleX counts 0x12C down) it stops the loop, plays SE 0x5E and anim 3, then goes dormant again (model 0x19, collision off).
 void ZakoAI_Type19_Update_8013ED60(Zako *z) {
     s32 state;
 
@@ -54,7 +54,7 @@ void ZakoAI_Type19_Update_8013ED60(Zako *z) {
             z->animFrame = ((AnimEntry *)z->animTable)[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013EC60(z);
-            ZakoAI_Type19_StartColumnFX_8013ECE4(z);
+            ZakoAI_Type19_StartColumnEffect_8013ECE4(z);
         }
         break;
     case 3:

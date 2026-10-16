@@ -7,7 +7,7 @@ typedef struct Unk88Entry {
 } Unk88Entry;
 
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 
 s32 ZakoAI_Type10_CheckHit_8013DFF0(Zako *z) {
     if ((z->contact >> 0x1C) == 0xB) {
@@ -16,7 +16,7 @@ s32 ZakoAI_Type10_CheckHit_8013DFF0(Zako *z) {
         z->anim = z->hitAnim;
         z->animFrame = ((Unk88Entry *)z->animTable)[z->anim].start;
         Zako_TakeHit_80052600(z);
-        Zako_PlayHitFX_80052884(z);
+        Zako_PlayHitEffect_80052884(z);
         return 1;
     }
     return 0;

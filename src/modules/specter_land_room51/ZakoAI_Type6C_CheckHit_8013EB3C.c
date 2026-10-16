@@ -9,7 +9,7 @@ typedef struct {
 extern Entry *Collision_GetShape_800721D0(s32);
 extern void Zako_TakeDamage_800525C0(Zako *, Entry *);
 extern void ZakoAI_Type6C_StopLoopSE_8013E26C(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Obj_Countdown_800558AC(Zako *, s32);
 
@@ -29,7 +29,7 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
             Zako_TakeDamage_800525C0(z, entry);
             z->hitFlash = 0x14;
             ZakoAI_Type6C_StopLoopSE_8013E26C(z);
-            Zako_PlayHitFX_80052884(z);
+            Zako_PlayHitEffect_80052884(z);
             if (z->life != 0) {
                 z->state = 9;
                 z->anim = 0xB;

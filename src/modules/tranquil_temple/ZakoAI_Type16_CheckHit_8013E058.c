@@ -5,7 +5,7 @@ extern s32 Collision_GetShape_800721D0(s32);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
 extern void Zako_ApplyKnockback_8005242C(Zako *, s32);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void ZakoAI_Type16_StartHurt_8013DF60(Zako *);
 
 s32 ZakoAI_Type16_CheckHit_8013E058(Zako *z) {
@@ -19,7 +19,7 @@ s32 ZakoAI_Type16_CheckHit_8013E058(Zako *z) {
         Zako_DisableCollision_80051E54(z);
         if (Zako_TakeDamage_800525C0(z, shape) != 0) {
             Zako_ApplyKnockback_8005242C(z, shape);
-            Zako_PlayHitFX_80052884(z);
+            Zako_PlayHitEffect_80052884(z);
             z->anim = 2;
             z->animFrame = z->animTable[4];
             z->contact = 0;

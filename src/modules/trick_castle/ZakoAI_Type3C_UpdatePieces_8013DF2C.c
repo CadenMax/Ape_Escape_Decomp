@@ -33,7 +33,7 @@ extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Entity *, s32);
 extern void Model_ProjectVerts_80016A80(Entity *);
 extern void Model_DrawEnvOrLit_80016EDC(Block *, u8 *, Entity *);
-extern void ZakoAI_Type3C_PieceFX_8013DD40(void *);
+extern void ZakoAI_Type3C_PieceEffect_8013DD40(void *);
 void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
     SVECTOR pos;
     Entity *e;
@@ -65,7 +65,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
                 Model_DrawEnvOrLit_80016EDC((Block *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
-                ZakoAI_Type3C_PieceFX_8013DD40(e->rootTrans);
+                ZakoAI_Type3C_PieceEffect_8013DD40(e->rootTrans);
             }
         }
     }

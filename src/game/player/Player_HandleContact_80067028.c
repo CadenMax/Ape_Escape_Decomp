@@ -52,7 +52,7 @@ extern void PlayerAct_SegmentLetGo_80066494(void);
 extern void PlayerAct_StartBlink_80066078(void);
 extern void Player_HitFlash_8006C320(void);
 extern void Player_StartHurtEffect_8006C348(s32);
-extern void Player_SpawnSwimKnockbackFx_8006C264(void);
+extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Camera_Shake_80048A20(s32);
@@ -265,7 +265,7 @@ s32 Player_HandleContact_80067028(void) {
             cc = &D_800EC2A0_player;
             if ((cc->stateFlags & 0xF0) == 0xC0) {
                 Player_SetState_80064268(0x4C);
-                Player_SpawnSwimKnockbackFx_8006C264();
+                Player_SpawnSwimKnockbackEffect_8006C264();
                 a_g2 = -(scr->v10.vx << 4);
                 b_g2 = -(scr->v10.vz << 4);
                 cc->prevVelX = a_g2;
@@ -322,7 +322,7 @@ s32 Player_HandleContact_80067028(void) {
             c = &D_800EC2A0_player;
             if ((c->stateFlags & 0xF0) == 0xC0) {
                 Player_SetState_80064268(0x4C);
-                Player_SpawnSwimKnockbackFx_8006C264();
+                Player_SpawnSwimKnockbackEffect_8006C264();
                 a_g5 = -(scr->v10.vx << 4);
                 b_g5 = -(scr->v10.vz << 4);
                 c->prevVelX = a_g5;

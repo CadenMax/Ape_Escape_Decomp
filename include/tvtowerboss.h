@@ -196,8 +196,8 @@ typedef struct TVBossGroundWave {
     s16 unk12;              // 0x12
 } TVBossGroundWave;
 
-// A charge streak: D_80144370_chargeStreaks[32], 0x10 bytes (StartChargeFX
-// scatters them around a point, UpdateChargeFX draws them in as lines).
+// A charge streak: D_80144370_chargeStreaks[32], 0x10 bytes (StartChargeEffect
+// scatters them around a point, UpdateChargeEffect draws them in as lines).
 typedef struct TVBossStreak {
     s16 x;                  // 0x0
     s16 y;                  // 0x2

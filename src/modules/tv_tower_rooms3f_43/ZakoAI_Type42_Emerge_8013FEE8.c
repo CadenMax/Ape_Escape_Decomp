@@ -12,7 +12,7 @@ extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
 extern void Sound_FreeLoopSlot_800881F8(s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
-extern void ZakoAI_Type42_EmergeFX_8013FE00(Zako *, s32);
+extern void ZakoAI_Type42_EmergeEffect_8013FE00(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 
 s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *z) {
@@ -28,9 +28,9 @@ s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *z) {
             Obj_PlaySE_80055424(z, 0x5C);
         }
         if (g->animFrame < 0x14) {
-            ZakoAI_Type42_EmergeFX_8013FE00(z, 0);
+            ZakoAI_Type42_EmergeEffect_8013FE00(z, 0);
         } else {
-            ZakoAI_Type42_EmergeFX_8013FE00(z, 1);
+            ZakoAI_Type42_EmergeEffect_8013FE00(z, 1);
         }
         if (g->animFrame >= 0x27) {
             z->size = 0xA;
@@ -42,7 +42,7 @@ s32 ZakoAI_Type42_Emerge_8013FEE8(Zako *z) {
         }
         return 0;
     case 1:
-        ZakoAI_Type42_EmergeFX_8013FE00(z, 1);
+        ZakoAI_Type42_EmergeEffect_8013FE00(z, 1);
         z->posY -= 8;
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             Sound_FreeLoopSlot_800881F8(z->loopSE);

@@ -3,7 +3,7 @@
 typedef struct Anim {
     u16 start,end;
 } Anim;
-extern void ZakoAI_Type26_Init_8013FA0C(Zako*),ZakoAI_Type26_BurrowFX_8013F89C(Zako*),ZakoAI_Type26_CheckHit_8013F8C8(Zako*),ZakoAI_Type26_UpdateShots_8013F6D4(Zako*),ZakoAI_Type26_Emerge_8013F958(Zako*),ZakoAI_Type26_Fire_8013F9E8(Zako*);
+extern void ZakoAI_Type26_Init_8013FA0C(Zako*),ZakoAI_Type26_BurrowEffect_8013F89C(Zako*),ZakoAI_Type26_CheckHit_8013F8C8(Zako*),ZakoAI_Type26_UpdateShots_8013F6D4(Zako*),ZakoAI_Type26_Emerge_8013F958(Zako*),ZakoAI_Type26_Fire_8013F9E8(Zako*);
 extern void Zako_EmptyStub_80058154(Zako*,s32),Zako_FleePlayer_80055C9C(Zako*,s32),Zako_WalkSnap_80055480(Zako*),Zako_EnableCollision_80051DEC(Zako*),Obj_PlaySE_80055424(Zako*,s32),Zako_TurnToPlayer_8005698C(Zako*),Zako_DisableCollision_80051E54(Zako*),Zako_SetRandomDir_80055D48(Zako*,s32,s32);
 extern s32 Obj_Countdown_800558AC(Zako*,s32),Zako_SeesPlayer_800567D8(Zako*,s32,s32,s32),Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
 void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
@@ -17,7 +17,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         a->state=6;
         a->anim=0;
         a->animFrame=((Anim *)a->animTable)[0].start;
-        ZakoAI_Type26_BurrowFX_8013F89C(a);
+        ZakoAI_Type26_BurrowEffect_8013F89C(a);
     }
     switch(a->state) {
     case 1:
@@ -63,7 +63,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
             a->state=6;
             a->anim=0;
             a->animFrame=((Anim *)a->animTable)[0].start;
-            ZakoAI_Type26_BurrowFX_8013F89C(a);
+            ZakoAI_Type26_BurrowEffect_8013F89C(a);
         }
         break;
     case 7:
@@ -80,7 +80,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
             a->state=6;
             a->anim=0;
             a->animFrame=((Anim *)a->animTable)[0].start;
-            ZakoAI_Type26_BurrowFX_8013F89C(a);
+            ZakoAI_Type26_BurrowEffect_8013F89C(a);
         }
         else if(a->animFrame==((Anim *)a->animTable)[a->anim].start+20) ZakoAI_Type26_Fire_8013F9E8(a);
         break;
@@ -101,7 +101,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
                 a->state=6;
                 a->anim=0;
                 a->animFrame=((Anim *)a->animTable)[0].start;
-                ZakoAI_Type26_BurrowFX_8013F89C(a);
+                ZakoAI_Type26_BurrowEffect_8013F89C(a);
             }
         }
         break;
@@ -115,7 +115,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
             a->anim=1;
             a->animFrame=((Anim *)a->animTable)[1].start;
             Zako_SetRandomDir_80055D48(a,60,0);
-            ZakoAI_Type26_BurrowFX_8013F89C(a);
+            ZakoAI_Type26_BurrowEffect_8013F89C(a);
         }
         break;
     }

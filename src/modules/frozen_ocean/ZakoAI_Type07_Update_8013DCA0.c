@@ -14,7 +14,7 @@ extern void ZakoAI_Type07_RemoveBackTarget_8013D81C(Zako *);
 extern void ZakoAI_Type07_CheckBackHit_8013D870(Zako *);
 extern void ZakoAI_Type07_Walk_8013DC58(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void ZakoAI_Type07_StompFX_8013D6A4(Zako *);
+extern void ZakoAI_Type07_StompEffect_8013D6A4(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *);
@@ -56,7 +56,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
             if (frame == start + 0x20) {
                 Obj_PlaySE_80055424(e, 0xAE);
             } else if (frame == start + 0x41) {
-                ZakoAI_Type07_StompFX_8013D6A4(e);
+                ZakoAI_Type07_StompEffect_8013D6A4(e);
             }
         }
         idx = e->anim;

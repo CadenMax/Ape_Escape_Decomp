@@ -7,7 +7,7 @@ typedef struct AnimEntry {
 } AnimEntry;
 
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 
 s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
     if ((self->contact >> 0x1C) == 0xB) {
@@ -16,7 +16,7 @@ s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
         self->anim = self->hitAnim;
         self->animFrame = ((AnimEntry *)self->animTable)[self->anim].start;
         Zako_TakeHit_80052600(self);
-        Zako_PlayHitFX_80052884(self);
+        Zako_PlayHitEffect_80052884(self);
         return 1;
     }
     return 0;

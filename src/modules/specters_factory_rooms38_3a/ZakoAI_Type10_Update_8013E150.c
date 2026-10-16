@@ -24,13 +24,13 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void ZakoAI_Type10_DrawGlow_8013DD60(Zako *);
 extern void ZakoAI_Type10_Sparks_8013DCE0(Zako *);
-extern void ZakoAI_Type10_ChargeStartFX_8013DC58(Zako *);
+extern void ZakoAI_Type10_ChargeStartEffect_8013DC58(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type10_Charge_8013DF68(Zako *);
-extern void ZakoAI_Type10_ChargeTrailFX_8013DC94(Zako *);
+extern void ZakoAI_Type10_ChargeTrailEffect_8013DC94(Zako *);
 extern void ZakoAI_Type10_Return_8013DEA4(Zako *);
 
-// ZAKO type 0x10/0x4B (level 21, rooms 0x38-0x3A): orbits home, locks Spike's position and moves to that point (Charge), then returns. Same states as 03E000's type 0x10, but not the same code: here the windup is a 10-frame timer with SE 0x6F (03E000: anim-driven, SE 0x62), the charge normalises dir and its hit sphere uses attack 0x401 (03E000: 1), and it adds the DrawGlow / Sparks / Charge*FX calls.
+// ZAKO type 0x10/0x4B (level 21, rooms 0x38-0x3A): orbits home, locks Spike's position and moves to that point (Charge), then returns. Same states as 03E000's type 0x10, but not the same code: here the windup is a 10-frame timer with SE 0x6F (03E000: anim-driven, SE 0x62), the charge normalises dir and its hit sphere uses attack 0x401 (03E000: 1), and it adds the DrawGlow / Sparks / Charge*Effect calls.
 void ZakoAI_Type10_Update_8013E150(Zako *z) {
     s16 y;
 
@@ -84,7 +84,7 @@ void ZakoAI_Type10_Update_8013E150(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_ChargeStartFX_8013DC58(z);
+            ZakoAI_Type10_ChargeStartEffect_8013DC58(z);
         }
         break;
     case 3:
@@ -98,7 +98,7 @@ void ZakoAI_Type10_Update_8013E150(Zako *z) {
         ZakoAI_Type10_Charge_8013DF68(z);
         ZakoAI_Type10_DrawGlow_8013DD60(z);
         ZakoAI_Type10_Sparks_8013DCE0(z);
-        ZakoAI_Type10_ChargeTrailFX_8013DC94(z);
+        ZakoAI_Type10_ChargeTrailEffect_8013DC94(z);
         break;
     case 4:
         ZakoAI_Type10_Return_8013DEA4(z);

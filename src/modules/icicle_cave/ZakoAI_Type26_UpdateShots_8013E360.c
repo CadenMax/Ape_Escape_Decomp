@@ -14,8 +14,8 @@ typedef struct ShotTarget {
 extern ZakoType26Shot D_801421D0_type26Shots[];
 extern ShotTarget D_80142270_type26ShotModel;
 
-extern void ZakoAI_Type26_ShotTrailFX_8013E2E0(ZakoType26Shot *);
-extern void ZakoAI_Type26_ShotBurstFX_8013E320(ZakoType26Shot *);
+extern void ZakoAI_Type26_ShotTrailEffect_8013E2E0(ZakoType26Shot *);
+extern void ZakoAI_Type26_ShotBurstEffect_8013E320(ZakoType26Shot *);
 extern s32 ZakoAI_Type26_ShotInGround_8013E2A4(ZakoType26Shot *);
 extern void ZakoAI_Type26_DrawShot_8013E018(s32, s32);
 extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
@@ -33,14 +33,14 @@ void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
         if (p->timer != 0 && p->owner == self->slot) {
             p->timer++;
             p->vy += 4;
-            ZakoAI_Type26_ShotTrailFX_8013E2E0(p);
+            ZakoAI_Type26_ShotTrailEffect_8013E2E0(p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
             res = Zako_PopHitResult_8005830C(self, 0);
             if (ZakoAI_Type26_ShotInGround_8013E2A4(p) != 0 || self->posY + 0x600 < p->y || res == 6) {
                 p->timer = 0;
-                ZakoAI_Type26_ShotBurstFX_8013E320(p);
+                ZakoAI_Type26_ShotBurstEffect_8013E320(p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
                 D_80142270_type26ShotModel.posX = p->x;

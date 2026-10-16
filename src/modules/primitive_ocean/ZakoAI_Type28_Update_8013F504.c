@@ -18,7 +18,7 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_TurnToPlayer_8005698C(Zako *);
 extern s32 ZakoAI_Type28_CheckHide_8013F4A8(Zako *);
 extern void ZakoAI_Type28_Attack_8013F36C(Zako *);
-extern void ZakoAI_Type28_SpawnFx_8013F220(Zako *);
+extern void ZakoAI_Type28_SpawnEffect_8013F220(Zako *);
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void ZakoAI_Type28_HitReaction_8013F24C(Zako *);
 
@@ -72,7 +72,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
                 z->state = 6;
                 z->anim = 0;
                 z->animFrame = ((AnimRange *)z->animTable)[0].start;
-                ZakoAI_Type28_SpawnFx_8013F220(z);
+                ZakoAI_Type28_SpawnEffect_8013F220(z);
             }
         }
         break;
@@ -82,7 +82,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
             z->state = 1;
             z->anim = 1;
             z->animFrame = ((AnimRange *)z->animTable)[1].start;
-            ZakoAI_Type28_SpawnFx_8013F220(z);
+            ZakoAI_Type28_SpawnEffect_8013F220(z);
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;

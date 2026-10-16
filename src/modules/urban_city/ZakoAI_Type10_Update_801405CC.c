@@ -22,7 +22,7 @@ extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
 extern void ZakoAI_Type10_StartAttack_801402B4(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern void ZakoAI_Type10_AttachFx_801401DC(Zako *);
+extern void ZakoAI_Type10_AttachEffect_801401DC(Zako *);
 extern void ZakoAI_Type10_Sparks_8014015C(Zako *);
 extern void ZakoAI_Type10_ChargeBurst_801400D4(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -73,7 +73,7 @@ void ZakoAI_Type10_Update_801405CC(Zako *z) {
     case 2:
         Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
-        ZakoAI_Type10_AttachFx_801401DC(z);
+        ZakoAI_Type10_AttachEffect_801401DC(z);
         ZakoAI_Type10_Sparks_8014015C(z);
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
@@ -95,7 +95,7 @@ void ZakoAI_Type10_Update_801405CC(Zako *z) {
             }
         }
         ZakoAI_Type10_Charge_801403E4(z);
-        ZakoAI_Type10_AttachFx_801401DC(z);
+        ZakoAI_Type10_AttachEffect_801401DC(z);
         ZakoAI_Type10_Sparks_8014015C(z);
         ZakoAI_Type10_ChargeTrail_80140110(z);
         break;

@@ -9,7 +9,7 @@ typedef struct SubA {
 
 extern Player D_800EC2A0_player;
 
-extern void ZakoAI_Type28_SpawnFx_8013F220(Zako *);
+extern void ZakoAI_Type28_SpawnEffect_8013F220(Zako *);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s16, s32);
 
 void ZakoAI_Type28_Emerge_8013F2DC(Zako *z) {
@@ -22,6 +22,6 @@ void ZakoAI_Type28_Emerge_8013F2DC(Zako *z) {
     z->velY = 0;
     z->velX = 0;
     z->animFrame = frame;
-    ZakoAI_Type28_SpawnFx_8013F220(z);
+    ZakoAI_Type28_SpawnEffect_8013F220(z);
     Obj_TurnToward_8005687C(z, (s16)(D_800EC2A0_player.posX - z->posX), (s16)(D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
 }

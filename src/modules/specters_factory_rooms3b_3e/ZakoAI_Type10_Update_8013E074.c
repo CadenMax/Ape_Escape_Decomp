@@ -23,10 +23,10 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern void ZakoAI_Type10_DrawGlow_8013DC84(Zako *);
 extern void ZakoAI_Type10_Sparks_8013DC04(Zako *);
-extern void ZakoAI_Type10_ChargeStartFX_8013DB7C(Zako *);
+extern void ZakoAI_Type10_ChargeStartEffect_8013DB7C(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type10_Charge_8013DE8C(Zako *);
-extern void ZakoAI_Type10_ChargeTrailFX_8013DBB8(Zako *);
+extern void ZakoAI_Type10_ChargeTrailEffect_8013DBB8(Zako *);
 extern void ZakoAI_Type10_Return_8013DDC8(Zako *);
 
 // ZAKO type 0x10/0x4B (level 21, rooms 0x3B-0x3E): same code as 078000's ZakoAI_Type10_Update_8013E150.
@@ -83,7 +83,7 @@ void ZakoAI_Type10_Update_8013E074(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_ChargeStartFX_8013DB7C(z);
+            ZakoAI_Type10_ChargeStartEffect_8013DB7C(z);
         }
         break;
     case 3:
@@ -97,7 +97,7 @@ void ZakoAI_Type10_Update_8013E074(Zako *z) {
         ZakoAI_Type10_Charge_8013DE8C(z);
         ZakoAI_Type10_DrawGlow_8013DC84(z);
         ZakoAI_Type10_Sparks_8013DC04(z);
-        ZakoAI_Type10_ChargeTrailFX_8013DBB8(z);
+        ZakoAI_Type10_ChargeTrailEffect_8013DBB8(z);
         break;
     case 4:
         ZakoAI_Type10_Return_8013DDC8(z);

@@ -9,7 +9,7 @@ typedef struct SubStruct {
 extern s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *, s32, s32, s32, s32);
 extern void ZakoAI_Type3C_FrameSE_8013E654(Zako *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 TrickCastle_AddFx_8013D54C(s32, s32, s32, s32, s32);
+extern s32 TrickCastle_AddEffect_8013D54C(s32, s32, s32, s32, s32);
 extern void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *, s32);
 
 void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
@@ -28,6 +28,6 @@ void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
         ZakoAI_Type3C_SwingFrame_8013E500(e, 0, 0x24, 0x2B, 0x1A);
         ZakoAI_Type3C_FrameSE_8013E654(e, 0x23, -1);
     }
-    e->unkDE = TrickCastle_AddFx_8013D54C(0, e->slot, e->attach1, e->attach0, e->unkDE);
+    e->unkDE = TrickCastle_AddEffect_8013D54C(0, e->slot, e->attach1, e->attach0, e->unkDE);
     ZakoAI_Type3C_CheckHit_8013E1F4(e, swinging);
 }

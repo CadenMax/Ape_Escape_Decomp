@@ -10,7 +10,7 @@ typedef struct Box {
     s16 sizeZ;                          // half-depth
 } Box;
 
-typedef struct Effect {
+typedef struct Shape {
     s32 x;                              // CollisionShape.x
     s32 y;                              // CollisionShape.y
     s32 z;                              // CollisionShape.z
@@ -20,18 +20,18 @@ typedef struct Effect {
     u8 pad22[0x2];
     s16 unk24;
     s16 flags;                          // CollisionShape.flags
-} Effect;
+} Shape;
 
 extern Player D_800EC2A0_player;
 
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern Effect *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Effect *, s32);
+extern Shape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, Shape *, s32);
 
 s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
     SVECTOR dir;
     VECTOR pos;
-    Effect *fx;
+    Shape *shape;
     s16 mode;
     s32 size;
 
@@ -83,16 +83,16 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
             size = box->sizeX;
             break;
         }
-        fx = Collision_AllocShape_80072280();
-        if (fx != 0) {
-            fx->unk18 = dir;
-            fx->x = pos.vx;
-            fx->y = pos.vy;
-            fx->z = pos.vz;
-            fx->unk24 = 1;
-            fx->radius = size;
-            fx->flags = 0x202;
-            Collision_Set_80071EA4(6, fx, 0);
+        shape = Collision_AllocShape_80072280();
+        if (shape != 0) {
+            shape->unk18 = dir;
+            shape->x = pos.vx;
+            shape->y = pos.vy;
+            shape->z = pos.vz;
+            shape->unk24 = 1;
+            shape->radius = size;
+            shape->flags = 0x202;
+            Collision_Set_80071EA4(6, shape, 0);
         }
     }
     return 0;

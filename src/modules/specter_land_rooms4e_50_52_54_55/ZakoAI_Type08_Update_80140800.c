@@ -14,7 +14,7 @@ extern s32 ZakoAI_Type08_PlayerNearHome_801406FC(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void ZakoAI_Type08_MuzzlePos_80140380(Zako *, void *, s32);
-extern void ZakoAI_Type08_ChargeFX_801403E8(Zako *);
+extern void ZakoAI_Type08_ChargeEffect_801403E8(Zako *);
 extern void ZakoAI_Type08_Fire_80140598(Zako *);
 
 void ZakoAI_Type08_Update_80140800(Zako *obj) {
@@ -58,7 +58,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         break;
     case 3:
         ZakoAI_Type08_MuzzlePos_80140380(obj, &obj->velX, 0xA2);
-        ZakoAI_Type08_ChargeFX_801403E8(obj);
+        ZakoAI_Type08_ChargeEffect_801403E8(obj);
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type08_Fire_80140598(obj);
             obj->state = 4;

@@ -7,7 +7,7 @@ extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 
 void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *z) {
     s32 state;
@@ -37,7 +37,7 @@ void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *z) {
         if ((z->contact >> 28) == 0xB) {
             if ((z->flags.b[0] >> 7) == 0) {
                 Zako_TakeHit_80052600(z);
-                Zako_PlayHitFX_80052884(z);
+                Zako_PlayHitEffect_80052884(z);
             }
         }
         break;

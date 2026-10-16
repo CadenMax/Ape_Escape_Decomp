@@ -21,7 +21,7 @@ extern void Obj_Countdown_800558AC(Zako *, s32);
 extern Obj *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void ZakoAI_Type6B_StopLoopSE_8013F1B0();
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void ZakoAI_Type6B_Remove_8013F800(Zako *);
@@ -84,7 +84,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
                 z->anim = z->hitAnim;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
                 Zako_TakeHit_80052600(z);
-                Zako_PlayHitFX_80052884(z);
+                Zako_PlayHitEffect_80052884(z);
                 return 1;
             }
         }

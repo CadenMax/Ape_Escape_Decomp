@@ -12,7 +12,7 @@ extern s32 D_80140CF4_satelliteCount;
 extern s32 D_80140D44_rearmTimer;
 
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void ZakoAI_Type56_SpawnType39_8013E83C(Zako *);
@@ -22,7 +22,7 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
     if (D_80140D40_hittable != 0 && (D_80140D2C_upperContact >> 28) == 0xB) {
         obj->contact = D_80140D2C_upperContact;
         Zako_TakeHit_80052600(obj);
-        Zako_PlayHitFX_80052884(obj);
+        Zako_PlayHitEffect_80052884(obj);
         Obj_PlaySE_80055424(obj, 0xAD);
         obj->contact = 0;
         if (obj->life < 13) {

@@ -8,7 +8,7 @@ typedef struct Unk88Entry {
 
 extern void Zako_SpawnHitEffect_800573C0(Zako *, int, int, int);
 extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitFX_80052884(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
 
 void ZakoAI_Type28_CheckSpikeHit_80140EB4(Zako *z) {
     if (((z->contact >> 28) == 0xB) && !((z->flags.w >> 1) & 1)) {
@@ -17,6 +17,6 @@ void ZakoAI_Type28_CheckSpikeHit_80140EB4(Zako *z) {
         z->animFrame = ((Unk88Entry *)z->animTable)[z->anim].start;
         Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
         Zako_TakeHit_80052600(z);
-        Zako_PlayHitFX_80052884(z);
+        Zako_PlayHitEffect_80052884(z);
     }
 }

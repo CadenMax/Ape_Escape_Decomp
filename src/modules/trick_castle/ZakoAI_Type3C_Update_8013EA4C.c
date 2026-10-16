@@ -41,7 +41,7 @@ extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void ZakoAI_Type3C_StartAttack_8013E4C4(Zako *, s32);
-extern void TrickCastle_AddFx_8013D54C(s32, s32, Vec3s *, Vec3s *, s32);
+extern void TrickCastle_AddEffect_8013D54C(s32, s32, Vec3s *, Vec3s *, s32);
 extern void ZakoAI_Type3C_StartBreakApart_8013E17C(Zako *);
 extern void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *);
 extern s32 Obj_Countdown_800558AC(Zako *, s32);
@@ -169,7 +169,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
                 vel.x = 0;
                 vel.y = -0x46;
                 vel.z = 0;
-                TrickCastle_AddFx_8013D54C(1, z->slot, &pos, &vel, 0);
+                TrickCastle_AddEffect_8013D54C(1, z->slot, &pos, &vel, 0);
             }
             if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
                 z->anim = 5;
