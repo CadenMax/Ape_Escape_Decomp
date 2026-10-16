@@ -13,7 +13,7 @@
     "",
     "bns_dirs: KKIIDDZZ.BNS segment offset -> its folder under src/modules/ (the image key is",
     "bns.<OFFSET>). Every module is listed, so this map is how a path under src/modules/ resolves to its",
-    "image; names are unique. src/modules/README.md gives each folder's offset, load address and evidence."
+    "image; names are unique. docs/modules.md gives each folder's offset, load address and evidence."
   ],
   "groups": {
     "main": {
