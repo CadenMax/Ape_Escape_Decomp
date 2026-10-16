@@ -6,7 +6,7 @@ extern TVBossDrone D_80143AF0_drones[];
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern TVBossCtl D_80143EF8_bossCtl;
-extern u8 D_80143718_fxScripts[];
+extern u8 D_80143718_effectScripts[];
 
 extern void TVTower_Boss_DroneBurst_8013F838(SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
@@ -112,7 +112,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     Sound_PlaySE_800878D0(0x60);
                 }
             }
-            Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xD3, &v, D_80143718_effectScripts, 0);
             if (o->state == 4) {
                 o->vel.vx = o->vel.vx * 7 / 8;
                 o->vel.vy = o->vel.vy * 7 / 8;

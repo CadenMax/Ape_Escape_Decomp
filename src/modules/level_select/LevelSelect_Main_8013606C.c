@@ -52,7 +52,7 @@ typedef struct {
     u16 debugText;
     u8 pad2C4[0x2D4 - 0x2C4];
     s8 selEra;
-    s8 selLevel;
+    s8 selStage;
     s8 selAdvance;
 } GameHiView;
 
@@ -114,8 +114,8 @@ extern u8 D_80139B80_loadList[];
 extern s32 D_80139BA0;
 extern s32 D_80139BA4_selEra;
 extern s32 D_80139BA8_selRoom;
-extern s32 D_80139BAC_selLevel;
-extern s32 D_80139BB0_selLevelAngle;
+extern s32 D_80139BAC_selStage;
+extern s32 D_80139BB0_selStageAngle;
 extern s32 D_80139BB4_slideX;
 extern s32 D_80139BB8_slidePhase;
 extern s32 D_80139BBC_menuState;
@@ -124,10 +124,10 @@ extern GameHiView D_800F4410_gameHi;
 extern PadInfo D_800E53E0_pad;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
-extern StructA D_801398F4_eraLevels[];
-extern s8 D_80139958_levelNameIndex[][4];
+extern StructA D_801398F4_eraStages[];
+extern s8 D_80139958_stageNameIndex[][4];
 extern StructB D_80138A00_eraTable[];
-extern u8 D_801399C8_levelNames[];
+extern u8 D_801399C8_stageNames[];
 extern u16 D_800AE9D0_rand1;
 
 extern void Mem_Init_8008C0FC(void);
@@ -162,14 +162,14 @@ extern void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *, SVECTOR *, void *, s
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
-extern void LevelSelect_DrawLevelModel_8013759C(SVECTOR *, SVECTOR *, void *, s32);
+extern void LevelSelect_DrawStageModel_8013759C(SVECTOR *, SVECTOR *, void *, s32);
 extern s32 LevelSelect_ClearStatus_801383C8(s32, s32);
 extern s32 LevelSelect_AllCoins_80138444(s32, s32);
 extern u8 *LevelSelect_NthString_801387D8(u8 *, s32);
 extern s32 LevelSelect_TextWidth_80138808(u8 *);
 extern void LevelSelect_DrawText_801386DC(u8 *);
-extern s32 Room_Level_80010CC0(s32);
-extern void Level_GetInfo_80097DEC(s32, void *);
+extern s32 Room_Stage_80010CC0(s32);
+extern void Stage_GetInfo_80097DEC(s32, void *);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
@@ -179,10 +179,10 @@ extern void DrawSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Save_StoreLevelCursor_80095F2C(void);
+extern void Save_StoreStageCursor_80095F2C(void);
 
 // The level select's main loop (game mode 9): resets memory and the screen, loads and binds the model pack at
-// 0x80154000, restores the cursor from Game.selEra / selLevel, then each update reads the pad, swaps buffers, draws
+// 0x80154000, restores the cursor from Game.selEra / selStage, then each update reads the pad, swaps buffers, draws
 // the rotating room model and side models, the era's level models on a ring, badges, the level name and a band of
 // random-brightness horizontal lines (y 0x20-0x5B), and calls LevelSelect_Update_8013792C until it returns a negative code, which is
 // turned into the next Game.gameMode. PCSX-Redux: LevelSelect_Update returns to 0x80137360, inside this loop.
@@ -275,8 +275,8 @@ s32 LevelSelect_Main_8013606C(void) {
     D_80139BA8_selRoom = 0;
     D_80139BBC_menuState = 3;
     D_80139BA4_selEra = D_800F4410_gameHi.selEra;
-    D_80139BAC_selLevel = D_800F4410_gameHi.selLevel;
-    D_80139BB0_selLevelAngle = -D_800F4410_gameHi.selLevel << 9;
+    D_80139BAC_selStage = D_800F4410_gameHi.selStage;
+    D_80139BB0_selStageAngle = -D_800F4410_gameHi.selStage << 9;
     D_800F4410_gameHi.debugText |= 2;
     Sound_StopSEResetVolume_80086248();
     Player_Init_8003274C();
@@ -363,7 +363,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sp40.vz = 0;
             LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[4], 0x1000);
             SetGeomScreen(0xA4);
-            if (D_80139BAC_selLevel == 0 && D_80139BA4_selEra != 0 && D_80139BA4_selEra != 9) {
+            if (D_80139BAC_selStage == 0 && D_80139BA4_selEra != 0 && D_80139BA4_selEra != 9) {
                 sp38.vx = -0x60C;
                 sp38.vy = 0x320;
                 sp38.vz = (rcos(D_800EC410_game.frame << 4) >> 4) + 0x800;
@@ -372,7 +372,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 sp40.vz = 0;
                 LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[1], 0x1000);
             }
-            if (D_80139BAC_selLevel == D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 - 1 && D_80139BA4_selEra < 10 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0)) {
+            if (D_80139BAC_selStage == D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 - 1 && D_80139BA4_selEra < 10 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0)) {
                 sp38.vx = 0x60C;
                 sp38.vy = 0x320;
                 sp38.vz = (rcos(D_800EC410_game.frame << 4) >> 4) + 0x800;
@@ -388,7 +388,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sp70.vx = 0;
             sp70.vy = fp;
             LevelSelect_LookAt_8013853C(&sp70, &sp68);
-            if (D_80139BA4_selEra == 7 && D_80139BAC_selLevel == 2) {
+            if (D_80139BA4_selEra == 7 && D_80139BAC_selStage == 2) {
                 if (fp < -0x577) {
                     fp = -0x578;
                 } else {
@@ -399,26 +399,26 @@ s32 LevelSelect_Main_8013606C(void) {
             } else {
                 fp += 0x32;
             }
-            if (D_80139958_levelNameIndex[D_80139BA4_selEra][0] >= 0) {
-                mp = &models[D_80139958_levelNameIndex[D_80139BA4_selEra][0] + 9];
+            if (D_80139958_stageNameIndex[D_80139BA4_selEra][0] >= 0) {
+                mp = &models[D_80139958_stageNameIndex[D_80139BA4_selEra][0] + 9];
             } else {
                 mp = &models[4];
             }
-            if (D_80139BB0_selLevelAngle < (-D_80139BAC_selLevel << 9) - 0x80) {
-                D_80139BB0_selLevelAngle += 0x80;
-            } else if ((-D_80139BAC_selLevel << 9) + 0x80 < D_80139BB0_selLevelAngle) {
-                D_80139BB0_selLevelAngle -= 0x80;
+            if (D_80139BB0_selStageAngle < (-D_80139BAC_selStage << 9) - 0x80) {
+                D_80139BB0_selStageAngle += 0x80;
+            } else if ((-D_80139BAC_selStage << 9) + 0x80 < D_80139BB0_selStageAngle) {
+                D_80139BB0_selStageAngle -= 0x80;
             } else {
-                D_80139BB0_selLevelAngle = -D_80139BAC_selLevel << 9;
+                D_80139BB0_selStageAngle = -D_80139BAC_selStage << 9;
             }
-            for (i = 0; i < D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0; i++) {
-                sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selLevelAngle + (i << 9)) >> 1);
-                sp38.vy = (rcos(D_80139BB0_selLevelAngle + (i << 9)) >> 2) - 0x12C;
-                sp38.vz = 0xED8 - (rcos(D_80139BB0_selLevelAngle + (i << 9)) >> 1);
+            for (i = 0; i < D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0; i++) {
+                sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selStageAngle + (i << 9)) >> 1);
+                sp38.vy = (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 2) - 0x12C;
+                sp38.vz = 0xED8 - (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 1);
                 sp40.vx = 0x80;
                 sp40.vy = -(u16)D_800EC410_game.frame * 8;
                 sp40.vz = 0;
-                LevelSelect_DrawLevelModel_8013759C(&sp38, &sp40, &mp[i], LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, i) ? 0x1000 : 0x200);
+                LevelSelect_DrawStageModel_8013759C(&sp38, &sp40, &mp[i], LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, i) ? 0x1000 : 0x200);
                 k = LevelSelect_ClearStatus_801383C8(D_80139BA4_selEra, i);
                 if (k == 1 || (k == 2 && ((D_800EC410_game.frame / 15) & 1))) {
                     p = (PolyFT4 *)D_800EC410_game.prim;
@@ -506,9 +506,9 @@ s32 LevelSelect_Main_8013606C(void) {
                     D_800EC410_game.prim = (u8 *)p2;
                 }
             }
-            i = D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel];
+            i = D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage];
             if (i != -1) {
-                s = LevelSelect_NthString_801387D8(D_801399C8_levelNames, i);
+                s = LevelSelect_NthString_801387D8(D_801399C8_stageNames, i);
                 w = LevelSelect_TextWidth_80138808(s);
                 D_80139CD0_textCursor.x = 0xC0 - w / 2;
                 D_80139CD0_textCursor.y = 0x40;
@@ -520,8 +520,8 @@ s32 LevelSelect_Main_8013606C(void) {
             case -1:
                 D_80139BB4_slideX -= 0x320;
                 if (D_80139BB4_slideX < -0x1F40) {
-                    D_80139BAC_selLevel = 0;
-                    D_80139BB0_selLevelAngle = 0;
+                    D_80139BAC_selStage = 0;
+                    D_80139BB0_selStageAngle = 0;
                     D_80139BB4_slideX = 0x1F40;
                     D_80139BB8_slidePhase = -2;
                     D_80139BA4_selEra = (D_80139BA4_selEra + 1) % 11;
@@ -538,10 +538,10 @@ s32 LevelSelect_Main_8013606C(void) {
                 D_80139BB4_slideX += 0x320;
                 if (D_80139BB4_slideX > 0x1F40) {
                     D_80139BA4_selEra = (D_80139BA4_selEra + 10) % 11;
-                    D_80139BAC_selLevel = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 - 1;
+                    D_80139BAC_selStage = D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 - 1;
                     D_80139BB4_slideX = -0x1F40;
                     D_80139BB8_slidePhase = 2;
-                    D_80139BB0_selLevelAngle = -D_80139BAC_selLevel << 9;
+                    D_80139BB0_selStageAngle = -D_80139BAC_selStage << 9;
                 }
                 break;
             case 2:
@@ -578,10 +578,10 @@ s32 LevelSelect_Main_8013606C(void) {
             addPrim24MM(D_800EC410_game.ot, spA);
             spA++;
             D_800EC410_game.prim = (u8 *)spA;
-            res = Room_Level_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].arr[D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].unk1]);
-            Level_GetInfo_80097DEC(res, (void *)0x1F800000);
+            res = Room_Stage_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].arr[D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].unk1]);
+            Stage_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;
-            if (LevelSelect_ClearStatus_801383C8(D_80139BA4_selEra, D_80139BAC_selLevel) == 2 && res != 0x1E) {
+            if (LevelSelect_ClearStatus_801383C8(D_80139BA4_selEra, D_80139BAC_selStage) == 2 && res != 0x1E) {
                 if ((D_80139BC0_statusBlinkTimer++ >> 6) & 1) {
                     Sprt *sp;
                     sp = (Sprt *)D_800EC410_game.prim;
@@ -660,7 +660,7 @@ s32 LevelSelect_Main_8013606C(void) {
         Cd_Manage_800125B8();
     }
     {
-        u8 *str = LevelSelect_NthString_801387D8(D_801399C8_levelNames, D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel]);
+        u8 *str = LevelSelect_NthString_801387D8(D_801399C8_stageNames, D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage]);
         s32 c;
         for (c = 0; c < 0x10; c++) {
             D_800EC410_game.stageName[c] = str[c];
@@ -691,6 +691,6 @@ s32 LevelSelect_Main_8013606C(void) {
         D_800EC410_game.gameMode = 0xD;
         break;
     }
-    Save_StoreLevelCursor_80095F2C();
+    Save_StoreStageCursor_80095F2C();
     return 0;
 }

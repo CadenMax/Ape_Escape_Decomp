@@ -6,7 +6,7 @@ typedef struct {
 } Key;
 
 extern u16 D_800AE9D0_rand1;
-extern s32 Weapon_Spawn_80059324(SVECTOR *, Zako *, s32, s32);
+extern s32 EnemyShot_Spawn_80059324(SVECTOR *, Zako *, s32, s32);
 void ZakoAI_Type6B_FireMissile_8013F390(Zako *obj, s32 k, s32 frame) {
     SVECTOR v;
     s16 *a;
@@ -26,6 +26,6 @@ void ZakoAI_Type6B_FireMissile_8013F390(Zako *obj, s32 k, s32 frame) {
         v.vz = (a[2] * w + b[2] * (16 - w)) / 16;
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
-        Weapon_Spawn_80059324(&v, obj, 6, (u16)((t >> 8) % 5));
+        EnemyShot_Spawn_80059324(&v, obj, 6, (u16)((t >> 8) % 5));
     }
 }

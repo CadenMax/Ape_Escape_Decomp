@@ -5,7 +5,7 @@ typedef struct Unk80090E74 {
     s16 state;                          // 0x02 Mechanism.state
     s16 roomObj;                        // 0x04 Mechanism.roomObj
     s16 fired;                          // 1 once unkC has been triggered
-    s16 countMode;                      // 0 = the room's caught count (Lamp_RoomCaughtCheck), else Level_CountCaughtMonkeys
+    s16 countMode;                      // 0 = the room's caught count (Lamp_RoomCaughtCheck), else Stage_CountCaughtMonkeys
     s16 threshold;                      // count that fires the trigger (< 0: fires when Lamp_RoomCaughtCheck reports all of the room's monkeys caught)
     s16 target;                         // spawn entry triggered
     s16 unkE;
@@ -16,7 +16,7 @@ typedef struct Unk80090E74 {
 } Unk80090E74;
 
 extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
-extern s32 Level_CountCaughtMonkeys_800975E4(void);
+extern s32 Stage_CountCaughtMonkeys_800975E4(void);
 extern void Mechanism_Trigger_8008FD10(s16, Unk80090E74 *);
 
 // Triggers entry `target` once the caught-monkey count reaches `threshold`, and keeps the count in `count` (+0x16).
@@ -36,7 +36,7 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
             trig->fired = 1;
         }
     } else {
-        count = Level_CountCaughtMonkeys_800975E4();
+        count = Stage_CountCaughtMonkeys_800975E4();
         if (count >= trig->threshold) {
             Mechanism_Trigger_8008FD10(trig->target, trig);
             trig->fired = 1;

@@ -2,7 +2,7 @@
 #include "player.h"
 #include "game.h"
 #include "pad.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
@@ -11,7 +11,7 @@ typedef struct HwBlk {
     u16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwBlk;
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Player D_800EC2A0_player;
 extern PadSampleBytes D_800E5480_padStick;
 extern s32 D_800E5584_padRightTurn;
@@ -43,9 +43,9 @@ extern void Boat_UpdateSplashes_8006C018(void);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-// Kind-2 stage object (boat) ridden callback; same code as Icicle Cave's and Jungle River's boat.
+// Kind-2 vehicle (boat) ridden callback; same code as Icicle Cave's and Jungle River's boat.
 void TVTower_BoatRidden_801433F0(void) {
-    StageObj *a;
+    Vehicle *a;
     s32 v;
     s32 ang;
     s32 dx;
@@ -55,7 +55,7 @@ void TVTower_BoatRidden_801433F0(void) {
     PadSampleBytes *pad;
     s32 t;
 
-    a = D_800B4E84_stageObj;
+    a = D_800B4E84_vehicle;
     D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;

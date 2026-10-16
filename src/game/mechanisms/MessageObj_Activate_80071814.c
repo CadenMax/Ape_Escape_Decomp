@@ -74,13 +74,13 @@ extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern u8 *Mem_Smalloc_8008C17C();
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
 extern void Camera_EndRadarView_80048768(void);
-extern s32 MsgWin_IsOpen_8008E01C(void);
-extern void MsgWin_Open_8008DFCC(void);
+extern s32 MessageWindow_IsOpen_8008E01C(void);
+extern void MessageWindow_Open_8008DFCC(void);
 extern s32 CdPosToInt(Struct10 *);
 extern void CdIntToPos(s32, Struct25C80 *);
 extern void Camera_ExitLook_80048450(void);
 
-// MessageObj_Update calls it when Spike comes within range (or hits the object, in its later states). Types 0/1: opens MsgWin, reads sector msgNo of CD file 0x14 into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (input freeze), and starts the model animation at frame 0x1D (MessageObj_DrawAll plays it to 0x58, then back to the 0-0x1C idle loop). Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown), animation from frame 0x3A. SE 0xF.
+// MessageObj_Update calls it when Spike comes within range (or hits the object, in its later states). Types 0/1: opens MessageWindow, reads sector msgNo of CD file 0x14 into a 0x800 buffer, Game_Transition(3), Player_SetMode(0xB) (input freeze), and starts the model animation at frame 0x1D (MessageObj_DrawAll plays it to 0x58, then back to the 0-0x1C idle loop). Type 2 (MSGOBJ_COOKIE_JAR, the cookie jar): drops three item-1 pickups (cookies) 0x140 above it (90-frame cooldown), animation from frame 0x3A. SE 0xF.
 void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     Struct8 cdMode;
     Struct25C80 readReq;
@@ -97,11 +97,11 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         if (e->state == 1) {
             return;
         }
-        if (MsgWin_IsOpen_8008E01C() != 0) {
+        if (MessageWindow_IsOpen_8008E01C() != 0) {
             return;
         }
         g = (StructBBD10 *)((u8 *)D_800BBDF4_messageEntries - 0xE4);
-        MsgWin_Open_8008DFCC();
+        MessageWindow_Open_8008DFCC();
         e->state = 1;
         e->timer = 0x1D;
         g->text = (s32)Mem_Smalloc_8008C17C(0x800);

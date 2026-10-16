@@ -20,10 +20,10 @@ extern s16 D_800E3946_cardSlot;
 extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern s8 D_800EC392_heldGadget;
-extern s32 D_800E07EC_saveLevelCursor;
+extern s32 D_800E07EC_saveStageCursor;
 extern u8 D_800DF8E0_roomMonkeyStates[];
-extern u8 D_800DFD30_levelStatus[];
-extern u8 D_800DFD58_levelMonkeysCaught[];
+extern u8 D_800DFD30_stageStatus[];
+extern u8 D_800DFD58_stageMonkeysCaught[];
 extern s32 D_800DFE00_bestTimes[];
 extern u16 D_800DFC30_coinTable[];
 extern s32 D_800DFD80_saveFlags[];
@@ -67,15 +67,15 @@ s32 Save_Load_80095F60(void) {
     t.b = D_800E00D8_save.options >> 24;
     Sound_SetVolume_800863BC(t);
     D_800EC410_game.gameOvers = D_800E00D8_save.gameOvers;
-    D_800EC410_game.selEra = D_800E00D8_save.levelCursor >> 16;
-    D_800EC410_game.selLevel = D_800E00D8_save.levelCursor;
+    D_800EC410_game.selEra = D_800E00D8_save.stageCursor >> 16;
+    D_800EC410_game.selStage = D_800E00D8_save.stageCursor;
     dst = D_800DF8E0_roomMonkeyStates;
     for (i = 0; i < 0x2F0; i++) {
         dst[i] = D_800E00D8_save.roomMonkeyStates[i];
     }
     for (i = 0; i < 0x20; i++) {
-        D_800DFD30_levelStatus[i] = D_800E00D8_save.levelStatus[i];
-        D_800DFD58_levelMonkeysCaught[i] = D_800E00D8_save.monkeysCaught[i];
+        D_800DFD30_stageStatus[i] = D_800E00D8_save.stageStatus[i];
+        D_800DFD58_stageMonkeysCaught[i] = D_800E00D8_save.monkeysCaught[i];
         D_800DFE00_bestTimes[i] = D_800E00D8_save.bestTimes[i];
     }
     for (i = 0; i < 0x80; i++) {

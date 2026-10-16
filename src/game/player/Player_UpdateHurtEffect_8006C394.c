@@ -8,11 +8,11 @@ typedef struct {
     s16 z;
 } Vec3s16;
 
-extern WaterFx D_800BAE38_playerFx;
+extern WaterEffect D_800BAE38_playerEffect;
 extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern u32 D_800EC398_playerColourTarget;
-extern u16 D_800BAE3E_hurtFxTimer;
+extern u16 D_800BAE3E_hurtEffectTimer;
 extern u8 D_800B4E40_playerFootPoint[];
 
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
@@ -26,12 +26,12 @@ void Player_UpdateHurtEffect_8006C394(void) {
     s32 i;
     s32 id;
 
-    if (D_800BAE38_playerFx.hurtTimer == 0) {
+    if (D_800BAE38_playerEffect.hurtTimer == 0) {
         D_800EC398_playerColourTarget = 0xFFFFFF;
         return;
     }
-    D_800BAE38_playerFx.hurtTimer--;
-    switch (D_800BAE38_playerFx.hurtKind) {
+    D_800BAE38_playerEffect.hurtTimer--;
+    switch (D_800BAE38_playerEffect.hurtKind) {
     case 1:
         i = 0;
         p = &D_800EC2A0_player;
@@ -55,16 +55,16 @@ void Player_UpdateHurtEffect_8006C394(void) {
         pos.z = (D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
         Effect_Spawn_80069918(2, &pos);
         id = 0x1C;
-        if (D_800BAE38_playerFx.hurtTimer & 1) {
+        if (D_800BAE38_playerEffect.hurtTimer & 1) {
             id = 7;
         }
         Effect_Spawn_80069918(id, &pos);
-        if ((D_800BAE3E_hurtFxTimer & 3) == 0) {
+        if ((D_800BAE3E_hurtEffectTimer & 3) == 0) {
             Effect_SpawnPuffSmall_8006D5E8(&pos);
         }
         break;
     case 3:
-        if ((D_800BAE38_playerFx.hurtTimer & 3) == 0) {
+        if ((D_800BAE38_playerEffect.hurtTimer & 3) == 0) {
             Effect_SpawnZigzag_80070BD0(D_800B4E40_playerFootPoint, 0, 0, 0x40);
         }
         break;

@@ -13,7 +13,7 @@ extern u8 D_800BF398_itemFromRoom[];
 extern s32 D_800BF378_itemsCollected[];
 extern char D_800A6240_strItemSightOverflow[];
 
-extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Stage_FirstRoom_8009772C(s32);
 extern void printf(char *);
 
 // On leaving a room (Room_StoreStateOnExit): stores a 32-bit mask in
@@ -24,7 +24,7 @@ void Items_StoreCollected_800848BC(void) {
     s32 i;
     s32 bits;
 
-    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+    idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (idx >= 8) {
         printf(D_800A6240_strItemSightOverflow);
         idx = 0;

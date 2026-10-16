@@ -2,7 +2,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
@@ -12,7 +12,7 @@ typedef struct HwBlk {
 } HwBlk;
 
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Player D_800EC2A0_player;
 extern PadSampleBytes D_800E5480_padStick;
 extern s32 D_800E5584_padRightTurn;
@@ -45,7 +45,7 @@ extern void Boat_UpdateSplashes_8006C018(void);
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void IcicleCave_BoatRidden_80140AFC(void) {
-    StageObj *a;
+    Vehicle *a;
     s32 v;
     s32 ang;
     s32 dx;
@@ -55,7 +55,7 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     PadSampleBytes *pad;
     s32 t;
 
-    a = D_800B4E84_stageObj;
+    a = D_800B4E84_vehicle;
     D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (s32 *)&D_800EC2A0_player.slopeX);
     pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;

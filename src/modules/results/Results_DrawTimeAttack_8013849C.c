@@ -20,7 +20,7 @@ void Results_DrawTimeAttack_8013849C(void) {
     s32 val;
 
     val = D_800EC410_game.stageClock;
-    ptr = TimeAttack_RankTimes_80097F40(D_800EC410_game.level);
+    ptr = TimeAttack_RankTimes_80097F40(D_800EC410_game.stage);
     D_80139B70_scriptCtl.scale = 0x10;
     D_80139B70_scriptCtl.x = 0x20;
     D_80139B70_scriptCtl.y = 0x4A;

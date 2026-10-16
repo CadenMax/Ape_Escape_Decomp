@@ -1,6 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
@@ -9,7 +9,7 @@ typedef struct HwBlk {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwBlk;
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Game D_800EC410_game;
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_800E7DC0_projVerts;
@@ -18,18 +18,18 @@ extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
 extern s32 rsin(s32);
-extern void Model_BuildBoneMats_80015524(StageObj *, s32);
-extern void Model_ProjectVerts_80016A80(StageObj *);
-extern void Model_Draw_80017CF4(void *, s32 *, StageObj *);
+extern void Model_BuildBoneMats_80015524(Vehicle *, s32);
+extern void Model_ProjectVerts_80016A80(Vehicle *);
+extern void Model_Draw_80017CF4(void *, s32 *, Vehicle *);
 
 void IcicleCave_BoatIdle_8014163C(void) {
-    StageObj *obj;
+    Vehicle *obj;
     s32 lim;
     s32 base;
     s32 saved;
     s32 y;
 
-    obj = D_800B4E84_stageObj;
+    obj = D_800B4E84_vehicle;
     lim = Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ);
     if ((s32) ((Room_AreaAt_80079858(obj->posX, obj->posY, obj->posZ) & 0xFFFF) >> 12) == 1) {
         y = obj->posY;

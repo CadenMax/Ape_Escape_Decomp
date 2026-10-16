@@ -1,0 +1,42 @@
+#include "ctx.h"
+
+extern u8 D_800AF920_bossOff;
+extern s32 Boss_RoomId_8005AB20(void);
+extern s32 func_801402D8(s32);
+extern s32 func_8013D57C(s32);
+extern s32 func_80143854(s32);
+extern s32 func_8013F1AC(s32);
+extern s32 func_8013E4B4(s32);
+
+s32 Boss_CameraFollow_8005AC48(s32 cam) {
+    if (D_800AF920_bossOff == 0) {
+        switch (Boss_RoomId_8005AB20()) {
+        case 0:
+            break;
+        case 1:
+            func_801402D8(cam);
+            return 1;
+        case 2:
+            if (func_8013D57C(cam) != 0) {
+                return 1;
+            }
+            break;
+        case 3:
+            if (func_80143854(cam) != 0) {
+                return 1;
+            }
+            break;
+        case 4:
+            if (func_8013F1AC(cam) != 0) {
+                return 1;
+            }
+            break;
+        case 5:
+            if (func_8013E4B4(cam) != 0) {
+                return 1;
+            }
+            break;
+        }
+    }
+    return 0;
+}

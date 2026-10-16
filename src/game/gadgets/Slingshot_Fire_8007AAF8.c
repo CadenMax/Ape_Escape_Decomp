@@ -45,7 +45,7 @@ void Slingshot_Fire_8007AAF8(void) {
     case 1:
         if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
             mode = SHOT_FLASH;
-            if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoFlash--;
             }
         }
@@ -53,7 +53,7 @@ void Slingshot_Fire_8007AAF8(void) {
     case 2:
         if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
             mode = SHOT_GUIDED;
-            if (D_800EC410_game.level != 0x20 && D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoGuided--;
             }
         }

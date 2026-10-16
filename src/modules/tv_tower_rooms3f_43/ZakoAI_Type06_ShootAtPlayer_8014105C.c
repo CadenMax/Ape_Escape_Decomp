@@ -18,7 +18,7 @@ extern s8 D_800E78AC_zakoValue2;
 extern Player D_800EC2A0_player;
 
 extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern void Weapon_Spawn_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
+extern void EnemyShot_Spawn_80059324(SVECTOR *a, Thing *b, s32 c, SVECTOR *d);
 
 void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     SVECTOR pos;
@@ -45,5 +45,5 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     pos.vx = z->posX + (dx >> 12);
     pos.vy = z->posY - yOfs;
     pos.vz = z->posZ + (dz >> 12);
-    Weapon_Spawn_80059324(&pos, z, 2, p);
+    EnemyShot_Spawn_80059324(&pos, z, 2, p);
 }

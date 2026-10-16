@@ -9,7 +9,7 @@ extern Struct80084990 *Save_GetCoinTable_800963C8(void);
 
 // True if `room` is in the save's list of rooms whose coin has been taken
 // (up to 0x80 entries, 0xFF-terminated). Callers: Items_SpawnRoom (skips item type 4 in
-// those rooms), Save_AddRoomCoin and Save_LevelCoins.
+// those rooms), Save_AddRoomCoin and Save_StageCoins.
 s32 Save_RoomCoinTaken_800849D4(s32 room) {
     Struct80084990 *p;
     s32 i;

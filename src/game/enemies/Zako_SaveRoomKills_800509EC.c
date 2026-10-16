@@ -7,7 +7,7 @@ extern Game D_800EC410_game;
 extern s32 D_800B8DC0_zakoRoomKills[];
 extern s32 D_800A5040_strZakoSightOverflow;
 
-extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Stage_FirstRoom_8009772C(s32);
 extern void printf(s32 *);
 extern s32 Zako_IsNotPlacedType_800505A0(s32);
 extern void Zako_UnmarkParentKills_80054A28(s32 *);
@@ -20,12 +20,12 @@ void Zako_SaveRoomKills_800509EC(void) {
     s32 tmp;
 
     entries = D_800E7890_zakoCtl.spawns;
-    if (D_800EC410_game.level == 0x20) {
+    if (D_800EC410_game.stage == 0x20) {
         D_800EC410_game.zakoKills = 0;
         return;
     }
     if (D_800E7890_zakoCtl.spawnCount != 0) {
-        roomIdx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+        roomIdx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
         if (roomIdx >= 8) {
             printf(&D_800A5040_strZakoSightOverflow);
             roomIdx = 0;

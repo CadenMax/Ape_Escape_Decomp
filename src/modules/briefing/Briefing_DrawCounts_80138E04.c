@@ -18,7 +18,7 @@ typedef struct {
     u8 pad0[4];
     s16 monkeysCaught;                  // monkeys caught in the level
     u8 pad6[2];
-    s16 levelMonkeys;                   // monkeys in the level
+    s16 stageMonkeys;                   // monkeys in the level
     u8 padA[4];
     s16 coinTotal;                      // coins in the level (level table byte 3; Specter Land sums 0x18-0x1D)
     u8 buf[8];
@@ -27,8 +27,8 @@ typedef struct {
 extern Game D_800EC410_game;
 extern ScriptCtl D_8013B9D8_scriptCtl;
 extern void Briefing_DrawText_80139660(u8 *);
-extern s32 Room_Level_80010CC0(s32);
-extern s32 Save_LevelCoins_80098090(s32);
+extern s32 Room_Stage_80010CC0(s32);
+extern s32 Save_StageCoins_80098090(s32);
 
 #define FMT(buf, N, M)                                  \
     do {                                                \
@@ -83,11 +83,11 @@ void Briefing_DrawCounts_80138E04(void) {
 
     n = sc->monkeysCaught;
     buf = sc->buf;
-    FMT2(buf, n, sc->levelMonkeys);
+    FMT2(buf, n, sc->stageMonkeys);
     D_8013B9D8_scriptCtl.x = 0x40;
     D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    FMT(buf, Save_LevelCoins_80098090(Room_Level_80010CC0(D_800EC410_game.room)), sc->coinTotal);
+    FMT(buf, Save_StageCoins_80098090(Room_Stage_80010CC0(D_800EC410_game.room)), sc->coinTotal);
     D_8013B9D8_scriptCtl.x = 0xB4;
     D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);

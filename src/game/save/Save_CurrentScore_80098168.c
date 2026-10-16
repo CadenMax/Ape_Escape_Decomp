@@ -2,7 +2,7 @@
 
 typedef struct Unk8009824C {
     u8 unk0[0x28]; // 0x000
-    u8 levelStatus[0x20];               // CardSlot.levelStatus
+    u8 stageStatus[0x20];               // CardSlot.stageStatus
     u8 monkeysCaught[0x20];             // CardSlot.monkeysCaught
     u16 coinTable[0x80];                // CardSlot.coinTable
     u8 unk168[0x500]; // 0x168
@@ -14,8 +14,8 @@ typedef struct Unk8009824C {
 } Unk8009824C;
 
 extern u16 D_800DFC30_coinTable[];
-extern u8 D_800DFD30_levelStatus[];
-extern u8 D_800DFD58_levelMonkeysCaught[];
+extern u8 D_800DFD30_stageStatus[];
+extern u8 D_800DFD58_stageMonkeysCaught[];
 extern s32 D_800DFE00_bestTimes[];
 extern s32 D_800DFE90_raceFlags;
 extern s32 D_800DFE98_progressBytes[];
@@ -33,8 +33,8 @@ void Save_CurrentScore_80098168(void) {
     }
     for (i = 0; i < 0x20; i++) {
         save.bestTimes[i] = D_800DFE00_bestTimes[i];
-        save.levelStatus[i] = D_800DFD30_levelStatus[i];
-        save.monkeysCaught[i] = D_800DFD58_levelMonkeysCaught[i];
+        save.stageStatus[i] = D_800DFD30_stageStatus[i];
+        save.monkeysCaught[i] = D_800DFD58_stageMonkeysCaught[i];
     }
     for (i = 0; i < 8; i++) {
         save.progressBytes[i] = D_800DFE98_progressBytes[i];

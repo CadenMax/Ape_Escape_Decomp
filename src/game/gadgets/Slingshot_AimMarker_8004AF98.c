@@ -127,7 +127,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern Gfx D_800EC410_game;
 extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
 extern s32 EventCam_IsPlaying_8004D124(void);
-extern s32 StageActor_RoomId_8005AB20(void);
+extern s32 Boss_RoomId_8005AB20(void);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
@@ -209,7 +209,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
     {
       pad = &D_800E53E0_pad;
       mode = 2;
-      if ((pad->leftMag >= 0x33) && (StageActor_RoomId_8005AB20() == 0))
+      if ((pad->leftMag >= 0x33) && (Boss_RoomId_8005AB20() == 0))
       {
         if (pad->stickLeftX > 0)
         {

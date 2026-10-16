@@ -23,7 +23,7 @@ s32 Pause_StopSounds_8007298C(void) {
         Sound_StopSE_80088144(0xAD, D_800B21B4_tankEngineSe.loopSE);
         D_800B21B4_tankEngineSe.playing = 0;
     }
-    if (D_800EC410_game.level == 0x1B) {
+    if (D_800EC410_game.stage == 0x1B) {
         func_8013FB20(0);
     }
     Sound_SetLoopsAudible_80086860(0);

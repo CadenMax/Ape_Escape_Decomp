@@ -24,10 +24,10 @@ extern u8 D_800B279C_targetTimeLabel[];
 extern u8 D_800B27BC_ultraTimeLabel[];
 extern u8 D_800F4518_stageName[];
 
-extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_StageStatus_80096660(s32);
 extern void Pause_DrawWobbleModel_800829C0(s32, s32);
 extern s32 Save_RaceFlags_80096590(s32);
-extern s32 Save_LevelCoins_80098090(s32);
+extern s32 Save_StageCoins_80098090(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
 extern s32 Font_StringWidth_800822C4(u8 *);
@@ -59,7 +59,7 @@ void Pause_StatusScreen_8008242C(void) {
 
     sp = (Sprt *)D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
-    for (i = 0; i < D_800EC410_game.levelMonkeys; i++) {
+    for (i = 0; i < D_800EC410_game.stageMonkeys; i++) {
         sp->x0 = (i % 8) * 24 + 0x1E;
         sp->y0 = (i / 8) * 24 + 0x66;
         sp->w = 0x20;
@@ -75,7 +75,7 @@ void Pause_StatusScreen_8008242C(void) {
             sp->v0 = v;
             sp->clut = 0x3A3F;
         } else {
-            if (i >= D_800EC410_game.monkeysToCatch && (Save_LevelStatus_80096660(D_800EC410_game.level) <= 0 || D_800EC410_game.clearStatus == 2)) {
+            if (i >= D_800EC410_game.monkeysToCatch && (Save_StageStatus_80096660(D_800EC410_game.stage) <= 0 || D_800EC410_game.clearStatus == 2)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 ((u8 *)sp)[3] = 4;
                 sp->code = 0x64;
@@ -101,7 +101,7 @@ void Pause_StatusScreen_8008242C(void) {
     D_800EC410_game.prim = (u8 *)sp;
     Pause_DrawWobbleModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 7:
         b = 5;
         a = (Save_RaceFlags_80096590(0x13) & 0x10) ? b : 0;
@@ -111,8 +111,8 @@ void Pause_StatusScreen_8008242C(void) {
         a = (Save_RaceFlags_80096590(0x24) & 0x10) ? b : 0;
         break;
     default:
-        a = Save_LevelCoins_80098090(D_800EC410_game.level);
-        b = D_800EC410_game.levelCoins;
+        a = Save_StageCoins_80098090(D_800EC410_game.stage);
+        b = D_800EC410_game.stageCoins;
         break;
     }
     d = a / 10;
@@ -133,7 +133,7 @@ void Pause_StatusScreen_8008242C(void) {
     b2 = (u8 *)0x1F800000;
     b2[0] = D_800B2718_digitChars[(g = &D_800EC410_game)->selEra + 1];
     b2[1] = 0x8B;
-    b2[2] = D_800B2718_digitChars[g->selLevel + 1];
+    b2[2] = D_800B2718_digitChars[g->selStage + 1];
     b2[3] = 0;
     Font_DrawString_8008231C(b2, 0x7C, 0x40, 2);
     b2[0] = 0xA;
@@ -144,7 +144,7 @@ void Pause_StatusScreen_8008242C(void) {
     if (g->nextRankTime != -1) {
         Font_DrawString_8008231C(D_800B279C_targetTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B279C_targetTimeLabel) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->nextRankTime);
-        Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->nextRankTime, TimeAttack_RankTimes_80097F40(g->level));
+        Hud_DrawRankIcon_8005F6BC(0xDE, 0x84, g->nextRankTime, TimeAttack_RankTimes_80097F40(g->stage));
     } else if (g->ultraTime != -1) {
         Font_DrawString_8008231C(D_800B27BC_ultraTimeLabel, 0x112 - (Font_StringWidth_800822C4(D_800B27BC_ultraTimeLabel) >> 1), 0x72, 2);
         Hud_DrawTime_8005F9A8(0xF6, 0x8C, g->ultraTime);
@@ -152,7 +152,7 @@ void Pause_StatusScreen_8008242C(void) {
     Font_DrawString_8008231C(D_800F4518_stageName, 0x36, 0x52, 1);
     g2 = &D_800EC410_game;
     Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->bestTime);
-    if (g2->level != 7 && g2->level != 0xE) {
-        Hud_DrawRankIcon_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->level));
+    if (g2->stage != 7 && g2->stage != 0xE) {
+        Hud_DrawRankIcon_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->stage));
     }
 }

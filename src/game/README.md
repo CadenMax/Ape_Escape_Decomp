@@ -15,12 +15,12 @@ on the disc records the original source files.
 | `player/` | Spike: movement, actions (`PlayerAct`), state checks (`PlayerCond`), shots, monkey capture |
 | `gadgets/` | the gadgets (Stun Club, Time Net, Slingshot, RC car, Magic Punch, radar…) and the tank and boat Spike rides |
 | `monkeys/` | the monkeys' AI and actions, and the monkey lamps |
-| `enemies/` | ZAKO enemies (`Zako`, `ZakoAI_TypeNN`) and their weapons |
+| `enemies/` | ZAKO enemies (`Zako`, `ZakoAI_TypeNN`) and their shots (`EnemyShot`) |
 | `camera/` | the follow camera, event cameras, camera scripts |
 | `collision/` | collision shapes and ground checks |
 | `objects/` | generic object helpers and aim targets |
 | `mechanisms/` | the room mechanisms (doors, switches, lifts, bumpers, trampolines…) |
-| `rooms/` | room loading, room objects, room models, stage objects and stage actors |
+| `rooms/` | room loading, room objects, room models, vehicles and bosses |
 | `items/` | room pickups: spawning, drops (life and ammo), collecting |
 | `effects/` | particle effects, trails, shadows |
 | `graphics/` | models, animation, TIMs, VRAM, ordering tables, GTE and lighting |

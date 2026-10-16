@@ -6,7 +6,7 @@ typedef struct Q {
 } Q;
 
 extern TVBossBomb D_80144598_bomb[];
-extern u8 D_80143718_fxScripts[];
+extern u8 D_80143718_effectScripts[];
 extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_801439F4_bombBlastRings[];
 extern Q D_80143260_bombScale;
@@ -50,7 +50,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 e->state = 2;
                 v.vy = -0x1000;
                 for (j = 0; j < 30; j++) {
-                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_fxScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_effectScripts, 0);
                 }
                 Effect_SpawnRings_800702E4(&v, D_800B1CB4_ringTemplates, 1, 4, 0);
                 Camera_Shake_80048A20(1);
@@ -69,7 +69,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 e->posY = -0x1080;
                 v.vy = -0x1000;
                 for (j = 0; j < 16; j++) {
-                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_fxScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xD6, &v, D_80143718_effectScripts, 0);
                 }
                 e->velY = -e->velY / 3;
                 if (e->velY >= -0x13) {
@@ -84,7 +84,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
             v.vz = e->posZ;
             if (e->timer >= 0x2E) {
                 for (j = 0; j < 60; j++) {
-                    Effect_SpawnFrom_8006974C(0xD5, &v, D_80143718_fxScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xD5, &v, D_80143718_effectScripts, 0);
                 }
                 Effect_SpawnGlow_8006EDD8(&v, 0, 0x578, 0);
                 Effect_SpawnGlow_8006EDD8(&v, 0, 0x384, 4);

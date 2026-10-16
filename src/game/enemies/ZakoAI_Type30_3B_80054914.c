@@ -10,7 +10,7 @@ extern void func_8013D1BC(void);
 
 // The handler for zako types 0x30, 0x3B: D_800AF430_zakoHandlers[0x30], [0x3B] all point here.
 void ZakoAI_Type30_3B_80054914(void) {
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 10:
         func_80140264();
         break;

@@ -41,10 +41,10 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     if (D_800EC410_game.monkeysToCatch == 0) {
         return;
     }
-    if (D_800EC410_game.clearStatus == 2 && D_800EC410_game.level == 0x1E) {
+    if (D_800EC410_game.clearStatus == 2 && D_800EC410_game.stage == 0x1E) {
         return;
     }
-    if ((D_800EC410_game.level == 0x11 || (u16)(D_800EC410_game.level - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
+    if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
         p->len = 4;
         p->code = 0x65;
         p->x = x;

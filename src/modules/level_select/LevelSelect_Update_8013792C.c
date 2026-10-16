@@ -33,7 +33,7 @@ typedef struct {
 extern s32 D_80139BBC_menuState;
 extern s32 D_80139BA4_selEra;
 extern s32 D_80139BA8_selRoom;
-extern s32 D_80139BAC_selLevel;
+extern s32 D_80139BAC_selStage;
 extern s32 D_80139BB4_slideX;
 extern s32 D_80139BB8_slidePhase;
 extern s32 D_80139BC0_statusBlinkTimer;
@@ -42,8 +42,8 @@ extern s32 D_80139BC8_lastRoom;
 extern Pad D_800E53E0_pad;
 extern u32 D_800E5548_padRepeat;
 extern StructB D_80138A00_eraTable[];
-extern StructA D_801398F4_eraLevels[];
-extern s8 D_80139958_levelNameIndex[][4];
+extern StructA D_801398F4_eraStages[];
+extern s8 D_80139958_stageNameIndex[][4];
 extern u8 D_801389E8_debugTitle[];
 extern u8 D_801389F8_strFmtS[];
 extern u8 D_80139B08_eraTitles[];
@@ -67,7 +67,7 @@ extern s32 LevelSelect_IsUnlocked_801382B4(s32, s32);
 // D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
 // ("MESOZOIC", "CENOZOIC", ... "ETC"), then char rooms[24][12] (internal room
 // names such as "JUNGLE1"), then s16 roomIds[24] at +0x12C, ended by -2.
-// D_801398F4_eraLevels: per era, byte 0 = number of levels, then {first room, room count}
+// D_801398F4_eraStages: per era, byte 0 = number of levels, then {first room, room count}
 // per level; pairs[k].firstRoom below is level k's first room.
 
 // Per-frame input and state step of the level select, called by the module's
@@ -218,10 +218,10 @@ draw:
         case 0x20:
         case 0x40:
         case 0x800:
-            if (D_80139958_levelNameIndex[D_80139BA4_selEra][D_80139BAC_selLevel] == -1) {
+            if (D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage] == -1) {
                 break;
             }
-            idx = D_801398F4_eraLevels[D_80139BA4_selEra].pairs[D_80139BAC_selLevel].firstRoom;
+            idx = D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].firstRoom;
             // room id of the chosen level's first room
             D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8_selRoom = idx; // an index into roomIds, not a room id; never read
@@ -239,7 +239,7 @@ draw:
             // remembered cursor: LevelSelect_Main_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
             D_800EC410_game.selEra = D_80139BA4_selEra;
-            D_800EC410_game.selLevel = D_80139BAC_selLevel;
+            D_800EC410_game.selStage = D_80139BAC_selStage;
             // kind 1 -> -4 (mode 0xA, the briefing; seen in the running game for Circle,
             // ledger LevelSelect_EntryKind), kind 3 -> -8 (mode 0x12, the Time Attack
             // briefing); both load bns.021800 (seen in PCSX-Redux, in-game tests round 14)
@@ -254,9 +254,9 @@ draw:
             }
             return -4;
         case 0x2000:
-            if (D_801398F4_eraLevels[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selLevel + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selLevel + 1) != 0) {
+            if (D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selStage + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selStage + 1) != 0) {
                 D_80139BC0_statusBlinkTimer = 0;
-                D_80139BAC_selLevel++;
+                D_80139BAC_selStage++;
                 Sound_PlaySE_800878D0(0);
                 break;
             }
@@ -268,8 +268,8 @@ draw:
             }
             break;
         case 0x8000:
-            if (D_80139BAC_selLevel > 0) {
-                D_80139BAC_selLevel--;
+            if (D_80139BAC_selStage > 0) {
+                D_80139BAC_selStage--;
                 D_80139BC0_statusBlinkTimer = 0;
                 Sound_PlaySE_800878D0(0);
             } else if (D_80139BA4_selEra != 0) {

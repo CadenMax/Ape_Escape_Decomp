@@ -14,20 +14,20 @@ typedef struct {
 typedef struct {
     u8 count;
     u8 pad[15];
-} Level;
+} Stage;
 
 extern s16 D_801391B0_cursor;
 extern s16 D_801391B2_nextMonkey;
 extern s16 D_801391B4_monkeyCount;
-extern s16 D_801391BA_levelIdx;
-extern u8 D_80139200_levelOrder[];
+extern s16 D_801391BA_stageIdx;
+extern u8 D_80139200_stageOrder[];
 extern Slot D_80139368_monkeyList[];
-extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Stage_FirstRoom_8009772C(s32);
 extern u8 *Save_GetRoomMonkeyStates_80096384(void);
 
 s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
     Obj *base;
-    Level *lv;
+    Stage *lv;
     u8 *types;
     s32 first;
     s32 n;
@@ -42,8 +42,8 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
         D_80139368_monkeyList[i].active = 0;
         D_80139368_monkeyList[i].id = 0;
     }
-    lv = (Level *)0x80102400;
-    id = D_80139200_levelOrder[D_801391BA_levelIdx];
+    lv = (Stage *)0x80102400;
+    id = D_80139200_stageOrder[D_801391BA_stageIdx];
     n = lv[id].count;
     if (id == 0x18) {
         for (i = 0x19; i < 0x1E; i++) {
@@ -51,7 +51,7 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
         }
     }
     base = (Obj *)0x80158000;
-    first = Level_FirstRoom_8009772C(D_80139200_levelOrder[D_801391BA_levelIdx]);
+    first = Stage_FirstRoom_8009772C(D_80139200_stageOrder[D_801391BA_stageIdx]);
     types = Save_GetRoomMonkeyStates_80096384();
     for (i = 0; i < n; i++) {
         for (j = 0; j < 8; j++) {

@@ -10,7 +10,7 @@ extern void func_8013D7AC(void);
 extern void ZakoAI_SetupOnly_80055348(void);
 
 void ZakoAI_Type0D_800543D0(void) {
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 6:
     case 33:
         func_8013D2BC();

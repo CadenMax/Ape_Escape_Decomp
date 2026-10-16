@@ -87,7 +87,7 @@ void Hud_Draw_8005E120(void) {
     if (Cutscene_IsActive_8009B880() != 0) {
         return;
     }
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 0x1F:
     case 0x20:
         Hud_DrawGadgets_800816F8();
@@ -124,9 +124,9 @@ void Hud_Draw_8005E120(void) {
     if (D_800F4E70_hudPanels.flags & 1) {
         Hud_DrawChipCounter_80095A04();
     }
-    if (D_800EC410_game.level == 7) {
+    if (D_800EC410_game.stage == 7) {
         BuzzAttack_DrawMinimap_8013D424(0);
-    } else if (D_800EC410_game.level == 0xE) {
+    } else if (D_800EC410_game.stage == 0xE) {
         BuzzAttack_DrawMinimap_8013D424(1);
     }
     if (env->fadeTex != 0) {

@@ -15,7 +15,7 @@
 struct Monkey;
 
 typedef struct Gadgets {
-    u32 stageObjFlags;          // 0x00 1/2: the room has a stage object of kind 1/2 (Room_Enter); 4/8: one was placed (StageObj_Place); Player_Update mounts on 8 -> mode 3, 4 -> mode 1
+    u32 vehicleFlags;           // 0x00 1/2: the room has a vehicle of kind 1/2 (Room_Enter); 4/8: one was placed (Vehicle_Place); Player_Update mounts on 8 -> mode 3, 4 -> mode 1
     union {
         struct {                // gadget 0
             MATRIX mat;             // 0x04 club matrix; its points are transformed into outer/inner

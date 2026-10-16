@@ -21,7 +21,7 @@ typedef struct TexUV {
 #define setRGB0(p, r, g, b) ((p)->r0 = (r), (p)->g0 = (g), (p)->b0 = (b))
 
 extern TexUV D_80135F20_shadowTexUv;
-extern TexUV D_80135F00_lowHealthFxTexUv;
+extern TexUV D_80135F00_lowHealthEffectTexUv;
 extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 
 #define setlen(p, l) ((p)->len = (l))
@@ -66,16 +66,16 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
         for (j = 0; j < 4; j++) {
             SetDrawMode(&obj->shadowMode[i][j], 0, 1, 0x15, 0);
         }
-        t = &D_80135F00_lowHealthFxTexUv;
+        t = &D_80135F00_lowHealthEffectTexUv;
         for (j = 0; j < 2; j++) {
-            ((u8 *)&obj->lowHealthFx[i][j].tag)[3] = 9;
-            *(u16 *)&obj->lowHealthFx[i][j].u0 = t->uv[0].w;
-            *(u16 *)&obj->lowHealthFx[i][j].u1 = t->uv[1].w;
-            *(u16 *)&obj->lowHealthFx[i][j].u2 = t->uv[2].w;
-            *(u16 *)&obj->lowHealthFx[i][j].u3 = t->uv[3].w;
-            obj->lowHealthFx[i][j].clut = t->clut + obj->slot;
-            obj->lowHealthFx[i][j].tpage = t->tpage;
-            SetDrawMode(&obj->lowHealthFxMode[i][j], 0, 1, 0x15, 0);
+            ((u8 *)&obj->lowHealthEffect[i][j].tag)[3] = 9;
+            *(u16 *)&obj->lowHealthEffect[i][j].u0 = t->uv[0].w;
+            *(u16 *)&obj->lowHealthEffect[i][j].u1 = t->uv[1].w;
+            *(u16 *)&obj->lowHealthEffect[i][j].u2 = t->uv[2].w;
+            *(u16 *)&obj->lowHealthEffect[i][j].u3 = t->uv[3].w;
+            obj->lowHealthEffect[i][j].clut = t->clut + obj->slot;
+            obj->lowHealthEffect[i][j].tpage = t->tpage;
+            SetDrawMode(&obj->lowHealthEffectMode[i][j], 0, 1, 0x15, 0);
         }
     }
     for (i = 0; i < 2; i++) {

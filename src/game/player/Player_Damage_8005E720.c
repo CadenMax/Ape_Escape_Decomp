@@ -30,7 +30,7 @@ extern void Hud_ShowCookies_8005E45C(s32);
 void Player_Damage_8005E720(s32 n) {
     s32 left;
 
-    if ((n != 0) && (D_800EC410_game.level != 0x20) && (D_800EC410_game.level != 0x1F)) {
+    if ((n != 0) && (D_800EC410_game.stage != 0x20) && (D_800EC410_game.stage != 0x1F)) {
         left = D_800EC2A0_player.cookies - n;
         if (left >= 0) {
             D_800EC2A0_player.cookies = left;

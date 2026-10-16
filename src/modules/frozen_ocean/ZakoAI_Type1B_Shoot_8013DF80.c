@@ -10,7 +10,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void VectorNormalSS(s16 *, s16 *, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Weapon_Spawn_80059324(s16 *, Zako *, s32, s16 *);
+extern void EnemyShot_Spawn_80059324(s16 *, Zako *, s32, s16 *);
 
 void ZakoAI_Type1B_Shoot_8013DF80(Zako *z) {
     s16 pos[3];
@@ -32,7 +32,7 @@ void ZakoAI_Type1B_Shoot_8013DF80(Zako *z) {
         pos[1] = (z->posY + (vel[1] * 2)) - 100;
         pos[2] = z->posZ + (vel[2] * 3);
         Obj_PlaySE_80055424(z, 0x58);
-        Weapon_Spawn_80059324(pos, z, 1, vel);
+        EnemyShot_Spawn_80059324(pos, z, 1, vel);
     } else if (phase == 2) {
         Obj_PlaySE_80055424(z, 0x58);
     }

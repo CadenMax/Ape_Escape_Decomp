@@ -47,7 +47,7 @@ extern u8 D_801426E8_dripCount;
 extern Game D_800EC410_game;
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 
-// Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the stage-object spawner.
+// Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the vehicle placer.
 s32 IcicleCave_InitDrops_8013FFC8(void) {
     EfHdr *hdr;
     EfEntry *entries;

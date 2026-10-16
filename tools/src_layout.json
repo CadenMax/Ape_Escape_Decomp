@@ -24,7 +24,6 @@
         "PlayerScript",
         "PlayerShot",
         "PlayerShots",
-        "Spike",
         "Kakeru",
         "Capture"
       ],
@@ -52,8 +51,8 @@
       "enemies": [
         "Zako",
         "ZakoAI",
-        "Weapon",
-        "Weapons"
+        "EnemyShot",
+        "EnemyShots"
       ],
       "camera": [
         "Camera",
@@ -116,9 +115,8 @@
         "RoomModel",
         "RoomModels",
         "RoomGrid",
-        "StageObj",
-        "StageObjSpawn",
-        "StageActor"
+        "Vehicle",
+        "Boss"
       ],
       "items": [
         "Item",
@@ -149,7 +147,7 @@
       "ui": [
         "Hud",
         "Pause",
-        "MsgWin",
+        "MessageWindow",
         "Text",
         "Font",
         "Countdown"
@@ -157,7 +155,6 @@
       "core": [
         "Game",
         "Transition",
-        "Level",
         "LevelSelect",
         "Stage",
         "StageClock",

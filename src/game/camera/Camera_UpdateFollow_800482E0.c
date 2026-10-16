@@ -5,12 +5,12 @@ extern Game D_800EC410_game;
 extern u8 D_800E69C8_camRadarView;
 
 extern void Camera_FollowBoat_8004B61C(void);
-extern void Camera_CallStageObjHook_8004B5B0(s32, s32);
+extern void Camera_CallVehicleHook_8004B5B0(s32, s32);
 extern s32 RCCar_UseAimCamera_8004A998(void);
 extern void Camera_FollowAimRCCar_8004AA78(s32);
 extern s32 Camera_IsSpecterLandRide_8004A960(void);
 extern void func_8013D000(s32);
-extern s32 StageActor_CameraFollow_8005AC48(s32);
+extern s32 Boss_CameraFollow_8005AC48(s32);
 extern void Camera_FollowStep_80049614(s32, s32);
 
 void Camera_UpdateFollow_800482E0(s32 cam) {
@@ -19,7 +19,7 @@ void Camera_UpdateFollow_800482E0(s32 cam) {
         return;
     }
     if (D_800EC410_game.playerMode == 1) {
-        Camera_CallStageObjHook_8004B5B0(1, cam);
+        Camera_CallVehicleHook_8004B5B0(1, cam);
         return;
     }
     if (RCCar_UseAimCamera_8004A998() != 0) {
@@ -30,7 +30,7 @@ void Camera_UpdateFollow_800482E0(s32 cam) {
         func_8013D000(cam);
         return;
     }
-    if ((StageActor_CameraFollow_8005AC48(cam) == 0) && (D_800E69C8_camRadarView != 1)) {
+    if ((Boss_CameraFollow_8005AC48(cam) == 0) && (D_800E69C8_camRadarView != 1)) {
         Camera_FollowStep_80049614(cam, 0);
     }
 }

@@ -7,7 +7,7 @@ extern s32 Stage_IsTimed_80097758(void);
 
 s32 Save_UpdateBestTime_800962B0(void) {
     if (Stage_IsTimed_80097758() != 0) {
-        if ((D_800EC410_game.level >= 0x18) && (D_800EC410_game.level < 0x1E)) {
+        if ((D_800EC410_game.stage >= 0x18) && (D_800EC410_game.stage < 0x1E)) {
             D_800EC410_game.bestTime = D_800DFE00_bestTimes[0x18];
             if (D_800EC410_game.stageClock < D_800DFE00_bestTimes[0x18]) {
                 D_800DFE00_bestTimes[0x18] = D_800EC410_game.stageClock;
@@ -15,9 +15,9 @@ s32 Save_UpdateBestTime_800962B0(void) {
             }
             return 0;
         }
-        D_800EC410_game.bestTime = D_800DFE00_bestTimes[D_800EC410_game.level];
-        if (D_800EC410_game.stageClock < D_800DFE00_bestTimes[D_800EC410_game.level]) {
-            D_800DFE00_bestTimes[D_800EC410_game.level] = D_800EC410_game.stageClock;
+        D_800EC410_game.bestTime = D_800DFE00_bestTimes[D_800EC410_game.stage];
+        if (D_800EC410_game.stageClock < D_800DFE00_bestTimes[D_800EC410_game.stage]) {
+            D_800DFE00_bestTimes[D_800EC410_game.stage] = D_800EC410_game.stageClock;
         }
         return 0;
     }

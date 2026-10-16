@@ -37,9 +37,9 @@ extern u8 D_800B2971_itemsSpawningRoom;
 extern u8 D_800B2972_coinRiseTimer;
 extern u8 D_800BF375;
 extern u8 D_800BF3B8_dropTable;
-extern u8 D_800B29E0_levelDropTable[];
+extern u8 D_800B29E0_stageDropTable[];
 
-extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Stage_FirstRoom_8009772C(s32);
 extern void printf(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
@@ -48,7 +48,7 @@ extern void Items_Spawn_80083914(s32, Vec3s16 *, s32, s32);
 // D_800EC410_game+0x8250, whose header must read ".I" "TM". Items whose bit is set in
 // D_800BF378_itemsCollected[sight_idx] are skipped. "sight_idx" (their error text:
 // "item.c: sight_idx overflow") is the room's index within its level, room id -
-// Level_FirstRoom_8009772C(level), and must be < 8.
+// Stage_FirstRoom_8009772C(level), and must be < 8.
 void Items_SpawnRoom_80083540(void) {
     Vec3s16 pos;
     Hdr *h;
@@ -73,7 +73,7 @@ void Items_SpawnRoom_80083540(void) {
         return;
     }
     *(u8 *)h = 0x78;
-    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+    idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (idx >= 8) {
         printf(D_800A6240_strItemSightOverflow);
         idx = 0;
@@ -100,7 +100,7 @@ void Items_SpawnRoom_80083540(void) {
         }
         bits >>= 1;
     }
-    D_800BF3B8_dropTable = D_800B29E0_levelDropTable[D_800EC410_game.level];
+    D_800BF3B8_dropTable = D_800B29E0_stageDropTable[D_800EC410_game.stage];
     if (D_800BF3B8_dropTable >= 5) {
         D_800BF3B8_dropTable = 4;
     }

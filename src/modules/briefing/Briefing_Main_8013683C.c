@@ -9,8 +9,8 @@ extern Game D_800EC410_game;
 extern Buf8 D_8013AE30_clearRect;
 extern s32 D_8013AEE0_state;
 extern s32 D_8013BA20_scriptCtlExtraModel;
-extern s8 D_8013B48C_levelNameIndex[];
-extern u8 D_8013AF50_levelNames[];
+extern s8 D_8013B48C_stageNameIndex[];
+extern u8 D_8013AF50_stageNames[];
 extern u8 D_800F4518_stageName[];
 
 extern void Briefing_Intro_80136A1C(void);
@@ -18,9 +18,9 @@ extern s32 Save_ProgressByte_8009648C(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Briefing_Screen_801375B4(void);
-extern s32 Room_Level_80010CC0(s32);
+extern s32 Room_Stage_80010CC0(s32);
 extern u8 *Briefing_NthString_801361D8(u8 *, s32);
-extern void Level_GetInfo_80097DEC(s32, void *);
+extern void Stage_GetInfo_80097DEC(s32, void *);
 extern void VSync(s32);
 
 // Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; module bns.021800).
@@ -63,17 +63,17 @@ s32 Briefing_Main_8013683C(void) {
     }
     // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
     // chosen level's name there too)
-    id = Room_Level_80010CC0(D_800EC410_game.room);
-    c = D_8013B48C_levelNameIndex[id];
+    id = Room_Stage_80010CC0(D_800EC410_game.room);
+    c = D_8013B48C_stageNameIndex[id];
     if (c != -1) {
-        src = Briefing_NthString_801361D8(D_8013AF50_levelNames, c);
+        src = Briefing_NthString_801361D8(D_8013AF50_stageNames, c);
         dst = D_800F4518_stageName;
         while (*src != 0) {
             *dst++ = *src++;
         }
         *dst = 0;
     }
-    Level_GetInfo_80097DEC(id, (void *)0x1F800000);
+    Stage_GetInfo_80097DEC(id, (void *)0x1F800000);
     D_800EC410_game.bestTime = *(s32 *)0x1F800000;
     DrawSync(0);
     VSync(0);

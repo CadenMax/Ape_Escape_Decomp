@@ -11,7 +11,7 @@ void TVTower_Boss_StartRetreat_80140A18(TVBossActor *self) {
     self->target.vx = 0;
     self->lookAt = self->target;
     self->turning = 1;
-    self->fxC8Frames = 0;
+    self->effectC8Frames = 0;
     TVTower_SetActorAnim_80140948(self, 9);
     Sound_PlaySE_800878D0(0x8C);
     Sound_PlaySE_800878D0(0x4D);

@@ -12,13 +12,13 @@ extern s16 D_801391B0_cursor;
 extern s16 D_801391B2_nextMonkey;
 extern s16 D_801391B4_monkeyCount;
 extern s16 D_801391B6_fadeState;
-extern s16 D_801391BA_levelIdx;
-extern s16 D_801391BC_furthestLevel;
-extern u8 D_80139200_levelOrder[];
-extern u8 D_801391EC_levelEra[];
-extern s8 D_80139180_levelNameIndex[];
+extern s16 D_801391BA_stageIdx;
+extern s16 D_801391BC_furthestStage;
+extern u8 D_80139200_stageOrder[];
+extern u8 D_801391EC_stageEra[];
+extern s8 D_80139180_stageNameIndex[];
 extern u8 D_80139108_eraNames[];
-extern u8 D_80138FC8_levelNames[];
+extern u8 D_80138FC8_stageNames[];
 extern Slot D_80139368_monkeyList[];
 extern Pad D_800E53E0_pad;
 
@@ -40,8 +40,8 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
     s32 i;
     u32 pad;
 
-    a = MonkeyBook_NthString_80136A88(D_80139108_eraNames, D_801391EC_levelEra[D_801391BA_levelIdx]);
-    b = MonkeyBook_NthString_80136A88(D_80138FC8_levelNames, D_80139180_levelNameIndex[D_80139200_levelOrder[D_801391BA_levelIdx]]);
+    a = MonkeyBook_NthString_80136A88(D_80139108_eraNames, D_801391EC_stageEra[D_801391BA_stageIdx]);
+    b = MonkeyBook_NthString_80136A88(D_80138FC8_stageNames, D_80139180_stageNameIndex[D_80139200_stageOrder[D_801391BA_stageIdx]]);
     MonkeyBook_DrawText_80136000(a, 0xC0 - MonkeyBook_TextWidth_80136120(a) / 2, 0x18, 1);
     MonkeyBook_DrawText_80136000(b, 0xC0 - MonkeyBook_TextWidth_80136120(b) / 2, 0x2A, 0);
     MonkeyBook_DrawClearMarks_80137D40();
@@ -64,8 +64,8 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
         }
         if (D_801391B2_nextMonkey >= D_801391B4_monkeyCount) {
             Sound_PlaySE_800878D0(0);
-            if (D_80139200_levelOrder[D_801391BA_levelIdx + 1] <= D_801391BC_furthestLevel) {
-                D_801391BA_levelIdx++;
+            if (D_80139200_stageOrder[D_801391BA_stageIdx + 1] <= D_801391BC_furthestStage) {
+                D_801391BA_stageIdx++;
                 MonkeyBook_BuildMonkeyList_80136FF0();
                 D_801391B2_nextMonkey = 0;
                 D_801391B0_cursor = 0;
@@ -87,11 +87,11 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
         }
         if (D_801391B2_nextMonkey < 0) {
             Sound_PlaySE_800878D0(0);
-            if (--D_801391BA_levelIdx >= 0) {
+            if (--D_801391BA_stageIdx >= 0) {
                 MonkeyBook_BuildMonkeyList_80136FF0();
                 D_801391B0_cursor = D_801391B2_nextMonkey = D_801391B4_monkeyCount - 1;
             } else {
-                D_801391BA_levelIdx = 0;
+                D_801391BA_stageIdx = 0;
                 D_801391B2_nextMonkey = 0;
                 D_801391B0_cursor = 0;
             }

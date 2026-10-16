@@ -37,7 +37,7 @@
 
 // A libpad receive buffer (PadInitDirect): D_800E5390_padBufs (port 1), D_800E53B2_padBufPort2 (port 2).
 // The two are one array, declared `extern PadRecv D_800E5390_padBufs[2];` ([1] is D_800E53B2_padBufPort2):
-// Game_InitSystem_8005CD70 and MemCard_Main_80136AB8 pass &[0] / &[1] to PadInitDirect (func_8002B960),
+// Game_InitSystem_8005CD70 and CardMenu_Main_80136AB8 pass &[0] / &[1] to PadInitDirect (func_8002B960),
 // Boot_Main_80136000 shows the pad notice unless status is 0 and id >> 4 == 7 (an analog pad).
 typedef struct PadRecv {
     u8 status;              // 0x00 0xFF = no controller (Pad_FixRecv_800130D8)

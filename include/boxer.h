@@ -147,7 +147,7 @@ typedef struct Boxer {
     s16 blowPose4Z;                 // 0x368 blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, blowPose4Z) >> 4
     s16 gloveGapSum;            // 0x36A += hypot(stick target - glove offset) >> 12 per glove per frame (damped when the glove is further out than its target), -2 per frame, clamped 0..0x6000, doubled at a knock-down
     s16 gloveGapLevel;          // 0x36C (gloveGapSum - 0x1000) >> 8, doubled-minus-0x10 above 0x10, 0 below; divides the get-up drain and maxHealth regen, picks the KO-win script (0 / > 0 / >= 0x21)
-    s16 phase;                  // 0x36E += phaseStep each frame and copied to pose[16].vz; sinTable[(phase >> 2) & 0x3FF] sets the lowHealthFx brightness
+    s16 phase;                  // 0x36E += phaseStep each frame and copied to pose[16].vz; sinTable[(phase >> 2) & 0x3FF] sets the lowHealthEffect brightness
     s16 phaseStep;              // 0x370 per-frame step of phase: eased to 0x100 when maxHealth < 0x1800 else 0x40; while down to clamp(damageBuildup >> 6, 0x40, 0x100)
     s16 stickSpin[2];       // 0x372 per stick: += |stickAngleVel|, decays 1 / 8; stickSpin[0] + stickSpin[1] speeds the get-up drain of damageBuildup
     s16 stickAngle[2];      // 0x376 per stick (left, right): last frame's Atan2 of the stick pair
@@ -167,8 +167,8 @@ typedef struct Boxer {
     u8 pad3BE[2];
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]
-    BoxerFT4 lowHealthFx[2][2];   // 0x6A0 [buffer][viewport], drawn at bones[13] when down or health < 0x1800
-    BoxerDrMode lowHealthFxMode[2][2]; // 0x740
+    BoxerFT4 lowHealthEffect[2][2];   // 0x6A0 [buffer][viewport], drawn at bones[13] when down or health < 0x1800
+    BoxerDrMode lowHealthEffectMode[2][2]; // 0x740
     s16 stick[4];           // 0x770 stick input: left x, left y, right x, right y
     BoxerCpuParams *cpuParams; // 0x778 AI parameter set
     s16 cpuPunchTimer[2];   // 0x77C

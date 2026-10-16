@@ -55,14 +55,14 @@ extern Word8 D_800A48D0_fadeTexSrcRect;
 extern void Mem_Init_8008C0FC(void);
 extern void Mem_SetBumpPtr_8008C138(s32);
 extern s32 Room_Kind_80010CA4(s32);
-extern s32 Room_Level_80010CC0(s32);
+extern s32 Room_Stage_80010CC0(s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void StageObj_ClearFlags_8007B018(void);
+extern void Vehicle_ClearFlags_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
 extern void Room_SetAreaBoxes_800433A0(void *);
 extern void MessageObj_ClearAll_80071600(void);
 extern void Cutscene_SetRoomData_8009B8A8(void *);
-extern void StageObj_Init_8009B4AC(void *, s32);
+extern void Vehicle_Init_8009B4AC(void *, s32);
 extern void MessageObj_BindModel_8007169C(void *);
 extern void MessageObj_BindType2Model_800716F4(void *);
 extern void Cutscene_SetRoomData49_8009B8C4(void *);
@@ -79,7 +79,7 @@ extern void DebugMenu_Reset_8007D150(void);
 extern void DebugMenu_SetupKakeru_8005CB3C(void);
 extern void DebugMenu_SetupMonColor_8005CC78(void);
 extern void DebugMenu_SetupColTest_8005CCFC(void);
-extern void MsgWin_Reset_8008DFC0(void);
+extern void MessageWindow_Reset_8008DFC0(void);
 extern void Collision_Init_80071D9C(void);
 extern void Player_PlaceAtEntrance_80032BDC(void);
 extern void Target_Clear_8007CDC0(void);
@@ -87,11 +87,11 @@ extern void Zako_InitRoom_800505E8(void);
 extern void Monkeys_InitRoom_800395AC(void);
 extern void Capture_InitModel_8007BD14(void);
 extern void Projectiles_Init_80084B30(void);
-extern void Weapons_Init_80059300(void);
+extern void EnemyShots_Init_80059300(void);
 extern void Effects_Init_80069560(void);
 extern void RoomObjs_Init_80088750(void);
 extern void Mechanisms_StartRoom_8005B558(void);
-extern void StageActor_Init_8005ABB0(void);
+extern void Boss_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void Room_BuildFadeTextures_8005E81C(Word8 *, s32, u32);
@@ -152,7 +152,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     old = D_800EC410_game.room;
     p = (LvlHdr *)(D_800EC410_game.roomHeader = (void *)(tbl[3] + 0x80154000));
     D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
-    D_800EC410_game.level = Room_Level_80010CC0(room);
+    D_800EC410_game.stage = Room_Stage_80010CC0(room);
     D_800EC410_game.room = room;
     D_800EC410_game.entrance = entrance;
     D_800EC410_game.playerMode = 0;
@@ -167,7 +167,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     }
     Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     Matrix_Identity_8004639C(&D_800EC3F0_cameraRot);
-    StageObj_ClearFlags_8007B018();
+    Vehicle_ClearFlags_8007B018();
     Vram_MoveList_80069148(0);
     Room_SetAreaBoxes_800433A0(0);
     MessageObj_ClearAll_80071600();
@@ -180,12 +180,12 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         a = (s32 *)p + (p->sections[i].w >> 8);
         switch (t) {
         case 64:
-            StageObj_Init_8009B4AC(a, 1);
-            D_800F51E0_gadgets.stageObjFlags |= 1;
+            Vehicle_Init_8009B4AC(a, 1);
+            D_800F51E0_gadgets.vehicleFlags |= 1;
             break;
         case 65:
-            StageObj_Init_8009B4AC(a, 2);
-            D_800F51E0_gadgets.stageObjFlags |= 2;
+            Vehicle_Init_8009B4AC(a, 2);
+            D_800F51E0_gadgets.vehicleFlags |= 2;
             break;
         case 32:
             Vram_MoveList_80069148(a);
@@ -289,7 +289,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     DebugMenu_SetupKakeru_8005CB3C();
     DebugMenu_SetupMonColor_8005CC78();
     DebugMenu_SetupColTest_8005CCFC();
-    MsgWin_Reset_8008DFC0();
+    MessageWindow_Reset_8008DFC0();
     Collision_Init_80071D9C();
     Player_PlaceAtEntrance_80032BDC();
     Target_Clear_8007CDC0();
@@ -297,11 +297,11 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Monkeys_InitRoom_800395AC();
     Capture_InitModel_8007BD14();
     Projectiles_Init_80084B30();
-    Weapons_Init_80059300();
+    EnemyShots_Init_80059300();
     Effects_Init_80069560();
     RoomObjs_Init_80088750();
     Mechanisms_StartRoom_8005B558();
-    StageActor_Init_8005ABB0();
+    Boss_Init_8005ABB0();
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();
     if (p->fadeTex != 0) {

@@ -17,11 +17,11 @@ typedef struct {
     u8 pad162[4];
     s16 arcadeGame;                     // Game.arcadeGame
     u8 pad168[2];
-    s16 monkeyBookLevelIdx;             // Game.monkeyBookLevelIdx
+    s16 monkeyBookStageIdx;             // Game.monkeyBookStageIdx
     u8 pad16C[2];
     s16 monkeysCaught, energyChips, coins; // Game.coins
     u8 pad174[0x160];
-    u8 selEra, selLevel;                // Game.selLevel
+    u8 selEra, selStage;                // Game.selStage
 } Extra;
 
 extern struct {
@@ -54,10 +54,10 @@ s32 Game_ResetNewGame_8005CE24(void) {
     D_800EC410_game.flags = 0;
     ctx->room = 0xFFFF;
     ctx->arcadeGame = 0;
-    ctx->monkeyBookLevelIdx = 0;
+    ctx->monkeyBookStageIdx = 0;
     ctx->stageClock = 0;
     ctx->selEra = 0;
-    ctx->selLevel = 0;
+    ctx->selStage = 0;
     ctx->unk104 = 2;
     ctx->vibration = 1;
     Sound_ResetVolume_80086500(1);

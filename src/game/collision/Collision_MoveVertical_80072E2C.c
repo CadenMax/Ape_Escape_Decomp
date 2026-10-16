@@ -88,7 +88,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != 0x44) {
-                if (D_800EC410_game.level != 0x20) {
+                if (D_800EC410_game.stage != 0x20) {
                     Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);

@@ -54,16 +54,16 @@ typedef struct EffectParticle {
     EffectColor color;      // 0x30 FT4 colour + code (0x2C000000 at spawn; bit 1 of the code = semi-transparent, bit 0 = raw texture)
 } EffectParticle;
 
-// D_800BAE38_playerFx: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureFx follows).
+// D_800BAE38_playerEffect: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureEffect follows).
 // Player_ResetEffects_8006B83C clears it. Aliases kept as they are: D_800BAE3B_playerInWater = inWater,
-// D_800BAE3C_waterFxSurfaceY = surfaceY, D_800BAE3E_hurtFxTimer = hurtTimer.
-typedef struct WaterFx {
+// D_800BAE3C_waterEffectSurfaceY = surfaceY, D_800BAE3E_hurtEffectTimer = hurtTimer.
+typedef struct WaterEffect {
     u8 splashTimer;         // 0x00 frames of splash particles 0x12/0x15 above Spike: moveY / 2 (max 0x14) on Player_SplashIn_8006B8A8
     u8 dripTimer;           // 0x01 frames of droplets 0x11: 0x34 after Player_SplashOut_8006B9B0, cleared on a splash in
     u8 hurtKind;            // 0x02 Player_StartHurtEffect_8006C348(kind): 1 particles 0x24+3 and colourTarget 0xFF0000, 2 particles 2 + 0x1C/7 + Effect_SpawnPuffSmall_8006D5E8, 3 zigzags
     u8 inWater;             // 0x03 Spike is in a water area (area >> 12 == 1) (alias D_800BAE3B_playerInWater)
-    s16 surfaceY;           // 0x04 water surface y at the entry point (also D_800B4E50_waterSurfaceY; alias D_800BAE3C_waterFxSurfaceY)
-    u16 hurtTimer;          // 0x06 50 at the start of a hurt effect, counts down (alias D_800BAE3E_hurtFxTimer)
-} WaterFx;
+    s16 surfaceY;           // 0x04 water surface y at the entry point (also D_800B4E50_waterSurfaceY; alias D_800BAE3C_waterEffectSurfaceY)
+    u16 hurtTimer;          // 0x06 50 at the start of a hurt effect, counts down (alias D_800BAE3E_hurtEffectTimer)
+} WaterEffect;
 
 #endif

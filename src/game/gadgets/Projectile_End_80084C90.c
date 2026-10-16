@@ -17,7 +17,7 @@ typedef struct Unk84D64 {
     void (*onEnd)(struct Unk84D64 *, s32); // end callback (p, reason): 0 hit (contact 6 or 0xB), 1 room surface (contact 0xA, written by Collision_UpdateAttack after Collision_QuerySurface), 2 life ran out
     s32 owner;                          // collision owner of the projectile's shape
     Unk8005815CSub *shape;              // this frame's collision shape (Collision_AllocShape), 0 after Projectile_End
-    Vec8 *pos;                          // position vector passed to Projectile_Set (the shot's or weapon's own position), moved by the velocity each frame
+    Vec8 *pos;                          // position vector passed to Projectile_Set (the player shot's or enemy shot's own position), moved by the velocity each frame
     Vec8 dir;                           // unit direction of the velocity, copied into the collision shape
     s16 velX;                           // velocity
     s16 velY;                           // velocity

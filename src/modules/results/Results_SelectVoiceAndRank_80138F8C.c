@@ -6,9 +6,9 @@ extern Game D_800EC410_game;
 extern ScriptCtl D_80139B70_scriptCtl;
 extern s32 D_80139BBC_voiceTrack;
 
-extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_StageStatus_80096660(s32);
 extern s32 Save_ProgressByte_8009648C(s32);
-extern s32 Room_Level_80010CC0(s32);
+extern s32 Room_Stage_80010CC0(s32);
 extern s16 *TimeAttack_RankTimes_80097F40(s32);
 
 // Sets the model-hide bits (ctl+0x48), the XA voice track (ctl+0x4C; D_80139BBC_voiceTrack in race mode 0x19) and the time-attack loop animation (ctl+0x50) for this results screen.
@@ -21,12 +21,12 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     D_80139B70_scriptCtl.xaTrack = 0;
     D_80139B70_scriptCtl.resultLoopAnim = 0;
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
-        if (Save_LevelStatus_80096660(0x11) > 0) {
+        if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_scriptCtl.unk48 |= 1;
             }
         }
-        if (Save_LevelStatus_80096660(0x11) > 0) {
+        if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(5) != 5) {
                 D_80139B70_scriptCtl.unk48 |= 2;
             }
@@ -35,7 +35,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     switch (D_800EC410_game.gameMode) {
     case 0xC:
         if (!(D_80139B70_scriptCtl.unk48 & 2)) {
-            if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
+            if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
                 D_80139B70_scriptCtl.xaTrack = 0x20;
             } else {
                 D_80139B70_scriptCtl.xaTrack = 0x1F;
@@ -43,7 +43,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         }
         break;
     case 0x14:
-        p = TimeAttack_RankTimes_80097F40(Room_Level_80010CC0(D_800EC410_game.room));
+        p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         a3 = 0;
         a1 = 0;
         if (p[0] < (u32)D_800EC410_game.stageClock) {

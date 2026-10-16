@@ -9,7 +9,7 @@ extern void func_8014116C(void);
 extern void func_8013F504(void);
 
 void ZakoAI_Type28_800546FC(void) {
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 2:
         func_8013DF54();
         break;

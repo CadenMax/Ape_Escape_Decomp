@@ -28,7 +28,7 @@ s32 Mechanisms_LoadSaveProgress_8005B338(void) {
     Mechanism *o;
     s32 i, j;
 
-    if (D_800EC410_game.level != 0x20) {
+    if (D_800EC410_game.stage != 0x20) {
         tbl = D_800AF948_mechanismTables[D_800EC410_game.room];
         if (tbl == 0)
             return 0;

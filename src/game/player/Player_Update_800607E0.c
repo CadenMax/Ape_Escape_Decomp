@@ -5,7 +5,7 @@
 #include "player.h"
 #include "game.h"
 #include "camera.h"
-#include "stageobj.h"
+#include "vehicle.h"
 #include "gadget.h"
 
 typedef struct Anim {
@@ -124,7 +124,7 @@ extern Game D_800EC410_game;
 extern Pad D_800E53E0_pad;
 extern CameraCtl D_800E6990_cameraCtl;
 extern Snd *D_800B4E30_idleAnim;
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern void (*D_800B4E88_tankRiddenCb)(void);
 extern void (*D_800B4E80_boatRiddenCb)(void);
 extern CdManager D_800E3950_cd;
@@ -363,14 +363,14 @@ void Player_Update_800607E0(void) {
             Player_SetMode_8007B3D4(6);
         }
         if ((D_800EC2A0_player.flags & 0x10) && D_800EC2A0_player.cookies > 0) {
-            StageObj *s = D_800B4E84_stageObj;
+            Vehicle *s = D_800B4E84_vehicle;
             if (!(D_800EC2A0_player.prevFlags & 0x10)) {
                 if (s->remountDelay >= 2) {
                     s->remountDelay--;
                 } else if (D_800EC410_game.playerMode == 0) {
-                    if (D_800F51E0_gadgets.stageObjFlags & 8) {
+                    if (D_800F51E0_gadgets.vehicleFlags & 8) {
                         Player_SetMode_8007B3D4(3);
-                    } else if ((D_800F51E0_gadgets.stageObjFlags & 4) && s->hp > 0) {
+                    } else if ((D_800F51E0_gadgets.vehicleFlags & 4) && s->hp > 0) {
                         Player_SetMode_8007B3D4(1);
                     }
                 }
@@ -760,16 +760,16 @@ void Player_Update_800607E0(void) {
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
-                if ((sc->changed & 0xA) && D_800F5290_swim.boostFxTimer == 0) {
-                    D_800F5290_swim.boostFxTimer = 0x1E;
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostEffectTimer == 0) {
+                    D_800F5290_swim.boostEffectTimer = 0x1E;
                 }
             } else if (sc->held & 0xA) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.swimDir.vx << 5;
                 D_800EC2A0_player.velY = D_800EC2A0_player.swimDir.vy << 5;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.swimDir.vz << 5;
                 D_800EC2A0_player.animFrame++;
-                if ((sc->changed & 0xA) && D_800F5290_swim.boostFxTimer == 0) {
-                    D_800F5290_swim.boostFxTimer = 0x1E;
+                if ((sc->changed & 0xA) && D_800F5290_swim.boostEffectTimer == 0) {
+                    D_800F5290_swim.boostEffectTimer = 0x1E;
                 } else {
                     Pad_Vibrate_8001418C(1, 0x4A, 2);
                 }
@@ -780,7 +780,7 @@ void Player_Update_800607E0(void) {
             }
             {
                 SwimState *r = &D_800F5290_swim;
-                s32 t = r->boostFxTimer;
+                s32 t = r->boostEffectTimer;
                 if (t > 0) {
                     Pad_Vibrate_8001418C(1, t * 8, 1);
                     if (t == 0x1C) {
@@ -789,7 +789,7 @@ void Player_Update_800607E0(void) {
                     if (t >= 0xB) {
                         Player_SwimBoostWake_8006BF70();
                     }
-                    r->boostFxTimer = t - 1;
+                    r->boostEffectTimer = t - 1;
                 }
             }
             Player_LimitVelChange_80066B3C(0x1000);

@@ -43,7 +43,7 @@ extern void Monkey_FireGun_80033E6C(s16 arg0);
 extern int Monkey_AnimId_80032EA4(void);
 extern void Monkey_ThrowStone_800343D0(void);
 extern void Monkey_ThrowCoconut_8003442C(void);
-extern void Monkey_SpawnWeapon_80033CEC(s32 arg0);
+extern void Monkey_SpawnEnemyShot_80033CEC(s32 arg0);
 extern void Monkey_DecideCalm_80037928(void);
 extern s32 Monkey_NodeHasTrigger_80034A14(s16 index);
 extern void Monkey_Decide_800378E0(void);
@@ -266,7 +266,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                     } else if (D_800B4DC8_curMonkey->action == 0x37 && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         if ((D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 10 == 3 ||
                             (D_800B4DC8_curMonkey->animFrame - ((Key *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) % 10 == 7) {
-                            Monkey_SpawnWeapon_80033CEC(3);
+                            Monkey_SpawnEnemyShot_80033CEC(3);
                             Monkey_QueueVoice_80033764(0x48, 0);
                         }
                     } else {
@@ -284,7 +284,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 q7->shotsLeft--;
                 q7->actionTime++;
                 if (D_800B4DC8_curMonkey->shotsLeft <= 0) {
-                    Monkey_SpawnWeapon_80033CEC(4);
+                    Monkey_SpawnEnemyShot_80033CEC(4);
                 }
             } else if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) && FLAG3(D_800B4DC8_curMonkey->action) && D_800B4DC8_curMonkey->shotsLeft <= 0) {
                 Monkey_DecideAlert_80037570();

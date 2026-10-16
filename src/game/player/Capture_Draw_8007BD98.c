@@ -132,7 +132,7 @@ void Capture_Draw_8007BD98(void) {
         i2 = 8;
         pts = D_800EC13C_timeNetVerts;
     }
-    if (D_800EC410_game.level == 0x20) {
+    if (D_800EC410_game.stage == 0x20) {
         return;
     }
     RotTransSV(&pts[i0], &a, &flag);

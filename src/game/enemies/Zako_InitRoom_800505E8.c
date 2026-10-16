@@ -26,7 +26,7 @@ extern void Zako_InitDebugMenu_8005880C(void);
 extern s32 Zako_IsNotPlacedType_800505A0(s32);
 extern void Zako_Spawn_800508D8(Zako *, ZakoSpawn *, s32);
 extern void Zako_ClearRoomKills_800509C4(void);
-extern s32 Level_FirstRoom_8009772C(s32);
+extern s32 Stage_FirstRoom_8009772C(s32);
 extern void printf(s32 *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 
@@ -96,7 +96,7 @@ void Zako_InitRoom_800505E8(void) {
         return;
     }
     o = D_800E6A20_zako;
-    idx = D_800EC410_game.room - Level_FirstRoom_8009772C(D_800EC410_game.level);
+    idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (idx >= 8) {
         printf(&D_800A5040_strZakoSightOverflow);
         idx = 0;

@@ -5,7 +5,7 @@ extern Game D_800EC410_game;
 extern u8 D_800B27A8_successRateLabel[];
 extern u8 D_800B2774_returnLabel[];
 extern void Pause_DrawWobbleModel_800829C0(s32, s32);
-extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_StageStatus_80096660(s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
 extern s32 Save_CurrentScore_80098168(void);
@@ -35,7 +35,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     }
     d = (s16)(D_800EC410_game.coins % 10);
     buf[1] = DIG(d);
-    if (Save_LevelStatus_80096660(0x18) > 0) {
+    if (Save_StageStatus_80096660(0x18) > 0) {
         len += 3;
         buf[2] = 0x8D;
         buf[3] = 0x7A;

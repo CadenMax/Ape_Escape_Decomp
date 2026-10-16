@@ -61,7 +61,7 @@ typedef struct Player {
     s16 segLen;                 // 0xCE segment length
     SVECTOR segDir;             // 0xD0 segment direction A -> B, normalised
     SVECTOR pushDir;            // 0xD8 push direction (flags & 8, Player_SetPush); .pad is the push timer (PlayerCond_PushTimerDone counts it down)
-    u32 flags;                  // 0xE0 requests for the next Player_Update, cleared near the end of each Player_Update pass that gets that far (Player_Update_800607E0.c:1138; Game_InGame skips Player_Update on exit frames and while freezeFlags & 1): 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the stage object, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
+    u32 flags;                  // 0xE0 requests for the next Player_Update, cleared near the end of each Player_Update pass that gets that far (Player_Update_800607E0.c:1138; Game_InGame skips Player_Update on exit frames and while freezeFlags & 1): 1 rootMat, 2 climb, 4 segment, 8 push, 0x10 board the vehicle, 0x20 hop (level exit), 0x40 bounce (trampoline), 0x4000000 just landed
     u32 prevFlags;          // 0xE4 last frame's flags
     s16 cookies;            // 0xE8 health (D_800EC388_playerCookies)
     s16 hurtTimer;          // 0xEA 60 after a hit (Player_Damage), counted down by Player_HandleContact; no damage check reads it,
@@ -110,7 +110,7 @@ typedef struct Player {
 // Swimming state: D_800F5290_swim, 0x20 bytes (D_800F52B0_targets follows). The first 0x14
 // bytes are the Water Net shot (R3 under water, WaterNet_ShotStart_8007C678 / WaterNet_ShotUpdate_8007C72C;
 // the game's help text names the Water Net, PAL .bin 0x2A907E, and says R3 launches the net, 0x2AA2F9); its position is also passed as an effect / rumble origin.
-// Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostFxTimer.
+// Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostEffectTimer.
 // Evidence: docs/player.md.
 typedef struct SwimState {
     s16 x;                      // 0x00 Water Net shot position, moved by dir >> 6 per frame
@@ -119,7 +119,7 @@ typedef struct SwimState {
     s16 scale;                  // 0x06 Water Net shot model scale: 0x200 at the start, +0x400 per frame
     SVECTOR dir;                // 0x08 Water Net shot direction (swimDir at the start); also the collision shape's direction
     s32 shotTimer;              // 0x10 Water Net shot frame counter: 1 at the start, 0 = no shot (cleared on entering water and after frame 0x15); the hit radius is shotTimer << 4
-    s16 boostFxTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
+    s16 boostEffectTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
                                 //      (rumble, SE 0x3E at 0x1C, wake while >= 0xB). The speed burst comes from the press itself: with this
                                 //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (evidence/exp-swim-boostfxtimer.json.gz)
     s16 pad16;

@@ -13,7 +13,7 @@ typedef struct Struct800B4DB8 {
 extern Monkey *D_800B4DC8_curMonkey;
 extern Struct800B4DB8 *D_800B4DB8_monkeyTarget;
 
-extern s32 Weapon_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
+extern s32 EnemyShot_Spawn_80059324(SVECTOR *a, Monkey *b, s32 c, SVECTOR *d);
 extern s32 Monkey_QueueVoice_80033764(s32 a, s32 b);
 
 void Monkey_ThrowCoconut_8003442C(void) {
@@ -24,11 +24,11 @@ void Monkey_ThrowCoconut_8003442C(void) {
     pos.vx = D_800B4DC8_curMonkey->posX;
     pos.vy = D_800B4DC8_curMonkey->posY + 0xC8;
     pos.vz = D_800B4DC8_curMonkey->posZ;
-    // dir.vx is written three times; vy/vz go to Weapon_Spawn unset
+    // dir.vx is written three times; vy/vz go to EnemyShot_Spawn unset
     dir.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     dir.vx = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     dir.vx = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
-    Weapon_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 8, &dir);
+    EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 8, &dir);
     Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->shotsLeft = D_800B4DC8_curMonkey->shotsLeft - 1;
 }

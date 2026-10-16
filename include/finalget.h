@@ -2,7 +2,7 @@
 #define FINALGET_H
 
 // Final Get, room 0x57 (EXSTG1): the two-phase boss, stage module bns.0BC000
-// (stage actor 5, FinalGet_BossInit / _CameraFollow / _BossUpdate). These types
+// (boss hook 5, FinalGet_BossInit / _CameraFollow / _BossUpdate). These types
 // are only valid inside that module: every global here is module-local BSS.
 // Evidence: docs/final-get.md.
 

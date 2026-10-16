@@ -6,7 +6,7 @@ extern Player D_800EC2A0_player;
 extern u8 D_8014416C_fireRing[];
 
 extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern void Weapon_Spawn_80059324(void *a, Zako *b, int c, SVECTOR *d);
+extern void EnemyShot_Spawn_80059324(void *a, Zako *b, int c, SVECTOR *d);
 extern void Effect_SpawnRings_800702E4(void *a, u8 *b, int c, int d, void *e);
 extern void Obj_PlaySE_80055424(Zako *a, int b);
 
@@ -39,7 +39,7 @@ void ZakoAI_Type08_Fire_80140598(Zako *self) {
     }
     vel = &self->velX;
     dir.vz = z >> 4;
-    Weapon_Spawn_80059324(vel, self, 2, &dir);
+    EnemyShot_Spawn_80059324(vel, self, 2, &dir);
     Effect_SpawnRings_800702E4(vel, D_8014416C_fireRing, 1, 0, &self->dir);
     Obj_PlaySE_80055424(self, 0xA0);
 }

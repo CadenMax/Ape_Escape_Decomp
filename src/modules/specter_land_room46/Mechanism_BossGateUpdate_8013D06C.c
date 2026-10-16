@@ -11,7 +11,7 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void SpecterLand_BossStartFight_8013EEB8(void);
+extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 extern void Sound_StopAndUnload_800870A8(s32);
 
 // Shows its object and plays cutscene 7 when Spike reaches x >= -0x1BF, then starts the boss when the cutscene ends (state 2 does the same without the cutscene); hides the object, calls Sound_StopAndUnload(2) and plays cutscene 8 when the boss sets D_800E6A7E_zako0Status = 1 (end of its death sequence).
@@ -36,7 +36,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
             e->state = 3;
-            SpecterLand_BossStartFight_8013EEB8();
+            SpecterLand_Room46Boss_StartFight_8013EEB8();
         }
         break;
     case 2:
@@ -47,7 +47,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
             }
-            SpecterLand_BossStartFight_8013EEB8();
+            SpecterLand_Room46Boss_StartFight_8013EEB8();
         }
         break;
     case 3:

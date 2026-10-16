@@ -14,7 +14,7 @@ extern void ZakoAI_SetupOnly_80055348(void);
 
 // The handler for zako types 0x10, 0x4B: D_800AF430_zakoHandlers[0x10], [0x4B] all point here.
 void ZakoAI_Type10_4B_80054474(void) {
-    switch (D_800EC410_game.level) {
+    switch (D_800EC410_game.stage) {
     case 5:
         func_8013F408();
         break;

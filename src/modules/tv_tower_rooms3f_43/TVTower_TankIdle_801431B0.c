@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "game.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Game D_800EC410_game;
 extern s16 D_800F4BF0_boneAngles[];
 extern void *D_800EC418_gameOt;
@@ -12,9 +12,9 @@ extern u16 D_800AE9D0_rand1;
 extern void TVTower_TankReset_8014283C(void);
 extern s16 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
-extern void Model_BuildBoneMats_80015524(StageObj *, s32);
-extern void Model_ProjectVerts_80016A80(StageObj *);
-extern void Model_Draw_80017CF4(void *, u8 *, StageObj *);
+extern void Model_BuildBoneMats_80015524(Vehicle *, s32);
+extern void Model_ProjectVerts_80016A80(Vehicle *);
+extern void Model_Draw_80017CF4(void *, u8 *, Vehicle *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Effect_Spawn_80069918(s32, s16 *);
@@ -22,13 +22,13 @@ extern void Effect_SpawnPuff_8006D5A8(s16 *);
 
 void TVTower_TankIdle_801431B0(s32 mode) {
     s16 pos[3];
-    StageObj *e;
+    Vehicle *e;
     s32 tgt;
     s32 cur;
     u32 hw;
     u32 tmp;
 
-    e = D_800B4E84_stageObj;
+    e = D_800B4E84_vehicle;
     if (mode == 1) {
         TVTower_TankReset_8014283C();
         return;

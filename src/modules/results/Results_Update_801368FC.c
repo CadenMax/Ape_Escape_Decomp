@@ -93,10 +93,10 @@ extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
-extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Save_StageStatus_80096660(s32);
 extern void Results_CheckAllCleared_80138AF0(void);
 extern void Results_DrawSwirl_80138E74(void);
-extern s16 D_80139848_scriptAllLevelsCleared[];
+extern s16 D_80139848_scriptAllStagesCleared[];
 extern s16 D_801395EC_scriptClear[];
 extern s16 D_80139678_scriptAllClear[];
 extern s16 D_801397C4_scriptTimeAttack[];
@@ -167,12 +167,12 @@ s32 Results_Update_801368FC(void) {
             t->flags = 0;
         }
         if (D_800EC410_game.room == 0xFF) {
-            D_80139B70_scriptCtl.pc = (u16 *)D_80139848_scriptAllLevelsCleared;
+            D_80139B70_scriptCtl.pc = (u16 *)D_80139848_scriptAllStagesCleared;
             D_80139B70_scriptCtl.counterLimits = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
             case 0xC:
-                if (Save_LevelStatus_80096660(D_800EC410_game.level) >= 2) {
+                if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
                     D_80139B70_scriptCtl.pc = (u16 *)D_80139678_scriptAllClear;
                     Results_CheckAllCleared_80138AF0();
                 } else {

@@ -19,7 +19,7 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
     s32 j;
     s32 k;
 
-    if (D_800EC410_game.level == 0x20) {
+    if (D_800EC410_game.stage == 0x20) {
         return 0;
     }
     for (i = 0; i < D_800EC410_game.mechanismGroupCount; i++) {

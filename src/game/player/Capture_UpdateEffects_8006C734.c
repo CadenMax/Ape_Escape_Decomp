@@ -18,7 +18,7 @@ typedef struct {
 } Tmpl;
 
 extern u16 D_800AE9D0_rand1;
-extern StateAE40 D_800BAE40_captureFx;
+extern StateAE40 D_800BAE40_captureEffect;
 extern s32 D_800B1B6C_tiltedRingsTemplate;
 extern s32 D_800B1BC0_captureStartRing;
 extern s32 D_800B1B18_lateRingsTemplate;
@@ -36,11 +36,11 @@ void Capture_UpdateEffects_8006C734(void) {
     s32 timer;
     s32 i;
 
-    timer = D_800BAE40_captureFx.timer;
+    timer = D_800BAE40_captureEffect.timer;
     if (timer == 0) {
         return;
     }
-    pos = D_800BAE40_captureFx.pos;
+    pos = D_800BAE40_captureEffect.pos;
     if (timer == 30) {
         for (i = 0; i < 3; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -81,5 +81,5 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x3C);
     }
     timer--;
-    D_800BAE40_captureFx.timer = timer;
+    D_800BAE40_captureEffect.timer = timer;
 }

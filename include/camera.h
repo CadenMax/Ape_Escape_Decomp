@@ -110,7 +110,7 @@ typedef struct CameraActor {
                                 //      equal to Spike's posY on every frame of a walk and two jumps (runtime evidence/exp-camera-lastposy.json.gz)
     s16 lastFocusZ;             // 0x1E focus z at the last follow step
     u8 pad20[0xC];
-    s32 roll;                   // 0x2C view roll passed to Camera_LookAt_80046690 each frame (rotation about the view Z axis when nonzero); 0 from Camera_InitActor, written by bns.0AB000's Boss1 camera hook (bossCtl.roll degrees * 4096 / 360) and bns.09C000's ride follow camera (eased turn term, clamped +-0x2BC)
+    s32 roll;                   // 0x2C view roll passed to Camera_LookAt_80046690 each frame (rotation about the view Z axis when nonzero); 0 from Camera_InitActor, written by bns.0AB000's room 0x53 boss camera hook (bossCtl.roll degrees * 4096 / 360) and bns.09C000's ride follow camera (eased turn term, clamped +-0x2BC)
     u8 stillFrames;             // 0x30 frames the focus hasn't moved (Camera_TrackFocus vs lastFocus; radar: target velocity zero)
     u8 moveFrames;              // 0x31 frames the focus is moving (follow: left stick leftMag > 0x64; radar: target velocity nonzero); gates the auto swing-behind
     u8 recenterTimer;           // 0x32 frames of the swing behind Spike (0x18, Camera_StartRecenter on an L1 press; the game's help text calls it the "Back Camera", PAL .bin 0x2A10A9); ends early when within 0xB of the target

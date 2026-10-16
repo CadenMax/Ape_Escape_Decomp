@@ -1,6 +1,6 @@
 #include "ctx.h"
 #include "game.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
 typedef struct HwStruct {
     u16 unk00[5];
@@ -9,7 +9,7 @@ typedef struct HwStruct {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwStruct;
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Game D_800EC410_game;
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern s32 D_800E7DC0_projVerts;
@@ -18,19 +18,19 @@ extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern s32 rsin(s32);
-extern void Model_BuildBoneMats_80015524(StageObj *, s32);
-extern void Model_ProjectVerts_80016A80(StageObj *);
-extern void Model_Draw_80017CF4(s32, void *, StageObj *);
+extern void Model_BuildBoneMats_80015524(Vehicle *, s32);
+extern void Model_ProjectVerts_80016A80(Vehicle *);
+extern void Model_Draw_80017CF4(s32, void *, Vehicle *);
 
 void TVTower_BoatIdle_80143F38(void) {
-    StageObj *actor;
+    Vehicle *actor;
     s32 ground;
     s32 base;
     s32 newY;
     s32 savedY;
     HwStruct *hw;
 
-    actor = D_800B4E84_stageObj;
+    actor = D_800B4E84_vehicle;
     ground = (s16) Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
     if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;

@@ -7,7 +7,7 @@ typedef struct {
 
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Weapon_Spawn_80059324(s16 *, Zako *, s32, SVECTOR *);
+extern void EnemyShot_Spawn_80059324(s16 *, Zako *, s32, SVECTOR *);
 void ZakoAI_Type6B_FireShots_8013F4C8(Zako *obj) {
     SVECTOR v;
     s16 *a;
@@ -28,7 +28,7 @@ void ZakoAI_Type6B_FireShots_8013F4C8(Zako *obj) {
             v.vy /= 48;
             v.vz /= 48;
             Obj_PlaySE_80055424(obj, 0x58);
-            Weapon_Spawn_80059324(a, obj, 1, &v);
+            EnemyShot_Spawn_80059324(a, obj, 1, &v);
         } else if (t == 2) {
             Obj_PlaySE_80055424(obj, 0x58);
         }

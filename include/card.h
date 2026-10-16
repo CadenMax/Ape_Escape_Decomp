@@ -36,7 +36,7 @@ typedef struct CardHeader {
 
 // One save slot: the layout of the save record D_800E00D8_save (0x7A0 bytes).
 typedef struct CardSlot {
-    s16 room;               // 0x000 first room of the saved level (Save_Commit_80095C1C, Level_FirstRoom_8009772C); negative = empty slot;
+    s16 room;               // 0x000 first room of the saved level (Save_Commit_80095C1C, Stage_FirstRoom_8009772C); negative = empty slot;
                             //       Save_Load_80095F60 does not read it
     u16 livesChipsPacked;       // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60);
                                 //       86% save: 0x3139 = 57 lives, 49 chips, as loaded (runtime evidence/exp-card-packed-words.json.gz)
@@ -47,8 +47,8 @@ typedef struct CardSlot {
     s32 slingMaxPacked;         // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax
     u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
     u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
-    u8 levelStatus[0x20];   // 0x028 D_800DFD30_levelStatus (+0x40 = level 0x18)
-    u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_levelMonkeysCaught
+    u8 stageStatus[0x20];   // 0x028 D_800DFD30_stageStatus (+0x40 = level 0x18)
+    u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_stageMonkeysCaught
     u16 coinTable[0x80];    // 0x068 D_800DFC30_coinTable
     s32 minigameData[0x63];     // 0x168 mini-game save data, 0x84 bytes per mini-game id (Save_MinigameData_800119F4; Minigame_Run_80011A2C passes 0x40 halfwords to the game); room for three
     u8 roomMonkeyStates[0x2F0]; // 0x2F4 D_800DF8E0_roomMonkeyStates
@@ -61,7 +61,7 @@ typedef struct CardSlot {
     s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes
     u16 gameOvers;          // 0x710 Game.gameOvers
     u16 pad712;
-    u32 levelCursor;        // 0x714 selEra << 16 | selLevel (alias D_800E07EC_saveLevelCursor)
+    u32 stageCursor;        // 0x714 selEra << 16 | selStage (alias D_800E07EC_saveStageCursor)
     s32 seenCutscenes;      // 0x718 D_800DFEBC_seenCutscenes
     u8 pad71C[0x78];
     s32 unk794;             // 0x794 cleared by Save_NewGame_80095A40
@@ -93,7 +93,7 @@ typedef struct CardState {
     s16 slot;               // 0x06 selected save slot (0-3)
     s16 retries;            // 0x08 Card_Retry_800106C4 gives up (status -1) after 6
     u16 pad0A;
-    void *pktData;          // 0x0C PocketStation file data written by ops 13/14/15 (0x80158000, set by MemCard_PocketStartCheck_8013D1BC)
+    void *pktData;          // 0x0C PocketStation file data written by ops 13/14/15 (0x80158000, set by CardMenu_PocketStartCheck_8013D1BC)
 } CardState;
 
 #endif

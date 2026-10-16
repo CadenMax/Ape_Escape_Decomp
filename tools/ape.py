@@ -2414,7 +2414,7 @@ def cmd_mizuchi_prep(args):
     mapping = json.loads(map_json.read_text())
     # Compare by ADDRESS RANGE, not by name. map.json is keyed by the C symbol,
     # which diverges from the 800.s name as soon as a function is renamed
-    # (Level_CountCaughtMonkeys_800975E4 vs func_800975E4) — comparing names then
+    # (Stage_CountCaughtMonkeys_800975E4 vs func_800975E4) — comparing names then
     # reports a matched function as unmatched, regenerates its asm/funcs dump and
     # the picker re-offers work already done. Ranges also cover merged spimdisasm
     # spans, where one src file supplies several 800.s functions and only the

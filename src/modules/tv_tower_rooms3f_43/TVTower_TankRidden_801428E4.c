@@ -3,14 +3,14 @@
 #include "game.h"
 #include "pad.h"
 #include "camera.h"
-#include "stageobj.h"
+#include "vehicle.h"
 
 typedef struct {
     u8 pad[0x24];
     u16 unk24;
 } Unk721D0;
 
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern SVECTOR D_800F4BF0_boneAngles[];
@@ -34,8 +34,8 @@ extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s16 Math_StepToward_800463C4(s32, s32, s32);
 extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
-extern void Model_BuildBoneMats_80015524(StageObj *, s32);
-extern void Model_ProjectVerts_80016A80(StageObj *);
+extern void Model_BuildBoneMats_80015524(Vehicle *, s32);
+extern void Model_ProjectVerts_80016A80(Vehicle *);
 extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
@@ -58,7 +58,7 @@ typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-// Kind-1 stage object (tank) ridden callback, room 0x42; same code as Specter's Factory's tank.
+// Kind-1 vehicle (tank) ridden callback, room 0x42; same code as Specter's Factory's tank.
 void TVTower_TankRidden_801428E4(void) {
     SVECTOR v;
     SVECTOR w;
@@ -66,12 +66,12 @@ void TVTower_TankRidden_801428E4(void) {
     SVECTOR r;
     SVECTOR d;
     s32 flag[2];
-    StageObj *tank;
+    Vehicle *tank;
     s32 ang;
     s32 t0, t1, t2;
     s32 pressed;
 
-    tank = D_800B4E84_stageObj;
+    tank = D_800B4E84_vehicle;
     D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
     D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;

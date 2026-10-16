@@ -11,7 +11,7 @@ typedef struct {
 } Unk84;
 
 extern Unk12 D_8013FC68_bonePoint2[];
-extern Unk84 D_8013F998_footJetFx[];
+extern Unk84 D_8013F998_footJetEffect[];
 
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, Unk84 *, s32, s32, SVECTOR *);
@@ -34,7 +34,7 @@ void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
         axis.vz = c->z - b->z;
         VectorNormalSS(&axis, &axis);
 
-        jet = &D_8013F998_footJetFx[idx];
+        jet = &D_8013F998_footJetEffect[idx];
         dx = -((z->dir.vz * 75) >> 11);
         dz = (z->dir.vx * 75) >> 11;
         pos.vx = (a->x + b->x) / 2 + dx;

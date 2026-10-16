@@ -15,9 +15,9 @@ typedef struct Pair {
 
 typedef struct Save {
     u8 pad0[0x28];
-    u8 levelStatus[0x19];               // CardSlot.levelStatus
+    u8 stageStatus[0x19];               // CardSlot.stageStatus
     u8 pad41[0x5];
-    u8 levelStatus1E;                   // levelStatus[0x1E] (outside the local 0x19-entry levelStatus)
+    u8 stageStatus1E;                   // stageStatus[0x1E] (outside the local 0x19-entry stageStatus)
     u8 pad47;
     u8 monkeysCaught[0x20];             // CardSlot.monkeysCaught
     Pair coinTable[0x80];               // CardSlot.coinTable
@@ -40,9 +40,9 @@ s32 Save_CompletionScore_8009824C(Save *save) {
     score = Save_TotalMonkeysCaught_80096390(save->monkeysCaught);
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
-            if (save->levelStatus[i] == 1) {
+            if (save->stageStatus[i] == 1) {
                 score += 15;
-            } else if (save->levelStatus[i] == 2) {
+            } else if (save->stageStatus[i] == 2) {
                 score += 25;
             }
             if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].goldTime) {
@@ -54,7 +54,7 @@ s32 Save_CompletionScore_8009824C(Save *save) {
             }
         }
     }
-    if (save->levelStatus1E == 2) {
+    if (save->stageStatus1E == 2) {
         score += 15;
     }
     if (save->raceFlags & 0x10) {

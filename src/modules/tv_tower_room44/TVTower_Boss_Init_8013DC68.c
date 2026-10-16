@@ -13,7 +13,7 @@ typedef struct Src {
 
 extern TVBossCtl D_80143EF8_bossCtl;
 extern Game D_800EC410_game;
-extern u8 D_800AF920_stageActorOff;
+extern u8 D_800AF920_bossOff;
 extern s16 D_800E6A7E_zako0Status[];
 extern TVBossActor D_80143D70_bossActors[];
 
@@ -39,7 +39,7 @@ void TVTower_Boss_Init_8013DC68(void) {
     st->waiting = 1;
     hdr = D_800EC410_game.zakoData;
     if (Save_ProgressByte_8009648C(0) == 5) {
-        D_800AF920_stageActorOff = 1;
+        D_800AF920_bossOff = 1;
         return;
     }
     i = 0;

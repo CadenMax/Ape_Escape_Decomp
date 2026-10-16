@@ -22,7 +22,7 @@ extern Game D_800EC410_game;
 extern s32 D_801413E8_fanSe;
 extern RoomModel *D_800B4E24_roomModels;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141240_fanPuffFx[];
+extern u8 D_80141240_fanPuffEffect[];
 
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
@@ -80,7 +80,7 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
         }
         spd = c->topSpeed * c->timer / c->rampFrames;
         Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
-        Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240_fanPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 2:
         spd = c->topSpeed;
@@ -88,7 +88,7 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
             c->state = 3;
             c->timer = c->rampFrames;
         }
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 3:
         if (--c->timer < 0) {
@@ -101,7 +101,7 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
         }
         spd = c->topSpeed * c->timer / c->rampFrames;
         Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffFx, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     }
     c->angle += spd;

@@ -29,7 +29,7 @@ extern u16 D_800E6A7E_zako0Status;
 extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void SpecterLand_Boss1_Activate_8013FC74(void);
+extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
 extern void Player_SetMode_8007B3D4(s32);
 extern void Game_Transition_8005D130(s32, s32, s32);
 
@@ -51,13 +51,13 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
             self->state = 3;
-            SpecterLand_Boss1_Activate_8013FC74();
+            SpecterLand_Room53Boss_Activate_8013FC74();
         }
         break;
     case 2:
         if (D_800EC2F8_playerFloorObj == self->index) {
             self->state = 3;
-            SpecterLand_Boss1_Activate_8013FC74();
+            SpecterLand_Room53Boss_Activate_8013FC74();
         }
         break;
     case 3:

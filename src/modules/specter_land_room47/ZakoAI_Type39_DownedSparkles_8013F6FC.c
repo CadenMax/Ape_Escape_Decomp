@@ -9,7 +9,7 @@ typedef struct Vec3s {
 } Vec3s;
 
 extern Game D_800EC410_game;
-extern s32 D_801409FC_fxScripts;
+extern s32 D_801409FC_effectScripts;
 
 extern void Effect_SpawnFrom_8006974C(s32 arg0, Vec3s *arg1, s32 *arg2, s32 arg3);
 
@@ -24,8 +24,8 @@ void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *z) {
     phase = D_800EC410_game.frame & 3;
     pos.z = z->posZ - ((s32) (z->dir.vz * 0x7D) >> 0xB);
     if (phase == 0) {
-        Effect_SpawnFrom_8006974C(0xC8, &pos, &D_801409FC_fxScripts, 0);
+        Effect_SpawnFrom_8006974C(0xC8, &pos, &D_801409FC_effectScripts, 0);
     } else if (phase == 2) {
-        Effect_SpawnFrom_8006974C(0xC9, &pos, &D_801409FC_fxScripts, 0);
+        Effect_SpawnFrom_8006974C(0xC9, &pos, &D_801409FC_effectScripts, 0);
     }
 }

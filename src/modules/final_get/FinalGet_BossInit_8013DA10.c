@@ -7,7 +7,7 @@ typedef struct {
 } Start;
 
 extern s16 D_800E6A7E_zako0Status;
-extern u8 D_800AF920_stageActorOff;
+extern u8 D_800AF920_bossOff;
 extern FinalGetBoss D_80142338_boss[];
 extern Start D_80141CC0_teleportPoints;
 extern FinalGetCtl D_80142320_bossCtl;
@@ -29,7 +29,7 @@ void FinalGet_BossInit_8013DA10(void) {
 
     D_800E6A7E_zako0Status = 0;
     if (Save_ProgressByte_8009648C(0xC) == 5) {
-        D_800AF920_stageActorOff = 1;
+        D_800AF920_bossOff = 1;
         return;
     }
     for (i = 0, p = D_80142338_boss; i < 1; i++, p++) {

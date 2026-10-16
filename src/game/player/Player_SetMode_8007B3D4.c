@@ -3,7 +3,7 @@
 #include "game.h"
 #include "camera.h"
 #include "player.h"
-#include "stageobj.h"
+#include "vehicle.h"
 #include "gadget.h"
 
 
@@ -17,7 +17,7 @@ extern Game D_800EC410_game;
 extern HudPanels D_800F4E70_hudPanels;
 extern Player D_800EC2A0_player;
 extern Gadgets D_800F51E0_gadgets;
-extern StageObj *D_800B4E84_stageObj;
+extern Vehicle *D_800B4E84_vehicle;
 extern s16 D_800F5234_captureTimer;
 extern Unk4E30 *D_800B4E30_idleAnim;
 extern CameraCtl D_800E6990_cameraCtl;
@@ -27,7 +27,7 @@ extern u8 D_800E69D6_camSlingshotAim;
 extern s16 D_800EC32C_playerBlendTimer;
 extern s16 D_800EC3A0_playerFlyTimer;
 
-extern void Camera_CallStageObjHook_8004B5B0(s32, s32);
+extern void Camera_CallVehicleHook_8004B5B0(s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_GroundImpact_8006BFE4(void);
@@ -56,10 +56,10 @@ void Player_SetMode_8007B3D4(s32 mode) {
     Player *c7;
     Player *c8;
     Player *c9;
-    StageObj *e16;
-    StageObj *e17;
-    StageObj *e4;
-    StageObj *e5;
+    Vehicle *e16;
+    Vehicle *e17;
+    Vehicle *e4;
+    Vehicle *e5;
     s32 d1;
     s32 d2;
     s32 t;
@@ -85,7 +85,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
     case 6:
         switch (mode) {
         case 1:
-            e4 = D_800B4E84_stageObj;
+            e4 = D_800B4E84_vehicle;
             c4 = &D_800EC2A0_player;
             c4->posX = e4->posX;
             c4->posY = e4->posY;
@@ -96,7 +96,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c4->moveY = 0;
             c4->moveZ = 0;
             D_800EC410_game.playerMode = 1;
-            Camera_CallStageObjHook_8004B5B0(0, 0);
+            Camera_CallVehicleHook_8004B5B0(0, 0);
             if (D_800EC410_game.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
@@ -104,7 +104,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             Player_GroundImpact_8006BFE4();
             break;
         case 3:
-            e5 = D_800B4E84_stageObj;
+            e5 = D_800B4E84_vehicle;
             c5 = &D_800EC2A0_player;
             c5->posX = e5->posX;
             c5->posY = e5->posY;
@@ -199,7 +199,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         break;
     case 1:
         D_800EC410_game.playerMode = mode;
-        e16 = D_800B4E84_stageObj;
+        e16 = D_800B4E84_vehicle;
         if (e16->hp <= 0) {
             Sound_PlaySE_800878D0(0x79);
             Effect_Explosion_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
@@ -228,7 +228,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
     case 3:
         D_800EC410_game.playerMode = mode;
         Player_SetState_80064268(8);
-        e17 = D_800B4E84_stageObj;
+        e17 = D_800B4E84_vehicle;
         c17 = &D_800EC2A0_player;
         e17->roomObj->x = c17->posX;
         e17->roomObj->y = c17->posY + 0x80;
@@ -250,7 +250,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         case 0:
         default:
             D_800EC410_game.freezeFlags = 0;
-            if (D_800EC410_game.level == 0x20) {
+            if (D_800EC410_game.stage == 0x20) {
                 Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
                 D_800EC410_game.playerMode = mode;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {

@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "specterboss1.h"
+#include "room53boss.h"
 
 typedef struct {
     s16 x;
@@ -8,7 +8,7 @@ typedef struct {
     s16 pad;
 } Vec4sT;
 
-extern Boss1Debris D_80141880_debris[16];
+extern Room53BossDebris D_80141880_debris[16];
 extern u16 D_800AE9D0_rand1;
 extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 

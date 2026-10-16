@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "specterboss1.h"
+#include "room53boss.h"
 #include "inline_n.h"
 #include "game.h"
 
@@ -41,7 +41,7 @@ extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
-extern Boss1Debris D_80141880_debris[];
+extern Room53BossDebris D_80141880_debris[];
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -52,7 +52,7 @@ extern void Sound_PlaySE_800878D0(s32);
 // The pool's init is 0x80140D60, a 10-instruction function that the segment dump keeps inside T_80140280 (no C file).
 s32 Mechanism_DebrisUpdate_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    Boss1Debris *p;
+    Room53BossDebris *p;
     PolyG3 *prim;
     Tag *ot;
     s32 i;

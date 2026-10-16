@@ -3,7 +3,7 @@
 
 extern FinalGetShockwave D_801427A0_shockwave[];
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88_fxScripts[];
+extern u8 D_80141F88_effectScripts[];
 extern u8 D_80141FB0_shockwaveLandRing[];
 extern u8 D_80142004_shockwaveRings[];
 extern FinalGetBoss D_80142338_boss;
@@ -42,7 +42,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             v.vy = e->pos.vy + e->vy / 16;
             v.vz = e->pos.vz + e->vz / 16;
             for (k = 3; k >= 0; k--) {
-                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88_fxScripts, 0);
+                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88_effectScripts, 0);
             }
             e->timer++;
             if (e->pos.vy >= -0xA00) {
@@ -72,7 +72,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 Effect_Spawn_80069918(0x112, &e->pos);
             } else if ((e->timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
-                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->pos, D_80141F88_fxScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->pos, D_80141F88_effectScripts, 0);
                 }
                 Effect_SpawnRings_800702E4(&e->pos, &D_80142004_shockwaveRings[e->ring * 84], 1, 0, 0);
                 e->ring = 1;

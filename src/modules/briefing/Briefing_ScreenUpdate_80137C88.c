@@ -83,14 +83,14 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             D_8013AF24_textEvents.unkC = 5;
             D_8013AF24_textEvents.unk14 = 6;
             D_8013AF24_textEvents.event3Type = -1;
-            switch (D_800EC410_game.level) {
+            switch (D_800EC410_game.stage) {
             case 7:
                 D_800EC410_game.selEra = 2;
-                D_800EC410_game.selLevel = 0;
+                D_800EC410_game.selStage = 0;
                 break;
             case 0xE:
                 D_800EC410_game.selEra = 5;
-                D_800EC410_game.selLevel = 0;
+                D_800EC410_game.selStage = 0;
                 break;
             }
             break;

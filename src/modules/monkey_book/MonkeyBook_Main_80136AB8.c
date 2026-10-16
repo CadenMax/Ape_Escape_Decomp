@@ -6,7 +6,7 @@ typedef struct Unk8 {
 } Unk8;
 
 extern u8 D_801391C8_loadList[];
-extern s16 D_801391BA_levelIdx;
+extern s16 D_801391BA_stageIdx;
 extern void Load_StartList_80011194(void *);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
@@ -88,7 +88,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
-    D_800EC410_game.monkeyBookLevelIdx = D_801391BA_levelIdx;
+    D_800EC410_game.monkeyBookStageIdx = D_801391BA_stageIdx;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
     D_800EC410_game.gameMode = 0x15;

@@ -21,7 +21,7 @@ extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern TVBossStreak D_80144370_chargeStreaks[];
 extern u32 D_80143A9C_chargeStreakColors[];
-extern u8 D_80143718_fxScripts[];
+extern u8 D_80143718_effectScripts[];
 extern void Effect_SpawnFrom_8006974C(s32, TVBossStreak *, void *, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -78,7 +78,7 @@ void TVTower_Boss_UpdateChargeFX_8013E6E4(void) {
                 ot[otz].addr = (u32)prim;
                 prim++;
             } else {
-                Effect_SpawnFrom_8006974C(p->color + 0xD1, p, D_80143718_fxScripts, 0);
+                Effect_SpawnFrom_8006974C(p->color + 0xD1, p, D_80143718_effectScripts, 0);
             }
         }
     }

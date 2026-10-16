@@ -2,7 +2,7 @@
 #define TVTOWERBOSS_H
 
 // TV Tower room 0x44 (BUILDC2): the flying boss, stage module bns.08A800
-// (stage actor 1, TVTower_Boss_Init / _Camera / _Update). These types are
+// (boss hook 1, TVTower_Boss_Init / _Camera / _Update). These types are
 // only valid inside that module: every global here is module-local BSS.
 // Evidence: docs/tv-tower.md ("The boss").
 
@@ -16,7 +16,7 @@ typedef struct TVBossAnimRange {
 // D_80143D70_bossActors[2], 0xC4 bytes each: [0] is the boss (zakoData type
 // 0xC8), [1] its ground shadow (drawn at y -0x1080, scaled by the boss's height).
 // The first 0x60 bytes are the object header shared with the player
-// (include/player.h); the names match include/specterboss2.h's Boss2Part.
+// (include/player.h); the names match include/room56boss.h's Room56BossPart.
 typedef struct TVBossActor {
     s32 model;              // 0x00 model header
     u8 pad04[0x10];
@@ -59,7 +59,7 @@ typedef struct TVBossActor {
     u8 dead;                // 0xAD 1 at the end of the explosion: Update returns at once
     u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a damaging hit, 0xC after a hit that did no damage: anim not 1/3/6/8, or hitter kind 0xD/0xF)
     u8 hp;                  // 0xAF 6 at Init; Draw blinks it red at 2 and below
-    u16 fxC8Frames;         // 0xB0 frames left of effect 0xC8 spawned either side of the boss (0x7530 = until cleared)
+    u16 effectC8Frames;         // 0xB0 frames left of effect 0xC8 spawned either side of the boss (0x7530 = until cleared)
     u16 timer;              // 0xB2 state timer
     s16 velX;               // 0xB4 knock-back velocity (state 20)
     s16 velY;               // 0xB6 vertical speed (rise, dive, fall)

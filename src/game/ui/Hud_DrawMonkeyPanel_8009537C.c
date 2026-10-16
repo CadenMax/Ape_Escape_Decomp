@@ -11,7 +11,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
     s16 t;
     s32 w;
 
-    if (D_800EC410_game.level == 0x1F) {
+    if (D_800EC410_game.stage == 0x1F) {
         return 0;
     }
     slideY = 0;
@@ -56,7 +56,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         D_800F4E70_hudPanels.flags &= ~4;
         return 0;
     }
-    if (D_800EC410_game.levelMonkeys > 0) {
+    if (D_800EC410_game.stageMonkeys > 0) {
         Hud_DrawMonkeyIcons_8005F310(0x136, slideY + 0xD0);
     }
     return 0;

@@ -112,7 +112,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         e->flags |= 0x8000;
         break;
     case 22:
-        if (D_800EC410_game.level == 6 || D_800EC410_game.room == 0x65) {
+        if (D_800EC410_game.stage == 6 || D_800EC410_game.room == 0x65) {
             Sound_PlaySEAt_80087AF8(0xB0, e);
         }
     case 6:

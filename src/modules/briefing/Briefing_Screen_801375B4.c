@@ -61,10 +61,10 @@ extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Briefing_ScreenUpdate_80137C88(void);
 extern void Briefing_InitSwirlMesh_8013A82C(void);
-extern s32 Room_Level_80010CC0(u16);
-extern s32 Save_LevelStatus_80096660(s32);
+extern s32 Room_Stage_80010CC0(u16);
+extern s32 Save_StageStatus_80096660(s32);
 extern Range *TimeAttack_RankTimes_80097F40(s32);
-extern Range *Level_GetInfo_80097DEC(s32, void *);
+extern Range *Stage_GetInfo_80097DEC(s32, void *);
 extern void Player_SetEyeTexture_80067C68(s32);
 extern void VSync(s32);
 extern void Briefing_DrawBlackBackground_80139748(void);
@@ -111,7 +111,7 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x3F:
     case 0x45:
     case 0x57:
-        if (D_800EC410_game.gameMode == 0x12 || Save_LevelStatus_80096660(Room_Level_80010CC0(D_800EC410_game.room)) > 0) {
+        if (D_800EC410_game.gameMode == 0x12 || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         } else {
             D_8013AEE4_screenLoadList.file2 = 0x27;
@@ -139,9 +139,9 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.db[0].draw.b0 = 8;
     D_800EC410_game.ultraTime = -1;
     if (D_800EC410_game.gameMode == 0x12) {
-        a = Room_Level_80010CC0(D_800EC410_game.room);
+        a = Room_Stage_80010CC0(D_800EC410_game.room);
         r = TimeAttack_RankTimes_80097F40(a);
-        Level_GetInfo_80097DEC(a, (void *)0x1F800000);
+        Stage_GetInfo_80097DEC(a, (void *)0x1F800000);
         D_800EC410_game.nextRankTime = r->bronzeTime;
         v = *(s32 *)0x1F800000;
         if (v != -1) {

@@ -56,9 +56,9 @@ typedef struct Bytes4 {
     u8 b[4];
 } Bytes4;
 
-// Level clear status: Game.clearStatus and D_800DFD30_levelStatus[level] (Save_LevelStatus_80096660).
-// Level_UpdateClearStatus_80097CDC sets 1 once monkeysCaught >= monkeysToCatch and 2 once it reaches
-// levelMonkeys. The briefing (bns 021800 Briefing_DrawStageInfo) prints "This stage has been CLEARED"
+// Level clear status: Game.clearStatus and D_800DFD30_stageStatus[level] (Save_StageStatus_80096660).
+// Stage_UpdateClearStatus_80097CDC sets 1 once monkeysCaught >= monkeysToCatch and 2 once it reaches
+// stageMonkeys. The briefing (bns 021800 Briefing_DrawStageInfo) prints "This stage has been CLEARED"
 // for 1 and "COMPLETED" for 2 (PAL .bin 0x40E50AA / 0x40E50BF); the help text says a stage is
 // "completely cleared" when every monkey is caught (0x2BBFB7).
 // Game.arcadeGame values; each pad in Time Station room 0x5B sets one, and the game that
@@ -93,7 +93,7 @@ typedef struct Game {
     u8 pad8118[0x10];
     u16 gameMode;                   // 0x8128 docs/game-modes.md
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
-    u16 level;                      // 0x812C
+    u16 stage;                      // 0x812C
     u16 room;                       // 0x812E room to enter / current room
     u16 roomCount;              // 0x8130 rooms in the level (level table byte 0); 1 in the demo level 0x21
     u16 entrance;                   // 0x8132 Game_Transition's third argument
@@ -103,7 +103,7 @@ typedef struct Game {
     } transitionReq;                // 0x8134 the last Game_Transition_8005D130 request code, which Game_InGame then acts on: entry codes
                                     //        (1 stage start, 2 room entered), 3 playing, door/exit/death codes. Only Game_Transition writes it
                                     //        (runtime evidence/exp-game-exitreason-writers.json.gz). Read as a byte or a halfword
-    u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_levelStatus[level]). In Level_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
+    u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_stageStatus[level]). In Stage_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
     u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
@@ -117,7 +117,7 @@ typedef struct Game {
     s32 bestTime;                   // 0x814C for the current level
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
     s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
-    u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a stage object, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out (docs/player.md)
+    u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a vehicle, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out (docs/player.md)
     u16 inputLock;                    // 0x815A input lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
     u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
@@ -126,7 +126,7 @@ typedef struct Game {
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Mechanism_ZakoKillTriggerUpdate_8013D8A8)
-    s16 monkeyBookLevelIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_levelOrder) stored when the book closes; 0 on a new game; no reader found
+    s16 monkeyBookStageIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_stageOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
@@ -134,10 +134,10 @@ typedef struct Game {
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];
     s16 totalMonkeys;               // 0x818C developer menu "total monkeys"
-    s16 levelMonkeys;           // 0x818E monkeys in the level (Level_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
+    s16 stageMonkeys;           // 0x818E monkeys in the level (Stage_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
-    s16 levelCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
-    u8 *unk8194;                // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Level_EnterRoom_80096794; no reader
+    s16 stageCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
+    u8 *unk8194;                // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
     s32 unk8198;                    // 0x8198
     void *roomHeader;               // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (runtime
@@ -207,7 +207,7 @@ typedef struct Game {
     s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
                                     //        "Prehistoric Era", "Ice age", "Dimension" (PCSX-Redux screenshots with the cursor
                                     //        written; experiments/runtime/evidence/exp-levelselect-row-titles.json.gz)
-    s8 selLevel;                    // 0x82D5
+    s8 selStage;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
     u8 pad82D7;
     s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it
@@ -218,7 +218,7 @@ typedef struct Game {
 typedef struct RoomDef {
     struct LoadEntry *files; // 0x00 the room's load list (include/cd.h): Load_StartTable_80011104 kind 1, Load_SeekRoom_800114D8;
                             //      entry 3's dest is the room buffer (Game_ResetActors_80010B50)
-    s16 level;              // 0x04 level number (Room_Level_80010CC0)
+    s16 stage;              // 0x04 level number (Room_Stage_80010CC0)
     s16 kind;               // 0x06 stage kind (Room_Kind_80010CA4, Game.stageKind)
 } RoomDef;
 

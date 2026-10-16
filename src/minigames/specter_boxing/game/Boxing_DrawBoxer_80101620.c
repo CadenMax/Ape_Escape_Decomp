@@ -129,7 +129,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
         c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
-        q = (u8 *)&o->lowHealthFx[D_80135D98_bufIdx][which];
+        q = (u8 *)&o->lowHealthEffect[D_80135D98_bufIdx][which];
         SetRotMatrix(mat);
         SetTransMatrix(mat);
         sv.vx = o->bones[13].t[0];
@@ -157,7 +157,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         ot1 *= 4;
         ot1 -= 0xFFC;
         ot1 = otz - ot1;
-        AddPrim(ot1, &o->lowHealthFxMode[D_80135D98_bufIdx][which]);
+        AddPrim(ot1, &o->lowHealthEffectMode[D_80135D98_bufIdx][which]);
         AddPrim(ot1, q);
     }
     SetRotMatrix(mat);

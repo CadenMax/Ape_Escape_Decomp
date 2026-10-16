@@ -23,20 +23,20 @@ typedef struct {
 } Sprt;
 
 extern Game D_800EC410_game;
-extern u8 D_80139200_levelOrder[];
-extern s16 D_801391BA_levelIdx;
-extern s32 Save_LevelStatus_80096660(s32);
+extern u8 D_80139200_stageOrder[];
+extern s16 D_801391BA_stageIdx;
+extern s32 Save_StageStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
-// Two 48x48 marks (x 0x32 and 0x11E, y 0x10) drawn on 21 of every 40 frames, only while the shown level's Save_LevelStatus is
+// Two 48x48 marks (x 0x32 and 0x11E, y 0x10) drawn on 21 of every 40 frames, only while the shown level's Save_StageStatus is
 // >= 2 (completed: every monkey caught, except levels 0x11, 0x16 and 0x18-0x1D, where the required ones are enough, and 0x1E,
-// which is 2 on any clear; Level_UpdateClearStatus_80097CDC).
+// which is 2 on any clear; Stage_UpdateClearStatus_80097CDC).
 s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     Sprt *t;
 
     t = (Sprt *)D_800EC410_game.prim;
-    if (Save_LevelStatus_80096660(D_80139200_levelOrder[D_801391BA_levelIdx]) < 2) {
+    if (Save_StageStatus_80096660(D_80139200_stageOrder[D_801391BA_stageIdx]) < 2) {
         return 0;
     }
     if (D_800EC410_game.frame % 40 > 20) {

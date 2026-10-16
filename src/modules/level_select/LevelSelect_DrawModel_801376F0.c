@@ -22,8 +22,8 @@ typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
 
 // Draws a lit model at `pos` with rotation `rot`; shade scales its vertex
-// colours through the GTE (0x1000 = full; LevelSelect_Main passes 0x200 to DrawLevelModel
-// to dim locked levels, 0x1000 everywhere else). LevelSelect_DrawLevelModel_8013759C and
+// colours through the GTE (0x1000 = full; LevelSelect_Main passes 0x200 to DrawStageModel
+// to dim locked levels, 0x1000 everywhere else). LevelSelect_DrawStageModel_8013759C and
 // LevelSelect_DrawModel_801376F0 differ only in the byte written to scratchpad 0x1F8003F4
 // (0 vs 1), the model emitters' flags byte (bit 1 is tested by every Model_Emit*).
 void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 shade) {

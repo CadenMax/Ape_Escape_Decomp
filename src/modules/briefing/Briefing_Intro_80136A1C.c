@@ -50,7 +50,7 @@ extern void func_800965BC(u16);
 
 // The mode-8 intro screen Briefing_Main runs before the briefing. On exit it sets this room's Room_Kind bit in
 // D_800DFEB8_briefedEras (func_800965BC); LevelSelect_EntryKind_80097798 returns 0 only while that bit is clear and the
-// room's level is D_800B38B0_briefingLevelByKind[kind].
+// room's level is D_800B38B0_briefingStageByKind[kind].
 s32 Briefing_Intro_80136A1C(void) {
     Unk8 rect;
     s32 n;

@@ -13,7 +13,7 @@ typedef struct Entry {
     s8 type;                            // handler index (0 ribbon, 1 drift, 2 ring)
 } Entry;
 
-extern Entry *D_80144F34_fxSlots;
+extern Entry *D_80144F34_effectSlots;
 extern s32 TrickCastle_FindFreeFxSlot_8013D4F8(void);
 
 s32 TrickCastle_AddFx_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1, s32 prev) {
@@ -24,7 +24,7 @@ s32 TrickCastle_AddFx_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1, s32
     if (slot == -1) {
         return -1;
     }
-    fx = &D_80144F34_fxSlots[slot];
+    fx = &D_80144F34_effectSlots[slot];
     fx->timer = 8;
     fx->pos = *p0;
     fx->unk08 = *p1;

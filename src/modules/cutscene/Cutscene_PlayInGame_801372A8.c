@@ -57,7 +57,7 @@ extern s32 VSync(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void RoomModels_Draw_80016F54(void);
 extern void Hud_Draw_8005E120(void);
-extern void StageActor_Update_8005AD08(void);
+extern void Boss_Update_8005AD08(void);
 extern void Effects_Update_80069C4C(void);
 extern void Effects_UpdatePools_8006AA58(void);
 extern void Vram_AnimateTextures_80069258(void);
@@ -158,7 +158,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         RoomModels_Draw_80016F54();
         Hud_Draw_8005E120();
         if (D_800EC410_game.room != 0x46) {
-            StageActor_Update_8005AD08();
+            Boss_Update_8005AD08();
         }
         Effects_Update_80069C4C();
         Effects_UpdatePools_8006AA58();

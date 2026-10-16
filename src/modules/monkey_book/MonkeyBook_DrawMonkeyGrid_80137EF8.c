@@ -24,10 +24,10 @@ typedef struct {
 
 extern s16 D_801391B0_cursor;
 extern s16 D_801391B4_monkeyCount;
-extern s16 D_801391BA_levelIdx;
-extern s16 D_801391BC_furthestLevel;
-extern s16 D_801391BE_levelSlide;
-extern u8 D_80139200_levelOrder[];
+extern s16 D_801391BA_stageIdx;
+extern s16 D_801391BC_furthestStage;
+extern s16 D_801391BE_stageSlide;
+extern u8 D_80139200_stageOrder[];
 extern Slot D_80139368_monkeyList[];
 extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
@@ -43,14 +43,14 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     Slot *slot;
 
     p = D_800EC414_gamePrim;
-    if (D_801391BE_levelSlide == 0) {
+    if (D_801391BE_stageSlide == 0) {
         off = 0;
-    } else if (D_801391BE_levelSlide >= 16) {
-        off = (D_801391BE_levelSlide - 30) * 24;
-    } else if (D_801391BE_levelSlide < -15) {
-        off = (30 - abs(D_801391BE_levelSlide)) * 24;
+    } else if (D_801391BE_stageSlide >= 16) {
+        off = (D_801391BE_stageSlide - 30) * 24;
+    } else if (D_801391BE_stageSlide < -15) {
+        off = (30 - abs(D_801391BE_stageSlide)) * 24;
     } else {
-        off = D_801391BE_levelSlide * 24;
+        off = D_801391BE_stageSlide * 24;
     }
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 8; j++) {
@@ -110,7 +110,7 @@ done:
     ((DrMode *)p)->code = 0xE1000287;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p += sizeof(DrMode);
-    if (D_801391BE_levelSlide == 0) {
+    if (D_801391BE_stageSlide == 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;
@@ -124,7 +124,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
-    if (D_801391BA_levelIdx > 0) {
+    if (D_801391BA_stageIdx > 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;
@@ -138,7 +138,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
-    if (D_80139200_levelOrder[D_801391BA_levelIdx] < D_801391BC_furthestLevel) {
+    if (D_80139200_stageOrder[D_801391BA_stageIdx] < D_801391BC_furthestStage) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
         s->code = 0x65;

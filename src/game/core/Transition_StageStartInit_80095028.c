@@ -18,8 +18,8 @@ s32 Transition_StageStartInit_80095028(void) {
     } else {
         D_800B38A4_stageStartState = 1;
     }
-    if ((D_800EC410_game.level != 0x1F) && (D_800EC410_game.room != 0x4E) &&
-        (D_800EC410_game.room != 0x56) && (D_800EC410_game.level != 0x21)) {
+    if ((D_800EC410_game.stage != 0x1F) && (D_800EC410_game.room != 0x4E) &&
+        (D_800EC410_game.room != 0x56) && (D_800EC410_game.stage != 0x21)) {
         Cd_PlayXA_80011F6C((D_800EC410_game.frame % 5) + 4);
     }
     return 0;

@@ -7,7 +7,7 @@ extern FinalGetBoss D_80142338_boss;
 extern Player D_800EC2A0_player;
 extern FinalGetCtl D_80142320_bossCtl;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88_fxScripts[];
+extern u8 D_80141F88_effectScripts[];
 extern u8 D_801421FC_orbBurstRing[];
 
 extern s32 rcos(s32);
@@ -53,7 +53,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             t = ((rsin(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->posY - t;
             p->pos.vz = o->posZ + ((rsin(p->angB) * r) >> 12);
-            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_effectScripts, 0);
             if (p->timer > 0x80) {
                 p->state = 2;
                 p->vx = (p->pos.vx - o->posX) / 8;
@@ -99,7 +99,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             }
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
-            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88_effectScripts, 0);
             if (p->pos.vy >= -0xA20 || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;

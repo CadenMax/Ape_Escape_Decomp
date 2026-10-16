@@ -6,7 +6,7 @@ typedef struct {
 
 typedef struct {
     char pad0[0x10];
-    Vec16_3 *pos;                       // position vector passed to Projectile_Set (the shot's or weapon's own position), moved by the velocity each frame
+    Vec16_3 *pos;                       // position vector passed to Projectile_Set (the player shot's or enemy shot's own position), moved by the velocity each frame
     char pad14[0x26 - 0x14];
     u8 hitSE;                           // SE played at pos when the projectile ends with reason 0 (a hit, contact 6 or 0xB); 0xFF = none (Projectile_HitEffect)
     u8 surfaceSE;                       // SE played at pos when the projectile ends with reason 1 (a room-surface contact, 0xA); 0xFF = none (Projectile_HitEffect)

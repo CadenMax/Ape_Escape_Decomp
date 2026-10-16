@@ -16,7 +16,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     if (g->gameMode == 0x13) {
         return g->monkeysCaught >= g->monkeysToCatch;
     }
-    switch (g->level) {
+    switch (g->stage) {
     case 0x16:
         if (Save_ProgressByte_8009648C(0) != 5) {
             return 0;
@@ -55,10 +55,10 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;
     }
-    if (n == 1 && h->monkeysCaught >= h->levelMonkeys) {
+    if (n == 1 && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
-    if (n == 2 && h->monkeysCaught >= h->levelMonkeys) {
+    if (n == 2 && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
     return 0;

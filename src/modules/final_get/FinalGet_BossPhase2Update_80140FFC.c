@@ -12,7 +12,7 @@ extern SVECTOR D_80142318_bossCenterP2;
 extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
-extern u8 D_80141F88_fxScripts[];
+extern u8 D_80141F88_effectScripts[];
 
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 SquareRoot0(s32);
@@ -82,9 +82,9 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     dist = SquareRoot0(VectorNormalSS(&v10, &v10));
     if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->undefeated == 0 && D_80142320_bossCtl.capture == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
-            Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
         } else if ((D_800EC410_game.frame & 3) == 2) {
-            Effect_SpawnFrom_8006974C(0xD1, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xD1, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
         }
     }
     if (o->undefeated == 0) {
@@ -197,7 +197,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             if (!(o->pulse & 2)) {
                 Effect_SpawnZigzag_80070BD0(&D_80142318_bossCenterP2, 0, 0, (w >> 1) + k * 4);
             }
-            Effect_SpawnFrom_8006974C(0xCE, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCE, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
             o->radius = w;
         }
         break;
@@ -214,7 +214,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             D_80142322_orbLaunchSE = 1;
         } else {
             for (i = 0x10; i > 0; i--) {
-                Effect_SpawnFrom_8006974C(0xCD, &D_80142318_bossCenterP2, D_80141F88_fxScripts, 0);
+                Effect_SpawnFrom_8006974C(0xCD, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
                 Effect_Spawn_80069918(0x2E, &D_80142318_bossCenterP2);
             }
         }

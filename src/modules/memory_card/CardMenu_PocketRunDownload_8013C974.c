@@ -1,0 +1,96 @@
+#include "ctx.h"
+#include "game.h"
+
+typedef struct Unk8 {
+    u8 b[8];
+} Unk8;
+
+extern s32 D_8013F2B0_pocketScreen;
+extern void CardMenu_PocketDownloadThread_8013D6A8(void);
+extern void CardMenu_ThreadStart_80141A40(void *);
+extern Game D_800EC410_game;
+extern Unk8 D_8013EF10_pocketClearRect;
+extern s16 D_8013AF7E_state;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
+
+extern void Gfx_InitBuffers_8005D00C(void);
+extern void ResetGraph(s32);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern s32 CardMenu_UpdateFade_8013A64C(void);
+extern void func_8014019C(void);
+extern s32 CardMenu_YesNoInput_80139F20(void);
+extern void CardMenu_DrawMainWindow_80139A54(s32);
+extern void CardMenu_DrawBackground_80139A80(void);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void ClearImage(void *, s32, s32, s32);
+
+extern void CardMenu_PocketStartCheck_8013D1BC(void);
+extern s32 CardMenu_PocketDownloadUpdate_8013D218(void);
+extern void CardMenu_ThreadRun_80141B30(void);
+extern void CardMenu_ThreadStop_80141AE4(void);
+extern void Card_Request_80010000(s32, s32);
+
+s32 CardMenu_PocketRunDownload_8013C974(void) {
+    Unk8 rect;
+    s16 var_s2;
+    s32 temp;
+    s32 idx;
+    s32 i;
+    DrawBuffer *p;
+
+    rect = D_8013EF10_pocketClearRect;
+
+
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    i = 0;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+    i = 1;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+
+    D_800EC410_game.bufIdx = 0;
+    CardMenu_PocketStartCheck_8013D1BC();
+    CardMenu_ThreadStart_80141A40(CardMenu_PocketDownloadThread_8013D6A8);
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 0x1E;
+
+    while (1) {
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
+        if (CardMenu_UpdateFade_8013A64C() < 0) {
+            break;
+        }
+        if (CardMenu_PocketDownloadUpdate_8013D218() != 0) {
+            // Repeated stores preserve GCC loop-invariant scheduling.
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+        }
+        CardMenu_ThreadRun_80141B30();
+        DrawSync(0);
+        VSync(0);
+        idx = D_800EC410_game.bufIdx;
+        D_800EC410_game.frame = D_800EC410_game.frame + 1;
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    }
+    CardMenu_ThreadStop_80141AE4();
+    Card_Request_80010000(9, 0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    D_8013F2B0_pocketScreen = 0;
+    return 0;
+}

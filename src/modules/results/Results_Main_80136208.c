@@ -183,7 +183,7 @@ s32 Results_Main_80136208(void) {
         if (D_800EC410_game.room == 0xFF) {
             return 0;
         }
-        switch (D_800EC410_game.level) {
+        switch (D_800EC410_game.stage) {
         case 6:
             if (Save_RaceFlags_80096590(0x13) & 1) {
                 return 0;
@@ -191,7 +191,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.room = 0x13;
             D_800EC410_game.gameMode = 0x17;
             D_800EC410_game.selEra = 2;
-            D_800EC410_game.selLevel = 0;
+            D_800EC410_game.selStage = 0;
             break;
         case 13:
             if (Save_RaceFlags_80096590(0x24) & 1) {
@@ -200,7 +200,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.room = 0x24;
             D_800EC410_game.gameMode = 0x17;
             D_800EC410_game.selEra = 5;
-            D_800EC410_game.selLevel = 0;
+            D_800EC410_game.selStage = 0;
             break;
         case 24:
         case 25:

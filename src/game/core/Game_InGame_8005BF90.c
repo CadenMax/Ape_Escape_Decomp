@@ -24,7 +24,7 @@ extern void Game_UpdateExit_8005D8C0(void);
 extern s32 Pause_Update_80082268(void);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugMenu_Run_8007D590(void);
-extern void MsgWin_Update_8008E02C(void);
+extern void MessageWindow_Update_8008E02C(void);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Transition_Update_80079B70(void);
@@ -33,13 +33,13 @@ extern void Camera_Update_80047BF0(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Player_Draw_80063688(void);
 extern void Player_Update_800607E0(void);
-extern void StageObj_UpdateRemount_8009B7A8(void);
+extern void Vehicle_UpdateRemount_8009B7A8(void);
 extern void RCCar_Update_80099588(void);
 extern void RCCar_Draw_80099BC0(void);
 extern void Projectiles_UpdateAll_80084B70(void);
 extern void Zako_Update_80050C54(void);
 extern void Monkeys_Update_80042E38(void);
-extern void StageActor_Update_8005AD08(void);
+extern void Boss_Update_8005AD08(void);
 extern void RoomGrid_Draw_80043AAC(void);
 extern void Items_UpdateAndDraw_80084668(void);
 extern void MessageObj_DrawAll_80071A58(void);
@@ -79,7 +79,7 @@ extern void Minigame_Run_80011A2C(s32);
 extern void Save_PackHeader_80095E24(void);
 extern void Training_Complete_80097900(void);
 extern void Training_ExitRoom_800979DC(void);
-extern u16 Level_FirstRoom_8009772C(s32);
+extern u16 Stage_FirstRoom_8009772C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
 extern void Cd_Sync_8001256C(s32);
 extern void Sound_LoadBank_80086D84(s32);
@@ -122,7 +122,7 @@ s32 Game_InGame_8005BF90(void) {
             }
             Gfx_SwapBuffers_8005DF78();
             DebugMenu_Run_8007D590();
-            MsgWin_Update_8008E02C();
+            MessageWindow_Update_8008E02C();
             Cutscene_UpdateInGame_8009B8DC();
             D_800EC410_game.frame++;
             DebugText_Reset_8008C470();
@@ -139,16 +139,16 @@ s32 Game_InGame_8005BF90(void) {
             } else {
                 Player_Update_800607E0();
             }
-            if (D_800F51E0_gadgets.stageObjFlags & 0xC) {
-                if (D_800F51E0_gadgets.stageObjFlags & 8) {
+            if (D_800F51E0_gadgets.vehicleFlags & 0xC) {
+                if (D_800F51E0_gadgets.vehicleFlags & 8) {
                     if (D_800EC410_game.playerMode != 3) {
                         D_800B4E8C_boatIdleCb(0);
-                        StageObj_UpdateRemount_8009B7A8();
+                        Vehicle_UpdateRemount_8009B7A8();
                     }
                 } else {
                     if (D_800EC410_game.playerMode != 1) {
                         D_800B4E90_tankIdleCb(0);
-                        StageObj_UpdateRemount_8009B7A8();
+                        Vehicle_UpdateRemount_8009B7A8();
                     }
                 }
             }
@@ -161,7 +161,7 @@ s32 Game_InGame_8005BF90(void) {
             Projectiles_UpdateAll_80084B70();
             Zako_Update_80050C54();
             Monkeys_Update_80042E38();
-            StageActor_Update_8005AD08();
+            Boss_Update_8005AD08();
             RoomGrid_Draw_80043AAC();
             Items_UpdateAndDraw_80084668();
             MessageObj_DrawAll_80071A58();
@@ -191,7 +191,7 @@ s32 Game_InGame_8005BF90(void) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
-            } else if ((pad & 0x100) && D_800EC410_game.level != 7 && D_800EC410_game.level != 0xE) {
+            } else if ((pad & 0x100) && D_800EC410_game.stage != 7 && D_800EC410_game.stage != 0xE) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
@@ -315,10 +315,10 @@ s32 Game_InGame_8005BF90(void) {
         break;
     case 28:
         Save_PackHeader_80095E24();
-        if ((u16)(D_800EC410_game.level - 0x18) < 6) {
-            D_800EC410_game.level = 0x18;
+        if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
+            D_800EC410_game.stage = 0x18;
         }
-        id = Level_FirstRoom_8009772C(D_800EC410_game.level);
+        id = Stage_FirstRoom_8009772C(D_800EC410_game.stage);
         D_800EC410_game.room = id;
         if (id == 0x13 || id == 0x24) {
             Sound_StopAndUnload_800870A8(1);
