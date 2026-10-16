@@ -90,7 +90,7 @@ extern void Projectiles_Init_80084B30(void);
 extern void Weapons_Init_80059300(void);
 extern void Effects_Init_80069560(void);
 extern void RoomObjs_Init_80088750(void);
-extern void Gimmicks_StartRoom_8005B558(void);
+extern void Mechanisms_StartRoom_8005B558(void);
 extern void StageActor_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
@@ -261,10 +261,10 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.modelTable = (s32 *)p + p->modelTableOfs;
     D_800EC410_game.modelPlacements = (s32 *)p + p->modelPlacementsOfs + 1;
     D_800EC410_game.modelCount = ((s32 *)p)[p->modelPlacementsOfs];
-    D_800EC410_game.gimmickGroups = (u8 *)0x80154004 + tbl[4];
+    D_800EC410_game.mechanismGroups = (u8 *)0x80154004 + tbl[4];
     z = *(s32 *)(tbl[4] + 0x80154000);
-    D_800EC410_game.gimmickGroupCount = z;
-    D_800EC410_game.gimmickEntries = (u8 *)tbl[4] + (z * 8 + 0x80154004);
+    D_800EC410_game.mechanismGroupCount = z;
+    D_800EC410_game.mechanisms = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[room % 9];
     D_800EC060_roomGrid.fogColour = p->fogColour;
     if (p->fogOn != 0) {
@@ -300,7 +300,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Weapons_Init_80059300();
     Effects_Init_80069560();
     RoomObjs_Init_80088750();
-    Gimmicks_StartRoom_8005B558();
+    Mechanisms_StartRoom_8005B558();
     StageActor_Init_8005ABB0();
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();

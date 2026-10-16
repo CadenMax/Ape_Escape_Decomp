@@ -46,7 +46,7 @@ extern s32 Vec_Length_80046638(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
-extern s32 Gimmick_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
+extern s32 Mechanism_PushDirInBox_80093928(s32, RoomObj *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 
 s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
@@ -65,7 +65,7 @@ s32 Math_PointToLineXZ_800934D8(P2 *a, P2 *b, s16 ang, s32 *out) {
     return r;
 }
 
-// Gimmick update: while Spike is within `radius` of the entry's point (x, y, z), registers a type-6 attack shape there (flags 0x202, hit word 0x201/0x301/0x401 by unk10); Player_HandleContact turns it into 1 damage and a knockback away from the centre. The sphere twin of Gimmick_HazardBox_80091E04
+// Mechanism update: while Spike is within `radius` of the entry's point (x, y, z), registers a type-6 attack shape there (flags 0x202, hit word 0x201/0x301/0x401 by unk10); Player_HandleContact turns it into 1 damage and a knockback away from the centre. The sphere twin of Mechanism_HazardBox_80091E04
 s32 HazardSphere_Update_800936D0(Trig *t) {
     Player *c;
     SVECTOR v;

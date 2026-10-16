@@ -2,7 +2,7 @@
 
 extern u8 D_800DFE98_progressBytes[];
 
-// Progress byte `idx` of the save (D_800DFE98_progressBytes + idx); most callers compare it with 5; Gimmicks_LoadSaveProgress_8005B338 stores it.
+// Progress byte `idx` of the save (D_800DFE98_progressBytes + idx); most callers compare it with 5; Mechanisms_LoadSaveProgress_8005B338 stores it.
 u32 Save_ProgressByte_8009648C(u32 idx) {
     u32 shift = idx & 3;
     u32 base = (u32)D_800DFE98_progressBytes;

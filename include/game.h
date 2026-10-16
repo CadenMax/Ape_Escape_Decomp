@@ -87,7 +87,7 @@ typedef struct Game {
     u32 *ot;                        // 0x0008 current ordering table
     s32 bufIdx;                     // 0x000C draw buffer being built (0/1)
     DrawBuffer db[2];               // 0x0010
-    s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and gimmicks; 7 while an event camera plays, 1 on stage entry, -1 while exiting
+    s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and mechanisms; 7 while an event camera plays, 1 on stage entry, -1 while exiting
     s32 unk8104;                    // 0x8104
     u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
     u8 pad8118[0x10];
@@ -125,7 +125,7 @@ typedef struct Game {
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
-    u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Gimmick_ZakoKillTriggerUpdate_8013D8A8)
+    u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Mechanism_ZakoKillTriggerUpdate_8013D8A8)
     s16 monkeyBookLevelIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_levelOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
@@ -157,9 +157,9 @@ typedef struct Game {
     s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (runtime: experiments/runtime/evidence/audit-runtime-a.tsv)
     void *pathNodes;                // 0x821C
     void *links;                    // 0x8220
-    void *gimmickGroups;            // 0x8224 room-file section 4: groups of the room's gimmick table, {count, unk2, first}; read only by
-                                    //        the Gimmicks_* functions, written by Room_Enter (runtime evidence/exp-game-spawngroups-readers.json.gz)
-    struct SpawnEntry *gimmickEntries; // 0x8228 the entries the groups index; each is passed to its gimmick's init and update fn (same evidence)
+    void *mechanismGroups;            // 0x8224 room-file section 4: groups of the room's mechanism table, {count, unk2, first}; read only by
+                                    //        the Mechanisms_* functions, written by Room_Enter (runtime evidence/exp-game-spawngroups-readers.json.gz)
+    struct Mechanism *mechanisms; // 0x8228 the entries the groups index; each is passed to its mechanism's init and update fn (same evidence)
     void *modelTable;               // 0x822C
     void *modelPlacements;          // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
     void *soundFile;            // 0x8234 the stage sound file at 0x80146000 (its offsets +0x14-+0x24 are relocated; +0x20/+0x14 and +0x24/+0x18 are opened as banks, +0x1C is bgmSeq)
@@ -172,7 +172,7 @@ typedef struct Game {
     void *zakoData;                 // 0x824C
     void *itemData;                 // 0x8250 the room's .ITM file
     void *effData;                  // 0x8254 room-file section 9 (Room_Enter): when present a list tagged ".EFF" (count, then 16-byte
-                                    //        {x, y, z, reload} points) that the drip/drop gimmick inits read; otherwise it points at the file base
+                                    //        {x, y, z, reload} points) that the drip/drop mechanism inits read; otherwise it points at the file base
                                     //        (runtime evidence/exp-game-effdata.json.gz)
     void *cameraData;               // 0x8258 -> D_800E6990_cameraCtl
     void *cameraTable;              // 0x825C 0x80102800
@@ -184,7 +184,7 @@ typedef struct Game {
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
     u16 pad828E;
-    s32 gimmickGroupCount;          // 0x8290 groups in gimmickGroups (same evidence)
+    s32 mechanismGroupCount;          // 0x8290 groups in mechanismGroups (same evidence)
     s32 triggerZoneCount;           // 0x8294
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
     u16 pad829A;

@@ -24,7 +24,7 @@ This repository contains no game code or data. You need your own copy of the gam
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
 
-- **Decompiled**: the game's own code, written as C in [`src/`](src/).
+- **Decompiled**: the game's own code, written as C in [`src/`](src).
 - **Psy-Q SDK**: Sony's library code, linked from Sony's SDK ([why](docs/psyq.md)).
 - **Handwritten asm**: four functions the developers wrote in assembly.
 

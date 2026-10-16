@@ -36,7 +36,7 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void ZakoAI_Type20_StartLoopSE_8013E57C(Zako *);
 extern void ZakoAI_Type20_SignalCleared_8013DF08(void);
 
-// ZAKO type 0x20 (D_800AF430_zakoHandlers[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0_type20Stack; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's gimmicks.
+// ZAKO type 0x20 (D_800AF430_zakoHandlers[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0_type20Stack; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's mechanisms.
 void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 0x32;

@@ -66,7 +66,7 @@ extern void Monkey_FlyHit_80035EC4(void);
 extern s32 Game_NoQuitPending_8005DD14(void);
 extern s16 Monkey_HitPower_800412A0(void);
 extern void Monkey_TakeHit_80035BF0(s32);
-extern void Gimmick_Signal_8005B8A0(s32, s16, s32);
+extern void Mechanism_Signal_8005B8A0(s32, s16, s32);
 extern void Monkeys_SelectNearest_800426E4(void);
 extern s32 Monkey_InNodeAnim_80033C00(void);
 extern void RotMatrix(SVECTOR *, MATRIX *);
@@ -414,7 +414,7 @@ void Monkey_Think_800412D0(void) {
         }
     }
     if (D_800EC410_game.room == 0x46 && D_800B4DC8_curMonkey->hp < 0) {
-        Gimmick_Signal_8005B8A0(10, 0, 0);
+        Mechanism_Signal_8005B8A0(10, 0, 0);
         D_800B4DC8_curMonkey->state = 2;
         Monkeys_SelectNearest_800426E4();
         return;

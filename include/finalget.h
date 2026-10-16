@@ -151,7 +151,7 @@ typedef struct FinalGetOrb {
     u8 pad1F;
 } FinalGetOrb;
 
-// A floor debris piece: D_801429C0_floorDebris[32], 0xC bytes (the same code as 0B9000's Gimmick_Debris*).
+// A floor debris piece: D_801429C0_floorDebris[32], 0xC bytes (the same code as 0B9000's Mechanism_Debris*).
 typedef struct FinalGetDebris {
     s16 x;                  // 0x0
     s16 y;                  // 0x2

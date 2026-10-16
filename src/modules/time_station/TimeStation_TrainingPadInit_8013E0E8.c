@@ -10,7 +10,7 @@ extern s32 Training_IsDone_800979C0(s32);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 
 // Room 0x5A (SELECT3) init: DefaultInit plus room model unkC bound to table entry unkE once training unk8 is done.
-s32 TimeStation_TrainingPadInit_8013E0E8(SpawnEntry *spawn) {
+s32 TimeStation_TrainingPadInit_8013E0E8(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];

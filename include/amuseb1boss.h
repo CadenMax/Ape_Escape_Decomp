@@ -77,7 +77,7 @@ typedef struct B1BossWeakPoint {
 // fields: D_80141881_bossState (state), D_8014188C_stateTimer (stateTimer),
 // D_80141890_farTimer (farTimer).
 typedef struct B1BossCtl {
-    u8 dormant;             // 0x00 1 from Init until the room gimmick calls StartFight; the camera hook is off meanwhile
+    u8 dormant;             // 0x00 1 from Init until the room mechanism calls StartFight; the camera hook is off meanwhile
     u8 state;               // 0x01 docs/specter-land.md "States" (SetState)
     u16 pushTime;           // 0x02 frames of Spike's push-back left (0x14, PushSpike)
     s16 pushX;              // 0x04 push-back step written to Spike's moveX, * 7 / 8 per frame

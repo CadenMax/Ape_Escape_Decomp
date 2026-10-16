@@ -2,7 +2,7 @@
 #include "specterboss2.h"
 
 extern Boss2FloorSection D_80145430_floorSections[];
-extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
+extern void Mechanism_Signal_8005B8A0(s32, s32, s32);
 
 void SpecterLand_Boss2_RestoreFloor_801423E8(void) {
     s32 i;
@@ -11,7 +11,7 @@ void SpecterLand_Boss2_RestoreFloor_801423E8(void) {
 
     for (i = 0; i < 3; i++) {
         D_80145430_floorSections[i].state = 1;
-        Gimmick_Signal_8005B8A0(9, i + 1, 0);
+        Mechanism_Signal_8005B8A0(9, i + 1, 0);
     }
 
     D_80145430_floorSections[0].x = 0;

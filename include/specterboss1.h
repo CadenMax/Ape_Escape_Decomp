@@ -145,7 +145,7 @@ typedef struct Boss1Readout {
     u8 len[0x12];           // 0x1A per-row glyph count (a new row at 0x1E)
 } Boss1Readout;
 
-// A debris shard: D_80141880_debris[16], 0xC bytes (gimmick 2, spawned by ZakoAI_Type3A_BreakBurst_80141418).
+// A debris shard: D_80141880_debris[16], 0xC bytes (mechanism 2, spawned by ZakoAI_Type3A_BreakBurst_80141418).
 typedef struct Boss1Debris {
     s16 x;                  // 0x0
     s16 y;                  // 0x2

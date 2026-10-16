@@ -23,7 +23,7 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 
 // Room 0x5B arcade pad: once TimeStation_CoinCount_8013E2DC's count reaches unk8, standing on it stores unkA as
 // game.arcadeGame and starts exit reason 0x15 (0x1E for game 2), pinning Spike during the fade.
-s32 TimeStation_ArcadePadUpdate_8013DEFC(SpawnEntry *spawn) {
+s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
     u32 base = (u32)D_800EC410_game;
     Extra *hi = (Extra *)(base + 0x8000);
     s32 idx;

@@ -58,7 +58,7 @@ The load address and how it is known come from `tools/bns_segments.json` (`ape.p
 | [`specter_land_rooms4e_50_52_54_55`](specter_land_rooms4e_50_52_54_55) | 0x0A3000 (`bns.0A3000`) | 0x8013D000 (proven) | Specter Land, rooms 0x4E-0x50, 0x52, 0x54, 0x55 |
 | [`specter_land_room53`](specter_land_room53) | 0x0AB000 (`bns.0AB000`) | 0x8013D000 (proven) | Specter Land, room 0x53 |
 | [`specter_land_room56`](specter_land_room56) | 0x0B0000 (`bns.0B0000`) | 0x8013D000 (proven) | Specter Land, room 0x56 (the final boss) |
-| [`specter_land_room56_gimmicks`](specter_land_room56_gimmicks) | 0x0B7000 (`bns.0B7000`) | 0x80144000 (runtime) | Specter Land, room 0x56's second module (its gimmicks, at 0x80144000) |
+| [`specter_land_room56_mechanisms`](specter_land_room56_mechanisms) | 0x0B7000 (`bns.0B7000`) | 0x80144000 (runtime) | Specter Land, room 0x56's second module (its mechanisms, at 0x80144000) |
 | [`specter_land_room51`](specter_land_room51) | 0x0B9000 (`bns.0B9000`) | 0x8013D000 (proven) | Specter Land, room 0x51 |
 | [`final_get`](final_get) | 0x0BC000 (`bns.0BC000`) | 0x8013D000 (proven) | Final Get (room 0x57) |
 | [`buzz_attack`](buzz_attack) | 0x0C2000 (`bns.0C2000`) | 0x8013D000 (runtime) | Buzz Attack races (rooms 0x13 and 0x24) |

@@ -4,7 +4,7 @@ extern u8 D_80141B54_hitRings[];
 extern void Effect_SpawnRings_800702E4(s16 *, u8 *, s32, s32, s16 *);
 extern void Effect_Spawn_80069918(s32, s16 *);
 
-// Also called by main Gimmick_Signal_8005B8A0 (cmd 2) when the room is 0x29.
+// Also called by main Mechanism_Signal_8005B8A0 (cmd 2) when the room is 0x29.
 void GreatWall_HitEffect_8013D358(s16 x, s32 y, s16 z) {
     s16 pos[3];
     s16 dir[3];

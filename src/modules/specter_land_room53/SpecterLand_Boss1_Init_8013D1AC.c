@@ -26,7 +26,7 @@ extern void SpecterLand_Boss1_ClearMissiles_8013DE14(void);
 extern void SpecterLand_Boss1_ClearZaps_8013E4D8(void);
 extern void SpecterLand_Boss1_ResetShockwave_8013D804(void);
 
-// Room 0x53 (AMUSEF6) stage actor. The boss starts dormant (D_801408C0_bossCtl.dormant = 1) with 6 hits (hp); Gimmick_BossTriggerUpdate wakes it through SpecterLand_Boss1_Activate.
+// Room 0x53 (AMUSEF6) stage actor. The boss starts dormant (D_801408C0_bossCtl.dormant = 1) with 6 hits (hp); Mechanism_BossTriggerUpdate wakes it through SpecterLand_Boss1_Activate.
 void SpecterLand_Boss1_Init_8013D1AC(void) {
     s32 i;
     Boss1Part *a;

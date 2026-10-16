@@ -68,9 +68,9 @@
         "Obj",
         "Target"
       ],
-      "gimmicks": [
-        "Gimmick",
-        "Gimmicks",
+      "mechanisms": [
+        "Mechanism",
+        "Mechanisms",
         "SwingDoor",
         "GrowBox",
         "DashHoop",
@@ -93,7 +93,11 @@
         "HazardSphere",
         "Bumper",
         "CountDisplay",
-        "MessageObj"
+        "MessageObj",
+        "Bouncer",
+        "PushBox",
+        "RiseOnActor",
+        "StepPlatform"
       ],
       "rooms": [
         "Room",
@@ -150,7 +154,7 @@
         "Font",
         "Countdown"
       ],
-      "game": [
+      "core": [
         "Game",
         "Transition",
         "Level",
@@ -183,6 +187,12 @@
         "DebugMenu",
         "DebugMinigameMenu",
         "DebugText"
+      ],
+      "unsorted": [
+        "Crt0",
+        "EmptyStub",
+        "SetUnreadGlobal",
+        "Unused"
       ]
     },
     "mini1": {
@@ -214,7 +224,8 @@
         "Banana"
       ],
       "system": [
-        "Gcc"
+        "Gcc",
+        "Crt0"
       ],
       "default": "psyq"
     }
@@ -259,7 +270,7 @@
     "0A3000": "specter_land_rooms4e_50_52_54_55",
     "0AB000": "specter_land_room53",
     "0B0000": "specter_land_room56",
-    "0B7000": "specter_land_room56_gimmicks",
+    "0B7000": "specter_land_room56_mechanisms",
     "0B9000": "specter_land_room51",
     "0BC000": "final_get",
     "0C2000": "buzz_attack",

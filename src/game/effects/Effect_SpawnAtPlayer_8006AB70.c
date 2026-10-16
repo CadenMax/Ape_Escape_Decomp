@@ -12,7 +12,7 @@ extern Player D_800EC2A0_player;
 extern void memset(void *dst, s32 val, s32 len);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
-// Effects 0x105 and 0x108 0x80 above Spike's position (y grows down), offset by his dir / 12. Only caller Gimmick_BreakableUpdate_8013E208 (Cryptic Relics).
+// Effects 0x105 and 0x108 0x80 above Spike's position (y grows down), offset by his dir / 12. Only caller Mechanism_BreakableUpdate_8013E208 (Cryptic Relics).
 void Effect_SpawnAtPlayer_8006AB70(void) {
     Vec8 pos;
     Vec8 v;

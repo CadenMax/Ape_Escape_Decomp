@@ -4,8 +4,8 @@
 
 extern Game D_800EC410_game;
 
-// Init for the Time Station pads: a module copy of Gimmick_DefaultInit_80090FA0 (roomObj flags mode 1, state and unk6 0).
-s32 TimeStation_PadInit_8013DDDC(SpawnEntry *spawn) {
+// Init for the Time Station pads: a module copy of Mechanism_DefaultInit_80090FA0 (roomObj flags mode 1, state and unk6 0).
+s32 TimeStation_PadInit_8013DDDC(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];

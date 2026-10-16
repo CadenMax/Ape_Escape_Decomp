@@ -7,7 +7,7 @@ extern Player D_800EC2A0_player;
 extern Game D_800EC410_game;
 extern void StageObj_RequestBoard_8009B490(s32);
 
-s32 StageObjSpawn_Update_80091060(SpawnEntry *e) {
+s32 StageObjSpawn_Update_80091060(Mechanism *e) {
     RoomObj *obj;
     s32 dx;
     s32 dz;

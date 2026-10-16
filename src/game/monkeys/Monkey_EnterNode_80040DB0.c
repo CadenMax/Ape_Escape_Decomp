@@ -6,7 +6,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 
 extern void Monkey_QueueVoice_80033764(s32, s32);
 extern void Zako_SignalBySpawn_80052CC0(s16, s32);
-extern void Gimmick_Signal_8005B8A0(s32, s16, s32);
+extern void Mechanism_Signal_8005B8A0(s32, s16, s32);
 extern void Monkey_NodeAttachment_80034B94(s16, s16 *, s16 *, s16 *);
 extern void Monkey_SetAction_80033240(s32);
 extern void Monkey_StartNodeAnim_80035938(s16);
@@ -48,13 +48,13 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[(s16)node].param, 1);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x800) {
-        Gimmick_Signal_8005B8A0(0, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
+        Mechanism_Signal_8005B8A0(0, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x20000) {
-        Gimmick_Signal_8005B8A0(1, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
+        Mechanism_Signal_8005B8A0(1, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x40000) {
-        Gimmick_Signal_8005B8A0(2, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
+        Mechanism_Signal_8005B8A0(2, D_800B4DC0_monkeyNodes[(s16)node].param, 0);
     }
     if (D_800B4DC0_monkeyNodes[(s16)node].flags & 0x400) {
         Monkey_NodeAttachment_80034B94(node, &zako, &bone, &vertex);

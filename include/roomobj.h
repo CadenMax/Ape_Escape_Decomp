@@ -1,7 +1,7 @@
 #ifndef ROOMOBJ_H
 #define ROOMOBJ_H
 
-// The room's gimmick data, pointed to by the Game block (include/game.h) and set
+// The room's mechanism data, pointed to by the Game block (include/game.h) and set
 // by Room_Enter_80031B80 from the room file. Evidence: docs/room-objects.md.
 
 // A room object: one collision box (lift, door, platform, switch, camera area...)
@@ -23,7 +23,7 @@ typedef struct RoomObj {
                             //   6: frame offset added to (kind bits 12-15 set: taken from) the player's angle; +1 while the rider move is 0, else 1; same Init conversion
                             //   8/12/14: start step, copied to unk32 by RoomObjs_Init
                             //   13 (bns.09C000): copied to unk32 by SpecterLand_RideInit_8013FC00
-                            //   bns/062800 spin gimmicks redo the Init conversion as phase * 2 / 360
+                            //   bns/062800 spin mechanisms redo the Init conversion as phase * 2 / 360
     s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
     u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
     u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-module handler (0x8013FE4C, an overlay-slot address modules share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride; other users unverified); bits 8-11 motion axis/mode, bits 12-15 direction
@@ -38,7 +38,7 @@ typedef struct RoomObj {
                             //   6: turn period in frames (same Init conversion)
                             //   9: push multiplier: the move is (unk2A, unk2C, unk2E) * unk1C; Room_AreaAt_80079858 copies it out
                             //   'Z' link (any kind, mode 2): a pulsing speed, on/off timed, ramped up and down for sub-kind 0x300 (0x300 is also the sub-kind kind 9 adds to the move vector)
-                            //   gimmicks: TiltPanel_Update looping-SE handle (-1 = none), bns/03E000 Fan push strength, bns/062800 SpinRamp/SpinStart/SpinOnFlag set 2, bns/04B800 HitBreak adds 1
+                            //   mechanisms: TiltPanel_Update looping-SE handle (-1 = none), bns/03E000 Fan push strength, bns/062800 SpinRamp/SpinStart/SpinOnFlag set 2, bns/04B800 HitBreak adds 1
     s16 contact;            // 0x1E -1 each frame (Collision_Update_800724DC), else the query code of what touched it (Collision_QuerySurface_80078CFC)
     u16 areaMask;           // 0x20 OR of the area bits under the footprint corners (RoomObj_AreaMask_80088ACC)
     s16 unk22;              // 0x22 per kind:
@@ -46,7 +46,7 @@ typedef struct RoomObj {
                             //   3-5: the room object the orbit circles, <0 = circles its own position
                             //   8/12/14: current path node, advanced to node.unkE every frame, <0 = stopped
                             //   13 (bns.09C000): current path node of the ride (SpecterLand_RideUpdate / RideStep)
-    s16 baseX;              // 0x24 reference position: the rest position gimmicks move relative to and RoomObj_ResetToBase restores; kind 2 the current segment's start, kind 10 last frame's position, kind 14 moved with the object (&baseX to Player_SetSegment in playerMode 6)
+    s16 baseX;              // 0x24 reference position: the rest position mechanisms move relative to and RoomObj_ResetToBase restores; kind 2 the current segment's start, kind 10 last frame's position, kind 14 moved with the object (&baseX to Player_SetSegment in playerMode 6)
     s16 baseY;              // 0x26
     s16 baseZ;              // 0x28
     s16 unk2A;              // 0x2A x/y/z triple with unk2C/unk2E, per kind:
@@ -55,7 +55,7 @@ typedef struct RoomObj {
                             //   10: facing copied to the player's dir.vx/vy/vz while he stands on it (if any is non-zero)
                             //   12/14 with model type 3: per-axis divisor in the model scale (node.unk6/8/A << 12) / unk2A/2C/2E
                             //   Zako_PlaceRoomObjAtRidePoint_80051760 writes (cos, 0, sin) here and moves x/y/z itself
-                            //   gimmicks: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 SpinBar rewrite the spin periods
+                            //   mechanisms: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 SpinBar rewrite the spin periods
     s16 unk2C;              // 0x2C
     s16 unk2E;              // 0x2E
     s16 link;               // 0x30 first node in D_800EC410_game.links (RoomObj_RunLinks_8008B8D8), -1 = none
@@ -64,54 +64,54 @@ typedef struct RoomObj {
                             //   1: Collision_PushOut stores the touching mover's node (shape+0x28, Collision_PushOut_800734B0.c:155), Collision_GatherNearby sets -1; the block follows the player only while >= 0
                             //   2, 8/12/14: path step counter, +1 per frame, 0 at a node with unkC <= 0; 8/12/14 start at phase (RoomObjs_Init); the 'M'/'T' links stop kinds 2/8/12 (not 14) when it is 0
                             //   5: second orbit phase, wraps mod unk34 (RoomObjs_Init: phase / 5); applied (to y only) only for axis 0x100 (kind bits 8-11), else stepped but unused
-                            //   13 (bns.09C000): ride node counter, compared with marker values by the ride gimmicks
+                            //   13 (bns.09C000): ride node counter, compared with marker values by the ride mechanisms
                             //   'Z' link (any kind): frames in the current on/off phase
-                            //   gimmicks: sizeX backup (GrowBox_Init, TiltPanel_Init, BNS grow/sink/tilt inits); others compare it with step values
+                            //   mechanisms: sizeX backup (GrowBox_Init, TiltPanel_Init, BNS grow/sink/tilt inits); others compare it with step values
     s16 unk34;              // 0x34 per kind:
                             //   0: set to 1 when triggered (by the links, with the shake countdown), cleared on landing; 'M' puts a mode-2 object the player stands on back to mode 1 when it is 0
                             //   1: last frame's x move (push or slide); the block keeps sliding by it when not pushed and the ground ahead is lower
                             //   5: second orbit period (RoomObjs_Init: unk1C / 5)
                             //   13 (bns.09C000): zeroed by SpecterLand_RideInit_8013FC00; read by SpecterLand_RideCamFollow_8013D000 through the &unk32 pointer SpecterLand_RideGetNode returns
                             //   'Z' link (any kind): 0 = off phase, 1 = on phase
-                            //   gimmicks: sizeY backup
+                            //   mechanisms: sizeY backup
     s16 unk36;              // 0x36 per kind:
                             //   1: last frame's z move (push or slide)
                             //   2, 3-5 with shape 0x3000: spin phase in frames, wraps mod the active unk2A/2C/2E (RoomObj_StepSpin); RoomObjs_Init zeroes it for kinds 2 and 3
                             //   13 (bns.09C000): ride mode: 0 ride, 1 falling (RideFall; ends in Game_Transition 0xA, the death exit reason 10 that costs a life, docs/game-modes.md), 2 fall step, 3 stopped, 4 runs without carrying the player (RideRunEmpty); SpecterLand_RideInit zeroes it
-                            //   gimmicks: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
+                            //   mechanisms: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
 } RoomObj;
 
-// A gimmick entry: D_800EC410_game.gimmickEntries, 0x18 bytes each (Gimmick_SaveState_8005B150 copies
-// one as a 12-halfword struct). The entries come in groups (SpawnGroup); group i
-// belongs to handler i of the room's table D_800AF948_gimmickTables[room], and Gimmicks_StartRoom_8005B558
-// (room start) / Gimmicks_UpdateRoom_8005B6AC (each non-exit frame of Game_InGame) call that handler with each entry of
-// the group. So the gimmick handlers in main and in the stage modules take a
-// SpawnEntry *. Gimmick_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
-typedef struct SpawnEntry {
-    s16 type;               // 0x00 gimmick type (the switch in Gimmick_Trigger_8008FD10)
-    s16 state;                  // 0x02 state machine value, 0-5 in the shared code (Gimmick_Signal / Gimmick_Trigger advance it); Gimmick_GetState returns it and Gimmick_SaveState derives the saved value from it
+// A mechanism entry: D_800EC410_game.mechanisms, 0x18 bytes each (Mechanism_SaveState_8005B150 copies
+// one as a 12-halfword struct). The entries come in groups (MechanismGroup); group i
+// belongs to handler i of the room's table D_800AF948_mechanismTables[room], and Mechanisms_StartRoom_8005B558
+// (room start) / Mechanisms_UpdateRoom_8005B6AC (each non-exit frame of Game_InGame) call that handler with each entry of
+// the group. So the mechanism handlers in main and in the stage modules take a
+// Mechanism *. Mechanism_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
+typedef struct Mechanism {
+    s16 type;               // 0x00 mechanism type (the switch in Mechanism_Trigger_8008FD10)
+    s16 state;                  // 0x02 state machine value, 0-5 in the shared code (Mechanism_Signal / Mechanism_Trigger advance it); Mechanism_GetState returns it and Mechanism_SaveState derives the saved value from it
     s16 roomObj;            // 0x04 index into D_800EC410_game.roomObjs
-    s16 unk6;                   // 0x06 the handler's running counter (a timer or a motion offset), zeroed on state changes (~70 sites); Gimmick_Signal cmd 2 loads it from unkA, cmd 14 zeroes it
+    s16 unk6;                   // 0x06 the handler's running counter (a timer or a motion offset), zeroed on state changes (~70 sites); Mechanism_Signal cmd 2 loads it from unkA, cmd 14 zeroes it
     s16 unk8;                   // 0x08 per type: a direction 0-7 (doors, ReflectWall), a sub-type (type 2), or a loaded save value (type 0x22 = save flag unk12, type 0x32 = progress byte unkA)
-    s16 unkA;                   // 0x0A per type: a threshold (CaughtTrigger, CamOnCount), the timer reload for Gimmick_Signal cmd 2, a save progress index (type 0x32); Gimmick_SaveState keeps the saved state here for most stateful types
-    s16 unkC;                   // 0x0C per type: usually the entry this one triggers (Gimmick_Signal cmd 1, types 5/27, TouchSwitch, FloorSwitch, CaughtTrigger), elsewhere a count
-    s16 unkE;                   // 0x0E per type: a trigger target or chained entry (Gimmick_EnableChain), the door trigger area (with unk10), set by Gimmick_Signal cmd 6
-    s16 unk10;                  // 0x10 per type: a trigger target or chained entry, the door trigger area (with unkE), a mesh index (TouchSwitch), set by Gimmick_Signal cmd 5
-    s16 unk12;                  // 0x12 per type: a chained entry (Gimmick_EnableChain), a save flag index (type 0x22)
-    s16 unk14;                  // 0x14 per type; Gimmick_SaveState keeps the saved state here for types 10, 39, 41, 42, 45-48
+    s16 unkA;                   // 0x0A per type: a threshold (CaughtTrigger, CamOnCount), the timer reload for Mechanism_Signal cmd 2, a save progress index (type 0x32); Mechanism_SaveState keeps the saved state here for most stateful types
+    s16 unkC;                   // 0x0C per type: usually the entry this one triggers (Mechanism_Signal cmd 1, types 5/27, TouchSwitch, FloorSwitch, CaughtTrigger), elsewhere a count
+    s16 unkE;                   // 0x0E per type: a trigger target or chained entry (Mechanism_EnableChain), the door trigger area (with unk10), set by Mechanism_Signal cmd 6
+    s16 unk10;                  // 0x10 per type: a trigger target or chained entry, the door trigger area (with unkE), a mesh index (TouchSwitch), set by Mechanism_Signal cmd 5
+    s16 unk12;                  // 0x12 per type: a chained entry (Mechanism_EnableChain), a save flag index (type 0x22)
+    s16 unk14;                  // 0x14 per type; Mechanism_SaveState keeps the saved state here for types 10, 39, 41, 42, 45-48
     s16 unk16;              // 0x16 per-type slot (was `count`): the count other entries read (CountDisplay, TriggerOnCount and
                             //      CountLift thresholds, CountRise weights), but also a looped-SE handle, a z position, an entry
                             //      index or, in per-type views, a tilt angle / x step. Runtime values by handler: 2..20 (CaughtTrigger),
                             //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json.gz)
-} SpawnEntry;
+} Mechanism;
 
-// D_800EC410_game.gimmickGroups[gimmickGroupCount]: 8 bytes each (Gimmicks_SaveRoomStates_8005AE18, Gimmicks_LoadSaveProgress_8005B338, Gimmicks_StartRoom_8005B558).
-typedef struct SpawnGroup {
+// D_800EC410_game.mechanismGroups[mechanismGroupCount]: 8 bytes each (Mechanisms_SaveRoomStates_8005AE18, Mechanisms_LoadSaveProgress_8005B338, Mechanisms_StartRoom_8005B558).
+typedef struct MechanismGroup {
     s16 count;              // 0x00 entries in the group
-    s16 unk2;               // 0x02 cleared by Gimmicks_StartRoom_8005B558
-    s16 first;              // 0x04 index of the first entry in gimmickEntries
+    s16 unk2;               // 0x02 cleared by Mechanisms_StartRoom_8005B558
+    s16 first;              // 0x04 index of the first entry in mechanisms
     s16 unk6;               // 0x06
-} SpawnGroup;
+} MechanismGroup;
 
 // A message object's model (0x70 bytes): the object header shared with the player and the RC Car
 // (include/rccar.h). MessageObjs.models[0] = D_800BBD14_messageModel (room section 16, types 0/1),
@@ -135,7 +135,7 @@ typedef struct MessageObjModel {
 // "cookie jar" to hit "as many times as you need" (PAL .bin 0x2C2E76 / 0x2C2E86). Types 0/1 open a message.
 #define MSGOBJ_COOKIE_JAR 2
 
-// One message object (0x18 bytes), added by MessageObj_Add_8007174C for the gimmick MessageObj_Init_80091140.
+// One message object (0x18 bytes), added by MessageObj_Add_8007174C for the mechanism MessageObj_Init_80091140.
 typedef struct MessageObjEntry {
     s16 type;               // 0x00 0/1 message (1 is drawn with flag 0x40), 2 cookie jar (MSGOBJ_COOKIE_JAR: drops three cookies)
     s16 angle;              // 0x02 facing

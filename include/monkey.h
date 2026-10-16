@@ -157,7 +157,7 @@ typedef struct MonkeyNode {
     u8 linkCount;           // 0x0A entries in links
     u8 openLinkCount;       // 0x0B links with bit 0x4000 (the ones Monkey_NodeLink counts and the pickers roll over)
     u16 *links;             // 0x0C node index in the low 14 bits, 0x4000 = can be taken; sorted by node index
-    s16 param;              // 0x10 flag-dependent: wait frames, trigger distance, room object, zako spawn (x100 with 0x400/0x10000), gimmick id, node animation (anim*100 + dir)
+    s16 param;              // 0x10 flag-dependent: wait frames, trigger distance, room object, zako spawn (x100 with 0x400/0x10000), mechanism id, node animation (anim*100 + dir)
     u16 param2;             // 0x12 second parameter: zako vertex (flag 0x400); with flag 0x80000 two counts, /100 and %100 (Monkey.nodeAnimEndless, nodeAnimLoops)
     u8 goalField[4];        // 0x14 goal-routing field, one byte per near slot (Monkey.nearSlot)
 } MonkeyNode;

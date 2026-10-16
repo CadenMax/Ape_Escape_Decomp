@@ -9,7 +9,7 @@ typedef struct Obj {
     s8 padC[2];
     s16 model;                          // 0x0E RoomObj.model
     s8 pad10[0x22];
-    s16 baseSizeX;                      // 0x32 RoomObj.unk32: sizeX at scale 1 (Gimmick_CountGrowInit copies sizeX here)
+    s16 baseSizeX;                      // 0x32 RoomObj.unk32: sizeX at scale 1 (Mechanism_CountGrowInit copies sizeX here)
     s16 baseSizeY;                      // 0x34 RoomObj.unk34: sizeY at scale 1
     s16 baseSizeZ;                      // 0x36 RoomObj.unk36: sizeZ at scale 1
 } Obj;

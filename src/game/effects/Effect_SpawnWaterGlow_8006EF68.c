@@ -17,7 +17,7 @@ typedef struct {
 extern Struct800F4F50 D_800F4F50_waterGlows[8];
 extern u16 D_800AE9D0_rand1;
 
-// Places a water-glow quad (life 12-15) in a free D_800F4F50_waterGlows slot (was SpawnRipple: in game the quad is a soft glow patch, not a ring). Called by the water effects Player_UpdateWaterEffects_8006BA8C, the boat Boat_UpdateSplashes_8006C018 and bns Gimmick_FallingFloorUpdate.
+// Places a water-glow quad (life 12-15) in a free D_800F4F50_waterGlows slot (was SpawnRipple: in game the quad is a soft glow patch, not a ring). Called by the water effects Player_UpdateWaterEffects_8006BA8C, the boat Boat_UpdateSplashes_8006C018 and bns Mechanism_FallingFloorUpdate.
 void Effect_SpawnWaterGlow_8006EF68(UnkVec *pos) {
     s32 i;
 

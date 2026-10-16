@@ -3,9 +3,9 @@
 #include "roomobj.h"
 
 extern Game D_800EC410_game;
-extern void StageObj_Place_8009B658(s32, s32, s32, SpawnEntry *);
+extern void StageObj_Place_8009B658(s32, s32, s32, Mechanism *);
 
-s32 StageObjSpawn_Init_80090FEC(SpawnEntry *e) {
+s32 StageObjSpawn_Init_80090FEC(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];

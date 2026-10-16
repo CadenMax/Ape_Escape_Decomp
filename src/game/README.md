@@ -19,19 +19,19 @@ on the disc records the original source files.
 | `camera/` | the follow camera, event cameras, camera scripts |
 | `collision/` | collision shapes and ground checks |
 | `objects/` | generic object helpers and aim targets |
-| `gimmicks/` | the room gimmicks (doors, switches, lifts, bumpers, trampolines…) |
+| `mechanisms/` | the room mechanisms (doors, switches, lifts, bumpers, trampolines…) |
 | `rooms/` | room loading, room objects, room models, stage objects and stage actors |
 | `items/` | room pickups: spawning, drops (life and ammo), collecting |
 | `effects/` | particle effects, trails, shadows |
 | `graphics/` | models, animation, TIMs, VRAM, ordering tables, GTE and lighting |
 | `math/` | vectors and matrices |
 | `ui/` | HUD, pause menu, message windows, text and font |
-| `game/` | the game loop, room and level transitions, stage clock, Time Attack, training, demos, cutscenes |
+| `core/` | the game loop, room and level transitions, stage clock, Time Attack, training, demos, cutscenes |
 | `save/` | save data and the memory card |
 | `sound/` | the sound driver (`Snd`) and the game's sound calls (`Sound`) |
 | `system/` | CD access and file loading, pads, memory, the C runtime |
 | `debug/` | the developers' debug menus and debug text |
-| `unsorted/` | functions not named yet (`func_XXXXXXXX.c`) |
+| `unsorted/` | functions not named yet (`func_XXXXXXXX.c`), and a few named ones kept here (`Unused_*`, empty stubs, `SetUnreadGlobal`, the crt0 entry) |
 
 `Crt0_Start_800A3740.s` in `unsorted/` is the crt0 entry point, which is hand-written assembly
 (`tools/handwritten_asm.json`).

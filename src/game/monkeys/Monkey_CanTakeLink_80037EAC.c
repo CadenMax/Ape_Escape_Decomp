@@ -5,7 +5,7 @@ extern Monkey *D_800B4DC8_curMonkey;
 extern MonkeyNode *D_800B4DC0_monkeyNodes;
 
 extern s32 Monkey_FindEdge_8003B8A0(s16, s16, s32 *);
-extern s32 Monkey_LinkGimmickOpen_800335F0(s32);
+extern s32 Monkey_LinkMechanismOpen_800335F0(s32);
 extern void Monkey_NodePos_80034F18(u16, VECTOR *);
 extern s32 Vec_Distance_800346A4(VECTOR *, VECTOR *);
 extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
@@ -17,8 +17,8 @@ s32 Monkey_CanTakeLink_80037EAC(s16 from, s32 to) {
     s32 flags;
 
     flags = Monkey_FindEdge_8003B8A0(from, (s16)to, &param);
-    if (((flags & 0x40) && Monkey_LinkGimmickOpen_800335F0(param) == 0) ||
-        ((flags & 0x80) && Monkey_LinkGimmickOpen_800335F0(param) != 0) ||
+    if (((flags & 0x40) && Monkey_LinkMechanismOpen_800335F0(param) == 0) ||
+        ((flags & 0x80) && Monkey_LinkMechanismOpen_800335F0(param) != 0) ||
         ((flags & 0x400) &&
          (pos.vx = D_800B4DC8_curMonkey->posX,
           pos.vy = D_800B4DC8_curMonkey->posY,

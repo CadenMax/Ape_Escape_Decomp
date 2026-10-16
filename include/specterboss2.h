@@ -114,7 +114,7 @@ typedef struct Boss2Ctl {
     Boss2AnimRange *animTable; // 0x08 the body's, then the phase-2 body's
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
     u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
-    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller: Gimmick_Boss2EventUpdate_80145684 in bns.0B7000, room 0x56's gimmick module); the camera hook is off meanwhile
+    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Boss2_StartFight clears it (caller: Mechanism_Boss2EventUpdate_80145684 in bns.0B7000, room 0x56's mechanism module); the camera hook is off meanwhile
     u8 phase;               // 0x0F 0 = seven-part body, 1 = phase-2 body (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
@@ -210,7 +210,7 @@ typedef struct Boss2Shard {
 // One of the three phase-2 floor sections: D_80145430_floorSections[3], 0xC bytes
 // (0 centre, 1 left, 2 right. BreakFloorAt cuts at x < -0x3E8 / x > 0x3E8; FloorSectionAt uses a
 // diagonal test: 2 if x > 0 and z - 0x1000 > -x, 1 if x < 0 and x < z - 0x1000).
-// Each state change is sent to the room gimmicks with Gimmick_Signal_8005B8A0(9, section + 1, value).
+// Each state change is sent to the room mechanisms with Mechanism_Signal_8005B8A0(9, section + 1, value).
 typedef struct Boss2FloorSection {
     s16 x;                  // 0x0 centre (RestoreFloor)
     s16 y;                  // 0x2

@@ -4,7 +4,7 @@
 extern Boss2FloorSection D_80145430_floorSections[];
 extern u16 D_800AE9D0_rand1;
 
-extern void Gimmick_Signal_8005B8A0(s32, s32, s32);
+extern void Mechanism_Signal_8005B8A0(s32, s32, s32);
 extern void SpecterLand_Boss2_DropFloorPiece_80142924(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -27,7 +27,7 @@ void SpecterLand_Boss2_UpdateFloorSections_801425EC(void) {
             break;
         case 2:
             if (--e->blink == 0) {
-                Gimmick_Signal_8005B8A0(9, i + 1, 3);
+                Mechanism_Signal_8005B8A0(9, i + 1, 3);
                 e->state = 0;
                 e->brokenTimer = 0xB4;
                 switch (i) {
@@ -49,7 +49,7 @@ void SpecterLand_Boss2_UpdateFloorSections_801425EC(void) {
                 }
                 Sound_PlaySE_800878D0(0x6C);
             } else {
-                Gimmick_Signal_8005B8A0(9, i + 1, e->blink & 1);
+                Mechanism_Signal_8005B8A0(9, i + 1, e->blink & 1);
                 for (k = 0; k < 4; k++) {
                     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                     v.vx = e->x + ((D_800AE9D0_rand1 >> 8) - 0x80) * 12;
@@ -62,10 +62,10 @@ void SpecterLand_Boss2_UpdateFloorSections_801425EC(void) {
             break;
         case 3:
             if (--e->blink == 0) {
-                Gimmick_Signal_8005B8A0(9, i + 1, 0);
+                Mechanism_Signal_8005B8A0(9, i + 1, 0);
                 e->state = 1;
             } else {
-                Gimmick_Signal_8005B8A0(9, i + 1, (e->blink & 1) | 2);
+                Mechanism_Signal_8005B8A0(9, i + 1, (e->blink & 1) | 2);
             }
             break;
         }

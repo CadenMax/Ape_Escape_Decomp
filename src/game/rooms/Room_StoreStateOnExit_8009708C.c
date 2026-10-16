@@ -14,8 +14,8 @@ extern u8 D_800DFD70_specterLandMonkeysCaught;
 extern s32 Stage_IsTimed_80097758(void);
 extern void Monkeys_SaveStates_800334E8(void);
 extern s32 Level_FirstRoom_8009772C(s32);
-extern void Gimmicks_SaveRoomStates_8005AE18(void);
-extern void Gimmicks_WriteSaveProgress_8005B4A0(void);
+extern void Mechanisms_SaveRoomStates_8005AE18(void);
+extern void Mechanisms_WriteSaveProgress_8005B4A0(void);
 extern void Items_StoreCollected_800848BC(void);
 extern void Zako_SaveRoomKills_800509EC(void);
 
@@ -24,8 +24,8 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
     s16 j;
     s16 roomIdx;
 
-    Gimmicks_SaveRoomStates_8005AE18();
-    Gimmicks_WriteSaveProgress_8005B4A0();
+    Mechanisms_SaveRoomStates_8005AE18();
+    Mechanisms_WriteSaveProgress_8005B4A0();
     if (D_800EC410_game.room == 0x45 && D_800EC410_game.transitionReq.b == 6) {
         if (Stage_IsTimed_80097758() == 0) {
             D_800DFD70_specterLandMonkeysCaught = D_800EC410_game.monkeysCaught;

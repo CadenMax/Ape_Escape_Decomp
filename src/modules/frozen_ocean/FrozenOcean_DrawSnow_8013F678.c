@@ -60,7 +60,7 @@ extern s32 SquareRoot0(s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Runs through the handler table's update-only trailing entry (init word 0), not a gimmick entry.
+// Runs through the handler table's update-only trailing entry (init word 0), not a mechanism entry.
 s32 FrozenOcean_DrawSnow_8013F678(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     PolyFT4 *p;

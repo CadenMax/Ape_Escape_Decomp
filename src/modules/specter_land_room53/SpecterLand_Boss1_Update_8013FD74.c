@@ -61,7 +61,7 @@ extern void SpecterLand_Boss1_UpdateShockwave_8013D860(void);
 extern void SpecterLand_Boss1_DrawReadout_8013F848(void);
 extern void SpecterLand_Boss1_DrawHud_8013EE04(void);
 
-// When hp reaches 0 (6 counted hits) it sets D_800E6A7E_zako0Status (zako slot 0 status) = 1, which Gimmick_BossTriggerUpdate waits for, and goes dormant again. Spike is kept inside radius 0xF00 of (0, 0x1000).
+// When hp reaches 0 (6 counted hits) it sets D_800E6A7E_zako0Status (zako slot 0 status) = 1, which Mechanism_BossTriggerUpdate waits for, and goes dormant again. Spike is kept inside radius 0xF00 of (0, 0x1000).
 void SpecterLand_Boss1_Update_8013FD74(void) {
     Scr *scr = (Scr *)0x1F800000;
     Boss1Part *obj = &D_80140470_bossParts;

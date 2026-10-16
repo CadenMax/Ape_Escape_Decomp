@@ -82,7 +82,7 @@ typedef struct TVBossCtl {
     u8 charges;             // 0x7 charge-ups left while landed (2 on landing)
     s16 timer;              // 0x8 landed-state timer
     s16 chargeDelay;        // 0xA frames from the charge-up to the attack (0x1E)
-    u8 waiting;             // 0xC 1 from Init until the room gimmick calls TVTower_Boss_Start (= D_80143F04_waitingFlag)
+    u8 waiting;             // 0xC 1 from Init until the room mechanism calls TVTower_Boss_Start (= D_80143F04_waitingFlag)
     u8 itemDropped;         // 0xD set once a missile or drone has dropped an item this attack (= D_80143F05; StartTakeoff clears it)
 } TVBossCtl;
 
