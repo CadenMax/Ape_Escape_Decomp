@@ -19,7 +19,7 @@ extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 
 // Of the modelCount models from firstModel, rebinds the first mechanisms[watchEntry].unk16 to mesh `mesh`. In room
-// 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game, judge-2026-10-08
+// 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game, 2026-10-08-dossier-experiments-judged
 // v-m5-room14-caught). The 3 models are icon panels stacked in a box beside the door; mesh 0x61 shows a time-net
 // picture on blue on each (unbound: a monkey head on red) (seen in PCSX-Redux, in-game tests round 14).
 s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {

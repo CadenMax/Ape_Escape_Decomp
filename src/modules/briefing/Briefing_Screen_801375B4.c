@@ -74,7 +74,7 @@ extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
 
-// The briefing screen loop (Natalie in the running game: world-2026-10-08/q4-verdicts.tsv). Runs for every briefing
+// The briefing screen loop (Natalie in the running game: 2026-10-08-ingame-tests-round1/q4-verdicts.tsv). Runs for every briefing
 // mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
 // counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
 // (0x12) and "-RULE- First to goal wins." (race). Per-frame work is

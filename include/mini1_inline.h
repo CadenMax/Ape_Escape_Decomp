@@ -1,8 +1,5 @@
-// mini1_inline.h — static inline helpers shared by MINI1.EXE units. Kept in
-// a header for the same reason as mini2_inline.h (Mizuchi's C scan indexes
-// every function in src/ and would choke on an inlined helper with no
-// symbol). Keep C89 and GCC 2.7.2-clean, like ctx.h.
-//
+// mini1_inline.h: static inline helpers shared by MINI1.EXE units.
+// Keep C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef MINI1_INLINE_H
 #define MINI1_INLINE_H
 

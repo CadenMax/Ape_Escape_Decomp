@@ -35,7 +35,7 @@ extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Sound_StopSE_80088144(s32, s32);
 
-// Draws 6 rows of 2 bolts and calls Mechanism_ShockFenceHit with the box (object y + 0x100). Seen in the running game (ledger: wq2-2026-10-08 L6, fence-walk / fence-in): stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt. Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of (x, y - sizeY/2, z), 0x100 above the box middle.
+// Draws 6 rows of 2 bolts and calls Mechanism_ShockFenceHit with the box (object y + 0x100). Seen in the running game (ledger: 2026-10-08-ingame-tests-round2 L6, fence-walk / fence-in): stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt. Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of (x, y - sizeY/2, z), 0x100 above the box middle.
 s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
     RoomObj *sp;
     St st;

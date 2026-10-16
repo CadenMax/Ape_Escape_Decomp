@@ -52,7 +52,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
-// Ages and draws the D_800BAE60_puffs puffs as three screen-aligned textured FT4s each, modulated by a near-grey colour (red = c + 8, green = blue = c) and additively blended (5 texture frames: the texture sets the look; seen in the running game as soft pale yellow-white puffs, and in room 0x0C as an orange-white plume trailing a small creature (ledger: world-2026-10-08 q0, puff-held / puff-room0C)); variants other than 1 jitter and rise, variant 2 is drawn smaller. Called by Effects_UpdatePools_8006AA58.
+// Ages and draws the D_800BAE60_puffs puffs as three screen-aligned textured FT4s each, modulated by a near-grey colour (red = c + 8, green = blue = c) and additively blended (5 texture frames: the texture sets the look; seen in the running game as soft pale yellow-white puffs, and in room 0x0C as an orange-white plume trailing a small creature (ledger: 2026-10-08-ingame-tests-round1 q0, puff-held / puff-room0C)); variants other than 1 jitter and rise, variant 2 is drawn smaller. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdatePuffs_8006D608(void) {
     Scr *scr = (Scr *)0x1F800000;
     Puff *e;

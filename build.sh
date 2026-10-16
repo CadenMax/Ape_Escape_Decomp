@@ -285,11 +285,11 @@ done
 "$OBJCOPY" -O binary "$ELF" "$OUT/$ORIG_FILE"
 
 # 5. per-function asm of open functions (asm/funcs), their target objects
-# (build/funcs) and build/mizuchi.map, named after the removed Mizuchi AI
-# workflow they fed -- incremental, only reassembles what changed. Skipped for
+# (build/funcs) and build/funcs.map (ape.py split-funcs, formerly mizuchi-prep,
+# after the removed AI workflow it fed) -- incremental, only reassembles what changed. Skipped for
 # the debug build: those inputs describe the ordinary tree, which it must not touch
 if [ "$APE_DEBUG" != "1" ]; then
-    $APE mizuchi-prep --as "$AS"
+    $APE split-funcs --as "$AS"
 fi
 
 # 6. verify

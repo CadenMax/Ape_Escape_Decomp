@@ -13,7 +13,7 @@ $APE_IMAGE selects which code image every geometry-reading subcommand works on
 (main by default; build.sh takes it from its `image` argument, falling back to an
 inherited $APE_IMAGE -- it used to export `main` over the caller's). Overlay output
 is kept separate from the main EXE's -- asm/funcs.<key>/ and $APE_BUILD -- because
-mizuchi-prep deletes any per-function dump not belonging to the image it preps.
+split-funcs deletes any per-function dump not belonging to the image it splits.
   bns-segments                        split KKIIDDZZ.BNS into its ~50 modules
                                       and recover each one's load address from
                                       its own jal targets -> tools/bns_segments.json
@@ -127,11 +127,11 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       size GNU as pads that section to)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
-  mizuchi-prep [--as AS]              per-function asm dumps of the functions
+  split-funcs [--as AS]               per-function asm dumps of the functions
                                       not yet in src/, their target objects and
                                       a GNU-ld-style symbol map (build.sh runs it;
-                                      named after the Mizuchi AI batch workflow
-                                      it once fed, removed at 100%)
+                                      formerly mizuchi-prep, after the AI batch
+                                      workflow it once fed, removed at 100%)
   psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       --image targets an overlay (mini1/2/3,
@@ -154,7 +154,7 @@ mizuchi-prep deletes any per-function dump not belonging to the image it preps.
                                       slice and relink-proved on its own;
                                       rows land in the image's psyq_link file
                                       (a `function` object), which gen-link,
-                                      progress and mizuchi-prep then treat as
+                                      progress and split-funcs then treat as
                                       SDK-linked like any module
   verified                            README "Names verified" table + verified.svg: every
                                       function / struct field / global by its strongest name
@@ -1020,7 +1020,7 @@ def cmd_expand_macros(args):
 
 
 # ==============================================================================
-# 800.s parsing (shared by gen-link, cc-config and mizuchi-prep)
+# 800.s parsing (shared by gen-link, cc-config and split-funcs)
 # ==============================================================================
 
 RE_BYTES = re.compile(r"^\s*/\* ([0-9A-F]+) [0-9A-F]{8} ([0-9A-F]+) \*/")
@@ -2004,7 +2004,7 @@ def cmd_report_diff(args):
 
 
 # ==============================================================================
-# per-function asm from 800.s (mizuchi-prep's dumps, cc-config's fingerprints)
+# per-function asm from 800.s (split-funcs' dumps, cc-config's fingerprints)
 # ==============================================================================
 
 FUNC_HEADER = '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .text, "ax"\n\n'
@@ -2392,25 +2392,26 @@ def cmd_cc_config(args):
 
 
 # ==============================================================================
-# mizuchi-prep: per-function asm, target objects and a symbol map
+# split-funcs: per-function asm, target objects and a symbol map
 # ==============================================================================
-# Named after Mizuchi (github.com/macabeus/mizuchi), the AI batch workflow that
-# drove Claude/m2c/decomp-permuter over the unmatched functions while the disc
-# was being matched; that workflow was removed once every image reached 100%.
+# Formerly mizuchi-prep, after Mizuchi (github.com/macabeus/mizuchi), the AI batch
+# workflow that drove Claude/m2c/decomp-permuter over the unmatched functions
+# while the disc was being matched; that workflow was removed once every image
+# reached 100%, and the map it read was build/mizuchi.map.
 # Per open function this still writes GAS asm (asm/funcs.<image>/), a target
 # object to objdiff against (<build>/funcs/), and a GNU-ld-style map tying every
-# symbol to its object (<build>/mizuchi.map). All three are per image, paths
+# symbol to its object (<build>/funcs.map). All three are per image, paths
 # included.
 # All of it derives from 800.s + src/, so build.sh reruns this on every build;
 # objects are only reassembled when their .s changed.
 
-def cmd_mizuchi_prep(args):
+def cmd_split_funcs(args):
     lines, funcs, _ = parse_800()
     # gen-link's map.json is the authoritative matched set: merged spimdisasm
     # spans put several functions in one src file, so filenames alone miss some
     map_json = BUILD / "gen" / "map.json"
     if not map_json.exists():
-        sys.exit("mizuchi-prep: build/gen/map.json missing -- run build.sh first")
+        sys.exit("split-funcs: build/gen/map.json missing -- run build.sh first")
     mapping = json.loads(map_json.read_text())
     # Compare by ADDRESS RANGE, not by name. map.json is keyed by the C symbol,
     # which diverges from the 800.s name as soon as a function is renamed
@@ -2480,20 +2481,20 @@ def cmd_mizuchi_prep(args):
             stale.unlink()
 
     # GNU-ld-style map (matched -> <build>/obj, unmatched -> <build>/funcs);
-    # format must satisfy Mizuchi's .text-section + symbol-line parser.
+    # the format is the one Mizuchi's .text-section + symbol-line parser read.
     #
     # The object paths are BUILD-relative, not the literal `build/...` they were
     # until 2026-09-03. The map file itself has always been written per image
-    # (build/bns.00E000/mizuchi.map), but every object path inside it named the
-    # MAIN EXE's tree, so objdiff was handed a target that does not exist there
-    # and fell back to resolving the symbol by name. That is harmless while a
+    # (build/bns.00E000/funcs.map, then called mizuchi.map), but every object
+    # path inside it named the MAIN EXE's tree, so objdiff was handed a target
+    # that does not exist there and fell back to resolving the symbol by name. That is harmless while a
     # name is unique -- which is why mini1/2/3 kept landing matches -- and
     # catastrophic for KKIIDDZZ.BNS, whose modules share address slots:
     # func_8013D218 is 8 instructions in bns.00E000 and 296 in bns.0A3000, and
     # a bns.00E000 round was scored against the 296-instruction one. Claude's
     # output was correct and objdiff called all 14 picks a miss (2026-09-03).
     prefix = BUILD.relative_to(ROOT).as_posix()
-    out = ["# generated by ape.py mizuchi-prep -- GNU-ld-style symbol map for Mizuchi", ""]
+    out = ["# generated by ape.py split-funcs -- GNU-ld-style symbol map", ""]
     for n, f in sorted(funcs.items(), key=lambda kv: kv[1]["start_off"]):
         vram = vram_of(f["start_off"])
         size = f["end_off"] - f["start_off"]
@@ -2506,11 +2507,11 @@ def cmd_mizuchi_prep(args):
             obj = f"{prefix}/funcs/{n}.o"
         out.append(f" .text          0x{vram:016x}      0x{size:x} {obj}")
         out.append(f"                0x{vram:016x}                {n}")
-    (BUILD / "mizuchi.map").write_text("\n".join(out) + "\n")
+    (BUILD / "funcs.map").write_text("\n".join(out) + "\n")
 
-    print(f"mizuchi-prep: {len(unmatched)} unmatched ({assembled} objects reassembled), "
+    print(f"split-funcs: {len(unmatched)} unmatched ({assembled} objects reassembled), "
           f"{sum(1 for n in funcs if is_matched(n))} matched, "
-          f"map -> {(BUILD / 'mizuchi.map').relative_to(ROOT)}")
+          f"map -> {(BUILD / 'funcs.map').relative_to(ROOT)}")
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
@@ -2608,8 +2609,8 @@ def select_image(key):
 def funcs_asm_dir():
     """Per-function asm dumps for the selected image.
 
-    Per-image, because mizuchi-prep deletes any dump not belonging to the
-    image it is prepping -- sharing one directory means a `build.sh mini3`
+    Per-image, because split-funcs deletes any dump not belonging to the
+    image it is splitting -- sharing one directory means a `build.sh mini3`
     silently wipes the main EXE's 1,900 dumps. main keeps the historical
     asm/funcs/ path."""
     return ROOT / "asm" / ("funcs" if IMAGE_KEY == "main" else f"funcs.{IMAGE_KEY}")
@@ -4791,8 +4792,8 @@ def cmd_src_layout(args):
 # README's 24px text line-height. GitHub's sanitizer keeps exactly this markup
 # (a/img/sub/br, title attrs, relative hrefs) — verified via the /markdown API.
 # build.sh runs this after every verified build, but only in the main checkout:
-# Mizuchi worktrees commit with `git add -A`, and per-branch grid deltas would
-# collide when the match branches are cherry-picked onto main.
+# the AI workflow's (Mizuchi's) worktrees committed with `git add -A`, and
+# per-branch grid deltas collided when match branches were cherry-picked onto main.
 #
 # The section is per IMAGE, not just per function: the disc carries the boot EXE
 # plus four overlays (tools/images.json), and the overlays hold twice the code
@@ -5775,9 +5776,9 @@ def main():
     p.add_argument("map")
     p.set_defaults(fn=cmd_report_diff)
 
-    p = sub.add_parser("mizuchi-prep")
+    p = sub.add_parser("split-funcs")
     p.add_argument("--as", dest="as_bin", default=None)
-    p.set_defaults(fn=cmd_mizuchi_prep)
+    p.set_defaults(fn=cmd_split_funcs)
 
     p = sub.add_parser("psyq-match")
     p.add_argument("--image", default="main",

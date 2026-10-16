@@ -13,7 +13,7 @@ extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(RoomObj *, s32, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 
-// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; in the running game that happens when type 0x56 is defeated (ledger: wq2-2026-10-08 L3, defeat56 records). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
+// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; in the running game that happens when type 0x56 is defeated (ledger: 2026-10-08-ingame-tests-round2 L3, defeat56 records). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
 // State 2 instead restores its collision and model once Spike is near (0, -0xA00, 0xD00) at y >= -0xC2F.
 s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     RoomObj *obj;

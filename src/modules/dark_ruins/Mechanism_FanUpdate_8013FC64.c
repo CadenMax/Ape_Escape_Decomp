@@ -32,7 +32,7 @@ extern void RotMatrixZYX(SVECTOR *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
-// A fan: while either linked entry (watchEntry / watchEntry2; in room 0x0C floor switches: in the game Spike landing on switch 0 started it, ledger wq4-2026-10-09 S5 dr-fan-cam) is in state 1 it
+// A fan: while either linked entry (watchEntry / watchEntry2; in room 0x0C floor switches: in the game Spike landing on switch 0 started it, ledger 2026-10-09-ingame-tests-round4 S5 dr-fan-cam) is in state 1 it
 // ramps the spin up over rampFrames, holds topSpeed for holdFrames and ramps down, spinning room model `model` about z
 // with loop SE 0xAD and puff effects. Room object unk1C = spd * pushAtTop / topSpeed is the push strength that
 // RoomObjKind09_AreaPush_8008A590 multiplies: in room 0x0C's data the fan box (object 0x16) is a kind-9 area box, kind word

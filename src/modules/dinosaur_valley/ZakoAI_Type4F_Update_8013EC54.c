@@ -19,7 +19,7 @@ extern s32 rsin(s32);
 // The bomb the type 0x30 rider throws; Spike can knock it back (contact kind 0xB) into the type 0x01 mount's body box
 // (contact kind 5). The help text (PAL .bin 0x2C24D5) says to hit the bombs back at the Triceratops; type 0x01 is that
 // Triceratops: seen in PCSX-Redux in room 0x05, with this bomb as a black round bomb with a lit fuse that explodes
-// (in-game tests round 4, wq4-2026-10-09/S3-verdicts.tsv; room 0x05's .ZED is 01 30 4F 4F 4F).
+// (in-game tests round 4, 2026-10-09-ingame-tests-round4/S3-verdicts.tsv; room 0x05's .ZED is 01 30 4F 4F 4F).
 void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     Zako *thrower;
     s16 ang;
