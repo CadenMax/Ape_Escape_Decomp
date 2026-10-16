@@ -29,7 +29,7 @@
     {
       "key": "main",
       "short": "Main game executable",
-      "src": "src/main",
+      "src": "src/game",
       "title": "Main executable",
       "file": "SCES_015.64",
       "disc_path": "SCES_015.64",
@@ -49,7 +49,7 @@
     {
       "key": "bns",
       "short": "Stages, menus and other game modes",
-      "src": "src/bns",
+      "src": "src/modules",
       "title": "Overlay container",
       "file": "KKIIDDZZ.BNS",
       "disc_path": "KKIIDDZZ.BNS",

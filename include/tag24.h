@@ -13,7 +13,7 @@
 // statements the compiler schedules around, not one block. No compiler in the
 // toolchain (native GCC 2.7.2 / 2.8.1, original PsyQ 4.1 / 4.3 / 4.4 CC1PSX) emits
 // lwl/swl for the SDK's `addr:24` bitfield -- that compiles to and/or masks, which
-// is what src/main/graphics/Screen_Darken_800469B0.c matches -- so the original code used some
+// is what src/game/graphics/Screen_Darken_800469B0.c matches -- so the original code used some
 // hand-written form (a macro is assumed), and this is the form that reproduces it. Added 2026-09-15.
 //
 // The operand kinds are fixed by two functions and cannot be changed freely:

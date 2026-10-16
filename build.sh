@@ -144,9 +144,9 @@ mkdir -p "$OUT/gen" "$OUT/obj"
 # has no associative arrays, so build.sh looks each unit up with awk.
 $APE cc-config > "$OUT/gen/ccconfig.txt"
 $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
-# src/ has one directory per code image on the disc (src/main is the boot EXE,
+# src/ has one directory per code image on the disc (src/game is the boot EXE,
 # the overlays sit beside it -- tools/images.json), so the sweep is recursive.
-# Only src/main has units today; a loose .c left directly under src/ by an older
+# Only src/game has units today; a loose .c left directly under src/ by an older
 # Mizuchi worktree is still picked up, so a landing match cannot go missing.
 # an image whose src/ directory does not exist yet is not an error -- it is
 # every image before its first match. set -o pipefail turns find's "no such

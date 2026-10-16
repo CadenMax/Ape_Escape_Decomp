@@ -1,21 +1,21 @@
 {
-  "src/main/unsorted/func_80095668.c": {
+  "src/game/unsorted/func_80095668.c": {
     "sha256": "97ad05f48a7f9536d49b6c917aee6c7408f542a899cb01f82a1e9273614db9d6",
     "reason": "Fixed-register variables; compiler allocation has not been recovered in plain C."
   },
-  "src/main/unsorted/func_800A0BEC.c": {
+  "src/game/unsorted/func_800A0BEC.c": {
     "sha256": "3610a98982f17571c16718b8063103886f5773780daa2c34cd09b9425b127283",
     "reason": "Handwritten division/trap sequence; plain C matches current compatibility path but complete historical assembler scheduling is unresolved."
   },
-  "src/main/unsorted/func_80036B98.c": {
+  "src/game/unsorted/func_80036B98.c": {
     "sha256": "74fd20534d4ab9d66cdac18baa99257cbc9eaec29bc177ca60d032e34db60ece",
     "reason": "Fixed argument-register binding; plain C candidate changes mask allocation."
   },
-  "src/main/unsorted/func_80046638.c": {
+  "src/game/unsorted/func_80046638.c": {
     "sha256": "c66816fb85ca6aba48192b8dc3c5be268920ba2e13932b13ba2edfeeb6f7294c",
     "reason": "SDK GTE macros plus fixed-register results; source/register interface still needs recovery."
   },
-  "src/main/unsorted/func_8009640C.c": {
+  "src/game/unsorted/func_8009640C.c": {
     "sha256": "44a89b37308a499d7289519e4a2b6459ce2172e6d315011338e8d9349060131e",
     "reason": "Handwritten address calculation; plain C candidate combines signed index shifts differently."
   }

@@ -1149,8 +1149,8 @@ def src_files():
     """Every C unit belonging to the SELECTED image ($APE_IMAGE), in a stable
     order.
 
-    src/ has one directory per code image on the disc (src/main for the boot
-    EXE, src/bns and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
+    src/ has one directory per code image on the disc (src/game for the boot
+    EXE, src/modules and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
     Scoping to one image is what keeps a MINI3 unit out of the main EXE's build
     once overlay work starts: every unit's address decides where it links, and
     the overlays load at 0x80100000, inside no main-EXE span.
@@ -3818,8 +3818,8 @@ def bns_segment_image(key):
     Segments are not listed in images.json: there are 50 of them, they are
     discovered rather than declared, and the container itself already has an
     entry there. `bns.<OFFSET>` resolves through tools/bns_segments.json
-    instead, and every segment's work lives under src/bns/<OFFSET>[_name]/
-    (the name from tools/src_layout.json's bns_dirs)."""
+    instead, and every segment's work lives under src/modules/<name>/ (the
+    name from tools/src_layout.json's bns_dirs, which lists every segment)."""
     off = key.split(".", 1)[1]
     if not BNS_SEGMENTS.exists():
         sys.exit(f"unknown image '{key}' — run `ape.py bns-segments` first, "
@@ -3832,7 +3832,10 @@ def bns_segment_image(key):
     if seg["load"] is None:
         sys.exit(f"{key}: load address unresolved — the module makes too few "
                  f"internal calls to place it (see tools/bns_segments.json)")
-    return {"key": key, "src": f"src/bns/{_src_layout()['bns_dirs'].get(off, off)}",
+    name = _src_layout()["bns_dirs"].get(off)
+    if name is None:
+        sys.exit(f"{key}: no folder in tools/src_layout.json bns_dirs — add one")
+    return {"key": key, "src": f"{image_by_key('bns')['src']}/{name}",
             "title": "Overlay module",
             "file": f"bns.{off}.bin", "disc_path": "KKIIDDZZ.BNS",
             "blurb": f"KKIIDDZZ.BNS module at file offset 0x{off}.",
@@ -4599,23 +4602,51 @@ def _needs_split_codegen(text):
     return False
 
 
+@functools.lru_cache(maxsize=None)
+def _src_roots():
+    """{repo-relative directory: image key} for every image's src/ root: tools/images.json's "src"
+    fields, and one folder per KKIIDDZZ.BNS segment under the container's root, named by
+    tools/src_layout.json's bns_dirs (offset -> folder). The container's own root maps to "bns"."""
+    roots = {img["src"]: img["key"] for img in images()}
+    bns_root = next(d for d, k in roots.items() if k == "bns")
+    for off, name in _src_layout()["bns_dirs"].items():
+        roots[f"{bns_root}/{name}"] = f"bns.{off}"
+    return roots
+
+
+def src_image_of(rel):
+    """Image key of a repo-relative path under src/ (a file or a directory), or None. A path inside
+    a BNS module's folder is that segment's image (bns.<OFFSET>), found through bns_dirs rather
+    than parsed out of the folder name."""
+    roots = _src_roots()
+    parts = rel.split("/")
+    for n in range(len(parts), 1, -1):
+        k = roots.get("/".join(parts[:n]))
+        if k is not None:
+            return k
+    return None
+
+
 # Where a src/ file belongs, for `src-layout`. Paths an image used before a move
-# are still recognised, so a renamed directory is found and moved too.
-_LEGACY_SRC_DIRS = {"src/minigames/ski_kidz_racing": "mini1", "src/minigames/specter_boxing": "mini2", "src/minigames/banana": "mini3"}
-_BNS_DIR_RE = re.compile(r"^src/bns/([0-9A-F]{6})(?:_[a-z0-9_]+)?$")
+# are still recognised, so a renamed directory is found and moved too: the
+# minigames' earlier folders, and the layout before 2026-10-16 (src/main, and
+# src/bns/<OFFSET>[_name] with the offset leading every module folder).
+_LEGACY_SRC_DIRS = {"src/minigames/ski_kidz_racing": "mini1", "src/minigames/specter_boxing": "mini2",
+                    "src/minigames/banana": "mini3", "src/main": "main", "src/bns": "bns"}
+_LEGACY_BNS_DIR_RE = re.compile(r"^src/bns/([0-9A-F]{6})(?:_[a-z0-9_]+)?$")
 
 
 def _src_owner(rel_dir):
     """(image key, image root) for a repo-relative directory under src/, or None."""
+    roots = _src_roots()
     parts = rel_dir.split("/")
     for n in range(len(parts), 1, -1):
         d = "/".join(parts[:n])
-        m = _BNS_DIR_RE.match(d)
+        if d in roots:
+            return roots[d], d
+        m = _LEGACY_BNS_DIR_RE.match(d)
         if m:
             return f"bns.{m.group(1)}", d
-        for img in images():
-            if img["key"] != "bns" and img["src"] == d:
-                return img["key"], d
         if d in _LEGACY_SRC_DIRS:
             return _LEGACY_SRC_DIRS[d], d
     return None
@@ -4642,7 +4673,7 @@ def cmd_src_layout(args):
     """Move every src/ file to where tools/images.json and tools/src_layout.json
     say it belongs (git mv), then rewrite every tracked text file that names a
     moved path: relative Markdown links are re-resolved from each file's own
-    location, and repo-relative mentions (`src/main/Foo.c`, `src/minigames/ski_kidz_racing`) are
+    location, and repo-relative mentions (`src/game/Foo.c`, `src/minigames/ski_kidz_racing`) are
     replaced. Renames never change compiled bytes; build.sh all still checks."""
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True,
                              text=True, check=True).stdout.split()
@@ -4694,6 +4725,7 @@ def cmd_src_layout(args):
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
                            text=True, check=True).stdout.split("\n")
     back = {new: old for old, new in moves.items()}
+    frozen = set(json.loads((ROOT / "tools" / "legacy_asm.json").read_text()))
     exact = sorted(moves, key=len, reverse=True)
     exact_re = re.compile(r"(?<![\w])(" + "|".join(map(re.escape, exact)) + r")(?![\w])")
     dirs_re = (re.compile(r"(?<![\w])(" + "|".join(map(re.escape, sorted(dir_moves, key=len, reverse=True)))
@@ -4704,8 +4736,8 @@ def cmd_src_layout(args):
         if path.suffix not in (".md", ".c", ".h", ".s", ".json", ".py", ".sh", ".txt", ".yaml",
                                ".yml", ".csv", ".tsv", ".lua") or not path.is_file():
             continue
-        if rel.startswith("tools/asm_layout/"):
-            continue
+        if rel.startswith("tools/asm_layout/") or back.get(rel, rel) in frozen:
+            continue        # generated dumps, and the frozen sources whose sha256 tools/legacy_asm.json pins
         try:
             text = path.read_text()
         except UnicodeDecodeError:
@@ -5341,15 +5373,7 @@ def _global_symbols():
     belongs to the image whose files use it: BNS modules (and the minigames) reuse load addresses, so the
     same address is a different global in each of them."""
     def img_of(rel):
-        if rel.startswith("src/main/") or rel.startswith("include/"):
-            return "main"
-        m = re.match(r"src/bns/([0-9A-F]{6})(?:_|/)", rel)
-        if m:
-            return "bns." + m.group(1)
-        for k, d in (("mini1", "ski_kidz_racing"), ("mini2", "specter_boxing"), ("mini3", "banana")):
-            if f"/minigames/{d}/" in rel:
-                return k
-        return "main"
+        return src_image_of(rel) or "main"       # include/ and loose files count as main's
     out, headers = {}, {}
     for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
         rel = p.relative_to(ROOT).as_posix()
