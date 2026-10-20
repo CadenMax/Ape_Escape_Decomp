@@ -156,7 +156,7 @@ split-funcs deletes any per-function dump not belonging to the image it splits.
                                       (a `function` object), which gen-link,
                                       progress and split-funcs then treat as
                                       SDK-linked like any module
-  verified                            README "Names verified" table + verified.svg: every
+  verified                            README "Names verified" table + docs/images/verified.svg: every
                                       function / struct field / global by its strongest name
                                       evidence (proven in game, outside source, seen running,
                                       code only, unnamed); ledger experiments/runtime/verified.tsv,
@@ -4779,7 +4779,7 @@ def cmd_src_layout(args):
 # with GCC 2.8.1, blue = Psy-Q library code (to be signature-named), amber =
 # handwritten assembly (tools/handwritten_asm.json: crt0 entries and COP0
 # code no compiler emits), which stays asm and counts as done in its own class.
-# progress.svg is the DISC chart (a bar per image, weighted by function count);
+# docs/images/progress.svg is the DISC chart (a bar per image, weighted by function count);
 # the main EXE's own four-way bar is .github/progress/bar-main.svg, sitting with
 # the grid it describes. Keeping them apart is the point: the README's headline
 # number has to be the disc's, not the one image that happens to be furthest
@@ -5130,7 +5130,7 @@ def _image_sections(stats, grids):
                 f"| **{_pct((disc_matched + disc_sdk + disc_hand), disc_total)}** |")
     table = ["| file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |",
              "|---|---|---|---|---|---|---|"] + rows
-    return ("![Decompilation progress](progress.svg)\n\n"
+    return ("![Decompilation progress](docs/images/progress.svg)\n\n"
             + "\n".join(table) + "\n\n"
             + "Click a file for a map of every function in it.\n")
 
@@ -5162,7 +5162,7 @@ def _grid_page(s, grids):
 
 
 def cmd_progress(args):
-    """Regenerate progress.svg, the per-image bars and the README block.
+    """Regenerate docs/images/progress.svg, the per-image bars and the README block.
 
     Every image is read from its OWN disassembly (asm-sync generates all of
     them) and its committed psyq_link file, not the build map, so
@@ -5204,7 +5204,7 @@ def cmd_progress(args):
         head, rest = readme.split(GRID_BEGIN, 1)
         readme = head + block + rest.split(GRID_END, 1)[1]
     else:
-        readme = readme.replace("![Decompilation progress](progress.svg)", block, 1)
+        readme = readme.replace("![Decompilation progress](docs/images/progress.svg)", block, 1)
     readme_path.write_text(readme)
     select_image(saved)
 
@@ -5519,7 +5519,7 @@ def _verified_svg(rows):
 
 
 def cmd_verified(args):
-    """Regenerate verified.svg and the README's name-verification table (see the block comment above)."""
+    """Regenerate docs/images/verified.svg and the README's name-verification table (see the block comment above)."""
     saved = IMAGE_KEY
     bad = _verified_guard()
     select_image(saved)
@@ -5539,7 +5539,7 @@ def cmd_verified(args):
         unused = "–" if r.get("unused") is None else f"{r['unused']:,}"
         body.append(f"| {label} | {r['game']:,} | {r['source']:,} | {r['codeproof']:,} | {r['seen']:,} | {r['code']:,} "
                     f"| {r['unnamed']:,} | **{_pct(sum(r[l] for l in V_PROVEN), total)}** | {unused} |")
-    block = (VERIFY_BEGIN + "\n![Names verified](verified.svg)\n\n" + "\n".join(head + body) + "\n" + VERIFY_END)
+    block = (VERIFY_BEGIN + "\n![Names verified](docs/images/verified.svg)\n\n" + "\n".join(head + body) + "\n" + VERIFY_END)
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()
     if VERIFY_BEGIN in readme:
@@ -5818,11 +5818,11 @@ def main():
     p.set_defaults(fn=cmd_psyq_funcs)
 
     p = sub.add_parser("progress")
-    p.add_argument("--out", default=str(ROOT / "progress.svg"))
+    p.add_argument("--out", default=str(ROOT / "docs" / "images" / "progress.svg"))
     p.set_defaults(fn=cmd_progress)
 
     p = sub.add_parser("verified")
-    p.add_argument("--out", default=str(ROOT / "verified.svg"))
+    p.add_argument("--out", default=str(ROOT / "docs" / "images" / "verified.svg"))
     p.set_defaults(fn=cmd_verified)
 
     p = sub.add_parser("field-uses")
