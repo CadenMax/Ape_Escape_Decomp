@@ -12,8 +12,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
 $APE_IMAGE selects which code image every geometry-reading subcommand works on
 (main by default; build.sh takes it from its `image` argument, falling back to an
 inherited $APE_IMAGE -- it used to export `main` over the caller's). Overlay output
-is kept separate from the main EXE's -- asm/funcs.<key>/ and $APE_BUILD -- because
-split-funcs deletes any per-function dump not belonging to the image it splits.
+is kept separate from the main EXE's: every image builds into its own $APE_BUILD.
   bns-segments                        split KKIIDDZZ.BNS into its ~50 modules
                                       and recover each one's load address from
                                       its own jal targets -> tools/bns_segments.json
@@ -127,11 +126,10 @@ split-funcs deletes any per-function dump not belonging to the image it splits.
                                       size GNU as pads that section to)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
-  split-funcs [--as AS]               per-function asm dumps of the functions
-                                      not yet in src/, their target objects and
-                                      a GNU-ld-style symbol map (build.sh runs it;
-                                      formerly mizuchi-prep, after the AI batch
-                                      workflow it once fed, removed at 100%)
+                                      (split-funcs, formerly mizuchi-prep, which
+                                      wrote per-function asm, target objects and
+                                      a symbol map for unmatched functions, was
+                                      removed at 100%)
   psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       --image targets an overlay (mini1/2/3,
@@ -153,9 +151,9 @@ split-funcs deletes any per-function dump not belonging to the image it splits.
                                       matched against every SDK function
                                       slice and relink-proved on its own;
                                       rows land in the image's psyq_link file
-                                      (a `function` object), which gen-link,
-                                      progress and split-funcs then treat as
-                                      SDK-linked like any module
+                                      (a `function` object), which gen-link
+                                      and progress then treat as SDK-linked
+                                      like any module
   verified                            README "Names verified" table + docs/images/verified.svg: every
                                       function / struct field / global by its strongest name
                                       evidence (proven in game, outside source, seen running,
@@ -189,7 +187,6 @@ Compatible with Python 3.9 (system python on macOS).
 import argparse
 import bisect
 import collections
-import concurrent.futures
 import functools
 import hashlib
 import json
@@ -1020,7 +1017,7 @@ def cmd_expand_macros(args):
 
 
 # ==============================================================================
-# 800.s parsing (shared by gen-link, cc-config and split-funcs)
+# 800.s parsing (shared by gen-link, cc-config and progress)
 # ==============================================================================
 
 RE_BYTES = re.compile(r"^\s*/\* ([0-9A-F]+) [0-9A-F]{8} ([0-9A-F]+) \*/")
@@ -2004,7 +2001,7 @@ def cmd_report_diff(args):
 
 
 # ==============================================================================
-# per-function asm from 800.s (split-funcs' dumps, cc-config's fingerprints)
+# per-function asm from 800.s (cc-config's and progress's fingerprints)
 # ==============================================================================
 
 FUNC_HEADER = '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .text, "ax"\n\n'
@@ -2298,8 +2295,8 @@ def _compiler_assignments():
 
 def _cc_config_for(name, lines=None, funcs=None):
     """`<version> <flags>` from an audited assignment, the 2.8.1 default, or
-    (in MIXED_CAMP_IMAGES) the target-asm heuristic. The heuristic prefers
-    extracted asm/funcs/ copies and then the full dump."""
+    (in MIXED_CAMP_IMAGES) the target-asm heuristic, which reads the
+    function's span of the image dump."""
     assigned = _compiler_assignments().get((IMAGE_KEY, addr_in_name(name)))
     if assigned is not None:
         return f"{assigned[0]} {assigned[1]}"
@@ -2315,31 +2312,22 @@ def _cc_config_for(name, lines=None, funcs=None):
 
 
 def _target_asm_text(name, lines=None, funcs=None):
-    """The function's target asm: the extracted asm/funcs copy when it is
-    still open, else its span of the image dump."""
-    per_func = funcs_asm_dir() / f"{name}.s"
-    if per_func.exists():
-        text = per_func.read_text()
-    else:
-        if lines is None:
-            lines, funcs, _ = parse_800()
-        # src/ may use a renamed symbol (Swim_CanDive_80017850) while 800.s and
-        # asm/funcs/ still use the address form, so fall back to matching on the
-        # address rather than the name
-        key = name
-        if key not in funcs:
-            want = addr_in_name(name)
-            key = next((n for n in funcs
-                        if addr_in_name(n) == want), None) if want is not None else None
-            if key is None:
-                sys.exit(f"cc-config: {name} not found in 800.s (no function at "
-                         f"0x{want:08X})" if want is not None else
-                         f"cc-config: {name} has no address suffix")
-            p2 = funcs_asm_dir() / f"{key}.s"
-            if p2.exists():
-                return p2.read_text()
-        text = func_asm_text(lines, funcs[key])
-    return text
+    """The function's target asm: its span of the image dump."""
+    if lines is None:
+        lines, funcs, _ = parse_800()
+    # src/ may use a renamed symbol (Swim_CanDive_80017850) while 800.s still
+    # uses the address form, so fall back to matching on the address rather
+    # than the name
+    key = name
+    if key not in funcs:
+        want = addr_in_name(name)
+        key = next((n for n in funcs
+                    if addr_in_name(n) == want), None) if want is not None else None
+        if key is None:
+            sys.exit(f"cc-config: {name} not found in 800.s (no function at "
+                     f"0x{want:08X})" if want is not None else
+                     f"cc-config: {name} has no address suffix")
+    return func_asm_text(lines, funcs[key])
 
 
 def _asm_config_for(name, lines=None, funcs=None):
@@ -2384,134 +2372,9 @@ def cmd_cc_config(args):
         return
     # every src/ unit, for build.sh. A unit is named for the function it
     # defines; a merged group shares one translation unit and one config.
-    lines = funcs = None
-    for src in src_files():
-        if not (funcs_asm_dir() / f"{src.stem}.s").exists() and lines is None:
-            lines, funcs, _ = parse_800()
-        print(f"{src.stem} {config_for(src.stem, lines, funcs)}")
-
-
-# ==============================================================================
-# split-funcs: per-function asm, target objects and a symbol map
-# ==============================================================================
-# Formerly mizuchi-prep, after Mizuchi (github.com/macabeus/mizuchi), the AI batch
-# workflow that drove Claude/m2c/decomp-permuter over the unmatched functions
-# while the disc was being matched; that workflow was removed once every image
-# reached 100%, and the map it read was build/mizuchi.map.
-# Per open function this still writes GAS asm (asm/funcs.<image>/), a target
-# object to objdiff against (<build>/funcs/), and a GNU-ld-style map tying every
-# symbol to its object (<build>/funcs.map). All three are per image, paths
-# included.
-# All of it derives from 800.s + src/, so build.sh reruns this on every build;
-# objects are only reassembled when their .s changed.
-
-def cmd_split_funcs(args):
     lines, funcs, _ = parse_800()
-    # gen-link's map.json is the authoritative matched set: merged spimdisasm
-    # spans put several functions in one src file, so filenames alone miss some
-    map_json = BUILD / "gen" / "map.json"
-    if not map_json.exists():
-        sys.exit("split-funcs: build/gen/map.json missing -- run build.sh first")
-    mapping = json.loads(map_json.read_text())
-    # Compare by ADDRESS RANGE, not by name. map.json is keyed by the C symbol,
-    # which diverges from the 800.s name as soon as a function is renamed
-    # (Stage_CountCaughtMonkeys_800975E4 vs func_800975E4) — comparing names then
-    # reports a matched function as unmatched, regenerates its asm/funcs dump and
-    # the picker re-offers work already done. Ranges also cover merged spimdisasm
-    # spans, where one src file supplies several 800.s functions and only the
-    # first shares the span's name.
-    matched_ext = sorted((i["vram"], i["vram"] + i["size"])
-                         for i in mapping.values() if i["source"].startswith("src"))
-
-    src_entries = [i for i in mapping.values() if i["source"].startswith("src")]
-
-    def is_matched(n):
-        v = vram_of(funcs[n]["start_off"])
-        return any(lo <= v < hi for lo, hi in matched_ext)
-
-    def src_entry(n):
-        """The map.json entry whose address range covers n (handles both renamed
-        symbols and merged spans, where several 800.s functions share one .c)."""
-        v = vram_of(funcs[n]["start_off"])
-        return next(i for i in src_entries if i["vram"] <= v < i["vram"] + i["size"])
-    sdk_ext = sorted((i["vram"], i["vram"] + i["size"]) for i in mapping.values()
-                     if i["source"].startswith("Psy-Q"))
-
-    def sdk_linked(n):
-        v = vram_of(funcs[n]["start_off"])
-        return any(lo <= v < hi for lo, hi in sdk_ext)
-
-    # SDK-linked functions come from the original Psy-Q objects — nothing to
-    # decompile, so no per-function dumps or target objects for them
-    unmatched = sorted(n for n in funcs if not is_matched(n) and not sdk_linked(n))
-
-    # per-function asm; drop files for functions that have since been matched
-    asm_dir = funcs_asm_dir()
-    asm_dir.mkdir(parents=True, exist_ok=True)
-    for n in unmatched:
-        text = func_asm_text(lines, funcs[n])
-        p = asm_dir / f"{n}.s"
-        if not p.exists() or p.read_text() != text:
-            p.write_text(text)
-    live = {f"{n}.s" for n in unmatched}
-    for stale in asm_dir.glob("*.s"):
-        if stale.name not in live:
-            stale.unlink()
-
-    # target objects (same lax flags as 800_split: bodies may contain
-    # data that disassembled as MIPS III mnemonics)
-    ape_tools = os.environ.get("APE_TOOLS", str(Path.home() / "ape-tools"))
-    as_bin = args.as_bin or f"{ape_tools}/binutils-mips/bin/mips-linux-gnu-as"
-    obj_dir = BUILD / "funcs"
-    obj_dir.mkdir(parents=True, exist_ok=True)
-
-    def assemble(n):
-        s, o = asm_dir / f"{n}.s", obj_dir / f"{n}.o"
-        if o.exists() and o.stat().st_mtime >= s.stat().st_mtime:
-            return 0
-        subprocess.run([as_bin, "-EL", "-march=mips3", "-G0", "-W",
-                        "-I", "include", "-o", str(o), str(s)],
-                       check=True, cwd=ROOT)
-        return 1
-
-    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as ex:
-        assembled = sum(ex.map(assemble, unmatched))
-    for stale in obj_dir.glob("*.o"):
-        if f"{stale.stem}.s" not in live:
-            stale.unlink()
-
-    # GNU-ld-style map (matched -> <build>/obj, unmatched -> <build>/funcs);
-    # the format is the one Mizuchi's .text-section + symbol-line parser read.
-    #
-    # The object paths are BUILD-relative, not the literal `build/...` they were
-    # until 2026-09-03. The map file itself has always been written per image
-    # (build/bns.00E000/funcs.map, then called mizuchi.map), but every object
-    # path inside it named the MAIN EXE's tree, so objdiff was handed a target
-    # that does not exist there and fell back to resolving the symbol by name. That is harmless while a
-    # name is unique -- which is why mini1/2/3 kept landing matches -- and
-    # catastrophic for KKIIDDZZ.BNS, whose modules share address slots:
-    # func_8013D218 is 8 instructions in bns.00E000 and 296 in bns.0A3000, and
-    # a bns.00E000 round was scored against the 296-instruction one. Claude's
-    # output was correct and objdiff called all 14 picks a miss (2026-09-03).
-    prefix = BUILD.relative_to(ROOT).as_posix()
-    out = ["# generated by ape.py split-funcs -- GNU-ld-style symbol map", ""]
-    for n, f in sorted(funcs.items(), key=lambda kv: kv[1]["start_off"]):
-        vram = vram_of(f["start_off"])
-        size = f["end_off"] - f["start_off"]
-        if is_matched(n):  # source is "src (<base>.c)"; merged spans share a base
-            base = re.match(r"src \((.+)\.c\)", src_entry(n)["source"]).group(1)
-            obj = f"{prefix}/obj/{base}.o"
-        elif sdk_linked(n):
-            obj = f"{prefix}/obj/psyq_split.o"
-        else:
-            obj = f"{prefix}/funcs/{n}.o"
-        out.append(f" .text          0x{vram:016x}      0x{size:x} {obj}")
-        out.append(f"                0x{vram:016x}                {n}")
-    (BUILD / "funcs.map").write_text("\n".join(out) + "\n")
-
-    print(f"split-funcs: {len(unmatched)} unmatched ({assembled} objects reassembled), "
-          f"{sum(1 for n in funcs if is_matched(n))} matched, "
-          f"map -> {(BUILD / 'funcs.map').relative_to(ROOT)}")
+    for src in src_files():
+        print(f"{src.stem} {config_for(src.stem, lines, funcs)}")
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
@@ -2604,16 +2467,6 @@ def select_image(key):
         sys.exit(f"select-image: {ASM_DUMP.relative_to(ROOT)} is missing — run "
                  f"`ape.py asm-sync` (build.sh does)")
     VRAM_BASE, FILE_BASE, IMAGE_END = t_addr, 0x800, t_addr + t_size
-
-
-def funcs_asm_dir():
-    """Per-function asm dumps for the selected image.
-
-    Per-image, because split-funcs deletes any dump not belonging to the
-    image it is splitting -- sharing one directory means a `build.sh mini3`
-    silently wipes the main EXE's 1,900 dumps. main keeps the historical
-    asm/funcs/ path."""
-    return ROOT / "asm" / ("funcs" if IMAGE_KEY == "main" else f"funcs.{IMAGE_KEY}")
 
 
 def psx_exe_geometry(data):
@@ -4786,7 +4639,7 @@ def cmd_src_layout(args):
 # along. The grid itself is inline HTML in README.md between the markers, one <img> per
 # function, so GitHub's renderer gives every cell a hover tooltip (name ·
 # status) and matched cells link to their src/ file (the other classes have no
-# per-function file on GitHub — asm/funcs/ is generated, not committed). The
+# per-function file on GitHub — the asm dumps are generated, not committed). The
 # <sub> wrapper is what keeps the grid dense: GitHub's stylesheet gives sub
 # line-height:0, so row pitch is the 14px cell image height instead of the
 # README's 24px text line-height. GitHub's sanitizer keeps exactly this markup
@@ -5775,10 +5628,6 @@ def main():
     p.add_argument("orig")
     p.add_argument("map")
     p.set_defaults(fn=cmd_report_diff)
-
-    p = sub.add_parser("split-funcs")
-    p.add_argument("--as", dest="as_bin", default=None)
-    p.set_defaults(fn=cmd_split_funcs)
 
     p = sub.add_parser("psyq-match")
     p.add_argument("--image", default="main",

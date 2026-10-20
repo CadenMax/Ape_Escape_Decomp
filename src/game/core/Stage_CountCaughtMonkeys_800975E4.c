@@ -1,5 +1,5 @@
 // Was globalLamp_MonkeyDetect, after the Archipelago randomiser's labels for the two addresses it
-// patches inside this function (globalLamp_MonkeyDetect1/2, at +92 and +96; tools/archipelago_pal.json).
+// patches inside this function (globalLamp_MonkeyDetect2/1 at +92 and +96: USA 0x80097560/64, PAL 0x80097640/44).
 // Renamed by the 2026-10-08 code audit for what the body does.
 //
 // Loops every room in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose

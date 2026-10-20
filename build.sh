@@ -83,7 +83,7 @@ APE="python3 tools/ape.py"
 # --- optional debug build: APE_DEBUG=1 bash build.sh ---
 # Writes a full-symbol build/debug/ tree for source-level debugging under a GDB
 # server (PCSX-Redux). The flat SCES_015.64 must still come out byte-identical:
-# the debug directives only add non-alloc sections, which objcopy drops. Step 6
+# the debug directives only add non-alloc sections, which objcopy drops. Step 5
 # verifies that rather than assuming it. Three changes are needed:
 #   * $APE_BUILD moves the whole tree to build/debug/, so a later ordinary build
 #     cannot silently overwrite the debug ELF (they used to share build/ape.elf)
@@ -284,18 +284,10 @@ done
 "$LD" -EL -T "$OUT/gen/link.ld" --entry="$ENTRY" -o "$ELF"
 "$OBJCOPY" -O binary "$ELF" "$OUT/$ORIG_FILE"
 
-# 5. per-function asm of open functions (asm/funcs), their target objects
-# (build/funcs) and build/funcs.map (ape.py split-funcs, formerly mizuchi-prep,
-# after the removed AI workflow it fed) -- incremental, only reassembles what changed. Skipped for
-# the debug build: those inputs describe the ordinary tree, which it must not touch
-if [ "$APE_DEBUG" != "1" ]; then
-    $APE split-funcs --as "$AS"
-fi
-
-# 6. verify
+# 5. verify
 $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
 
-# 7. refresh the README progress grid -- main checkout only: worktrees commit
+# 6. refresh the README progress grid -- main checkout only: worktrees commit
 # with `git add -A`, and per-branch grid deltas would collide on merge
 if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ "$APE_DEBUG" != "1" ] \
         && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
