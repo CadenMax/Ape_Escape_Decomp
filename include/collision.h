@@ -19,7 +19,9 @@ typedef struct CollisionShape {
     s32 moveX;              // 0x0C velocity
     s32 moveY;              // 0x10
     s32 moveZ;              // 0x14
-    u8 pad18[8];            // 0x18 (the RC Car's prevDir)
+    SVECTOR dir;            // 0x18 the attack's unit direction (the hitter's facing / travel direction), written by the shape's
+                            //      owner; Zako_ApplyKnockback_8005242C knocks the hit monkey back along it, DashHoop_Update_800987C0
+                            //      pushes Spike along it
     s16 radius;             // 0x20 radius (types 16 ring: the ring radius)
     s16 height;             // 0x22 height (type 16 ring: the ring's half width)
     s16 attack;              // 0x24 read in a different role per type: the item id for Item_Collect_80078A78 (type 9,
@@ -32,7 +34,7 @@ typedef struct CollisionShape {
     s16 node;               // 0x28 the node's index (the owner's collNode)
     u16 life;               // 0x2A frames an attack shape lives (types 6-8, 12-17: 1 at Collision_Set, counted down
                             //      each frame, freed at 0); 0 for a body
-    s32 contact;            // 0x2C 0 each frame, else (hitter type << 28) | hitter node; 0xB = hit by an attack
+    u32 contact;            // 0x2C 0 each frame, else (hitter type << 28) | hitter node; 0xB = hit by an attack
     u8 pad30[4];            // 0x30
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
     u8 pad36[2];            // 0x36

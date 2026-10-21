@@ -3,26 +3,7 @@
 // recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300; build/tu-map/main.tsv).
 #include "ctx.h"
-
-// A collision shape as this file fills it (Collision_AllocShape_80072280). include/collision.h's
-// CollisionShape has the same layout (these are its first 0x30 bytes), but it keeps +0x18 as pad18 (no SVECTOR to assign the
-// direction to) and contact as s32, while this code shifts contact unsigned (srl).
-typedef struct AttackShape {
-    s32 x;                              // CollisionShape.x (position)
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    s32 moveX;                          // CollisionShape.moveX (velocity)
-    s32 moveY;                          // CollisionShape.moveY
-    s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // set to the projectile's unit direction here; include/collision.h keeps it as pad18
-    s16 radius;                         // CollisionShape.radius (radius)
-    s16 height;                         // CollisionShape.height (height)
-    s16 unk24;                          // CollisionShape.attack
-    s16 flags;                          // CollisionShape.flags (collision flags)
-    s16 node;                           // CollisionShape.node (node index)
-    s16 life;                           // CollisionShape.life (attack life)
-    u32 contact;                        // CollisionShape.contact ((hitter type << 28) | node)
-} AttackShape;
+#include "collision.h"
 
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
@@ -32,7 +13,7 @@ typedef struct Projectile {
     u8 unk3;
     void (*onEnd)(struct Projectile *, s32); // end callback (p, reason): 0 hit (contact 6 or 0xB), 1 room surface (contact 0xA, written by Collision_UpdateAttack after Collision_QuerySurface), 2 life ran out
     s32 owner;                          // collision owner of the projectile's shape
-    AttackShape *shape;                 // this frame's collision shape (Collision_AllocShape), 0 after Projectile_End
+    CollisionShape *shape;              // this frame's collision shape (Collision_AllocShape), 0 after Projectile_End
     SVECTOR *pos;                       // position vector passed to Projectile_Set (the player shot's or enemy shot's own position), moved by the velocity each frame
     SVECTOR dir;                        // unit direction of the velocity, copied into the collision shape
     s16 velX;                           // velocity
@@ -45,7 +26,7 @@ typedef struct Projectile {
     u8 hitSE;                           // SE played at pos when the projectile ends with reason 0 (a hit, contact 6 or 0xB); 0xFF = none (Projectile_HitEffect)
     u8 surfaceSE;                       // SE played at pos when the projectile ends with reason 1 (a room-surface contact, 0xA); 0xFF = none (Projectile_HitEffect)
     u16 area;                           // last Room_AreaAt result; entering area kind (>> 12) 1 (water, as in Player_UpdateWaterEffects) spawns effect 0x100 at the surface, plays SE 0x72 and halves the velocity
-    s16 unk2A;                          // copied to the collision shape's unk24 (1 by default)
+    s16 unk2A;                          // copied to the collision shape's attack (1 by default)
     s16 collFlags;                      // copied into the collision shape's flags each frame
     s16 unk2E;
     s16 radius;                         // collision radius (0x40 by default)
@@ -79,7 +60,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void memset(void *, s32, s32);
 extern void VectorNormalSS(void *, void *);
-extern AttackShape *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 
@@ -190,6 +171,7 @@ void Projectiles_Move_80084D64(void) {
 
     i = 0;
     sc = (ScratchAreaBox *)0x1F8003D4;
+
     for (; i < 32; i++) {
         p = &D_800F5440_projectiles[i];
         if (p->state == 0) {
@@ -199,18 +181,21 @@ void Projectiles_Move_80084D64(void) {
             p->state = 0;
             continue;
         }
+
         p->life = p->life - 1;
         if (p->life == 0) {
             Projectile_End_80084C90(p, 2);
             p->state = 2;
             continue;
         }
+
         if (p->shape != 0) {
             type = p->shape->contact >> 28;
             if (type == 6 || type == 0xB) {
                 Projectile_End_80084C90(p, 0);
                 continue;
             }
+
             if (type == 0xA) {
                 mode = p->flags & 0x60;
                 if (mode == 0) {
@@ -239,6 +224,7 @@ void Projectiles_Move_80084D64(void) {
                 }
             }
         }
+
         pos = p->pos;
         res = Room_AreaAt_80079858(pos->vx, pos->vy, pos->vz);
         kind = res >> 12;
@@ -254,7 +240,9 @@ void Projectiles_Move_80084D64(void) {
             p->velZ = p->velZ / 2;
             Sound_PlaySE_800878D0(0x72);
         }
+
         p->area = res;
+
         switch (p->flags & 0xF) {
         case 0:
         default:
@@ -269,21 +257,24 @@ void Projectiles_Move_80084D64(void) {
             p->velY += p->gravity;
             break;
         }
+
         p->dir.vx = p->velX;
         p->dir.vy = p->velY;
         p->dir.vz = p->velZ;
         VectorNormalSS(&p->dir, &p->dir);
+
         p->shape = Collision_AllocShape_80072280();
         if (p->shape != 0) {
-            p->shape->unk18 = p->dir;
+            p->shape->dir = p->dir;
             p->shape->x = pos->vx;
             p->shape->y = pos->vy;
             p->shape->z = pos->vz;
             p->shape->radius = p->radius;
-            p->shape->unk24 = p->unk2A;
+            p->shape->attack = p->unk2A;
             p->shape->flags = p->collFlags;
             Collision_Set_80071EA4(7, p->shape, p->owner);
         }
+
         if (p->flags & 0x10) {
             // prevPos is never read, but the original performs this copy; needed for the byte match
             prevPos = *pos;

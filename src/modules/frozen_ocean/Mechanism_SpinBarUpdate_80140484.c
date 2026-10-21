@@ -14,7 +14,7 @@ typedef struct Spawn {
     s32 y;                              // CollisionShape.y
     s32 z;                              // CollisionShape.z
     u8 padC[0xC];
-    SVECTOR unk18;                      // the unit vector from the bar's closest point (Math_PointToLineXZ's foot point) to Spike (:129-135; the header leaves +0x18 as pad18)
+    SVECTOR unk18;                      // the unit vector from the bar's closest point (Math_PointToLineXZ's foot point) to Spike (:129-135; CollisionShape.dir)
     s16 radius;                         // CollisionShape.radius
     u8 pad22[2];
     s16 unk24;

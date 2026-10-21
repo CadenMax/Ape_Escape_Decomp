@@ -3,6 +3,7 @@
 #include "game.h"
 #include "pad.h"
 #include "rccar.h"
+#include "collision.h"
 
 typedef struct Vec8 {
     s16 x;
@@ -16,20 +17,6 @@ typedef struct Vec3s16 {
     s16 y;
     s16 z;
 } Vec3s16;
-
-typedef struct Unk8005815CSub {
-    s32 x;                              // CollisionShape.x (position)
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    s32 moveX;                          // CollisionShape.moveX (velocity)
-    s32 moveY;                          // CollisionShape.moveY
-    s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // set to the car's dir here; include/collision.h keeps it as pad18
-    s16 radius;                         // CollisionShape.radius (radius)
-    s16 height;                         // CollisionShape.height (height)
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags (collision flags)
-} Unk8005815CSub;
 
 typedef struct Scratch99588 {
     u8 pad0[8];
@@ -50,7 +37,7 @@ extern u8 D_800F5B40_rcCarDir[];
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern Unk8005815CSub *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 Gadget_CanUse_8007CAA8(s32);
@@ -76,7 +63,7 @@ void RCCar_Update_80099588(void) {
     Vec8 shotPos;
     Vec8 tmp;
     Scratch99588 *scr;
-    Unk8005815CSub *p;
+    CollisionShape *p;
     s32 y;
     s32 vx;
     s32 vz;
@@ -94,6 +81,7 @@ void RCCar_Update_80099588(void) {
         D_800F5AE0_rcCar.moveY = -0xE;
     }
     D_800F5AE0_rcCar.moveY += 7;
+
     if (D_800F5AE0_rcCar.spawnTimer > 0) {
         D_800F5AE0_rcCar.spawnTimer--;
         D_800F5AE0_rcCar.moveX = (s16)D_800EC2A0_player.dir.vx >> 8;
@@ -148,6 +136,7 @@ void RCCar_Update_80099588(void) {
             vx = D_800F5AE0_rcCar.moveX;
             vz = D_800F5AE0_rcCar.moveZ;
         }
+
         if (D_800F5AE0_rcCar.moveX * D_800F5AE0_rcCar.moveX + D_800F5AE0_rcCar.moveZ * D_800F5AE0_rcCar.moveZ >= 0x385) {
             p = Collision_AllocShape_80072280();
             if (p != 0) {
@@ -155,8 +144,8 @@ void RCCar_Update_80099588(void) {
                 p->y = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
                 p->z = D_800F5AE0_rcCar.posZ;
                 p->radius = 0x50;
-                p->unk18 = D_800F5AE0_rcCar.dir;
-                p->unk24 = 0x22;
+                p->dir = D_800F5AE0_rcCar.dir;
+                p->attack = 0x22;
                 p->flags = 0x201;
                 Collision_Set_80071EA4(6, p, &D_800F5AE0_rcCar);
             }
@@ -208,6 +197,7 @@ void RCCar_Update_80099588(void) {
 
     nx = Math_StepToward_800463C4(D_800F5AE0_rcCar.moveX, vx, 4);
     nz = Math_StepToward_800463C4(D_800F5AE0_rcCar.moveZ, vz, 4);
+
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410_game.frame & 1) == 0) {

@@ -12,26 +12,7 @@
 #include "player.h"
 #include "vehicle.h"
 #include "gadget.h"
-
-// A collision shape as this file fills it (Collision_AllocShape_80072280). include/collision.h's
-// CollisionShape has the same layout (these are its first 0x30 bytes), but it keeps +0x18 as pad18 (no
-// SVECTOR to assign the direction to) and contact as s32, while this code shifts contact unsigned (srl).
-typedef struct AttackShape {
-    s32 x;                              // CollisionShape.x (position)
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    s32 moveX;                          // CollisionShape.moveX (velocity)
-    s32 moveY;                          // CollisionShape.moveY
-    s32 moveZ;                          // CollisionShape.moveZ
-    SVECTOR unk18;                      // set to the player's / the Water Net shot's dir here; include/collision.h keeps it as pad18
-    s16 radius;                         // CollisionShape.radius (radius)
-    s16 height;                         // CollisionShape.height (height)
-    s16 unk24;                          // CollisionShape.attack
-    s16 flags;                          // CollisionShape.flags (collision flags)
-    s16 node;                           // CollisionShape.node (node index)
-    s16 life;                           // CollisionShape.life (attack life)
-    u32 contact;                        // CollisionShape.contact
-} AttackShape;
+#include "collision.h"
 
 // The scratchpad as MagicPunch_Update uses it (0x1F800000).
 typedef struct PunchScratch {
@@ -205,7 +186,7 @@ extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void Matrix_FromDirYAxis_80014AA4(void *, void *, MATRIX *, s32);
 extern void Slingshot_DrawLockOnRing_80085ED8(s32, s32, s32);
 extern void Player_SetState_80064268(s32);
-extern AttackShape *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
 extern void Trail_Clear_8001F8A4(void);
@@ -254,6 +235,8 @@ void Gadget_SaveLoadout_8007CA38(void);
 void Gadget_RestoreLoadout_8007CA70(void);
 void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 void Gadget_SetShown_8007CD6C(s32);
+
+// ---- Gadget sounds --------------------------------------------------------
 
 // Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey
@@ -308,6 +291,8 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
     }
 }
 
+// ---- Slingshot lock-on ----------------------------------------------------
+
 void Slingshot_ClearLockOns_8007A364(void) {
     s32 *p;
     s32 i;
@@ -339,10 +324,12 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
     } else {
         aimDir = D_800EC2A0_player.dir;
     }
+
     target = (s32)Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &aimDir, 0x190);
     if (target != 0) {
         Slingshot_AddLockOn_8007A4EC(target);
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     for (i = 0; i < 3; i++) {
@@ -364,6 +351,7 @@ void Slingshot_AddLockOn_8007A4EC(s32 target) {
             return;
         }
     }
+
     for (i = 0; i < 3; i++) {
         if (D_800F5150_slingLockOns[i].target == 0) {
             D_800F5150_slingLockOns[i].target = target;
@@ -374,6 +362,8 @@ void Slingshot_AddLockOn_8007A4EC(s32 target) {
     }
 }
 
+// ---- Magic Punch ----------------------------------------------------------
+
 void MagicPunch_Update_8007A574(void) {
     u8 unused[0x50];
     SVECTOR sv;
@@ -382,7 +372,7 @@ void MagicPunch_Update_8007A574(void) {
     Gadgets *pa;
     Gadgets *pb;
     Gadgets *pc;
-    AttackShape *o;
+    CollisionShape *o;
     MATRIX *m;
     MATRIX *mm;
     s32 st;
@@ -393,6 +383,7 @@ void MagicPunch_Update_8007A574(void) {
     // sv is never read, but the original performs this copy; needed for the byte match
     sv = D_800A5FD0;
     sc->unk48 = D_800F4EF4;
+
     pa = &D_800F51E0_gadgets;
     st = pa->u.magicPunch.state;
     if (st == 2) {
@@ -449,10 +440,11 @@ void MagicPunch_Update_8007A574(void) {
             break;
         }
     }
+
     pb = &D_800F51E0_gadgets;
     snd = 0;
     if (pb->u.magicPunch.fistShape != 0) {
-        if ((((AttackShape *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
+        if ((((CollisionShape *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pb->u.magicPunch.reachTarget = 0x400;
             pb->u.magicPunch.state = 2;
@@ -460,9 +452,10 @@ void MagicPunch_Update_8007A574(void) {
         }
         pb->u.magicPunch.fistShape = 0;
     }
+
     pc = &D_800F51E0_gadgets;
     if (pc->u.magicPunch.armShape != 0) {
-        if ((((AttackShape *)pc->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
+        if ((((CollisionShape *)pc->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pc->u.magicPunch.reachTarget = 0x400;
             pc->u.magicPunch.state = 2;
@@ -470,10 +463,13 @@ void MagicPunch_Update_8007A574(void) {
         }
         pc->u.magicPunch.armShape = 0;
     }
+
     if (snd != 0) {
         Sound_PlaySE_800878D0(snd);
     }
+
     D_800F51E0_gadgets.u.magicPunch.reach = (D_800F51E0_gadgets.u.magicPunch.reach + D_800F51E0_gadgets.u.magicPunch.reachTarget) / 2;
+
     switch (D_800EC2FE_playerState) {
     case 0xE:
     case 0xF:
@@ -494,6 +490,7 @@ void MagicPunch_Update_8007A574(void) {
         return;
     }
     Gadget_SetShown_8007CD6C(1);
+
     mm = &sc->m;
     if ((D_800EC310_playerStateFlags & 0xF0) == 0x80) {
         Matrix_Identity_8004639C(mm);
@@ -504,11 +501,12 @@ void MagicPunch_Update_8007A574(void) {
     } else {
         MagicPunch_Draw_8007CB40(&D_800F4810_poseMat1, D_800F51E6_punchReach, 1);
     }
+
     p = &D_800F51E0_gadgets;
     if (p->u.magicPunch.state == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
-            o->unk18 = D_800EC2A0_player.dir;
+            o->dir = D_800EC2A0_player.dir;
             o->x = p->u.magicPunch.fist.vx;
             y = p->u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
@@ -518,14 +516,15 @@ void MagicPunch_Update_8007A574(void) {
             t = p->u.magicPunch.fist.vz;
             o->z = t;
             o->radius = 0x96;
-            o->unk24 = 0x836;
+            o->attack = 0x836;
             o->flags = 0x202;
             p->u.magicPunch.fistShape = o;
             Collision_Set_80071EA4(0xD, o, &D_800EC2A0_player);
         }
+
         o = Collision_AllocShape_80072280();
         if (o != 0) {
-            o->unk18 = D_800EC2A0_player.dir;
+            o->dir = D_800EC2A0_player.dir;
             o->x = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
             y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
             if (D_800EC2A0_player.state == 0x81) {
@@ -534,13 +533,15 @@ void MagicPunch_Update_8007A574(void) {
             o->y = y;
             o->z = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
             o->radius = 0x96;
-            o->unk24 = 0x836;
+            o->attack = 0x836;
             o->flags = 0x202;
             D_800F51E0_gadgets.u.magicPunch.armShape = o;
             Collision_Set_80071EA4(0xC, o, &D_800EC2A0_player);
         }
     }
 }
+
+// ---- Stun Club ------------------------------------------------------------
 
 // State-script op 4 entry 6 (D_800B035C_playerScriptCallbacks): sets angle gadgets+0x28 = 0 (despite the name a stretch: StunClub_Update passes min(angle, 0x800) + 0x800 to StunClub_DrawModel as the club's y scale), speed +0x2A = 0x190 / 0x320 and accel +0x2C = -0x40 / -0x80 by D_800E555E_padRightFlick & 8 (StunClub_Update_8009A8E0 integrates them). Which in-game move this is has not been checked; the 360 spin of the help text is driven by spinHold (PlayerAct_ClubSpinStart).
 void StunClub_InitSpin_8007AA7C(void) {
@@ -574,6 +575,8 @@ void StunClub_ResetState_8007AAC4(void) {
     D_800F51E0_gadgets.u.stunClub.hitB = 0;
 }
 
+// ---- Slingshot firing -----------------------------------------------------
+
 void Slingshot_Fire_8007AAF8(void) {
     Vec3s16 toTarget;
     Vec3s16 aimDir;
@@ -600,6 +603,7 @@ void Slingshot_Fire_8007AAF8(void) {
         }
         break;
     }
+
     if (D_800E69D6_camSlingshotAim == 1) {
         aimDir.x = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
         aimDir.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
@@ -620,6 +624,8 @@ void Slingshot_Fire_8007AAF8(void) {
         }
     }
 }
+
+// ---- Switching and room loadouts ------------------------------------------
 
 // Switches from gadget `b` to gadget `a`: releases what `b` had running
 // (Gadget_StopSounds) and sets up `a`; returns 1 when the gadget changed.
@@ -643,6 +649,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         Gadget_StopSounds_8007A1E0(4);
         break;
     }
+
     switch (a) {
     case 0:
         if (b != 0) {
@@ -706,11 +713,14 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     case 1:
         break;
     }
+
     D_800EC2A0_player.heldGadget = a;
     D_800EC2A0_player.prevGadget = b;
+
     if (a != 3 && D_800E69D6_camSlingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
+
     if (b != a) {
         if (b != -1 && a != 9) {
             Sound_PlaySE_800878D0(0x24);
@@ -860,6 +870,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     case 6:
         break;
     }
+
     D_800EC392_heldGadget = 9;
     D_800F5290_swim.voice = -1;
     D_800F5290_swim.voiceSe = -1;
@@ -871,6 +882,8 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
 void Gadget_Give_8007B3B8(s32 mask) {
     D_800F51E0_gadgets.owned = D_800F51E0_gadgets.owned | mask;
 }
+
+// ---- Player mode ----------------------------------------------------------
 
 void Player_SetMode_8007B3D4(s32 mode) {
     SVECTOR v;
@@ -907,6 +920,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         }
         return;
     }
+
     switch (D_800EC410_game.playerMode) {
     case 0:
     case 5:
@@ -923,6 +937,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c4->moveX = 0;
             c4->moveY = 0;
             c4->moveZ = 0;
+
             D_800EC410_game.playerMode = 1;
             Camera_CallVehicleHook_8004B5B0(0, 0);
             if (D_800EC410_game.room != 0x52) {
@@ -942,6 +957,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c5->moveX = 0;
             c5->moveY = 0;
             c5->moveZ = 0;
+
             D_800EC410_game.playerMode = 3;
             Sound_PlaySE_800878D0(0xAF);
             Gadget_Switch_8007ACC4(9, c5->heldGadget);
@@ -966,6 +982,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             d1 = Vec_Length_80046638(c8->posX - c8->segAX, 0, c8->posZ - c8->segAZ);
             d2 = Vec_Length_80046638(c8->posX - c8->segBX, 0, c8->posZ - c8->segBZ);
             t = (d2 << 12) / (d1 + d2);
+
             v.vx = c8->segBX - c8->segAX;
             v.vy = c8->segBY - c8->segAY;
             v.vz = c8->segBZ - c8->segAZ;
@@ -1040,6 +1057,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             e16->dir = D_800EC2A0_player.dir;
             e16->yAxis = D_800EC2A0_player.yAxis;
         }
+
         e16->remountDelay = 10;
         Player_SetState_80064268(8);
         c16 = &D_800EC2A0_player;
@@ -1048,6 +1066,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         c16->prevVelY = 0xFFFE2000;
         c16->flags = 0;
         c16->posY -= 0xA2;
+
         if (D_800E69D6_camSlingshotAim == 1) {
             Camera_EndSlingshotAim_8004B530();
         }
@@ -1064,6 +1083,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         e17->dir = c17->dir;
         e17->roomObj->flags &= 0x7FFF;
         e17->remountDelay = 10;
+
         c17->moveY = -0x1E;
         c17->velY = 0xFFFE2000;
         c17->prevVelY = 0xFFFE2000;
@@ -1071,6 +1091,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         c17->posY -= 2;
         c17->dir.vx = -c17->dir.vx;
         c17->dir.vz = -c17->dir.vz;
+
         Gadget_Switch_8007ACC4(c17->prevGadget, c17->heldGadget);
         break;
     case 8:
@@ -1125,6 +1146,8 @@ void Player_SetMode_8007B3D4(s32 mode) {
 void Player_EndFreeze_8007BCFC(void) {
     D_800EC410_game.inputLock = 0;
 }
+
+// ---- Capture net ----------------------------------------------------------
 
 void Capture_InitModel_8007BD14(void) {
     PlayerFileHdr *p = (PlayerFileHdr *)0x80103000;
@@ -1182,12 +1205,15 @@ void Capture_Draw_8007BD98(void) {
         i2 = 8;
         pts = D_800EC13C_timeNetVerts;
     }
+
     if (D_800EC410_game.stage == 0x20) {
         return;
     }
+
     RotTransSV(&pts[i0], &a, &flag);
     RotTransSV(&pts[i1], &b, &flag);
     RotTransSV(&pts[i2], &c, &flag);
+
     D_800F5170_captureModel.animId = 0;
     mid.vx = (a.vx + c.vx) / 2;
     mid.vy = (a.vy + c.vy) / 2;
@@ -1201,13 +1227,16 @@ void Capture_Draw_8007BD98(void) {
     d2.vx = a.vx - mid.vx;
     d2.vy = a.vy - mid.vy;
     d2.vz = a.vz - mid.vz;
+
     D_800F5170_captureModel.animFrame++;
     if (D_800F5170_captureModel.animFrame < D_800B4E60_captureAnims->min || D_800B4E60_captureAnims->max < D_800F5170_captureModel.animFrame) {
         D_800F5170_captureModel.animFrame = D_800B4E60_captureAnims->min;
     }
+
     VectorNormalSS(&d1, &D_800F5170_captureModel.up);
     VectorNormalSS(&d2, &D_800F5170_captureModel.dir);
     Matrix_FromDirYAxis_80014AA4(&D_800F5170_captureModel.dir, &D_800F5170_captureModel.up, D_800F5170_captureModel.boneMats, 0);
+
     if (D_800F5234_captureTimer > 0) {
         if (D_800F5234_captureTimer < 9) {
             k = (D_800F5234_captureTimer << 12) / 9;
@@ -1226,6 +1255,7 @@ void Capture_Draw_8007BD98(void) {
         Model_ProjectRigid_800161E0(mdl2, &D_800E9D20_boneMats[mdl2->model->bone], D_800E7DC0_projVerts);
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl2);
     }
+
     if (Player_IsSwimming_80068BDC() != 0) {
         mdl = &D_800EC200_captureNetSwimModel;
         j = D_800B2268_captureNetJointsSwim;
@@ -1233,6 +1263,7 @@ void Capture_Draw_8007BD98(void) {
         mdl = &D_800EC130_timeNetModel;
         j = D_800B2220_captureNetJoints;
     }
+
     if (D_800F5234_captureTimer < 9) {
         Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
@@ -1253,12 +1284,14 @@ void Capture_Update_8007C300(void) {
 
     base = D_800EC300_playerDir.dir;
     p = (Player *)((u8 *)base - 0x60);
+
     Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, (MATRIX *)p->boneMats, 0);
     Anim_DecodeFrame_80014D90(p);
     Model_BuildBoneMats_80015524(p, 3);
     Model_ProjectVerts_80016A80(p);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
     Capture_Draw_8007BD98();
+
     if (D_800F5234_captureTimer >= 13) {
         if ((D_800F5234_captureTimer % 5) == 0) {
             Pad_Vibrate_8001418C(1, 0xC8, 3);
@@ -1266,6 +1299,7 @@ void Capture_Update_8007C300(void) {
     } else if (D_800F5234_captureTimer >= 4) {
         Pad_Vibrate_8001418C(0, 1, 1);
     }
+
     switch (D_800F5234_captureTimer) {
     case 0x26:
         Player_PlaySE_800689CC(5);
@@ -1279,15 +1313,18 @@ void Capture_Update_8007C300(void) {
         Player_PlaySE_800689CC(6);
         break;
     }
+
     D_800F51E0_gadgets.captureTimer--;
     if (D_800F51E0_gadgets.captureTimer == 0) {
         Player_SetMode_8007B3D4(0);
     }
 }
 
+// ---- Stun Club hit spheres ------------------------------------------------
+
 // arg0 is unused (Player_RunStateScript passes &sv). The two spheres sit between the u.stunClub inner and outer points, 1/8 and 5/8 of the way out; the first is 0x20 wider.
 void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags) {
-    AttackShape *shape;
+    CollisionShape *shape;
 
     shape = Collision_AllocShape_80072280();
     if (shape != 0) {
@@ -1295,25 +1332,28 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFla
         shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy + D_800F51E0_gadgets.u.stunClub.inner.vy * 7) >> 3;
         shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz + D_800F51E0_gadgets.u.stunClub.inner.vz * 7) >> 3;
         shape->radius = radius + 0x20;
-        shape->unk18 = D_800EC2A0_player.dir;
-        shape->unk24 = arg2;
+        shape->dir = D_800EC2A0_player.dir;
+        shape->attack = arg2;
         shape->flags = collFlags;
         D_800F51E0_gadgets.u.stunClub.hitA = shape;
         Collision_Set_80071EA4(6, shape, &D_800EC2A0_player);
     }
+
     shape = Collision_AllocShape_80072280();
     if (shape != 0) {
         shape->x = (D_800F51E0_gadgets.u.stunClub.outer.vx * 5 + D_800F51E0_gadgets.u.stunClub.inner.vx * 3) >> 3;
         shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy * 5 + D_800F51E0_gadgets.u.stunClub.inner.vy * 3) >> 3;
         shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz * 5 + D_800F51E0_gadgets.u.stunClub.inner.vz * 3) >> 3;
         shape->radius = radius;
-        shape->unk18 = D_800EC2A0_player.dir;
-        shape->unk24 = arg2;
+        shape->dir = D_800EC2A0_player.dir;
+        shape->attack = arg2;
         shape->flags = collFlags;
         D_800F51E0_gadgets.u.stunClub.hitB = shape;
         Collision_Set_80071EA4(6, shape, &D_800EC2A0_player);
     }
 }
+
+// ---- Water Net shot -------------------------------------------------------
 
 // Starts the Water Net shot (Player_Draw: R3 newly pressed while swimming, with cookies, when no shot is
 // running). The game's help text says R3 in the water will "launch the net" (PAL .bin 0x2AA2F9), and
@@ -1340,7 +1380,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
     MATRIX mtx;
     MATRIX rotMtx;
     VECTOR scale;
-    AttackShape *shape;
+    CollisionShape *shape;
     s32 timer;
     s32 col;
     s32 x;
@@ -1388,6 +1428,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
         D_800F5290_swim.y = y;
         z = D_800F5290_swim.z + (D_800F5290_swim.dir.vz >> 6);
         D_800F5290_swim.z = z;
+
         if (((Room_AreaAt_80079858(x, y + 0x20, z) & 0xFFFF) >> 12) != 1) {
             timer = 0x10;
         } else if (Ground_GetHeight_80043420(x, y, z) < y) {
@@ -1396,13 +1437,13 @@ void WaterNet_ShotUpdate_8007C72C(void) {
             if (D_800EC2A0_player.cookies > 0) {
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {
-                    shape->unk18 = D_800F5290_swim.dir;
+                    shape->dir = D_800F5290_swim.dir;
                     shape->x = D_800F5290_swim.x;
                     shape->y = D_800F5290_swim.y;
                     shape->z = D_800F5290_swim.z;
                     shape->radius = (u16)D_800F5290_swim.shotTimer << 4;
                     Collision_Set_80071EA4(8, shape, &D_800EC2A0_player);
-                    shape->unk24 = 0x100;
+                    shape->attack = 0x100;
                     shape->flags = 0;
                 }
             }
@@ -1414,12 +1455,15 @@ void WaterNet_ShotUpdate_8007C72C(void) {
     } else {
         D_800F52A0_swimShotTimer = timer;
     }
+
     if (timer < 0x10) {
         Effect_Spawn_80069918(0x14, &D_800F5290_swim);
         Effect_Spawn_80069918(0x12, &D_800F5290_swim);
         Effect_Spawn_80069918(0x15, &D_800F5290_swim);
     }
 }
+
+// ---- Loadouts and the use check -------------------------------------------
 
 void Gadget_SaveLoadout_8007CA38(void) {
     D_800F51E0_gadgets.savedButtons[0] = D_800F51E0_gadgets.buttons[0];
@@ -1452,6 +1496,7 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if (D_800EC410_game.inputLock == 0xB) {
         return 0;
     }
+
     state = D_800EC2A0_player.state;
     if ((u32) (state - 0xE) < 2U) {
         return 0;
@@ -1464,6 +1509,8 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     }
     return ((u32) (state - 0x1B) < 7U) ^ 1;
 }
+
+// ---- Magic Punch drawing --------------------------------------------------
 
 void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     VECTOR scale;
@@ -1478,6 +1525,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     m1.t[1] = -0x10;
     m1.t[2] = -0x40;
     CompMatrix(base, &m1, &m1);
+
     temp = 0x1000000 / stretch;
     m2 = m1;
     scale.vx = 0x1000;
@@ -1487,6 +1535,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     }
     scale.vx = temp;
     ScaleMatrix(&m1, &scale);
+
     rot.vx = 0;
     rot.vy = 0;
     rot.vz = -0x1AE;
@@ -1498,20 +1547,25 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
         D_800F51E0_gadgets.u.magicPunch.fist.vy = m2.t[1];
         D_800F51E0_gadgets.u.magicPunch.fist.vz = m2.t[2];
     }
+
     CompMatrix(&D_800E7980_viewMatrix, &m1, &m1);
     Model_ProjectRigid_800161E0(&D_800EC170_magicPunchArmModel, &m1, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170_magicPunchArmModel);
+
     temp = stretch * 3;
     val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
     temp = val;
     scale.vx = temp;
     scale.vy = temp;
     scale.vz = temp;
+
     CompMatrix(&D_800E7980_viewMatrix, &m2, &m2);
     ScaleMatrix(&m2, &scale);
     Model_ProjectRigid_800161E0(&D_800EC1C0_magicPunchFistModel, &m2, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1C0_magicPunchFistModel);
 }
+
+// ---- Gadget visibility ----------------------------------------------------
 
 // Shows (1) or hides (0) the held gadget: stores it in gadgets+0xA3 and, when it changes, spawns effect 0x115 at Spike's body point (Player_GadgetSwitchGlow_8006CE40). Its callers MagicPunch_Update, DashHoop_Update and Radar_DrawGadget pass 0 in some player states (and skip drawing their gadget) and 1 otherwise.
 // No other code reads shown (Gadget_SetupOnRoomEnter only writes 1), so besides the store the only effect is the puff on a change.
