@@ -43,32 +43,39 @@ s32 LibPad_padInitSioMode_80112680(Pad *p) {
     D_80118C64_sioRegs->baud = 0x88;
     setRC2wait(p->curId == 8 ? 0x50 : 0x91);
     D_80118C64_sioRegs->ctrl = D_80118C40_padSioChan ? 0x3003 : 0x1003;
+
     if (D_80118C58_padFixResult[D_80118C40_padSioChan] >= 0) {
         while (D_80118C58_padFixResult[D_80118C40_padSioChan] > 0) {
             n = --D_80118C58_padFixResult[D_80118C40_padSioChan];
             D_80118C20_padFuncRecvAuto(p->unkC + n * 240);
         }
+
         if (D_80118C58_padFixResult[D_80118C40_padSioChan] == 0) {
             D_80118C58_padFixResult[D_80118C40_padSioChan] = -1;
             D_80118C20_padFuncRecvAuto(p);
             D_80118C24_padFuncClrCmdNo(p);
         }
     }
+
     if (D_80118C64_sioRegs->stat & 0x200) {
         D_80118C64_sioRegs->ctrl |= 0x10;
+
         if (D_80118C64_sioRegs->stat & 0x200) {
             D_80118C64_sioRegs->data = 1;
             LibPad_padWaitRXready_80112DF8();
             D_80118C64_sioRegs->data;
             return 0;
         }
+
         *D_80118C60_intrStat = ~0x80;
     }
+
     do { do { do {
     if (p->unk50 != 0 && p->cmd != 0) {
         return 0;
     }
     } while (0); } while (0); } while (0);
+
     *p->rxRaw = 0;
     return 1;
 

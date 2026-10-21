@@ -39,12 +39,16 @@ void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
                 i--;
             } while (i >= 0);
         }
+
         Mem_Sfree_8008C144(savedFlags);
     }
+
     SetGeomScreen(D_8013C4FC_savedGeomScreen);
     StUnSetRing();
+
     while (CdControl(9, 0, 0) == 0) {
     }
+
     Cutscene_FreeObjects_80139E2C();
     Mem_Sfree_8008C144(D_8013C218_ringBuf);
     Cutscene_EndRoomFixup_8005BC30();

@@ -11,6 +11,7 @@ s32 ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(s32 z, Zako *thrower) {
     if (p->state == 1 && p->life != 0) {
         return 0;
     }
+
     Zako_Kill_80051EB8(z, 0);
     return 1;
 }

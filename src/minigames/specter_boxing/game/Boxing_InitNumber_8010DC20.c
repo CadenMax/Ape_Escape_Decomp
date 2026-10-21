@@ -30,10 +30,12 @@ void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
     s16 j;
 
     n->val = v;
+
     for (i = 0; i < 4; i++) {
         n->d[i] = v / D_80135C34_digitDivisors[i];
         v = v % D_80135C34_digitDivisors[i];
     }
+
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             n->spr[i][j].code = 0x65;

@@ -38,21 +38,26 @@ s32 Game_Main_8005BDE0(void) {
             Cd_ReadFile_800112E4(temp, 0x80136000);
             Cd_Sync_8001256C(0);
         }
+
         if (D_800EC410_game.gameMode == 0xD) {
             if ((D_800EC410_game.transitionReq.h == 0x15) || (D_800EC410_game.transitionReq.h == 0x1E)) {
                 D_800EC410_game.room = 0x5B;
             } else {
                 D_800EC410_game.room = 0x58;
             }
+
             Load_StartTable_80011104(1, D_800EC410_game.room);
+
             while (Load_Poll_800116C0() == 0) {
                 Cd_Manage_800125B8();
                 VSync(2);
             }
         }
+
         if (D_800AFB10_modeTable[D_800EC410_game.gameMode].handler() < 0) {
             return 0;
         }
+
         Cd_Manage_800125B8();
     } while (1);
 }

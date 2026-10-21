@@ -9,11 +9,13 @@ extern volatile u8 D_801179D0_cdIntrStatus[];
 void CD_flush_8010F4F8(void) {
     volatile u8 *p;
     *D_801179B8_cdReg0 = 1;
+
     while (*D_801179C4_cdReg3 & 7) {
         *D_801179B8_cdReg0 = 1;
         *D_801179C4_cdReg3 = 7;
         *D_801179C0_cdReg2 = 7;
     }
+
     p = D_801179D0_cdIntrStatus;
     p[1] = p[2] = 0;
     p[0] = 2;

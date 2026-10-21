@@ -55,6 +55,7 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
     s32 t;
 
     p = D_800EC410_game.prim;
+
     for (i = 0; i < 20; i++) {
         if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
             ((Sprt *)p)->len = 4;
@@ -66,6 +67,7 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
             ((Sprt *)p)->g = 0x30;
             ((Sprt *)p)->b = 0x30;
         }
+
         ((Sprt *)p)->clut = (D_8013F2CC_pocketIcons[i].clutY << 6) | ((D_8013F2CC_pocketIcons[i].clutX >> 4) & 0x3F);
         ((Sprt *)p)->x = D_8013F2CC_pocketIcons[i].x;
         ((Sprt *)p)->y = D_8013F2CC_pocketIcons[i].y + 0x10;
@@ -80,6 +82,7 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
         }
+
         p += sizeof(Sprt);
         ((Tpage *)p)->len = 1;
         t = D_8013F2CC_pocketIcons[i].tpageY & 0x100;
@@ -90,8 +93,10 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
         }
+
         p += sizeof(Tpage);
     }
+
     D_800EC414_gamePrim = p;
     CardMenu_PocketAnimateIcons_8013EB4C(1);
     return 0;

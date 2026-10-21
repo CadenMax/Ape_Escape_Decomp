@@ -16,9 +16,11 @@ s32 Mechanism_ZTriggerUpdate_8014061C(Mechanism *g) {
     if (g->state == 0 && g->unk8 < D_800EC2CC_playerPosZ) {
         targetIdx = g->unkA;
         g->state = 1;
+
         if (targetIdx >= 0) {
             target = &D_800EC410_game.mechanisms[targetIdx];
             obj = &D_800EC410_game.roomObjs[target->roomObj];
+
             if (target->state == 1) {
                 target->state = 2;
                 modelIdx = obj->model;
@@ -28,5 +30,6 @@ s32 Mechanism_ZTriggerUpdate_8014061C(Mechanism *g) {
             }
         }
     }
+
     return 0;
 }

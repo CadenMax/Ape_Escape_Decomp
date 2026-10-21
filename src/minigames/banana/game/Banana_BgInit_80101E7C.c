@@ -78,6 +78,7 @@ static inline void setup(Obj *o, s32 i) {
         setuv0(&b[1], w, 0xE0);
         w = 0;
     }
+
     setuv(&b[2], 0, 0, 0x40, 0xE0);
     setxy(&b[0], 0, 8, 0x80, 0xE0);
     setxy(&b[1], 0x80, 8, 0x80, 0xE0);
@@ -101,6 +102,7 @@ void Banana_BgInit_80101E7C(Obj *o) {
     Banana_LoadTimFile_80101B8C(D_80118CC0_bgTimName, 0, 0x100, 0x300, 0x1F6, 0);
     Banana_LoadTimFile_80101B8C(D_80100050_bgBackName, 0xC0, 0x100, 0x300, 0x1F7, 0);
     Banana_LoadTimFile_80101B8C(D_8010005C_bgSideName, 0xC0, 0x140, 0x300, 0x1F8, 0);
+
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         for (j = 0; j < 7; j++) {
             p = (FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
@@ -113,6 +115,7 @@ void Banana_BgInit_80101E7C(Obj *o) {
             p->b0 = 0x80;
             o->prims[i][j].tpage = (j & 0xF) | 0x90;
         }
+
         setup(o, i);
     }
 }

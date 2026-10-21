@@ -9,6 +9,7 @@ void TVTower_Boss_ClearGroundWaves_8013ECF4(void) {
 
     i = 1;
     p = D_80144570_groundWaves;
+
     while (i >= 0) {
         p->state = 0;
         i--;

@@ -30,5 +30,6 @@ s32 Title_Fade_801374FC(void) {
         }
         break;
     }
+
     return 0;
 }

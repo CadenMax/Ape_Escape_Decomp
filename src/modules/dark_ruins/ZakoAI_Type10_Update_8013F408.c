@@ -49,7 +49,9 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
         Zako_InitOrbit_80055F3C(actor, 8);
         actor->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(actor, actor->radius);
+
     if (ZakoAI_Type10_CheckHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {
@@ -57,6 +59,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             Zako_OrbitHome_80055E8C(actor, 8);
             Zako_ReturnToHomeY_80055BBC(actor, 8);
             ZakoAI_Type10_KeepAboveGround_8013F17C(actor);
+
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (Zako_SeesPlayer_800567D8(actor, 0x168, -0x1000, 0x400) != 0) {
                     ZakoAI_Type10_StartWindup_8013F12C(actor);
@@ -65,6 +68,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             break;
         case 2:
             Obj_TurnToward_8005687C(actor, (s16) (D_800EC2A0_player.posX - actor->posX), (s16) (D_800EC2A0_player.posZ - actor->posZ), 0, 0x1000);
+
             if ((s32) actor->animFrame >= (s32) (((AnimEntry *)actor->animTable)[actor->anim].end - 0xA)) {
                 actor->state = 3;
                 actor->unkA8 = 0;
@@ -79,11 +83,14 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             count = actor->unk8F;
             if (count < 3) {
                 actor->unk8F = count + 1;
+
                 if ((u8) (count + 1) == state) {
                     Obj_PlaySE_80055424(actor, 0xA6);
                 }
             }
+
             ZakoAI_Type10_Charge_8013F260(actor);
+
             if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) < actor->posY) {
                 ZakoAI_Type10_StartReturn_8013F0A0(actor);
             } else {
@@ -100,6 +107,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
             ZakoAI_Type10_Return_8013F19C(actor);
             break;
         }
+
         Zako_PlayCycleSE_80054240(actor);
     }
 }

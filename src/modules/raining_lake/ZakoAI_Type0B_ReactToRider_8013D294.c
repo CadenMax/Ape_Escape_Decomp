@@ -17,6 +17,7 @@ void ZakoAI_Type0B_ReactToRider_8013D294(Zako *e) {
                 e->anim = 1;
                 e->animFrame = ((AnimRange *)e->animTable)[1].start;
             }
+
             e->flags.w = e->flags.w & ~1;
         }
     } else if (ZakoAI_Type0B_IsSpikeOnRidePoint_8013D1C4(e) != 0) {
@@ -24,6 +25,7 @@ void ZakoAI_Type0B_ReactToRider_8013D294(Zako *e) {
             e->anim = 1;
             e->animFrame = ((AnimRange *)e->animTable)[1].start;
         }
+
         e->flags.w = e->flags.w | 1;
     }
 

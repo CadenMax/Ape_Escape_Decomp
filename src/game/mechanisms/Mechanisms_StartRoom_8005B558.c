@@ -31,8 +31,10 @@ s32 Mechanisms_StartRoom_8005B558(void) {
         D_800EC410_game.mechanismGroupCount = 0;
         return 0;
     }
+
     Mechanisms_RestoreStates_8005AF6C();
     Mechanisms_LoadSaveProgress_8005B338();
+
     for (i = 0; tbl[i].fn != 0; i++) {
         if (i < D_800EC410_game.mechanismGroupCount) {
             tbl[i].grp = &((Group *)D_800EC410_game.mechanismGroups)[i];
@@ -44,5 +46,6 @@ s32 Mechanisms_StartRoom_8005B558(void) {
             tbl[i].fn(0);
         }
     }
+
     return 0;
 }

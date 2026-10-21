@@ -77,13 +77,16 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         da += db; db += da;
         da += db; db += da;
         da += db; db += da;
+
         if (e->kind != 0) {
             continue;
         }
+
         o = Projectile_Alloc_80084B98();
         if (o == 0) {
             break;
         }
+
         e->proj = o;
         e->target = lockOn;
         e->kind = kind;
@@ -91,25 +94,31 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         e->pos.vx = pos->vx;
         e->pos.vy = pos->vy;
         e->pos.vz = pos->vz;
+
         if (D_800E6990_cameraCtl.slingshotAim == 1) {
             e->pos.vx = D_800F4410_gameHi.cameraEyeX;
             e->pos.vz = D_800F4410_gameHi.cameraEyeZ;
             e->pos.vy = D_800F4410_gameHi.cameraEyeY;
+
             if (kind == 5) {
                 e->pos.vy = D_800F4410_gameHi.cameraEyeY + 0x20;
             }
         }
+
         VectorNormalSS(dir, &v);
         v.vx = v.vx / 20;
         v.vy = v.vy / 20;
         v.vz = v.vz / 20;
         Projectile_Set_80084C18(o, &e->pos, &v, 0);
+
         switch (kind) {
         case 4:
             Sound_PlaySE_800878D0(0x76);
+
             if (D_800E6990_cameraCtl.slingshotAim != 1) {
                 Effect_Spawn_80069918(0x10B, &e->pos);
             }
+
             o->unk2A = 0xD04;
             o->collFlags = 0x201;
             Projectile_SetHitEffect_80084D48(o, 0x111, 0x5F, 0x22);
@@ -142,10 +151,12 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             o->unk2A = 0xF24;
             o->collFlags = 0x202;
             Projectile_SetHitEffect_80084D48(o, 0x112, 0x4F, 0x4F);
+
             if (lockOn != 0) {
                 o->velY = -0x3C;
                 Projectile_SetLife_80084C88(o, 0x5A);
             }
+
             Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 6:
@@ -156,12 +167,15 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             Effect_SpawnGlow_8006EDD8(pos, 0, 0x1D6, 0);
             break;
         }
+
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
             Projectile_SetTrail_80084C44(o, 0);
         }
+
         o->owner = &D_800EC2A0_player;
         o->unk3 = 2;
         return 1;
     }
+
     return 0;
 }

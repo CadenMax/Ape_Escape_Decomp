@@ -17,9 +17,11 @@ void ZakoAI_Type05_21_31_Init_80053E1C(Zako *z) {
     z->drops = 2;
     z->flags.w &= ~0x1000;
     z->hitAnim = 1;
+
     if (z->type == 0x31) {
         z->flags.w = (z->flags.w & ~0x3000000) | 0x2000000;
     }
+
     z->state = 9;
     z->anim = 4;
     z->animFrame = ((Entry *)z->animTable)[4].start;

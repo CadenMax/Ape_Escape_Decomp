@@ -64,6 +64,7 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         } else {
             temp2 = 0x1000 - (D_800BF036_pauseTimer << 8);
         }
+
         scale[0] = temp2;
         scale[1] = temp2;
         scale[2] = temp2;
@@ -73,6 +74,7 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         if (temp3 < 0x800) {
             temp3 = 0x800;
         }
+
         scale[0] = temp3;
         scale[1] = temp3;
         scale[2] = temp3;
@@ -109,6 +111,7 @@ s32 Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, s32 prim) 
         rot.y = 0;
         rot.z = 0;
     }
+
     Model_DrawScreen_800207D4(&D_800F4D60_itemModel7[button * 16], &pos, &rot, scale);
     return D_800EC414_gamePrim;
 }

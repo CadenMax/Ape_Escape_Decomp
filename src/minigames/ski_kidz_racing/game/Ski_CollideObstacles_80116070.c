@@ -32,6 +32,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
     px = nx;
     nz = z;
     pz = nz;
+
     do {
         b = D_80140440_courseData;
         o = b[1];
@@ -43,6 +44,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
         count = *p++;
         for (; count > 0; count--) {
             flags = *p;
+
             switch ((s16)*p & 0xF000) {
             default:
                 p++;
@@ -52,27 +54,36 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 dx = p[3];
                 dz = p[4];
                 p += 5;
+
                 if (!(flags & 0x100) && h >= 0x4400) {
                     continue;
                 }
+
                 if (dx >= 0) {
                     if (px < x0 - 24) continue;
+
                     if (x0 + dx + 24 < px) continue;
                 } else {
                     if (px < x0 + dx - 24) continue;
+
                     if (x0 + 24 < px) continue;
                 }
+
                 if (dz >= 0) {
                     if (pz < z0 - 24) continue;
+
                     if (z0 + dz + 24 < pz) continue;
                 } else {
                     if (pz < z0 + dz - 24) continue;
+
                     if (z0 + 24 < pz) continue;
                 }
+
                 len = Ski_Dist2D_8011EDE0(dx, dz);
                 if (len == 0) {
                     len = 1;
                 }
+
                 ux = (dx << 12) / len;
                 uz = (dz << 12) / len;
                 relx = px - x0;
@@ -81,6 +92,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 if (t < 0 || len < t) continue;
                 d = (ux * relz - uz * relx) >> 12;
                 if (d < -24 || d > 24) continue;
+
                 if (++n >= 2) {
                     s32 t2;
                     s32 ax = nx - x0;
@@ -91,10 +103,12 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                         if (e < -24 || e > 24) continue;
                     }
                 }
+
                 d = (ux * (((relz << 10) - vz) >> 10) - uz * (((relx << 10) - vx) >> 10)) >> 12;
                 c2 = ux * vz - uz * vx;
                 if ((c2 ^ d) >= 0) continue;
                 hit = 1;
+
                 if (d >= 0) {
                     nx = x0 + ux * t / 4096 - uz * 24 / 4096;
                     nz = z0 + uz * t / 4096 + ux * 24 / 4096;
@@ -102,6 +116,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                     nx = x0 + ux * t / 4096 + uz * 24 / 4096;
                     nz = z0 + uz * t / 4096 - ux * 24 / 4096;
                 }
+
                 rx = ux;
                 rz = uz;
                 break;
@@ -110,17 +125,25 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 z0 = p[2];
                 r = p[3] + 0x16;
                 p += 4;
+
                 if (!(flags & 0x100) && h >= 0x4400) {
                     continue;
                 }
+
                 if (x < x0 - r) continue;
+
                 if (x0 + r < x) continue;
+
                 if (z < z0 - r) continue;
+
                 if (z0 + r < z) continue;
+
                 if (r < Ski_Dist2D_8011EDE0(px - x0, pz - z0)) continue;
+
                 if (++n >= 2) {
                     if (r < Ski_Dist2D_8011EDE0(nx - x0, nz - z0)) continue;
                 }
+
                 {
                     s16 a = (s16)Ski_Atan2_8011DD7C((((px << 10) - vx) >> 10) - x0, (((pz << 10) - vz) >> 10) - z0) >> 2;
                     rz = D_8013906C_sinTable[a & 0x3FF] * 4;
@@ -132,10 +155,13 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 break;
             }
         }
+
         px = nx;
+
         if (n < 2) break;
         pz = nz;
     } while (++iter < 4);
+
     out[0] = rx;
     out[1] = rz;
     out[2] = nx;

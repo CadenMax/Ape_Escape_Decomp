@@ -51,6 +51,7 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
     addp5(ot, p);
     p += 16;
     x += 6;
+
     for (i = 0; i < n; i += 8) {
         t = y + 16;
         c0 = 0xFFFF - (i << 9);
@@ -74,5 +75,6 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
         p += 0x24;
         x += 8;
     }
+
     D_800EC414_gamePrim = p;
 }

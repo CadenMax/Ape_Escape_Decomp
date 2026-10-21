@@ -16,10 +16,12 @@ extern void Zako_RunSpawners_80050B24(void);
 // unless Game.freezeFlags bit 2), draw (Zako_DrawAll) and spawn points (Zako_RunSpawners).
 void Zako_Update_80050C54(void) {
     EnemyShots_UpdateAndDraw_80059B28();
+
     if (D_800E78A4_zakoMask == 0) {
         if (!(D_800EC410_game.freezeFlags & 4)) {
             Zako_UpdateAll_800511C4();
         }
+
         EmptyStub_8005E030(1, 0x10A0F0);
         Zako_DrawAll_80051554();
         Zako_RunSpawners_80050B24();

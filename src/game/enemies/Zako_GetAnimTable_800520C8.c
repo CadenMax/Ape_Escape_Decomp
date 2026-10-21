@@ -26,6 +26,7 @@ s32 Zako_GetAnimTable_800520C8(Struct520C8 *obj, s32 type) {
     if (idx == -1) {
         return 0;
     }
+
     p = (u16 *)((s32)D_800EC410_game.zakoData + table[idx].animOfs);
     q = p + 2;
     obj->animData = (s32)(q + (*p * 2));

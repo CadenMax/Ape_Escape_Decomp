@@ -58,12 +58,15 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         self->animFrame = ((Entry *)self->animTable)[0].start;
         self->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(self, self->radius);
+
     switch (self->state) {
     case 1:
         if (self->countdown != 0) {
             self->countdown--;
         }
+
         if (Zako_FollowPath_800585F0(self, 0x28, 1, 0) != 0 && self->countdown == 0) {
             self->state = 2;
             Obj_Countdown_800558AC(self, 0x28);
@@ -84,6 +87,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
             self->orbitAngle = 0;
             self->turnStep = self->heading;
         }
+
         ZakoAI_Type06_CheckAlert_80140FD4(self);
         break;
     case 5:
@@ -105,12 +109,14 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         if (self->turnLeft == 0) {
             self->state = 1;
         }
+
         ZakoAI_Type06_CheckAlert_80140FD4(self);
         break;
     case 3:
         self->unk8F ^= 1;
         ZakoAI_Type06_SetFlashModel_8014102C(self, self->unk8F);
         Obj_TurnToward_8005687C(self, D_800EC2A0_player.posX - self->posX, D_800EC2A0_player.posZ - self->posZ, 0, 0xB6);
+
         if (ZakoAI_Type06_CheckPlayerLeft_801412BC(self) == 0 && Obj_Countdown_800558AC(self, -1) == 0) {
             self->state = 7;
             ZakoAI_Type06_Fire_80141214(self);
@@ -130,5 +136,6 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         }
         break;
     }
+
     ZakoAI_Type06_CheckHit_8014124C(self);
 }

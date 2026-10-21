@@ -9,5 +9,6 @@ s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D) {
         Zako_NextPathPoint_800584E8(z, pingPong);
         return 1;
     }
+
     return 0;
 }

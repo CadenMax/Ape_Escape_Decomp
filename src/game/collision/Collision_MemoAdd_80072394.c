@@ -22,5 +22,6 @@ s32 Collision_MemoAdd_80072394(s16 id, s32 key) {
             return 0;
         }
     }
+
     return -1;
 }

@@ -169,9 +169,11 @@ void DebugMenu_Run_8007D590(void) {
     s32 quit;
 
     quit = 0;
+
     if (D_800BF020_debugWindowCount == 0) {
         return;
     }
+
     saved = D_800EC410_game.debugText;
     idx = D_800EC410_game.bufIdx;
     D_800EC410_game.debugText = 1;
@@ -184,28 +186,35 @@ void DebugMenu_Run_8007D590(void) {
     SetDrawMove(D_800EC410_game.prim, &r, 0, dy);
     DrawPrim(D_800EC410_game.prim);
     D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+
     while (1) {
         Pad_Update_80013254(0);
+
         if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x140) {
             break;
         }
+
         if (D_800EC410_game.transitionReq.b == 7 || quit) {
             break;
         }
+
         D_800EC410_game.frame++;
         win = D_800F5330_debugWindows;
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         Game_UpdateExit_8005D8C0();
+
         for (i = 0; i < D_800BF020_debugWindowCount; i++, win++) {
             if (win->mode == 0) {
                 continue;
             }
+
             win->frame++;
             win->age++;
             if (win->age > 0xFFFD) {
                 win->age = 0xFFFE;
             }
+
             if (win->drawState == 2) {
                 s32 y;
                 s32 tp;
@@ -254,7 +263,9 @@ void DebugMenu_Run_8007D590(void) {
                         { win->x, y, win->w, 5 },
                         { win->x + win->w, win->h + y, -win->w, -6 },
                     };
+
                     cl = 0x7F2C;
+
                     for (k = 0; k < 2; k++) {
                         G4->len = 8;
                         G4->code = 0x3B;
@@ -281,6 +292,7 @@ void DebugMenu_Run_8007D590(void) {
                         ADDP(0xFFB);
                         D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
                     }
+
                     for (k = 3; k >= 0; k--) {
                         FT4->len = 9;
                         FT4->code = 0x2D;
@@ -292,6 +304,7 @@ void DebugMenu_Run_8007D590(void) {
                         FT4->y2 = rs[k].y + rs[k].h;
                         FT4->x3 = rs[k].x + rs[k].w;
                         FT4->y3 = rs[k].y + rs[k].h;
+
                         if (k < 2) {
                             FT4->u0 = 0xF0;
                             FT4->v0 = 0x88;
@@ -311,6 +324,7 @@ void DebugMenu_Run_8007D590(void) {
                             FT4->u3 = 0xF8;
                             FT4->v3 = 0x88;
                         }
+
                         ADDP(0xFFB);
                         FT4->tpage = tp;
                         FT4->clut = cl;
@@ -318,10 +332,12 @@ void DebugMenu_Run_8007D590(void) {
                     }
                 }
             }
+
             if (win->redraw == 0 && i != D_800BF022_debugFocusWindow && win->drawState == 0 &&
                 win->age >= 0x15) {
                 continue;
             }
+
             if (win->age < 0x15) {
                 s32 q;
                 s32 a;
@@ -340,14 +356,17 @@ void DebugMenu_Run_8007D590(void) {
                     D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
                 }
             }
+
             win->openSpeed = win->openSpeed * 9 / 10;
             if (win->openSpeed < 2) {
                 win->openSpeed = 2;
             }
+
             win->openH += win->openSpeed;
             if (win->h < win->openH) {
                 win->openH = win->h;
             }
+
             if (win->drawState != 0) {
                 r.x = win->x;
                 r.y = win->y + cy;
@@ -356,9 +375,11 @@ void DebugMenu_Run_8007D590(void) {
                 SetDrawMove(D_800EC410_game.prim, &r, win->x, win->y + dy);
                 ADDP(0xFFA);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+
                 for (j = 0; j < win->itemCount; j++) {
                     DebugText_SetPos_8008C4A0(win->x + win->textX,
                                   win->y + (win->textY + j * 10) * win->openH / win->h);
+
                     if (win->items[j].value == 0 && (win->items[j].flags & 0x8000)) {
                         DebugText_Printf_8008C7D0(D_800A6194_strFmtColour3SNl, win->items[j].name);
                     } else {
@@ -366,9 +387,11 @@ void DebugMenu_Run_8007D590(void) {
                     }
                 }
             }
+
             if (win->openH == win->h) {
                 win->drawState = 0;
             }
+
             {
             s32 q;
             s32 a;
@@ -393,9 +416,11 @@ void DebugMenu_Run_8007D590(void) {
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x14;
             }
             }
+
             if (win->redraw == 0 && (i != D_800BF022_debugFocusWindow || *(u16 *) &win->mode != 1)) {
                 continue;
             }
+
             r.x = win->x;
             r.y = win->cursorY + cy - 1;
             r.w = win->w;
@@ -410,9 +435,11 @@ void DebugMenu_Run_8007D590(void) {
             SetDrawMove(D_800EC410_game.prim, &r, win->cursorX - 0xC, win->cursorY + dy - 0xD);
             ADDP(0xFF0);
             D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+
             for (j = 0; j < win->itemCount; j++) {
                 it = &win->items[j];
                 DebugText_SetPos_8008C4A0(win->x + win->textX, win->y + win->textY + j * 10);
+
                 switch (it->flags) {
                 case 0xC005:
                 case 0xC008:
@@ -431,22 +458,27 @@ void DebugMenu_Run_8007D590(void) {
                     break;
                 }
             }
+
             if (win->drawState == 0) {
                 win->redraw = 0;
             }
+
             if (win->mode != 1) {
                 continue;
             }
+
             if (!(D_800E53E0_pad.held & 0xF000)) {
                 D_800BF024_debugRepeatTimer = 1;
             } else if (--D_800BF024_debugRepeatTimer == 0) {
                 u32 b;
                 Sound_PlaySE_800878D0(1);
+
                 if (!(D_800E53E0_pad.changed & D_800E53E0_pad.held)) {
                     D_800BF024_debugRepeatTimer = 3;
                 } else {
                     D_800BF024_debugRepeatTimer = 0x14;
                 }
+
                 b = D_800E53E0_pad.held;
                 if (b & 0x1000) {
                     do {
@@ -464,21 +496,27 @@ void DebugMenu_Run_8007D590(void) {
                 } else if (b & 0xA000) {
                     if (win->items[win->cursor].flags == 0xC005 || win->items[win->cursor].flags == 0xC008) {
                         st = win->items[win->cursor].step;
+
                         if (b & 8) {
                             st += st * 9;
                         }
+
                         step = st;
+
                         if (!(b & 0x2000)) {
                             step = -step;
                         }
+
                         v = step + DebugMenu_ReadValue_8007D178(win->items[win->cursor].value, win->items[win->cursor].type) / step * step;
                         if (v < win->items[win->cursor].min) {
                             v = win->items[win->cursor].max;
                         } else if (win->items[win->cursor].max < v) {
                             v = win->items[win->cursor].min;
                         }
+
                         DebugMenu_WriteValue_8007D1E8(win->items[win->cursor].value, v,
                                       win->items[win->cursor].type);
+
                         if (win->items[win->cursor].flags != 0xC008) {
                             if (win->items[win->cursor].cb(v) == 1) {
                                 win->redraw = 1;
@@ -487,16 +525,19 @@ void DebugMenu_Run_8007D590(void) {
                         }
                     }
                 }
+
                 if (win->linkedWindow != -1) {
                     D_800F5330_debugWindows[win->linkedWindow].redraw = 1;
                     D_800F5330_debugWindows[win->linkedWindow].shownValue = win->items[win->cursor].initValue;
                 }
             }
+
             {
             MATRIX m;
             SVECTOR sv;
             VECTOR vv;
             Hdr h;
+
             if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x8A0) {
                 switch (win->items[win->cursor].flags) {
                 case 0x8004:
@@ -511,6 +552,7 @@ void DebugMenu_Run_8007D590(void) {
                             win->redraw = 1;
                             win->drawState = 1;
                         }
+
                         if (!(D_800E53E0_pad.held & 0x80)) {
                             Sound_PlaySE_800878D0(2);
                         }
@@ -528,6 +570,7 @@ void DebugMenu_Run_8007D590(void) {
                         h.y = win->y - 4;
                         h.items = win->items[win->cursor].value;
                         n = DebugMenu_AddWindow_8007D338(&h);
+
                         if (win->items[win->cursor].flags == 0x8003) {
                             h.x = win->x + 4;
                             h.y = win->y + win->h + 8;
@@ -537,6 +580,7 @@ void DebugMenu_Run_8007D590(void) {
                             D_800F5330_debugWindows[D_800F5330_debugWindows[n].linkedWindow].shownValue =
                                 D_800F5330_debugWindows[n].items->initValue;
                         }
+
                         if (win->items[win->cursor].cb != 0) {
                             win->items[win->cursor].cb(0);
                         }
@@ -547,10 +591,12 @@ void DebugMenu_Run_8007D590(void) {
                     break;
                 }
             }
+
             if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 2) {
                 DebugMenu_WriteValue_8007D1E8(win->items[win->cursor].value, win->items[win->cursor].initValue,
                               win->items[win->cursor].type);
             }
+
             {
                 s32 t;
                 win->cursorX = win->x + win->textX - 0xE;
@@ -561,6 +607,7 @@ void DebugMenu_Run_8007D590(void) {
                 if (sv.vx > 0x200) {
                     sv.vx = 0x400 - t;
                 }
+
                 sv.vx = (sv.vx + 0xF00) % 0x1000;
                 sv.vy = ((win->frame * 3) << 12) / 360 % 0x1000;
                 sv.vz = 0;
@@ -573,6 +620,7 @@ void DebugMenu_Run_8007D590(void) {
                 Model_ProjectRigid_800161E0(D_800F4D10_itemModel2, &m, D_800E7DC0_projVerts);
                 Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10_itemModel2);
             }
+
             G4->len = 8;
             G4->code = 0x38;
             G4->x0 = win->cursorX + 0xA;
@@ -587,6 +635,7 @@ void DebugMenu_Run_8007D590(void) {
             if (c >= 0x100) {
                 c = 0x1FF - c;
             }
+
             d = c ^ 0xFF;
             q = (c << 16) | (d << 8);
             *(u32 *) &G4->r0 = q | 0x39000000;
@@ -597,6 +646,7 @@ void DebugMenu_Run_8007D590(void) {
             D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
             }
         }
+
         Ot_SkipEmptyRuns_8001F3C0(D_800EC410_game.db[D_800EC410_game.bufIdx].ot);
         DrawSync(0);
         VSync(0);
@@ -604,6 +654,7 @@ void DebugMenu_Run_8007D590(void) {
         PutDispEnv(&D_800EC410_game.db[idx].disp);
         DrawOTag(D_800EC410_game.ot + 0xFFF);
     }
+
     D_800BF020_debugWindowCount = 0;
     D_800BF022_debugFocusWindow = 0;
     D_800EC410_game.debugText = saved;

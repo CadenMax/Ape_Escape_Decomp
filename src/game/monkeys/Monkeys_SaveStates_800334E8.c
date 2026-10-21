@@ -15,6 +15,7 @@ void Monkeys_SaveStates_800334E8(void) {
 
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
+
         if (D_800AEC48_roomMonkeyCount == 0 || D_800B4DB4_noMonkeyData != 0) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
         } else if (D_800E55C0_monkeys[i].state == 4 && (D_800B4DC0_monkeyNodes[D_800E55C0_monkeys[i].nodeHistory[1]].flags & 0x400) && D_800E55C0_monkeys[i].action == 0x2B) {

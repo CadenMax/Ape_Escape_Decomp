@@ -38,9 +38,11 @@ s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
     *D_80138450_cdIndexReg = 1;
     *D_80138458_cdParamReg = 0x18; // with index 1 the parameter port is the interrupt-enable register
     *D_80138450_cdIndexReg = 0;
+
     for (i = 0; i < D_80138428_cdCmdTable[cmd].paramCount; i++) {
         *D_80138458_cdParamReg = D_80138460_cdParams[i];
     }
+
     *D_80138450_cdIndexReg = 0;
     st = 0;
     *D_80138454_cdCmdReg = D_80138428_cdCmdTable[cmd].command;
@@ -48,12 +50,15 @@ s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
     cnt = D_80138428_cdCmdTable[cmd].unk3;
     while (n < cnt) {
         *D_80138450_cdIndexReg = 1;
+
         for (;;) {
             t = *D_8013845C_cdIrqReg & 7;
             u = *D_8013845C_cdIrqReg & 7;
             st = t;
+
             if (t == u) break;
         }
+
         if (st != 0) {
             n += st;
             *D_80138450_cdIndexReg = 1;
@@ -61,19 +66,24 @@ s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
             wait4();
         }
     }
+
     // ret flag rather than returning inside `if (st == 5)`: the direct form is 4 instructions shorter
     ret = 0;
+
     if (st == 5) {
         ret = -1;
     }
+
     if (ret < 0) {
         *D_80138450_cdIndexReg = 1;
         *D_80138458_cdParamReg = 0x1F;
         return -1;
     }
+
     for (i = 0; i < D_80138428_cdCmdTable[cmd].responseCount; i++) {
         D_80138468_cdResponse[i] = *D_80138454_cdCmdReg; // read back, the command port is the response FIFO
     }
+
     *D_80138450_cdIndexReg = 1;
     *D_80138458_cdParamReg = 0x1F;
     return 0;

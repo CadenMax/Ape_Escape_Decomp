@@ -52,6 +52,7 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     if (D_8013C5F2_splitOffset > 0xC0) {
         D_8013C5F2_splitOffset = D_8013C5F0_splitSpeed;
     }
+
     s = (Sprt *)D_800EC410_game.prim;
     r = (Rect *)&D_800EC410_game.db[D_800EC410_game.bufIdx].disp;
     s->len = 4;

@@ -18,11 +18,14 @@ void Cd_ReadyCallback_800128C8(s32 status) {
         left = D_800E3950_cd.readLeft - 1;
         D_800E3950_cd.readPtr += 0x800;
         D_800E3950_cd.readLeft = left;
+
         if (left <= 0) {
             CdReadyCallback(0);
+
             if (D_800E3950_cd.readFlag != 0) {
                 *D_800E3950_cd.readFlag = mode;
             }
+
             D_800E3950_cd.state = 0x50000;
         }
     } else {

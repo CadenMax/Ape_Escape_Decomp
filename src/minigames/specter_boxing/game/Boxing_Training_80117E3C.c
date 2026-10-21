@@ -19,7 +19,9 @@ void Boxing_Training_80117E3C(void) {
     if (r >= 0) {
         D_80135E48_player1Boxer = r;
     }
+
     D_80146722_boxer1Id[0] = D_80135E48_player1Boxer;
+
     while (Boxing_RunGame_80116FCC(0x800) == -2) {
         Boxing_PlaySE_80112038(3);
     }

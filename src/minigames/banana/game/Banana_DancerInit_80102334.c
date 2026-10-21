@@ -77,6 +77,7 @@ static inline void setup_uv(Obj *o, s32 i) {
         setuv(&b[5], 0, 0x64, w, 0x1E);
         w = 0;
     }
+
     Banana_DancerUpdatePrims_80102798(o, i);
 }
 
@@ -93,6 +94,7 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
         Banana_LoadTimFile_80101B8C(D_8010009C_leftTimName, 0x140, 0x18C, 0x300, 0x1F4, 0);
         Banana_LoadTimFile_80101B8C(D_801000A8_rightTimName, 0x140, 0x1AA, 0x300, 0x1F5, 0);
     }
+
     Banana_DancerReset_801026C0(o);
     o->pos[0].x = x + 10;
     o->pos[0].y = y + 0x53;
@@ -106,10 +108,12 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
     o->pos[4].y = y + 0x28;
     o->pos[5].x = x + 0x23;
     o->pos[5].y = y + 0x28;
+
     for (i = 0; ; i++) {
         if (i >= 2) {
             return;
         }
+
         for (j = 0; j < 6; j++) {
             o->off[j].x = 0;
             o->off[j].y = 0;
@@ -123,6 +127,7 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
             p->b0 = 0x80;
             o->prims[i][j].tpage = 0x95;
         }
+
         setup_uv(o, i);
     }
 }

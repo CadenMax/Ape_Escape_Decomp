@@ -53,6 +53,7 @@ void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
             D_80142CE0_type57Debris[i].posY = D_80142CE0_type57Debris[i].posY + D_80142CE0_type57Debris[i].velY;
             D_80142CE0_type57Debris[i].posZ = D_80142CE0_type57Debris[i].posZ + D_80142CE0_type57Debris[i].velZ;
             D_80142CE0_type57Debris[i].velY = D_80142CE0_type57Debris[i].velY + 7;
+
             if (D_80142CE0_type57Debris[i].posY > D_80142CE0_type57Debris[i].floorY) {
                 D_80142CE0_type57Debris[i].posY = D_80142CE0_type57Debris[i].floorY;
                 D_80142CE0_type57Debris[i].velY = -(D_80142CE0_type57Debris[i].velY / 2);
@@ -60,6 +61,7 @@ void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
                 pos.vy = D_80142CE0_type57Debris[i].posY;
                 pos.vz = D_80142CE0_type57Debris[i].posZ;
             }
+
             D_80142CE0_type57Debris[i].rotX = (D_80142CE0_type57Debris[i].rotX + D_80142CE0_type57Debris[i].spinX) % 4096;
             D_80142CE0_type57Debris[i].rotY = (D_80142CE0_type57Debris[i].rotY + D_80142CE0_type57Debris[i].spinY) % 4096;
             D_80142CE0_type57Debris[i].rotZ = (D_80142CE0_type57Debris[i].rotZ + D_80142CE0_type57Debris[i].spinZ) % 4096;

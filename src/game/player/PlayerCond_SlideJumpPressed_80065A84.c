@@ -20,10 +20,12 @@ s32 PlayerCond_SlideJumpPressed_80065A84(void) {
         if (((D_800EC2A0_player.area >> 12) == 1) && ((D_800EC2A0_player.contact >> 28) == 0xA)) {
             return 1;
         }
+
         if (D_800EC2A0_player.surface >= 0) {
             lim = D_800AF040_surfaceGrip[D_800EC2A0_player.surface].slideJumpSlope;
             return (abs(D_800EC2A0_player.slopeZ) <= lim) && (abs(D_800EC2A0_player.slopeX) <= lim);
         }
     }
+
     return 0;
 }

@@ -31,10 +31,12 @@ void ZakoAI_Type1F_ReturnToStart_8013D764(Zako *self) {
         Obj_TurnToward_8005687C(self, (s16)(pt->point1X - self->posX), (s16)(pt->point1Z - self->posZ), 0, self->turnSpeed);
         self->state = 5;
     }
+
     ZakoAI_Type1F_Move_8013D738(self);
     frame = self->animFrame + 1;
     anim = (AnimFrame *)(self->anim * 4 + (u32)self->animTable);
     self->animFrame = frame;
+
     if (anim->end < frame) {
         self->animFrame = anim->start;
     }

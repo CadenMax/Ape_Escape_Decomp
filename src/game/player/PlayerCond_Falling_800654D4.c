@@ -9,8 +9,10 @@ s32 PlayerCond_Falling_800654D4(void) {
     s32 ret;
 
     ret = 0;
+
     if ((D_800EC2A0_player.posY + 0x40) < D_800EC2A0_player.groundY) {
         ret = (D_800EC2A0_player.moveY < 0x11) ^ 1;
     }
+
     return ret;
 }

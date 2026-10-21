@@ -78,6 +78,7 @@ void Snd_CtlDataEntry_80125798(u8 seq) {
         Snd_SetReverbDelay_80127E3C(p->data2);
         goto end;
     }
+
     for (i = 0; i < 0x18; i++) {
         e = &D_8016E370_sndVoices[i];
         if (e->note == 1 && e->midiCh == (p->status & 0xF) && e->isSE == 0 && e->seq == seq &&

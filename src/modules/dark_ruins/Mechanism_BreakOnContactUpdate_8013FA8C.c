@@ -55,15 +55,19 @@ s32 Mechanism_BreakOnContactUpdate_8013FA8C(Pair *g) {
         Pad_Vibrate_8001418C(0, 1, 3);
 
         a->flags |= 0x8000;
+
         if (a->model >= 0) {
             D_800B4E24_roomModels[a->model].areaMask = 0;
         }
+
         Effect_Break_8006AAC0(a, a->model, 1);
 
         b->flags |= 0x8000;
+
         if (b->model >= 0) {
             D_800B4E24_roomModels[b->model].areaMask = 0;
         }
+
         Effect_Break_8006AAC0(b, b->model, 1);
     }
 

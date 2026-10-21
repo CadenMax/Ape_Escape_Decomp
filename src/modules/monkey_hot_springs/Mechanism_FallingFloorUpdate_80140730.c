@@ -58,12 +58,14 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
             o->flags |= 0x8000;
             v = o->baseY;
             o->y = v;
+
             if (o->model >= 0) {
                 D_800B4E24_roomModels[o->model].posY = v;
                 D_800B4E24_roomModels[o->model].areaMask = 0;
             }
         } else {
             o->y += ctrl->unk6;
+
             if (o->model >= 0) {
                 D_800B4E24_roomModels[o->model].posY = o->y;
             }
@@ -78,11 +80,13 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
             o->flags &= 0x7FFF;
+
             if (o->model >= 0) {
                 D_800B4E24_roomModels[o->model].areaMask = 0xFFFF;
             }
         }
         break;
     }
+
     return 0;
 }

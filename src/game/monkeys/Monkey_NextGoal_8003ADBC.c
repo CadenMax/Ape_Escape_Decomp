@@ -36,7 +36,9 @@ void Monkey_NextGoal_8003ADBC(void) {
     if (D_800AEC39_monkeyGoalDebug != 0) {
         printf(D_800A4A44_strMonkeyGoal, D_800B4DC8_curMonkey->id, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }
+
     Monkey_ClearGoalField_80040810();
+
     if (D_800B4DC8_curMonkey->goalGroupCount != 0) {
         if (D_800B4DC8_curMonkey->groupGoalsTaken < D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup]) {
             D_800B4DC8_curMonkey->groupGoalsTaken = D_800B4DC8_curMonkey->groupGoalsTaken + 1;
@@ -45,23 +47,28 @@ void Monkey_NextGoal_8003ADBC(void) {
             D_800B4DC8_curMonkey->goalGroup = (D_800B4DC8_curMonkey->goalGroup + 1) % D_800B4DC8_curMonkey->goalGroupCount;
             D_800B4DC8_curMonkey->groupPickedMask = 0;
         }
+
         if (D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup] != 0) {
             rnd = Monkey_Rand_80032E50();
             n = D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup];
             mask = D_800B4DC8_curMonkey->groupPickedMask;
             rem = rnd % n;
             idx = rem;
+
             if ((mask >> rem) & 1) {
                 for (i = 0; i < n; i++) {
                     if (((mask >> i) & 1) == 0) {
                         break;
                     }
                 }
+
                 idx = i;
+
                 if (i == D_800B4DC8_curMonkey->groupGoalCount[D_800B4DC8_curMonkey->goalGroup]) {
                     idx = 0;
                 }
             }
+
             p = D_800B4DC8_curMonkey;
             temp = D_800B4DCC_monkeyRoutes->goalNodes[p->id][p->goalGroup][idx];
             p->groupPickedMask |= 1 << idx;
@@ -72,8 +79,10 @@ void Monkey_NextGoal_8003ADBC(void) {
     } else {
         D_800B4DC8_curMonkey->goalNode = (s32)Monkey_Rand_80032E50() % D_800B4DD8_monkeyNodeCount;
     }
+
     D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->goalNode].goalField[D_800B4DC8_curMonkey->nearSlot] = 1;
     D_800B4DC8_curMonkey->spreadCount = 1;
+
     if (D_800AEC39_monkeyGoalDebug != 0) {
         printf(D_800A4A68_strMonkeyGoalNode, D_800B4DC8_curMonkey->goalNode, D_800B4DC8_curMonkey->goalGroup);
     }

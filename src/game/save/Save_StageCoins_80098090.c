@@ -21,22 +21,27 @@ s32 Save_StageCoins_80098090(s32 level) {
     s32 count;
 
     tbl = (StageInfo *)0x80102400;
+
     if ((u32)(level - 0x18) < 6U) {
         start = Stage_FirstRoom_8009772C(0x18);
         total = tbl[0x18].roomCount;
+
         for (i = 0x19; i < 0x1E; i++) {
             total += tbl[i].roomCount;
         }
+
         count = 0;
     } else {
         start = Stage_FirstRoom_8009772C(level);
         total = tbl[level].roomCount;
         count = 0;
     }
+
     for (i = start; i < start + total; i++) {
         if (Save_RoomCoinTaken_800849D4(i) != 0) {
             count++;
         }
     }
+
     return count;
 }

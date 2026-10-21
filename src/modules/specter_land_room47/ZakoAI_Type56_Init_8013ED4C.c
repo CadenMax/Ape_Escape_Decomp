@@ -37,6 +37,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     ZakoAI_Type56_PlaceUpperCollider_8013EC24(actor);
     Collision_Set_80071EA4(4, &D_80140D00_upperCollider, actor);
     Target_Add_8007CDE8(&D_80140D38_upperTarget);
+
     if (actor->pathLen != 0) {
         Zako_FacePathPoint_8005868C(actor, 1);
     }

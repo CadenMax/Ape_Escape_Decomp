@@ -25,16 +25,20 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
             if (state >= 5) {
                 return 0;
             }
+
             if (state >= 0) {
                 if (D_800EC2A0_player.posX < -0xEFF) {
                     return 0;
                 }
+
                 if (D_800EC2A0_player.posY >= -0x5DC) {
                     return 0;
                 }
+
                 if (D_800EC2A0_player.posZ < -0x13FF) {
                     return 0;
                 }
+
                 self->state = 4;
                 self->unk6 = 0;
                 Sound_SetBGMVolume_80086488(2, 0x28);
@@ -45,9 +49,11 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
             if (Cutscene_IsActive_8009B880() != 0) {
                 return 0;
             }
+
             self->state = 5;
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }
+
     return 0;
 }

@@ -36,9 +36,11 @@ s32 Mechanism_SlideXInit_8013F330(Cmd *g) {
         x = obj->x + (g->scale * g->limit);
         idx = obj->model;
         obj->x = x;
+
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].posX = x;
         }
     }
+
     return 0;
 }

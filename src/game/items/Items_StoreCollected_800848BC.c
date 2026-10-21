@@ -29,12 +29,16 @@ void Items_StoreCollected_800848BC(void) {
         printf(D_800A6240_strItemSightOverflow);
         idx = 0;
     }
+
     bits = 0;
+
     for (i = 0x1F; i >= 0; i--) {
         bits <<= 1;
+
         if ((D_800BF060_items[i].type == 0) || (D_800BF398_itemFromRoom[i] == 0)) {
             bits |= 1;
         }
     }
+
     D_800BF378_itemsCollected[idx] = bits;
 }

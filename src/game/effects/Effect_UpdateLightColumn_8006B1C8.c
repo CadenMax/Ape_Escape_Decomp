@@ -34,6 +34,7 @@ void Effect_UpdateLightColumn_8006B1C8(void) {
             pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0x54], 1, 0, 0);
         }
+
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.x = D_800BAE28_lightColumn.vec.x + ((D_800AE9D0_rand1 >> 8) - 128);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

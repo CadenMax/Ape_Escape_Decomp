@@ -12,8 +12,10 @@ void Player_UpdateWarpOut_80068B7C(void) {
     D_800EC2A0_player.moveY = 0;
     D_800EC2A0_player.moveX = 0;
     Player_DrawWarp_80068A50();
+
     if (D_800EC2A0_player.flyWarpTimer < 0x10) {
         Player_WarpOutEffects_8006CC88();
     }
+
     D_800EC2A0_player.flyWarpTimer++;
 }

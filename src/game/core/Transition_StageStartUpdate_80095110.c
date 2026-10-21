@@ -26,6 +26,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
     case 0:
         flyT = D_800EC2A0_player.flyWarpTimer - 1;
         D_800EC2A0_player.flyWarpTimer = flyT;
+
         if ((s16) flyT <= 0) {
             D_800B38A4_stageStartState = 3;
         }
@@ -38,8 +39,10 @@ s32 Transition_StageStartUpdate_80095110(void) {
                 Player_SetMode_8007B3D4(0);
                 Player_SetMode_8007B3D4(0xB);
             }
+
             D_800EC2A0_player.flyWarpTimer = fly;
         }
+
         // fallthrough
     case 1:
         timer = (s16) D_800B38A6_stageStartTimer;
@@ -52,19 +55,23 @@ s32 Transition_StageStartUpdate_80095110(void) {
             Sound_PlaySE_800878D0(6);
             Countdown_SetDigit_80098410((s16) ((s16) D_800B38A6_stageStartTimer / 30) + 1);
         }
+
         D_800B38A6_stageStartTimer = D_800B38A6_stageStartTimer - 1;
         break;
     case 3:
         StageClock_Start_8005DD48();
         Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
         Player_SetMode_8007B3D4(0);
+
         if (Room_EntryShowsHud_80097700() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);
             Hud_ShowMonkeyPanel_80095324(0);
             Hud_ShowCookies_8005E45C(0);
         }
+
         D_800B38A4_stageStartState = 4;
         break;
     }
+
     return 0;
 }

@@ -22,10 +22,12 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
     if ((z->contact >> 0x1C) != 0xB) {
         return 0;
     }
+
     shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
     Zako_TakeDamage_800525C0(z, shape);
     Zako_SpawnHitEffect_800573C0(z, (s16) (shape->x - z->posX), (s16) (z->posY - shape->y), (s16) (shape->z - z->posZ));
     Obj_PlaySE_80055424(z, 0x60);
+
     if (z->life != 0) {
         z->hitFlash = 0x14;
         z->state = 5;
@@ -35,5 +37,6 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
         ZakoAI_Type36_Wreck_8013F984(z);
         ZakoAI_Type36_WreckEffect_8013F9D4(z);
     }
+
     return 1;
 }

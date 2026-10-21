@@ -58,5 +58,6 @@ void Pad_DebugGraph_8005ECCC(void) {
         { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
         p++;
     }
+
     D_800EC410_game.prim = p;
 }

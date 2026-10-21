@@ -63,25 +63,32 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         ZakoAI_Type09_Init_8013DD5C(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->anim == 2) {
         z->turnSpeed = 0x2D;
     } else {
         z->turnSpeed = 0x16;
     }
+
     ZakoAI_Type09_MouthPuff_8013D7AC(z, z->attach0);
+
     switch (z->state) {
     case 1:
         if (z->loopSE == -1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70B3, 0x1000, &z->posX);
         }
+
         if (Zako_IsSpikeInBoxXZ_80057084(z, z->areaRadius) != 0) {
             z->state = 2;
             z->anim = 5;
             z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+
             if (z->loopSE != -1) {
                 Sound_FreeLoopSlot_800881F8(z->loopSE);
             }
+
             z->loopSE = -1;
             Obj_PlaySE_80055424(z, 0xB4);
         }
@@ -98,18 +105,21 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         ZakoAI_Type09_FootstepShake_8013DD04(z, 0x10, 0x38);
         Zako_ChasePlayer_80055C20(z, 5);
         Obj_ApplyVelocity_80055510(z);
+
         if (ZakoAI_Type09_CheckAttack_8013DA9C(z) == 0 && ZakoAI_Type09_CheckHit_8013D100(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (Zako_IsSpikeInBoxXZ_80057084(z, 0x600) != 0) {
                 z->state = 18;
                 z->anim = 15;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
             }
+
             ZakoAI_Type09_CheckReturnHome_8013D578(z);
         }
         break;
     case 18:
         Zako_ChasePlayer_80055C20(z, 5);
         Obj_ApplyVelocity_80055510(z);
+
         if (ZakoAI_Type09_CheckAttack_8013DA9C(z) == 0 && ZakoAI_Type09_CheckHit_8013D100(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 4;
             z->anim = 2;
@@ -126,6 +136,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         break;
     case 5:
         Zako_TurnToPlayer_8005698C(z);
+
         if (ZakoAI_Type09_CheckHit_8013D100(z) == 0) {
             if (z->anim != 3) {
                 ZakoAI_Type09_FinishOrRewindToAnim_8013D9EC(z, 3);
@@ -134,15 +145,18 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
                 if (frame == 20 || frame == 33) {
                     Obj_PlaySE_80055424(z, 0x6D);
                 }
+
                 if (frame == 24 || frame == 37) {
                     Zako_AddHitSphereNear_80058240(z, 200, z->posX + ((z->dir.vx * 125) >> 10), z->posY - z->height / 2,
                                   z->posZ + ((z->dir.vz * 125) >> 10), z->attack, z->collFlags);
                 }
+
                 if ((frame == 25 || frame == 38) && (z->contact >> 28) == 6 && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     Effect_SpawnChunks_80070310(D_800B4E48_playerBodyPoint, D_80141158_type09HitChunks);
                     Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
                     Effect_SpawnRings_800702E4(D_800B4E48_playerBodyPoint, D_800B1CB4_ringTemplates, 1, 0, &z->dir);
                 }
+
                 if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
                     z->state = 14;
                     z->anim = 1;
@@ -163,6 +177,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             z->anim = 7;
             z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         }
+
         ZakoAI_Type09_Knockback_8013DB2C(z);
         break;
     case 7:
@@ -170,6 +185,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         break;
     case 8:
         ZakoAI_Type09_Skid_8013D4B8(z);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->radius = 0x118;
             z->state = 9;
@@ -194,6 +210,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     case 11:
         if (z->anim == 0) {
             ZakoAI_Type09_FootstepShake_8013DD04(z, 0x10, 0x38);
+
             if (ZakoAI_Type09_PlayerOutOfRange_8013D520(z) == 0) {
                 z->state = 18;
                 z->anim = 15;
@@ -204,15 +221,19 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         } else {
             Zako_WalkToXZ_80055AC0(z, z->homeX, z->homeZ, 0x1E);
         }
+
         Obj_ApplyVelocity_80055510(z);
+
         if (Math_InSquareXZ_80056E9C(z->homeX - z->posX, z->homeZ - z->posZ, 200) != 0) {
             z->state = 20;
         }
+
         ZakoAI_Type09_CheckHit_8013D100(z);
         break;
     case 20:
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type09_CheckHit_8013D100(z);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (ZakoAI_Type09_PlayerOutOfRange_8013D520(z) != 0) {
                 z->state = 19;
@@ -260,12 +281,15 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type09_SelectModel_8013D904(z);
+
     if (z->anim == 12 || z->anim == 8) {
         phase = D_800EC410_game.frame & 3;
         v.x = z->posX + z->dir.vx / 16;
         v.y = z->posY - 0x1B8;
         v.z = z->posZ + z->dir.vz / 16;
+
         if (phase == 0) {
             Effect_SpawnFrom_8006974C(200, &v, D_80141150_type09HeadStarEffect, 0);
         } else if (phase == 2) {

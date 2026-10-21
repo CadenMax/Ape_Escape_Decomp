@@ -19,6 +19,7 @@ void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg
     p->seed = (r >> 4) & 0xFF0;
     p->unk20 = arg3;
     p->unk21 = arg4;
+
     if (arg2 == 0) {
         p->unkC.vx = 0;
         p->unkC.vy = 0;
@@ -34,6 +35,7 @@ void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg
         D_800AE9D0_rand1 = r;
         p->unkC.vz = ((r >> 8) & 0x1F) - 0x10;
     }
+
     p->unk14 = p->unkC;
     D_80140CF8_nextZap = (D_80140CF8_nextZap + 1) % 16;
 }

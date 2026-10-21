@@ -29,11 +29,13 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
         if (p->state == 0) {
             continue;
         }
+
         switch (p->state) {
         case 1:
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
+
             if (p->y < -0x4200) {
                 p->state = 2;
                 p->vy = 0;
@@ -54,9 +56,11 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
             t += 7;
             p->vy = t;
             p->z += p->vz;
+
             if (t >= 0x80) {
                 p->vy = 0x80;
             }
+
             if (p->y >= -0x3000) {
                 p->y = -0x3020;
                 p->state = 3;
@@ -65,24 +69,29 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
+
             SpecterLand_Room56Boss_AddHitSphereNoAttack_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         case 3:
             if (--p->timer == 0) {
                 p->state = 0;
+
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) && D_80144BE8_bossCtl.itemDropped == 0) {
                     D_80144BE8_bossCtl.itemDropped = 1;
                     SpecterLand_Room56Boss_DropItem_8013DA54(&p->x);
                 }
             }
+
             Effect_SpawnFrom_8006974C(0xCB, &p->x, D_80143F00_effectScripts, 0);
             Effect_SpawnFrom_8006974C(0xCC, &p->x, D_80143F00_effectScripts, 0);
             SpecterLand_Room56Boss_AddHitSphereNoAttack_8013D450(p, D_80144460_bossParts, 0x80, 0x200);
             break;
         }
+
         if (p->state != 3) {
             Effect_DrawTexturedSphere_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) + 0x40, 5, 0x404040);
             Effect_DrawTexturedSphere_8006E614(&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
+
             if (p->y >= -0x39FF) {
                 p->y += 0x60;
                 Effect_SpawnFrom_8006974C(0xCB, &p->x, D_80143F00_effectScripts, 0);

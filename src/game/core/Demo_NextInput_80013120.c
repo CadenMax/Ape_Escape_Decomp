@@ -36,12 +36,14 @@ s32 Demo_NextInput_80013120(void) {
         D_800A8B34_demoInputIdx = 0;
         return 0x22;
     }
+
     if (D_800A8B30_demoInput[n].buttons == 0) {
 end:
         D_800A8B38_demoPlaying = 0;
         D_800A8B34_demoInputIdx = 0;
         return 0x20;
     }
+
     *p = D_800A8B30_demoInput[n].stick;
     *(u16 *)&pad->btn[0] = D_800A8B30_demoInput[n].buttons;
     b = D_800A8B30_demoInput[n].buttons;
@@ -50,10 +52,12 @@ end:
     D_800E53E0_pad.held = nb;
     D_800E53E0_pad.rightGesture[idx] = 0;
     D_800E53E0_pad.head = idx;
+
     if (n >= 0xE0F) {
         // shares the end-of-demo block above; a copy here does not merge. Needed for the byte match
         goto end;
     }
+
     D_800A8B34_demoInputIdx = n + 1;
     return 0;
 }

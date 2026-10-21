@@ -12,6 +12,7 @@ s32 Sound_StopLoop_800881A8(s16 sound, s32 handle) {
     if (handle < 0) {
         return 0;
     }
+
     val = handle;
     Snd_StopSE_800A337C(val);
     Sound_ReleaseLoopSlot_800882E4(sound, val);

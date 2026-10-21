@@ -53,29 +53,36 @@ void Countdown_Draw_800984C8(void) {
     s32 y;
 
     flag = 0;
+
     if (D_800B2972_coinRiseTimer != 0) {
         flag = 1;
     } else if (Stage_IsTimed_80097758() == 0) {
         return;
     }
+
     if (D_800E0880_countdown.state == 0) {
         return;
     }
+
     if (--D_800E0880_countdown.timer == 0) {
         if (D_800E0880_countdown.state == 5) {
             D_800E0880_countdown.state = 0;
             return;
         }
+
         D_800E0880_countdown.state = 5;
         D_800E0880_countdown.timer = 8;
         D_800E0880_countdown.extraSize = 0xFF;
     }
+
     n = 4;
     sz = D_800E0880_countdown.extraSize;
     p = D_800EC410_game.prim;
     ot = (OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     do {
         f = &D_800E0880_countdown;
+
         if (D_800E0880_countdown.state == 5) {
             w = (0xFF - sz) * 2 + 0x100;
             col = f->timer * 8 + 0x40;
@@ -83,6 +90,7 @@ void Countdown_Draw_800984C8(void) {
             h = (f->timer >> 1) + 1;
         } else {
             col = 0x80 - f->timer * 8;
+
             if (!flag) {
                 w = f->w + sz;
                 h = f->h + sz;
@@ -91,9 +99,11 @@ void Countdown_Draw_800984C8(void) {
                 h = ((f->h * 3) >> 1) + sz;
             }
         }
+
         if (flag) {
             col = 0xC4;
         }
+
         p->len = 9;
         p->rgbc = (col << 16) | (col << 8) | col | 0x2E000000;
         x = 0xC0 - w / 2;
@@ -110,10 +120,12 @@ void Countdown_Draw_800984C8(void) {
         p->addr = ot->addr;
         ot->addr = (u32)p;
         p++;
+
         if (sz == 0) {
             break;
         }
     } while (--n > 0);
+
     D_800EC410_game.prim = p;
     D_800E0880_countdown.extraSize >>= 1;
 }

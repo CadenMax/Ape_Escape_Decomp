@@ -28,24 +28,31 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, Struct6 *box, VECTOR *pos, s32 
     orients = D_800A4ED0_diagonalOrients;
     p = (u8 *)&orients;
     *height = 0;
+
     if (pos->vx < -box->sizeX) {
         return 0;
     }
+
     if (pos->vx > box->sizeX) {
         return 0;
     }
+
     if (pos->vz < -box->sizeZ) {
         return 0;
     }
+
     if (pos->vz > box->sizeZ) {
         return 0;
     }
+
     origin.vz = 0;
     origin.vy = 0;
     origin.vx = 0;
+
     if (Collision_DiagonalDistance_80077518(shape | *(s32 *)(p + ((shape - 0x26) << 2)), pos, &origin, foot) > 0) {
         return 0;
     }
+
     D_800AF3CC_groundSlopeX = 0;
     D_800AF3D0_groundSlopeZ = 0;
     *height = box->sizeY;

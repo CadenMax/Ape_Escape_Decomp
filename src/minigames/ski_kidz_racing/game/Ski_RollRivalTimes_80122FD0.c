@@ -38,6 +38,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
     } else {
         tbl = D_80139A94_rivalTypes[D_8014043A_course];
     }
+
     for (i = 0; i < 5; i++) {
         if (i == D_80140380_player1Char) {
             D_80179BB8_racerTimes[i].a = 0x3E8;
@@ -64,13 +65,16 @@ void Ski_RollRivalTimes_80122FD0(void) {
                 } while ((u16)q->b >= 0x640);
             }
         }
+
         if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], &D_80179BB8_racerTimes[i]) > 0) {
             D_80179D68_fastestLapTimes[D_8014043A_course] = D_80179BB8_racerTimes[i];
             D_801404D8_fastestLapHolders[D_8014043A_course] = i;
         }
+
         D_80179D38_rankOrder[i] = i;
         D_80179C48_timeFlash[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         for (j = i + 1; j < 5; j++) {
             ip = &D_80179D38_rankOrder[i];
@@ -82,6 +86,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
             }
         }
     }
+
     for (i = 0; i < 5; i++) {
         D_80179D58_gridOrder[i] = D_80179D38_rankOrder[i];
     }

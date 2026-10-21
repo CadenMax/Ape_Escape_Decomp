@@ -11,10 +11,12 @@ s32 PlayerCond_ContactSurface3B_800659E0(void) {
     u32 sub;
 
     ret = 0;
+
     if (((u32) D_800EC2F0_playerContact >> 0x1C) == 0xA) {
         sub = D_800EC2F0_playerContact & 0xFF;
         sub = sub ^ 0x3B;
         ret = sub < 1;
     }
+
     return ret;
 }

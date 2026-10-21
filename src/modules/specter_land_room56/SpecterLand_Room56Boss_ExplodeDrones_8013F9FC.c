@@ -18,11 +18,14 @@ void SpecterLand_Room56Boss_ExplodeDrones_8013F9FC(void) {
     do {
         Effect_Spawn_80069918(0x102, &p->base);
         Effect_SpawnGlow_8006EDD8(&p->base, 0, 0x200, 0);
+
         for (j = 0; j < 0xC; j++) {
             Effect_SpawnFrom_8006974C(0xCD, &p->base, D_80143F00_effectScripts, 0);
         }
+
         i++;
         p++;
     } while (i < 2);
+
     Sound_PlaySE_800878D0(0xBA);
 }

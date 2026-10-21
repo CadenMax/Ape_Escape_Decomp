@@ -30,15 +30,18 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
+
     for (i = 0; i < 5; i++) {
         if (D_8013FD30_powerUps[i].kind) {
             s32 x = D_8013FD30_powerUps[i].x + (D_8013FD30_powerUps[i].vx >> 9);
             s32 y = D_8013FD30_powerUps[i].y + (D_8013FD30_powerUps[i].vy >> 9);
             s32 f;
+
             if (x < -0x600 || x > 0x600 || y > 0x500 || y < -0x500) {
                 D_8013FD30_powerUps[i].kind = 0;
                 continue;
             }
+
             sp[4].vx = x - 0x80;
             sp[4].vy = y - 0x80;
             sp[4].vz = 0xA40;
@@ -53,6 +56,7 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             if (f >= 7) {
                 f = 0;
             }
+
             p->uv = (f << 5) | 0x4000;
             p->wh = 0x200020;
             p->clut = 0x3A5F;
@@ -61,5 +65,6 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             p++;
         }
     }
+
     D_800EC410_game.prim = p;
 }

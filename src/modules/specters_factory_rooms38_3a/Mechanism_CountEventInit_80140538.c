@@ -31,5 +31,6 @@ s32 Mechanism_CountEventInit_80140538(Entity *e) {
     } else {
         e->state = 0;
     }
+
     return 0;
 }

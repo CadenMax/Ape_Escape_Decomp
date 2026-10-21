@@ -9,6 +9,7 @@ void ZakoAI_Type24_ArmTimer_80141A38(Zako *z) {
     u16 rnd;
 
     z->state = 2;
+
     if (D_80145D20_type1EPhase == 2) {
         rnd = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = rnd;

@@ -19,6 +19,7 @@ extern void Player_Damage_8005E720(s32);
 void PlayerAct_Land_800667D0(void) {
     if (D_800EC2A0_player.state == 0x45) {
         Player_GroundImpact_8006BFE4();
+
         if ((s16)D_800EC2A0_player.fallFrames >= 6) {
             Player_Damage_8005E720(1);
             Pad_Vibrate_8001418C(1, 0xF0, 8);
@@ -43,5 +44,6 @@ void PlayerAct_Land_800667D0(void) {
     } else {
         Sound_PlaySE_800878D0(0x12);
     }
+
     D_800EC2A0_player.flags |= 0x04000000;
 }

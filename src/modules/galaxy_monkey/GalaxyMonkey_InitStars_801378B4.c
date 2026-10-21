@@ -9,6 +9,7 @@ void GalaxyMonkey_InitStars_801378B4(void)
 {
     int i;
     D_8013FCB8_stars = Mem_Smalloc_8008C17C(0x300);
+
     for (i = 0; i < 64; i++) {
         unsigned int base = (unsigned int)D_8013FCB8_stars;
         unsigned short *particle = (unsigned short *)(i * 12 + base);

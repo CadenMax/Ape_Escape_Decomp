@@ -42,10 +42,12 @@ void Snd_UpdateVoices_8012E654(void) {
 
     p = D_8017EBB8_sndSeqs;
     c = &D_801806C0_sndCtl;
+
     for (i = 0; i < 0x18; i++) {
         if (D_8017DB30_sndVoices[i].active != 1) {
             continue;
         }
+
         p += D_8017DB30_sndVoices[i].seq;
         if (D_8017DB30_sndVoices[i].vibOn == 1 || D_8017DB30_sndVoices[i].portaOn == 1 || p->pitchScaleOn == 1) {
             fine = D_8017DB30_sndVoices[i].fine;
@@ -53,12 +55,14 @@ void Snd_UpdateVoices_8012E654(void) {
             root = D_8017DB30_sndVoices[i].root;
             bend = D_8017DB30_sndVoices[i].bend;
             bendRange = D_8017DB30_sndVoices[i].bendRange;
+
             if (D_8017DB30_sndVoices[i].vibOn == 1 || D_8017DB30_sndVoices[i].portaOn == 1) {
                 if (root <= note) {
                     root = 0x78 - (note - root);
                 } else {
                     root = root - note + 0x78;
                 }
+
                 if (D_8017DB30_sndVoices[i].vibOn != 0) {
                     if (c->rate == 0x3C) {
                         if (D_8017DB30_sndVoices[i].vibRate & 0xF000) {
@@ -70,11 +74,14 @@ void Snd_UpdateVoices_8012E654(void) {
                     } else {
                         D_8017DB30_sndVoices[i].vibPhase += D_8017DB30_sndVoices[i].vibRate & 0xFFF;
                     }
+
                     if (D_8017DB30_sndVoices[i].vibPhase >= 0xF0) {
                         D_8017DB30_sndVoices[i].vibPhase = (D_8017DB30_sndVoices[i].vibRate & 0xFFF) >> 1;
                     }
+
                     note = D_8017DB30_sndVoices[i].pitchNote;
                     t = D_8017EBA8_sndVibWaveData[D_8017EBA4_sndVibWaveIndex[D_8017DB30_sndVoices[i].vibWave + 1] + (D_8017DB30_sndVoices[i].vibPhase >> 2)];
+
                     if (D_8017DB30_sndVoices[i].noteKind == 0) {
                         if (D_8017DB30_sndVoices[i].bend >= 0x40) {
                             q = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 64; note += q; fa = (D_8017DB30_sndVoices[i].bend - 0x40) * D_8017DB30_sndVoices[i].bendRange / 4; fb = q << 4;
@@ -84,37 +91,47 @@ w = (0x40 - D_8017DB30_sndVoices[i].bend) * D_8017DB30_sndVoices[i].bendRange / 
 fine += fa - fb;
                         bendRange = 1;
                     }
+
                     bend = (t * D_8017DB30_sndVoices[i].vibDepth) / 255 - (((D_8017DB30_sndVoices[i].vibDepth + 1) >> 1) - 0x40);
                 }
+
                 if (D_8017DB30_sndVoices[i].portaOn != 0 && D_8017DB30_sndVoices[i].portaLeft != 0) {
                     D_8017DB30_sndVoices[i].portaLeft--;
+
                     if (D_8017DB30_sndVoices[i].portaAmount & 0x80) {
 note = D_8017DB30_sndVoices[i].pitchNote - ((D_8017DB30_sndVoices[i].portaLen - D_8017DB30_sndVoices[i].portaLeft) * (0x100 - D_8017DB30_sndVoices[i].portaAmount) / 10) / D_8017DB30_sndVoices[i].portaLen; fine -= ((D_8017DB30_sndVoices[i].portaLen - D_8017DB30_sndVoices[i].portaLeft) * (u8)-(u8)D_8017DB30_sndVoices[i].portaAmount * 192) / (D_8017DB30_sndVoices[i].portaLen * 120) % 16;
                     } else {
 note = D_8017DB30_sndVoices[i].pitchNote + ((D_8017DB30_sndVoices[i].portaLen - D_8017DB30_sndVoices[i].portaLeft) * D_8017DB30_sndVoices[i].portaAmount / 10) / D_8017DB30_sndVoices[i].portaLen; fine += ((D_8017DB30_sndVoices[i].portaLen - D_8017DB30_sndVoices[i].portaLeft) * D_8017DB30_sndVoices[i].portaAmount * 192) / (D_8017DB30_sndVoices[i].portaLen * 120) % 16;
                     }
+
                     if (note < 0xD) {
                         note = 0xC;
                     }
+
                     if (note > 0xF2) {
                         note = 0xF3;
                     }
+
                     p->portaNote = note;
+
                     if (D_8017DB30_sndVoices[i].portaLeft == 0) {
                         D_8017DB30_sndVoices[i].pitchNote = note;
                         D_8017DB30_sndVoices[i].portaOn = 0;
                     }
                 }
             }
+
             if (D_8017DB30_sndVoices[i].useScale == 1 || p->pitchScaleOn == 1) {
                 scale = p->pitchScale;
             } else {
                 scale = 0x1000;
             }
+
             res = ((u16)Snd_CalcPitch_8012FD68(root, note, fine, bend, bendRange) * scale) >> 12;
             tp = D_8017EBB4_spuRegs->voice + i;
             tp->pitch = res;
         }
+
         if (D_8017DB30_sndVoices[i].volSlideOn == 1 || D_8017DB30_sndVoices[i].panSlideOn == 1 || p->volScaleOn == 1) {
             if (D_8017DB30_sndVoices[i].volSlideOn != 0) {
                 if (D_8017DB30_sndVoices[i].volSlideTarget == D_8017DB30_sndVoices[i].volSlideFrom) {
@@ -127,6 +144,7 @@ note = D_8017DB30_sndVoices[i].pitchNote + ((D_8017DB30_sndVoices[i].portaLen - 
                     D_8017DB30_sndVoices[i].volSlideOn = 0;
                 }
             }
+
             if (D_8017DB30_sndVoices[i].panSlideOn != 0) {
                 if (D_8017DB30_sndVoices[i].panSlideTarget == D_8017DB30_sndVoices[i].panSlideFrom) {
                     D_8017DB30_sndVoices[i].panSlideOn = 0;
@@ -138,23 +156,29 @@ note = D_8017DB30_sndVoices[i].pitchNote + ((D_8017DB30_sndVoices[i].portaLen - 
                         D_8017DB30_sndVoices[i].pan = D_8017DB30_sndVoices[i].panSlideTarget;
                         D_8017DB30_sndVoices[i].panSlideOn = 0;
                     }
+
                     D_8017DB30_sndVoices[i].panL = D_8013FF00_panTable[D_8017DB30_sndVoices[i].pan >> 2][0];
                     D_8017DB30_sndVoices[i].panR = D_8013FF00_panTable[D_8017DB30_sndVoices[i].pan >> 2][1];
                 }
             }
+
             l = Snd_VoiceSpuVolume_80132224(i, 0);
             r = Snd_VoiceSpuVolume_80132224(i, 1);
+
             if (D_8017DB30_sndVoices[i].useScale == 1 || p->volScaleOn == 1) {
                 l = Snd_ApplyVolScale_801329A8(l, p->volScaleL);
                 r = Snd_ApplyVolScale_801329A8(r, p->volScaleR);
             }
+
             if (c->mono != 0) {
                 l = r = Snd_MaxVolume_80132920(l, r);
             }
+
             tq = D_8017EBB4_spuRegs->voice + i;
             tq->volL = l;
             tq->volR = r;
         }
+
         p -= D_8017DB30_sndVoices[i].seq;
     }
 }

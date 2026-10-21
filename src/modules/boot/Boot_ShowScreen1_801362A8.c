@@ -56,16 +56,19 @@ s32 Boot_ShowScreen1_801362A8(void) {
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
+
         if (loading != 0) {
             if (Load_Poll_800116C0() < 0) {
                 loading = 0;
             }
         }
+
         if (D_800E3950_cd.listIdx != 0) {
             if (timer < 0) {
                 timer = 0;
             }
         }
+
         if (timer >= 0) {
             timer++;
             if (timer >= 0xD3) {
@@ -74,9 +77,11 @@ s32 Boot_ShowScreen1_801362A8(void) {
                 }
             }
         }
+
         Cd_Manage_800125B8();
         DrawSync(0);
         VSync(0);
     }
+
     return 0;
 }

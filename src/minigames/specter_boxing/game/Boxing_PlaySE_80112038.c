@@ -13,5 +13,6 @@ s16 Boxing_PlaySE_80112038(s16 idx) {
             return Snd_PlaySE_80128DFC(D_80135DC6_seBank, (s8)(v >> 8), v & 0xFF);
         }
     }
+
     return -1;
 }

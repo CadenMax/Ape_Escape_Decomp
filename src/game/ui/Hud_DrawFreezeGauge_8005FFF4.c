@@ -45,12 +45,14 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     v = (t * 42) / 60;
     l = (Line3 *)D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
+
     if (v > 96) {
         v = 96;
         col = 0xFFFF;
     } else {
         col = 0xFF;
     }
+
     x = v + 0xA0;
     p0 = x | 0x340000;
     l->color = col | 0x808080;

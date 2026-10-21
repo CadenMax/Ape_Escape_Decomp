@@ -24,6 +24,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
     s16 camId;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
+
     switch (self->state) {
     case 0:
         counter = D_800EC410_game.mechanisms + self->watchEntry;
@@ -50,5 +51,6 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
         }
         break;
     }
+
     return 0;
 }

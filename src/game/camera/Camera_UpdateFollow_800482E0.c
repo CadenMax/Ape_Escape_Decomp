@@ -18,18 +18,22 @@ void Camera_UpdateFollow_800482E0(s32 cam) {
         Camera_FollowBoat_8004B61C();
         return;
     }
+
     if (D_800EC410_game.playerMode == 1) {
         Camera_CallVehicleHook_8004B5B0(1, cam);
         return;
     }
+
     if (RCCar_UseAimCamera_8004A998() != 0) {
         Camera_FollowAimRCCar_8004AA78(cam);
         return;
     }
+
     if (Camera_IsSpecterLandRide_8004A960() != 0) {
         func_8013D000(cam);
         return;
     }
+
     if ((Boss_CameraFollow_8005AC48(cam) == 0) && (D_800E69C8_camRadarView != 1)) {
         Camera_FollowStep_80049614(cam, 0);
     }

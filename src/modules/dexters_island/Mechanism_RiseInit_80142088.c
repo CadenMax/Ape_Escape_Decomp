@@ -44,7 +44,9 @@ s32 Mechanism_RiseInit_80142088(Actor *self) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
+
         obj->flags |= 0x8000;
     }
+
     return 0;
 }

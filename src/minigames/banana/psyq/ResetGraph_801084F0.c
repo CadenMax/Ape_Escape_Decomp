@@ -52,8 +52,10 @@ s32 ResetGraph_801084F0(s32 mode) {
         LibGpu_memset_8010B4D4(D_80116448_gpuEnv.disp, -1, 0x14);
         return D_80116448_gpuEnv.version;
     }
+
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_801002EC_resetGraphFmt, mode);
     }
+
     return D_80116440_gpuJtbPtr->reset(1);
 }

@@ -24,22 +24,26 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
     obj->flags = (obj->flags & 0xFFF0) | 1;
     e->unk6 = 0;
     e->state = e->unk14;
+
     if (e->unk8 == 0) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     if (e->unk14 == 1) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
+
         obj->flags = (obj->flags & 0xFFF0) | 2;
         idx = e->unkA;
         e->unkE = obj->x;
         e->unk10 = obj->y;
         e->unk12 = obj->z;
+
         while (idx >= 0) {
             n = &D_800F4410_gameHi.mechanisms[idx];
             obj = &D_800F4410_gameHi.roomObjs[n->roomObj];
@@ -47,8 +51,10 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;
             }
+
             idx = n->unkA;
         }
     }
+
     return 0;
 }

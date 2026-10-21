@@ -28,5 +28,6 @@ s32 Mechanism_MonkeyOnBox_80094F3C(Box *box) {
             }
         }
     }
+
     return 0;
 }

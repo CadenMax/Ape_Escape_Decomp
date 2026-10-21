@@ -47,18 +47,23 @@ void Hud_DrawGadgets_800816F8(void) {
         Hud_DrawOxygenMeter_80081214();
         return;
     }
+
     if (Gadget_CanSwitch_80066FB0() == 0) {
         return;
     }
+
     if (D_800EC2A0_player.heldGadget == 9) {
         return;
     }
+
     if (D_800EC2A0_player.heldGadget == 3) {
         Hud_DrawSlingshotAmmo_8008146C();
     }
+
     p = D_800EC410_game.prim;
     cx = 0;
     cy = 0;
+
     for (i = 0; i < 4; i++) {
         if (D_800F51E0_gadgets.buttons[i] != -1) {
             p->mode = 0xE100021E;
@@ -67,9 +72,11 @@ void Hud_DrawGadgets_800816F8(void) {
             p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].clut;
             p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
             d = -0x11;
+
             if (D_800F51E0_gadgets.buttons[i] == sel) {
                 d = -0xE;
             }
+
             p->y = D_800B2314_hudGadgetPos[i].y + d;
             p->w = 0x20;
             p->h = 0x20;
@@ -78,6 +85,7 @@ void Hud_DrawGadgets_800816F8(void) {
             addPrim24(ot, p);
             p++;
         }
+
         p->mode = 0xE100021D;
         p->code = 0x67;
         p->len = 5;
@@ -87,18 +95,22 @@ void Hud_DrawGadgets_800816F8(void) {
         p->w = 0x20;
         p->h = 0x20;
         p->v = (i / 2) * 32 + 0x40;
+
         if (D_800F51E0_gadgets.buttons[i] == sel) {
             p->u = ((i % 2) << 6) + 0x20;
         } else {
             p->u = (i % 2) << 6;
         }
+
         addPrim24(ot, p);
         p++;
+
         if (D_800F51E0_gadgets.buttons[i] == sel) {
             cx = D_800B2314_hudGadgetPos[i].x - 0x18;
             cy = D_800B2314_hudGadgetPos[i].y - 0x17;
         }
     }
+
     if (cx != 0 && cy != 0) {
         cx = (D_800F51E0_gadgets.cursorX + cx) >> 1;
         cy = (D_800F51E0_gadgets.cursorY + cy) >> 1;
@@ -115,5 +127,6 @@ void Hud_DrawGadgets_800816F8(void) {
         addPrim24(ot, p);
         p++;
     }
+
     D_800EC414_gamePrim = p;
 }

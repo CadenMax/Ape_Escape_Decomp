@@ -46,6 +46,7 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
             c -= 0x36;
             break;
         }
+
         p->color = color;
         p->len = 5;
         p->mode = 0xE1000239;
@@ -64,5 +65,6 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
     }
     } while (0);
     } while (0);
+
     D_800EC410_game.prim = p;
 }

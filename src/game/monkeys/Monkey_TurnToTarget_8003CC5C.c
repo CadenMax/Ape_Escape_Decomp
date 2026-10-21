@@ -41,6 +41,7 @@ void Monkey_TurnToTarget_8003CC5C(s32 step) {
             rot.vy = -step;
             rot.vz = 0;
         }
+
         RotMatrixYXZ(&rot, &mat);
         ApplyMatrixSV(&mat, (MATRIX *)&D_800B4DC8_curMonkey->dir,
                       (MATRIX *)&D_800B4DC8_curMonkey->dir);

@@ -40,6 +40,7 @@ s32 Mechanism_ObjHazardUpdate_80140BD0(Arg *e) {
             }
         }
     }
+
     box.x = obj->x;
     box.y = obj->y + 0x20;
     box.z = obj->z;

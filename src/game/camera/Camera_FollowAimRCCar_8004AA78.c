@@ -59,40 +59,49 @@ void Camera_FollowAimRCCar_8004AA78(Actor *a) {
     if (d <= 0) {
         d = 1;
     }
+
     dx = x - D_800EC2A0_player.posX;
     dz = z - D_800EC2A0_player.posZ;
     q = 0x2900 / d;
     r = SquareRoot0(dx * dx + dz * dz);
     a->rcSwing = 0;
+
     if (r > 0x180 && D_800E5562_padRightMag != 0) {
         t = q + 0x10;
         if (t > 0) {
             u = 0x28;
+
             if (t < 0x29) {
                 u = t;
             }
         } else {
             u = 1;
         }
+
         t = u * 0x28 / 32;
         if (t >= 0x10) {
             u = 0x28;
+
             if (t < 0x29) {
                 u = t;
             }
         } else {
             u = 0x10;
         }
+
         a->rcSwing = u;
     }
+
     if (D_800E5562_padRightMag > 20) {
         a->rcAim = 1;
     }
+
     if (D_800E6996_camCurType == 1 && a->rcAim != 0) {
         sp->v40.vx = x - D_800EC2A0_player.posX;
         sp->v40.vy = y - D_800EC2A0_player.posY;
         sp->v40.vz = z - D_800EC2A0_player.posZ;
         VectorNormalSS(&sp->v40, &sp->v40);
     }
+
     Camera_FollowStep_80049614(a, 0);
 }

@@ -49,6 +49,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
     if (Collision_ShapeFilter_80079A88(o->type, o->flags & 0x8000) == 0) {
         return 0;
     }
+
     switch (o->type & 0xF000) {
     case 0x3000:
     case 0x9000:
@@ -57,19 +58,24 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (k != 0x44) {
                 return 0;
             }
+
             v.x = x;
             v.y = y;
             v.z = z;
+
             if ((k >= 0x4E && k < 0x52) && Ground_HalfPlaneGate_8004FF40(o, &v) == 0) {
                 return 0;
             }
+
             if (Ground_RingObjHeight_8004F458(o, &v, out) == 0) {
                 return 0;
             }
+
             D_800AF3CC_groundSlopeX = 0;
             D_800AF3D0_groundSlopeZ = 0;
             return out[0];
         }
+
         if ((k >= 0x46 && k < 0x4A)) {
             v.x = x;
             v.y = y;
@@ -81,34 +87,44 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             if (r < 0) {
                 return 0;
             }
+
             D_800AF3CC_groundSlopeX = sv.vx;
             D_800AF3D0_groundSlopeZ = sv.vy;
             return r;
         }
+
         if ((k >= 0x24 && k < 0x26)) {
             v.x = x - o->x;
             v.z = z - o->z;
             v.y = y - o->y;
+
             if (Ground_ShapeHalfCylinder_8004FFE8(k, &o->box, &v, out) == 0) {
                 return 0;
             }
+
             return out[0];
         }
+
         if ((k >= 0x53 && k < 0x55)) {
             v.x = x - o->x;
             v.z = z - o->z;
             v.y = y - o->y;
+
             if (Ground_LyingTubeHeight_800500F8(k, &o->box, &v, out) == 0) {
                 return 0;
             }
+
             return out[0];
         }
+
         if (k == 0x52) {
             return 0;
         }
+
         if (Vec_Length_80046638(o->x - x, 0, o->z - z) >= o->box.sizeX || o->y < y) {
             return 0;
         }
+
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
         return o->box.sizeY;
@@ -117,13 +133,16 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             v.x = x;
             v.y = y;
             v.z = z;
+
             if (Ground_RampObjTest_8004F534(o, &v, out) == 0) {
                 return 0;
             }
+
             D_800AF3CC_groundSlopeX = 0;
             D_800AF3D0_groundSlopeZ = 0;
             return out[0];
         }
+
         return 0;
     case 0x2000:
     case 0x4000:
@@ -131,6 +150,7 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
             o->z + o->box.sizeZ < z || z < o->z - o->box.sizeZ || o->y < y) {
             return 0;
         }
+
         v.x = x - o->x;
         v.z = z - o->z;
         v.y = y;
@@ -139,15 +159,18 @@ s32 Ground_RoomObjHeight_8004DF58(Obj *o, s32 x, s32 y, s32 z) {
         if (D_800AF260_groundShapes[k](k, &o->box, &v, out) == 0) {
             return 0;
         }
+
         return out[0];
     default:
         if (o->x + o->box.sizeX < x || x < o->x - o->box.sizeX ||
             o->z + o->box.sizeZ < z || z < o->z - o->box.sizeZ) {
             return 0;
         }
+
         if (o->y < y) {
             return 0;
         }
+
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
         return o->box.sizeY;

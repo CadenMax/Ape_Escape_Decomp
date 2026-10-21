@@ -22,6 +22,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         return -1;
     o = &D_800EC410_game.mechanisms[idx];
     d = &D_800EC410_game.roomObjs[o->roomObj];
+
     switch (cmd) {
     case 0:
         break;
@@ -37,6 +38,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             d->flags |= 0x8000;
             // cmd 1: unk10 is the mesh bound to the room object (RoomModel_BindFromTable_80015CE8), < 0 = no change
             Sound_PlaySEAt_80087AF8(0x75, d);
+
             if (o->unk10 >= 0 && d->model >= 0)
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[d->model], o->unk10);
         }
@@ -45,12 +47,14 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         if (o->state == 0) {
             o->state = 1;
             o->unk6 = o->unkA;
+
             if (D_800EC410_game.room == 0x29) {
                 Sound_PlaySEAt_80087AF8(0xAC, d);
                 func_8013D358(d->x, d->y, d->z);
             } else {
                 Sound_PlaySEAt_80087AF8(0xAF, d);
             }
+
             Camera_Shake_80048A20(0);
             Zako_TriggerGenerator_80052D0C(1);
         }
@@ -101,5 +105,6 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         }
         break;
     }
+
     return 0;
 }

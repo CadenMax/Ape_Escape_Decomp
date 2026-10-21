@@ -40,9 +40,13 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
     // ranges after it in reverse; an if/else chain lays the blocks out in source order.
     // Needed for the byte match
     if (D_800EC410_game.frame < 0x80) goto A;
+
     if (D_800EC410_game.frame < 0x100) goto B;
+
     if (D_800EC410_game.frame < 0x280) goto C;
+
     if (D_800EC410_game.frame < 0x380) goto D;
+
     if (D_800EC410_game.frame == 0x3A0 || D_800EC410_game.frame == 0x460) {
         SCR_V->vx = 0x600;
         SCR_V->vy = D_8013FDB0_ships[0].posY;
@@ -52,8 +56,10 @@ void GalaxyMonkey_HowToScriptSticks_8013D5B0(void) {
         SCR_SV->vz = 0;
         GalaxyMonkey_SpawnPowerUp_8013B8F8(1, SCR_V, SCR_SV);
     }
+
     if (D_800EC410_game.frame < 0x480) goto E;
     GalaxyMonkey_HowToMovePointer_8013D07C(0);
+
     if (D_800EC410_game.frame < 0x680) {
         rx = rsin(D_800EC410_game.frame << 5) >> 5;
         ry = rcos(D_800EC410_game.frame << 5) >> 5;

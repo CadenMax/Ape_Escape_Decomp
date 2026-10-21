@@ -46,19 +46,23 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec16_3 *pos) {
     if (tbl[p->bank] < 0) {
         return -1;
     }
+
     if (Sound_CalcPosVolume_80087D64(pos, 0x2000, &vol) != 0) {
         idx = se;
         if (Sound_PlayedThisFrame_80088680(idx) != 0) {
             return 0;
         }
+
         if (Sound_MarkPlayedThisFrame_800886D4(1, idx, &vol) == 0) {
             return 0;
         }
+
         handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, vol.volL, vol.volR, 0x1000);
         p->handle = handle;
         if (handle < 0) {
             printf(D_800A630C_strSndErrorOn, se, p->prog, p->key);
         }
     }
+
     return 0;
 }

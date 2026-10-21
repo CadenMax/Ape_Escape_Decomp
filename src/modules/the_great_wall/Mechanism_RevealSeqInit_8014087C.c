@@ -50,6 +50,7 @@ s32 Mechanism_RevealSeqInit_8014087C(Arg *self) {
 
     i = 0;
     count = 0;
+
     for (; i < 8; i++) {
         idx = ids[i];
         if (idx >= 0 && idx != 0xFF) {
@@ -61,6 +62,7 @@ s32 Mechanism_RevealSeqInit_8014087C(Arg *self) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     self->state = 0;
     self->timer = 0;
     self->interval = self->duration / count;

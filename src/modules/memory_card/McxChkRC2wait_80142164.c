@@ -15,8 +15,10 @@ s32 McxChkRC2wait_80142164(void) {
             t += 0x10000;
         }
     }
+
     if (*(volatile u16 *)0x1F801124 & 0x200) {
         return (t - D_80142504_rc2Start) >= D_80142508_rc2Wait;
     }
+
     return ((t - D_80142504_rc2Start) >> 3) >= D_80142508_rc2Wait;
 }

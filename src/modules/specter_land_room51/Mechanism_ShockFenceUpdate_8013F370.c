@@ -52,6 +52,7 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
     st.sizeY = p->sizeY;
     st.sizeZ = p->sizeZ;
     Mechanism_ShockFenceHit_8013F6BC(p->mode, &st, 0x80);
+
     for (i = 0; i < 6; i++) {
         v0.vx = sp->x - p->sizeX;
         v0.vy = sp->y - ((p->sizeY - 0x100) * i) / 6;
@@ -62,6 +63,7 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
     }
+
     if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
         v0 = D_800EC410_game.cameraEye;
     } else {
@@ -69,6 +71,7 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
         v0.vy = D_800EC2A0_player.posY;
         v0.vz = D_800EC2A0_player.posZ;
     }
+
     st.y = sp->y - p->sizeY / 2;
     if (Vec_Length_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
         if (p->loopSE < 0) {
@@ -80,5 +83,6 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
         Sound_StopSE_80088144(0x66, p->loopSE);
         p->loopSE = -1;
     }
+
     return 0;
 }

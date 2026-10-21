@@ -10,8 +10,10 @@ s32 Monkey_IsSwimming_80033C20(void) {
 
     act = D_800B4DC8_curMonkey->action;
     ret = 0;
+
     if ((act == 0xC) || (act == 0x24)) {
         ret = 1;
     }
+
     return ret;
 }

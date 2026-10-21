@@ -23,5 +23,6 @@ s32 Sound_SetCDVolume_80086320(s32 mode) {
         Snd_SetCDVolume_800A2AF4(127, 127);
         break;
     }
+
     return 0;
 }

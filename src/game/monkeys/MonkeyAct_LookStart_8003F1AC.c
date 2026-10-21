@@ -34,6 +34,7 @@ void MonkeyAct_LookStart_8003F1AC(void) {
         r = Monkey_Rand_80032E50();
         p = D_800B4DC8_curMonkey;
         p->lookTime = (r % 20) + 0xA;
+
         switch (p->action) {
         case 0xD:
             var = 0xE;
@@ -50,6 +51,7 @@ void MonkeyAct_LookStart_8003F1AC(void) {
         default:
             return;
         }
+
         p->action = var;
     }
 }

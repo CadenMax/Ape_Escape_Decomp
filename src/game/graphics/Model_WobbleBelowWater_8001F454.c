@@ -18,6 +18,7 @@ void Model_WobbleBelowWater_8001F454(Unk8001F454 *verts, s32 count, s32 waterY) 
     s32 base;
 
     base = D_800EC410_game.frame;
+
     for (i = 0; i < count; i++) {
         t = verts[i].sy;
         if (waterY < t) {
@@ -25,6 +26,7 @@ void Model_WobbleBelowWater_8001F454(Unk8001F454 *verts, s32 count, s32 waterY) 
             if (v >= 8) {
                 v = 0xF - v;
             }
+
             verts[i].sx += v >> 1;
             verts[i].sy += v >> 2;
         }

@@ -25,5 +25,6 @@ void Snd_PlaySeq_80128780(s16 seq) {
             }
         }
     }
+
     p->stopped = 0;
 }

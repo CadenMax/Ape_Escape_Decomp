@@ -23,5 +23,6 @@ void Snd_PlaySeq_801342A0(s16 seq) {
             p->paused = 0;
         }
     }
+
     p->stopped = 0;
 }

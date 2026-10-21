@@ -38,5 +38,6 @@ s32 Ground_HalfPlaneGate_8004FF40(Trigger *obj, Pos *pos) {
         }
         break;
     }
+
     return 0;
 }

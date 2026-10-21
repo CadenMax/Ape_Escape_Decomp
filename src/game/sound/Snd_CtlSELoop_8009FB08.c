@@ -32,5 +32,6 @@ void Snd_CtlSELoop_8009FB08(s32 seq) {
         p->loopPos |= data[p->pos + 2];
         p->loopStatus = data[p->loopPos];
     }
+
     p->pos = p->pos + 5;
 }

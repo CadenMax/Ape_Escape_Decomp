@@ -36,7 +36,9 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
         z->animFrame = z->animTable[0];
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     switch (z->state) {
     case 1:
         z->animFrame = z->animTable[z->anim * 2];
@@ -46,11 +48,13 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
             z->unk8F++;
             z->posY = z->homeY;
             Obj_PlaySE_80055424(z, 0x4D);
+
             if (z->unk8F >= 4) {
                 z->state = 2;
                 z->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &z->posX);
                 return;
             }
+
             z->velY = z->velY / -3;
         }
         break;
@@ -69,6 +73,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
         break;
     case 4:
         z->status = 1;
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             Zako_EnableCollision_80051DEC(z);
             z->size = 0xA;

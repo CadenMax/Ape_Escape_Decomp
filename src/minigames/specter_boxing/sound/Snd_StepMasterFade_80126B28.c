@@ -27,6 +27,7 @@ void Snd_StepMasterFade_80126B28(void) {
             Snd_SetMasterVolume_80128098(x0, x0);
         }
     }
+
     if (p->fadeOut != 0) {
         cur1 = D_80135B5E_sndMasterFadeCount;
         if (cur1 == p->fadeLen) {

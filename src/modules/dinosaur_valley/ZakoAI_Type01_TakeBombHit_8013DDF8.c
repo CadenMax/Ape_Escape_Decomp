@@ -23,14 +23,17 @@ void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *z) {
         z->anim = 2;
         z->animFrame = anims->anim2Start;
         z->status = 2;
+
         if (life != 0) {
             left = life - 1;
             z->life = left;
+
             if (left == 0) {
                 D_80141160_type01StopAngle = (z->orbitAngle + 0x800) % 0x1000;
                 Obj_PlaySE_80055424(z, 0x4E);
             }
         }
     }
+
     D_80141158_type01BombHit = 0;
 }

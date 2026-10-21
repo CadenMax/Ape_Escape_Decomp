@@ -13,5 +13,6 @@ s32 ZakoAI_Type29_IsSpikeAboard_8013D3FC(Zako *z) {
     if ((u32) (z->rootTrans[1] - limit) < 0x32U) {
         ret = Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0xC8) == 0;
     }
+
     return ret;
 }

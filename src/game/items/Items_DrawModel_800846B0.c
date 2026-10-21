@@ -52,6 +52,7 @@ void Items_DrawModel_800846B0(s32 model, Unk800847A8 *item) {
     } else {
         verts = D_800E7DC0_projVerts;
     }
+
     Model_ProjectRigid_800161E0(entry, &mtx, verts);
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, verts, entry);
 }

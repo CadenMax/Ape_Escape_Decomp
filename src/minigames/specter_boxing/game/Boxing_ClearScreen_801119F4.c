@@ -62,6 +62,7 @@ s16 flags;
         p->x3 = x;
         p->x1 = x;
     }
+
     if (!(flags & 2)) {
         p->y1 = y;
         p->y0 = y;
@@ -73,6 +74,7 @@ s16 flags;
         p->y3 = y;
         p->y2 = y;
     }
+
     p->u3 = u + w;
     p->u1 = u + w;
     p->u2 = u;

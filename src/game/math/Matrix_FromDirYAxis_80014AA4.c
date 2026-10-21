@@ -26,6 +26,7 @@ void Matrix_FromDirYAxis_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
     c.vy = ((b.vz * a.vx) - (b.vx * a.vz)) / 4096;
     c.vz = ((b.vx * a.vy) - (b.vy * a.vx)) / 4096;
     VectorNormalSS(&c, &c);
+
     switch (mode) {
     case 0:
         a.vx = ((c.vy * b.vz) - (c.vz * b.vy)) / 4096;
@@ -38,6 +39,7 @@ void Matrix_FromDirYAxis_80014AA4(s32 *dir, s32 *up, MATRIX *m, s32 mode) {
         b.vz = ((a.vx * c.vy) - (a.vy * c.vx)) / 4096;
         break;
     }
+
     m->m[0][0] = c.vx;
     m->m[1][0] = c.vy;
     m->m[2][0] = c.vz;

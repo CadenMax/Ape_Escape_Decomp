@@ -33,6 +33,7 @@ void MonkeyAct_Notice_80040190(void) {
         self->dir.vz = other->posZ - self->posZ;
         VectorNormalSS((s16 *)&self->dir, (s16 *)&self->dir);
     }
+
     if (Monkey_ActionRunning_80033A5C() == 0) {
         Monkey_SelectNode_8003B094(0, 0);
         Monkey_DecideAlert_80037570();

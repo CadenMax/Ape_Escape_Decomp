@@ -5,11 +5,14 @@ unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
     if (n <= 0) {
         return s;
     }
+
     do {
         if (*s == 0) {
             count++;
         }
+
         s++;
     } while (count < n);
+
     return s;
 }

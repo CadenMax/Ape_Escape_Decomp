@@ -30,5 +30,6 @@ s32 Mechanism_RiseLowerInit_80141DB8(Arg *self) {
     if (idx >= 0) {
         *D_800B4E24_roomModels[idx].model |= 0x2000;
     }
+
     return 0;
 }

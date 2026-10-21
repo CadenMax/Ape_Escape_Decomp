@@ -10,6 +10,7 @@ s32 Mechanism_PushDirInBox_80093928(s16 axis, SVECTOR *box, SVECTOR *dir) {
     if (RoomObj_ContainsPoint_800909FC(box, p->posX, p->posY, p->posZ) == 0) {
         return 0;
     }
+
     if (axis == 1) {
         dir->vy = 0;
         dir->vx = 0;
@@ -19,5 +20,6 @@ s32 Mechanism_PushDirInBox_80093928(s16 axis, SVECTOR *box, SVECTOR *dir) {
         dir->vz = 0;
         dir->vx = (box->vx < p->posX) ? -0x1000 : 0x1000;
     }
+
     return 1;
 }

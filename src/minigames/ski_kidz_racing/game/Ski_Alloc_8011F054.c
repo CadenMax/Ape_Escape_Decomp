@@ -21,21 +21,28 @@ void *Ski_Alloc_8011F054(s32 size) {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
+
         if (next == 0) {
             limit = D_801404BC_heapEnd;
         }
+
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
             blk->size = size;
+
             if (cur != blk) {
                 cur->next = blk;
             }
+
             if (D_801404C0_heapHigh < (u8 *)cur + size) {
                 D_801404C0_heapHigh = (u8 *)cur + size;
             }
+
             return (u8 *)blk + 8;
         }
+
         cur = next;
     } while (next != 0);
+
     return 0;
 }

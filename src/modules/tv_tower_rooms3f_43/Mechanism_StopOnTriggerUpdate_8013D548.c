@@ -15,9 +15,11 @@ int Mechanism_StopOnTriggerUpdate_8013D548(Task *task)
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];
     Mechanism *entry = &D_800EC410_game.mechanisms[task->entries[0]];
     int i;
+
     if (task->state == 0 && entry->state == 1) {
         task->state = 1;
         object->kind &= 0xFF;
+
         for (i = 0; i < 2; i++) {
             if (task->entries[i + 2] >= 0) {
                 Mechanism *linked = &D_800EC410_game.mechanisms[task->entries[i + 2]];
@@ -26,5 +28,6 @@ int Mechanism_StopOnTriggerUpdate_8013D548(Task *task)
             }
         }
     }
+
     return 0;
 }

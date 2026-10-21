@@ -38,6 +38,7 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     while (D_80135E30_vsyncFlags & 4) {
         VSync(0);
     }
+
     Boxing_PollPads_80113448();
     v = (D_80135D98_bufIdx ^ 1) & 1;
     D_80135D98_bufIdx = v;
@@ -53,17 +54,21 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     } else {
         b = 0;
     }
+
     if (D_80135E2C_padState[0] == 2 && (*(s16 *)D_8016A3A0_padBufs & 0xF0FF) == 0x7000) {
         if (useAnalog != 0) {
             if (D_8016A3A0_padBufs[6] < 0x20) {
                 b |= 0x8000;
             }
+
             if (D_8016A3A0_padBufs[6] > 0xE0) {
                 b |= 0x2000;
             }
+
             if (D_8016A3A0_padBufs[7] < 0x20) {
                 b |= 0x1000;
             }
+
             if (D_8016A3A0_padBufs[7] > 0xE0) {
                 b |= 0x4000;
             }
@@ -75,6 +80,7 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
         D_8016A3A0_padBufs[5] = 0x80;
         D_8016A3A0_padBufs[4] = 0x80;
     }
+
     {
         u32 o1 = D_80135D34_pad1Held;
         D_80135D34_pad1Held = b;
@@ -86,17 +92,21 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     } else {
         b = 0;
     }
+
     if (D_80135E2C_padState[1] == 2 && (*(s16 *)&D_8016A3A0_padBufs[0x22] & 0xF0FF) == 0x7000) {
         if (useAnalog != 0) {
             if (D_8016A3A0_padBufs[0x28] < 0x20) {
                 b |= 0x8000;
             }
+
             if (D_8016A3A0_padBufs[0x28] > 0xE0) {
                 b |= 0x2000;
             }
+
             if (D_8016A3A0_padBufs[0x29] < 0x20) {
                 b |= 0x1000;
             }
+
             if (D_8016A3A0_padBufs[0x29] > 0xE0) {
                 b |= 0x4000;
             }
@@ -108,6 +118,7 @@ void Boxing_BeginFrame_801135E8(s16 useAnalog) {
         D_8016A3A0_padBufs[0x27] = 0x80;
         D_8016A3A0_padBufs[0x26] = 0x80;
     }
+
     old = D_80135D38_pad2Held;
     D_80135D38_pad2Held = b;
     D_8016A468_padAct[0].smallMotor = 0;

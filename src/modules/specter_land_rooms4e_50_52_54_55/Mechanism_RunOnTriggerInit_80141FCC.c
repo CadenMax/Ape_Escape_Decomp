@@ -27,6 +27,7 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(Arg0 *self) {
         self->state = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
     }
+
     self->unk6 = 0;
     return 0;
 }

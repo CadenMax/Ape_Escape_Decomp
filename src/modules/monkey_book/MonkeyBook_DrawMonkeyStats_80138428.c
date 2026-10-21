@@ -73,6 +73,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s[1] = 0;
     MonkeyBook_DrawText_80136000(s, 0x150, 0x74, 0);
     p = D_800EC414_gamePrim;
+
     if (D_80139334_statGlowDir == 1) {
         D_80139330_statGlow += 4;
         if (D_80139330_statGlow > 0xD0) {
@@ -84,6 +85,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
             D_80139334_statGlowDir = 1;
         }
     }
+
     for (i = 0; i < 3; i++) {
         if (i == 2) {
             n = v % 10;
@@ -92,9 +94,11 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
         } else {
             n = v % 1000 / 100;
         }
+
         for (j = 0; j < 5; j++) {
             *((u8 *)p + 3) = 8;
             p->code = 0x38;
+
             if (j >= n) {
                 c = 0;
                 c2 = 0;
@@ -102,6 +106,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
                 c = 0xF0 - D_80139330_statGlow;
                 c2 = D_80139330_statGlow + 0x20;
             }
+
             if (i == 0) {
                 p->r0 = 0; p->g0 = 0; p->b0 = c;
                 p->r1 = 0; p->g1 = 0; p->b1 = c;
@@ -118,6 +123,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
                 p->r2 = c2; p->g2 = c2; p->b2 = 0;
                 p->r3 = c2; p->g3 = c2; p->b3 = 0;
             }
+
             p->x0 = j * 12 + 0x120;
             p->y0 = i * 16 + 0x8D;
             p->x1 = j * 12 + 0x128;
@@ -130,6 +136,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
             p++;
         }
     }
+
     D_800EC414_gamePrim = p;
     return 0;
 }

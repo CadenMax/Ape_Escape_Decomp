@@ -24,6 +24,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
     s32 stage;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     if (e->state == 0) {
         contact = obj->contact;
         if (contact >= 0) {
@@ -36,6 +37,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                 if (stage >= 8 || (v = ((struct { s16 a[8]; } *)&e->unk8)->a[stage]) < 0) {
                     e->state = 2;
                     obj->flags |= 0x8000;
+
                     if (obj->model >= 0) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0;
                         Camera_Shake_80048A20(2);
@@ -46,15 +48,18 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                     } else {
                         Pad_Vibrate_8001418C(0, 1, 3);
                     }
+
                     goto end;
                 }
 
                 if (obj->model >= 0) {
                     RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
                 }
+
                 e->unk6++;
             }
         }
+
         Mechanism_FallToGround_80091678(obj, e);
     }
 end:

@@ -40,15 +40,19 @@ s32 Minigame_Run_80011A2C(s32 id) {
     src = Save_MinigameData_800119F4(id);
     buf = (u16 *)0x1F800000;
     buf[0] = 0;
+
     if (D_800EC410_game.stereo != 0) {
         buf[0] = 1;
     }
+
     if (D_800EC410_game.vibration != 0) {
         buf[0] |= 2;
     }
+
     for (i = 0; i < 0x40; i++) {
         buf[i + 1] = src[i];
     }
+
     Sound_SaveVolume_800865B4();
     Cd_LoadExe_80011C1C(D_800A85E8_minigameFiles[id], &exe);
     Game_ShutdownSystem_8005CEE0();
@@ -59,20 +63,25 @@ s32 Minigame_Run_80011A2C(s32 id) {
     ResetGraph(0);
     SetGraphDebug(0);
     Game_InitSystem_8005CD70();
+
     if (buf[0] & 1) {
         D_800EC410_game.stereo = 1;
     } else {
         D_800EC410_game.stereo = 0;
     }
+
     if (buf[0] & 2) {
         D_800EC410_game.vibration = 1;
     } else {
         D_800EC410_game.vibration = 0;
     }
+
     src = Save_MinigameData_800119F4(id);
+
     for (i = 0; i < 0x40; i++) {
         src[i] = buf[i + 1];
     }
+
     Sound_RestoreVolume_800865D4();
     Load_NowLoading_80011754();
     D_800EC410_game.gameMode = 3;

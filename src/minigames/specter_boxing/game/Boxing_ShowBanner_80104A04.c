@@ -17,6 +17,7 @@ void func_80104A2C(s16 flag) {
         if (flag != 0) {
             D_80135D0E_bannerTimer--;
         }
+
         Boxing_DrawSpriteList_80101D1C(D_80135D10_bannerSprites);
     }
 }
@@ -32,12 +33,15 @@ void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     h = t[3];
     px = x;
     py = y;
+
     if (x < 0) {
         px = (x & 0x7FFF) - (w >> 1);
     }
+
     if (y < 0) {
         py = (y & 0x7FFF) - (h >> 1);
     }
+
     D_80135D28_primCursor->code = code | 0x64;
     D_80135D28_primCursor->len = 4;
     D_80135D28_primCursor->x0 = px;

@@ -12,6 +12,7 @@ s32 Load_StartList_80011194(LoadEntry *list) {
         D_800E3950_cd.state = 0x50000;
         Cd_Flush_80012964(0);
     }
+
     D_800E3950_cd.list = list;
     D_800E3950_cd.listIdx = 0;
     D_800E3950_cd.room = -1;

@@ -38,12 +38,14 @@ s32 Briefing_Main_8013683C(void) {
 
     rect = D_8013AE30_clearRect;
     D_8013AEE0_state = 0;
+
     if (D_800EC410_game.gameMode == 8) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
         D_800EC410_game.gameMode = 0xA;
         D_8013AEE0_state = 0;
         D_8013BA20_scriptCtlExtraModel = 0;
     }
+
     if (D_800EC410_game.room == 6) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {
             ClearImage(&rect, 0, 0, 0);
@@ -53,7 +55,9 @@ s32 Briefing_Main_8013683C(void) {
             return 0;
         }
     }
+
     Briefing_Screen_801375B4();
+
     if (D_800EC410_game.gameMode == 0x12) {
         D_800EC410_game.gameMode = 0x13;
     } else if (D_800EC410_game.gameMode == 0x17) {
@@ -61,6 +65,7 @@ s32 Briefing_Main_8013683C(void) {
     } else {
         D_800EC410_game.gameMode = 0xB;
     }
+
     // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
     // chosen level's name there too)
     id = Room_Stage_80010CC0(D_800EC410_game.room);
@@ -68,11 +73,14 @@ s32 Briefing_Main_8013683C(void) {
     if (c != -1) {
         src = Briefing_NthString_801361D8(D_8013AF50_stageNames, c);
         dst = D_800F4518_stageName;
+
         while (*src != 0) {
             *dst++ = *src++;
         }
+
         *dst = 0;
     }
+
     Stage_GetInfo_80097DEC(id, (void *)0x1F800000);
     D_800EC410_game.bestTime = *(s32 *)0x1F800000;
     DrawSync(0);

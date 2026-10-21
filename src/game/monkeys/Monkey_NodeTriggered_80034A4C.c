@@ -13,6 +13,7 @@ s32 Monkey_NodeTriggered_80034A4C(s16 node) {
     s32 ret;
 
     ret = 0;
+
     if (((D_800B4DC0_monkeyNodes[node].flags & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
         ((D_800B4DC0_monkeyNodes[node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
          D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[node].param) ||
@@ -21,5 +22,6 @@ s32 Monkey_NodeTriggered_80034A4C(s16 node) {
          Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[node].param) == 2)) {
         ret = 1;
     }
+
     return ret;
 }

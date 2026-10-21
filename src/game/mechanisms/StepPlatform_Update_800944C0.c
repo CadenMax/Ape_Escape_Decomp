@@ -33,6 +33,7 @@ s32 StepPlatform_Update_800944C0(Arg *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
+
     switch (a->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0) {
@@ -44,12 +45,14 @@ s32 StepPlatform_Update_800944C0(Arg *a) {
                 a->unk14 = e->y;
                 a->unk16 = e->z;
                 Sound_PlaySEAt_80087AF8(0x9C, e);
+
                 if (a->linked >= 0) {
                     Mechanism_StartMove_80094A9C(a->linked, 1);
                 }
                 break;
             }
         }
+
         if (D_800EC2F8_playerFloorObj < 0 && a->riderLatch != 0) {
             a->riderLatch = 0;
         }
@@ -58,9 +61,11 @@ s32 StepPlatform_Update_800944C0(Arg *a) {
         if (a->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(a->unk10, e, &a->unk12);
         }
+
         if (e->unk32 < a->steps * 2 + 1) {
             break;
         }
+
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 2;
         Sound_PlaySEAt_80087AF8(0x9C, e);
@@ -76,12 +81,14 @@ s32 StepPlatform_Update_800944C0(Arg *a) {
                 a->unk14 = e->y;
                 a->unk16 = e->z;
                 Sound_PlaySEAt_80087AF8(0x9C, e);
+
                 if (a->linked >= 0) {
                     Mechanism_StartMove_80094A9C(a->linked, 3);
                 }
                 break;
             }
         }
+
         if (D_800EC2F8_playerFloorObj < 0 && a->riderLatch != 0) {
             a->riderLatch = 0;
         }
@@ -90,15 +97,18 @@ s32 StepPlatform_Update_800944C0(Arg *a) {
         if (a->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(a->unk10, e, &a->unk12);
         }
+
         if (e->unk32 != 1) {
             break;
         }
+
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 0;
         Sound_PlaySEAt_80087AF8(0x9C, e);
         a->riderLatch = D_800EC2F8_playerFloorObj == a->roomObj;
         break;
     }
+
     return 0;
 }
 
@@ -107,9 +117,11 @@ s32 func_8009476C(Arg *a) {
     s32 r;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
+
     switch (a->state) {
     case 0:
         r = Mechanism_ChainRidden_80094B28(a->linked);
+
         if (a->riderLatch == 0) {
             if (D_800EC2F8_playerFloorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0 || r != 0) {
                 e->flags = (e->flags & 0xFFF0) | 2;
@@ -122,21 +134,26 @@ s32 func_8009476C(Arg *a) {
                 break;
             }
         }
+
         if (D_800EC2F8_playerFloorObj != a->roomObj && r == 0) {
             a->riderLatch = 0;
         }
         break;
     case 1:
         Mechanism_CarryLinked_80094C4C(a->linked, e, &a->unkE);
+
         if (e->unk32 < a->steps * 2 + 1) {
             break;
         }
+
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 0;
         Sound_PlaySEAt_80087AF8(0x9C, e);
+
         if (a->linked >= 0) {
             r = Mechanism_ChainRidden_80094B28(a->linked);
         }
+
         if (D_800EC2F8_playerFloorObj != a->roomObj && r == 0) {
             a->riderLatch = 0;
         } else {
@@ -144,6 +161,7 @@ s32 func_8009476C(Arg *a) {
         }
         break;
     }
+
     return 0;
 }
 
@@ -154,15 +172,19 @@ s32 func_80094930(Arg *a) {
     e->flags = (e->flags & 0xFFF0) | 1;
     a->riderLatch = 0;
     a->state = a->unk14;
+
     if (a->unk8 == 0 && e->model >= 0) {
         D_800B4E24_roomModels[e->model].areaMask = 0;
     }
+
     if (a->unk14 == 1) {
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
+
         e->flags = (e->flags & 0xFFF0) | 2;
     }
+
     return 0;
 }
 
@@ -170,12 +192,15 @@ s32 func_800949F8(Arg *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
+
     if (a->state == 1) {
         Mechanism_CarryLinked_80094C4C(a->linked, e, &a->unkE);
+
         if (e->unk32 >= a->steps * 2) {
             e->flags = (e->flags & 0xFFF0) | 1;
             a->state = 2;
         }
     }
+
     return 0;
 }

@@ -11,15 +11,19 @@ void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
     if (flags & 1) {
         o->x = *p++;
     }
+
     if (flags & 2) {
         o->y = *p++;
     }
+
     if (flags & 4) {
         o->z = *p++;
     }
+
     if (flags & 8) {
         o->facing = *p++;
     }
+
     o->animScript = p;
     o->animFrame = 0;
     o->altHeadIndex = 0;
@@ -36,7 +40,9 @@ void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
             o->altHeadIndex = v & 0xFF;
             break;
         }
+
         v = *o->animScript++;
     }
+
     o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
 }

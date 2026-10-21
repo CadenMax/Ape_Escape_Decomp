@@ -38,6 +38,7 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s1
         em->obj = 0;
         return;
     }
+
     obj = Collision_AllocShape_80072280();
     em->obj = obj;
     if (obj != 0) {

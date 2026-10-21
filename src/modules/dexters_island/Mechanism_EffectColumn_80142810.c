@@ -29,11 +29,13 @@ s32 Mechanism_EffectColumn_80142810(Arg0 *self) {
     if (step > 0x6E8) {
         step = 0x6E8;
     }
+
     for (i = 0; i < 20; i++) {
         pos.x = obj->x + ((s32)(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * (s16)obj->sizeX)) / 255 - (s16)obj->sizeX / 2;
         pos.y = 0xF6E0 - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) - (i * step) / 20;
         pos.z = obj->z + ((s32)(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * (s16)obj->sizeZ)) / 255 - (s16)obj->sizeZ / 2;
         Effect_Spawn_80069918(5, &pos);
     }
+
     return 0;
 }

@@ -85,6 +85,7 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
                 }
             }
         }
+
         if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 4) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
@@ -100,5 +101,6 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
             }
         }
     }
+
     Camera_FirstPerson_8004ACA4(cam);
 }

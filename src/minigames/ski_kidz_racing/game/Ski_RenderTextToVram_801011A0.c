@@ -25,6 +25,7 @@ void Ski_RenderTextToVram_801011A0(Sprt *spr, s16 x, s16 y, u8 *str) {
         if (c < 0) {
             break;
         }
+
         rc.x = (c & 0xF) * 2 + 0x140;
         rc.y = (u32)(c & 0x70) >> 1;
         rc.w = 2;
@@ -34,6 +35,7 @@ void Ski_RenderTextToVram_801011A0(Sprt *spr, s16 x, s16 y, u8 *str) {
         n++;
         DrawSync(0);
     }
+
     for (i = 0; i < 2; i++) {
         s = &spr[i];
         SetSprt(s);

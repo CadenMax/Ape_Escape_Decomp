@@ -47,6 +47,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
         D_800E6990_cameraCtl.lookMode = 0;
     }
+
     if (D_800E6990_cameraCtl.curType != 2) {
         Camera_PlaceBehindSpike_80048D30(actor, &sp->focusX, actor->dist);
         actor->at.vy = sp->posY - 0x12C;
@@ -56,15 +57,19 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     }
 
     yOfs = 0;
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
         yOfs = 0x50;
     }
 
     angle = D_800E53E0_pad.stick.b[2] / 4;
+
     if (D_800E53E0_pad.held & 0x8000) {
         angle -= 0x18;
     }
+
     rot = angle;
+
     if (D_800E53E0_pad.held & 0x2000) {
         rot += 0x18;
     }
@@ -83,21 +88,27 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     sp->atTargetZ = temp;
 
     pitch = actor->at.vy + D_800E53E0_pad.stick.b[3] * 2;
+
     if (D_800E53E0_pad.held & 0x1000) {
         pitch += 0x100;
     }
+
     if (D_800E53E0_pad.held & 0x4000) {
         pitch -= 0x100;
     }
+
     sp->atTargetY = pitch;
 
     limit = actor->eye.vy + 0x400;
+
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
         limit = actor->eye.vy + 0x734;
     }
+
     if (limit < (s16)sp->atTargetY) {
         sp->atTargetY = limit;
     }
+
     if ((s16)sp->atTargetY < actor->eye.vy - 0xABC) {
         sp->atTargetY = actor->eye.vy - 0xABC;
     }
@@ -115,6 +126,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
         Camera_CallVehicleHook_8004B5B0(2, actor);
         return;
     }
+
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
         Slingshot_AimMarker_8004AF98(actor);
     }

@@ -66,18 +66,22 @@ void Zako_DebugDrawAreas_80058974(void) {
     if (D_800E7890_zakoCtl.areaDisp == 0) {
         return;
     }
+
     ent = D_800E7890_zakoCtl.spawns;
+
     for (i = 0; i < D_800E7890_zakoCtl.spawnCount; i++) {
         y = i * 10 + 100;
         e = &ent[i];
         DebugText_SetPos_8008C4A0(0x10, y);
         DebugText_PrintfForced_8008CCDC(D_800A53D8_strFmtBracketD, i);
         DebugText_SetPos_8008C4A0(0x3C, y);
+
         if (e->spawned == 1) {
             DebugText_PrintfForced_8008CCDC(D_800A53E0_strO);
         } else {
             DebugText_PrintfForced_8008CCDC(D_800A53E4_strDash);
         }
+
         DebugText_SetPos_8008C4A0(0x4C, y);
         DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnCount);
         DebugText_SetPos_8008C4A0(0x64, y);
@@ -85,18 +89,22 @@ void Zako_DebugDrawAreas_80058974(void) {
         // t and k are overwritten unread; the copies of i are needed for the byte match
         t = i; k = i;
     }
+
     SetRotMatrix(D_800E7980_viewMatrix);
     SetTransMatrix(D_800E7980_viewMatrix);
     p = D_800EC410_game.prim;
     b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 0; i < D_800E7890_zakoCtl.count; i++) {
         m = &D_800E6A20_zako[i];
         if (!((m->flags.w >> 4) & 1)) {
             continue;
         }
+
         a = m->homeX;
         bb = m->homeY;
         c = m->homeZ;
+
         if (D_800E7890_zakoCtl.areaDisp == 1) {
             col = 0x5028F0;
             r = m->searchRadius;
@@ -104,10 +112,12 @@ void Zako_DebugDrawAreas_80058974(void) {
             r = m->areaRadius;
             col = 0x50F028;
         }
+
         ang = 0;
         v0.vx = a + r;
         v0.vy = bb;
         v0.vz = c;
+
         for (k = 0; k < 19; k++) {
             ang = (ang + 0xE3) % 0x1000;
             v1.vx = a + rcos(ang) * r / 4096;
@@ -127,11 +137,13 @@ void Zako_DebugDrawAreas_80058974(void) {
                 v0.vz = v1.vz;
             }
         }
+
         v0.vx = m->posX;
         v0.vy = m->posY;
         v0.vz = m->posZ;
         t = m->viewAngle / 2 - 0x1000;
         ang = (m->heading - t) % 0x1000;
+
         for (k = 0; k < 2; k++) {
             v1.vx = v0.vx + rcos(ang) * r / 8192;
             v1.vy = v0.vy;
@@ -148,9 +160,11 @@ void Zako_DebugDrawAreas_80058974(void) {
                 ang = (ang + (0x1000 + D_800E6A20_zako[i].viewAngle)) % 0x1000;
             }
         }
+
         if (m->pathLen == 0) {
             continue;
         }
+
         {
         s32 first;
         pts = (SVECTOR *)m->path;
@@ -159,6 +173,7 @@ void Zako_DebugDrawAreas_80058974(void) {
         v0.vz = pts[0].vz;
         RotTransPers(&v0, xy0, &flag, &flag);
         first = xy0[0];
+
         for (k = 1; k < D_800E6A20_zako[i].pathLen; k++) {
             v1.vx = pts[k].vx;
             v1.vy = pts[k].vy;
@@ -176,6 +191,7 @@ void Zako_DebugDrawAreas_80058974(void) {
                 v0 = v1;
             }
         }
+
         p->len = 3;
         p->code = 0x41A0502D;
         p->xy0 = xy0[0];
@@ -185,5 +201,6 @@ void Zako_DebugDrawAreas_80058974(void) {
         p++;
         }
     }
+
     D_800EC410_game.prim = p;
 }

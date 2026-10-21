@@ -24,6 +24,7 @@ void Zako_RunFromPlayer_80056148(Zako *z, s16 speed) {
         Zako_SetMoveDir_80055544(z, d, speed, 0);
         return;
     }
+
     z->velX = 0;
     z->velZ = 0;
 }

@@ -6,6 +6,7 @@ void Banana_GameCheckLevelUp_80105504(u8 *o) {
     Hi *h = (Hi *)(o + 0x8000);
     Tbl3 t = D_80118CDC_levelThresholds;
     s16 (*v)[3] = &t.v;
+
     if (h->level >= 3) { h->loop++; h->level = 0; h->sum = 0; }
     else if ((*v)[h->level] < h->sum) { h->level++; }
 }

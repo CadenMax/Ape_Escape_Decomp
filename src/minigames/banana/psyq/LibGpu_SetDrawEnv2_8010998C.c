@@ -43,6 +43,7 @@ void LibGpu_SetDrawEnv2_8010998C(u8 *d, DrawEnv *env) {
     dr[5] = LibGpu_get_tw_80109D68(&env->tw);
     dr[6] = 0xE6000000;
     n = 7;
+
     if (env->isbg) {
         r.x = env->clip.x;
         r.y = env->clip.y;
@@ -50,6 +51,7 @@ void LibGpu_SetDrawEnv2_8010998C(u8 *d, DrawEnv *env) {
         r.h = env->clip.h;
         r.w = LIMIT(r.w, D_8011644C_vramWidth);
         r.h = LIMIT(r.h, D_8011644E_vramHeight);
+
         if ((r.x & 0x3F) || (r.w & 0x3F)) {
             r.x -= env->ofs[0];
             r.y -= env->ofs[1];
@@ -62,5 +64,6 @@ void LibGpu_SetDrawEnv2_8010998C(u8 *d, DrawEnv *env) {
             dr[n++] = *(u32 *)&r.w;
         }
     }
+
     *(u8 *)((u8 *)dr + 3) = n - 1;
 }

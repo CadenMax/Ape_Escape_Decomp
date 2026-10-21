@@ -86,9 +86,11 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
         Banana_DancerReset_801026C0(obj + 0x484);
         Banana_DancerReset_801026C0(obj + 0x6D4);
     }
+
     if (pad->held & 0x10) {
         H->debugOn = H->debugOn == 0;
     }
+
     switch (H->subState) {
     case 0:
     case 1:
@@ -96,6 +98,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
             Banana_GameCheckLevelUp_80105504(obj);
             H->phase = 4;
         }
+
         Banana_GamePickPattern_80105590(obj);
         Banana_CaptionSetText_801069D8(obj + 0x596C, D_80116358_captionText);
         H->stepIndex = 0;
@@ -107,6 +110,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
         Banana_DancerSetMove_80104234(obj + 0x234, k);
         Banana_DancerSetMove_80104234(obj + 0x484, k);
         }
+
         Banana_DancerAnimate_801042A8(obj + 0x234);
         Banana_DancerAnimate_801042A8(obj + 0x484);
         Banana_DancerControl_80102C50(obj + 0x6D4, pad);
@@ -117,6 +121,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
         if (--H->beatTimer <= 0) {
             H->beatTimer = 0x30;
         }
+
         if (--H->timing <= 0) {
             H->span += H->pattern[H->stepIndex].len;
             if (H->span >= 8) {
@@ -134,6 +139,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
                 }
             }
         }
+
         Banana_DancerSetBounce_8010278C(obj + 0x234, 0x30 - H->beatTimer);
         Banana_DancerAnimate_801042A8(obj + 0x234);
         Banana_DancerAnimate_801042A8(obj + 0x484);
@@ -160,6 +166,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
         if (--H->beatTimer <= 0) {
             H->beatTimer = 0x30;
         }
+
         if (--H->timing <= 0) {
             Banana_GameScoreStep_80105DC0(obj);
             H->match1 = 0;
@@ -177,6 +184,7 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
                 H->timing = H->pattern[H->stepIndex].len * 24;
             }
         }
+
         Banana_DancerSetBounce_8010278C(obj + 0x234, 0x30 - H->beatTimer);
         Banana_DancerAnimate_801042A8(obj + 0x234);
         Banana_DancerAnimate_801042A8(obj + 0x484);
@@ -185,15 +193,19 @@ void Banana_GamePlay_8010572C(u8 *obj, Pad *pad, s32 disp) {
         Banana_GameCheckStep_80106090(obj);
         break;
     }
+
     if (H->debugOn) {
         Banana_GameDrawDebug_80106298(obj, disp);
     }
+
     Banana_DancerDraw_80102BCC(obj + 0x234, disp);
     Banana_DancerDraw_80102BCC(obj + 0x484, disp);
     Banana_DancerDraw_80102BCC(obj + 0x6D4, disp);
+
     if (H->debugOn) {
         Banana_DebugTextDraw_8010754C(obj + 0x924, disp);
     }
+
     Banana_CaptionDraw_80106CC8(obj + 0x596C, disp);
     Banana_BgDraw_80102268(obj, disp);
 }

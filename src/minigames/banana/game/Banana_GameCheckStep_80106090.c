@@ -45,6 +45,7 @@ void Banana_GameCheckStep_80106090(Obj *o) {
     Ent *e2;
     Sub6D4 *s;
     u8 y = o->pattern[o->stepIndex].y;
+
     if (o->moveDone == 0) {
         switch (o->playerMove) {
         case 1:
@@ -64,20 +65,25 @@ void Banana_GameCheckStep_80106090(Obj *o) {
             break;
         }
     }
+
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         if (o->matchDone[i] == 1) {
             continue;
         }
+
         o->match[i] = 0;
         s = &o->sub;
         e = &s->ent[i];
         e2 = e;
+
         if (e->v2 == o->pattern[o->stepIndex].s[i].a) {
             o->match[i] = 1;
         }
+
         if (e->v1 == 1) {
             o->match[i] |= 2;
         }
+
         switch (e2->v0) {
         case 1:
             break;
@@ -97,6 +103,7 @@ void Banana_GameCheckStep_80106090(Obj *o) {
             }
             break;
         }
+
         if (o->match[i] == 7) {
             o->matchDone[i] = 1;
         }

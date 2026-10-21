@@ -12,11 +12,13 @@ void Snd_SetMasterVolume_800A24C0(s32 left, s32 right) {
     } else {
         volL = left << 7;
     }
+
     if (right & 0x80) {
         volR = (right << 7) + 0x7FFF;
     } else {
         volR = right << 7;
     }
+
     D_800E1934_spuRegs->mainVolL = volL;
     D_800E1934_spuRegs->mainVolR = volR;
 }

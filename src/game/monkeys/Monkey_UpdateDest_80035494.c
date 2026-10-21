@@ -41,11 +41,13 @@ void Monkey_UpdateDest_80035494(void) {
             pos.vx = D_800B4DC8_curMonkey->posX;
             pos.vy = D_800B4DC8_curMonkey->posY;
             pos.vz = D_800B4DC8_curMonkey->posZ;
+
             if ((D_800B4DC8_curMonkey->edgeFlags & 2) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->climbDir == 1) {
                 pos.vy -= 0xC8;
             }
         }
     }
+
     D_800B4DC8_curMonkey->destDist = Vec_DistanceXZV_8003475C(&pos, &D_800B4DC8_curMonkey->dest);
     D_800B4DC8_curMonkey->destDist3D = Vec_Distance_800346A4(&pos, &D_800B4DC8_curMonkey->dest);
 }

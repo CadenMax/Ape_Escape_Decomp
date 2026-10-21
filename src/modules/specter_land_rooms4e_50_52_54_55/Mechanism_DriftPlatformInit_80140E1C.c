@@ -31,6 +31,7 @@ s32 Mechanism_DriftPlatformInit_80140E1C(WorkArg *self) {
     ent->baseZ = ent->z;
     self->state = 0;
     self->unk6 = 0;
+
     if (self->bounceEntry >= 0) {
         node = D_800EC410_game.mechanisms + self->bounceEntry;
         ent = &D_800EC410_game.roomObjs[node->roomObj];
@@ -40,12 +41,15 @@ s32 Mechanism_DriftPlatformInit_80140E1C(WorkArg *self) {
         t = ((s32) (D_800AE9D0_rand1 >> 8) * 0x740) / 256;
         v = t - 0x3A0;
         self->moveZ = v;
+
         if (v < 0) {
             self->moveZ = t - 0x520;
         } else {
             self->moveZ = t - 0x220;
         }
+
         self->moveZ += 0x80;
     }
+
     return 0;
 }

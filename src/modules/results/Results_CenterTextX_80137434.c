@@ -8,9 +8,11 @@ s32 Results_CenterTextX_80137434(u8 *text) {
   if(next == 13) last = text + 1;
   text++;
  }
+
  if(last) {
   next = Text_Width_8008DEFC(last);
   if(width < next) width = next;
  }
+
  return (384 - width) >> 1;
 }

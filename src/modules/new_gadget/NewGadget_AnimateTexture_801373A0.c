@@ -39,6 +39,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
             break;
         }
     }
+
     if (k != 0) {
         prim = D_800EC410_game.prim;
         r.w = 0x10;
@@ -46,6 +47,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
         r.x = 0x230;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = &buf->ot[0xFFF];
+
         switch (k) {
         case 1:
             r.y = 0x70;
@@ -54,6 +56,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
             r.y = 0xB0;
             break;
         }
+
         SetDrawMove(prim, &r, 0x230, 0x30);
         addPrim24(ot, prim);
         prim += 0x18;

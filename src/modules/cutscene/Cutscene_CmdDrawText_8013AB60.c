@@ -27,30 +27,40 @@ void Cutscene_CmdDrawText_8013AB60(u32 id) {
     if (D_8013C780_textIdx < 0) {
         return;
     }
+
     max = i = 0;
+
     if (n != 0) {
     s = text;
     do {
         w = Text_WidthUntil_8008DF48(s, 0);
+
         while (*s != 0) {
             s++;
         }
+
         s++;
+
         if (max < w) {
             max = w;
         }
     } while (++i < n);
     }
+
     max = (0x180 - max) >> 1;
+
     for (k = 0; k < 2; k++) {
         j = 0;
         y = 0xBE;
+
         for (i = 0; i < n; i++) {
             Text_SetPos_8008DE90((s16)(max + k), (s16)(y + k));
             Cutscene_DrawString_8013ADB0(text + j, k ? 0x1F6 : 0x1F0);
+
             while (text[j] != 0) {
                 j++;
             }
+
             j++;
             Text_DrawGlyph_8008DAB0(0xD, 0, 0);
             y += 0x12;

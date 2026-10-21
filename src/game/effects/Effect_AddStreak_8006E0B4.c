@@ -21,6 +21,7 @@ void Effect_AddStreak_8006E0B4(s16 *pos, s16 *vel) {
         D_800BAF60_streaks[i].x = pos[0];
         D_800BAF60_streaks[i].y = pos[1];
     } while (0);
+
     D_800BAF60_streaks[i].z = pos[2];
     D_800BAF60_streaks[i].dx = vel[0];
     D_800BAF60_streaks[i].dy = vel[1];

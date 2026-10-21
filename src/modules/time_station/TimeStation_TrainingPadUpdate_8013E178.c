@@ -16,6 +16,7 @@ s32 TimeStation_TrainingPadUpdate_8013E178(Mechanism *spawn) {
 
     idx = spawn->roomObj;
     obj = &D_800EC410_game.roomObjs[idx];
+
     switch (spawn->state) {
     case 0:
         player = &D_800EC2A0_player;
@@ -34,5 +35,6 @@ s32 TimeStation_TrainingPadUpdate_8013E178(Mechanism *spawn) {
         D_800EC2A0_player.moveX = 0;
         break;
     }
+
     return 0;
 }

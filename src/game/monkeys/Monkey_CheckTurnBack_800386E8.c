@@ -59,25 +59,31 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         return 1;
     }
+
     m = D_800B4DC8_curMonkey;
     if (m->nodeHistory[0] == m->avoidNode) {
         Monkey_ReverseEdge_800386B4();
         return 1;
     }
+
     if (m->nodeHistory[1] == m->avoidNode) {
         return 1;
     }
+
     if (Monkey_HasOpenLink_80038628(m->nodeHistory[0], m->nodeHistory[1]) == 0) {
         return 1;
     }
+
     if (Monkey_HasOpenLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         return Monkey_ReverseEdge_800386B4();
     }
+
     if (Monkey_InRoom29_35_43_800339AC() != 0) {
         cone = Monkey_RoomConeAngle_80037D8C();
     } else {
         cone = Monkey_AvoidConeAngle_80037E0C();
     }
+
     toTarget.x = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     toTarget.y = 0;
     toTarget.z = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
@@ -89,10 +95,12 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;
         toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+
         if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0) {
             Monkey_ReverseEdge_800386B4();
             return 1;
         }
+
         if (Vec_DotXZ_800348EC(&toTarget, &toNode) < rcos(cone)) {
             Monkey_ReverseEdge_800386B4();
             return 1;
@@ -102,9 +110,11 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;
         toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+
         if (Monkey_IgnoreTargetDir_80032F44(D_800B4DC8_curMonkey) != 0 || Vec_DotXZ_800348EC(&toTarget, &toNode) < rcos(cone)) {
             return 1;
         }
     }
+
     return 0;
 }

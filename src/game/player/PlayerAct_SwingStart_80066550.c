@@ -11,6 +11,7 @@ typedef struct {
 void PlayerAct_SwingStart_80066550(void) {
     volatile ScratchPad *sp = (volatile ScratchPad *)0x1F800000;
     PlayerAct_AimRightStick_800661F8();
+
     if (sp->rightFlick & 4) {
         D_800EC32E_playerAnimSpeed = 0x800;
     }

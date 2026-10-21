@@ -47,15 +47,18 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     c = D_800F5B80_sndSeqs;
     c += seq;
     g = &D_800F7680_sndCtl;
+
     if (c->data2 == 0) {
         Snd_SENoteOff_8009E204(seq);
         return;
     }
+
     n = c->data1 - D_800B4EA8_sndProgram[6];
     d = n;
     if (d < 0) {
         return;
     }
+
     D_800B4EB0_sndTone += d;
     D_800B4EA0_sndChannel->bend = 0x40;
     id = (u8)Snd_AllocSEVoice_8009DD80(D_800B4EB0_sndTone->keyLo, D_800B4EB0_sndTone->keyHi);
@@ -64,6 +67,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
         g->eventOk = 0;
         return;
     }
+
     if (D_800B4EB0_sndTone->flags & 1) {
         D_800E08B0_sndVoices[id].released = 0;
         D_800E08B0_sndVoices[id].sustain = 1;
@@ -71,10 +75,12 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
         D_800E08B0_sndVoices[id].released = 1;
         D_800E08B0_sndVoices[id].sustain = 0;
     }
+
     {
         SndVoice *vb = D_800E08B0_sndVoices;
         v = &vb[id];
     }
+
     v->active = 1;
     v->note = c->data1;
     v->midiCh = c->status & 0xF;
@@ -111,24 +117,29 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     v->pitchNote = 0x78;
     v->portaLeft = 0;
     g->voices += g->voices < 0x18;
+
     if (D_800B4EB0_sndTone->flags & 0x20) {
         if (D_800B4EB0_sndTone->flags & 0x40) {
             v->vibWave = D_800B4EA8_sndProgram[5];
         } else {
             v->vibWave = D_800B4EB0_sndTone->vibWave;
         }
+
         D_800E08B0_sndVoices[id].vibOn = 1;
         D_800E08B0_sndVoices[id].vibDepth = 0x7F;
     } else {
         v->vibOn = 0;
     }
+
     a = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(4, 0), 0);
     b = Snd_CalcNoteVolume_8009E794(seq, Snd_CalcPan_8009E864(4, 0), 1);
+
     if (D_800B4EB0_sndTone->flags & 0x10) {
         t = D_800B4EA8_sndProgram[4];
     } else {
         t = D_800B4EB0_sndTone->bendRange;
     }
+
     if (c->seScaled) {
         s16 ch = id;
         s32 m = (u16)Snd_CalcPitch_8009E674(D_800B4EB0_sndTone->root, c->data1, (s8)D_800B4EB0_sndTone->fine, D_800B4EA0_sndChannel->bend, t) * c->pitchScale;
@@ -144,9 +155,11 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
         r = Snd_ApplyVolScale_800A12DC(b, 0x1000);
         D_800E08B0_sndVoices[id].useScale = 0;
     }
+
     if (g->mono) {
         l = r = Snd_MaxVolume_800A1254(l, r);
     }
+
     o = &D_800E1934_spuRegs->voice[id];
     k = id;
     o->volL = l;
@@ -155,6 +168,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
     o->adsr1 = D_800B4EB0_sndTone->adsr1;
     o->adsr2 = D_800B4EB0_sndTone->adsr2;
     Snd_SetKeyOnBit_8009E514(seq, id);
+
     if (c->seReverb) {
         if (k < 0x10) {
             g->reverbOnLo |= 1 << k;
@@ -174,6 +188,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
             g->reverbOnHi &= ~(1 << (k - 0x10));
         }
     }
+
     if (D_800B4EB0_sndTone->flags & 2) {
         Snd_SetNoiseBit_8009E570(seq, id);
         D_800E1934_spuRegs->ctrl = (D_800E1934_spuRegs->ctrl & 0xC0FF) | (D_800B4EB0_sndTone->root << 8);
@@ -184,6 +199,7 @@ void Snd_EvSENoteOn_8009C0DC(u8 seq) {
             g->noiseOnHi &= ~(1 << (id - 0x10));
         }
     }
+
     D_800B4EB0_sndTone -= n;
     c->pos += 4;
 }

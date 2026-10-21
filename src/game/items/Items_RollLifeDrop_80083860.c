@@ -18,20 +18,26 @@ s32 Items_RollLifeDrop_80083860(void) {
     count = ((((u32)rnd >> 8) * 25) >> 6) + 1;
     D_800AE9D2_rand2 = rnd;
     hp = D_800EC410_game.lives;
+
     if (D_800B2970_lifeDropCooldown != 0) {
         return 5;
     }
+
     D_800B2970_lifeDropCooldown = 9;
+
     if (hp > 0) {
         lvl = 10;
+
         if (hp < 11) {
             lvl = hp;
         }
     } else {
         lvl = 1;
     }
+
     if (count < (lvl - 1) * 10) {
         ret = 5;
     }
+
     return ret;
 }

@@ -14,9 +14,11 @@ s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     model = obj->model;
     obj->flags = (obj->flags & 0xFFF0) | 1;
+
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
     }
+
     e->state = 0;
     e->unk6 = 0;
     return 0;

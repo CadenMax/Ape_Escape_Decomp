@@ -54,12 +54,15 @@ s32 Sound_StartRoomLoops_80086618(void) {
         if ((s16)(e->id & 0xF000) == 0x5000) {
             continue;
         }
+
         if (e->id < 0) {
             continue;
         }
+
         if (e->handle >= 0) {
             Snd_StopSE_800A337C(e->handle);
         }
+
         if ((s16)(e->id & 0xF000) == 0x7000) {
             e->id = -1;
             e->handle = -1;
@@ -70,10 +73,12 @@ s32 Sound_StartRoomLoops_80086618(void) {
             Sound_ReleaseLoopSlot_800882E4(e->id, e->handle);
         }
     }
+
     tbl = D_800B2A70_roomSoundLoops[D_800EC410_game.room].loops;
     if (tbl == 0) {
         return 0;
     }
+
     for (i = 0; tbl[i].id >= 0; i++) {
         tbl[i].id |= tbl[i].type;
         e = Sound_AllocLoopSlot_800882A8();
@@ -81,6 +86,7 @@ s32 Sound_StartRoomLoops_80086618(void) {
             printf(D_800A62E0_strSndLoopGetErrorLoop, tbl[i].id);
             continue;
         }
+
         e->handle = Sound_PlayLooped_800879B8(1, tbl[i].id);
         e->id = tbl[i].id;
         e->posX = tbl[i].posX;
@@ -91,12 +97,14 @@ s32 Sound_StartRoomLoops_80086618(void) {
         e->rangeYZ = tbl[i].rangeYZ;
         e->rangeOrMonkey = tbl[i].range;
         e->posPtr = 0;
+
         if (e->handle >= 0) {
             e->playing = 1;
         } else {
             e->playing = 0;
         }
     }
+
     Sound_ClearFrameSE_80088650();
     return 0;
 }

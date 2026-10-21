@@ -14,10 +14,12 @@ void ZakoAI_Type42_AddBodyHitSphere_80140578(Zako *z) {
                 z->unkDE = cooldown - 1;
                 return;
             }
+
             if (Zako_PopHitResult_8005830C(z, 1) == 6) {
                 z->unkDE = 0xA;
                 return;
             }
+
             z->hit[1] = Zako_AddHitSphereNear_80058240(z, 0x96,
                 (s16)(z->posX + ((z->dir.vx * 0x7D) >> 0xB)),
                 (s16)(z->posY - 0xC8),

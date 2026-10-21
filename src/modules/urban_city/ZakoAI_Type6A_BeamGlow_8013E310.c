@@ -23,6 +23,7 @@ extern Prim *Zako_AddGrabHitSphere_80058344(Zako *, Sprite *, s16);
 
 void ZakoAI_Type6A_BeamGlow_8013E310(Zako *z, Sprite *sprite, s32 scale, s32 hitRadius) {
     Effect_DrawTexturedSphere_8006E614(sprite, scale, 4, 0x645050);
+
     if (hitRadius != 0) {
         sprite->y += 0x80;
         z->hit[0] = (s32) Zako_AddGrabHitSphere_80058344(z, sprite, (s16) hitRadius);

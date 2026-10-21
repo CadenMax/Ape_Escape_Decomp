@@ -24,6 +24,7 @@ void ZakoAI_Type56_SatelliteEmerge_8013E650(s32 boss, s32 arg1) {
     p->size = arg1;
     p->state = 1;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(p, 0);
+
     if (arg1 == 5) {
         pos.x = (u16)p->posX;
         pos.y = (u16)p->posY;

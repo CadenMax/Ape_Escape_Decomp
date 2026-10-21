@@ -18,12 +18,14 @@ void ZakoAI_Type6A_HammerSlam_8013E6F4(Zako *z) {
         Zako_TurnToPlayer_8005698C(z);
         return;
     }
+
     if (z->animFrame < ((Unk88Entry *)z->animTable)[z->anim].end - 0x14) {
         z->flags.w &= ~1;
         pos[0] = z->posX;
         pos[1] = z->posY;
         pos[2] = z->posZ;
         Zako_AddHitSphereNear_80058240(z, 0x258, pos[0], pos[1], pos[2], 1, 0x203);
+
         if (z->animFrame == ((Unk88Entry *)z->animTable)[z->anim].end - 0x16) {
             pos[1] += 0x50;
             Effect_Spawn_80069918(0x117, pos);

@@ -12,5 +12,6 @@ s16 Snd_FadeChannel_800A26AC(s16 seq, u16 ch, s16 target, s16 frames) {
     if (p->loaded != 0) {
         return Snd_StartFade_800A0E90(seq, frames, ch, target);
     }
+
     return -1;
 }

@@ -10,6 +10,7 @@ void ZakoAI_Type6A_StepSE_8013EA38(Zako *z) {
     if (z->turnLeft == 0) {
         Zako_WalkSnap_80055480(); // takes z; it arrives through a0
     }
+
     p = (u16 *)(z->anim * 4 + (u32)z->animTable);
     if ((z->animFrame == p[0]) || (z->animFrame == ((s32)(p[0] + p[1]) >> 1))) {
         Obj_PlaySE_80055424(z, 0x4B);

@@ -37,6 +37,7 @@ s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
+
     Cd_FilePos_80012C0C(&pos, file);
     CdIntToPos(CdPosToInt(&pos) + sector, &pos);
     req.pos = pos.pos;

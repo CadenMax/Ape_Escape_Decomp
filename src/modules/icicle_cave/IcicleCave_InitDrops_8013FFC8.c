@@ -60,13 +60,16 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     D_801426E8_dripCount = 0;
     hdr = (EfHdr *)D_800EC410_game.effData;
     entries = (EfEntry *)((u8 *)hdr + 8);
+
     if (hdr->magic != 0x452E || hdr->unk2 != 0x46) {
         return 1;
     }
+
     D_801426E8_dripCount = hdr->count;
     if (D_801426E8_dripCount > 0x20) {
         D_801426E8_dripCount = 0x20;
     }
+
     for (i = 0; i < (s32)D_801426E8_dripCount; i++) {
         d = &D_801422E8_dripSources[i];
         e = &entries[i];
@@ -82,11 +85,14 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
         d->sz = t;
         groundY = Ground_GetHeight_80043420((s16)e->x, (s16)e->y + 0x200, (s16)e->z);
         d->gy = groundY;
+
         if (groundY < (s16)e->y) {
             d->gy = Ground_GetHeight_80043420((s16)e->x, (s16)e->y + 0x1000, (s16)e->z);
         }
+
         d->timer = 1;
         d->reload = e->reload;
     }
+
     return 0;
 }

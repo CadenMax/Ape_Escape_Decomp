@@ -74,18 +74,22 @@ void Ski_StartFrame_8011FADC(s16 stick) {
     while (D_80140502_vsyncFlags & 4) {
         VSync(0);
     }
+
     D_801403D0_bufIdx = (D_801403D0_bufIdx ^ 1) & 1;
     D_801403A4_curOt = D_80142C28_otBufs[D_801403D0_bufIdx];
     D_80140340_curOt2 = D_80140418_ot2Bufs[D_801403D0_bufIdx];
     ClearOTag(D_801403A4_curOt, 0x440);
+
     if (D_801403F8_raceFlags & 0x400) {
         ClearOTag(D_80140340_curOt2, 0x440);
     }
+
     D_80179C28_padAct[0].motor0 = 0;
     D_80179C28_padAct[0].motor1 = 0;
     D_80179C28_padAct[1].motor0 = 0;
     D_80179C28_padAct[1].motor1 = 0;
     D_80140502_vsyncFlags &= 0xFFFA;
+
     for (i = 0; i < 2; i++) {
         if (D_801404F8_padState[i] != 2 || (D_80179BD0_padBufs[i].hdr & 0xF0FF) != 0x7000) {
             D_80179BD0_padBufs[i].b2 = D_80179BD0_padBufs[i].b3 = 0xFF;
@@ -98,28 +102,34 @@ void Ski_StartFrame_8011FADC(s16 stick) {
             D_80140404_rightStickX[i] = D_801403C4_stickX;
             D_80140408_rightStickY[i] = D_801403C6_stickY;
         }
+
         k = i & 1;
         if (D_801404F8_padState[k] != 2) {
             b = 0;
         } else {
             b = ~((D_80179BD0_padBufs[k].b2 << 8) | D_80179BD0_padBufs[k].b3);
         }
+
         if (stick != 0) {
             k = D_801403F0_leftStickX[i];
             if (k < -0x40) {
                 b |= 0x8000;
             }
+
             if (k > 0x40) {
                 b |= 0x2000;
             }
+
             k = D_801403F4_leftStickY[i];
             if (k < -0x40) {
                 b |= 0x1000;
             }
+
             if (k > 0x40) {
                 b |= 0x4000;
             }
         }
+
         if (i == 0) {
             u32 o1 = D_801403A8_pad1Held;
             D_801403A8_pad1Held = b;
@@ -130,6 +140,7 @@ void Ski_StartFrame_8011FADC(s16 stick) {
             D_80140454_pad2Pressed = b & ~o2;
         }
     }
+
     D_80140394_padHeld = D_801403A8_pad1Held | D_801403B0_pad2Held;
     D_80140434_padPressed = D_80140450_pad1Pressed | D_80140454_pad2Pressed;
 }

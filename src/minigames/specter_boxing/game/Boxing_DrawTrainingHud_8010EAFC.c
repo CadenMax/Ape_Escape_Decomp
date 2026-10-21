@@ -44,6 +44,7 @@ static inline void draw_num(u8 *base, s16 x, s16 y, u8 *widths) {
 
     tp = D_80135F98_digitTexUv[0];
     p = base + (D_80135D98_bufIdx * 0xA0 + 8);
+
     for (i = 0; i < 4; i++) {
         *(s16 *)(p + 8) = x;
         *(s16 *)(p + 0xA) = y;
@@ -63,9 +64,11 @@ void Boxing_DrawTrainingHud_8010EAFC(void) {
     e = &D_80168C68_bestPowerNeedlePoly[D_80135D98_bufIdx];
     Boxing_SetGaugeNeedle_8010E9E8(e, D_80135D5C_bestPunchPower);
     AddPrim(D_80135D50_hudOt + 0x34, e);
+
     if (D_80135DF4_newRecordBlink & 8) {
         AddPrim(D_80135D50_hudOt + 0x34, &D_80168AB0_newRecordSprites[D_80135D98_bufIdx]);
     }
+
     AddPrim(D_80135D50_hudOt + 0x34, &D_80168948_bestPowerPanel[D_80135D98_bufIdx]);
     AddPrim(D_80135D50_hudOt + 0x34, &D_80168920_bestHitsPanel[D_80135D98_bufIdx]);
     AddPrim(D_80135D50_hudOt + 0x34, &D_80168E38_gaugeDialSprites[D_80135D98_bufIdx]);

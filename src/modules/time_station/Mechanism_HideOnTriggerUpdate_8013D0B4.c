@@ -15,17 +15,21 @@ s32 Mechanism_HideOnTriggerUpdate_8013D0B4(Mechanism *spawn) {
     if (idx < 0) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     e = &D_800EC410_game.mechanisms[idx];
+
     if (spawn->state == 0) {
         s32 state = e->state;
         if (state == 1) {
             spawn->state = state;
             obj->flags |= 0x8000;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         }
     }
+
     return 0;
 }

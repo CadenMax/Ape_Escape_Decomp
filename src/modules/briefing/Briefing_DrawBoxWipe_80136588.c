@@ -45,6 +45,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
         Tag *ot = buf->ot;
         addp(ot, p);
     }
+
     p++;
     TILE_HEAD(p);
     p->x = 0;
@@ -56,6 +57,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
         Tag *ot = buf->ot;
         addp(ot, p);
     }
+
     p++;
     TILE_HEAD(p);
     p->x = 0;
@@ -67,6 +69,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
         Tag *ot = buf->ot;
         addp(ot, p);
     }
+
     p++;
     TILE_HEAD(p);
     q = (D_8013AF4C_boxWipe * 384) / 152;
@@ -79,8 +82,10 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
         Tag *ot = buf->ot;
         addp(ot, p);
     }
+
     p++;
     D_800EC410_game.prim = p;
+
     switch (dir) {
     case 0:
         D_8013AF4C_boxWipe = 0;
@@ -100,5 +105,6 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
         }
         break;
     }
+
     return 0;
 }

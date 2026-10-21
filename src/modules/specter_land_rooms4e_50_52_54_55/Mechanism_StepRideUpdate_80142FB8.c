@@ -24,9 +24,11 @@ s32 Mechanism_StepRideUpdate_80142FB8(Actor *self) {
     if (Save_ProgressByte_8009648C(3) == 5) {
         return 0;
     }
+
     idx = self->roomObj;
     state = self->state;
     obj = &D_800EC410_game.roomObjs[idx];
+
     switch (state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
@@ -36,13 +38,16 @@ s32 Mechanism_StepRideUpdate_80142FB8(Actor *self) {
             Player_SetMode_8007B3D4(0xB);
             D_800EC410_game.freezeFlags = 0;
         }
+
         return 0;
     case 1:
         self->timer = self->timer + 1;
         if (self->timer >= self->runFrames) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
+
         return 0;
     }
+
     return 0;
 }

@@ -59,22 +59,29 @@ static inline void *heap_alloc(s32 size) {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
+
         if (next == 0) {
             limit = D_801404BC_heapEnd;
         }
+
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
             blk->size = size;
+
             if (cur != blk) {
                 cur->next = blk;
             }
+
             if (D_801404C0_heapHigh < (u8 *)cur + size) {
                 D_801404C0_heapHigh = (u8 *)cur + size;
             }
+
             return (u8 *)blk + 8;
         }
+
         cur = next;
     } while (next != 0);
+
     return 0;
 }
 
@@ -91,9 +98,11 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
     }
     while (CdControl(2, file.pos, 0) == 0) {
     }
+
     size = file.size;
     D_801404B0_lastFileSize = size;
     n = (size + 3) & ~3;
+
     if (dst != 0) {
         buf = dst;
     } else {
@@ -102,19 +111,24 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
             if (name != 0) {
                 printf(D_80100334_errFmt, name);
             }
+
             *(s16 *)0x801FFFFF = 0;
         }
     }
+
     rem = size & 0x7FF;
+
     if (size >= 0x800) {
         while (CdRead(size / 0x800, buf, 0x80) == 0) {
         }
         while (CdReadSync(0, result) > 0) {
         }
     }
+
     if (rem > 0) {
         if (size >= 0x800) {
             CdIntToPos(CdPosToInt(file.pos) + size / 0x800, file.pos);
+
             while (CdControl(2, file.pos, 0) == 0) {
             }
         }
@@ -122,7 +136,9 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
         }
         while (CdReadSync(1, result) > 0) {
         }
+
         bcopy(D_801793B8_loadSectorBuf, buf + (size - rem), rem + 1);
     }
+
     return buf;
 }

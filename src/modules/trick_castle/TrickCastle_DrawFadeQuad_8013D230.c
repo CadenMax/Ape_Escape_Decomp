@@ -48,6 +48,7 @@ void TrickCastle_DrawFadeQuad_8013D230(SVECTOR *v, s32 a, s32 b, s32 n) {
     gte_ldv0(&v[3]);
     gte_rtps();
     gte_stsxy(&sxy[3]);
+
     if ((u32)(otz[0] - 1) < 0xFFF) {
         c1 = ((a * 255) & 0xFF) / n;
         c2 = ((b * 255) & 0xFF) / n;

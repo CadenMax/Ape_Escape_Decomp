@@ -24,11 +24,14 @@ void ZakoAI_Type4D_800542E0(Zako *z) {
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->state == 1) {
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
         Zako_MoveAboveGround_80056400(z, 0x14);
     }
+
     Zako_PlayCycleSE_80054240(z);
 }

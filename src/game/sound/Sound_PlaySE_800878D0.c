@@ -35,17 +35,22 @@ s32 Sound_PlaySE_800878D0(s32 id) {
     if (tbl[p->bank] < 0) {
         return -1;
     }
+
     idx = id;
     if (Sound_PlayedThisFrame_80088680(idx) != 0) {
         return 0;
     }
+
     if (Sound_MarkPlayedThisFrame_800886D4(0, idx, 0) == 0) {
         return 0;
     }
+
     temp = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
     p->handle = temp;
+
     if (temp < 0) {
         printf(D_800A630C_strSndErrorOn, id, p->prog, p->key);
     }
+
     return p->handle;
 }

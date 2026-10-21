@@ -179,31 +179,39 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             break;
         }
     }
+
     cur = i;
     if (cur < 0) {
         cur = 0;
     }
+
     if (cur >= 5) {
         cur = 4;
     }
+
     Ski_PlayMenuBGM_8010A094(chr);
+
     if (D_801403FC_terrainPrimBufs != 0) {
         Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
+
     for (i = (*D_8014037C_charSelectPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_8014037C_charSelectPack + D_8014037C_charSelectPack[i]);
         if (*p > 0x5480) {
             Ski_Fatal_8011F598();
         }
+
         p = (s32 *)Ski_Decompress_8011E748(p, 0);
         Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
         DrawSync(0);
         Ski_Free_8011F244((s32)p);
     }
+
     for (i = 0; i < 5; i++) {
         rnd[i] = Ski_Rand_8011EF80() & 0xFFF;
     }
+
     for (i = 0; i < 2; i++) {
         setspr(&sa[i], 0xCE, 0x10, 0x68, 0x30, 0x60, 0x60, 0x7918);
         SetTile(&tb[i]);
@@ -221,14 +229,17 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         SetSemiTrans(&se[i], 1);
         se[i].clut = 0x78DC;
         SetDrawMode(&mf[i], 0, 0, (u16)GetTPage(0, 2, 0x2C0, 0), 0);
+
         for (j = 0; j < 5; j++) {
             setspr(&sg[i][j], 0xD8, 0x78, 0x60, 0xC, 0, 0, 0x78D9);
             sh[i][j] = sg[i][j];
             SetSemiTrans(&sh[i][j], 1);
             sh[i][j].clut = 0x78DC;
         }
+
         SetDrawMode(&mm[i], 0, 0, (u16)GetTPage(0, 2, 0x280, 0), 0);
     }
+
     Ski_InitModels_8010F10C();
     Ski_InitMenuBackground_80104C60(0);
     scroll = 0;
@@ -238,6 +249,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     anim = 0;
     rot.vx = rot.vy = rot.vz = 0;
     D_80140394_padHeld = -1;
+
     for (;;) {
         scale.vx = scale.vy = scale.vz = 0x2000;
         Ski_UpdatePads_8011F930();
@@ -267,16 +279,19 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             se[D_801403D0_bufIdx].x = 0xE5 - v / 2;
             se[D_801403D0_bufIdx].y = 0x5B - v / 2;
         }
+
         sd[D_801403D0_bufIdx].v = se[D_801403D0_bufIdx].v = (u8)D_801384D8_charSelectOrder[cur] * 16;
         AddPrim(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 4, &mf[D_801403D0_bufIdx]);
+
         for (i = 0; i < 5; i++) {
             if (i < 4) {
                 yo = i * 18;
             } else {
                 yo = 0x44;
             }
+
             sg[D_801403D0_bufIdx][i].y = y0 + yo;
             sg[D_801403D0_bufIdx][i].x = x0;
             sh[D_801403D0_bufIdx][i].x = x1;
@@ -286,36 +301,46 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             AddPrim(D_801403A4_curOt + 4, &sg[D_801403D0_bufIdx][i]);
             AddPrim(D_801403A4_curOt + 4, &sh[D_801403D0_bufIdx][i]);
         }
+
         AddPrim(D_801403A4_curOt + 4, &mm[D_801403D0_bufIdx]);
+
         if (++anim >= 0x30) {
             anim = 0;
         }
+
         a = anim / 24;
         p0 = D_801384E4_charSelectPoseKeys[a & 1];
         p1 = D_801384E4_charSelectPoseKeys[(a + 1) & 1];
         f = anim - a * 24;
+
         for (i = 0; i < 11; i++) {
             pose[i].vx = p0[i].vx + ((p1[i].vx - p0[i].vx) * f) / 24;
             pose[i].vy = p0[i].vy + ((p1[i].vy - p0[i].vy) * f) / 24;
             pose[i].vz = p0[i].vz + ((p1[i].vz - p0[i].vz) * f) / 24;
         }
+
         for (i = 0; i < 5; i++) {
             j = 8;
+
             if (timer != 0) {
                 j = 0x208 - (timer << 3);
             }
+
             if (D_801384D8_charSelectOrder[cur] == i) {
                 rnd[i] += j + (j >> 2);
             } else {
                 rnd[i] += 10;
             }
         }
+
         if (scroll >= 0) {
             h2 = D_801384B4_menuScrollCurve[scroll];
         } else {
             h2 = -D_801384B4_menuScrollCurve[-scroll];
         }
+
         idx = -1;
+
         for (i = j = 0; i < 5; i++) {
             // vb is never read; the assignment orders the add's operands, needed for the byte match
             tt = (i << 7) + (vb = h2 - 0xBC);
@@ -323,12 +348,15 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             x = tt + 0x78;
             if (x >= 0) {
                 ya[j] = tt;
+
                 if ((s16)tt < 0) {
                     t = 0;
                 }
+
                 if (x >= 0x100) {
                     x = 0x100;
                 }
+
                 ya[j] = tt - t;
                 SetDefDrawEnv(&env, 0x18, ((D_801403D0_bufIdx ^ 1) << 8) + t, 0xA0, x - t);
                 env.isbg = 0;
@@ -345,6 +373,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
                     pg->xy2 = 0x780000;
                     pg->xy3 = 0x7800A0;
                 }
+
                 j++;
                 if (j >= 3) {
                     break;
@@ -353,6 +382,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
                 idx = i;
             }
         }
+
         D_80142C08_viewMatrix.t[0] = 0;
         D_80144E40_modelViewTrans.t[0] = 0;
         D_80142C08_viewMatrix.t[1] = 0x2C;
@@ -405,42 +435,53 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         AddPrim(D_801403A4_curOt + 0x1074, &pa[D_801403D0_bufIdx]);
         D_8014040E_propTextCount = 0;
         D_801403D8_textGlyphCount = 0;
+
         if (players & 4) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402AC_player1Str, 2);
         }
+
         if (players & 8) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402B4_player2Str, 2);
         }
+
         AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
         pad = 0;
+
         if (players & 1) {
             pad = D_80140450_pad1Pressed;
         }
+
         if (players & 2) {
             pad |= D_80140454_pad2Pressed;
         }
+
         if (timer == 0) {
             if (pad & 0x860) {
                 timer = 1;
                 Ski_PlaySE_8011F2E0(0);
             }
+
             if (pad & 0x1000) {
                 if (--cur < 0) {
                     cur = 4;
                 }
+
                 scroll = -0x10;
                 Ski_PlaySE_8011F2E0(1);
             }
+
             if (pad & 0x4000) {
                 if (++cur >= 5) {
                     cur = 0;
                 }
+
                 scroll = 0x10;
                 Ski_PlaySE_8011F2E0(1);
             }
         } else if (++timer >= 0x33) {
             break;
         }
+
         if (scroll != 0) {
             if (scroll >= 0) {
                 if (--scroll < 0) {
@@ -453,6 +494,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             }
         }
     }
+
     Ski_StartFrame_8011FADC(0);
     DrawSync(0);
     return cur >= 0 ? D_801384D8_charSelectOrder[cur] : -1;

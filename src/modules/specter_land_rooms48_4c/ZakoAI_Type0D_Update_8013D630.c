@@ -38,6 +38,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
         z->animFrame = ((Anim88 *)z->animTable)->start;
         z->flags.bits.init = 1;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type0D_AimAtPlayer_8013D5C8(z);
     state = z->state;
@@ -46,6 +47,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
         if (z->countdown == 0) {
             ZakoAI_Type0D_CheckAttack_8013D574(z);
         }
+
         if (z->animFrame >= ((Anim88 *)z->animTable)[z->anim].end) {
             countdown = z->countdown;
             if (countdown != 0) {
@@ -69,6 +71,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type0D_MoveShot_8013D374(z);
     Zako_PlayCycleSE_80054240(z);
 }

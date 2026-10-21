@@ -19,11 +19,13 @@ s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
     s16 idx;
 
     count = 0;
+
     for (i = 0; i < 8; i++) {
         if ((u32) (D_800E55C0_monkeys[i].state - 2) < 2U) {
             count++;
         }
     }
+
     *outCount = count;
     idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
     return count >= (s32) D_800E00A0_roomMonkeyCounts[idx];

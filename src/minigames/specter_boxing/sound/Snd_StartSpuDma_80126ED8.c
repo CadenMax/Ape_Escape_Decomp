@@ -29,6 +29,7 @@ s16 Snd_StartSpuDma_80126ED8(u8 dir, u32 addr, u32 size, u32 spuAddr) {
         dpcr = 0x20000000;
         chcr = 1;
     }
+
     v = D_8016F3F4_spuRegs->ctrl;
     D_8016F3F4_spuRegs->xferAddr = spuAddr >> 3;
     st->dmaBusy = 1;

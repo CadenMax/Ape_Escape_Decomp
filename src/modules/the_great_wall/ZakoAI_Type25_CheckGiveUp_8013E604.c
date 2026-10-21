@@ -19,6 +19,7 @@ s32 ZakoAI_Type25_CheckGiveUp_8013E604(Zako *z) {
             }
         }
     }
+
     ZakoAI_Type25_StartOrbit_8013E5C4(z);
     return 1;
 }

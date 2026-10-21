@@ -27,20 +27,26 @@ s32 Monkey_CanTakeLink_80037EAC(s16 from, s32 to) {
           param < Vec_Distance_800346A4(&pos, &nodePos)))) {
         return 0;
     }
+
     if ((flags & 0x1000) && D_800B4DC8_curMonkey->id != param) {
         return 0;
     }
+
     if ((flags & 0x200000) && D_800B4DC8_curMonkey->alerted != 1) {
         return 0;
     }
+
     if ((flags & 0x400000) && D_800B4DC8_curMonkey->alerted == 1) {
         return 0;
     }
+
     if ((flags & 0x40000) && Zako_GetStatusBySpawn_80052C6C((s16)param) == 1) {
         return 0;
     }
+
     if ((D_800B4DC0_monkeyNodes[to].flags & 0x100) && to != D_800B4DC8_curMonkey->goalNode) {
         return 0;
     }
+
     return 1;
 }

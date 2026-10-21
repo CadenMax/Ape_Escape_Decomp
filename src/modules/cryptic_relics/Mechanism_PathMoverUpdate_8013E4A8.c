@@ -24,14 +24,17 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Task *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
+
     if (e->state == 1) {
         if (obj->unk32 >= (s32)(e->stopStep * 2)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e->state = 2;
         }
+
         if (obj->unk32 == (s32)(e->seStep * 2)) {
             Sound_PlaySE_800878D0(0x2A, e);
         }
     }
+
     return 0;
 }

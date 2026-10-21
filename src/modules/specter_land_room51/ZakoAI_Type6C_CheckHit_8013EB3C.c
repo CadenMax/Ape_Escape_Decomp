@@ -20,9 +20,11 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
         z->unk8F--;
         return;
     }
+
     if (z->state == 9) {
         return;
     }
+
     if (z->contact >> 28 == 0xB) {
         entry = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
         if ((entry->unk24 & 0xFF00) != 0xD00) {
@@ -30,6 +32,7 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
             z->hitFlash = 0x14;
             ZakoAI_Type6C_StopLoopSE_8013E26C(z);
             Zako_PlayHitEffect_80052884(z);
+
             if (z->life != 0) {
                 z->state = 9;
                 z->anim = 0xB;

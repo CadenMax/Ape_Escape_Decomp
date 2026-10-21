@@ -21,6 +21,7 @@ void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
     x = src->x;
     y = src->y;
     z = src->z;
+
     for (i = 79; i >= 0; i--) {
         D_801423D8_chunks[i].life = ((RND() >> 8) & 0x1F) + 0x28;
         D_801423D8_chunks[i].x = x + (((RND() >> 8) - 0x80) * 2);

@@ -22,9 +22,11 @@ SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 s
     m.m[1][2] = src[7];
     m.m[2][2] = src[8];
     ApplyMatrixSV(&m, v, &D_80135DB0_headHitDir);
+
     if (D_80135DB0_headHitDir.vx == 0 && D_80135DB0_headHitDir.vy == 0 && D_80135DB0_headHitDir.vz == 0) {
         D_80135DB0_headHitDir.vy = 1;
     }
+
     VectorNormalSS(&D_80135DB0_headHitDir, &D_80135DB0_headHitDir);
     t.vx = (D_80135DB0_headHitDir.vx * scale) / 4096;
     t.vy = (D_80135DB0_headHitDir.vy * scale) / 4096;
@@ -33,9 +35,11 @@ SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 s
     obj->headSwayVelY = t.vy;
     obj->headSwayVelZ = t.vz;
     ApplyMatrixSV(mat, v, &D_80135DB0_headHitDir);
+
     if (D_80135DB0_headHitDir.vx == 0 && D_80135DB0_headHitDir.vy == 0 && D_80135DB0_headHitDir.vz == 0) {
         D_80135DB0_headHitDir.vy = 1;
     }
+
     VectorNormalSS(&D_80135DB0_headHitDir, &D_80135DB0_headHitDir);
     p = &D_80135DB0_headHitDir;
     D_80135DB0_headHitDir.vx = D_80135DB0_headHitDir.vx >> 1;

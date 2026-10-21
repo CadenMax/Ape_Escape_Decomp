@@ -21,6 +21,7 @@ void Results_InitSwirlMesh_80138B60(void) {
     D_80139E78_swirlMesh = (Unk80139E78 *)Mem_Smalloc_8008C17C(0x600);
     p = D_80139E78_swirlMesh;
     base = 0;
+
     for (i = 0; i < 12; i++) {
         for (j = 0; j < 16; j++) {
             r = (i * i * 300) / 144;
@@ -29,6 +30,7 @@ void Results_InitSwirlMesh_80138B60(void) {
             p->z = 0;
             p++;
         }
+
         base += 0x80;
     }
 }

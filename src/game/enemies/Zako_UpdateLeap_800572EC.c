@@ -12,6 +12,7 @@ s32 Zako_UpdateLeap_800572EC(Zako *e) {
 
     e->velY += 7;
     ret = Zako_KnockbackBounce_800526A8(e, Zako_MoveGetGround_800527AC());
+
     if ((e->flags.w >> 5) & 1) {
         e->posX += e->velX;
         e->posZ += e->velZ;
@@ -22,5 +23,6 @@ s32 Zako_UpdateLeap_800572EC(Zako *e) {
         ret = 0;
         e->flags.w &= ~0x20;
     }
+
     return ret;
 }

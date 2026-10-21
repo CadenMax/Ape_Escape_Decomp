@@ -35,13 +35,17 @@ s32 Collision_ShapeCentreWall_80075FA8(StructA *wall, StructC *query, StructC *o
 
     r = query->unk0;
     flags = query->unk4;
+
     if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->unk8, wall->y, wall->sizeY) == 0) {
         return 0;
     }
+
     dz = D_800B2194_collisionPos->z - wall->z;
     dx = D_800B2194_collisionPos->x - wall->x;
+
     if ((flags & 0xF000) == 0x1000) {
         mode = 2;
+
         if (flags & 0xC00) {
             mode = 1;
         }
@@ -65,6 +69,7 @@ s32 Collision_ShapeCentreWall_80075FA8(StructA *wall, StructC *query, StructC *o
             break;
         }
     }
+
     if (mode == 1) {
         if (r + 0xC >= dx && dx >= -(r + 0xC) && wall->sizeZ >= dz && dz >= -wall->sizeZ) {
             if (dx > 0) {
@@ -91,11 +96,13 @@ s32 Collision_ShapeCentreWall_80075FA8(StructA *wall, StructC *query, StructC *o
         } else {
             out->unk0 = -(r + 0xC) - dx;
         }
+
         if (dz > 0) {
             out->unk8 = (r + 0xC) - dz;
         } else {
             out->unk8 = -(r + 0xC) - dz;
         }
     }
+
     return mode;
 }

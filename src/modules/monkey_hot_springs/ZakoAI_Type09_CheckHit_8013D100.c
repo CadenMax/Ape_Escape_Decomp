@@ -15,6 +15,7 @@ s32 ZakoAI_Type09_CheckHit_8013D100(Zako *o) {
     if ((o->contact >> 28) != 0xB) {
         return 0;
     }
+
     o->state = 6;
     o->anim = 6;
     o->animFrame = o->animTable[0xC];

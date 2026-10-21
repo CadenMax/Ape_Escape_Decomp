@@ -24,5 +24,6 @@ s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown) {
             CardMenu_DrawText_80136000(sb, pr->x, pr->y, 0);
         }
     }
+
     return 0;
 }

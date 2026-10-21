@@ -54,33 +54,41 @@ void Items_Draw_8008442C(void) {
     if (D_800EC088_fogStart < max) {
         max = D_800EC088_fogStart;
     }
+
     i = 0x1F;
     e = D_800BF060_items;
     for (; i >= 0; i--, e++) {
         if (e->type == 0) {
             continue;
         }
+
         if (e->timer >= 1 && e->timer <= 45 && !(e->timer & 1)) {
             continue;
         }
+
         SetRotMatrix(D_800E7980_viewMatrix);
         SetTransMatrix(D_800E7980_viewMatrix);
         depth = RotTransPers(&e->pos, &sxy, &sp1C, &sp1C);
         if (depth > max || depth <= 0) {
             continue;
         }
+
         sy = sxy;
         sx = (s16)sy;
         if (sx < -0x20 || sx > 0x1A0) {
             continue;
         }
+
         sy >>= 16;
+
         if (sy < -0x20) {
             continue;
         }
+
         if (sy > 0x120) {
             continue;
         }
+
         switch (e->type) {
         case 4:
             Items_DrawEnvModel_800847A8(0xD, e);
@@ -105,6 +113,7 @@ void Items_Draw_8008442C(void) {
             break;
         }
     }
+
     if (D_800B2972_coinRiseTimer != 0) {
         q = &D_800BF360_risingCoin;
         n = D_800B2972_coinRiseTimer;
@@ -112,9 +121,11 @@ void Items_Draw_8008442C(void) {
         pos.x = D_800EC2A0_player.posX;
         pos.y = D_800EC2A0_player.posY + (s16)(n * 8 - 0x200);
         pos.z = D_800EC2A0_player.posZ;
+
         if ((n & 7) == 0) {
             Effect_Spawn_80069918(0x104, &pos);
         }
+
         q->x = pos.x;
         q->y = pos.y;
         q->z = pos.z;

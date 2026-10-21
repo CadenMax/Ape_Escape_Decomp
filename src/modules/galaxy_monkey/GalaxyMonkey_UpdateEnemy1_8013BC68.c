@@ -24,15 +24,18 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     f = it->animFrame + 1;
     a = (GalaxyAnimRange *)((it->anim << 2) + (u32)it->ranges);
     it->animFrame = f;
+
     if (a->end < f) {
         it->animFrame = a->start;
     }
+
     it->dir.vz = -0x1000;
     it->up.vy = 0x1000;
     it->dir.vx = 0;
     it->dir.vy = 0;
     it->up.vx = 0;
     it->up.vz = 0;
+
     if (D_8013F442_playMode.mode != 1) {
         if (GalaxyMonkey_ClaimGridCell_80138998(it->posX + it->moveX, it->posY + it->moveY)) {
             t = D_8013FC18_enemyTargets.target[it->target];
@@ -51,13 +54,16 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
             it->moveY = 0;
         }
     }
+
     it->posZ = 0xA40;
     Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
+
     if (D_8013F442_playMode.mode != 1) {
         s = ((0x10 - it->hits) << 12) / 3 + 0x1000;
     } else {
         s = 0x1800;
     }
+
     scale.vx = s;
     scale.vy = s;
     scale.vz = s;

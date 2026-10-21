@@ -36,6 +36,7 @@ void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, Actor 
     if (tint == 0) {
         dst = sp->cols;
         src = mdl->model->colours;
+
         for (i = 0; i < mdl->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
@@ -44,10 +45,12 @@ void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, Actor 
         }
     } else {
         dst = sp->cols;
+
         for (i = 0; i < mdl->model->colourCount; i++) {
             dst[i] = tint;
         }
     }
+
     sp->uvOffset = 0;
     sp->clutOffset = 0;
     sp->emitFlags = 6;

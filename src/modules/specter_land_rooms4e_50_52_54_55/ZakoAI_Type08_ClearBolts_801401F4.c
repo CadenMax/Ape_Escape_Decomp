@@ -19,5 +19,6 @@ void ZakoAI_Type08_ClearBolts_801401F4(void) {
     for (i = 5; i >= 0; i--) {
         D_80144AD0_type08Bolts[i].timer = 0;
     }
+
     Zako_AddFrameHook_800575A8(&ZakoAI_Type08_DrawBolts_80140310);
 }

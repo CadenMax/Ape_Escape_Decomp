@@ -9,11 +9,14 @@ s32 Math_Angle_800349D4(s32 x, s32 z) {
         if (x > 0) {
             return 0x400;
         }
+
         return 0xC00;
     }
+
     angle = ratan2();
     if (angle < 0) {
         angle += 0x1000;
     }
+
     return angle;
 }

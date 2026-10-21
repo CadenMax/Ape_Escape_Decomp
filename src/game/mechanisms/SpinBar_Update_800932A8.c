@@ -72,6 +72,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
 
     ang = bar->angle + bar->speed;
     bar->angle = ang;
+
     if (ang > 0x1000) {
         bar->angle = ang - 0x1000;
     } else if (ang < 0) {
@@ -86,6 +87,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
     if (D_800B4E24_roomModels[bar->model].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
+
     if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->model].posY) {
         return 0;
     }
@@ -94,6 +96,7 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
     center.z = D_800B4E24_roomModels[bar->model].posZ;
     pt.x = D_800EC2A0_player.posX;
     pt.z = D_800EC2A0_player.posZ;
+
     if (Math_PointToLineXZ_800934D8(&center, &pt, -bar->angle, &hit) > bar->length) {
         return 0;
     }
@@ -115,5 +118,6 @@ s32 SpinBar_Update_800932A8(Struct932A8 *bar) {
             Collision_Set_80071EA4(6, p, 0);
         }
     }
+
     return 0;
 }

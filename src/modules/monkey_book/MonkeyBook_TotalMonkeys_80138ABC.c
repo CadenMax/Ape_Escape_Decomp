@@ -13,5 +13,6 @@ int MonkeyBook_TotalMonkeys_80138ABC(void)
     for (index = 0; index < 30; index++) {
         total += entry[index].count;
     }
+
     return total;
 }

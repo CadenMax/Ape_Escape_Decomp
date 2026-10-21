@@ -15,6 +15,7 @@ void ZakoAI_Type00_UpdateCarry_8013F5FC(Zako *z) {
             Obj_Countdown_800558AC(z, 0x3C);
             return;
         }
+
         ZakoAI_Type00_AddGrabHitSphere_8013F368(z);
     }
 }

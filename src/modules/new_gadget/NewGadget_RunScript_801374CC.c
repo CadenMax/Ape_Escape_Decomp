@@ -82,19 +82,24 @@ void NewGadget_RunScript_801374CC(void) {
     s = &D_80138CE0_scriptCtl;
     pc = s->pc;
     found = 0;
+
     if (s->counterFlags & 1) {
         v = s->counter;
         cnt = ((TTab *)s->counterLimits)->count;
         t = ((TTab *)s->counterLimits)->ents;
+
         if (v <= 0xFFFE) {
             v++;
         }
+
         for (i = 0; i < cnt; i++) {
             if (t[i].unk2 >= v) {
                 found = 1;
             }
         }
+
         D_80138CE0_scriptCtl.counter = v;
+
         if (!found) {
             D_80138CE0_scriptCtl.counterFlags |= 2;
         }
@@ -219,13 +224,16 @@ void NewGadget_RunScript_801374CC(void) {
             NewGadget_PlayXA_80138464();
             break;
         }
+
         pc++;
     }
 done:
     D_80138CE0_scriptCtl.pc = pc;
+
     if (D_80138CE0_scriptCtl.unk48 != 7) {
         NewGadget_AnimateTexture_801373A0();
     }
+
     d = D_80138CE0_scriptCtl.eyeSteps;
     if (d > 0) {
         s32 dx, dy, dz;
@@ -237,6 +245,7 @@ done:
         D_80138CE0_scriptCtl.eye.vy += dy;
         D_80138CE0_scriptCtl.eye.vz += dz;
     }
+
     d = D_80138CE0_scriptCtl.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
@@ -248,14 +257,17 @@ done:
         D_80138CE0_scriptCtl.target.vy += dy;
         D_80138CE0_scriptCtl.target.vz += dz;
     }
+
     // do/while(0): the extra loop depth swaps the registers of e and the cursor base (s1/s2); needed for the byte match
     do {
     for (e = D_80138BBC_textEvents; e->enabled >= 0; e++) {
         if ((u8)e->enabled == 0) {
             continue;
         }
+
         D_80138CE0_scriptCtl.x = e->x;
         D_80138CE0_scriptCtl.y = e->y;
+
         switch (e->type) {
         case 0:
             NewGadget_DrawText_80137210(NewGadget_NthString_801361D8(D_80138AEC_strings, e->stringIdx));

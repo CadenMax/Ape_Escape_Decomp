@@ -13,5 +13,6 @@ s16 Snd_VoiceSpuVolume_80132224(u8 voice, u8 side) {
     if (f != 0) {
         val = (val >> 7) | (f << 8);
     }
+
     return val;
 }

@@ -27,6 +27,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     Zako *other;
 
     other = &D_800E6A20_zako[e->parent];
+
     if (!(((u32) e->flags.w >> 3) & 1)) {
         e->shadowSize = 0x32;
         e->turnSpeed = 0x5B;
@@ -39,17 +40,21 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         e->animFrame = ((AnimEntry *)e->animTable)[4].start;
         e->flags.w |= 8;
     }
+
     ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
     ZakoAI_Type30_DrawLampGlow_8013EE34(e);
+
     if (other->life == 0) {
         Zako_Kill_80051EB8(e, 0);
     }
+
     switch (e->state) {
     case 1:
         if (e->anim != other->anim + 4) {
             e->anim = other->anim + 4;
             e->animFrame = ((AnimEntry *)e->animTable)[e->anim].start;
         }
+
         if (other->animFrame == 0) {
             if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934(Zako_SpawnType_80056BE4(0x4F, 0, e->slot), e);
@@ -68,6 +73,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         } else {
             break;
         }
+
         e->anim = other->anim + 4;
         e->animFrame = other->animFrame + ((AnimEntry *)e->animTable)[4].start;
         break;

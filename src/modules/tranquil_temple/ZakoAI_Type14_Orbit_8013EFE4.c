@@ -21,5 +21,6 @@ void ZakoAI_Type14_Orbit_8013EFE4(Zako *z) {
     } else {
         speed = ((0x600 - dist) / 64) + 8;
     }
+
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, speed);
 }

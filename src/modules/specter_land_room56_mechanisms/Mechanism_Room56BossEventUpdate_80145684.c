@@ -40,5 +40,6 @@ s32 Mechanism_Room56BossEventUpdate_80145684(Arg *ev) {
     case 5:
         break;
     }
+
     return 0;
 }

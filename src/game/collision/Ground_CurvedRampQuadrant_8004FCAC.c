@@ -28,6 +28,7 @@ s32 Ground_CurvedRampQuadrant_8004FCAC(Obj *o, Pos *p, s32 m, s16 *out) {
         if (o->x + w < p->x || p->x < o->x - w2 || o->z + d < p->z || p->z < o->z - d2) {
             return -1;
         }
+
         out[0] = 0x800;
         out[1] = 0xC00;
         break;
@@ -35,6 +36,7 @@ s32 Ground_CurvedRampQuadrant_8004FCAC(Obj *o, Pos *p, s32 m, s16 *out) {
         if (o->x + w < p->x || p->x < o->x - w2 || o->z + d2 < p->z || p->z < o->z - d) {
             return -1;
         }
+
         out[0] = 0x400;
         out[1] = 0x800;
         break;
@@ -42,6 +44,7 @@ s32 Ground_CurvedRampQuadrant_8004FCAC(Obj *o, Pos *p, s32 m, s16 *out) {
         if (o->x + w2 < p->x || p->x < o->x - w || o->z + d2 < p->z || p->z < o->z - d) {
             return -1;
         }
+
         out[0] = 0;
         out[1] = 0x400;
         break;
@@ -49,11 +52,13 @@ s32 Ground_CurvedRampQuadrant_8004FCAC(Obj *o, Pos *p, s32 m, s16 *out) {
         if (o->x + w2 < p->x || p->x < o->x - w || o->z + d < p->z || p->z < o->z - d2) {
             return -1;
         }
+
         out[0] = 0xC00;
         out[1] = 0;
         break;
     default:
         return 0;
     }
+
     return 0;
 }

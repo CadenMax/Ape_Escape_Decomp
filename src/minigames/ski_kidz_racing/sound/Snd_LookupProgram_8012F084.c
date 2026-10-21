@@ -23,6 +23,7 @@ u8 Snd_LookupProgram_8012F084(u8 seq) {
     p = D_8017EBB8_sndSeqs;
     p = &p[seq];
     ctrl = &D_801806C0_sndCtl;
+
     if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000) {
         h = &D_8017EBB0_sndBankHeader->seProgOff;
         if (*h != -1) {
@@ -36,7 +37,9 @@ u8 Snd_LookupProgram_8012F084(u8 seq) {
             goto end;
         }
     }
+
     k = p->status & 0xF;
+
     if (p->status < 0xA0) {
         e = (u8 *)(k * 16 + (s32)D_8017EB94_sndSeqData);
         if (D_8017EB98_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8017EB98_sndProgramTable[0] < e[0x12] || D_8017EBB0_sndBankHeader->progOff == -1) {
@@ -44,6 +47,7 @@ u8 Snd_LookupProgram_8012F084(u8 seq) {
             goto end;
         }
     }
+
     seq = 1;
 
     { u8 *e2;

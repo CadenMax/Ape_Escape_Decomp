@@ -25,15 +25,19 @@ s32 Mechanism_RiseUpdate_80142164(Mechanism *e) {
         if (e->unk6 == 0) {
             Sound_PlaySE_800878D0(0xAD, obj);
         }
+
         val = e->unk6 + 0x20;
         e->unk6 = val;
+
         if (obj->sizeY < val) {
             e->unk6 = obj->sizeY;
             e->state = 1;
             e->unkA = 0x2000;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
+
             obj->flags |= 0x8000;
         } else {
             obj->y -= 0x20;
@@ -43,10 +47,12 @@ s32 Mechanism_RiseUpdate_80142164(Mechanism *e) {
                 e->unkA = 0x2000;
             }
         }
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].frame = e->unkA;
         }
         break;
     }
+
     return 0;
 }

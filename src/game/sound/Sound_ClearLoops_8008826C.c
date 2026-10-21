@@ -22,5 +22,6 @@ s32 Sound_ClearLoops_8008826C(void) {
         D_800BF430_soundLoops[i].slot = -1;
         D_800BF430_soundLoops[i].quietStart = 0;
     }
+
     return 0;
 }

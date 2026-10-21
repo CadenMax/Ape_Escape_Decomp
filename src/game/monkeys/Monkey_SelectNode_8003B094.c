@@ -40,16 +40,20 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
 
     ret = 1;
     oldNode = D_800B4DC8_curMonkey->nodeHistory[0];
+
     for (i = 0; i < 6; i++) {
         saved[i] = D_800B4DC8_curMonkey->nodeHistory[i];
     }
+
     if (((D_800B4DC8_curMonkey->flags.w >> 27) & 1) &&
         D_800B4DC8_curMonkey->nodeHistory[0] == D_800B4DC8_curMonkey->goalNode) {
         Monkey_InRoom29_35_43_800339AC();
         Monkey_NextGoal_8003ADBC();
     }
+
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_ScoreLinks_8003AC74(D_800B4DC8_curMonkey->nodeHistory[0]);
+
     if (D_800B4DC8_curMonkey->alerted == 0) {
         if (Monkey_RouteGoal_80038A3C(force, 1) == 0) {
             Monkey_RouteAway_80038ABC(force, 1);
@@ -58,6 +62,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
         if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
             arg1 = 1;
         }
+
         if (Monkey_RouteGoal_80038A3C(force, arg1) != 0 ||
             (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
              Monkey_RouteAway_80038ABC(force, 1) != 0)) {
@@ -68,6 +73,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
                 best = -1;
                 Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[1]);
                 count = 0;
+
                 for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].openLinkCount; i++) {
                     if (Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->nodeHistory[0] &&
                         Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], i) != D_800B4DC8_curMonkey->avoidNode &&
@@ -82,6 +88,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
                         }
                     }
                 }
+
                 if (best != -1) {
                     D_800B4DC8_curMonkey->nodeHistory[0] = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[1], best);
                     Monkey_RefreshNodeDest_800355FC();
@@ -93,6 +100,7 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
                     for (i = 0; i < 6; i++) {
                         D_800B4DC8_curMonkey->nodeHistory[i] = saved[i];
                     }
+
                     ret = 0;
                     Monkey_StartRandomInPlace_80036404();
                 }
@@ -104,15 +112,20 @@ u8 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
             ret = 0;
         }
     }
+
     flag = ret;
+
     if (oldNode != D_800B4DC8_curMonkey->nodeHistory[0]) {
         Monkey_EnterNode_80040DB0(D_800B4DC8_curMonkey->nodeHistory[1]);
     }
+
     if (flag != 0) {
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
+
     if (arg1 != 0 && flag == 0) {
         printf(D_800A4A7C_strSelectNodeFailed, oldNode);
     }
+
     return ret;
 }

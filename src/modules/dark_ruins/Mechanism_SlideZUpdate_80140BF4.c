@@ -12,6 +12,7 @@ s32 Mechanism_SlideZUpdate_80140BF4(Mechanism *g) {
     s16 newZ;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
+
     if (g->state == 1) {
         g->unk6 += (obj->sizeZ * 2) / g->unkC;
         if ((s16) g->unk6 > obj->sizeZ * 2) {
@@ -19,11 +20,14 @@ s32 Mechanism_SlideZUpdate_80140BF4(Mechanism *g) {
             g->state = 2;
             Sound_PlaySE_800878D0(0x80);
         }
+
         newZ = obj->baseZ + g->unk6;
         obj->z = newZ;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posZ = newZ;
         }
     }
+
     return 0;
 }

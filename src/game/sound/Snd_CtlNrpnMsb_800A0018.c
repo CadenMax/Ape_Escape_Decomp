@@ -28,6 +28,7 @@ void Snd_CtlNrpnMsb_800A0018(u8 seq) {
             p->loopCount = p->loopCount + 1;
             p->loopJump = 1;
         }
+
         p->nrpnState = 0;
         break;
     case 0x10:
@@ -42,5 +43,6 @@ void Snd_CtlNrpnMsb_800A0018(u8 seq) {
         p->nrpnTone = p->data2;
         break;
     }
+
     p->pos = p->pos + 3;
 }

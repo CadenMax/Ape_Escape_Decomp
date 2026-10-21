@@ -10,5 +10,6 @@ void Items_UpdateAndDraw_80084668(void) {
     if (D_800EC410_game.freezeFlags == 0) {
         Items_Update_80083D88();
     }
+
     Items_Draw_8008442C();
 }

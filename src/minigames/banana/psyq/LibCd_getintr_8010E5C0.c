@@ -52,31 +52,40 @@ s32 LibCd_getintr_8010E5C0(void)
     while (intr != (*D_801179C4_cdReg3 & 7)) {
         intr = *D_801179C4_cdReg3 & 7;
     }
+
     for (i = 0; i < 8; i++) {
         if (!(*D_801179B8_cdReg0 & 0x20)) {
             break;
         }
+
         result[i] = *D_801179BC_cdReg1;
     }
+
     for (j = i; j < 8; j++) {
         result[j] = 0;
     }
+
     *D_801179B8_cdReg0 = 1;
     *D_801179C4_cdReg3 = 7;
     *D_801179C0_cdReg2 = 7;
+
     if (intr != 3 || D_801178B8[D_80117711_cdLastCom] != 0) {
         if (!(D_80117700_cdStatus & 0x10) && (result[0] & 0x10)) {
             D_80117708_cdShellOpenCount++;
         }
+
         err = (D_80117700_cdStatus = result[0]) & 0x1D;
         D_80117704_cdStatus1 = result[1];
     }
+
     if (intr == 5 && D_801176FC_cdDebugLevel > 0) {
         printf(D_801009B0_diskErrorStr);
+
         if (D_801176FC_cdDebugLevel > 0) {
             printf(D_801009BC_cdComErrorFmt, D_80117718_cdComNames[D_80117711_cdLastCom], D_80117700_cdStatus, D_80117704_cdStatus1);
         }
     }
+
     switch (intr) {
     case 3:
         if (err) {
@@ -84,11 +93,13 @@ s32 LibCd_getintr_8010E5C0(void)
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 2;
         }
+
         if (D_801177B8_ComAttr[D_80117711_cdLastCom]) {
             D_801179D0_cdIntrStatus->s0 = 3;
             cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
             return 1;
         }
+
         D_801179D0_cdIntrStatus->s0 = 2;
         cd_memcpy(D_8011A6A8_cdSyncResult, result, 8);
         return 2;
@@ -100,11 +111,13 @@ s32 LibCd_getintr_8010E5C0(void)
         if (err && i == 1) {
             err = 0;
         }
+
         if (err) {
             k = 5;
         } else {
             k = 1;
         }
+
         D_801179D0_cdIntrStatus->s1 = k;
         cd_memcpy(D_8011A6B0_cdReadyResult, result, 8);
         *D_801179B8_cdReg0 = 0;

@@ -11,5 +11,6 @@ s32 Collision_TopInOrSpansHeight_80073A5C(s16 y, s16 height, s16 objY, s16 objSi
             return 1;
         }
     }
+
     return 0;
 }

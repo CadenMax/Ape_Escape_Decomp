@@ -24,6 +24,7 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
             Player_WarpToEntrance_80032D58(-1, D_800EC410_game.room, 2);
             func_8013FE04();
         }
+
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x4B:
@@ -43,5 +44,6 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
         func_8013D000();
         break;
     }
+
     return 0;
 }

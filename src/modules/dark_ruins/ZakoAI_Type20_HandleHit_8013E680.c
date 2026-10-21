@@ -22,6 +22,7 @@ extern void ZakoAI_Type20_StopLoopSE_8013E5BC(Zako *);
 void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
     if (D_801413F0_type20Stack.newHit != 0) {
         D_801413F0_type20Stack.newHit = 0;
+
         switch (D_801413F0_type20Stack.hitState) {
         case 1:
             self->state = 4;
@@ -31,6 +32,7 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
             break;
         case 2:
             self->state = 5;
+
             if (D_800E7861_zakoGenLive == 0) {
                 Obj_Countdown_800558AC(self, 0x50);
                 Zako_DisableCollision_80051E54(self);
@@ -39,6 +41,7 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
                 self->unk8F = 0;
                 ZakoAI_Type20_ResetSegmentHomes_8013E600();
             }
+
             ZakoAI_Type20_StopLoopSE_8013E5BC(self);
             break;
         }

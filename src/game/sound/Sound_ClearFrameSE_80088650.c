@@ -15,5 +15,6 @@ s32 Sound_ClearFrameSE_80088650(void) {
         D_800BF6D0_frameSEs[i].type = -1;
         D_800BF6D0_frameSEs[i].id = 0;
     }
+
     return 0;
 }

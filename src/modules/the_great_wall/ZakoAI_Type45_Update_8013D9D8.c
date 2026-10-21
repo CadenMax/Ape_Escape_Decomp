@@ -44,7 +44,9 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         obj->velY -= 7;
@@ -55,10 +57,12 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
+
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         break;
     case 2:
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
             obj->state = 3;
@@ -68,6 +72,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         break;
     case 3:
         Zako_FollowPath_800585F0(obj, 0x28, 0, 1);
+
         if (obj->pathIdx == 0) {
             obj->state = 4;
             obj->velY = 0;
@@ -76,11 +81,13 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         } else {
             Obj_ApplyVelocity_80055510(obj);
         }
+
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         break;
     case 4:
         obj->velY += 8;
         Obj_ApplyVelocity_80055510(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             Sound_FreeLoopSlot_800881F8(obj->loopSE);
             D_800E7860_zakoGen.live--;

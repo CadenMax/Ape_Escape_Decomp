@@ -39,18 +39,24 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, Pos *pos) {
     D_800B2190_collisionProbes[0].x = pos->vx;
     y = pos->vy;
     D_800B2190_collisionProbes[0].y = y;
+
     if (pos->moveY > 0) {
         D_800B2190_collisionProbes[0].y = y + pos->moveY;
     }
+
     D_800B2190_collisionProbes[0].z = pos->vz;
+
     for (i = 1; i < 8; i++) {
         D_800B2190_collisionProbes[i].x = D_800B2190_collisionProbes[0].x;
         D_800B2190_collisionProbes[i].y = D_800B2190_collisionProbes[0].y;
+
         if (i >= 4) {
             D_800B2190_collisionProbes[i].y -= 0x200;
         }
+
         D_800B2190_collisionProbes[i].z = D_800B2190_collisionProbes[0].z;
     }
+
     quad = ((((pos->vx + D_800EC410_game.gridHalfX) % 512 - 256) >> 31) & 2) | (((pos->vz + D_800EC410_game.gridHalfZ) % 512 - 256) < 0);
     switch (quad) {
     case 0:
@@ -66,6 +72,7 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, Pos *pos) {
         Collision_OffsetProbes_8007343C(-0x200, -0x200);
         break;
     }
+
     for (i = 7; i >= 0; i--) {
         node = Ground_FindNode_8004F708(&D_800B2190_collisionProbes[i]);
         D_800B2190_collisionProbes[i].node = node;
@@ -81,18 +88,22 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, Pos *pos) {
             D_800B2190_collisionProbes[i].z = (t << 9) - D_800EC410_game.gridHalfZ + 0x100;
         }
     }
+
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         D_800B21A0_collisionSkip[i] = 0;
+
         if (D_800EC410_game.roomObjs[i].flags & 0x8000) {
             D_800B21A0_collisionSkip[i] = 1;
         } else if (D_800EC410_game.roomObjs[i].kind != 14) {
             if (ownerType == 1 && D_800EC410_game.roomObjs[i].kind == 1) {
                 D_800EC410_game.roomObjs[i].unk32 = -1;
             }
+
             if (Collision_BoxOutOfRange_80073B00(&D_800EC410_game.roomObjs[i], pos)) {
                 D_800B21A0_collisionSkip[i] = 1;
             }
         }
     }
+
     return 0;
 }

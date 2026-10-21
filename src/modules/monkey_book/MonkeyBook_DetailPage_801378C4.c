@@ -49,21 +49,26 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
     MonkeyBook_DrawPortrait_801388A4();
     MonkeyBook_DrawBluePanel_80136160(0xC, 0x40, 0x160, 0xA0);
     MonkeyBook_DrawSpinningModel_80138978();
+
     if (D_801391B6_fadeState != 1) {
         return 0;
     }
+
     pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (pad & 0x2000) {
         i = D_801391B0_cursor + 1;
         D_801391B2_nextMonkey = D_801391B4_monkeyCount;
+
         for (; i < D_801391B4_monkeyCount; i++) {
             if (D_80139368_monkeyList[i].active == 1) {
                 D_801391B2_nextMonkey = i;
                 break;
             }
         }
+
         if (D_801391B2_nextMonkey >= D_801391B4_monkeyCount) {
             Sound_PlaySE_800878D0(0);
+
             if (D_80139200_stageOrder[D_801391BA_stageIdx + 1] <= D_801391BC_furthestStage) {
                 D_801391BA_stageIdx++;
                 MonkeyBook_BuildMonkeyList_80136FF0();
@@ -72,21 +77,26 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
             } else {
                 D_801391B0_cursor = D_801391B2_nextMonkey = D_801391B4_monkeyCount - 1;
             }
+
             D_801391A8_page = 1;
             return 0;
         }
+
         Sound_PlaySE_800878D0(0);
         MonkeyBook_LoadMonkeyData_80137308(D_801391B2_nextMonkey);
     } else if (pad & 0x8000) {
         D_801391B2_nextMonkey = -1;
+
         for (i = D_801391B0_cursor - 1; i >= 0; i--) {
             if (D_80139368_monkeyList[i].active == 1) {
                 D_801391B2_nextMonkey = i;
                 break;
             }
         }
+
         if (D_801391B2_nextMonkey < 0) {
             Sound_PlaySE_800878D0(0);
+
             if (--D_801391BA_stageIdx >= 0) {
                 MonkeyBook_BuildMonkeyList_80136FF0();
                 D_801391B0_cursor = D_801391B2_nextMonkey = D_801391B4_monkeyCount - 1;
@@ -95,14 +105,17 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
                 D_801391B2_nextMonkey = 0;
                 D_801391B0_cursor = 0;
             }
+
             D_801391A8_page = 1;
             return 0;
         }
+
         Sound_PlaySE_800878D0(0);
         MonkeyBook_LoadMonkeyData_80137308(D_801391B2_nextMonkey);
     } else if (pad & 0xFFFF) {
         Sound_PlaySE_800878D0(1);
         D_801391A8_page = 1;
     }
+
     return 0;
 }

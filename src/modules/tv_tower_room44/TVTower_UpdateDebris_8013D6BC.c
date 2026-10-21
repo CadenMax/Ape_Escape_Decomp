@@ -94,6 +94,7 @@ void TVTower_UpdateDebris_8013D6BC(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
+
     for (i = 79; i >= 0; i--) {
         p = &D_80143F08_debris[i];
         if (p->life != 0) {
@@ -116,6 +117,7 @@ void TVTower_UpdateDebris_8013D6BC(void) {
             gte_rtpt();
             gte_stsxy3c(sp->sxy);
             gte_stszotz(&sp->otz);
+
             if ((u32)(sp->otz - 1) < 0xFFF) {
                 prim->tag.len = 6;
                 prim->c0 = 0x32808080;
@@ -130,6 +132,7 @@ void TVTower_UpdateDebris_8013D6BC(void) {
             }
         }
     }
+
     ((Tpage *)prim)->tag.len = 1;
     ((Tpage *)prim)->code = 0xE1000200;
     ((Tpage *)prim)->tag.addr = ot[0].addr;

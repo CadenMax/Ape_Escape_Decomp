@@ -18,8 +18,10 @@ void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
             if (p->spawnTimer > 0) {
                 return;
             }
+
             RCCar_Remove_8009954C();
         }
+
         p->active = 1;
         p->posX = x;
         p->posZ = z;

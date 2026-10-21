@@ -21,11 +21,13 @@ void Camera_UpdateShake_80048BDC(void) {
         D_800E6A10_camShake.ofsX = -D_800E6A10_camShake.ofsX;
         D_800E6A10_camShake.ofsY = -D_800E6A10_camShake.ofsY;
         D_800E6A10_camShake.ofsZ = -D_800E6A10_camShake.ofsZ;
+
         if (D_800E6A10_camShake.timer < 4) {
             D_800E6A10_camShake.ofsX = D_800E6A10_camShake.ofsX / 2;
             D_800E6A10_camShake.ofsY = D_800E6A10_camShake.ofsY / 2;
             D_800E6A10_camShake.ofsZ = D_800E6A10_camShake.ofsZ / 2;
         }
+
         D_800EC410_game.cameraEye.vx += D_800E6A10_camShake.ofsX;
         D_800EC410_game.cameraEye.vy += D_800E6A10_camShake.ofsY;
         D_800EC410_game.cameraEye.vz += D_800E6A10_camShake.ofsZ;

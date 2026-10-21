@@ -13,11 +13,13 @@ void Camera_Blend_80048010(void) {
     s32 inv;
 
     th = D_800E6990_cameraCtl.cur;
+
     if (D_800E6990_cameraCtl.blend == 0) {
         D_800EC410_game.cameraEye = th->eye;
         D_800EC410_game.cameraAt = th->at;
         return;
     }
+
     switch (D_800E6990_cameraCtl.blendMode) {
     case 0:
     default:
@@ -41,6 +43,7 @@ void Camera_Blend_80048010(void) {
         D_800E6990_cameraCtl.blend = 0;
         break;
     }
+
     a = th->eye;
     b = th->at;
     t = D_800E6990_cameraCtl.blend;

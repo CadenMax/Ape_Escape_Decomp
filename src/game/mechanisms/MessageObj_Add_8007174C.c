@@ -16,6 +16,7 @@ s32 MessageObj_Add_8007174C(s32 type, SVECTOR *pos, s32 angle) {
     if (count == 4) {
         exit(1);
     }
+
     entry = &D_800BBD10_messageObjs.entries[count];
     entry->type = type;
     entry->angle = angle;

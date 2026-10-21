@@ -10,8 +10,10 @@ s32 Monkey_InRoom29_35_43_800339AC(void) {
     s32 ret;
 
     ret = 0;
+
     if ((D_800EC410_game.room == 0x29) || (D_800EC410_game.room == 0x43) || (D_800EC410_game.room == 0x35)) {
         ret = 1;
     }
+
     return ret;
 }

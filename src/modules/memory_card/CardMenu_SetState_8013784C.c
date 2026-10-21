@@ -49,14 +49,17 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
     u8 t0, t1;
 
     D_8013AF7E_state = state;
+
     switch (state) {
     case 1:
         j = 1;
         D_8013AF78_fileListMode = fileListMode;
         D_8013AF7C_choosingSlot = 0;
+
         for (i = 4; i >= 0; i--) {
             D_8013B010_actionEnabled[i] = j;
         }
+
         if (D_8013AF92_caller < 0) {
             D_8013B010_actionEnabled[4] = -1;
             D_8013B010_actionEnabled[3] = -1;
@@ -68,21 +71,26 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
         }
     case 11:
         D_8013AF82_yesNoCursor = 0;
+
         for (i = 0; i < 4; i++) {
             D_8013B238_slotInfo[i].monkeyTotal = 0xCC;
             D_8013B238_slotInfo[i].coinTotal = 0x3C;
             D_8013B238_slotInfo[i].monkeysCaught = 0;
             D_8013B238_slotInfo[i].lastStage = -1;
+
             if (D_800E1940_cardFile.slot[i].room >= 0) {
                 D_8013B238_slotInfo[i].lastStage = CardMenu_SlotLastStage_801399FC(i);
                 CardMenu_LoadSlotPicture_8013A490(i, D_800E1940_cardFile.slot[i].room);
             }
+
             for (j = 0; j < 25; j++) {
                 D_8013B238_slotInfo[i].monkeysCaught += D_800E1940_cardFile.slot[i].monkeysCaught[j];
             }
+
             D_8013B238_slotInfo[i].coins = CardMenu_SlotCoinCount_801377F8(D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
             v = Save_CompletionScore_8009824C(&D_800E1940_cardFile.slot[i].room);
             D_8013B238_slotInfo[i].completion = v;
+
             if (v == 1000) {
                 D_8013B238_slotInfo[i].completionText[0] = 0x6B;
                 D_8013B238_slotInfo[i].completionText[1] = 0x6A;
@@ -91,21 +99,25 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
                 D_8013B238_slotInfo[i].completionText[4] = 0;
             } else {
                 CardMenu_FormatNumber_80137C9C(v, D_8013B238_slotInfo[i].completionText);
+
                 if (D_8013B238_slotInfo[i].completionText[0] == 0xEF && D_8013B238_slotInfo[i].completionText[1] == D_8013B238_slotInfo[i].completionText[0]) {
                     D_8013B238_slotInfo[i].completionText[1] = 0x6A;
                 }
+
                 { u8 t = D_8013B238_slotInfo[i].completionText[2];
                 D_8013B238_slotInfo[i].completionText[2] = 0xAC;
                 D_8013B238_slotInfo[i].completionText[4] = 0xBC;
                 D_8013B238_slotInfo[i].completionText[5] = 0;
                 D_8013B238_slotInfo[i].completionText[3] = t; }
             }
+
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysCaughtText);
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeyTotal, D_8013B238_slotInfo[i].monkeyTotalText);
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsText);
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coinTotal, D_8013B238_slotInfo[i].coinTotalText);
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysLine);
             D_8013B238_slotInfo[i].monkeysLine[3] = 0x8D;
+
             if (D_800E1940_cardFile.slot[i].stageStatus[0x18] != 0) {
                 D_8013B238_slotInfo[i].monkeysLine[4] = D_8013B238_slotInfo[i].monkeyTotalText[0];
                 D_8013B238_slotInfo[i].monkeysLine[5] = D_8013B238_slotInfo[i].monkeyTotalText[1];
@@ -115,9 +127,11 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
                 D_8013B238_slotInfo[i].monkeysLine[5] = 0x7F;
                 D_8013B238_slotInfo[i].monkeysLine[6] = 0x7F;
             }
+
             D_8013B238_slotInfo[i].monkeysLine[7] = 0;
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsLine);
             D_8013B238_slotInfo[i].coinsLine[3] = 0x8D;
+
             if (D_800E1940_cardFile.slot[i].stageStatus[0x18] != 0) {
                 D_8013B238_slotInfo[i].coinsLine[4] = D_8013B238_slotInfo[i].coinTotalText[0];
                 D_8013B238_slotInfo[i].coinsLine[5] = D_8013B238_slotInfo[i].coinTotalText[1];
@@ -127,6 +141,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
                 D_8013B238_slotInfo[i].coinsLine[5] = 0x7F;
                 D_8013B238_slotInfo[i].coinsLine[6] = 0x7F;
             }
+
             D_8013B238_slotInfo[i].coinsLine[7] = 0;
             D_8013B238_slotInfo[i].energyChipsText[0] = 0x8C;
             CardMenu_FormatNumber_80137C9C(D_800E1940_cardFile.slot[i].livesChipsPacked >> 8, &D_8013B238_slotInfo[i].energyChipsText[1]);
@@ -140,6 +155,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             D_8013B238_slotInfo[i].livesText[3] = 0;
             D_8013B238_slotInfo[i].gadgetsOwned = D_800E1940_cardFile.slot[i].gadgetsOwned;
         }
+
         D_8013AF7A_actionCursor = 0;
         break;
     case 4:
@@ -162,5 +178,6 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
     case 41: case 42: case 43: case 44: case 45:
         break;
     }
+
     return 0;
 }

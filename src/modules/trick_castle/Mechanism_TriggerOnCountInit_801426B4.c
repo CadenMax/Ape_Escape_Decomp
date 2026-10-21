@@ -29,5 +29,6 @@ s32 Mechanism_TriggerOnCountInit_801426B4(Entity *self) {
     } else {
         self->unk02 = 0;
     }
+
     return 0;
 }

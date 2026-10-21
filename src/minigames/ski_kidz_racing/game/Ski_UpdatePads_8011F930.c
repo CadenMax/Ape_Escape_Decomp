@@ -24,6 +24,7 @@ void Ski_UpdatePads_8011F930(void) {
 
     D_80140438_frameCount++;
     D_8014040C_options &= 0xF0FF;
+
     for (i = 0; i < 2; i++) {
         k = i << 4;
         r = PadGetState(k);
@@ -35,11 +36,13 @@ void Ski_UpdatePads_8011F930(void) {
             D_801404F8_padState[i] = 2;
         } else if (r == 6) {
             D_8014040C_options |= 0x100 << (i * 2);
+
             switch (D_801404F8_padState[i]) {
             case 0:
                 if (PadSetActAlign(k, &D_801402FC_padActAlign)) {
                     D_801404F8_padState[i] = 1;
                 }
+
                 PadSetAct(k, &D_80179C28_padAct[i].motor0, 2);
                 break;
             case 1:

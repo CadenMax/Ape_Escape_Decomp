@@ -50,6 +50,7 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
     } else {
         verts = D_800E7DC0_projVerts;
     }
+
     Model_ProjectRigid_800161E0(ptr, &mtx, verts);
     Model_EnvMapUVsRigid_80016D80(ptr);
     *(u8 *)0x1F8003F4 = 2;

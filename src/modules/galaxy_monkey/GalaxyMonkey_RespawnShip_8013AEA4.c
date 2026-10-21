@@ -15,8 +15,10 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
         st->state = 0;
         return;
     }
+
     st->lives -= 1;
     ship->power = 0;
+
     if (player == 0) {
         ship->posX = 0x1F4;
         y = 0x12C;
@@ -24,6 +26,7 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
         ship->posX = -0x1F4;
         y = -0x3C;
     }
+
     ship->posY = y;
     ship->posZ = 0x3D8;
     ship->up.vy = 0x1000;

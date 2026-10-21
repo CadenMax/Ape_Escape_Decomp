@@ -25,12 +25,15 @@ void SpecterLand_Room46Boss_FlungDriverUpdate_8013ECD4(void) {
     u16 frame;
 
     scale = D_80141384_flungDriverScale;
+
     if (D_801421C0_flungDriver.timer != 0) {
         frame = D_801421C0_flungDriver.animFrame + 1;
         D_801421C0_flungDriver.animFrame = frame;
+
         if (D_801421C0_flungDriver.anims->end < frame) {
             D_801421C0_flungDriver.animFrame = D_801421C0_flungDriver.anims->start;
         }
+
         angle = (D_801421C0_flungDriver.timer << 9) % 4096;
         D_801421C0_flungDriver.dir.vx = rcos(angle);
         D_801421C0_flungDriver.dir.vy = 0;

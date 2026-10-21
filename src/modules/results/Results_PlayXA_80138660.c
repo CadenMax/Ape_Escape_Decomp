@@ -12,6 +12,7 @@ void Results_PlayXA_80138660(void) {
         Cd_PlayXA_80011F6C(0x17);
         return;
     }
+
     track = D_80139BBC_voiceTrack;
     if (track != 0) {
         Cd_PlayXA_80011F6C(track);

@@ -35,10 +35,12 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *z) {
         pos = v;
         Effect_Spawn_80069918(9, &pos);
     }
+
     limit = z->homeY;
     y = z->posY + ((s16)z->velY >> 3);
     z->posY = y;
     z->velY = z->velY + 0xE;
+
     if (limit < y) {
         z->unkA8 = 0x140;
         z->posY = limit;
@@ -48,6 +50,7 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *z) {
         z->state = 7;
         z->flags.w = z->flags.w & 0xFFFEFFFF;
         Obj_PlaySE_80055424(z, 0x2B);
+
         if (z->anim != 7) {
             z->anim = 7;
             z->animFrame = *(u16 *)((u8 *)z->animTable + z->anim * 4);

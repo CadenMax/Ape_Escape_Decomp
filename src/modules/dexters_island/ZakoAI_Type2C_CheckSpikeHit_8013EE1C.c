@@ -25,13 +25,17 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
     SubB4 *box;
 
     box = (SubB4 *)z->hit[0];
+
     if (z->hitFlash != 0) {
         return 0;
     }
+
     if ((box->contact >> 0x1C) != 0xB) {
         return 0;
     }
+
     Obj_TurnToward_8005687C(z, (s16) (D_800EC2A0_player.posX - z->posX), (s16) (D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
+
     if (Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) box->contact & 0xFFF)) != 0) {
         if (z->type == 0x2C) {
             z->state = 8;
@@ -51,6 +55,7 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
         z->anim = 3;
         z->animFrame = z->animTable[6];
     }
+
     pos.vx = box->x;
     pos.vy = box->y;
     pos.vz = box->z;

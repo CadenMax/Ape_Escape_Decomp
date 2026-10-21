@@ -17,5 +17,6 @@ int MonkeyBook_Update_80137470(void) {
         MonkeyBook_DetailPage_801378C4();
         break;
     }
+
     return 0;
 }

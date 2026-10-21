@@ -65,9 +65,11 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         z->attach0 = Zako_AllocAttachPoint_80057160(z, 7, 0xD9);
         Zako_DisableCollision_80051E54(z);
         z->unkDE = 0;
+
         if (z->pathLen != 0) {
             Zako_FacePathPoint_8005868C(z, 1);
         }
+
         z->anim = 2;
         z->posY = z->homeY;
         z->homeY -= 0x68;
@@ -75,10 +77,13 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         ZakoAI_Type42_LoadParts_8013E464(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (ZakoAI_Type42_TakeHit_8013E970(z) == 0) {
         ZakoAI_Type42_HandleSignal_8013E8E4(z);
         z->monkeySignal = 0;
+
         switch (z->state) {
         case 5:
             if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
@@ -96,6 +101,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
             z->rotZ += 5;
             ZakoAI_Type42_DeathBursts_8013ED48(z);
             Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+
             if (z->homeY + 100 < z->posY) {
                 z->posY = z->homeY + 100;
                 z->state = 7;
@@ -106,6 +112,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         case 7:
             z->status = 2;
             Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+
             if (D_800EC410_game.frame % 20 < 5) {
                 D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                 pos.x = z->posX + (((D_800AE9D2_rand2 >> 8) - 0x80) * 2);
@@ -128,9 +135,11 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
                 Zako_DisableCollision_80051E54(z);
                 z->unkDE = 0;
                 ZakoAI_Type42_LoadParts_8013E464(z);
+
                 if (z->loopSE != -1) {
                     Sound_FreeLoopSlot_800881F8(z->loopSE);
                 }
+
                 z->loopSE = -1;
             } else if (ZakoAI_Type42_Emerge_8013E5C0(z) != 0) {
                 z->state = 3;
@@ -142,6 +151,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         case 3:
             Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, z->turnSpeed);
             ZakoAI_Type42_DrawGlow_8013EB7C(z, 0);
+
             if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x1200) != 0) {
                 z->state = 4;
                 z->anim = 3;
@@ -150,10 +160,13 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
             break;
         case 4:
             Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, z->turnSpeed);
+
             if (z->animFrame == ((Entry *)z->animTable)[z->anim].start + 0xF) {
                 ZakoAI_Type42_FireShot_8013D4FC(z, 0, 0xC8, 0x1C2, 0);
             }
+
             ZakoAI_Type42_DrawGlow_8013EB7C(z, 1);
+
             if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
                 z->state = 3;
                 z->anim = 0;
@@ -162,8 +175,10 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
             }
             break;
         }
+
         ZakoAI_Type42_AddBodyHitSphere_8013EC50(z);
     }
+
     ZakoAI_Type42_DrawPart_8013D41C(0);
     ZakoAI_Type42_DrawPart_8013D41C(1);
     ZakoAI_Type42_DrawAnimPart_8013E77C(z);

@@ -16,5 +16,6 @@ int ZakoAI_Type09_GroundStepAhead_8013D230(Zako *actor)
         actor->velZ = 0;
         return 1;
     }
+
     return 0;
 }

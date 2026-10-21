@@ -21,6 +21,7 @@ typedef struct {
             u8 h;
         } s;
     } e;
+
     s16 pad6;
 } Glyph;
 
@@ -69,6 +70,7 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         while (*(s16 *)&p->e != 0x202) {
             p++;
         }
+
         line--;
         p++;
     }
@@ -86,6 +88,7 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         D_80135D28_primCursor += 0x14;
         p++;
     }
+
     SetDrawMode(D_80135D28_primCursor, 0, 1, t->tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor += 0xC;
@@ -102,6 +105,7 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         while (*(s16 *)&p->e != 0x202) {
             p++;
         }
+
         line--;
         p++;
     }

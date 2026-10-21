@@ -15,5 +15,6 @@ s32 CardMenu_OnPollCard_801384D4(void) {
     case 8:
     case 9: break;
     }
+
     return 0;
 }

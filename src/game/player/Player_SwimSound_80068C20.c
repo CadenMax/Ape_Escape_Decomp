@@ -17,6 +17,7 @@ void Player_SwimSound_80068C20(void) {
     if (D_800EC2A0_player.state == 0x47) {
         if (D_800EC410_game.inputLock != 0xB) {
             id = 0x73;
+
             if (D_800E5538_padHeld & 0xA)
                 id = 0x3F;
         }
@@ -24,8 +25,10 @@ void Player_SwimSound_80068C20(void) {
         if (abs(D_800EC2A0_player.moveX) + abs(D_800EC2A0_player.moveY) + abs(D_800EC2A0_player.moveZ) >= 9)
             id = 0x73;
     }
+
     if (id == 0) {
         id = -1;
+
         if (D_800F5290_swim.voice != -1) {
             Sound_StopSE_80088144(D_800F5290_swim.voiceSe, D_800F5290_swim.voice);
             D_800F5290_swim.voice = id;

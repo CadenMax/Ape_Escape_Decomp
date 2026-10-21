@@ -41,18 +41,22 @@ s32 Mechanism_TiltOnceUpdate_80141084(Actor *a) {
         if (a->angle == 0) {
             Sound_PlaySE_800878D0(0xB8);
         }
+
         a->angle += a->angleStep;
         if (a->angleMax < a->angle) {
             a->angle = a->angleMax;
             a->state = 2;
         }
     }
+
     s->shape = TiltPanel_UpdateBox_80092404(a, s);
+
     if (a->angleMax / 2 >= a->angle) {
         s->colFlags = 6;
     } else {
         s->colFlags = 0xE;
     }
+
     RoomModel_RotateByDir_80091CE4(7, a->model, a->angle);
     return 0;
 }

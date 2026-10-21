@@ -36,6 +36,7 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(StructA *g) {
                     g->state = 1;
                     g->timer = 0;
                 }
+
                 Mechanism_SpinEaseEffects_801426B0(slot);
             }
         }
@@ -56,5 +57,6 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(StructA *g) {
             obj->unk2A = g->easeStart1 + (g->easeTarget - g->easeStart1) * g->timer / 30;
         }
     }
+
     return 0;
 }

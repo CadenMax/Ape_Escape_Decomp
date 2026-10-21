@@ -16,12 +16,15 @@ void ZakoAI_Type50_Update_8013F71C(Zako *z) {
     Zako *body;
 
     body = &D_800E6A20_zako[z->parent];
+
     if (!((z->flags.w >> 3) & 1)) {
         ZakoAI_Type50_Init_8013F608(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type50_FollowParent_8013F56C(z, body);
+
     switch (body->state) {
     case 2:
         z->size = 10;

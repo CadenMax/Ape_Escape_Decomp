@@ -9,6 +9,7 @@ void Monkey_StartDash_800360F8(void) {
     Monkey *p = D_800B4DC8_curMonkey;
 
     p->avoidNode = p->nodeHistory[1];
+
     if (p->action != 0x3D) {
         p->actionTime = 0;
         p->action = 0x3D;

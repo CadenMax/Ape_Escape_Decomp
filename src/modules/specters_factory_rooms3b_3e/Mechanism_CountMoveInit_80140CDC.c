@@ -32,9 +32,11 @@ int Mechanism_CountMoveInit_80140CDC(Task *task)
     task->holdTimer = 0;
     task->level = 0;
     task->loopSE = -1;
+
     if (task->watchEntry >= 0) {
         entry = &D_800EC410_game.mechanisms[task->watchEntry];
         entry->unk6 = task->threshold;
     }
+
     return 0;
 }

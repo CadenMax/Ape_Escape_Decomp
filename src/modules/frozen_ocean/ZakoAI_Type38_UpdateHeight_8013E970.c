@@ -6,5 +6,6 @@ void ZakoAI_Type38_UpdateHeight_8013E970(Zako *z) {
         z->height = 0xF0;
         return;
     }
+
     z->height = ((z->posY - z->rootTrans[1]) + 0x78) * 2;
 }

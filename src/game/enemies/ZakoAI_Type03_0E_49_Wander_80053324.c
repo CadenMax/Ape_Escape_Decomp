@@ -10,6 +10,7 @@ void ZakoAI_Type03_0E_49_Wander_80053324(Zako *z) {
     s32 vx, vz;
 
     Zako_Wander_80055DE0(z, 8, 0);
+
     if (Zako_WalkOnGround_80056364(z, 0x40) == 0) {
         vx = z->velX;
         vz = z->velZ;

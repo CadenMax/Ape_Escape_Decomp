@@ -38,6 +38,7 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *z) {
         Obj_TurnToward_8005687C(z, q[4] - z->posX, q[6] - z->posZ, 0, z->turnSpeed);
         z->flags.w |= 8;
     }
+
     switch (z->state) {
     case 1:
         if (ZakoAI_Type34_SeesPlayer_8013E044(z)) {
@@ -56,6 +57,7 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *z) {
     case 3:
         ZakoAI_Type34_AttackNear_8013DE8C(z);
         ZakoAI_Type34_Patrol_8013DF50(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             { s32 *tb = D_80141BA8_type34Se; r = D_800AE9D0_rand1 * 5 + 1; D_800AE9D0_rand1 = r; Obj_PlaySE_80055424(z, tb[(r >> 8) & 1]); }
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

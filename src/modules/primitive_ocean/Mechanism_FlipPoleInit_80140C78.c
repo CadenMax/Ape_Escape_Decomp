@@ -32,21 +32,25 @@ s32 Mechanism_FlipPoleInit_80140C78(Arg *pole) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
+
         idx = pole->box400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
+
         idx = pole->touchBox0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
+
         idx = pole->touchBox400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
+
         pole->angle = 0;
     } else {
         pole->state = 2;
@@ -55,24 +59,29 @@ s32 Mechanism_FlipPoleInit_80140C78(Arg *pole) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
+
         idx = pole->box400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
+
         idx = pole->touchBox0;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
+
         idx = pole->touchBox400;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
+
         pole->angle = 0x400;
         RoomModel_RotateByDir_80091CE4(pole->dir, pole->model, 0x400);
         RoomModel_RotateByDir_80091CE4(pole->dir, pole->model2, pole->angle);
     }
+
     return 0;
 }

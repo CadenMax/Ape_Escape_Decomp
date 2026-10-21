@@ -23,6 +23,7 @@ void Zako_RunSpawners_80050B24(void) {
     e = D_800E7890_zakoCtl.spawns;
     x = D_800EC2A0_player.posX;
     z = D_800EC2A0_player.posZ;
+
     for (i = 0; i < D_800E7890_zakoCtl.spawnCount; i++) {
         if (e[i].spawned == 0 && e[i].spawnCount != 0) {
             dx = e[i].x - x;

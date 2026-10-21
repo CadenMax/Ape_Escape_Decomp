@@ -12,8 +12,10 @@ void ZakoAI_Type03_0E_49_EnterGoHome_80052EF4(Zako *z) {
     z->anim = 0;
     z->animFrame = z->animTable[0];
     timer = 0x32;
+
     if (D_800E78AD_zakoValue3[0] != 0) {
         timer = D_800E78AD_zakoValue3[0];
     }
+
     Obj_Countdown_800558AC(z, timer);
 }

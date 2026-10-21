@@ -7,5 +7,6 @@ s32 CardMenu_FileScreenUpdate_80137E34(void) {
     if (v != 0) {
         return v;
     }
+
     return 0;
 }

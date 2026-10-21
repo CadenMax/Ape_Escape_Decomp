@@ -26,6 +26,7 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
     if (range < dist) {
         return 0;
     }
+
     if (dist <= 0x800) {
         left = 0x1000;
         right = left;
@@ -33,6 +34,7 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
         left = ((range - dist) << 12) / (range - 0x800);
         right = left;
     }
+
     if (D_800EC410_game.stereo != 0) {
         eye = D_800EC410_game.cameraEye;
         v.vx = pos->vx - eye.vx;
@@ -53,10 +55,13 @@ s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out) {
             left = left * (0x1000 - c) / 4096;
         }
     }
+
     out[1] = right;
     out[0] = left;
+
     if (right < 8 && left < 8) {
         return 0;
     }
+
     return 1;
 }

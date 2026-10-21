@@ -9,6 +9,7 @@ void Ski_PlaySEAtDistance_80117104(s16 id, s32 pan, s32 dist) {
     if (dist < 16) {
         dist = 16;
     }
+
     if (dist <= 256) {
         if (pan <= 0) {
             l = 0x10000 / dist;
@@ -17,6 +18,7 @@ void Ski_PlaySEAtDistance_80117104(s16 id, s32 pan, s32 dist) {
             l = 0x10000 / (dist + pan);
             r = 0x10000 / dist;
         }
+
         Ski_PlaySEPan_8011F358(id, l, r, 0x1000);
     }
 }

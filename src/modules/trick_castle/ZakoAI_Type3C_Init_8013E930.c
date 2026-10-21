@@ -28,10 +28,12 @@ void ZakoAI_Type3C_Init_8013E930(Zako *z) {
     z->flags.w &= ~0x1000;
     z->pathIdx = 1;
     z->flags.w &= ~0x40;
+
     if (z->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
     }
+
     TrickCastle_InitEffectSlots_8013D13C();
     z->unkDE = 0;
     z->anim = 3;

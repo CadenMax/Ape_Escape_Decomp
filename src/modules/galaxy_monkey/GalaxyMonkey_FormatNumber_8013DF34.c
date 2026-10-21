@@ -5,6 +5,7 @@ void GalaxyMonkey_FormatNumber_8013DF34(int value, char *text)
     int i;
     int digit;
     text[8] = 0;
+
     for (i = 7; i >= 0; i--) {
         digit = value % 10;
         value /= 10;

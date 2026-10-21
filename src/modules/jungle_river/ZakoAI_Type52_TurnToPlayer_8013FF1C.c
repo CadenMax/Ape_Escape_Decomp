@@ -27,10 +27,12 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
 
     if (Player_WithinXZ_80057114(self->homeX, self->homeZ, self->searchRadius) == 0) {
         self->state = 7;
+
         if (self->anim != 0) {
             self->anim = 3;
             self->animFrame = self->animTable[6];
         }
+
         self->turnSpeed = 0x16;
         Zako_SetTypeModel_80052058(self, 0x52);
     }

@@ -34,6 +34,7 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
     dir.vx = 0x1000;
     dir.vz = 0;
     dir.vy = 0;
+
     if (idx < 0) {
         for (i = 0; i < 8; i++) {
             m = &D_800E55C0_monkeys[i];
@@ -64,5 +65,6 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
             Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
         }
     }
+
     return 0;
 }

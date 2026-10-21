@@ -41,11 +41,14 @@ s32 Mechanism_SinkAndHideUpdate_8013D210(Actor *actor) {
         actor->offsetY = actor->offsetY + actor->stepY;
         if (actor->maxOffsetY < (s16)actor->offsetY) {
             actor->state = 2;
+
             if (actor->model >= 0) {
                 D_800B4E24_roomModels[actor->model].areaMask = 0;
             }
         }
+
         D_800B4E24_roomModels[actor->model].posY = actor->startY + actor->offsetY;
     }
+
     return 0;
 }

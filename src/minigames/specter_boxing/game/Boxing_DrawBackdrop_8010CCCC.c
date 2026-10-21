@@ -10,6 +10,7 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
     Tex *t;
 
     t = &D_80136000_backdropTex;
+
     for (y = -0x10; y < 0x100; y += 0x80) {
         for (x = -0x20 - (y & 0x80); x < 0x140; x += 0x100) {
             D_80135D28_primCursor->code = 0x65;
@@ -25,6 +26,7 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
             D_80135D28_primCursor++;
         }
     }
+
     SetDrawMode(D_80135D28_primCursor, 0, 0, t->tpage, 0);
     AddPrim(D_80135D50_hudOt, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);

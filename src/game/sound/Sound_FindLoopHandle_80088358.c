@@ -16,5 +16,6 @@ s16 Sound_FindLoopHandle_80088358(s16 sound) {
             return D_800BF430_soundLoops[i].handle;
         }
     }
+
     return -1;
 }

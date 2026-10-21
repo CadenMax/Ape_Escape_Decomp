@@ -26,6 +26,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Pause_DrawWobbleModel_800829C0(0x114, 0x70);
     d = (s16)(g->coins / 10);
     buf = (u8 *)0x1F800000;
+
     if (d == 0) {
         buf[0] = 0xF;
         len = 1;
@@ -33,8 +34,10 @@ void Pause_HubStatusScreen_80082ACC(void) {
         buf[0] = DIG(d);
         len = 2;
     }
+
     d = (s16)(D_800EC410_game.coins % 10);
     buf[1] = DIG(d);
+
     if (Save_StageStatus_80096660(0x18) > 0) {
         len += 3;
         buf[2] = 0x8D;
@@ -44,6 +47,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     } else {
         buf[2] = 0;
     }
+
     Font_DrawString_8008231C(buf, 0x115 - len * 8, 0x84, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     Font_DrawString_8008231C(D_800B27A8_successRateLabel, 0x50, 0x50, 2);
@@ -69,6 +73,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
             buf[1] = 0xF;
         }
     }
+
     Font_DrawString_8008231C(buf, 0x64, 0x64, 1);
     Font_DrawString_8008231C(D_800B2774_returnLabel + 2, 0x4A, 0xB4, 2);
     p2 = (u8 *)0x1F800000;

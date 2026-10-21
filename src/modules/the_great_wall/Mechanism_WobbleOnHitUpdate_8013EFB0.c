@@ -22,6 +22,7 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
 
     angle = 0;
     obj = &D_800EC410_game.roomObjs[se->roomObj];
+
     switch (se->state) {
     case 0:
         if (obj->contact >= 0) {
@@ -39,10 +40,12 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
             se->state = 0;
             se->unk6 = 0;
         }
+
         angle = ((-(se->unk6 << 9) / se->unkA) *
                   rsin((se->unk6 << 13) / se->unkA)) / 4096;
         break;
     }
+
     if (se->unkC >= 0) {
         rot.vy = 0;
         rot.vz = 0;
@@ -50,5 +53,6 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
         RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[se->unkC].rotOrMtx = mtx;
     }
+
     return 0;
 }

@@ -21,6 +21,7 @@ void Zako_TakeHit_80052600(Zako *z) {
 
     shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
     Zako_ApplyKnockback_8005242C(z, shape);
+
     if (Zako_TakeDamage_800525C0(z, shape) != 0) {
         Zako_DisableCollision_80051E54(z);
     }

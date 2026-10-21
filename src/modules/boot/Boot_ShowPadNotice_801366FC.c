@@ -60,15 +60,18 @@ s32 Boot_ShowPadNotice_801366FC(void) {
     dispBase = (u32)&ctx->db[0].disp;
     drawBase = (u32)&ctx->db[0].draw;
     otBase = (u32)ctx->db[0].ot;
+
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
+
         if (i >= 0) {
             i++;
             if (i >= 0xF1) {
                 return 0;
             }
         }
+
         Cd_Manage_800125B8();
         DrawSync(0);
         VSync(0);

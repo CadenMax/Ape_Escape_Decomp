@@ -75,17 +75,21 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     if (slot >= 8) {
         return;
     }
+
     for (; slot < 8; slot += 2) {
         if (D_8015DA08_messageTimers[slot] == 0) {
             break;
         }
+
         if (key != 0 && D_801558C0_messageKey[slot] == key) {
             break;
         }
     }
+
     if (slot >= 8) {
         return;
     }
+
     if (time == 0) {
         for (; slot < 6; slot += 2) {
             D_8015DA08_messageTimers[slot] = D_8015DA08_messageTimers[slot + 2];
@@ -93,13 +97,16 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
             D_80144E70_messageY[slot] = D_80144E70_messageY[slot + 2];
             D_80155920_messageText[slot] = D_80155920_messageText[slot + 2];
         }
+
         D_8015DA08_messageTimers[slot] = 0;
         return;
     }
+
     if (msg[0] == 0x1F) {
         e = &D_8013832C_bannerTable[msg[1]];
         D_80144E60_messageX[slot] = e->x;
         D_80144E70_messageY[slot] = e->y;
+
         if (slot == 0) {
             t0 = e->x;
             t2 = e->y;
@@ -132,6 +139,7 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     } else {
         flag = 0;
         i = w = flag;
+
         if (msg[0] != 0) {
             do {
                 c = msg[i];
@@ -149,15 +157,19 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
                         w += 8;
                     }
                 }
+
                 if (msg[i] == 0x18) {
                     flag ^= 1;
                 }
+
                 i++;
             } while (msg[i] != 0);
         }
+
         D_80144E60_messageX[slot] = 0xA0 - w / 2;
         D_80144E70_messageY[slot] = 0x70 - flag * 4;
     }
+
     D_80155920_messageText[slot] = msg;
     D_801558C0_messageKey[slot] = key;
     D_8015DA08_messageTimers[slot] = time;

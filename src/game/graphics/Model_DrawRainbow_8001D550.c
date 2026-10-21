@@ -56,6 +56,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
 
     prim = D_800EC414_gamePrim;
     p = obj->p;
+
     for (;;) {
         switch ((p->code & 0xFC) - 0x20) {
         case 0:
@@ -81,31 +82,40 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             mx = s->sxy[1].vx;
             x2t = s->sxy[2].vx;
             x3 = x2t;
+
             if (mx < z) {
                 x0 = x3;
                 if (x0 < z) x0 = z;
+
                 if (mx < x3) x3 = mx;
             } else {
                 x0 = x3;
                 if (x0 < mx) x0 = mx;
+
                 if (z < x3) x3 = z;
             }
+
             if (x0 < 0 || x3 > 0x180) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             z = s->sxy[0].vy;
             mx = s->sxy[1].vy;
             y2 = s->sxy[2].vy;
             x3 = y2;
+
             if (mx < z) {
                 x0 = x3;
                 if (x0 < z) x0 = z;
+
                 if (mx < x3) x3 = mx;
             } else {
                 x0 = x3;
                 if (x0 < mx) x0 = mx;
+
                 if (z < x3) x3 = z;
             }
+
             if (x0 < 0 || x3 > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz);
+
             if (s->opz < 0 || v[(s16)s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             {
                 Vert *q0, *q1, *q2;
@@ -117,6 +127,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
                 q2 = (Vert *)((u32)q2 + (u32)v);
                 avsz3_cpu(q0, q1, q2, s->otz);
             }
+
             za = s->otz;
             if (za >= 0) {
                 if (za < 0xFC0) {
@@ -127,6 +138,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             o = (u32)ot + (t << 2);
             z = getaddr24(o);
@@ -175,12 +187,14 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
                 x1 = x0;
                 x0 = s->sxy[1].vx;
             }
+
             x2 = s->sxy[2].vx;
             x3 = *(s32 *)&s->sxy[2].vy >> 16;
             if (x3 < x2) {
                 x3 = x2;
                 x2 = s->sxy[3].vx;
             }
+
             mx = x3;
             if (mx < x1) mx = x1;
             mn = x2;
@@ -195,12 +209,14 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
                 x1 = x0;
                 x0 = s->sxy[1].vy;
             }
+
             x2 = s->sxy[2].vy;
             x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
             if (x3 < x2) {
                 x3 = x2;
                 x2 = s->sxy[3].vy;
             }
+
             mx = x3;
             if (mx < x1) mx = x1;
             mn = x2;
@@ -208,6 +224,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             if (mx < 0 || mn > 0x100) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             if (v[(s16)s->idx[0]].sz < 0x1B) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             gte_stopz(&s->opz2);
+
             if (s->opz < 0 && s->opz2 > 0) { p = (Pkt *)((u8 *)p + (p->len << 2)); continue; }
             {
                 Vert *q0, *q1, *q2, *q3;
@@ -222,6 +239,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
                 q3 = (Vert *)((u32)q3 + (u32)v);
                 avsz4_cpu(q0, q1, q2, q3, s->otz);
             }
+
             z = s->otz;
             if (z >= 0) {
                 if (z < 0xFC0) {
@@ -232,6 +250,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, Vert *v, Obj *obj) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             u1 = (u32)ot + (t << 2);
             w1 = getaddr24(u1);

@@ -19,6 +19,7 @@ s32 Mechanism_FlagZapBarrierInit_8014247C(Mechanism *e) {
         e->state = 0;
         e->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
     }
+
     e->unk6 = 0;
     return 0;
 }

@@ -14,6 +14,7 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
     s16 idx;
 
     e = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (D_800EC410_game.entrance == 0) {
         self->state = 0;
         e->flags = (e->flags & 0xFFF0) | 2;
@@ -23,9 +24,11 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
+
         SpecterLand_RideStop_801402D8(e, idx);
         SpecterLand_RideStopSounds_801402F8();
     }
+
     self->unk6 = 0;
     return 0;
 }

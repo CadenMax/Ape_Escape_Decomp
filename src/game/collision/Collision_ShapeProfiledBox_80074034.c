@@ -46,27 +46,33 @@ s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) 
     flags = query->shape;
     w = box->sizeX + query->radius;
     d = box->sizeZ + query->radius;
+
     if (D_800B2194_collisionPos->x > box->x + w || box->x - w > D_800B2194_collisionPos->x ||
         D_800B2194_collisionPos->z > box->z + d || box->z - d > D_800B2194_collisionPos->z) {
         return 0;
     }
+
     for (i = 0; i < 3; i++) {
         pos[i] = ((s32 *)D_800B2194_collisionPos)[i];
     }
+
     if (D_800B2194_collisionPos->x >= box->x + box->sizeX) {
         pos[0] = box->x + box->sizeX - 1;
     } else if (D_800B2194_collisionPos->x <= box->x - box->sizeX) {
         pos[0] = box->x - box->sizeX + 1;
     }
+
     if (D_800B2194_collisionPos->z >= box->z + box->sizeZ) {
         pos[2] = box->z + box->sizeZ - 1;
     } else if (D_800B2194_collisionPos->z <= box->z - box->sizeZ) {
         pos[2] = box->z - box->sizeZ + 1;
     }
+
     if (Ground_TestShape_8004F8A4(flags & 0xFF, box, pos, top) != 0) {
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, top[0], top[1]) == 0) {
             return 0;
         }
+
         p = D_800B2194_collisionPos;
         dx = p->x - box->x;
         dz = p->z - box->z;
@@ -78,6 +84,7 @@ s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) 
             out[0] = box->x - D_800B2194_collisionPos->x;
             out[0] = (D_800B2194_collisionPos->x < box->x) ? out[0] - w : out[0] + w;
         }
+
         if ((u32)((flags & 0xFF) - 0x40) < 4) {
             if (D_800B2194_collisionPos->y - query->height < top[0] && top[0] - top[1] < D_800B2194_collisionPos->y) {
                 if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
@@ -91,15 +98,18 @@ s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) 
                 }
             }
         }
+
         if ((u32)((flags & 0xFF) - 7) < 4) {
             a = top[0];
         } else {
             a = top[0] - top[1];
         }
+
         if (D_800B2194_collisionPos->y - 0x60 < a) {
             if ((u32)((flags & 0xFF) - 0x40) < 4) {
                 return 0;
             }
+
             if ((flags & 0xF00) == 0x800) {
                 if (side == 3) return 0;
             } else if ((flags & 0xF00) == 0xC00) {
@@ -110,7 +120,9 @@ s32 Collision_ShapeProfiledBox_80074034(StructA *box, StructC *query, s32 *out) 
                 return 0;
             }
         }
+
         return 1;
     }
+
     return 0;
 }

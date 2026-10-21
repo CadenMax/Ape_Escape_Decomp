@@ -63,13 +63,16 @@ s32 Mechanism_DripsInit_8013D000(Actor *actor) {
     D_801418F0_dripCount = 0;
     hdr = D_800EC410_game.effData;
     ent = hdr->items;
+
     if ((hdr->magic != 0x452E) || (hdr->unk2 != 0x46)) {
         return 1;
     }
+
     D_801418F0_dripCount = hdr->count;
     if (D_801418F0_dripCount > 0x20) {
         D_801418F0_dripCount = 0x20;
     }
+
     for (i = 0; i < D_801418F0_dripCount; i++) {
         D_801414F0_drips[i].active = 0;
         tmp = ent[i].x;
@@ -85,8 +88,10 @@ s32 Mechanism_DripsInit_8013D000(Actor *actor) {
         if (D_801414F0_drips[i].gy < ent[i].y) {
             D_801414F0_drips[i].gy = Ground_GetHeight_80043420(ent[i].x, ent[i].y + 0x1000, ent[i].z);
         }
+
         D_801414F0_drips[i].timer = 1;
         D_801414F0_drips[i].reload = ent[i].reload;
     }
+
     return 0;
 }

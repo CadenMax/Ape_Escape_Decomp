@@ -52,18 +52,22 @@ void Vram_AnimateTextures_80069258(void) {
     if (D_800B99B0_vramMoveList.count == 0) {
         return;
     }
+
     e = D_800B99B0_vramMoveList.ptr;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
     prim = D_800EC410_game.prim;
     frame = D_800EC410_game.frame;
+
     for (; e->type != 0; e++) {
         switch (e->type) {
         case 2:
             off = ((frame * e->unkF) / 4) % e->h;
+
             if (e->unkE == 0) {
                 off = e->h - off;
             }
+
             r.x = e->x2;
             r.y = e->y2 + off;
             r.w = e->w;
@@ -72,6 +76,7 @@ void Vram_AnimateTextures_80069258(void) {
             ((Tag *)prim)->addr = ot->addr;
             ot->addr = (u32)prim;
             prim += 24;
+
             if (off != 0) {
                 r.y = e->y2;
                 r.h = off;
@@ -83,6 +88,7 @@ void Vram_AnimateTextures_80069258(void) {
             break;
         case 1:
             if (e->unk1 != 0) break;
+
             if ((frame + e->unkE) % e->unkF != 0) break;
             r.x = e->x;
             r.y = e->y;
@@ -106,5 +112,6 @@ void Vram_AnimateTextures_80069258(void) {
             break;
         }
     }
+
     D_800EC410_game.prim = prim;
 }

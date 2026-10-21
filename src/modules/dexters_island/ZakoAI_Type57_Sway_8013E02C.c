@@ -10,6 +10,7 @@ void ZakoAI_Type57_Sway_8013E02C(Zako *z, s16 speed, s32 amp, s32 vertical) {
 
     prev = (rsin(z->orbitAngle) * amp) >> 0xC;
     Zako_StepOrbitAngle_80055A08(z, speed);
+
     if (vertical == 0) {
         delta = ((rsin(z->orbitAngle) * amp) >> 0xC) - prev;
         z->velX = z->velX + ((z->dir.vz * delta) >> 0xC);

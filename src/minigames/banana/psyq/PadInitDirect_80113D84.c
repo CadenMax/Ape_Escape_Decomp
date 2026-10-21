@@ -67,10 +67,12 @@ void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
         p->rxRaw = D_8011CB10_rxrawdata[i];
         p->txRaw = D_8011CB58_txrawdata[i];
         q = p->actAlign;
+
         for (j = 0; j < 6; j++) {
             *q++ = 0xFF;
         }
     }
+
     LibPad_padSetVsyncParam_8011235C();
     D_80118C38_padIntExec = 1;
 }

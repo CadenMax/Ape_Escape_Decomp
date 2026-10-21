@@ -16,9 +16,11 @@ s32 RoomObj_ProbePoint_8008BF2C(Thing *obj, SVECTOR *out) {
     out->vx = obj->x;
     out->vy = obj->y;
     out->vz = obj->z;
+
     if ((obj->shape & 0xF000) != 0x4000) {
         return 0;
     }
+
     switch (obj->shape & 0xF00) {
     case 0x000:
         out->vx += obj->sizeX / 2;
@@ -37,5 +39,6 @@ s32 RoomObj_ProbePoint_8008BF2C(Thing *obj, SVECTOR *out) {
         out->vz += obj->sizeZ / 2;
         break;
     }
+
     return 0;
 }

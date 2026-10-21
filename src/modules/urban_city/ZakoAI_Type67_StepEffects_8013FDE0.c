@@ -16,6 +16,7 @@ void ZakoAI_Type67_StepEffects_8013FDE0(Zako *z) {
                 return;
             }
         }
+
         if (frame == 0x15) {
             Zako_SpawnEffect_80057524(z, 5, 0, 0, 0);
         }

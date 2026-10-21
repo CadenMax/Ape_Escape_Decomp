@@ -20,6 +20,7 @@ void Model_RainbowColours_8001D4C8(Unk8001D4C8 *vtx, s32 count) {
 
     dst = D_800EA120_vertWork;
     base = D_800EC410_game.frame;
+
     for (i = 0; i < count; i++) {
         v = base + vtx->sy;
         vtx++;

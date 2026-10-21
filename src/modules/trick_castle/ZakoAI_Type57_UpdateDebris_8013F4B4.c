@@ -25,6 +25,7 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
     s32 t;
 
     base = D_80145280_type57Debris;
+
     for (i = 0; i < 20; i++) {
         e = &base[i];
         if (e->life != 0) {
@@ -36,6 +37,7 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
             e->rotX = (e->rotX + e->spinX) % 4096;
             e->rotY = (e->rotY + e->spinY) % 4096;
             e->rotZ = (e->rotZ + e->spinZ) % 4096;
+
             if (Obj_IsOffscreen_80051430(&e->posX, 0, 0) == 0) {
                 RotMatrixYXZ(&e->rotX, e->boneMats);
                 t = e->scale;

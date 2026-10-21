@@ -53,6 +53,7 @@ void Model_ProjectVerts_80016A80(Model *mdl) {
     v = mdl->verts;
     n = mdl->hdr->count;
     g = mdl->groups;
+
     for (j = 0; j < n; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);
@@ -61,6 +62,7 @@ void Model_ProjectVerts_80016A80(Model *mdl) {
         xy0 = v[i].xy;
         xy1 = v[i + 1].xy;
         xy2 = v[i + 2].xy;
+
         for (; i < end; i += 3) {
             gte_ldVXY012(xy0, xy1, xy2);
             gte_ldVZ012r(&v[i]);

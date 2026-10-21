@@ -30,6 +30,7 @@ s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
     ret = o->move;
     map[0] = 0;
     map[1] = 1;
+
     switch (o->seq[i].mode) {
     case 1:
         o->seq[i].pos = 0;
@@ -48,5 +49,6 @@ s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out) {
         }
         break;
     }
+
     return ret;
 }

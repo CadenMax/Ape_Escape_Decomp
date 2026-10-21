@@ -40,6 +40,7 @@ void Hud_DrawCookies_8005E4D8(void) {
         addPrim24m(ot, p);
         p++;
     }
+
     p->len = 5;
     ((u8 *)&p->color)[3] = 0x67;
     p->u = 0x80;

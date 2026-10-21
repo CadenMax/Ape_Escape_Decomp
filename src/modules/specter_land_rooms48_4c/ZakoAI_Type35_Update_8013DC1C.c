@@ -19,6 +19,7 @@ void ZakoAI_Type35_Update_8013DC1C(Zako *self) {
         self->animFrame = *self->animTable;
         self->flags.w |= 8;
     }
+
     if ((Save_ProgressByte_8009648C(5) >= 5) ||
         ((Mechanism_GetState_8005BB7C(6) >= 5) && (D_800EC410_game.room == 0x4C))) {
         Zako_Kill_80051EB8(self, 0);

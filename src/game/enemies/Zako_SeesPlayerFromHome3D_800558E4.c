@@ -32,6 +32,7 @@ s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) != 0) {
         return 0;
     }
+
     z->viewAngle = (fovDeg << 12) / 360;
     d.vx = D_800EC2A0_player.posX - z->posX;
     d.vy = D_800EC2A0_player.posY - (u16) z->posY;

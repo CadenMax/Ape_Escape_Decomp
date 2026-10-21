@@ -45,6 +45,7 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *cam) {
     sp->focusZ = D_800EC2A0_player.posZ;
     cam->dist = (cam->dist + 0x464) / 2;
     Camera_FocusFacing_80047380(cam);
+
     if ((D_800E5538_padHeld & 0xA000) == 0) {
         if (sp->focusDirCross < -0xB6) {
             cam->yaw = (cam->yaw + 0x1016) % 0x1000;
@@ -55,23 +56,28 @@ void Camera_FollowBoat_8004B61C(Unk8004B61C *cam) {
         if (D_800E5538_padHeld & 0x8000) {
             cam->yaw = (cam->yaw + 0xFC8) % 0x1000;
         }
+
         if (D_800E5538_padHeld & 0x2000) {
             cam->yaw = (cam->yaw + 0x1038) % 0x1000;
         }
     }
+
     sp->atTargetX = sp->focusX;
     sp->atTargetY = sp->focusY;
     sp->atTargetZ = sp->focusZ;
     sp->eyeTargetX = sp->focusX + ((rcos(cam->yaw) * cam->dist) >> 12);
     sp->eyeTargetY = sp->focusY - 0x1E0;
     sp->eyeTargetZ = sp->focusZ + ((rsin(cam->yaw) * cam->dist) >> 12);
+
     if (D_800E53E0_pad.held & 0x4000) {
         sp->eyeTargetY += 0x180;
     }
+
     if (D_800E53E0_pad.held & 0x1000) {
         sp->eyeTargetY -= 0x200;
         sp->atTargetY += 0x100;
     }
+
     Camera_EaseAt_80047578(cam, 8, 8, 8);
     Camera_EaseEye_80047484(cam, 5, 8, 5);
 }

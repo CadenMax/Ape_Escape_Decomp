@@ -14,6 +14,7 @@ void Camera_EnterLook_800483B8(void) {
             Camera_DenyViewChange_800489AC();
             return;
         }
+
         D_800E6990_cameraCtl.lookMode = 1;
         Sound_PlaySE_800878D0(4);
     }

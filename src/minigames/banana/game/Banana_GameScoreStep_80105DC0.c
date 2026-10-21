@@ -33,35 +33,42 @@ void Banana_GameScoreStep_80105DC0(Obj *o) {
     s32 i;
 
     o->pointLast = 100;
+
     if (o->pattern[o->stepIndex].flag != 0 && o->moveDone == 0) {
         o->pointLast = 80;
     }
+
     for (i = 0; i < 2; i++) {
         if (((u8 *)o + i)[0x85E1] != 0) {
             continue;
         }
+
         switch (o->pattern[o->stepIndex].t[i].mode) {
         case 0:
             if (((u8 *)o + i)[0x85E3] & 3) {
                 break;
             }
+
             goto penalty;
         case 1:
             if (!(((u8 *)o + i)[0x85E3] & 4) || o->pattern[o->stepIndex].t[i].tgt == 0) {
                 goto penalty;
             }
+
             o->pointLast -= D_801163B0_posePenalty[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
             break;
         case 2:
             if (!(((u8 *)o + i)[0x85E3] & 4)) {
                 goto penalty;
             }
+
             o->pointLast -= D_801163BC_turnPenalty[Banana_GameArmDirDistance_80105FE8(o, i, -1)];
             break;
         case 3:
             if (((u8 *)o + i)[0x85E3] & 4) {
                 goto c3;
             }
+
         penalty:
             o->pointLast -= 50;
             break;
@@ -70,6 +77,7 @@ void Banana_GameScoreStep_80105DC0(Obj *o) {
             break;
         }
     }
+
     if (o->pointLast < 0) {
         o->pointLast = 0;
     }

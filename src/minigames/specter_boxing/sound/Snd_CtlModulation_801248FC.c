@@ -18,6 +18,7 @@ void Snd_CtlModulation_801248FC(u8 seq) {
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
     i = 0;
+
     if (p->sePlaying != 0) {
         for (; i < 0x18; i++) {
             e = &D_8016E370_sndVoices[i];
@@ -31,9 +32,11 @@ void Snd_CtlModulation_801248FC(u8 seq) {
                 }
             }
         }
+
         p->pos += 5;
     } else {
         D_80170F4C_sndChannel->modulation = ((u8 *)(p->pos + D_8016F3D4_sndSeqData))[2];
+
         for (; i < 0x18; i++) {
             e2 = &D_8016E370_sndVoices[i];
             if ((e2->midiCh == (p->status & 0xF)) && (e2->bank == p->bank) &&
@@ -43,6 +46,7 @@ void Snd_CtlModulation_801248FC(u8 seq) {
                 e2->vibDepth = tmp2;
             }
         }
+
         p->pos += 3;
     }
 }

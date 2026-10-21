@@ -46,7 +46,9 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {
@@ -58,11 +60,14 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         if (obj->unk8F != 0) {
             obj->unk8F--;
         }
+
         Zako_FollowPath_800585F0(obj, obj->pathIdx == 1 ? 0x6E : 0x28, 0, 1);
+
         if (Zako_IsNearPathPoint_8005848C(obj, &obj->posX, 0x64, (u8)(obj->pathLen - 1)) != 0) {
             obj->state = 3;
             break;
         }
+
         Obj_ApplyVelocity_80055510(obj);
         Zako_AddHitSphereNear_80058240(obj, 0x190, (s16)obj->posX, (s16)(obj->posY - 0x190), (s16)obj->posZ, 0xA01, 0x200);
         obj->turnLeft = 0;

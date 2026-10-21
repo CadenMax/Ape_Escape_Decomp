@@ -28,10 +28,12 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
     z->flags.w |= 0x2000;
     z->attach0 = Zako_AllocAttachPoint_80057160(z, 0x11, 0xD7);
     z->attach1 = Zako_AllocAttachPoint_80057160(z, 0x11, 0xD9);
+
     if (z->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
     }
+
     z->loopSE = -1;
     z->state = 8;
     z->anim = 0xA;

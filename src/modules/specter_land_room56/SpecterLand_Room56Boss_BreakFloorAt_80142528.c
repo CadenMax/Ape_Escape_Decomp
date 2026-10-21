@@ -16,11 +16,13 @@ void SpecterLand_Room56Boss_BreakFloorAt_80142528(s16 *pos) {
 
     x = *pos;
     idx = 0;
+
     if (x < -0x3E8) {
         idx = 1;
     } else if (x >= 0x3E9) {
         idx = 2;
     }
+
     SpecterLand_Room56Boss_SetFloorSectionState_80142508(idx, 2);
     D_80145430_floorSections[idx].blink = 0x32;
     Effect_SpawnRings_800702E4(pos, D_801441B8_breakFloorRing, 1, 0, 0);

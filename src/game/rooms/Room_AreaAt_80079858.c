@@ -49,18 +49,25 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     out->unk16 = 0;
     out->unk18 = 0;
     D_800EC410_game.areaObj = -1;
+
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         box = &D_800EC410_game.roomObjs[i];
         fl = box->kind;
         f = fl;
         if ((f & 0xFF) != 9) continue;
+
         if (x < box->x - box->sizeX) continue;
+
         if (box->x + box->sizeX < x) continue;
+
         if (z < box->z - box->sizeZ) continue;
+
         if (box->z + box->sizeZ < z) continue;
+
         if (y < box->y - box->sizeY) continue;
         baseY = box->y;
         h = box->sizeY;
+
         if (box->y < y) continue;
         f = (f & 0xF00) << 4;
         out->sizeY = h;
@@ -76,6 +83,7 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
                 v = 0; if (d > y - 0xC0) v = 1;
             }
         }
+
         out->unk0 = f | v;
         out->unk2 = box->unk1C;
         out->colFlags = box->colFlags;
@@ -92,5 +100,6 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
         D_800EC410_game.areaObj = i;
         break;
     }
+
     return ret;
 }

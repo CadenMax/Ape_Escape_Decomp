@@ -28,6 +28,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
     if (idx == -1) {
         return;
     }
+
     b = &D_80144640_type42Shots[idx];
     { s32 _k = 0x1000; ang = (o->heading + (o->turnStep + _k)) % 0x1000; }
     cs = rcos(ang);
@@ -41,6 +42,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
     b->z = p4 + (o->posZ + p3);
     b->timer++;
     d = Vec_Length_80046638(D_800EC2A0_player.posX - b->x, 0, D_800EC2A0_player.posZ - b->z);
+
     if (mode != 0) {
         if (d > 0x400) {
             v.vx = D_800EC2A0_player.posX - b->x;
@@ -71,6 +73,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
         b->gravity = 2;
         b->vx = cs / 48;
         b->vz = sn / 48;
+
         if (t == 0) {
             b->vy = 0;
         } else {
@@ -78,9 +81,11 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
             if (dy < -0x64) {
                 dy = -0x64;
             }
+
             b->vy = dy / t - t;
         }
     }
+
     b->owner = o->slot;
     Obj_PlaySE_80055424(o, 0x77);
 }

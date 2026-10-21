@@ -36,6 +36,7 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
     dx = x1 - x0;
     dz = z1 - z0;
     d2 = dx * dx + dz * dz;
+
     if (((ang0 ^ ang1) & 0x8000) == 0) {
         t = r1 - r0;
         d2 -= t * t;
@@ -45,12 +46,14 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             } else {
                 t = -((s16)(ang0 - ang1) & 0xFFF);
             }
+
             a = b = ang0 + (s16)t / 2;
             len = 0;
         } else {
             len = Ski_Sqrt_8011EECC(d2);
             t = Ski_Atan2_8011DD7C(t, -len);
             v = -Ski_Atan2_8011DD7C(dx, dz);
+
             if (ang0 < 0) {
                 a = b = v + t - 0x400;
             } else {
@@ -65,11 +68,13 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             k = ang1 >> 2;
             v = -Ski_Atan2_8011DD7C(x1 + tbl[k & 0x3FF] * r1 / 1024 - x0,
                                z1 + tbl[(k + 0x100) & 0x3FF] * r1 / 1024 - z0) + 0x800;
+
             if (ang0 >= 0) {
                 t = (s16)(v - ang0) & 0xFFF;
             } else {
                 t = -((s16)(ang0 - v) & 0xFFF);
             }
+
             a = ang0 + (s16)t / 2;
             b = ang1 + (s16)t / 2;
             len = 0;
@@ -77,6 +82,7 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             len = Ski_Sqrt_8011EECC(d2);
             t = Ski_Atan2_8011DD7C(t, -len);
             v = -Ski_Atan2_8011DD7C(dx, dz);
+
             if (ang0 < 0) {
                 a = v - t - 0x400;
                 b = v - t + 0x400;
@@ -86,23 +92,28 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             }
         }
     }
+
     out[3] = len;
+
     if (ang0 & 0x8000) {
         d = ang0 - a;
     } else {
         d = a - ang0;
     }
+
     // do/while(0): keeps the ang1 load below the first arc term; needed for the byte match
     do {
     e1 = abs(((d + 0x40) & 0xFFF) - 0x40);
     out[1] = e1;
     len += e1 * r0 / 652;
     } while (0);
+
     if (ang1 & 0x8000) {
         d = b - ang1;
     } else {
         d = ang1 - b;
     }
+
     e2 = abs(((d + 0x40) & 0xFFF) - 0x40);
     out[2] = e2;
     len += e2 * r1 / 652;

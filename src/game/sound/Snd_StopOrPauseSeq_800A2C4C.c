@@ -21,15 +21,19 @@ void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode) {
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
     D_800E1930_sndBankHeader = D_800E1240_sndBanks[p->bank].hdr;
+
     if (p->loaded != 1) {
         return;
     }
+
     if (D_800E1930_sndBankHeader->progOff == -1) {
         return;
     }
+
     if ((t = D_800E1240_sndBanks[p->bank].used) != 1) {
         return;
     }
+
     switch (mode) {
     case 1:
         flag = 1;
@@ -41,6 +45,7 @@ void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode) {
             p->stopped = t;
             p->paused = 0;
         } while (0);
+
         p->loopCount = 0;
         break;
     case 2:
@@ -49,9 +54,11 @@ void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode) {
             p->paused = 1;
             break;
         }
+
         if (p->stopped == 1) {
             break;
         }
+
         p->playing = 1;
         p->paused = 0;
         return;
@@ -60,16 +67,19 @@ void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode) {
             if (p->stopped == 1) {
                 return;
             }
+
             p->playing = 1;
             p->paused = 0;
             return;
         }
+
         p->playing = 0;
         p->paused = 1;
         return;
     default:
         return;
     }
+
     for (i = 0; i < 0x18; i++) {
         e = &D_800E08B0_sndVoices[i];
         if (e->seq == seq && e->isSE == 0) {
@@ -79,17 +89,21 @@ void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode) {
             e->vibOn = 0;
             e->vibDepth = 0;
             Snd_SetKeyOffBit_8009E5B8(seq, i);
+
             if (flag) {
                 D_800E1934_spuRegs->voice[i].adsr1 = 0;
                 D_800E1934_spuRegs->voice[i].adsr2 = 0;
             }
         }
     }
+
     D_800B4EA0_sndChannel = (SndChannel *)(p->data + 0x10);
+
     for (i = 0; i < 0x10; i++) {
         D_800B4EA0_sndChannel->modulation = 0;
         D_800B4EA0_sndChannel++;
     }
+
     D_800E1934_spuRegs->keyOffLo = p->keyOffLo;
     Snd_SpinDelay_8009D87C(2);
     D_800E1934_spuRegs->keyOffHi = p->keyOffHi;

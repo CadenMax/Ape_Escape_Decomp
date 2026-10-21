@@ -56,6 +56,7 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
         if (!(p->flags & 1)) {
             continue;
         }
+
         if ((m1 = p->dirSteps) > 0) {
             dx = (p->dirToX - p->dirX) / m1;
             dy = (p->dirToY - p->dirY) / m1;
@@ -65,12 +66,14 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
             p->dirY += dy;
             p->dirZ += dz;
         }
+
         if ((n = p->posSteps) > 0) {
             p->posX += (p->posToX - p->posX) / n;
             p->posY += (p->posToY - p->posY) / n;
             p->posZ += (p->posToZ - p->posZ) / n;
             p->posSteps = --n;
         }
+
         VectorNormalSS(&p->dirX, m);
         Matrix_FromDirXZ_80014824(m, p->boneMats);
         p->animFrame++;
@@ -79,6 +82,7 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
             p->animFrame = tbl[p->loopAnim].start;
             p->anim = p->loopAnim;
         }
+
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

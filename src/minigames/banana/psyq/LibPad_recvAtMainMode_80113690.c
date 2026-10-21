@@ -7,9 +7,11 @@ s32 LibPad_recvAtMainMode_80113690(Port *p) {
         if (p->step == 2) {
             return 1;
         }
+
         p->step = 0xFE;
     } else {
         D_80118C04_padFuncClrInfo();
     }
+
     return 0;
 }

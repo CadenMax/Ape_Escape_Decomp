@@ -35,16 +35,19 @@ s32 Tank_EngineSound_80072C48(Struct80072C48 *shape) {
             D_800B221C_tankRumble = 0;
             D_800B221E_tankRumbleTimer = D_800B221E_tankRumbleTimer - 1;
         }
+
         if (shape->moveX != 0 || shape->moveZ != 0 || (D_800E5480_padStick & 0xFF00FF00) != 0) {
             // jump past the stop path; nesting the play path here or re-testing the mode
             // compiles differently -- needed for the byte match
             goto play;
         }
     }
+
     if (D_800B21B4_tankEngineSe.playing != 0) {
         Sound_StopSE_80088144(0xAD, D_800B21B4_tankEngineSe.loopSE);
         D_800B21B4_tankEngineSe.playing = 0;
     }
+
     D_800B221E_tankRumbleTimer = 0;
     D_800B221C_tankRumble = 0;
     return 0;
@@ -53,8 +56,10 @@ play:
         D_800B21B4_tankEngineSe.loopSE = Sound_PlayLooped_800879B8(0, 0xAD);
         D_800B21B4_tankEngineSe.playing = 1;
     }
+
     if (D_800B221C_tankRumble > 0) {
         Pad_Vibrate_8001418C(1, D_800B221C_tankRumble, D_800B221E_tankRumbleTimer);
     }
+
     return 0;
 }

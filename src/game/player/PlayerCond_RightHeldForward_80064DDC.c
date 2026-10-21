@@ -14,5 +14,6 @@ s32 PlayerCond_RightHeldForward_80064DDC(void) {
     if (p->rightMag != 0) {
         ret = p->rightFwd > 0xDDB;
     }
+
     return ret;
 }

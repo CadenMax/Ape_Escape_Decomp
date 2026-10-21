@@ -47,26 +47,31 @@ s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
     if (id < 0) {
         return -1;
     }
+
     if (quietStart == 0) {
         handle = Snd_PlaySE_800A3238(id, p->prog, p->key);
     } else {
         handle = Snd_PlaySEEx_800A3298(id, p->prog, p->key, 1, 1, 0x1000);
     }
+
     if (handle < 0) {
         i = idx;
         printf(D_800A6320_strSndErrorOnLoop, i, D_800B2DC8_seTable[i].prog, D_800B2DC8_seTable[i].key);
         return -1;
     }
+
     if ((sound & ~0xFFF) == 0) {
         e = Sound_AllocLoopSlot_800882A8();
         if (e == 0) {
             printf(D_800A633C_strSndLoopGetError);
             return -1;
         }
+
         e->id = sound;
         e->handle = handle;
         e->playing = 1;
         e->quietStart = quietStart;
     }
+
     return handle;
 }

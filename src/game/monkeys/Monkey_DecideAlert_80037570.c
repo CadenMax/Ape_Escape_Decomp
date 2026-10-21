@@ -25,23 +25,29 @@ void Monkey_DecideAlert_80037570(void) {
 
     c = D_800B4DC8_curMonkey->action;
     flag = 0;
+
     if (c == 0xC || c == 0x24) {
         flag = 1;
     }
+
     if ((D_800B4DC8_curMonkey->flags.w >> 20) & 1) {
         return;
     }
+
     if (D_800B4DC8_curMonkey->alerted == 0) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
+
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != 3) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             Monkey_RestartAnim_800331D0();
         } else {
             Monkey_SetAction_80033240(0xB);
         }
+
         return;
     }
+
     D_800B4DC8_curMonkey->alerted = 1;
     cond = (u32)(D_800B4DC8_curMonkey->targetDist - 300) < 1201;
     if (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action == 0xB && cond != 0) {
@@ -56,18 +62,22 @@ void Monkey_DecideAlert_80037570(void) {
             if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
                 Monkey_Splash_80039268();
             }
+
             return;
         }
+
         if (Monkey_ActionRunning_80033A5C() != 0) {
             c = D_800B4DC8_curMonkey->action;
             if (c == 3 || c == 8) {
                 return;
             }
         }
+
         if (((D_800B4DC8_curMonkey->flags.w >> 23) & 1) && D_800B4DC8_curMonkey->action == 3 &&
             Monkey_PickAttack_800373AC() != 100) {
             return;
         }
+
         c = D_800B4DC8_curMonkey->action;
         if (c == 8 || c == 0x23 || c == 0x39 || D_800B4DC8_curMonkey->turnSteps > 0) {
             Monkey_SetAction_80033240(3);
@@ -80,6 +90,7 @@ void Monkey_DecideAlert_80037570(void) {
             }
         }
     }
+
     if (Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
@@ -87,6 +98,7 @@ void Monkey_DecideAlert_80037570(void) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
+
     if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
         Monkey_Splash_80039268();
     }

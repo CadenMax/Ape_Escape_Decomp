@@ -25,6 +25,7 @@ void SpecterLand_Room56Boss_SpawnChargeSparks_8013E098(Entity *pos, s16 arg1, s1
 
     i = 0x1F;
     life = 6;
+
     for (; i >= 0; i--) {
         p = &D_80144FD8_chargeSparks[i];
         p->life = life;

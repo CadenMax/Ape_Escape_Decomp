@@ -35,5 +35,6 @@ int Mechanism_LowerOnCountInit_8013FEA4(Task *task)
     } else {
         task->state = 2;
     }
+
     return 0;
 }

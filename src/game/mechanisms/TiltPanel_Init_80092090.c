@@ -35,14 +35,17 @@ s32 TiltPanel_Init_80092090(StructArg *panel) {
     panel->state = 0;
     panel->holdTimer = 0;
     panel->angle = 0;
+
     if ((panel->entryPair & 0xFF) != 0xFF) {
         slot = D_800EC410_game.mechanisms + (panel->entryPair & 0xFF);
         slot->unk6 = panel->angleMax * 2;
     }
+
     if ((panel->entryPair >> 8) != 0xFF) {
         slot = D_800EC410_game.mechanisms + (panel->entryPair >> 8);
         slot->unk6 = panel->angleMax * 2;
     }
+
     obj->shape = TiltPanel_UpdateBox_80092404(panel, obj);
     return 0;
 }

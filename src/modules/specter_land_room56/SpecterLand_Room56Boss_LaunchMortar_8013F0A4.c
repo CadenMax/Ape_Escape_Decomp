@@ -15,6 +15,7 @@ void SpecterLand_Room56Boss_LaunchMortar_8013F0A4(Room56BossPart *self) {
     p = D_80145390_mortars;
     i = 7;
     val = 1;
+
     for (; i >= 0; i--, p++) {
         if (p->state == 0) {
             p->state = val;

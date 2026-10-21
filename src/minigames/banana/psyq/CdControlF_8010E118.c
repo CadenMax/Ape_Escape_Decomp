@@ -11,16 +11,20 @@ static inline s32 cd_ctrlf(u8 com, u8 *param) {
 
     for (cnt = 3; cnt != -1; cnt--) {
         D_801176F0_cdSyncCallback = 0;
+
         if (com != 1 && (D_80117700_cdStatus & 0x10)) {
             CD_cw(1, 0, 0, 0);
         }
+
         if (param == 0 || D_80117668_cdComNeedsSetloc[com] == 0 || CD_cw(2, param, 0, 0) == 0) {
             D_801176F0_cdSyncCallback = old;
+
             if (CD_cw(com, param, 0, 1) == 0) {
                 return 0;
             }
         }
     }
+
     D_801176F0_cdSyncCallback = old;
     return -1;
 }

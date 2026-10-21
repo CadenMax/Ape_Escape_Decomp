@@ -15,11 +15,13 @@ s32 Mechanism_CaughtCountModels_8013D000(Mechanism *spawn) {
 
     if (spawn->unkC >= 0 && spawn->unkE >= 0) {
         Monkey_RoomCaughtCheck_80097534(&count);
+
         for (i = 0; i < spawn->unk8; i++) {
             if (i < count) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[spawn->unkC + i], spawn->unkE);
             }
         }
     }
+
     return 0;
 }

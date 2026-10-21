@@ -59,6 +59,7 @@ void NewGadget_DrawText_80137210(u8 *text) {
         p++;
         x += (D_80138BD0_glyphWidths[ch] * scale) / 16;
     }
+
     D_80138CE0_scriptCtl.x = x;
     D_800EC414_gamePrim = p;
 }

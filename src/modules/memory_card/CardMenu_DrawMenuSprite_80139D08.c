@@ -57,6 +57,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     p->clut = 0x3EDF;
     p->x1 = 0x15A;
@@ -84,6 +85,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     D_800EC410_game.prim = (u8 *)p;
     return 0;

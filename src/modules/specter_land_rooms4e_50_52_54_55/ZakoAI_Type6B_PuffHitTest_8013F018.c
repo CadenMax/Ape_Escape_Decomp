@@ -21,12 +21,14 @@ void ZakoAI_Type6B_PuffHitTest_8013F018(Unk8013F018 *puff) {
     s32 dy;
 
     owner = &D_800E6A20_zako[puff->owner];
+
     if (Player_WithinXZ_80057114(puff->x, puff->z, 0xC8) != 0) {
         y = puff->y;
         dy = (y - D_800EC2C8_playerPosY) + 0x7D;
         if (dy < 0) {
             dy = -dy;
         }
+
         if (dy < 0xC9) {
             Zako_AddHitSphere_8005815C(owner, 0x64, puff->x, y, puff->z, 0x201, 0x202);
         }

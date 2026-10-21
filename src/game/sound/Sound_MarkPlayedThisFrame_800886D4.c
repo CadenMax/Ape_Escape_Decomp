@@ -21,12 +21,15 @@ s32 Sound_MarkPlayedThisFrame_800886D4(s16 type, s16 sound, Unk800886D4Arg *vol)
         if (D_800BF6D0_frameSEs[i].type < 0) {
             D_800BF6D0_frameSEs[i].type = type;
             D_800BF6D0_frameSEs[i].id = sound;
+
             if (type == 1) {
                 D_800BF6D0_frameSEs[i].volL = vol->volL;
                 D_800BF6D0_frameSEs[i].volR = vol->volR;
             }
+
             return 1;
         }
     }
+
     return 0;
 }

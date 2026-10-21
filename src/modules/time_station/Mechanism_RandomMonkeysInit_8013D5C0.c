@@ -20,6 +20,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
     for (i = 7; i >= 0; i--) {
         D_800E55C0_monkeys[i].state = 0;
     }
+
     r = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7;
 
     if (!(r & 1)) {
@@ -27,6 +28,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
     } else {
         e = &D_800EC410_game.mechanisms[spawn->unk12];
     }
+
     idx = e->roomObj;
     e->unk8 = 1;
     D_800E55C0_monkeys[0].state = 4;
@@ -40,6 +42,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
     } else {
         e = &D_800EC410_game.mechanisms[spawn->unk14];
     }
+
     idx = e->roomObj;
     e->unk8 = 2;
     D_800E55C0_monkeys[1].state = 4;
@@ -53,6 +56,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
     } else {
         e = &D_800EC410_game.mechanisms[spawn->unk16];
     }
+
     idx = e->roomObj;
     e->unk8 = 3;
     D_800E55C0_monkeys[2].state = 4;

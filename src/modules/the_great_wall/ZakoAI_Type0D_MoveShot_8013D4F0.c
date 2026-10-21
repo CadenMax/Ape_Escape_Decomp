@@ -17,6 +17,7 @@ void ZakoAI_Type0D_MoveShot_8013D4F0(Zako *z) {
         pos.vz = z->unkC0;
         Effect_SpawnPuffStill_8006D5C8(&pos);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x50, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
+
         if (z->unk8F >= 0x33) {
             z->unk8F = 0;
         }

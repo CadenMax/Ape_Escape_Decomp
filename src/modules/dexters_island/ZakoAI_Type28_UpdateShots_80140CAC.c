@@ -40,17 +40,20 @@ void ZakoAI_Type28_UpdateShots_80140CAC(void) {
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
+
             if (Zako_PopHitResult_8005830C(owner, 0) == 6) {
                 p->timer = 0;
                 ZakoAI_Type28_ShotBurst_80140C4C(p);
                 Obj_PlaySE_80055424(owner, 0x6B);
                 continue;
             }
+
             if (ZakoAI_Type28_ShotHitGround_80140BC8(p) != 0 || owner->posY + 0x600 < p->y) {
                 p->timer = 0;
                 ZakoAI_Type28_ShotBurst_80140C4C(p);
                 continue;
             }
+
             g->posX = p->x;
             g->posY = p->y;
             g->posZ = p->z;

@@ -25,6 +25,7 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
                 z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
                 return;
             }
+
             z->pathIdx = idx - 1;
         } else {
             len = z->pathLen;
@@ -37,8 +38,10 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
                 z->animFrame = ((Unk88 *)z->animTable)->anim3Start;
                 return;
             }
+
             z->pathIdx = cur + 1;
         }
     }
+
     Obj_ApplyVelocity_80055510(z);
 }

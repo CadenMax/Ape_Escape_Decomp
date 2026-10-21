@@ -16,6 +16,7 @@ void CardMenu_PocketDownloadThread_8013D6A8(void) {
         switch (D_8013AF7E_state) {
         case 19:
             CardMenu_PocketOnDownloadCheck_8013D854();
+
             if (D_800E3940_card.op != 13) {
                 Card_Request_80010000(11, 0);
             }
@@ -37,6 +38,7 @@ void CardMenu_PocketDownloadThread_8013D6A8(void) {
             break;
         case 18:
             CardMenu_PocketOnDownloadNoCard_8013DA9C();
+
             if (D_800E3940_card.op != 13) {
                 Card_Request_80010000(11, 0);
             }

@@ -12,6 +12,7 @@ void Target_Remove_8007CE24(s32 target) {
         if (*p == target) {
             *p = 0;
         }
+
         i++;
         p++;
     } while (i < 32);

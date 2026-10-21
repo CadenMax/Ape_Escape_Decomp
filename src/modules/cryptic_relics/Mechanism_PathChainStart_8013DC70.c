@@ -14,12 +14,14 @@ s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state) {
     e = &D_800EC410_game.mechanisms[entryIdx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 2;
+
     if (e->unk8 == 0) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
     }
+
     e->state = state;
     return 0;
 }

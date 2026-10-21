@@ -33,9 +33,11 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     D_80143160_type4EPartHits = 0;
     D_80143168_type4EHitCooldown = 0;
     z->unkA8 = 0;
+
     if (z->pathLen != 0) {
         Zako_FacePathPoint_8005868C(z, 1);
     }
+
     z->state = 1;
     z->anim = 4;
     z->animFrame = z->animTable[9] - 1;

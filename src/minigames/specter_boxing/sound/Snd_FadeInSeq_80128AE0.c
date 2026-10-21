@@ -28,20 +28,24 @@ s32 Snd_FadeInSeq_80128AE0(s16 seq, s16 time, s16 vol) {
                     ret = -1;
                     goto done;
                 }
+
                 if (*ptr >= vol) {
                     ret = -1;
                     goto done;
                 }
+
                 p->fadeStop = 0;
             } else {
                 Snd_SetSeqVolume_801280E0(idx, 0);
                 Snd_PlaySeq_80128780(idx);
                 p->fadeStop = 0;
             }
+
             ret = Snd_StartFade_80126A54(seq, time, 0xFFFF, vol);
             goto done;
         }
     }
+
     ret = -1;
 done:
     return ret;

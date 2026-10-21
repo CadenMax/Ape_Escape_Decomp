@@ -14,5 +14,6 @@ s32 Mechanism_ShellShardsInit_8013FC48(void) {
     for (i = 0x3F; i >= 0; i--) {
         D_80141948_shellShards[i].life = 0;
     }
+
     return 0;
 }

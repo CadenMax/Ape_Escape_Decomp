@@ -56,24 +56,30 @@ void Items_Update_80083D88(void) {
     e = D_800BF060_items;
     pl = &D_800EC2A0_player;
     p2 = &D_800F5AE0_rcCar;
+
     for (; i >= 0; i--, e++) {
         if (e->type == 0) {
             continue;
         }
+
         if (e->state < 2) {
             near = 0;
+
             if (ABSLT(pl->posX, e->x) && ABSLT(pl->posZ, e->z) && ABSLT(pl->posY, (yy = e->y + 0x80))) {
                 near = 1;
             }
+
             if (p2->active != 0 && !near) {
                 if (ABSLT(p2->posX, e->x) && ABSLT(p2->posZ, e->z) && ABSLT(p2->posY, (yy = e->y + 0x80))) {
                     near = 1;
                 }
             }
+
             if (e->obj == 0) {
                 if (near) {
                     if ((e->obj = Collision_AllocShape_80072280()) != 0) {
                         Items_SetCollider_800837B0(e);
+
                         if (Collision_Set_80071EA4(9, e->obj, 0) < 0) {
                             Collision_FreeShape_80072334(e->obj);
                             e->obj = 0;
@@ -86,6 +92,7 @@ void Items_Update_80083D88(void) {
                 e->obj = 0;
             }
         }
+
         if (e->obj != 0) {
             switch (e->obj->contact >> 28) {
             case 0:
@@ -106,13 +113,16 @@ void Items_Update_80083D88(void) {
                 e->vy = -0x50;
                 e->count = 10;
                 e->timer = 0;
+
                 if (t == 2 || t == 4) {
                     Effect_SpawnGlow_8006EDD8(&e->x, 4, 0x200, 0);
                     Effect_Spawn_80069918(0x113, &e->x);
                     Effect_Spawn_80069918(0x109, &e->x);
+
                     for (j = 0; j < 0x14; j++) {
                         Effect_Spawn_80069918(0x25, &e->x);
                     }
+
                     if (e->type == 4) {
                         D_800B2972_coinRiseTimer = 0x20;
                         e->type = 0;
@@ -124,9 +134,11 @@ void Items_Update_80083D88(void) {
                 break;
             }
         }
+
         if (e->type == 0) {
             continue;
         }
+
         switch (e->state) {
         case 0:
             e->x += e->vx;
@@ -148,8 +160,10 @@ void Items_Update_80083D88(void) {
                         e->timer = 0xF0;
                     }
                 }
+
                 Effect_Spawn_80069918(4, &e->x);
             }
+
             if (e->age >= 0x5A) {
                 e->state = 1;
                 e->timer = 0xF0;
@@ -159,6 +173,7 @@ void Items_Update_80083D88(void) {
             if (e->timer != 0) {
                 if (--e->timer == 0) {
                     e->type = 0;
+
                     if (e->obj != 0) {
                         Collision_FreeShape_80072334(e->obj);
                         Collision_Remove_80072078(e->obj);
@@ -170,6 +185,7 @@ void Items_Update_80083D88(void) {
         case 2:
             e->y += e->vy;
             e->vy += 0xC;
+
             if (--e->count == 0) {
                 e->state = 3;
                 e->count = 8;
@@ -177,20 +193,24 @@ void Items_Update_80083D88(void) {
             break;
         case 3:
             e->rotY += e->count;
+
             if (--e->count == 0) {
                 e->type = 0;
                 Effect_Spawn_80069918(0x104, &e->x);
             }
             break;
         }
+
         if (e->type == 0) {
             continue;
         }
+
         if (e->state < 2 && e->obj != 0) {
             e->obj->x = e->x;
             e->obj->y = e->y;
             e->obj->z = e->z;
         }
+
         e->age++;
         e->rotY++;
     }

@@ -45,12 +45,15 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         Obj_Countdown_800558AC(z, RND() >> 9);
         z->flags.w |= 8;
     }
+
     ZakoAI_Type38_UpdateHeight_8013EC2C(z);
     Zako_EmptyStub_80058154(z, z->radius);
+
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~0x100000;
         z->state = 3;
     }
+
     switch (z->state) {
     case 1:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
@@ -58,6 +61,7 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
             z->anim = 2;
             z->animFrame = ((Entry *)z->animTable)[2].start;
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->anim == 0) {
                 z->anim = 1;
@@ -81,6 +85,7 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         break;
     case 4:
         ZakoAI_Type38_Flee_8013EBE8(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
         }
@@ -94,6 +99,7 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type38_LandEffect_8013E8FC(z);
     ZakoAI_Type38_CheckHit_8013EC6C(z);
 }

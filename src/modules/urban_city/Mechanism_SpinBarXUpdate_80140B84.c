@@ -75,6 +75,7 @@ s32 Mechanism_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
 
     ang = bar->angle + bar->speed;
     bar->angle = ang;
+
     if (ang > 0x1000) {
         bar->angle = ang - 0x1000;
     } else if (ang < 0) {
@@ -94,15 +95,18 @@ s32 Mechanism_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
     barPos.z = D_800B4E24_roomModels[bar->model].posY;
     playerPos.x = D_800EC2A0_player.posZ;
     playerPos.z = D_800EC2A0_player.posY - D_800EC2A0_player.height / 2;
+
     for (i = 0; i < 2; i++) {
         ang = bar->angle + (i * 0x400);
         if (ang > 0x1000) ang -= 0x1000;
         if (Math_PointToLineXZ_800934D8(&barPos, &playerPos, -ang, &hit) > bar->length) continue;
+
         if (hit.d >= bar->hitRadius) continue;
         rot.vx = D_800EC2A0_player.posX - D_800B4E24_roomModels[bar->model].posX;
         rot.vy = D_800EC2A0_player.posY - hit.z;
         rot.vz = D_800EC2A0_player.posZ - hit.x;
         VectorNormalSS(&rot, &rot);
+
         if (D_800B4E24_roomModels[bar->model].posX < D_800EC2A0_player.posX) i = -1;
         else i = 1;
         shape = Collision_AllocShape_80072280();
@@ -118,5 +122,6 @@ s32 Mechanism_SpinBarXUpdate_80140B84(Struct932A8 *bar) {
         }
         break;
     }
+
     return 0;
 }

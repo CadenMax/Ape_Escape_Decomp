@@ -24,6 +24,7 @@ void Vec_MoveToward_80046404(Vec3s16 *pos, Vec3s16 *target, s32 step) {
         pos->z = target->z;
         return;
     }
+
     pos->x += (dx * step) / len;
     pos->y += (dy * step) / len;
     pos->z += (dz * step) / len;

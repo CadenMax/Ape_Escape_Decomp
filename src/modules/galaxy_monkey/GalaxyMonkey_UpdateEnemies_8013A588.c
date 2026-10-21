@@ -23,6 +23,7 @@ void GalaxyMonkey_UpdateEnemies_8013A588(void) {
     for (i = 0; i < 16; i++, e++) {
         if (e->type) {
             GalaxyBody *item = &e->body;
+
             switch (e->type) {
             case 1:
                 GalaxyMonkey_UpdateEnemy1_8013BC68(item);
@@ -40,13 +41,16 @@ void GalaxyMonkey_UpdateEnemies_8013A588(void) {
                 GalaxyMonkey_UpdateEnemy4_8013C3A8(item);
                 break;
             }
+
             GalaxyMonkey_CheckEnemyHits_8013A308(e);
+
             if (item->hit && !item->flashed) {
                 item->hit = 0;
                 item->flashed = 1;
                 GalaxyMonkey_DrawModelFlash_8013A900(D_800EC410_game.ot, &D_800E7DC0_projVerts, item);
             } else {
                 item->flashed = 0;
+
                 switch (item->drawKind) {
                 case 0:
                     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, item);

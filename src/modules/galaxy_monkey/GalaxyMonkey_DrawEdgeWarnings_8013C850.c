@@ -25,9 +25,11 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
     if (D_800EC410_game.frame & 1) {
         return;
     }
+
     i = D_8013FD6C_edgeWarnings[0];
     if (i > 0) {
         D_8013FD6C_edgeWarnings[0] = i - 1;
+
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -41,9 +43,11 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
+
     i = D_8013FD6C_edgeWarnings[1];
     if (i > 0) {
         D_8013FD6C_edgeWarnings[1] = i - 1;
+
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -57,9 +61,11 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
+
     i = D_8013FD6C_edgeWarnings[2];
     if (i > 0) {
         D_8013FD6C_edgeWarnings[2] = i - 1;
+
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -73,9 +79,11 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
+
     i = D_8013FD6C_edgeWarnings[3];
     if (i > 0) {
         D_8013FD6C_edgeWarnings[3] = i - 1;
+
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             p->len = 5;
@@ -89,5 +97,6 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             p++;
         }
     }
+
     D_800EC410_game.prim = p;
 }

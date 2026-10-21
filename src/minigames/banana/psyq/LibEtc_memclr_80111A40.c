@@ -7,6 +7,7 @@ void LibEtc_memclr_80111A40(s32 *dst, s32 n) {
 
     p = dst;
     left = n - 1;
+
     if (n != 0) {
         do {
             *p = 0;

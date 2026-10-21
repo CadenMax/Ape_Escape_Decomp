@@ -19,9 +19,11 @@ s32 SpecterLand_RideFall_801408CC(Struct801408CC *self) {
     D_800E7940_rideCar.offY += D_800E7940_rideCar.velY;
     D_800E7940_rideCar.offX += D_800E7940_rideCar.driftX / 2;
     D_800E7940_rideCar.offZ += D_800E7940_rideCar.driftZ / 2;
+
     if (D_800E7940_rideCar.offY >= 0x801) {
         Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
         self->rideMode = 2;
     }
+
     return 0;
 }

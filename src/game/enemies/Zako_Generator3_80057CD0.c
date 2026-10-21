@@ -32,6 +32,7 @@ void Zako_Generator3_80057CD0(void) {
             D_800AE9D0_rand1 = rnd;
             D_800E7860_zakoGen.altPlaceBurstLeft = (rnd >> 8) % D_800E7860_zakoGen.burstLeft;
         }
+
         D_800E7890_zakoCtl.genTrigger = 0;
     }
 
@@ -43,6 +44,7 @@ void Zako_Generator3_80057CD0(void) {
             z = &D_800E6A20_zako[D_800E7860_zakoGen.slot];
             cx = z->homeX;
             cz = z->homeZ;
+
             if (D_800E7860_zakoGen.burstLeft != D_800E7860_zakoGen.altPlaceBurstLeft) {
                 rnd = D_800AE9D2_rand2 * 5 + 1;
                 dist = (rnd >> 8) + 0x320;
@@ -58,17 +60,21 @@ void Zako_Generator3_80057CD0(void) {
             } else {
                 dist = (s16) z->searchRadius / 2;
             }
+
             pos[0] = (s16) cx + ((rsin(angle) * (s16) dist) >> 12);
             pos[2] = (s16) cz + ((rcos(angle) * (s16) dist) >> 12);
             pos[1] = Ground_GetHeight_80043420(pos[0], z->homeY, pos[2]);
             z->groundY = pos[1];
             z->flags.w |= 0x100;
+
             if (Zako_SpawnType_80056BE4(0x3D, (s32) pos, D_800E7860_zakoGen.slot) != 0) {
                 D_800E7860_zakoGen.live++;
             }
+
             D_800E7860_zakoGen.timer = 10;
             D_800E7860_zakoGen.burstLeft--;
         }
+
         D_800E7860_zakoGen.timer--;
     }
 }

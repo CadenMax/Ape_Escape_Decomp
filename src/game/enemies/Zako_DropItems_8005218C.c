@@ -22,18 +22,23 @@ void Zako_DropItems_8005218C(Zako *z) {
     v.vy = z->posY - 0x32;
     v.vz = z->posZ;
     pos = v;
+
     if (z->drops == 0x63) {
         return;
     }
+
     for (i = 0; i < 4; i++) {
         item = D_800AF3E0_zakoDropTables[z->drops][i];
         end = -1;
         three = 3;
+
         if (item == end) {
             return;
         }
+
         if (item != 0) {
             Items_Drop_80083B78(item, &pos, 3, 0);
+
             if (item == three) {
                 Items_Drop_80083B78(3, &pos, 3, 0);
             }

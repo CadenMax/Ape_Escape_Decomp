@@ -44,12 +44,15 @@ s32 Save_PackHeader_80095E24(void) {
     m = 0xFF0000;
     D_800E00D8_save.options |= (t.a << 16) & m;
     D_800E00D8_save.options |= (u8)t.b << 24;
+
     if (D_800EC410_game.stereo != 0) {
         D_800E00D8_save.options |= 1;
     }
+
     if (D_800EC410_game.vibration != 0) {
         D_800E00D8_save.options |= 2;
     }
+
     D_800E00D8_save.livesChipsPacked = D_800EC410_game.lives | (D_800EC410_game.energyChips << 8);
     D_800E00D8_save.gadgetsOwned = D_800F51E0_gadgets.owned;
     D_800E00D8_save.gadgetButtons = *(s32 *)D_800F51E0_gadgets.buttons;

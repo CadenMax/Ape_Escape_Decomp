@@ -29,29 +29,36 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32
     *(Struct10 *)orients = D_800A4ED0_diagonalOrients;
     p = (u8 *)orients;
     *height = 0;
+
     if (D_800EC410_game.queryMode == 1) {
         if (pos->vx < -box->sizeX) {
             return 0;
         }
+
         if (box->sizeX < pos->vx) {
             return 0;
         }
+
         if (pos->vz < -box->sizeZ) {
             return 0;
         }
+
         if (box->sizeZ < pos->vz) {
             return 0;
         }
+
         {
             s32 a;
             s32 idx;
             s32 *q;
             a = shape << 16;
+
             if (pos) {
                 a >>= 16;
             } else {
                 a >>= 16;
             }
+
             idx = a - 0x37;
             q = (s32 *)(p + idx * 4);
             origin.vz = 0;
@@ -59,13 +66,16 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, Struct6 *box, VECTOR *pos, s32
             origin.vx = 0;
             dist = Collision_DiagonalDistance_80077518(a | *q, pos, &origin, foot);
         }
+
         if (dist < 0) {
             dist = -dist;
         }
+
         if (dist < 0x41) {
             *height = box->sizeY;
             return 1;
         }
     }
+
     return 0;
 }

@@ -27,16 +27,21 @@ void ZakoAI_Type08_Fire_80140598(Zako *self) {
     if (x < 0) {
         x += 0xF;
     }
+
     y = dir.vy;
     dir.vx = x >> 4;
+
     if (y < 0) {
         y += 0xF;
     }
+
     z = dir.vz;
     dir.vy = y >> 4;
+
     if (z < 0) {
         z += 0xF;
     }
+
     vel = &self->velX;
     dir.vz = z >> 4;
     EnemyShot_Spawn_80059324(vel, self, 2, &dir);

@@ -34,34 +34,45 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
 
     while (CdSearchFile(&file, D_8013C4F4_scene->allName) == 0) {
     }
+
     file.size = 0x800;
     Cutscene_CdReadStart_8013AE10(hdr, &file);
+
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
+
     D_8013C4F4_scene->hdr = hdr->sceneHdr;
     base = CdPosToInt(&file);
+
     if (hdr->timSize != 0) {
         CdIntToPos(base + hdr->timOfs, &file);
         file.size = hdr->timSize;
         Cutscene_CdReadStart_8013AE10(p2, &file);
+
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
+
         Tim_LoadList_80068D70(p2);
     }
+
     if (hdr->textSize != 0) {
         CdIntToPos(base + hdr->textOfs, &file);
         file.size = hdr->textSize;
         Cutscene_CdReadStart_8013AE10((void *)0x80193000, &file);
+
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
     }
+
     CdIntToPos(base + hdr->objectsOfs, &file);
     file.size = hdr->objectsSize;
     Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
+
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
     while (CdSearchFile(&file, D_8013C4F4_scene->strName) == 0) {
     }
+
     D_8013C4F4_scene->strPos = file.pos;
     return 0;
 }

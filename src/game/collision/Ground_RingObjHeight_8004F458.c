@@ -27,12 +27,14 @@ s32 Ground_RingObjHeight_8004F458(UnkStruct8004F458 *obj, UnkStruct8004F458B *po
     if (range < 0x40) {
         range = 0x40;
     }
+
     dist = Vec_Length_80046638(obj->x - pos->x, 0, obj->z - pos->z);
     base = obj->sizeX;
     half = range / 2;
     if ((base - half) >= dist || dist >= (base + half)) {
         return 0;
     }
+
     *height = obj->sizeY;
     return 1;
 }

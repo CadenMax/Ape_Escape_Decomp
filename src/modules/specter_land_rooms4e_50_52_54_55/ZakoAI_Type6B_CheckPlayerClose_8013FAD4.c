@@ -10,5 +10,6 @@ s32 ZakoAI_Type6B_CheckPlayerClose_8013FAD4(Zako *z) {
         z->animFrame = z->animTable[0x16];
         return 1;
     }
+
     return 0;
 }

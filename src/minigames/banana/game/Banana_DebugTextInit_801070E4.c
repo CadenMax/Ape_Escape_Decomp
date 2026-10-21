@@ -60,10 +60,12 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
     o->clutX = cx;
     o->clutY = cy;
     i = 0;
+
     while (1) {
         if (i >= 2) {
             break;
         }
+
         f = (F4 *)((u8 *)o + i * sizeof(F4) + 0x5000);
         { s32 c = 0x28; setlen(f, 5); setcode(f, c); }
 
@@ -81,10 +83,12 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
         f->x3 = 0xE8;
         f->y3 = 0x4C;
         j = 0;
+
         while (1) {
             if (j >= 256) {
                 break;
             }
+
             q = (FT4 *)(i * sizeof(FT4) + (s32)&o->rows[j]);
             setlen(q, 9);
             setcode(q, 0x2C);
@@ -105,6 +109,7 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
             o->rows[j].e[i].clut = getClut(cx, cy);
             j++;
         }
+
         i++;
     }
 }

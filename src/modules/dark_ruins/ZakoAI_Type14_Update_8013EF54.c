@@ -25,16 +25,21 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
         ZakoAI_Type14_Init_8013ED0C();
         self->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(self, self->radius);
+
     if (!((self->flags.w >> 2) & 1)) {
         ZakoAI_Type14_AddBodyHitSphere_8013EBBC(self, self->rootTrans[0], self->rootTrans[1], self->rootTrans[2]);
     }
+
     if (self->kbMode != 0) {
         if (self->velY > 0) {
             ZakoAI_Type14_StartExplode_8013ED7C(self);
         }
+
         return;
     }
+
     switch (self->state) {
     case 1:
         ZakoAI_Type14_Circle_8013EE70(self);
@@ -44,11 +49,13 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
         if (self->animFrame == endFrame) {
             self->unk8F++;
             self->animFrame = endFrame - 1;
+
             if (ZakoAI_Type14_ExplosionStep_8013EC28(self, 8, self->unk8F) != 0) {
                 Zako_Kill_80051EB8(self, 1);
                 Zako_DropItems_8005218C(self);
             }
         }
+
         return;
     }
 }

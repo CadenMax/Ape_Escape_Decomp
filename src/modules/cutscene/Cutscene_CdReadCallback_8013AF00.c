@@ -18,6 +18,7 @@ void Cutscene_CdReadCallback_8013AF00(u8 intr) {
             CdGetSector(D_8013C7E4_cdReadDst, D_8013C7E8_cdReadLastSize);
             D_8013C7E4_cdReadDst += D_8013C7E8_cdReadLastSize * 4;
         }
+
         D_8013C7E0_cdReadSectors -= 1;
         if (D_8013C7E0_cdReadSectors == 0) {
             CdReadyCallback(D_8013C7EC_savedReadyCallback);

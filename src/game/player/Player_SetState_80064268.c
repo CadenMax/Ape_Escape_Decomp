@@ -29,11 +29,13 @@ void Player_SetState_80064268(s32 newState) {
 
     D_800EC2A0_player.animSpeed = 0x1000;
     D_800EC2A0_player.animFrac = 0;
+
     if (D_800EC2A0_player.state < 0x80) {
         p = D_800F4EA4_playerStateTable;
     } else {
         p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
+
     sp->states = p;
 
     if ((newState == 0 && D_800EC2A0_player.state != 0 &&

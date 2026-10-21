@@ -27,6 +27,7 @@ s32 Training_ExitRoom_800979DC(void) {
         break;
     case 95:
         D_800EC410_game.room = D_800B397C_trainingReturnRoom;
+
         if (LevelSelect_EntryKind_80097798(D_800B397C_trainingReturnRoom, D_800B397A_trainingReturnPadRepeat) == 3) {
             D_800EC410_game.gameMode = 0x12;
         } else {
@@ -42,5 +43,6 @@ s32 Training_ExitRoom_800979DC(void) {
         D_800EC410_game.gameMode = 8;
         break;
     }
+
     return 0;
 }

@@ -67,6 +67,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     if (D_800EC410_game.inputLock != 0xB && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {
         Gadget_Switch_8007ACC4(3, 3);
     }
+
     if (D_800EC2FE_playerState == 0x83) {
         if (D_800F51E0_gadgets.slingAmmoType + 1 == 3 && D_800F51E0_gadgets.slingAmmoGuided != 0) {
             Slingshot_UpdateLockOn_8007A38C();
@@ -74,10 +75,12 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     } else {
         Slingshot_ClearLockOns_8007A364();
     }
+
     one = 1;
     if (D_800E69D6_camSlingshotAim == one) {
         return;
     }
+
     Model_ProjectRigid_800161E0(&D_800EC150_slingshotModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150_slingshotModel);
     SetRotMatrix(&D_800F49D0_gadgetPoseMat[0]);
@@ -98,6 +101,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     gte_ReadIR3(bx);
     D_800F51E0_gadgets.u.slingshot.forkL.vy = by;
     D_800F51E0_gadgets.u.slingshot.forkL.vz = bx;
+
     if (D_800F51E0_gadgets.u.slingshot.pouchSet == 0) {
         D_800F51E0_gadgets.u.slingshot.pouch.vy = (D_800F51E0_gadgets.u.slingshot.forkL.vy + D_800F51E0_gadgets.u.slingshot.forkR.vy) >> one;
         D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.forkL.vz + D_800F51E0_gadgets.u.slingshot.forkR.vz) >> one;
@@ -127,8 +131,10 @@ void Slingshot_UpdateGadget_8009AE40(void) {
             D_800F51E0_gadgets.u.slingshot.pouch.vz = (D_800F51E0_gadgets.u.slingshot.pouch.vz + ((D_800F51E0_gadgets.u.slingshot.forkL.vz + D_800F51E0_gadgets.u.slingshot.forkR.vz) >> 1)) >> 1;
             break;
         }
+
         D_800F5204_slingPouchSet = 1;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = (LineG3 *)D_800EC410_game.prim;
@@ -142,6 +148,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     p->term = 0x55555555;
     ((u8 *)&p->c2)[3] = 0;
     gte_ReadSZ2(z);
+
     if (z < 0xA40) {
         gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
         p->tag.addr = (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr;

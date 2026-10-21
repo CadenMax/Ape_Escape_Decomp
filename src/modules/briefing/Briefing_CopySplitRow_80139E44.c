@@ -18,9 +18,11 @@ void Briefing_CopySplitRow_80139E44(s32 row) {
     Rect rect;
 
     y = row;
+
     if (g->bufIdx != 0) {
         y += 0x100;
     }
+
     rect.x = 0x18;
     rect.y = y;
     rect.w = 0x80;

@@ -36,8 +36,10 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         ZakoAI_Type52_Init_80140214(obj);
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type52_UpdateCollider_8013F844(obj);
+
     switch (obj->state) {
     case 1:
         ZakoAI_Type52_CheckPlayerInArea_8013FDF0(obj);
@@ -47,8 +49,10 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         break;
     case 3:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type52_MuzzlePos_8013FA90(obj, &v);
+
             if (Player_WithinXZ_80057114(v.vx, v.vz, 0x400) != 0) {
                 obj->state = 4;
                 obj->anim = 2;
@@ -60,6 +64,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         break;
     case 4:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 5;
             obj->anim = 1;
@@ -69,6 +74,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     case 5:
         ZakoAI_Type52_ZapIfPlayerNear_8013FE94(obj);
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (obj->flags.w & 1) {
                 ZakoAI_Type52_StopZap_8013FE4C(obj);

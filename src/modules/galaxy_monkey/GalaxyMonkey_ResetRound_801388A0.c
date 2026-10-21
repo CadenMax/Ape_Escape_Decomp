@@ -20,15 +20,18 @@ void GalaxyMonkey_ResetRound_801388A0(void) {
     D_8013FC18_enemyTargets.centre[1] = 0;
     D_8013FC18_enemyTargets.centre[2] = 0xA40;
     q = &D_8013FC18_enemyTargets.centre[0];
+
     for (i = 1; i >= 0; i--) {
         D_8013FC18_enemyTargets.target[i] = q;
     }
+
     GalaxyMonkey_ClearEnemies_8013A2DC();
     GalaxyMonkey_ClearPlayerShots_801394C0();
     GalaxyMonkey_ClearEnemyShots_801394E4();
     Effects_Init_80069560();
     Effects_ClearPools_8006AA10();
     GalaxyMonkey_ClearEdgeWarnings_8013C830();
+
     for (i = 0; i < 2; i++) {
         p = D_8013FDB0_ships;
         p->posX = 0;

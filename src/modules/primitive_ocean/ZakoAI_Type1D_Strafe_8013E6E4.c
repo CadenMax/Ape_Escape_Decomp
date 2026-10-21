@@ -17,6 +17,7 @@ void ZakoAI_Type1D_Strafe_8013E6E4(Zako *z) {
         } else {
             speed = (z->unkA8 * timer / 10) * 2;
         }
+
         if (z->turnStep > 0) {
             step.vx = (z->dir.vz * speed) >> 12;
             step.vz = (-(z->dir.vx * speed)) >> 12;
@@ -24,6 +25,7 @@ void ZakoAI_Type1D_Strafe_8013E6E4(Zako *z) {
             step.vx = (-(z->dir.vz * speed)) >> 12;
             step.vz = (z->dir.vx * speed) >> 12;
         }
+
         if (Zako_IsOutsideArea_80055390(z, 0) == 0) {
             z->posX += step.vx;
             z->posZ += step.vz;

@@ -27,11 +27,14 @@ s32 Mechanism_RiseOnActorAltInit_80143BE4(Mechanism *e) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].posY -= obj->sizeY;
         }
+
         idx2 = obj->model;
         obj->y -= obj->sizeY;
+
         if (idx2 >= 0) {
             D_800B4E24_roomModels[idx2].areaMask = 0;
         }
     }
+
     return 0;
 }

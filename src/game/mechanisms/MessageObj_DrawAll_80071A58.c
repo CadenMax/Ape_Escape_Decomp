@@ -54,6 +54,7 @@ void MessageObj_DrawAll_80071A58(void) {
     if (n == 0) {
         return;
     }
+
     for (i = 0; i < n; i++) {
         e = &D_800BBD10_messageObjs.entries[i];
         SetRotMatrix(&D_800E7980_viewMatrix);
@@ -62,6 +63,7 @@ void MessageObj_DrawAll_80071A58(void) {
         gte_SetDQ40();
         gte_rtps();
         t = e->timer + 1;
+
         switch (e->type) {
         case 0:
         case 1:
@@ -78,6 +80,7 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
+
             D_800BBD10_messageObjs.models[0].animFrame = t;
             break;
         case 2:
@@ -94,20 +97,25 @@ void MessageObj_DrawAll_80071A58(void) {
                 }
                 break;
             }
+
             D_800BBD10_messageObjs.models[1].animFrame = t;
+
             if (e->pos.pad > 0) {
                 e->pos.pad--;
             }
             break;
         }
+
         e->timer = t;
         gte_ReadMac0SZ3SXY2(r, z, sxy);
         r >>= 16;
+
         if ((u32)(z - 1) < 0xF60) {
             x = (s16)sxy;
             y = sxy >> 16;
             if (x + r >= 0 && x - r < 0x181 && y + r >= 0 && y - r < 0x101) {
                 flag = 0;
+
                 switch (e->type) {
                 case 1:
                     flag = 0x40;
@@ -118,6 +126,7 @@ void MessageObj_DrawAll_80071A58(void) {
                     o = &D_800BBD84_messageModel2;
                     break;
                 }
+
                 o->posX = e->pos.vx;
                 o->posY = e->pos.vy;
                 o->posZ = e->pos.vz;
@@ -129,11 +138,13 @@ void MessageObj_DrawAll_80071A58(void) {
             }
         }
     }
+
     if (D_800BBD10_messageObjs.readState == 2 && MessageObj_IsReadDone_8007165C() == 1) {
         Player_EndFreeze_8007BCFC();
         MessageObj_FreeText_80071614();
         D_800EC410_game.freezeFlags = 0;
     }
+
     b = &D_800BBD10_messageObjs;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {
         MessageWindow_SetText_8008E000(b->text);

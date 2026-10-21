@@ -9,9 +9,11 @@ void Text_Print_8008DEA8(void *s) {
 
     while (1) {
         s = Text_NextGlyph_8008DE48(s, &glyph);
+
         if (glyph == 0) {
             break;
         }
+
         Text_DrawGlyph_8008DAB0(glyph, 0x1F0, 0);
     }
 }

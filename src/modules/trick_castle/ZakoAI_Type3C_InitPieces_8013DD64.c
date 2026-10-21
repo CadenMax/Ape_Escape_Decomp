@@ -45,6 +45,7 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
         p->posX = z->posX;
         p->posY = z->posY;
         p->posZ = z->posZ;
+
         if (id == 0x7B) {
             p->velX = 0;
             p->velZ = 0;
@@ -52,6 +53,7 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
             p->velX = (rcos(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
             p->velZ = (rsin(D_8014495C_pieceAngles[i]) * (((s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2)) >> 12;
         }
+
         p->bounces = 0;
         p->velY = -(s32)((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 6 - 0x10;
     }

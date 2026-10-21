@@ -41,11 +41,13 @@ void Model_DrawWithClut_80017DB4(void *ot, void *verts, UnkA17DB4 *mdl, s32 clut
     s->fogStart = D_800EC060_roomGrid.fogStart;
     n = mdl->model->colourCount;
     src = mdl->colours;
+
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
+
     Model_EmitPrims_800180D8(ot, p, verts, n);
 }

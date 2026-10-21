@@ -23,6 +23,7 @@ void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode) {
     if (p->loaded != 1 || D_8017EBB0_sndBankHeader->progOff == -1 || D_8017E4C0_sndBanks[p->bank].used != 1) {
         return;
     }
+
     switch (mode) {
     case 1:
         flag = 1;
@@ -47,6 +48,7 @@ void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode) {
             if (p->stopped == 1) {
                 break;
             }
+
             p->playing = 1;
             p->paused = 0;
             return;
@@ -62,10 +64,12 @@ void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode) {
             p->playing = 0;
             p->paused = 1;
         }
+
         return;
     default:
         return;
     }
+
     for (i = 0; i < 24; i++) {
         v = &D_8017DB30_sndVoices[i];
         if (v->seq == seq && v->isSE == 0) {
@@ -75,16 +79,20 @@ void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode) {
             v->vibOn = 0;
             v->vibDepth = 0;
             Snd_SetKeyOffBit_8012FCAC((u8)seq, i);
+
             if (flag) {
                 { SpuVoiceRegs *a = &D_8017EBB4_spuRegs->voice[i]; a->adsr1 = 0; a->adsr2 = 0; }
             }
         }
     }
+
     D_8018070C_sndChannel = ((SndChannel *)p->data) + 1;
+
     for (i = 0; i < 16; i++) {
         D_8018070C_sndChannel->modulation = 0;
         D_8018070C_sndChannel++;
     }
+
     D_8017EBB4_spuRegs->keyOffLo = p->keyOffLo;
     Snd_SpinDelay_8012EFB0(2);
     D_8017EBB4_spuRegs->keyOffHi = p->keyOffHi;

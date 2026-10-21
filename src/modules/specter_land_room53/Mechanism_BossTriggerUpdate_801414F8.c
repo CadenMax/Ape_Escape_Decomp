@@ -74,6 +74,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
             Player_SetMode_8007B3D4(0xB);
             n = D_800EC410_game.triggerZoneCount;
             list = D_800EC410_game.triggerZones;
+
             for (i = 0; i < n; i++) {
                 e = &list[i];
                 if (e->type == 3) {
@@ -95,5 +96,6 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
     case 5:
         break;
     }
+
     return 0;
 }

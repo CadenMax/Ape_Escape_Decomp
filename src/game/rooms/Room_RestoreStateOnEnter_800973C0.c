@@ -22,21 +22,26 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
             return 0;
         }
     }
+
     if (D_800EC410_game.room == 0x45 && Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room)) == room) {
         if (D_800EC410_game.transitionReq.b == 2) {
             Stage_EnterRoom_80096794(room);
             return 0;
         }
+
         D_800B3978_entryShowsHud = 1;
     } else if (D_800EC410_game.transitionReq.b == 2) {
         D_800B3978_entryShowsHud = 0;
     } else {
         D_800B3978_entryShowsHud = 1;
     }
+
     roomIdx = room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room));
+
     for (i = 0; i < 8; i++) {
         D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_stageMonkeyStates[roomIdx][i];
     }
+
     Room_EmptyStub_80084980();
     Room_EmptyStub_80050B1C();
     return 0;

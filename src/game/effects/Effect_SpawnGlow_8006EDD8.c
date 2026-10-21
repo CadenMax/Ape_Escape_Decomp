@@ -34,6 +34,7 @@ void Effect_SpawnGlow_8006EDD8(Unk8Bytes *pos, s32 shape, s32 radius, s32 delay)
     p->delay = delay;
     p->kind = shape;
     D_800F50D0_glows[D_800B1C54_glowNext].pos = *pos;
+
     if (radius >= 0) {
         val = radius >> 2;
         q = &D_800F50D0_glows[D_800B1C54_glowNext];
@@ -45,5 +46,6 @@ void Effect_SpawnGlow_8006EDD8(Unk8Bytes *pos, s32 shape, s32 radius, s32 delay)
         q->targetScale = 0;
         q->scale = val;
     }
+
     D_800B1C54_glowNext = (D_800B1C54_glowNext + 1) % 8;
 }

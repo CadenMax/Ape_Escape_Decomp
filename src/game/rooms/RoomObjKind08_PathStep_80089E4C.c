@@ -84,6 +84,7 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
     if (obj->unk22 < 0) {
         return 0;
     }
+
     node = &((PathNode *)D_800EC410_game.pathNodes)[obj->unk22];
     t0 = obj->kind;
     x = node->x;
@@ -99,10 +100,12 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
         obj->baseX += d.x;
         obj->baseY += d.y;
         obj->baseZ += d.z;
+
         if (D_800EC410_game.playerMode == 6 && D_800EC2F8_playerFloorObj == cid) {
             Player_SetSegment_80066EEC(obj, &obj->baseX);
         }
     }
+
     if ((obj->shape == 0x3B || obj->shape == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
         if (obj->shape == 0x3B) {
             Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 1);
@@ -110,10 +113,12 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
             Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 0);
         }
     }
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posX = x;
         D_800B4E24_roomModels[obj->model].posY = y;
         D_800B4E24_roomModels[obj->model].posZ = z;
+
         if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
@@ -128,6 +133,7 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
                     c->posX = D_800B4E24_roomModels[obj->model].posX;
                     c->posZ = D_800B4E24_roomModels[obj->model].posZ;
                 }
+
                 c2 = &D_800F5AE0_rcCar;
                 if (c2->floorObj == cid) {
                     c2->dir.vx = rcos(-r.vy);
@@ -140,11 +146,13 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
                 r.vy = (node->unk8 << 12) / obj->unk2C;
                 r.vz = (node->unkA << 12) / obj->unk2E;
                 Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+
                 if (D_800EC2A0_player.floorObj == id) {
                     D_800EC2A0_player.posY += obj->sizeY - node->unk8;
                     D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)obj->x) ? D_800EC2A0_player.posX + (obj->sizeX - node->unk6) : D_800EC2A0_player.posX - (obj->sizeX - node->unk6);
                     D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < obj->z) ? D_800EC2A0_player.posZ + (obj->sizeZ - node->unkA) : D_800EC2A0_player.posZ - (obj->sizeZ - node->unkA);
                 }
+
                 if (D_800F5AE0_rcCar.floorObj == id) {
                     D_800F5AE0_rcCar.posY += obj->sizeY - node->unk8;
                     D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)obj->x) ? D_800F5AE0_rcCar.posX + (obj->sizeX - node->unk6) : D_800F5AE0_rcCar.posX - (obj->sizeX - node->unk6);
@@ -153,22 +161,27 @@ s32 RoomObjKind08_PathStep_80089E4C(Struct8008A9FC *obj, s16 id) {
             }
         }
     }
+
     obj->x = x;
     obj->y = y;
     obj->z = z;
+
     if (type == 0xC) {
         obj->sizeX = node->unk6;
         obj->sizeY = node->unk8;
         obj->sizeZ = node->unkA;
     }
+
     obj->areaMask = RoomObj_AreaMask_80088ACC(obj);
     {
         s16 nx = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].next;
         obj->unk32++;
         obj->unk22 = nx;
     }
+
     if (node->duration <= 0) {
         obj->unk32 = 0;
     }
+
     return 0;
 }

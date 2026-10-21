@@ -9,5 +9,6 @@ s32 Cd_StopXA_8001231C(void) {
         D_800E3950_cd.state = 0x50000;
         Cd_Flush_80012964(0);
     }
+
     return 0;
 }

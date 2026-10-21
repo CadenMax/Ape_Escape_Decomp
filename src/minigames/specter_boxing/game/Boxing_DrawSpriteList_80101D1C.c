@@ -17,26 +17,32 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
 
     for (;;) {
         x = rec[0];
+
         if (rec[0] == 0) {
             break;
         }
+
         t = &D_80135EA0_textures[rec[2] * 8];
         w = (s16)t[2] * (4 >> ((t[0] >> 7) & 3));
         h = t[3];
         y = rec[1];
         px = x;
+
         if ((s16)x < 0) {
             px = (x & 0x7FFF) - (w >> 1);
         }
+
         if ((s16)y < 0) {
             y = (y & 0x7FFF) - (h >> 1);
         }
+
         D_80135D28_primCursor->code = 0x65;
         D_80135D28_primCursor->len = 4;
         D_80135D28_primCursor->x0 = px;
         D_80135D28_primCursor->y0 = y;
         D_80135D28_primCursor->u0 = t[4];
         D_80135D28_primCursor->v0 = t[4] >> 8;
+
         if (rec[3] < 0) {
             rec += 4;
             D_80135D28_primCursor->w = w;
@@ -48,6 +54,7 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
             D_80135D28_primCursor->h = rec[6];
             rec += 7;
         }
+
         D_80135D28_primCursor->clut = t[1];
         AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
         D_80135D28_primCursor++;

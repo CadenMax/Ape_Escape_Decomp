@@ -38,6 +38,7 @@ s32 Monkey_StartFly_8003583C(void) {
     if ((prev == 0x1E) || (prev == 0x20)) {
         return 1;
     }
+
     D_800B4DC8_curMonkey->loopSnd0 = Sound_StartLoop_8008839C(1, 0x6050, D_800B4DC8_curMonkey->id);
     return 1;
 }

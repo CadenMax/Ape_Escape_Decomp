@@ -48,14 +48,18 @@ s32 Mechanism_StepHideUpdate_801413D8(ArgStruct *e) {
             if (idx < 0) {
                 break;
             }
+
             b = D_800F4410_gameHi.mechanisms + idx;
             c = D_800F4410_gameHi.roomObjs + b->roomObj;
             if (c->model >= 0) {
                 D_800B4E24_roomModels[c->model].areaMask = 0;
             }
+
             c->flags = (c->flags & 0xFFF1) | 0x8001;
         }
+
         e->state = 1;
     }
+
     return 0;
 }

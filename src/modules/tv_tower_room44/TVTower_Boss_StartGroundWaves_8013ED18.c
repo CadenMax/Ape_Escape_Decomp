@@ -41,6 +41,7 @@ void TVTower_Boss_StartGroundWaves_8013ED18(s16 *pos) {
             e++;
             i--;
         } while (i >= 0);
+
         Camera_Shake_80048A20(1);
         Sound_PlaySE_800878D0(0x8F);
         Sound_PlaySE_800878D0(0x95);

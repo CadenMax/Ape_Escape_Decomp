@@ -46,12 +46,14 @@ void Banana_GameDemo_80105378(Obj *o, PadInfo *pad, s32 disp) {
         Banana_DancerReset_801026C0(&o->sub[1]);
         Banana_DancerReset_801026C0(&o->sub[2]);
     }
+
     if (--o->beatTimer < 0) {
         o->beatTimer = 0x30;
         Banana_DancerSetMove_80104234(&o->sub[0], rand() % 4);
         Banana_DancerSetMove_80104234(&o->sub[1], rand() % 4);
         Banana_DancerSetMove_80104234(&o->sub[2], rand() % 4);
     }
+
     Banana_DancerStepBounce_80102750(&o->sub[0]);
     Banana_DancerAnimate_801042A8(&o->sub[0]);
     Banana_DancerAnimate_801042A8(&o->sub[1]);

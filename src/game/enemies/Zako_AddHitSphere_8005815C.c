@@ -33,5 +33,6 @@ Unk8005815CSub *Zako_AddHitSphere_8005815C(Zako *z, s16 radius, s16 px, s16 py, 
         shape->flags = collFlags;
         Collision_Set_80071EA4(6, shape, z);
     }
+
     return shape;
 }

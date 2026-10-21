@@ -10,6 +10,7 @@ u8 *Room_BuildHalfMap_80043918(void) {
     s32 y;
 
     out = Mem_BumpAlloc_8008C298((D_800EC060_roomGrid.w >> 1) * (D_800EC060_roomGrid.d >> 1));
+
     for (y = 0; y < D_800EC060_roomGrid.d >> 1; y++) {
         for (x = 0; x < D_800EC060_roomGrid.w >> 1; x++) {
             if (!(D_800EC060_roomGrid.cells[x * 2 + y * (D_800EC060_roomGrid.w << 1)] & 1) &&
@@ -22,5 +23,6 @@ u8 *Room_BuildHalfMap_80043918(void) {
             }
         }
     }
+
     return out;
 }

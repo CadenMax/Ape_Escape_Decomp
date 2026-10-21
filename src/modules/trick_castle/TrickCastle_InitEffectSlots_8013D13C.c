@@ -22,13 +22,16 @@ void TrickCastle_InitEffectSlots_8013D13C(void) {
 
     D_80144F30_effectSlotCount = (16 - D_800E78A0_zakoCount) * sizeof(Zako) / sizeof(Entry);
     D_80144F34_effectSlots = (Entry *)&D_800E6A20_zako[D_800E78A0_zakoCount];
+
     if (D_80144F30_effectSlotCount > 32) {
         D_80144F30_effectSlotCount = 32;
     }
+
     for (i = D_80144F30_effectSlotCount - 1; i >= 0; i--) {
         D_80144F34_effectSlots[i].timer = 0;
         D_80144F34_effectSlots[i].prev = 0;
         D_80144F34_effectSlots[i].zakoSlot = -1;
     }
+
     Zako_AddFrameHook_800575A8(&TrickCastle_UpdateEffectSlots_8013DAFC);
 }

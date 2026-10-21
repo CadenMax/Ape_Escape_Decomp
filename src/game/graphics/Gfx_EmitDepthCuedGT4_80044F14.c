@@ -123,15 +123,18 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
         // needed for the byte match
         u8 t = (s->d0 >> 31) & 2;
         m = t;
+
         if (s->d1 > 0) {
             m = (t | 1) & mask;
         } else {
             m &= mask;
         }
     }
+
     switch (m) {
     case 0: {
         u8 *prim = D_800EC414_gamePrim;
+
         if (mask == 0 || s->d0 - s->d1 < 5000) {
             s32 z0, z1, z2, z3, n;
             u32 a;
@@ -147,31 +150,42 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             z1 = (z1 - n) << 2;
             z2 = (z2 - n) << 2;
             z3 = (z3 - n) << 2;
+
             if (z0 < 0) {
                 z0 = 0;
             }
+
             gte_ldszn_r(16, z0);
+
             if (z1 < 0) {
                 z1 = 0;
             }
+
             gte_ldszn_r(17, z1);
+
             if (z2 < 0) {
                 z2 = 0;
             }
+
             gte_ldszn_r(18, z2);
+
             if (z3 < 0) {
                 z3 = 0;
             }
+
             gte_ldszn_r(19, z3);
+
             if (!((z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0) &&
                 (z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001))) {
                 s->dc = 0;
             } else {
                 s->dc = 1;
             }
+
             if (s->near < s->otz && s->dc == 0) {
                 return;
             }
+
             {
                 s32 t = s->otz;
                 if (t >= 0) {
@@ -184,7 +198,9 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     a = 0;
                 }
             }
+
             s->otz = a;
+
             if (s->dc != 0) {
                 FogG4 *f = (FogG4 *)prim;
                 u8 *next;
@@ -228,6 +244,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     a = (a >> 8) | 0x0C000000;
                     *(u32 *)next = a;
                 }
+
                 addPrim24(s->ot + s->otz, prim);
                 prim = next;
             } else {
@@ -242,6 +259,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     *(u32 *)prim = a;
                 }
             }
+
             {
                 u32 x0 = s->v[0].sxy.w;
                 u32 x1 = s->v[1].sxy.w;
@@ -252,6 +270,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->xy2 = x2;
                 PG->xy3 = x3;
             }
+
             if (s->dc != 0) {
                 u32 z;
                 u32 i;
@@ -297,6 +316,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->rgb2 = a;
                 PG->rgb3 = i0;
             }
+
             PG->uvc0 = s->uv[0] | (s->clut << 16);
             PG->uvt1 = s->uv[1] | (s->tpage2 << 16);
             PG->uv2 = s->uv[2];
@@ -314,23 +334,28 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 s32 z0, z1, z2, z3, m, n;
                 z0 = s->v[0].z.f.z;
                 ld_svzyx_m((ZTrip *)&s->v[1].z, z1, z2, z3);
+
                 if (z1 < z0) {
                     m = z0;
                 } else {
                     m = z1;
                 }
+
                 if (z2 < m) {
                     n = m;
                 } else {
                     n = z2;
                 }
+
                 m = n;
+
                 if (z3 < n) {
                     idx = m >> 2;
                 } else {
                     idx = z3 >> 2;
                 }
             }
+
             p = prim;
             lvl = 1;
             {
@@ -368,6 +393,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     q->col[3] = k3;
                 }
             }
+
             q->t1 = s->uv[1] | (s->tpage << 16);
             q->code = 0x3C;
             s->depth = lvl;
@@ -376,28 +402,33 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 q->t23 = s->uv[2] | (s->uv[3] << 16);
                 D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
             }
+
             return;
         }
     }
     case 1: {
         u8 *prim = D_800EC414_gamePrim;
+
         if (s->d0 < 5000) {
             s32 idx;
             {
                 s32 z0, z1, z2;
                 s32 mx;
                 ld_svzyx_m((ZTrip *)&s->v[0].z, z0, z1, z2);
+
                 if (z1 < z0) {
                     mx = z0;
                 } else {
                     mx = z1;
                 }
+
                 if (z2 < mx) {
                     idx = mx >> 2;
                 } else {
                     idx = z2 >> 2;
                 }
             }
+
             {
                 u32 x0 = s->v[0].sxy.w;
                 u32 x1 = s->v[1].sxy.w;
@@ -406,11 +437,13 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->xy1 = x1;
                 PG->xy2 = x2;
             }
+
             {
                 u32 tt = getaddr24(s->ot + idx);
                 setaddr24(s->ot + idx, (u32)prim << 8);
                 setaddr24(prim, tt);
             }
+
             {
                 u32 c0 = COL(s->ci[0]);
                 u32 c1 = COL(s->ci[1]);
@@ -419,6 +452,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->rgb1 = c1;
                 PG->rgb2 = c2;
             }
+
             PG->uvc0 = s->uv[0] | (s->clut << 16);
             PG->uvt1 = s->uv[1] | (s->tpage << 16);
             {
@@ -427,6 +461,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->code = 0x34;
                 PG->uv2 = u;
             }
+
             prim += 0x28;
             D_800EC414_gamePrim = prim;
             return;
@@ -439,13 +474,16 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             {
                 s32 z0, z1, z2;
                 ld_svzyx_m((ZTrip *)&s->v[0].z, z0, z1, z2);
+
                 if (z1 < z0) {
                     idx = z0;
                 } else {
                     idx = z1;
                 }
+
                 idx = (z2 < idx) ? idx >> 2 : z2 >> 2;
             }
+
             {
                 a = s->v[0].sxy.w;
                 c = s->v[2].sxy.w;
@@ -472,12 +510,15 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 q->col[1] = ((q->col[0] & 0xFEFEFEFE) >> 1) + ((q->col[3] & 0xFEFEFEFE) >> 1);
                 zb = VH(s->v[1].z.f.z);
             }
+
             if (za < 0xA4) {
                 za = 0xA4;
             }
+
             if (zb < 0xA4) {
                 zb = 0xA4;
             }
+
             xa = VH(s->v[0].sxy.d.x);
             sx = xa * za;
             xb = VH(s->v[1].sxy.d.x);
@@ -489,12 +530,15 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 sx += sy;
                 sy = t + yb * zb;
             }
+
             if (xb < xa) {
                 sy += za + zb;
             }
+
             if (ya < yb) {
                 sx += za + zb;
             }
+
             n = za + zb;
             // quotients in their own variables: sx/sy die at the divides, which ranks sx above q
             qx = sx / n;
@@ -515,28 +559,33 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
                 }
             }
+
             return;
         }
     }
     case 2: {
         u8 *prim = D_800EC414_gamePrim;
+
         if (s->d1 < -5000) {
             s32 idx;
             {
                 s32 z0, z1, z2;
                 s32 mx;
                 ld_svzyx_m((ZTrip *)&s->v[1].z, z0, z1, z2);
+
                 if (z1 < z0) {
                     mx = z0;
                 } else {
                     mx = z1;
                 }
+
                 if (z2 < mx) {
                     idx = mx >> 2;
                 } else {
                     idx = z2 >> 2;
                 }
             }
+
             {
                 u32 x0 = s->v[1].sxy.w;
                 u32 x1 = s->v[2].sxy.w;
@@ -545,11 +594,13 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->xy1 = x1;
                 PG->xy2 = x2;
             }
+
             {
                 u32 tt = getaddr24(s->ot + idx);
                 setaddr24(s->ot + idx, (u32)prim << 8);
                 setaddr24(prim, tt);
             }
+
             {
                 u32 c0 = COL(s->ci[1]);
                 u32 c1 = COL(s->ci[2]);
@@ -558,6 +609,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->rgb1 = c1;
                 PG->rgb2 = c2;
             }
+
             PG->uvc0 = s->uv[1] | (s->clut << 16);
             PG->uvt1 = s->uv[2] | (s->tpage << 16);
             {
@@ -566,6 +618,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->code = 0x34;
                 PG->uv2 = u;
             }
+
             prim += 0x28;
             D_800EC414_gamePrim = prim;
             return;
@@ -577,13 +630,16 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             {
                 s32 z0, z1, z2;
                 ld_svzyx_m((ZTrip *)&s->v[1].z, z0, z1, z2);
+
                 if (z1 < z0) {
                     idx = z0;
                 } else {
                     idx = z1;
                 }
+
                 idx = (z2 < idx) ? idx >> 2 : z2 >> 2;
             }
+
             {
                 u32 a, b, c, i0, i1, i2;
                 a = s->v[1].sxy.w;
@@ -609,12 +665,15 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 q->v[2].z.w = c;
                 q->v[3].z.w = b;
             }
+
             if (za < 0xA4) {
                 za = 0xA4;
             }
+
             if (zb < 0xA4) {
                 zb = 0xA4;
             }
+
             xa = VH(s->v[1].sxy.d.x);
             sx = xa * za;
             xb = VH(s->v[3].sxy.d.x);
@@ -626,12 +685,15 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 sx += sy;
                 sy = t + yb * zb;
             }
+
             if (xb < xa) {
                 sy += za + zb;
             }
+
             if (ya < yb) {
                 sx += za + zb;
             }
+
             // (u16)za >> 16 is 0 (combine folds it); the extra za reference lifts za above q in
             // global-alloc priority, so za gets t3 and q t4
             n = za + zb + ((u16)za >> 16);
@@ -654,10 +716,12 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
                 }
             }
+
             return;
         }
     }
     }
+
     // Never runs ((u16)mask >> 16 is 0) and is deleted, but the second assignment of s keeps s
     // from being treated as the constant 0x1F800000 (same trick as RoomGrid_Draw_80043AAC): with s known
     // the s16 scratch reads stay lhu/sll/sra and the colour addresses flip their addu operands.

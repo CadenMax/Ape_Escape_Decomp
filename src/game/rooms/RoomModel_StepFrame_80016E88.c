@@ -33,13 +33,16 @@ void RoomModel_StepFrame_80016E88(S16E88 *rm) {
     flags = rm->animFlags;
     ptr = (u16 *)((u8 *)inner + inner->tblofs * 4);
     next = frame + 1;
+
     if (!(flags & 1)) {
         if (*ptr < next) {
             next = 1;
+
             if (flags & 2) {
                 next = frame;
             }
         }
+
         rm->frame = next;
     }
 }

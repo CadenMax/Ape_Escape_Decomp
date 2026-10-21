@@ -39,6 +39,7 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     if (x < 0) {
         x = 0xC0 - MonkeyBook_TextWidth_80136120(str) / 2;
     }
+
     for (c = *str; c != 0; c = *str) {
         sprt = (SprtT *)prim;
         sprt->len = 5;
@@ -56,5 +57,6 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         str++;
         x += D_80139230_glyphWidths[c];
     }
+
     D_800EC410_game.prim = prim;
 }

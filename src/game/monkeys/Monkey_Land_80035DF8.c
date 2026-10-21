@@ -15,6 +15,7 @@ void Monkey_Land_80035DF8(void) {
 
     m = D_800B4DC8_curMonkey;
     Monkey_SetAction_80033240(0x30);
+
     if (!((m->flags.w >> 0x15) & 1)) {
         pos.x = D_800B4DC8_curMonkey->posX;
         pos.y = D_800B4DC8_curMonkey->posY;

@@ -10,11 +10,13 @@ s32 PlayerCond_GroundWithin3VelSteps_80065378(void) {
     s16 groundY;
 
     ret = 0;
+
     if (D_800EC2A0_player.notInPit != 0) {
         groundY = Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY + D_800EC2A0_player.velY / 4096, D_800EC2A0_player.posZ);
         if (groundY < D_800EC2A0_player.posY + (D_800EC2A0_player.velY / 4096) * 3) {
             ret = 1;
         }
     }
+
     return ret;
 }

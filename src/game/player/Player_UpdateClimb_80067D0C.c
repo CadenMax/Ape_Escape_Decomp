@@ -41,6 +41,7 @@ void Player_UpdateClimb_80067D0C(void) {
     } else {
         r = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
+
     sc->states = r;
     sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
     sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
@@ -48,20 +49,26 @@ void Player_UpdateClimb_80067D0C(void) {
     if (D_800EC2A0_player.posX != t) {
         D_800EC2A0_player.posX = (D_800EC2A0_player.posX + t) / 2;
     }
+
     t = D_800EC2A0_player.climbZ - D_800EC2A0_player.targetDir.vz / 128;
     if (D_800EC2A0_player.posZ != t) {
         D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ + t) / 2;
     }
+
     D_800EC2A0_player.animFrame++;
+
     if (sc->padMasked == 0) {
         dy = -D_800E5483_padStickLeftY / 8;
     } else {
         dy = 0;
     }
+
     if (dy > 0) {
         dy *= 2;
     }
+
     D_800EC2A0_player.posY += dy;
+
     switch (D_800EC2A0_player.state) {
     case 0x38:
         break;
@@ -91,6 +98,7 @@ void Player_UpdateClimb_80067D0C(void) {
             Player_SetState_80064268(0x3B);
             break;
         }
+
         p = &D_800EC2A0_player;
         if (p->posY < p->climbY - p->climbHeight) {
             if (p->climbToLedge == 1) {
@@ -102,8 +110,10 @@ void Player_UpdateClimb_80067D0C(void) {
                 Player_SetState_80064268(0xE);
                 return;
             }
+
             p->posY = p->climbY - p->climbHeight;
         }
+
         if (dy == 0) {
             v = D_800EC2A0_player.animFrame - sc->states[D_800EC2A0_player.state].start;
             if (v == 5 || v == 0xF) {
@@ -115,30 +125,38 @@ void Player_UpdateClimb_80067D0C(void) {
         Player_SetState_80064268(0x38);
         break;
     }
+
     Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     Player_CheckTransitions_80064A38(sc->transitions);
+
     if (sc->padMasked == 0) {
         if (D_800E53E0_pad.stick.b[2] >= 0x79) {
             ApplyMatrixSV(&D_800AE880_rotY10Neg, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
+
         if (D_800E53E0_pad.stick.b[2] < -0x78) {
             ApplyMatrixSV(&D_800AE860_rotY10Pos, &D_800EC2A0_player.targetDir, &D_800EC2A0_player.targetDir);
         }
     }
+
     Vec_TurnTowardXZ_80066CF0(&D_800EC2A0_player.targetDir, &D_800EC2A0_player.dir, 0x155);
     p = &D_800EC2A0_player;
     if (p->animFrame < sc->states[p->state].start) {
         p->animFrame = sc->states[p->state].end;
     }
+
     if (p->animFrame > sc->states[p->state].end) {
         p->animFrame = sc->states[p->state].start;
     }
+
     if (p->posY < p->climbY - p->climbHeight) {
         p->posY = p->climbY - p->climbHeight;
     }
+
     if (p->climbY < p->posY) {
         p->posY = p->climbY;
     }
+
     if ((sc->held & sc->changed & 0xA) && D_800EC2A0_player.state != 0x38) {
         Player_SetState_80064268(8);
         D_800EC2A0_player.posX -= D_800EC2A0_player.dir.vx / 32;
@@ -149,6 +167,7 @@ void Player_UpdateClimb_80067D0C(void) {
         Player_SetMode_8007B3D4(0);
         return;
     }
+
     D_800EC2A0_player.moveX = 0;
     D_800EC2A0_player.moveY = 0;
     D_800EC2A0_player.moveZ = 0;

@@ -58,8 +58,10 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
     flag = 0;
     pad = flag;
     cnt = flag;
+
     while (Cutscene_SetupScene_80136684(&D_8013C4F0_cdMode, scene) != 0) {
     }
+
     CdIntToPos(CdPosToInt(&D_8013C4F4_scene->strPos) + 5, &D_8013C4F4_scene->strPos);
     Cutscene_StreamStart_8013644C(&D_8013C4F4_scene->strPos, D_8013C4F0_cdMode);
     tp = Cutscene_StreamNext_80136E68(&cmds, &header);
@@ -67,9 +69,11 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
         Cutscene_EndScene_80136A38(2);
         return 1;
     }
+
     SetDispMask(1);
     t = VSync(-1);
     D_800EC410_game.frame = 1;
+
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
@@ -78,36 +82,48 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
             do {
                 D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             } while (0);
+
             p += *p;
         }
+
         Cutscene_ClearObjectFlags_80139E80();
         Effects_Update_80069C4C();
         Effects_UpdatePools_8006AA58();
+
         if (p[1] == 0xFFFF) {
             break;
         }
+
         if (D_8013C4F4_scene->hdr.endFrame != 0 && D_800EC410_game.frame >= D_8013C4F4_scene->hdr.endFrame) {
             Cutscene_EndScene_80136A38(0);
             return 1;
         }
+
         StFreeRing(cmds);
+
         if (prev != pad && (pad & 0x860)) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
+
         D_800EC410_game.frame++;
+
         if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
             Cutscene_EndScene_80136A38(1);
             return 1;
         }
+
         if (flag) {
             n = cnt >> 1;
             flag = 0;
             cnt -= n * 2;
+
             do {
                 StRingStatus(&freeSectors, &overSectors);
+
                 if (overSectors >= 4) {
                     StFreeRing(cmds);
+
                     if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
                         Cutscene_EndScene_80136A38(1);
                         return 1;
@@ -115,6 +131,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
                 }
             } while (--n);
         }
+
         DrawSync(0);
         D_8013C524_vsyncRate = D_8013C520_sceneVSyncRate;
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
@@ -124,12 +141,14 @@ old = VSync(-1); n = tp; t = old; cnt += t - n;
         if (cnt >= 3) {
             flag = 1;
         }
+
         DrawOTag(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
         DrawOTag((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
         Pad_Update_80013254(0);
         prev = pad;
         pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
     }
+
     DrawSync(0);
     VSync(D_8013C524_vsyncRate);
     PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);

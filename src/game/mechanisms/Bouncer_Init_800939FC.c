@@ -18,5 +18,6 @@ s32 Bouncer_Init_800939FC(Mechanism *e) {
     if (e->unkC > 0) {
         *D_800B4E24_roomModels[obj->model].model |= 0x2000;
     }
+
     return 0;
 }

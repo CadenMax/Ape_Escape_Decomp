@@ -27,6 +27,7 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
     } else {
         pos.vx = D_800EC2C4_playerPosX;
     }
+
     pos.vy = -2048;
     pos.vz = -4608;
 
@@ -43,6 +44,7 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
             D_8013E9A6_ambientSeTimer = 0;
         }
     }
+
     D_8013E9A6_ambientSeTimer++;
     return 0;
 }

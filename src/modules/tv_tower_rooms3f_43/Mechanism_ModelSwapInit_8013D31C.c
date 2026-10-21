@@ -30,6 +30,7 @@ s32 Mechanism_ModelSwapInit_8013D31C(Actor *g) {
     } else {
         idx = g->model;
         g->state = 1;
+
         if (idx >= 0) {
             sub = g->mesh;
             if (sub >= 0) {
@@ -39,5 +40,6 @@ s32 Mechanism_ModelSwapInit_8013D31C(Actor *g) {
             }
         }
     }
+
     return 0;
 }

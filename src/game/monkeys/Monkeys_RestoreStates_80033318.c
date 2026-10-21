@@ -16,11 +16,13 @@ void Monkeys_RestoreStates_80033318(void) {
 
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
+
         if (D_800EC410_game.savedMonkeyStates[i] == 4) {
             D_800E55C0_monkeys[i].state = 0;
         } else {
             D_800E55C0_monkeys[i].state = D_800EC410_game.savedMonkeyStates[i];
         }
+
         if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) {
             if (D_800B4DC8_curMonkey->state == 2) {
                 Zako_SignalBySpawn_80052CC0((s16)D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, 4);

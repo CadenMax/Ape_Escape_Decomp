@@ -27,6 +27,7 @@ void Matrix_FromDir_8001486C(Vec8 *dir, MATRIX *m) {
         b.vx = 0;
         b.vy = 0x1000;
     }
+
     c.vx = ((b.vy * a.vz) - (b.vz * a.vy)) / 4096;
     c.vy = ((b.vz * a.vx) - (b.vx * a.vz)) / 4096;
     c.vz = ((b.vx * a.vy) - (b.vy * a.vx)) / 4096;

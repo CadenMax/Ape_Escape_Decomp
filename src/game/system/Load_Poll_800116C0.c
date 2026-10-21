@@ -21,7 +21,9 @@ s32 Load_Poll_800116C0(void) {
             D_800E3950_cd.loadEnd = D_800E3950_cd.readPtr;
             return -1;
         }
+
         Cd_ReadFile_800112E4(e2->file, e2->dest);
     }
+
     return 0;
 }

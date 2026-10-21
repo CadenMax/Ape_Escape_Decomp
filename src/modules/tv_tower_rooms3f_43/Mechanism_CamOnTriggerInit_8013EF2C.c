@@ -23,5 +23,6 @@ s32 Mechanism_CamOnTriggerInit_8013EF2C(Obj *g) {
     } else {
         g->state = 0;
     }
+
     return 0;
 }

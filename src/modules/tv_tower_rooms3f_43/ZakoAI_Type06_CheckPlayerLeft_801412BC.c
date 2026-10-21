@@ -10,5 +10,6 @@ s32 ZakoAI_Type06_CheckPlayerLeft_801412BC(Zako *z) {
         z->state = 1;
         return 1;
     }
+
     return 0;
 }

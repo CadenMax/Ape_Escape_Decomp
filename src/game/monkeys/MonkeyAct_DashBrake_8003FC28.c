@@ -10,6 +10,7 @@ void MonkeyAct_DashBrake_8003FC28(void) {
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
+
         D_800B4DC8_curMonkey->posX += D_800B4DC8_curMonkey->vel.vx;
         D_800B4DC8_curMonkey->posZ += D_800B4DC8_curMonkey->vel.vz;
     } else {

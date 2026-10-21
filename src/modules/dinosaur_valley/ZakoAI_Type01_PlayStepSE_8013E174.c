@@ -19,5 +19,6 @@ void ZakoAI_Type01_PlayStepSE_8013E174(Zako *z, s32 arg1, s32 arg2) {
     } else {
         return;
     }
+
     Obj_PlaySE_80055424(z, arg1);
 }

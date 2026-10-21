@@ -20,22 +20,27 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
+
     switch (self->state) {
     case 0:
         r = Save_ProgressByte_8009648C(5);
         if (r != 5) {
             return 0;
         }
+
         if (Save_ProgressByte_8009648C(4) != r) {
             return 0;
         }
+
         if (D_800EC410_game.transitionReq.b != 3) {
             return 0;
         }
+
         f = D_800EC310_playerStateFlags & 0xF0;
         if (f != 0x10 && f != 0x20 && f != 0x30) {
             return 0;
         }
+
         self->state = 1;
         self->unk6 = 0;
         obj = &D_800EC410_game.roomObjs[self->roomObj];
@@ -47,6 +52,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
         if (Cutscene_IsActive_8009B880() != 0) {
             return 0;
         }
+
         Sound_SetBGMVolume_80086488(0, 0);
         self->state = 3;
         break;
@@ -57,6 +63,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
         if (r2 != 5) {
             return 0;
         }
+
         self->state = r2;
         Mechanism_Trigger_8008FD10(self->unkE, self);
         Mechanism_Trigger_8008FD10(self->unk10, self);
@@ -64,5 +71,6 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     case 5:
         break;
     }
+
     return 0;
 }

@@ -13,5 +13,6 @@ int CardMenu_TotalMonkeyCount_80137424(void)
     for (index = 0; index < 30; index++) {
         total += entry[index].count;
     }
+
     return total;
 }

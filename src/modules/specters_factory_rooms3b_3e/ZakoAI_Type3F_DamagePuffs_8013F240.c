@@ -26,6 +26,7 @@ void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *z, s32 arg1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         ang = (z->heading + (s32) ((D_800AE9D0_rand1 >> 8) << 12) / 510 + 0xC00) % 4096;
     }
+
     pos.x = z->posX + ((rcos(ang) << 8) >> 12);
     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
     pos.y = z->posY - (D_800AE9D2_rand2 >> 9) - 0x12C;

@@ -14,8 +14,10 @@ s16 Snd_VoiceSpuVolume_80126704(u8 voice, u8 side) {
     tmp = ((temp >> 14) * D_8016E370_sndVoices[voice][side + 0x18]) >> 7;
     flag = D_8016E370_sndVoices[voice][0x25];
     val = tmp;
+
     if (flag != 0) {
         val = (tmp >> 7) | (flag << 8);
     }
+
     return val;
 }

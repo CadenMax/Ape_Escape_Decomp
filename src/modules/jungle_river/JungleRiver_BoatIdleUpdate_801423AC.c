@@ -32,6 +32,7 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
 
     p = D_800B4E84_vehicle;
     ground = Ground_GetHeight_80043420(p->posX, p->posY, p->posZ);
+
     if (((Room_AreaAt_80079858(p->posX, p->posY, p->posZ) & 0xFFFF) >> 12) == 1) {
         y = p->posY;
         lim = (s16)((SpadCam *)0x1F8003D4)->y - ((SpadCam *)0x1F8003D4)->sizeY;
@@ -44,6 +45,7 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
         p->posY = p->savedY;
         p->posZ = p->savedZ;
     }
+
     Matrix_FromDirXZ_80014824(&p->dir, p->boneMats);
     saved = p->posY;
     p->posY = p->posY + (rsin(D_800EC410_game.frame << 6) >> 9);

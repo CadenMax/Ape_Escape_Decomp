@@ -22,6 +22,7 @@ s16 Boxing_TextWidth_80102034(u16 *s, Glyph *g) {
         if (((s16)c & 0xFFF0) == 0xFF00) {
             break;
         }
+
         switch ((s16)c & 0xFFF0) {
         case 0xFF30:
             break;
@@ -39,6 +40,7 @@ s16 Boxing_TextWidth_80102034(u16 *s, Glyph *g) {
             sc = c;
             idx = sc - 0x20;
             gl = &g[idx];
+
             if (sc == 0) {
                 w += gl->w + 1;
             } else {
@@ -47,7 +49,9 @@ s16 Boxing_TextWidth_80102034(u16 *s, Glyph *g) {
             }
             break;
         }
+
         c = *s++;
     }
+
     return w;
 }

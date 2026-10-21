@@ -41,6 +41,7 @@ void Target_DrawMarkers_8007CFB4(void) {
     poly = D_800EC410_game.prim;
     SetRotMatrix(D_800E7980_viewMatrix);
     SetTransMatrix(D_800E7980_viewMatrix);
+
     for (i = 0; i < 0x20; i++) {
         if (D_800F52B0_targets[i] != 0) {
             RotTransPers(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
@@ -64,5 +65,6 @@ void Target_DrawMarkers_8007CFB4(void) {
             poly++;
         }
     }
+
     D_800EC414_gamePrim = poly;
 }

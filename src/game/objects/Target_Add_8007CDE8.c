@@ -9,8 +9,10 @@ s32 Target_Add_8007CDE8(void *target) {
         if (D_800F52B0_targets[i] != 0) {
             continue;
         }
+
         D_800F52B0_targets[i] = (s32)target;
         return i;
     }
+
     return -1;
 }

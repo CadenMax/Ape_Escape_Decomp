@@ -16,6 +16,7 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
     s32 model2;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     switch (e->state) {
     case 0:
         if (D_800EC2A0_player.posX >= obj->x - obj->sizeX &&
@@ -34,18 +35,22 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
         if (e->unk6 >= e->unkE) {
             Mechanism_Trigger_8008FD10(e->unkC, e);
         }
+
         depth = (s16)(e->unk6 + 0x20);
         e->unk6 = depth;
+
         if (e->unk10 < depth) {
             e->state = 2;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0;
             }
+
             obj->kind = obj->kind & 0xF0FF;
         } else {
             model2 = obj->model;
             obj->y = (s16)(obj->y + 0x20);
+
             if (model2 >= 0) {
                 D_800B4E24_roomModels[model2].posY += 0x20;
             }
@@ -54,5 +59,6 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
     case 2:
         break;
     }
+
     return 0;
 }

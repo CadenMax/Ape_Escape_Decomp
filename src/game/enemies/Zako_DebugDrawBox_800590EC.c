@@ -58,6 +58,7 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     gte_ldv0(&v[3]);
     gte_rtps();
     gte_stsxy(&sxy[3]);
+
     if ((u32)(otz - 1) < 0xFFF) {
         p = (PolyF4 *)D_800EC410_game.prim;
         idx = D_800EC410_game.bufIdx;

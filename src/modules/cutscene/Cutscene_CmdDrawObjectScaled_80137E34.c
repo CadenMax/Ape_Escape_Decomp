@@ -47,6 +47,7 @@ void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     D_8013C5C8_drawParams.clutOffset = 0;
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
+
     if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
         SetBackColor(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);

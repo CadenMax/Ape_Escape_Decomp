@@ -43,6 +43,7 @@ void Monkey_SolveJump_800364DC(void) {
     D_800B4DC8_curMonkey->toDest.vy = 0;
     D_800B4DC8_curMonkey->toDest.vz = v.vz - D_800B4DC8_curMonkey->posZ;
     h = (u16)Vec_DistanceXZV_8003475C(&v, (VECTOR *)&D_800B4DC8_curMonkey->posX);
+
     if (dy >= 0 || ABS(dy) < 100) {
         if (h == 0) {
             a = 0x400;
@@ -50,6 +51,7 @@ void Monkey_SolveJump_800364DC(void) {
             if (ABS(dy) < 100) {
                 dy = 0;
             }
+
             a = (Math_Angle_800349D4(dy, h) + 0x400) / 2;
         }
     } else {
@@ -63,6 +65,7 @@ void Monkey_SolveJump_800364DC(void) {
             }
         }
     }
+
     if (a >= 0x3EA) {
         D_800B4DC8_curMonkey->actionLen = 30;
         D_800B4DC8_curMonkey->jumpVel.vz = 0;
@@ -91,5 +94,6 @@ void Monkey_SolveJump_800364DC(void) {
             D_800B4DC8_curMonkey->actionLen = SquareRoot0(t * 100 / (c * 300)) * 110 / 100;
         }
     }
+
     Monkey_SpawnFootEffect_80038F20();
 }

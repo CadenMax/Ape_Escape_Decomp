@@ -15,5 +15,6 @@ int Save_CountCoins_80084AD4(void)
             break;
         count++;
     }
+
     return count;
 }

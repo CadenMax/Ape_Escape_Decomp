@@ -126,5 +126,6 @@ s32 RoomObjKind02_PathLerp_800893A4(Struct8008A9FC *obj, s16 id) {
         obj->baseY = node->y;
         obj->baseZ = node->z;
     }
+
     return 0;
 }

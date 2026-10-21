@@ -7,6 +7,7 @@ short Snd_ClampVolume_80126E28(short limit, short value)
     if (value & 0x8000) {
         value = -value;
         result = value;
+
         if (value > limit)
             result = limit;
         result |= 0x8000;
@@ -14,5 +15,6 @@ short Snd_ClampVolume_80126E28(short limit, short value)
         if (limit < value)
             result = limit;
     }
+
     return result;
 }

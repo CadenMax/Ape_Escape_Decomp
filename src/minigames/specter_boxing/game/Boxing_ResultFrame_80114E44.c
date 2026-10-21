@@ -32,6 +32,7 @@ s32 Boxing_ResultFrame_80114E44(void) {
     D_80135D00_frameCount++;
     D_80135D1A_sceneTimer++;
     D_80135D08_gameFlags &= 0xDFDF;
+
     for (i = 0; i < 2; i++) {
         if (!(D_80135D08_gameFlags & (0x4000 << i))) {
             Boxing_StepAnimScript_8010A02C(&D_80146380_boxers[i]);
@@ -39,6 +40,7 @@ s32 Boxing_ResultFrame_80114E44(void) {
             Boxing_UpdateBoxer_80108468(&D_80146380_boxers[i]);
         }
     }
+
     Boxing_UpdateParticles_80110394();
     Boxing_UpdateVibration_80113188();
     Boxing_UpdateCrowdNoise_8010D8FC();

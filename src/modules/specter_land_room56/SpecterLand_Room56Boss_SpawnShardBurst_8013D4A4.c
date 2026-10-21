@@ -22,6 +22,7 @@ void SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(void *pos) {
     x = src->x;
     y = src->y;
     z = src->z;
+
     for (i = 79; i >= 0; i--) {
         D_80144C18_shards[i].life = ((RND() >> 8) & 0x1F) + 0x28;
         D_80144C18_shards[i].x = x + (((RND() >> 8) - 0x80) * 2);

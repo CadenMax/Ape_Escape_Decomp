@@ -40,6 +40,7 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         D_8013FDB0_ships[i].animFrame = 0;
         D_8013FDB0_ships[i].anim = 0;
     }
+
     for (i = 0; i < 3; i++) {
         Model_Bind_80015AE0(&D_8013FEA0_enemyTemplates[i], base + (u16)base[i * 2 + 3]);
         q = (u32 *)(((u16)base[i * 2 + 4] << 2) + (u32)base);
@@ -51,27 +52,33 @@ void GalaxyMonkey_InitAssets_80138634(void) {
         D_8013FEA0_enemyTemplates[i].radius = D_8013F188_enemyHitsAndRadius[i].b;
         D_8013FEA0_enemyTemplates[i].drawKind = 0;
     }
+
     for (; i < 5; i++) {
         GalaxyMonkey_BindStaticModel_801385F8(&D_8013FEA0_enemyTemplates[i], base + (u16)base[i + 6]);
         D_8013FEA0_enemyTemplates[i].hits = D_8013F188_enemyHitsAndRadius[i].a;
         D_8013FEA0_enemyTemplates[i].radius = D_8013F188_enemyHitsAndRadius[i].b;
         D_8013FEA0_enemyTemplates[i].drawKind = 1;
     }
+
     for (i = 0; i < 2; i++) {
         RoomModel_Bind_80015C54(&D_80140240_stickModels[i], base + (u16)base[i + 11]);
     }
+
     r = Save_MinigameData_800119F4(2);
     t = *r;
     D_8013FDA0_highScores = r;
+
     if (t == 0) {
         printf(D_8013EE24_strDataInit);
         *D_8013FDA0_highScores = 1;
         GalaxyMonkey_ResetHighScores_8013609C();
     }
+
     if (D_800EC410_game.vibration) {
         D_8013FC38_players.pl[0].vibration = 1;
         D_8013FC38_players.pl[1].vibration = 1;
     }
+
     D_8013F420_playState.hiNormal = D_8013FDA0_highScores[1];
     D_8013F420_playState.hiTimeAttack = D_8013FDA0_highScores[2];
 }

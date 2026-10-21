@@ -24,10 +24,12 @@ void ZakoAI_Type0B_Update_8013D518(Zako *z) {
         z->attack = 0;
         z->flags.w &= ~0x1000;
         z->flags.w &= ~1;
+
         if (z->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(z, 0);
             Zako_FacePathPoint_8005868C(z, 1);
         }
+
         z->flags.w |= 0x40;
         D_800EC410_game.roomObjs[z->roomObj].sizeX = 0xFA;
         D_800EC410_game.roomObjs[z->roomObj].sizeZ = 0xFA;
@@ -35,6 +37,7 @@ void ZakoAI_Type0B_Update_8013D518(Zako *z) {
         z->animFrame = *z->animTable;
         z->flags.w |= 8;
     }
+
     ZakoAI_Type0B_SetRidePoint_8013D3B8(z);
     ZakoAI_Type0B_EmitBehind_8013D000(z);
     Zako_FollowPath_800585F0(z, ZakoAI_Type0B_AnimSineSpeed_8013D0B0(z, 0x14, 8), 0, 0);

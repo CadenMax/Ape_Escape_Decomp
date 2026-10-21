@@ -13,5 +13,6 @@ void ZakoAI_Type1C_CheckHit_8014045C(Zako *z) {
         z->state = 3;
         Zako_DisableCollision_80051E54(z);
     }
+
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x190, (s16)z->posX, (s16) (z->posY - 0x190), (s16)z->posZ, 0xA01, 0x200);
 }

@@ -46,23 +46,29 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
     scr = (s32 *)0x1F800000;
     zp = z;
     vp = v + 1;
+
     for (k = 0; k < 0x100; k++) {
         d = RotTransPers(vp++, scr++, &pf[0], &pf[1]) - 0x180;
         *zp = d;
+
         if (d < 0 || d >= 0xFF) {
             s16 t;
             if (d >= 0) t = 0xFE; else t = 0;
             *zp = t;
         }
+
         zp++;
     }
+
     scr = (s32 *)0x1F800000;
     zp = z;
     pk = p;
     vp = v + 1;
+
     for (j = 0; j < 15; j++) {
         v0 = (j * (h - 1)) / 15;
         v1 = ((j + 1) * (h - 1)) / 15;
+
         for (i = 0; i < 15; i++) {
             if (!(vp[0].pad & 0x8000)) {
                 SetPolyGT4(pk);
@@ -70,6 +76,7 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
                 pk->xy1 = scr[1];
                 pk->xy2 = scr[16];
                 pk->xy3 = scr[17];
+
                 if (NormalClip(scr[0], scr[1], scr[16]) >= 0) {
                     pk->r0 = pk->g0 = pk->b0 = (vp[0].pad & 0x7F) + 0x60;
                     pk->r1 = pk->g1 = pk->b1 = (vp[1].pad & 0x7F) + 0x60;
@@ -81,6 +88,7 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
                     pk->r2 = pk->g2 = pk->b2 = ((vp[16].pad >> 8) & 0x7F) + 0x60;
                     pk->r3 = pk->g3 = pk->b3 = ((vp[17].pad >> 8) & 0x7F) + 0x60;
                 }
+
                 pk->tpage = tpage;
                 pk->clut = clut;
                 pk->u0 = pk->u2 = (i * (w - 1)) / 15;
@@ -90,13 +98,16 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
                 AddPrim(ot + (0xFE - *zp), pk);
                 pk++;
             }
+
             zp++;
             vp++;
             scr++;
         }
+
         vp++;
         scr++;
         zp++;
     }
+
     return pk;
 }

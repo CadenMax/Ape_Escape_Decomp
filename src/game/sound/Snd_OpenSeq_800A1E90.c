@@ -19,6 +19,7 @@ s16 Snd_OpenSeq_800A1E90(s16 bank, u8 *data) {
                     if (D_800E1240_sndBanks[bank].used == 0) {
                         break;
                     }
+
                     p->seActive = 0;
                     p->sePlaying = 0;
                     D_800E1914_sndSeqData = data;
@@ -31,9 +32,11 @@ s16 Snd_OpenSeq_800A1E90(s16 bank, u8 *data) {
                     p->data2 = D_800E1914_sndSeqData[p->pos + 2];
                     p->runStatus = p->status;
                     p->bank = bank;
+
                     for (j = 0; j < 0x10; j++) {
                         D_800E1914_sndSeqData[j * 16 + 0x1E] = (D_800E1914_sndSeqData[0] * D_800E1914_sndSeqData[j * 16 + 0x13]) >> 8;
                     }
+
                     h = (u16 *)(data + 2);
                     p->resolution = h[0];
                     p->tempo = h[1];
@@ -42,6 +45,7 @@ s16 Snd_OpenSeq_800A1E90(s16 bank, u8 *data) {
             }
         }
     }
+
     i = -1;
 done:
     return i;

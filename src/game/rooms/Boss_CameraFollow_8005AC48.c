@@ -38,5 +38,6 @@ s32 Boss_CameraFollow_8005AC48(s32 cam) {
             break;
         }
     }
+
     return 0;
 }

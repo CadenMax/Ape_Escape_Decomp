@@ -23,12 +23,14 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
     u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
 
     y = kind * 16 + 32;
+
     if (kind == 0)
         clut = 0x796B;
     else if (kind == 1)
         clut = 0x792B;
     else
         clut = 0x79AB;
+
     for (i = 0; i < 5; i++, x += 8) {
         if (i < n)
             p->color = 0x808080;
@@ -46,5 +48,6 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
         addp(ot, p);
         p++;
     }
+
     D_800EC410_game.prim = p;
 }

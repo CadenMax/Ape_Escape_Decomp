@@ -9,5 +9,6 @@ s32 PlayerCond_HoldsRadarPunchOrCar_800656F4(void) {
     case 7:
         return 1;
     }
+
     return 0;
 }

@@ -23,6 +23,7 @@ void ZakoAI_Type56_SatelliteCheckHit_8013E44C(Type56Satellite *sat) {
         ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(sat);
         return;
     }
+
     if (hit == 1) {
         ZakoAI_Type56_SatelliteExplode_8013E3B8(sat);
     }

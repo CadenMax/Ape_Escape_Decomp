@@ -46,37 +46,46 @@ u8 Banana_DancerJump_80103F58(Obj *o, u8 flag, u8 *pkt) {
         while (D_80115D8C_jumpBodyTable[i] < k) {
             i++;
         }
+
         o->jumpPos = i;
     case 2:
         for (k = 2; k < 4; k++) {
             o->pts[k].x = D_80115D8C_jumpBodyTable[o->jumpPos];
         }
+
         for (j = 4; j < 6; j++) {
             o->pts[j].x += D_80115D8C_jumpBodyTable[o->jumpPos];
         }
+
         for (k = 0; k < 2; k++) {
             o->pts[k].x = D_80115D64_jumpFeetTable[o->jumpPos];
         }
+
         i = D_80115DB4_jumpRumble[o->jumpPos];
         pkt[3] = 2;
         pkt[2] = i;
+
         if (++o->jumpPos == 0x1F) {
             if (flag) {
                 o->jumpPos = 1;
             }
         }
+
         if (D_80115D8C_jumpBodyTable[o->jumpPos] == 99 || D_80115D64_jumpFeetTable[o->jumpPos] == 99) {
             o->jumpPos = 0;
             o->jumpMode = 0;
+
             for (v = 0; v < 2; v++) {
                 ((Sub *)((u8 *)o + v * 0xB))->state = 1;
                 ((Sub *)((u8 *)o + v * 0xB))->timer = 0;
                 ((Sub *)((u8 *)o + v * 0xB))->cnt = 2;
             }
+
             o->bounceState = 0;
             ret = 0;
         }
         break;
     }
+
     return ret;
 }

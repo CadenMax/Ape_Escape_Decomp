@@ -45,6 +45,7 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
 
     m = mdl->boneMats;
     n = mdl->model->boneCount;
+
     if (flags & 4) {
         m->t[0] += mdl->posX;
         m->t[1] += mdl->posY;
@@ -54,9 +55,11 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
         m->t[1] = mdl->posY;
         m->t[2] = mdl->posZ;
     }
+
     if (flags & 2) {
         b = mdl->bones;
         D_800F47F0_poseMats[0] = *m;
+
         for (i = 0; i < n; i++) {
             RotMatrixZYX(&D_800F4BF0_boneAngles[i], &D_800F47F0_poseMats[i + 1]);
             D_800F47F0_poseMats[i + 1].t[0] = b->x;
@@ -65,13 +68,16 @@ void Model_BuildBoneMats_80015524(Model *mdl, s32 flags) {
             CompMatrix(&D_800F47F0_poseMats[b->parent], &D_800F47F0_poseMats[i + 1], &D_800F47F0_poseMats[i + 1]);
             b++;
         }
+
         mdl->rootTransX = D_800F47F0_poseMats[1].t[0];
         mdl->rootTransY = D_800F47F0_poseMats[1].t[1];
         mdl->rootTransZ = D_800F47F0_poseMats[1].t[2];
     }
+
     if (flags & 1) {
         c = mdl->bones;
         CompMatrix(&D_800E7980_viewMatrix, m, m);
+
         for (i = 0; i < n; i++) {
             RotMatrixZYX(&D_800F4BF0_boneAngles[i], &m[i + 1]);
             m[i + 1].t[0] = c->x;

@@ -50,6 +50,7 @@ s32 RoomObjKind0A_External_8008A9FC(Struct8008A9FC *obj, s16 id) {
     move.y = obj->y - obj->baseY;
     move.z = obj->z - obj->baseZ;
     RoomObj_MoveRiders_8008AB4C(obj, &move, id);
+
     if (D_800EC2F8_playerFloorObj == id) {
         if ((obj->unk2A != 0) || (obj->unk2C != 0) || (obj->unk2E != 0)) {
             D_800EC2A0_player.dir.vx = obj->unk2A;
@@ -57,11 +58,13 @@ s32 RoomObjKind0A_External_8008A9FC(Struct8008A9FC *obj, s16 id) {
             D_800EC2A0_player.dir.vz = obj->unk2E;
         }
     }
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posX = obj->x;
         D_800B4E24_roomModels[obj->model].posY = obj->y;
         D_800B4E24_roomModels[obj->model].posZ = obj->z;
     }
+
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;

@@ -46,11 +46,13 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
     s32 i;
 
     base = D_80140BC8_type07Debris;
+
     for (i = 0; i < 16; i++) {
         p = &base[i];
         if (p->life == 0) {
             continue;
         }
+
         p->life--;
         p->x += p->velX;
         p->y += p->velY;
@@ -67,12 +69,15 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
                 p->y = w;
                 pos.vx = x;
             }
+
             pos.vy = p->y;
             pos.vz = p->z;
         }
+
         p->rotX = (p->rotX + p->spinX) % 4096;
         p->rotY = (p->rotY + p->spinY) % 4096;
         p->rotZ = (p->rotZ + p->spinZ) % 4096;
+
         if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
             RotMatrixYXZ(&p->rotX, p->boneMats);
             Model_PoseBones_800157A0(p, 3);

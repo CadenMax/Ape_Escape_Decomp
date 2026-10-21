@@ -31,6 +31,7 @@ Digit *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, Digit *p) {
         addPrim24(ot, p);
         return p + 1;
     }
+
     q = n / 10;
     p->len = 5;
     p->mode = 0xE100021A;

@@ -27,12 +27,14 @@ void Zako_GetBonePoint_80051640(Zako *z, s32 bone, s32 vert, UnkA *out) {
     Struct800F47F0 *mat;
 
     mat = &D_800F47F0_poseMats[bone];
+
     if (vert == -1) {
         out->x = mat->tx;
         out->y = mat->ty;
         out->z = mat->tz;
         return;
     }
+
     ApplyMatrixSV(mat, z->verts + vert * 8, out);
     out->x += mat->tx;
     out->y += mat->ty;

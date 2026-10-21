@@ -57,6 +57,7 @@ void Room_DrawFadeTextures_8005EAE0(s32 n) {
     ot = &buf->ot[4095];
     addp1(ot, p);
     p += 24;
+
     for (i = 0; i < 7; i++) {
         r.x = (i % 4) * 16 + 0x240;
         t = (i / 4) * 128 + 0x100;
@@ -64,11 +65,13 @@ void Room_DrawFadeTextures_8005EAE0(s32 n) {
         SetDrawMove(p, &r, D_800B9990_fadeTexRects[n].x, D_800B9990_fadeTexRects[n].y);
         v = (s32)(i * (b - a)) / 6 + a;
         k = 0x1000;
+
         if (v < 0x1001)
             k = v;
         bufs = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         addpu((u8 *)bufs + (k << 2), p);
         p += 24;
     }
+
     D_800EC414_gamePrim = p;
 }

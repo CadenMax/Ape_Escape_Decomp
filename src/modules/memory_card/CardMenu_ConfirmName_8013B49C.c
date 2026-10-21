@@ -21,6 +21,7 @@ s32 CardMenu_ConfirmName_8013B49C(void) {
     temp = CardMenu_YesNoInput_80139F20();
     CardMenu_DrawMainWindow_80139A54(4);
     CardMenu_DrawBackground_80139A80();
+
     switch (temp) {
     case 0:
         return 0;
@@ -28,6 +29,7 @@ s32 CardMenu_ConfirmName_8013B49C(void) {
         for (i = 0; i < 0x10; i++) {
             D_800E1940_cardFile.slot[D_800E3940_card.slot].name[i] = D_8013C5E0_name[i];
         }
+
         Card_Request_80010000(2, 0);
         CardMenu_SetState_8013784C(0x11, 0);
         break;
@@ -35,5 +37,6 @@ s32 CardMenu_ConfirmName_8013B49C(void) {
         CardMenu_SetState_8013784C(1, D_8013C5D4_savedFileListMode);
         break;
     }
+
     return 0;
 }

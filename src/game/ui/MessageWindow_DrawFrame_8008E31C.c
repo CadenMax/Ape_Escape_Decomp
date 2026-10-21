@@ -43,29 +43,36 @@ void MessageWindow_DrawFrame_8008E31C(void) {
     u32 v;
 
     x = 0x10;
+
     if ((D_800F5AC0_messageWindow.slide >>= 1), D_800F5AC0_messageWindow.state == 1) {
         if (D_800F5AC0_messageWindow.slide < 2) {
             if (D_800F5AC0_messageWindow.hasText != 0) {
                 D_800F5AC0_messageWindow.state = 2;
             }
         }
+
         x -= D_800F5AC0_messageWindow.slide * 2;
     }
+
     if (D_800F5AC0_messageWindow.state == 5) {
         if (D_800F5AC0_messageWindow.slide < 2) {
             D_800F5AC0_messageWindow.state = 0;
         }
+
         x -= 0x80 / (D_800F5AC0_messageWindow.slide + 1);
     }
+
     y = 0x18;
     v = D_800EC410_game.frame;
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u = 0x1B - v % 28;
+
     for (j = 1; j >= 0; j--) {
         if (j == 0) {
             u = 0x1B - u;
         }
+
         for (k = 0; k < 0xC4; k += 0x1C) {
             p->len = 5;
             p->w[0] = 0xE1000217;
@@ -76,9 +83,12 @@ void MessageWindow_DrawFrame_8008E31C(void) {
             ADDPRIM(ot, p);
             p = (Prim *)((u8 *)p + 0x18);
         }
+
         y += 0x9C;
     }
+
     y = 0x38;
+
     for (j = 7; j > 0; j--) {
         p->len = 5;
         p->w[0] = 0xE1000217;
@@ -90,6 +100,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
         p = (Prim *)((u8 *)p + 0x18);
         y += 0x12;
     }
+
     p->len = 9;
     p->w[0] = 0xE1000217;
     p->w[1] = 0x3AB4AA40;

@@ -14,6 +14,7 @@ void Banana_DispDestroy_80101060(Obj *obj, s32 flags) {
     obj->vtable = D_80100000_dispVtable;
     DrawSync_8010886C(0);
     ResetGraph_801084F0(3);
+
     if (flags & 1) {
         __builtin_delete(obj);
     }

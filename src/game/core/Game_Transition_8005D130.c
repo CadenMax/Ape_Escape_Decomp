@@ -64,10 +64,13 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     s32 v;
 
     r = D_800A59C0_transitionClearRect;
+
     if ((u8)D_800EC410_game.transitionReq.h == 0x20 || (u8)D_800EC410_game.transitionReq.h == 0x22) {
         return 0;
     }
+
     D_800EC410_game.transitionReq.h = mode;
+
     switch (mode & 0xFF) {
     case 1:
         D_800E3950_cd.exitPending = -1;
@@ -76,25 +79,32 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         StageClock_Stop_8005DD58();
         D_800B02A2_clockHold = 0;
         D_800EC410_game.stageClock = 0;
+
         if (D_800EC410_game.room != 0x56) {
             Stage_EnterRoom_80096794(room);
             Player_Init_8003274C();
         }
+
         Room_Enter_80031B80(room, entrance);
         D_800EC410_game.transitionKind = 1;
         D_800EC410_game.transitionTimer = 0x30;
+
         if (D_800EC410_game.stageKind == 3) {
             break;
         }
+
         if (D_800EC410_game.room == 0x4E) {
             break;
         }
+
         if (D_800EC410_game.room == 0x56) {
             break;
         }
+
         if (D_800EC410_game.stage == 0x21) {
             break;
         }
+
         Player_SetMode_8007B3D4(0xC);
         break;
     case 2:
@@ -102,15 +112,19 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         DrawSync(0);
         StageClock_Start_8005DD48();
         Room_RestoreStateOnEnter_800973C0(room);
+
         if (room == 0x35 || room == 0x18) {
             Sound_StopAndUnload_800870A8(2);
         }
+
         if (Sound_RoomSwapsBGM_80086FD8(room, D_800EC410_game.room)) {
             Sound_StopAndUnload_800870A8(3);
         }
+
         if ((u32)(room - 0x36) < 2 || room == 0x19 || room == 0x49) {
             Sound_StartBGM_80087534();
         }
+
         Room_Enter_80031B80(room, entrance);
         D_800EC410_game.transitionKind = 4;
         D_800EC410_game.transitionTimer = 0x18;
@@ -120,9 +134,11 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         StageClock_Start_8005DD48();
         D_800B02A2_clockHold = 0;
         Room_RestoreStateOnEnter_800973C0(room);
+
         if (room != 0x35 && room != 0x18 && room != 0x57 && room != 0x48) {
             Sound_StartBGM_80087534();
         }
+
         Player_Init_8003274C();
         Room_Enter_80031B80(room, entrance);
         D_800EC410_game.db[1].draw.isbg = 0;
@@ -159,6 +175,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         D_800EC410_game.transitionTimer = 0;
         Camera_ExitLook_80048450();
         Camera_EndSlingshotAim_8004B530();
+
         if ((mode & 0xFF) == 0x20 || (mode & 0xFF) == 0x22) {
             Player_SetMode_8007B3D4(0xB);
         }
@@ -177,6 +194,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         break;
     case 9:
         Sound_FadeOutBGM_800876E4();
+
         if (++D_800EC410_game.gameOvers >= 0x100) {
             D_800EC410_game.gameOvers = 0xFF;
         }
@@ -185,9 +203,11 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             Game_Transition_8005D130(0x20, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         if ((mode & 0xFF) == 8) {
             Save_StoreStageStatus_80096718(D_800EC410_game.stage);
         }
+
         Stage_StoreProgress_80096EEC();
         D_800EC410_game.transitionKind = 2;
         D_800EC410_game.transitionTimer = 0;
@@ -204,41 +224,52 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     case 6:
         StageClock_Stop_8005DD58();
         Room_StoreStateOnExit_8009708C(room);
+
         if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room)) {
             Sound_StopAndUnload_800870A8(1);
         }
+
         Sound_PlaySE_800878D0(0x7B);
         Load_ReadCurrent_80011208();
         D_800EC410_game.transitionTimer = 0;
+
         if (D_800EC410_game.playerMode == 1) {
             D_800EC2A0_player.heldGadget = D_800EC2A0_player.prevGadget;
         }
+
         Gfx_WaitFlip_8005DEBC();
         D_800EC410_game.showCurBufOnce = 1;
         D_800EC410_game.savedBufIdx = D_800EC410_game.bufIdx;
         break;
     case 10:
         StageClock_Stop_8005DD58();
+
         if (D_800EC410_game.stage == 0x21) {
             Game_Transition_8005D130(0x20, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         if (D_800EC410_game.stageKind == 3) {
             Game_Transition_8005D130(0x1A, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         if ((u16)(D_800EC410_game.stage - 0x1F) >= 2 && D_800EC410_game.gameMode != 0x13) {
             D_800EC410_game.lives--;
         }
+
         if (D_800EC410_game.gameMode == 0x13) {
             StageClock_Add60Ticks_8005DD74(0xA);
         }
+
         D_800EC410_game.db[1].draw.isbg = 1;
         D_800EC410_game.db[0].draw.isbg = 1;
+
         if (D_800EC410_game.lives == 0) {
             Game_Transition_8005D130(9, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         D_800E3958_cdLoadPhase = 0;
         Game_Transition_8005D130(0xB, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
@@ -283,5 +314,6 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     case 15:
         break;
     }
+
     return 0;
 }

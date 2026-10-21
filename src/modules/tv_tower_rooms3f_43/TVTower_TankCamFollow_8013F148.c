@@ -64,9 +64,11 @@ void TVTower_TankCamFollow_8013F148(Entity *a) {
     Camera_TrackFocus_80048DF0(a);
     a->dist = (a->dist * 3 + 0x400) / 4;
     Camera_ReadDpad_8004925C(a);
+
     if (!(D_800E5538_padHeld & 0xA000)) {
         a->yawDiff = (a->yawDiff * 3) / 4;
     }
+
     d = a->yawDiff + 0x1000;
     a->yaw = (a->facing + d) % 0x1000;
     a->swingTimer = 0;

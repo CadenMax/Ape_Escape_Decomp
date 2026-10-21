@@ -36,6 +36,7 @@ s16 Boxing_RunDemo_80116B00(void) {
     i = r;
     Boxing_ResetRound_8010A19C();
     D_80135D1A_sceneTimer = 0;
+
     do {
         frame_step_a();
         sel = Boxing_TitleMenu_801168C0(sel);
@@ -43,14 +44,17 @@ s16 Boxing_RunDemo_80116B00(void) {
             r = sel;
             break;
         }
+
         i++;
     } while (i < 100);
+
     if (r == 0) {
         Boxing_PlaySE_80112038(0xD);
         D_80135E1C_clockSeconds = 0;
         D_80135E44_secondFrames = 0x32;
         D_80135D1A_sceneTimer = 0;
         D_80135D08_gameFlags = D_80135D08_gameFlags & 0xFF;
+
         do {
             frame_step_a();
             sel = Boxing_TitleMenu_801168C0(sel);
@@ -58,6 +62,7 @@ s16 Boxing_RunDemo_80116B00(void) {
                 r = sel;
                 break;
             }
+
             if (sel == 0) {
                 if (D_80135E44_secondFrames != 0) {
                     D_80135E44_secondFrames--;
@@ -71,5 +76,6 @@ s16 Boxing_RunDemo_80116B00(void) {
             }
         } while (!(D_80135D08_gameFlags & 0xC000));
     }
+
     return r;
 }

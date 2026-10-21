@@ -38,6 +38,7 @@ s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
+
     Cd_FilePos_80012C0C(&pos, file);
     req.pos = pos.pos;
     req.dest = dst;

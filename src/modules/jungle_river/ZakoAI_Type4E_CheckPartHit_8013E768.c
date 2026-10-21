@@ -8,6 +8,7 @@ s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *z) {
     s32 ret;
 
     ret = 0;
+
     switch (D_80143160_type4EPartHits) {
     case 1:
         z->state = 5;
@@ -24,5 +25,6 @@ s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *z) {
         ret = 1;
         break;
     }
+
     return ret;
 }

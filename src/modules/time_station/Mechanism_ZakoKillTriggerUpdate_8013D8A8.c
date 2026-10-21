@@ -11,5 +11,6 @@ s32 Mechanism_ZakoKillTriggerUpdate_8013D8A8(Mechanism *spawn) {
     if (D_800EC410_game.zakoKills >= spawn->unkA) {
         Mechanism_Trigger_8008FD10(spawn->unk8, spawn);
     }
+
     return 0;
 }

@@ -13,10 +13,12 @@ s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1) {
     if (((u8)obj->kind) != 0xD) {
         return 0;
     }
+
     idx = obj->unk22;
     if (idx < 0) {
         return 0;
     }
+
     *outNode = (u8 *)D_800EC410_game.pathNodes + idx * 0x10;
     *arg1 = &obj->unk32;
     return 1;

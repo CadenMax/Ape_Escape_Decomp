@@ -46,16 +46,20 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
     depth = RotTransPers(&pos, &screen, &flags, &flags);
     x = screen;
     y = screen >> 16;
+
     if (x < -0x80 || x > 0x200 ||
         y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
         return 1;
     }
+
     Matrix_FromDir_8001486C(&self->dir, self->boneMats);
     ScaleMatrix(self->boneMats, scale);
+
     if (D_80142320_bossCtl.capture != 0) {
         Matrix_Identity_8004639C(&m);
         RotMatrixY(0x71, &m);
         ApplyMatrixSV(&m, &self->dir, &self->dir);
+
         if (D_80142320_bossCtl.captureRounds == 0) {
             t = D_80142320_bossCtl.captureCount;
             memset(&sc, 0, 0x10);
@@ -66,13 +70,16 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
             ApplyMatrixSV(&m, &self->dir, &self->dir);
         }
     }
+
     Model_PoseBones_800157A0(self, 3);
     Model_ProjectVerts_80016A80(self);
+
     if ((u8)(D_80142320_bossCtl.state - 2) < 3 || D_80142320_bossCtl.capture != 0) {
         Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->vertCount);
         Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, self);
         return 0;
     }
+
     FinalGet_DrawModelTinted_8013D0A0(D_800EC418_gameOt, &D_800E7DC0_projVerts, self, color);
     return 0;
 }

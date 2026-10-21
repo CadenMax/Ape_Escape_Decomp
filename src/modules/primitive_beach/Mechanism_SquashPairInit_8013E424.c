@@ -19,6 +19,7 @@ s32 Mechanism_SquashPairInit_8013E424(Mechanism *e) {
     if (model >= 0) {
         *D_800B4E24_roomModels[model].model |= 0x2000;
     }
+
     if (e->unk14 == 0) {
         e->state = 0;
         e->unk6 = 0;
@@ -29,10 +30,12 @@ s32 Mechanism_SquashPairInit_8013E424(Mechanism *e) {
         if (model >= 0) {
             D_800B4E24_roomModels[model].frame = 0x2000;
         }
+
         p1->sizeY = 0;
         p1->flags |= 0x8000;
         p2->sizeY = 0;
         p2->flags |= 0x8000;
     }
+
     return 0;
 }

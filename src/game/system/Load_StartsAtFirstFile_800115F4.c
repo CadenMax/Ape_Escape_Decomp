@@ -12,6 +12,7 @@ s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
     if (D_800EC410_game.transitionReq.b == 0xB) {
         return 0;
     }
+
     count = 0;
     i = 0;
     while (D_800A85FC_firstFileRooms[i] != 0xFF) {
@@ -19,17 +20,22 @@ s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
             count++;
             break;
         }
+
         i++;
     }
+
     if (count == 0) {
         return 0;
     }
+
     i = 0;
     while (D_800A85FC_firstFileRooms[i] != 0xFF) {
         if (D_800A85FC_firstFileRooms[i] == to) {
             return 1;
         }
+
         i++;
     }
+
     return 0;
 }

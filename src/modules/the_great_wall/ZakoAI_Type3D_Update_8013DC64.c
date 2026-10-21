@@ -33,6 +33,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
         e->animFrame = ((AnimEntry *)e->animTable)->start;
         e->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(e, e->radius);
     state = e->state;
     switch (state) {
@@ -51,6 +52,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
         if (Zako_PopHitResult_8005830C(e, 0) == 6) {
             e->flags.w |= 1;
         }
+
         flags = e->flags.w;
         if (!(flags & 1)) {
             base = ((AnimEntry *)e->animTable)[e->anim].start;
@@ -64,6 +66,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
                 e->flags.w &= ~2;
             }
         }
+
         if (e->animFrame >= ((AnimEntry *)e->animTable)[e->anim].end) {
             Zako_Kill_80051EB8(e, 0);
             D_800E7860_zakoGen.live--;

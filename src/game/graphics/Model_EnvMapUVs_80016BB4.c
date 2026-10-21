@@ -39,6 +39,7 @@ static inline s32 clamp(s32 t) {
     } else {
         r = 0;
     }
+
     return r;
 }
 
@@ -54,6 +55,7 @@ void Model_EnvMapUVs_80016BB4(Model *mdl) {
     out = D_800EA120_vertWork;
     v = &mdl->verts[mdl->hdr->vofs];
     mats = mdl->mats;
+
     for (j = 0; j < mdl->hdr->ngroups; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);
@@ -71,8 +73,10 @@ void Model_EnvMapUVs_80016BB4(Model *mdl) {
             t = x * 40;
             w = ((z * t) >> 24) + 31;
             { s32 r, c;
+
             if (w >= 0) { c = w; } else { c = w; }
             u = q;
+
             if (c >= 0) { r = w; if (c >= 0x40) r = 0x3F; } else { r = 0; }
             w = r; }
             out[i].uv = w | (u << 8);

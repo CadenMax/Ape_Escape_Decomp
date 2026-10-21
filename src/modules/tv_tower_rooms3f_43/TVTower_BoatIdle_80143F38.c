@@ -32,6 +32,7 @@ void TVTower_BoatIdle_80143F38(void) {
 
     actor = D_800B4E84_vehicle;
     ground = (s16) Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
+
     if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;
         base = (s16) hw->y - hw->sizeY;
@@ -40,6 +41,7 @@ void TVTower_BoatIdle_80143F38(void) {
         } else {
             newY = actor->posY - 0xC;
         }
+
         actor->posY = newY;
         actor->savedX = actor->posX;
         actor->savedY = actor->posY;
@@ -49,6 +51,7 @@ void TVTower_BoatIdle_80143F38(void) {
         actor->posY = actor->savedY;
         actor->posZ = actor->savedZ;
     }
+
     Matrix_FromDirXZ_80014824(&actor->dir, actor->boneMats);
     savedY = actor->posY;
     actor->posY += rsin(D_800EC410_game.frame << 6) >> 9;

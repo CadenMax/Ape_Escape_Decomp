@@ -34,6 +34,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
 
     type = a->kind & 0xFF;
     kind = a->kind & 0xF00;
+
     if (a->unk22 < 0) {
         cx = a->x;
         cy = a->y;
@@ -43,18 +44,23 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         cy = D_800EC410_game.roomObjs[a->unk22].y;
         cz = D_800EC410_game.roomObjs[a->unk22].z;
     }
+
     ang = (a->phase << 12) / a->unk1C;
+
     if (type == 5) {
         ang2 = (a->unk32 << 12) / a->unk34;
     }
+
     if (kind == 0x100) {
         nx = cx + a->radius * rsin(ang) / 4096;
+
         if (type == 5) {
             d = rsin(ang2) / 32 - 0x80;
             ny = cy + d;
         } else {
             ny = cy;
         }
+
         nz = cz + a->radius * rcos(ang) / 4096;
     } else if (kind == 0x200) {
         nx = cx;
@@ -65,6 +71,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         ny = cy + a->radius * rsin(ang) / 4096;
         nz = cz;
     }
+
     v.x = nx - a->x;
     v.y = ny - a->y;
     v.z = nz - a->z;
@@ -73,6 +80,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
     v.y = ny;
     v.z = nz;
     RoomObj_RotateRiders_8008AC90(a, &v, id);
+
     if (a->model >= 0) {
         if (kind == 0x100) {
             D_800B4E24_roomModels[a->model].posX = nx;
@@ -84,9 +92,11 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             D_800B4E24_roomModels[a->model].posX = nx;
             D_800B4E24_roomModels[a->model].posY = ny;
         }
+
         if (type == 4) {
             D_800B4E24_roomModels[a->model].posY -= a->sizeY;
         }
+
         if (RoomObj_SpinModel_8008B140(a) == 0 && kind == 0x100 && type == 3) {
             rot.vx = 0;
             rot.vy = ang;
@@ -94,6 +104,7 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
             RotMatrixZYX(&rot, D_800B4E24_roomModels[a->model].rotOrMtx);
         }
     }
+
     if (kind == 0x100) {
         a->x = nx;
         a->z = nz;
@@ -104,17 +115,22 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
         a->x = nx;
         a->y = ny;
     }
+
     a->areaMask = RoomObj_AreaMask_80088ACC(a);
     RoomObj_StepSpin_8008B308(a);
+
     if ((a->kind & 0xF000) == 0) {
         c = a->phase + 1;
         a->phase = c;
+
         if (a->unk1C < c) {
             a->phase = c - a->unk1C;
         }
+
         if (type == 5) {
             c = a->unk32 + 1;
             a->unk32 = c;
+
             if (a->unk34 < c) {
                 a->unk32 = c - a->unk34;
             }
@@ -122,16 +138,20 @@ s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
     } else {
         c = a->phase - 1;
         a->phase = c;
+
         if (c < 0) {
             a->phase = c + a->unk1C;
         }
+
         if (type == 5) {
             c = a->unk32 - 1;
             a->unk32 = c;
+
             if (c < 0) {
                 a->unk32 = c + a->unk34;
             }
         }
     }
+
     return 0;
 }

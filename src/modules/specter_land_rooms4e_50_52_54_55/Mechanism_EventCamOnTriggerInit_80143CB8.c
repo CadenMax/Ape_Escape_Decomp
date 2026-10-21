@@ -23,5 +23,6 @@ s32 Mechanism_EventCamOnTriggerInit_80143CB8(Obj *self) {
     } else {
         self->state = 0;
     }
+
     return 0;
 }

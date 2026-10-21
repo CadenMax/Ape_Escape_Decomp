@@ -16,28 +16,34 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
         Snd_SetSeqVolume_800A2508(D_800BF730_sound.bgmSeq, 0);
         Snd_StopOrPauseSeq_800A2C4C(D_800BF730_sound.bgmSeq, 1);
     }
+
     switch (mode) {
     case 1:
         if (D_800BF730_sound.bgmSeq >= 0) {
             while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
                 ;
             }
+
             D_800BF730_sound.bgmSeq = -1;
             D_800BF730_sound.startedBgmSeq = -1;
         }
+
         Sound_ClearLoops_8008826C();
         Sound_StopAllSE_800A350C(1);
         VSync(0);
+
         if (D_800BF730_sound.bank[2] >= 0) {
             while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[2]) < 0) {
                 ;
             }
         }
+
         if (D_800BF730_sound.bank[1] >= 0) {
             while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[1]) < 0) {
                 ;
             }
         }
+
         D_800BF730_sound.bank[2] = -1;
         D_800BF730_sound.bank[1] = -1;
         break;
@@ -46,27 +52,33 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
             while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
                 ;
             }
+
             D_800BF730_sound.bgmSeq = -1;
             D_800BF730_sound.startedBgmSeq = -1;
         }
+
         Sound_ClearLoops_8008826C();
         Sound_StopAllSE_800A350C(1);
         VSync(0);
+
         if (D_800BF730_sound.bank[2] >= 0) {
             while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[2]) < 0) {
                 ;
             }
         }
+
         if (D_800BF730_sound.bank[1] >= 0) {
             while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[1]) < 0) {
                 ;
             }
         }
+
         if (D_800BF730_sound.bank[0] >= 0) {
             while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[0]) < 0) {
                 ;
             }
         }
+
         D_800BF730_sound.bank[2] = -1;
         D_800BF730_sound.bank[1] = -1;
         D_800BF730_sound.bank[0] = -1;
@@ -78,10 +90,12 @@ s32 Sound_StopAndUnload_800870A8(s32 mode) {
             while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
                 ;
             }
+
             D_800BF730_sound.bgmSeq = -1;
             D_800BF730_sound.startedBgmSeq = -1;
         }
         break;
     }
+
     return 0;
 }

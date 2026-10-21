@@ -34,6 +34,7 @@ extern u8 D_800B1E04_waterRing[];
 
 static inline void set_y(RoomObj *o, s16 y) {
     o->y = y;
+
     if (o->model >= 0) {
         D_800B4E24_roomModels[o->model].posY = y;
     }
@@ -59,6 +60,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
             ctrl->state = 2;
             ctrl->unk6 = 0;
             ctrl->fallOffset = 0;
+
             if (ctrl->unk10 != 0) {
                 Effect_Spawn_80069918(0x100, o);
                 Effect_SpawnWaterGlow_8006EF68(o);
@@ -73,10 +75,12 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         if (ctrl->fallDepth < ctrl->fallOffset) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
+
             if (ctrl->unk10 == 0) {
                 o->flags |= 0x8000;
                 v = o->baseY;
                 o->y = v;
+
                 if (o->model >= 0) {
                     D_800B4E24_roomModels[o->model].posY = v;
                     D_800B4E24_roomModels[o->model].areaMask = 0;
@@ -96,8 +100,10 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         if (ctrl->resetDist < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
+
             if (ctrl->unk10 == 0) {
                 o->flags &= 0x7FFF;
+
                 if (o->model >= 0) {
                     D_800B4E24_roomModels[o->model].areaMask = 0xFFFF;
                 }
@@ -107,5 +113,6 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Ctrl *ctrl) {
         }
         break;
     }
+
     return 0;
 }

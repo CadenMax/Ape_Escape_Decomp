@@ -24,6 +24,7 @@ s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail) {
 
     i = 0;
     one = 1;
+
     for (; i < 5; i++) {
         if (avail[i] == one) {
             if (i == sel) {
@@ -35,6 +36,7 @@ s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail) {
             }
         }
     }
+
     Pause_DrawCursor_800821B0(D_801415A4_actionPos[sel].x + 0x1C, D_801415A4_actionPos[sel].y, 0x50);
     return 0;
 }

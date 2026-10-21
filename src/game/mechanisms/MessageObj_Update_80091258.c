@@ -26,6 +26,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
     case 0:
         if (dist < e->unkE) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
+
             if ((u32) (D_800EC410_game.room - 0x5C) < 7U) {
                 e->state = 3;
             } else {
@@ -50,5 +51,6 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
         }
         break;
     }
+
     return 0;
 }

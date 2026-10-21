@@ -155,18 +155,23 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     if (n == 0) {
         return;
     }
+
     gte_rtpt_b();
     e = SP;
+
     if (n >= 0xFC) {
         for (;;) {
         }
     }
+
     cmd += 12;
     i = n - 1;
     gte_stsxy3_sz3(e, sz);
+
     while (i >= 0) {
         gte_ldv3c((SVECTOR *)cmd);
         c = 0;
+
         if ((u16)e->sx > D_80140410_viewWidth) {
             if (e->sx < 0) {
                 c = 0x10000;
@@ -174,7 +179,9 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c = 0x20000;
             }
         }
+
         gte_rtpt_b();
+
         if ((u16)(e->sy + 0x10) > h) {
             if (e->sy < 0) {
                 c |= 0x40000;
@@ -182,15 +189,18 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
+
         c |= sz[0] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
+
         *(s32 *)&e->z = c;
         e++;
         c = 0;
+
         if ((u16)e->sx > 0x140) {
             if (e->sx < 0) {
                 c = 0x10000;
@@ -198,6 +208,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c = 0x20000;
             }
         }
+
         if ((u16)(e->sy + 0x10) > h) {
             if (e->sy < 0) {
                 c |= 0x40000;
@@ -205,15 +216,18 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
+
         c |= sz[1] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
+
         *(s32 *)&e->z = c;
         e++;
         c = 0;
+
         if ((u16)e->sx > 0x140) {
             if (e->sx < 0) {
                 c = 0x10000;
@@ -221,6 +235,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c = 0x20000;
             }
         }
+
         if ((u16)(e->sy + 0x10) > h) {
             if (e->sy < 0) {
                 c |= 0x40000;
@@ -228,22 +243,26 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 c |= 0x80000;
             }
         }
+
         c |= sz[2] - D_8014039E_geomScreen;
         if (c < 0) {
             c = 0x1F0000;
         } else if (c & 0x4000) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
+
         *(s32 *)&e->z = c;
         e++;
         cmd += 12;
         i -= 3;
         gte_stsxy3_sz3(e, sz);
     }
+
     D_80140498_cellOtBase = (u32 *)(D_801403A4_curOt + 0x1074);
     pr = D_80140464_modelPrimCursor;
     n = hdr[1];
     cmd = (s16 *)((u8 *)hdr + (hdr[0] * 8 + 4));
+
     for (i = 0; i < n; i++) {
         op = *cmd;
         switch (op) {
@@ -266,20 +285,25 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             d = &SP[cmd[5]];
             col2 = cmd[7];
             cmd += 8;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             zz = (a->z + b->z) >> 5;
             if (zz >= zmin) {
                 D_80140460_modelPrimWords += 10;
                 if (D_80140460_modelPrimWords > 0x800) {
                     break;
                 }
+
                 t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
+
                 if (a->sx >= b->sx) {
                     col = col2;
                     t++;
                 }
+
                 ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
                 ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
                 ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
@@ -307,13 +331,16 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 if (D_80140460_modelPrimWords > 0x800) {
                     break;
                 }
+
                 mab = ((*(s32 *)a + *(s32 *)b) >> 1) & 0x7FFF7FFF;
                 mcd = ((*(s32 *)cc + *(s32 *)d) >> 1) & 0x7FFF7FFF;
                 t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
+
                 if (a->sx >= b->sx) {
                     col = col2;
                     t++;
                 }
+
                 ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
                 ((PolyFT4 *)pr)->xy1 = mab;
                 ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
@@ -374,16 +401,21 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             if (az == 0) {
                 break;
             }
+
             r = r * (D_8014039E_geomScreen << 1) / (D_8014039E_geomScreen + az);
+
             if (a->flag & 0x10) {
                 break;
             }
+
             if ((u16)(a->sx + r) > (u16)(D_80140410_viewWidth + r * 2)) {
                 break;
             }
+
             if ((u16)(a->sy + r) > (u16)(D_80140400_viewHeight + r * 2)) {
                 break;
             }
+
             if (r < 0xC) {
                 step = 0x80;
                 cost = 0x40;
@@ -397,16 +429,20 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 step = 0x20;
                 cost = 0x100;
             }
+
             D_80140460_modelPrimWords += cost;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ApplyMatrixSV(&D_80142C08_viewMatrix, &D_8014028C_sphereLightDir, (SVECTOR *)sz);
+
             if (((SVECTOR *)sz)->vz >= 0) {
                 w = 0x400 - ((SVECTOR *)sz)->vz;
                 if (w >= 0x400) {
                     w = 0x3F0;
                 }
+
                 uva = -0x5000;
                 ((SVECTOR *)sz)->vx = -((SVECTOR *)sz)->vx;
                 ((SVECTOR *)sz)->vy = -((SVECTOR *)sz)->vy;
@@ -415,8 +451,10 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 if (w < -0x3DF) {
                     w = -0x3F0;
                 }
+
                 uva = -0x4FC1;
             }
+
             ang = -Ski_Atan2_8011DD7C(((SVECTOR *)sz)->vx, ((SVECTOR *)sz)->vy);
             du = 0x20;
             uvb = -0x5000;
@@ -438,6 +476,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 k += step;
                 ((PolyFT3s *)pr)->y2 = py = a->sy + ((D_8013906C_sinTable[((s16)(th + step) + 0x100) & 0x3FF] * r) >> 10);
                 th += step;
+
                 if (cx < D_80140410_viewWidth || (u16)((PolyFT3s *)pr)->x1 < D_80140410_viewWidth || (u16)px < D_80140410_viewWidth ||
                     cy < D_80140400_viewHeight || (u16)((PolyFT3s *)pr)->y1 < D_80140400_viewHeight || (u16)py < D_80140400_viewHeight) {
                     ((PolyFT3s *)pr)->tpage = 0x95;
@@ -472,17 +511,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             col2 = *(u32 *)&cmd[6];
             gte_nclip_b();
             cmd += 8;
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 col = col2;
             }
+
             D_80140460_modelPrimWords += 5;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyF3 *)pr)->xy0 = *(u32 *)a;
             ((PolyF3 *)pr)->xy1 = *(u32 *)b;
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
@@ -506,19 +550,24 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             cl = cmd[5];
             gte_nclip_b();
             cmd += 12;
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz >= 0) {
                 uv = (u16 *)cmd - 6;
             } else {
                 uv = (u16 *)cmd - 3;
             }
+
             D_80140460_modelPrimWords += 8;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
@@ -548,10 +597,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             cl = cmd[5];
             gte_nclip_b();
             cmd += 14;
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz >= 0) {
                 uv = (u16 *)cmd - 8;
                 g = ((u8 *)cmd)[-4];
@@ -559,10 +611,12 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 uv = (u16 *)cmd - 5;
                 g = ((u8 *)cmd)[-3];
             }
+
             D_80140460_modelPrimWords += 8;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
@@ -589,19 +643,24 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             d = &SP[cmd[4]];
             gte_nclip_b();
             cmd += 10;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz >= 0) {
                 col = (u16)cmd[-5] | (cmd[-4] << 16);
             } else {
                 col = (u16)cmd[-3] | (cmd[-2] << 16);
             }
+
             D_80140460_modelPrimWords += 6;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyF4 *)pr)->xy0 = *(u32 *)a;
             ((PolyF4 *)pr)->xy1 = *(u32 *)b;
             ((PolyF4 *)pr)->xy2 = *(u32 *)cc;
@@ -627,19 +686,24 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             tp = cmd[5];
             cl = cmd[6];
             cmd += 16;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz >= 0) {
                 uv = (u16 *)cmd - 9;
             } else {
                 uv = (u16 *)cmd - 5;
             }
+
             D_80140460_modelPrimWords += 10;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
@@ -672,10 +736,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             tp = cmd[5];
             cl = cmd[6];
             cmd += 16;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz >= 0) {
                 uv = (u16 *)cmd - 9;
                 g = ((u8 *)cmd)[-2];
@@ -683,10 +750,12 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 uv = (u16 *)cmd - 5;
                 g = ((u8 *)cmd)[-1];
             }
+
             D_80140460_modelPrimWords += 10;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
@@ -715,17 +784,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             col = *(u32 *)&cmd[4];
             cmd += 6;
             gte_nclip_b();
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 5;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyF3 *)pr)->xy0 = *(u32 *)a;
             ((PolyF3 *)pr)->xy1 = *(u32 *)b;
             ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
@@ -747,17 +821,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             gte_nclip_b();
             col = (u16)cmd[5] | (cmd[6] << 16);
             cmd += 8;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 6;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyF4 *)pr)->xy0 = *(u32 *)a;
             ((PolyF4 *)pr)->xy1 = *(u32 *)b;
             ((PolyF4 *)pr)->xy2 = *(u32 *)cc;
@@ -783,17 +862,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             gte_nclip_b();
             uv = (u16 *)cmd + 6;
             cmd += 10;
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 8;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
@@ -825,17 +909,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             g = *(u8 *)&cmd[9];
             uv = (u16 *)cmd + 6;
             cmd += 10;
+
             if (a->flag & b->flag & cc->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 8;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
@@ -867,21 +956,27 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             cl = cmd[6];
             uv = (u16 *)cmd + 7;
             cmd += 12;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 10;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
             ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
+
             if (tp != 0) {
                 ((PolyFT4 *)pr)->tpage = tp;
                 ((PolyFT4 *)pr)->uv0 = uv[0];
@@ -900,12 +995,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                     rgb = 0x2C706060;
                     ((PolyFT4 *)pr)->tpage = 0x111;
                 }
+
                 ((PolyFT4 *)pr)->uv0 = 0x6C18;
                 ((PolyFT4 *)pr)->uv1 = 0x6CA8;
                 *(s16 *)&((PolyFT4 *)pr)->uv2 = -0x2BE8;
                 *(s16 *)&((PolyFT4 *)pr)->uv3 = -0x2B58;
                 *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
             }
+
             ((PolyFT4 *)pr)->len = 9;
             AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
             pr += sizeof(PolyFT4);
@@ -929,17 +1026,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             g = *(u8 *)&cmd[11];
             uv = (u16 *)cmd + 7;
             cmd += 12;
+
             if (a->flag & b->flag & cc->flag & d->flag) {
                 break;
             }
+
             gte_stopz_io(opz);
+
             if (opz < 0) {
                 break;
             }
+
             D_80140460_modelPrimWords += 10;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
             ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
             ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
@@ -964,13 +1066,16 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             b = &SP[cmd[2]];
             col = (u16)cmd[3] | (cmd[4] << 16);
             cmd += 6;
+
             if (a->flag & b->flag) {
                 break;
             }
+
             D_80140460_modelPrimWords += 4;
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((LineF2 *)pr)->xy0 = *(u32 *)a;
             ((LineF2 *)pr)->xy1 = *(u32 *)b;
             ((LineF2 *)pr)->rgbc = col | 0x40000000;
@@ -981,5 +1086,6 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
         }
         }
     }
+
     D_80140464_modelPrimCursor = pr;
 }

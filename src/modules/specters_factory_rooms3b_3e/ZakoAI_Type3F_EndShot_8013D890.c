@@ -11,6 +11,7 @@ void ZakoAI_Type3F_EndShot_8013D890(Actor* actor,s32 enabled) {
     actor->timer=0;
     ZakoAI_Type3F_ShotBurst_8013D850(actor);
     Sound_PlaySEAt_80087AF8(0x4D,&pos);
+
     if (enabled && actor->mayDropItem) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         if ((D_800AE9D0_rand1 >> 8) < 0x80) {

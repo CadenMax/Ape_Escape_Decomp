@@ -46,6 +46,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             x = s[0];
             y = s[1];
             s += 2;
+
             switch (x & 0xC000) {
             case 0x8000:
                 x = (x & 0x3FFF) - (Boxing_TextWidth_80102034(s, g) >> 1);
@@ -94,6 +95,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             sc = c;
             idx = sc - 0x20;
             gl = &g[idx];
+
             if (sc == 0) {
                 x += gl->w + 1;
             } else {
@@ -111,22 +113,28 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 D_80135D28_primCursor++;
                 x = gl->w + x0 + 1;
             }
+
             if (D_80135CFA_textBoxY0 > y - 1) {
                 D_80135CFA_textBoxY0 = y - 1;
             }
+
             if (D_80135CFE_textBoxY1 < y + 0x11) {
                 D_80135CFE_textBoxY1 = y + 0x11;
             }
             break;
         }
+
         if (D_80135CF8_textBoxX0 > x - 2) {
             D_80135CF8_textBoxX0 = x - 2;
         }
+
         if (D_80135CFC_textBoxX1 < x + 2) {
             D_80135CFC_textBoxX1 = x + 2;
         }
+
         c = *s++;
     }
+
     SetDrawMode(D_80135D28_primCursor, 0, 1, tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);

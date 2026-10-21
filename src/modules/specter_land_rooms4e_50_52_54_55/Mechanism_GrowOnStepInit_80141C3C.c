@@ -15,9 +15,11 @@ s32 Mechanism_GrowOnStepInit_80141C3C(Mechanism *e) {
     sizeY = obj->sizeY;
     idx = obj->model;
     obj->baseY = sizeY;
+
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0;
     }
+
     e->unkE = -1;
     e->state = 0;
     e->unk6 = 0;

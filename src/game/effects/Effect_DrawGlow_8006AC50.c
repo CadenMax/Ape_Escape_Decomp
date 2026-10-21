@@ -69,13 +69,16 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     a = (gc->frame & 0xF) << 8;
     scr->c = rcos(a) * 48 >> 12;
     scr->s = rsin(a) * 48 >> 12;
+
     if (!flag || ((pos->vy - gc->cameraEye.vy) >= 0 ? (pos->vy - gc->cameraEye.vy) : (gc->cameraEye.vy - pos->vy)) >= 0x335) {
         n = 1;
     } else {
         n = 4;
     }
+
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 0; i < n; i++) {
         for (j = -1; j < 2; j += 2) {
             scr->v.vx = pos->vx + scr->c * i * j;
@@ -108,6 +111,7 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
                 r5 >>= 8;
                 rb = r5 & 0x1F;
                 ra = r4 & 0x1F;
+
                 switch (mode) {
                 case 0:
                 default:
@@ -126,11 +130,13 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
                     b = (rb >> 1) + 8;
                     break;
                 }
+
                 if (n >= 2) {
                     r = (r >> 2) + ((r * (n - i + 1)) >> 2);
                     g = (g >> 2) + ((g * (n - i + 1)) >> 2);
                     b = (b >> 2) + ((b * (n - i + 1)) >> 2);
                 }
+
                 p->tag.len = 9;
                 p->c0 = (b << 16) | (g << 8) | r | 0x2E000000;
                 p->xy0 = xy0;
@@ -147,5 +153,6 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
             }
         }
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

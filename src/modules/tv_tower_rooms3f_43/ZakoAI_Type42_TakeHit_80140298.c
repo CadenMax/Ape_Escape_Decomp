@@ -36,9 +36,11 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
         Effect_Spawn_80069918(0x108, &sp18);
         life = self->life;
         self->status = 0;
+
         if (life != 0) {
             left = life - 1;
             self->life = left;
+
             if (((left & 0xFF) != 0) && ((self->flags.w & 1) != 0)) {
                 self->state = 5;
                 self->anim = 4;
@@ -59,11 +61,14 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
                 self->animFrame = self->animTable[2];
                 Zako_SetTypeModel_80052058(self, 0x8D);
             }
+
             Obj_TurnToward_8005687C(self, D_800EC2A0_player.posX - self->posX, D_800EC2A0_player.posZ - self->posZ, 0, 0x1000);
             return 1;
         }
+
         Obj_PlaySE_80055424(self, 0x60);
         return 1;
     }
+
     return 0;
 }

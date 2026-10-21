@@ -24,5 +24,6 @@ s32 CardMenu_OnSaveCheck_8013853C(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

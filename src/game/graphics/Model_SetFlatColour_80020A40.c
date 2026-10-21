@@ -24,6 +24,7 @@ void Model_SetFlatColour_80020A40(Unk0 **mdl, u16 uvOffset, u16 clut, u8 flags, 
     for (i = 0; i < (*mdl)->colourCount; i++) {
         s->cols[i] = colour;
     }
+
     s->uvOffset = uvOffset;
     s->clutOffset = clut;
     s->emitFlags = flags;

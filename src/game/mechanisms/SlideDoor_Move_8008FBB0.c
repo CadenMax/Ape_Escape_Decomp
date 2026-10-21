@@ -15,10 +15,12 @@ s32 SlideDoor_Move_8008FBB0(Thing *obj, s16 dir, s16 step) {
     if (obj->model < 0) {
         return 0;
     }
+
     if (dir >= 8 && dir <= 15) {
         obj->y += step;
         D_800B4E24_roomModels[obj->model].posY += step;
     }
+
     switch (dir) {
     case 0:
     case 5:
@@ -49,5 +51,6 @@ s32 SlideDoor_Move_8008FBB0(Thing *obj, s16 dir, s16 step) {
         D_800B4E24_roomModels[obj->model].posZ += step;
         break;
     }
+
     return 0;
 }

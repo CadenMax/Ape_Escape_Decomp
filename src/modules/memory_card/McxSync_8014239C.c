@@ -11,16 +11,21 @@ s32 McxSync_8014239C(s32 mode, s32 *cmd, s32 *result) {
         if (cmd != 0) {
             *cmd = 0;
         }
+
         if (result != 0) {
             *result = 0;
         }
+
         return -1;
     }
+
     if (mode == 0) {
         while (D_801450F8_mcxStat < 5) {
         }
     }
+
     *cmd = D_801452A0_mcxFuncNo;
+
     if (result != 0) {
         switch (D_801450F8_mcxStat) {
         case 2:
@@ -48,6 +53,7 @@ s32 McxSync_8014239C(s32 mode, s32 *cmd, s32 *result) {
     } else if (D_801450F8_mcxStat == 2 || D_801450F8_mcxStat == 4) {
         return 0;
     }
+
     D_801452A0_mcxFuncNo = 0;
     return 1;
 }

@@ -15,13 +15,16 @@ s32 Save_RoomCoinTaken_800849D4(s32 room) {
     s32 i;
 
     p = Save_GetCoinTable_800963C8();
+
     for (i = 0; i < 0x80; i++) {
         if (p[i].room == 0xFF) {
             break;
         }
+
         if (p[i].room == (room & 0xFFFF)) {
             return 1;
         }
     }
+
     return 0;
 }

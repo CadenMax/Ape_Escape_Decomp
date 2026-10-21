@@ -38,6 +38,7 @@ s32 Save_CompletionScore_8009824C(Save *save) {
     Pair *p;
 
     score = Save_TotalMonkeysCaught_80096390(save->monkeysCaught);
+
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
             if (save->stageStatus[i] == 1) {
@@ -45,6 +46,7 @@ s32 Save_CompletionScore_8009824C(Save *save) {
             } else if (save->stageStatus[i] == 2) {
                 score += 25;
             }
+
             if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].goldTime) {
                 score += 8;
             } else if (save->bestTimes[i] < ((TimeEntry *) 0x80102400)[i].silverTime) {
@@ -54,30 +56,40 @@ s32 Save_CompletionScore_8009824C(Save *save) {
             }
         }
     }
+
     if (save->stageStatus1E == 2) {
         score += 15;
     }
+
     if (save->raceFlags & 0x10) {
         score += 15;
     }
+
     if (save->raceFlags & 0x1000) {
         score += 15;
     }
+
     p = save->coinTable;
+
     for (i = 0; i < 0x80; i++) {
         if (p[i].room == 0xFF) {
             break;
         }
+
         score += 2;
     }
+
     if ((save->progressBytes4to7 & 0xFF) == 5) {
         score += 8;
     }
+
     if (((save->progressBytes4to7 >> 8) & 0xFF) == 5) {
         score += 8;
     }
+
     if (save->progressByte8 == 5) {
         score += 8;
     }
+
     return score;
 }

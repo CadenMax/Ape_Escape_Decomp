@@ -51,9 +51,11 @@ void Briefing_DrawStageInfo_80139248(void) {
         Briefing_DrawLines_8013912C(D_8013B608_linesRaceRule, 3);
         return;
     }
+
     sc = (Scratch *)0x1F800000;
     lvl = Room_Stage_80010CC0(m);
     Stage_GetInfo_80097DEC(lvl, sc);
+
     switch (D_800EC410_game.gameMode) {
     case 0xA:
         switch ((s16)sc->clearStatus) {
@@ -72,6 +74,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             break;
         case 1:
             Stage_GetInfo_80097DEC(0x18, sc->stage18);
+
             if ((s16)sc->stage18Status > 0) {
                 v = (s16)sc->stageMonkeys - (s16)sc->monkeysCaught;
                 Briefing_DrawLines_8013912C(D_8013B5AE_linesCaptureMore, 3);
@@ -86,6 +89,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             D_8013B82A_model1Flags = 0;
             break;
         }
+
         Briefing_DrawCounts_80138E04();
         break;
     case 0x14:

@@ -36,6 +36,7 @@ s32 SpecterLand_RideReadMarkers_801409E8(Arg *obj, s32 *out) {
     if (i < 0) {
         return 0;
     }
+
     do {
         n = &D_800F4410_gameHi.links[i];
         if (n->type == 7) {
@@ -49,7 +50,9 @@ s32 SpecterLand_RideReadMarkers_801409E8(Arg *obj, s32 *out) {
                 out[4] = n->unk4;
             }
         }
+
         i = n->next;
     } while (i >= 0);
+
     return 0;
 }

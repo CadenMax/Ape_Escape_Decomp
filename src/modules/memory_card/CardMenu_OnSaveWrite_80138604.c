@@ -15,6 +15,7 @@ s32 CardMenu_OnSaveWrite_80138604(void) {
             Card_Request_80010000(2,0);
             break;
         }
+
         CardMenu_SetState_8013784C(0xB,0);
         break;
     case 1: CardMenu_SetState_8013784C(2,0); break;
@@ -26,5 +27,6 @@ s32 CardMenu_OnSaveWrite_80138604(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

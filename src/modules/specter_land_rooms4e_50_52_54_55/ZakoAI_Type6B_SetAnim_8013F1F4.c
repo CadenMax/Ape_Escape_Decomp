@@ -13,6 +13,7 @@ void ZakoAI_Type6B_SetAnim_8013F1F4(Zako *obj, s32 animation) {
     obj->animFrame = obj->animTable[obj->anim * 2];
     att0 = (Entry *)obj->attach0;
     att1 = (Entry *)obj->attach1;
+
     switch (animation) {
     case 9:
         att1->mode = 7;

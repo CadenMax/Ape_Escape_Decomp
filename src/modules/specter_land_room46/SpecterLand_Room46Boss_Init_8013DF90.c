@@ -26,7 +26,9 @@ void SpecterLand_Room46Boss_Init_8013DF90(void) {
         D_800AF920_bossOff = 1;
         return;
     }
+
     D_800E6A7E_zako0Status = 0;
+
     for (i = 0, p = D_80142260_bossBody; i < 1; i++, p++) {
         SpecterLand_BindModel_8013D440(i, p, &p->anims);
         p->unk87 = 5;
@@ -49,6 +51,7 @@ void SpecterLand_Room46Boss_Init_8013DF90(void) {
         p->radius = 0x1C2;
         p->height = 0x168;
     }
+
     D_80141880_bossCtl.dormant = 1;
     SpecterLand_Room46Boss_SetState_8013EF00(0);
     D_80141880_bossCtl.farTimer = 0;

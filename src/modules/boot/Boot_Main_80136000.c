@@ -47,6 +47,7 @@ s32 Boot_Main_80136000(void) {
     VSync(0);
     t = VSync(-1);
     Load_StartList_80011194(D_80136B50_bootLoadList);
+
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         VSync(2);
@@ -54,6 +55,7 @@ s32 Boot_Main_80136000(void) {
     while (VSync(-1) - t < 0xF0) {
         VSync(0);
     }
+
     VSync(0);
     SetDispMask(0);
     ResetGraph(0);
@@ -78,17 +80,21 @@ s32 Boot_Main_80136000(void) {
     r.h = 0x200;
     Boot_InitDisplay_80136428();
     Sound_StopSEResetVolume_80086248();
+
     if (Boot_ShowScreen1_801362A8() < 0) {
         return 0;
     }
+
     if (Boot_ShowScreen2_80136538() < 0) {
         return 0;
     }
+
     if (D_800E5390_padBufs[0].status != 0 || (D_800E5390_padBufs[0].id >> 4) != 7) {
         if (Boot_ShowPadNotice_801366FC() < 0) {
             return 0;
         }
     }
+
     Sound_StopAndUnload_800870A8(1);
     ClearImage2(&r, 0, 0, 0);
     DrawSync(0);
@@ -96,10 +102,12 @@ s32 Boot_Main_80136000(void) {
     PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     Load_StartTable_80011104(0, 0xC);
+
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     D_800EC410_game.gameMode = 0x1A;
     D_800EC410_game.cutscene = 2;
     D_800EC410_game.demoIdx = 4;

@@ -18,7 +18,9 @@ void ZakoAI_Type0A_AttackSE_8013DEA8(Zako *z) {
         Obj_PlaySE_80055424(z, se);
         return;
     }
+
     se = 0x69;
+
     if (frame == 0x19) {
         Obj_PlaySE_80055424(z, se);
     }

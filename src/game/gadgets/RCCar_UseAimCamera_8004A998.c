@@ -14,6 +14,7 @@ s32 RCCar_UseAimCamera_8004A998(void) {
     if (Boss_RoomId_8005AB20() != 0) {
         return 0;
     }
+
     return (D_800EC392_heldGadget == 7) && (D_800F5B50_rcCarActive != 0) && (D_800EC410_game.playerMode == 0) &&
            (D_800EC410_game.room != 0x3A) && (D_800EC410_game.room != 0x35) &&
            (D_800EC410_game.room != 0x36) && (D_800EC410_game.room != 0x50) &&

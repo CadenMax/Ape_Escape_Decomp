@@ -22,6 +22,7 @@ void ZakoAI_Type56_SatelliteChase_8013E1A4(Type56Satellite *sat) {
             sat->posY = base - 0xC;
         }
     }
+
     ZakoAI_Type56_SatelliteTurnToward_8013E098(sat, (s16) (D_800EC2A0_player.posX - sat->posX), (s16) (D_800EC2A0_player.posZ - sat->posZ));
     sat->posX += (sat->dir.vx * 5) >> 9;
     sat->posZ += (sat->dir.vz * 5) >> 9;

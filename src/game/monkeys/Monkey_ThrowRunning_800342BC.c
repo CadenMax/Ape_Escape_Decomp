@@ -28,6 +28,7 @@ void Monkey_ThrowRunning_800342BC(s16 slot) {
     pos.vx = m->posX;
     pos.vy = m->posY - 200;
     pos.vz = m->posZ;
+
     if (slot == 6) {
         EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 10, Monkey_Rand_80032E50() % 3);
     } else {
@@ -37,6 +38,7 @@ void Monkey_ThrowRunning_800342BC(s16 slot) {
         dir.vx = D_800B4DB8_monkeyTarget->posZ - m->posZ;
         EnemyShot_Spawn_80059324(&pos, m, 5, (s32)&dir);
     }
+
     Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->lampFlash = 10;
     D_800B4DC8_curMonkey->shotsLeft--;

@@ -15,6 +15,7 @@ s32 ZakoAI_Type6C_MoveToPathPoint_8013E7CC(Zako *z, s32 speed) {
     if (((s32) (s16) cur >> 3) < speed) {
         z->unkA8 = cur + 0x32;
     }
+
     step = (s32) (s16) z->unkA8 >> 3;
     z->posX += (z->velX * step) >> 12;
     z->homeY += (z->velY * step) >> 12;

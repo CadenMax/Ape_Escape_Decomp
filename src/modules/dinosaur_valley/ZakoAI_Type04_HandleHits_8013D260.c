@@ -36,12 +36,14 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         z->velZ = 0;
         z->velY = 0;
         z->velX = 0;
+
         if (z->life != 0) {
             z->life--;
             if (z->life == 0) {
                 Obj_PlaySE_80055424(z, 0x4E);
             }
         }
+
         z->state = 5;
         z->anim = 6;
         z->animFrame = ((SubD *)z->animTable)->anim6Start;

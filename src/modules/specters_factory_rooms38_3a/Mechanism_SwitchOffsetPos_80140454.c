@@ -35,5 +35,6 @@ s32 Mechanism_SwitchOffsetPos_80140454(Input *e, Pos *pos, s32 delta) {
     default:
         return 0;
     }
+
     return 0;
 }

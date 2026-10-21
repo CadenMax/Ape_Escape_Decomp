@@ -36,50 +36,68 @@ s32 Cd_LoadFileTable_80011CF8(void) {
 
     while (CdSearchFile(pos, D_800A41B0_hedFileName) == 0) {
     }
+
     base = CdPosToInt(pos);
+
     while (CdControl(2, pos, 0) == 0) {
     }
     while (CdRead(1, D_800B7F10_fileTable, 0x80) == 0) {
     }
+
     CdReadSync(0, result);
+
     for (i = 0; i < 0x1C0; i++) {
         next = D_800B7F10_fileTable[i].addr + 1;
         D_800B7F10_fileTable[i].addr = next + base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C5);
     base = CdPosToInt(pos);
+
     for (i = 4; i < 0x10; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C4);
     base = CdPosToInt(pos);
+
     for (i = 0x10; i < 0x18; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C1);
     base = CdPosToInt(pos);
+
     for (i = 0x18; i < 0x1F; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C0);
     base = CdPosToInt(pos);
+
     for (i = 0x1F; i < 0x2B; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C2);
     base = CdPosToInt(pos);
+
     for (i = 0x2B; i < 0x33; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     Cd_FilePos_80012C0C(pos, 0x1C3);
     base = CdPosToInt(pos);
+
     for (i = 0x33; i < 0x3A; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
+
     param[0] = 0xC8;
     while (CdControlB(0xE, param, 0) == 0) {
     }
     while (CdControlB(0xC, 0, 0) == 0) {
     }
+
     return 0;
 }

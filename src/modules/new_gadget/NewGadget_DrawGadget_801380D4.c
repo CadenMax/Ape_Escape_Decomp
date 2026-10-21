@@ -48,6 +48,7 @@ void NewGadget_DrawGadget_801380D4(void) {
     elem = (BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     RotMatrixZ(0x8C8, &m);
     RotMatrixY(D_800EC410_game.frame << 4, &m);
+
     switch (state) {
     case 2:
         f = D_800EC410_game.frame << 6;

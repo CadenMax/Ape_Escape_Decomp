@@ -21,5 +21,6 @@ s32 Unused_WaitThenCutscene_8013DD64(Mechanism *spawn) {
     case 2:
         break;
     }
+
     return 0;
 }

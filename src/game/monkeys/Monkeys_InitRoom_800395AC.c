@@ -73,35 +73,44 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800AEC3C_monkeyTick = 0;
     Monkeys_ClearVoiceQueue_80033728();
     D_800B4DB8_monkeyTarget = &D_800EC2A0_player;
+
     for (i = 0; i < 8; i++) {
         Mem_ZeroWords_80032728(&D_800E55C0_monkeys[i], 0x94);
     }
+
     for (i = 0; i < 4; i++) {
         D_800E55B0_nearMonkeys[i] = 0;
     }
+
     if (D_800A8B38_demoPlaying != 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         D_800B4DD0_monkeyRand = 0;
     } else {
         D_800B4DD0_monkeyRand = VSync(-1) * 8991;
     }
+
     D_800B4DD4_monkeyHeader = (Hdr *)D_800EC410_game.monkeyData;
     D_800B4DB0_monParams = (MonParams *)((u8 *)D_800B4DD4_monkeyHeader + 0x2A);
+
     for (i = 0; i < 8; i++) {
         D_800E55C0_monkeys[i].state = 2;
     }
+
     if (D_800B4DD4_monkeyHeader->unk0 != 0x11) {
         D_800EC410_game.totalMonkeys = 0;
         D_800AEC46_aliveMonkeys = 0;
         D_800B4DB4_noMonkeyData = 1;
         return;
     }
+
     D_800B4DB4_noMonkeyData = 0;
+
     if (D_800B4DD4_monkeyHeader->aliveMonkeys >= 5) {
         printf(D_800A4A10_strTooManyMonkeys, 4);
         D_800AEC46_aliveMonkeys = 4;
     } else {
         D_800AEC46_aliveMonkeys = D_800B4DD4_monkeyHeader->aliveMonkeys;
     }
+
     base = D_800EC410_game.monkeyData;
     D_800EC410_game.monkeyLods[0] = base + D_800B4DD4_monkeyHeader->lod0Ofs;
     D_800EC410_game.monkeyLods[1] = base + D_800B4DD4_monkeyHeader->lod1Ofs;
@@ -119,52 +128,65 @@ void Monkeys_InitRoom_800395AC(void) {
         D_800B4DDC_monkeyEdges = (u8 *)p + p->edgesOfs;
         D_800B4DD8_monkeyNodeCount = (u32)(p->linksOfs - 0x488) / 24;
     }
+
     for (i = 0; i < 8; i++) {
         if (D_800B4DCC_monkeyRoutes->startNodes[i][0] == -1) {
             break;
         }
     }
+
     D_800EC410_game.totalMonkeys = (n = i < 0 ? 0 : i);
     D_800AEC48_roomMonkeyCount = n;
+
     for (i = 0; i < 8; i++) {
         D_800E55C0_monkeys[i].state = 2;
     }
+
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
         for (j = 0; j < 8; j++) {
             if (D_800B4DCC_monkeyRoutes->startNodes[i][j] == -1) {
                 break;
             }
         }
+
         D_800E55C0_monkeys[i].startNodeCount = j;
     }
+
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
         for (j = 0; j < 8; j++) {
             if (D_800B4DCC_monkeyRoutes->goalNodes[i][j][0] == -1) {
                 D_800E55C0_monkeys[i].goalGroupCount = j;
                 break;
             }
+
             for (k = 0; i < 8; k++) {
                 if (D_800B4DCC_monkeyRoutes->goalNodes[i][j][k] == -1) {
                     break;
                 }
             }
+
             D_800E55C0_monkeys[i].groupGoalCount[j] = k;
         }
+
         if (j == 8) {
             D_800E55C0_monkeys[i].goalGroupCount = j;
         }
     }
+
     DebugMenu_SetupMonCount_80043080();
     DebugMenu_SetupMonParams_80043110(0);
+
     if (D_800EC410_game.totalMonkeys > 0) {
         for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
             D_800B4DC0_monkeyNodes[i].links = (u16 *)data;
             data += D_800B4DC0_monkeyNodes[i].linkCount * 2;
         }
+
         for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
             D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
             Monkey_Init_8003A434(i, 0, 0);
         }
+
         Monkeys_RestoreStates_80033318();
         D_800AEC46_aliveMonkeys = D_800EC410_game.totalMonkeys > D_800AEC46_aliveMonkeys ? D_800AEC46_aliveMonkeys : D_800EC410_game.totalMonkeys;
         Monkeys_SelectNearest_800426E4();

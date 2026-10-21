@@ -13,5 +13,6 @@ s32 Gadget_CanSwitch_80066FB0(void) {
     case 11:
         return 0;
     }
+
     return Player_IsSwimming_80068BDC() == 0;
 }

@@ -15,6 +15,7 @@ void Snd_CtlDamper_80131064(u8 seq) {
     b = D_8017EBB8_sndSeqs;
     b = &b[seq];
     D_8018070C_sndChannel->damper = D_8017EB94_sndSeqData[b->pos + 2];
+
     if (D_8017EB94_sndSeqData[b->pos + 2] == 0) {
         for (i = 0; i < 0x18; i++) {
             a = &D_8017DB30_sndVoices[i];
@@ -28,5 +29,6 @@ void Snd_CtlDamper_80131064(u8 seq) {
             }
         }
     }
+
     b->pos += 3;
 }

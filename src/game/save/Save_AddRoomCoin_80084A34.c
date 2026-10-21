@@ -15,6 +15,7 @@ void Save_AddRoomCoin_80084A34(u16 room) {
     s32 i;
 
     base = Save_GetCoinTable_800963C8();
+
     if ((D_800EC410_game.coins < 0x7F) && (Save_RoomCoinTaken_800849D4(room & 0xFFFF) == 0)) {
         for (i = 0; i < 0x7F; i++) {
             if (base[i].room == 0xFF) {

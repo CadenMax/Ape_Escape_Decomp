@@ -25,6 +25,7 @@ s32 SwingDoor_RotateBox_8008EDDC(Thing *box, s16 dir, s16 mode) {
     w = box->sizeX;
     d = box->sizeZ;
     box->flags &= 0x7FFF;
+
     switch (dir) {
     case 0:
         if (mode == 2) {
@@ -99,6 +100,7 @@ s32 SwingDoor_RotateBox_8008EDDC(Thing *box, s16 dir, s16 mode) {
         }
         break;
     }
+
     box->sizeX = d;
     box->sizeZ = w;
     return 0;

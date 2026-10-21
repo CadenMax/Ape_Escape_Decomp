@@ -41,6 +41,7 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             if (x < -0x600 || x > 0x600 || y > 0x500 || y < -0x500) {
                 q->active = 0;
             }
+
             v.vx = x - 0x40;
             v.vy = y - 0x40;
             v.vz = 0xA40;
@@ -61,5 +62,6 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             p++;
         }
     }
+
     D_800EC410_game.prim = p;
 }

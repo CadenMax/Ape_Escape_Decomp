@@ -34,6 +34,7 @@ void Cutscene_BuildMatrix_801396E4(Unk801396E4 *mtx, s16 *key, s32 mode) {
         mtx->tz = key[5];
         return;
     }
+
     RotMatrixZYX(&key[3], mtx);
     mtx->tx = key[0];
     mtx->ty = key[1];

@@ -31,6 +31,7 @@ void Boxing_TextRect_80102540(u16 *s, Rect16 *out, Glyph *g) {
             x = s[0];
             y = s[1];
             s += 2;
+
             switch (x & 0xC000) {
             case 0x8000:
                 x = (x & 0x3FFF) - (Boxing_TextWidth_80102034(s, g) >> 1);
@@ -52,22 +53,27 @@ void Boxing_TextRect_80102540(u16 *s, Rect16 *out, Glyph *g) {
                 y = 0;
                 x = y;
             }
+
             sc = c;
             idx = sc - 0x20;
             gl = &g[idx];
+
             if (sc == 0) {
                 x += gl->w + 1;
             } else {
                 x = gl->w + (x + (s8)gl->x) + 1;
             }
+
             if (miny > y - 1) {
                 miny = y - 1;
             }
+
             if (maxy < y + 0x11) {
                 maxy = y + 0x11;
             }
             break;
         }
+
         if (x != -0x8000) {
             if (minx == -0x8000) {
                 maxx = x;
@@ -75,15 +81,19 @@ void Boxing_TextRect_80102540(u16 *s, Rect16 *out, Glyph *g) {
                 maxy = y;
                 miny = maxy;
             }
+
             if (minx > x - 2) {
                 minx = x - 2;
             }
+
             if (maxx < x + 2) {
                 maxx = x + 2;
             }
         }
+
         c = *s++;
     }
+
     out->x = minx;
     out->y = miny;
     out->w = maxx - minx;

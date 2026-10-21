@@ -32,6 +32,7 @@ s32 Load_StartTable_80011104(s32 kind, s32 n) {
         D_800E3950_cd.listIdx = 0;
         D_800E3950_cd.room = n;
     }
+
     D_800E3978 = 0;
     Cd_ReadFile_800112E4(file, dest);
     return 0;

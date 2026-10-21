@@ -12,5 +12,6 @@ s32 LibPad_dirChkEngCmd_8011482C(Unk8011482C *port) {
     if ((port->curExId == 0) || (port->step != 0xFF)) {
         return 1;
     }
+
     return 0;
 }

@@ -104,6 +104,7 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
     sp->tri[3].v[2].vz = 0;
     prim = (PolyG3 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 63; i >= 0; i--) {
         p = &D_80141948_shellShards[i];
         if (p->life != 0) {
@@ -126,6 +127,7 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
             gte_rtpt();
             gte_stsxy3c(sp->sxy);
             gte_stszotz(&sp->otz);
+
             if ((u32)(sp->otz - 1) < 0xFFF) {
                 prim->tag.len = 6;
                 prim->c0 = 0x32648080;
@@ -145,6 +147,7 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
     return 0;
 }

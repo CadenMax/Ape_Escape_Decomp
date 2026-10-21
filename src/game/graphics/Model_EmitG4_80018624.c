@@ -86,12 +86,14 @@ loop:
             x1 = x0;
             x0 = s->sxy[1].vx;
         }
+
         x2 = s->sxy[2].vx;
         x3 = *(s32 *)&s->sxy[2].vy >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vx;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
@@ -106,18 +108,21 @@ loop:
             x1 = x0;
             x0 = s->sxy[1].vy;
         }
+
         x2 = s->sxy[2].vy;
         x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vy;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
         if (x0 < mn) mn = x0;
         if (mx < 0 || mn > 0x100) goto skip;
         } while (0);
+
         gte_stopz(&s->opz2);
         i1 = (s16)s->idx[1];
         i0 = (s16)s->idx[0];
@@ -129,6 +134,7 @@ loop:
         gte_ldsz3_m(&v[i1].sz);
         gte_avsz4();
         gte_stotz_m(&s->otz);
+
         if (s->otz < 0x1B) goto skip;
         nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
@@ -136,14 +142,19 @@ loop:
         z1 = (z1 - nr) << 2;
         z2 = (z2 - nr) << 2;
         z3 = (z3 - nr) << 2;
+
         if (z0 < 0) z0 = 0;
         gte_ldszn_r(16, z0);
+
         if (z1 < 0) z1 = 0;
         gte_ldszn_r(17, z1);
+
         if (z2 < 0) z2 = 0;
         gte_ldszn_r(18, z2);
+
         if (z3 < 0) z3 = 0;
         gte_ldszn_r(19, z3);
+
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
             || (s->emitFlags & 1)) {
@@ -151,25 +162,33 @@ loop:
         } else {
             s->clip = 1;
         }
+
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) goto skip;
+
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
+
         *(u32 *)s->w0 = *(u32 *)p;
+
         if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
             s->w0[3] |= 2;
             s->w0[2] &= 0x60;
         }
+
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {
         case 0:
             o0 = (u32)ot;
             *(u32 *)s->ci = p->cols;
+
             if (!(s->emitFlags & 1)) {
                 o0 = (u32)ot + (s->otz << 2);
             }
+
             t = getaddr24(o0);
             setaddr24m(o0, (u32)prim << 8);
             setaddr24m(cp - 7, t);
+
             if (s->w0[3] & 2) {
                 prim += 4;
                 *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
@@ -178,6 +197,7 @@ loop:
             } else {
                 cp[-4] = 8;
             }
+
             if (s->clip) {
                 s32 zz, c0;
                 c0 = s->ci[0];
@@ -219,6 +239,7 @@ loop:
                 gte_strgbn_nmm(20, cp + 13);
                 gte_strgbn_mm(21, cp + 21);
             }
+
             *(u32 *)(cp + 1) = *(u32 *)&s->sxy[0];
             p++;
             *cp = s->w0[3];
@@ -231,12 +252,15 @@ loop:
         case 1:
             o1 = (u32)ot;
             *(u32 *)s->ci = p->cols;
+
             if (!(s->emitFlags & 1)) {
                 o1 = (u32)ot + (s->otz << 2);
             }
+
             t = getaddr24(o1);
             setaddr24m(o1, (u32)prim << 8);
             setaddr24m(cp - 7, t);
+
             if (s->w0[3] & 2) {
                 prim += 4;
                 *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
@@ -245,6 +269,7 @@ loop:
             } else {
                 cp[-4] = 6;
             }
+
             if (s->clip) {
                 s32 zz, c0;
                 c0 = s->ci[0];
@@ -277,6 +302,7 @@ loop:
                 gte_strgbn_mm(21, cp + 5);
                 gte_strgbn_mm(22, cp + 13);
             }
+
             *(u32 *)(cp + 1) = *(u32 *)&s->sxy[0];
             p++;
             gte_stsxy_mm(13, cp + 9);
@@ -288,12 +314,15 @@ loop:
         case 2:
             o2 = (u32)ot;
             *(u32 *)s->ci = p->cols;
+
             if (!(s->emitFlags & 1)) {
                 o2 += s->otz << 2;
             }
+
             t = getaddr24(o2);
             setaddr24m(o2, (u32)prim << 8);
             setaddr24m(cp - 7, t);
+
             if (s->w0[3] & 2) {
                 prim += 4;
                 *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
@@ -302,6 +331,7 @@ loop:
             } else {
                 cp[-4] = 6;
             }
+
             if (s->clip) {
                 s32 zz, c0;
                 c0 = s->ci[1];
@@ -334,6 +364,7 @@ loop:
                 gte_strgbn_mm(21, cp + 5);
                 gte_strgbn_mm(22, cp + 13);
             }
+
             p++;
             gte_stsxy_mm(12, cp + 17);
             gte_stsxy_mm(13, cp + 1);
@@ -350,6 +381,7 @@ loop:
             break;
         }
     } while (0);
+
     // goto rather than a do/while on this test: a real loop's notes change register allocation (byte match)
     if ((p->code & 0xFC) == 0x38) goto loop;
     D_800EC414_gamePrim = prim;

@@ -61,25 +61,31 @@ void FinalGet_BossUpdate_8013F464(void) {
     u8 s;
 
     o = &D_80142338_boss;
+
     if (D_80142320_bossCtl.inactive != 0) {
         return;
     }
+
     if (D_80142320_bossCtl.state >= 0x14) {
         FinalGet_BossPhase2Update_80140FFC();
         return;
     }
+
     D_80142310_bossCenter.vx = o->posX;
     D_80142310_bossCenter.vy = o->posY - 0x24E;
     D_80142310_bossCenter.vz = o->posZ;
+
     if (D_80142320_bossCtl.state != 0x13) {
         v18.vx = D_800EC2A0_player.posX - D_80142310_bossCenter.vx;
         v18.vy = 0;
         v18.vz = D_800EC2A0_player.posZ - D_80142310_bossCenter.vz;
         VectorNormalSS(&v18, &o->dir);
     }
+
     switch (D_80142320_bossCtl.state) {
     case 1:
         FinalGet_SetBossAnim_8013F3A4(o, 0);
+
         if (o->idleMode == 0) {
             if (((RND() >> 8) & 0x3F) == 0) {
                 FinalGet_SetBossState_8013F398(0xA);
@@ -95,12 +101,14 @@ void FinalGet_BossUpdate_8013F464(void) {
                 D_80142320_bossCtl.timer = 0;
                 Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, -0x44C, 8);
                 Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, -0x1C2, 0);
+
                 for (i = 3; i > 0; i--) {
                     v20.vx = (RND() >> 4) & 0xFF0;
                     v20.vy = (RND() >> 4) & 0xFF0;
                     v20.vz = (RND() >> 4) & 0xFF0;
                     Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142100_teleportOutRings, 1, i * 2, &v20);
                 }
+
                 Sound_PlaySE_800878D0(0xAD);
                 o->invuln = 0;
             }
@@ -121,6 +129,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             do {
                 r = (RND() >> 8) & 7;
             } while (prev == r);
+
             o->point = r;
             o->posX = D_80141CC0_teleportPoints[r].x;
             o->posY = D_80141CC0_teleportPoints[r].y;
@@ -138,6 +147,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, 0x258, 0);
             Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142154_teleportInRing, 2, 6, 0);
         }
+
         if (D_80142320_bossCtl.timer >= 0x10) {
             FinalGet_EffectBurst_8013DFB0(&D_80142310_bossCenter);
             FinalGet_SetBossState_8013F398(1);
@@ -164,6 +174,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         break;
     case 12:
         D_80142320_bossCtl.timer++;
+
         if (o->animPlaying == 0) {
             FinalGet_SetBossState_8013F398(0xD);
             FinalGet_SetBossAnim_8013F3A4(o, 5);
@@ -205,10 +216,12 @@ void FinalGet_BossUpdate_8013F464(void) {
         v20.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
         Effect_SpawnPuff_8006D5A8(&v20);
         Effect_Spawn_80069918(7, &v20);
+
         if (((RND() >> 8) & 7) == 0) {
             Effect_Spawn_80069918(0x102, &v20);
             Sound_PlaySE_800878D0(0x6C);
         }
+
         v20.vy = 0;
         v20.vx = -0x100 - o->posX;
         v20.vz = -0x100 - o->posZ;
@@ -216,10 +229,13 @@ void FinalGet_BossUpdate_8013F464(void) {
         o->posY += o->velY;
         o->posX += (s16)(v20.vx / 96);
         o->posZ += (s16)(v20.vz / 96);
+
         if (o->velY < 0x20) {
             o->velY += 2;
         }
+
         o->bob = 0;
+
         if (o->posY >= -0x980) {
             v28.vx = o->posX;
             v28.vy = -0xA40;
@@ -238,6 +254,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         }
         break;
     }
+
     if (D_80142320_bossCtl.state == 0xB || D_80142320_bossCtl.state == 0xC) {
         if (D_80142320_bossCtl.state == 0xB) {
             if (D_80142320_bossCtl.timer & 1) {
@@ -246,6 +263,7 @@ void FinalGet_BossUpdate_8013F464(void) {
                 v20.vz = (RND() >> 4) & 0xFF0;
                 Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_801421A8_chargeRing, 1, 0, &v20);
             }
+
             if ((D_80142320_bossCtl.timer & 3) == 0) { // the teleport-in template also serves the charge state
                 v20.vx = (RND() >> 4) & 0xFF0;
                 v20.vy = (RND() >> 4) & 0xFF0;
@@ -253,16 +271,20 @@ void FinalGet_BossUpdate_8013F464(void) {
                 Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142154_teleportInRing, 1, 0, &v20);
             }
         }
+
         Effect_SpawnZigzag_80070BD0(&D_80142310_bossCenter, 0, 0x101, 0xBB8);
     }
+
     if (o->invuln != 0) {
         o->invuln--;
     }
+
     if ((o->contact >> 28) == 0xB) {
         s = D_80142321_bossState;
         if (s == 1 && o->invuln == 0) {
             FinalGet_ChunksBurst_8013D364(&D_80142310_bossCenter);
             Camera_Shake_80048A20(1);
+
             if (--o->hp == 0) {
                 Sound_PlaySE_800878D0(0xB3);
                 Sound_PlaySE_800878D0(0x6C);
@@ -276,6 +298,7 @@ void FinalGet_BossUpdate_8013F464(void) {
                 Sound_PlaySE_800878D0(0x6C);
                 Sound_PlaySE_800878D0(0xB3);
             }
+
             o->invuln = 0xFFFF;
             FinalGet_RumbleStrong_8013D89C();
         } else {
@@ -283,11 +306,13 @@ void FinalGet_BossUpdate_8013F464(void) {
             Camera_Shake_80048A20(0);
             Sound_PlaySE_800878D0(0x60);
             FinalGet_RumbleStrong_8013D89C();
+
             if (o->invuln < 0x10) {
                 o->invuln = 0x10;
             }
         }
     }
+
     FinalGet_StepBossAnim_8013F3DC(o);
     FinalGet_BossDrawScaled_8013DDC4(o);
     FinalGet_ShockwaveUpdate_8013E120();

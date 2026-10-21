@@ -30,6 +30,7 @@ void GameOver_LookAt_80136000(SVECTOR *a, SVECTOR *b) {
     if (d.vx == 0 && d.vz == 0) {
         d.vz = 0x1000;
     }
+
     VectorNormal(&d, &out);
     x1 = -out.vx;
     z1 = out.vz;

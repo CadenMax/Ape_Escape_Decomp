@@ -28,6 +28,7 @@ void Snd_CtlNrpnMsb_801316F0(u8 seq) {
         } else {
             p->loopJump = 1;
         }
+
         p->nrpnState = 0;
         break;
     case 16:
@@ -57,5 +58,6 @@ void Snd_CtlNrpnMsb_801316F0(u8 seq) {
         p->nrpnTone = p->data2;
         break;
     }
+
     p->pos = p->pos + 3;
 }

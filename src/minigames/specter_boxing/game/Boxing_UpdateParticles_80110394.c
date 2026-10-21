@@ -35,11 +35,13 @@ void Boxing_UpdateParticles_80110394(void) {
             p->y = p->py >> 8;
             p->pz += p->vz;
             p->z = p->pz >> 8;
+
             if (p->type != 3) {
                 p->scale = p->life + 1;
             } else {
                 p->scale = 4 - p->life;
             }
+
             p->life--;
         }
     }

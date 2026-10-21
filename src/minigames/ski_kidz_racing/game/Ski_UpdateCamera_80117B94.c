@@ -64,6 +64,7 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
         D_80173DA0_crossVec.vy >>= 1;
         D_80173DA0_crossVec.vz >>= 1;
     }
+
     if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
         VectorNormal(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
@@ -84,13 +85,17 @@ static inline void turn(SkiRacer *obj) {
     if (a & 0x20000) {
         a = -a & 0x3FFFF;
     }
+
     a >>= 4;
+
     if (a < 0x10) {
         a = 0x10;
     }
+
     if (a >= 0x4000) {
         a = 0x4000;
     }
+
     if (d & 0x20000) {
         D_80140448_camHeading = cur - a;
         if (!((tgt - D_80140448_camHeading) & 0x20000)) {
@@ -132,7 +137,9 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     if ((D_801403F8_raceFlags & 0x10) && (D_80140434_padPressed & 1)) {
         D_80140490_camRacer = (D_80140490_camRacer + 1) % 5;
     }
+
     obj = &D_80141E30_racers[D_80140490_camRacer];
+
     switch (D_801403F8_raceFlags & 0x70) {
     default:
         p = &tmp;
@@ -154,6 +161,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                     s16 *ln = D_801386D0_camRacerNext;
                     SkiRacer *lb = D_80141E30_racers;
                     Rec *lt = tbl;
+
                 for (; i < 5; i++) {
                     D_80140490_camRacer = ln[D_80140490_camRacer];
                     obj = (SkiRacer *)((D_80140490_camRacer << 7) + (s32)lb);
@@ -165,6 +173,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                     }
                 }
                 }
+
                 if (i < 4) {
                     D_8014049E_camCutCount = 0;
                 }
@@ -176,11 +185,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         mode = p->flags & 0xF;
         break;
     }
+
     if (D_80140364_activePad == 0) {
         i = D_801403A8_pad1Held;
     } else {
         i = D_801403B0_pad2Held;
     }
+
     if ((i & 0xC) == 0xC && (D_801403F8_raceFlags & 0x40)) {
         {
             s32 ox;
@@ -197,9 +208,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             p->dz = d;
         }
     }
+
     if ((D_801403F8_raceFlags & 0xC70) == 0x810) {
         mode = 7;
     }
+
     switch (mode) {
     default:
     case 5:
@@ -209,24 +222,29 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         if (h < 0) {
             h = 0;
         }
+
         if (h > 0x80) {
             h = 0x80;
         }
+
         if (mode != D_8014048C_camMode) {
             // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_80140368_camPitch = 0x3000; } while (0);
             D_80140448_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
+
         D_8014039E_geomScreen = 0x1C0;
         D_801403C8_camHeight = 0x40;
         x = obj->x;
         y = obj->y * 4;
         z = obj->z;
+
         if (mode == 8) {
             D_801403CC_camDist = (h << 5) + 0x200;
         } else {
             D_801403CC_camDist = (Ski_Dist2D_8011EDE0(p->dx, p->dz) >> 1) + (Ski_Dist2D_8011EDE0((x >> 10) - p->x, (z >> 10) - p->z) >> 3) - 0x80;
         }
+
         if (active << 16) {
             s32 t;
             s32 want;
@@ -242,6 +260,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 r.vy ^= 0x800;
             }
             } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
+
             RotMatrix(&r, &D_80142C08_viewMatrix);
             r.vx = 0;
             r.vy = 0;
@@ -252,9 +271,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             if (t < 0) {
                 t = 0;
             }
+
             if (t > 0x2FFFF) {
                 t = 0x30000;
             }
+
             t = (t >> 1) + 0x3000;
             k = D_80140368_camPitch;
             want = t - k;
@@ -272,13 +293,16 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 }
             }
         }
+
         { s32 a = D_80140368_camPitch >> 8; s32 b = D_80140448_camHeading >> 6;
         r.vz = 0;
         r.vx = a + (h << 3);
         r.vy = (h << 4) - b; }
+
         if (mode & 1) {
             r.vy ^= 0x800;
         }
+
         RotMatrix(&r, &D_80142C08_viewMatrix);
         break;
     case 0:
@@ -290,6 +314,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         ex = p->x << 10;
         ez = p->z << 10;
         ey = Ski_GetTerrainHeight_80117324(p->x, p->z) - ((p->heights & 0xFF) << 12);
+
         switch (mode) {
         default:
             x = obj->x;
@@ -302,6 +327,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             z = obj->z;
             // nested do/while (0): loop depth shifts register allocation for ex/ey/ez; needed for the byte match
             do { do { ex += (x - ex) / 2; } while (0); } while (0);
+
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
             do { ez += (z - ez) / 2; } while (0);
             {
@@ -332,18 +358,22 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             y = Ski_GetTerrainHeight_80117324((s16)(x >> 10), (s16)(z >> 10)) - ((p->heights & 0xFF00) << 4);
             break;
         }
+
         v.vx = x - ex;
         v.vy = y - ey;
         v.vz = z - ez;
         v0 = v;
+
         while (ABS(v.vx) > 0x4000 || ABS(v.vy) > 0x4000 || ABS(v.vz) > 0x4000) {
             v.vx >>= 1;
             v.vy >>= 1;
             v.vz >>= 1;
         }
+
         if (v.vx | v.vy | v.vz) {
             VectorNormal(&v, &v);
         }
+
         vn = v;
         nrm(0, 0, v.vx, v.vy, v.vz, 0x400);
         xa = D_80173DB0_crossNormal;
@@ -358,6 +388,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         D_80142C08_viewMatrix.m[2][0] = v.vx;
         D_80142C08_viewMatrix.m[2][1] = v.vy;
         D_80142C08_viewMatrix.m[2][2] = v.vz;
+
         switch (mode) {
         case 0:
         case 1:
@@ -382,9 +413,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             D_801403CC_camDist = v.vz / 1024;
             hh = v.vz / 1024 - 0x340;
             D_8014039E_geomScreen = hh;
+
             if (hh < 0x1C0) {
                 D_8014039E_geomScreen = 0x1C0;
             }
+
             if (D_8014039E_geomScreen >= 0x1000) {
                 D_8014039E_geomScreen = 0x1000;
             }
@@ -397,16 +430,20 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             if (t == 0) {
                 t = 1;
             }
+
             k = ((obj->x - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->z - ez) >> 10) * (s16)((p->dz << 10) / t);
             ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = (k >> 11) - 0x40;
         }
+
             D_8014039E_geomScreen = hh;
+
             if (hh < 0x1C0) {
                 D_8014039E_geomScreen = 0x1C0;
             }
+
             if (D_8014039E_geomScreen >= 0x1000) {
                 D_8014039E_geomScreen = 0x1000;
             }
@@ -419,9 +456,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             do { D_80140368_camPitch = 0x3000; } while (0);
             D_80140448_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
+
         if (active << 16) {
             turn(obj);
         }
+
         x = obj->x;
         z = obj->z;
         y = obj->y * 4;
@@ -437,9 +476,11 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             v.vy >>= 1;
             v.vz >>= 1;
         }
+
         if (v.vx | v.vy | v.vz) {
             VectorNormal(&v, &v);
         }
+
         nrm(0, -0x400, v.vx, v.vy, v.vz, 0);
         xa = D_80173DB0_crossNormal;
         nrm(-xa.vx, -xa.vz, v.vx, v.vy, v.vz, xa.vy);
@@ -461,6 +502,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         D_801403CC_camDist = v.vz / 1024;
         break;
     }
+
     xa.vz = 0x2000;
     xa.vy = 0x2000;
     xa.vx = 0x2000;
@@ -482,8 +524,10 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     D_8014035C_camY = y + D_80142C08_viewMatrix.m[2][1] * k / 8;
     D_80140360_camZ = z + D_80142C08_viewMatrix.m[2][2] * k / 8;
     }
+
     if (mode != (u16)D_8014048C_camMode) {
         D_801403F8_raceFlags |= 0x200;
     }
+
     D_8014048C_camMode = mode;
 }

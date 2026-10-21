@@ -23,7 +23,9 @@ s32 Breakable_Init_80091438(Mechanism *e) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
+
         obj->flags = obj->flags | 0x8000;
     }
+
     return 0;
 }

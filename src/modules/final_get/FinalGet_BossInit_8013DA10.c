@@ -28,10 +28,12 @@ void FinalGet_BossInit_8013DA10(void) {
     FinalGetBoss *p;
 
     D_800E6A7E_zako0Status = 0;
+
     if (Save_ProgressByte_8009648C(0xC) == 5) {
         D_800AF920_bossOff = 1;
         return;
     }
+
     for (i = 0, p = D_80142338_boss; i < 1; i++, p++) {
         FinalGet_BindModel_8013D000(i, p, &p->anims);
         p->posX = D_80141CC0_teleportPoints.x;
@@ -53,6 +55,7 @@ void FinalGet_BossInit_8013DA10(void) {
         p->radius = 0xB4;
         p->height = 0x320;
     }
+
     FinalGet_SetBossState_8013F398(1);
     FinalGet_ShockwaveClear_8013E020();
     FinalGet_ChunksClear_8013D33C();

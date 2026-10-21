@@ -8,6 +8,7 @@ extern void Zako_Kill_80051EB8(Zako *, s32);
 
 void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param) {
     z->flags.w |= 0x40000;
+
     switch (type) {
     case 0x6F:
         if (D_800EC410_game.room == 0x4C) {

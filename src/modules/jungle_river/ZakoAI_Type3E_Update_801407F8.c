@@ -27,11 +27,13 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
         ZakoAI_Type3E_Init_80140760();
         z->flags.w |= 8;
     }
+
     switch (z->state) {
     case 1:
         Zako_OrbitHome_80055E8C(z, 0x32);
         z->velY = 0;
         Obj_ApplyVelocity_80055510(z);
+
         if ((z->homeY < D_800EC2C8_playerPosY) && ((D_800EC2C8_playerPosY - z->homeY) < 0x800) &&
             (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0)) {
             z->state = 2;
@@ -43,18 +45,22 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
         break;
     case 2:
         ZakoAI_Type3E_ChasePlayer_80140684(z);
+
         if (Zako_PopHitResult_8005830C(z, 0) == 6) {
             ZakoAI_Type3E_Die_8014055C(z);
             return;
         }
+
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x32, (s16) z->posX, (s16) z->posY,
                                     (s16) z->posZ, z->attack, z->collFlags);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
         }
         break;
     case 3:
         ZakoAI_Type3E_ReturnHome_801406D8(z);
+
         if (Math_InSquareXZ_80056E9C(z->homeX - z->posX, z->homeZ - z->posZ, z->areaRadius) != 0) {
             dy = z->homeY - z->posY;
             if (dy >= 0 ? dy < 0x14 : (z->posY - z->homeY) < 0x14) {
@@ -67,5 +73,6 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type3E_CheckHit_801405AC(z);
 }

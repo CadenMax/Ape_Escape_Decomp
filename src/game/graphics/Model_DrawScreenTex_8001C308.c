@@ -80,9 +80,11 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
     prim = D_800EC410_game.prim;
     tp = 0x101;
     p = m->prims;
+
     if (D_800EC410_game.bufIdx != 0) {
         tp = 0x111;
     }
+
     for (;;) {
         switch (p[3] & 0xFC) {
         case 0x20:
@@ -97,18 +99,23 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
             s->sxy[2] = v[s->idx[2]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
+
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100)) {
                 p += p[1] * 4;
                 continue;
             }
+
             gte_stopz(&s->opz);
+
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
                 p += p[1] * 4;
                 continue;
             }
+
             z = ((v[s->idx[0]].sz >> 2) + (v[s->idx[1]].sz >> 2) + (v[s->idx[2]].sz >> 2)) / 3;
             s->otz = z;
+
             if (z >= 0) {
                 if (z < 0xFC0) {
                     t = z;
@@ -118,6 +125,7 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             addp((u32 *)((u8 *)ot + (t << 2)), prim);
             gte_stsxy3_ft3(prim);
@@ -147,18 +155,23 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
             s->sxy[3] = v[s->idx[3]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
+
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) & ((s->sxy[3] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100) & ((s->sxy[3] >> 16) > 0x100)) {
                 p += p[1] * 4;
                 continue;
             }
+
             gte_stopz(&s->opz);
+
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
                 p += p[1] * 4;
                 continue;
             }
+
             zq = (v[s->idx[0]].sz >> 4) + (v[s->idx[1]].sz >> 4) + (v[s->idx[2]].sz >> 4) + (v[s->idx[3]].sz >> 4);
             s->otz = zq;
+
             if (zq >= 0) {
                 if (zq < 0xFC0) {
                     t = zq;
@@ -168,6 +181,7 @@ void Model_DrawScreenTex_8001C308(u32 *ot, Vert *v, Model *m) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             addp((u32 *)((u8 *)ot + (t << 2)), prim);
             gte_stsxy3_ft4(prim);

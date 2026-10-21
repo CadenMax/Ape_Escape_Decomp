@@ -52,6 +52,7 @@ void RCCar_Draw_80099BC0(void) {
     if (tt == 0) {
         return;
     }
+
     Matrix_FromDirYAxis_80014AA4(&p->dir, &p->yAxis, &m, 0);
     m.t[0] = p->posX;
     m.t[1] = p->posY;
@@ -63,8 +64,10 @@ void RCCar_Draw_80099BC0(void) {
     } else {
         o = &D_800EC1D0_rcCarModel;
     }
+
     w = D_800E7DC0_projVerts;
     Model_ProjectRigid_800161E0(o, &m, w);
+
     if (p->spawnTimer > 0) {
         s32 k = o->model->vertCount;
         // do{}while(0) nests are global-alloc priority dials (w > p > o)
@@ -75,10 +78,12 @@ void RCCar_Draw_80099BC0(void) {
     } else {
         Model_Draw_80017CF4((GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);
     }
+
     if (D_800EC392_heldGadget != 7) {
         D_800F5AE0_rcCar.moveX = 0;
         D_800F5AE0_rcCar.moveZ = 0;
         D_800F5AE0_rcCar.moveY += 7;
     }
+
     RCCar_DrawSignal_8006D0A4();
 }

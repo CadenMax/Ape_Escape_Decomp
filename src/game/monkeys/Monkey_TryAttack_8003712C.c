@@ -36,9 +36,11 @@ s32 Monkey_TryAttack_8003712C(s16 slot) {
     if (e->attacks[0].count == 0) {
         return 0;
     }
+
     if (D_800B4DC8_curMonkey->targetDist < e->attacks[0].minDist) {
         return 0;
     }
+
     if (e->attacks[0].maxDist < D_800B4DC8_curMonkey->targetDist) {
         return 0;
     }
@@ -47,26 +49,34 @@ s32 Monkey_TryAttack_8003712C(s16 slot) {
     if (rnd < Monkey_AttackChance_80037088(slot)) {
         cfg = &D_800AEC94_monkeyAttackSlots[slot];
         D_800B4DC8_curMonkey->shotsLeft = cfg->repeat * D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[slot].count;
+
         if (slot == 1) {
             D_800B4DC8_curMonkey->missileCooldown = 0x5A;
         }
+
         if (Monkey_IsFlying_800339EC() == 0) {
             D_800B4DC8_curMonkey->action = cfg->action;
             if (((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) == 0) {
                 D_800B4DC8_curMonkey->actionTime = 0;
                 D_800B4DC8_curMonkey->actionLen = 0xC;
             }
+
             Monkey_RestartAnim_800331D0();
+
             if (slot == 0 || slot == 5) {
                 D_800B4DC8_curMonkey->animFrame = ((Struct16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0 + 4;
                 D_800B4DC8_curMonkey->animStart = ((Struct16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].unk0;
             }
+
             if (slot != 7) {
                 return 1;
             }
+
             Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
         }
+
         return 1;
     }
+
     return 0;
 }

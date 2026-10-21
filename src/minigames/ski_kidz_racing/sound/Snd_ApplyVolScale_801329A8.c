@@ -13,11 +13,14 @@ s16 Snd_ApplyVolScale_801329A8(u16 vol, s32 scale) {
         a = vol;
         b = scale & 0x7FFF;
     }
+
     m = a * b;
     a = m >> 12;
     ret = a;
+
     if (scale & 0x8000) {
         ret = 0x7FFF - a;
     }
+
     return ret;
 }

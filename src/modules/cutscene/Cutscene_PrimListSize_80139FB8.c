@@ -14,6 +14,7 @@ s32 Cutscene_PrimListSize_80139FB8(UnkEntry *list, s32 n) {
 
     i = 0;
     total = 0;
+
     if (n > 0) {
         do {
             count = list->words;
@@ -22,5 +23,6 @@ s32 Cutscene_PrimListSize_80139FB8(UnkEntry *list, s32 n) {
             list += count;
         } while (i < n);
     }
+
     return total;
 }

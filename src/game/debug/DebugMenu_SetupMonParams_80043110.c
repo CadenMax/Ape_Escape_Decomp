@@ -34,6 +34,7 @@ void DebugMenu_SetupMonParams_80043110(s32 idx) {
         DebugMenu_BindValue_8007D240(item, &D_800B4DB0_monParams[m->id].sight[i], 1);
         DebugMenu_SetStep_8007D304(item, 0xA);
     }
+
     item++;
     DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].speed1, 1);
     DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].speed2, 1);

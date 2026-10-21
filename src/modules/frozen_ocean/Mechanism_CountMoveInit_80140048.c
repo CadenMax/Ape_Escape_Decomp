@@ -36,5 +36,6 @@ s32 Mechanism_CountMoveInit_80140048(Arg *self) {
         e = &D_800EC410_game.mechanisms[idx];
         e->unk6 = self->threshold;
     }
+
     return 0;
 }

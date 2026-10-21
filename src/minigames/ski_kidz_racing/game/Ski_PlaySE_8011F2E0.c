@@ -13,5 +13,6 @@ s16 Ski_PlaySE_8011F2E0(s16 idx) {
             return Snd_PlaySEEx_8013497C(D_80140370_seBank, (s8)(v >> 8), v & 0xFF, 0x1000, 0x1000, 0x1000);
         }
     }
+
     return -1;
 }

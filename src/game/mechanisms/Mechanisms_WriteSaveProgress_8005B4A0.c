@@ -28,10 +28,12 @@ s32 Mechanisms_WriteSaveProgress_8005B4A0(void) {
                     Save_SetFlag_800963D4(D_800B90F0_mechanismSaves[i].unk18);
                 }
             }
+
             if (D_800B90F0_mechanismSaves[i].type == 0x32) {
                 Save_SetProgressByte_80096440(D_800B90F0_mechanismSaves[i].unk10, D_800B90F0_mechanismSaves[i].unkE);
             }
         }
     }
+
     return 0;
 }

@@ -52,13 +52,16 @@ void ZakoAI_Type3F_UpdateShots_8013D974(void) {
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
+
             if (Zako_PopHitResult_8005830C(owner, 0) == 6 || owner->posY + 0x600 < p->y) {
                 ZakoAI_Type3F_EndShot_8013D890(p, 0);
             }
+
             if (ZakoAI_Type3F_ShotHitGround_8013D7CC(p) != 0) {
                 ZakoAI_Type3F_EndShot_8013D890(p, 1);
                 continue;
             }
+
             g->posX = p->x;
             g->posY = p->y;
             g->posZ = p->z;

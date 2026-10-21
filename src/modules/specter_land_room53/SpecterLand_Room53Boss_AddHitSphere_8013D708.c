@@ -35,6 +35,7 @@ void SpecterLand_Room53Boss_AddHitSphere_8013D708(Thing *part, s32 owner, s16 ra
         part->obj = 0;
         return;
     }
+
     obj = Collision_AllocShape_80072280();
     part->obj = obj;
     if (obj != 0) {

@@ -80,11 +80,14 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
             break;
         }
     }
+
     pp = &D_8013C5D4_objects;
     *pp = Mem_Smalloc_8008C17C(D_8013C5D8_objectCount * 4 + size);
     o = (Obj *)(D_8013C5D4_objects + D_8013C5D8_objectCount);
+
     for (i = 0; i < D_8013C5D8_objectCount; i++, e++) {
         D_8013C5D4_objects[i] = o;
+
         switch (e->type) {
         case 2:
             Cutscene_BindRoomModel_80139EC4(o, data + (*(u32 *)e & 0xFFFFFF));
@@ -93,6 +96,7 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
             if (D_8013C5DC_maxVertCount < v) {
                 D_8013C5DC_maxVertCount = v;
             }
+
             v = D_8013C5D4_objects[i]->model->roomColourCount;
             if (D_8013C5E0_maxColourCount < v) {
                 D_8013C5E0_maxColourCount = v;
@@ -105,6 +109,7 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
             if (D_8013C5DC_maxVertCount < v) {
                 D_8013C5DC_maxVertCount = v;
             }
+
             v = D_8013C5D4_objects[i]->model->colourCount;
             if (D_8013C5E0_maxColourCount < v) {
                 D_8013C5E0_maxColourCount = v;
@@ -116,6 +121,7 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
             u8 *b;
             u8 *d;
             u8 *a;
+
             switch (D_8013C5D0_objectEntries[e->ref].type) {
             case 2:
                 src = D_8013C5D4_objects[e->ref];
@@ -142,20 +148,24 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
                 d = buf;
                 break;
             }
+
             len = size * 4;
             memcpy(d, b, len);
             buf += len;
+
             if (f->flags & 1) {
                 ps.mask = 3;
                 ps.semiTrans = 1;
                 ps.abr = (f->flags >> 1) & 3;
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
+
             if (f->flags & 8) {
                 ps.mask = 4;
                 ps.shadeTex = 0;
                 Cutscene_SetPrimFlags_8013B940(d, m, &ps);
             }
+
             if (f->flags & 0x10) {
                 f = (CutObjEntry *)D_8013C5D4_objects[i];
                 ((Obj *)f)->colours = buf;
@@ -169,5 +179,6 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
         }
         }
     }
+
     Cutscene_AllocObjectFlags_80139F8C(D_8013C5D8_objectCount);
 }

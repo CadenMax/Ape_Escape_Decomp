@@ -18,15 +18,19 @@ s32 Collision_FreeShape_80072334(Struct800BD260 *shape) {
     val = -1;
     q = D_800BEE60_hitShapeUsed;
     p = D_800BD260_hitShapes;
+
     while (i < 0x80) {
         i++;
+
         if (p == shape) {
             *q = val;
             Collision_ClearShape_800722EC(p);
             return 0;
         }
+
         q++;
         p++;
     }
+
     return -1;
 }

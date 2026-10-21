@@ -16,8 +16,10 @@ void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *z) {
         if (z->unk8F == 0) {
             Zako_EnableCollision_80051DEC();
         }
+
         return;
     }
+
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         Obj_PlaySE_80055424(z, 0x1C);
         z->unk8F = 0x1E;
@@ -27,6 +29,7 @@ void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *z) {
         Zako_DisableCollision_80051E54(z);
         return;
     }
+
     if ((u32) (z->state - 6) < 2U) {
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x10E, (s16)z->posX, (s16) (z->posY - 0xA0), (s16)z->posZ, 1, 0x203);
     }

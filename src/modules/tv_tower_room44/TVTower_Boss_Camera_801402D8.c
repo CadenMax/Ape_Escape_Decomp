@@ -42,6 +42,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         Camera_FollowStep_80049614(cam, 0);
         return;
     }
+
     e->px = D_800EC2A0_player.posX;
     e->py = D_800EC2A0_player.posY - 0x80;
     e->pz = D_800EC2A0_player.posZ;
@@ -82,6 +83,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         e->ty = o->posY;
         e->cy = e->py - 0x17C;
     }
+
     p = &D_80144598_bomb;
     if (p->state != 0) {
         v.vy = 0;
@@ -95,18 +97,22 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         e->cy = e->py - 0x400;
         e->cz = e->pz - (v.vz >> 1);
     }
+
     if (e->ty > -0x1200) {
         e->ty = -0x1200;
     }
+
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
     }
+
     Camera_EaseAt_80047578(cam, 0x20, 0x18, 0x20);
     Camera_EaseEye_80047484(cam, 0x18, 0x18, 0x18);
     st = &D_80143EF8_bossCtl;
     if (st->camKickTime != 0) {
         Camera_AddShift_80047740(0, 0, st->camKick);
         st->camKick += 0x18;
+
         if (--st->camKickTime == 0) {
             st->camKick = 0;
         }

@@ -32,6 +32,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
     if (st->state >= 20) {
         return FinalGet_CameraPhase2_8013E8A8(cam);
     }
+
     if (st->inactive != 0 && D_800EC2A0_player.posY < -0xA20) {
         t = st->introTimer;
         ang = (t * 48 + 0x400) % 0x1000;
@@ -44,14 +45,18 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         sp->z = sp->tz + ((rsin(ang) * r) >> 12);
         Camera_EaseAt_80047578(cam, 2, 2, 2);
         Camera_EaseEye_80047484(cam, 2, 2, 2);
+
         if (st->introTimer != 0) {
             st->introTimer--;
         }
+
         if (st->introTimer < 0x33) {
             Camera_StartZoomBlur_8004CEC8(4);
         }
+
         return 1;
     }
+
     dir[0] = obj->posX - D_800EC2A0_player.posX;
     dir[1] = obj->posY - D_800EC2A0_player.posY;
     dir[2] = obj->posZ - D_800EC2A0_player.posZ;
@@ -62,9 +67,11 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
     sp->tx = obj->posX;
     sp->ty = obj->posY;
     sp->tz = obj->posZ;
+
     if ((u8)(D_80142320_bossCtl.state - 0xC) < 2) {
         sp->x = D_800EC2A0_player.posX - dir[0] / 4;
         sp->z = D_800EC2A0_player.posZ - dir[2] / 4;
+
         if (D_80142320_bossCtl.state == 0xC) {
             sp->x = obj->posX - ((dir[0] * 225) >> 10);
             sp->y = obj->posY - 0x5F4;
@@ -79,9 +86,11 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
             sp->tz = (obj->posZ + D_800EC2A0_player.posZ * 3) / 4;
         }
     }
+
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
     }
+
     Camera_EaseAt_80047578(cam, 8, 0x10, 8);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);
     return 1;

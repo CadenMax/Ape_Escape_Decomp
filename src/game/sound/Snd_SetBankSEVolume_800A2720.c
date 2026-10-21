@@ -24,15 +24,18 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     e = &base[id];
     h = e->hdr;
     D_800E1930_sndBankHeader = h;
+
     if (e->used == 1 && (off = h->seProgOff) != -1 && !(id & 0xFF80) && vol < 0x80) {
         D_800B4EA4_sndCurData = (u8 *)e->hdr + off;
         ret = *D_800B4EA4_sndCurData;
         *D_800B4EA4_sndCurData = vol;
         D_800B4EA0_sndChannel = (SndChannel *)((u8 *)e->hdr + D_800E1930_sndBankHeader->seProgOff + 0x10);
+
         for (i = 0; i < 0x18; i++) {
             D_800B4EA0_sndChannel->outVol = (D_800B4EA0_sndChannel->volume * vol) >> 7;
             D_800B4EA0_sndChannel++;
         }
+
         for (i = 0; i < 0x18; i++) {
             t = D_800E08B0_sndVoices[i].active;
             if (t == 1 && D_800E08B0_sndVoices[i].isSE == t && D_800E08B0_sndVoices[i].bank == id) {
@@ -42,6 +45,7 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     } else {
         ret = -1;
     }
+
     return ret;
 }
 
@@ -51,6 +55,7 @@ s16 func_800A28D0(s16 a, s16 b) {
 
     if (a < 0x100) {
         ret = -1;
+
         if (b < 0x80 && ctrl->fadeOut == 0) {
             Snd_SetMasterVolume_800A24C0(0, 0);
             ret = 0;
@@ -61,6 +66,7 @@ s16 func_800A28D0(s16 a, s16 b) {
     } else {
         ret = -1;
     }
+
     return ret;
 }
 
@@ -69,6 +75,7 @@ s16 func_800A2970(s16 a) {
     s16 ret;
 
     ret = -1;
+
     if (a < 0x100 && ctrl->fadeIn == 0) {
         ctrl->fadeOut = 1;
         ctrl->fadeLen = a;
@@ -76,5 +83,6 @@ s16 func_800A2970(s16 a) {
         ctrl->fadeOutR = D_800E1934_spuRegs->curVolR >> 8;
         ret = 0;
     }
+
     return ret;
 }

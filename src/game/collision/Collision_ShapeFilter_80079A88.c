@@ -10,9 +10,11 @@ s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
     s32 hi;
 
     needsFlag = 0;
+
     if (D_800EC410_game.queryMode == 1) {
         return 1;
     }
+
     lo = shape & 0xFF;
     hi = shape & 0xF000;
     if (hi == 0x1000 || hi == 0x5000 || hi == 0x6000 || hi == 0x7000 || hi == 0x8000) {
@@ -20,10 +22,12 @@ s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
     } else if (hi == 0x3000 && ((lo >= 0x4E && lo <= 0x51) || lo == 0x36)) {
         needsFlag = 1;
     }
+
     if (D_800EC410_game.queryMode == 0) {
         if (needsFlag != 0 && flagged == 0) return 0;
     } else if ((needsFlag != 0 && flagged == 0) || (needsFlag == 0 && flagged != 0)) {
         return 0;
     }
+
     return 1;
 }

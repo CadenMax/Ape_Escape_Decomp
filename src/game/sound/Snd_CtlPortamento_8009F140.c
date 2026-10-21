@@ -17,6 +17,7 @@ void Snd_CtlPortamento_8009F140(u8 seq) {
     p = D_800F5B80_sndSeqs;
     g = &D_800F7680_sndCtl;
     p += seq;
+
     for (i = 0; (u16)i < 0x18; i++) {
         e = &D_800E08B0_sndVoices[(u16)i];
         t = e->active;
@@ -26,11 +27,13 @@ void Snd_CtlPortamento_8009F140(u8 seq) {
             if (e->portaLeft != 0) {
                 e->pitchNote = p->portaNote;
             }
+
             e->portaOn = u;
             e->portaAmount = D_800E1914_sndSeqData[p->pos + 3];
             e->portaLeft = ((D_800E1914_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
             e->portaLen = ((D_800E1914_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
         }
     }
+
     p->pos += 6;
 }

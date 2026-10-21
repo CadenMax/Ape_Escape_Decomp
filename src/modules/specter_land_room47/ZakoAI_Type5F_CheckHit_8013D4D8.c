@@ -14,6 +14,7 @@ void ZakoAI_Type5F_CheckHit_8013D4D8(Zako *z) {
         ZakoAI_Type5F_Pop_8013D3E4(z);
         return;
     }
+
     if (hit == 1) {
         ZakoAI_Type5F_Explode_8013D43C(z);
     }

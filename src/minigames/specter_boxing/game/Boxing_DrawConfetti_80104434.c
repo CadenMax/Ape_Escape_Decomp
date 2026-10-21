@@ -94,10 +94,12 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
         prim->c0 = D_8012CC50_confettiColors[i & 7];
         prim->tag = 0x4000000;
         gte_stsxy3(&prim->xy0, &prim->xy1, &prim->xy2);
+
         if ((u16)otz < 0x400) {
             AddPrim(ot - otz, D_80135D28_primCursor);
             D_80135D28_primCursor += sizeof(PolyF3);
         }
+
         i++;
     } while (i < 0x50);
 }

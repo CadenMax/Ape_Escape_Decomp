@@ -12,6 +12,7 @@ s32 ZakoAI_Type0A_CheckStopMove_8013DCF8(Zako *z, s32 radius) {
     s32 ret;
 
     ret = 0;
+
     if (z->pathLen != 0) {
         dx = z->unkBC - z->posX;
         dz = z->unkC0 - z->posZ;
@@ -20,9 +21,11 @@ s32 ZakoAI_Type0A_CheckStopMove_8013DCF8(Zako *z, s32 radius) {
         ZakoAI_Type0A_Bob_8013DAD8(z);
         hit = Zako_IsOutsideArea_80055390(z, 0);
     }
+
     if (hit != 0) {
         ZakoAI_Type0A_StartDecelerate_8013DB6C(z);
         ret = 1;
     }
+
     return ret;
 }

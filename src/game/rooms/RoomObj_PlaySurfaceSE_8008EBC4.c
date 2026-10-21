@@ -26,5 +26,6 @@ s32 RoomObj_PlaySurfaceSE_8008EBC4(UnkStruct8008EBC4 *obj) {
             Sound_PlaySEAt_80087AF8(se, (Vec16_3 *)obj);
         }
     }
+
     return 0;
 }

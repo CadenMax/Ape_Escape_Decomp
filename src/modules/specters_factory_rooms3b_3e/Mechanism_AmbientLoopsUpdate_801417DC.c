@@ -32,6 +32,7 @@ s32 Mechanism_AmbientLoopsUpdate_801417DC(Actor801417DC *e) {
     } else if ((D_800EC2A0_player.posY < e->limitY) && (D_800EC2A0_player.posZ < 0xE00)) {
         e->loopSEB0 = Sound_PlayLooped_800879B8(1, 0xB0);
     }
+
     slot2 = e->loopSE7C;
     if (slot2 >= 0) {
         if ((D_800EC2A0_player.posZ >= 0xE00) || (D_800EC2A0_player.posY < -0xB00)) {
@@ -45,5 +46,6 @@ s32 Mechanism_AmbientLoopsUpdate_801417DC(Actor801417DC *e) {
     } else if ((D_800EC2A0_player.posY >= -0xAFF) || (D_800EC2A0_player.posZ < 0xE00)) {
         e->loopSE7C = Sound_PlayLooped_800879B8(1, 0x7C);
     }
+
     return 0;
 }

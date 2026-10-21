@@ -15,10 +15,12 @@ void LibPad_execIntState_80112894(s32 arg0) {
     if (r >= 0) {
         if (D_80118C44_padSioState != 0) {
             setRC2wait(0x3C);
+
             if (_padClrIntSio0() == 0) {
                 D_80118C00_padFuncNextPort(-3);
             }
         }
+
         if (D_80118C44_padSioState >= 5) {
             D_80118C44_padSioState--;
         }

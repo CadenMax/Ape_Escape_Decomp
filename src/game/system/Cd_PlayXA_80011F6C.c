@@ -42,15 +42,18 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
         vol = -1;
         break;
     }
+
     Sound_SetCDVolume_80086320(vol);
     Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
     filter[0] = D_800A8610_xaTracks[track].file;
     filter[1] = D_800A8610_xaTracks[track].chan;
     Cd_Queue_80012360(0xD, filter, D_800E3994_cdResult, 0);
     mode[0] = 0x48;
+
     if (D_800A8610_xaTracks[track].flags & 1) {
         mode[0] = 0xC8;
     }
+
     Cd_Queue_80012360(0xE, mode, D_800E3994_cdResult, 0);
     CdIntToPos(D_800A8610_xaTracks[track].start, pos);
     Cd_Queue_80012360(0xC, 0, D_800E3994_cdResult, 0);

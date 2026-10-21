@@ -30,6 +30,7 @@ void ZakoAI_Type0A_SetHeight_8013D9A4(Zako *actor, s32 step, s32 targetY) {
         if (dv < 0) {
             dv = -dv;
         }
+
         if (dv < 0x300) {
             groundY = Zako_GetGroundY_80056C78(actor, 0, 0, 0) - 0x96;
             maxY = y + 0x12C;
@@ -37,6 +38,7 @@ void ZakoAI_Type0A_SetHeight_8013D9A4(Zako *actor, s32 step, s32 targetY) {
                 actor->posY = groundY;
                 return;
             }
+
             actor->posY = maxY;
             actor->velY = actor->velY + step;
         }

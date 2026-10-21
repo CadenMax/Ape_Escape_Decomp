@@ -42,6 +42,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->colFlags = 0;
     p->slopeZ = 0;
     p->slopeX = 0;
+
     if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
         w = D_800EC060_roomGrid.w;
         d = D_800EC060_roomGrid.d;
@@ -51,6 +52,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         if (cx >= w || cz >= d || cx < 0 || cz < 0) {
             return 0;
         }
+
         { s32 tx = ax & 0x1FF; s32 tz;
         fx = tx;
         cell = D_800EC060_roomGrid.cells[cz * w + cx];
@@ -58,9 +60,11 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         fz = tz;
         type = ((tx < tz) << 1) | (0x200 - tx < tz); }
         p->colFlags = cell >> 16;
+
         if ((cell >> 11) & 1) {
             type |= 0x80 | ((cell >> 8) & 0x70);
         }
+
         i = (w + 1) * cz + cx;
         h[0] = D_800EC060_roomGrid.heights[i];
         h[1] = D_800EC060_roomGrid.heights[i + 1];
@@ -68,6 +72,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
         h[2] = D_800EC060_roomGrid.heights[i];
         h[3] = D_800EC060_roomGrid.heights[i + 1];
         h[4] = D_800EC060_roomGrid.heights[(w + 1) * (D_800EC060_roomGrid.d + 1) + cz * w + cx];
+
         switch (type) {
         case 0:
         case 0x90:
@@ -105,21 +110,27 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
             break;
         }
     }
+
     if (y < res) {
         v = (s16)Ground_FindFloor_8004D8E0(x, y, z);
     } else {
         v = (s16)Ground_FindFloor_8004D8E0(x, res, z);
     }
+
     if (res < v) {
         p->slopeX = nrm[0];
         p->slopeZ = nrm[1];
+
         if (y < res) {
             p->colFlags &= 0xFFE0;
         }
+
         return res;
     }
+
     if (y < v) {
         p->colFlags &= 0xFFE0;
     }
+
     return v;
 }

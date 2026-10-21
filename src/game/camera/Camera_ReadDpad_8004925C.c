@@ -20,12 +20,15 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
     scratch = (u16 *)0x1F800000;
     stickX = 0;
     stickY = 0;
+
     if (Game_PlayerInControl_8005DCA8() != 0) {
         if ((D_800E69C8_camRadarView == 1) && (D_800E53E0_pad.leftMag >= 0x65)) {
             stickX = D_800E53E0_pad.stick.b[2];
             stickY = D_800E53E0_pad.stick.b[3];
         }
+
         cam->inputYaw = 0;
+
         if ((stickX != 0) || ((cam->swingTimer == 0) && (cam->recenterTimer == 0))) {
             if ((D_800E5538_padHeld.held & 0x2000) || (stickX > 0)) {
                 cam->inputYaw = 0x22;
@@ -37,17 +40,22 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
                 cam->clearFrames = 0;
             }
         }
+
         cam->inputEyeY = 0;
+
         if ((D_800E5538_padHeld.held & 0x1000) || (stickY > 0)) {
             limit = scratch[0xD] - 0x404;
             cam->inputEyeY = -0x30;
+
             if ((cam->eye.vy - 0x30) < limit) {
                 cam->inputEyeY = limit - (u16)cam->eye.vy;
             }
         }
+
         if ((D_800E5538_padHeld.held & 0x4000) || (stickY < 0)) {
             limit = scratch[0xD] + 0x100;
             cam->inputEyeY = 0x30;
+
             if ((cam->eye.vy + 0x30) > limit) {
                 cam->inputEyeY = limit - (u16)cam->eye.vy;
             }

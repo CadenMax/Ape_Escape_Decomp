@@ -46,5 +46,6 @@ s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
         break;
     }
     }
+
     return 0;
 }

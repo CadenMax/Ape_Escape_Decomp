@@ -135,6 +135,7 @@ void Player_Draw_80063688(void) {
     if (D_800EC410_game.playerMode == 0xC) {
         return;
     }
+
     p = &D_800EC2A0_player;
     if ((p->stateFlags & 0xF0) == 0x20 || p->blendTimer == 0xFFFF) {
         p->blendFrame = p->animFrame + 1;
@@ -171,8 +172,10 @@ void Player_Draw_80063688(void) {
         D_800F4BF0_boneAngles[3].vy -= D_800E53E0_pad.stick.b[2] * 4;
         D_800F4BF0_boneAngles[3].vz -= D_800E53E0_pad.stick.b[3] * 4;
     }
+
     Model_BuildBoneMats_80015524(q, D_800EC410_game.playerMode == 6 ? 7 : 3);
     Model_ProjectVerts_80016A80(q);
+
     if ((q->area >> 12) == 1 && (D_800EC410_game.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
         y = (u16)q->waterY;
@@ -194,11 +197,13 @@ void Player_Draw_80063688(void) {
     } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
         if (D_800F4E8E_playerBlink <= 0 || !(D_800F4E8E_playerBlink & 1)) {
             Light_SetMode_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
+
             if (*(s32 *)w->colour != *(s32 *)w->colourTarget) {
                 w->colour[0] = Math_StepToward_800463C4(w->colour[0], w->colourTarget[0], 4);
                 w->colour[1] = Math_StepToward_800463C4(w->colour[1], w->colourTarget[1], 4);
                 w->colour[2] = Math_StepToward_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
+
             Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, w);
             Light_SetMode_80015D78(3, 0, 0, 0);
         }
@@ -213,13 +218,16 @@ void Player_Draw_80063688(void) {
     } else if (Player_IsSwimming_80068BDC() != 0) {
         Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
         Model_Draw_80017CF4((Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
+
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
             D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
             WaterNet_ShotStart_8007C678();
         }
+
         if (D_800F52A0_swimShotTimer > 0) {
             WaterNet_ShotUpdate_8007C72C();
         }
+
         Player_SwimSound_80068C20();
     } else {
         r = &D_800F5290_swim;
@@ -228,6 +236,7 @@ void Player_Draw_80063688(void) {
             r->voice = -1;
             r->voiceSe = -1;
         }
+
         switch (D_800EC392_heldGadget) {
         default:
             e = &D_800EC120_gadgetModels[D_800EC392_heldGadget];
@@ -262,16 +271,19 @@ void Player_Draw_80063688(void) {
             break;
         }
     }
+
     EmptyStub_8005E030(1, 0xFFFFFF);
 
     u = &D_800EC2A0_player;
     sc->shadowX = u->rootTrans[0];
     sc->shadowY = u->rootTrans[1];
     sc->shadowZ = u->rootTrans[2];
+
     if ((u16)(u->state - 0xE) < 2) {
         sc->shadowX -= u->dir.vx >> 8;
         sc->shadowZ -= u->dir.vz >> 8;
     }
+
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->notInPit != 0) {
         Shadow_Draw_8001F624(&sc->shadowX, u->groundY, 0x54, *(s32 *)&u->slopeX);
     }

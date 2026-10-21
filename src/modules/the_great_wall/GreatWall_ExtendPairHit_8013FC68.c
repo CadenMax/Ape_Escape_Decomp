@@ -35,6 +35,7 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3) 
     if (arg3 != 0x100 && arg0 == 0x1000) {
         half = arg3 / 8;
         zpos = pos->z + side * half;
+
         if ((pos->x - 0x300) < D_800EC2A0_player.posX && D_800EC2A0_player.posX < (pos->x + 0x300)) {
             ypos = pos->y;
             if (D_800EC2A0_player.posY < (ypos + 0x40) && (ypos - 0x200) < D_800EC2A0_player.posY &&
@@ -56,5 +57,6 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3) 
             }
         }
     }
+
     return 0;
 }

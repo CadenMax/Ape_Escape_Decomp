@@ -40,6 +40,7 @@ void Pause_DrawLabels_80081DE8(void) {
     if (Stage_IsTimed_80097758() != 0 && D_800BF034_pause != 2) {
         return;
     }
+
     for (i = 0; i < 4; i++) {
         if (Pause_ButtonEnabled_800820C4(i)) {
             ((Sprt *)p)->len = 4;
@@ -48,6 +49,7 @@ void Pause_DrawLabels_80081DE8(void) {
             ((Sprt *)p)->len = 4;
             ((Sprt *)p)->rgbc = 0x64202020;
         }
+
         D_800B2724_pauseLabels[i].tx = (D_800B2724_pauseLabels[i].tx * 2 + D_800B2724_pauseLabels[i].x) / 3;
         D_800B2724_pauseLabels[i].ty = (D_800B2724_pauseLabels[i].ty * 2 + D_800B2724_pauseLabels[i].y) / 3;
         ((Sprt *)p)->xy = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 1];
@@ -56,6 +58,7 @@ void Pause_DrawLabels_80081DE8(void) {
         addp(ot, p);
         p += 0x14;
     }
+
     ((Mode *)p)->len = 1;
     ((Mode *)p)->mode = 0xE100021A;
     addp(ot, p);

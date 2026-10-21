@@ -26,9 +26,11 @@ extern void LibGpu_checkRECT_801088D4(char *, RECT16 *);
 
 s32 MoveImage_80108BD8(RECT16 *rect, s32 x, s32 y) {
     LibGpu_checkRECT_801088D4(D_801003D8_moveImageStr, rect);
+
     if (rect->w == 0 || rect->h == 0) {
         return -1;
     }
+
     D_801164E0_com.xy = ((W2 *)rect)->a;
     D_801164E0_com.dst = (y << 16) | (x & 0xFFFF);
     D_801164E0_com.wh = ((W2 *)rect)->b;

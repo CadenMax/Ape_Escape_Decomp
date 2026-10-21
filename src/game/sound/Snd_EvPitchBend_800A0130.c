@@ -19,6 +19,7 @@ void Snd_EvPitchBend_800A0130(u8 seq) {
     sp = D_800F5B80_sndSeqs;
     sp += seq;
     D_800B4EA0_sndChannel->bend = D_800E1914_sndSeqData[sp->pos + 1];
+
     for (i = 0; i < 0x18; i++) {
         ep = D_800E08B0_sndVoices + i;
         if (ep->midiCh == (sp->status & 0xF) && ep->bank == sp->bank &&
@@ -31,5 +32,6 @@ void Snd_EvPitchBend_800A0130(u8 seq) {
             ep->bend = D_800E1914_sndSeqData[sp->pos + 1];
         }
     }
+
     sp->pos += 2;
 }

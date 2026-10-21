@@ -32,7 +32,9 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
         ZakoAI_Type1D_InitStats_8013E834(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->kbMode != 0) {
         if (((z->flags.w >> 10) & 1) == 0) {
             z->flags.w = (z->flags.w & ~0xC00000) | 0x400000;
@@ -40,14 +42,18 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
         } else {
             z->flags.w &= ~0xC00000;
         }
+
         return;
     }
+
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~0x100000;
         Obj_PlaySE_80055424(z, 0x15);
         Zako_Defeat_80051F3C(z);
     }
+
     ZakoAI_Type1D_CheckHits_8013E3F4(z);
+
     switch (z->state) {
     case 1:
         ZakoAI_Type1D_Wander_8013E518(z);
@@ -64,6 +70,7 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
         break;
     case 4:
         ZakoAI_Type1D_NearSpikeImmune_8013E67C(z);
+
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
             z->state = 5;
             z->anim = 3;

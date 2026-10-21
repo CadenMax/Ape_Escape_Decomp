@@ -43,6 +43,7 @@ void Model_DrawFlags7_8001A434(void *ot, void *verts, Model *model) {
     ((Scratch *)0x1F800000)->emitFlags = 7;
     n = model->hdr->count;
     src = model->colors;
+
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);

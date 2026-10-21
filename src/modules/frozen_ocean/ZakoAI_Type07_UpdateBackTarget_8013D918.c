@@ -15,6 +15,7 @@ void ZakoAI_Type07_UpdateBackTarget_8013D918(Zako *z) {
     flags = z->flags.w;
     a = (SVECTOR *)z->attach0;
     b = (SVECTOR *)z->attach1;
+
     if ((flags >> 2) & 1) {
         z->flags.w = flags & ~0x2000;
         a->vx = z->posX;

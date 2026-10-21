@@ -58,11 +58,14 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         ZakoAI_Type39_Init_8013F528(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type39_BodyHitSphere_8013F37C(z);
+
     switch (z->state) {
     case 1:
         ZakoAI_Type39_DownedSparkles_8013F6FC(z);
+
         if (((D_800EC2C8_playerPosY - z->posY) < 0 ? -(D_800EC2C8_playerPosY - z->posY) : (D_800EC2C8_playerPosY - z->posY)) < 30 &&
             Player_WithinXZ_80057114(z->posX, z->posZ, 0x600) == 0) {
             ZakoAI_Type39_StartTurn_8013F5F8(z);
@@ -73,12 +76,14 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     case 2:
         ZakoAI_Type39_DownedSparkles_8013F6FC(z);
         ZakoAI_Type39_CheckHit_8013F64C(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type39_StartTurn_8013F5F8(z);
         }
         break;
     case 3:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->life != 0) {
                 z->state = 4;
@@ -98,7 +103,9 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             z->countdown--;
             Zako_TurnToPlayer_8005698C(z);
         }
+
         Zako_SetForwardVel_80056220(z, 0x2D);
+
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
             z->state = 5;
             z->anim = 2;
@@ -112,6 +119,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             ZakoAI_Type39_StopLoopSE_8013F490(z);
             D_80140D50_regroupFlag = 1;
             Sound_PlaySE_800878D0(0x79);
+
             for (i = 0; i < 32; i++) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 v.x = z->posX + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
@@ -121,6 +129,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
                 v.z = z->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
                 Effect_Spawn_80069918(6, &v);
             }
+
             v.x = z->posX + z->dir.vx / 16;
             v.y = z->posY - 0x100;
             v.z = z->posZ + z->dir.vz / 16;
@@ -129,8 +138,10 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             if (z->anim == 1) {
                 ZakoAI_Type39_Dust_8013F450(z);
             }
+
             Obj_ApplyVelocity_80055510(z);
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end && z->anim == 0) {
             z->anim = 1;
             z->animFrame = ((Entry *)z->animTable)[z->anim].start;
@@ -139,6 +150,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         break;
     case 5:
         Obj_ApplyVelocity_80055510(z);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 2;
             z->anim = 3;
@@ -151,6 +163,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     case 6:
         if (z->animFrame == ((Entry *)z->animTable)[z->anim].end - 10) {
             Zako_ShakeCamera_800553EC(z, 2);
+
             for (i = 0; i < 24; i++) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 v.x = z->posX + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
@@ -161,12 +174,14 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
                 Effect_Spawn_80069918(0x16, &v);
                 Effect_Spawn_80069918(6, &v);
             }
+
             v.x = z->posX;
             v.y = z->posY - 0x20;
             v.z = z->posZ;
             Effect_SpawnRings_800702E4(&v, D_800B1DB0_ringTemplate3, 1, 0, 0);
             Sound_PlaySE_800878D0(0x79);
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type39_SignalFightEnd_8013E7A0();
             Zako_Kill_80051EB8(z, 0);

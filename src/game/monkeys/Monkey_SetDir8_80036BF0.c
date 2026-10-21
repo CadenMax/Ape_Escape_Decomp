@@ -6,6 +6,7 @@ void Monkey_SetDir8_80036BF0(s16 dir8) {
     m->dir.vx = 0;
     m->dir.vy = 0;
     m->dir.vz = 0;
+
     switch (dir8) {
     case 0:
     default:

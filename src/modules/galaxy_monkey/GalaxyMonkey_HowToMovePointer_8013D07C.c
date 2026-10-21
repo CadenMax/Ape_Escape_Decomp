@@ -38,6 +38,7 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
             D_8013FD70_howToPointer.state = 0;
             return;
         }
+
         SetRotMatrix(&D_800E7980_viewMatrix);
         SetTransMatrix(&D_800E7980_viewMatrix);
         sp = (SVECTOR *)0x1F800000;
@@ -54,6 +55,7 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
         D_8013FD70_howToPointer.powerUp.w = *(s32 *)&sp[4];
         break;
     }
+
     if (state > 0 && prev != state) {
         Sound_PlaySE_800878D0(0x24);
     }

@@ -11,11 +11,14 @@ s32 LibPad_isVsync_80112388(void) {
     if (!(s->mask & 1)) {
         return 0;
     }
+
     if (!(s->stat & 1)) {
         return 0;
     }
+
     if (D_80118C28_padFuncIntGun != 0) {
         D_80118C28_padFuncIntGun();
     }
+
     return 1;
 }

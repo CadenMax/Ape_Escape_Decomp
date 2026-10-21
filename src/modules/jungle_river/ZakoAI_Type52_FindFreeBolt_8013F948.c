@@ -16,5 +16,6 @@ s32 ZakoAI_Type52_FindFreeBolt_8013F948(void) {
             return i;
         }
     }
+
     return -1;
 }

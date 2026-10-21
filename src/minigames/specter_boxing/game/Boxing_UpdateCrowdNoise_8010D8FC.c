@@ -29,6 +29,7 @@ void Boxing_UpdateCrowdNoise_8010D8FC(void) {
         if (D_80135DD0_crowdLevel < 0) {
             D_80135DD0_crowdLevel = 0;
         }
+
         if (D_80135DD0_crowdLevel > 0x600) {
             D_80135DD0_crowdLevel = 0x600;
         }
@@ -51,10 +52,12 @@ void Boxing_UpdateCrowdNoise_8010D8FC(void) {
             if (i < 0x100) {
                 i = 0x100;
             }
+
             t = ((0x2000 / i) << 4) + 0x80;
             D_80135DD0_crowdLevel += (t - D_80135DD0_crowdLevel) >> 5;
         }
     }
+
     for (i = 0; i < 3; i++) {
         if (D_80135DDC_crowdVoices[i] < 0) {
             D_80135DDC_crowdVoices[i]++;
@@ -65,19 +68,25 @@ void Boxing_UpdateCrowdNoise_8010D8FC(void) {
             idx = (D_80135D00_frameCount << i) + i * 96;
             dx = (D_8012E354_sinTable[idx & 0x3FF] * D_80135DD0_crowdLevel) / 128;
             ax = dx;
+
             if (dx < 0) {
                 ax = -dx;
             }
+
             dy = (D_8012E354_sinTable[(idx + 0x100) & 0x3FF] * D_80135DD0_crowdLevel) / 128;
             ay = dy;
+
             if (dy < 0) {
                 ay = -dy;
             }
+
             ax += 0x200;
             ay += 0x200;
+
             if (!(D_80135D04_options & 1)) {
                 ax = ay = (ax + ay) >> 1;
             }
+
             Snd_SetSEVolScale_801291F8(D_80135DDC_crowdVoices[i], ax, ay);
         }
     }

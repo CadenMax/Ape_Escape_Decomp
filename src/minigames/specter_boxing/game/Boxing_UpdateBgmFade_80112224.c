@@ -24,10 +24,12 @@ void Boxing_UpdateBgmFade_80112224(void) {
             D_80135DCA_bgmFadeStep = 0;
             D_80135DCC_bgmVolume = 0;
         }
+
         if (D_80135DCC_bgmVolume >= 0x1C00) {
             D_80135DCC_bgmVolume = 0x1BFF;
             D_80135DCA_bgmFadeStep = 0;
         }
+
         if ((old ^ D_80135DCC_bgmVolume) & 0xFF80) {
             Snd_SetSeqVolume_801280E0(D_80135DC0_bgmSeq, D_80135DCC_bgmVolume >> 7);
         }
@@ -38,6 +40,7 @@ void func_801122BC(void *arg) {
     if (arg != 0) {
         printf(D_80100040_errFmt, arg);
     }
+
     *(s16 *)0x801FFFFF = 0;
 }
 

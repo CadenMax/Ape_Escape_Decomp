@@ -38,6 +38,7 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
             if (c == 0) {
                 goto done;
             }
+
             if (c >= 0x21) {
                 c -= 0x20;
                 if (c < 0x40) {
@@ -50,6 +51,7 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
                     wh = (D_80138024_propGlyphsExt[k + 5] << 8) | D_80138024_propGlyphsExt[k + 4];
                     e = 2;
                 }
+
                 w += e + (a + (wh & 0xFF));
             } else if (c == 0x20) {
                 w += 12;
@@ -58,28 +60,36 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
 done:
         x = (x & 0x7FFF) - (w >> 1);
     }
+
     sh = 8;
     clut += 0x78E4;
     ot = D_801403A4_curOt + 0x10F8;
+
     for (;;) {
         c = *str++;
         if (c == 0) {
             return;
         }
+
         if (c < 0x20) {
             if (c >= 0x10) {
                 clut = c + 0x78D4;
             }
+
             continue;
         }
+
         if (c >= 0x21) {
         c -= 0x20;
+
         if (D_8014040E_propTextCount >= 0x40) {
             return;
         }
+
         if (c < 0x40) {
             uv = D_80137F24_propGlyphs[c * 2] + 0x4000;
             wh = D_80137F24_propGlyphs[c * 2 + 1];
+
             if (uv & 1) {
                 dx = -1;
                 uv = D_80137F24_propGlyphs[c * 2] + 0x3FFF;
@@ -87,6 +97,7 @@ done:
             } else {
                 dx = 0;
             }
+
             dy = 0;
             sp = 2;
         } else {
@@ -98,6 +109,7 @@ done:
             wh = (D_80138024_propGlyphsExt[k + 5] << 8) | D_80138024_propGlyphsExt[k + 4];
             sp = 2;
         }
+
         ww = wh & 0xFF;
         n = D_8014040E_propTextCount++;
         p = &D_801420C8_propTextSprites[D_801403D0_bufIdx][n];

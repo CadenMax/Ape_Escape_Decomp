@@ -46,9 +46,11 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
             break;
         }
     }
+
     if (i >= 8) {
         return 0;
     }
+
     p->px = x << 8;
     p->py = y << 8;
     p->pz = z << 8;
@@ -81,15 +83,18 @@ void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z) {
     if (p == 0) {
         return;
     }
+
     *(SVECTOR *)&p->vx = v;
     p = alloc_part(x, y, z, 5, 0x10);
     if (p == 0) {
         return;
     }
+
     ApplyMatrixSV(D_8012CEE4_sparkSpreadMatrixA, &v, &p->vx);
     p = alloc_part(x, y, z, 5, 0x10);
     if (p == 0) {
         return;
     }
+
     ApplyMatrixSV(D_8012CF04_sparkSpreadMatrixB, &v, &p->vx);
 }

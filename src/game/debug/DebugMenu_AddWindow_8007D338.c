@@ -53,9 +53,11 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *def) {
 
     item = def->items;
     max = 0;
+
     if (D_800BF020_debugWindowCount >= 6) {
         return -1;
     }
+
     win = &D_800F5330_debugWindows[D_800BF020_debugWindowCount];
     win->hdr = *def;
     win->mode = 1;
@@ -69,26 +71,33 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *def) {
     win->redraw = 0;
     win->cursorScale = 0x5C2;
     win->itemCount = 0;
+
     while (item->flags != 0) {
         w = DebugMenu_TextLen_8007D30C(item->name);
+
         if (item->flags & 0x6000) {
             w += 5;
         }
+
         if (max < w) {
             max = w;
         }
+
         if (win->cursor == -1 && (item->flags & 0x8000)) {
             win->cursor = win->itemCount;
         }
+
         item++;
         win->itemCount++;
     }
+
     if (win->cursor == -1) {
         win->mode = 2;
     } else {
         win->textX += 0x12;
         D_800BF022_debugFocusWindow = D_800BF020_debugWindowCount;
     }
+
     win->cursorX = win->hdr.x + win->textX;
     win->cursorY = win->hdr.y + win->textY;
     win->w = win->textX + (max + 1) * 8;
@@ -97,12 +106,15 @@ s32 DebugMenu_AddWindow_8007D338(Struct8005C9D4 *def) {
     if (win->hdr.y + h >= 0xF0) {
         win->hdr.y -= (win->hdr.y + h) - 0xE8;
     }
+
     win->openH = 0;
     q = win->h / 4;
     win->openSpeed = q;
+
     if (q < 0x10) {
         win->openSpeed = 0x10;
     }
+
     D_800BF020_debugWindowCount++;
     return D_800BF020_debugWindowCount - 1;
 }

@@ -32,6 +32,7 @@ s32 Mechanism_SignalMoverInit_8013DF6C(Actor *g) {
         g->state = 0;
         obj->flags = (obj->flags & 0xFFF0) | 1;
     }
+
     g->sound = -1;
     g->unk06 = 0;
     return 0;

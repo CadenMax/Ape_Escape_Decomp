@@ -16,6 +16,7 @@ s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *self, s32 steps, s32 step) {
     if (step == 2) {
         Obj_PlaySE_80055424(self, 0x79);
     }
+
     pos.x = self->rootTrans[0];
     pos.y = self->rootTrans[1];
     pos.z = self->rootTrans[2];

@@ -25,6 +25,7 @@ void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 arg1) {
     z->velY = pt->y - z->homeY;
     z->velZ = pt->z - z->posZ;
     VectorNormalSS(vel, vel);
+
     if (arg1 != 0) {
         Obj_TurnToward_8005687C(z, -z->velX, -z->velZ, 0, z->turnSpeed);
     } else {

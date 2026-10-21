@@ -13,6 +13,7 @@ s32 Monkey_IsNodeLooping_80035624(void) {
                (D_800B4DC8_curMonkey->nodeHistory[3] == D_800B4DC8_curMonkey->nodeHistory[5])) {
         return 1;
     }
+
     if (D_800B4DC8_curMonkey->nodeHistory[0] == D_800B4DC8_curMonkey->nodeHistory[3]) {
         if (D_800B4DC8_curMonkey->nodeHistory[1] == D_800B4DC8_curMonkey->nodeHistory[4]) {
             if (D_800B4DC8_curMonkey->nodeHistory[2] == D_800B4DC8_curMonkey->nodeHistory[5]) {
@@ -20,5 +21,6 @@ s32 Monkey_IsNodeLooping_80035624(void) {
             }
         }
     }
+
     return 0;
 }

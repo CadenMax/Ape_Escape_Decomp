@@ -22,6 +22,7 @@ void Briefing_InitSwirlMesh_8013A82C(void) {
     D_8013BA38_swirlMesh = (MeshPoint *)Mem_Smalloc_8008C17C(0x600);
     p = D_8013BA38_swirlMesh;
     base = 0;
+
     for (i = 0; i < 12; i++) {
         for (j = 0, ang = base; j < 16; j++) {
             r = (i * i * 300) / 144;
@@ -31,6 +32,7 @@ void Briefing_InitSwirlMesh_8013A82C(void) {
             ang += 0x100;
             p++;
         }
+
         base += 0x80;
     }
 }

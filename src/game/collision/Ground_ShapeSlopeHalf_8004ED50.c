@@ -21,7 +21,9 @@ s32 Ground_ShapeSlopeHalf_8004ED50(s16 shape, Box *size, Pos *pos, s32 *out) {
         pos->z < -size->sizeZ || size->sizeZ < pos->z) {
         return 0;
     }
+
     *out = 0;
+
     switch (shape) {
     case 0xB:
     case 0xC:
@@ -48,5 +50,6 @@ s32 Ground_ShapeSlopeHalf_8004ED50(s16 shape, Box *size, Pos *pos, s32 *out) {
         D_800AF3D0_groundSlopeZ = 0;
         break;
     }
+
     return 1;
 }

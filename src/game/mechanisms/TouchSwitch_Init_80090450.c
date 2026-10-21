@@ -29,6 +29,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
             e->state = 1;
             obj->flags |= 0x8000;
         }
+
         Mechanism_SwapModel_80090F34(obj->model, cur, e->unkE, e->unk10);
     } else if ((u16) (id - 0x2E) < 4U) {
         initState = e->unkA;
@@ -44,6 +45,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
             cur = e->unk12;
             e->state = 2;
         }
+
         if (e->unkE >= 0 && e->unk10 >= 0 && e->unk12 >= 0) {
             model = obj->model;
             if (model >= 0) {
@@ -51,5 +53,6 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
             }
         }
     }
+
     return 0;
 }

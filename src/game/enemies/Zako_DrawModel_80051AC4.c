@@ -36,6 +36,7 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
     if (tint == 0) {
         dst = sp->colours;
         src = obj->model->colours;
+
         for (i = 0; i < obj->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
@@ -45,6 +46,7 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
     } else {
         dst = sp->colours;
         src = obj->model->colours;
+
         for (i = 0; i < obj->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
@@ -53,6 +55,7 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
             dst[i] |= tint;
         }
     }
+
     sp->unk3C6 = 0;
     sp->clutOffset = 0;
     sp->emitFlags = 2;

@@ -41,12 +41,15 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
         if (p->pos.active == 0) {
             continue;
         }
+
         p->pos.timer--;
+
         switch (p->state) {
         case 0:
             p->vel.vx = p->vel.vx * 7 / 8;
             p->vel.vy = p->vel.vy * 3 / 4;
             p->vel.vz = p->vel.vz * 7 / 8;
+
             if (p->pos.timer == 0) {
                 p->state = 1;
                 p->pos.timer = 0x12;
@@ -57,6 +60,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             d.vy = D_800EC2A0_player.posY - p->pos.vy;
             d.vz = D_800EC2A0_player.posZ - p->pos.vz;
             VectorNormalSS(&d, &d);
+
             if (p->pos.timer == 0) {
                 p->state = 2;
                 p->pos.timer = 0xB4;
@@ -78,6 +82,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
                 Effect_Spawn_80069918(0x102, &D_801442D0_missiles[i].pos);
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
+
                 if (D_80143EF8_bossCtl.itemDropped == 0 && !(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1)) {
                     TVTower_Boss_DropItem_8013DB04(&D_801442D0_missiles[i].pos);
                     D_80143EF8_bossCtl.itemDropped = 1;
@@ -85,16 +90,20 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             }
             break;
         }
+
         if (p->pos.active != 0) {
             TVTower_AddAttackShapeNoAttack_8013D500(p, owner, 0x50, 0x200);
+
             if (p->pos.timer & 1) {
                 Effect_Spawn_80069918(5, &D_801442D0_missiles[i].pos);
             }
+
             p->pos.vx += p->vel.vx;
             p->pos.vy += p->vel.vy;
             p->pos.vz += p->vel.vz;
         }
     }
+
     for (i = 7; i >= 0; i--) {
         p = &D_801442D0_missiles[i];
         if (p->pos.active != 0) {

@@ -27,5 +27,6 @@ UnkE78C0 *Zako_AllocAttachPoint_80057160(Zako *z, s16 bone, s16 vertex) {
         D_800E7890_zakoCtl.attachCount++;
         return p;
     }
+
     return 0;
 }

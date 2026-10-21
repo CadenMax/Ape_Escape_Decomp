@@ -27,22 +27,28 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     u8 count;
 
     thrower = &D_800E6A20_zako[z->parent];
+
     if (!((z->flags.w >> 3) & 1)) {
         ZakoAI_Type4F_Init_8013EA8C(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->kbMode != 0) {
         ZakoAI_Type4F_CheckHitMount_8013EA38(z);
         z->hitFlash = 0;
         return;
     }
+
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= 0xFFEFFFFF;
         ZakoAI_Type4F_Explode_8013E994(z);
     }
+
     ZakoAI_Type4F_SpawnFuseSpark_8013E7D8(z);
     ZakoAI_Type4F_KnockBack_8013EB8C(z);
+
     switch (z->state) {
     case 2:
         if (Obj_Countdown_800558AC(z, -1) == 0) {
@@ -55,9 +61,11 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934(z, thrower);
                 count = z->countdown - 1;
                 z->countdown = count;
+
                 if (count == 0x1B) {
                     z->size = 0xA;
                 }
+
                 if (z->countdown == 0) {
                     ang = thrower->heading;
                     rem = (ang + 0x14A) % 0x1000;

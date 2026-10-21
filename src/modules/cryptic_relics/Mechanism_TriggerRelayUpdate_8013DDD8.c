@@ -35,14 +35,17 @@ s32 Mechanism_TriggerRelayUpdate_8013DDD8(Msg *e) {
         kind = obj->kind & 0xF0FF;
         obj->colFlags = e->colFlags;
         obj->kind = kind;
+
         if (e->colFlags & 0xE) {
             v = kind | 0x400;
         } else {
             v = kind | 0x500;
         }
+
         obj->kind = v;
         Mechanism_Trigger_8008FD10(e->target, e);
         e->state = 2;
     }
+
     return 0;
 }

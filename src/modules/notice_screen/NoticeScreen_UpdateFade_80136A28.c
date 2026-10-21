@@ -26,5 +26,6 @@ s32 NoticeScreen_UpdateFade_80136A28(void) {
         }
         break;
     }
+
     return 0;
 }

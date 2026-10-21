@@ -46,6 +46,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
         if (r->end < o->animFrame) {
             o->animFrame = r->start;
         }
+
         switch (o->state) {
         case 0:
             break;
@@ -56,13 +57,16 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
                 v.vz = ((RAND() >> 5) & 0x7F8) + 0x7D2;
                 SpecterLand_Room56Boss_SpawnZap_8013E4D0(&v, &o->cur);
             }
+
             if ((o->timer & 7) == 0) {
                 Effect_Spawn_80069918(0x112, &o->cur);
             }
+
             if (o->timer >= 9) {
                 for (k = 0x14; k > 0; k--) {
                     Effect_Spawn_80069918(6, &o->cur);
                 }
+
                 Effect_Spawn_80069918(0x112, &o->cur);
                 Effect_SpawnRings_800702E4(&o->cur, D_80144014_blastRing, 1, 0, &o->dir);
                 o->state = 2;
@@ -74,11 +78,13 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             if ((o->timer & 3) == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
+
             if (o->timer >= 0x1F) {
                 o->state = 3;
                 o->vel.pad = i * 0xC58 - 0x62C;
                 Sound_PlaySE_800878D0(0x2E);
             }
+
             if (o->timer < 0x14 && (o->timer & 3) == 0) {
                 v.vx = o->cur.vx + (((RAND() >> 8) - 0x80) << 1);
                 v.vy = o->cur.vy - (((RAND() >> 8) - 0x80) << 1);
@@ -93,17 +99,20 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
                 o->vel.vy = ((RAND() >> 8) - 0x80) / 2;
                 o->vel.vz = ((RAND() >> 8) - 0x80) / 2;
             }
+
             o->posX += o->vel.vx;
             o->posY += o->vel.vy;
             o->posZ += o->vel.vz;
             v.vx = o->vel.pad - o->posX;
             v.vy = -0x3300 - o->posY;
             v.vz = 0xBD2 - o->posZ;
+
             if (VectorNormalSS(&v, &v) > 0x4000) {
                 o->posX += v.vx / 128;
                 o->posY += v.vy / 128;
                 o->posZ += v.vz / 128;
             }
+
             o->vel.vx = o->vel.vx * 63 / 64;
             o->vel.vy = o->vel.vy * 63 / 64;
             o->vel.vz = o->vel.vz * 63 / 64;
@@ -119,12 +128,14 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             if (o->timer < 0x46 && ((RAND() >> 8) & 3) == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
+
             if (o->timer < 0x50 && (o->timer & 3) == 0) {
                 v.vx = o->cur.vx + (((RAND() >> 8) - 0x80) << 1);
                 v.vy = o->cur.vy - (((RAND() >> 8) - 0x80) << 1);
                 v.vz = ((RAND() >> 7) & 0x1FE) + 0xAD2;
                 SpecterLand_Room56Boss_SpawnZap_8013E4D0(&v, &o->cur);
             }
+
             if (o->timer == 0x50) {
                 SpecterLand_Room56Boss_FireBeam_8013E81C(o, 1);
                 o->state = 6;
@@ -138,6 +149,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             }
             break;
         }
+
         if ((u8)(o->state - 4) < 2) {
             v.vx = D_800EC2A0_player.posX - o->posX;
             v.vy = -0x3320 - o->posY;
@@ -147,17 +159,21 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             o->posY += v.vy / 256;
             o->posZ += v.vz / 256;
         }
+
         v.vx = o->posX - o->vel.pad;
         v.vy = o->posY + 0x3300;
         v.vz = o->posZ - 0xBD2;
+
         if (VectorNormalSS(&v, &v) > 0x15F900) {
             o->posX = o->vel.pad + (v.vx * 75 >> 8);
             o->posY = (v.vy * 75 >> 8) - 0x3300;
             o->posZ = (v.vz * 75 >> 8) + 0xBD2;
         }
+
         if (o->posY > -0x3080) {
             o->posY = -0x3080;
         }
+
         if (o->state != 6) {
             o->dir.vx = D_800EC2A0_player.posX - o->posX;
             o->dir.vy = D_800EC2A0_player.posY - o->posY;
@@ -170,6 +186,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             o->tip.vy = o->posY + o->dir.vy / 64;
             o->tip.vz = o->posZ + o->dir.vz / 64;
         }
+
         switch (o->state) {
         case 0:
         case 1:
@@ -181,14 +198,17 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
         case 2:
             c = (o->timer & 1) * 255;
             t = T_80143C50;
+
             if (o->timer < 8) {
                 t.a = o->timer * 16;
                 t.b = (8 - o->timer) * 4096 + 0x1000;
                 t.c = 0x1000;
             }
+
             SpecterLand_Room56Boss_DrawPart_8013D1FC(o, &t, ((u8)~c << 16) | c);
             break;
         }
+
         o->timer++;
     }
 }

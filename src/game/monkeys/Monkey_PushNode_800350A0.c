@@ -14,8 +14,10 @@ void Monkey_PushNode_800350A0(s16 node) {
     for (i = 5; i > 0; i--) {
         D_800B4DC8_curMonkey->nodeHistory[i] = D_800B4DC8_curMonkey->nodeHistory[i - 1];
     }
+
     D_800B4DC8_curMonkey->nodeHistory[0] = node;
     Monkey_RefreshNodeDest_800355FC();
+
     if ((Monkey_IsJumping_80033C54() == 0) || ((D_800B4DC8_curMonkey->edgeFlags & 1) == 0)) {
         act = D_800B4DC8_curMonkey->action;
         if ((act != 9) && (act != 0x1A) && (act != 0x35)) {
@@ -26,5 +28,6 @@ void Monkey_PushNode_800350A0(s16 node) {
             }
         }
     }
+
     D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[1];
 }

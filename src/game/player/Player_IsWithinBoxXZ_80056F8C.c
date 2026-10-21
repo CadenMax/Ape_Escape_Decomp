@@ -25,5 +25,6 @@ s32 Player_IsWithinBoxXZ_80056F8C(Zako *z, s32 range) {
             ret = 1;
         }
     }
+
     return ret;
 }

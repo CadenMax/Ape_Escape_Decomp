@@ -28,18 +28,23 @@ void ZakoAI_Type1E_Attack_801403FC(Zako *self) {
     p0 = (Vec3s *) self->attach0;
     frame = self->animFrame - ((AnimEntry *) self->animTable)[self->anim].start;
     p1 = (Vec3s *) self->attach1;
+
     if (D_80145D38_type1ECharged != 0) {
         ZakoAI_Type1E_Zigzag_80140398((s32) p0, 0);
         ZakoAI_Type1E_Zigzag_80140398((s32) p1, 0);
     }
+
     if ((u32) (frame - 0x30) < 0x1DU) {
         Zako_AddHitSphereNear_80058240(self, 0xFA, (p0->x + p1->x) >> 1, (p0->y + p1->y) >> 1, (p0->z + p1->z) >> 1, 1, 0x203);
+
         if (frame == 0x37) {
             Obj_PlaySE_80055424(self, 0x1A);
         }
+
         if (frame == 0x41) {
             ZakoAI_Type1E_SlamEffect_801400B4(self, D_80145D38_type1ECharged);
         }
+
         self->unkDE = TrickCastle_AddEffect_8013D54C(0, self->slot, p0, p1, self->unkDE);
     }
 }

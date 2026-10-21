@@ -14,12 +14,15 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
 
     if (mode == 0) {
         PadSetAct(padid, D_8013FC38_players.pl[port].motor, 2);
+
         for (i = 0; i < 6; i++) {
             D_8013FC38_players.pl[port].actAlign[i] = 0xFF;
         }
+
         D_8013FC38_players.pl[port].padFlags = 0;
         return 0;
     }
+
     if (!(D_8013FC38_players.pl[port].padFlags & 1)) {
         if (PadInfoMode(padid, 1, 0) != 7) {
             n = PadInfoMode(padid, 4, -1);
@@ -28,16 +31,21 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
                     if (PadSetMainMode(padid, i, 3)) {
                         D_8013FC38_players.pl[port].padFlags = 1;
                     }
+
                     return 0;
                 }
             }
+
             return -1;
         }
+
         if (PadSetMainMode(padid, PadInfoMode(padid, 3, 0), 3)) {
             D_8013FC38_players.pl[port].padFlags = 1;
         }
+
         return 0;
     }
+
     n = PadInfoAct(padid, -1, 0);
     for (i = 0; i < n; i++) {
         t = PadInfoAct(padid, i, 1);
@@ -52,8 +60,10 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
             }
         }
     }
+
     if (PadSetActAlign(padid, D_8013FC38_players.pl[port].actAlign)) {
         D_8013FC38_players.pl[port].padFlags |= 2;
     }
+
     return 0;
 }

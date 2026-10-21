@@ -25,6 +25,7 @@ void Snd_CtlPan_80130D34(u8 seq) {
     p = D_8017EBB8_sndSeqs;
     p += seq;
     g = &D_801806C0_sndCtl;
+
     if (p->sePlaying != 0) {
         for (i = 0; (u8)i < 0x18; i++) {
             e = &D_8017DB30_sndVoices[(u8)i];
@@ -39,9 +40,11 @@ void Snd_CtlPan_80130D34(u8 seq) {
                 e->panSlideLen = ((D_8017EB94_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
             }
         }
+
         p->pos += 6;
     } else {
         D_8018070C_sndChannel->pan = D_8017EB94_sndSeqData[p->pos + 2];
+
         for (i = 0; (u8)i < 0x18; i++) {
             f = &D_8017DB30_sndVoices[(u8)i];
             if (f->midiCh == (p->status & 0xF) && f->bank == p->bank &&
@@ -58,6 +61,7 @@ void Snd_CtlPan_80130D34(u8 seq) {
                 q->volR = r;
             }
         }
+
         p->pos += 3;
     }
 }

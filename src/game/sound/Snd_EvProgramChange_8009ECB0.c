@@ -15,5 +15,6 @@ void Snd_EvProgramChange_8009ECB0(u8 seq) {
         D_800B4EA0_sndChannel->bend = 0x40;
         D_800B4EA0_sndChannel->damper = 0x40;
     }
+
     p->pos = p->pos + 2;
 }

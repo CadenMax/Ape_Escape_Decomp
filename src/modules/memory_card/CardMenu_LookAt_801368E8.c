@@ -25,6 +25,7 @@ void CardMenu_LookAt_801368E8(SVECTOR *eye, SVECTOR *target) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
+
     VectorNormal(&dir, &nrm);
     x = -nrm.vx;
     z = nrm.vz;

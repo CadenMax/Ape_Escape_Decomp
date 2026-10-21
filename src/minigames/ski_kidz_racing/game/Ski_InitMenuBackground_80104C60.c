@@ -93,6 +93,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     SetDefDrawEnv(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
     D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
     D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
+
     for (i = 0; i < 2; i++) {
         t = &D_8016F268_menuBgPanelTiles[i];
         SetTile(t);
@@ -114,6 +115,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t2->h = 0x100;
         t2->r0 = 0;
         t2->b0 = 0x20;
+
         for (y = 0; y < 0x100; y += 0x20) {
             for (x = -0x34; x < 0x140; x += 0x40) {
                 SetSprt(s);
@@ -127,13 +129,16 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
                 s->v0 = 0;
                 s->clut = 0x78E3;
                 s++;
+
                 if (x + 0x40 < 0xC4) {
                     x = 0x84;
                 }
             }
         }
+
         SetDrawMode(&D_8016F240_menuBgDrawModes[i], 0, 0, GetTPage(0, 0, 0x280, 0), 0);
     }
+
     if ((D_8014040C_options & 0x4000) && !(D_801403F8_raceFlags & 0x400)) {
         theme += 2;
         r.x = 0x1A0;
@@ -146,8 +151,10 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         r.w = 0x10;
         r.h = 1;
     }
+
     MoveImage(&r, 0x230, 0x1E3);
     DrawSync(0);
+
     for (i = 0; i < 5; i++) {
         { s32 *tb = D_801383C4_menuBgColors; s32 k = i * 3; c = (ColPair *)&tb[theme * 15 + k]; }
         r0 = c->r0;
@@ -156,12 +163,14 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         dr = c->r1 - r0;
         dg = c->g1 - c->g0;
         db = c->b1 - c->b0;
+
         for (j = 0; j < 15; j++) {
             // dead block (pa/pb never read): its register pressure keeps 0x8000 in the loop
             // instead of hoisted; needed for the byte match
             { s32 pa, pb; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; pa += pb; pb += pa; }
             { s32 _k = 2; u16 v = (((r0 + dr * j / 14) & 0xF8) >> 3) | ((((g0 + dg * j / 14) & 0xF8) << _k) | 0x8000) | (((b0 + db * j / 14) & 0xF8) << 7); clut[j] = v; }
         }
+
         clut[j] = 0;
         r2.x = i * 16 + 0x180;
         r2.y = 0x1E3;

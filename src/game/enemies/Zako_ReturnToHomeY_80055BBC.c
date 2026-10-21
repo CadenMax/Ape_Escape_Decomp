@@ -14,10 +14,12 @@ s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed) {
         z->posY = z->homeY;
         return 1;
     }
+
     if (diff > 0) {
         z->velY = -speed;
     } else {
         z->velY = speed;
     }
+
     return 0;
 }

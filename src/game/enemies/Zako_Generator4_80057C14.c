@@ -12,6 +12,7 @@ void Zako_Generator4_80057C14(void)
     if (state->timer != 0) {
         state->timer--;
     }
+
     if (state->timer == 0) {
         if (Zako_SpawnType_80056BE4(D_800E6A20_zako[state->slot].type, 0, state->slot) != 0) {
             state->live++;

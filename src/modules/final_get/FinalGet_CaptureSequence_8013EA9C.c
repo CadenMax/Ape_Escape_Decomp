@@ -64,16 +64,20 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         c->atY = o->posY - 0x80;
         c->atZ = o->posZ;
     }
+
     if (D_80142320_bossCtl.captureRounds != 0) {
         c->eyeX = (c->eyeX * 7 + c->atX) / 8;
         c->eyeY = (c->eyeY * 7 + c->atY) / 8;
         c->eyeZ = (c->eyeZ * 7 + c->atZ) / 8;
     }
+
     if (D_80142320_bossCtl.captureCount < 0x32 && D_80142320_bossCtl.captureFrames % 5 == 4) {
         Pad_Vibrate_8001418C(1, 0xC8, 3);
     }
+
     if (--D_80142320_bossCtl.captureFrames == 0) {
         D_80142320_bossCtl.captureFrames = 16;
+
         if (--D_80142320_bossCtl.captureRounds == 0) {
             memset(&va, 0, 16);
             va.vx = D_800EC2A0_player.posX + (s16)D_800EC2A0_player.dir.vx / 16;
@@ -88,8 +92,10 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
             D_80142320_bossCtl.captureCount = 0;
         }
     }
+
     if (D_80142320_bossCtl.captureRounds == 0) {
         D_80142320_bossCtl.captureCount++;
+
         if (D_80142320_bossCtl.captureFrames == 0xFFD3) {
             Game_Transition_8005D130(0x1D, D_800EC410_game.room, D_800EC410_game.entrance);
         } else if (D_80142320_bossCtl.captureFrames == 0xFFD5) {

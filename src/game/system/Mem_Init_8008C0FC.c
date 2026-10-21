@@ -17,6 +17,7 @@ void Mem_Init_8008C0FC(void) {
         i -= 1;
         p--;
     } while (i >= 0);
+
     D_800BF850_smallocStart = 0;
     D_800DF858_bumpPtr = 0x80102800;
 }

@@ -43,19 +43,23 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         D_80137830_subState = 0;
         return 0;
     }
+
     if (PRESSED(0x1000)) {
         Sound_PlaySE_800878D0(0);
         D_80137834_optionRow--;
     }
+
     if (PRESSED(0x4000)) {
         Sound_PlaySE_800878D0(0);
         D_80137834_optionRow++;
     }
+
     D_80137834_optionRow = (D_80137834_optionRow + 5) % 5;
     switch (D_80137834_optionRow) {
     case 0:
         if (PRESSED(0xA000)) {
             Sound_PlaySE_800878D0(1);
+
             if (D_800E53E0_pad.actionStickMode == 0) {
                 D_800E53E0_pad.actionStickMode = 1;
             } else {
@@ -75,6 +79,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.vibration = !D_800EC410_game.vibration;
         }
+
         if (PRESSED(0x2000)) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.vibration = !D_800EC410_game.vibration;
@@ -84,6 +89,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         if (D_800E53E0_pad.samples[D_800E53E0_pad.head].b[3] >= 0x29) {
             Pad_Vibrate_8001418C(0, 1, 2);
         }
+
         if (D_800EC410_game.vibration != 0) {
             s = D_800E53E0_pad.samples[D_800E53E0_pad.head].b[1];
             if (s >= 11) {
@@ -100,6 +106,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         }
         break;
     }
+
     DebugText_SetPosThunk_8008CD40(100, 0x3C);
     DebugText_PrintfForced_8008CCDC(D_80137788_strOptionMenu);
     DebugText_SetPosThunk_8008CD40(100, 0x5A);
@@ -109,30 +116,36 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
     DebugText_SetPosThunk_8008CD40(100, 0x69);
     DebugText_PrintfForced_8008CCDC(D_801377CC_strStereoType, D_80137834_optionRow == 1 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x69);
+
     if (D_800EC410_game.stereo == 0) {
         DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
     } else {
         DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
     }
+
     DebugText_SetPosThunk_8008CD40(100, 0x78);
     DebugText_PrintfForced_8008CCDC(D_801377E4_strVibration, D_80137834_optionRow == 2 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x78);
+
     if (D_800EC410_game.vibration) {
         DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
     } else {
         DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
     }
+
     DebugText_SetPosThunk_8008CD40(100, 0x87);
     DebugText_PrintfForced_8008CCDC(D_801377F4_strVibrationTest, D_80137834_optionRow == 3 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x87);
     DebugText_SetPosThunk_8008CD40(100, 0x96);
     DebugText_PrintfForced_8008CCDC(D_80137808_strRemoteVib, D_80137834_optionRow == 4 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x96);
+
     if (D_800EC410_game.remoteVib) {
         DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
     } else {
         DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
     }
+
     Pad_DebugSticks_8005EF58();
     Pad_DebugGraph_8005ECCC();
     return 0;

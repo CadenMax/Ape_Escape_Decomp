@@ -52,38 +52,47 @@ s32 Mechanism_RandomObstaclesInit_801419AC(Ctrl *p) {
         b[i] = -1;
         a[i] = -1;
     }
+
     for (i = 0; i < p->entryCount; i++) {
         a[i] = i + 1;
         e = &D_800F4410_gameHi.mechanisms[b[i]];
         e->state = 0;
     }
+
     for (i = 0; i < p->entryCount - p->keepCount; i++) {
         r = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) % (p->entryCount - i);
         k = 0;
+
         for (j = 0; j < p->entryCount; j++) {
             if (a[j] >= 0) {
                 if (r == k) {
                     k = j;
                     break;
                 }
+
                 k++;
             }
         }
+
         b[i] = a[k];
         a[k] = -1;
     }
+
     for (i = 0; i < p->entryCount - p->keepCount; i++) {
         if (b[i] >= 0) {
             e = &D_800F4410_gameHi.mechanisms[b[i]];
             e->state = 3;
+
             if (e->obstacleObj >= 0) {
                 t = &D_800F4410_gameHi.roomObjs[e->obstacleObj];
                 t->flags |= 0x8000;
+
                 if (t->model >= 0) {
                     D_800B4E24_roomModels[t->model].areaMask = 0;
                 }
             }
         }
     }
+
     return 0;
 }

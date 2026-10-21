@@ -28,8 +28,10 @@ s32 LibGpu_cwb_8010A604(u32 *p, s32 n) {
     s32 i;
 
     *D_80116550_gpuStatus = 0x04000000;
+
     for (i = n - 1; i != -1; i--) {
         *D_8011654C_gpuData = *p++;
     }
+
     return 0;
 }

@@ -16,5 +16,6 @@ s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel) {
             z->flags.w &= ~0x10000;
         }
     }
+
     return 0;
 }

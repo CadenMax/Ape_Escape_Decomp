@@ -39,17 +39,21 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         ZakoAI_Type01_Init_8013E320(obj);
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type01_CheckRiderCaught_8013E2D8(obj);
     ZakoAI_Type01_StepSounds_8013E1C4(obj);
     ZakoAI_Type01_StepPuff_8013E010(obj);
     ZakoAI_Type01_TakeBombHit_8013DDF8(obj);
+
     if (obj->life == 0) {
         obj->status = 1;
     }
+
     switch (obj->state) {
     case 1:
         ZakoAI_Type01_Orbit_8013E284(obj);
+
         if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160_type01StopAngle) < 5) {
             obj->state = 5;
         }
@@ -58,6 +62,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         if (obj->animFrame == ((Entry *)obj->animTable)[obj->anim].start + 0x1E) {
             Obj_PlaySE_80055424(obj, 0xAF);
         }
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 3;
             obj->anim = 1;
@@ -68,6 +73,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     case 3:
         Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, 7);
         ZakoAI_Type01_AddBodyHitSphere_8013E214(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 4;
             obj->anim = 4;
@@ -79,7 +85,9 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         if (obj->unkA8 != 0) {
             obj->unkA8--;
         }
+
         Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, obj->unkA8 >> 3);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
@@ -97,6 +105,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
             }
             break;
         }
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             switch (obj->anim) {
             case 0:
@@ -110,6 +119,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
             default:
                 t = D_800AE9D0_rand1 * 5 + 1;
                 D_800AE9D0_rand1 = t;
+
                 if ((u16)((t >> 8) % 10U) < 4) {
                     obj->anim = 7;
                     obj->animFrame = ((Entry *)obj->animTable)[7].start;
@@ -122,5 +132,6 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         }
         break;
     }
+
     ZakoAI_Type01_PlaceBodyBox_8013DE98(obj);
 }

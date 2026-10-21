@@ -27,6 +27,7 @@ void Zako_StartKnockback_800522C8(Zako *z, void *dir, s32 speed, s16 arg3) {
         z->kbSlide = speed * 8;
         break;
     }
+
     Matrix_FromDirXZ_80014824(dir, &mtx);
     ApplyMatrixSV(&mtx, (SVECTOR *)&z->velX, (SVECTOR *)&z->velX);
     Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);

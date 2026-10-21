@@ -19,18 +19,22 @@ void GalaxyMonkey_RunWaveScript_8013B570(void) {
     if (D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state == 0) {
         return;
     }
+
     if (D_8013F420_playState.delay > 0) {
         D_8013F420_playState.delay--;
         return;
     }
+
     if (D_8013F420_playState.wait > 0) {
         D_8013F420_playState.wait--;
         return;
     }
+
     switch (pc->op) {
     case 1:
         v[0] = pc->b * 19;
         v[1] = pc->c * 12;
+
         if (GalaxyMonkey_SpawnEnemy_8013A7D4(pc->a, (s16 *)0x1F800000) == 0) {
             if (pc->b == 0x7F) {
                 GalaxyMonkey_SetEdgeWarning_8013C83C(3, 0x1E);
@@ -71,6 +75,7 @@ void GalaxyMonkey_RunWaveScript_8013B570(void) {
             u8 *text;
             GalaxyMonkey_SetTextPalette_80138390(2);
             text = D_8013F420_playState.text;
+
             if (D_8013F420_playState.level >= 100) {
                 text[6] = 'M';
                 text[7] = 'A';
@@ -80,11 +85,13 @@ void GalaxyMonkey_RunWaveScript_8013B570(void) {
                 text[7] = D_8013F420_playState.level / 10 % 10 + '0';
                 text[8] = D_8013F420_playState.level % 10 + '0';
             }
+
             GalaxyMonkey_ShowMessage_80138120(0x88, 0x70, text, 0x8C);
         }
         break;
     case 0:
         break;
     }
+
     D_8013F420_playState.pc = pc + 1;
 }

@@ -50,19 +50,25 @@ s32 RoomObjKind09_AreaPush_8008A590(Thing *a) {
     dy = 0;
     dx = 0;
     kind = a->kind & 0xF00;
+
     if (a->unk2A != 0) {
         dx = a->unk2A * a->unk1C;
     }
+
     if (a->unk2C != 0) {
         dy = a->unk2C * a->unk1C;
     }
+
     if (a->unk2E != 0) {
         dz = a->unk2E * a->unk1C;
     }
+
     off = 0;
+
     if (kind == 0x300 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x60) {
         off = D_800EC2A0_player.height;
     }
+
     p = &D_800EC2A0_player;
     if (p->posX >= a->x - a->sizeX && a->x + a->sizeX >= p->posX &&
         p->posZ >= a->z - a->sizeZ && a->z + a->sizeZ >= p->posZ &&
@@ -75,6 +81,7 @@ s32 RoomObjKind09_AreaPush_8008A590(Thing *a) {
             if (D_800EC410_game.room == 0x1D) {
                 func_8013FC18(dx, dz);
             }
+
             if ((p->stateFlags & 0xF0) == 0x80) {
                 p->moveX += dx / 2;
                 p->moveY += dy / 2;
@@ -84,6 +91,7 @@ s32 RoomObjKind09_AreaPush_8008A590(Thing *a) {
                 p->moveY += dy;
                 p->moveZ += dz;
             }
+
             Camera_MoveCurrent_800476B0(dx, 0, dz);
             p = &D_800EC2A0_player;
             if ((p->stateFlags & 0xF0) == 0x60) {
@@ -104,19 +112,23 @@ s32 RoomObjKind09_AreaPush_8008A590(Thing *a) {
             break;
         }
     }
+
     q = &D_800F5AE0_rcCar;
     if (q->active == 0) {
         return 0;
     }
+
     if (q->posX < a->x - a->sizeX || a->x + a->sizeX < q->posX ||
         q->posZ < a->z - a->sizeZ || a->z + a->sizeZ < q->posZ ||
         q->posY < a->y - a->sizeY || a->y < q->posY) {
         return 0;
     }
+
     if (kind != 0x300 && kind != 0x800) {
         q->posX += dx;
         q->posY += dy;
         q->posZ += dz;
     }
+
     return 0;
 }

@@ -58,6 +58,7 @@ s32 CutsceneViewer_Menu_8014607C(void) {
         if (ret != 0) {
             break;
         }
+
         DrawSync(0);
         VSync(0);
         idx = D_800EC410_game.bufIdx;
@@ -67,8 +68,10 @@ s32 CutsceneViewer_Menu_8014607C(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
+
     if (ret < 0) {
         return -1;
     }
+
     return 0;
 }

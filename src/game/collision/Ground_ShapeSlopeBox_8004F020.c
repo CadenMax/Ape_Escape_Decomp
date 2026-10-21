@@ -22,13 +22,16 @@ s32 Ground_ShapeSlopeBox_8004F020(s16 shape, Box *size, Pos *pos, s32 *out) {
         pos->z < -size->sizeZ || size->sizeZ < pos->z) {
         return 0;
     }
+
     *out = 0;
+
     if (size->sizeX < 0x41 || size->sizeZ < 0x41) {
         *out = size->sizeY;
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
         return 1;
     }
+
     switch (shape) {
     case 0x55:
         h = size->sizeY / 2;
@@ -55,5 +58,6 @@ s32 Ground_ShapeSlopeBox_8004F020(s16 shape, Box *size, Pos *pos, s32 *out) {
         D_800AF3CC_groundSlopeX = (size->sizeY << 9) / (size->sizeX * 2);
         break;
     }
+
     return 1;
 }

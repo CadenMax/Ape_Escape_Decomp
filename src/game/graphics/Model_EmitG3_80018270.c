@@ -89,29 +89,37 @@ loop:
         i0 = s->sxy[1].vx;
         x2 = s->sxy[2].vx;
         mn = x2;
+
         if (i0 < x0) {
             mx = mn;
             if (mx < x0) mx = x0;
+
             if (i0 < mn) mn = i0;
         } else {
             mx = mn;
             if (mx < i0) mx = i0;
+
             if (x0 < mn) mn = x0;
         }
+
         if (mx < 0 || mn > 0x180) goto skip;
         x0 = s->sxy[0].vy;
         i0 = s->sxy[1].vy;
         y2 = s->sxy[2].vy;
         mn = y2;
+
         if (i0 < x0) {
             mx = mn;
             if (mx < x0) mx = x0;
+
             if (i0 < mn) mn = i0;
         } else {
             mx = mn;
             if (mx < i0) mx = i0;
+
             if (x0 < mn) mn = x0;
         }
+
         if (mx < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
         i0 = (s16)s->idx[0];
@@ -122,13 +130,17 @@ loop:
         gte_ldsz3_m(&v[i2].sz);
         gte_avsz3();
         gte_stotz_m(&s->otz);
+
         if (s->opz < 0) goto skip;
+
         if (s->otz < 0x1B) goto skip;
+
         if (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100) {
         skip:
             p++;
             goto test;
         }
+
         *(u32 *)s->w0 = *(u32 *)p;
         *(u32 *)s->ci = p->cols;
         y0 = s->ci[0];
@@ -137,22 +149,28 @@ loop:
         gte_ldrgb0_m(&s->cols[y0]);
         gte_ldrgb1_m(&s->cols[c1]);
         gte_ldrgb2_m(&s->cols[c2]);
+
         if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
             s->w0[3] |= 2;
             s->w0[2] &= 0x60;
         }
+
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
+
         b = (u32)ot0;
+
         if (!(s->emitFlags & 1)) {
             b += s->otz << 2;
         }
+
         t = getaddr24(b);
         setaddr24m(b, (u32)prim << 8);
         setaddr24m(cp - 7, t);
         mn = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = mn;
+
         if (mn >= 0) {
             if (mn < 0x1001) {
                 x0 = mn;
@@ -162,11 +180,14 @@ loop:
         } else {
             x0 = 0;
         }
+
         s->otz = x0;
+
         if (s->fogScale != 0) {
             gte_lddp(x0);
             gte_dpct();
         }
+
         if (s->w0[3] & 2) {
             c0 = s->w0[2];
             cp[-4] = 7;
@@ -176,6 +197,7 @@ loop:
         } else {
             cp[-4] = 6;
         }
+
         p++;
         gte_strgb3_g3(prim);
         gte_stsxy3_g3(prim);

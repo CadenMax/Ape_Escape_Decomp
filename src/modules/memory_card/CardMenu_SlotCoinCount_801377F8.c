@@ -12,8 +12,10 @@ int CardMenu_SlotCoinCount_801377F8(unsigned char *entry, int flags)
             break;
         count++;
     }
+
     if (flags & 0x10)
         count += 5;
+
     if (flags & 0x1000)
         count += 5;
     return count;

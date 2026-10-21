@@ -39,6 +39,7 @@ void Ski_InitTextSprites_801012E8(void) {
             SetShadeTex(g, 1);
             D_80140D30_textGlyphs[i][j].clut = D_80140366_textClut;
         }
+
         for (j = 0; j < 0x40; j++) {
             s = &D_801420C8_propTextSprites[i][j];
             SetSprt(s);
@@ -46,6 +47,7 @@ void Ski_InitTextSprites_801012E8(void) {
             SetShadeTex(s, 1);
             D_801420C8_propTextSprites[i][j].clut = 0x78E4;
         }
+
         SetDrawMode(&D_8015F228_textDrawModes[i], 0, 0, D_80140344_textTpage, 0);
     }
 }

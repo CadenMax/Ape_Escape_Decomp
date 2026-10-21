@@ -13,10 +13,12 @@ s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z) {
     if ((u16)idx >= 0x18 || (sv = v = D_8013986C_seTable[idx]) < 0) {
         return -1;
     }
+
     if (!(D_8014040C_options & 2)) {
         m = (x + y) >> 1;
         y = m;
         x = m;
     }
+
     return Snd_PlaySEEx_8013497C(D_80140370_seBank, sv >> 8, v & 0xFF, x, y, z);
 }

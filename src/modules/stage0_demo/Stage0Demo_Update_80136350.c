@@ -15,9 +15,11 @@ s32 Stage0Demo_Update_80136350(s32 arg0) {
     DebugText_Printf_8008C7D0(D_801363E8_strStage0Demo, arg0);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
     DebugText_Printf_8008C7D0(D_801363FC_strPushStart);
+
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
         return -1;
     }
+
     return 0;
 }

@@ -75,6 +75,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
     s32 i;
 
     CardMenu_DrawActionList_8013FC5C(D_8013AF7A_actionCursor, D_8013B010_actionEnabled);
+
     for (i = 0; i < 4; i++) {
         if (D_800E1940_cardFile.slot[i].room < 0) {
             CardMenu_DrawEmptySlot_80140124(i);
@@ -82,9 +83,11 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
             CardMenu_DrawSlotInfo_80138DD8(0, i);
         }
     }
+
     CardMenu_DrawButtonHelp_801400A4(D_8013AF7C_choosingSlot);
     CardMenu_DrawIcon_80139484(0, 0x19, 0x7C);
     CardMenu_DrawIcon_80139484(1, 0x2D, 0x7C);
+
     if (D_8013AF7C_choosingSlot == 1) {
         CardMenu_DrawIcon_80139484(2, 0x19, 0xAA);
         CardMenu_DrawIcon_80139484(3, 0x2D, 0xAA);
@@ -92,13 +95,16 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         CardMenu_DrawIcon_80139484(4, 0x19, 0xAA);
         CardMenu_DrawIcon_80139484(5, 0x32, 0xAA);
     }
+
     ((Tpage *)D_800EC410_game.prim)->len = 1;
     ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
     OTADD();
     D_800EC410_game.prim += sizeof(Tpage);
+
     if (D_8013AF7C_choosingSlot == 1) {
         CardMenu_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
     }
+
     for (i = 0; i < 4; i++) {
         if (D_8013B238_slotInfo[i].lastStage >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
             P->len = 9;
@@ -125,6 +131,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
             D_800EC410_game.prim += sizeof(PolyFT4);
         }
     }
+
     for (i = 0; i < 15; i++) {
         P->len = 9;
         P->code = 0x2D;
@@ -149,6 +156,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         OTADD();
         D_800EC410_game.prim += sizeof(PolyFT4);
     }
+
     CardMenu_DrawMainWindow_80139A54(0);
     CardMenu_DrawBackground_80139A80();
     return 0;

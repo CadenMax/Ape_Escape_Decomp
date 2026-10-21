@@ -19,8 +19,10 @@ s32 Mechanism_CarryLinkedUpdate_80140714(Mechanism *e) {
             if (unk32 == 0x55 || unk32 == 0xBD) {
                 Sound_PlaySEAt_80087AF8(0x9C, obj);
             }
+
             Mechanism_CarryLinked_80094C4C(e->unkA, obj, &e->unkE);
         }
     }
+
     return 0;
 }

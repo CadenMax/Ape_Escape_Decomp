@@ -18,6 +18,7 @@ void Propeller_FlightParticles_8006CF50(void) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     pos[2] = D_800EC2A0_player.posZ + (D_800AE9D0_rand1 >> 8) - 0x80;
     Effect_Spawn_80069918(0x30, pos);
+
     if (!(D_800EC410_game.frame & 3)) {
         Effect_Spawn_80069918(4, pos);
     }

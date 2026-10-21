@@ -16,6 +16,7 @@ void ZakoAI_Type1B_DrawLight_8013DEFC(Zako *z, s32 lit) {
 
     flags = z->flags.w;
     pos = (Vec3s16 *)z->attach0;
+
     if ((flags >> 2) & 1) {
         z->flags.w = flags & ~0x2000;
         pos->x = z->posX;
@@ -23,6 +24,7 @@ void ZakoAI_Type1B_DrawLight_8013DEFC(Zako *z, s32 lit) {
     } else {
         z->flags.w = flags | 0x2000;
     }
+
     glowPos.x = pos->x;
     glowPos.y = pos->y + 0xDC;
     glowPos.z = pos->z;

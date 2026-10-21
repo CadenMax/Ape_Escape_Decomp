@@ -32,10 +32,12 @@ Obj *Banana_PadCreate_80101450(Obj *obj) {
     r->port0MotorTimer1 = 0;
     r->port0MotorTimer0 = 0;
     r->state0 = 0;
+
     if (r) {
         r->state1 = 0;
     } else {
         r->state1 = 0;
     }
+
     return r;
 }

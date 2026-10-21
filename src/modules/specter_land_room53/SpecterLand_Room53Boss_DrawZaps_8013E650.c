@@ -31,6 +31,7 @@ void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
     i = 15;
     e = D_80140AB8_zaps;
     span = 7;
+
     for (; i >= 0; i--, e++) {
         if (e->count != 0) {
             seed = e->seed;
@@ -55,6 +56,7 @@ void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
                     p->z += rz / 2;
                 }
             }
+
             Effect_DrawStrip_8006F430(buf, e->count, D_800B1C70_boltStripTex, 8);
             e->count = e->count - 1;
         }

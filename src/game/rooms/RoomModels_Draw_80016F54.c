@@ -75,14 +75,17 @@ void RoomModels_Draw_80016F54(void) {
     mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
     mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
     fl = *(u32 *)D_800EC410_game.roomHeader & 4;
+
     while (i >= 0) {
         // set per model so loop.c hoists its %hi first (the case 3 %hi then merges into it)
         vm = &D_800E7980_viewMatrix;
         w = *D_800B4E24_roomModels[i].model;
+
         if (!(D_800B4E24_roomModels[i].areaMask & mask)) {
             i--;
             continue;
         }
+
         switch (w & 0xFF) {
         case 4:
         case 5:
@@ -93,16 +96,19 @@ void RoomModels_Draw_80016F54(void) {
             st = &D_800F4410_gameHi;
             // the do/while(0) nest only shifts loop.c's hoisting thresholds; needed for the byte match
             do { do { cam45 = (u8 *)&D_800E7980_viewMatrix + 0x440; } while (0); } while (0);
+
             do {
                 gte_SetTransMatrix(&D_800AE920_identityMatrix);
                 sc->v.vz = 0;
                 sc->v.vy = 0;
                 sc->v.vx = 0;
+
                 if ((w & 0xFF) == four) {
                     sc->v.vy = -st->cameraEyeY;
                 } else {
                     sc->v.vy = 0;
                 }
+
                 sc->fogScale = 0;
                 RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
                 Model_DrawFlags7_8001A434(base + 0x3FFC, cam45, &D_800B4E24_roomModels[i]);
@@ -112,8 +118,10 @@ void RoomModels_Draw_80016F54(void) {
                 if (i < 0) {
                     break;
                 }
+
                 w = *D_800B4E24_roomModels[i].model;
             } while ((w & 0xFF) - 4 < 2);
+
             sc->fogScale = D_800EC084_fogScale;
             }
             break;
@@ -122,6 +130,7 @@ void RoomModels_Draw_80016F54(void) {
             do { void *camL;
 
                 *(u32 *)&sc->v.vz = *(u32 *)&D_800B4E24_roomModels[i].posZ;
+
                 if (*(u16 *)&sc->v.pad & mask) {
                     *(u32 *)&sc->v.vx = *(u32 *)&D_800B4E24_roomModels[i].posX;
                     gte_ldv0(&sc->v);
@@ -132,6 +141,7 @@ void RoomModels_Draw_80016F54(void) {
                     } else {
                         camL = D_800E7DC0_projVerts;
                     }
+
                     gte_stlvnl(&sc->p);
                     { s32 z;
                     r = (w >> 28) << 9;
@@ -143,19 +153,23 @@ void RoomModels_Draw_80016F54(void) {
                         if ((w & 0x300000) && !(w & 0x2000)) {
                             RoomModel_StepFrame_80016E88(&D_800B4E24_roomModels[i]);
                         }
+
                         if (w & 0x200000) {
                             RoomModel_ProjectMorph_800168E8(&D_800B4E24_roomModels[i], camL);
                         } else {
                             RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], camL);
                         }
+
                         RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), camL, &D_800B4E24_roomModels[i], fl | ((w >> 24) & 0xF));
                     }
                     }
                 }
+
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *D_800B4E24_roomModels[i].model;
             } while ((w & 0xFF) == 0);
             break;
@@ -164,6 +178,7 @@ void RoomModels_Draw_80016F54(void) {
             do {
 
                 *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+
                 if (*(u16 *)&sc->v.pad & mask) {
                     *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
@@ -180,22 +195,26 @@ void RoomModels_Draw_80016F54(void) {
                     } else if (d < 0 || far < z) {
                         goto next7;
                     }
+
                     if (d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 && d >= sc->p.vy * 3 && d >= -sc->p.vy * 3) {
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
+
                         RoomModel_ProjectTurned_800162B4(&(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), cam);
                         RoomModel_Draw_80017F1C(base + 0x10, cam, &(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), fl);
                     }
                 }
+
             next7:
                 off -= 32;
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
             } while ((w & 0xFF) == 0);
             }
@@ -206,6 +225,7 @@ void RoomModels_Draw_80016F54(void) {
             do {
 
                 *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+
                 if (*(u16 *)&sc->v.pad & mask) {
                     *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
@@ -219,22 +239,26 @@ void RoomModels_Draw_80016F54(void) {
                         sc->v.vz = 0;
                         sc->v.vy = 0;
                         sc->v.vx = 0;
+
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
+
                         RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
                         RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
                         gte_SetTransMatrix(&D_800E7980_viewMatrix);
                     }
                 }
+
                 off -= 32;
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
             } while ((w & 0xFF) == 1);
             }
@@ -245,6 +269,7 @@ void RoomModels_Draw_80016F54(void) {
             do {
 
                 *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+
                 if (*(u16 *)&sc->v.pad & mask) {
                     *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
@@ -259,11 +284,13 @@ void RoomModels_Draw_80016F54(void) {
                         sc->v.vz = 0;
                         sc->v.vy = 0;
                         sc->v.vx = 0;
+
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
+
                         RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
                         RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
@@ -271,11 +298,13 @@ void RoomModels_Draw_80016F54(void) {
                     }
                 }
                 }
+
                 off -= 32;
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
             } while ((w & 0xFF) == 8);
             }
@@ -286,6 +315,7 @@ void RoomModels_Draw_80016F54(void) {
             do {
 
                 *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+
                 if (*(u16 *)&sc->v.pad & mask) {
                     *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
@@ -300,14 +330,17 @@ void RoomModels_Draw_80016F54(void) {
                         sc->m.t[1] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posY;
                         sc->m.t[2] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
                         CompMatrix(&D_800E7980_viewMatrix, pv, pv);
+
                         if ((w & 0x102000) == 0x100000) {
                             RoomModel_StepFrame_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
                         }
+
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
                         } else {
                             cam = D_800E7DC0_projVerts;
                         }
+
                         RoomModel_Project_8001610C((RoomModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
                         RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         SetRotMatrix(vm);
@@ -315,11 +348,13 @@ void RoomModels_Draw_80016F54(void) {
                     }
                 }
                 }
+
                 off -= 32;
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
             } while ((w & 0xFF) == 3);
             }
@@ -340,10 +375,12 @@ void RoomModels_Draw_80016F54(void) {
                     Effect_SpawnPuff_8006D5A8(&D_800B4E24_roomModels[i].posX);
                 }
                 }
+
                 i--;
                 if (i < 0) {
                     break;
                 }
+
                 w = *D_800B4E24_roomModels[i].model;
             } while ((w & 0xFF) == 16);
             break;

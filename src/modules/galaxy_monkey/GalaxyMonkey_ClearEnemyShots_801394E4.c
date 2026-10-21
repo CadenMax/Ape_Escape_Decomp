@@ -8,6 +8,7 @@ void GalaxyMonkey_ClearEnemyShots_801394E4(void) {
     s32 i;
 
     ptr = D_8013FD24_enemyShots;
+
     for (i = 0x1F; i >= 0; i--) {
         ptr->active = 0;
         ptr++;

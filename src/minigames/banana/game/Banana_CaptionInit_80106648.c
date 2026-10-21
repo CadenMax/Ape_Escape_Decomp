@@ -83,6 +83,7 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
     o->vramY = ty;
     Banana_CaptionClearVram_801068EC(o);
     by = ty;
+
     for (i = 0; ; i++) {
         if (i >= 2) return;
         SetPolyF4(&o->bg[i]);
@@ -90,6 +91,7 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
         SetShadeTex(&o->bg[i], 0);
         setRGB0(&o->bg[i], 0, 0, 0);
         setXY4(&o->bg[i], 0, y, 320, y, 0, y + 16, 320, y + 16);
+
         for (j = 0; j < 19; j++) {
             SetPolyFT4(&o->ft[i][j]);
             SetSemiTrans(&o->ft[i][j], 0);

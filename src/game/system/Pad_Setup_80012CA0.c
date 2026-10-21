@@ -23,27 +23,33 @@ s32 Pad_Setup_80012CA0(s32 mode) {
         D_800E53E0_pad.id2 = 0;
         D_800E53E0_pad.id = 0;
         D_800E53E0_pad.actAligned = 0;
+
         if (D_800A8B38_demoPlaying == 0) {
             D_800E53E0_pad.head = 0;
             D_800E53E0_pad.held2 = 0;
             D_800E53E0_pad.held = 0;
+
             for (i = 0; i < 40; i++) {
                 D_800E53E0_pad.samples[i].w = 0;
                 D_800E53E0_pad.rightGesture[i] = 0;
             }
+
             for (i = 0; i < 6; i++) {
                 D_800E53E0_pad.actAlign[i] = 0xFF;
             }
         }
+
         q = (s32 *)D_800E53E0_pad.motor;
         q[0] = 0;
         q[1] = 0;
         q[11] = 0;
         return 0;
     }
+
     if (Pad_WaitStable_80012FA4() == -1) {
         return -1;
     }
+
     p = &D_800E53E0_pad;
     if (!(p->flags & 1)) {
         if (PadInfoMode(0, 1, 0) != 7) {
@@ -55,10 +61,12 @@ s32 Pad_Setup_80012CA0(s32 mode) {
                             return -1;
                         }
                     }
+
                     p->flags = 1;
                     goto next;
                 }
             }
+
             return -1;
         }
         while (!PadSetMainMode(0, PadInfoMode(0, 3, 0), 3)) {
@@ -66,12 +74,14 @@ s32 Pad_Setup_80012CA0(s32 mode) {
                 return -1;
             }
         }
+
         D_800E53E0_pad.flags = 1;
     }
 next:
     if (Pad_WaitStable_80012FA4() == -1) {
         return -1;
     }
+
     if (D_800E53E0_pad.actAligned == 0) {
         n = PadInfoAct(0, -1, 0);
         for (i = 0; i < n; i++) {
@@ -87,17 +97,21 @@ next:
                 }
             }
         }
+
         for (;;) {
             if (PadSetActAlign(0, D_800E53E0_pad.actAlign)) {
                 break;
             }
+
             if (Pad_WaitStable_80012FA4() == -1) {
                 return -1;
             }
         }
+
         D_800E53E0_pad.flags |= 2;
         D_800E53E0_pad.actAligned = 1;
     }
+
     Pad_WaitStable_80012FA4();
     return 0;
 }

@@ -16,7 +16,9 @@ s32 Pause_Update_80082268(void) {
             Gadget_StopSounds_8007A1E0(D_800EC392_heldGadget);
             return Pause_Run_8007FAB0();
         }
+
         return 0;
     }
+
     return 0;
 }

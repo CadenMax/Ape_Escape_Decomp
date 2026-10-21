@@ -45,9 +45,11 @@ void Monkeys_UpdateNear_80042B88(void) {
                 DebugText_SetPos_8008C4A0(D_800B4DC8_curMonkey->screenX, D_800B4DC8_curMonkey->screenY);
                 DebugText_PrintfForced_8008CCDC(D_800A4C9C_strFmtD, D_800B4DC8_curMonkey->id);
             }
+
             if ((D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->nearSlot) % 3 == 0) {
                 Monkey_SelectLOD_8003A35C();
             }
+
             m = D_800B4DC8_curMonkey;
             if (m->action == 0x1E || m->action == 0x20) {
                 D_800F4BF0_boneAngles[0].vx = 0;
@@ -62,11 +64,13 @@ void Monkeys_UpdateNear_80042B88(void) {
             } else {
                 Anim_SampleTable_80014E54();
             }
+
             if ((u16)D_800B4DC8_curMonkey->shadowSize != 0) {
                 Shadow_Draw_8001F624(&D_800B4DC8_curMonkey->posX,
                               Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ),
                               (u16)D_800B4DC8_curMonkey->shadowSize, *(s32 *)0x1F8003FC);
             }
+
             Monkey_Draw_80039EF4();
         }
     }

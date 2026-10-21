@@ -15,6 +15,7 @@ extern void EventCam_Start_8004D3BC(s32);
 extern void Game_Transition_8005D130(s32,s32,s32);
 s32 Mechanism_BossRoomUpdate_801437E8(Actor* actor) {
     if (D_800EC410_game.gameMode == 0x13) return 0;
+
     switch (actor->state) {
     case 0:
         if (D_800EC2CC_playerPosZ <= 0x40) return 0;
@@ -41,19 +42,23 @@ s32 Mechanism_BossRoomUpdate_801437E8(Actor* actor) {
                 entry->state=5;
                 Sound_PlaySE_800878D0(0xB3);
             }
+
             EventCam_Start_8004D3BC(0);
             actor->timer=0;
             D_800EC410_game.freezeFlags=7;
             break;
         }
+
         if (D_800EC2A0_player.posZ < 0) {
             D_800EC2A0_player.posZ=0;
             D_800EC2A0_player.moveZ=0;
         }
+
         return 0;
     case 4:
         actor->timer++;
         D_800EC410_game.freezeFlags=7;
+
         if (actor->timer > actor->limit) {
             actor->state=5;
             Game_Transition_8005D130(0x12,D_800EC410_game.room,D_800EC410_game.entrance);
@@ -61,5 +66,6 @@ s32 Mechanism_BossRoomUpdate_801437E8(Actor* actor) {
         break;
     case 5: break;
     }
+
     return 0;
 }

@@ -13,6 +13,7 @@ s32 Monkey_NodeLink_8003388C(s16 node, s16 nth) {
     if (nth < 0) {
         return -1;
     }
+
     found = -1;
     i = 0;
     n = D_800B4DC0_monkeyNodes[node].linkCount;
@@ -23,15 +24,19 @@ s32 Monkey_NodeLink_8003388C(s16 node, s16 nth) {
             if (*p & 0x4000) {
                 found++;
             }
+
             if (found == nth) {
                 break;
             }
+
             i++;
             p++;
         } while (i < cnt);
     }
+
     if (found == nth) {
         return D_800B4DC0_monkeyNodes[node].links[i] & 0x3FFF;
     }
+
     return -1;
 }

@@ -25,5 +25,6 @@ void Snd_PlaySeq_800A2BAC(s16 seq) {
             }
         }
     }
+
     p->stopped = 0;
 }

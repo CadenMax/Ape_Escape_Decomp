@@ -46,6 +46,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
         if (owner != 0) {
             node->owner->collNode = node->id;
         }
+
         D_800B21B0_rcCarEngineSe.handle = Sound_PlayLooped_800879B8(1, 0x16);
         D_800B21B0_rcCarEngineSe.playing = 1;
     }
@@ -68,5 +69,6 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
         node->next = 0;
         node->prev = last;
     }
+
     return 0;
 }

@@ -30,30 +30,39 @@ s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
     result = 0;
     count = D_800B4DF0_areaBoxes.count;
     p = D_800B4DF0_areaBoxes.items;
+
     for (i = 0; i < count; i++) {
         dx = p->x - x;
         dy = p->y - y;
         dz = p->z - z;
+
         if (dx < 0) {
             dx = -dx;
         }
+
         if (dy < 0) {
             // dy takes -dx here (in the original code, byte-identical)
             dy = -dx;
         }
+
         if (dz < 0) {
             dz = -dz;
         }
+
         if (dx < p->sx && dy < p->sy && dz < p->sz) {
             result |= p->flags;
         }
+
         p++;
     }
+
     if (result == 0) {
         result = 0xFFFF;
+
         if (arg3 == 0) {
             result = 0x8000;
         }
     }
+
     return result;
 }

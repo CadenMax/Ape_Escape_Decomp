@@ -23,12 +23,14 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
     if (D_800EC410_game.frame % 5 == 0 || (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, ((t >> 8) & 3) == 0)) {
         Obj_PlaySE_80055424(obj, 0x5B);
     }
+
     if (!(obj->flags.w & 1) && D_800EC410_game.frame % 3 == 0) {
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;
         v.vz = D_800EC2A0_player.posZ;
         ZakoAI_Type52_SpawnBolt_8013F984(pos, &v);
     }
+
     for (i = 8; i > 0; i--) {
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
@@ -48,6 +50,7 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
         v.vz = pos->vz + ((v.vz * scale) >> 12);
         ZakoAI_Type52_SpawnBolt_8013F984(pos, &v);
     }
+
     if (!(obj->flags.w & 1)) {
         if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
             obj->flags.w |= 1;

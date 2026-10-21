@@ -23,5 +23,6 @@ void Effect_ClearGlows_8006EDAC(void) {
         i -= 1;
         p -= 1;
     } while (i >= 0);
+
     D_800B1C54_glowNext = 0;
 }

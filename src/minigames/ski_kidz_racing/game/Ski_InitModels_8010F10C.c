@@ -36,16 +36,19 @@ void Ski_InitModels_8010F10C(void) {
         D_80173A88_modelBoneOrigins[i][2] = D_8016F7B0_modelBones[i][0].y << 10;
         D_80173A88_modelBoneOrigins[i][3] = D_8016F7B0_modelBones[i][0].z << 10;
         p = D_80138658_modelBoneLists;
+
         for (j = 0; j < 8; j++) {
             cnt = *p++;
             while (cnt > 0) {
                 v = *p++;
                 k = v & 0x7FFF;
+
                 if (v & 0x8000) {
                     // do/while (0): extra loop depth reorders register allocation and code placement here; needed for the byte match
                     do {
                         D_80173A88_modelBoneOrigins[i][k * 4 + 1] = D_8016F7B0_modelBones[i][k].x << 10;
                     } while (0);
+
                     D_80173A88_modelBoneOrigins[i][k * 4 + 2] = D_8016F7B0_modelBones[i][k].y << 10;
                     D_80173A88_modelBoneOrigins[i][k * 4 + 3] = D_8016F7B0_modelBones[i][k].z << 10;
                 } else {
@@ -53,6 +56,7 @@ void Ski_InitModels_8010F10C(void) {
                     D_80173A88_modelBoneOrigins[i][k * 4 + 2] = (D_8016F7B0_modelBones[i][k].y - D_8016F7B0_modelBones[i][j].y) << 10;
                     D_80173A88_modelBoneOrigins[i][k * 4 + 3] = (D_8016F7B0_modelBones[i][k].z - D_8016F7B0_modelBones[i][j].z) << 10;
                 }
+
                 cnt--;
             }
         }

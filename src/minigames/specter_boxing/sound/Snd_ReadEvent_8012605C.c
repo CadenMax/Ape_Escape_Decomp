@@ -18,6 +18,7 @@ s32 Snd_ReadEvent_8012605C(u8 seq) {
         p->pos = p->pos - 1;
         p->status = p->runStatus;
     }
+
     p->data1 = D_8016F3D4_sndSeqData[p->pos + 1];
     p->data2 = D_8016F3D4_sndSeqData[p->pos + 2];
     p->data3 = D_8016F3D4_sndSeqData[p->pos + 3];

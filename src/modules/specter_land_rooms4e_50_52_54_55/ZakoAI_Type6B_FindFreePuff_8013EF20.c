@@ -11,5 +11,6 @@ s32 ZakoAI_Type6B_FindFreePuff_8013EF20(void) {
             return i;
         }
     }
+
     return -1;
 }

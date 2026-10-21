@@ -44,6 +44,7 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     d[1] = D_800B2194_collisionPos[1] - cyl->y;
     d[2] = D_800B2194_collisionPos[2] - cyl->z;
     Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r0);
+
     if (type == 0x53) {
         d[0] = D_800B2194_collisionPos[0] - cyl->x;
         d[1] = D_800B2194_collisionPos[1] - shape->height - cyl->y;
@@ -56,10 +57,12 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
         if (cyl->sizeZ - 0xC0 < a || cyl->sizeZ - 0xC0 < b) {
             goto copy;
         }
+
         r = SquareRoot0((cyl->sizeZ - 0x100) * (cyl->sizeZ - 0x100) - shape->height * shape->height) - 0x40;
         if (*r0 == *r1 && cyl->z - r < D_800B2194_collisionPos[2] && D_800B2194_collisionPos[2] < cyl->z + r) {
             return 0;
         }
+
         if (D_800B2194_collisionPos[2] < cyl->z - r) {
             push[2] = (cyl->z - r) - D_800B2194_collisionPos[2];
         } else if (cyl->z + r < D_800B2194_collisionPos[2]) {
@@ -77,10 +80,12 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
         if (cyl->sizeX - 0xC0 < a || cyl->sizeX - 0xC0 < b) {
             goto copy;
         }
+
         r = SquareRoot0((cyl->sizeX - 0x100) * (cyl->sizeX - 0x100) - shape->height * shape->height) - 0x40;
         if (*r0 == *r1 && cyl->x - r < D_800B2194_collisionPos[0] && D_800B2194_collisionPos[0] < cyl->x + r) {
             return 0;
         }
+
         if (D_800B2194_collisionPos[0] < cyl->x - r) {
             push[0] = (cyl->x - r) - D_800B2194_collisionPos[0];
         } else if (cyl->x + r < D_800B2194_collisionPos[0]) {
@@ -89,6 +94,7 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
     } else {
         goto copy;
     }
+
     if (*r0 < 0) {
         if (*r1 > 0) {
             // do/while(0): its loop weighting tips the register allocation (shape/push/r0 get s8/s7/s4); needed for the byte match
@@ -99,15 +105,18 @@ s32 Collision_ShapeLyingTube_80075AA0(StructA *cyl, StructC *shape, s32 *push) {
             } while (0);
         }
     }
+
     return 1;
 copy:
     for (i = 0; i < 6; i++) {
         buf[i] = ((s16 *)cyl)[i];
     }
+
     if (type == 0x53) {
         buf[5] += 0x100;
     } else if (type == 0x54) {
         buf[3] += 0x100;
     }
+
     return Collision_ShapeLyingCylinder_80075690(buf, shape, push);
 }

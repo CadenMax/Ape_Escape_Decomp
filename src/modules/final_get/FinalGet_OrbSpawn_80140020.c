@@ -14,6 +14,7 @@ s32 FinalGet_OrbSpawn_80140020(void) {
     i = 3;
     orb = D_80142940_orbs;
     flag = 1;
+
     for (; i >= 0; i--, orb++) {
         if (orb->state == 0) {
             orb->state = flag;
@@ -29,5 +30,6 @@ s32 FinalGet_OrbSpawn_80140020(void) {
             return 0;
         }
     }
+
     return 1;
 }

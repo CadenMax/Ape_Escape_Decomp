@@ -28,5 +28,6 @@ Unk800BF430 *Sound_AllocLoopSlot_800882A8(void) {
             return &D_800BF430_soundLoops[i];
         }
     }
+
     return 0;
 }

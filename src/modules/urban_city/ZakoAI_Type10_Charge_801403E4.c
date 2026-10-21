@@ -29,9 +29,11 @@ void ZakoAI_Type10_Charge_801403E4(Zako *z) {
         ZakoAI_Type10_StartReturn_80140228(z);
         return;
     }
+
     if (z->flags.h[1] & 1) {
         Zako_StepSpeedRamp_80056DE4(z, 0x53, 0x37, 0);
     }
+
     if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, (s16)z->unkA8 >> 3) != 0) {
         ZakoAI_Type10_StartReturn_80140228(z);
     } else {
@@ -44,6 +46,7 @@ void ZakoAI_Type10_Charge_801403E4(Zako *z) {
         Obj_ApplyVelocity_80055510(z);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, (s16)(z->radius + 0x32), (s16)z->posX, (s16)(z->posY - 0x1E), (s16)z->posZ, 0x401, 0x103);
     }
+
     if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
         ZakoAI_Type10_StartReturn_80140228(z);
     }

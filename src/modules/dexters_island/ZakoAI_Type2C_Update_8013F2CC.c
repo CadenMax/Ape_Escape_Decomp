@@ -13,9 +13,11 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         ZakoAI_Type2C_Init_8013F1D0(a);
         a->flags.w|=8;
     }
+
     switch(a->state) {
     case 1:
         Zako_TurnToPlayer_8005698C(a);
+
         if(!ZakoAI_Type2C_CheckSpikeHit_8013EE1C(a) && !Obj_Countdown_800558AC(a,-1) && Player_WithinXZ_80057114(a->homeX,a->homeZ,0x400)) a->state=2;
         break;
     case 2:
@@ -25,8 +27,10 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
             a->anim=1;
             a->animFrame=((Anim *)a->animTable)[1].start;
         }
+
         if(!ZakoAI_Type2C_CheckSpikeHit_8013EE1C(a)) {
             if(a->animFrame==((Anim *)a->animTable)[a->anim].start+16) Obj_PlaySE_80055424(a,0x1A);
+
             if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
                 a->state=1;
                 a->anim=0;
@@ -86,6 +90,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         break;
     case 8:
         a->hitFlash=1;
+
         if((u32)a->animFrame>=(u32)((Anim *)a->animTable)[a->anim].end) {
             Zako_SetTypeModel_80052058(a,0xA6);
             a->state=9;
@@ -96,7 +101,9 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         break;
     case 9:
         Zako_ClampAnimFrame_800570F4(a,((Anim *)a->animTable)[a->anim].end);
+
         if(a->countdown>20) ZakoAI_Type2C_SpawnBodyEffects_8013EB6C(a);
+
         if(!Obj_Countdown_800558AC(a,-1)) {
             a->state=10;
             a->velY=0;
@@ -112,6 +119,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         }
         break;
     }
+
     ZakoAI_Type2C_UpdateBody_8013ECF8(a);
     ZakoAI_Type2C_RemoveBodyOnDeath_8013F138(a);
 }

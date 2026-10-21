@@ -77,9 +77,11 @@ void RCCar_Update_80099588(void) {
     if (D_800F5AE0_rcCar.active == 0) {
         return;
     }
+
     if (D_800F5AE0_rcCar.moveY < -0xE) {
         D_800F5AE0_rcCar.moveY = -0xE;
     }
+
     D_800F5AE0_rcCar.moveY += 7;
 
     if (D_800F5AE0_rcCar.spawnTimer > 0) {
@@ -96,6 +98,7 @@ void RCCar_Update_80099588(void) {
         D_800F5AE0_rcCar.yAxis.vx = -(s16)scr->slopeX;
         D_800F5AE0_rcCar.yAxis.vz = -(s16)scr->slopeZ;
         VectorNormalSS(&D_800F5AE0_rcCar.yAxis, &D_800F5AE0_rcCar.yAxis);
+
         if (scr->colFlags & 1) {
             idx = (scr->colFlags >> 1) & 7;
             if (idx < 4) {
@@ -121,14 +124,18 @@ void RCCar_Update_80099588(void) {
                 if (D_800E53E0_pad.rightMag != 0) {
                     Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F5B40_rcCarDir, 0x155);
                 }
+
                 vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
                 vz = D_800F5AE0_rcCar.dir.vz * D_800E53E0_pad.rightMag / 12288;
             }
+
             dx = (s16)((Scratch99588 *)0x1F8003F0)->slopeX;
             dz = (s16)((Scratch99588 *)0x1F8003F0)->slopeZ;
+
             if (dx < -0x200 || dx > 0x200) {
                 vx = D_800F5B10_rcCarMoveX + 0xE00 / dx;
             }
+
             if (dz < -0x200 || dz > 0x200) {
                 vz = D_800F5B18_rcCarMoveZ + 0xE00 / dz;
             }
@@ -161,11 +168,13 @@ void RCCar_Update_80099588(void) {
         pos.x = D_800F5AE0_rcCar.posX;
         pos.y = D_800F5AE0_rcCar.posY;
         pos.z = D_800F5AE0_rcCar.posZ;
+
         if ((D_800F5AE0_rcCar.prevArea >> 12) != (D_800F5AE0_rcCar.area >> 12)) {
             Effect_Spawn_80069918(0x100, &pos);
             Sound_PlaySE_800878D0(0x72);
             D_800F5AE0_rcCar.areaTimer = 0;
         }
+
         D_800F5AE0_rcCar.areaTimer++;
         if ((s16)D_800F5AE0_rcCar.areaTimer >= 0x1F) {
             Effect_Spawn_80069918(0x102, &pos);
@@ -200,6 +209,7 @@ void RCCar_Update_80099588(void) {
 
     D_800F5AE0_rcCar.moveX = nx;
     D_800F5AE0_rcCar.moveZ = nz;
+
     if (((nx != vx) | (nz != vz)) != 0 && (D_800EC410_game.frame & 1) == 0) {
         memset(&tmp, 0, 8);
         tmp.x = D_800F5AE0_rcCar.posX;

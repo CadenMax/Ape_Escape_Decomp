@@ -57,12 +57,16 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         ZakoAI_Type3C_Init_8013E930(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->kbMode != 0) {
         return;
     }
+
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~0x100000;
+
         if (z->life == 0) {
             z->state = 6;
             z->anim = 14;
@@ -70,6 +74,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             Obj_PlaySE_80055424(z, 0x3B);
         }
     }
+
     switch (z->state) {
     case 1:
         if (D_800EC410_game.room == 0x32 && D_800EC410_game.mechanisms[6].unk14 != 0) {
@@ -82,6 +87,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         break;
     case 2:
         ZakoAI_Type3C_FrameSE_8013E654(z, 0x20, -1);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 10;
             z->anim = 0;
@@ -92,6 +98,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         if (Zako_FollowPath_800585F0(z, ZakoAI_Type3C_MoveSpeed_8013E308(z), 0, 1) != 0) {
             z->state = 3;
         }
+
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         break;
@@ -103,16 +110,19 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         } else {
             ZakoAI_Type3C_Approach_8013E814(z);
         }
+
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
         break;
     case 4:
         ZakoAI_Type3C_Attack_8013E6A4(z);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type3C_EndAttack_8013E7A8(z);
         }
         break;
     case 12:
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 1);
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             switch (z->anim) {
             case 12:
@@ -135,8 +145,10 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
                 z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x1F4, z->posX, z->posY, z->posZ, 0, 0x100);
             }
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             Zako_EnableCollision_80051DEC(z);
+
             if (z->anim == 8) {
                 z->anim = 9;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
@@ -171,6 +183,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
                 vel.z = 0;
                 TrickCastle_AddEffect_8013D54C(1, z->slot, &pos, &vel, 0);
             }
+
             if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
                 z->anim = 5;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
@@ -181,6 +194,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         break;
     case 13:
         ZakoAI_Type3C_UpdatePieces_8013DF2C(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type3C_SignalDefeat_8013E134(z);
             Zako_Kill_80051EB8(z, 1);
@@ -188,10 +202,12 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         break;
     case 7:
         ZakoAI_Type3C_ResumeIfPlayerNear_8013E8EC(z);
+
         if (Zako_FollowPath_800585F0(z, ZakoAI_Type3C_MoveSpeed_8013E308(z), 0, 1) != 0) {
             z->state = 8;
             Obj_TurnToward_8005687C(z, ((Point *)z->path)[1].x - z->posX, ((Point *)z->path)[1].z - z->posZ, 0, z->turnSpeed);
         }
+
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
@@ -199,6 +215,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
     case 8:
         ZakoAI_Type3C_ResumeIfPlayerNear_8013E8EC(z);
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
+
         if (z->turnLeft == 0) {
             z->state = 9;
             z->anim = 4;

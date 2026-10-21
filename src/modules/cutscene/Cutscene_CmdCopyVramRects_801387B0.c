@@ -34,12 +34,14 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, Arg *args) {
         f = D_800EC410_game.bufIdx;
         D_8013C5B0_copyVramOt = (u8 *)&D_800EC410_game.db[f].ot[0xFFF];
     }
+
     if (args->frame.w != 0) {
         SetDrawMove(prim, &args->frame, 0x370, 0x40);
         addp(D_8013C5B0_copyVramOt, prim);
         D_8013C5B0_copyVramOt = prim;
         prim += 0x18;
     }
+
     ofs = args->frame.x - 0x370;
     r.x = args->r0.x - ofs;
     ofs = args->frame.y - 0x40;

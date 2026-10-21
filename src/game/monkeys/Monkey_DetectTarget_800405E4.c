@@ -25,22 +25,28 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
         D_800B4DC8_curMonkey->flags.w |= 0x10000000;
         return 1;
     }
+
     k = 1;
+
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         k = D_800B4DB8_monkeyTarget->stateFlags & 0xF;
     }
+
     if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] > D_800B4DC8_curMonkey->targetDist) {
         if (D_800B4DC8_curMonkey->action == 3 || D_800B4DC8_curMonkey->action == 8) {
             D_800B4DC8_curMonkey->flags.w |= 0x20000000;
             D_800B4DC8_curMonkey->flags.w |= 0x10000000;
             return 1;
         }
+
         if (k == 7) {
             D_800B4DC8_curMonkey->flags.w |= 0x10000000;
         return 1;
         }
+
         angle = D_800B4DC8_curMonkey->targetAngle;
         flag = 0;
+
         switch (sector) {
         case 0:
         default:
@@ -61,16 +67,19 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
             ok = angle >= 0x9C8 && angle < 0xE39;
             break;
         }
+
         if (ok) {
             v = Monkey_LineOfSight_80040214(flag) & 1;
             D_800B4DC8_curMonkey->flags.w = (D_800B4DC8_curMonkey->flags.w & ~0x20000000) | (v << 29);
             D_800B4DC8_curMonkey->flags.w = (D_800B4DC8_curMonkey->flags.w & ~0x10000000) | (v << 28);
             return v;
         }
+
         D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
         D_800B4DC8_curMonkey->flags.w &= ~0x10000000;
         return 0;
     }
+
     D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x10000000;
     return 0;

@@ -19,12 +19,15 @@ void SpecterLand_Room46Boss_PushSpike_8013F0E0(void) {
         D_80141880_bossCtl.pushTime--;
         D_800EC2A0_player.moveX = x;
         D_800EC2A0_player.moveZ = y;
+
         if (D_800EC2A0_player.posZ >= -0xC3F) {
             D_800EC2A0_player.posZ = -0xC40;
         }
+
         if (D_800EC2A0_player.posZ < -0x1FA4) {
             D_800EC2A0_player.posZ = -0x1FB8;
         }
+
         D_80141880_bossCtl.pushX = (x * 7) / 8;
         D_80141880_bossCtl.pushZ = (y * 7) / 8;
         Effect_SpawnFrom_8006974C(0xCE, &D_800B4E48_playerBodyPoint, D_80141640_effectScripts, 0);

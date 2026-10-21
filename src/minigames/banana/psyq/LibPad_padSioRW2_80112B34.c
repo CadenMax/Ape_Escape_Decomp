@@ -43,6 +43,7 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
     }
     while (!(D_80118C64_sioRegs->stat & 2)) {
     }
+
     setRC2wait(400);
     in = D_80118C64_sioRegs->data & 0xFF;
     if (p->rxCount != 0 || (in >> 4) != 8) {
@@ -50,6 +51,7 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
     } else {
         D_80118C64_sioRegs->baud = 0x22;
     }
+
     if (!(*D_80118C60_intrStat & 0x80)) {
         do {
             u32 t = *(volatile u16 *)0x1F801120;
@@ -60,27 +62,34 @@ s32 LibPad_padSioRW2_80112B34(Pad *p, s32 out) {
                     t += 0x10000;
                 }
             }
+
             if (*(volatile u16 *)0x1F801124 & 0x200) {
                 if (t - D_8011CD80_sioTimerStart >= D_8011CD84_sioTimeout) {
                     return -2;
                 }
             }
+
             if ((t - D_8011CD80_sioTimerStart) >> 3 >= D_8011CD84_sioTimeout) {
                 return -2;
             }
         } while (!(*D_80118C60_intrStat & 0x80));
     }
+
     if (p->curId != 8 && D_80118C44_padSioState == 2) {
         setRC2wait(0x3C);
+
         while (!chkRC2wait()) {
         }
     }
+
     D_80118C64_sioRegs->data = out;
     p->txCount++;
+
     if (*(volatile u8 *)&p->rxCount != 0xFF) {
 
         p->rxRaw[p->rxCount] = in;
     }
+
     p->rxCount++;
     return in;
 }

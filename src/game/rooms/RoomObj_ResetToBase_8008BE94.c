@@ -34,6 +34,7 @@ s32 RoomObj_ResetToBase_8008BE94(Arg0 *obj) {
         D_800B4E24_roomModels[obj->model].posZ = obj->z;
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
+
     obj->unk32 = 0;
     obj->phase = 0;
     return 0;

@@ -24,5 +24,6 @@ s32 Banana_GameCueStep_80105CDC(Obj *o) {
                       o->pattern[o->stepIndex].r0, o->pattern[o->stepIndex].g0, o->pattern[o->stepIndex].b0,
                       o->pattern[o->stepIndex].r1, o->pattern[o->stepIndex].g1, o->pattern[o->stepIndex].b1);
     }
+
     return o->pattern[o->stepIndex].len * 24;
 }

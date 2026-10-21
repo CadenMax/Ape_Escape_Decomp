@@ -78,5 +78,6 @@ void ZakoAI_Type71_ScatterDebris_8013F78C(Obj *obj) {
         p->life = 0x3C;
         p->owner = obj->slot;
     }
+
     Zako_AddFrameHook_800575A8(ZakoAI_Type71_UpdateDebris_8013FAB8);
 }

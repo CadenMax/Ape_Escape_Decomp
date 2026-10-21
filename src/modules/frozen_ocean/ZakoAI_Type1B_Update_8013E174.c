@@ -19,6 +19,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
     s32 state;
 
     host = &D_800E6A20_zako[z->parent];
+
     if (!((z->flags.w >> 3) & 1)) {
         z->shadowSize = 0;
         z->turnSpeed = 0x1000;
@@ -29,16 +30,19 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
         z->animFrame = z->animTable[0];
         z->flags.w |= 8;
     }
+
     if ((u16)host->status == 1) {
         Zako_Kill_80051EB8(z, 0);
         return;
     }
+
     ZakoAI_Type1B_RideHost_8013DED0(z);
     state = z->state;
     switch (state) {
     case 1:
         Obj_TurnToward_8005687C(z, host->dir.vx, host->dir.vz, 0, z->turnSpeed);
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 0);
+
         if (host->state == 4) {
             z->state = 2;
             z->anim = 1;
@@ -49,6 +53,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
         break;
     case 2:
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
+
         if (host->state != 4) {
             z->state = 3;
             z->anim = state;
@@ -60,6 +65,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
         Zako_TurnToPlayer_8005698C(z);
         ZakoAI_Type1B_Shoot_8013DF80(z);
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 1;
             z->anim = 0;

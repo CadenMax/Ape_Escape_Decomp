@@ -36,6 +36,7 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
     D_800E7860_zakoGen.live = D_800E7860_zakoGen.live + 1;
     z->anim = 0;
     z->animFrame = *z->animTable;
+
     if (z->pathLen != 0) {
         p = (Pair *)z->path;
         ang = Math_AngleXZ_80046360(p->x1 - p->x0, p->y1 - p->y0);
@@ -44,5 +45,6 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
         z->dir.vz = rsin(z->heading);
         z->dir.vy = 0;
     }
+
     Zako_DisableCollision_80051E54(z);
 }

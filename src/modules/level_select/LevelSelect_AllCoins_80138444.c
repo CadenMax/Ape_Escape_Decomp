@@ -30,6 +30,7 @@ s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
 
     id = Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[(level * 2) + (era * 9) + 1]]);
     Stage_GetInfo_80097DEC(id, (Pad *)0x1F800000);
+
     switch (id) {
     case 7:
         return Save_RaceFlags_80096590(0x13) & 0x10;

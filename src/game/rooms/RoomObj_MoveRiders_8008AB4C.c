@@ -48,22 +48,27 @@ s32 RoomObj_MoveRiders_8008AB4C(Struct8008A9FC *obj, Vec3s16 *delta, s16 id) {
     if (abs(x) > 0x200) {
         return 0;
     }
+
     if (abs(delta->vy) > 0x400) {
         return 0;
     }
+
     if (abs(delta->vz) > 0x200) {
         return 0;
     }
+
     if (D_800EC2A0_player.floorObj == id) {
         D_800EC2A0_player.posX += x;
         D_800EC2A0_player.posY += delta->vy;
         D_800EC2A0_player.posZ += delta->vz;
         Camera_MoveCurrent_800476B0(delta->vx, delta->vy, delta->vz);
     }
+
     if (D_800F5AE0_rcCar.floorObj == id) {
         D_800F5AE0_rcCar.posX += delta->vx;
         D_800F5AE0_rcCar.posY += delta->vy;
         D_800F5AE0_rcCar.posZ += delta->vz;
     }
+
     return 0;
 }

@@ -97,9 +97,11 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         if (e->state == 1) {
             return;
         }
+
         if (MessageWindow_IsOpen_8008E01C() != 0) {
             return;
         }
+
         g = (StructBBD10 *)((u8 *)D_800BBDF4_messageEntries - 0xE4);
         MessageWindow_Open_8008DFCC();
         e->state = 1;
@@ -128,9 +130,11 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         if (e->state != 0) {
             return;
         }
+
         if (e->dropCooldown > 0) {
             return;
         }
+
         e->state = 1;
         e->timer = 0x3A;
         e->dropCooldown = 0x5A;
@@ -144,5 +148,6 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     default:
         return;
     }
+
     Sound_PlaySE_800878D0(0xF);
 }

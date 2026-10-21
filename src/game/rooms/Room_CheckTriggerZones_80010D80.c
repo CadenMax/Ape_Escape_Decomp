@@ -33,14 +33,18 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
     if (D_800EC410_game.triggerZones == 0) {
         return -1;
     }
+
     if (D_800EC410_game.gameMode == 0x24) {
         return -1;
     }
+
     zones = D_800EC410_game.triggerZones;
     // dead store (the loop sets z first); it changes the register allocation; needed for the byte match
     z = zones;
+
     for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
         z = zones + i;
+
         if (mode == 0) {
             if (z->type == 2 && D_800EC410_game.gameMode == 0x11) {
                 if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
@@ -54,6 +58,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
                 zz = z->z;
                 d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
             }
+
             if (d < z->r) {
                 return (z->room << 8) | z->entrance;
             }
@@ -73,8 +78,10 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
                 Game_Transition_8005D130(0x1B, D_800EC410_game.room, D_800EC410_game.entrance);
                 return -1;
             }
+
             return (z->room << 8) | z->entrance;
         }
     }
+
     return -1;
 }

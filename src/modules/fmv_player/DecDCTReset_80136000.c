@@ -5,5 +5,6 @@ void DecDCTReset_80136000(s32 mode) {
     if (mode == 0) {
         ResetCallback();
     }
+
     func_801362B4(mode);
 }

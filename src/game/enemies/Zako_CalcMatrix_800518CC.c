@@ -39,10 +39,12 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
             if (sz == 0) {
                 sz = z->size;
             }
+
             scale.vz = (sz << 12) / 10;
             scale.vy = scale.vz;
             scale.vx = scale.vz;
         }
+
         ScaleMatrix((MATRIX *)z->boneMats, &scale);
     }
 

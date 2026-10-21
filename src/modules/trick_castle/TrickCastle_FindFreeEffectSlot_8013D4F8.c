@@ -15,6 +15,7 @@ s32 TrickCastle_FindFreeEffectSlot_8013D4F8(void) {
     Unk8013D4F8 *p;
 
     i = 0;
+
     if (D_80144F30_effectSlotCount > 0) {
         n = D_80144F30_effectSlotCount;
         p = D_80144F34_effectSlots;
@@ -22,9 +23,11 @@ s32 TrickCastle_FindFreeEffectSlot_8013D4F8(void) {
             if (p->timer == 0) {
                 return i;
             }
+
             i++;
             p++;
         } while (i < n);
     }
+
     return -1;
 }

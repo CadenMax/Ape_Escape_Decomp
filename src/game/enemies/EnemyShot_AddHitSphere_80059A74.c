@@ -32,6 +32,7 @@ void EnemyShot_AddHitSphere_80059A74(Unk80059A74 *w, s16 radius, s16 attack, s16
 
     p = Collision_AllocShape_80072280();
     w->shape = p;
+
     if (p != 0) {
         p->x = w->x;
         w->shape->y = w->y - 0x40;

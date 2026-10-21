@@ -18,17 +18,21 @@ s32 Mechanism_RandomMonkeysUpdate_8013D7E8(Mechanism *spawn) {
 
     n = 0;
     list = &spawn->type;
+
     for (i = 2; i < 8; i++) {
         e = &D_800EC410_game.mechanisms[list[i + 4]];
         if (e->state != 0) {
             if (e->unk8 != 0) {
                 D_800E55C0_monkeys[e->unk8 - 1].state = 2;
             }
+
             n++;
         }
     }
+
     if (n == 3) {
         Mechanism_Trigger_8008FD10(spawn->unkA, spawn);
     }
+
     return 0;
 }

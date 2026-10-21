@@ -33,6 +33,7 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Msg *self) {
 
     msg = self;
     obj = &D_800EC410_game.roomObjs[msg->roomObj];
+
     switch (msg->state) {
     case 0:
         timer = msg->timer + 1;
@@ -43,6 +44,7 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Msg *self) {
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
         break;
@@ -54,5 +56,6 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Msg *self) {
         }
         break;
     }
+
     return 0;
 }

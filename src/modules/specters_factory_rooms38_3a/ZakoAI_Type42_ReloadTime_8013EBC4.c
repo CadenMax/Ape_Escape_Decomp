@@ -15,5 +15,6 @@ s32 ZakoAI_Type42_ReloadTime_8013EBC4(Zako *z) {
     } else {
         ret = 30;
     }
+
     return ret;
 }

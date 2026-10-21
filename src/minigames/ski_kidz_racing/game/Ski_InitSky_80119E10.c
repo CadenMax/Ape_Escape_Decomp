@@ -63,6 +63,7 @@ void Ski_InitSky_80119E10(void) {
             Ski_Fatal_8011F598();
         }
     }
+
     for (i = 0; i < 4; i++) {
         p = &D_80177F00_skyPanels[i];
         SetTile(&p->t0);
@@ -93,6 +94,7 @@ void Ski_InitSky_80119E10(void) {
         r.w = 0x100;
         r.h = 0x100;
         SetTexWindow(p->texWindow, &r);
+
         for (j = 0; j < 2; j++) {
             e = &p->e[j].spr;
             SetPolyFT4(e);

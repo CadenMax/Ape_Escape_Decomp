@@ -15,11 +15,13 @@ void SpecterLand_Room56Boss_AdvanceAnim_80140738(void) {
     if (frame == entry->end) {
         D_80144BE8_bossCtl.animPlaying = 0;
     }
+
     if (entry->end < frame) {
         if (D_80144BE8_bossCtl.animHold == 1) {
             D_80144BE8_bossCtl.animFrame = prev;
             return;
         }
+
         D_80144BE8_bossCtl.animFrame = entry->start;
     }
 }

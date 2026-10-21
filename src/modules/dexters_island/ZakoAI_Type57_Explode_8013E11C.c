@@ -14,6 +14,7 @@ void ZakoAI_Type57_Explode_8013E11C(Zako *z) {
     Obj_PlaySE_80055424(z, 0x4D);
     D_800E7860_zakoGen.live--;
     Zako_Kill_80051EB8(z, 0);
+
     if (z->loopSE != -1) {
         Sound_FreeLoopSlot_800881F8(z->loopSE);
     }

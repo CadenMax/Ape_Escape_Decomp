@@ -50,19 +50,23 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
             }
         }
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
             gte_rtps();
             gte_stsxy(sxy0);
             gte_stszotz(&otz);
+
             if ((u32)(otz - 1) >= 0xFFF) {
                 break;
             }
+
             if (p->effect == 0) {
                 v.vx = o->posX;
                 v.vy = o->posY + p->dy;
@@ -89,5 +93,6 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
 }

@@ -19,9 +19,11 @@ s32 func_80111C74(s32 x) {
     if (x < 0) {
         x = -x;
     }
+
     if (x == 0) {
         return 0;
     }
+
     i = 12;
     s = 0x1000;
     t = D_8012E314_powersOf4[12];
@@ -29,14 +31,17 @@ s32 func_80111C74(s32 x) {
     sq = 1;
     p = &D_8012E314_powersOf4[12];
     d = 0x2000 - t;
+
     while (1) {
         if (sq >= x) {
             if (x == sq) {
                 break;
             }
+
             if (--i < 0) {
                 break;
             }
+
             p--;
             r -= s;
             s >>= 1;
@@ -44,14 +49,17 @@ s32 func_80111C74(s32 x) {
             t = *p;
             d = r * (s << 1) - t;
         }
+
         r += s;
         d += t << 1;
         sq += d;
     }
+
     d = sq - d;
     sq = sq - x;
     if (x - d < sq) {
         r -= s;
     }
+
     return r;
 }

@@ -19,6 +19,7 @@ extern void func_8010A990(void);
 s32 LibGpu_reset_8010ABF0(s32 mode) {
     D_80116580_i_mask_save = SetIntrMask(0);
     D_80116570_queueIn = D_80116574_queueOut = 0;
+
     switch (mode & 7) {
     case 0:
     case 5:
@@ -36,19 +37,25 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
         *D_80116550_gpuStatus = 0x01000000;
         break;
     }
+
     SetIntrMask(D_80116580_i_mask_save);
+
     if ((mode & 7) == 0) {
         return LibGpu_version_8010AFF4(mode);
     }
+
     return 0;
 }
 
 s32 func_8010AD40(s32 mode) {
     s32 n;
+
     if (mode == 0) {
         LibGpu_set_alarm_8010AE7C();
+
         while (D_80116570_queueIn != D_80116574_queueOut) {
             func_8010A990();
+
             if (LibGpu_get_alarm_8010AEB0()) {
                 return -1;
             }
@@ -58,17 +65,22 @@ s32 func_8010AD40(s32 mode) {
                 return -1;
             }
         }
+
         return 0;
     }
+
     n = (D_80116570_queueIn - D_80116574_queueOut) & 0x3F;
     if (n) {
         func_8010A990();
     }
+
     if ((*D_8011655C_gpuDmaChcr & 0x1000000) || !(*D_80116550_gpuStatus & 0x4000000)) {
         if (n != 0) {
             return n;
         }
+
         return 1;
     }
+
     return n;
 }

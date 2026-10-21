@@ -12,5 +12,6 @@ s32 Monkey_IsIdleOrLooking_80033B30(void) {
         stage == 0xF || stage == 0x12 || stage == 0x15 || stage == 0x3C) {
         result = 1;
     }
+
     return result;
 }

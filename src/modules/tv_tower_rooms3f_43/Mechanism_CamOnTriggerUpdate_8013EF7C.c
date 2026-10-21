@@ -27,5 +27,6 @@ s32 Mechanism_CamOnTriggerUpdate_8013EF7C(Arg *g) {
             D_800EC410_game.freezeFlags = 7;
         }
     }
+
     return 0;
 }

@@ -28,16 +28,19 @@ s16 Snd_StartSE_80130114(s32 bank, s32 prog, s32 key) {
             p->bank = bank;
             p->seProg = prog;
             p->seKey = key;
+
             if (ctrl->seReverb != 0) {
                 p->seReverb = 1;
                 ctrl->seReverb = 0;
             }
+
             p->seLoop = 0;
             p->loopCount = 0;
             p->loopJump = 0;
             p->volScaleR = 0;
             p->volScaleL = 0;
             p->seScaled = 0;
+
             if (ctrl->sePending != 0) {
                 p->seScaled = 1;
                 p->volScaleL = ctrl->seVolL;
@@ -48,10 +51,12 @@ s16 Snd_StartSE_80130114(s32 bank, s32 prog, s32 key) {
                 ctrl->seVolL = 0;
                 ctrl->sePending = 0;
             }
+
             ret = i;
             break;
         }
     }
     }
+
     return ret;
 }

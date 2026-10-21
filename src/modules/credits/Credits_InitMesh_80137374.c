@@ -35,6 +35,7 @@ void Credits_InitMesh_80137374(void) {
             j++;
             p++;
         } while (j < 16);
+
         i++;
         base += 0x80;
     } while (i < 12);

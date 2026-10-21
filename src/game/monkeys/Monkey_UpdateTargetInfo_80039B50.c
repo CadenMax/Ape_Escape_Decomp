@@ -19,6 +19,7 @@ void Monkey_UpdateTargetInfo_80039B50(void) {
     if (Monkey_IsIdleOrLooking_80033B30() == 0) {
         Monkey_UpdateDest_80035494();
     }
+
     D_800B4DC8_curMonkey->targetDist = Vec_Distance_800346A4(&D_800B4DC8_curMonkey->posX, &D_800B4DB8_monkeyTarget->posX);
     D_800B4DC8_curMonkey->targetAngle = Monkey_TargetAngle_8003457C();
 }

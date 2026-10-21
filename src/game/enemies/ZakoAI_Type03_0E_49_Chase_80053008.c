@@ -18,15 +18,19 @@ void ZakoAI_Type03_0E_49_Chase_80053008(Zako *z) {
     Zako_ChasePlayer_80055C20(z, z->unkA8 >> 3);
     Zako_WalkOnGround_80056364(z, 0x40);
     ZakoAI_Type03_0E_49_Footsteps_80052F48(z);
+
     if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
         z->state = 4;
     }
+
     if (z->type == 0x49) {
         if ((z->flags.h[1] & 1) == 0) {
             return;
         }
+
         speed = 0x14;
     }
+
     if (Zako_StepSpeedRamp_80056DE4(z, speed, D_800E7890_zakoCtl.value1 + 0xA, -0x15 - D_800E7890_zakoCtl.value2) != 0) {
         ZakoAI_Type03_0E_49_EnterGoHome_80052EF4(z);
     }

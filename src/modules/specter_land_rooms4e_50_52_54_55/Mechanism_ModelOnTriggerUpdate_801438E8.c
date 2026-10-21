@@ -27,13 +27,16 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Cmd *self, s32 arg1, RoomObj *obj) {
     if (self->roomObj >= 0) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
     }
+
     if (self->state == 0) {
         e = &D_800EC410_game.mechanisms[self->watchEntry];
         if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
             mode = self->mode;
             self->state = 1;
+
             if (mode == 0) {
                 D_800B4E24_roomModels[self->model].areaMask = 0;
+
                 if (self->roomObj >= 0) {
                     obj->flags |= 0x8000;
                 }
@@ -44,5 +47,6 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Cmd *self, s32 arg1, RoomObj *obj) {
             }
         }
     }
+
     return 0;
 }

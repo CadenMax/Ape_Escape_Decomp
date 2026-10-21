@@ -32,6 +32,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
 
     type = a->kind & 0xFF;
     kind = a->kind & 0xF00;
+
     switch (n->letter) {
     case 'A':
         break;
@@ -40,6 +41,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             u16 st = a->flags;
             if ((st & 0xF) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
                 a->flags = (st & 0x8000) | 2;
+
                 if (type == 0) {
                     a->unk1C = 0x20;
                     a->unk32 = n->unk4;
@@ -54,6 +56,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
             }
             break;
         }
+
         lo = a->flags & 0xF;
         if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
             a->flags = (a->flags & 0x8000) | 1;
@@ -63,21 +66,26 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
         if (n->unk4 >= 0) {
             dist = Vec_Length_80046638(D_800EC410_game.roomObjs[n->unk4].x - a->x, D_800EC410_game.roomObjs[n->unk4].y - a->y, D_800EC410_game.roomObjs[n->unk4].z - a->z);
         }
+
         if (dist < n->unk6) {
             u16 st = a->flags;
             lo = st & 0xF;
             if (lo != 1) {
                 break;
             }
+
             a->flags = (st & 0x8000) | 2;
+
             if (type == 0) {
                 a->unk1C = 0x20;
                 a->unk32 = 0;
                 a->unk34 = lo;
             }
+
             a->flags |= 0x100;
             break;
         }
+
         lo = a->flags & 0x10F;
         if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
             a->flags = (a->flags & 0x8000) | 1;
@@ -93,13 +101,17 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
         if ((st & 0xF) != 1) {
             break;
         }
+
         if ((D_800EC410_game.roomObjs[n->unk4].flags & 0xF) != 2) {
             break;
         }
+
         a->flags = (st & 0x8000) | 2;
+
         if (type != 0) {
             break;
         }
+
         a->unk1C = 0x20;
         a->unk32 = n->unk6;
         a->unk34 = st & 0xF;
@@ -108,16 +120,19 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
         if ((a->flags & 0xF) != 2) {
             break;
         }
+
         if (n->unk6 == 0 || (a->kind & 0xF00) == 0x600) {
             a->unk1C = n->unk4;
             break;
         }
+
         c = ++a->unk32;
         if (a->unk34 == 0) {
             if (c > n->unkA) {
                 a->unk32 = 0;
                 a->unk34 = 1;
             }
+
         zero:
             a->unk1C = 0;
             break;
@@ -134,15 +149,18 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, Node *n, s32 dist, s16 id) {
                         a->unk1C = n->unk4 * c / h;
                         break;
                     }
+
                     v = n->unk4 - n->unk4 * (c - h) / h;
                 } else {
                     v = n->unk4;
                 }
+
                 a->unk1C = v;
                 break;
             }
         }
         break;
     }
+
     return 0;
 }

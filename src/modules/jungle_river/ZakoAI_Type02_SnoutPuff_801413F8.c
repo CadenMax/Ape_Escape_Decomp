@@ -25,6 +25,7 @@ void ZakoAI_Type02_SnoutPuff_801413F8(Zako *z) {
     if ((frame != base + 0xA) && (frame != base + 0x11)) {
         return;
     }
+
     Zako_SpawnEffect_80057524(z, 4, fwdX + sideX, 0x64, fwdZ + sideZ);
     Zako_SpawnEffect_80057524(z, 4, fwdX - sideX, 0x64, fwdZ - sideZ);
     ZakoAI_Type02_PlaySENear_801413AC(z, 0xBA);

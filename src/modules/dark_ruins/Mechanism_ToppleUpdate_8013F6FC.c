@@ -16,6 +16,7 @@ s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
     u16 oldSize;
 
     e = &D_800EC410_game.roomObjs[g->roomObj];
+
     switch (g->state) {
     case 0:
         if ((e->unk34 != 0) || (e->unk36 != 0)) {
@@ -31,6 +32,7 @@ s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
         if ((s16)g->unk6 >= 0x400) {
             g->unk6 = 0x400;
             g->state = 2;
+
             switch (g->unk8) {
             case 6:
                 oldSize = e->sizeZ;
@@ -61,11 +63,13 @@ s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
                 e->sizeY = (s16)oldSize * 2;
                 break;
             }
+
             e->unk1C = 0x20;
         }
     case 2:
         RoomModel_RotateByDir_80091CE4(g->unk8, e->model, (s16)g->unk6);
         break;
     }
+
     return 0;
 }

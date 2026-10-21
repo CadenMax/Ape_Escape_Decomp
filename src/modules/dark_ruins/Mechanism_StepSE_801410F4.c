@@ -19,5 +19,6 @@ s32 Mechanism_StepSE_801410F4(Arg *g) {
     if (e->unk32 == g->seStep) {
         Sound_PlaySEAt_80087AF8(0xAE, e);
     }
+
     return 0;
 }

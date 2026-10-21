@@ -10,5 +10,6 @@ void ZakoAI_Type12_ReturnHome_80141C1C(Zako *z) {
         Obj_ApplyVelocity_80055510(z);
         return;
     }
+
     ZakoAI_Type12_TurnStep_80141BB0(z);
 }

@@ -103,11 +103,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         if (spd > 0x1000) {
             spd = 0x1000;
         }
+
         d = -Ski_Atan2_8011DD7C(k->velX >> 4, k->velZ >> 4) + 0x800;
         turn = k->lateralVel >> 4;
         if (turn < 0) {
             turn = -turn;
         }
+
         d -= ang;
         // len doubles as the wrapped heading delta before its node-distance use
         // (the shared pseudo is what puts the delta in $a1)
@@ -116,11 +118,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         } else {
             len = d & 0xFFF;
         }
+
         ang += len * turn * 3 / 2048;
         r = (spd >> 5) + 100;
         if (r > 0x400) {
             r = 0x400;
         }
+
         sz = D_8013906C_sinTable[(ang >> 2) & 0x3FF] * r / 1024;
         sx = D_8013906C_sinTable[((ang >> 2) + 0x100) & 0x3FF] * r / 1024;
         n1 = &D_801404A8_courseNodes[k->cpuNode];
@@ -133,9 +137,11 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         if (len <= 0) {
             len = 1;
         }
+
         v = ((px - cx1) * (cx0 - cx1) + (pz - cz1) * (cz0 - cz1)) / len;
         tbl = D_8010000C_cpuLookahead;
         dist = D_80140458_cpuLookaheadBonus + (tbl.v[type] + v + (spd >> 2));
+
         for (;;) {
             s16 ox;
             s16 oz;
@@ -143,11 +149,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             if (dist <= 0) {
                 break;
             }
+
             // nine one-pass loops: flow weights every ref by loop depth, and n1 needs
             // 32 weighted refs to outrank the dz/cz1 temps for $s1 in global-alloc
             do { do { do { do { do { do { do { do { do {
                 n1 = n0;
             } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+
             ox = cx0;
             n0 = &D_801404A8_courseNodes[n0->next];
             cx0 = n0->x + (n0->w >> 1);
@@ -159,11 +167,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
                 len = 1;
             }
         }
+
         dist += len;
         x2 = n1->x + (n0->x - n1->x) * dist / len;
         z2 = n1->z + (n0->z - n1->z) * dist / len;
         ww = n1->w + (n0->w - n1->w) * dist / len;
         wd = n1->d + (n0->d - n1->d) * dist / len;
+
         if (spd < 0x600) {
             // ex0 is an s32 temp shared with the z normal below (nz): one pseudo for both
             // is what makes it global, so it takes $s7 by evicting the call block's locals
@@ -175,6 +185,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             if (l == 0) {
                 l = 1;
             }
+
             l2 = Ski_Dist2D_8011EDE0(ww, wd);
             ex1 = ex0 * l2 / l;
             ez0 = ez0 * l2 / l;
@@ -184,23 +195,28 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             z2 = czm - ww / 2;
         }
     } while (0);
+
     if (type < 5 || (type >= 7 && type != 9)) {
         a0 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
         da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - a0;
         ra = da & 0xFFF;
         m = (ang - a0) & 0xFFF;
+
         if (da & 0x800) {
             ra = (da & 0xFFF) ^ 0xFFF;
             m = ((ang - a0) & 0xFFF) ^ 0xFFF;
         }
+
         if (ra == 0) {
             ra = 1;
         }
+
         rs = ra;
         m = (m + rs * 3 / 2) & 0xFFF;
         if (m >= rs * 4) {
             m = ((m - (rs >> 1)) & 0x800) ? 0 : rs * 4;
         }
+
         // no c1/c2 variables here: branch-local quotients let local-alloc put them in $a0/$v0
         ex = x2 + ww * (s16)m / (ra * 4);
         ez = z2 + wd * (s16)m / (ra * 4);
@@ -209,21 +225,26 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - a0;
         ra = da & 0xFFF;
         m = (ang - a0) & 0xFFF;
+
         if (da & 0x800) {
             ra = (da & 0xFFF) ^ 0xFFF;
             m = ((ang - a0) & 0xFFF) ^ 0xFFF;
         }
+
         if (ra == 0) {
             ra = 1;
         }
+
         rs = ra;
         m = (m + rs * 2) & 0xFFF;
         if (m >= rs) {
             m = ((m - (rs >> 1)) & 0x800) ? 0 : rs * 2;
         }
+
         ex = x2 + ww * (s16)m / (ra * 2);
         ez = z2 + wd * (s16)m / (ra * 2);
     }
+
     // lifts nx above k so nx, not k, takes $fp
     do {
         nx = -ww;
@@ -232,6 +253,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             l3 = 1;
         }
     } while (0);
+
     an = -Ski_Atan2_8011DD7C(wd, nx);
     nx = nx * r / l3;
     // z normal in ex0 (see above); the separate copy mirrors nx and adds the weighted
@@ -248,16 +270,19 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     best = 0;
     // turn reused as the running minimum (shares $v1 with it)
     turn = q[0].v[0];
+
     for (i = 1; i < 4; i++) {
         if (q[i].v[0] < turn) {
             turn = q[i].v[0];
             best = i;
         }
     }
+
     c1 = (q[best].v[1] << 8) / (r + 1000);
     // f0 reused as an s16 temp (an s16 quotient is what the scheduler needs here)
     f0 = (q[best].v[2] << 8) / (r2 + 1000);
     pw = c1;
+
     if (q[best].v[3] < spd) {
         if (best == 0 || best == 3) {
             pw = c1 + f0 * (spd - q[best].v[3]) / (spd * 2 + 1);
@@ -265,10 +290,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             pw = c1 - f0 * (spd - q[best].v[3]) / (spd * 2 + 1);
         }
     }
+
     side = -pw;
+
     if (!(best & 1)) {
         side = pw;
     }
+
     st = side;
     // extra k refs (k must outrank the w/d temps to get $t4)
     do {
@@ -276,38 +304,48 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             if (k->lateralVel > 0x800) {
                 side += (k->lateralVel - 0x800) / 1024;
             }
+
             if (k->lateralVel < -0x800) {
                 side += (k->lateralVel + 0x800) / 1024;
             }
         }
     } while (0);
+
     switch (type) {
     default:
         steer = st * 7 / 4;
+
         if (type == 8) {
             spdv = (pw - 0x30) * 3 + 0x110;
         } else {
             spdv = (pw - 0x30) * 3 + 0x40;
         }
+
         if (spdv < 0x40) {
             spdv = 0x40;
         }
+
         do {
             spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6;
         } while (0);
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x40) {
                 k->angleTarget0 += (spdv - 0x40) >> 4;
                 k->angleTarget1 -= (spdv - 0x40) >> 4;
@@ -318,30 +356,38 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 5:
     case 9:
         steer = st * 6 / 4;
+
         if (type == 9) {
             spdv = (pw - 0x20) * 3 + 0x110;
         } else {
             spdv = (pw - 0x30) * 3 + 0x40;
         }
+
         if (spdv < 0x40) {
             spdv = 0x40;
         }
+
         do {
             spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6;
         } while (0);
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x30) {
                 k->angleTarget0 += (spdv - 0x30) >> 4;
                 k->angleTarget1 -= (spdv - 0x30) >> 4;
@@ -357,30 +403,38 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         } else {
             steer = st * 2;
         }
+
         if (type == 7) {
             spdv = (pw - 0x60) * 3 + 0x80;
         } else {
             spdv = (pw - 0x40) * 3 + 0x50;
         }
+
         if (spdv < 0x50) {
             spdv = 0x50;
         }
+
         do {
             spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7;
         } while (0);
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x40) {
                 k->angleTarget0 += (spdv - 0x40) >> 4;
                 k->angleTarget1 -= (spdv - 0x40) >> 4;
@@ -395,26 +449,33 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         } else {
             steer = st * 7 / 4;
         }
+
         spdv = (pw - 0x30) * 3 + 0x50;
         if (spdv < 0x50) {
             spdv = 0x50;
         }
+
         do {
             spdv += D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7;
         } while (0);
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x40) {
                 k->angleTarget0 += (spdv - 0x40) >> 4;
                 k->angleTarget1 -= (spdv - 0x40) >> 4;
@@ -429,23 +490,29 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         } else {
             steer = st * 2;
         }
+
         spdv = (pw - 0x24) * 13 / 4 + 0x10;
         if (spdv < 0x10) {
             spdv = 0x10;
         }
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x40) {
                 k->angleTarget0 += (spdv - 0x40) >> 4;
                 k->angleTarget1 -= (spdv - 0x40) >> 4;
@@ -460,23 +527,29 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         } else {
             steer = st * 2;
         }
+
         spdv = (pw - 0x24) * 14 / 4 + 0x10;
         if (spdv < 0x10) {
             spdv = 0x10;
         }
+
         do {
             if (steer > 0xB0) {
                 steer = 0xB0;
             }
+
             if (steer < -0xB0) {
                 steer = -0xB0;
             }
+
             k->angleTarget0 = k->angleTarget1 = steer;
+
             if (spdv < 0x180) {
                 k->skiSpreadTarget = spdv;
             } else {
                 k->skiSpreadTarget = 0x180;
             }
+
             if (spdv >= 0x40) {
                 k->angleTarget0 += (spdv - 0x40) >> 4;
                 k->angleTarget1 -= (spdv - 0x40) >> 4;
@@ -486,6 +559,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 4:
         if (spd > 0x900) {
             spdv = (pw - 0x28) * (0x2000 - (spd >> 2)) / 2048 + 0x10;
+
             if (st > 0x48) {
                 steer = (st - 0x48) * 5 + 0xA0;
             } else if (st < -0x48) {
@@ -495,6 +569,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             }
         } else {
             spdv = (pw - 0x24) * 13 / 4 + 0x10;
+
             if (st > 0x48) {
                 steer = (st - 0x4C) * 3 + 0xA0;
             } else if (st < -0x48) {
@@ -503,53 +578,67 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
                 steer = st * 2;
             }
         }
+
         if (spdv < 0x10) {
             spdv = 0x10;
         }
+
         if (steer > 0xB0) {
             steer = 0xB0;
         }
+
         if (steer < -0xB0) {
             steer = -0xB0;
         }
+
         k->angleTarget0 = k->angleTarget1 = steer;
+
         if (spdv < 0x180) {
             k->skiSpreadTarget = spdv;
         } else {
             k->skiSpreadTarget = 0x180;
         }
+
         if (spdv >= 0x20) {
             k->angleTarget0 += (spdv - 0x20) >> 3;
             k->angleTarget1 -= (spdv - 0x20) >> 3;
         }
         break;    }
+
     do {
         if (spdv > 0x80) {
             amt = (spdv - 0x80) * 2;
             if (amt > 0x80) {
                 amt = 0x80;
             }
+
             if (side >= 0) {
                 k->angleTarget0 += amt;
             } else {
                 k->angleTarget1 -= amt;
             }
         }
+
         if (k->angleTarget0 > 0xC0) {
             k->angleTarget0 = 0xC0;
         }
+
         if (k->angleTarget1 < -0xC0) {
             k->angleTarget1 = -0xC0;
         }
     } while (0);
+
     switch (type) {
     default:
         k->pushBoost = 0;
         lim = 0x38;
+
         if (type == 8) {
             lim = 0x34;
         }
+
         amt = 0;
+
         if (pw > 0x38) {
             amt = (pw - 0x38) * 5 / 4;
             if (amt > lim) {
@@ -561,12 +650,15 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 5:
     case 9:
         k->pushBoost = 0;
+
         if (type == 9) {
             lim = (D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 6) + 0x34;
         } else {
             lim = (D_8013906C_sinTable[k->wobblePhase & 0x3FF] >> 7) + 0x38;
         }
+
         amt = 0;
+
         if (pw > 0x50) {
             amt = (pw - 0x50) * 6 / 4;
             if (amt > lim) {
@@ -578,10 +670,13 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 7:
         k->pushBoost = 0;
         lim = 0x3C;
+
         if (type == 7) {
             lim = 0x30;
         }
+
         amt = 0;
+
         if (pw > 0x28) {
             amt = (pw - 0x28) * 5 / 4;
             if (amt > lim) {
@@ -592,6 +687,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 6:
         k->pushBoost = 0;
         lim = (D_8013906C_sinTable[(k->wobblePhase >> 1) & 0x3FF] >> 7) + 0x3C;
+
         if (pw > 0x40) {
             amt = pw - 0x40;
             if (amt > lim) {
@@ -605,6 +701,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         k->pushBoost = 0;
     case 4:
         lim = 0x40;
+
         if (pw > 0x20) {
             amt = (pw - 0x20) * 6 / 4;
             if (amt > lim) {
@@ -617,6 +714,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     case 3:
         k->pushBoost = 0;
         lim = 0x44;
+
         if (pw > 0x20) {
             amt = (pw - 0x20) * 7 / 4;
             if (amt > lim) {
@@ -626,6 +724,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             amt = 0;
         }
         break;    }
+
     if (side >= 0) {
         k->cpuPush0 = lim - amt;
         k->cpuPush1 = lim;
@@ -633,6 +732,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         k->cpuPush0 = lim;
         k->cpuPush1 = lim - amt;
     }
+
     m1 = &D_801404A8_courseNodes[k->cpuNode];
     m0 = &D_801404A8_courseNodes[m1->next];
     t = ang >> 2;
@@ -647,9 +747,11 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     } else if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
         k->cpuPush0 = k->cpuPush1 = 0;
     }
+
     if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & 1) && k->wallHitTimer != 0) {
         k->cpuNode = m1->flags & 0xFFF;
     }
+
     do {
         if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
             k->cpuNode = D_801404A4_courseNodeTotal - 2;

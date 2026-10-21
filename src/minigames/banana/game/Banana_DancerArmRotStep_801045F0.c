@@ -23,6 +23,7 @@ s32 Banana_DancerArmRotStep_801045F0(Unk801045F0 *self, s32 arm, s16 step) {
     do {
         count += step;
         cur += step;
+
         if (step >= 0) {
             if (cur >= 0x800) {
                 cur = -0x800;
@@ -33,5 +34,6 @@ s32 Banana_DancerArmRotStep_801045F0(Unk801045F0 *self, s32 arm, s16 step) {
             }
         }
     } while (cur != self->entries[arm].ang0);
+
     return count / self->entries[arm].count;
 }

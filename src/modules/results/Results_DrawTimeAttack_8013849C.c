@@ -30,17 +30,20 @@ void Results_DrawTimeAttack_8013849C(void) {
     D_80139B70_scriptCtl.y = 0x6E;
     Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 1));
     Hud_DrawTime_8005F9A8(0x40, 0x80, D_800EC410_game.bestTime);
+
     if (val < (u32)D_800EC410_game.bestTime) {
         D_80139B70_scriptCtl.x = 0x40;
         D_80139B70_scriptCtl.y = 0xD0;
         Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 6));
     }
+
     if (ptr[0] >= val) {
         D_80139B70_scriptCtl.x = 0x34;
         D_80139B70_scriptCtl.y = 0x94;
         Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 2));
         D_80139B70_scriptCtl.x = 0x8C;
         D_80139B70_scriptCtl.y = 0xB4;
+
         if (ptr[2] >= val) {
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 3));
         } else if (ptr[1] >= val) {
@@ -48,6 +51,7 @@ void Results_DrawTimeAttack_8013849C(void) {
         } else {
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139B08_timeAttackText, 5));
         }
+
         Hud_DrawRankIcon_8005F6BC(0x7C, 0xAC, val, ptr);
     }
 }

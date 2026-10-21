@@ -17,12 +17,15 @@ Unk800DFEC0 *Room_MonkeyStates_80097F68(s32 room, s32 *out) {
     if (Room_Stage_80010CC0(room) == 0x20) {
         return 0;
     }
+
     if (Room_Stage_80010CC0(room) == 0x1F) {
         return 0;
     }
+
     if (Room_Stage_80010CC0(room) == 0x18) {
         return 0;
     }
+
     idx = room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room));
     *out = D_800E00A0_roomMonkeyCounts[idx];
     return &D_800DFEC0_stageMonkeyStates[idx];
@@ -38,5 +41,6 @@ s32 func_8009800C(void) {
             }
         }
     }
+
     return 1;
 }

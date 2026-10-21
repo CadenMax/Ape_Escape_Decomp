@@ -94,6 +94,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     if (D_800E6990_cameraCtl.followDone != 0) {
         return;
     }
+
     D_800E6990_cameraCtl.followDone = 1;
     v.vx = sc->focusX;
     v.vy = sc->posY - 0x80;
@@ -106,17 +107,21 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     ofsA = cam->atOfsY;
     ofsB = cam->eyeOfsY;
     dist = cam->baseDist;
+
     if (mode == 0) {
         if (D_800E6990_cameraCtl.useEyeY != 0) {
             ofsB = D_800E6990_cameraCtl.eyeYOverride;
         }
+
         if (D_800E6990_cameraCtl.useDist != 0) {
             dist = D_800E6990_cameraCtl.distOverride;
         }
+
         if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
             ofsB = -0xDC;
             dist = 0x26C;
         }
+
         if (D_800EC410_game.playerMode == 10) {
             dist = 0x2F8;
             ofsA = -0x32;
@@ -133,7 +138,9 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         ofsB = 0;
         ofsA = -0x8C;
     }
+
     Camera_TrackFocus_80048DF0(cam);
+
     if (mode == 1) {
         if (sc->moveX | sc->moveY | sc->moveZ) {
             cam->stillFrames = 0;
@@ -143,11 +150,14 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             cam->stillFrames += (cam->stillFrames < 0xFF);
         }
     }
+
     Camera_ReadDpad_8004925C(cam);
+
     if (sc->focusDirDot >= -0xF9F && sc->focusDirDot < 0xF3C && ABS(cam->turnRate) < 0x640 && cam->moveFrames != 0 &&
         cam->recenterTimer == 0) {
         cam->yawDiff = cam->yawDiff * 63 / 64;
     }
+
     if (cam->rcSwing != 0 && RCCar_UseAimCamera_8004A998() != 0) {
         k = cam->rcSwing;
         if (k > 0) {
@@ -159,6 +169,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
+
         k = 0x40 - m;
         cam->yawDiff = cam->yawDiff * k / (k + 1);
     } else if (cam->stillFrames >= 0x12 && sc->focusDirDot < 0xF3C && D_800EC410_game.playerMode != 10) {
@@ -172,9 +183,11 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         } else {
             m = 1;
         }
+
         k = 0x40 - m;
         cam->yawDiff = cam->yawDiff * k / (k + 1);
     }
+
     if (cam->swingTimer != 0) {
         cam->swingTimer--;
         cam->yawDiff = cam->yawDiff * 15 / 16;
@@ -182,6 +195,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             cam->swingTimer = 0;
         }
     }
+
     if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
@@ -192,31 +206,38 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             s32 t = cam->dist * 3 + 0x100;
             cam->dist = (t + dist) / 4;
         }
+
         if (cam->dist < dist - 0x100) {
             s32 t = cam->dist * 3 - 0x100;
             cam->dist = (t + dist) / 4;
         }
     }
+
     {
         s32 t = cam->yawDiff + 0x1000;
         cam->yaw = (cam->behindYaw + t + cam->inputYaw) % 0x1000;
     }
+
     if (cam->recenterTimer != 0) {
         cam->recenterTimer--;
         d = (cam->recenterYaw - cam->recenterTo + 0x1000) % 0x1000;
         if (d > 0x800) {
             d -= 0x1000;
         }
+
         d = d * 7 / 8;
         if (ABS(d) < 0xB) {
             cam->recenterTimer = 0;
         }
+
         {
             s32 t = d + 0x1000;
             cam->yaw = cam->recenterYaw = (cam->recenterTo + t) % 0x1000;
         }
     }
+
     flg = 0;
+
     if (sc->focusDirDot < 0x3E8 && ABS(sc->groundY - cam->eye.vy) < 0x800) {
         pd = &D_800E53E0_pad;
         if (abs(pd->stick.b[2]) >= 0x33) {
@@ -224,6 +245,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         n.vy = 0;
         n.vz = cam->eye.vz - sc->focusZ;
         VectorNormalSS(&n, &n);
+
         if (pd->stick.b[2] > 0) {
             s.vx = -n.vz;
             s.vz = n.vx;
@@ -231,29 +253,34 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             s.vx = n.vz;
             s.vz = -n.vx;
         }
+
         px = sc->focusX + s.vx / 12;
         pz = sc->focusZ + s.vz / 12;
         py = sc->posY - 0x80;
         sx = (cam->eye.vx - (s16)sc->focusX) / 4;
         sy = (cam->eye.vy - py) / 4;
         sz = (cam->eye.vz - (s16)sc->focusZ) / 4;
+
         for (i = 0; i < 3; i++) {
             if (Ground_GetHeight_80043420(px, py, pz) < py - 0xC0) {
                 flg = 1;
                 break;
             }
+
             px += sx;
             py += sy;
             pz += sz;
         }
         }
     }
+
     if (sc->focusDirDot > 0x7D0 && cam->moveFrames != 0) {
         memset(&t, 0, 8);
         t.vx = sc->focusX - cam->eye.vx;
         t.vz = sc->focusZ - cam->eye.vz;
         s = t;
         VectorNormalSS(&s, &s);
+
         if (Ground_GetHeight_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
             cam->swingTimer = 5;
             cam->blockFrames = 0;
@@ -261,6 +288,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             cam->clearFrames = 0xFF;
         }
     }
+
     if (flg != 0 && sc->focusDirDot < 0xDAC) {
         cam->swingTimer = 8;
         cam->blockFrames = 0;
@@ -269,8 +297,10 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         if (cam->dist < 0) {
             cam->dist = 0;
         }
+
         cam->dist = cam->dist * 7 / 8 + 0x258;
     }
+
     if (flg == 0) {
         s16 e = sc->posY - cam->lastPosY;
         if (e != 0 && abs(e) < 0x60 &&
@@ -279,110 +309,138 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             if (sc->focusDirDot > 0 && e < 0) {
                 e = -e * 4;
             }
+
             cam->eyeNudgeY = -e / 2;
             cam->atNudgeY = e / 3;
         }
     }
+
     sc->atTargetY = sc->posY + (ofsA - 0x80);
     d = SquareRoot0(sc->moveX * sc->moveX + sc->moveZ * sc->moveZ);
     if (d > 0x20) {
         d = 0x20;
     }
+
     {
         s32 bx, bz;
         dx = (s16)sc->focusDirX / 16 * d / 32;
         bx = dx;
         dz = (s16)sc->focusDirZ / 16 * d / 32;
         bz = dz;
+
         if (mode == 1) {
             bx = -dx;
             bz = -dz;
         }
+
         sc->atTargetX = sc->focusX + bx + sc->moveX * d;
         sc->atTargetZ = sc->focusZ + bz + sc->moveZ * d;
         // dead copies: keep dx/dz live so bx/bz get their own registers; needed for the byte match
         k = dx;
         m = dz;
     }
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 && (r = sc->moveY) > 0) {
         sc->atTargetY += r << 6;
     }
+
     if (sc->screenY > 0xE0 && sc->moveY > 0x20 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x40 && sc->focusDirDot < 0) {
         cam->dist = cam->dist * 7 / 8;
         if (cam->dist < 0x200) {
             cam->dist = 0x200;
         }
     }
+
     if ((s16)sc->atTargetY > 0 && D_800EC410_game.room != 7) {
         sc->atTargetY = 0;
     }
+
     sc->eyeTargetX = cam->at.vx + (rcos(cam->yaw) * cam->dist >> 12);
     sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
     sc->eyeTargetY = sc->posY + (ofsB - 0x80);
+
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
     }
+
     if (cam->blockHold != 0) {
         cam->blockHold--;
     }
+
     Camera_ProbeGroundBlock_8004908C(cam, 0);
+
     if (cam->blockHold != 0) {
         if (cam->blockFrames >= 5) {
             cam->dist -= 0x30;
             if (cam->dist < 0x180) {
                 cam->dist = 0x180;
+
                 if (cam->eye.vy < (s16)sc->posY - 0x60) {
                     cam->eyeNudgeY = 8;
                 }
             }
+
             cam->baseDist = cam->dist;
         }
+
         sc->eyeTargetX = cam->at.vx + (rcos(cam->yaw) * cam->dist >> 12);
         sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
         Camera_ProbeGroundBlock_8004908C(cam, 1);
     }
+
     if (cam->swingTimer == 0 && cam->baseDist < 0x460 && cam->clearFrames >= 0xD) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
+
     if (!(D_800EC410_game.freezeFlags & 1) && cam->swingTimer == 0) {
         sc->eyeTargetX += sc->moveX * 3 / 2;
         sc->eyeTargetZ += sc->moveZ * 3 / 2;
     }
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 && (r = sc->moveY) > 0) {
         sc->eyeTargetY -= r << 6;
     }
+
     if ((s16)sc->eyeTargetY > 0) {
         sc->eyeTargetY = 0;
     }
+
     if (D_800EC2FE_playerState == 0x2D) {
         sc->eyeTargetX = sc->focusX - (s16)sc->focusDirX / 64;
         sc->eyeTargetZ = sc->focusZ - (s16)sc->focusDirZ / 64;
     }
+
     if (cam->snap != 0) {
         cam->at.vx = sc->focusX + (s16)sc->focusDirX / 16;
         cam->at.vy = (u16)(sc->posY + (ofsA - 0x80));
         cam->at.vz = sc->focusZ + (s16)sc->focusDirZ / 16;
     }
+
     cam->at.vx = ((s16)sc->atTargetX + cam->at.vx * 31) / 32;
     cam->at.vz = ((s16)sc->atTargetZ + cam->at.vz * 31) / 32;
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
         cam->at.vy = ((s16)sc->atTargetY + cam->at.vy * 31) / 32;
     } else {
         cam->at.vy = ((s16)sc->atTargetY + cam->at.vy * 15) / 16;
     }
+
     if (sc->screenY < ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 ? 0x30 : 0x20)) {
         if (sc->moveY < 0) {
             cam->atNudgeY = sc->moveY - 8;
         }
     }
+
     if (sc->screenY > 0xE0 && sc->moveY > 0) {
         cam->atNudgeY += sc->moveY / 2;
         if (cam->atNudgeY > 0x60) {
             cam->atNudgeY = 0x60;
         }
     }
+
     cam->at.vy += cam->atNudgeY;
     cam->atNudgeY = cam->atNudgeY * 7 / 8;
+
     if (cam->snap != 0) {
         *(SVECTOR *)&cam->eye.vx = *(SVECTOR *)sc;
         n.vx = cam->at.vx - cam->eye.vx;
@@ -393,18 +451,22 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     } else {
         cam->eye.vx = ((s16)sc->eyeTargetX + cam->eye.vx) / 2;
         cam->eye.vz = ((s16)sc->eyeTargetZ + cam->eye.vz) / 2;
+
         if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
             cam->eye.vy = ((s16)sc->eyeTargetY + cam->eye.vy * 63) / 64;
         } else {
             cam->eye.vy = ((s16)sc->eyeTargetY + cam->eye.vy * 31) / 32;
         }
+
         cam->eye.vy += cam->inputEyeY;
         cam->eye.vy += cam->eyeNudgeY;
         cam->eyeNudgeY = cam->eyeNudgeY * 7 / 8;
     }
+
     if (D_800EC2FE_playerState != 0x2D) {
         Camera_KeepEyeAboveGround_80048F8C(cam);
     }
+
     {
         s32 x = cam->at.vx - cam->eye.vx;
         s32 z = cam->at.vz - cam->eye.vz;
@@ -413,6 +475,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->lastFocusZ = sc->focusZ;
         cam->dist = SquareRoot0(x * x + z * z);
     }
+
     cam->snap = 0;
     cam->prevYaw = cam->yaw;
 }

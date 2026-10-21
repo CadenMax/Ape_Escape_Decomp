@@ -26,6 +26,7 @@ s32 MonkeyAct_Jump_8003F550(void) {
     u8 c;
 
     t = D_800B4DC8_curMonkey->actionTime;
+
     if (D_800B4DC8_curMonkey->actionTime < (s32) D_800B4DC8_curMonkey->actionLen) {
         if (D_800B4DC8_curMonkey->action != 0x1D) {
             if (D_800B4DC8_curMonkey->actionTime < (s32) (D_800B4DC8_curMonkey->actionLen >> 1)) {
@@ -37,6 +38,7 @@ s32 MonkeyAct_Jump_8003F550(void) {
                     D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animFrame + 1;
                 }
             }
+
             D_800B4DC8_curMonkey->animFrame = (D_800B4DC8_curMonkey->animFrame < ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end)
                 ? D_800B4DC8_curMonkey->animFrame
                 : ((UnkAnim *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end;
@@ -49,14 +51,17 @@ s32 MonkeyAct_Jump_8003F550(void) {
                     : D_800B4DC8_curMonkey->jumpStart.vy + (D_800B4DC8_curMonkey->jumpVel.vy * (s16) t) / 4096 +
                           ((s16) t * 300) * (s16) t / 100;
         }
+
         D_800B4DC8_curMonkey->actionTime = D_800B4DC8_curMonkey->actionTime + 1;
     } else {
         Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &nodePos);
+
         if (D_800B4DC8_curMonkey->action == 0x1D) {
             D_800B4DC8_curMonkey->posX = nodePos.vx;
             D_800B4DC8_curMonkey->posY = nodePos.vy;
             D_800B4DC8_curMonkey->posZ = nodePos.vz;
         }
+
         if (Monkey_SelectNode_8003B094(1, 0) != 0) {
             Monkey_Decide_800378E0();
         } else if (Monkey_StageKind368OrRoom46_80033A0C() == 0) {

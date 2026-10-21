@@ -48,6 +48,7 @@ void Credits_DrawMesh_801376EC(void) {
     Credits_UpdateMeshColours_8013748C();
 
     i = 0;
+
     do {
         j = 0;
         do {
@@ -69,6 +70,7 @@ void Credits_DrawMesh_801376EC(void) {
             src++;
             j++;
         } while (j < 16);
+
         i++;
     } while (i < 11);
 

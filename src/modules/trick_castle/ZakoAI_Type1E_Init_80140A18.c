@@ -31,10 +31,12 @@ void ZakoAI_Type1E_Init_80140A18(Zako *z) {
     D_80145D38_type1ECharged = 0;
     D_80145D28_type1EFlinch = 1;
     Zako_DisableCollision_80051E54(z);
+
     if (z->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
     }
+
     z->anim = 0;
     z->animFrame = *z->animTable;
     TrickCastle_InitEffectSlots_8013D13C();

@@ -12,6 +12,7 @@ void Zako_UpdateHidden_80051A48(Zako *z) {
         Model_PoseBones_800157A0(z, 3);
         Zako_UpdateAttachPoints_800516F8(z);
     }
+
     if (z->roomObj != 0xFFFF) {
         Zako_PlaceRoomObjAtRidePoint_80051760(z);
     }

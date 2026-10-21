@@ -10,11 +10,13 @@ s32 PlayerCond_FlickSideNeg_80064FF0(void) {
     if (*(s32 *)0x1F800080 != 0) {
         return 0;
     }
+
     for (i = 0; i < 10; i++) {
         j = i - 40;
         if (D_800E53E0_pad.rightGesture[(u32)(D_800E53E0_pad.head - j) % 40] == 4) {
             return 1;
         }
     }
+
     return 0;
 }

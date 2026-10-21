@@ -30,9 +30,11 @@ s32 CardMenu_PocketAnimateIcons_8013EB4C(void) {
             if ((s16) D_8013F58C_iconAnims[i].frame >= D_8013F58C_iconAnims[i].frameCount) {
                 D_8013F58C_iconAnims[i].frame = 0;
             }
+
             D_8013F2CC_pocketIcons[D_8013F58C_iconAnims[i].icon].v =
                 D_8013F58C_iconAnims[i].baseV + D_8013F58C_iconAnims[i].vStep * D_8013F58C_iconAnims[i].frame;
         }
     }
+
     return 0;
 }

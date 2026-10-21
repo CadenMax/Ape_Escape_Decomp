@@ -60,12 +60,14 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
         if (cam->eyeY < -0x1156) {
             cam->eyeY = -0x1156;
         }
+
         val = cam->atY;
         base = p->posY;
         if (base - 0x80 < val) {
             val2 = val - 0x80;
             cam->atY = (val2 + base) / 2;
         }
+
         if (cam->atY < -0x1256) {
             cam->atY = -0x1256;
         }

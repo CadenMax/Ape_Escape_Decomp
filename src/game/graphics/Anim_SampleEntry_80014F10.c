@@ -25,9 +25,11 @@ void Anim_SampleEntry_80014F10(UnkAnimObj *anim, UnkAnimEntry *e) {
     time = anim->animFrame - entry->start;
     total = (time << 12) / entry->framesPerKey;
     frac = total;
+
     if (total < 0) {
         frac = total + 0xFFF;
     }
+
     time = (time / entry->framesPerKey) + entry->firstKey;
     Anim_BlendFrames_80014FC0(anim, time, time + 1, total - ((frac >> 12) << 12));
 }

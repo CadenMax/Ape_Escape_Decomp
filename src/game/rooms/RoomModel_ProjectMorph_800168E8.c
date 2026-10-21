@@ -36,10 +36,12 @@ void RoomModel_ProjectMorph_800168E8(Anim *a, s32 *out) {
 
     h = a->hdr;
     n = h->nverts;
+
     if (h->flags & 0x2000) {
         frame = a->frame;
         key = frame >> 12;
         p0 = &a->keys[key * n];
+
         if (key == h->nkeys - 1) {
             p1 = a->keys;
         } else {
@@ -49,13 +51,16 @@ void RoomModel_ProjectMorph_800168E8(Anim *a, s32 *out) {
         { u16 *tbl = (u16 *)((u32 *)h + h->tblofs); frame = tbl[a->frame + 1]; }
         key = frame >> 12;
         p0 = &a->keys[key * n];
+
         if (key == h->nkeys - 1) {
             p1 = a->keys;
         } else {
             p1 = p0 + n;
         }
     }
+
     frame &= 0xFFF;
+
     for (i = 0; i < n; i++) {
         x = p0[i].vx;
         y = p1[i].vx;

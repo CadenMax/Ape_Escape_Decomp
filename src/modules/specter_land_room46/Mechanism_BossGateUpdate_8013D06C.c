@@ -25,9 +25,11 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             e->unk6 = 0;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags &= 0x7FFF;
+
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
             }
+
             Sound_SetBGMVolume_80086488(2, 0x28);
             Cutscene_Request_8009B890(7);
         }
@@ -44,9 +46,11 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             e->state = 3;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags &= 0x7FFF;
+
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
             }
+
             SpecterLand_Room46Boss_StartFight_8013EEB8();
         }
         break;
@@ -55,9 +59,11 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             e->state = 4;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags |= 0x8000;
+
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0;
             }
+
             Sound_StopAndUnload_800870A8(2);
             Cutscene_Request_8009B890(8);
         }
@@ -70,5 +76,6 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
     case 5:
         break;
     }
+
     return 0;
 }

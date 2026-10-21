@@ -16,25 +16,32 @@ s32 Sound_Shutdown_80087334(void) {
     if (D_800BF730_sound.bgmSeq >= 0) {
         Snd_SetSeqVolume_800A2508(D_800BF730_sound.bgmSeq, 0);
         Snd_StopOrPauseSeq_800A2C4C(D_800BF730_sound.bgmSeq, 0);
+
         while (Snd_CloseSeq_800A201C(D_800BF730_sound.bgmSeq) < 0) {
         }
+
         D_800BF730_sound.bgmSeq = -1;
         D_800BF730_sound.startedBgmSeq = -1;
     }
+
     Sound_StopAllSE_800A350C(1);
     VSync(0);
+
     if (D_800BF730_sound.bank[2] >= 0) {
         while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[2]) < 0) {
         }
     }
+
     if (D_800BF730_sound.bank[1] >= 0) {
         while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[1]) < 0) {
         }
     }
+
     if (D_800BF730_sound.bank[0] >= 0) {
         while (Snd_CloseBank_800A1DAC(D_800BF730_sound.bank[0]) < 0) {
         }
     }
+
     Snd_SetReverbType_800A2110(4);
     Snd_SetReverbDepth_800A21D4(0, 0);
     Snd_Shutdown_800A17F8();

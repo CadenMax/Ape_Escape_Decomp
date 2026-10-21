@@ -28,5 +28,6 @@ s32 Monkey_TargetAngle_8003457C(void) {
     if (angle <= 0) {
         angle += 0x1000;
     }
+
     return angle;
 }

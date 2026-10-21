@@ -26,6 +26,7 @@ void GameOver_PickVariant_80136C94(void) {
         break;
     case 6: case 7: case 8: break;
     }
+
     D_80137010_camera.variantIndex = index;
     D_80137010_camera.xaTrack = D_80136E4C_variants[index].xaTrack;
     D_80137010_camera.d = D_80136E4C_variants[index].d;

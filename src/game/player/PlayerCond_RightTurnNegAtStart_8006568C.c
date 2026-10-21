@@ -23,5 +23,6 @@ s32 PlayerCond_RightTurnNegAtStart_8006568C(void) {
             return 1;
         }
     }
+
     return 0;
 }

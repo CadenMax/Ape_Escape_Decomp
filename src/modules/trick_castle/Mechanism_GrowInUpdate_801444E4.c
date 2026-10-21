@@ -47,6 +47,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
                     if (model >= 0) {
                         D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
                     }
+
                     obj->flags = obj->flags & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
                     EventCam_Start_8004D3BC(1);
@@ -65,6 +66,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
         } else {
             obj->sizeZ = obj->unk36 * timer / duration;
         }
+
         scale.y = 0x1000;
         scale.x = 0x1000;
         scale.z = (self->timer << 12) / self->duration;
@@ -73,5 +75,6 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
             Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[model].rotOrMtx);
         }
     }
+
     return 0;
 }

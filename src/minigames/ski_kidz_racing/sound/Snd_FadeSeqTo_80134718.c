@@ -15,9 +15,11 @@ s16 Snd_FadeSeqTo_80134718(s16 seq, s16 frames, s16 target) {
         if (target == 0) {
             p->fadeStop = 1;
         }
+
         ret = Snd_StartFade_80132574(seq, frames, 0xFFFF, target);
     } else {
         ret = -1;
     }
+
     return ret;
 }

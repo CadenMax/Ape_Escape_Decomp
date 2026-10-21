@@ -15,6 +15,7 @@ void ZakoAI_Type34_AttackNear_8013DE8C(Zako *actor)
         actor->anim = 4;
         actor->animFrame = actor->animTable[8];
     }
+
     Zako_AddHitSphereNear_80058240(actor, 100, (short)actor->posX, actor->rootTrans[1],
                   (short)actor->posZ, 1, 0x202);
 }

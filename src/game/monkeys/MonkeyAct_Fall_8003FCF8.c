@@ -18,5 +18,6 @@ void MonkeyAct_Fall_8003FCF8(void) {
         Monkey_Land_80035DF8();
         D_800B4DC8_curMonkey->posY = ground;
     }
+
     D_800B4DC8_curMonkey->actionTimer++;
 }

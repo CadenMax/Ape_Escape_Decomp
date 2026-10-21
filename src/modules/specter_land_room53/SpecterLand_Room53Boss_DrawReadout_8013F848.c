@@ -42,6 +42,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
 
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
+
     if ((D_801408C0_bossCtl.frame & 7) < 4) {
         p[3] = 3;
         ((LineW *)p)->code = 0x420C280A;
@@ -51,8 +52,10 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
         ot[1].addr = (u32)p;
         p += sizeof(LineW);
     }
+
     for (i = 0; i < 0x12; i++) {
         r = D_80140D30_readout.seed[i];
+
         for (j = 0; j < D_80140D30_readout.len[i]; j++) {
             r = r * 5 + 1;
             p[3] = 5;
@@ -66,7 +69,9 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
             p += sizeof(TSprt);
         }
     }
+
     n = 0;
+
     if (D_80140D30_readout.timer != 0) {
         if (--D_80140D30_readout.timer == 0) {
             n = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) + 1;
@@ -76,6 +81,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
         if (D_80140D30_readout.len[D_80140D30_readout.cur] >= 6 && (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
             D_80140D30_readout.timer = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F;
         }
+
         if (D_80140D30_readout.len[D_80140D30_readout.cur] >= 0x1E) {
             n = 1;
         }
@@ -96,15 +102,18 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
             }
         } else if (D_80140D30_readout.cur >= 0x12) {
             D_80140D30_readout.cur--;
+
             for (i = 0; i < 0x11; i++) {
                 D_80140D30_readout.seed[i] = D_80140D30_readout.seed[i + 1];
                 D_80140D30_readout.len[i] = D_80140D30_readout.len[i + 1];
             }
         }
         }
+
         D_80140D30_readout.len[D_80140D30_readout.cur] = 0;
         n--;
         D_80140D30_readout.seed[D_80140D30_readout.cur] = (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8;
     }
+
     D_800EC414_gamePrim = p;
 }

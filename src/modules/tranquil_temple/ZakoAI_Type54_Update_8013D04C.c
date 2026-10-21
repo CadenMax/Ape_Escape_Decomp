@@ -23,21 +23,27 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->anim = 0;
         obj->animFrame = ((AnimFrame *)obj->animTable)->start;
+
         if (obj->pathLen != 0) {
             Zako_FacePathPoint_8005868C(obj, 1);
         }
+
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         ZakoAI_Type54_CheckHit_8013D000(obj);
         break;
     case 2:
         obj->status = 1;
+
         if (((AnimFrame *)obj->animTable)[obj->anim].start + 0x14 < obj->animFrame) {
             ZakoAI_Type54_CheckHit_8013D000(obj);
         }
+
         if (obj->animFrame >= ((AnimFrame *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;

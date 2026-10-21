@@ -42,5 +42,6 @@ void LevelSelect_DrawDots_80138848(void) {
         p++;
         i++;
     } while (i < 300);
+
     D_800EC414_gamePrim = p;
 }

@@ -37,6 +37,7 @@ void SpecterLand_AddHitSphereEx_8013D77C(Holder *h, s32 owner, s32 radius, s16 a
         h->obj = 0;
         return;
     }
+
     h->obj = Collision_AllocShape_80072280();
     if (h->obj != 0) {
         h->obj->x = h->x;

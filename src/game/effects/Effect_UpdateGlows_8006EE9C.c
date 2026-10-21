@@ -30,6 +30,7 @@ void Effect_UpdateGlows_8006EE9C(void) {
                 if (r < 0) {
                     r += 7;
                 }
+
                 D_800F50D0_glows[i].scale = r >> 3;
             }
         }

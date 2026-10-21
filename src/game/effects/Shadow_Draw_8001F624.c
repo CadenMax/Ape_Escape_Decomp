@@ -85,16 +85,20 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     s32 otz;
 
     w = (Work *)0x1F800280;
+
     if (floorY < pos[1]) {
         return;
     }
+
     d = floorY - pos[1];
     if (d != 0) {
         size -= d / 20;
     }
+
     if (size <= 0) {
         return;
     }
+
     w->a.vx = 0;
     w->a.vy = 0;
     w->a.vz = 0x1000;
@@ -130,9 +134,11 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     w->e.vz = n;
     gte_ReadSZ3(otz);
     otz >>= 2;
+
     if ((u32)(otz - 1) >= 0x800) {
         return;
     }
+
     gte_stsxy3_m(&p[0].xy0, &p[0].xy1, &p[0].xy2);
     gte_stsxy02_m(&p[1].xy0, &p[1].xy1);
     gte_ldv01_m(&w->d, &w->e);

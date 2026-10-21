@@ -14,12 +14,15 @@ void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {
     h = t[3];
     xx = x;
     yy = y;
+
     if (x < 0) {
         xx = (x & 0x7FFF) - ((s16)w >> 1);
     }
+
     if (y < 0) {
         yy = (y & 0x7FFF) - (h >> 1);
     }
+
     D_80135D28_primCursor->code = 0x65;
     D_80135D28_primCursor->len = 4;
     D_80135D28_primCursor->x0 = xx;

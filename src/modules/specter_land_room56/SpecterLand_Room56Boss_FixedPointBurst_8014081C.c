@@ -17,9 +17,11 @@ void SpecterLand_Room56Boss_FixedPointBurst_8014081C(void) {
     s32 i;
 
     pos = D_80143C7C_burstPoint;
+
     for (i = 0; i < 20; i++) {
         Effect_SpawnFrom_8006974C(0xCA, &pos, D_80143F00_effectScripts, 0);
     }
+
     Camera_Shake_80048A20(1);
     Sound_PlaySE_800878D0(0x28);
     Sound_PlaySE_800878D0(0x80);

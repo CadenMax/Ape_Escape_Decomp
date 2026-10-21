@@ -44,5 +44,6 @@ s32 Mechanism_RevealSeqUpdate_801409C8(Thing *self) {
             }
         }
     }
+
     return 0;
 }

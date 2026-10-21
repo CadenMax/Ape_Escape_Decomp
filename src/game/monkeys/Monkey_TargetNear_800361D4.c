@@ -19,21 +19,25 @@ s32 Monkey_TargetNear_800361D4(void) {
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         return 0;
     }
+
     if (Monkey_IsIdleOrLooking_80033B30() != 0) {
         if (((D_800B4DC8_curMonkey->flags.w >> 19) & 1) != 0) {
             return 0;
         }
     }
+
     flag = (D_800B4DB8_monkeyTarget->stateFlags & 0xF) < 2U;
     if (flag != 0) {
         if (D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[flag]) {
             return 1;
         }
     }
+
     if (D_800B4DC8_curMonkey->action == 0x33) {
         if (D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] * 3) {
             return 1;
         }
     }
+
     return D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7];
 }

@@ -30,9 +30,11 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
             addPrim24(ot, p);
             p++;
         }
+
         x += D_800B2800_fontWidths[ch];
         text++;
     }
+
     SetDrawTPage(p, 0, 1, 0x36);
     addPrim24(ot, p);
     p++;

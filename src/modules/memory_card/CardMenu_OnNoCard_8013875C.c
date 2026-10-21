@@ -31,5 +31,6 @@ s32 CardMenu_OnNoCard_8013875C(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

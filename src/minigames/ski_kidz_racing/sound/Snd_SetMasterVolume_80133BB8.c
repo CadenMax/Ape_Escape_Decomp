@@ -12,11 +12,13 @@ void Snd_SetMasterVolume_80133BB8(s32 left, s32 right) {
     } else {
         x = left << 7;
     }
+
     if (right & 0x80) {
         y = (right << 7) + 0x7FFF;
     } else {
         y = right << 7;
     }
+
     D_8017EBB4_spuRegs->mainVolL = x;
     D_8017EBB4_spuRegs->mainVolR = y;
 }

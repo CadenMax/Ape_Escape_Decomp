@@ -25,6 +25,7 @@ void Snd_StepMasterFade_800A0F64(void) {
             Snd_SetMasterVolume_800A24C0(dx, dx);
         }
     }
+
     if (p->fadeOut != 0) {
         count2 = D_800B44E2_sndMasterFadeCount;
         if (count2 == p->fadeLen) {

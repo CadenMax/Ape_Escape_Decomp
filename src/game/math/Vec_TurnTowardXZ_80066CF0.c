@@ -18,6 +18,7 @@ void Vec_TurnTowardXZ_80066CF0(SVECTOR *target, SVECTOR *dir, s32 step) {
         } else {
             RotMatrixY(-step, (MATRIX *)0x1F800028);
         }
+
         ApplyMatrixSV((MATRIX *)0x1F800028, dir, dir);
     } else {
         *dir = *target;

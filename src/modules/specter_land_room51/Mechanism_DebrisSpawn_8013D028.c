@@ -46,6 +46,7 @@ void Mechanism_DebrisSpawn_8013D028(Struct8013D6B8 *pos, s32 count) {
             D_8013FAD0_debris[i].vx = ((s32) (RAND() >> 8) - 0x80) / 8;
             D_8013FAD0_debris[i].vy = -((RAND() >> 8) & 0x1F) - 0x18;
             D_8013FAD0_debris[i].vz = ((s32) (RAND() >> 8) - 0x80) / 8;
+
             if (--count == 0) {
                 break;
             }

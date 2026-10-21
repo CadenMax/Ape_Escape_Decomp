@@ -28,33 +28,42 @@ s32 RoomObj_SpinModel_8008B140(Thing *a) {
     if ((*n[a->model].model & 0xF) != 3) {
         return -1;
     }
+
     if ((a->shape & 0xF000) == 0x3000) {
         if (a->unk2C != 0) {
             v.vy = (a->unk36 << 12) / a->unk2C;
+
             if (a->unk2C > 0) {
                 v.vy = -v.vy;
             }
+
             v.vx = 0;
             v.vz = 0;
         } else if (a->unk2A != 0) {
             v.vx = (a->unk36 << 12) / a->unk2A;
+
             if (a->unk2A > 0) {
                 v.vx = -v.vx;
             }
+
             v.vy = 0;
             v.vz = 0;
         } else if (a->unk2E != 0) {
             v.vz = (a->unk36 << 12) / a->unk2E;
+
             if (a->unk2E < 0) {
                 v.vz = -v.vz;
             }
+
             v.vx = 0;
             v.vy = 0;
         } else {
             return 0;
         }
+
         RotMatrixZYX(&v, n[a->model].rotOrMtx);
         return 1;
     }
+
     return 0;
 }

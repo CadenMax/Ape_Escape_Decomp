@@ -12,6 +12,7 @@ s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle) {
     if (idx < 0) {
         return 0;
     }
+
     if ((*D_800B4E24_roomModels[idx].model & 0xF) != 3) {
         return 0;
     }

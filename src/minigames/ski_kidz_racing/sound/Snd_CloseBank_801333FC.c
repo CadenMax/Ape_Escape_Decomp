@@ -16,11 +16,13 @@ s32 Snd_CloseBank_801333FC(s16 bank) {
                     return -1;
                 }
             }
+
             D_8017E4C0_sndBanks[bank].used = 0;
             D_8017E4C0_sndBanks[bank].hdr = 0;
             D_8017E4C0_sndBanks[bank].spuAddr = 0;
             return 0;
         }
     }
+
     return -1;
 }

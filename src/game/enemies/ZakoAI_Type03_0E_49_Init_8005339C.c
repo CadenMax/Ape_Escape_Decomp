@@ -44,6 +44,7 @@ void ZakoAI_Type03_0E_49_Init_8005339C(Unk5339C *z) {
     type = z->type;
     z->hitAnim = 2;
     z->flags |= 0x10000;
+
     switch (type) {
     case 0xE:
         z->attack = 0;
@@ -58,6 +59,7 @@ void ZakoAI_Type03_0E_49_Init_8005339C(Unk5339C *z) {
         z->drops = 0;
         break;
     }
+
     z->anim = 0;
     z->animFrame = *z->animTable;
 }

@@ -28,24 +28,31 @@ void Monkey_SpreadGoalField_8004088C(void) {
         if (D_800B4DC0_monkeyNodes[p->nodeHistory[0]].goalField[p->nearSlot] != 0) {
             return;
         }
+
         if (D_800B4DC0_monkeyNodes[p->nodeHistory[1]].goalField[p->nearSlot] != 0) {
             return;
         }
+
         p->flags.w &= 0xF7FFFFFF;
         flag = 1;
     }
+
     D_800B4DC8_curMonkey->goalAge++;
     D_800B4DC8_curMonkey->flags.w &= 0xF7FFFFFF;
+
     if ((u16)D_800B4DC8_curMonkey->goalAge % 2 == 1 && flag == 0) {
         for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
             if (D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot] != 0) {
                 D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot] = MAX(MIN(D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot] + 1, 0xFF), 1);
             }
         }
+
         return;
     }
+
     D_800B4DC8_curMonkey->flags.w &= 0xF7FFFFFF;
     cnt = 0;
+
     for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
         if (D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot] == 0) {
             for (j = 0; j < D_800B4DC0_monkeyNodes[i].linkCount; j++) {
@@ -58,15 +65,19 @@ void Monkey_SpreadGoalField_8004088C(void) {
             }
         }
     }
+
     D_800B4DC8_curMonkey->spreadCount = cnt;
+
     if (cnt == 0) {
         m = 0;
         D_800B4DC8_curMonkey->flags.w |= 0x08000000;
+
         for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
             v = D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot];
             if (v < m) {
                 v = m;
             }
+
             m = v;
         }
     }

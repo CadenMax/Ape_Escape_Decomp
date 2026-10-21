@@ -24,6 +24,7 @@ s32 RiseOnActor_Init_8008F040(Mechanism *e) {
             e->unkE = obj->sizeX + 0x400;
             e->unk10 = obj->sizeZ * 2;
         }
+
         if (e->unkC != 0) {
             e->state = 0;
             e->unk6 = obj->sizeY;
@@ -37,13 +38,17 @@ s32 RiseOnActor_Init_8008F040(Mechanism *e) {
     } else {
         e->state = 1;
         e->unk6 = obj->sizeY;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY -= obj->sizeY;
         }
+
         obj->y -= obj->sizeY;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
     }
+
     return 0;
 }

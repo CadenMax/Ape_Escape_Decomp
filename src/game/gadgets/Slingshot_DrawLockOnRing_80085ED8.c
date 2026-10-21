@@ -43,34 +43,41 @@ void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
     p = D_800EC410_game.prim;
     b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     i = n;
+
     if (n > 0) {
         i = n + 4;
     }
+
     for (; i >= n; i -= 2) {
         ang = (i << 15) / 360;
         c = (rcos(ang) * (i * 3 + 0x14)) >> 12;
         s = (rsin(ang) * (i * 3 + 0x14)) >> 12;
         p->len = 9;
+
         if (i == n) {
             p->rgbc = 0x2E808080;
         } else {
             p->rgbc = 0x2E404040;
         }
+
         p->xy0 = ((y + s) << 16) | ((x + c) & 0xFFFF);
         p->xy1 = ((y - c) << 16) | ((x + s) & 0xFFFF);
         p->xy2 = ((y + c) << 16) | ((x - s) & 0xFFFF);
         p->xy3 = ((y - s) << 16) | ((x - c) & 0xFFFF);
         p->uv0clut = 0x7D6D00D8;
+
         if (i == n) {
             p->uv1tpage = 0x1B00F6;
         } else {
             p->uv1tpage = 0x7B00F6;
         }
+
         p->uv2 = 0x1ED8;
         p->uv3 = 0x1EF6;
         p->addr = b->ot[1].addr;
         b->ot[1].addr = (u32)p;
         p++;
     }
+
     D_800EC410_game.prim = p;
 }

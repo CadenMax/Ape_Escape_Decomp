@@ -46,6 +46,7 @@ s32 SlideDoor_Init_8008F800(Mechanism *e) {
         e->unk12 = obj->sizeZ * 2;
         break;
     }
+
     if (e->type == 1) {
         e->state = 3;
         e->unk6 = 0;
@@ -54,11 +55,14 @@ s32 SlideDoor_Init_8008F800(Mechanism *e) {
         e->unk6 = 0;
     } else {
         e->state = 1;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
+
         e->unk6 = e->unk12;
         SlideDoor_Move_8008FBB0(obj, e->unk8, e->unk12);
     }
+
     return 0;
 }

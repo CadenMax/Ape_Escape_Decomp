@@ -60,11 +60,13 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
     stick[1] = pad->rightStick;
     prev = D_80118CF0_dancerButtons;
     D_80118CF0_dancerButtons = cur;
+
     for (i = 0; ; i++) {
 
         if (i >= 2) {
             goto done;
         }
+
         x = stick[i].x - 0x80;
         y = stick[i].y - 0x80;
         if (x * x + y * y < 0x55A) {
@@ -79,6 +81,7 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
             x -= rcos(a) * 37 / 4096;
             y -= rsin(a) * 37 / 4096;
         }
+
         a = ratan2(x, y);
         Banana_DancerArmInput_80103064(o, pad, i, x, y, D_80118CF0_dancerButtons, a);
     }
@@ -88,22 +91,27 @@ done:
     } else {
         D_80118CCC_l1Held = 0;
     }
+
     if ((prev & 8) && (D_80118CF0_dancerButtons & 8)) {
         D_80118CCD_r1Held = 1;
     } else {
         D_80118CCD_r1Held = 0;
     }
+
     flag = D_80118CCC_l1Held && D_80118CCD_r1Held;
+
     switch (o->move) {
     case 0:
         if ((D_80118CF0_dancerButtons & 4) && o->b[0].mode == 0 && D_80118CCC_l1Held != 1) {
             o->b[0].mode = 1;
             o->move = 1;
         }
+
         if ((D_80118CF0_dancerButtons & 8) && o->b[1].mode == 0 && D_80118CCD_r1Held != 1) {
             o->b[1].mode = 1;
             o->move = 2;
         }
+
         Banana_DancerBounce_80103E5C(o);
         break;
     case 1:
@@ -119,6 +127,7 @@ done:
                 }
             }
         }
+
         Banana_DancerBounce_80103E5C(o);
         break;
     case 3:
@@ -127,5 +136,6 @@ done:
         }
         break;
     }
+
     Banana_PadSetMotor_80101844(pad, 0, 1, buf[2], buf[3], 0);
 }

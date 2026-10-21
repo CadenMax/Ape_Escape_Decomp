@@ -30,21 +30,26 @@ void Ski_UpdateRumble_8011F6B0(void) {
     s16 t;
 
     sel = 0;
+
     if (!(D_801403F8_raceFlags & 0x400)) {
         sel = D_80140364_activePad;
     }
+
     for (i = 0; i < 2; i++) {
         ch = i ^ sel;
         if (D_8014040C_options & D_80140304_vibrationBits[ch]) {
             vol = 0;
             v = D_801404F4_rumbleLarge[i];
             att = 0;
+
             if (v != 0) {
                 att = v >> 2;
                 if (att >= 0x80) {
                     att = 0x80;
                 }
+
                 att += 0x40;
+
                 if (v < 0x400) {
                     D_801404F4_rumbleLarge[i] = v - 0x80;
                     if (D_801404F4_rumbleLarge[i] < 0) {
@@ -55,6 +60,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
                     D_801404F4_rumbleLarge[i] = t - ((v - 0x400) >> 3);
                 }
             }
+
             w = D_801404F0_rumbleSmall[i];
             if (w != 0) {
                 vol = w >> 2;
@@ -63,6 +69,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
                     D_801404F0_rumbleSmall[i] = 0;
                 }
             }
+
             mode = (D_8014040C_options >> (i * 2)) & 0x300;
             switch (mode) {
             case 0x100:
@@ -70,16 +77,20 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 if (vol < 0) {
                     vol = 0;
                 }
+
                 if (vol >= 0x81) {
                     vol = 0x7F;
                 }
+
                 idx = vol >> 4;
                 if (idx != 0) {
                     D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][D_801403E2_raceFrame & 7];
                 }
+
                 if ((u16)(att - 1) < 0x7F) {
                     att = (att >> 1) + 0x40;
                 }
+
                 D_80179C28_padAct[i].motor1 = att;
                 break;
             case 0x200:
@@ -87,13 +98,16 @@ void Ski_UpdateRumble_8011F6B0(void) {
                 if (vol < 0) {
                     vol = 0;
                 }
+
                 if (vol >= 0x81) {
                     vol = 0x7F;
                 }
+
                 idx = vol >> 4;
                 if (idx != 0) {
                     D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][(D_801403E2_raceFrame >> 1) & 7];
                 }
+
                 D_80179C28_padAct[i].motor1 = 0;
                 break;
             }

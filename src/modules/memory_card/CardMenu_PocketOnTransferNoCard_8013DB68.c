@@ -9,12 +9,14 @@ s32 CardMenu_PocketOnTransferNoCard_8013DB68(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         CardMenu_PocketCheckType_8013E0B8();
+
         if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
         CardMenu_PocketSetState_8013CD3C(0x1D,0);
         break;
     case 0:
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
+
         if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
         CardMenu_PocketSetState_8013CD3C(0x1E,0);
         break;
@@ -26,5 +28,6 @@ s32 CardMenu_PocketOnTransferNoCard_8013DB68(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

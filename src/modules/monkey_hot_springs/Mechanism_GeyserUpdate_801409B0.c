@@ -64,6 +64,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Ent *ent) {
             ent->state = 2;
             ent->loopSE = Sound_PlayLooped_800879B8(1, 0xB2);
         }
+
         pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         pos.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
         pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
@@ -75,13 +76,16 @@ s32 Mechanism_GeyserUpdate_801409B0(Ent *ent) {
             ent->state = 3;
             break;
         }
+
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
+
         for (i = 0; i < ent->timer; i++) {
             pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &pos);
         }
+
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
         if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
@@ -114,13 +118,16 @@ s32 Mechanism_GeyserUpdate_801409B0(Ent *ent) {
             Sound_StopSE_80088144(0xB2, ent->loopSE);
             break;
         }
+
         Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
+
         for (i = 0; i < ent->timer; i++) {
             pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &pos);
         }
+
         dx = D_800EC2A0_player.posX - ent->x;
         dz = D_800EC2A0_player.posZ - ent->z;
         if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
@@ -145,5 +152,6 @@ s32 Mechanism_GeyserUpdate_801409B0(Ent *ent) {
         }
         break;
     }
+
     return 0;
 }

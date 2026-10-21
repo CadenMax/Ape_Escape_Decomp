@@ -24,8 +24,10 @@ static __inline__ s32 seq_step(Boxer *o) {
             o->altHeadIndex = v & 0xFF;
             break;
         }
+
         v = *o->animScript++;
     }
+
     o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
     r = 0;
 out:
@@ -42,10 +44,12 @@ void Boxing_StepAnimScript_8010A02C(Boxer *o) {
     if (o->animFrame >= lim) {
         o->animFrame &= 0x7F;
         o->animScript++;
+
         if (seq_step(o)) {
             o->animFrame = lim - 1;
         }
     }
+
     o->pose[1].vz = 0;
     o->pose[1].vy = 0;
     o->pose[1].vx = 0;

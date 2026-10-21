@@ -36,6 +36,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
     if (tint == 0) {
         dst = sp->cols;
         src = actor->model->colours;
+
         for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
@@ -45,6 +46,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
     } else {
         dst = sp->cols;
         src = actor->model->colours;
+
         for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x800, 0, 0);
             gte_ldrgb(&src[i]);
@@ -53,6 +55,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
             dst[i] += tint;
         }
     }
+
     sp->uvOffset = 0;
     sp->clutOffset = 0;
     sp->emitFlags = 6;

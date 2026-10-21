@@ -58,6 +58,7 @@ s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
 
     count = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->countEntry >= 0) {
         e = self->countEntry + D_800EC410_game.mechanisms;
         count = e->count;
@@ -69,6 +70,7 @@ s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
             self->state = 2;
         } else {
             self->scaleZ = count;
+
             if (count >= self->scaleMax) {
                 self->scaleZ = self->scaleMax;
                 self->state = 1;
@@ -86,6 +88,7 @@ s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
         self->scaleZ -= self->shrinkStep;
         if (self->scaleZ < count) {
             self->scaleZ = count;
+
             if (count >= self->scaleMax) {
                 self->scaleZ = self->scaleMax;
                 self->state = 1;
@@ -119,7 +122,9 @@ s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
         if (prod < 0) {
             prod += 0xFFF;
         }
+
         obj->sizeZ = prod >> 12;
     }
+
     return 0;
 }

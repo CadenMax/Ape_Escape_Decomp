@@ -25,6 +25,7 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Arg *self) {
     if (idx < 0) {
         return 0;
     }
+
     switch (self->state) {
     case 0:
         sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * sizeof(Mechanism));
@@ -45,5 +46,6 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Arg *self) {
     case 2:
         break;
     }
+
     return 0;
 }

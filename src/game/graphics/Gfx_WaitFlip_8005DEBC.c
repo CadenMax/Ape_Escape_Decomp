@@ -17,5 +17,6 @@ void Gfx_WaitFlip_8005DEBC(void) {
     while (D_800B9880_vsyncFlip.pending != 0) {
         VSync(0);
     }
+
     DrawSync(0);
 }

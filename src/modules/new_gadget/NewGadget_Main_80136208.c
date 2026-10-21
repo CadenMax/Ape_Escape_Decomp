@@ -79,6 +79,7 @@ s32 NewGadget_Main_80136208(void) {
     D_800EC060_roomGrid.modelFarZ = 0x1000;
     DrawSync(0);
     D_80138D28_gadgetId = 0;
+
     switch (D_800EC410_game.room) {
     case 2:
         D_800EC410_game.room = 0x62;
@@ -125,6 +126,7 @@ s32 NewGadget_Main_80136208(void) {
         D_80138CE0_scriptCtl.xaTrack = 0x1E;
         break;
     }
+
     Load_StartList_80011194(&D_801389F4_loadList);
     D_800EC410_game.bufIdx = 0;
     D_80138CE0_scriptCtl.clut = 0x3FDF;
@@ -146,16 +148,20 @@ s32 NewGadget_Main_80136208(void) {
     D_800EC410_game.db[1].draw.b0 = 8; // DRAWENV b0
     D_800EC410_game.db[0].draw.b0 = 8; // DRAWENV b0
     D_800EC410_game.gameMode = 0x11;
+
     do {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
         D_80138CE0_scriptCtl.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080);
+
         if (NewGadget_Update_80136954() < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(2);
+
         switch (D_801389F0_state) {
         case 1:
             k = D_80138CE0_scriptCtl.wipePhase;
@@ -201,16 +207,20 @@ s32 NewGadget_Main_80136208(void) {
             PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
             break;
         }
+
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     } while (D_801389F0_state != 4);
+
     DrawSync(0);
     VSync(0);
     Cd_StopXA_8001231C();
     Sound_StopAndUnload_800870A8(1);
     Load_StartTable_80011104(1, D_800EC410_game.room);
+
     while (!Load_Poll_800116C0()) {
         Cd_Manage_800125B8();
     }
+
     return 0;
 }

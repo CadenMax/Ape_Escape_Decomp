@@ -28,6 +28,7 @@ s32 Mechanism_TipUpUpdate_801409F8(Entity *g) {
     Mechanism *spawn;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
+
     switch (g->state) {
     case 4:
         spawn = D_800EC410_game.mechanisms + g->watchEntry;
@@ -40,6 +41,7 @@ s32 Mechanism_TipUpUpdate_801409F8(Entity *g) {
         if ((s16)g->angle == g->angleStep * 3) {
             Sound_PlaySE_800878D0(0xB7);
         }
+
         if ((s16)g->angle > 0x400) {
             g->angle = 0x400;
             g->state = 1;
@@ -48,8 +50,10 @@ s32 Mechanism_TipUpUpdate_801409F8(Entity *g) {
             obj->sizeX = 0x40;
             obj->flags &= 0x7FFF;
         }
+
         rot.vx = rot.vy = 0;
         rot.vz = -g->angle;
+
         if (g->model >= 0) {
             RotMatrixZYX(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
         }
@@ -57,5 +61,6 @@ s32 Mechanism_TipUpUpdate_801409F8(Entity *g) {
     case 3:
         break;
     }
+
     return 0;
 }

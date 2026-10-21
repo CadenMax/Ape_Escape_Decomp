@@ -13,5 +13,6 @@ void Snd_SetNoiseBit_8009E570(s32 seq, u32 voice) {
         p->noiseOnLo |= 1 << idx;
         return;
     }
+
     p->noiseOnHi |= 1 << (idx - 0x10);
 }

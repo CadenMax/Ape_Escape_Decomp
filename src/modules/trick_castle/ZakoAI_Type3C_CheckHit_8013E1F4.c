@@ -32,6 +32,7 @@ void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *z, s32 swinging) {
             z->flags.w = z->flags.w & ~1;
             return;
         }
+
         Zako_PlayHitEffect_80052884(z);
         z->state = 5;
         z->anim = 6;

@@ -41,12 +41,14 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
     Obj *parts;
 
     parts = D_80141908_type6AParts;
+
     for (i = 0; i < 7; i++) {
         Obj *o = parts + i;
 
         if (o->active == 0) {
             continue;
         }
+
         o->x += o->vx;
         o->y += o->vy;
         o->z += o->vz;
@@ -54,6 +56,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
         pos.vx = o->x;
         pos.vy = o->y;
         pos.vz = o->z;
+
         if (self->homeY < o->y) {
             o->active = 0;
             pos.vy = self->homeY - 0x32;
@@ -61,9 +64,11 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
             Obj_PlaySE_80055424(self, 0x6E);
             continue;
         }
+
         o->rx = (o->rx + o->rvx) % 0x1000;
         o->ry = (o->ry + o->rvy) % 0x1000;
         o->rz = (o->rz + o->rvz) % 0x1000;
+
         if (Obj_IsOffscreen_80051430(&o->x, 0, 0) == 0) {
             RotMatrixYXZ(&o->rx, o->boneMats);
             Model_PoseBones_800157A0(o, 3);

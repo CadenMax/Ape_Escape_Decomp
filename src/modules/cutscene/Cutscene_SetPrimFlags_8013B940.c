@@ -22,23 +22,29 @@ s32 Cutscene_SetPrimFlags_8013B940(Prim *prims, s32 n, PrimSet *flags) {
 
     p = prims;
     i = 0;
+
     if (n > 0) {
         do {
             if (flags->mask & 1) {
                 p->code = (p->code & 0xFD) | (flags->semiTrans << 1);
             }
+
             if (flags->mask & 2) {
                 p->unk2 = (p->unk2 & 0xE7) | (flags->abr << 3);
+
                 if (p->code & 4) {
                     p->tpage = (p->tpage & 0xFF9F) | (flags->abr << 5);
                 }
             }
+
             if (flags->mask & 4) {
                 p->code = flags->shadeTex | (p->code & 0xFE);
             }
+
             i++;
             p = (Prim *)((u8 *)p + p->words * 4);
         } while (i < n);
     }
+
     return 0;
 }

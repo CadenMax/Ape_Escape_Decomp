@@ -46,6 +46,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     other = &D_80146380_boxers[(s16)(o->slot ^ 1)];
     cfg = o->cpuParams;
     ang = (s16 (*)[2])o->stick;
+
     if (o->downTimer != 0) {
         r = Boxing_Atan2_80110B90(ang[0][0], ang[0][1]);
         r = (r >> 2) + ((cfg->downSpinBase + (s16)(cfg->downSpinRandMask & Boxing_Rand_80111D38())) * 6) / 5;
@@ -58,8 +59,10 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         o->cpuTimer = o->cpuParams->timerReload;
         return;
     }
+
     s0 = 0;
     s1 = 0;
+
     for (i = 0; i < 2; i++) {
         SVECTOR *p0 = other->glove[i];
         SVECTOR *p1 = p0 + 1;
@@ -70,6 +73,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         v.vy = p0->vy + d.vy * 4 - o->head[0].vy;
         v.vz = p0->vz + d.vz * 4 - o->head[0].vz;
         ApplyMatrixSV(&o->bodyMatInv, &v, &d);
+
         if (d.vz < 0x80) {
             e = d.vx - ((o->leftGloveX + o->rightGloveX + (o->leftGloveVelX + o->rightGloveVelX) * 4) / 2 >> 8);
             ea = abs(e);
@@ -78,27 +82,34 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 w = 0x100 - (w >> 2);
                 t = w;
                 s0 += w;
+
                 if (e >= 0) {
                     t = -w;
                 }
+
                 s1 += (t * s0) / 32;
             }
         }
     }
+
     if (s0 > 0x40) {
         t = (s0 >> 1) + 0x20;
         if (t > 0x40) {
             t = 0x40;
         }
+
         if (s1 < 0) {
             t = -t;
         }
+
         tgt[0] = tgt[1] = t;
+
         if (!(o->cpuTimer & 0x2000)) {
             t = (s0 - 0xD0) >> 1;
             if (t < 0) {
                 t = 0;
             }
+
             lim = 0x40 - cfg->guardStickY;
             if (t >= lim) {
                 t = lim;
@@ -106,12 +117,14 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         } else {
             t = (D_8012E354_sinTable[((o->cpuTimer & 0xFFF) * 6) & 0x3FE] >> 6) - 8;
         }
+
         ty = -cfg->guardStickY - t;
     } else {
         tgt[0] = -0x10;
         tgt[1] = 0x10;
         ty = -cfg->guardStickY;
     }
+
     for (i = 0; i < 2; i++) {
         if (o->cpuPunchTimer[i] == 0) {
             u16 k = cfg->guardEaseShift;
@@ -121,6 +134,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             } else {
                 ang[i][0] = tgt[i];
             }
+
             t = (ty - ang[i][1]) >> k;
             if (t != 0) {
                 ang[i][1] += t;
@@ -129,6 +143,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             }
         }
     }
+
     i = o->cpuTimer;
     if (i != 0) {
         o->cpuTimer = i - 1;
@@ -140,6 +155,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             }
         }
     }
+
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             p5 = &o->leftGloveZ;
@@ -150,32 +166,39 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             p6 = &o->rightGloveVelZ;
             p7 = &o->leftGloveZ;
         }
+
         if (o->cpuPunchTimer[i] != 0) {
             t2 = 0x1C - (i << 6);
             t = t2;
             o->cpuPunchTimer[i] -= 0x10;
             sh = 0xA;
+
             if (o->slot != 0) {
                 t = -t2;
                 sh = -0xA;
             }
+
             // The zero term preserves t2's reference for register allocation.
             s1 = o->facing + Boxing_Atan2_80110B90(
                 t + ((u32)(u16)t2 >> 16) + (other->head[0].vx - o->head[0].vx),
                 sh + (other->head[0].vz - o->head[0].vz));
+
             if (s1 & 0x800) {
                 s1 |= 0xF000;
             } else {
                 s1 &= 0xFFF;
             }
+
             if (o->cpuPunchTimer[i] < 0x140) {
                 if (*p6 > 0x1000 && *p5 > 0x4000 && o->cpuPunchTimer[i] < 0x30) {
                     o->cpuPunchTimer[i] = 0x30;
                 }
+
                 t = (Boxing_Hypot_80111B30(other->head[0].vx - o->glove[i][0].vx, other->head[0].vz - o->glove[i][0].vz) - 0x50) >> 4;
                 if (t < 0) {
                     t = 0;
                 }
+
                 t = (t * 5) / 6;
                 dv = (-(other->leftGloveX + other->rightGloveX) + (o->leftGloveX + o->rightGloveX)) / 32;
                 if (dv >= 0) {
@@ -189,6 +212,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                         dv = 0;
                     }
                 }
+
                 q = (other->leftGloveVelX + other->rightGloveVelX + t * dv) * t / 512;
                 s1 = (s1 * 6 - (s16)q * 8) >> 5;
                 x0 = D_8012E354_sinTable[s1 & 0x3FF] >> 4;
@@ -212,6 +236,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                         if (t < -0x40) {
                             t = -0x40;
                         }
+
                         if (t >= 0) {
                             t = 0;
                         }
@@ -221,9 +246,11 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                             t = 8;
                         }
                     }
+
                     if (i == 0) {
                         t >>= 1;
                     }
+
                     o->cpuPunchTimer[i] += t;
                     if (o->cpuPunchTimer[i] > 0x240) {
                         o->cpuPunchTimer[i] = 0x240;
@@ -234,13 +261,16 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                         o->cpuPunchTimer[i] = 0x240;
                     }
                 }
+
                 if (*p5 < -0x3000 && *p6 > 0x1000) {
                     o->cpuPunchTimer[i] = 0x140;
                 }
+
                 t = 0x14 - (0x240 - o->cpuPunchTimer[i]) / 32;
                 if (t < 8) {
                     t = 8;
                 }
+
                 t = (t * 5) / 6;
                 dv = (-(other->leftGloveX + other->rightGloveX) + (o->leftGloveX + o->rightGloveX)) / 32;
                 if (dv >= 0) {
@@ -254,12 +284,15 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                         dv = 0;
                     }
                 }
+
                 q = (other->leftGloveVelX + other->rightGloveVelX + t * dv) * t / 512;
                 s1 = (s1 * 6 - (s16)q * 8) >> 5;
+
                 if (i == 0) {
                     if (s1 < 0) {
                         s1 >>= 1;
                     }
+
                     if (s1 > 0x80) {
                         s1 = (u32)(s1 + 0x80) >> 1;
                     }
@@ -267,13 +300,16 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     if (s1 > 0) {
                         s1 >>= 1;
                     }
+
                     if (s1 < -0x80) {
                         s1 = (u32)(s1 - 0x80) >> 1;
                     }
                 }
+
                 x0 = -D_8012E354_sinTable[s1 & 0x3FF] >> 4;
                 x1 = -D_8012E354_sinTable[(s1 + 0x100) & 0x3FF] >> 4;
             }
+
             sh = cfg->punchEaseShift;
             if (sh != 0) {
                 t = (x0 - ang[i][0]) >> cfg->punchEaseShift;
@@ -282,6 +318,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 } else {
                     ang[i][0] = x0;
                 }
+
                 t = (x1 - ang[i][1]) >> sh;
                 if (t != 0) {
                     ang[i][1] += t;
@@ -292,6 +329,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 ang[i][0] = x0;
                 ang[i][1] = x1;
             }
+
             if (o->cpuPunchTimer[i] <= 0) {
                 if ((Boxing_Rand_80111D38() & 0x1FF) < cfg->repunchChance) {
                     o->cpuPunchTimer[i] = 0x240;
@@ -299,6 +337,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     o->cpuPunchTimer[i] = 0;
                 }
             }
+
             tt = o->cpuPunchTimer[i];
             if (i != 0 ? tt < 0x61 : tt <= 0) {
                 if ((Boxing_Rand_80111D38() & 0x1FF) < cfg->otherGloveChance && o->cpuPunchTimer[i ^ 1] == 0) {
@@ -307,12 +346,15 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             }
         } else if (!(o->cpuTimer & 0x4000)) {
             h = *(s16 *)((i << 1) + (s32)cfg + 4); // cfg->punchChance[i]
+
             if (*p7 > 0x1000) {
                 h -= (h * (*p7 - 0x1000)) >> 14;
             }
+
             if (h > 0x100) {
                 h = 0x100;
             }
+
             if ((Boxing_Rand_80111D38() & 0x1FF) < h) {
                 o->cpuPunchTimer[i] = 0x240;
             }

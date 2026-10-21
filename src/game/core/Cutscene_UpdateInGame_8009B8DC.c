@@ -44,8 +44,10 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         break;
     case 1:
         D_800F4E90_hudPanelFlags = 0;
+
         if (D_800F5B60_cutsceneReq.loading == 0) {
             Player_SetMode_8007B3D4(0xB);
+
             if (D_800E3950_cd.state == 0) {
                 Cd_FilePos_80012C0C(&pos, 0x180);
                 req.pos = pos.pos;
@@ -63,7 +65,9 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
                 h += 0x10;
                 D_800F5B60_cutsceneReq.barShade = h;
             }
+
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, D_800F5B60_cutsceneReq.barShade);
+
             if (D_800F5B60_cutsceneReq.loaded != 0) {
                 func_801372A8(D_800F5B60_cutsceneReq.scene);
                 D_800F5B60_cutsceneReq.state = 2;

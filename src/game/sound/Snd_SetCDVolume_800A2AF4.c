@@ -11,10 +11,12 @@ void Snd_SetCDVolume_800A2AF4(s16 left, s16 right) {
 
     volL = left << 8;
     volR = right << 8;
+
     if (D_800F76B2_sndMono != 0) {
         volR = Snd_MaxVolume_800A1254((s8) left << 8, (s8) right << 8);
         volL = volR;
     }
+
     D_800E1934_spuRegs->cdVolL = volL;
     D_800E1934_spuRegs->cdVolR = volR;
 }

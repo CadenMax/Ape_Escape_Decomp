@@ -30,9 +30,11 @@ s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
 
     z = &D_800E6A20_zako[slot];
     mtx = &D_800F4810_poseMat1[mtxIdx];
+
     if ((z == 0) || (((u32) z->flags.w >> 4) & 1) == 0) {
         return 0;
     }
+
     Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
     Model_PoseBones_800157A0(z, 3);
     ApplyMatrixSV(mtx, (s32) z->verts + (vert << 3), out);

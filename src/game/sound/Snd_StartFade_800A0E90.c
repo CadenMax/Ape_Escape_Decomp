@@ -11,6 +11,7 @@ s16 Snd_StartFade_800A0E90(s16 seq, s16 frames, u16 ch, s16 target) {
 
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
+
     if (ch == 0xFFFF) {
         D_800B4EA4_sndCurData = p->data;
         p->fade.f.mOn[0] = 1;
@@ -28,6 +29,7 @@ s16 Snd_StartFade_800A0E90(s16 seq, s16 frames, u16 ch, s16 target) {
         p->fade.f.from[ch] = D_800B4EA0_sndChannel->volume;
         ret = D_800B4EA0_sndChannel->volume;
     }
+
     p->fading = 1;
     return ret;
 }

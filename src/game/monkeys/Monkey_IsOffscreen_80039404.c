@@ -34,9 +34,11 @@ s32 Monkey_IsOffscreen_80039404(void) {
     if (t == 0 || t == 2) {
         return 1;
     }
+
     if (Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, D_800F4670_cameraEye) >= 0x1771) {
         return 1;
     }
+
     SetRotMatrix(D_800E7980_viewMatrix);
     SetTransMatrix(D_800E7980_viewMatrix);
     pos.x = D_800B4DC8_curMonkey->posX;
@@ -52,8 +54,10 @@ s32 Monkey_IsOffscreen_80039404(void) {
     RotTransPers(&pos, &scr, &scr.a, &scr.b);
     // y2 is never read; the s32 store makes scr.y a signed lh, needed for the byte match
     D_800B4DC8_curMonkey->screenY = y2 = scr.y;
+
     if ((u16)(x + 0x32) < 0x1E5 && (s16)y >= -0x19 && (s16)y < 0x11A && temp > 0) {
         return 0;
     }
+
     return 1;
 }

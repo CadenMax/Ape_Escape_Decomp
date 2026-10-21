@@ -57,6 +57,7 @@ void Hud_DrawOxygenMeter_80081214(void) {
     addp(ot, p);
     n = D_800F4E88_hudOxygen;
     p = (PolyF4 *)((u8 *)p + sizeof(Sprt));
+
     if (n < 150) {
         color = 0xFF;
     } else if (n < 300) {
@@ -64,8 +65,10 @@ void Hud_DrawOxygenMeter_80081214(void) {
     } else {
         color = 0xFF3030;
     }
+
     s = rsin(a = -0x800);
     c = rcos(a);
+
     for (i = 0; i < n; i += 15) {
         p->len = 5;
         p->color = color;
@@ -86,5 +89,6 @@ void Hud_DrawOxygenMeter_80081214(void) {
         c = nc;
         a += 0x40;
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

@@ -9,6 +9,7 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
     s32 spin;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     switch (e->state) {
     case 0:
         break;
@@ -28,12 +29,15 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
             e->state = 3;
             e->unk6 = e->unkA;
         }
+
         obj->unk2C = 360 - (e->unk6 * (360 - __builtin_abs(e->unk8))) / e->unkA;
+
         if (e->unk8 < 0) {
             spin = obj->unk2C;
             obj->unk2C = -spin;
         }
         break;
     }
+
     return 0;
 }

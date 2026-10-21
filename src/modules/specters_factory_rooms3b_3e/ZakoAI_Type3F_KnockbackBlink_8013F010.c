@@ -11,11 +11,13 @@ void ZakoAI_Type3F_KnockbackBlink_8013F010(Zako *z) {
     if (timer < 0x3D) {
         z->unk8F = timer + 1;
         model = 0x8E;
+
         if ((z->unk8F & 1) != 0) {
             model = 0x3F;
         }
     } else {
         model = 0x3F;
     }
+
     Zako_SetTypeModel_80052058(z, model);
 }

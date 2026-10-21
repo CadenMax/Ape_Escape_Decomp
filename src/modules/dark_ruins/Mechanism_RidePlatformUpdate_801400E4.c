@@ -40,6 +40,7 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Obj *g) {
     case 0:
         if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
             g->state = 2;
+
             while (obj->unk32 < g->endStep * 2 + 1) {
                 Mechanism_RidePlatformStepPath_80140368(obj);
             }
@@ -83,5 +84,6 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Obj *g) {
         }
         break;
     }
+
     return 0;
 }

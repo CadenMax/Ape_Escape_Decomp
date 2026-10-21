@@ -76,15 +76,18 @@ void Effect_UpdateStreaks_8006E220(void) {
         v = vel;
         Effect_SpawnStreak_8006E13C(&pos, &v, 0);
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = (PolyG3T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 7; i >= 0; i--) {
         e = &D_800BAF60_streaks[i];
         if (e->life == 0) {
             continue;
         }
+
         e->x += e->dx;
         e->y += e->dy;
         e->z += e->dz;
@@ -99,11 +102,13 @@ void Effect_UpdateStreaks_8006E220(void) {
         scr->v[2].vx = e->x + e->dx * 6;
         scr->v[2].vy = e->y + e->dy * 6;
         scr->v[2].vz = e->z + e->dz * 6;
+
         for (j = 2; j > 0; j--) {
             gte_ldv3c(scr->v);
             gte_rtpt();
             gte_stsxy3c(scr->sxy);
             gte_stszotz(&scr->otz);
+
             if ((u32)(scr->otz - 1) < 0xFFF) {
                 p->tag.len = 7;
                 p->tpage = 0xE1000220;
@@ -123,5 +128,6 @@ void Effect_UpdateStreaks_8006E220(void) {
             }
         }
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

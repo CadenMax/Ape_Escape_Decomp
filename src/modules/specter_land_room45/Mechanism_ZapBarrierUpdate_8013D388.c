@@ -63,6 +63,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 Effect_DrawBolt_8006F2D4(&p0, pp, (u8)D_800EC410_game.frame * (D_800AE9D0_rand1 >> 8));
             }
+
             rot.vx = 0xD00;
             rot.vy = -0x12E;
             rot.vz = -0x500;
@@ -73,6 +74,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
             if (dx < 0) {
                 dx = -dx;
             }
+
             if (dx < 0x101) {
                 z = pl->posZ;
                 dz = ABS(z + 0x500);
@@ -83,6 +85,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
                     pos.vx = x;
                     pos.vz = z;
                     pos.vy = pl->posY;
+
                     if (dz < 0x1C1) {
                         pos.vx = x + 0x40;
                         rot.vx = -0x1000;
@@ -93,6 +96,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
                         pos.vz = z + 0x40;
                         rot.vz = -0x1000;
                     }
+
                     e = Collision_AllocShape_80072280();
                     if (e != 0) {
                         e->rot = rot;
@@ -108,5 +112,6 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
             }
         }
     }
+
     return 0;
 }

@@ -107,6 +107,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
     } else {
         lim = -0xA0D;
     }
+
     D_8013FEE8_rainWind.z.s = -3;
     D_8013FEE8_rainWind.x.s = -3;
     sp->seed0 = D_800AE9D0_rand1;
@@ -135,10 +136,12 @@ s32 Mechanism_RainUpdate_8013E950(void) {
             sp->seed0 = r0;
             d->speed = ((r0 >> 8) & 0x3F) + 0x80;
         }
+
         if (d->flag == 1) {
             d->x += wx;
             d->y += d->speed;
             d->z += wz;
+
             if (lim < sp->cam.vy + d->y) {
                 if ((u16)(d->x + 0x3FF) < 0x7FF && d->z >= -0x3FF && d->z < 0x400) {
                     d->y = lim - sp->cam.vy;
@@ -151,6 +154,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
                 }
             }
         }
+
         sp->pos.vx = sp->cam.vx + d->x;
         sp->pos.vy = sp->cam.vy + d->y;
         sp->pos.vz = sp->cam.vz + d->z;
@@ -210,6 +214,7 @@ kill:
             goto kill;
         }
     }
+
     D_800EC410_game.prim = (u8 *)p;
     D_800AE9D0_rand1 = sp->seed0;
     D_800AE9D2_rand2 = sp->seed1;

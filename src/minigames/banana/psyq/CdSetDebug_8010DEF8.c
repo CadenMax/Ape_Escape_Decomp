@@ -15,22 +15,26 @@ s32 CdSetDebug_8010DEF8(s32 level) {
 // libcd CdComstr
 char *func_8010DF0C(u8 com) {
     char *s;
+
     if (com < 0x1C) {
         s = D_80117718_cdComNames[com];
     } else {
         s = D_80100838_noneStr;
     }
+
     return s;
 }
 
 // libcd CdIntstr
 char *func_8010DF40(u8 intr) {
     char *s;
+
     if (intr < 7) {
         s = D_80117798_cdIntrNames[intr];
     } else {
         s = D_80100838_noneStr;
     }
+
     return s;
 }
 

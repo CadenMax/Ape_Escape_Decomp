@@ -17,9 +17,11 @@ s32 Mechanism_StartOnStepUpdate_80143B8C(Arg *self) {
 
     idx = self->roomObj;
     obj = D_800EC410_game.roomObjs + idx;
+
     if ((self->state == 0) && (D_800EC2F8_playerFloorObj == idx)) {
         obj->flags = (obj->flags & 0xFFF0) | 2;
         self->state = 1;
     }
+
     return 0;
 }

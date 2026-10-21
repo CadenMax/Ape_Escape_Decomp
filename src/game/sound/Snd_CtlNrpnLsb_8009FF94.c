@@ -23,5 +23,6 @@ void Snd_CtlNrpnLsb_8009FF94(s32 seq) {
         p->nrpnParam = p->data2;
         break;
     }
+
     p->pos += 3;
 }

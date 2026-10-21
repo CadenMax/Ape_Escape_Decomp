@@ -101,6 +101,7 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         r.y = 0;
         SetDrawMove(prim, &r, 0, 0x100);
     }
+
     addp(D_800EC410_game.ot, prim);
     prim += 0x18;
     D_800EC410_game.prim = prim;
@@ -110,6 +111,7 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
     PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
     DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     Cd_Manage_800125B8();
+
     while (1) {
         GalaxyMonkey_ReadPads_801360F0();
         GalaxyMonkey_PollPadState_801364EC();
@@ -119,10 +121,12 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
             Sound_PlaySE_800878D0(3);
             break;
         }
+
         if (pad & 0x5000) {
             Sound_PlaySE_800878D0(0);
             sel ^= 1;
         }
+
         GalaxyMonkey_SetTextPalette_80138390(3);
         GalaxyMonkey_DrawText_801383A8(0xA2, 0x6C, D_8013EE44_strPause, 0x808080);
         GalaxyMonkey_SetTextPalette_80138390(2);
@@ -136,9 +140,12 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
+
     D_8013F420_playState.paused = 0;
+
     if (sel == 1) {
         D_8013F420_playState.mode = 4;
     }
+
     return sel;
 }

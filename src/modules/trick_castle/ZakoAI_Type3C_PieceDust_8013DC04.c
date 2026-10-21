@@ -20,6 +20,7 @@ void ZakoAI_Type3C_PieceDust_8013DC04(Vec3us *pos) {
 
     Effect_SpawnFrom_8006974C(0xC8, pos, D_801449D4_effectScripts, 0);
     Effect_Spawn_80069918(0x2A, pos);
+
     for (i = 0; i < 6; i++) {
         dust.x = pos->x + RND();
         dust.y = pos->y + RND();

@@ -45,6 +45,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         } else {
             D_801434C0_rideLoopSE_50AD.active = 0;
         }
+
         handle = Sound_FindLoopHandle_80088358(0x50AE);
         D_801434C4_rideLoopSE_50AE.handle = handle;
         if (handle >= 0) {
@@ -53,20 +54,25 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
             D_801434C4_rideLoopSE_50AE.active = 0;
         }
     }
+
     D_801434C8_boardSE.handle = -1;
     D_801434C8_boardSE.active = 0;
+
     if ((D_800EC410_game.room == 0x49) || (D_800EC410_game.room == 0x4A) ||
         ((D_800EC410_game.room == 0x4B) && (D_800EC410_game.entrance == 0))) {
         D_800EC410_game.playerMode = 2;
+
         if (D_801434C0_rideLoopSE_50AD.handle < 0) {
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
             D_801434C0_rideLoopSE_50AD.active = 1;
         }
+
         if (D_801434C4_rideLoopSE_50AE.handle < 0) {
             D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
             D_801434C4_rideLoopSE_50AE.active = 1;
         }
     }
+
     D_801434CC_crashed = 0;
     D_801434CE_crashPitch = 0;
     D_800EC410_game.roomObjs[objIdx].unk32 = D_800EC410_game.roomObjs[objIdx].phase;

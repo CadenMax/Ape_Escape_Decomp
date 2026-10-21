@@ -66,6 +66,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
 
     i = 0;
     t = D_80135EA0_textures;
+
     for (; i < 2; i++) {
         D_80168C20_gaugeNeedlePoly[i].code = 0x38;
         D_80168C20_gaugeNeedlePoly[i].tag = 0x08000000;
@@ -146,6 +147,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         // dead resets: keep loop.c from hoisting the five constants out of the loop; needed for the byte match
         code = 0; tag = 0; xv = 0; yv = 0; zv = 0;
     }
+
     Boxing_InitNumber_8010DC20(D_80168CB0_lastPowerNum, 0);
     Boxing_InitNumber_8010DC20(D_80168AD8_hitsNum, 0);
     Boxing_InitNumber_8010DC20(D_801687C0_bestPowerNum, 0);

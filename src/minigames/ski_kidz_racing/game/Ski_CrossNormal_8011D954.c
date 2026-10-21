@@ -23,10 +23,12 @@ Vec Ski_CrossNormal_8011D954(s32 ax, s32 ay, s32 az, s32 bx, s32 by, s32 bz) {
         D_80173DA0_crossVec.vy >>= 1;
         D_80173DA0_crossVec.vz >>= 1;
     }
+
     if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
         VectorNormal(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
         D_80173DB0_crossNormal = D_80173DA0_crossVec;
     }
+
     return D_80173DB0_crossNormal;
 }

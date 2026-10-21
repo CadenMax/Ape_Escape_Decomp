@@ -28,6 +28,7 @@ void LevelSelect_LookAt_8013853C(SVECTOR *a, SVECTOR *b) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
+
     VectorNormal(&dir, &nrm);
     x1 = -nrm.vx;
     z1 = nrm.vz;

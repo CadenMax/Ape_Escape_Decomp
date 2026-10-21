@@ -10,6 +10,7 @@ void ZakoAI_Type12_AddHitSphere_8013FC4C(Zako *z) {
             z->flags.w |= 1;
             return;
         }
+
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xC8, (s16)z->posX, (s16)(z->posY - 0xD7), (s16)z->posZ, 0x401, 0x202);
     }
 }

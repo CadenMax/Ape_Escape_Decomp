@@ -40,6 +40,7 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
     c->pos.x = d->shape.x;
     c->pos.y = d->shape.y;
     c->pos.z = d->shape.z;
+
     if (spawn->state == 0) {
         if (((u32)d->shape.contact >> 28) == 8) {
             Mechanism_Trigger_8008FD10(spawn->unk8, spawn);
@@ -60,9 +61,11 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
                     spawn->unkA = 0;
                 }
             }
+
             D_8013DCE0_bobbingBody.shape.y = spawn->unkE + spawn->unk6;
             D_800B4E24_roomModels[spawn->unkC].posY = D_8013DCE0_bobbingBody.shape.y;
         }
     }
+
     return 0;
 }

@@ -25,13 +25,16 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
         if (p->state == 0) {
             continue;
         }
+
         p->x += p->vx;
         p->y += p->vy;
         p->z += p->vz;
+
         switch (p->state) {
         case 1:
             p->vx = p->vx * 31 / 32;
             p->vy += 5;
+
             if (p->y >= -0x1020) {
                 p->y = -0x1020;
                 p->vx = 0;
@@ -41,14 +44,17 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
                 p->state = 2;
                 Sound_PlaySE_800878D0(0x94);
             }
+
             Effect_SpawnFrom_8006974C(0xCF, &p->x, D_80143718_effectScripts, 0);
             Effect_SpawnPuff_8006D5A8(&p->x);
             break;
         case 2:
             Camera_Shake_80048A20(0);
+
             if (p->z < -0x200) {
                 p->state = 0;
             }
+
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             for (n = ((D_800AE9D0_rand1 >> 8) & 1) + 1; n >= 0; n--) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -58,11 +64,13 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
                 v.vz = p->z;
                 Effect_SpawnFrom_8006974C(((D_800AE9D0_rand1 >> 8) & 1) + 0xCF, &v, D_80143718_effectScripts, 0);
             }
+
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (((D_800AE9D0_rand1 >> 8) & 0x1F) == 0 && played == 0) {
                 played = 1;
                 Sound_PlaySE_800878D0(0x95);
             }
+
             p->x -= 0x280;
             TVTower_AddAttackShape_8013D3EC(p, owner, 0x100, 0x200, 0x200);
             p->x += 0x280;

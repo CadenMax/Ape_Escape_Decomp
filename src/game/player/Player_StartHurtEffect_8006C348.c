@@ -10,6 +10,7 @@ void Player_StartHurtEffect_8006C348(int kind) {
 
     p->hurtKind = kind;
     p->hurtTimer = 0x32;
+
     switch (kind) {
     case 2:
     case 3:

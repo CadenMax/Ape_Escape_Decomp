@@ -19,5 +19,6 @@ s32 Mechanism_AllOnTriggerInit_80140AA0(Unk80140AA0 *self) {
         Mechanism_Trigger_8008FD10(self->target, self);
         self->state = 1;
     }
+
     return 0;
 }

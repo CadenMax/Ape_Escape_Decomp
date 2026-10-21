@@ -12,6 +12,7 @@ s32 Zako_KnockbackBounce_800526A8(Zako *obj, s16 ground) {
         obj->flags.w |= 0x20;
     } else if (obj->posY >= ground) {
         obj->posY = ground;
+
         if ((obj->flags.w >> 10) & 1)
             return 1;
         obj->velY = -obj->velY / 2;
@@ -19,5 +20,6 @@ s32 Zako_KnockbackBounce_800526A8(Zako *obj, s16 ground) {
         obj->velZ >>= 1;
         obj->flags.w |= 0x400;
     }
+
     return 0;
 }

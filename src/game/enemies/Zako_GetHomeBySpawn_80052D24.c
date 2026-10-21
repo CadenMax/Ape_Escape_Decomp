@@ -17,6 +17,7 @@ s32 Zako_GetHomeBySpawn_80052D24(s32 spawn, Vec3s32 *out) {
     if (idx == -1) {
         return 0;
     }
+
     out->x = D_800E6A20_zako[idx].homeX;
     out->y = D_800E6A20_zako[idx].homeY;
     out->z = D_800E6A20_zako[idx].homeZ;

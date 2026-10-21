@@ -90,10 +90,12 @@ void Effect_UpdateChunks_800705C0(void) {
 
     flag = (D_800EC410_game.room == 0x23) << 25;
     scr->cam = D_800E7980_viewMatrix;
+
     for (i = 31, e = D_800BB500_chunks; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;
         }
+
         e->rot.vx += e->drx;
         e->rot.vy += e->drx;            // vy also steps by drx (the struct has no y rate)
         e->rot.vz += e->drz;
@@ -112,9 +114,11 @@ void Effect_UpdateChunks_800705C0(void) {
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[0]);
         gte_stszotz(&scr->otz);
+
         if ((u32)(scr->otz - 1) >= 0xFFF) {
             continue;
         }
+
         gte_ldv3c(D_800B20BC_chunkVerts3);
         gte_rtpt();
         gte_stsxy3c(&scr->sxy[3]);
@@ -129,14 +133,17 @@ void Effect_UpdateChunks_800705C0(void) {
         cl = e->clut;
         du = e->du;
         dv = e->dv;
+
         for (j = 12, f = D_800B2104_chunkFaces; j > 0; j--, f++) {
             uv1 = (vv << 8) | ((u16)uu + du);
             gte_ldsxy3(scr->sxy[f->i0], scr->sxy[f->i1], scr->sxy[f->i2]);
             gte_nclip();
             gte_stopz(&scr->opz);
+
             if (scr->opz < 0) {
                 continue;
             }
+
             p->tag.len = 9;
             p->c0 = (tpg & 0x9FF) | 0xE1000200;
             p->c0 = mk(flag, D_800B20E4_chunkVertColors[f->i0] | 0x34000000);
@@ -152,11 +159,13 @@ void Effect_UpdateChunks_800705C0(void) {
             ot[scr->otz].addr = (u32)p;
             p++;
         }
+
         D_800EC410_game.prim = (u8 *)p;
         e->x += e->dx;
         e->y += e->vy;
         e->z += e->dz;
         e->vy += 6;
+
         if (e->floorY < e->y) {
             e->y = e->floorY;
             e->dx /= 2;
@@ -165,6 +174,7 @@ void Effect_UpdateChunks_800705C0(void) {
             if (e->vy < -0x30) {
                 e->vy = -0x30;
             }
+
             if (--e->life != 0) {
                 Effect_Spawn_80069918(4, e);
             }

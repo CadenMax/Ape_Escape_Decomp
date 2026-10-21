@@ -39,15 +39,19 @@ Unk8005815CSub2 *Collision_AllocShape_80072280(void) {
     val = 1;
     p = D_800BD260_hitShapes;
     q = D_800BEE60_hitShapeUsed;
+
     while (i < 0x80) {
         i++;
+
         if (*q < 0) {
             *q = val;
             Collision_ClearShape_800722EC(p);
             return (Unk8005815CSub2 *)p;
         }
+
         p++;
         q++;
     }
+
     return 0;
 }

@@ -52,6 +52,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Ctrl *p) {
     s32 i;
 
     sp = &D_800EC410_game.roomObjs[p->roomObj];
+
     switch (p->state) {
     case 0:
         u = &D_800EC410_game.mechanisms[p->watchEntry];
@@ -62,6 +63,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Ctrl *p) {
             D_800EC410_game.freezeFlags = 7;
             Sound_StopSE_80088144(0x66, p->loopSE);
         }
+
         a.vz = b.vz = sp->z;
         a.vy = b.vy = sp->y - sp->sizeY + 0x80;
         a.vx = sp->x + (sp->sizeX - 0xC0);
@@ -72,6 +74,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Ctrl *p) {
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
         Sound_SetSEPosVolume_80087C0C(0x66, p->loopSE, 0x1800, &s);
+
         if (((D_800EC2C4_playerPosX - sp->x) < 0 ? -(D_800EC2C4_playerPosX - sp->x) : (D_800EC2C4_playerPosX - sp->x)) <= sp->sizeX &&
             ((D_800EC2CC_playerPosZ - sp->z) < 0 ? -(D_800EC2CC_playerPosZ - sp->z) : (D_800EC2CC_playerPosZ - sp->z)) <= sp->sizeZ) {
             s.rot.vy = 0;
@@ -99,9 +102,11 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Ctrl *p) {
             p->state = 2;
             break;
         }
+
         if (p->timer % 9 == 0) {
             Sound_PlaySE_800878D0(0x75);
         }
+
         // fixed world spot (x 0x800, z -0x600..-0xA00), not this object's position as in state 0
         for (i = 0; i < 8 - p->timer / 9; i++) {
             a.vx = b.vx = 0x800;
@@ -115,5 +120,6 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Ctrl *p) {
     case 2:
         break;
     }
+
     return 0;
 }

@@ -29,25 +29,31 @@ void Camera_Select_80046E08(void) {
 
     idx = D_800E6990_cameraCtl.followCam;
     kind = 1;
+
     if (D_800E6990_cameraCtl.scriptCam != 0xFF) {
         idx = D_800E6990_cameraCtl.scriptCam;
         kind = 4;
+
         if (D_800B4E00_cameras[idx].zoneMode == 1) {
             kind = 5;
         }
     }
+
     if (D_800E6990_cameraCtl.forceFollow != 0) {
         idx = D_800E6990_cameraCtl.followCam;
         kind = 1;
     }
+
     if (D_800E6990_cameraCtl.radarView == 1) {
         idx = D_800E6990_cameraCtl.radarCam;
         kind = 3;
     }
+
     if ((D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.slingshotAim == 1) && Camera_IsSpecterLandRide_8004A960() == 0) {
         idx = D_800E6990_cameraCtl.lookCam;
         kind = 2;
     }
+
     if (D_800E6990_cameraCtl.forced != 0) {
         idx = D_800E6990_cameraCtl.scriptCam;
         kind = 4;
@@ -57,7 +63,9 @@ void Camera_Select_80046E08(void) {
     if (cur == idx) {
         return;
     }
+
     mode = 0;
+
     if (cur == D_800E6990_cameraCtl.lookCam || idx == D_800E6990_cameraCtl.lookCam) {
         mode = 2;
     } else if (kind == 3 || D_800E6990_cameraCtl.selKind == 3) {
@@ -72,6 +80,7 @@ void Camera_Select_80046E08(void) {
             dir.y = 0;
             dir.z = D_800EC2A0_player.posZ - from->eye.vz;
             VectorNormalSS(&dir, &dir);
+
             if (to->lookDir.vx * dir.x + to->lookDir.vz * dir.z < 0) {
                 return;
             }
@@ -83,9 +92,11 @@ void Camera_Select_80046E08(void) {
 
     D_800E6990_cameraCtl.blend = 0x80;
     D_800E6990_cameraCtl.blendMode = mode;
+
     if (kind == 4 && D_800E6990_cameraCtl.forced != 0) {
         D_800E6990_cameraCtl.blend = 0;
     }
+
     D_800E6990_cameraCtl.fromEye = D_800EC410_game.cameraEye;
     D_800E6990_cameraCtl.fromAt = D_800EC410_game.cameraAt;
     D_800E6990_cameraCtl.selIdx = idx;

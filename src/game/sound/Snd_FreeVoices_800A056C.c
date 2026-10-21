@@ -23,6 +23,7 @@ void Snd_FreeVoices_800A056C(void) {
                         goto next;
                     }
                 }
+
                 p->wait = 0;
                 p->seActive = 0;
                 p->sePlaying = 0;
@@ -35,6 +36,7 @@ void Snd_FreeVoices_800A056C(void) {
                 g->sePending = 0;
             }
         }
+
     next:
         ;
     }
@@ -46,14 +48,17 @@ void Snd_FreeVoices_800A056C(void) {
                 if (D_800E08B0_sndVoices[i][0xD] != 0) {
                     g->seVoices -= (g->seVoices != 0);
                 }
+
                 for (j = 0; j < 0x18; j++) {
                     if ((D_800E08B0_sndVoices[i][5] < D_800E08B0_sndVoices[j][5]) && (D_800E08B0_sndVoices[j][5] != 0xFFFF)) {
                         D_800E08B0_sndVoices[j][5] = D_800E08B0_sndVoices[j][5] - 1;
                     }
                 }
+
                 for (j = 0; j < 0x33; j++) {
                     D_800E08B0_sndVoices[i][j] = 0;
                 }
+
                 D_800E08B0_sndVoices[i][3] = 0xFFFF;
                 D_800E08B0_sndVoices[i][0x13] = 0xFFFF;
                 D_800E08B0_sndVoices[i][0x12] = 0xFFFF;

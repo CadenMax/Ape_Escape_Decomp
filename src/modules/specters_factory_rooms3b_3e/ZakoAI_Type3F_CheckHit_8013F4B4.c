@@ -23,19 +23,24 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
     if ((z->contact >> 28) != 0xB) {
         return;
     }
+
     if (z->life == 0) {
         return;
     }
+
     if (z->state == 6) {
         return;
     }
+
     shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
+
     if (Collision_GetType_80072214((u16)z->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(z, 0xB4, 0, 0) != 0) {
         z->unk8F = 0;
         z->turnSpeed = 0x5B;
         Zako_TakeHit_80052600(z);
         Zako_PlayHitEffect_80052884(z);
         ZakoAI_Type3F_StopLoopSE_8013E8C4(z);
+
         if (z->life != 0) {
             z->state = 0x14;
             z->anim = z->hitAnim;
@@ -46,9 +51,11 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
             Obj_Countdown_800558AC(z, 0x1E);
             z->kbMode = 0;
         }
+
         Obj_TurnToward_8005687C(z, (s16)(z->posX - D_800EC2A0_player.posX), (s16)(z->posZ - D_800EC2A0_player.posZ), 0, 0x1000);
         return;
     }
+
     Sound_PlaySE_800878D0(0x67);
     Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->x - z->posX), (s16)(z->posY - shape->y), (s16)(shape->z - z->posZ));
 }

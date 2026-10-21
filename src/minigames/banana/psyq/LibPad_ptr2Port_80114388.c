@@ -9,5 +9,6 @@ s32 LibPad_ptr2Port_80114388(Port *p) {
             return (i + 1) << 4;
         }
     }
+
     return 0xFF;
 }

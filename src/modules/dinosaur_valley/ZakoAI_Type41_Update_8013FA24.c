@@ -27,12 +27,15 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if ((obj->contact >> 28) == 0xB && obj->anim != 4) {
         obj->flags.w &= ~1;
         Zako_SetStateAnim_80056E70(obj, 2, 4);
         Obj_PlaySE_80055424(obj, 0x15);
     }
+
     if (obj->state == 1) {
         switch (obj->monkeySignal) {
         case 1:
@@ -51,10 +54,13 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
             break;
         }
     }
+
     obj->monkeySignal = 0;
+
     if (obj->state == 2) {
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
+
             if (obj->anim == 4) {
                 obj->anim = 5;
                 obj->animFrame = ((Entry *)obj->animTable)[5].start;

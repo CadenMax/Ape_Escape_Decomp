@@ -14,5 +14,6 @@ void Snd_SetKeyOffBit_8012FCAC(u32 seq, u32 voice) {
         p->keyOffLo |= 1 << idx;
         return;
     }
+
     p->keyOffHi |= 1 << (idx - 0x10);
 }

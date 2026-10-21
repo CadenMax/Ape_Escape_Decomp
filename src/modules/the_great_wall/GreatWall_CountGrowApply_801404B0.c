@@ -54,9 +54,11 @@ s32 GreatWall_CountGrowApply_801404B0(Elem *obj, Ctl2 *ctl) {
         val = (obj->unk34 * ctl->scale) / 0x1000;
         obj->sizeY = val;
     }
+
     temp = obj->model;
     if (temp >= 0) {
         Matrix_FromScale_800147F0(&scale, D_800B4E24_roomModels[temp].rotOrMtx);
     }
+
     return 0;
 }

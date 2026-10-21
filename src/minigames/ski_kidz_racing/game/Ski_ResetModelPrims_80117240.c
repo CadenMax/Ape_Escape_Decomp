@@ -13,6 +13,7 @@ void Ski_ResetModelPrims_80117240(s16 view) {
     } else {
         D_80140460_modelPrimWords = 0x400;
         D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
+
         if (view != 0) {
             D_80140464_modelPrimCursor += 0x1000;
         }

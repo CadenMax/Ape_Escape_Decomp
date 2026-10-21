@@ -9,8 +9,10 @@ s32 ZakoAI_Type25_ClampMag_8013E43C(s32 value, s32 limit) {
     if (limit >= magnitude) {
         return value;
     }
+
     if (value > 0) {
         return limit;
     }
+
     return -limit;
 }

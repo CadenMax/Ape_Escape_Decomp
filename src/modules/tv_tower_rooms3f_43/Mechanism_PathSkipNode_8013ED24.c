@@ -32,6 +32,7 @@ s32 Mechanism_PathSkipNode_8013ED24(Entity *obj) {
     if (obj->unk22 < 0) {
         return 0;
     }
+
     frame = &((Frame *)D_800EC410_game.pathNodes)[obj->unk22];
     obj->sizeX = frame->unk6;
     obj->sizeY = frame->unk8;

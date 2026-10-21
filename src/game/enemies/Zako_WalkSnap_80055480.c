@@ -13,5 +13,6 @@ void Zako_WalkSnap_80055480(Zako *z) {
     } else {
         z->flags.w &= ~0x100;
     }
+
     z->posY = groundY;
 }

@@ -7,5 +7,6 @@ s32 Player_IsSwimming_80068BDC(void) {
     if (((u32)(v - 0x46) < 2U) || (v == 0x49) || (v == 0x4A) || (v == 0x4C)) {
         return 1;
     }
+
     return 0;
 }

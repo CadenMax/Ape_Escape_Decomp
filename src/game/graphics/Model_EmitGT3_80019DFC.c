@@ -52,6 +52,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
     s32 k1, k2;
 
     prim = D_800EC414_gamePrim;
+
     do {
         w0 = *(u32 *)(p + 4);
         w1 = *(u32 *)(p + 8);
@@ -72,31 +73,40 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         x1 = s->sxy[1].vx;
         x2 = s->sxy[2].vx;
         mn = x2;
+
         if (x1 < x0) {
             mx = mn;
             if (mx < x0) mx = x0;
+
             if (x1 < mn) mn = x1;
         } else {
             mx = mn;
             if (mx < x1) mx = x1;
+
             if (x0 < mn) mn = x0;
         }
+
         if (mx < 0 || mn > 0x180) { p += 0x1C; continue; }
         gte_stopz(&s->opz);
+
         if (s->opz < 0) { p += 0x1C; continue; }
         x0 = s->sxy[0].vy;
         x1 = s->sxy[1].vy;
         y2 = s->sxy[2].vy;
         mn = y2;
+
         if (x1 < x0) {
             my = mn;
             if (my < x0) my = x0;
+
             if (x1 < mn) mn = x1;
         } else {
             my = mn;
             if (my < x1) my = x1;
+
             if (x0 < mn) mn = x0;
         }
+
         if (my < 0 || mn > 0x100) { p += 0x1C; continue; }
         t = mx; // dead: keeps mx/my canonical over mn in cse; needed for the byte match
         t = my;
@@ -108,6 +118,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         gte_ldsz3_m(&v[i2].sz);
         gte_avsz3();
         gte_stotz_m(&s->otz);
+
         if (s->otz < 0x1B) { p += 0x1C; continue; } // own copy: p's ref count decides p/prim regs
         {
         u32 w_; u16 tp_;
@@ -117,16 +128,21 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         nr = s->fogStart << 2;
         s->tpage = tp_;
         }
+
         gte_ReadSZ123(x0, zb, zc);
         x0 = (x0 - nr) << 2;
         zb = (zb - nr) << 2;
         zc = (zc - nr) << 2;
+
         if (x0 < 0) x0 = 0;
         gte_ldsz1r(x0);
+
         if (zb < 0) zb = 0;
         gte_ldsz2r(zb);
+
         if (zc < 0) zc = 0;
         gte_ldsz3r(zc);
+
         if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
             s->mode = 0;
         } else if ((fl & 4) || (s->w0[3] & 2) || !s->w0[2]) {
@@ -134,14 +150,18 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
         } else {
             s->mode = 3;
         }
+
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
             p += 0x1C;
             continue;
         }
+
         *(u32 *)s->ci = *(u32 *)(p + 0x18);
+
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
+
         if (s->mode != 0) {
             if (!(s->emitFlags & 4)) {
                 x0 = s->w0[3];
@@ -154,6 +174,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
                     }
                 }
             }
+
             gte_ReadSZ1(t);
             gte_ldrgb_m(&s->cols[s->ci[0]]);
             gte_lddp_n(t);
@@ -186,6 +207,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
+
             do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
@@ -194,8 +216,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;
             }
+
             addp((u32 *)((u32)ot + (s->otz << 2)), prim);
             prim += 0x28;
+
             if (s->mode & 2) {
                 s32 t_;
                 gte_ldRGB(-1);
@@ -240,6 +264,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             *(u32 *)(prim + 0x10) = c1_;
             *(u32 *)(prim + 0x1C) = c2_;
             }
+
             prim[7] = s->w0[3];
             {
             u32 tp_, c_, w_, u_, u2_, j_, k_;
@@ -248,6 +273,7 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             u_ = *(u16 *)(p + 0x10);
             tp_ = s->tpage;
             u2_ = *(u16 *)(p + 0x14);
+
             do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
@@ -256,21 +282,27 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, Vert *v) {
             *(u32 *)(prim + 0x18) = k_;
             *(u16 *)(prim + 0x24) = u2_;
             }
+
             b = (u32)ot;
+
             if (!(s->emitFlags & 1)) {
                 b += s->otz << 2;
             }
+
             {
                 u32 t = getaddr24(b);
                 setaddr24m(b, (u32)prim << 8);
                 setaddr24m(prim, t);
             }
+
             prim += 0x28;
             p += 0x1C;
             continue;
         }
+
         p += 0x1C;
     } while ((p[3] & 0xFC) == 0x34);
+
     D_800EC414_gamePrim = prim;
     return p;
 }

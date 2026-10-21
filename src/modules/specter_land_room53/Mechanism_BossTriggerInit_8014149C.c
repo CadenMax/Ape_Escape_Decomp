@@ -21,5 +21,6 @@ s32 Mechanism_BossTriggerInit_8014149C(Unk8014149C *self) {
             self->state = 2;
         }
     }
+
     return 0;
 }

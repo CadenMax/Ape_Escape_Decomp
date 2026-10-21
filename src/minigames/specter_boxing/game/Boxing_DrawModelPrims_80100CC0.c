@@ -55,11 +55,13 @@ void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot) {
 
     n = *(s32 *)(base + 0x10);
     q = (s32 *)(base + 0x14);
+
     for (; n != 0; n--) {
         p = base + *q++;
         cnt = ((u16 *)p)[0];
         type = ((u16 *)p)[1];
         p += 4;
+
         switch (type) {
         case 8:
             TRI(0x4C, 0x20, 0x10, 0x18)

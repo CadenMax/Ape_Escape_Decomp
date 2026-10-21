@@ -81,26 +81,32 @@ void GalaxyMonkey_Play_80138C70(void) {
         GalaxyMonkey_UpdatePlayerShots_801398C8();
         GalaxyMonkey_UpdateEnemyShots_80139AB4();
         GalaxyMonkey_UpdatePowerUps_8013B96C();
+
         if (((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x800) ||
             ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x800)) {
             if ((D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state) > 0) {
                 D_8013F420_playState.paused = 1;
             }
         }
+
         GalaxyMonkey_RunWaveScript_8013B570();
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_DrawHud_8013B18C();
         GalaxyMonkey_DrawEdgeWarnings_8013C850();
         GalaxyMonkey_SetTextPalette_80138390(2);
+
         if (D_8013F420_playState.delay == 0xF0) {
             GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, D_8013EE38_strReady, 0x64);
         }
+
         if (D_8013F420_playState.delay == 0x78) {
             GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, D_8013EE40_strGo, 0x64);
         }
+
         GalaxyMonkey_UpdateMessage_80138150();
         GalaxyMonkey_DrawScorePopups_80138300();
         GalaxyMonkey_UpdateClock_8013CC30();
+
         if ((D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state) == 0) {
             if (GalaxyMonkey_GameOver_8013E754()) {
                 break;
@@ -108,12 +114,15 @@ void GalaxyMonkey_Play_80138C70(void) {
         } else {
             GalaxyMonkey_ResetGameOver_8013E738();
         }
+
         if (D_8013F420_playState.paused != 0) {
             Sound_PlaySE_800878D0(3);
+
             if (GalaxyMonkey_PauseMenu_801390D8()) {
                 break;
             }
         }
+
         DrawSync(0);
         VSync(0);
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
@@ -121,6 +130,7 @@ void GalaxyMonkey_Play_80138C70(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
+
     DrawSync(0);
     VSync(0);
     PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);

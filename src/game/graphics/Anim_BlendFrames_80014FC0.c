@@ -48,6 +48,7 @@ void Anim_BlendFrames_80014FC0(AnimObj *anim, s32 frameA, s32 frameB, s32 t) {
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vx = (a * (0x1000 - t) + b * t) / 0x1000;
 
         a = p1[i + 2].y * 4;
@@ -57,6 +58,7 @@ void Anim_BlendFrames_80014FC0(AnimObj *anim, s32 frameA, s32 frameB, s32 t) {
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vy = (a * (0x1000 - t) + b * t) / 0x1000;
 
         a = p1[i + 2].z * 4;
@@ -66,6 +68,7 @@ void Anim_BlendFrames_80014FC0(AnimObj *anim, s32 frameA, s32 frameB, s32 t) {
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vz = (a * (0x1000 - t) + b * t) / 0x1000;
     }
 

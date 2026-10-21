@@ -27,6 +27,7 @@ s32 Mechanism_CycleTiltUpdate_80140768(Arg0 *g) {
     s32 state;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
+
     switch (g->state) {
     case 0:
         g->angle -= g->angleDownStep;
@@ -54,15 +55,18 @@ s32 Mechanism_CycleTiltUpdate_80140768(Arg0 *g) {
 
 done:
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
+
     if (g->angleMax / 2 < g->angle) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
+
     if (g->dir == 1) {
         RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
     } else {
         RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
     }
+
     return 0;
 }

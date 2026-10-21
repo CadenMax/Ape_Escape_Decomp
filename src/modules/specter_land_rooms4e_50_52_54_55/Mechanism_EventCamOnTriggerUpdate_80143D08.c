@@ -25,5 +25,6 @@ s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Actor *self) {
             D_800EC410_game.freezeFlags = 7;
         }
     }
+
     return 0;
 }

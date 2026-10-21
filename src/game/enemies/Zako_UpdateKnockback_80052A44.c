@@ -33,15 +33,19 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
         Zako_CheckHit_800529C0();
         return 0;
     }
+
     obj->kbFrames++;
+
     if (!((obj->flags.w >> 20) & 1)) {
         ground = Zako_MoveGetGround_800527AC(obj);
         Zako_HoldAnimEnd_80052678(obj);
+
         switch (obj->kbMode) {
         case 4:
             if (Zako_KnockbackBounce_800526A8(obj, ground) != 0)
                 obj->flags.w |= 0x100000;
             v = obj->velY;
+
             if (D_800E7890_zakoCtl.kbMode == 1)
                 t = v + D_800E7890_zakoCtl.value3;
             else
@@ -54,6 +58,7 @@ u16 Zako_UpdateKnockback_80052A44(Zako *obj) {
             obj->posY = ground;
             break;
         }
+
         return 1;
     } else {
         if (obj->animFrame == ((Anim *)obj->animTable)[obj->anim].end)

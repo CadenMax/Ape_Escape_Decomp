@@ -12,6 +12,7 @@ s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
     s16 idx;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     if (e->unkA == 0) {
         e->state = 0;
         e->unkA = 0;
@@ -21,8 +22,10 @@ s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
+
         obj->flags |= 0x8000;
     }
+
     e->unk6 = 0;
     return 0;
 }

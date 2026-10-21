@@ -18,12 +18,16 @@ s16 Snd_GetStatus_80128CF0(s16 seq) {
     u |= p->paused << 1;
     r = u;
     ctrl = &D_80170F00_sndCtl;
+
     if (p->fading) {
         t = u;
+
         if (p->fadeStop == 0) {
             t |= 4;
         }
+
         r = t | (p->fadeStop << 3);
     }
+
     return r | (ctrl->fadeIn << 4) | (ctrl->fadeOut << 5);
 }

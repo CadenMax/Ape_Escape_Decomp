@@ -85,5 +85,6 @@ s32 Mechanism_RidePlatformStepPath_80140368(Obj *obj) {
             obj->baseZ = anim->z;
         }
     }
+
     return 0;
 }

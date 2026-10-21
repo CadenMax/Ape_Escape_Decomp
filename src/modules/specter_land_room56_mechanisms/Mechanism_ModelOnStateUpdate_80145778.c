@@ -21,7 +21,9 @@ s32 Mechanism_ModelOnStateUpdate_80145778(Mechanism *e) {
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
             }
+
             RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[e->unkC], e->unkE);
+
             if (e->unk10 >= 0) {
                 src = &D_800EC410_game.mechanisms[e->unk12];
                 if (src->state == 2 || src->state == 4) {
@@ -30,5 +32,6 @@ s32 Mechanism_ModelOnStateUpdate_80145778(Mechanism *e) {
             }
         }
     }
+
     return 0;
 }

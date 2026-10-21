@@ -79,6 +79,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
     idle = 0;
     GalaxyMonkey_ResetPlayer_8013AE5C(0);
     GalaxyMonkey_ResetPlayer_8013AE5C(1);
+
     do {
         Gfx_SwapBuffers_8005DF78();
         GalaxyMonkey_ReadPads_801360F0();
@@ -89,6 +90,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         } else {
             idle++;
         }
+
         D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
@@ -108,6 +110,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         D_800EC410_game.prim = p;
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
+
         for (i = 0; i < 1; i++) {
             D_8013FDB0_ships[i].posX = rsin(D_800EC410_game.frame * 13) >> 3;
             t = rsin(D_800EC410_game.frame * 12);
@@ -130,14 +133,17 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             Model_ProjectVerts_80016A80(&D_8013FDB0_ships[i]);
             Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_8013FDB0_ships[i]);
         }
+
         if (pad & 0x4000) {
             sel++;
             Sound_PlaySE_800878D0(0);
         }
+
         if (pad & 0x1000) {
             sel--;
             Sound_PlaySE_800878D0(0);
         }
+
         if (sel < 9) {
             sel = (sel + 5) % 5;
             GalaxyMonkey_SetTextPalette_80138390(0);
@@ -154,17 +160,20 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             GalaxyMonkey_DrawText_801383A8(0xAE, 0xAC, D_8013EB10_strYes, sel == 10 ? 0x808080 : 0x202020);
             GalaxyMonkey_DrawText_801383A8(0xB4, 0xBA, D_8013EB14_strNo, sel == 11 ? 0x808080 : 0x202020);
         }
+
         DrawSync(0);
         VSync(0);
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
+
         switch (sel) {
         case 0:
             {
                 GalaxyPlayState *st = &D_8013F420_playState;
                 st->mode = 2;
+
                 if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
                     D_8013FC38_players.pl[0].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
@@ -180,6 +189,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             {
                 GalaxyPlayState *st = &D_8013F420_playState;
                 st->mode = 3;
+
                 if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
                     D_8013FC38_players.pl[0].state = 1;
                     Sound_PlaySE_800878D0(0xA5);
@@ -223,12 +233,15 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             }
             break;
         }
+
         if (D_8013FC38_players.pl[0].state) {
             return 0;
         }
+
         if (D_8013FC38_players.pl[1].state) {
             return 0;
         }
     } while (idle < 601);
+
     return 1;
 }

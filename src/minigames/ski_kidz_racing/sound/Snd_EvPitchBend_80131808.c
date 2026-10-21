@@ -32,5 +32,6 @@ void Snd_EvPitchBend_80131808(u8 seq) {
             e->bend = D_8017EB94_sndSeqData[sp->pos + 1];
         }
     }
+
     sp->pos += 2;
 }

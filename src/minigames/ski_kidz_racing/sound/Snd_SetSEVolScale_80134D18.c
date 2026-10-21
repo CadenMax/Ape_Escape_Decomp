@@ -10,6 +10,7 @@ void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR) {
 
     p = D_8017EBB8_sndSeqs;
     p += seq;
+
     if (Snd_WaitTickIdle_80132B44(seq) == 0) {
         p->volScaleL = Snd_ClampVolume_80132948(0x1000, volL);
         p->volScaleR = Snd_ClampVolume_80132948(0x1000, volR);

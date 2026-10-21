@@ -20,8 +20,10 @@ void ZakoAI_Type52_ZapIfPlayerNear_8013FE94(s32 self) {
     Unk8013FE94 muzzle;
 
     ZakoAI_Type52_MuzzlePos_8013FA90(self, &muzzle);
+
     if (Player_WithinXZ_80057114(muzzle.x, muzzle.z, 0x400) != 0) {
         ZakoAI_Type52_Zap_8013FAF4(self, &muzzle);
+
         if (D_800EC410_game.frame & 1) {
             Zako_SetTypeModel_80052058(self, 0x52);
         } else {

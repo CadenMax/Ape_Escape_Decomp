@@ -44,6 +44,7 @@ void Results_DrawSwirl_80138E74(void) {
     Results_UpdateSwirlColors_80138C78();
 
     i = 0;
+
     do {
         j = 0;
         do {
@@ -65,6 +66,7 @@ void Results_DrawSwirl_80138E74(void) {
             src++;
             j++;
         } while (j < 16);
+
         i++;
     } while (i < 11);
 

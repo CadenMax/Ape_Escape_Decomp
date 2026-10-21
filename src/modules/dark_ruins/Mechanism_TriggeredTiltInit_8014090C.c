@@ -39,10 +39,12 @@ s32 Mechanism_TriggeredTiltInit_8014090C(Actor *g) {
     g->unk6 = 0;
     g->angle = 0;
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj, tmp4, tmp6);
+
     if (g->dir == 1) {
         RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
     } else {
         RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
     }
+
     return 0;
 }

@@ -18,6 +18,7 @@ void Zako_UpdateAttachPoints_800516F8(Zako *z) {
         if (p == 0) {
             break;
         }
+
         Zako_GetBonePoint_80051640(z, p->bone, p->vertex, p);
     }
 }

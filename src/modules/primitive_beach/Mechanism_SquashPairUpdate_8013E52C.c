@@ -27,6 +27,7 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
             e->unk6 = 0x1000;
             e->state = 2;
         }
+
         goto common;
     case 2:
         if (a->contact >= 0 || b->contact >= 0) {
@@ -44,15 +45,18 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
             a = &D_800EC410_game.roomObjs[e->unkA];
             a->flags |= 0x8000;
         }
+
     common:
         if (a->model >= 0) {
             D_800B4E24_roomModels[a->model].frame = e->unk6;
         }
+
         a->sizeY = ((0x2000 - (s16)e->unk6) * a->baseY) / 0x2000;
         b->sizeY = ((0x2000 - (s16)e->unk6) * b->baseY) / 0x2000;
         break;
     case 4:
         break;
     }
+
     return 0;
 }

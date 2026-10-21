@@ -32,6 +32,7 @@ s32 Mechanisms_LoadSaveProgress_8005B338(void) {
         tbl = D_800AF948_mechanismTables[D_800EC410_game.room];
         if (tbl == 0)
             return 0;
+
         for (i = 0; tbl[i].init != 0; i++) {
             grp = &((Group *)D_800EC410_game.mechanismGroups)[i];
             for (j = 0; j < grp->count; j++) {
@@ -48,5 +49,6 @@ s32 Mechanisms_LoadSaveProgress_8005B338(void) {
             }
         }
     }
+
     return 0;
 }

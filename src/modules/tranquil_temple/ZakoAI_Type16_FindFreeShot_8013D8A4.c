@@ -17,5 +17,6 @@ s32 ZakoAI_Type16_FindFreeShot_8013D8A4(void) {
             return i;
         }
     }
+
     return -1;
 }

@@ -9,5 +9,6 @@ s32 Mechanism_PickRoom46FilesInit_8013D66C(void) {
     } else {
         Room_SetRoom46Files_80010CDC(0);
     }
+
     return 0;
 }

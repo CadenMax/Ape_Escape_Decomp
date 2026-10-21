@@ -18,5 +18,6 @@ s32 Mechanism_BossGateInit_8013D000(Mechanism *e) {
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
     }
+
     return 0;
 }

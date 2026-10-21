@@ -13,6 +13,7 @@ void ZakoAI_Type1D_Wander_8013E518(Zako *z) {
     if (Zako_Wander_80055DE0(z, z->unkA8, 0x400) != 0) {
         z->state = 2;
     }
+
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     if (((D_800AE9D0_rand1 >> 8) & 0x1F) == 0) {
         nx = z->velX;
@@ -20,12 +21,14 @@ void ZakoAI_Type1D_Wander_8013E518(Zako *z) {
         z->velX = -nx;
         z->velZ = -nz;
     }
+
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     if (((D_800AE9D0_rand1 >> 8) & 0x1F) == 0) {
         z->velZ = 0;
         z->velY = 0;
         z->velX = 0;
     }
+
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     if (((D_800AE9D0_rand1 >> 8) & 0x1F) == 0) {
         if (z->unkA8 == 0x14) {
@@ -35,11 +38,13 @@ void ZakoAI_Type1D_Wander_8013E518(Zako *z) {
         } else {
             vx = z->velX;
             z->unkA8 = 0x14;
+
             if ((vx * vx) + (z->velZ * z->velZ) >= 0x1A) {
                 z->velX = vx >> 1;
                 z->velZ = z->velZ >> 1;
             }
         }
     }
+
     Zako_WalkSnap_80055480(z);
 }

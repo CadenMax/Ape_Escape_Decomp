@@ -41,9 +41,11 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             s32 x = q->x;
             s32 y = q->y;
             s32 sx, sy;
+
             if (x < -0x600 || x > 0x600 || y > 0x500 || y < -0x500) {
                 q->active = 0;
             }
+
             v.vx = x;
             v.vy = y;
             v.vz = 0xA40;
@@ -76,9 +78,11 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
                 p->x3 = sx - (ay >> 1);
                 p->y3 = sy + (ax >> 1);
             }
+
             addPrim24(ot, p);
             p++;
         }
     }
+
     D_800EC410_game.prim = p;
 }

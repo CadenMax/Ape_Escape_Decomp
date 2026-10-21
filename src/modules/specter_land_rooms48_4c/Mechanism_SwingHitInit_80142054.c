@@ -28,5 +28,6 @@ int Mechanism_SwingHitInit_80142054(Task *task)
     } else {
         task->state = 4;
     }
+
     return 0;
 }

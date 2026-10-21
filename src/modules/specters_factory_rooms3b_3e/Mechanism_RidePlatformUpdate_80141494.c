@@ -45,9 +45,11 @@ s32 Mechanism_RidePlatformUpdate_80141494(Ctrl *e) {
             e->prevX = obj->x;
             e->prevY = obj->y;
             e->prevZ = obj->z;
+
             if (e->linked >= 0) {
                 Mechanism_StartLinked_8014173C(e->linked, 1);
             }
+
             D_80142320_platformLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
             e->riderLatch = 0;
@@ -57,12 +59,15 @@ s32 Mechanism_RidePlatformUpdate_80141494(Ctrl *e) {
         if (e->carryEntry >= 0) {
             Mechanism_CarryLinked_80094C4C(e->carryEntry, obj, &e->prevX);
         }
+
         if (obj->unk32 >= ((e->steps * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e->state = 2;
+
             if (e->endSE >= 0) {
                 Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
+
             e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, D_80142320_platformLoopSE);
         } else {
@@ -77,9 +82,11 @@ s32 Mechanism_RidePlatformUpdate_80141494(Ctrl *e) {
             e->prevX = obj->x;
             e->prevY = obj->y;
             e->prevZ = obj->z;
+
             if (e->linked >= 0) {
                 Mechanism_StartLinked_8014173C(e->linked, 3);
             }
+
             D_80142320_platformLoopSE = Sound_PlayLooped_800879B8(0, 0xB3);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (e->riderLatch != 0)) {
             e->riderLatch = 0;
@@ -89,12 +96,15 @@ s32 Mechanism_RidePlatformUpdate_80141494(Ctrl *e) {
         if (e->carryEntry >= 0) {
             Mechanism_CarryLinked_80094C4C(e->carryEntry, obj, &e->prevX);
         }
+
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e->state = 0;
+
             if (e->endSE >= 0) {
                 Sound_PlaySEAt_80087AF8(e->endSE, obj);
             }
+
             e->riderLatch = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, D_80142320_platformLoopSE);
         } else {
@@ -102,5 +112,6 @@ s32 Mechanism_RidePlatformUpdate_80141494(Ctrl *e) {
         }
         break;
     }
+
     return 0;
 }

@@ -19,11 +19,13 @@ s32 Mechanism_CountCutsceneInit_80141D30(Obj80141D30 *self) {
 
     self->unk6 = 0;
     self->state = self->startState;
+
     if (Save_ProgressByte_8009648C(5) == 5) {
         model = self->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     return 0;
 }

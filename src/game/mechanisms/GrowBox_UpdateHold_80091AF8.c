@@ -17,6 +17,7 @@ s32 GrowBox_UpdateHold_80091AF8(Mechanism *e) {
     case 1:
         scale = e->unk6 + e->unkA;
         e->unk6 = scale;
+
         if (scale > 0x1000) {
             e->unk6 = 0x1000;
         }
@@ -24,13 +25,16 @@ s32 GrowBox_UpdateHold_80091AF8(Mechanism *e) {
     case 2:
         scale = e->unk6 - e->unkE;
         e->unk6 = scale;
+
         if (scale < 0) {
             e->unk6 = 0;
         }
         break;
     }
+
     if (e->state != 0) {
         GrowBox_Apply_80091BD0(obj, e);
     }
+
     return 0;
 }

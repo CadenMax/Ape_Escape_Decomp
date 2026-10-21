@@ -28,16 +28,20 @@ void Save_CurrentScore_80098168(void) {
     s32 i;
 
     save.raceFlags = D_800DFE90_raceFlags;
+
     for (i = 0; i < 0x80; i++) {
         save.coinTable[i] = D_800DFC30_coinTable[i];
     }
+
     for (i = 0; i < 0x20; i++) {
         save.bestTimes[i] = D_800DFE00_bestTimes[i];
         save.stageStatus[i] = D_800DFD30_stageStatus[i];
         save.monkeysCaught[i] = D_800DFD58_stageMonkeysCaught[i];
     }
+
     for (i = 0; i < 8; i++) {
         save.progressBytes[i] = D_800DFE98_progressBytes[i];
     }
+
     Save_CompletionScore_8009824C(&save);
 }

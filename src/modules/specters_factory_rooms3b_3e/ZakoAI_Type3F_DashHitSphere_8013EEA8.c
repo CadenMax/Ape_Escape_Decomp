@@ -12,6 +12,7 @@ void ZakoAI_Type3F_DashHitSphere_8013EEA8(Zako *z) {
             z->flags.w |= 1;
             return;
         }
+
         pos[0] = z->posX;
         pos[1] = z->posY - 0x190;
         pos[2] = z->posZ;

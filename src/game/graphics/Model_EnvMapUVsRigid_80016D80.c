@@ -20,12 +20,14 @@ extern int abs(int);
 
 static inline s32 clamp(s32 t) {
     s32 r;
+
     if (t >= 0) {
         if (t < 0x40) r = t;
         else r = 0x3F;
     } else {
         r = 0;
     }
+
     return r;
 }
 
@@ -39,6 +41,7 @@ void Model_EnvMapUVsRigid_80016D80(Model *mdl) {
     i = 0;
     out = D_800EA120_vertWork;
     v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
+
     for (; i < mdl->hdr->vertCount; i++) {
         gte_ldv0(&v[i]);
         gte_rtv0();

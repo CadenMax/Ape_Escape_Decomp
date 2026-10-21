@@ -8,10 +8,12 @@ s32 CardMenu_OnCheck_801383F8(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         D_8013AF8C_unformatted = 0;
+
         if (D_800E3944_cardOp == 0) {
             Card_Request_80010000(1,0);
             break;
         }
+
         CardMenu_SetState_8013784C(1,5);
         break;
     case 3:
@@ -36,5 +38,6 @@ s32 CardMenu_OnCheck_801383F8(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

@@ -21,6 +21,7 @@ void *LibEtc_startIntrVSync_80111950(void) {
 void func_801119A8(void) {
     s32 i;
     D_80118BA8_vsyncCount++;
+
     for (i = 0; i < 8; i++) {
         if (D_80118B88_vsyncCallbacks[i]) {
             D_80118B88_vsyncCallbacks[i]();

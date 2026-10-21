@@ -42,6 +42,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
 
     t = &D_80136060_arrowTex;
     y = o->y + (o->h >> 1) - 9;
+
     if (flags & 1) {
         D_80135D28_primCursor->rgbc = 0x64008070;
         D_80135D28_primCursor->len = 4;
@@ -55,6 +56,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
         AddPrim(ot, D_80135D28_primCursor);
         D_80135D28_primCursor++;
     }
+
     if (flags & 2) {
         D_80135D28_primCursor->rgbc = 0x64008070;
         D_80135D28_primCursor->len = 4;
@@ -68,6 +70,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
         AddPrim(ot, D_80135D28_primCursor);
         D_80135D28_primCursor++;
     }
+
     SetDrawMode(D_80135D28_primCursor, 0, 0, t->tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Spr *)((u8 *)D_80135D28_primCursor + 0xC);

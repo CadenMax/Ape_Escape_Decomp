@@ -39,12 +39,15 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Entity *g) {
         if (D_800EC410_game.playerMode == 0) {
             Mechanism_Trigger_8008FD10(g->target1, g);
             Mechanism_Trigger_8008FD10(g->target2, g);
+
             if (g->eventCam > 0) {
                 EventCam_Start_8004D3BC(g->eventCam - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
+
             g->state = 2;
         }
     }
+
     return 0;
 }

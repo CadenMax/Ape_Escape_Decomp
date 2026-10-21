@@ -45,6 +45,7 @@ void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
         o->swing[i].ang = o->swing[i].ang0;
     } else {
         a = o->swing[i].ang + o->swing[i].step;
+
         if (o->swing[i].step >= 0) {
             if (a >= 0x800) {
                 a -= 0x1000;
@@ -52,8 +53,10 @@ void Banana_DancerArmRotate_80104DD4(Obj *o, s32 i) {
                 a += 0x1000;
             }
         }
+
         o->swing[i].ang = a;
     }
+
     o->swing[i].posY = rcos(o->swing[i].ang) * 91 / 4096;
     o->swing[i].posX = rsin(o->swing[i].ang) * 91 / 4096;
 }

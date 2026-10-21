@@ -40,6 +40,7 @@ void Briefing_DrawText_80139660(u8 *text) {
         text++;
         x += D_8013B61C_glyphWidths[ch];
     }
+
     D_8013B9D8_scriptCtl.x = x;
     D_800EC414_gamePrim = p;
 }

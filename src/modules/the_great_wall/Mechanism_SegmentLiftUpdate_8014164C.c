@@ -79,5 +79,6 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Obj *self) {
         }
         break;
     }
+
     return 0;
 }

@@ -178,6 +178,7 @@ s32 Ski_Main_801200C0(void) {
         u16 pal7[16];
         RECT rc2;
     } w;
+
     s16 i;
     s32 *p;
     s32 *p0;
@@ -202,10 +203,12 @@ s32 Ski_Main_801200C0(void) {
     VSync(0);
     D_80140502_vsyncFlags = 0;
     D_801404E0_prevVSyncCallback = VSyncCallback(Ski_VSyncCallback_8011FDFC);
+
     for (i = 0; i < 2; i++) {
         ((s32 *)D_80179C28_padAct)[i * 2] = 0x4001;
         ((s16 *)D_80179C28_padAct)[i * 4 + 2] = 0;
     }
+
     PadInitDirect(D_80179BD0_padBufs, D_80179BD0_padBufs + 0x22);
     PadSetAct(0, D_80179C2A_padActMotor0, 2);
     PadSetAct(0x10, D_80179C2A_padActMotor0 + 8, 2);
@@ -229,6 +232,7 @@ s32 Ski_Main_801200C0(void) {
     SetDrawMode(&w.dm[0], 0, 0, 0x88, 0);
     SetDrawMode(&w.dm[1], 0, 0, 0x8A, 0);
     SetDrawMode(&w.dm[2], 0, 0, 0x18, 0);
+
     for (i = 0; i < 2; i++) {
         VSync(0);
         PutDrawEnv(&D_80179C80_drawEnvs[i]);
@@ -236,11 +240,13 @@ s32 Ski_Main_801200C0(void) {
         DrawPrim(&D_80139B78_loadScreenSprites[0]);
         DrawPrim(&w.dm[1]);
         DrawPrim(&D_80139B78_loadScreenSprites[1]);
+
         if (i != 0) {
             DrawPrim(&w.dm[2]);
             DrawPrim(&D_80139B78_loadScreenSprites[2]);
         }
     }
+
     VSync(0);
     *(volatile s16 *)&D_801404E4_vsyncCount = 0;
     D_80140502_vsyncFlags = 8;
@@ -262,16 +268,20 @@ s32 Ski_Main_801200C0(void) {
     D_801403B6_sameCharMode = 0;
     D_801404DE_hasReplay = 0;
     Ski_ResetRecords_8012353C();
+
     for (; i < 5; i++) {
         D_80141E30_racers[i].character = i;
     }
+
     s = (Save *)0x1F800002;
     sum = 0;
     i = *(u16 *)0x1F800000;
     D_8014040C_options = D_80140314_settingsToOptions[i & 3];
+
     for (i = 0; i < 0x40;) {
         sum += ((u16 *)s)[i++];
     }
+
     if (sum == 0 && strncmp(s, D_801399F8_saveSignature, 0xC) == 0) {
         for (i = 0; i < 3; i++) {
             Rec *rc = &s->rec[i];
@@ -286,23 +296,29 @@ s32 Ski_Main_801200C0(void) {
             D_80179C38_recordTimes[i].y = rc->w[5] & 0xFFF;
             D_801404FC_recordTimeHolders[i] = (rc->w[5] >> 12) & 7;
         }
+
         D_8014040C_options |= s->flags & 0x8080;
+
         for (i = 0; i < 3; i++) {
             if (D_801404D0_courseRanks[i] >= 9) {
                 break;
             }
         }
+
         if (i >= 3) {
             D_8014040C_options |= 0xC000;
         }
+
         for (i = 0; i < 3; i++) {
             if (D_801404D0_courseRanks[i] > 0) {
                 break;
             }
         }
+
         if (i >= 3) {
             D_8014040C_options |= 0x2000;
         }
+
         if (D_8014040C_options & 0x4000) {
             for (i = 0; i < 3; i++) {
                 if (D_801404D0_courseRanks[i] & 8) {
@@ -316,6 +332,7 @@ s32 Ski_Main_801200C0(void) {
             D_8014040C_options |= 0x80;
         }
     }
+
     Snd_Init_80132B98();
     Snd_SetTickRate_80133A78(1);
     Snd_SetMono_80133A6C(0);
@@ -332,6 +349,7 @@ s32 Ski_Main_801200C0(void) {
         DrawSync(0);
         Ski_Free_8011F244(t);
     }
+
     Ski_FreeIfSet_8011F198(p);
     q = Ski_LoadFile_8011E4E0(D_80100468_skfixName, 0);
     D_80140510_skfix = q;
@@ -346,19 +364,23 @@ s32 Ski_Main_801200C0(void) {
     }
     while (Snd_IsDmaBusy_801333D8() != 0) {
     }
+
     size += p[2] - p[1];
     while ((D_80140370_seBank = Snd_OpenBank_80133230((u8 *)p + p[0], (u8 *)D_8014043C_sndTables + D_8014043C_sndTables[0], size)) < 0) {
     }
     while (Snd_IsDmaBusy_801333D8() != 0) {
     }
+
     Ski_FreeIfSet_8011F198(p);
     Snd_SetSEVoiceLimit_80133764(0x18);
     Snd_SetBankSEVolume_80133E20(D_80140370_seBank, 0x7F);
     Ski_ApplySoundMode_8011F464();
     Ski_ResetBGM_8011F4E4();
+
     if ((D_80140348_replayOt2Buf = Ski_Alloc_8011F054(0xB000)) == 0) {
         Ski_Fatal_8011F598();
     }
+
     D_80140344_textTpage = GetTPage(0, 0, 0x140, 0);
     D_80140366_textClut = 0x7818;
     w.rc0.x = 0x180;
@@ -371,6 +393,7 @@ s32 Ski_Main_801200C0(void) {
         s16 j, k;
         s16 *t0 = D_80139BB4_textClutTints;
         s16 *t1 = D_80139BB4_textClutTints + 15;
+
         for (j = 1; j < 6; j++) {
             for (k = 0; k < 16; k++) {
                 s16 c = *(k + w.pal0);
@@ -385,8 +408,10 @@ s32 Ski_Main_801200C0(void) {
                         c = 0x8000;
                     }
                 }
+
                 *(k + w.pal1) = c;
             }
+
             w.rc0.x += 0x10;
             LoadImage(&w.rc0, w.pal1);
             DrawSync(0);
@@ -394,6 +419,7 @@ s32 Ski_Main_801200C0(void) {
             t1 += 3;
         }
     }
+
     w.rc1.x = 0x240;
     w.rc1.y = 0x1E3;
     w.rc1.w = 0x10;
@@ -402,6 +428,7 @@ s32 Ski_Main_801200C0(void) {
     DrawSync(0);
     {
         s16 j, k;
+
         for (j = 1; j < 4; j++) {
             for (k = 0; k < 16; k++) {
                 s16 c = *(k + w.pal2);
@@ -415,6 +442,7 @@ s32 Ski_Main_801200C0(void) {
                     g = (c & 0x3E0) >> 5;
                     b = (c & 0x7C00) >> 10;
                     r = c & 0x1F;
+
                     switch (j) {
                     case 1:
                     default:
@@ -430,18 +458,23 @@ s32 Ski_Main_801200C0(void) {
                         nb = t;
                         break;
                     }
+
                     if (t >= 0x20) {
                         r = 0x1F;
                     }
+
                     c = r | ((c & ~0x7FFF) | (nb << 10) | (ng << 5));
                 }
+
                 *(k + w.pal3) = c;
             }
+
             w.rc1.x += 0x10;
             LoadImage(&w.rc1, w.pal3);
             DrawSync(0);
         }
     }
+
     w.rc2.x = 0x180;
     w.rc2.y = 0x1F0;
     w.rc2.w = 0x10;
@@ -454,11 +487,13 @@ s32 Ski_Main_801200C0(void) {
     DrawSync(0);
     {
         s16 j, k;
+
         for (j = 1; j < 15; j++) {
             for (k = 0; k < 16; k++) {
                 u16 c0, c1;
                 s16 f;
                 s16 r0, g0, b0, g1, b1;
+
                 if (j < 8) {
                     c0 = *(k + w.pal4);
                     c1 = *(k + w.pal5);
@@ -468,6 +503,7 @@ s32 Ski_Main_801200C0(void) {
                     c0 = *(k + w.pal5);
                     c1 = *(k + w.pal6);
                 }
+
                 r0 = c0 & 0x1F;
                 g0 = (c0 & 0x3E0) >> 5;
                 b0 = (c0 & 0x7C00) >> 10;
@@ -479,24 +515,29 @@ s32 Ski_Main_801200C0(void) {
                 c0 = r0 | ((c0 & 0x8000) | (b0 << 10) | (g0 << 5));
                 *(k + w.pal7) = c0;
             }
+
             w.rc2.x = (j << 4) + 0x180;
             LoadImage(&w.rc2, w.pal7);
             DrawSync(0);
+
             if (j == 8) {
                 j++;
             }
         }
     }
+
     Ski_LoadCourse_8011FF38(-1, 0);
     VSync(0);
     D_80140502_vsyncFlags &= ~8;
     SetDispMask(0);
     Ski_ClearFrameBuffers_8011EB8C();
     Snd_SetReverbDepth_801338CC(0xF, 0xF);
+
     for (;;) {
         if (D_80140440_courseData != 0 && D_80140508_loadedCourse >= 0) {
             D_8014043A_course = D_80140508_loadedCourse & 0xFF;
         }
+
         r = Ski_RunMode_80121244(0);
         VSync(0);
         DrawSync(0);
@@ -506,6 +547,7 @@ s32 Ski_Main_801200C0(void) {
         if (t < 0) {
             break;
         }
+
         if (t != 3) {
             a = 1;
             D_8014043A_course = 0;
@@ -516,12 +558,14 @@ s32 Ski_Main_801200C0(void) {
             D_80140380_player1Char = 0;
             D_801403A0_player2Char = t;
         }
+
         Ski_RunMode_80121244(a);
         VSync(0);
         DrawSync(0);
         SetDispMask(0);
         Ski_ClearFrameBuffers_8011EB8C();
     }
+
     Ski_ClearVram_8011EB08();
     Ski_PlayBGM_8011E9FC(-1);
     VSync(0x1E);
@@ -535,11 +579,14 @@ s32 Ski_Main_801200C0(void) {
     VSyncCallback((void *)D_801404E0_prevVSyncCallback);
     i = D_8014031C_optionsToSettings[D_8014040C_options & 3];
     *(u16 *)0x1F800000 = i;
+
     for (i = 0; i < 0x40; i++) {
         ((u16 *)s)[i] = 0;
     }
+
     strncpy(s, D_801399F8_saveSignature, 0xC);
     s->flags = D_8014040C_options & 0xC080;
+
     for (i = 0; i < 3; i++) {
         Rec *rc = &s->rec[i];
         rc->w[0] = D_80179D68_fastestLapTimes[i].x & 0xFFF;
@@ -552,11 +599,14 @@ s32 Ski_Main_801200C0(void) {
         rc->w[6] = 0;
         rc->w[7] = 0;
     }
+
     s->chk = 0;
     sum = 0;
+
     for (i = 0; i < 0x40;) {
         sum += ((u16 *)s)[i++];
     }
+
     s->chk = -sum;
     VSync(0);
     StopRCnt(0xF2000000);

@@ -50,6 +50,7 @@ s16 func_8010A190(s16 x, s16 y, u8 *str) {
     s32 d;
 
     count = 0;
+
     for (;;) {
         d = *str++ - 0x20;
         if (d >= 0) {
@@ -65,5 +66,6 @@ s16 func_8010A190(s16 x, s16 y, u8 *str) {
             break;
         }
     }
+
     return count;
 }

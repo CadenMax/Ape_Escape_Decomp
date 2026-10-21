@@ -27,16 +27,20 @@ s32 Mechanism_HideOnFlagInit_8014318C(Actor *self) {
         if (i >= 0) {
             D_800B4E24_roomModels[i].areaMask = 0;
         }
+
         zone = D_800EC410_game.triggerZones;
         if (zone == 0) {
             return 0;
         }
+
         for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
             if (zone->type == 3) {
                 zone->type = 0;
             }
+
             zone++;
         }
     }
+
     return 0;
 }

@@ -42,6 +42,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
     for (; i >= 0; i--, p++) {
         if (p->life == 0) continue;
         seed = p->seed;
+
         if (p->posIsVector == 0) {
             base = *(SVECTOR *)p->pos;
         } else {
@@ -49,6 +50,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
             base.vy = ((VECTOR *)p->pos)->vy;
             base.vz = ((VECTOR *)p->pos)->vz;
         }
+
         a.vx = base.vx + p->offX;
         a.vy = base.vy + p->offY;
         a.vz = base.vz + p->offZ;
@@ -60,6 +62,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
             q->vx = (a.vx * j + b.vx * (7 - j)) / 7;
             q->vy = (a.vy * j + b.vy * (7 - j)) / 7;
             q->vz = (a.vz * j + b.vz * (7 - j)) / 7;
+
             if (j > 0 && j < p->life) {
                 seed = seed * 5 + 1;
                 q->vx += ((((s16)seed >> 8) - 0x80) * p->tmpl->jitter) >> 8;
@@ -69,9 +72,11 @@ void Effect_UpdateZigzags_80070DF4(void) {
                 q->vz += ((((s16)seed >> 8) - 0x80) * p->tmpl->jitter) >> 8;
             }
         }
+
         if (p->life & 1) {
             Effect_DrawStrip_8006F430(pts, p->life + 1, D_800B1C58_stripTextures[p->tmpl->texture], p->tmpl->width);
         }
+
         p->life--;
     }
 }

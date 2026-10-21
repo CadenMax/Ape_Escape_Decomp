@@ -69,5 +69,6 @@ s32 Mechanism_RideMountUpdate_801411E8(Arg0 *self) {
             self->state = 2;
         }
     }
+
     return 0;
 }

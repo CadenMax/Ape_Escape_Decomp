@@ -74,6 +74,7 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
         } else {
             sv.vz = angle;
         }
+
         RotMatrixZYX(&sv, &mtx);
         sv.vx = 0;
         sv.vy = p->hitOffsetY;
@@ -87,6 +88,7 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
         box.sizeZ = p->hitSize;
         Mechanism_HazardBox_80091E04(4, &box, p->hitSize);
         *(MATRIX *)D_800B4E24_roomModels[p->model].rotOrMtx = mtx;
+
         if (p->counter == p->halfPeriod / 2) {
             if (D_800EC410_game.room == 0x3C) {
                 if (D_800EC2C8_playerPosY < -0xB00) {
@@ -97,5 +99,6 @@ s32 Pendulum_Update_80092BEC(Struct92BEC *p) {
             }
         }
     }
+
     return 0;
 }

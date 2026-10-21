@@ -43,6 +43,7 @@ void Player_UpdateGrabbed_80068694(void) {
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.animFrame += (D_800E53E0_pad.rightTravel + D_800E53E0_pad.leftTravel > 100) ? 2 : 1;
+
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
         sp = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF);
         if ((sp->unk24 & 0xFF00) == 0xB00) {
@@ -55,6 +56,7 @@ void Player_UpdateGrabbed_80068694(void) {
             return;
         }
     }
+
     Player_SetMode_8007B3D4(0);
     Player_SetState_80064268(0);
 }

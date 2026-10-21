@@ -18,6 +18,7 @@ s32 Camera_Create_80047204(s32 kind, Vec4s *pos) {
     s32 i;
 
     cams = D_800B4E00_cameras;
+
     for (i = 0; i < 12; i++) {
         if (cams[i].type == 0) {
             cams[i].type = kind;
@@ -29,5 +30,6 @@ s32 Camera_Create_80047204(s32 kind, Vec4s *pos) {
             return i;
         }
     }
+
     return 0;
 }

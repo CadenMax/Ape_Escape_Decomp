@@ -9,9 +9,11 @@ s32 Camera_IsSpecterLandRide_8004A960(void) {
     u32 tmp;
 
     ret = 0;
+
     if (D_800EC410_game.playerMode == 2) {
         tmp = D_800EC410_game.room - 0x48;
         ret = tmp < 5U;
     }
+
     return ret;
 }

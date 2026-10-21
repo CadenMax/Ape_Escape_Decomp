@@ -36,12 +36,15 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     Sprt *t;
 
     t = (Sprt *)D_800EC410_game.prim;
+
     if (Save_StageStatus_80096660(D_80139200_stageOrder[D_801391BA_stageIdx]) < 2) {
         return 0;
     }
+
     if (D_800EC410_game.frame % 40 > 20) {
         return 0;
     }
+
     {
         t->len = 4;
         t->code = 0x65;
@@ -71,5 +74,6 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
         t = (Sprt *)((u8 *)t + 8);
         D_800EC410_game.prim = (u8 *)t;
     }
+
     return 0;
 }

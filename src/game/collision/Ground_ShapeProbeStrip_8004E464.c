@@ -22,9 +22,11 @@ s32 Ground_ShapeProbeStrip_8004E464(s16 shape, Box *size, Pos *pos, s32 *out) {
     s32 z;
 
     *out = 0;
+
     if (D_800EC410_game.queryMode != 1) {
         return 0;
     }
+
     if (shape == 3 || shape == 5) {
         dir = 2;
     } else if (shape == 6 || shape == 4) {
@@ -34,16 +36,19 @@ s32 Ground_ShapeProbeStrip_8004E464(s16 shape, Box *size, Pos *pos, s32 *out) {
         if (x < 0) {
             x = -x;
         }
+
         if (x < 0x41) {
             z = pos->z;
             if (z < 0) {
                 z = -z;
             }
+
             if (z < 0x41) {
                 dir = 3;
                 goto check; // skips the switch; an if/else around it computes z early (byte match)
             }
         }
+
         switch (shape) {
         case 0x2A:
             dir = (pos->z > pos->x) ? 1 : 2;
@@ -69,6 +74,7 @@ check:
             return 0;
         }
     }
+
     *out = size->sizeY;
     return 1;
 }

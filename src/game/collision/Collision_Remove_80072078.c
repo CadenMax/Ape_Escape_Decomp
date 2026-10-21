@@ -20,6 +20,7 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
     s32 i;
 
     found = 0;
+
     for (i = 0; i < 0x100; i++) {
         if (D_800BBE60_collisionNodes[i].shape == shape) {
             found = &D_800BBE60_collisionNodes[i];
@@ -33,6 +34,7 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
 
     if (found->type == 2) {
         D_800F5B38_rcCarFloorObj = -1;
+
         if (D_800B21B0_rcCarEngineSe.playing != 0) {
             Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.handle);
             D_800B21B0_rcCarEngineSe.playing = 0;
@@ -57,6 +59,7 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
         if (D_800B21BC_collisionTail == found) {
             D_800B21BC_collisionTail = found->prev;
         }
+
         next = found->next;
         if (next == 0) {
             found->prev->next = 0;

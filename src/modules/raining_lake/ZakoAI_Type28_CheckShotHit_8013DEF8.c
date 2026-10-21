@@ -16,5 +16,6 @@ s32 ZakoAI_Type28_CheckShotHit_8013DEF8(Zako *z) {
         ZakoAI_Type28_SpawnEffect_8013DC70(z);
         return 1;
     }
+
     return 0;
 }

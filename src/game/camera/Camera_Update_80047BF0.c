@@ -43,19 +43,23 @@ void Camera_Update_80047BF0(void) {
     SVECTOR *p1;
 
     Camera_FocusSpike_80047DC4();
+
     if (D_800E6990_cameraCtl.locked == 0) {
         Camera_UpdateZone_8004BF40();
     }
+
     Camera_Select_80046E08();
     i = 11;
     p = D_800B4E00_cameras;
     D_800E6990_cameraCtl.followDone = 0;
+
     for (; i >= 0; i--, p++) {
         if ((u32)(p->type - 4) < 2) {
             CameraScript_Run_8004C338(p);
             Camera_MoveScripted_8004CA90(p);
         }
     }
+
     i = 11;
     p = D_800B4E00_cameras;
     for (; i >= 0; i--, p++) {
@@ -77,6 +81,7 @@ void Camera_Update_80047BF0(void) {
             }
         }
     }
+
     Camera_Blend_80048010();
     Camera_UpdateShake_80048BDC();
     EventCam_UpdateSequence_8004D7C0();

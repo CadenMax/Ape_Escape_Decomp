@@ -10,9 +10,11 @@ void SpecterLand_Room53Boss_ClearZaps_8013E4D8(void) {
 
     i = 15;
     p = D_80140AB8_zaps;
+
     for (; i >= 0; i--) {
         p->count = 0;
         p++;
     }
+
     D_80140CF8_nextZap = 0;
 }

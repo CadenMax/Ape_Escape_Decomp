@@ -22,5 +22,6 @@ s32 Mechanism_ShiftSwitchUpdate_80140350(Mechanism *e) {
         model = e->unk10;
         Mechanism_SwitchSetModel_80140404(obj->model, model, e->unkE, model);
     }
+
     return 0;
 }

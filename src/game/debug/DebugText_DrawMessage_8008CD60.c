@@ -58,11 +58,13 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
     x = 0;
     p = D_800EC410_game.prim;
     ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+
     for (j = 0; D_800B357C_debugMessages[msg][j] >= 0; j++) {
         ch = D_800B357C_debugMessages[msg][j];
         *(u32 *)&p->r0 = 0x808080;
         p->len = 4;
         p->code = 0x64;
+
         if (ch < 0x1E) {
             if (ch == 0x15) {
                 w = 0x20;
@@ -71,14 +73,17 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
                 h = 0x18;
                 w = h;
             }
+
             p->clut = 0x3C9C;
         } else {
             h = 0x10;
             w = h;
             p->clut = 0x1874;
         }
+
         p->u0 = D_800B3510_debugMessageUVs[ch].u;
         p->v0 = D_800B3510_debugMessageUVs[ch].v;
+
         if (ch == 0x15) {
             p->w = w;
             p->h = h;
@@ -90,14 +95,18 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
             p->x0 = D_800DF898_debugText.x + x;
             p->y0 = D_800DF898_debugText.y;
         }
+
         p->addr = ot->addr;
         ot->addr = (u32)p;
         p++;
+
         if (ch != 0x31) {
             x += w;
         }
     }
+
     m = (Mode *)p;
+
     if (msg < 7) {
         m->len = 1;
         m->code = 0xE1000298;
@@ -105,6 +114,7 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
         m->len = 1;
         m->code = 0xE100020D;
     }
+
     m->addr = ot->addr;
     ot->addr = (u32)m;
     m++;

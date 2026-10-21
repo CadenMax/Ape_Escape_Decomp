@@ -129,13 +129,16 @@ s32 Results_Update_801368FC(void) {
             Sound_StopSEResetVolume_80086248();
             D_80139A00_loading = 0;
         }
+
         D_80139A02_waitTimer += 2;
         if (D_80139A02_waitTimer < 0x79) {
             return 0;
         }
+
         if (D_80139A00_loading != 0) {
             return 0;
         }
+
         D_80139A02_waitTimer = 0;
         Room_SetAreaBoxes_800433A0(0);
         base = (Table *)0x80154000;
@@ -144,6 +147,7 @@ s32 Results_Update_801368FC(void) {
         D_800EC410_game.modelPlacements = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
         D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
             D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;
             D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
@@ -155,6 +159,7 @@ s32 Results_Update_801368FC(void) {
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
+
         for (i = 0; i < 2; i++) {
             t = &D_80139BD0_models[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
@@ -166,6 +171,7 @@ s32 Results_Update_801368FC(void) {
             t->loopAnim = 0;
             t->flags = 0;
         }
+
         if (D_800EC410_game.room == 0xFF) {
             D_80139B70_scriptCtl.pc = (u16 *)D_80139848_scriptAllStagesCleared;
             D_80139B70_scriptCtl.counterLimits = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
@@ -192,6 +198,7 @@ s32 Results_Update_801368FC(void) {
                 break;
             }
         }
+
         D_80139B70_scriptCtl.counter = 0;
         Results_RunScript_801374C4();
         Results_LookAt_80136000(&D_80139B70_scriptCtl.eye, &D_80139B70_scriptCtl.target);
@@ -209,19 +216,23 @@ s32 Results_Update_801368FC(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
+
         if (D_80139B70_scriptCtl.wipeStep < 6) {
             x = D_80139B70_scriptCtl.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
+
             y = 2;
         } else {
             y = (D_80139B70_scriptCtl.wipeStep - 5) * 30;
             x = 0xC0;
+
             if (y > 0x80) {
                 y = 0x80;
             }
         }
+
         p->len = 9;
         p->code = 0x2D;
         p->x0 = 0xC0;
@@ -265,9 +276,11 @@ s32 Results_Update_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
+
         if (++D_80139B70_scriptCtl.wipeStep >= 0xB) {
             D_80139B70_scriptCtl.wipePhase = 2;
         }
+
         return 0;
         }
     case 2:
@@ -275,17 +288,20 @@ s32 Results_Update_801368FC(void) {
         Results_LookAt_80136000(&D_80139B70_scriptCtl.eye, &D_80139B70_scriptCtl.target);
         RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
+
         if (D_800EC410_game.gameMode == 0x19) {
             Results_DrawSwirl_80138E74();
         } else {
             Results_DrawScanlines_801386B8();
         }
+
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80139B70_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590_state = 3;
             D_80139B70_scriptCtl.wipePhase = 0;
             D_80139B70_scriptCtl.wipeStep = 10;
         }
+
         return 0;
     case 3:
         {
@@ -294,11 +310,13 @@ s32 Results_Update_801368FC(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
+
         if (D_80139B70_scriptCtl.wipeStep < 6) {
             x = D_80139B70_scriptCtl.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
+
             y = 2;
         } else {
             x = 0xC0;
@@ -307,6 +325,7 @@ s32 Results_Update_801368FC(void) {
                 y = 0x80;
             }
         }
+
         p->len = 9;
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
@@ -386,11 +405,13 @@ s32 Results_Update_801368FC(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
+
         if (--D_80139B70_scriptCtl.wipeStep < 0) {
             D_80139B70_scriptCtl.wipePhase = 2;
         }
         break;
         }
     }
+
     return 0;
 }

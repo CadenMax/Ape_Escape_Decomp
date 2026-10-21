@@ -6,5 +6,6 @@ s32 Zako_IsNotPlacedType_800505A0(s32 type) {
         (u32)(type - 0x72) < 0x44) {
         return 1;
     }
+
     return 0;
 }

@@ -37,6 +37,7 @@ void Snd_Init_80132B98(void) {
     ctl = &D_801806C0_sndCtl;
     p = (u16 *)0x1F801C00;
     buf = D_80101134_spuDummyBlock;
+
     for (i = 0; i < 0x100; i++) {
         p[i] = 0;
     }
@@ -65,6 +66,7 @@ void Snd_Init_80132B98(void) {
     Snd_SpinDelay_8012EFB0(2);
 
     Snd_QueueSpuWrite_80133004(&buf, 0x1010, 0x10);
+
     while (Snd_GetDmaBusy_801331F8() != 0) {
         ;
     }

@@ -70,10 +70,13 @@ s32 Mechanism_SpinBarUpdate_80140484(Ctrl *c) {
     if (c->model < 0) {
         return 0;
     }
+
     if (c->state != 0) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[c->roomObj];
+
     if (c->speed == 0) {
         Sound_StopSE_80088144(0xB1, c->loopSEB1);
         Sound_StopSE_80088144(0xB2, c->loopSEB2);
@@ -94,19 +97,23 @@ s32 Mechanism_SpinBarUpdate_80140484(Ctrl *c) {
         Camera_SetAllZonesPersistent_8004BD2C();
         return 0;
     }
+
     Sound_SetSEPosVolume_80087C0C(0xB1, c->loopSEB1, 0x1800, obj);
     Sound_SetSEPosVolume_80087C0C(0xB2, c->loopSEB2, 0x1800, obj);
+
     if (c->speed > 0) {
         obj->unk2C = -0x1000 / c->speed;
     } else {
         obj->unk2C = 0;
     }
+
     c->angle += c->speed;
     if (c->angle > 0x1000) {
         c->angle -= 0x1000;
     } else if (c->angle < 0) {
         c->angle += 0x1000;
     }
+
     v.vz = 0;
     v.vx = 0;
     v.vy = c->angle;
@@ -115,9 +122,11 @@ s32 Mechanism_SpinBarUpdate_80140484(Ctrl *c) {
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
+
     if (D_800EC2A0_player.posY < node->posY) {
         return 0;
     }
+
     a.x = node->posX;
     a.z = D_800B4E24_roomModels[c->model].posZ;
     b.x = D_800EC2A0_player.posX;
@@ -126,6 +135,7 @@ s32 Mechanism_SpinBarUpdate_80140484(Ctrl *c) {
     if (c->length < r) {
         return 0;
     }
+
     if (w.vz < c->hitRadius) {
         v.vy = 0;
         v.vx = D_800EC2A0_player.posX - w.vx;
@@ -143,5 +153,6 @@ s32 Mechanism_SpinBarUpdate_80140484(Ctrl *c) {
             Collision_Set_80071EA4(6, sp, 0);
         }
     }
+
     return 0;
 }

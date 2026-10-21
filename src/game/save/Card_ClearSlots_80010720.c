@@ -30,9 +30,11 @@ s32 Card_ClearSlots_80010720(Unk80010720 *slots) {
         slots[i].livesChipsPacked = 0;
         D_800A6CB0_defaultSaveName.digit = i + 0x6B;
         ofs = i * 0x7A0;
+
         for (j = 0; j < 0x10; j++) {
             *((j + ofs) + (u8 *)slots + 0x198) = ((u8 *)&D_800A6CB0_defaultSaveName)[j];
         }
     }
+
     return 0;
 }

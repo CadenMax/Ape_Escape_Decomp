@@ -174,6 +174,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     u8 *s;
 
     D_801403F8_raceFlags = mode;
+
     switch (mode & 0x70) {
     case 0x10:
         D_801403BE_sessionSeed = D_80140350_raceSeed;
@@ -185,8 +186,10 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         D_801403BE_sessionSeed = D_80140350_raceSeed = Ski_Rand_8011EF80();
         break;
     }
+
     D_80140418_ot2Bufs = D_80140348_replayOt2Buf;
     D_8014041C_ot2Buf1 = D_80140348_replayOt2Buf + 0x1100;
+
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140378_racerCount = 5;
         SetDefDispEnv(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
@@ -212,8 +215,10 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
         D_80140400_viewHeight = 0x80;
     }
+
     D_80179C80_drawEnvs[0].isbg = D_80179C80_drawEnvs[1].isbg = 0;
     D_80179C80_drawEnvs[0].dtd = D_80179C80_drawEnvs[1].dtd = 1;
+
     for (i = 0; i < 2; i++) {
         DRAWENV *e = &D_80179C80_drawEnvs[i];
         TILE *t;
@@ -247,6 +252,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         (&tl[i])->g0 = 0;
         (&tl[i])->b0 = 0;
     }
+
     D_80179C28_padAct[0].a = 0x4001;
     D_80179C28_padAct[1].a = 0x4001;
     D_80179C28_padAct[0].b = 0;
@@ -258,14 +264,17 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801404F6_rumbleLargeP2 = 0;
     ClearOTag(D_80142C28_otBufs, 0x440);
     ClearOTag(D_80142C28_otBufs + 0x1100, 0x440);
+
     if (D_801403F8_raceFlags & 0x400) {
         ClearOTag(D_80140418_ot2Bufs, 0x440);
         ClearOTag(D_8014041C_ot2Buf1, 0x440);
     }
+
     D_80140394_padHeld = D_801403A8_pad1Held = D_801403B0_pad2Held = -1;
     D_801403D0_bufIdx = 0;
     D_801403A4_curOt = D_80142C28_otBufs;
     D_80140340_curOt2 = D_80140418_ot2Bufs;
+
     switch (D_801403F8_raceFlags & 0x70) {
     case 0x40:
         if (D_8014040C_options & 0x4000) {
@@ -273,6 +282,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         } else {
             src = D_80139A94_rivalTypes[D_8014043A_course];
         }
+
         for (i = 0; i < 5; i++) {
             D_80179D48_racerCpuTypes[i] = src[i];
         }
@@ -283,6 +293,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         } else {
             src = D_80139AA8_rivalTypesAttract;
         }
+
         for (i = 0; i < 5; i++) {
             D_80179D48_racerCpuTypes[i] = src[i];
         }
@@ -290,13 +301,16 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     case 0x10:
         break;
     }
+
     Ski_LoadCourse_8011FF38(-1, (u16)(D_801403F8_raceFlags & 0x400));
     Ski_InitSky_80119E10(D_8014043A_course);
+
     if (D_801403F8_raceFlags & 0x80) {
         Ski_SkipCountdown_80123660();
     } else {
         Ski_SetupGrid_80123314();
     }
+
     timer = 0;
     Ski_InitRacers_80111CC4();
     Ski_InitCameras_80117480();
@@ -305,6 +319,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801404F2_rumbleSmallP2 = 0;
     D_801404F6_rumbleLargeP2 = 0;
     Ski_ResetRankChange_8010A294();
+
     switch (D_801403F8_raceFlags & 0xF0) {
     case 0x10:
     case 0x90:
@@ -319,16 +334,19 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         Ski_InitTitleSprite_80104B64();
         break;
     }
+
     Ski_StopLoopSE_8011F444();
     Snd_Tick_8012D298();
     Ski_StartLoopSE_80112354();
     Ski_PlayCourseBGM_8011F688();
     ClearOTag(D_80142C28_otBufs, 0x440);
     ClearOTag(D_80142C28_otBufs + 0x1100, 0x440);
+
     if (D_801403F8_raceFlags & 0x400) {
         ClearOTag(D_80140418_ot2Bufs, 0x440);
         ClearOTag(D_8014041C_ot2Buf1, 0x440);
     }
+
     frame = 0;
     menu = 0;
     D_801403D0_bufIdx = 0;
@@ -340,28 +358,34 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     sel = 0;
     D_80140394_padHeld = D_801403A8_pad1Held = D_801403B0_pad2Held = -1;
     D_801403E2_raceFrame = 0;
+
     for (;;) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         D_801403F8_raceFlags &= ~0x200;
+
         if (timer != 0) {
             if (timer == 0x80) {
                 Ski_FadeOutBGM_8011F490(0x64);
             }
+
             if (timer < 0x40) {
                 Ski_DrawWipe_80121A58(D_801403A4_curOt + 0x10FC, buf[D_801403D0_bufIdx], timer);
             }
         }
+
         switch (D_801403F8_raceFlags & 0x70) {
         case 0x20:
             if (--timer == 0) {
                 sel = 1;
                 break;
             }
+
             if (D_80140434_padPressed & 0x860) {
                 if (menu != 0) {
                     i = D_80139BF0_menuActions[menu - 1][cursor];
                     Ski_PlaySE_8011F2E0(0);
+
                     switch (i & 0xFF00) {
                     default:
                         sel = i;
@@ -372,6 +396,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         break;
                     case 0x200:
                         D_8014040C_options ^= 1 << (u16)i;
+
                         if (i == 0x201) {
                             Ski_ApplySoundMode_8011F464();
                         }
@@ -383,6 +408,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     case 0x400:
                     case 0x500:
                         sel = i & 0xFF;
+
                         if ((i & 0xFF00) == 0x400) {
                             for (k = 1; k >= 0; k--) {
                                 s16 t = D_80179BD0_padBufs[k][0] & ~0xF00;
@@ -395,6 +421,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
                         break;
                     }
+
                     if (sel != 0) {
                         goto done;
                     }
@@ -405,10 +432,12 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     frame = 0;
                 }
             }
+
             if (menu != 0) {
                 if (timer < 0x12C) {
                     timer = 0x12C;
                 }
+
                 n = D_80139C2C_menuItemCounts[menu - 1];
                 if (n != 0) {
                     if (D_80140434_padPressed & 0x1000) {
@@ -418,6 +447,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                             Ski_PlaySE_8011F2E0(1);
                         }
                     }
+
                     if (D_80140434_padPressed & 0x4000) {
                         if (++cursor >= n) {
                             cursor = n - 1;
@@ -425,21 +455,27 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                             Ski_PlaySE_8011F2E0(1);
                         }
                     }
+
                     for (i = 0; i < n; i++) {
                         hl = 0;
+
                         if (i == cursor) {
                             hl = -1;
+
                             if (D_801403E2_raceFrame & 8) {
                                 hl = 1;
                             }
                         }
+
                         s = D_80139980_menuItems[menu - 1][i];
                         w = D_80139BF0_menuActions[menu - 1][i];
+
                         if (((s16)D_80139BF0_menuActions[menu - 1][i] & 0xFF00) == 0x200 &&
                             !(((s16)D_8014040C_options >> w) & 1)) {
                             while (*s++ != 0) {
                             }
                         }
+
                         if (hl >= 0) {
                             Ski_DrawPropText_8010147C(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
                         }
@@ -448,10 +484,13 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     str = D_80139980_menuItems[menu - 1][cursor];
                     cnt = *str++;
                     y = 0x7E - cnt * 10;
+
                     for (i = 0; i < cnt; i++) {
                         Ski_DrawPropText_8010147C(0x80A0, y, str, 1);
+
                         while (*str++ != 0) {
                         }
+
                         y += 0x14;
                     }
                 }
@@ -473,12 +512,14 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     frame = 0;
                 }
             }
+
             if (timer == 0) {
                 if ((D_801403F8_raceFlags & 0x88) == 8) {
                     timer = 0xFA;
                 }
                 break;
             }
+
             if (active != 0) {
                 if (--timer == 0) {
                     sel = 1;
@@ -490,12 +531,15 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 timer = 0x40;
                 Ski_FadeOutBGM_8011F490(0x32);
             }
+
             if ((D_801403F8_raceFlags & 0x88) == 8 && timer > 0x190) {
                 timer = 0xFA;
             }
+
             if (timer == 0) {
                 break;
             }
+
             if (active != 0) {
                 if (--timer == 0) {
                     sel = 1;
@@ -503,33 +547,42 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
             break;
         }
+
         if (sel != 0) {
             break;
         }
+
         Ski_ResetTextCounts_80109F58();
+
         if (active != 0) {
             D_801403E2_raceFrame++;
+
             if (D_8014050A_countdown != 0) {
                 D_8014050A_countdown--;
+
                 if ((D_801403F8_raceFlags & 0xC0) == 0x40) {
                     if (D_8014050A_countdown == 0x96) {
                         Ski_ShowBanner_8010A25C(D_80140324_banner3, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
+
                     if (D_8014050A_countdown == 0x64) {
                         Ski_ShowBanner_8010A25C(D_80140328_banner2, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
+
                     if (D_8014050A_countdown == 0x32) {
                         Ski_ShowBanner_8010A25C(D_8014032C_banner1, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
+
                     if (D_8014050A_countdown == 0) {
                         Ski_ShowBanner_8010A25C(D_80140330_bannerGo, 0x8014);
                         Ski_PlaySE_8011F2E0(0xB);
                     }
                 }
             }
+
             Ski_UpdateRacers_80115C48();
             Ski_UpdateRumble_8011F6B0();
         } else {
@@ -537,6 +590,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i][0], 0, 0);
                 Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i][1], 0, 0);
             }
+
             if (D_80140434_padPressed & 0x1000) {
                 if (--cursor < 0) {
                     cursor = 0;
@@ -544,6 +598,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     Ski_PlaySE_8011F2E0(1);
                 }
             }
+
             if (D_80140434_padPressed & 0x4000) {
                 if (++cursor >= 2) {
                     cursor = 1;
@@ -551,40 +606,51 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     Ski_PlaySE_8011F2E0(1);
                 }
             }
+
             Ski_DrawPropText_8010147C(0x80A0, 0x68, D_801402A4_pauseStr, 2);
             base = 4;
+
             if (!(D_801403F8_raceFlags & 0x400)) {
                 base = ((D_801403F8_raceFlags & 0xC0) == 0x40) * 2;
             }
+
             for (i = 0; i < 2; i++) {
                 hl = (i == cursor);
                 if (!hl || (frame & 8)) {
                     Ski_DrawPropText_8010147C(0x80A0, i * 20 + 0x7C, D_80139968_pauseMenuItems[base + i], hl);
                 }
             }
+
             frame++;
         }
+
         switch (D_801403F8_raceFlags & 0x4F0) {
         case 0x10:
         case 0x90:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
+
             if (D_801403F8_raceFlags & 0x100) {
                 Ski_DrawHud_801028BC(active);
             } else {
                 Ski_StepMessages_80102624(active);
+
                 if (D_801403E2_raceFrame & 0x10) {
                     Ski_DrawText_80109F68(0x10, 0x10, D_801402C0_replayStr, D_80140366_textClut);
                 }
+
                 AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
             }
+
             if (D_80140434_padPressed & 2) {
                 D_801403F8_raceFlags ^= 0x100;
             }
+
             if (D_80140434_padPressed & 8) {
                 D_801403F8_raceFlags ^= 0x800;
             }
+
             Ski_DrawTerrain_8011C310(active, 0);
             break;
         case 0x40:
@@ -600,9 +666,11 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
             AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+
             if (menu == 0) {
                 Ski_DrawTitleSprite_8010A2A0();
             }
+
             Ski_DrawTerrain_8011C310(active, 0);
             break;
         default:

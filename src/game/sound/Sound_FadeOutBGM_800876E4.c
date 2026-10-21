@@ -11,5 +11,6 @@ s32 Sound_FadeOutBGM_800876E4(void) {
         Snd_FadeSeqTo_800A3034(D_800BF730_sound.bgmSeq, 0x5A, 0);
         D_800BF730_sound.startedBgmSeq = -1;
     }
+
     return 0;
 }

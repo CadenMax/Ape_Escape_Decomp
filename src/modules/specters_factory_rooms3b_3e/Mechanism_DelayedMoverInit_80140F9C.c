@@ -23,11 +23,14 @@ s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
     }
+
     for (i = 0; i < e->unkA; i++) {
         Mechanism_DelayedMoverUpdate_80141090(e);
+
         if ((obj->flags & 0xF) != 1) {
             Mechanism_MoverPathStep_80141134(obj);
         }
     }
+
     return 0;
 }

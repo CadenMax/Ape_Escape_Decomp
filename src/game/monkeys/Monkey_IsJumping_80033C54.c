@@ -12,5 +12,6 @@ int Monkey_IsJumping_80033C54(void)
         state == 0x2E || state == 0x31) {
         result = 1;
     }
+
     return result;
 }

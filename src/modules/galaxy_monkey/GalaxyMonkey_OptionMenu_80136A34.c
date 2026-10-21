@@ -62,6 +62,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
     u8 *s18;
 
     sel = 0;
+
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         GalaxyMonkey_ReadPads_801360F0();
@@ -83,14 +84,17 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         D_800EC410_game.prim = p;
         GalaxyMonkey_DrawBackground_80137974();
         s18 = D_8013EB18_str1PVibration;
+
         if (pad & 0x4000) {
             sel++;
             Sound_PlaySE_800878D0(0);
         }
+
         if (pad & 0x1000) {
             sel--;
             Sound_PlaySE_800878D0(0);
         }
+
         if (sel >= 6) {
             sel = (sel % 2) | 0x10;
             GalaxyMonkey_SetTextPalette_80138390(1);
@@ -102,37 +106,47 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
             sel = (sel + 5) % 5;
             GalaxyMonkey_SetTextPalette_80138390(0);
             col = 0x202020;
+
             if (sel == 0) {
                 col = 0x808080;
             }
+
             GalaxyMonkey_DrawText_801383A8(0x66, 0x94, s18, col);
             GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013FC38_players.pl[0].vibration ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
             col = 0x202020;
+
             if (sel == 1) {
                 col = 0x808080;
             }
+
             GalaxyMonkey_DrawText_801383A8(0x66, 0xA2, D_8013EB30_str2PVibration, col);
             GalaxyMonkey_DrawText_801383A8(0x10E, 0xA2, D_8013FC38_players.pl[1].vibration ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
             col = 0x202020;
+
             if (sel == 2) {
                 col = 0x808080;
             }
+
             GalaxyMonkey_DrawText_801383A8(0x9C, 0xB0, D_800F4410_gameHi.stereo ? D_8013EB40_strStereo : D_8013EB48_strMono, col);
             GalaxyMonkey_DrawText_801383A8(0x7E, 0xBE, D_8013EB04_strScoreReset, sel == 3 ? 0x808080 : 0x202020);
             {
                 s32 c = 0x202020;
+
                 if (sel == 4) {
                     c = 0x808080;
                 }
+
                 GalaxyMonkey_DrawText_801383A8(0x9C, 0xCC, D_8013EB50_strReturn, c);
             }
         }
+
         DrawSync(0);
         VSync(0);
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
+
         switch (sel) {
         case 0:
             if (pad & 0xA060) {

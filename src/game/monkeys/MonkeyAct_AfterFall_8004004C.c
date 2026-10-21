@@ -28,6 +28,7 @@ void MonkeyAct_AfterFall_8004004C(void) {
     u16 d;
 
     min = 60000;
+
     if (Monkey_ActionRunning_80033A5C() == 0) {
         for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
             if (D_800B4DC0_monkeyNodes[i].flags & 0x2000) {
@@ -39,8 +40,10 @@ void MonkeyAct_AfterFall_8004004C(void) {
                 }
             }
         }
+
         Monkey_PushNode_800350A0(best);
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1] = Monkey_NodeLink_8003388C(best, 0), D_800B4DC8_curMonkey->nodeHistory[0]);
+
         if (Monkey_EnterNode_80040DB0(best) == 0) {
             Monkey_DecideAlert_80037570();
         }

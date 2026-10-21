@@ -36,6 +36,7 @@ void Banana_CaptionBuildGlyphs_80106DF0(Obj *o) {
     r0.w = 16;
     r0.h = 16;
     r = r0;
+
     for (i = 0; i < o->glyphCount; i++) {
         r.x = o->vramX + (i % 4) * 16;
         r.y = o->vramY + (i / 4) * 16;

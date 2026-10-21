@@ -29,9 +29,11 @@ void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
     pos.y = (s16)ent->posY - 0xA0;
     pos.w = (s16)ent->posZ + ent->dir.vz / 4;
     sp20 = pos;
+
     if (ent->pitch > 0) {
         sp20.y += ent->pitch;
     }
+
     Effect_SpawnRings_800702E4(&sp20, D_80143850_frontRing, 1, 0, &dir);
     TVTower_SpawnStreaks8_8013DE24(&sp20);
     TVTower_SpawnStreaks8_8013DE24(&sp20);

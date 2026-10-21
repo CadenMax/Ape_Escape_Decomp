@@ -24,6 +24,7 @@ s32 Mechanism_GeneratorTriggerUpdate_80141D38(Object *obj) {
     Context *ctx;
 
     ctx = (Context *)(base + 0x8000);
+
     if (obj->state == 0) {
         Entry *entry = ctx->entries + obj->index;
         s32 state = entry->state;
@@ -32,5 +33,6 @@ s32 Mechanism_GeneratorTriggerUpdate_80141D38(Object *obj) {
             obj->state = state;
         }
     }
+
     return 0;
 }

@@ -39,22 +39,28 @@ s32 Mechanism_ShowByFlagInit_80142ACC(Arg0 *self) {
     } else {
         flag = Save_ProgressByte_8009648C(13) == 5;
     }
+
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->mode == 0) {
         if (flag != 1) {
             obj->flags |= 0x8000;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         }
+
         return 0;
     } else if (self->mode == 1) {
         if (flag != 0) {
             obj->flags |= 0x8000;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         }
+
         return 0;
     } else if (flag == 1) {
         if (self->shiftX != 0) {
@@ -62,5 +68,6 @@ s32 Mechanism_ShowByFlagInit_80142ACC(Arg0 *self) {
             D_800B4E24_roomModels[obj->model].posX += (u16)self->shiftX;
         }
     }
+
     return 0;
 }

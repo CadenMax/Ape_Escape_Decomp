@@ -29,7 +29,9 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
         actor->animFrame = *actor->animTable;
         actor->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(actor, actor->radius);
+
     if (actor->state == 1) {
         Zako_OrbitHome_80055E8C(actor, 0x13);
         ZakoAI_Type2D_ApproachY_8013DE24(actor, actor->homeY, 0x1C);

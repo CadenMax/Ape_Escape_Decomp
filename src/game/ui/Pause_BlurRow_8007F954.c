@@ -26,6 +26,7 @@ void Pause_BlurRow_8007F954(s32 row) {
         r = 0;
         g = 0;
         b = 0;
+
         for (k = 0; k < 9; k++) {
             gte_ldIRGB(p[D_800B27D0_pauseBlurTaps[k].off]);
             sh = D_800B27D0_pauseBlurTaps[k].shift;
@@ -34,6 +35,7 @@ void Pause_BlurRow_8007F954(s32 row) {
             g += ir2 << sh;
             b += ir3 << sh;
         }
+
         r >>= 4;
         g >>= 4;
         b >>= 4;

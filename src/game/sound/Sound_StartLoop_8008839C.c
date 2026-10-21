@@ -50,11 +50,13 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
             printf(D_800A635C_strSndLoopGetErrorAdd, idx);
             return -1;
         }
+
         if (quietStart == 0) {
             handle = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
         } else {
             handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, 1, 1, 0x1000);
         }
+
         if (handle >= 0) {
             obj->id = sound;
             obj->rangeOrMonkey = rangeOrMonkey;
@@ -62,7 +64,9 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
             obj->playing = 1;
             return handle;
         }
+
         printf(D_800A6320_strSndErrorOnLoop, idx, D_800B2DC8_seTable[idx].prog, D_800B2DC8_seTable[idx].key);
     }
+
     return -1;
 }

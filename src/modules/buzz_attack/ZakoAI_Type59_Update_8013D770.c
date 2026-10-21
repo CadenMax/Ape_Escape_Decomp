@@ -37,24 +37,30 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         obj->anim = 0;
         obj->flags.w &= ~0x1000;
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
+
         if ((u8)(obj->type - 0x59) < 3) {
             obj->flags.w |= 0x80000;
             obj->animFrame = (((Entry *)obj->animTable)[obj->anim].start + ((Entry *)obj->animTable)[obj->anim].end) >> 1;
         } else {
             obj->flags.w &= ~0x80000;
         }
+
         Obj_Countdown_800558AC(obj, 0);
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if (obj->countdown != 0) {
         obj->countdown--;
     } else {
         Obj_Countdown_800558AC(obj, 0x16);
+
         if (Player_WithinXZ_80057114(obj->homeX, obj->homeZ, 0x400) != 0) {
             Obj_PlaySE_80055424(obj, 0x81);
         }
     }
+
     if ((obj->flags.w >> 19) & 1) {
         t = obj->animFrame - 2;
         if (t < obj->animTable[obj->anim * 2]) {
@@ -62,8 +68,10 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
             s32 n = obj->animTable[obj->anim * 2 + 1] + 1;
             t = n - d;
         }
+
         obj->animFrame = t;
     }
+
     if (!((obj->flags.w >> 2) & 1)) {
         a = ((obj->animFrame - obj->animTable[obj->anim * 2]) << 12) / (obj->animTable[obj->anim * 2 + 1] - obj->animTable[obj->anim * 2] + 1);
         a = (a + 0x5FA) % 4096;

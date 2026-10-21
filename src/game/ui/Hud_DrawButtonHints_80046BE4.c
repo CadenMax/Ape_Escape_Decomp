@@ -26,39 +26,48 @@ void Hud_DrawButtonHints_80046BE4(void) {
     u8 blink;
 
     base = 0;
+
     if (D_800F4E70_hudPanels.flags & 8) {
         base = (u16)D_800F4E70_hudPanels.hintsOffsetY;
     }
+
     base += 0xC8;
 
     mode = 1;
+
     if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.u.radar.hasTarget == 1 && D_800F51E0_gadgets.u.radar.target != 0) {
         mode = 2;
     }
+
     Hud_DrawIcon_80046AEC(mode, 0x18, (s16) base, 0);
 
     markX = 0x18;
     aiming = 0;
+
     if (D_800E6990_cameraCtl.slingshotAim == 1 || D_800E6990_cameraCtl.lookMode == 1) {
         markX = 0x2D;
         aiming = 1;
     }
+
     Hud_DrawIcon_80046AEC(4, 0x19, (s16) (base + 0x10), aiming);
 
     blink = D_800E6990_cameraCtl.denyBlink;
     if (blink != 0) {
         D_800E6990_cameraCtl.denyBlink = blink + 0xFF;
+
         if (blink & 1) {
             Hud_DrawIcon_80046AEC(3, 0x2D, (s16) (base + 0x12), 0);
         }
     }
 
     icon = 5;
+
     if (Radar_CloseUpAvailable_8004690C() != 0) {
         icon = 6;
     } else if (D_800EC392_heldGadget == 3) {
         icon = 7;
     }
+
     Hud_DrawIcon_80046AEC(icon, 0x2D, (s16) (base + 0x12), aiming ^ 1);
     Hud_DrawIcon_80046AEC(0, markX - 2, (s16) (base + 0xE), 1);
 }

@@ -24,6 +24,7 @@ void Countdown_SetDigit_80098410(s32 digit) {
     D_800E0880_countdown.h = 0x1F;
     D_800E0880_countdown.clut = 0x7DAD;
     D_800E0880_countdown.tpage = 0x3B;
+
     if (digit == 1) {
         D_800E0880_countdown.u = 0x60;
         D_800E0880_countdown.w = 0x9F;

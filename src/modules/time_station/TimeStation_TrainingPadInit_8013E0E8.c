@@ -17,8 +17,10 @@ s32 TimeStation_TrainingPadInit_8013E0E8(Mechanism *spawn) {
     obj->flags = (obj->flags & 0xFFF0) | 1;
     spawn->state = 0;
     spawn->unk6 = 0;
+
     if (Training_IsDone_800979C0(spawn->unk8)) {
         RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[spawn->unkC], spawn->unkE);
     }
+
     return 0;
 }

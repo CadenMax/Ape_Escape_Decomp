@@ -31,6 +31,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
             p->x = x + i;
             p->y = y + j;
             p->clut = 0x77AB;
+
             if (i == 0)
                 u = 0x80;
             else if (i + 8 >= w)
@@ -38,6 +39,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
             else
                 u = 0x88;
             p->u = u;
+
             if (j == 0)
                 v = 0xA0;
             else if (j + 8 >= h)
@@ -49,6 +51,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
             p++;
         }
     }
+
     ((DrMode *)p)->len = 1;
     ((DrMode *)p)->mode = 0xE100025A;
     addPrim24m(ot, p);

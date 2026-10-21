@@ -14,8 +14,10 @@ typedef struct MapSprt {
         struct {
             s16 x, y;
         } s;
+
         u32 w;
     } xy;               // 0x0C
+
     u16 uv;             // 0x10
     u16 clut;           // 0x12
     u32 wh;             // 0x14
@@ -35,6 +37,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
 
     ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     p = D_800EC410_game.prim;
+
     if (mode == 0) {
         mx = 0x124;
         my = 0x64;
@@ -46,6 +49,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
         bx = 0x128;
         by = 0x88;
     }
+
     p->len = 5;
     p->mode = 0xE1000226;
     p->code = 0x65;
@@ -71,6 +75,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     p->mode = 0xE1000226;
     p->code = 0x65;
     p->clut = 0x3FDB;
+
     if (mode == 0) {
         p->wh = 0x800040;
         p->uv = 0x8000;
@@ -78,6 +83,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
         p->wh = 0x600060;
         p->uv = 0xA000;
     }
+
     addp(ot, p);
     p++;
     D_800EC414_gamePrim = p;

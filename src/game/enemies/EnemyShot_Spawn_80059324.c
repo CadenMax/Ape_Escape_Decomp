@@ -87,10 +87,12 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
                 n++;
             }
         }
+
         if (n >= 4) {
             return 1;
         }
     }
+
     floor = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     i = 15;
     e = D_800B8DF0_enemyShots;
@@ -98,6 +100,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
         if (e->type != 0) {
             continue;
         }
+
         e->timer = 0;
         e->shape = 0;
         e->owner = owner;
@@ -112,12 +115,14 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
         e->unk22 = 0;
         e->startDelay = 0;
         e->nearSpike = 0;
+
         switch (type) {
         case 6:
             k8 = param;
             if (k8 >= 5) {
                 k8 = 0;
             }
+
             v.vx = D_800EC2A0_player.posX - pos->vx;
             v.vy = 0;
             v.vz = D_800EC2A0_player.posZ - pos->vz;
@@ -143,6 +148,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             } else {
                 c = t16;
             }
+
             t.vx = D_800EC2A0_player.posX + D_800EC2A0_player.moveX * 16 - pos->vx;
             t.vy = 0;
             t.vz = D_800EC2A0_player.posZ + D_800EC2A0_player.moveZ * 16 - pos->vz;
@@ -186,9 +192,11 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             t.vx = ((SVECTOR *)param)->vx;
             t.vy = ((SVECTOR *)param)->vy;
             t.vz = ((SVECTOR *)param)->vz;
+
             if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
+
             Projectile_SetLife_80084C88(e->projectile, 0x38);
             Projectile_Set_80084C18(e->projectile, &e->x, &t, 0);
             Projectile_SetTrail_80084C44(e->projectile, 1);
@@ -203,6 +211,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             u.vz = D_800EC2A0_player.posZ - e->z;
             t = u;
             VectorNormalSS(&t, &t);
+
             switch (param) {
             case 0:
             default:
@@ -218,12 +227,15 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
                 t.vy = 0x2E;
                 break;
             }
+
             e->vx = t.vx;
             e->vy = t.vy;
             e->vz = t.vz;
+
             if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
+
             Projectile_Set_80084C18(e->projectile, &e->x, &t, k);
             e->projectile->owner = e->owner;
             e->projectile->gravity = 8;
@@ -233,9 +245,11 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             u.vx = ((SVECTOR *)param)->vx;
             u.vy = ((SVECTOR *)param)->vy;
             u.vz = ((SVECTOR *)param)->vz;
+
             if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
+
             Projectile_Set_80084C18(e->projectile, &e->x, &u, 0);
             Projectile_SetTrail_80084C44(e->projectile, 2);
             Projectile_SetHitEffect_80084D48(e->projectile, 0x112, 0x5A, 0xFF);
@@ -249,8 +263,10 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             e->vz = 0;
             break;
         }
+
         e->type = type;
         return 0;
     }
+
     return 1;
 }

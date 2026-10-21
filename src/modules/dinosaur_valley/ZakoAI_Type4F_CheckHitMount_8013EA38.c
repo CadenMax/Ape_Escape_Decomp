@@ -10,6 +10,7 @@ void ZakoAI_Type4F_CheckHitMount_8013EA38(Zako *z) {
         ZakoAI_Type4F_Explode_8013E994();
         return;
     }
+
     if (z->state == 1) {
         z->state = 2;
     }

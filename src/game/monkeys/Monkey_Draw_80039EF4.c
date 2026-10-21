@@ -54,19 +54,24 @@ void Monkey_Draw_80039EF4(void) {
         } else {
             Matrix_FromDirXZ_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         }
+
         if (D_800B4DC8_curMonkey->popStep <= 0) {
             k = D_800B4DC8_curMonkey->popStep;
+
             if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) {
                 v.vx = v.vy = v.vz = rcos(k << 10);
             } else if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1) {
                 v.vx = v.vy = v.vz = rsin(k << 10);
             }
+
             if ((D_800B4DC8_curMonkey->flags.h[1] & 3) == 1 || (D_800B4DC8_curMonkey->flags.h[1] & 3) == 2) {
                 ScaleMatrix(D_800B4DC8_curMonkey->boneMats, &v);
             }
         }
+
         Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);
         Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
+
         if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
@@ -77,24 +82,30 @@ void Monkey_Draw_80039EF4(void) {
             Model_DrawWithClut_80017DB4(a + 0x10, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey,
                           D_800B4DC8_curMonkey->lampClut + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
+
         if (D_800EC410_game.room == 0x46) {
             Monkey_DrawAttached_80039E70(&D_800F4770_monkeyAttachModel8);
         }
+
         if (D_800EC410_game.room == 0x24) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
                 snd = &D_800EC240_propellerFlyModel;
+
                 if (D_800B4DC8_curMonkey->loopSnd1 == -1) {
                     D_800B4DC8_curMonkey->loopSnd1 = Sound_StartLoop_8008839C(1, 0x602D, D_800B4DC8_curMonkey->id);
                 }
             } else {
                 snd = &D_800EC180_propellerModel;
+
                 if (D_800B4DC8_curMonkey->loopSnd1 != -1) {
                     Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                     D_800B4DC8_curMonkey->loopSnd1 = -1;
                 }
             }
+
             Monkey_DrawAttached_80039E70(snd);
         }
+
         if (D_800B4DC8_curMonkey->action != 0x1E && D_800B4DC8_curMonkey->action != 0x20) {
             for (i = 0; i < 8; i++) {
                 if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[i].count != 0) {
@@ -105,6 +116,7 @@ void Monkey_Draw_80039EF4(void) {
                 }
             }
         }
+
         if (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->lod != 3) {
             Monkey_DrawAttached_80039E70(&D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant >> 6]]);
         }

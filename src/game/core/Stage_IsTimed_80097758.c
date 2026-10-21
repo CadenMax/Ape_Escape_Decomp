@@ -11,5 +11,6 @@ s32 Stage_IsTimed_80097758(void) {
     if ((D_800EC410_game.gameMode == 0x13) || (D_800EC410_game.stageKind == 3)) {
         return 1;
     }
+
     return 0;
 }

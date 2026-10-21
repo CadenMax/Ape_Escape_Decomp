@@ -19,5 +19,6 @@ void Hud_ShowCookies_8005E45C(s32 mode) {
         }
         break;
     }
+
     D_800F4E70_hudPanels.flags |= 0x10;
 }

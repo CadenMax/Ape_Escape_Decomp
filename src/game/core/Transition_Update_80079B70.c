@@ -32,6 +32,7 @@ s32 Transition_Update_80079B70(void) {
     u8 m;
 
     v = D_800A5FB0_transitionUpdateClearRect;
+
     switch (D_800EC410_game.transitionKind) {
     case 0:
         break;
@@ -41,12 +42,16 @@ s32 Transition_Update_80079B70(void) {
             D_800EC410_game.transitionKind = 0;
             break;
         }
+
         Transition_DrawFade_80079ED8();
+
         if (--D_800EC410_game.transitionTimer > 0) {
             return 0;
         }
+
         D_800EC410_game.transitionTimer = 0;
         D_800EC410_game.transitionKind = 0;
+
         switch (D_800EC410_game.transitionReq.b) {
         case 1:
             if (Stage_IsTimed_80097758() == 0 && D_800EC410_game.stage != 33) {
@@ -68,18 +73,22 @@ s32 Transition_Update_80079B70(void) {
         break;
     case 4:
         Transition_DrawWipe_80079F2C();
+
         if (--D_800EC410_game.transitionTimer > 0) {
             return 0;
         }
+
         D_800EC410_game.transitionTimer = 0;
         D_800EC410_game.transitionKind = 0;
         Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     case 2:
         Transition_DrawFade_80079ED8();
+
         if (++D_800EC410_game.transitionTimer < 48) {
             return 0;
         }
+
         D_800EC410_game.transitionKind = 0;
         D_800EC410_game.transitionTimer = 0;
         ClearImage(&v, 0, 0, 0);
@@ -87,26 +96,33 @@ s32 Transition_Update_80079B70(void) {
         return -1;
     case 3:
         Transition_DrawFade_80079ED8();
+
         if (++D_800EC410_game.transitionTimer < 48) {
             return 0;
         }
+
         D_800EC410_game.transitionKind = 0;
         D_800EC410_game.transitionTimer = 0;
         Sound_StopAndUnload_800870A8(2);
         ClearImage(&v, 0, 0, 0);
         DrawSync(0);
+
         while (D_800E3950_cd.state != 0) {
             D_800EC410_game.frame++;
             Cd_Manage_800125B8();
             VSync(2);
         }
+
         Load_ReadCurrent_80011208();
+
         while (Load_Poll_800116C0() >= 0) {
             Cd_Manage_800125B8();
             VSync(2);
         }
+
         Game_Transition_8005D130(0xD, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     }
+
     return 0;
 }

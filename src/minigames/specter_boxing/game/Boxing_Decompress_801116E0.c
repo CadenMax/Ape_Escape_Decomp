@@ -26,19 +26,25 @@ static inline void *heap_alloc(s32 size) {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
+
         if (next == 0) {
             limit = D_80135E10_heapEnd;
         }
+
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
             blk->size = size;
+
             if (cur != blk) {
                 cur->next = blk;
             }
+
             return (u8 *)blk + 8;
         }
+
         cur = next;
     } while (next != 0);
+
     return 0;
 }
 
@@ -60,6 +66,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
     u8 *rp;
 
     size = *(s32 *)src;
+
     if (dst != 0) {
         buf = dst;
     } else {
@@ -68,14 +75,17 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
             D_801FFFFF_heapPanic = 0;
         }
     }
+
     in = src + 8;
     pos = 0;
     flags = 0;
     bits = 8;
     count.f = 0;
+
     if (size > 0) {
         rp = ring;
         out = buf;
+
         do {
             if (++bits < 8) {
                 flags <<= 1;
@@ -83,6 +93,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
                 flags = *in++;
                 bits = 0;
             }
+
             if (!(flags & 0x80)) {
                 u8 c;
                 u8 *r;
@@ -99,6 +110,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
                     len = *in++;
                     len |= *in++ << 8;
                 }
+
                 l1 = len + 1; if (size < count.i + l1) {
                     D_801FFFFF_heapPanic = 0;
                 }
@@ -119,5 +131,6 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
             }
         } while (count.i < size);
     }
+
     return buf;
 }

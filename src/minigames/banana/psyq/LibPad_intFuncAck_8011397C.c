@@ -31,12 +31,15 @@ s32 LibPad_intFuncAck_8011397C(Port *p) {
     s32 a;
 
     a = 0;
+
     if ((*p->rxRaw >> 4) == 8) {
         a = p->cmd == 0;
     }
+
     r = LibPad_padSioRW2_80112B34(p, (u8)D_80118C08_padFuncGetTxd(p, a));
     if (r == 0x5A || r == 0 || r < 0) {
         return r;
     }
+
     return -9;
 }

@@ -26,6 +26,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
         n = D_8013B71C_countUp >> 1;
         D_8013B71C_countUp++;
     }
+
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
     p->len = 5;

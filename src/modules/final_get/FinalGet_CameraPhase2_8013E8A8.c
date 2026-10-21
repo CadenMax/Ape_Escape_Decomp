@@ -35,6 +35,7 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
         FinalGet_CaptureSequence_8013EA9C(cam);
         return 1;
     }
+
     dir.vx = obj->posX - D_800EC2A0_player.posX;
     dir.vy = obj->posY - D_800EC2A0_player.posY;
     dir.vz = obj->posZ - D_800EC2A0_player.posZ;
@@ -47,6 +48,7 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
     sp->tx = obj->posX;
     sp->ty = obj->posY;
     sp->tz = obj->posZ;
+
     if ((u8)(st->state - 0x16) < 5) {
         sp->x = x;
         sp->x = D_800EC2A0_player.posX - (sp->x >> 3);
@@ -54,6 +56,7 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
         sp->z = z;
         sp->z = D_800EC2A0_player.posZ - (sp->z >> 3);
     }
+
     Camera_EaseAt_80047578(a, 0xC, 0x10, 0xC);
     Camera_EaseEye_80047484(a, 0xC, 0x10, 0xC);
     return 1;

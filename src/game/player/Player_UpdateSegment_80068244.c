@@ -45,6 +45,7 @@ void Player_UpdateSegment_80068244(void) {
     } else {
         p = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states;
     }
+
     c = &D_800EC2A0_player;
     sp->states = p;
     sp->transitions = D_800F4EA0_playerAnimSets[c->heldGadget + 1].transitions;
@@ -56,22 +57,29 @@ void Player_UpdateSegment_80068244(void) {
     if (c->posX != x) {
         c->posX = (c->posX + x) / 2;
     }
+
     x = (c->segAY * t + c->segBY * u) / 4096;
     if (c->posY != x) {
         c->posY = (c->posY + x) / 2;
     }
+
     x = (c->segAZ * t + c->segBZ * u) / 4096;
     if (c->posZ != x) {
         c->posZ = (c->posZ + x) / 2;
     }
+
     c->animFrame++;
+
     if (D_800E69D6_camSlingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
+
     if (sp->padMasked == 0 && D_800E53E0_pad.leftMag != 0) {
         Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.leftWorld, &c->dir, 0x155);
     }
+
     s = 0;
+
     switch (D_800EC2FE_playerState) {
     case 0x3D:
         break;
@@ -95,12 +103,15 @@ void Player_UpdateSegment_80068244(void) {
         Player_SetState_80064268(0x3D);
         break;
     }
+
     D_800EC2A0_player.segPos -= s;
     D_800EC2A0_player.segPos = (D_800EC2A0_player.segPos < 0) ? 0 : ((D_800EC2A0_player.segPos > 0x1000) ? 0x1000 : D_800EC2A0_player.segPos);
     Player_CheckTransitions_80064A38(D_800F4EA8_playerTransitions);
     Player_CheckTransitions_80064A38(sp->transitions);
+
     if ((sp->held & sp->changed & 0xA) && (d = &D_800EC2A0_player)->state != 0x3D) {
         Player_SetState_80064268(0x35);
+
         if (D_800E5558_padLeftState == 0) {
             d->velX = 0;
             d->velZ = 0;
@@ -108,6 +119,7 @@ void Player_UpdateSegment_80068244(void) {
             d->velX = d->dir.vx << 4;
             d->velZ = d->dir.vz << 4;
         }
+
         D_800EC2A0_player.velY = 0xFFFC0000;
         D_800EC2A0_player.prevVelY = 0xFFFC0000;
         *(s32 *)&D_800EC2A0_player.targetDir = *(s32 *)&D_800EC2A0_player.dir;
@@ -119,6 +131,7 @@ void Player_UpdateSegment_80068244(void) {
             Player_SetMode_8007B3D4(0);
             Player_SetState_80064268(0x24);
         }
+
         ((MATRIX *)d->boneMats)->t[1] = -0x100;
         ((MATRIX *)d->boneMats)->t[0] = 0;
         ((MATRIX *)d->boneMats)->t[2] = 0;

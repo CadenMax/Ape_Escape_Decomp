@@ -32,6 +32,7 @@ s32 Mechanism_FallToGround_80091678(UnkA80091678 *obj, UnkB80091678 *entry) {
         entry->fallSpeed = 0;
         model = obj->model;
         obj->y = groundY;
+
         if (model >= 0) {
             D_800B4E24_roomModels[model].posY = groundY;
         }
@@ -39,9 +40,11 @@ s32 Mechanism_FallToGround_80091678(UnkA80091678 *obj, UnkB80091678 *entry) {
         entry->fallSpeed += 8;
         model = obj->model;
         obj->y += entry->fallSpeed;
+
         if (model >= 0) {
             D_800B4E24_roomModels[model].posY += entry->fallSpeed;
         }
     }
+
     return 0;
 }

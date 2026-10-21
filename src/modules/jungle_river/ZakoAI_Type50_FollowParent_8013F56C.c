@@ -20,5 +20,6 @@ void ZakoAI_Type50_FollowParent_8013F56C(Zako *actor, Zako *parent)
         actor->posX = position->vx + x;
         actor->posZ = position->vz + z;
     }
+
     actor->posY = position->vy + 300;
 }

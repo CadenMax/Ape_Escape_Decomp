@@ -26,6 +26,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Ctl *self) {
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 0:
         if (self->watchEntry >= 0) {
@@ -45,6 +46,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Ctl *self) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
+
             obj->flags |= 0x8000;
             self->state = 2;
         } else {
@@ -52,6 +54,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Ctl *self) {
             scale.vx = 0x1000;
             scale.vy = ((self->shrinkFrames - self->timer) << 12) / self->shrinkFrames;
             obj->sizeY = (obj->unk34 * (self->shrinkFrames - self->timer)) / self->shrinkFrames;
+
             if (obj->model >= 0) {
                 Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
             }
@@ -60,5 +63,6 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Ctl *self) {
     case 2:
         break;
     }
+
     return 0;
 }

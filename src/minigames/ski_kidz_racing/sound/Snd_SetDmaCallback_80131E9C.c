@@ -30,22 +30,27 @@ loop:
                     D_8017EAC0_sndDmaQueue[i][j] = D_8017EAC0_sndDmaQueue[i + 1][j];
                 }
             }
+
             ctrl->dmaQueued--;
             goto loop;
         }
+
         if ((s32)D_8017EAC0_sndDmaQueue[0][1] < 0) {
             Snd_StartSpuDma_801329F8(1, D_8017EAC0_sndDmaQueue[0][0], D_8017EAC0_sndDmaQueue[0][1] & 0x7FFFFFFF, D_8017EAC0_sndDmaQueue[0][2]);
         } else {
             Snd_StartSpuDma_801329F8(0, D_8017EAC0_sndDmaQueue[0][0], D_8017EAC0_sndDmaQueue[0][1], D_8017EAC0_sndDmaQueue[0][2]);
         }
+
         for (i = 0; i < ctrl->dmaQueued - 1; i++) {
             for (j = 0; j < 3; j++) {
                 D_8017EAC0_sndDmaQueue[i][j] = D_8017EAC0_sndDmaQueue[i + 1][j];
             }
         }
+
         ctrl->dmaQueued--;
         return;
     }
+
     if (ctrl->dmaCallbackOn != 0) {
         D_801806B8_sndDmaCallback();
     }

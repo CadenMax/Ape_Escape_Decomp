@@ -18,6 +18,7 @@ void ZakoAI_Type67_SplitInto_8013FC30(Zako *z, s32 type) {
         Zako_Respawn_80056B04(twin, &z->posX, z->slot);
         ZakoAI_Type67_Launch_8013FC08(twin, vx, vz);
     }
+
     z->type = type;
     ZakoAI_Type67_Launch_8013FC08(z, -vx, -vz);
     ZakoAI_Type67_InitSize_8013FA08(z);

@@ -58,6 +58,7 @@ void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     p = D_800BB500_chunks;
     n = prm->count;
+
     for (; i >= 0; i--, p++) {
         if (p->life != 0) continue;
         p->life = 2;
@@ -90,6 +91,7 @@ void Effect_SpawnChunks_80070310(Vec8 *pos, Params *prm) {
         p->clut = prm->clut;
         p->tpage = prm->tpage;
         p->uv = prm->uv;
+
         if (--n == 0) break;
     }
 }

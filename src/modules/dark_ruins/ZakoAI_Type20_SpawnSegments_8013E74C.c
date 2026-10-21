@@ -12,6 +12,7 @@ void ZakoAI_Type20_SpawnSegments_8013E74C(Zako *self) {
     pos[1] = self->posY - 0xAA;
     pos[2] = self->posZ;
     Zako_SpawnType_80056BE4(0x1A, pos, self->slot)->unk8F = 0;
+
     for (i = 0; i < D_800E7860_zakoGen.live - 1; i++) {
         pos[1] -= 0x118;
         Zako_SpawnType_80056BE4(0x1A, pos, self->slot)->unk8F = i + 1;

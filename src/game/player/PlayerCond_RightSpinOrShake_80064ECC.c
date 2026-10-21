@@ -13,8 +13,10 @@ s32 PlayerCond_RightSpinOrShake_80064ECC(void) {
 
     regs = (SioRegs *)0x1F800000;
     ret = 0;
+
     if ((regs->rightState & 0x30) || (s16)regs->rightTravel >= 0x321) {
         ret = 1;
     }
+
     return ret;
 }

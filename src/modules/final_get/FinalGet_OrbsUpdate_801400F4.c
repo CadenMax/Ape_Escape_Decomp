@@ -40,6 +40,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
         if (p->state == 0) {
             continue;
         }
+
         switch (p->state) {
         case 1:
             p->angB = (p->angB + p->dAngB) % 0x1000;
@@ -48,27 +49,32 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             if (r >= 16) {
                 r = 31 - r;
             }
+
             r = r * 8 + 0x100;
             p->pos.vx = o->posX + ((rcos(p->angB) * r) >> 12);
             t = ((rsin(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->posY - t;
             p->pos.vz = o->posZ + ((rsin(p->angB) * r) >> 12);
             Effect_SpawnFrom_8006974C(0xCB, &p->pos, D_80141F88_effectScripts, 0);
+
             if (p->timer > 0x80) {
                 p->state = 2;
                 p->vx = (p->pos.vx - o->posX) / 8;
                 p->vy = (p->pos.vy - o->posY) / 8 - 0x30;
                 p->vz = (p->pos.vz - o->posZ) / 8;
                 Sound_PlaySE_800878D0(0x8F);
+
                 if (D_80142320_bossCtl.orbLaunchSE != 0) {
                     Sound_PlaySE_800878D0(0xB2);
                     D_80142320_bossCtl.orbLaunchSE = 0;
                 }
             }
+
             p->bright = p->timer + 0x18;
             if (p->bright > 0x60) {
                 p->bright = 0x60;
             }
+
             if (p->timer < 0x10) {
                 p->size = (0x10 - p->timer) * 8 + 0x10;
             } else {
@@ -91,15 +97,18 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             VectorNormalSS(&d, &d);
             p->vx += d.vx / 256;
             p->vz += d.vz / 256;
+
             if ((p->pos.vx - D_800EC2A0_player.posX) * (p->pos.vx - D_800EC2A0_player.posX) +
                 (p->pos.vz - D_800EC2A0_player.posZ) * (p->pos.vz - D_800EC2A0_player.posZ) <= 0xFFFF || p->timer >= 0xB5) {
                 p->vy += 8;
             } else {
                 p->vy += d.vy / 256;
             }
+
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
             Effect_SpawnFrom_8006974C(0xCC, &p->pos, D_80141F88_effectScripts, 0);
+
             if (p->pos.vy >= -0xA20 || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
@@ -108,22 +117,29 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 Effect_SpawnGlow_8006EDD8(&p->pos, 5, 0x12C, 0);
                 Effect_SpawnRings_800702E4(&p->pos, D_801421FC_orbBurstRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
+
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
                     FinalGet_OrbDropItem_8013D914(&p->pos);
                 }
+
                 continue;
             }
+
             FinalGet_OrbHitSphere_8013D310(p, &D_80142338_boss, 0x50, 0x200);
             break;
         }
+
         if (p->timer < 0xFF) {
             p->timer++;
         }
+
         n = 3;
         r = (p->bright << 16) | (p->bright << 8) | p->bright;
+
         if (p->state == 2) {
             n = 5;
         }
+
         Effect_DrawTexturedSphere_8006E614(&p->pos, p->size, n, r);
         Effect_DrawTexturedSphere_8006E614(&p->pos, p->size / 2, 1, r);
         memset(&va, 0, 16);

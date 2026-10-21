@@ -12,6 +12,7 @@ void ZakoAI_Type16_BurstEffect_8013DC70(s16 x, s16 y, s16 z) {
     pos[1] = y;
     pos[2] = z;
     Effect_Spawn_80069918(6, pos);
+
     for (i = 3; i > 0; i--) {
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;

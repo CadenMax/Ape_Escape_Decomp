@@ -34,5 +34,6 @@ u32 LibGpu_get_tw_80109D68(Rect *tw) {
         pt[3] = (-tw->h & 0xFF) >> 3;
         return 0xE2000000 | (pt[1] << 15) | (pt[0] << 10) | (pt[3] << 5) | pt[2];
     }
+
     return 0;
 }

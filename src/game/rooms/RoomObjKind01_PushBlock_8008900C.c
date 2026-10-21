@@ -69,6 +69,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
+
         obj->flags = (obj->flags & 0x8000) | 1;
         return 0;
     }
@@ -79,6 +80,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
 
     if (obj->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
         RoomObj_ProbeGround_8008B484(obj, 0, 0, &groundY);
+
         if ((obj->unk34 != 0 || obj->unk36 != 0) &&
             (RoomObj_ProbeGround_8008B484(obj, obj->unk34, obj->unk36, &aheadY), groundY < aheadY)) {
             move.x = obj->unk34;
@@ -88,6 +90,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
             move.z = 0;
             move.x = 0;
         }
+
         t = obj->unk1C + 0x10;
         obj->unk1C = t;
         move.y = t;
@@ -97,6 +100,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
                 move.z = 0;
                 move.x = 0;
             }
+
             obj->unk1C = 0;
         }
     } else {
@@ -110,17 +114,21 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
                 move.x = 0;
                 break;
             }
+
             move.x -= dx;
             move.z -= dz;
         }
+
         obj->unk1C = 0x20;
         move.y = 0x20;
         if (groundY < obj->y + 0x20) {
             move.y = groundY - obj->y;
             obj->unk1C = 0;
         }
+
         if (D_800B3448_pushBlockSeTimer == 0) {
             D_800B3448_pushBlockSeTimer = 0x18;
+
             if (D_800EC410_game.room == 0xB) {
                 Sound_PlaySE_800878D0(0xAE);
             } else if (D_800EC410_game.room == 0xF || D_800EC410_game.room == 0x65) {
@@ -134,6 +142,7 @@ s32 RoomObjKind01_PushBlock_8008900C(Struct8008900C *obj, s16 id) {
         D_800B4E24_roomModels[obj->model].posY += move.y;
         D_800B4E24_roomModels[obj->model].posZ += move.z;
     }
+
     RoomObj_MoveRiders_8008AB4C(obj, &move, id);
     obj->x += move.x;
     obj->y += move.y;

@@ -9,8 +9,10 @@ u8 *Results_NthString_801361D8(u8 *s, s32 n) {
             if (*s == 0) {
                 i++;
             }
+
             s++;
         } while (i < n);
     }
+
     return s;
 }

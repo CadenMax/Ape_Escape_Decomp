@@ -49,5 +49,6 @@ s32 Monkey_LinkMechanismOpen_800335F0(s32 id) {
             break;
         }
     }
+
     return 0;
 }

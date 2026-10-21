@@ -74,10 +74,12 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = (PFT4 *)D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 3, e = D_80140D00_lockOns; i >= 0; i--, e++) {
         if (e->active == 0) {
             continue;
         }
+
         v.vx = e->x;
         v.vy = e->y - 0x80;
         v.vz = e->z;
@@ -87,19 +89,23 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
         sy = scr->sxy >> 16;
         sx = scr->sxy;
         e->size = e->size * 3 / 4;
+
         if (e->timer < 9) {
             u = (e->timer & 1) * 96;
         } else {
             u = (e->timer & 2) * 24;
         }
+
         col = 0x78;
         sz = e->size;
+
         for (j = 3; j >= 0; j--) {
             if (e->timer >= 20) {
                 col = j * 16 + 16;
             } else {
                 j = 0;
             }
+
             ((u8 *)p)[3] = 9;
             p->rgbc = ((col & 0xFF) << 16) | ((col & 0xFF) << 8) | (col & 0xFF) | 0x2E000000;
             h = sz + 0x13;
@@ -121,6 +127,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             p++;
             sz = sz * 4 / 3;
         }
+
         if (e->timer < 20 && (e->timer & 1)) {
             SprM *s = (SprM *)p;
             ((u8 *)s)[3] = 5;
@@ -133,6 +140,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             ((PTag *)&ot[1])->addr = (u32)s;
             p = (PFT4 *)(s + 1);
         }
+
         if (--e->timer == 0) {
             SpecterLand_Room53Boss_SpawnMissile_8013DE38(D_80140470_bossParts, e);
             b = &D_801408C0_bossCtl;
@@ -148,5 +156,6 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             }
         }
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

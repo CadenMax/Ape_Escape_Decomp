@@ -37,6 +37,7 @@ void Briefing_DrawBlackBackground_80139748(void) {
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     SetDrawStp(p, 1);
     {
@@ -46,5 +47,6 @@ void Briefing_DrawBlackBackground_80139748(void) {
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     D_800EC410_game.prim = (u8 *)p + 0xC;
 }

@@ -13,5 +13,6 @@ s32 MessageObj_IsReadDone_8007165C(void) {
             return 1;
         }
     }
+
     return 0;
 }

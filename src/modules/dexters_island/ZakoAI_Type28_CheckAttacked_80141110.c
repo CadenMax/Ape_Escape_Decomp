@@ -16,5 +16,6 @@ s32 ZakoAI_Type28_CheckAttacked_80141110(Zako *z) {
         ZakoAI_Type28_SpawnEffect_80140E88(z);
         return 1;
     }
+
     return 0;
 }

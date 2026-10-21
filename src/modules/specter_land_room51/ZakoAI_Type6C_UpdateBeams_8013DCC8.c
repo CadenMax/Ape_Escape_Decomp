@@ -48,6 +48,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
         if (e->state == 0) {
             continue;
         }
+
         switch (e->state) {
         case 1:
             e->b = *e->src;
@@ -63,9 +64,11 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             break;
         case 2:
             e->elapsed++;
+
             if (e->width < 0x24) {
                 e->width += 4;
             }
+
             e->a.vx += e->vel[0];
             e->a.vy += e->vel[1];
             e->a.vz += e->vel[2];
@@ -74,6 +77,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {
                     e->a.vy = r - 0x20;
                 }
+
                 e->state = 3;
                 e->timer = e->elapsed;
                 Effect_Spawn_80069918(0x114, &e->a);
@@ -90,22 +94,26 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             if (e->width < 4) {
                 e->width = 4;
             }
+
             if (--e->timer == 0) {
                 e->state = 0;
             }
             break;
         }
     }
+
     for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {
         if (e->state >= 2) {
             q = pts;
             pts[0] = e->b;
+
             for (k = 16; k > 0; k--) {
                 q->vx = (e->b.vx * k + e->a.vx * (16 - k)) / 16;
                 q->vy = (e->b.vy * k + e->a.vy * (16 - k)) / 16;
                 q->vz = (e->b.vz * k + e->a.vz * (16 - k)) / 16;
                 q++;
             }
+
             Effect_DrawStrip_8006F430(pts, 16, D_8013F990_beamTexture, e->width);
             Effect_Spawn_80069918(0x2F, &e->a);
         }

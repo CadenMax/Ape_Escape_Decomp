@@ -34,6 +34,7 @@ void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(void *pos, SVECTOR *dir, void *pl
 
     s = (Scratch *)0x1F800000;
     GalaxyMonkey_SpawnPlayerShot_801396AC(pos, dir, player);
+
     for (i = 1; i >= 0; i--) {
         GalaxyMonkey_SetSpreadRotation_80139880(i);
         gte_ldv0_t0(dir);

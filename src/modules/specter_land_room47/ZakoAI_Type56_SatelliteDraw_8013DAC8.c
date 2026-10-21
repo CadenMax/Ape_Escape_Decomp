@@ -31,12 +31,14 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
 
     Shadow_Draw_8001F624(&obj->posX, (s16)Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ), 100, *(s32 *)0x1F8003FC);
     Matrix_FromDirXZ_80014824(&obj->dir, obj->boneMats);
+
     if (*unk7C != 0) {
         mat = T_80140850;
         phase = D_800EC410_game.frame % 5;
         if (phase >= 3) {
             phase = 5 - phase;
         }
+
         tint = (phase * 255) / 2;
         t = *(u8 *)unk7C - 1;
         *unk7C = t;
@@ -46,6 +48,7 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
     } else {
         tint = 0;
     }
+
     temp = (size << 12) / 10;
     scale[2] = temp;
     scale[1] = temp;

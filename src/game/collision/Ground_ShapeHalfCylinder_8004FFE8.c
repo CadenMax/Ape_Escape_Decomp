@@ -32,16 +32,19 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct80
     if (rz < abs(dz)) {
         goto fail;
     }
+
     dx = pos->x;
     rx = box->sizeX;
     if (rx < abs(dx)) {
         goto fail;
     }
+
     if (shape == 0x24) {
         h = SquareRoot0((rz * rz) - (dz * dz));
         if (h < pos->y) {
             goto fail;
         }
+
         *height = h;
         D_800AF3CC_groundSlopeX = 0;
     } else {
@@ -50,8 +53,10 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, Struct8004FFE8_A *box, Struct80
         fail:
             return 0;
         }
+
         *height = h;
         D_800AF3D0_groundSlopeZ = 0;
     }
+
     return 1;
 }

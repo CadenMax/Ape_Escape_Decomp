@@ -100,6 +100,7 @@ s32 Briefing_Screen_801375B4(void) {
     DrawSync(0);
     Mem_Init_8008C0FC();
     Briefing_InitSwirlMesh_8013A82C();
+
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
@@ -122,6 +123,7 @@ s32 Briefing_Screen_801375B4(void) {
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         break;
     }
+
     Load_StartList_80011194(&D_8013AEE4_screenLoadList);
     D_800EC410_game.bufIdx = 0;
     D_8013B9D8_scriptCtl.clut = 0x1B;
@@ -138,6 +140,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.db[1].draw.b0 = 8;
     D_800EC410_game.db[0].draw.b0 = 8;
     D_800EC410_game.ultraTime = -1;
+
     if (D_800EC410_game.gameMode == 0x12) {
         a = Room_Stage_80010CC0(D_800EC410_game.room);
         r = TimeAttack_RankTimes_80097F40(a);
@@ -166,11 +169,14 @@ s32 Briefing_Screen_801375B4(void) {
         D_800EC410_game.frame++;
         DebugText_Reset_8008C470();
         Player_SetEyeTexture_80067C68(0);
+
         if (Briefing_ScreenUpdate_80137C88() < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(2);
+
         switch (D_8013AEE0_state) {
         case 1:
             k = D_8013B9D8_scriptCtl.wipePhase;
@@ -215,10 +221,12 @@ s32 Briefing_Screen_801375B4(void) {
             PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
             break;
         }
+
         DrawOTag(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
         DrawOTag((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
         Cd_Manage_800125B8();
     }
+
     DrawSync(0);
     VSync(0);
     return 0;

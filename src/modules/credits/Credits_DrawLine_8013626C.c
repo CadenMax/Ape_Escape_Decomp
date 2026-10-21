@@ -38,10 +38,12 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
 
     semi = 0;
     fade = 1;
+
     if (flags & 8) {
         semi = 0x2000000;
         fade = 0;
     }
+
     flags &= 3;
     cr = 0xD;
     vis = (u16)(ypos + 0x20) <= 0x140;
@@ -54,6 +56,7 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
         GfxBuf *b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = (P_TAG *)((fade << 2) + (u32)b->ot);
     }
+
     p = D_800EC410_game.prim;
     // the exits are gotos: break (or a while condition) lets the loop's invariant setup move
     // above the first test; needed for the byte match
@@ -62,22 +65,28 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
         if (c == 0) {
             goto done;
         }
+
         if (c == cr) {
             str++;
             goto done;
         }
+
         if (vis) {
             v = 0x80;
+
             if (top) {
                 v = y * 4;
                 semi = 0x2000000;
             }
+
             if (!bot) {
                 v = inv * 4;
             }
+
             if (fade == 0) {
                 v = 0x10;
             }
+
             v = v < 0 ? 0 : (v > 0xFF ? 0xFF : v);
             p->mode = 0xE1000226;
             c2 = (v << 16) | (v << 8) | v | 0x64000000;
@@ -91,6 +100,7 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
             p++;
             x += D_80137880_glyphWidths[c];
         }
+
         str++;
     }
 done:

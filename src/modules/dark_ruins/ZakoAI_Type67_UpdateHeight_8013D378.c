@@ -11,9 +11,11 @@ void ZakoAI_Type67_UpdateHeight_8013D378(Zako *z) {
     } else {
         base = 0x46;
     }
+
     if ((z->flags.w >> 2) & 1) {
         z->height = base;
         return;
     }
+
     z->height = (z->posY - z->rootTrans[1]) * 2 + base;
 }

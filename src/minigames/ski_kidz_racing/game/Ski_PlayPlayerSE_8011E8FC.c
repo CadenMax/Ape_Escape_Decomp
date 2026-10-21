@@ -23,6 +23,7 @@ void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
     } else {
         x = D_80140294_playerSEVolL[idx];
         y = D_8014029C_playerSEVolR[idx];
+
         if ((u16)se < 0x18) {
             v = D_8013986C_seTable[se];
             if ((s16)v >= 0) {

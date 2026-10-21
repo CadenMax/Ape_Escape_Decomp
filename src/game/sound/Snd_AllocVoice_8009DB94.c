@@ -14,6 +14,7 @@ u8 Snd_AllocVoice_8009DB94(void) {
     min = 0x18;
     g = &D_800F7680_sndCtl;
     i = 0;
+
     do {
         // volatile: makes the +1 below reload allocCursor instead of reusing the compared value; needed for the byte match
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
@@ -21,10 +22,12 @@ u8 Snd_AllocVoice_8009DB94(void) {
         } else {
             idx = 0;
         }
+
         g->allocCursor = idx;
         if (D_800E08B0_sndVoices[g->allocCursor].active == 0) {
             goto end;
         }
+
         i++;
     } while (i < 0x18);
 
@@ -46,6 +49,7 @@ u8 Snd_AllocVoice_8009DB94(void) {
                 }
             }
         }
+
         g->allocCursor = 0xFF;
         goto end;
     }
@@ -57,6 +61,7 @@ found:
             D_800E08B0_sndVoices[i].age = val - 1;
         }
     }
+
     g->voices = g->voices - 1;
 end:
     return g->allocCursor;

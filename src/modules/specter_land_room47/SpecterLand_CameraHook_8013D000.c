@@ -43,6 +43,7 @@ void SpecterLand_CameraHook_8013D000(Actor *actor) {
     d.vy = 0;
     d.vx = pos.vx - sc->focusX;
     d.vz = pos.vz - sc->focusZ;
+
     if (VectorNormalSS(&d, &d) < 0x640000) {
         D_800E6990_cameraCtl.forceFollow = 1;
         D_800E6990_cameraCtl.eyeYOverride = -0xD2;

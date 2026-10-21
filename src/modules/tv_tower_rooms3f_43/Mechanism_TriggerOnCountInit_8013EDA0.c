@@ -28,5 +28,6 @@ s32 Mechanism_TriggerOnCountInit_8013EDA0(UnkArg *g) {
     } else {
         g->state = 0;
     }
+
     return 0;
 }

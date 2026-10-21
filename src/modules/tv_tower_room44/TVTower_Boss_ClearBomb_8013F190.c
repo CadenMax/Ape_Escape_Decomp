@@ -11,5 +11,6 @@ TVBossBomb *TVTower_Boss_ClearBomb_8013F190(void)
     for (i = 0; i < 1; i++, entry++) {
         entry->state = 0;
     }
+
     return entry;
 }

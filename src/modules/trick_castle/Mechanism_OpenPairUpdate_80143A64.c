@@ -42,12 +42,15 @@ s32 Mechanism_OpenPairUpdate_80143A64(Arg *self) {
         if (e->state == 4) {
             e->state = 5;
         }
+
         e = &g->mechanisms[self->index2];
         if (e->state == 4) {
             e->state = 5;
         }
+
         EventCam_Start_8004D3BC(0);
         g->freezeFlags = 7;
     }
+
     return 0;
 }

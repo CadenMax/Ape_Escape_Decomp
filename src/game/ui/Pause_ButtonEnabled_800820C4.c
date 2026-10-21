@@ -24,6 +24,7 @@ s32 Pause_ButtonEnabled_800820C4(s32 button) {
         case 0x62:
             return 0;
         }
+
         return 1;
     }
 }

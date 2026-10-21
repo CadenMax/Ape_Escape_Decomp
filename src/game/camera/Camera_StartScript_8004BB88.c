@@ -18,9 +18,11 @@ s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData) {
     Camera_GetEye_800470EC(&eye);
     idx = Camera_Create_80047204(4, &eye);
     Camera_SetScript_8004BAF8(idx, id, 0, fromData);
+
     if (keepCur == 0) {
         Camera_SetCurrent_80046DCC(idx);
         D_800E69AB_camScriptCam = idx;
     }
+
     return idx;
 }

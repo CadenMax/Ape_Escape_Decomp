@@ -11,6 +11,7 @@ void ZakoAI_Type09_Skid_8013D4B8(Zako *z) {
         } else {
             ZakoAI_Type09_Slide_8013D2FC(z, -0xA, 1);
         }
+
         Obj_ApplyVelocity_80055510(z);
     }
 }

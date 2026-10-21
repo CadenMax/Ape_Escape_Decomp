@@ -44,11 +44,13 @@ void SpecterLand_Room46Boss_MissilesUpdate_8013F6F8(void) {
                 r >>= 8;
                 p->velZ += (r & 1) + 1;
             }
+
             p->posX += p->velX + (D_800EC2A0_player.posX - p->posX) / 64;
             p->posY += p->velY;
             p->posZ += p->velZ;
             p->velY++;
             p->velZ += 3;
+
             if (p->posY >= -0xA20) {
                 a.vx = p->posX;
                 a.vy = -0xA40;
@@ -58,6 +60,7 @@ void SpecterLand_Room46Boss_MissilesUpdate_8013F6F8(void) {
                 Camera_Shake_80048A20(0);
                 p->active = 0;
             }
+
             b.vx = p->posX;
             b.vy = p->posY;
             b.vz = p->posZ + 0x20;

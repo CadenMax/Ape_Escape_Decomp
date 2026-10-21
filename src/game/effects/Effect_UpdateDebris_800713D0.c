@@ -41,6 +41,7 @@ void Effect_UpdateDebris_800713D0(void) {
         if (d->state == 0) {
             continue;
         }
+
         d->timer++;
         if (d->state < 2 && (d->timer & 1)) {
             continue;
@@ -63,6 +64,7 @@ void Effect_UpdateDebris_800713D0(void) {
         vy = d->vel.y + 10;
         d->vel.y = vy;
         d->pos.z += d->vel.z;
+
         if (vy >= 0 && d->pos.y > d->groundY) {
             d->pos.y = d->groundY;
             Effect_Spawn_80069918(5, &d->pos);

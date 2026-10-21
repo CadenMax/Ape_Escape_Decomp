@@ -43,31 +43,37 @@ s32 Mechanism_RotateBarInit_80140B58(Arg *self) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         t = c1;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
+
         t = e0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         t = e1;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         u = g0;
         if (u >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
+
         u = g1;
         if (u >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 |= 0x8000;
         }
+
         self->angle = 0;
     } else {
         self->state = 2;
@@ -76,33 +82,40 @@ s32 Mechanism_RotateBarInit_80140B58(Arg *self) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
+
         t = c1;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         t = e0;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
+
         t = e1;
         if (t >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + t * 0x38);
             e->unk18 |= 0x8000;
         }
+
         u = g0;
         if (u >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         u = g1;
         if (u >= 0) {
             e = (Entry *)((u8 *)D_800EC410_game.roomObjs + u * 0x38);
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
+
         self->angle = 0x400;
         RoomModel_RotateByDir_80091CE4(self->dir, self->model, 0x400);
     }
+
     return 0;
 }

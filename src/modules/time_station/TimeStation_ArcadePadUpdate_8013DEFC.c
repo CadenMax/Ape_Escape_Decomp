@@ -29,15 +29,18 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
     s32 idx;
 
     idx = spawn->roomObj;
+
     if (spawn->unk6 == 0) {
         if (D_800EC2F8_playerFloorObj == idx && TimeStation_CoinCount_8013E2DC() >= spawn->unk8) {
             Player_SetMode_8007B3D4(0xB);
             hi->freezeFlags = 6;
+
             if (spawn->unkA == 2) {
                 Game_Transition_8005D130(0x1E, hi->room, hi->entrance);
             } else {
                 Game_Transition_8005D130(0x15, hi->room, hi->entrance);
             }
+
             ((Game *)D_800EC410_game)->arcadeGame = spawn->unkA;
             spawn->unk6 = 1;
             spawn->unkC = D_800EC2A0_player.posX;
@@ -49,5 +52,6 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
         D_800EC2A0_player.moveZ = 0;
         D_800EC2A0_player.moveX = 0;
     }
+
     return 0;
 }

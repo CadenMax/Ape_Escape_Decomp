@@ -5,5 +5,6 @@ void ZakoAI_Type38_Flee_8013E92C(s32 z) {
         Zako_RunFromPlayer_80056148(z, 0x11);
         return;
     }
+
     Zako_WalkSnap_80055480(z);
 }

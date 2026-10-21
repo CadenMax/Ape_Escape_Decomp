@@ -70,6 +70,7 @@ s32 Model_CopyNthFace_80015F90(Obj *obj, void *pkt, s32 code, s32 n) {
     p = obj->prims;
     cnt = obj->model->primCount;
     v = obj->colours;
+
     for (i = 0; i < cnt; i++) {
         if (p->code == code) {
             if (k == n) {
@@ -92,11 +93,15 @@ s32 Model_CopyNthFace_80015F90(Obj *obj, void *pkt, s32 code, s32 n) {
                     ((OutB *)pkt)->uv3 = p->uv3;
                     return 1;
                 }
+
                 return 0;
             }
+
             k++;
         }
+
         p = (Prim *)((u8 *)p + p->len * 4);
     }
+
     return 0;
 }

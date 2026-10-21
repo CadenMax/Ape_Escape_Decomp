@@ -9,6 +9,7 @@ void Cutscene_StreamStart_8013644C(s32 pos, s32 mode) {
         while (CdControl(2, pos, 0) == 0) {
             ;
         }
+
         CdSync(0, 0);
     } while (CdRead2(mode) == 0);
 }

@@ -42,5 +42,6 @@ s32 SetGraphDebug_80108664(s32 level) {
     if (D_80116448_gpuEnv.debug) {
         D_80116444_gpuPrintf(D_80100300_setGraphDebugFmt, D_80116448_gpuEnv.debug, D_80116448_gpuEnv.version, D_80116448_gpuEnv.reverse);
     }
+
     return old;
 }

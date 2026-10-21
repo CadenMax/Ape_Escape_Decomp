@@ -29,19 +29,23 @@ s32 Game_ResetActors_80010B50(s32 room) {
     D_800A8290_rooms[room].files[3].dest = (s32)buf;
     i = 0;
     m = D_800E55C0_monkeys;
+
     while (i < 8) {
         Mem_ZeroWords_80032728(m, 0x94);
         i++;
         m++;
     }
+
     Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
     i = 0;
     zako = D_800E6A20_zako;
+
     while (i < 0x10) {
         Mem_ZeroWords_80032728(zako, 0x39);
         i++;
         zako += 0xE4;
     }
+
     Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
     Mem_ZeroWords_80032728(&D_800E6980_camZoneBox, 4);
     Mem_ZeroWords_80032728(&D_800F51E0_gadgets, 0x2A);

@@ -36,10 +36,12 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
+
     switch (c->state) {
     case 0:
         if (obj->contact >= 0) {
             Camera_Shake_80048A20(0);
+
             if (c->contactLimit < ++c->counter) {
                 obj->flags |= 0x8000;
                 c->state = 1;
@@ -48,6 +50,7 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = 7;
                 D_800EC2F8_playerFloorObj.v = -1;
+
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0;
                     Effect_Break_8006AAC0(obj, obj->model, 1);
@@ -61,12 +64,14 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
     case 1:
         if (++c->counter >= 0x5B) {
             c->state = 2;
+
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
                     o2 = &D_800EC410_game.roomObjs[c->list[i]];
                     o2->flags = (o2->flags & 0xFFF0) | 1;
                 }
             }
+
             if (c->targetEntry >= 0) {
                 e = &D_800EC410_game.mechanisms[c->targetEntry];
                 e->unkA = 0;
@@ -80,11 +85,13 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
                     } else {
                         o2->unk2C--;
                     }
+
                     if (i >= 3) {
                         o2->unk1C++;
                     }
                 }
             }
+
             if (c->targetEntry >= 0) {
                 e = &D_800EC410_game.mechanisms[c->targetEntry];
                 e->unkA = c->targetEntry - c->targetEntry * c->counter / 90;
@@ -94,5 +101,6 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
     case 2:
         break;
     }
+
     return 0;
 }

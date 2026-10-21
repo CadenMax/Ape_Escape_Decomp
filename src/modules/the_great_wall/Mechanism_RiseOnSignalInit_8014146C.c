@@ -25,13 +25,16 @@ s32 Mechanism_RiseOnSignalInit_8014146C(Arg *self) {
     signal = &D_800EC410_game.mechanisms[self->watchEntry];
     if (signal->state == 3) {
         self->state = 2;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY -= obj->sizeY;
         }
+
         obj->y -= obj->sizeY;
     } else {
         self->state = 0;
         self->raised = 0;
     }
+
     return 0;
 }

@@ -34,6 +34,7 @@ s32 Boot_ReadCheckSectors_80136A50(void) {
         Cd_StopXA_8001231C();
         Cd_Flush_80012964(0);
     }
+
     CdIntToPos(0x18, &buf);
     p = D_800E3950_cd.result;
     entry.name = buf.name;

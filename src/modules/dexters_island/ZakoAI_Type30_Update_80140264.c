@@ -22,6 +22,7 @@ void ZakoAI_Type30_Update_80140264(Zako *z) {
     s32 n;
 
     parent = &D_800E6A20_zako[z->parent];
+
     if (!((z->flags.w >> 3) & 1)) {
         z->turnSpeed = 0x44;
         z->shadowSize = 0;
@@ -32,21 +33,26 @@ void ZakoAI_Type30_Update_80140264(Zako *z) {
         z->animFrame = ((AnimFrame *)z->animTable)->start;
         z->flags.w |= 8;
     }
+
     if (parent->size != 0) {
         z->size = 0xA;
     } else {
         z->size = 0;
     }
+
     if (parent->state == 6) {
         Zako_Kill_80051EB8(z, 0);
     }
+
     Zako_TurnToPlayer_8005698C(z);
     ZakoAI_Type30_FollowParent_80140234(z, parent);
     ZakoAI_Type30_AttachEffect_801401E8(z);
+
     if (z->countdown != 0) {
         z->countdown--;
         return;
     }
+
     if (z->animFrame == ((AnimFrame *)z->animTable)[z->anim].end) {
         rnd = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = rnd;

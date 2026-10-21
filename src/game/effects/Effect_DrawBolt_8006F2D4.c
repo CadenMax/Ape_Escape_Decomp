@@ -21,16 +21,20 @@ void Effect_DrawBolt_8006F2D4(Vec8 *from, Vec8 *to, u16 seed) {
 
     p = pts;
     pts[0] = *from;
+
     for (i = 16, n = 16; i >= 0; i--) {
         p->vx = ((from->vx * i) + (to->vx * (n - i))) / 16;
         p->vy = ((from->vy * i) + (to->vy * (n - i))) / 16;
         p->vz = ((from->vz * i) + (to->vz * (n - i))) / 16;
+
         if (i >= 2) {
             r = seed * 5 + 1;
             seed = r;
             p->vy += (s8)((u16)r >> 8) / 2;
         }
+
         p++;
     }
+
     Effect_DrawStrip_8006F430(pts, 16, D_800B1C70_boltStripTex, 16);
 }

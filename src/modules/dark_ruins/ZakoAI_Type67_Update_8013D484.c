@@ -26,6 +26,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
             Zako_Kill_80051EB8(entity, 0);
             return;
         }
+
         ZakoAI_Type67_InitSize_8013D000(entity);
         entity->flags.w |= 8;
     }
@@ -46,7 +47,9 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
         } else {
             Zako_Wander_80055DE0(entity, 0xE, 0);
         }
+
         Zako_WalkSnap_80055480(entity);
+
         if (Zako_PopHitResult_8005830C(entity, 0) == 6) {
             if (entity->type == 0x69) {
                 ZakoAI_Type67_Die_8013D33C(entity);
@@ -63,6 +66,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
     case 3:
         Zako_RunFromPlayer_80056148(entity, 0xE);
         Zako_WalkSnap_80055480(entity);
+
         if (Obj_Countdown_800558AC(entity, -1) == 0) {
             entity->state = 1;
         }

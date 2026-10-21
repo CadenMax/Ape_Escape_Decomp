@@ -44,12 +44,15 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->animFrame = a->animTable[0];
         a->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(a, a->radius);
+
     switch (a->state) {
     case 1:
         Zako_OrbitHome_80055E8C(a, 0x32);
         a->velY = 0;
         Obj_ApplyVelocity_80055510(a);
+
         if (a->homeY < D_800EC2A0_player.posY && D_800EC2A0_player.posY - a->homeY < 0x800) {
             if (Zako_GetGroundY_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.posY) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
@@ -69,19 +72,25 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
             s32 t = a->posY + 0x100;
             d = (D_800EC2C8_playerPosY - t) >> 3;
         }
+
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
+
         a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
+
         if (Zako_PopHitResult_8005830C(a, 0) == 6) {
             ZakoAI_Type27_Die_8013E620(a);
             return;
         }
+
         a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
+
         if (Zako_GetGroundY_80056C78(a, 0, 0, 0) < a->posY) {
             a->state = 3;
         }
+
         if (Obj_Countdown_800558AC(a, -1) == 0) {
             a->state = 3;
         }
@@ -96,8 +105,10 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
+
         a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
+
         if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
             if (ABS(a->homeY - a->posY) < 0x14) {
                 a->orbitAngle = (Math_AngleXZ_80046360(a->posX - a->homeX, a->posZ - a->homeZ) + 0x1400) % 0x1000;
@@ -110,5 +121,6 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         break;
     }
     }
+
     ZakoAI_Type27_CheckSpikeHit_8013E670(a);
 }

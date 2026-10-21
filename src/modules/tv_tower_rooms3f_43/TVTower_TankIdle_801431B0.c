@@ -29,10 +29,12 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     u32 tmp;
 
     e = D_800B4E84_vehicle;
+
     if (mode == 1) {
         TVTower_TankReset_8014283C();
         return;
     }
+
     D_800EC410_game.floorIgnoreObj = e->roomObjIdx;
     tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
     cur = e->posY;
@@ -42,6 +44,7 @@ void TVTower_TankIdle_801431B0(s32 mode) {
         } else {
             e->posY = tgt;
         }
+
         e->roomObj->y = e->posY;
     } else {
         hw = *(u16 *)0x1F8003F8;
@@ -53,9 +56,11 @@ void TVTower_TankIdle_801431B0(s32 mode) {
                 e->hp = 0;
             }
         }
+
         e->posY = tgt;
         e->roomObj->y = e->posY;
     }
+
     e->rootTrans[0] = e->posX;
     e->rootTrans[1] = e->posY - 0x80;
     e->rootTrans[2] = e->posZ;
@@ -66,17 +71,20 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     Model_BuildBoneMats_80015524(e, 1);
     Model_ProjectVerts_80016A80(e);
     Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, e);
+
     if (e->hp <= 0) {
         Sound_PlaySE_800878D0(0x79);
         Effect_Explosion_8006B450(e->rootTrans[0], e->rootTrans[1], e->rootTrans[2]);
         TVTower_TankReset_8014283C();
         return;
     }
+
     if (e->hp < 5) {
         pos[0] = e->rootTrans[0] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
         pos[1] = e->rootTrans[1] - ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
         pos[2] = e->rootTrans[2] + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
         Effect_Spawn_80069918(7, pos);
+
         if (e->hp < 3) {
             Effect_SpawnPuff_8006D5A8(pos);
         }

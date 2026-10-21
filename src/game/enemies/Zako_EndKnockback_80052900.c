@@ -18,11 +18,13 @@ void Zako_EndKnockback_80052900(Zako *z) {
     z->velZ = 0;
     z->velY = 0;
     z->velX = 0;
+
     if (z->life == 0) {
         if ((z->flags.w >> 21) & 1) {
             Zako_EnableCollision_80051DEC(z);
         } else {
             Obj_PlaySE_80055424(z, 0x15);
+
             if (D_800E78A8_zakoLife != 0) {
                 Zako_Defeat_80051F3C(z);
             }

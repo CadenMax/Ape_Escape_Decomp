@@ -32,17 +32,21 @@ s32 Transition_DrawWipe_80079F2C(void) {
     u32 *ot;
 
     p = D_800EC410_game.prim;
+
     if (D_800EC410_game.transitionTimer >= 25) {
         D_800EC410_game.transitionTimer = 24;
     }
+
     a = 0x2000 - (D_800EC410_game.transitionTimer << 13) / 24;
     s = rsin(a);
     c = rcos(a) * 320 / 384;
     r = a * 384 / 8192;
+
     for (j = 0x80; j <= 0x1000; j += 0x80) {
         b = a - j;
         ns = rsin(b);
         nc = rcos(b) * 320 / 384;
+
         if (b < 0) {
             nr = 0;
         } else {
@@ -51,6 +55,7 @@ s32 Transition_DrawWipe_80079F2C(void) {
                 nr = 256;
             }
         }
+
         p->len = 5;
         p->color = 0;
         ((u8 *)&p->color)[3] = 0x28;
@@ -69,6 +74,7 @@ s32 Transition_DrawWipe_80079F2C(void) {
         c = nc;
         r = nr;
     }
+
     D_800EC414_gamePrim = p;
     return 0;
 }

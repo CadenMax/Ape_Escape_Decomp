@@ -95,6 +95,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
     sp->tri[3].v[2].vz = 0;
     prim = (PolyG3 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 31; i >= 0; i--) {
         p = &D_801429C0_floorDebris[i];
         if (p->life != 0) {
@@ -103,6 +104,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             p->y += p->vy;
             p->z += p->vz;
             p->vy += 4;
+
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
@@ -111,6 +113,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
                     continue;
                 }
             }
+
             sp->rot.vx = (p->life << 7) & 0xFFF;
             sp->rot.vy = (p->life << 7) & 0xFFF;
             sp->rot.vz = (p->life << 7) & 0xFFF;
@@ -125,6 +128,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             gte_rtpt();
             gte_stsxy3c(sp->sxy);
             gte_stszotz(&sp->otz);
+
             if ((u32)(sp->otz - 1) < 0xFFF) {
                 prim->tag.len = 6;
                 prim->c0 = 0x32EE9628;
@@ -144,5 +148,6 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
 }

@@ -51,5 +51,6 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
         text++;
         x += D_8013F088_glyphWidths[c];
     }
+
     D_800EC410_game.prim = p;
 }

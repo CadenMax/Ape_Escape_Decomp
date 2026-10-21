@@ -31,6 +31,7 @@ void Snd_Shutdown_800A17F8(void) {
             D_800E08B0_sndVoices[i][j] = 0;
         }
     }
+
     for (i = 0; i < 127; i++) {
         for (j = 0; j < 3; j++) {
             D_800E1240_sndBanks[i][j] = 0;

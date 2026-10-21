@@ -55,6 +55,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
     rot.vz = 0;
     rot.vy = 0;
     rot.vx = 0;
+
     switch (o->state) {
     case 0:
         if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->model].posZ) < o->triggerDist && D_800EC2C4_playerPosX < -0x200) {
@@ -62,6 +63,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             o->timer = 0;
             Sound_PlaySE_800878D0(0x1A);
         }
+
         rot.vy = 0;
         rot.vx = 0;
         a = ((-o->restAngle) << 12) / 360;
@@ -78,6 +80,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             s = rsin((o->timer << 10) / o->swingFrames);
             a = ((-o->restAngle) << 12) / 360 + (ABS(o->swingAngle - o->restAngle) * s) / 360;
         }
+
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
@@ -88,6 +91,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             o->state = 3;
             o->timer = o->swingFrames;
         }
+
         rot.vy = 0;
         rot.vx = 0;
         a = ((-o->swingAngle) << 12) / 360;
@@ -103,6 +107,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             base = ((-o->restAngle) << 12) / 360;
             a = base + (((ABS(o->swingAngle - o->restAngle) * o->timer) / o->swingFrames) << 12) / 360;
         }
+
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
@@ -111,9 +116,11 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
     case 4:
         break;
     }
+
     if (o->model < 0) {
         return 0;
     }
+
     rot.vy = 0;
     rot.vx = 0;
     rot.vz = a;
@@ -122,17 +129,21 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
     rot.vy = 0x980;
     rot.vz = 0;
     ApplyMatrixSV(&m, &rot, &out);
+
     if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->model].posZ) < 0x80) {
         if (ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->model].posX) < abs(out.vx)) {
             h = D_800B4E24_roomModels[o->model].posY - (out.vy * ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->model].posX)) / abs(out.vx);
             if (D_800EC2A0_player.posY < h) {
                 return 0;
             }
+
             if (D_800EC2A0_player.posY - D_800EC2A0_player.height > h + 0x200) {
                 return 0;
             }
+
             rot.vy = 0;
             rot.vx = 0;
+
             if (D_800B4E24_roomModels[o->model].posZ < D_800EC2A0_player.posZ) {
                 rot.vz = 0x1000;
                 off = -0x80;
@@ -140,6 +151,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
                 rot.vz = -0x1000;
                 off = 0x80;
             }
+
             e = Collision_AllocShape_80072280();
             if (e != 0) {
                 e->rot = rot;
@@ -153,5 +165,6 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             }
         }
     }
+
     return 0;
 }

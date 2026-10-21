@@ -35,14 +35,17 @@ s32 Mechanism_LinkRunTrigger_801414A0(Arg *self) {
     D_800EC410_game.freezeFlags = 7;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->state = 1;
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
+
     obj->flags = (obj->flags & 0xFFF0) | 2;
     self->prevX = obj->x;
     idx = self->linked;
     self->prevY = obj->y;
     self->prevZ = obj->z;
+
     if (idx >= 0) {
         do {
             node = &D_800EC410_game.mechanisms[idx];
@@ -50,8 +53,10 @@ s32 Mechanism_LinkRunTrigger_801414A0(Arg *self) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
+
             idx = node->unkA;
         } while (idx >= 0);
     }
+
     return 0;
 }

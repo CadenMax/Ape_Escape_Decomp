@@ -34,5 +34,6 @@ s32 Sound_ReleaseLoopSlot_800882E4(s16 sound, s16 handle) {
             }
         }
     }
+
     return -1;
 }

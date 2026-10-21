@@ -28,5 +28,6 @@ s32 Mechanism_CountEventInit_8013D000(Unk8013D000 *g) {
     } else {
         g->state = 0;
     }
+
     return 0;
 }

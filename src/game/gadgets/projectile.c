@@ -72,6 +72,7 @@ void Projectiles_Init_80084B30(void) {
     for (i = 31; i >= 0; i--) {
         D_800F5440_projectiles[i].state = 0;
     }
+
     PlayerShots_Clear_80085300();
 }
 
@@ -102,6 +103,7 @@ Projectile *Projectile_Alloc_80084B98(void) {
             return p;
         }
     }
+
     return 0;
 }
 
@@ -129,6 +131,7 @@ void Projectile_End_80084C90(Projectile *p, s32 reason) {
     if (p->onEnd != 0) {
         p->onEnd(p, reason);
     }
+
     p->state = 1;
     p->shape = 0;
 }
@@ -136,6 +139,7 @@ void Projectile_End_80084C90(Projectile *p, s32 reason) {
 void Projectile_HitEffect_80084CD4(Projectile *p, s32 reason) {
     if (reason != 2) {
         Effect_Spawn_80069918(p->endEffect, p->pos);
+
         if (reason == 0) {
             if (p->hitSE != 0xFF) {
                 Sound_PlaySEAt_80087AF8(p->hitSE, p->pos);
@@ -177,6 +181,7 @@ void Projectiles_Move_80084D64(void) {
         if (p->state == 0) {
             continue;
         }
+
         if ((u32)(p->state - 1) < 2) {
             p->state = 0;
             continue;
@@ -205,6 +210,7 @@ void Projectiles_Move_80084D64(void) {
                     Projectile_End_80084C90(p, 1);
                     continue;
                 }
+
                 if (p->velY > 0) {
                     if (mode == 0x20) {
                         p->velY = p->velY * -7 / 8;
@@ -214,10 +220,12 @@ void Projectiles_Move_80084D64(void) {
                         p->velZ = p->velZ / 2;
                     }
                 }
+
                 if (-p->gravity < p->velY) {
                     Projectile_End_80084C90(p, 1);
                     continue;
                 }
+
                 if (p->velY < -0x14) {
                     Sound_PlaySE_800878D0(0x51);
                     Effect_Spawn_80069918(4, p->pos);

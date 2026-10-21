@@ -79,11 +79,14 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
         shape->moveZ = 0;
         shape->moveX = 0;
         shape->moveY = D_800B2198_collisionPrev->moveY;
+
         if (ownerType == 1) {
             surface = 0;
+
             if (groundInfo->source == ownerType) {
                 surface = groundInfo->shape & 0xFF;
             }
+
             if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
@@ -92,6 +95,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
                     Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);
+
                     if (D_800EC410_game.frame & 1) {
                         Cd_PlayXA_80011F6C(0xD);
                     } else {
@@ -108,6 +112,7 @@ s32 Collision_MoveVertical_80072E2C(Struct72E2C *shape, s32 ownerType, s32 arg2)
             Effect_Spawn_80069918(0x102, &pos);
         }
     }
+
     return 0;
 }
 

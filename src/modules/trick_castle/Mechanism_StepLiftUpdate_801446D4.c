@@ -30,6 +30,7 @@ s32 Mechanism_StepLiftUpdate_801446D4(Actor *self) {
     idx = self->index;
     state = self->state;
     obj = D_800EC410_game.roomObjs + idx;
+
     switch (state) {
     case 0:
         if (self->stepLatch == 0 && D_800EC2F8_playerFloorObj.v == idx) {
@@ -55,5 +56,6 @@ s32 Mechanism_StepLiftUpdate_801446D4(Actor *self) {
         }
         break;
     }
+
     return 0;
 }

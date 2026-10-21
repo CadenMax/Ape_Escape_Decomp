@@ -50,5 +50,6 @@ void LevelSelect_DrawText_801386DC(u8 *text) {
         D_80139CD0_textCursor.x += D_80139BD0_glyphWidths[ch];
         text++;
     }
+
     D_800EC414_gamePrim = p;
 }

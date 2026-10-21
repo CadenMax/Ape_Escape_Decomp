@@ -19,6 +19,7 @@ void ZakoAI_Type25_Chase_8013E6F8(Zako *z) {
     dz = D_800EC2A0_player.posZ - z->posZ;
     if (((dx * dx) + (dz * dz)) <= limit) {
         ZakoAI_Type25_RampSpeed_8013E6A8((u16 *)&z->scaleZ, 0x14, 0);
+
         if (z->state != 5) {
             z->state = 5;
             Obj_Countdown_800558AC(z, 0x3C);
@@ -27,5 +28,6 @@ void ZakoAI_Type25_Chase_8013E6F8(Zako *z) {
         ZakoAI_Type25_RampSpeed_8013E6A8((u16 *)&z->scaleZ, 0x14, 1);
         Obj_TurnToward_8005687C(z, dx, dz, 0, z->turnSpeed);
     }
+
     Zako_SetForwardVel_80056220(z, (s32) ((u16)z->scaleZ << 0x10) >> 0x13);
 }

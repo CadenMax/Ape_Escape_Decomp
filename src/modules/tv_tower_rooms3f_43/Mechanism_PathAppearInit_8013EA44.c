@@ -30,36 +30,45 @@ s32 Mechanism_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     idx = obj->model;
     obj->flags = (obj->flags & 0xFFF0) | 1;
+
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0;
     }
+
     slot = g->watchEntry;
     g->unk6 = 0;
+
     if (slot < 0) {
         goto fail;
     }
+
     e = &D_800EC410_game.mechanisms[slot];
     if (e->state != 1) {
         goto fail;
     }
+
     idx = obj->model;
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
     }
+
     g->state = 3;
     // tested at the top on every pass (a plain while loop gets rotated); needed for the byte match
     while (1) {
         if (obj->unk32 >= g->endStep) {
             break;
         }
+
         Mechanism_PathSkipNode_8013ED24(obj);
     }
+
     if (obj->model >= 0) {
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
         Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
+
     return 0;
 fail:
     g->state = 0;

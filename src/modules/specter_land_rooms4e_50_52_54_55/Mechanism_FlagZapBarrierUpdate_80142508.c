@@ -65,10 +65,12 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 Effect_DrawBolt_8006F2D4(&p0, pp, (u8)D_800EC410_game.frame * (D_800AE9D0_rand1 >> 8));
             }
+
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
             Sound_SetSEPosVolume_80087C0C(0x66, self->unk16, 0x1800, &rot);
+
             if (ABS(D_800EC2C4_playerPosX - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC_playerPosZ - -0x1C00) < 0x201) {
                     if (ABS(D_800EC2C8_playerPosY - -0x1840) < 0x401) {
@@ -94,5 +96,6 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
             }
         }
     }
+
     return 0;
 }

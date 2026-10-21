@@ -33,6 +33,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Anim *self) {
     s32 state;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 0:
         e = &D_800EC410_game.mechanisms[self->watchEntry];
@@ -73,5 +74,6 @@ s32 Mechanism_PoweredRideUpdate_80142908(Anim *self) {
         }
         break;
     }
+
     return 0;
 }

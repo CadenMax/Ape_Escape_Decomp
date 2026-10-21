@@ -12,6 +12,7 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
+
     if (e->unk8 == 0) {
         e->state = 0;
         obj->colFlags = 0;
@@ -20,14 +21,17 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
         kind = obj->kind & 0xF0FF;
         obj->colFlags = e->unkA;
         obj->kind = kind;
+
         if (e->unkA & 0xE) {
             obj->kind = kind | 0x400;
         } else {
             obj->kind = kind | 0x500;
         }
+
         Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 2;
     }
+
     e->unk6 = 0;
     return 0;
 }

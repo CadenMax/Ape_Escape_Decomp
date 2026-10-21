@@ -15,6 +15,7 @@ u32 Cutscene_PrimListSpan_80139FEC(UnkEntry *list, u32 words) {
 
     p = list;
     total = 0;
+
     if (words != 0) {
         do {
             count = p->words;
@@ -22,5 +23,6 @@ u32 Cutscene_PrimListSpan_80139FEC(UnkEntry *list, u32 words) {
             p += count;
         } while (total < words);
     }
+
     return total;
 }

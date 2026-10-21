@@ -12,10 +12,12 @@ void Snd_SetReverbDepth_801338CC(s16 depthL, s16 depthR) {
     if (D_801806C0_sndCtl.reverbType != 0 && depthL < 0x80 && depthR < 0x80) {
         l = depthL << 8;
         r = depthR << 8;
+
         if (D_801806C0_sndCtl.mono != 0) {
             r = Snd_MaxVolume_80132920(l, r);
             l = r;
         }
+
         spu->reverbVolL = l;
         spu->reverbVolR = r;
     }

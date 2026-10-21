@@ -14,10 +14,12 @@ s16 Snd_PlaySEEx_8013497C(u8 bank, u8 prog, u8 key, s16 volL, s16 volR, s16 pitc
     if (Snd_WaitTickIdle_80132B44() != 0) {
         return -1;
     }
+
     if (bank & 0x80) {
         id = bank & 0x7F;
         p->seReverb = 1;
     }
+
     p->seVolL = Snd_ClampVolume_80132948(0x1000, volL);
     p->seVolR = Snd_ClampVolume_80132948(0x1000, volR);
     p->sePitch = pitch;

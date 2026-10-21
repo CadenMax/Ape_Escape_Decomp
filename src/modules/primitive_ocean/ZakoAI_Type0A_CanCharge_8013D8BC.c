@@ -14,15 +14,20 @@ s32 ZakoAI_Type0A_CanCharge_8013D8BC(Zako *z) {
             if (dy < 0) {
                 dy = z->posY - D_800EC2C8_playerPosY;
             }
+
             if (dy < 0x401) {
                 if ((z->pathLen != 0) || (Zako_IsOutsideArea_80055390(z, 0) == 0)) {
                     return 1;
                 }
+
                 return 0;
             }
+
             return 0;
         }
+
         return 0;
     }
+
     return 0;
 }

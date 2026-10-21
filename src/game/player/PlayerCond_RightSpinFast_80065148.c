@@ -19,7 +19,9 @@ s32 PlayerCond_RightSpinFast_80065148(void) {
         if (val < 0) {
             val = -val;
         }
+
         ret = (val < 0x15) ^ 1;
     }
+
     return ret;
 }

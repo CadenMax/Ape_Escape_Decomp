@@ -83,10 +83,12 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     D_800B21A6_collisionCurObj = -0x3E7;
     q[0] = o->radius;
     q[2] = o->height;
+
     for (i = 0; i < 8; i++) {
         if (D_800B2190_collisionProbes[i].node == 0) {
             continue;
         }
+
         D_800B2194_collisionPos[0] = o->x + acc[0];
         { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
         D_800B2194_collisionPos[2] = o->z + acc[2];
@@ -99,16 +101,20 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         res->r3 = 0;
         res->r2 = 0;
         res->r1 = 0;
+
         if ((*fp1)(ent, q, (s32 *)res) == 0) {
             continue;
         }
+
         if (i == 7) {
             o->vy += res->r3;
+
             if (res->r3 != 0) {
                 // goto, not an inline block + continue: that shifts the register allocation -- needed for the byte match
                 goto maxcheck;
             }
         }
+
         acc[2] += res->r2;
         acc[0] += res->r0;
         flags = D_800B2190_collisionProbes[i].node->surface | 0xA0000000;
@@ -118,11 +124,14 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             maxv = res->r3;
         }
     }
+
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         D_800B21A6_collisionCurObj = i;
+
         if (D_800B21A0_collisionSkip[i] != 0) {
             continue;
         }
+
         D_800B21A4_collisionObjTests++;
         D_800B2194_collisionPos[0] = o->x + acc[0];
         { s32 *t = D_800B2194_collisionPos + 1; *t = o->y + o->vy + acc[1]; }
@@ -135,9 +144,11 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         res->r3 = 0;
         res->r2 = 0;
         res->r1 = 0;
+
         if ((*fp2)(&D_800EC410_game.roomObjs[i], q, (s32 *)res) == 0) {
             continue;
         }
+
         if (z < res->r3 &&
             Collision_TopInOrSpansHeight_80073A5C(D_800B2194_collisionPos[1], o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
@@ -145,19 +156,24 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             acc[0] += res->r0;
             acc[2] += res->r2;
         }
+
         obj = (RoomObj *)(i * 56 + (s32)D_800EC410_game.roomObjs);
         objKind = obj->kind;
         flags = obj->surface | 0xA0000000;
+
         if ((u8)objKind == 1) {
             flags |= 0x08000000;
         }
+
         if (objKind == 1) {
             obj->unk32 = o->node;
             o->contact = flags | 0xA0000000;
         }
     }
+
     o->x += acc[0];
     o->z += acc[2];
+
     if (acc[0] != 0 || acc[2] != 0 || flags != 0) {
         // ownerType 2 pushed more than 0x60 on x or z: RCCar_Remove, SE 0x79 and effect 0x102 at the car
         if (ownerType == 2 && (abs(acc[0]) >= 0x61 || abs(acc[2]) >= 0x61)) {
@@ -170,14 +186,18 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             sv.vz = D_800F5AE0_rcCar.posZ;
             Effect_Spawn_80069918(0x102, &sv);
         }
+
         o->contact = flags;
+
         if (acc[0] != 0) {
             o->vx += acc[0];
         }
+
         if (acc[2] != 0) {
             o->vz += acc[2];
         }
     }
+
     if (maxv < z) return z;
     return maxv;
 }

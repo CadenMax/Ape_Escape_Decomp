@@ -53,7 +53,9 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         z->unk8F = 0;
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     switch (z->state) {
     case 1:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
@@ -76,8 +78,10 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         if (z->animFrame == ((Entry *)z->animTable)[z->anim].start) {
             Obj_PlaySE_80055424(z, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
         }
+
         Zako_SetForwardVel_80056220(z, 0x28);
         Zako_WalkSnap_80055480(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_IsOutsideArea_80055390(z, -0x1F4) != 0) {
             z->state = 4;
             z->anim = 1;
@@ -92,9 +96,11 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
             if (z->unkA8 < 0) {
                 z->unkA8 = 0;
             }
+
             Zako_SetForwardVel_80056220(z, z->unkA8 >> 3);
             Zako_WalkOnGround_80056364(z, 0x64);
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 0;
@@ -106,12 +112,15 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         }
         break;
     }
+
     if (z->state != 1) {
         Zako_SpawnEffect_80057524(z, 5, -((z->dir.vx * 25) >> 9), 0, -((z->dir.vz * 25) >> 9));
+
         if (Zako_PopHitResult_8005830C(z, 0) == 6) {
             Zako_DisableCollision_80051E54(z);
             z->unk8F = 0x3C;
         }
+
         if (z->unk8F != 0) {
             if (--z->unk8F == 0) {
                 Zako_EnableCollision_80051DEC(z);

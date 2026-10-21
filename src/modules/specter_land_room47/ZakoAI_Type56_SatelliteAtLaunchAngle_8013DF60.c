@@ -30,5 +30,6 @@ s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56La
     if (dot < 0) {
         dot += 0xFFF;
     }
+
     return ((dot >> 0xC) < 0xF77) ^ 1;
 }

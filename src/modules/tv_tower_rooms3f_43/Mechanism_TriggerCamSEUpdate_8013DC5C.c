@@ -31,6 +31,7 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Actor *g) {
     if (slot < 0) {
         return 0;
     }
+
     switch (g->state) {
     case 0:
         e = D_800EC410_game.mechanisms;
@@ -55,5 +56,6 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Actor *g) {
     case 2:
         break;
     }
+
     return 0;
 }

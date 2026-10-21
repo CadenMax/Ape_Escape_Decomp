@@ -38,6 +38,7 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
         old = p->animFrame;
         nw = old + 1;
         p->animFrame = nw;
+
         if (z->state == 5) {
             if ((u16)(old - 2) >= 0x10) {
                 p->animFrame = 4;
@@ -45,6 +46,7 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
         } else if ((u16)nw >= 4) {
             p->animFrame = 0;
         }
+
         ZakoAI_Type42_DrawPart_8013F550(2);
     }
 }

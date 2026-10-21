@@ -32,9 +32,11 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     z->flags.w &= ~0x40;
     t = z->pathLen;
     z->flags.w &= ~0x1000;
+
     if (t != 0) {
         Zako_WarpToPathPoint_80058658(z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
     }
+
     ZakoAI_Type3F_LoadShotModel_8013F9F4(z);
 }

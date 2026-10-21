@@ -54,6 +54,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
     if (D_8013FD70_howToPointer.state != 0) {
         x = D_8013FD70_howToPointer.x;
         y = D_8013FD70_howToPointer.y;
+
         for (i = 0; i < 3; i++) {
             LineF5 *p = (LineF5 *)prim;
             s = rsin((D_800EC410_game.frame + i * 2) << 5) >> 7;
@@ -75,37 +76,45 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             prim += sizeof(LineF5);
         }
     }
+
     D_800EC410_game.prim = prim;
+
     if (D_800EC410_game.frame <= 0x680) {
         for (j = 0; j < 3; j++) {
             if (j == 2) {
                 if (D_8013FD30_powerUps[0].kind == 0) {
                     continue;
                 }
+
                 x = D_8013FD70_howToPointer.powerUp.v.x;
                 y = D_8013FD70_howToPointer.powerUp.v.y;
             } else {
                 y = 0xBE;
+
                 if (j == 0) {
                     x = 0x94;
                 } else {
                     x = 0xEC;
                 }
             }
+
             *(u32 *)&((LineF2 *)prim)->r0 = 0xA000;
             ((LineF2 *)prim)->len = 3;
             ((LineF2 *)prim)->code = 0x42;
+
             if (j == 1) {
                 ((LineF2 *)prim)->x0 = x + 0x20;
             } else {
                 ((LineF2 *)prim)->x0 = x - 0x20;
             }
+
             ((LineF2 *)prim)->y0 = y - 0x20;
             ((LineF2 *)prim)->x1 = x;
             ((LineF2 *)prim)->y1 = y;
             addp(D_800EC410_game.ot, prim);
             prim += sizeof(LineF2);
         }
+
         ((Mode *)prim)->len = 1;
         ((Mode *)prim)->code = 0xE1000220;
         addp(D_800EC410_game.ot, prim);
@@ -116,6 +125,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
         GalaxyMonkey_DrawText_801383A8(0x1C, 0x88, D_8013EF38_strLeftStick, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013EF44_strShoot, 0x808080);
         GalaxyMonkey_DrawText_801383A8(0xEA, 0x88, D_8013EF4C_strRightStick, 0x808080);
+
         if (D_8013FD74_howToPointerState == 3 && D_8013FD36_powerUp0Kind != 0) {
             GalaxyMonkey_DrawText_801383A8(x - 0x40, y - 0x2C, D_8013EF58_strPowerUp, 0x808080);
         }

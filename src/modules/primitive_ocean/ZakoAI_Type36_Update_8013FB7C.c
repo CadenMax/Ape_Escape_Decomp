@@ -46,11 +46,14 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         obj->unkDE = 0;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type36_CheckSignal_8013FB40(obj);
+
     switch (obj->state) {
     case 1:
         Zako_TurnToPlayer_8005698C(obj);
+
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && Obj_Countdown_800558AC(obj, -1) == 0 &&
             Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0xC00) == 0) {
             obj->state = 4;
@@ -59,6 +62,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         break;
     case 4:
         Zako_TurnToPlayer_8005698C(obj);
+
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && D_80141868_type36FireSignal != 0) {
             obj->state = 2;
             obj->anim = 1;
@@ -69,6 +73,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
     case 2:
         Zako_TurnToPlayer_8005698C(obj);
         ZakoAI_Type36_FireShot_8013F878(obj, obj->animFrame - ((Entry *)obj->animTable)[obj->anim].start - 1);
+
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             if (++obj->unk8F >= 3) {
                 obj->state = 1;
@@ -80,6 +85,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         break;
     case 3:
         obj->status = 1;
+
         if (D_800EC410_game.frame % 40 < 5) {
             v.vx = (u16)obj->posX + (RAND1() - 0x80) * 2;
             v.vy = (u16)obj->posY - RAND1() - 0x64;
@@ -95,5 +101,6 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         }
         break;
     }
+
     ZakoAI_Type36_PushSphere_8013F790(obj);
 }

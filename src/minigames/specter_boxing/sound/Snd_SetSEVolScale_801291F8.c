@@ -11,6 +11,7 @@ void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq;
+
     if (Snd_WaitTickIdle_80127024(seq) == 0) {
         p->volScaleL = Snd_ClampVolume_80126E28(0x1000, volL);
         p->volScaleR = Snd_ClampVolume_80126E28(0x1000, volR);
@@ -23,6 +24,7 @@ void func_80129284(s16 seq, s32 pitch) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq;
+
     if (Snd_WaitTickIdle_80127024(seq) == 0) {
         p->pitchScale = pitch & 0x3FFF;
         p->pitchScaleOn = 1;

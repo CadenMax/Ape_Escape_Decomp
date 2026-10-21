@@ -18,5 +18,6 @@ s32 Monkey_ActionRunning_80033A5C(void) {
     if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 2) & 1) != 0) {
         return D_800B4DC8_curMonkey->animFrame <= ((Struct16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end;
     }
+
     return p->actionTime <= (s32)p->actionLen;
 }

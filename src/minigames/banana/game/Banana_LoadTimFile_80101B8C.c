@@ -35,6 +35,7 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
     Banana_ReadFile_80101D78(name, buf, 0x18000);
     img = (TimImage *)(buf + 0x18000);
     mul = 1;
+
     if (OpenTIM((u32 *)buf) == 0 && ReadTIM(img) != 0) {
         if (img->caddr != 0) {
             img->crect->x = cx;
@@ -42,6 +43,7 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
             LoadImage_80108B18(img->crect, img->caddr);
             DrawSync_8010886C(0);
         }
+
         if (img->paddr != 0) {
             img->prect->x = px;
             img->prect->y = py;
@@ -49,6 +51,7 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
             DrawSync_8010886C(0);
         }
     }
+
     mode = img->mode & 7;
     switch (mode) {
     case 0:
@@ -60,11 +63,13 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
     case 2:
         break;
     }
+
     if (o != 0) {
         o->x = img->prect->x;
         o->y = img->prect->y;
         o->w = img->prect->w * mul;
         o->h = img->prect->h;
     }
+
     return mode;
 }

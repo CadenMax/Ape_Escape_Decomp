@@ -31,11 +31,14 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Ctrl *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     mdl = obj->model;
     obj->flags = (obj->flags & 0xFFF0) | 1;
+
     if (mdl >= 0) {
         D_800B4E24_roomModels[mdl].areaMask = 0;
     }
+
     idx = self->watchEntry;
     self->unk6 = 0;
+
     if (idx >= 0) {
         trig = D_800EC410_game.mechanisms + idx;
         st = trig->state;
@@ -44,11 +47,13 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Ctrl *self) {
             if (mdl >= 0) {
                 D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = st;
             return 0;
         }
     }
+
     self->state = 0;
     self->count = -1;
     return 0;

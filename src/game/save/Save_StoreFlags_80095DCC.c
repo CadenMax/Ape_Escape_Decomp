@@ -13,8 +13,10 @@ s32 Save_StoreFlags_80095DCC(void) {
 
     Mechanisms_SaveRoomStates_8005AE18();
     Mechanisms_WriteSaveProgress_8005B4A0();
+
     for (i = 0; i < 0x20; i++) {
         D_800E00D8_save.flags[i] = D_800DFD80_saveFlags[i];
     }
+
     return 0;
 }

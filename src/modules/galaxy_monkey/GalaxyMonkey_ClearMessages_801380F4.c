@@ -8,6 +8,7 @@ void GalaxyMonkey_ClearMessages_801380F4(void)
     int index;
 
     state->state = 0;
+
     for (index = 5; index >= 0; index--) {
         state->popups[index].timer = 0;
     }

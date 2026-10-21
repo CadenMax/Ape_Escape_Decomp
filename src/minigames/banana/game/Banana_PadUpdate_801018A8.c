@@ -36,18 +36,23 @@ void Banana_PadUpdate_801018A8(PadState *ps) {
         if (i >= 2) {
             return;
         }
+
         Banana_PadCheckPort_801015A4(ps, i);
+
         if (ps->connected[i] != 0 && ps->buf[i].status == 0) {
             j = 0;
             f = (u8 *)((s32)ps + i * 2 + 0x50);
             t = (s32 *)((s32)ps + i * 8 + 0x54);
+
             for (; j < 2; j++) {
                 if (--*t < 0) {
                     *t = 0;
                     f[j] = 0;
                 }
+
                 t++;
             }
+
             ps->held[i] = ~((ps->buf[i].btn0 << 8) | ps->buf[i].btn1);
             ps->rightStick[i][0] = ps->buf[i].rx;
             ps->rightStick[i][1] = ps->buf[i].ry;

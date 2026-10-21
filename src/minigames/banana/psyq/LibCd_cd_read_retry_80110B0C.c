@@ -41,39 +41,49 @@ s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
 
     CdSyncCallback_8010DFB4(0);
     CdReadyCallback_8010DFC8(0);
+
     if (D_80117A2C_cdReadState.readMode & 1) {
         CdDataCallback_8010E3F8(0);
     }
+
     if (CdStatus_8010DE30() & 0x10) {
         if (!(VSync(-1) & 0x3F)) {
             puts(D_80100CB0_cdShellOpenStr);
         }
+
         CdControlF_8010E118(1, 0);
         D_80117A2C_cdReadState.startTime = VSync(-1);
         D_80117A2C_cdReadState.remain = -1;
         return D_80117A2C_cdReadState.remain;
     }
+
     if (retry) {
         puts(D_80100CC8_cdRetryStr);
         ((s32 (*)(s32, u8 *, float))CdControl_8010DFDC)(9, 0, 0);
+
         if (CdControl_8010DFDC(2, (u8 *)CdLastPos_8010DE60(), 0) == 0) {
             D_80117A2C_cdReadState.remain = -1;
             return D_80117A2C_cdReadState.remain;
         }
     }
+
     CdFlush_8010DED8();
     m = D_80117A2C_cdReadState.mode;
     buf[0] = m;
+
     if (m != CdMode_8010DE40() || retry) {
         if (CdControl_8010DFDC(0xE, buf, 0) == 0) {
             return D_80117A2C_cdReadState.remain = -1;
         }
     }
+
     D_80117A2C_cdReadState.pos = CdPosToInt_8010E540(CdLastPos_8010DE60());
     CdReadyCallback_8010DFC8((s32)T_801107E0);
+
     if (D_80117A2C_cdReadState.readMode & 1) {
         CdDataCallback_8010E3F8((s32)T_80110A40);
     }
+
     D_80117A2C_cdReadState.addr = D_80117A2C_cdReadState.buf;
     CdControlF_8010E118(6, 0);
     D_80117A2C_cdReadState.remain = D_80117A2C_cdReadState.sectors;

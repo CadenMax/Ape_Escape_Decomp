@@ -12,10 +12,12 @@ void Camera_SetScript_8004BAF8(s32 idx, s32 id, s8 mode, s32 fromData) {
     cam->zoneMode = mode;
     cam->duration = 0;
     cam->timer = 0;
+
     if (fromData == 0) {
         addr = D_800E6990_cameraCtl.tblBase + D_800E6990_cameraCtl.tblList[id].offset;
     } else {
         addr = (s32)D_800E6990_cameraCtl.dataBase + D_800E6990_cameraCtl.dataList[id].offset;
     }
+
     cam->script = (s16 *)addr;
 }

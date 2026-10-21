@@ -7,6 +7,7 @@ void Ot_SkipEmptyRuns_8001F3C0(u32 ot) {
 
     base = ot & 0xFFFFFF;
     found = (u32 *)0;
+
     for (ptr = (u32 *)(base + 0x3FFC); base < (u32)ptr; ptr--) {
         if (found == (u32 *)0) {
             if ((*ptr & 0xFFFFFF) == (u32)(ptr - 1)) {

@@ -20,6 +20,7 @@ s32 Ground_ShapeFlat_8004E35C(s16 shape, Box *box, Pos *pos, s32 *height) {
     s16 y;
 
     *height = 0;
+
     switch (shape) {
     case 0x3C:
         x = 0;
@@ -48,6 +49,7 @@ s32 Ground_ShapeFlat_8004E35C(s16 shape, Box *box, Pos *pos, s32 *height) {
         (box->sizeX == 0) || (box->sizeZ == 0)) {
         return 0;
     }
+
     *height = box->sizeY;
     D_800AF3D0_groundSlopeZ = 0;
     D_800AF3CC_groundSlopeX = 0;

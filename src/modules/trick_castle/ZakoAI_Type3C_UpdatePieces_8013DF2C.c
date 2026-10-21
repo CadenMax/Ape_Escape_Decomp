@@ -46,13 +46,16 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
             D_80144F38_type3CPieces[i].posZ = D_80144F38_type3CPieces[i].posZ + D_80144F38_type3CPieces[i].velZ;
             D_80144F38_type3CPieces[i].velY = D_80144F38_type3CPieces[i].velY + 4;
             e = &D_80144F38_type3CPieces[i];
+
             if (obj->posY < D_80144F38_type3CPieces[i].posY) {
                 D_80144F38_type3CPieces[i].posY = obj->posY;
                 D_80144F38_type3CPieces[i].bounces++;
                 ZakoAI_Type3C_PieceDust_8013DC04(e->rootTrans);
+
                 if (i % 3 == 0) {
                     Obj_PlaySE_80055424(obj, 0x60);
                 }
+
                 D_80144F38_type3CPieces[i].velX = D_80144F38_type3CPieces[i].velX / 2;
                 D_80144F38_type3CPieces[i].velY = D_80144F38_type3CPieces[i].velY / -3;
                 D_80144F38_type3CPieces[i].velZ = D_80144F38_type3CPieces[i].velZ / 2;
@@ -60,6 +63,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
                 pos.vy = D_80144F38_type3CPieces[i].posY;
                 pos.vz = D_80144F38_type3CPieces[i].posZ;
             }
+
             if (Obj_IsOffscreen_80051430(&e->posX, 0, 0) == 0) {
                 Matrix_FromDirXZ_80014824(e->dir, e->boneMats);
                 Model_PoseBones_800157A0(e, 3);

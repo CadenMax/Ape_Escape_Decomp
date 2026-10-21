@@ -44,9 +44,11 @@ s32 MonkeyBook_Main_80136AB8(void) {
 
     rect = D_80138EBC_clearRect;
     Load_StartList_80011194(D_801391C8_loadList);
+
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
     }
+
     Gfx_InitBuffers_8005D00C();
     ResetGraph(1);
     ClearImage(&rect, 0, 0, 0);
@@ -71,15 +73,18 @@ s32 MonkeyBook_Main_80136AB8(void) {
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
+
         if (MonkeyBook_UpdateFade_80138AEC() < 0) {
             break;
         }
+
         if (MonkeyBook_Update_80137470() < 0) {
             // Repeated stores preserve GCC loop-invariant scheduling.
             D_801391B6_fadeState = 2;
             D_801391B6_fadeState = 2;
             D_801391B6_fadeState = 2;
         }
+
         DrawSync(0);
         VSync(0);
         idx = D_800EC410_game.bufIdx;
@@ -88,6 +93,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     D_800EC410_game.monkeyBookStageIdx = D_801391BA_stageIdx;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);

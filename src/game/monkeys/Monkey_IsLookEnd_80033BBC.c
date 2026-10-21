@@ -11,5 +11,6 @@ int Monkey_IsLookEnd_80033BBC(void)
     if (state == 0xF || state == 0x12 || state == 0x15 || state == 0x3C) {
         result = 1;
     }
+
     return result;
 }

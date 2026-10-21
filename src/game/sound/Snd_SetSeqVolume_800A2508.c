@@ -18,6 +18,7 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
     s16 idx;
 
     p = D_800F5B80_sndSeqs;
+
     if (seq < 0x18) {
         if (vol < 0x80) {
             p += seq;
@@ -26,14 +27,17 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
                 ret = *D_800B4EA4_sndCurData;
                 *D_800B4EA4_sndCurData = vol;
                 D_800B4EA0_sndChannel = (SndChannel *) (p->data + 0x10);
+
                 for (i = 0; i < 0x10; i++) {
                     D_800B4EA0_sndChannel->outVol = (D_800B4EA0_sndChannel->volume * vol) >> 7;
                     D_800B4EA0_sndChannel++;
                 }
+
                 i = 0;
                 base = (u32) D_800E08B0_sndVoices;
                 state = 1;
                 idx = seq;
+
                 for (; i < 0x18; i++) {
                     e = (SndVoice *) (i * sizeof(SndVoice) + base);
                     if (e->active == state && e->bank == p->bank && e->isSE == 0 && e->seq == idx) {
@@ -49,5 +53,6 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
     } else {
         ret = 0xFFFF;
     }
+
     return ret;
 }

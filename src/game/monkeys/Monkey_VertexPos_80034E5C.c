@@ -25,9 +25,11 @@ s32 Monkey_VertexPos_80034E5C(u16 bone, u16 vert, UnkVec *out) {
     UnkF47F0 *mat;
 
     mat = &D_800F47F0_poseMats[bone];
+
     if ((D_800B4DC8_curMonkey == 0) || (D_800B4DC8_curMonkey->state == 0)) {
         return 0;
     }
+
     ApplyMatrixSV(mat, D_800B4DC8_curMonkey->verts + vert * 8, out);
     out->x += mat->tx;
     out->y += mat->ty;

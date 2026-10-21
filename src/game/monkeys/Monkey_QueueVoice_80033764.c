@@ -23,6 +23,7 @@ void Monkey_QueueVoice_80033764(s32 sound, s16 param) {
 
     i = 0;
     m = D_800B4DC8_curMonkey;
+
     while (i < 0x10) {
         if (D_800E6840_monkeyVoiceQueue[i].delay < 0) {
             D_800E6840_monkeyVoiceQueue[i].sound = sound;
@@ -32,7 +33,9 @@ void Monkey_QueueVoice_80033764(s32 sound, s16 param) {
             D_800E6840_monkeyVoiceQueue[i].z = m->posZ;
             return;
         }
+
         i++;
     }
+
     printf(D_800A49E0_strVoiceFull);
 }

@@ -14,5 +14,6 @@ s32 Mechanism_DebrisInit_8013D000(void) {
     for (i = 15; i >= 0; i--) {
         D_8013FAD0_debris[i].life = 0;
     }
+
     return 0;
 }

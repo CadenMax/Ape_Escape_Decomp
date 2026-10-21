@@ -39,9 +39,11 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
     ot = D_800EC410_game.ot;
     wm = w - 8;
     hm = h - 8;
+
     for (i = 0; i < 6; i++) {
         *((u8 *)p + 3) = 0xC;
         p->code = 0x3E;
+
         if (i < 3) {
             p->r0 = 0; p->g0 = 0; p->b0 = 0xC8;
             p->r1 = 0; p->g1 = 0; p->b1 = 0xC8;
@@ -53,6 +55,7 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
             p->r2 = 0; p->g2 = 0; p->b2 = 0xC8 - (h - 16) * 0xC8 / (h + 8);
             p->r3 = 0; p->g3 = 0; p->b3 = 0xC8 - (h - 16) * 0xC8 / (h + 8);
         }
+
         switch (i) {
         case 0:
             p->x0 = x; p->y0 = y; p->x1 = x + 8; p->y1 = y;
@@ -91,11 +94,13 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
             p->u2 = 0x88; p->v2 = 0xB0; p->u3 = 0x90; p->v3 = 0xB0;
             break;
         }
+
         p->clut = 0x77AB;
         p->tpage = 0x3A;
         addp(ot, p);
         p++;
     }
+
     D_800EC414_gamePrim = p;
     return 0;
 }

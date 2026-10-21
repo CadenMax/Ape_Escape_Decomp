@@ -27,9 +27,11 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
             Zako_PlayHitEffect_80052884(z);
             return 1;
         }
+
         Zako_SpawnDeflectSparks_8005746C(z, (s16)(shape->x - z->posX), (s16)(z->posY - shape->y), (s16)(shape->z - z->posZ));
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
+
     return 0;
 }

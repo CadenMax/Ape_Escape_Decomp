@@ -14,6 +14,7 @@ u8 *Text_NextGlyph_8008DE48(u8 *s, u16 *out) {
         glyph = *s | 0x200;
         s++;
     }
+
     *out = glyph;
     return s;
 }

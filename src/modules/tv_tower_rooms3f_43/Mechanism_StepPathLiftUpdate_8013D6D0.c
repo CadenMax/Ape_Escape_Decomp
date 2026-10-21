@@ -37,6 +37,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
+
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         } else if (D_800EC2F8_playerFloorObj < 0 && c->steppedOn != 0) {
             c->steppedOn = 0;
@@ -46,6 +47,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
         if (obj->unk32 == ((c->endStep / 2) * 2 | 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
+
         if (obj->unk32 >= c->endStep * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e = &D_800EC410_game.mechanisms[c->targetEntry];
@@ -56,5 +58,6 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
         }
         break;
     }
+
     return 0;
 }

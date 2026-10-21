@@ -39,5 +39,6 @@ s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(Actor *p) {
     case 2:
         break;
     }
+
     return 0;
 }

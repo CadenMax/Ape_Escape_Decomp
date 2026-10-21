@@ -19,19 +19,24 @@ void Gfx_VSyncFlip_8005DE24(void) {
     s32 count;
 
     count = D_800B9880_vsyncFlip.vsyncCount + 1;
+
     if (D_800B9880_vsyncFlip.pending == 0) {
         D_800B9880_vsyncFlip.vsyncCount = count;
         return;
     }
+
     if (count >= 2) {
         PutDispEnv(D_800B9880_vsyncFlip.dispEnv);
         PutDrawEnv(D_800B9880_vsyncFlip.drawEnv);
         DrawOTag(D_800B9880_vsyncFlip.ot);
+
         if (D_800B9880_vsyncFlip.ot2 != 0) {
             DrawOTag(D_800B9880_vsyncFlip.ot2);
         }
+
         count = 0;
         D_800B9880_vsyncFlip.pending = 0;
     }
+
     D_800B9880_vsyncFlip.vsyncCount = count;
 }

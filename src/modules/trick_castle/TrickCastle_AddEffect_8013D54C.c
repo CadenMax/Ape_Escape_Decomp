@@ -24,6 +24,7 @@ s32 TrickCastle_AddEffect_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1,
     if (slot == -1) {
         return -1;
     }
+
     fx = &D_80144F34_effectSlots[slot];
     fx->timer = 8;
     fx->pos = *p0;
@@ -34,5 +35,6 @@ s32 TrickCastle_AddEffect_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1,
     if (type == 2) {
         fx->timer = 0x10;
     }
+
     return slot;
 }

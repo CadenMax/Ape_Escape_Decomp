@@ -77,39 +77,54 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
         TPS(0xE10002AB, 0, y, 0, 0x3FA0, 0x800100);
         TPS(0xE10002AD, 0x100, y, 0, 0x3FA0, 0x800080);
     }
+
     if (x - 0x200 > 0) {
         y = x - 0x280;
         if (y > 0) {
             y = 0;
         }
+
         TPS(0xE10002A8, 0, y, 0, 0x3FE0, 0x800100);
         TPS(0xE10002AA, 0x100, y, 0, 0x3FE0, 0x800080);
     }
+
     z = sc >> 3;
     w1 = z - 0x40;
+
     if (z > 0 && z < 0x180) {
         TPS(0xE1000229, 0x100, w1, 0x8040, 0x36B7, 0x400040);
     }
+
     w2 = z - 0x130;
+
     if (z > 0xF0 && z < 0x270) {
         TPS(0xE1000229, 0x20, w2, 0x8000, 0x3677, 0x400040);
     }
+
     w3 = z - 0x220;
+
     if (z > 0x1D0 && z < 0x370) {
         TPS(0xE100022A, 0x100, w3, 0x8000, 0x3737, 0x500050);
     }
+
     w4 = z - 0x2C0;
+
     if (z > 0x280 && z < 0x400) {
         TPS(0xE1000228, 0xC4, w4, 0x8060, 0x3777, 0x400040);
     }
+
     w5 = z - 0x360;
+
     if (z > 0x320 && z < 0x4A0) {
         TPS(0xE1000228, 0x20, w5, 0x80A0, 0x37B7, 0x400050);
     }
+
     w6 = z - 0x420;
+
     if (z > 0x3C0 && z < 0x580) {
         TPS(0xE1000228, 0x100, w6, 0x8000, 0x37F7, 0x600060);
     }
+
     for (i = 0; i < 0x40; i++, s++) {
         ((Tile1 *)p)->rgbc = ((u16)(D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) << 8) |
                              ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) | 0x808080;
@@ -126,6 +141,7 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
             s->unk8 = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0xFF00) | 0xFF00FF;
         }
     }
+
     ((Tile *)p)->len = 3;
     ((Tile *)p)->rgbc = 0;
     ((u8 *)p)[7] = 0x60;
@@ -136,13 +152,16 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     addp(&buf->ot[0xFFF], p);
     p += sizeof(Tile);
     D_800EC414_gamePrim = p;
+
     if (D_8013FC38_players.pl[0].state + D_8013FC38_players.pl[1].state > 0) {
         sc++;
     } else {
         sc = Math_StepToward_800463C4(sc, 0, 8);
     }
+
     if (sc > 0x3840) {
         sc = 0x3840;
     }
+
     D_8013F020_bgScroll = sc;
 }

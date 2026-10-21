@@ -19,5 +19,6 @@ s32 CardMenu_PocketAppRunning_8013E134(void) {
     } else {
         ret = 0;
     }
+
     return ret;
 }

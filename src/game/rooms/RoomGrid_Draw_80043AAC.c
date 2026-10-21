@@ -70,18 +70,22 @@ void RoomGrid_Draw_80043AAC(void) {
 
     src = D_800EC060_roomGrid.colours;
     s = (Scratch *)0x1F800000;
+
     if (*(u32 *)D_800EC410_game.roomHeader & 1) {
         return;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     gte_ldfc1(0);
+
     for (y = 0; y < (u32)D_800EC060_roomGrid.colourCount; y++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[y]);
         gte_cc();
         gte_strgb(&s->cols[y]);
     }
+
     s->tpage = 0x18;
     s->w = D_800EC060_roomGrid.w;
     s->h = D_800EC060_roomGrid.d;
@@ -92,6 +96,7 @@ void RoomGrid_Draw_80043AAC(void) {
     s->z = ((s->h >> 1) - (s->h >> 2)) << 10;
     // w in a scoped temporary: one lhu of s->w feeds all three terms
     { u32 w = s->w; s->x = (((w >> 1) - (w >> 2)) << 10) - (w << 9); }
+
     for (y = (s->h >> 1) - 1; y >= 0; y--) {
         s->z -= 0x400;
         s->x += s->w << 9;
@@ -102,19 +107,24 @@ void RoomGrid_Draw_80043AAC(void) {
             s->v[0].vz = s->z + 0x200;
             gte_ldv0(&s->v[0]);
             gte_rtv0tr();
+
             if (D_800EC060_roomGrid.halfMap[y * s->w / 2 + x] == 0xFF) {
                 continue;
             }
+
             gte_stlvnl(&s->mac);
             d = s->mac.vz;
             s->mac.vx = m = ABS(s->mac.vx);
             if (d < m * 2 - 0x800 || s->lim < d || d < -0x200 || m >= 0x1001) {
                 continue;
             }
+
             k = 2;
+
             if (d >= 0xC01) {
                 k = 1;
             }
+
             switch (k) {
             case 2:
                 s->v[0].vx = s->x;
@@ -173,12 +183,14 @@ void RoomGrid_Draw_80043AAC(void) {
                 gte_rtps();
                 gte_stsxy(&s->p[12]);
                 gte_stsz(&s->p[12].vz);
+
                 for (r = 1; r >= 0; r--) {
                     for (c = 1; c >= 0; c--) {
                         s->cell = D_800EC060_roomGrid.cells[s->w * (y * 2 + r) + x * 2 + c];
                         if (!(s->cell & 1)) {
                             continue;
                         }
+
                         s->tex = (s->cell >> 3) & 0xF;
                         k = r * 3 + c;
                         s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
@@ -192,9 +204,11 @@ void RoomGrid_Draw_80043AAC(void) {
                         gte_ldsxy0(*(u32 *)&s->v[3]);
                         gte_nclip();
                         gte_stopz(&s->d1);
+
                         if (s->d0 < 0 && s->d1 > 0) {
                             goto half2;
                         }
+
                         // x1 and mx are per-test locals; x0, x2, x3 and mn are shared
                         {
                             s32 x1, mx;
@@ -204,12 +218,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vx;
                             }
+
                             x2 = s->v[2].vx;
                             x3 = LHW(&s->v[3].vx);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vx;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -218,6 +234,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 goto half2;
                             }
                         }
+
                         {
                             s32 x1, mx;
                             x0 = s->v[0].vy;
@@ -226,12 +243,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vy;
                             }
+
                             x2 = s->v[2].vy;
                             x3 = LHW(&s->v[3].vy);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vy;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -240,7 +259,9 @@ void RoomGrid_Draw_80043AAC(void) {
                                 goto half2;
                             }
                         }
+
                         s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2];
+
                         if ((s->cell >> 1) & 1) {
                             *(u32 *)&s->uv[0] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2];
                             *(u32 *)&s->uv[2] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2 + 1];
@@ -253,6 +274,7 @@ void RoomGrid_Draw_80043AAC(void) {
                         } else {
                             Gfx_EmitDepthCuedG4_80045C04();
                         }
+
                     half2:
                         s->v[1] = s->p[r * 2 + 9 + c];
                         s->v[2] = s->p[k + 1];
@@ -262,9 +284,11 @@ void RoomGrid_Draw_80043AAC(void) {
                         gte_ldsxy0(*(u32 *)&s->v[3]);
                         gte_nclip();
                         gte_stopz(&s->d1);
+
                         if (s->d0 < 0 && s->d1 > 0) {
                             continue;
                         }
+
                         {
                             s32 x1, mx;
                             x0 = s->v[0].vx;
@@ -273,12 +297,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vx;
                             }
+
                             x2 = s->v[2].vx;
                             x3 = LHW(&s->v[3].vx);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vx;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -287,6 +313,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
+
                         {
                             s32 x1, mx;
                             x0 = s->v[0].vy;
@@ -295,12 +322,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vy;
                             }
+
                             x2 = s->v[2].vy;
                             x3 = LHW(&s->v[3].vy);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vy;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -309,7 +338,9 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
+
                         s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2 + 1];
+
                         if ((s->cell >> 1) & 1) {
                             *(u32 *)&s->uv[0] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2];
                             *(u32 *)&s->uv[2] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2 + 1];
@@ -361,15 +392,18 @@ void RoomGrid_Draw_80043AAC(void) {
                 gte_rtpt();
                 gte_stsxy3(&s->p[6], &s->p[7], &s->p[8]);
                 gte_stsz3(&s->p[6].vz, &s->p[7].vz, &s->p[8].vz);
+
                 for (r = 1; r >= 0; r--) {
                     for (c = 1; c >= 0; c--) {
                         s->cell = D_800EC060_roomGrid.cells[s->w * (y * 2 + r) + x * 2 + c];
                         if (!(s->cell & 1)) {
                             continue;
                         }
+
                         s->tex = (s->cell >> 3) & 0xF;
                         k = r * 3 + c;
                         s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
+
                         switch ((s->cell >> 2) & 1) {
                         case 0:
                             s->v[0] = s->p[k];
@@ -384,15 +418,18 @@ void RoomGrid_Draw_80043AAC(void) {
                             s->v[3] = s->p[k + 1];
                             break;
                         }
+
                         gte_ldsxy3_s8(&s->v[0]);
                         gte_nclip();
                         gte_stopz(&s->d0);
                         gte_ldsxy0(*(u32 *)&s->v[3]);
                         gte_nclip();
                         gte_stopz(&s->d1);
+
                         if (s->d0 < 0 && s->d1 > 0) {
                             continue;
                         }
+
                         {
                             s32 x1, mx;
                             x0 = s->v[0].vx;
@@ -401,12 +438,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vx;
                             }
+
                             x2 = s->v[2].vx;
                             x3 = LHW(&s->v[3].vx);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vx;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -415,6 +454,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
+
                         {
                             s32 x1, mx;
                             x0 = s->v[0].vy;
@@ -423,12 +463,14 @@ void RoomGrid_Draw_80043AAC(void) {
                                 x1 = x0;
                                 x0 = s->v[1].vy;
                             }
+
                             x2 = s->v[2].vy;
                             x3 = LHW(&s->v[3].vy);
                             if (x3 < x2) {
                                 x3 = x2;
                                 x2 = s->v[3].vy;
                             }
+
                             mx = x3;
                             if (mx < x1) mx = x1;
                             mn = x2;
@@ -437,6 +479,7 @@ void RoomGrid_Draw_80043AAC(void) {
                                 continue;
                             }
                         }
+
                         *(u32 *)&s->uv[0] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2];
                         *(u32 *)&s->uv[2] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2 + 1];
                         { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
@@ -445,6 +488,7 @@ void RoomGrid_Draw_80043AAC(void) {
                         *(u32 *)&s->uv[2] += t; }
                         {
                         s32 j = s->w * (y * 2 + r) + x * 2 + c;
+
                         switch ((s->cell >> 2) & 1) {
                         case 0:
                             s->ci = *(u16 *)&D_800EC060_roomGrid.colourIndices[j * 2];
@@ -465,6 +509,7 @@ void RoomGrid_Draw_80043AAC(void) {
                         }
                         }
                         }
+
                         if ((s->cell >> 1) & 1) {
                             Gfx_EmitDepthCuedGT4_80044F14(0);
                         } else {
@@ -476,6 +521,7 @@ void RoomGrid_Draw_80043AAC(void) {
             }
         }
     }
+
     // Never runs ((u16)y >> 16 is 0) and combine deletes it, but this second assignment of s
     // stops combine from treating s as the constant 0x1F800000: with s known, combine rewrites
     // s + 0x200 as s | 0x200 and the s16 scratch reads stay lhu/sll/sra instead of lh.

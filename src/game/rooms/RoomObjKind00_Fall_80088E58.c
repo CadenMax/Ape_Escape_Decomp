@@ -60,30 +60,38 @@ s32 RoomObjKind00_Fall_80088E58(Struct80088E58 *obj) {
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
+
         return 0;
     }
+
     RoomObj_ProbePoint_8008BF2C(obj, &probe);
     D_800EC410_game.skipAreaFloor = 1;
     h = Ground_GetHeight_80043420(probe.vx, probe.vy, probe.vz);
+
     if (regs->unk8 == 1 && regs->unk0 < 0) {
         h = 0x7FFF;
     }
+
     if (obj->unk32 > 0) {
         if (obj->y >= h) {
             obj->unk1C = 0;
             obj->unk34 = 0;
             return 0;
         }
+
         t = --obj->unk32;
         d = (1 - (s16)(t % 2) * 2) * 32;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY += d;
         }
+
         obj->y += d;
         return 0;
     } else {
         u16 e = obj->unk1C + 8;
         obj->unk1C = e;
+
         if (obj->y + (s16)e > h) {
             d = h - obj->y;
             obj->unk1C = 0;
@@ -92,9 +100,11 @@ s32 RoomObjKind00_Fall_80088E58(Struct80088E58 *obj) {
             d = e;
         }
     }
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posY += d;
     }
+
     obj->y += d;
     return 0;
 }

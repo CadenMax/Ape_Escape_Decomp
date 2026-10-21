@@ -28,5 +28,6 @@ void Cutscene_SetBoneMatrices_801397B8(s16 *bones, Arg1 *obj, s32 hasScale) {
         Cutscene_BuildMatrix_801396E4(&D_800E9D40_boneMat1[i], bones, hasScale);
         CompMatrix(&D_800E7980_viewMatrix, &D_800E9D40_boneMat1[i], &D_800E9D40_boneMat1[i]);
     }
+
     Model_ProjectVerts_80016A80(obj);
 }

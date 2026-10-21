@@ -10,8 +10,10 @@ s32 TimeStation_CoinCount_8013E2DC(void) {
     if (Save_RaceFlags_80096590(0x13) & 0x10) {
         n += 5;
     }
+
     if (Save_RaceFlags_80096590(0x24) & 0x10) {
         n += 5;
     }
+
     return n;
 }

@@ -50,22 +50,27 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
             GalaxyMonkey_CollectPowerUps_8013BB00(i);
             break;
         }
+
         pl = &D_8013FDB0_ships[i];
         dx = e->stick[2] >> 2;
         dy = e->stick[3] >> 2;
         x = pl->posX + dx;
         y = pl->posY + dy;
+
         if (D_8013F420_playState.mode != 1) {
             x = (x < -0x540) ? -0x540 : (x > 0x540) ? 0x540 : x;
             y = (y < -0x400) ? -0x400 : (y > 0x400) ? 0x400 : y;
         }
+
         pl->posX = x;
         pl->posY = y;
         pl->up.vx = Math_StepToward_800463C4(pl->up.vx, -dx << 7, 0x80);
         pl->up.vy = Math_StepToward_800463C4(pl->up.vy, -dy << 7, 0x80);
+
         if (pl->timer == 0 || (pl->timer & 1)) {
             GalaxyMonkey_DrawShip_8013AF54(pl);
         }
+
         if (e->aimMag >= 0x79 && !(D_800EC410_game.frame & 3)) {
             switch (pl->power) {
             case 0:
@@ -78,9 +83,11 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
                 GalaxyMonkey_SpawnPlayerShot3Way_801397CC(&pl->posX, &e->aimDir, i + 1);
                 break;
             }
+
             Sound_PlaySE_800878D0(0x4F);
         }
     }
+
     if (D_8013FC38_players.pl[0].state >= 3 && D_8013FC38_players.pl[1].state >= 3) {
         v = (VECTOR *)0x1F800000;
         x0 = D_8013FDB0_ships[0].posX;
@@ -94,11 +101,14 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
         v->vz = 0;
         v->vy = ey;
         gte_sqr0_b();
+
         if (ex == 0 && ey == 0) {
             ex = 1;
         }
+
         v->vx = ex;
         gte_stmac12(ex, ey);
+
         if (ex + ey <= 0x23FFF) {
             VectorNormal(v, v);
             x0 = (x0 + x1) >> 1;

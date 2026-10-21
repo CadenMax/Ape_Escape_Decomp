@@ -58,10 +58,12 @@ s32 SoundTest_MainMenu_80136244(void) {
 
     DebugText_SetPosThunk_8008CD40(0x64, 0x28);
     DebugText_PrintfForced_8008CCDC(D_80136AA0_strMainMenu);
+
     for (i = 0; i < 3; i++) {
         DebugText_SetPosThunk_8008CD40(0xA0, 0x64 + i * 20);
         DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136FC4_menuItems[i]);
     }
+
     DebugText_SetPosThunk_8008CD40(0xBE, 0x96);
     DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name);
     DebugText_SetPosThunk_8008CD40(0x104, 0x96);
@@ -96,9 +98,11 @@ s32 SoundTest_MainMenu_80136244(void) {
     b0 = pad->held & pad->changed;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);
+
         if (D_80136B50_menuRow == 0) {
             return -1;
         }
+
         if (D_80136B50_menuRow == 1) {
             D_80136B4C_page = D_80136B50_menuRow;
             D_80136B44_seId = 0;
@@ -108,34 +112,41 @@ s32 SoundTest_MainMenu_80136244(void) {
             D_80136FB4_sightLoadList = D_80136B54_sightSets[D_80136B40_sightSet].val;
             D_80136B48_bgmMuted = 0;
             Load_StartList_80011194(&D_80136FB4_sightLoadList);
+
             while (Load_Poll_800116C0() >= 0) {
                 Cd_Manage_800125B8();
             }
+
             return 0;
         }
     } else {
         btn = pad->repeat;
         if (btn & 0x1000) {
             Sound_PlaySE_800878D0(0);
+
             if (--D_80136B50_menuRow < 0) {
                 D_80136B50_menuRow = 2;
             }
         } else if (btn & 0x4000) {
             Sound_PlaySE_800878D0(0);
+
             if (++D_80136B50_menuRow >= 3) {
                 D_80136B50_menuRow = 0;
             }
         } else if (btn & 0x8000) {
             Sound_PlaySE_800878D0(0);
+
             if (--D_80136B40_sightSet < 0) {
                 D_80136B40_sightSet = 0x2A;
             }
         } else if (btn & 0x2000) {
             Sound_PlaySE_800878D0(0);
+
             if (++D_80136B40_sightSet >= 0x2B) {
                 D_80136B40_sightSet = 0;
             }
         }
     }
+
     return 0;
 }

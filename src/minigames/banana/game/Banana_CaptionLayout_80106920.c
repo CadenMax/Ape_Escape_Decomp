@@ -40,9 +40,11 @@ void Banana_CaptionLayout_80106920(Obj *self) {
     PolyFT4 *prim;
 
     base = self->x + (0x13 - self->glyphCount) * 8;
+
     for (i = 0; ; i++) {
         if (i >= 2) return;
         buf = &self->bufs[i];
+
         for (j = 0; j < self->glyphCount; j++) {
             prim = (PolyFT4 *)((s32)buf + j * 0x28 + 0x30);
             x = base + j * 16;

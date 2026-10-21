@@ -33,6 +33,7 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     z = RotTransPers(&sv, &scr, &scr.a, &scr.a);
     x = scr.x;
     y = scr.y;
+
     if (wide != 0) {
         lim = D_800B4E12_offscreenFarZWide;
         margin = 500;
@@ -40,8 +41,10 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
         margin = 0;
         lim = D_800B4E10_offscreenFarZ;
     }
+
     if ((v = x, v < -100 - margin) || margin + 0x1E4 < v || (v = y, v < -100 - margin) || margin + 0x164 < v || lim < z || z <= 0) {
         return 1;
     }
+
     return 0;
 }

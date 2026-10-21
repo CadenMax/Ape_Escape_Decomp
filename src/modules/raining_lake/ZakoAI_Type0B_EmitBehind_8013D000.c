@@ -12,6 +12,7 @@ void ZakoAI_Type0B_EmitBehind_8013D000(Zako *z) {
 
     temp = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = temp;
+
     if (((temp >> 8) & 0x3F) == 0) {
         pos.vx = z->posX - ((z->dir.vx * 25) >> 9);
         pos.vy = z->posY;

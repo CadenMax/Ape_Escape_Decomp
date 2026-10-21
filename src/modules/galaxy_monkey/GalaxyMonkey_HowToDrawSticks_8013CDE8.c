@@ -31,6 +31,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         } else {
             mat.t[1] = frame - 0x630;
         }
+
         mat.t[2] = 0x180;
         scale.vx = 0x400;
         scale.vy = 0x400;
@@ -58,6 +59,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         } else {
             mat.t[1] = frame - 0x630;
         }
+
         mat.t[2] = 0x180;
         scale.vx = 0x400;
         scale.vy = 0x400;

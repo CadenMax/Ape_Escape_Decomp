@@ -65,6 +65,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
     if (idx == -1) {
         return;
     }
+
     p = &D_80141DF0_type3FShots[idx];
     { s32 _k = z->turnStep + 0x1000; ang = (z->heading + _k) % 0x1000; }
     s = rcos(ang);
@@ -77,12 +78,15 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
     p->timer++;
     pl = &D_800EC2A0_player;
     dist = Vec_Length_80046638(pl->posX - p->x, 0, pl->posZ - p->z);
+
     if (aimed != 0) {
         if (dist > 0x400) {
             speed = 100;
+
             if (((D_800E78B0_zakoTime + 6) << 9) < dist) { // the ZAKO menu's "time" byte, used as a distance here
                 speed = 50;
             }
+
             v.x = pl->posX - p->x;
             v.y = 0;
             v.z = pl->posZ - p->z;
@@ -92,6 +96,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
             p->vz = v.z / speed;
             n = dist / t;
             p->gravity = 1;
+
             if (n == 0) {
                 p->vy = 0;
             } else {
@@ -112,6 +117,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
         p->gravity = 2;
         p->vx = s / 48;
         p->vz = c / 48;
+
         if (n == 0) {
             p->vy = 0;
         } else {
@@ -119,9 +125,11 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Actor *z, s16 side, s16 height, s16 fwd, s3
             if (d < -100) {
                 d = -100;
             }
+
             p->vy = d / n - n;
         }
     }
+
     p->owner = (s8)z->slot;
     p->mayDropItem = mayDropItem;
     Obj_PlaySE_80055424(z, 0x77);

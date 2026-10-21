@@ -20,12 +20,14 @@ void Snd_UpdateVoiceVolume_800A09E0(u16 voice) {
     base = D_800E08B0_sndVoices;
     e = &base[voice];
     f += e->seq;
+
     if (e->isSE != 0) {
         D_800E1930_sndBankHeader = D_800E1240_sndBanks[f->bank].hdr;
         D_800B4EA0_sndChannel = (SndChannel *)((u8 *)D_800E1240_sndBanks[f->bank].hdr + D_800E1930_sndBankHeader->seProgOff + (e->midiCh * 16 + 16));
     } else {
         D_800B4EA0_sndChannel = (SndChannel *)(f->data + (e->midiCh * 16 + 16));
     }
+
     D_800E08B0_sndVoices[voice].volChan = D_800B4EA0_sndChannel->outVol;
     off = voice * 16;
     ((SpuVoiceRegs *)((u8 *)D_800E1934_spuRegs + off))->volL = Snd_VoiceSpuVolume_800A0B44(voice, 0);

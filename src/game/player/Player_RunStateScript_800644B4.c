@@ -174,6 +174,7 @@ loop:
                 break;
             }
         }
+
         switch (p[2]) {
         case 2:
         case 6:
@@ -190,6 +191,7 @@ loop:
             off += 4;
             break;
         }
+
         goto loop;
     }
 }

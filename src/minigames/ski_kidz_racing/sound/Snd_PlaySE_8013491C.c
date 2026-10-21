@@ -11,5 +11,6 @@ s32 Snd_PlaySE_8013491C(s32 bank, s32 prog, s32 key) {
     } else {
         ret = -1;
     }
+
     return ret;
 }

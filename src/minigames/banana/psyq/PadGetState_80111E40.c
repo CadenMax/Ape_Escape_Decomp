@@ -26,5 +26,6 @@ s32 PadGetState_80111E40(s32 port) {
             return 4;
         }
     }
+
     return p->state;
 }

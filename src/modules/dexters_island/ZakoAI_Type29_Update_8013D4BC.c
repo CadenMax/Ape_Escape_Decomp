@@ -26,11 +26,13 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
         obj->pathIdx = 0;
         obj->radius = 0;
         obj->attack = 0;
+
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);
             Zako_FacePathPoint_8005868C(obj, 1);
             obj->homeY = obj->posY -= 0x64;
         }
+
         obj->state = 1;
         obj->flags.w &= ~0x40;
         D_800EC410_game.roomObjs[obj->roomObj].sizeX = 0xFA;
@@ -39,6 +41,7 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
         obj->animFrame = obj->animTable[0];
         obj->flags.w |= 8;
     }
+
     switch (obj->state) {
     case 1:
         if (D_800E78A2_zakoGenTrigger == 1) {
@@ -52,6 +55,7 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
                 obj->state = 3;
                 ZakoAI_Type29_FaceAlongPath_8013D454(obj);
             }
+
             Obj_ApplyVelocity_80055510(obj);
         }
         break;
@@ -68,11 +72,14 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
         break;
     case 5:
         Zako_FollowPath_800585F0(obj, ZakoAI_Type29_AnimSineSpeed_8013D2B8(obj, 0x34, 8), 0, 0);
+
         if (obj->pathIdx == 0) {
             ZakoAI_Type29_Restart_8013D4A8(obj);
         }
+
         Obj_ApplyVelocity_80055510(obj);
         break;
     }
+
     ZakoAI_Type29_SetRidePoint_8013D3D0(obj);
 }

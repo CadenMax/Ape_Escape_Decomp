@@ -20,5 +20,6 @@ s32 RoomObj_ContainsPointMargin_80094410(Box *b, Pos *p, s16 mx, s16 mz) {
         p->z >= b->z - b->d - mz && p->y >= b->y - b->h && b->y >= p->y) {
         return 1;
     }
+
     return 0;
 }

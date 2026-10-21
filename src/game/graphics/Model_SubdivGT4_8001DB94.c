@@ -11,6 +11,7 @@ typedef struct {
         u32 w;
         struct { s16 x, y; } d;
     } sxy;
+
     union {
         u32 w;
         struct { s16 z, pad; } f;
@@ -99,12 +100,14 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
         x1 = x0;
         x0 = s->sxy[1].vx;
     }
+
     x2 = s->sxy[2].vx;
     x3 = *(s32 *)&s->sxy[2].vy >> 16;
     if (x3 < x2) {
         x3 = x2;
         x2 = s->sxy[3].vx;
     }
+
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
@@ -112,30 +115,36 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
     do {
         if (x0 < mn) mn = x0;
     } while (0);
+
     if (mx < 0 || mn > 0x180) return prim;
     x0 = s->sxy[0].vy;
     x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
     if (x1 < x0) {
         x1 = x0;
+
         do {
             x0 = s->sxy[1].vy;
         } while (0);
     }
+
     x2 = s->sxy[2].vy;
     x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
     if (x3 < x2) {
         x3 = x2;
         x2 = s->sxy[3].vy;
     }
+
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
     if (x0 < mn) mn = x0;
     if (mx < 0 || mn > 0x100) return prim;
     gte_stopz_m(&s->opz);
+
     if (depth == 0) {
         t = (p->v[0].zz.f.z >> 4) + (p->v[1].zz.f.z >> 4) + (p->v[2].zz.f.z >> 4) + (p->v[3].zz.f.z >> 4);
         if (t < 0x1C) return prim;
+
         if (t >= 0xFC1) t = 0xFC0;
         o = ot;
         if (!(s->emitFlags & 1)) o = ot + t;
@@ -171,7 +180,9 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
         p[1].t1.f.tpage = p->t1.f.tpage;
         a = p->v[0].zz.f.z;
         b = p->v[1].zz.f.z;
+
         if (a < 0xA4) a = 0xA4;
+
         if (b < 0xA4) b = 0xA4;
         {
             s32 X, Y, c0, c1, d0, d1;
@@ -194,9 +205,11 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[1].sxy.d.y = (Y + c0) / (a + b);
             p[1].v[1].zz.f.z = (a + b) / 2;
         }
+
         b = p->v[2].zz.f.z;
         p[1].t1.f.uv.c.v = (p->t0.f.uv.c.v + p->t1.f.uv.c.v) >> 1;
         p[1].t1.f.uv.c.u = (p->t0.f.uv.c.u + p->t1.f.uv.c.u) >> 1;
+
         if (b < 0xA4) b = 0xA4;
         {
             s32 X, Y, c0, c1, d0, d1;
@@ -221,9 +234,11 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[2].sxy.d.y = (Y + c0) / (a + b);
             p[1].v[2].zz.f.z = (a + b) / 2;
         }
+
         a = p->v[1].zz.f.z;
         p[1].t2.uv.c.u = (p->t0.f.uv.c.u + p->t2.uv.c.u) >> 1;
         p[1].t2.uv.c.v = (p->t0.f.uv.c.v + p->t2.uv.c.v) >> 1;
+
         if (a < 0xA4) a = 0xA4;
         {
             s32 X, Y;
@@ -240,6 +255,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[3].sxy.d.y = Y / (a + b);
             p[1].v[3].zz.f.z = (a + b) / 2;
         }
+
         p[1].t3.uv.c.u = (p->t1.f.uv.c.u + p->t2.uv.c.u) >> 1;
         p[1].t3.uv.c.v = (p->t1.f.uv.c.v + p->t2.uv.c.v) >> 1;
         p[1].code = p->code;
@@ -261,7 +277,9 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
         p[1].v[2].zz.w = p[1].v[3].zz.w;
         p[1].col[2] = p[1].col[3];
         p[1].t2.uv.h = p[1].t3.uv.h;
+
         if (a < 0xA4) a = 0xA4;
+
         if (b < 0xA4) b = 0xA4;
         {
             s32 X, Y, c0, c1, d0, d1;
@@ -286,6 +304,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[3].sxy.d.y = (Y + c0) / (a + b);
             p[1].v[3].zz.f.z = (a + b) / 2;
         }
+
         p[1].t3.uv.c.u = (p->t1.f.uv.c.u + p->t3.uv.c.u) >> 1;
         p[1].t3.uv.c.v = (p->t1.f.uv.c.v + p->t3.uv.c.v) >> 1;
         prim = Model_SubdivGT4_8001DB94(ot, prim, p + 1, depth - 1);
@@ -302,7 +321,9 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
         p[1].v[1].zz.w = p[1].v[3].zz.w;
         p[1].col[1] = p[1].col[3];
         p[1].t1.f.uv.h = p[1].t3.uv.h;
+
         if (a < 0xA4) a = 0xA4;
+
         if (b < 0xA4) b = 0xA4;
         {
             s32 X, Y, c0, c1, d0, d1;
@@ -327,6 +348,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[2].sxy.d.y = (Y + c0) / (a + b);
             p[1].v[2].zz.f.z = (a + b) / 2;
         }
+
         p[1].t2.uv.c.u = (p->t2.uv.c.u + p->t3.uv.c.u) >> 1;
         p[1].t2.uv.c.v = (p->t2.uv.c.v + p->t3.uv.c.v) >> 1;
         p[1].v[3].sxy.w = p->v[3].sxy.w;
@@ -350,6 +372,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
         p[1].v[2].zz.w = p->v[2].zz.w;
         p[1].col[2] = p->col[2];
         p[1].t2.uv.h = p->t2.uv.h;
+
         if (a < 0xA4) a = 0xA4;
         b = p->v[2].zz.f.z;
         if (b < 0xA4) b = 0xA4;
@@ -376,9 +399,11 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, GQuad *p, s32 depth) {
             p[1].v[0].sxy.d.y = (Y + c0) / (a + b);
             p[1].v[0].zz.f.z = (a + b) / 2;
         }
+
         p[1].t0.f.uv.c.u = (p->t0.f.uv.c.u + p->t2.uv.c.u) >> 1;
         p[1].t0.f.uv.c.v = (p->t0.f.uv.c.v + p->t2.uv.c.v) >> 1;
         prim = Model_SubdivGT4_8001DB94(ot, prim, p + 1, depth - 1);
     }
+
     return prim;
 }

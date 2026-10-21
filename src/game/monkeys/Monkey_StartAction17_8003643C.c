@@ -14,5 +14,6 @@ void Monkey_StartAction17_8003643C(void) {
         p->action = 0x17;
         Monkey_RestartAnim_800331D0(0x17);
     }
+
     Monkey_QueueVoice_80033764(0x46, 0x1E);
 }

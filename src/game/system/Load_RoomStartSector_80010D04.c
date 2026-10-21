@@ -22,11 +22,13 @@ void Load_RoomStartSector_80010D04(s32 room) {
     LoadEntry *files;
 
     files = D_800A8290_rooms[room].files;
+
     if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room, &D_800A8290_rooms[room]) != 0) {
         file = files[0].file;
     } else {
         file = files[1].file;
     }
+
     Cd_FilePos_80012C0C(&filePos, file);
     CdPosToInt(&filePos);
 }

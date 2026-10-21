@@ -11,6 +11,7 @@ s16 Snd_StartFade_80126A54(s16 seq, s16 len, u16 ch, s16 target) {
 
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
+
     if (ch == 0xFFFF) {
         D_80170F48_sndCurData = p->data;
         p->fade.f.mOn[0] = 1;
@@ -28,6 +29,7 @@ s16 Snd_StartFade_80126A54(s16 seq, s16 len, u16 ch, s16 target) {
         p->fade.f.from[ch] = D_80170F4C_sndChannel->volume;
         ret = D_80170F4C_sndChannel->volume;
     }
+
     p->fading = 1;
     return ret;
 }

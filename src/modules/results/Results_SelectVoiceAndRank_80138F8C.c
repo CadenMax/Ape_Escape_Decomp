@@ -20,18 +20,21 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     D_80139B70_scriptCtl.unk48 = 0;
     D_80139B70_scriptCtl.xaTrack = 0;
     D_80139B70_scriptCtl.resultLoopAnim = 0;
+
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
         if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_scriptCtl.unk48 |= 1;
             }
         }
+
         if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(5) != 5) {
                 D_80139B70_scriptCtl.unk48 |= 2;
             }
         }
     }
+
     switch (D_800EC410_game.gameMode) {
     case 0xC:
         if (!(D_80139B70_scriptCtl.unk48 & 2)) {
@@ -46,35 +49,44 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         a3 = 0;
         a1 = 0;
+
         if (p[0] < (u32)D_800EC410_game.stageClock) {
             D_80139B70_scriptCtl.resultLoopAnim = 4;
+
             if (!(D_80139B70_scriptCtl.unk48 & 2)) {
                 D_80139B70_scriptCtl.xaTrack = 0x25;
             }
         } else {
             if (p[0] >= (u32)D_800EC410_game.bestTime) {
                 a3 = 1;
+
                 if (p[1] >= (u32)D_800EC410_game.bestTime) {
                     a3 = 2;
+
                     if (p[2] >= (u32)D_800EC410_game.bestTime) {
                         a3 = 3;
                     }
                 }
             }
+
             if (p[0] >= (u32)D_800EC410_game.stageClock) {
                 a1 = 1;
+
                 if (p[1] >= (u32)D_800EC410_game.stageClock) {
                     a1 = 2;
+
                     if (p[2] >= (u32)D_800EC410_game.stageClock) {
                         a1 = 3;
                     }
                 }
             }
+
             if (a3 >= a1) {
                 if ((u32)D_800EC410_game.stageClock < D_800EC410_game.bestTime) {
                     if (!(D_80139B70_scriptCtl.unk48 & 2)) {
                         D_80139B70_scriptCtl.xaTrack = 0x24;
                     }
+
                     D_80139B70_scriptCtl.resultLoopAnim = 3;
                 } else {
                     D_80139B70_scriptCtl.xaTrack = 0;
@@ -95,6 +107,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
                     D_80139B70_scriptCtl.resultLoopAnim = 7;
                     break;
                 }
+
                 if (D_80139B70_scriptCtl.unk48 & 2) {
                     D_80139B70_scriptCtl.xaTrack = 0;
                 }

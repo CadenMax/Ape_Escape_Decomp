@@ -32,13 +32,16 @@ search:
         if (cur->size == 0) {
             HEAP_PANIC();
         }
+
         cur->size = 0;
         goto merge;
     }
+
     cur = cur->next;
     if (cur == 0) {
         HEAP_PANIC();
     }
+
     goto search;
 merge:
     cur = D_801404B8_heapHead;

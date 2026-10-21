@@ -44,10 +44,12 @@ void Monkey_SetEdge_8003B694(s16 from, s16 to) {
         if (min < D_800B4DDC_monkeyEdges[i].minNode) {
             break;
         }
+
         if (D_800B4DDC_monkeyEdges[i].minNode == min) {
             if (max < D_800B4DDC_monkeyEdges[i].maxNode) {
                 break;
             }
+
             if (D_800B4DDC_monkeyEdges[i].maxNode == max) {
                 D_800B4DC8_curMonkey->edgeFlags = D_800B4DDC_monkeyEdges[i].flags;
                 break;

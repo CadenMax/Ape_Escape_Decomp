@@ -182,14 +182,17 @@ s32 Pause_Run_8007FAB0(void) {
     D_800F4E70_hudPanels.flags |= 0x10;
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
+
     if (Stage_IsTimed_80097758() == 0) {
         Hud_ShowChipCounter_800959A0(1);
     }
+
     Pause_SetLabelLayout_80081C30(0);
     Pause_SetLabelLayout_80081C30(1);
     SetUnreadGlobal_80082310(1);
     DrawSync(0);
     VSync(2);
+
     do {
         Pad_Update_80013254(2);
         D_800EC410_game.bufIdx ^= 1;
@@ -201,8 +204,10 @@ s32 Pause_Run_8007FAB0(void) {
         D_800EC410_game.ot = ot;
         DebugText_Reset_8008C470();
         p = D_800EC410_game.prim;
+
         if (D_800BF034_pause.toGadgets != 0) {
             D_800BF034_pause.toGadgets = 0;
+
             if (Pause_ButtonEnabled_800820C4(0) != 0) {
                 ret = 0;
                 cur = 0;
@@ -215,21 +220,26 @@ s32 Pause_Run_8007FAB0(void) {
                 D_800BF034_pause.state = 1;
             }
         }
+
         switch (D_800BF034_pause.state) {
         case 2:
             Pause_CheatInput_8007F46C();
+
             if (D_800BF034_pause.timer < 0x100) {
                 D_800BF034_pause.timer++;
             }
+
             ret = 0;
             Text_SetPos_8008DE90(0x100, 0xAA);
             Text_Print_8008DEA8(D_800B2774_returnLabel);
             Pause_DrawLabels_80081DE8();
             p = D_800EC410_game.prim;
+
             for (i = 0; i < 4; i++) {
                 a = rcos(i << 10) / 52;
                 p = Pause_DrawRingButton_8007F644(a, rsin(i << 10) / 74, i, D_800BF034_pause.timer, p, ot);
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x20) {
                 if (Pause_ButtonEnabled_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
@@ -238,6 +248,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_SetLabelLayout_80081C30(3);
                 }
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x80) {
                 if (Pause_ButtonEnabled_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
@@ -247,6 +258,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_SetLabelLayout_80081C30(4);
                 }
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x10) {
                 if (Pause_ButtonEnabled_800820C4(0) != 0) {
                     ret = 0;
@@ -257,6 +269,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Sound_PlaySE_800878D0(3);
                 }
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x40) {
                 if (Pause_ButtonEnabled_800820C4(3) != 0) {
                     ret = 0;
@@ -268,6 +281,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Pause_OptionsInit_80082E10();
                 }
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xC00) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
@@ -280,9 +294,11 @@ s32 Pause_Run_8007FAB0(void) {
                 a = rcos((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
                 p = Pause_DrawRingButton_8007F644(a, rsin((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0, p, ot);
             }
+
             if (--D_800BF034_pause.timer == 0) {
                 D_800BF034_pause.state = 2;
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 3;
                 ret = 0;
@@ -294,6 +310,7 @@ s32 Pause_Run_8007FAB0(void) {
                 a = rcos((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
                 p = Pause_DrawRingButton_8007F644(a, rsin((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0x20, p, ot);
             }
+
             if (++D_800BF034_pause.timer >= 0x10) {
                 switch (ret) {
                 case 1:
@@ -315,24 +332,30 @@ s32 Pause_Run_8007FAB0(void) {
             Font_DrawString_8008231C(D_800B2768_strEmpty, (0x180 - Font_StringWidth_800822C4(D_800B2768_strEmpty)) >> 1, 0x78, 2);
             Font_DrawString_8008231C(D_800B276C_yesLabel, (0x180 - Font_StringWidth_800822C4(D_800B276C_yesLabel)) >> 1, 0x8C, 2);
             Font_DrawString_8008231C(D_800B2770_noLabel, (0x180 - Font_StringWidth_800822C4(D_800B2770_noLabel)) >> 1, 0xA0, 2);
+
             if (Stage_IsTimed_80097758() != 0) {
                 Font_DrawString_8008231C(D_800B2794_retryLabel, (0x180 - Font_StringWidth_800822C4(D_800B2794_retryLabel)) >> 1, 0xB4, 2);
             }
+
             b = D_800E53E0_pad.repeat;
             if (b & 0x5000) {
                 Sound_PlaySE_800878D0(0);
+
                 if (b & 0x1000) {
                     cur--;
                 } else {
                     cur++;
                 }
             }
+
             if (Stage_IsTimed_80097758() != 0) {
                 cur = (cur + 3) % 3;
             } else {
                 cur = (cur + 2) & 1;
             }
+
             w = 0x60;
+
             switch (cur) {
             case 0:
                 w = Font_StringWidth_800822C4(D_800B276C_yesLabel) + 0x30;
@@ -344,6 +367,7 @@ s32 Pause_Run_8007FAB0(void) {
                 w = Font_StringWidth_800822C4(D_800B2794_retryLabel) + 0x30;
                 break;
             }
+
             Pause_DrawCursor_800821B0(0xC0, cur * 20 + 0x8C, w);
             // volatile: keeps this otherwise dead reload of prim (lw before the window
             // draw); needed for the byte match
@@ -351,6 +375,7 @@ s32 Pause_Run_8007FAB0(void) {
             Pause_DrawWindow_80081FAC(0x5C, 0x50, 0xC0, Stage_IsTimed_80097758() ? 0x80 : 0x70);
             Pause_DrawLabels_80081DE8();
             p = D_800EC410_game.prim;
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
                 switch (cur) {
                 case 0:
@@ -369,12 +394,14 @@ s32 Pause_Run_8007FAB0(void) {
                     Sound_PlaySE_800878D0(3);
                     break;
                 }
+
                 Pause_SetLabelLayout_80081C30(1);
             }
             break;
         case 10:
             StageClock_Start_8005DD48();
             D_800EC410_game.prim = p;
+
             for (i = 0; i < 8; i++) {
                 s32 col;
                 s32 row;
@@ -387,6 +414,7 @@ s32 Pause_Run_8007FAB0(void) {
                 m.t[2] = 0x290;
                 RotMatrixZ(0x8C8, &m);
                 RotMatrixY((D_800EC410_game.frame + i) << 5, &m);
+
                 if (i == cur) {
                     Digit *d;
                     s32 f;
@@ -404,13 +432,16 @@ s32 Pause_Run_8007FAB0(void) {
                     if (f >= 8) {
                         f = (f - 8) ^ 7;
                     }
+
                     f >>= 1;
                     x0 = col * 16 + 0x30;
                     yt = row * 16 + 0x40;
                     y0 = yt;
                     y = yt - f;
+
                     for (vv = 0; vv <= 16; vv += 16) {
                         x = x0 - f;
+
                         for (u = 0; u <= 16; u += 16) {
                             d->len = 5;
                             d->mode = 0xE100023D;
@@ -423,9 +454,12 @@ s32 Pause_Run_8007FAB0(void) {
                             d++;
                             x += f + 16 + f;
                         }
+
                         y += f + 16 + f;
                     }
+
                     D_800EC410_game.prim = (u8 *)d;
+
                     if ((1 << i) & D_800F5284_gadgetsOwned[0]) {
                         s32 t;
                         s32 ww;
@@ -437,6 +471,7 @@ s32 Pause_Run_8007FAB0(void) {
                         if (t < 0x10) {
                             t = 0x10;
                         }
+
                         Text_SetPos_8008DE90(t, y0 + 0x20);
                         Text_Print_8008DEA8(hp->s[0]);
                         Text_SetPos_8008DE90(0x10, 0xA8);
@@ -454,8 +489,10 @@ s32 Pause_Run_8007FAB0(void) {
                     sc.vz = 0x800;
                     ScaleMatrix(&m, &sc);
                 }
+
                 m2 = m;
                 CompMatrix(&D_800AF180_aspectMatrix, &m, &m);
+
                 if ((1 << i) & D_800F5284_gadgetsOwned[0]) {
                     switch (i) {
                     case 0:
@@ -467,11 +504,13 @@ s32 Pause_Run_8007FAB0(void) {
                             v.vz = rcos(fr);
                             v.vx = rsin(fr);
                         }
+
                         if (cur == i) {
                             v.vy = 0;
                         } else {
                             v.vy = 0x800;
                         }
+
                         D_800E7980_viewMatrix = D_800AF180_aspectMatrix;
                         Radar_DrawGadgetModel_8009A654(&m, &m2, &v, D_800EC410_game.frame << 7);
                         break;
@@ -503,6 +542,7 @@ s32 Pause_Run_8007FAB0(void) {
                     Model_DrawWireframe_8001C938(ot, D_800E7DC0_projVerts, &D_800EC120_gadgetModels[0]);
                 }
             }
+
             Text_SetPos_8008DE90(0x114, 0x8A);
             Text_Print_8008DEA8(D_800B2774_returnLabel);
             b = D_800E53E0_pad.held & D_800E53E0_pad.changed;
@@ -512,23 +552,28 @@ s32 Pause_Run_8007FAB0(void) {
             do {
                 if (b & 0xF000) {
                     Sound_PlaySE_800878D0(0);
+
                     if (b & 0x8000) {
                         cur = (cur & 3) ? cur - 1 : cur + 3;
                         break;
                     }
+
                     if (b & 0x2000) {
                         cur = ((cur & 3) != 3) ? cur + 1 : cur - 3;
                         break;
                     }
+
                     if (b & 0x1000) {
                         cur = (cur >> 2) ? cur - 4 : cur + 4;
                         break;
                     }
+
                     if (b & 0x4000) {
                         cur = (cur >> 2) ? cur - 4 : cur + 4;
                         break;
                     }
                 }
+
                 if (b & 0xF0) {
                 if (Gadget_CanSwitch_80066FB0() == 0) {
                     Sound_PlaySE_800878D0(0x30);
@@ -537,6 +582,7 @@ s32 Pause_Run_8007FAB0(void) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[0]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
+
                         Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[0]);
                         D_800F51E0_gadgets.buttons[0] = ret;
                         Sound_PlaySE_800878D0(0x24);
@@ -548,6 +594,7 @@ s32 Pause_Run_8007FAB0(void) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[1]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
+
                         Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[1]);
                         D_800F51E0_gadgets.buttons[1] = ret;
                         Sound_PlaySE_800878D0(0x24);
@@ -559,6 +606,7 @@ s32 Pause_Run_8007FAB0(void) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[2]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
+
                         Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[2]);
                         D_800F51E0_gadgets.buttons[2] = ret;
                         Sound_PlaySE_800878D0(0x24);
@@ -570,6 +618,7 @@ s32 Pause_Run_8007FAB0(void) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[3]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
                         }
+
                         Gadget_ReplaceOnButtons_800811D8(ret, D_800F51E0_gadgets.buttons[3]);
                         D_800F51E0_gadgets.buttons[3] = ret;
                         Sound_PlaySE_800878D0(0x24);
@@ -579,9 +628,11 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
             } while (0);
+
             if (cur >= 8) {
                 cur %= 8;
             }
+
             D_800EC410_game.prim = p;
             Hud_DrawGadgets_800816F8();
             ret = cur;
@@ -592,6 +643,7 @@ s32 Pause_Run_8007FAB0(void) {
             SetPriority(p, 0, 0);
             addp(ot + 0xFFE, p);
             p += 0xC;
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
@@ -599,6 +651,7 @@ s32 Pause_Run_8007FAB0(void) {
                 Sound_PlaySE_800878D0(1);
                 StageClock_Stop_8005DD58();
             }
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x100) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
@@ -609,31 +662,39 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         case 11:
             D_800EC410_game.prim = p;
+
             if (D_800EC410_game.stageKind == 0xD) {
                 Pause_HubStatusScreen_80082ACC();
             } else {
                 Pause_StatusScreen_8008242C();
             }
+
             Pause_DrawLabels_80081DE8();
+
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
                 Sound_PlaySE_800878D0(1);
             }
+
             p = D_800EC410_game.prim;
             break;
         case 12:
             D_800EC410_game.prim = p;
+
             if (Pause_OptionsScreen_80082E3C() == -1) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
             }
+
             p = D_800EC410_game.prim;
             break;
         }
+
         D_800EC410_game.prim = p;
+
         if (Stage_IsTimed_80097758() != 0) {
             s32 k;
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
@@ -643,6 +704,7 @@ s32 Pause_Run_8007FAB0(void) {
                 Hud_DrawFreezeGauge_8005FFF4(k);
             }
         }
+
         switch (D_800BF034_pause.state) {
         case 4:
         case 10:
@@ -656,14 +718,17 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawLivesIcon_8005F62C(0x14, 0xD0);
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
             Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410_game.lives - 1);
+
             if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70_hudPanels.chipTimer = 0x51;
                 Hud_DrawChipCount_8005FDA0();
             }
+
             D_800F4E70_hudPanels.hintsOffsetY = -0x1C;
             Hud_DrawButtonHints_80046BE4();
             break;
         }
+
         p = D_800EC410_game.prim;
         SetPriority(p, 0, 0);
         addp(ot + 0xFFF, p);
@@ -681,10 +746,13 @@ s32 Pause_Run_8007FAB0(void) {
             u32 *o2 = (u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx];
             DrawOTag(o2 + 0xFFF);
         }
+
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm);
+
         if ((u32)(bufs[D_800EC410_game.bufIdx] + 0x9000) < (u32)D_800EC410_game.prim) {
             printf(D_800A61C4_strPacketFlow);
         }
+
         if (D_800BF034_pause.state == 0) {
             gte_SetGeomScreen(h);
             D_800BF034_pause.state = 0;
@@ -692,6 +760,7 @@ s32 Pause_Run_8007FAB0(void) {
             break;
         }
     } while (1);
+
     VSync(0);
     Mem_Sfree_8008C144(bufs[0]);
     Mem_Sfree_8008C144(bufs[1]);

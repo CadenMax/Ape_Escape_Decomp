@@ -99,6 +99,7 @@ void Effect_DrawRing_8006FA70(Ring *t) {
     scr->v[1].vz = 0;
     scr->v[0].vz = t->r1Z;
     oz = scr->otz;
+
     for (a = 0x1000; a >= 0; a -= 0x1000 / t->n) {
         scr->v[1].vx = rcos(a) * r2 / 4096;
         scr->v[1].vy = rsin(a) * r2 / 4096;
@@ -115,6 +116,7 @@ void Effect_DrawRing_8006FA70(Ring *t) {
         gte_stszotz(oz);
         oz++;
     }
+
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u0 = t->u0;
@@ -144,8 +146,10 @@ void Effect_DrawRing_8006FA70(Ring *t) {
             ot[*pz].addr = (u32)p;
             p++;
         }
+
         u = nu;
     }
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

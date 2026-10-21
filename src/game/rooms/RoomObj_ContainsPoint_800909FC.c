@@ -15,5 +15,6 @@ int RoomObj_ContainsPoint_800909FC(Bounds *bounds, int x, int y, int z)
         y <= bounds->y) {
         return 1;
     }
+
     return 0;
 }

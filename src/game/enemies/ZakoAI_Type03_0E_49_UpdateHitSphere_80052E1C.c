@@ -21,10 +21,13 @@ void ZakoAI_Type03_0E_49_UpdateHitSphere_80052E1C(Zako *z) {
         z->unkA8 = 0x140;
         Obj_PlaySE_80055424(z, 0x5F);
         timer = 0x32;
+
         if (D_800E78AD_zakoValue3 != 0) {
             timer = D_800E78AD_zakoValue3;
         }
+
         Obj_Countdown_800558AC(z, timer);
     }
+
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x78, (s16)z->posX, (s16) (z->posY - (z->height >> 1)), (s16)z->posZ, z->attack, z->collFlags);
 }

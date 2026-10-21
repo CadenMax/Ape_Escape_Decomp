@@ -41,5 +41,6 @@ s32 Mechanism_PlayerNearBase_801426D4(Unk801426D4 *obj, UnkArg1 *range) {
             }
         }
     }
+
     return 0;
 }

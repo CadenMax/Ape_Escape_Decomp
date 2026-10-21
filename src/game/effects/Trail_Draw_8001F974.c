@@ -71,13 +71,16 @@ void Trail_Draw_8001F974(void) {
     h = D_800B8B70_trail.head;
     e = &D_800B8B70_trail.pt[h];
     idx = h;
+
     if (e->life <= 0) {
         return;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
+
     while (e->life > 0) {
         n = &D_800B8B70_trail.pt[(idx + 11) % 12];
         if (n->life <= 0) {
@@ -86,25 +89,30 @@ void Trail_Draw_8001F974(void) {
             }
             break;
         }
+
         gte_ldv3_m(&e->a, &e->b, &n->a);
         gte_rtpt();
         life = e->life;
         *(u32 *)&p->r0 = life << 16;
+
         if (life > 0x10) {
             p->rgb1 = (life - 0x10) << 16;
         } else {
             p->rgb1 = 0;
         }
+
         if (life > 0x20) {
             p->rgb2 = (life - 0x20) << 16;
         } else {
             p->rgb2 = 0;
         }
+
         if (life > 0x30) {
             p->rgb3 = (life - 0x30) << 16;
         } else {
             p->rgb3 = 0;
         }
+
         gte_stsxy3_m(&p->xy0, &p->xy1, &p->xy2);
         gte_ldv0_m(&n->b);
         gte_rtps();
@@ -118,8 +126,10 @@ void Trail_Draw_8001F974(void) {
         if (e->life <= 0) {
             e->life = 0;
         }
+
         idx = (idx + 11) % 12;
         e = &D_800B8B70_trail.pt[idx];
     }
+
     D_800EC414_gamePrim = p;
 }

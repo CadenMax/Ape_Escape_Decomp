@@ -85,5 +85,6 @@ s32 CrypticRelics_PathLerp_8013E54C(Obj *obj) {
             obj->baseZ = anim->z;
         }
     }
+
     return 0;
 }

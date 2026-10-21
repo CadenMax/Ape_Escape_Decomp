@@ -11,9 +11,11 @@ s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx) {
         obj = &D_800EC410_game.roomObjs[objIdx];
         obj->flags &= 0x7FFF;
     }
+
     if (entryIdx < 0) {
         return 0;
     }
+
     Mechanism_ChainCollisionOn_801407AC(D_800EC410_game.mechanisms[entryIdx].unk8,
                   D_800EC410_game.mechanisms[entryIdx].unkA);
     return 0;

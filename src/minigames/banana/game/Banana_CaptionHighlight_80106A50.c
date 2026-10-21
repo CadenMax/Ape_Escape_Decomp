@@ -36,8 +36,10 @@ void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
     // needed for the byte match
     for (n = self->highlighted; ; n++) {
         if (n >= self->highlighted + *(s8 *)self->listPtr) goto done;
+
         for (i = 0, t = self->tex[n]; ; i++) {
             if (i >= 16) goto next;
+
             for (j = 0; ; j++) {
                 if (j >= 16) goto nexti;
                 q = &t[j][i];
@@ -45,8 +47,10 @@ void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
                     *q = color;
                 }
             }
+
         nexti:;
         }
+
     next:
         r.x = self->vramX + (n % 4) * 16;
         r.y = self->vramY + (n / 4) * 16;

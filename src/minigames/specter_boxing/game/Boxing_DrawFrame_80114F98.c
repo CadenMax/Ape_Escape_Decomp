@@ -40,6 +40,7 @@ void Boxing_DrawFrame_80114F98(Rect *r, void *ot, u16 flags) {
         AddPrim(ot, t);
         D_80135D28_primCursor += 0x10;
     }
+
     if (flags & 2) {
         c2 = col | 0x60000000;
         ((Tile *)D_80135D28_primCursor)->len = 3;
@@ -79,6 +80,7 @@ void Boxing_DrawFrame_80114F98(Rect *r, void *ot, u16 flags) {
         AddPrim(ot, t);
         D_80135D28_primCursor += 0x10;
     }
+
     if (flags & 4) {
         SetLineF3(D_80135D28_primCursor);
         l = (LineF3 *)D_80135D28_primCursor;
@@ -99,6 +101,7 @@ void Boxing_DrawFrame_80114F98(Rect *r, void *ot, u16 flags) {
         AddPrim(ot, l);
         D_80135D28_primCursor += 0x18;
     }
+
     SetDrawMode(D_80135D28_primCursor, 0, 1, 5, 0);
     AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor += 0xC;

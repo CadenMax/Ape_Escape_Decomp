@@ -24,9 +24,11 @@ s32 CamOnTrigger_Update_800931F0(Arg *e) {
     if (idx < 0) {
         return 0;
     }
+
     if (e->state != 0) {
         return 0;
     }
+
     target = &D_800EC410_game.mechanisms[idx];
     state = target->state;
     if (state == 1) {
@@ -35,5 +37,6 @@ s32 CamOnTrigger_Update_800931F0(Arg *e) {
         D_800EC2F8_playerFloorObj = -1;
         e->state = state;
     }
+
     return 0;
 }

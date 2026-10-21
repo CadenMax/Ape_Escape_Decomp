@@ -13,6 +13,7 @@ void ZakoAI_Type1A_SetHeading_8013E22C(Zako *self, Zako *base) {
     } else {
         angle = base->heading + 0x1000 - D_80141408_type20StackSpin;
     }
+
     // volatile: forces heading to be re-read from memory for the sin/cos calls; needed for the byte match
     *(volatile s16 *)&self->heading = angle % 0x1000;
     self->dir.vx = rcos(self->heading);

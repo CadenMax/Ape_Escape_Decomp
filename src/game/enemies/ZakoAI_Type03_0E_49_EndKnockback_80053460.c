@@ -14,12 +14,14 @@ void ZakoAI_Type03_0E_49_EndKnockback_80053460(Zako *z) {
         z->flags.w = flags & 0xFFEFFFFF;
         z->radius = 0x5A;
         z->height = 0xE4;
+
         if ((Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x600) != 0) && (z->type == 0x49)) {
             z->state = 0xA;
             z->unk8F = 0;
             Zako_SetVelY_8005327C(z, -0x2A);
             return;
         }
+
         ZakoAI_Type03_0E_49_EnterGoHome_80052EF4(z);
         z->turnSpeed = 0x5B;
     }

@@ -27,6 +27,7 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
 
     count = 0;
     base = Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
+
     for (i = 0; i < (s32) D_800EC410_game.roomCount; i++) {
         if (D_800EC410_game.room == base + i) {
             for (j = 0; j < 8; j++) {
@@ -36,6 +37,7 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
             }
         } else {
             states = Room_MonkeyStates_80097F68(base + i, monkeyCount);
+
             for (j = 0; j < 8; j++) {
                 if ((u32) (states[j] - 2) < 2U) {
                     count++;
@@ -43,5 +45,6 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
             }
         }
     }
+
     return count;
 }

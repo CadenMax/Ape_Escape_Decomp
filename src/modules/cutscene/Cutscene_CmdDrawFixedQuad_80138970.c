@@ -20,6 +20,7 @@ void Cutscene_CmdDrawFixedQuad_80138970(s32 cmd, u16 *packet) {
     vec.vy = packet[1];
     vec.vz = packet[2];
     vecCopy = vec;
+
     if (D_800F5B63_cutsceneScene == 7) {
         Cutscene_DrawFixedQuad_80138A00();
     }

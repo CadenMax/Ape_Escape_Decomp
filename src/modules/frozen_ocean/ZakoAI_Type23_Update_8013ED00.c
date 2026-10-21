@@ -39,10 +39,12 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     switch (obj->state) {
     case 1:
         obj->size = 0;
         obj->shadowSize += 6;
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             obj->size = 10;
             obj->state = 2;
@@ -57,6 +59,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
             obj->state = 3;
             obj->unk8F++;
         }
+
         if (Zako_IsSpikeInBoxXYZ_80057014(obj, 0x1F4) != 0) {
             Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY + 0x64, obj->posZ, 0xA01, 0x203);
         } else if (obj->posY < y - 0x2BC) {

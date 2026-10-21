@@ -8,5 +8,6 @@ s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3) {
     if (arg2 >= 0 && arg3 >= 0 && model >= 0) {
         RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + model * 32, mesh);
     }
+
     return 0;
 }

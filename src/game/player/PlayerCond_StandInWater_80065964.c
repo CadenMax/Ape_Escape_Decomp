@@ -15,16 +15,20 @@ s32 PlayerCond_StandInWater_80065964(void) {
     if (((flags >> 12) == 1) && (flags & 0xF)) {
         x = D_800EC2A0_player.slopeX;
         y = D_800EC2A0_player.slopeZ;
+
         if (x < 0) {
             x = -x;
         }
+
         if (y < 0) {
             y = -y;
         }
+
         x += y;
         if (x < 0x200) {
             ret = PlayerCond_OnGround_80065344() != 0;
         }
     }
+
     return ret;
 }

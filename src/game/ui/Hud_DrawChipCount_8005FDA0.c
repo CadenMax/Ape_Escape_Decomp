@@ -43,6 +43,7 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     s32 y1;
 
     timer = D_800F4E70_hudPanels.chipTimer;
+
     if (D_800F4E70_hudPanels.chipPending != 0) {
         D_800F4E70_hudPanels.chipTickDelay--;
         if (D_800F4E70_hudPanels.chipTickDelay == 0) {
@@ -61,6 +62,7 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     if (timer >= 0x5B) {
         return 1;
     }
+
     if (timer >= 0x51) {
         y0 = 0x1E - ((timer - 0x50) * 4);
         y1 = y0;

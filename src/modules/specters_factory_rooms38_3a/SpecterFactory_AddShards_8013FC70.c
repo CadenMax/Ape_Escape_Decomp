@@ -40,6 +40,7 @@ void SpecterFactory_AddShards_8013FC70(u16 *pos, s32 count) {
             p->vy = -((D_800AE9D0_rand1 >> 8) & 0x3F) - 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->vz = (s32)((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+
             if (--count == 0) {
                 break;
             }

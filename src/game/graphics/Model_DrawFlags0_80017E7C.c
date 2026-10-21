@@ -39,11 +39,13 @@ void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, Model *model) {
     n = model->hdr->count;
     src = model->colors;
     dst = (u32 *)0x1F800000;
+
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
         gte_cc();
         gte_strgb(&dst[i]);
     }
+
     Model_EmitPrims_800180D8(ot, prims, verts);
 }

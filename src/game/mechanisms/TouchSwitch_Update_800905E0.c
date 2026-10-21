@@ -19,5 +19,6 @@ s32 TouchSwitch_Update_800905E0(Mechanism *e) {
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, val, 0);
     }
+
     return 0;
 }

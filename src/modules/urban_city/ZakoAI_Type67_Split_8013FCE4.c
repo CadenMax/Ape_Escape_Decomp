@@ -13,5 +13,6 @@ void ZakoAI_Type67_Split_8013FCE4(Zako *z) {
     } else if (type == 0x68) {
         ZakoAI_Type67_SplitInto_8013FC30(z, 0x69);
     }
+
     Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
 }

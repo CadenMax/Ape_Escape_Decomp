@@ -18,11 +18,13 @@ int Mechanism_StopOnTriggerInit_8013D46C(Task *task)
     task->counter = 0;
     entry = &D_800EC410_game.mechanisms[task->entries[0]];
     object += task->object;
+
     if (entry->state == 0) {
         task->state = 0;
     } else {
         task->state = 1;
         object->kind &= 0xFF;
+
         for (i = 0; i < 2; i++) {
             if (task->entries[i + 2] >= 0) {
                 Mechanism *linked = &D_800EC410_game.mechanisms[task->entries[i + 2]];
@@ -31,5 +33,6 @@ int Mechanism_StopOnTriggerInit_8013D46C(Task *task)
             }
         }
     }
+
     return 0;
 }

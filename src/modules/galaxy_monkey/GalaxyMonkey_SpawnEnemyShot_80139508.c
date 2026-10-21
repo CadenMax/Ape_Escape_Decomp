@@ -19,6 +19,7 @@ void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 owner) {
     if (n > 32) {
         n = 32;
     }
+
     for (i = 0; i < n; i++, shot++) {
         if (shot->active == 0) {
             shot->vel.w = *(s32 *)dir;
@@ -29,9 +30,11 @@ void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 owner) {
             shot->z = 0xA40;
             shot->vel.v.vx = dir->x;
             shot->vel.v.vy = dir->y;
+
             if (dir->x == 0 && dir->y == 0) {
                 shot->vel.v.vy = 0x1000;
             }
+
             return;
         }
     }

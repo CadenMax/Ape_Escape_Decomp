@@ -26,5 +26,6 @@ s32 ZakoAI_Type00_IsSpikeInGrab_8013F3A4(Zako *z) {
             }
         }
     }
+
     return ret;
 }

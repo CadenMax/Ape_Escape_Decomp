@@ -16,18 +16,23 @@ void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep) {
     diff = ((Math_AngleXZ_80046360(dx, dz) + offset + 0x2000) % 0x1000) - z->heading;
     if (diff != 0) {
         sign = -1;
+
         if (diff > 0) {
             sign = 1;
         }
+
         mag = abs(diff);
         if (mag > 0x800) {
             mag = 0x1000 - mag;
             sign = -sign;
         }
+
         step = mag;
+
         if (mag >= maxStep) {
             step = maxStep;
         }
+
         z->turnStep = sign * step;
         z->turnLeft = mag / step;
     }

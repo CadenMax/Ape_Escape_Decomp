@@ -34,6 +34,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
     t = D_8013BA34_scriptCtlCounter;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
+
     if (t == 4) {
         r.w = 0x10;
         r.h = 0x30;
@@ -45,6 +46,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
             setaddr24m(ot, (u32)p << 8);
             setaddr24(p, tt);
         }
+
         p += 0x18;
         r.w = 0x10;
         r.h = 0x10;
@@ -56,11 +58,14 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
             setaddr24m(ot, (u32)p << 8);
             setaddr24(p, tt);
         }
+
         p += 0x18;
         D_800EC410_game.prim = p;
         return;
     }
+
     k = 0;
+
     if ((u32)(t - 6) < 0x72A) {
         switch (t % 15) {
         case 0:
@@ -70,10 +75,12 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
             k = 2;
             break;
         }
+
         if (k != 0) {
             r.w = 0x10;
             r.h = 0x10;
             r.y = 0xC0;
+
             switch (k) {
             case 1:
                 r.x = 0x1D0;
@@ -82,15 +89,19 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
                 r.x = 0x1E0;
                 break;
             }
+
             SetDrawMove(p, &r, 0x1E0, 0x70);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);
                 setaddr24(p, tt);
             }
+
             p += 0x18;
         }
+
         k = 0;
+
         switch (t % 60) {
         case 7:
         case 13:
@@ -103,10 +114,12 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
             k = 3;
             break;
         }
+
         if (k != 0) {
             r.w = 0x10;
             r.h = 0x30;
             r.y = 0xD0;
+
             switch (k) {
             case 1:
                 r.x = 0x1D0;
@@ -118,14 +131,17 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
                 r.x = 0x1C0;
                 break;
             }
+
             SetDrawMove(p, &r, 0x1E0, 0x40);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);
                 setaddr24(p, tt);
             }
+
             p += 0x18;
         }
     }
+
     D_800EC414_gamePrim = p;
 }

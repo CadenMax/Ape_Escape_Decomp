@@ -16,6 +16,7 @@ void Zako_Generator1_8005795C(void) {
 
     x = D_800E6A20_zako[D_800E7860_zakoGen.slot].homeX;
     z = D_800E6A20_zako[D_800E7860_zakoGen.slot].homeZ;
+
     if (D_800E7860_zakoGen.live < 3) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         if (((D_800AE9D0_rand1 >> 8) & 0xF) == 0) {

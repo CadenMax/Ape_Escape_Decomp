@@ -57,6 +57,7 @@ void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     gte_ldv0(v);
     gte_rtps();
     v++;
+
     while (n != 0) {
         out++;
         z++;
@@ -66,5 +67,6 @@ void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
         gte_rtps_zst(z, bias);
         v++;
     }
+
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
 }

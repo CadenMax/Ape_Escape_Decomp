@@ -35,6 +35,7 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Arg0 *g) {
         if (g->angle == g->angleUpStep) {
             Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
+
         g->angle += g->angleUpStep;
         if (g->angleMax < g->angle) {
             g->angle = g->angleMax;
@@ -50,16 +51,20 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Arg0 *g) {
         }
         break;
     }
+
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
+
     if (g->angleMax / 2 < g->angle) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
+
     if (g->dir == 1) {
         RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
     } else {
         RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
     }
+
     return 0;
 }

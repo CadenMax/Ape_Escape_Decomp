@@ -8,6 +8,7 @@ void Cutscene_ClearWords_8013AB38(s32 *dst, s32 size) {
     p = dst;
     n = size >> 2;
     i = 0;
+
     if (n > 0) {
         do {
             *p = 0;

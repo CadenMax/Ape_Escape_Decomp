@@ -9,5 +9,6 @@ s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz) {
         z->groundTilt = *(s32 *)0x1F8003FC;
         z->flags.w |= 0x100;
     }
+
     return z->groundY;
 }

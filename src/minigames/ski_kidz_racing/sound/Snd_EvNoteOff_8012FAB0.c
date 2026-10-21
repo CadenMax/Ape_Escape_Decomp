@@ -12,6 +12,7 @@ u8 Snd_EvNoteOff_8012FAB0(u8 seq) {
 
     b = D_8017EBB8_sndSeqs;
     b = &b[seq];
+
     for (i = 0; i < 0x18; i++) {
         a = &D_8017DB30_sndVoices[i];
         if (a->active == 1 && a->isSE == 0 && a->seq == seq &&
@@ -27,9 +28,11 @@ u8 Snd_EvNoteOff_8012FAB0(u8 seq) {
                 a->released = a->active;
                 a->damperHeld = 0;
             }
+
             Snd_SetKeyOffBit_8012FCAC(seq, i);
         }
     }
+
     b->pos += 3;
     return seq;
 }

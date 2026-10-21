@@ -21,6 +21,7 @@ void CardMenu_MenuPollThread_80138388(void) {
         case 9:
             break;
         }
+
         Card_Request_80010000(0x10, 0);
     }
 }

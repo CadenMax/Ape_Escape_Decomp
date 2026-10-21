@@ -46,9 +46,11 @@ static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
             break;
         }
     }
+
     if (i >= 8) {
         return 0;
     }
+
     p->px = x << 8;
     p->py = y << 8;
     p->pz = z << 8;
@@ -77,10 +79,12 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
+
     s = n + 0x20;
     if (s > 0x80) {
         s = 0x80;
     }
+
     v.vx = (dir->vx * s) >> 1;
     v.vy = (dir->vy * s) >> 1;
     v.vz = (dir->vz * s) >> 1;
@@ -89,21 +93,28 @@ void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir) {
     if (p == 0) {
         return;
     }
+
     *(SVECTOR *)&p->vx = v;
+
     if (n < 0x20) {
         return;
     }
+
     p = alloc_part(x, y, z, 4, s);
     if (p == 0) {
         return;
     }
+
     ApplyMatrixSV(D_8012CEE4_sparkSpreadMatrixA, &v, &p->vx);
+
     if (n < 0x60) {
         return;
     }
+
     p = alloc_part(x, y, z, 4, s);
     if (p == 0) {
         return;
     }
+
     ApplyMatrixSV(D_8012CF04_sparkSpreadMatrixB, &v, &p->vx);
 }

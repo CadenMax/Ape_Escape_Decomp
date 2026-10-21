@@ -16,6 +16,7 @@ void Snd_FreeVoices_80131C4C(void) {
 
     ctl = &D_801806C0_sndCtl;
     p = D_8017EBB8_sndSeqs;
+
     for (i = 0; i < 24; i++) {
         tmp = p->seDone;
         if (tmp == 1 && p->seActive == tmp) {
@@ -24,6 +25,7 @@ void Snd_FreeVoices_80131C4C(void) {
                     goto next;
                 }
             }
+
             p->wait = 0;
             p->seActive = 0;
             p->sePlaying = 0;
@@ -35,6 +37,7 @@ void Snd_FreeVoices_80131C4C(void) {
             p->bank = 0;
             ctl->sePending = 0;
         }
+
     next:
         p++;
     }
@@ -44,15 +47,18 @@ void Snd_FreeVoices_80131C4C(void) {
             if (D_8017DB30_sndVoices[i][13] != 0) {
                 ctl->seVoices -= (ctl->seVoices != 0);
             }
+
             for (j = 0; j < 24; j++) {
                 val = D_8017DB30_sndVoices[j][5];
                 if (D_8017DB30_sndVoices[i][5] < val && val != 0xFFFF) {
                     D_8017DB30_sndVoices[j][5] = val - 1;
                 }
             }
+
             for (j = 0; j < 0x33; j++) {
                 D_8017DB30_sndVoices[i][j] = 0;
             }
+
             D_8017DB30_sndVoices[i][3] = 0xFFFF;
             D_8017DB30_sndVoices[i][19] = 0xFFFF;
             D_8017DB30_sndVoices[i][18] = 0xFFFF;

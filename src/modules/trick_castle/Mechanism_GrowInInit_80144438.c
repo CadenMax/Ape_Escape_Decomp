@@ -26,14 +26,17 @@ s32 Mechanism_GrowInInit_80144438(Task *self) {
     } else {
         model = obj->model;
         obj->flags |= 0x8000;
+
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
+
         self->state = 0;
         self->timer = 0;
         obj->unk32 = obj->sizeX;
         obj->unk34 = obj->sizeY;
         obj->unk36 = obj->sizeZ;
     }
+
     return 0;
 }

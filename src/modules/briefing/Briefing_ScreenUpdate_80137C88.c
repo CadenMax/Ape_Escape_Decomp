@@ -63,15 +63,19 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             Sound_StopSEResetVolume_80086248();
             D_8013B4BC_loading = 0;
         }
+
         D_8013B4BE_waitTimer += 2;
         if (D_8013B4BE_waitTimer < 0x79) {
             return 0;
         }
+
         if (D_8013B4BC_loading != 0) {
             return 0;
         }
+
         D_8013B4BE_waitTimer = 0;
         Briefing_LoadModels_80138138(2);
+
         switch (D_800EC410_game.gameMode) {
         case 0xB:
             break;
@@ -83,6 +87,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             D_8013AF24_textEvents.unkC = 5;
             D_8013AF24_textEvents.unk14 = 6;
             D_8013AF24_textEvents.event3Type = -1;
+
             switch (D_800EC410_game.stage) {
             case 7:
                 D_800EC410_game.selEra = 2;
@@ -95,6 +100,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             }
             break;
         }
+
         Briefing_RunScript_801385B0();
         Briefing_LookAt_80136000(&D_8013B9D8_scriptCtl.eye, &D_8013B9D8_scriptCtl.target);
         Briefing_UpdateModels_801399DC(D_8013B730_models);
@@ -110,6 +116,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             if (x > 0xC0) {
                 x = 0xC0;
             }
+
             y = 2;
         } else {
             x = 0xC0;
@@ -118,10 +125,13 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
                 y = 0x80;
             }
         }
+
         Briefing_DrawOpenWipe_80139FF0(x, y);
+
         if (++D_8013B9D8_scriptCtl.wipeStep >= 11) {
             D_8013B9D8_scriptCtl.wipePhase = 2;
         }
+
         return 0;
     case 2:
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_8013B9D8_scriptCtl.pc == 0x3FC0) {
@@ -136,6 +146,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         if (D_8013B4BC_loading == 1 && Load_Poll_800116C0() < 0) {
             D_8013B4BC_loading = 0;
         }
+
         if (D_8013B9D8_scriptCtl.wipePhase < 2) {
             y = D_8013B9D8_scriptCtl.wipeStep;
             if (y < 6) {
@@ -143,6 +154,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
                 if (x > 0xC0) {
                     x = 0xC0;
                 }
+
                 y = 2;
             } else {
                 x = 0xC0;
@@ -151,22 +163,28 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
                     y = 0x80;
                 }
             }
+
             Briefing_DrawCloseWipe_8013A144(x, y);
+
             if (--D_8013B9D8_scriptCtl.wipeStep < 0) {
                 D_8013B9D8_scriptCtl.wipePhase = 2;
                 Load_StartTable_80011104(1, D_800EC410_game.room);
                 D_8013B4BC_loading = 1;
+
                 if (D_800EC410_game.room != 0x13 && D_800EC410_game.room != 0x24) {
                     Sound_StopAndUnload_800870A8(1);
                 }
             }
         }
+
         if (D_8013B4BC_loading == 0) {
             D_8013B4BC_loading = 1;
             return -1;
         }
+
         return 0;
     }
+
     Briefing_RunScript_801385B0();
     Briefing_LookAt_80136000(&D_8013B9D8_scriptCtl.eye, &D_8013B9D8_scriptCtl.target);
     Briefing_UpdateModels_801399DC(D_8013B730_models);

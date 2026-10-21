@@ -25,6 +25,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(ArgStruct *g) {
     ent = &D_800EC410_game.mechanisms[g->watchEntry];
     if (ent->state != 0) {
         g->state = 1;
+
         if (obj->flags & 0x8000) {
             i = obj->model;
             if (i >= 0) {
@@ -45,6 +46,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(ArgStruct *g) {
             D_800B4E24_roomModels[k].areaMask = 0;
         }
     }
+
     g->unk6 = 0;
     return 0;
 }

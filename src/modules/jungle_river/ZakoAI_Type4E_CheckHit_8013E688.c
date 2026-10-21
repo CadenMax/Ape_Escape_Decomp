@@ -28,6 +28,7 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
         Obj_PlaySE_80055424(z, 0xB7);
         Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) z->contact & 0xFFF));
         z->hitFlash = 0x14;
+
         if (z->life == 0) {
             z->state = 6;
             z->anim = 4;

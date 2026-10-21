@@ -20,8 +20,10 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
         ZakoAI_Type37_Init_8013D274();
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type37_HandleSignals_8013D0EC(z);
+
     switch (z->state) {
     case 1:
         if (z->anim == 0) {

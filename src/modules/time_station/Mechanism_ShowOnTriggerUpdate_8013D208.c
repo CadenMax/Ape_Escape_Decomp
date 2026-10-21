@@ -30,28 +30,34 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
     if (spawn->unkC < 0) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     e = &D_800EC410_game.mechanisms[spawn->unkC];
+
     switch (spawn->state) {
     case 0:
         state = e->state;
         if (state != 1) {
             break;
         }
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
         }
+
         Camera_Shake_80048A20(0);
         Pad_Vibrate_8001418C(0, 1, 3);
         pos.vx = obj->x;
         pos.vy = obj->y - 0x80;
         pos.vz = obj->z;
+
         if (spawn->unk8 == 0) {
             spawn->state = 2;
             spawn->unk6 = 0x28;
             obj->flags |= 0x8000;
             break;
         }
+
         spawn->state = state;
         spawn->unk6 = 0x14;
         Sound_PlaySE_800878D0(0x7A);
@@ -62,6 +68,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             spawn->state = 3;
             break;
         }
+
         if (spawn->unk6 % 5 == 0) {
             pos.vx = obj->x - (((RND() >> 7) & 0xFE) - 0x80);
             pos.vy = obj->y - (((RND() >> 7) & 0xFE) + 0x80);
@@ -75,12 +82,14 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             spawn->state = 3;
             break;
         }
+
         if (spawn->unk6 % 5 == 0 && spawn->unk6 <= 20) {
             if (spawn->unk6 == 20) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
                 Player_SetState_80064268(0x22);
                 Cd_PlayXA_80011F6C((D_800EC410_game.frame & 1) ? 0xD : 0xF);
             }
+
             pos.vx = obj->x - (((RND() >> 7) & 0xFE) - 0x80);
             pos.vy = obj->y - (((RND() >> 7) & 0xFE) + 0x80);
             pos.vz = obj->z - (((RND() >> 7) & 0xFE) - 0x80);
@@ -90,5 +99,6 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         }
         break;
     }
+
     return 0;
 }

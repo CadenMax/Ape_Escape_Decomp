@@ -25,6 +25,7 @@ int Collision_Init_80071D9C(void)
     int i = 0;
     D_800B21B8_collisionHead = 0;
     D_800B21BC_collisionTail = 0;
+
     for (; i < 256; i++) {
         D_800BBE60_collisionNodes[i].type = -1;
         D_800BBE60_collisionNodes[i].id = -1;
@@ -33,16 +34,19 @@ int Collision_Init_80071D9C(void)
         D_800BBE60_collisionNodes[i].next = 0;
         D_800BBE60_collisionNodes[i].prev = 0;
     }
+
     for (i = 0; i < 128; i++) {
         D_800BEE60_hitShapeUsed[i] = -1;
         Collision_ClearShape_800722EC(&D_800BD260_hitShapes[i]);
     }
+
     for (i = 0; i < 16; i++) {
         D_800BEF60_collisionMemo[i].kind = -1;
         D_800BEF60_collisionMemo[i].age = 0;
         D_800BEF60_collisionMemo[i].seen = 0;
         D_800BEF60_collisionMemo[i].key = 0;
     }
+
     D_800EC410_game.skipAreaFloor = D_800EC410_game.queryMode = 0;
     D_800EC410_game.floorIgnoreObj = -1;
     return 0;

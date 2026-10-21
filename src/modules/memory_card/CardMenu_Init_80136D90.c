@@ -36,12 +36,14 @@ s32 CardMenu_Init_80136D90(void) {
     Mem_Init_8008C0FC();
     count = archive->count;
     D_8013B234_models = (Model *)Mem_Smalloc_8008C17C(count * 32);
+
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
             RoomModel_Bind_80015C54(&D_8013B234_models[i - 1],
                          (u32 *)archive + ((SourceEntry *)archive)[i].offset);
         }
     }
+
     SetGeomScreen(0xA4);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;

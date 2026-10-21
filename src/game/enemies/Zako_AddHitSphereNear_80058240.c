@@ -8,5 +8,6 @@ s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, 
     if (Zako_IsPlayerOutOfRange_8005656C(z, px, py, pz, (s16)(radius + 0x200)) != 0) {
         return 0;
     }
+
     return Zako_AddHitSphere_8005815C(z, radius, px, py, pz, attack, collFlags);
 }

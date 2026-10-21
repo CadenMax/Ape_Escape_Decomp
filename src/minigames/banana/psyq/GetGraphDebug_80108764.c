@@ -19,9 +19,11 @@ s32 GetGraphDebug_80108764(void) {
 // libgpu DrawSyncCallback
 void *func_80108774(void *cb) {
     void *old;
+
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_80100340_drawSyncCallbackFmt, (s32)cb);
     }
+
     old = D_80116448_gpuEnv.drawSyncCb;
     D_80116448_gpuEnv.drawSyncCb = cb;
     return old;

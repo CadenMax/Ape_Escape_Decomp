@@ -13,8 +13,10 @@ s32 ZakoAI_Type0F_CheckTrigger_80140168(Zako *z) {
     groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0);
     playerY = D_800EC2C8_playerPosY;
     ret = 0;
+
     if ((groundY >= playerY) && (z->posY < playerY)) {
         ret = Player_WithinXZ_80057114(z->homeX, z->homeZ, 0x600) != 0;
     }
+
     return ret;
 }

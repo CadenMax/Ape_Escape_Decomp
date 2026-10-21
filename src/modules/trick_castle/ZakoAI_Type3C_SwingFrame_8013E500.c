@@ -22,6 +22,7 @@ s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *z, s32 turnUntil, s32 seFrame, s32 h
         Obj_TurnToward_8005687C(z, (s16) (D_800EC2A0_player.posX - z->posX),
                       (s16) (D_800EC2A0_player.posZ - z->posZ), 0, (s32) z->turnSpeed);
     }
+
     base = ((AnimData *)z->animTable)[z->anim].start;
     frame = z->animFrame;
     seAt = base + seFrame;
@@ -29,16 +30,20 @@ s32 ZakoAI_Type3C_SwingFrame_8013E500(Zako *z, s32 turnUntil, s32 seFrame, s32 h
         Obj_PlaySE_80055424(z, se);
         return 0;
     }
+
     if (seAt < frame) {
         if (frame < (base + hitEnd)) {
             ZakoAI_Type3C_SwordHitSpheres_8013E384(z, z->attach1, z->attach0);
         }
+
         if ((s32) z->animFrame == (s32) (((AnimData *)z->animTable)[z->anim].start + hitEnd)) {
             if (ZakoAI_Type3C_SwordHitResult_8013E334(z) != 0) {
                 z->flags.w |= 1;
             }
         }
+
         return 1;
     }
+
     return 0;
 }

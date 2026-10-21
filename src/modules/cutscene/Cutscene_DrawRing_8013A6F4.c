@@ -34,11 +34,14 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
         memset(&tmp, 0, 4);
         Cutscene_InitRing_8013A4D0(&tmp, 0x180, 0x100);
     }
+
     for (i = 0; i < 15; i++) {
         r->a[i].xy = *(u32 *)pos;
     }
+
     gteMIMefunc(D_8013C600_ring.a, D_8013C600_ring.b, 15, arg3);
     ((u8 *)&D_8013C600_ring.rgbc)[3] = 0x29;
+
     for (i = 0; i < 14; i++) {
         j = i + 1;
         p->len = 5;
@@ -54,13 +57,16 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
             setaddr24m(ot, (u32)p << 8);
             setaddr24(p, t);
         }
+
         p++;
     }
+
     {
         u32 *c = &D_8013C600_ring.rgbc;
         p->len = 5;
         p->rgbc = *c;
     }
+
     p->xy0 = D_8013C600_ring.a[0].xy;
     p->xy1 = D_8013C600_ring.a[i].xy;
     p->x2 = D_8013C600_ring.c[0].v.vx + pos->x;
@@ -72,5 +78,6 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     return p + 1;
 }

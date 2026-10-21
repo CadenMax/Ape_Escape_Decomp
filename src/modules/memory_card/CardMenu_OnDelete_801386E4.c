@@ -15,5 +15,6 @@ s32 CardMenu_OnDelete_801386E4(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

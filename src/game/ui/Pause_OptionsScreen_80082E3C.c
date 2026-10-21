@@ -67,6 +67,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     ((Sprt *)p)->len = 4;
     ((Sprt *)p)->code = 0x65;
     t = (D_800EC410_game.frame >> 2) % 3;
+
     if (sel < 5) {
         ((Sprt *)p)->x = 0x1C;
         ((Sprt *)p)->y = sel * 26 - (t - 0x1C);
@@ -74,11 +75,13 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         ((Sprt *)p)->x = 0xDC;
         ((Sprt *)p)->y = 0x9E - t;
     }
+
     ((Sprt *)p)->uvclut = D_800B2918_optionsCursorUV;
     ((Sprt *)p)->w = 0x20;
     ((Sprt *)p)->h = 0x20;
     addPrim24(ot, p);
     p += 0x14;
+
     for (i = 0; i < 5; i++) {
         ((Sprite *)p)->len = 3;
         ((Sprite *)p)->code = 0x7D;
@@ -88,6 +91,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         addPrim24(ot, p);
         p += 0x10;
     }
+
     D_800EC410_game.prim = p;
     Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
     Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
@@ -97,9 +101,11 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     addPrim24(ot, p);
     p += 8;
     D_800EC410_game.prim = p;
+
     for (i = 0; i < 5; i++) {
         Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924_optionsStrings, i), 0x54, 0x34 + i * 26, 2);
     }
+
     tbl = D_800B2924_optionsStrings;
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 5), 0xB8, 0x34, 1);
     Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 6), 0xF4, 0x34, 1);
@@ -111,6 +117,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     Text_SetPos_8008DE90(0xE4, 0xB6);
     Text_Print_8008DEA8(Str_Nth_800833CC(tbl, 0xB));
     btn = D_800E53E0_pad.held & D_800E53E0_pad.changed;
+
     switch (sel) {
     case 0:
         if (btn & 0xA0F0) {
@@ -127,15 +134,19 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         break;
     case 2:
         v = D_800BF050_pauseOptions.bgmVol;
+
         if (btn & 0x2000) {
             v += 8;
         }
+
         if (btn & 0x8000) {
             v -= 8;
         }
+
         if (btn & 0xA000) {
             Sound_PlaySE_800878D0(0x10);
         }
+
         if (v >= 0) {
             if (v < 0x80) {
                 t2 = v;
@@ -145,21 +156,26 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         } else {
             t2 = 0;
         }
+
         v = t2;
         D_800BF050_pauseOptions.bgmVol = v;
         Sound_SetVolume_800863BC(D_800BF050_pauseOptions.seVol, v);
         break;
     case 3:
         v = D_800BF050_pauseOptions.seVol;
+
         if (btn & 0x2000) {
             v += 8;
         }
+
         if (btn & 0x8000) {
             v -= 8;
         }
+
         if (btn & 0xA000) {
             Sound_PlaySE_800878D0(0x10);
         }
+
         if (v >= 0) {
             if (v < 0x80) {
                 t2 = v;
@@ -169,6 +185,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         } else {
             t2 = 0;
         }
+
         v = t2;
         D_800BF050_pauseOptions.seVol = v;
         Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.bgmVol);
@@ -184,19 +201,24 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         }
         break;
     }
+
     if (btn & 0x1000) {
         sel--;
         Sound_PlaySE_800878D0(0);
     }
+
     if (btn & 0x4000) {
         Sound_PlaySE_800878D0(0);
         sel++;
     }
+
     sel = (sel + 5) % 5;
+
     if (btn & 0x800) {
         Sound_PlaySE_800878D0(1);
         return -1;
     }
+
     D_800BF050_pauseOptions.sel = sel;
     Pause_DrawLabels_80081DE8();
     return 0;

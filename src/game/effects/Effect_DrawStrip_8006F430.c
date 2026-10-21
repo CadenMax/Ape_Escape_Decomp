@@ -80,9 +80,11 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     if (n < 2) {
         return;
     }
+
     if (n > 16) {
         n = 16;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     k *= 164;
@@ -92,10 +94,12 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     s16 *sx = scr->sx;
     s16 *sy = scr->sy;
     prev = 0;
+
     for (i = n, vp = v; i > 0; i--, vp++) {
         gte_ldv0(vp);
         gte_rtps();
         gte_stsxy(&scr->sxy);
+
         if (scr->sxy == prev) {
             n--;
             if (n < 2) {
@@ -107,9 +111,11 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
             gte_stszotz(oz);
             oz++;
         }
+
         prev = scr->sxy;
     }
     }
+
     {
     s32 *pz = scr->otz;
     s32 *pw = scr->w;
@@ -120,6 +126,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
         if (z >= 0x1000) {
             return;
         }
+
         if ((u16)(*sx + 0x20) >= 0x1C1 || *sy < -0x20 || *sy > 0x120 || z < 2) {
             *pw = 0;
         } else {
@@ -127,6 +134,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
         }
     }
     }
+
     sx = scr->sx;
     sy = scr->sy;
     scr->d.vz = 0;
@@ -142,15 +150,18 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     *pe++ = *sy + b;
     *pe++ = *sx + a;
     *pe++ = *sy - b;
+
     if (n >= 3) {
         for (i = 0; i < n - 2; i++) {
             scr->d.vx = sx[2] - sx[0];
             scr->d.vy = sy[2] - sy[0];
+
             if (VectorNormalSS(&scr->d, &scr->d) == 0) {
                 scr->d.vx = sx[2] - sx[1];
                 scr->d.vy = sy[2] - sy[1];
                 VectorNormalSS(&scr->d, &scr->d);
             }
+
             a = scr->d.vy * *pw >> 12;
             b = scr->d.vx * *pw >> 12;
             sx++;
@@ -162,6 +173,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
             *pe++ = *sy - b;
         }
     }
+
     scr->d.vx = sx[1] - *sx;
     scr->d.vy = sy[1] - *sy;
     VectorNormalSS(&scr->d, &scr->d);
@@ -206,5 +218,6 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
         }
     }
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

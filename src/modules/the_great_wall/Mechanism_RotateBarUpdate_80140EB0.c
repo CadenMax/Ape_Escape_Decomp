@@ -41,6 +41,7 @@ s32 Mechanism_RotateBarUpdate_80140EB0(Ctrl *ctrl) {
             a = &D_800EC410_game.roomObjs[c0];
             a->flags |= 0x8000;
             ctrl->angle = 0;
+
             if (a->contact >= 0) {
                 Sound_PlaySEAt_80087AF8(0xB4, a);
             } else {
@@ -71,6 +72,7 @@ s32 Mechanism_RotateBarUpdate_80140EB0(Ctrl *ctrl) {
             a = &D_800EC410_game.roomObjs[c1];
             a->flags |= 0x8000;
             ctrl->angle = 0x400;
+
             if (a->contact >= 0) {
                 Sound_PlaySEAt_80087AF8(0xB4, a);
             } else {
@@ -92,5 +94,6 @@ s32 Mechanism_RotateBarUpdate_80140EB0(Ctrl *ctrl) {
         }
         break;
     }
+
     return 0;
 }

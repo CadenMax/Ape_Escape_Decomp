@@ -12,5 +12,6 @@ s32 Game_NoQuitPending_8005DD14(void) {
     if ((x != 7) && (x != 0x1C)) {
         return 1;
     }
+
     return 0;
 }

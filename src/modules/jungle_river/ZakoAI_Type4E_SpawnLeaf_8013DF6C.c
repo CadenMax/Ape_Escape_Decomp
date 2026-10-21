@@ -25,6 +25,7 @@ void ZakoAI_Type4E_SpawnLeaf_8013DF6C(SVECTOR *pos, SVECTOR *vel, s16 limit) {
 
     i = 0;
     e = D_80142860_type4ELeaves;
+
     while (i < 64) {
         if (e->active == 0) {
             e->active = 1;
@@ -43,6 +44,7 @@ void ZakoAI_Type4E_SpawnLeaf_8013DF6C(SVECTOR *pos, SVECTOR *vel, s16 limit) {
             e->drz = D_800AE9D0_rand1 >> 8;
             return;
         }
+
         i++;
         e++;
     }

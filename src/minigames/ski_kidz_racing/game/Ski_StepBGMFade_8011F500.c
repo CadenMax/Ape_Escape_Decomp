@@ -16,10 +16,12 @@ void Ski_StepBGMFade_8011F500(void) {
                 D_80140420_bgmFadeStep = 0;
                 D_80140430_bgmVolume = 0;
             }
+
             if ((s16)D_80140430_bgmVolume >= 0x2000) {
                 D_80140430_bgmVolume = 0x1FFF;
                 D_80140420_bgmFadeStep = 0;
             }
+
             if ((old ^ D_80140430_bgmVolume) & 0xFF80) {
                 Snd_SetSeqVolume_80133C00(D_80140372_bgmSeq, (s16)D_80140430_bgmVolume >> 7);
             }

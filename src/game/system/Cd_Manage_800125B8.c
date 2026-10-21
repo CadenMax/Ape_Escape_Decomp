@@ -30,6 +30,7 @@ void Cd_Manage_800125B8(void) {
 
     p = &D_800E3950_cd;
     p->ticks++;
+
     switch (D_800E3950_cd.state) {
     case 0x10000:
         if (p->ticks % 5 == 0) {
@@ -46,9 +47,11 @@ void Cd_Manage_800125B8(void) {
     case 0xE0000:
         while (CdControlB(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
         }
+
         D_800E3950_cd.readPtr = D_800E3950_cd.readDst;
         e = &D_800E3950_cd.q[D_800E3950_cd.tail];
         D_800E3950_cd.readLeft = D_800E3950_cd.readCount;
+
         if (CdControlB(6, (void *)e->param, (void *)e->result) == 1) {
             D_800E3950_cd.issueTime = VSync(-1);
             D_800E3950_cd.state = 0x40000;
@@ -82,11 +85,13 @@ void Cd_Manage_800125B8(void) {
                 if (D_800E3950_cd.state == 0x20000) {
                     D_800E3950_cd.pos = D_800E3950_cd.setlocPos;
                 }
+
                 D_800E3950_cd.state = 0;
             }
             break;
         case 5:
             printf(D_800A4274_strCdManageDiskError);
+
             if (D_800E3950_cd.state == 0x40000) {
                 D_800E3950_cd.state = 0xE0000;
                 printf(D_800A4290_strCdReadRetryEr);

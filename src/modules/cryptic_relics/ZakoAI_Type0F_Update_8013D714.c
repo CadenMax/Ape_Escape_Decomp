@@ -29,7 +29,9 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
         obj->posY = obj->homeY + 0x100;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         if (ZakoAI_Type0F_CheckTrigger_8013D49C(obj)) {
@@ -47,7 +49,9 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
             obj->animFrame = ((Key *)obj->animTable)[2].a;
             Obj_PlaySE_80055424(obj, 0xA2);
         }
+
         obj->velY += 6;
+
         if (obj->anim == 1 && obj->animFrame == ((Key *)obj->animTable)[obj->anim].b) {
             obj->anim = 2;
             obj->animFrame = ((Key *)obj->animTable)[2].a;

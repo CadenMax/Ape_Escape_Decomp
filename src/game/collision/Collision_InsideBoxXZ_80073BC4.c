@@ -13,5 +13,6 @@ int Collision_InsideBoxXZ_80073BC4(Vec *p, Bounds *b)
         p->z >= b->z - b->depth) {
         return 1;
     }
+
     return 0;
 }

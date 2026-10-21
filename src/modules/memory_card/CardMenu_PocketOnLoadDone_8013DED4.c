@@ -19,5 +19,6 @@ s32 CardMenu_PocketOnLoadDone_8013DED4(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

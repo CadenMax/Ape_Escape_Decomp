@@ -42,20 +42,24 @@ s32 Boxing_FightFrame_8011493C(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);
     ClearOTag(D_80135D94_curOt2, 0x400);
+
     if (D_80135D0A_playerFlags & 0x8000) {
         D_80135D08_gameFlags |= 0x2000;
     } else {
         D_80135D08_gameFlags &= 0xDFFF;
     }
+
     Boxing_UpdateFight_80114818();
     Boxing_CameraFight_8010BE34();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 0);
     Boxing_DrawParticles_8010C420(D_80135E4A_notPaused);
     SsUtVibrateOff(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
+
     if (D_80135D08_gameFlags & 0x10) {
         Boxing_DrawTrainingHud_8010EAFC(D_80135E4A_notPaused);
     }
+
     if (!(D_80135D08_gameFlags & 0x2000)) {
         AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
     } else {
@@ -69,5 +73,6 @@ s32 Boxing_FightFrame_8011493C(void) {
         AddPrim(p, D_8016A588_splitDrawOffsets[D_80135D98_bufIdx].a);
         AddPrim(p, D_8016A4A0_splitDrawAreas[D_80135D98_bufIdx].a);
     }
+
     return 0;
 }

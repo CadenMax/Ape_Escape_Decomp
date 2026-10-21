@@ -16,5 +16,6 @@ s32 CardMenu_PocketOnDownloading_8013DC10(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

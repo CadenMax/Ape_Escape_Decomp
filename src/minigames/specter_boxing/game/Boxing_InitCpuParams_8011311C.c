@@ -10,11 +10,13 @@ extern BoxerCpuParams func_8012EB84[]; // data, not a function: the BoxerCpuPara
 
 void Boxing_InitCpuParams_8011311C(Boxer *o, s32 arg1) {
     s16 i;
+
     if (D_80135D08_gameFlags & 0x200) {
         i = *(s16 *)0x80135E2A;
     } else {
         i = (arg1 & 1) + 1;
     }
+
     o->cpuParams = &func_8012EB84[i];
     o->cpuPunchTimer[1] = 0;
     o->cpuPunchTimer[0] = 0;

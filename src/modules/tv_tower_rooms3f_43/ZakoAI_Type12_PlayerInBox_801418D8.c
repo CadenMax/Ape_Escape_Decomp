@@ -13,5 +13,6 @@ s32 ZakoAI_Type12_PlayerInBox_801418D8(Zako *z, s32 range) {
         ((D_800EC2CC_playerPosZ - z->posZ) >= 0 ? (D_800EC2CC_playerPosZ - z->posZ) < range : (z->posZ - D_800EC2CC_playerPosZ) < range)) {
         ret = 1;
     }
+
     return ret;
 }

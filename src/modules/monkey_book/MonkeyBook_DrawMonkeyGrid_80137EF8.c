@@ -43,6 +43,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     Slot *slot;
 
     p = D_800EC414_gamePrim;
+
     if (D_801391BE_stageSlide == 0) {
         off = 0;
     } else if (D_801391BE_stageSlide >= 16) {
@@ -52,11 +53,13 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     } else {
         off = D_801391BE_stageSlide * 24;
     }
+
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 8; j++) {
             if (i * 8 + j >= D_801391B4_monkeyCount) {
                 goto done;
             }
+
             s = (Sprt *)p;
             *((u8 *)s + 3) = 4;
             s->code = 0x65;
@@ -101,6 +104,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
                     break;
                 }
             }
+
             addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
             p += sizeof(Sprt);
         }
@@ -110,6 +114,7 @@ done:
     ((DrMode *)p)->code = 0xE1000287;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p += sizeof(DrMode);
+
     if (D_801391BE_stageSlide == 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
@@ -124,6 +129,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
+
     if (D_801391BA_stageIdx > 0) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
@@ -138,6 +144,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
+
     if (D_80139200_stageOrder[D_801391BA_stageIdx] < D_801391BC_furthestStage) {
         s = (Sprt *)p;
         *((u8 *)s + 3) = 4;
@@ -152,6 +159,7 @@ done:
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
         p += sizeof(Sprt);
     }
+
     p[3] = 1;
     ((DrMode *)p)->code = 0xE1000207;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);

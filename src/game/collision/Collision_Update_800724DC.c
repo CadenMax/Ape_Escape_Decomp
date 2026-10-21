@@ -57,18 +57,23 @@ s32 Collision_Update_800724DC(void) {
         D_800EC2A0_player.posZ += D_800EC2A0_player.moveZ;
         return 0;
     }
+
     n = D_800B21B8_collisionHead;
     D_800B21A4_collisionObjTests = 0;
     g = &D_800EC410_game;
     g->floorIgnoreObj = -1;
+
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         g->roomObjs[i].contact = -1;
     }
+
     Collision_MemoClearSeen_800724B4();
+
     for (; n != 0; n = next) {
         o = n->shape;
         t = n->type;
         next = n->next;
+
         switch (t) {
         case 6:
         case 7:
@@ -85,20 +90,25 @@ s32 Collision_Update_800724DC(void) {
             }
             break;
         }
+
         o->contact = 0;
     }
+
     for (n = D_800B21B8_collisionHead; n != 0; n = next) {
         D_800B21AC_collisionKind = n->type;
         o = n->shape;
         next = n->next;
+
         switch (n->type) {
         case 1:
             *D_800B2198_collisionPrev = *o;
             D_800B21A8_segmentObj = D_800B21AA_climbObj = -1;
+
             if (D_800F4410_gameHi.playerMode == 2) {
                 Collision_GatherNearby_800730AC(1, o);
                 break;
             }
+
             if (D_800F4410_gameHi.playerMode == 6) {
                 D_800B21A8_segmentObj = o->floorObj;
             } else if (D_800F4410_gameHi.playerMode == 5) {
@@ -106,6 +116,7 @@ s32 Collision_Update_800724DC(void) {
                 o->moveZ = 0;
                 o->moveX = 0;
             }
+
             o->floorObj = -1;
             Tank_EngineSound_80072C48(o);
             Collision_ClampFallToGround_80072D88(o);
@@ -158,9 +169,11 @@ s32 Collision_Update_800724DC(void) {
             o->life--;
             break;
         }
+
         o->x = o->x < -(((s16)D_800EC060_roomGrid.w - 1) << 8) ? -(((s16)D_800EC060_roomGrid.w - 1) << 8) : (o->x > (((s16)D_800EC060_roomGrid.w - 1) << 8) ? (((s16)D_800EC060_roomGrid.w - 1) << 8) : o->x);
         o->z = o->z < -(((s16)D_800EC060_roomGrid.d - 1) << 8) ? -(((s16)D_800EC060_roomGrid.d - 1) << 8) : (o->z > (((s16)D_800EC060_roomGrid.d - 1) << 8) ? (((s16)D_800EC060_roomGrid.d - 1) << 8) : o->z);
     }
+
     Collision_MemoAge_80072448();
     D_800B2210_groundQueryCount = 0;
     return 0;

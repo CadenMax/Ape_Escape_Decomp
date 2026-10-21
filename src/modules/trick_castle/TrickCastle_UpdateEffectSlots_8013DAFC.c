@@ -25,6 +25,7 @@ void TrickCastle_UpdateEffectSlots_8013DAFC(void) {
                     D_80144950_effectHandlers[entry->type](entry);
                 }
             }
+
             i++;
         } while (i < D_80144F30_effectSlotCount);
     }

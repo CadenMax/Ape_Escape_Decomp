@@ -27,6 +27,7 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
             d->ly = 0x80;
             *(s32 *)p->stick = 0;
         }
+
         v.vx = (s8)p->stick[2];
         v.vz = 0;
         v.vy = (s8)p->stick[3];

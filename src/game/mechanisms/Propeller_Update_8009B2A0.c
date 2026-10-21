@@ -37,12 +37,14 @@ void Propeller_Update_8009B2A0(void) {
             if (v < 0x83) {
                 id = Sound_PlayLooped_800879B8(0, 0x1D);
                 D_800F51E0_gadgets.u.propeller.voiceA = id;
+
                 if (id != -1) {
                     D_800F51E0_gadgets.u.propeller.playing = 1;
                 }
             } else if (v < 0x85) {
                 id = Sound_PlayLooped_800879B8(0, 0x1E);
                 D_800F51E0_gadgets.u.propeller.voiceB = id;
+
                 if (id != -1) {
                     D_800F51E0_gadgets.u.propeller.playing = 2;
                 }
@@ -56,10 +58,12 @@ void Propeller_Update_8009B2A0(void) {
                 break;
             }
         }
+
         id = D_800F51E0_gadgets.u.propeller.voiceA;
         if (id != -1) {
             Sound_StopSE_80088144(0x1D, id);
         }
+
         D_800F51E0_gadgets.u.propeller.playing = 0;
         break;
     case 2:
@@ -69,10 +73,12 @@ void Propeller_Update_8009B2A0(void) {
                 break;
             }
         }
+
         id = D_800F51E0_gadgets.u.propeller.voiceB;
         if (id != -1) {
             Sound_StopSE_80088144(0x1E, id);
         }
+
         D_800F51E0_gadgets.u.propeller.playing = 0;
         break;
     }
@@ -87,8 +93,10 @@ void Propeller_Update_8009B2A0(void) {
     } else {
         p = &D_800EC180_propellerModel;
     }
+
     Model_ProjectRigid_800161E0(p, &D_800E9F00_gadgetBoneMat, &D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
+
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         Propeller_FlightParticles_8006CF50();
     }

@@ -10,8 +10,10 @@ s32 PlayerCond_AnimDoneRandom_80064F0C(void) {
     val = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = val;
     ret = 0;
+
     if ((val >> 8) & 1) {
         ret = PlayerCond_AnimDone_80065BCC() != 0;
     }
+
     return ret;
 }

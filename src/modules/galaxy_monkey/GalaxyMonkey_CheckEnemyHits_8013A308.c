@@ -46,25 +46,30 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(GalaxyEnemy *o) {
         o->type = 0;
         return;
     }
+
     r = b->radius;
     p = D_8013FD20_playerShots;
     for (i = 0; i < 24; i++, p++) {
         if (p->active == 0) {
             continue;
         }
+
         dx = p->x - x;
         dy = p->y - y;
         gte_ldir312(r, dx, dy);
         gte_sqr0();
         gte_stmacv(dx, dy, m3);
+
         if (dx + dy < m3) {
             p->active = 0;
             b->hit = 1;
             D_8013FC38_players.pl[p->owner - 1].score++;
+
             if (o->type == 1) {
                 b->moveX += p->vel.v.vx >> 9;
                 b->moveY += p->vel.v.vy >> 9;
             }
+
             if (--b->hits <= 0) {
                 D_8013FC38_players.pl[p->owner - 1].score += D_8013F19C_enemyAwards[o->type - 1].pts;
                 GalaxyMonkey_SpawnScorePopup_8013829C((b->posX >> 3) + 0xC0, (b->posY >> 3) + 0x80, D_8013F19C_enemyAwards[o->type - 1].str, p->owner - 1);
@@ -77,6 +82,7 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(GalaxyEnemy *o) {
                 if ((c & 7) == 0) {
                     GalaxyMonkey_SpawnPowerUp_8013B8F8(1, &b->posX, &p->vel.v.vx);
                 }
+
                 Sound_PlaySE_800878D0(0x6E);
                 return;
             }

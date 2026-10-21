@@ -35,24 +35,30 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
 
     p = D_800EC410_game.prim;
     ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+
     if (D_800EC410_game.clearStatus == 1) {
         return;
     }
+
     if (D_800EC410_game.monkeysToCatch == 0) {
         return;
     }
+
     if (D_800EC410_game.clearStatus == 2 && D_800EC410_game.stage == 0x1E) {
         return;
     }
+
     if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
         p->len = 4;
         p->code = 0x65;
         p->x = x;
         p->y = y;
         v = 0xA0;
+
         if (D_800EC410_game.frame % 10 >= 6) {
             v = 0x80;
         }
+
         p->u = 0xE0;
         p->clut = 0x37FF;
         p->v = v;
@@ -65,6 +71,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         if (step > 32) {
             step = 32;
         }
+
         for (i = 0; i < D_800EC410_game.monkeysToCatch; i++) {
             if (i < D_800EC410_game.monkeysCaught) {
                 p->len = 4;
@@ -72,9 +79,11 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
                 p->x = x;
                 p->y = y;
                 w = 0x60;
+
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
+
                 p->v = w;
                 p->u = 0x80;
                 p->clut = 0x3A3F;
@@ -88,9 +97,11 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
                 p->x = x;
                 p->y = y;
                 w = 0x60;
+
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
+
                 p->v = w;
                 p->u = 0xA0;
                 p->clut = 0x3A7F;
@@ -99,9 +110,11 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
                 addp1(ot, p);
                 p++;
             }
+
             x -= step;
         }
     }
+
     ((Mode *)p)->len = 1;
     ((Mode *)p)->code = 0xE100020F;
     addp0(ot, p);

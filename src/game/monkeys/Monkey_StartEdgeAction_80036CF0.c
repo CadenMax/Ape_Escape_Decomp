@@ -29,9 +29,11 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
 
     p = D_800B4DC8_curMonkey;
     ret = 1;
+
     if ((p->flags.w >> 22) & 1) {
         return 0;
     }
+
     flags = p->edgeFlags;
     if (flags & 0x100) {
         Monkey_StartHiddenMove_80035A10();
@@ -83,6 +85,7 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
             }
         }
     }
+
     if (ret != 0 && Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 &&
@@ -90,5 +93,6 @@ u8 Monkey_StartEdgeAction_80036CF0(void) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
+
     return ret;
 }

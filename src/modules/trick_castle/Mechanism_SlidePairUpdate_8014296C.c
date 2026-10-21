@@ -60,9 +60,11 @@ s32 Mechanism_SlidePairUpdate_8014296C(Actor *p) {
             pos = ent->baseZ + p->offsetZ;
             idx = ent->model;
             ent->z = pos;
+
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].posZ = pos;
             }
+
             ent->baseZ = ent->z;
         } else {
             ent->z = ent->baseZ + p->timer * p->offsetZ / lim;
@@ -70,6 +72,7 @@ s32 Mechanism_SlidePairUpdate_8014296C(Actor *p) {
             pos2 = ent->baseZ + p->timer * p->offsetZ / p->duration;
             idx2 = ent->model;
             ent->z = pos2;
+
             if (idx2 >= 0) {
                 D_800B4E24_roomModels[idx2].posZ = pos2;
             }
@@ -81,10 +84,12 @@ s32 Mechanism_SlidePairUpdate_8014296C(Actor *p) {
             p->state = 3;
             p->timer = p->rampDuration;
         }
+
         ent->unk2E = 0x168 - p->timer * (0x168 - p->rampEnd) / p->rampDuration;
         ent = &D_800EC410_game.roomObjs[p->roomObj + 1];
         ent->unk2E = 0x168 - p->timer * (0x168 - p->rampEnd) / p->rampDuration;
         break;
     }
+
     return 0;
 }

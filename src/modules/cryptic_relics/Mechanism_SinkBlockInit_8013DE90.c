@@ -15,6 +15,7 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
+
     if (e->unk8 == 0) {
         e->state = 0;
         e->unk6 = 0;
@@ -27,13 +28,17 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
+
         obj->kind = obj->kind & 0xF0FF;
         model2 = obj->model;
         obj->y = obj->y + e->unk10;
+
         if (model2 >= 0) {
             D_800B4E24_roomModels[model2].posY = D_800B4E24_roomModels[model2].posY + e->unk10;
         }
+
         e->unk6 = 0;
     }
+
     return 0;
 }

@@ -48,9 +48,11 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
 
     width = 0;
     ot = (Tag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+
     if ((s16)D_800EC410_game.debugText == 0) {
         return;
     }
+
     va_start(ap, fmt);
     D_800DF8C0_debugTextTpage = 0x1F;
     D_800DF8BC_debugTextColour = 0;
@@ -70,25 +72,31 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                 width = c - '0';
                 c = fmt[i++];
             }
+
             switch (c) {
             case 'd':
                 n = 0;
                 v = va_arg(ap, s32);
                 neg = 0;
+
                 if (v < 0) {
                     neg = 1;
                     v = -v;
                 }
+
                 do {
                     buf[n++] = v % 10 + 0x10;
                     v /= 10;
                 } while (v != 0);
+
                 if (neg) {
                     buf[n++] = 0xD;
                 }
+
                 if (width) {
                     D_800DF898_debugText.offsetX += (width - n) * 8;
                 }
+
                 for (n--; n >= 0; n--) {
                     DebugText_PutChar_8008C514(buf[n]);
                     width = 0;
@@ -102,6 +110,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                     buf[n++] = (d < 10) ? d + 0x10 : d + 0x17;
                     u >>= 4;
                 } while (u != 0);
+
                 for (n--; n >= 0; n--) {
                     DebugText_PutChar_8008C514(buf[n]);
                 }
@@ -113,6 +122,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
                         s++;
                         D_800DF8BC_debugTextColour = *s++ - '0';
                     }
+
                     DebugText_PutChar_8008C514(*s++ - 0x20);
                 }
                 break;
@@ -126,6 +136,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
             break;
         }
     }
+
     p = D_800EC410_game.prim;
     p->len = 1;
     p->code = (D_800DF8C0_debugTextTpage & 0x9FF) | 0xE1000200;

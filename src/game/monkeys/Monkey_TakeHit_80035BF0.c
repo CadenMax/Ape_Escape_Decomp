@@ -36,15 +36,19 @@ void Monkey_TakeHit_80035BF0(s16 act) {
         D_800B4DC8_curMonkey->dest.vy = D_800B4DB8_monkeyTarget->posY;
         D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->posZ;
     }
+
     Monkey_SetAction_80033240(act);
+
     if (act == 0x30) {
         D_800B4DC8_curMonkey->hitCooldown = 0x5A;
     } else {
         D_800B4DC8_curMonkey->hitCooldown = 0x1E;
     }
+
     D_800B4DC8_curMonkey->bodyHitCooldown = 0x78;
     D_800B4DC8_curMonkey->contact = 0;
     Monkey_QueueVoice_80033764(0x47, 3);
+
     if (((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 0) {
         pos.x = D_800B4DC8_curMonkey->posX;
         pos.y = D_800B4DC8_curMonkey->posY;
@@ -53,6 +57,7 @@ void Monkey_TakeHit_80035BF0(s16 act) {
         D_800B4DC8_curMonkey->unk158 = 0x32;
         D_800B4DC8_curMonkey->flags.w |= 0x200000;
     }
+
     hitPos.x = D_800B4DC8_curMonkey->posX;
     hitPos.y = D_800B4DC8_curMonkey->posY - 0x80;
     hitPos.z = D_800B4DC8_curMonkey->posZ;

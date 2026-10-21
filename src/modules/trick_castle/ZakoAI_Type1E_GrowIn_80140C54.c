@@ -28,22 +28,27 @@ void ZakoAI_Type1E_GrowIn_80140C54(Zako *z) {
     z->scaleY = (((t * 0x5000) / 30) + base) * n / 30;
     z->scaleZ = v;
     z->scaleX = v;
+
     if (z->countdown % 3) {
         return;
     }
+
     pos.x = z->posX;
     pos.y = z->posY;
     pos.z = z->posZ;
     Effect_SpawnRings_800702E4(&pos, &D_80144AEC_growInRings[0], 1, 0, 0);
     Effect_SpawnRings_800702E4(&pos, &D_80144AEC_growInRings[0x54], 1, 0, 0);
+
     if (z->countdown % 18 == 0) {
         pos.y -= 0x20;
         Effect_SpawnRings_800702E4(&pos, &D_80144AEC_growInRings[0xA8], 1, 0, 0);
         Sound_PlaySE_800878D0(9);
     }
+
     if (z->countdown < 8U) {
         Effect_SpawnRings_800702E4(&pos, &D_80144AEC_growInRings[0xFC], 1, 0, 0);
     }
+
     if (z->countdown < 30U) {
         pos.y -= ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4;
         pos.x += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;

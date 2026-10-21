@@ -40,10 +40,12 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s
     depth = RotTransPers(&pos, &screen, &flags, &flags);
     x = screen;
     y = screen >> 16;
+
     if (x < -0x80 || x > 0x200 ||
         y < -0x80 || y > 0x180 || depth > 0x1000 || depth <= 0) {
         return 0;
     }
+
     if (arg3 == 0) {
         Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
         ScaleMatrix(actor->boneMats, scale);
@@ -59,6 +61,7 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s
         Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[0]);
         Matrix_RotateY_80014770(D_800EC410_game.frame * 773, &D_800E9F80_boneMat19[1]);
     }
+
     Model_ProjectVerts_80016A80(actor);
     TVTower_EmitModelTinted_8013D290((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, actor, tint);
     return 0;

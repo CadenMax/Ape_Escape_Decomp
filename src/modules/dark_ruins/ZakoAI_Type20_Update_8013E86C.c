@@ -54,19 +54,25 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         D_801413F0_type20Stack.spinAngle = 0;
         D_801413F0_type20Stack.spinAdd = 0;
         ZakoAI_Type20_ClearShots_8013DBF8();
+
         if (obj->pathLen != 0) {
             Zako_FacePathPoint_8005868C(obj, 1);
         }
+
         obj->state = 1;
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if (D_801413F0_type20Stack.hitCooldown != 0) {
         D_801413F0_type20Stack.hitCooldown--;
     }
+
     ZakoAI_Type20_HandleHit_8013E680(obj);
+
     switch (obj->state) {
     case 1:
         if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0x300) == 0) {
@@ -85,12 +91,14 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         break;
     case 4:
         ZakoAI_Type20_Spin_8013E810(obj);
+
         if (D_800EC410_game.frame % 5 == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if ((D_800AE9D0_rand1 >> 8) & 1) {
                 Obj_PlaySE_80055424(obj, 0xB1);
             }
         }
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             D_801413F0_type20Stack.hitState = 0;
             obj->state = 3;
@@ -105,14 +113,17 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
                 if (D_801413F0_type20Stack.dropOffset >= 0x118) {
                     obj->unk8F++;
                     D_801413F0_type20Stack.dropOffset = 0x118;
+
                     if (D_800E7860_zakoGen.live != 0) {
                         Obj_PlaySE_80055424(obj, 0xB1);
                     }
+
                     if (obj->unk8F >= 4) {
                         D_801413F0_type20Stack.hitState = 0;
                         obj->state = 3;
                         D_801413F0_type20Stack.hitCooldown = 2;
                         D_801413F0_type20Stack.spinAdd += 2;
+
                         if (D_800E7860_zakoGen.live != 0) {
                             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
                         }

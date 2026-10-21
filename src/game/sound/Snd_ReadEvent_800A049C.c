@@ -18,6 +18,7 @@ s32 Snd_ReadEvent_800A049C(u8 seq) {
         p->pos = p->pos - 1;
         p->status = p->runStatus;
     }
+
     *((u8 *)p + 2) = D_800E1914_sndSeqData[p->pos + 1];
     *((u8 *)p + 3) = D_800E1914_sndSeqData[p->pos + 2];
     *((u8 *)p + 5) = D_800E1914_sndSeqData[p->pos + 3];

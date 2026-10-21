@@ -13,9 +13,11 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *z) {
     if (z->state == 6) {
         return;
     }
+
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         ZakoAI_Type1D_EnterHitState_8013D168(z);
     }
+
     switch (z->state) {
     case 1:
     case 2:

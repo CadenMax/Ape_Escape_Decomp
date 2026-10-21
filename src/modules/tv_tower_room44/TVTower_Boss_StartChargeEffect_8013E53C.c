@@ -25,6 +25,7 @@ void TVTower_Boss_StartChargeEffect_8013E53C(Entity *pos, s32 color) {
     i = 0x1F;
     p = D_80144370_chargeStreaks;
     life = 0x10;
+
     for (; i >= 0; i--, p++) {
         p->life = life;
         p->color = color;

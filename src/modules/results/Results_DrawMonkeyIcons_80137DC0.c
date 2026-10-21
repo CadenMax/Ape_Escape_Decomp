@@ -45,6 +45,7 @@ void Results_DrawMonkeyIcons_80137DC0(void) {
         addp(ot, p);
         p++;
     }
+
     ((DrMode *)p)->len = 1;
     ((DrMode *)p)->mode = 0xE100024F;
     addp(ot, p);

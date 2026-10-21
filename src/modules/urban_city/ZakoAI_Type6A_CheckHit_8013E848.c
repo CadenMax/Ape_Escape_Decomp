@@ -26,6 +26,7 @@ s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *z) {
     flags = z->flags.w;
     if ((flags >> 20) & 1) {
         z->flags.w = flags & 0xFFEFFFFF;
+
         if (z->life == 0) {
             z->state = 0xC;
             z->anim = 4;
@@ -33,9 +34,11 @@ s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *z) {
             Obj_Countdown_800558AC(z, 0x1E);
             return 0;
         }
+
         ZakoAI_Type6A_StartSwing_8013E804(z);
         return 0;
     }
+
     if (z->unkDD != 0) {
         if ((z->contact >> 28) == 0xB) {
             obj = Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
@@ -49,9 +52,12 @@ s32 ZakoAI_Type6A_CheckHit_8013E848(Zako *z) {
                 z->unkDD = 0;
                 return 1;
             }
+
             return 0;
         }
+
         return 0;
     }
+
     return 0;
 }

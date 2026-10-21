@@ -44,9 +44,11 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
         break;
     case 4:
         p->combSize += ((p->rxRaw[4] + 3) & ~3) + 8;
+
         if (++p->entryIndex < p->combCount) {
             return 0;
         }
+
         if (LibPad_padGetActSize_80113030(p) > 0x80) {
             p->step = 0xFE;
             p->state = 2;
@@ -55,7 +57,9 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
             _padLoadActInfo(p, p->unk63);
             p->step = 2;
         }
+
         return 0;
     }
+
     return 1;
 }

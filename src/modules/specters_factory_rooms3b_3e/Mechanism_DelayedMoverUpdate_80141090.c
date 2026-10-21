@@ -20,17 +20,21 @@ s32 Mechanism_DelayedMoverUpdate_80141090(Arg0 *e) {
     u16 count;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
+
     if (e->state == 0) {
         count = e->timer + 1;
         e->timer = count;
+
         if (e->delay < (s16)count) {
             e->state = 1;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
     }
+
     return 0;
 }

@@ -49,6 +49,7 @@ s32 Mechanism_RevealSeqInit_80141790(Struct8014 *self) {
     ids[7] = self->objIds67 & 0xFF;
     i = 0;
     count = 0;
+
     for (; i < 8; i++) {
         id = ids[i];
         if (id >= 0 && id != 0xFF) {
@@ -60,6 +61,7 @@ s32 Mechanism_RevealSeqInit_80141790(Struct8014 *self) {
             D_800B4E24_roomModels[(s16)t].areaMask = 0;
         }
     }
+
     self->state = 0;
     self->timer = 0;
     self->interval = self->duration / count;

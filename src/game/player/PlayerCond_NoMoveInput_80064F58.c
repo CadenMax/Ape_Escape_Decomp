@@ -16,5 +16,6 @@ int PlayerCond_NoMoveInput_80064F58(void)
         flags &= 0x20A;
         result = flags < 1;
     }
+
     return result;
 }

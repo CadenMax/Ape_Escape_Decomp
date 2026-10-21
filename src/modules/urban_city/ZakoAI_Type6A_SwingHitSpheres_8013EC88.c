@@ -21,6 +21,7 @@ void ZakoAI_Type6A_SwingHitSpheres_8013EC88(Zako *z) {
         z->animFrame = z->animFrame + 1;
         return;
     }
+
     if (anim == 7) {
         return;
     }

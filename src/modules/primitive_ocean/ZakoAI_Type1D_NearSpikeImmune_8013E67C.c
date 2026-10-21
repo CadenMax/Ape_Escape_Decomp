@@ -10,6 +10,7 @@ void ZakoAI_Type1D_NearSpikeImmune_8013E67C(Zako *z) {
     } else {
         z->height = 0x3C;
     }
+
     if (Player_IsWithinBoxXYZ_80056ECC(z, 0x64) != 0) {
         z->flags.w |= 0x80;
     } else {

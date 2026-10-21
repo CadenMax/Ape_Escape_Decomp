@@ -49,9 +49,11 @@ s32 Mechanism_WobbleOnHitUpdate_80143FA8(Actor *self) {
             self->state = 0;
             self->timer = 0;
         }
+
         if (self->timer * 2 == self->unkA) {
             Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
+
         val = (-(self->timer << 9) / self->unkA) * rsin((self->timer << 13) / self->unkA);
         angle = val / 0x1000;
         break;
@@ -64,6 +66,7 @@ s32 Mechanism_WobbleOnHitUpdate_80143FA8(Actor *self) {
         RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx = mtx;
     }
+
     if (self->model2 >= 0) {
         rot.vy = 0;
         rot.vz = 0;
@@ -71,5 +74,6 @@ s32 Mechanism_WobbleOnHitUpdate_80143FA8(Actor *self) {
         RotMatrixZYX(&rot, &mtx);
         *(MATRIX *)D_800B4E24_roomModels[self->model2].rotOrMtx = mtx;
     }
+
     return 0;
 }

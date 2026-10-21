@@ -29,9 +29,11 @@ void Monkey_SpawnEnemyShot_80033CEC(s32 kind) {
         pos.vy = D_800B4DC8_curMonkey->posY - 0xC8;
         pos.vz = D_800B4DC8_curMonkey->posZ;
     }
+
     dir.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     dir.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     dir.vz = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
+
     if (kind == 6) {
         EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (void *) (u8) (D_800AECD4_missileLaunchIdx++ % 5));
     } else {

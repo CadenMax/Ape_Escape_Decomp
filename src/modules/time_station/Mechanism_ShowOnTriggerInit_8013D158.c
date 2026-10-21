@@ -15,13 +15,16 @@ s32 Mechanism_ShowOnTriggerInit_8013D158(Mechanism *spawn) {
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     spawn->state = 0;
     spawn->unk6 = 0;
+
     if (obj->model >= 0) {
         if (spawn->unk8 == 0) {
             RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], spawn->unkE);
         } else {
             RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], spawn->unk10);
         }
+
         D_800B4E24_roomModels[obj->model].areaMask = 0;
     }
+
     return 0;
 }

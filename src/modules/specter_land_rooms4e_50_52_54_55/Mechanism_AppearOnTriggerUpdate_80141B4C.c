@@ -39,6 +39,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Msg *self) {
                 if (mdl >= 0) {
                     D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
                 }
+
                 obj->flags = (obj->flags & 0xFFF0) | 2;
                 self->state = st;
             }
@@ -52,5 +53,6 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Msg *self) {
     case 2:
         break;
     }
+
     return 0;
 }

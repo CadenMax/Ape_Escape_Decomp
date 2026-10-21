@@ -10,5 +10,6 @@ s32 *GalaxyMonkey_ClearGrid_80138974(void)
     for (i = 0; i < 16; i++) {
         *entry++ = 0;
     }
+
     return entry;
 }

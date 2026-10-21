@@ -37,10 +37,12 @@ s32 Mechanism_CountStretchInit_8014143C(Arg0 *self) {
     self->baseSizeZ = obj->sizeZ;
     idx = self->countEntry;
     self->loopSE = -1;
+
     if (idx >= 0) {
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + (idx * 0x18));
         e->unk6 = self->scaleMax;
     }
+
     if (obj->model > 0) {
         scale.vy = 0x1000;
         scale.vx = 0x1000;
@@ -50,7 +52,9 @@ s32 Mechanism_CountStretchInit_8014143C(Arg0 *self) {
         if (size < 0) {
             size += 0xFFF;
         }
+
         obj->sizeZ = size >> 0xC;
     }
+
     return 0;
 }

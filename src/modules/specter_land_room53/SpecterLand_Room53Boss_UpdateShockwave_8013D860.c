@@ -46,6 +46,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
             Sound_PlaySE_800878D0(0x95);
         }
     }
+
     if (b->state == 2) {
         if (++b->timer >= 0x1F) {
             b->state = 3;
@@ -71,9 +72,11 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 v.vz = 0x10B8;
                 Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394_effectScripts, 0);
             }
+
             Camera_Shake_80048A20(0);
         }
     }
+
     if (b->state == 3) {
         b->outerZ = -0x200;
         b->r1 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
@@ -81,6 +84,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         b->m = D_800B1C90_rotX90Matrix;
         b->color += 0xFFFDFDFE;
         p = b;
+
         if (b->shape != 0 && (b->shape->contact >> 28) == 6) {
             b->addShape = 0;
         } else if (b->addShape != 0) {
@@ -97,6 +101,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 Collision_Set_80071EA4(0x10, (Eff *)b->shape, 0);
             }
         }
+
         Effect_DrawRing_8006FA70(p);
         sw = p->r1;
         sh = p->r2;
@@ -109,16 +114,19 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         p->r2 = sh;
         p->color = sc;
         ang = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xFF) * 8 + 0x800;
+
         for (i = 0; i < 8; i++) {
             v.vx = (rcos(ang) * p->r1) >> 12;
             v.vy = -0x3680;
             v.vz = ((rsin(ang) * p->r1) >> 12) + 0x12B8;
             Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394_effectScripts, 0);
         }
+
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);
             Camera_Shake_80048A20(0);
         }
+
         if (++b->timer >= 0x29) {
             b->state = 0;
         }

@@ -29,9 +29,11 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Thing *z, s32 yOfs, s32 fwd) {
     s32 dz;
 
     speed = 0x20;
+
     if (D_800E78AC_zakoValue2 != 0) {
         speed = D_800E78AC_zakoValue2;
     }
+
     dir.vx = D_800EC2A0_player.posX - z->posX;
     p = &dir;
     dir.vy = yOfs + (D_800EC2A0_player.posY - (z->posY + 0x80));

@@ -24,5 +24,6 @@ s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box) {
             }
         }
     }
+
     return 0;
 }

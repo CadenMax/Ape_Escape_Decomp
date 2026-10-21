@@ -36,9 +36,11 @@ void SpecterLand_Room46Boss_MissileFire_8013F5A8(s16 *pos) {
             p->velY = -16;
             p->velZ = ((r2 >> 8) & 0xF) + 30;
             Effect_SpawnFrom_8006974C(0xCA, pos, D_80141640_effectScripts, 0);
+
             for (n = 8; n > 0; n--) {
                 Effect_SpawnFrom_8006974C(0xCB, pos, D_80141640_effectScripts, 0);
             }
+
             Sound_PlaySE_800878D0(0x4B);
             return;
         }

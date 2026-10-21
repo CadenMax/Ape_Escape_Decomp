@@ -9,6 +9,7 @@ void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *pos) {
     TVBossBomb *p;
 
     p = D_80144598_bomb;
+
     for (i = 0; i < 1; i++) {
         if (p->state == 0) {
             p->state = 1;
@@ -22,6 +23,7 @@ void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *pos) {
             Effect_Spawn_80069918(0x113, pos);
             return;
         }
+
         p++;
     }
 }

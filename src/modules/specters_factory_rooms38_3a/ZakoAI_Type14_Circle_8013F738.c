@@ -21,5 +21,6 @@ void ZakoAI_Type14_Circle_8013F738(Zako *z) {
         t = 0x600 - dist;
         speed = (t / 64) + 8;
     }
+
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, speed);
 }

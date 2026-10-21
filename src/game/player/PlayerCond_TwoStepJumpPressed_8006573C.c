@@ -23,11 +23,14 @@ s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
         if (temp < 0) {
             temp = -temp;
         }
+
         if (temp < 0x26) {
             Player_TwoStepJumpBurst_8006C5EC();
             return 1;
         }
+
         return 0;
     }
+
     return 0;
 }

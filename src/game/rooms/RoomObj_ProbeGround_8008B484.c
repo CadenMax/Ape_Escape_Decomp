@@ -41,10 +41,12 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
 
     t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ + dz);
     scr[0] = t;
+
     if (t < box->y) {
         *outY = box->y;
         return 1;
     }
+
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
         scr[0] = 0x7FFF;
     }
@@ -52,10 +54,12 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ + dz);
     scr[1] = t;
+
     if (t < box->y) {
         *outY = box->y;
         return 1;
     }
+
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
         scr[1] = 0x7FFF;
     }
@@ -63,10 +67,12 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ - dz);
     scr[2] = t;
+
     if (t < box->y) {
         *outY = box->y;
         return 1;
     }
+
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
         scr[2] = 0x7FFF;
     }
@@ -74,10 +80,12 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
     D_800EC410_game.queryMode = 1;
     t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ - dz);
     scr[3] = t;
+
     if (t < box->y) {
         *outY = box->y;
         return 1;
     }
+
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
         scr[3] = 0x7FFF;
     }
@@ -88,26 +96,34 @@ s32 RoomObj_ProbeGround_8008B484(Box *box, s16 offX, s16 offZ, u16 *outY) {
         *outY = box->y;
         return 1;
     }
+
     if ((s16)hw->unk8 == 1 && hw->unk0 < 0) {
         scr[4] = 0x7FFF;
     }
 
     va2 = scr[1];
+
     if (scr[0] < scr[1]) {
         va2 = scr[0];
     }
+
     tmp = scr[3];
+
     if (scr[3] > scr[2]) {
         tmp = scr[2];
     }
+
     va1 = tmp;
     if (va2 < va1) {
         va1 = va2;
     }
+
     va0 = scr[4];
+
     if (va1 < scr[4]) {
         va0 = va1;
     }
+
     *outY = va0;
     return 0;
 }

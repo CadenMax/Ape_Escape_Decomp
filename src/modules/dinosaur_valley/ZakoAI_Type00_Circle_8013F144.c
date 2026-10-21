@@ -22,6 +22,7 @@ void ZakoAI_Type00_Circle_8013F144(Zako *z) {
     if (dist >= 0x15) {
         dist = 0x14;
     }
+
     Zako_SetMoveDir_80055544(z, &z->velX, dist, 0);
     Obj_ApplyVelocity_80055510(z);
 }

@@ -52,9 +52,11 @@ void Hud_Draw_8005E120(void) {
 
     k = D_800EC410_game.transitionReq.b;
     env = D_800EC410_game.roomHeader;
+
     if (k == 0xB || k == 7 || k == 9) {
         return;
     }
+
     a = 0x80 - D_800E798E_viewMatrixM21 / 16;
     b = (a < 0) ? 0 : (a >= 0x100 ? 0xFF : a);
     a = b;
@@ -84,9 +86,11 @@ void Hud_Draw_8005E120(void) {
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     D_800EC410_game.prim = p;
+
     if (Cutscene_IsActive_8009B880() != 0) {
         return;
     }
+
     switch (D_800EC410_game.stage) {
     case 0x1F:
     case 0x20:
@@ -96,6 +100,7 @@ void Hud_Draw_8005E120(void) {
         if (D_800E69C8_camRadarView == 1) {
             break;
         }
+
         if (Stage_IsTimed_80097758() != 0) {
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
@@ -104,31 +109,39 @@ void Hud_Draw_8005E120(void) {
                 Hud_DrawFreezeGauge_8005FFF4(r);
             }
         }
+
         if (D_800F4E70_hudPanels.flags & 0x10) {
             Hud_DrawCookies_8005E4D8();
         }
+
         if (D_800F4E70_hudPanels.flags & 0x20) {
             Hud_DrawGadgets_800816F8();
         }
         break;
     }
+
     if (D_800F4E70_hudPanels.flags & 8) {
         Hud_DrawLivesPanel_80095770();
     }
+
     if ((D_800F4E70_hudPanels.flags & 2) && D_800E69C8_camRadarView != 1) {
         Hud_DrawButtonHints_80046BE4();
     }
+
     if (D_800F4E70_hudPanels.flags & 4) {
         Hud_DrawMonkeyPanel_8009537C();
     }
+
     if (D_800F4E70_hudPanels.flags & 1) {
         Hud_DrawChipCounter_80095A04();
     }
+
     if (D_800EC410_game.stage == 7) {
         BuzzAttack_DrawMinimap_8013D424(0);
     } else if (D_800EC410_game.stage == 0xE) {
         BuzzAttack_DrawMinimap_8013D424(1);
     }
+
     if (env->fadeTex != 0) {
         Room_DrawFadeTextures_8005EAE0(0);
     }

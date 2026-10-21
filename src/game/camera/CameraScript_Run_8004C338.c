@@ -55,9 +55,11 @@ void CameraScript_Run_8004C338(CameraActor *o) {
 
     done = 0;
     scr = (s16 *)0x1F800000;
+
     if (o->script == 0 || o->timer != 0) {
         return;
     }
+
     pc = o->script;
     do {
         op = *(u16 *)pc;
@@ -127,10 +129,12 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             VectorNormalSS(&d, &d);
             r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;
+
             if (o->aim == 0) {
                 o->yaw = r;
                 o->dist = a;
             }
+
             o->eye.vx = p10.vx + (d.vx * a >> 12);
             o->eye.vy = p10.vy + *pc;
             o->eye.vz = p10.vz + (d.vz * a >> 12);
@@ -147,10 +151,12 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             r = Math_AngleXZ_80046360(p28.vx, p28.vz);
             n2 = a + 0x1000;
             a = (r + n2) % 4096;
+
             if (o->aim == 0) {
                 o->yaw = a;
                 o->dist = n;
             }
+
             o->eye.vx = p20.vx + (rcos(a) * n >> 12);
             o->eye.vy = p20.vy + *pc;
             o->eye.vz = p20.vz + (rsin(a) * n >> 12);
@@ -163,9 +169,11 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             // volatile: schedules the o->aim load ahead of the *pc load; needed for the byte match
             Camera_GetAimPoint_8004B914(o, *(volatile u8 *)&o->aim, &p30);
             pc++;
+
             if (o->aim == 0) {
                 o->dist = n;
             }
+
             o->yaw = a;
             o->eye.vx = p30.vx + (rcos(a) * n >> 12);
             o->eye.vy = p30.vy + *pc;
@@ -246,9 +254,11 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             o->duration = v9;
             o->timer = v9;
             pc++;
+
             if (op != 20) {
                 o->mode = 9;
             }
+
             o->eye.vx = *pc++;
             done = 1;
             o->eye.vy = *pc++;
@@ -267,5 +277,6 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             break;
         }
     } while (done == 0);
+
     o->script = pc;
 }

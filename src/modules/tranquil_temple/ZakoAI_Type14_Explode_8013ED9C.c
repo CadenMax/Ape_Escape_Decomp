@@ -16,6 +16,7 @@ s32 ZakoAI_Type14_Explode_8013ED9C(Zako *actor, s32 frames, s32 frame) {
     if (frame == 2) {
         Obj_PlaySE_80055424(actor, 0x79);
     }
+
     pos.x = actor->rootTrans[0];
     pos.y = actor->rootTrans[1];
     pos.z = actor->rootTrans[2];

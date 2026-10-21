@@ -86,10 +86,12 @@ s32 Title_Main_80136000(void) {
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
     Load_StartList_80011194(D_80137848_titleLoadList);
+
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     Title_LoadModels_80136AC0(0x80154000);
     Effects_Init_80069560();
     D_800EC060_roomGrid.fogScale = 0xF000;
@@ -103,13 +105,16 @@ s32 Title_Main_80136000(void) {
     D_8013783C_idleTimer = 0;
     D_80137838_fadeState = 0;
     D_800A8B38_demoPlaying = 0;
+
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
+
         if (Title_Fade_801374FC() < 0) {
             break;
         }
+
         v = Title_Update_80136C5C();
         if (v < 0 && D_80137838_fadeState == 1) {
             ret = v;
@@ -119,12 +124,14 @@ s32 Title_Main_80136000(void) {
                 D_80137838_fadeState = 2;
             }
         }
+
         D_8013783C_idleTimer++;
         if (D_80137838_fadeState == 1 && D_8013783C_idleTimer >= 0x709) {
             ret = -9;
             D_80137838_fadeState = 2;
             Sound_FadeOutBGM_800876E4();
         }
+
         p = D_800EC410_game.prim;
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p->len = 5;
@@ -155,15 +162,19 @@ s32 Title_Main_80136000(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     DrawSync(0);
     VSync(0);
     Sound_StopAndUnload_800870A8(1);
+
     if (ret == -3) {
         ClearImage(&r, 0xFF, 0xFF, 0xFF);
     } else {
         ClearImage(&r, 0, 0, 0);
     }
+
     DrawSync(0);
+
     switch (ret) {
     case -1:
         D_800EC410_game.gameMode = 0xD;
@@ -195,6 +206,7 @@ s32 Title_Main_80136000(void) {
         D_800EC410_game.demoIdx = k;
         Game_ResetActors_80010B50(D_800EC410_game.room);
         Load_StartTable_80011104(1, D_800EC410_game.room);
+
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();
             VSync(2);
@@ -204,5 +216,6 @@ s32 Title_Main_80136000(void) {
         D_800EC410_game.gameMode = 0x22;
         break;
     }
+
     return 0;
 }

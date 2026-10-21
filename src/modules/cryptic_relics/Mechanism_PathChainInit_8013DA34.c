@@ -29,18 +29,22 @@ s32 Mechanism_PathChainInit_8013DA34(EntA *e) {
     obj->flags = (obj->flags & 0xFFF0) | 1;
     e->unk6 = 0;
     e->state = e->unk14;
+
     if (e->unk8 == 0) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     if (e->unk14 == 1) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
+
         obj->flags = (obj->flags & 0xFFF0) | 2;
     }
+
     return 0;
 }

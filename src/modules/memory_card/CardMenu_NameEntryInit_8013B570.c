@@ -30,9 +30,11 @@ s32 CardMenu_NameEntryInit_8013B570(void) {
     D_8013C560_nameLabelShown[3] = -1;
     D_8013C560_nameLabelShown[4] = -1;
     D_8013C5D4_savedFileListMode = D_8013AF78_fileListMode;
+
     if (D_800E1940_cardFile.slot[D_800E3940_card.slot].name[0] == 0) {
         p = CardMenu_GetDefaultName_8013FD74();
         p[4] = i + 0x6B; // i is not set yet here (the loop below assigns it)
+
         for (i = 0; i < 16; i++) {
             D_8013C5E0_name[i] = p[i];
         }
@@ -41,8 +43,10 @@ s32 CardMenu_NameEntryInit_8013B570(void) {
             D_8013C5E0_name[i] = D_800E1940_cardFile.slot[D_800E3940_card.slot].name[i];
         }
     }
+
     for (i = 4; i >= 0; i--) {
         D_8013C5F0_buttonPressTimers[i] = 0;
     }
+
     return 0;
 }

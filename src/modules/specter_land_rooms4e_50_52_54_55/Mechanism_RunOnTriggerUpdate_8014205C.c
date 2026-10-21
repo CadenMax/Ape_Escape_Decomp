@@ -21,6 +21,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Arg8014205C *self) {
     int state;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 0:
         e = &D_800EC410_game.mechanisms[self->watchEntry];
@@ -41,5 +42,6 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Arg8014205C *self) {
     case 2:
         break;
     }
+
     return 0;
 }

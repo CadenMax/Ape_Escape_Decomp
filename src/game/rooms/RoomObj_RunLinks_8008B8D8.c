@@ -55,6 +55,7 @@ s32 RoomObj_RunLinks_8008B8D8(Arg *obj, s16 id) {
     if (idx < 0) {
         return 0;
     }
+
     {
         dist = Vec_Length_80046638(D_800EC2A0_player.posX - obj->x, D_800EC2A0_player.posY - obj->y, D_800EC2A0_player.posZ - obj->z);
         obj->flags &= ~0x100;
@@ -81,8 +82,10 @@ s32 RoomObj_RunLinks_8008B8D8(Arg *obj, s16 id) {
                 }
                 break;
             }
+
             idx = node->next;
         } while (idx >= 0);
     }
+
     return 0;
 }

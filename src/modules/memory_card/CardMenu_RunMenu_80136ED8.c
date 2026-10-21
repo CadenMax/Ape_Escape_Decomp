@@ -64,9 +64,11 @@ s32 CardMenu_RunMenu_80136ED8(void) {
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
+
         if (CardMenu_UpdateFade_8013A64C() < 0) {
             break;
         }
+
         temp = CardMenu_MenuUpdate_80137454();
         if (temp >= 0) {
             switch (temp) {
@@ -75,10 +77,12 @@ s32 CardMenu_RunMenu_80136ED8(void) {
             case 2: nextMode = 0x1C; break;
             case 3: nextMode = 0xD; break;
             }
+
             // Repeated store preserves GCC loop-invariant scheduling.
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
         }
+
         DrawSync(0);
         VSync(2);
         CardMenu_ThreadRun_80141B30();
@@ -88,6 +92,7 @@ s32 CardMenu_RunMenu_80136ED8(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     D_800EC410_game.gameMode = nextMode;
     CardMenu_ThreadStop_80141AE4();
     Card_Request_80010000(9, 0);

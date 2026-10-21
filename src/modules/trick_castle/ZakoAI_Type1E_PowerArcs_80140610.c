@@ -23,6 +23,7 @@ void ZakoAI_Type1E_PowerArcs_80140610(Zako *z, s32 blend) {
         D_80145D30_type1EArcPoint[1] = z->posY - 0x15E;
         D_80145D30_type1EArcPoint[2] = z->posZ;
     }
+
     ZakoAI_Type1E_Zigzag_80140398(D_80145D30_type1EArcPoint, 0);
     ZakoAI_Type1E_Zigzag_80140398(D_80145D30_type1EArcPoint, 30);
     ZakoAI_Type1E_Zigzag_80140398(D_80145D30_type1EArcPoint, 50);

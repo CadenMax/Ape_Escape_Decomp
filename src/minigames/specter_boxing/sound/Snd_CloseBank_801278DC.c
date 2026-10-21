@@ -13,10 +13,12 @@ s32 Snd_CloseBank_801278DC(s16 bank) {
                 return -1;
             }
         }
+
         D_8016ED00_sndBanks[bank].used = 0;
         D_8016ED00_sndBanks[bank].hdr = 0;
         D_8016ED00_sndBanks[bank].spuAddr = 0;
         return 0;
     }
+
     return -1;
 }

@@ -72,9 +72,11 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
     s32 xy;
 
     scr = (Scr *)0x1F800000;
+
     if (D_8013F7B0_dripCount == 0) {
         return 0;
     }
+
     e = D_8013F3B0_dripSources;
     for (i = 0; i < D_8013F7B0_dripCount; i++, e++) {
         if (e->active == 0) {
@@ -93,6 +95,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
             }
         }
     }
+
     e = D_8013F3B0_dripSources;
     for (i = 0; i < D_8013F7B0_dripCount; i++, e++) {
         if (e->active != 0) {
@@ -101,14 +104,17 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
                 if (e->tick == 10) {
                     e->u += 0x10;
                 }
+
                 if (e->tick == 0x22) {
                     e->u += 0x10;
                 }
+
                 if (e->tick >= 0x22) {
                     e->size += 0xF;
                     if (e->size > 0x60) {
                         e->size = 0x60;
                     }
+
                     e->y += e->size;
                     if (e->gy < e->y) {
                         e->y = e->gy;
@@ -120,45 +126,57 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
                 break;
             case 1:
                 e->v += 8;
+
                 if (e->tick >= 3) {
                     e->active = 0;
                 }
                 break;
             }
+
             e->tick++;
         }
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     e = D_8013F3B0_dripSources;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
+
     for (i = 0; i < D_8013F7B0_dripCount; i++, e++) {
         if (e->active == 0) {
             continue;
         }
+
         gte_ldv0(e);
         gte_rtps();
         gte_stsxy(&scr->sxy);
         gte_stszotz(&scr->otz);
+
         if ((u32)(scr->otz - 1) >= 0x7FF) {
             continue;
         }
+
         sx = scr->sxy;
         sy = scr->sxy >> 16;
+
         if ((u16)(sx + 0x20) >= 0x1C1) {
             continue;
         }
+
         if (sy < -0x20) {
             continue;
         }
+
         if (sy > 0x120) {
             continue;
         }
+
         w = 0xCD0 / scr->otz;
         h = 0xC2C / scr->otz;
         x0 = sx - w / 2;
         y0 = sy - h / 2;
+
         switch (e->phase) {
         case 0:
             p->tag.len = 9;
@@ -186,6 +204,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
             break;
         }
     }
+
     D_800EC414_gamePrim = (u8 *)p;
     return 0;
 }

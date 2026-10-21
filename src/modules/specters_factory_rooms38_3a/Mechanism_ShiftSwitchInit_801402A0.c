@@ -25,6 +25,7 @@ s32 Mechanism_ShiftSwitchInit_801402A0(Arg0 *e) {
     s32 idx;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
+
     if (e->startState == 0) {
         idx = e->mesh0;
         e->state = 0;
@@ -33,6 +34,7 @@ s32 Mechanism_ShiftSwitchInit_801402A0(Arg0 *e) {
         Mechanism_Trigger_8008FD10(e->target, e);
         e->state = 1;
     }
+
     Mechanism_SwitchSetModel_80140404(obj->model, idx, e->mesh0, e->mesh1);
     Mechanism_SwitchOffsetPos_80140454(e, obj, 0x80);
     return 0;

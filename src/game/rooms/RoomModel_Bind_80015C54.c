@@ -27,12 +27,15 @@ void RoomModel_Bind_80015C54(Obj *rm, Hdr *hdr) {
         rm->colors = (u8 *)rm->model + 0x18;
         rm->verts = (u32 *)rm->model + rm->model->vertsOfs;
         rm->prims = (u32 *)rm->model + rm->model->primsOfs;
+
         if (f & 0x300000) {
             rm->frame = 0;
             rm->animFlags = 0;
+
             if (f & 0x4000) {
                 rm->animFlags = 1;
             }
+
             if (f & 0x8000) {
                 rm->animFlags |= 2;
             }

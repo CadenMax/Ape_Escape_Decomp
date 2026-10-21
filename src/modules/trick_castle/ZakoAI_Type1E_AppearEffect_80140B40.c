@@ -24,10 +24,12 @@ void ZakoAI_Type1E_AppearEffect_80140B40(Zako *z) {
     D_800AE9D0_rand1 = rnd;
     tmp.vz = z->posZ;
     pos = tmp;
+
     if (((rnd >> 8) & 0xF) == 0) {
         Obj_PlaySE_80055424(z, 0x5B);
         TrickCastle_AddEffect_8013D54C(2, z->slot, &pos, &pos, 0);
     }
+
     if (D_800EC410_game.frame % 10 == 0) {
         Effect_GroundImpact_8006B5D0(pos.vx, pos.vy, pos.vz);
         Effect_SpawnChunks_80070310(&pos, &D_801449E4_appearChunks);

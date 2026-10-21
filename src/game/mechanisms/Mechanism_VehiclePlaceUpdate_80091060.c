@@ -18,19 +18,23 @@ s32 Mechanism_VehiclePlaceUpdate_80091060(Mechanism *e) {
     if (obj->flags & 0x8000) {
         return 0;
     }
+
     dx = obj->x - D_800EC2A0_player.posX;
     dz = obj->z - D_800EC2A0_player.posZ;
     r = obj->sizeX;
     if (((dx * dx) + (dz * dz)) >= (r * r)) {
         return 0;
     }
+
     y = obj->y;
     if (D_800EC2A0_player.posY < (y - obj->sizeY)) {
         return 0;
     }
+
     if (y < D_800EC2A0_player.posY) {
         return 0;
     }
+
     // Vehicle_RequestBoard takes no argument; the 0 is ignored
     Vehicle_RequestBoard_8009B490(0);
     return 0;

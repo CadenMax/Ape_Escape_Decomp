@@ -28,6 +28,7 @@ s32 LibGpu_clr_80109EE0(Rect *rect, u32 color) {
 
     rect->w = rect->w < 0 ? 0 : (rect->w > D_8011644C_vramWidth - 1 ? D_8011644C_vramWidth - 1 : rect->w);
     rect->h = rect->h < 0 ? 0 : (rect->h > D_8011644E_vramHeight - 1 ? D_8011644E_vramHeight - 1 : rect->h);
+
     if ((rect->x & 0x3F) || (rect->w & 0x3F)) {
         D_80118D08_p0[0] = ((u32)D_80118D30_p1 & 0xFFFFFF) | 0x08000000;
         D_80118D08_p0[1] = 0xE3000000;
@@ -50,6 +51,7 @@ s32 LibGpu_clr_80109EE0(Rect *rect, u32 color) {
         D_80118D08_p0[4] = *(u32 *)&rect->x;
         D_80118D08_p0[5] = *(u32 *)&rect->w;
     }
+
     LibGpu_cwc_8010A644(D_80118D08_p0);
     return 0;
 }

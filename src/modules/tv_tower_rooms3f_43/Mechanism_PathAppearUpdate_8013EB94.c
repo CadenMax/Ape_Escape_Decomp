@@ -30,6 +30,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
     s32 idx;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
+
     switch (g->state) {
     case 0:
         if (g->watchEntry >= 0) {
@@ -48,8 +49,10 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
             g->state = 2;
+
             if (g->useSE > 0) {
                 g->loopSE = Sound_PlayLooped_800879B8(0, 0xB1);
                 Sound_PlaySE_800878D0(0x9B);
@@ -60,6 +63,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
         if (obj->unk32 >= g->endStep) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             g->state = 3;
+
             if (g->useSE > 0) {
                 Sound_StopSE_80088144(0xB1, g->loopSE);
                 Sound_PlaySE_800878D0(0x9B);
@@ -67,5 +71,6 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
         }
         break;
     }
+
     return 0;
 }

@@ -23,17 +23,20 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *z) {
     case 0:
         count = p->animFrame + 1;
         p->animFrame = count;
+
         if (count == 1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70AE, 0x1000, &z->posX);
         } else if (count == 0x18) {
             Sound_FreeLoopSlot_800881F8(z->loopSE);
             Obj_PlaySE_80055424(z, 0x5C);
         }
+
         if (p->animFrame < 0x14) {
             ZakoAI_Type42_EmergeEffect_8013E4D8(z, 0);
         } else {
             ZakoAI_Type42_EmergeEffect_8013E4D8(z, 1);
         }
+
         if (p->animFrame >= 0x27) {
             z->size = 0xA;
             z->unk8F = 1;
@@ -41,25 +44,32 @@ s32 ZakoAI_Type42_Emerge_8013E5C0(Zako *z) {
             Zako_EnableCollision_80051DEC(z);
             Obj_Countdown_800558AC(z, 0xD);
         }
+
         return 0;
     case 1:
         ZakoAI_Type42_EmergeEffect_8013E4D8(z, 1);
         z->posY -= 8;
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             Sound_FreeLoopSlot_800881F8(z->loopSE);
             z->unk8F = 2;
         }
+
         return 0;
     case 2:
         if (p->animFrame >= 0x37) {
             return 1;
         }
+
         count = p->animFrame + 1;
         p->animFrame = count;
+
         if (count == 0x18) {
             Obj_PlaySE_80055424(z, 0x5E);
         }
+
         return 0;
     }
+
     return 0;
 }

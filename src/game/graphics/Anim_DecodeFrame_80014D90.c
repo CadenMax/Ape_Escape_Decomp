@@ -42,11 +42,13 @@ void Anim_DecodeFrame_80014D90(MainStruct *anim) {
 
     count = anim->model->boneCount;
     p = anim->animData + (count + 2) * anim->animFrame;
+
     for (i = 0; i < count; i++) {
         D_800F4BF0_boneAngles[i].vx = p[i + 2].x * 4;
         D_800F4BF0_boneAngles[i].vy = p[i + 2].y * 4;
         D_800F4BF0_boneAngles[i].vz = p[i + 2].z * 4;
     }
+
     anim->bones->x = p[1].x;
     anim->bones->z = p[1].z;
     anim->bones->y = p[1].y;

@@ -24,11 +24,13 @@ void ZakoAI_Type50_Slam_8013EEB8(Zako *obj) {
     pos.y = (s16)obj->posY;
     pos.z = (s16)obj->posZ;
     Effect_SpawnRings_800702E4(&pos, D_800B1CB4_ringTemplates, 1, 4, 0);
+
     for (i = 0x14; i >= 0; i--) {
         pos.x = (s16)obj->posX + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) + 0xFF80);
         pos.y = (s16)obj->posY + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 10);
         pos.z = (s16)obj->posZ + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) + 0xFF80);
         Effect_Spawn_80069918(0x16, &pos);
     }
+
     Obj_PlaySE_80055424(obj, 0x51);
 }

@@ -26,6 +26,7 @@ void Boxing_CameraFight_8010BE34(void) {
 
     f = D_80135D08_gameFlags;
     e = D_80146380_boxers;
+
     if (f & 0x20) {
         if ((f & 0x10C0) == 0x10C0) {
             cnt = 2;
@@ -41,12 +42,14 @@ void Boxing_CameraFight_8010BE34(void) {
             k = k == 0;
             D_80135D08_gameFlags = f & ~0x2000;
         }
+
         for (i = 0; i < cnt; i++, k++) {
             if (i == 0) {
                 m = D_801360E0_camMatrix;
             } else {
                 m = D_80147450_camMatrix2;
             }
+
             e = &D_80146380_boxers[k];
             D_80135D40_camRot.vx = rx;
             D_80135D40_camRot.vy = 0;
@@ -75,6 +78,7 @@ void Boxing_CameraFight_8010BE34(void) {
         m0->t[0] -= a.vx;
         m0->t[1] -= a.vy;
         m0->t[2] -= a.vz;
+
         if (D_80135D08_gameFlags & 0x1000) {
             r = D_80135D40_camRot;
             r.vy -= e[1].facing - e[0].facing;

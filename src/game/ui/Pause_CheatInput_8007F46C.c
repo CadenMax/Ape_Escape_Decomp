@@ -23,35 +23,45 @@ void Pause_CheatInput_8007F46C(void) {
 
     pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
     code = 0;
+
     if (pressed & 0x1000) {
         code = 1;
     }
+
     if (pressed & 0x4000) {
         code = 2;
     }
+
     if (pressed & 0x8000) {
         code = 3;
     }
+
     if (pressed & 0x2000) {
         code = 4;
     }
+
     if (pressed & 0x4) {
         code = 5;
     }
+
     if (pressed & 0x1) {
         code = 6;
     }
+
     if (pressed & 0x8) {
         code = 7;
     }
+
     if (pressed & 0x2) {
         code = 8;
     }
+
     if (code == 0) {
         return;
     }
 
     D_800BF030_cheatHistory = (D_800BF030_cheatHistory << 4) | code;
+
     for (i = 0; i < 5; i++) {
         if (D_800BF030_cheatHistory == D_800B2300_cheatCodes[i]) {
             switch (i) {
@@ -71,6 +81,7 @@ void Pause_CheatInput_8007F46C(void) {
                 D_800EC2A0_player.idleTimer = 0x37A;
                 break;
             }
+
             Sound_PlaySE_800878D0(0xD);
             D_800BF030_cheatHistory = 0;
             return;

@@ -36,11 +36,13 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
             D_800B4DC8_curMonkey->alerted = 1;
             Monkey_StartNotice_80035800();
         }
+
         return;
     }
 
     if (Monkey_ReachedDest_8003518C() != 0) {
         prevAction = D_800B4DC8_curMonkey->action;
+
         if (D_800B4DC8_curMonkey->turnSteps > 0) {
             if (D_800B4DC8_curMonkey->action == 0x1A || D_800B4DC8_curMonkey->action == 0x35) {
                 Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &pos0);
@@ -49,11 +51,14 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
                 D_800B4DC8_curMonkey->dest.vz = pos0.vz - pos1.vz;
             }
         }
+
         Monkey_SelectNode_8003B094(1, 0);
         Monkey_DecideCalm_80037928();
+
         if (D_800B4DC8_curMonkey->action != 9) {
             Monkey_PlanTurn_8003C224();
         }
+
         if (D_800B4DC8_curMonkey->action != prevAction) {
             return;
         }
@@ -68,9 +73,11 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
             ApplyMatrixSV(&D_800B4DC8_curMonkey->mat, &D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
             D_800B4DC8_curMonkey->turnSteps--;
         }
+
         if (D_800B4DC8_curMonkey->edgeFlags & 2) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
+
         D_800B4DC8_curMonkey->posX += D_800B4DC8_curMonkey->vel.vx;
         D_800B4DC8_curMonkey->posZ += D_800B4DC8_curMonkey->vel.vz;
     } else {

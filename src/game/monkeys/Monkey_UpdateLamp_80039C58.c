@@ -24,7 +24,9 @@ void Monkey_UpdateLamp_80039C58(void) {
     if (D_800B4DC8_curMonkey->lampClut != r) {
         D_800B4DC8_curMonkey->lampFlash = 10;
     }
+
     D_800B4DC8_curMonkey->lampClut = r;
+
     switch (r) {
     case LAMP_YELLOW:
         a = 1;
@@ -37,6 +39,7 @@ void Monkey_UpdateLamp_80039C58(void) {
         a = 0;
         break;
     }
+
     if (D_800B4DC8_curMonkey->lampFlash > 0 || ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 3) & 1)) {
         b = 1;
     } else if (Monkey_IsHitReacting_80033CA0() != 0 || Monkey_IsIdleOrLooking_80033B30() != 0) {
@@ -44,6 +47,7 @@ void Monkey_UpdateLamp_80039C58(void) {
     } else {
         b = 0;
     }
+
     switch (D_800B4DC8_curMonkey->lod) {
     case 0:
     case 1:
@@ -67,6 +71,7 @@ void Monkey_UpdateLamp_80039C58(void) {
         v.vz = D_800B4DC8_curMonkey->posZ;
         break;
     }
+
     Effect_DrawGlow_8006AC50(&v, a, b);
     D_800B4DC8_curMonkey->lampFlash--;
 }

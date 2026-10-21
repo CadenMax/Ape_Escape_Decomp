@@ -27,18 +27,22 @@ void Camera_TrackFocus_80048DF0(CameraActor *cam) {
     if (cam->yawDiff > 0x800) {
         cam->yawDiff -= 0x1000;
     }
+
     Camera_FocusFacing_80047380(cam);
+
     if ((u16)D_800E5560_padLeftMag >= 0x65) {
         cam->moveFrames += (cam->moveFrames < 0xFF);
     } else {
         cam->moveFrames = 0;
     }
+
     if (D_800E5560_padLeftMag == 0 && cam->lastFocusX == (s16)sc->focusX &&
         cam->lastPosY == (s16)sc->posY && cam->lastFocusZ == (s16)sc->focusZ) {
         cam->stillFrames += (cam->stillFrames < 0xFF);
     } else {
         cam->stillFrames = 0;
     }
+
     cam->turnRate = ((s16)sc->focusDirZ * cam->prevFocusDir.vx -
                    (s16)sc->focusDirX * cam->prevFocusDir.vz) >> 12;
     cam->prevFocusDir = *(SVECTOR *)&sc->focusDirX;

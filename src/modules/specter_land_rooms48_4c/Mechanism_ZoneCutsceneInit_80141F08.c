@@ -19,11 +19,13 @@ s32 Mechanism_ZoneCutsceneInit_80141F08(Entity *self) {
 
     self->unk6 = 0;
     self->state = self->startState;
+
     if (Save_ProgressByte_8009648C(5) == 5) {
         mdl = self->model;
         if (mdl >= 0) {
             D_800B4E24_roomModels[mdl].areaMask = 0;
         }
     }
+
     return 0;
 }

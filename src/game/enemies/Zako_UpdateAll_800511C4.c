@@ -39,19 +39,23 @@ void Zako_UpdateAll_800511C4(void) {
 
     i = 0;
     D_800AF654_zakoGenHandlers[D_800E7860_zakoGen.mode]();
+
     for (; i < D_800E7890_zakoCtl.count; i++) {
         p = &D_800E6A20_zako[i];
         if (!((p->flags.w >> 4) & 1)) {
             continue;
         }
+
         if (p->roomObj != 0xFFFF) {
             D_800F4410_gameHi.floorIgnoreObj = p->roomObj;
         }
+
         p->flags.w &= ~0x100;
         p->animFrame++;
         if (((Range *)p->animTable)[p->anim].end < p->animFrame) {
             p->animFrame = ((Range *)p->animTable)[p->anim].start;
         }
+
         if (p->turnLeft != 0) {
             p->turnLeft--;
             t = p->turnStep + 0x1000;
@@ -59,23 +63,29 @@ void Zako_UpdateAll_800511C4(void) {
             p->dir.vx = rcos(p->heading);
             p->dir.vz = rsin(p->heading);
         }
+
         Zako_UpdateAttackLatch_80052BE8(p);
+
         if (Zako_UpdateKnockback_80052A44(p) == 2) {
             Zako_EndKnockback_80052900(p);
             continue;
         }
+
         if (!((p->flags.w >> 18) & 1) && p->homeY + 0x800 < p->posY) {
             if (p->type == 0x3F) {
                 func_8013F660(p);
             } else {
                 Zako_Defeat_80051F3C(p);
             }
+
             continue;
         }
+
         if (p->kbMode == 0 || ((p->flags.w >> 21) & 1)) {
             D_800AF430_zakoHandlers[p->type](p);
         }
     }
+
     Zako_RunFrameHooks_8005762C();
     Zako_DebugDrawAreas_80058974();
 }

@@ -39,15 +39,18 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
     s32 oz;
 
     e = &D_800EC410_game.roomObjs[p->roomObj];
+
     switch (p->state) {
     case 0:
         p->unk6 += p->speed;
         e->x = e->baseX - p->unk6;
         e->z = e->baseZ - (p->unk6 * p->moveZ) / (e->baseX - p->endX);
+
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].posX = e->x;
             D_800B4E24_roomModels[e->model].posZ = e->z;
         }
+
         if (p->bounceEntry >= 0) {
             u = &D_800EC410_game.mechanisms[p->bounceEntry];
             f = &D_800EC410_game.roomObjs[u->roomObj];
@@ -60,27 +63,33 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
                     p->state = 1;
                 } else {
                     p->moveX = p->speed;
+
                     if (e->z < f->z) {
                         p->moveZ = -p->speed;
                     } else {
                         p->moveZ = p->speed;
                     }
+
                     p->state = 2;
                 }
+
                 Sound_PlaySEAt_80087AF8(0xB6, e);
                 p->unk6 = 0;
                 break;
             }
         }
+
         if (e->x < p->endX) {
             p->unk6 = 0;
             v = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256);
             p->moveZ = v - 0x3A0;
+
             if (v - 0x3A0 < 0) {
                 p->moveZ = v - 0x520;
             } else {
                 p->moveZ = v - 0x220;
             }
+
             p->moveZ += 0x80;
             Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
@@ -96,32 +105,39 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
         oz = e->z;
         e->x += p->moveX;
         e->z += p->moveZ;
+
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].posX = e->x;
             D_800B4E24_roomModels[e->model].posZ = e->z;
         }
+
         if (D_800EC2A0_player.floorObj == p->roomObj) {
             D_800EC2A0_player.posX += e->x - ox;
             D_800EC2A0_player.posZ += e->z - oz;
         }
+
         if (D_800F5AE0_rcCar.floorObj == p->roomObj) {
             D_800F5AE0_rcCar.posX += e->x - ox;
             D_800F5AE0_rcCar.posZ += e->z - oz;
         }
+
         if (e->x > e->baseX) {
             p->unk6 = 0;
             v = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256);
             p->moveZ = v - 0x3A0;
+
             if (v - 0x3A0 < 0) {
                 p->moveZ = v - 0x520;
             } else {
                 p->moveZ = v - 0x220;
             }
+
             p->state = 0;
             p->moveZ += 0x80;
             Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
         break;
     }
+
     return 0;
 }

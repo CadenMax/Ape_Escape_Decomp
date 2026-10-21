@@ -35,20 +35,26 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
     if (self->state == 1 || self->state == 2) {
         return;
     }
+
     if (D_801413F0_type20Stack.hitCooldown != 0) {
         return;
     }
+
     if (D_801413F0_type20Stack.hitState == 2) {
         return;
     }
+
     if ((self->contact >> 28) != 0xB) {
         return;
     }
+
     t = Collision_GetShape_800721D0((u16)self->contact & 0xFFF);
     if ((t->unk24 & 0xFF00) == 0xD00) {
         return;
     }
+
     Zako_TakeDamage_800525C0(self, t);
+
     if (self->life == 0) {
         Zako_ApplyKnockback_8005242C(self, t);
         D_801413F0_type20Stack.hitState = 2;
@@ -58,6 +64,7 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
     } else {
         D_801413F0_type20Stack.hitState = 1;
     }
+
     D_801413F0_type20Stack.hitSegment = self->unk8F;
     D_801413F0_type20Stack.hitCooldown = 0x14;
     D_801413F0_type20Stack.newHit = 1;

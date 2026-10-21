@@ -17,6 +17,7 @@ void Room_SetAreaBoxes_800433A0(s32 *data) {
         D_800B4DF0_areaBoxes.count = 0;
         return;
     }
+
     count = *data;
     D_800B4DF0_areaBoxes.items = data + 1;
     D_800B4DF0_areaBoxes.count = count;

@@ -17,6 +17,7 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
         p->readDst = p->readPtr = c->data[1];
         p->readCount = p->readLeft = c->data[2];
         p->readFlag = c->flag;
+
         if (CdControl(6, c->param, c->result) == 1) {
             CdReadyCallback(Cd_ReadyCallback_800128C8);
             D_800E3950_cd.state = 0x40000;
@@ -26,6 +27,7 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
         }
     } else {
         D_800E3950_cd.wait = 0;
+
         if (CdControl(c->com, c->param, c->result) == 1) {
             switch (c->com) {
             case 2:
@@ -53,15 +55,19 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
                 D_800E3950_cd.modeTail = D_800E3950_cd.tail;
                 break;
             }
+
             p = &D_800E3950_cd;
             p->lastCom = c->com;
+
             if (c->flag != 0) {
                 *c->flag = 1;
             }
+
             p->tail = (p->tail + 1) % 16;
             p->issueTime = VSync(-1);
             return 1;
         }
     }
+
     return 0;
 }

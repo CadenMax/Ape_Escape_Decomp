@@ -85,5 +85,6 @@ s32 Mechanism_MoverPathStep_8013D94C(Obj *obj) {
             obj->baseZ = anim->z;
         }
     }
+
     return 0;
 }

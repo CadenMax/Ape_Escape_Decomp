@@ -25,6 +25,7 @@ void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
     i = 0;
     do {
         i++;
+
         if (shot->active == 0) {
             vel = *(s32 *)dir;
             shot->active = 1;
@@ -35,6 +36,7 @@ void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
             shot->z = 0xA40;
             return;
         }
+
         shot++;
     } while (i < 24);
 }

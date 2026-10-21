@@ -31,5 +31,6 @@ s32 Mechanism_SinkAndHideInit_8013D19C(EntA *g) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     return 0;
 }

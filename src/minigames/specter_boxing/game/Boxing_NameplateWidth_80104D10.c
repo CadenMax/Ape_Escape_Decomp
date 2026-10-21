@@ -17,16 +17,21 @@ s32 Boxing_NameplateWidth_80104D10(s16 n) {
         while (p->e.h != 0x202) {
             p++;
         }
+
         n--;
         p++;
     }
+
     max = 0;
+
     while (p->e.h != 0x202) {
         if (max < p->x + p->e.b) {
             max = p->x + p->e.b;
         }
+
         p++;
     }
+
     return max;
 }
 

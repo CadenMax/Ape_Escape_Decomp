@@ -11,5 +11,6 @@ CollisionShape *Collision_GetShape_800721D0(s16 id) {
     } else {
         ret = 0;
     }
+
     return ret;
 }

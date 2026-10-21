@@ -39,9 +39,11 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     switch (obj->state) {
     case 1:
         ZakoAI_Type00_Circle_8013F144(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type00_CheckSwoop_8013F26C(obj);
         }
@@ -58,10 +60,12 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         break;
     case 4:
         ZakoAI_Type00_FlapSE_8013F100(obj);
+
         if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(obj) != 0) {
             obj->orbitAngle = 0;
             obj->flags.w |= 1;
         }
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 5;
             obj->anim = 4;
@@ -81,6 +85,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
                 obj->animFrame = ((Entry *)obj->animTable)[3].start;
             }
         }
+
         ZakoAI_Type00_FlapSE_8013F100(obj);
         break;
     case 6:
@@ -92,6 +97,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         break;
     case 7:
         ZakoAI_Type00_FlapSE_8013F100(obj);
+
         if (Zako_MoveToPoint_80055738(obj, -0xEC2, obj->homeY, 0x731, 0x2C) != 0) {
             obj->state = 8;
             obj->anim = 1;
@@ -105,6 +111,7 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     case 8:
         obj->posY += obj->velY;
         obj->velY -= 5;
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
@@ -112,5 +119,6 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         }
         break;
     }
+
     ZakoAI_Type00_UpdateCarry_8013F5FC(obj);
 }

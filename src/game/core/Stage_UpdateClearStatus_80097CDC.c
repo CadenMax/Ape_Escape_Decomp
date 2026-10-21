@@ -32,6 +32,7 @@ s32 Stage_UpdateClearStatus_80097CDC(void) {
     if (D_800EC410_game.gameMode != 0xB || D_800EC410_game.stageKind == 3) {
         return 0;
     }
+
     switch (D_800EC410_game.stage) {
     case 0x11:
     case 0x16:
@@ -54,11 +55,13 @@ s32 Stage_UpdateClearStatus_80097CDC(void) {
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
             D_800EC410_game.clearStatus = 1;
         }
+
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.stageMonkeys) {
             D_800EC410_game.clearStatus = 2;
         }
         break;
     }
+
     return 0;
 }
 
@@ -71,30 +74,36 @@ s32 Stage_GetInfo_80097DEC(u32 idx, Info *out) {
     if (idx >= 0x20) {
         return -1;
     }
+
     e = (Entry *)0x80102400;
     out->bestTime = Save_BestTime_80096694(idx);
     out->stageMonkeys = Stage_MonkeyCount_800966CC(idx);
     out->monkeysToCatchTimeAttack = e[idx].monkeysToCatchTimeAttack;
     out->monkeysToCatch = e[idx].monkeysToCatch;
     out->clearStatus = Save_StageStatus_80096660(idx);
+
     if (idx - 0x18 < 6) {
         out->coinTotal = 0;
+
         for (i = 0x18; i < 0x1E; i++) {
             out->coinTotal += ((Entry *)0x80102400)[i].stageCoins;
         }
     } else {
         out->coinTotal = e[idx].stageCoins;
     }
+
     if (D_800EC410_game.gameMode == 0xB || D_800EC410_game.gameMode == 0x13) {
         out->coins = D_800EC410_game.coins;
         out->monkeysCaught = D_800EC410_game.monkeysCaught;
     } else {
         out->coins = 0;
+
         if (idx - 0x18 < 6) {
             out->monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
         } else {
             out->monkeysCaught = D_800DFD58_stageMonkeysCaught[idx];
         }
     }
+
     return 0;
 }

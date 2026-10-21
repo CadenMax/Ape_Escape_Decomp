@@ -14,6 +14,7 @@ s16 Monkey_HasOpenLink_80038628(s16 id, s32 target) {
     n = D_800B4DC0_monkeyNodes[id].linkCount;
 
     i = 0;
+
     if (n != 0) {
         key = (s16)target;
         p = D_800B4DC0_monkeyNodes[id].links;
@@ -23,12 +24,16 @@ s16 Monkey_HasOpenLink_80038628(s16 id, s32 target) {
             if (key < v) {
                 return 0;
             }
+
             i++;
+
             if (v == key) {
                 return c & 0x4000;
             }
+
             p++;
         } while (i < n);
     }
+
     return 0;
 }

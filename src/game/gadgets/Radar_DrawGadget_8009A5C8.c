@@ -13,6 +13,7 @@ void Radar_DrawGadget_8009A5C8(s32 mat, s32 poseMat, s32 dir, s32 angle) {
             return;
         }
     }
+
     Gadget_SetShown_8007CD6C(1);
     Radar_DrawGadgetModel_8009A654(mat, poseMat, dir, angle);
 }

@@ -30,6 +30,7 @@ s32 Save_Commit_80095C1C(void) {
     Save_PackHeader_80095E24();
 
     D_800E00D8_save.raceFlags = D_800DFE90_raceFlags;
+
     for (i = 0; i < 0x80; i++) {
         D_800E00D8_save.coinTable[i] = D_800DFC30_coinTable[i];
     }
@@ -38,21 +39,26 @@ s32 Save_Commit_80095C1C(void) {
         for (i = 0; i < 0x20; i++) {
             D_800E00D8_save.bestTimes[i] = D_800DFE00_bestTimes[i];
         }
+
         return 0;
     }
 
     Save_StoreFlags_80095DCC();
     src = D_800DF8E0_roomMonkeyStates;
+
     for (i = 0; i < 0x2F0; i++) {
         D_800E00D8_save.roomMonkeyStates[i] = src[i];
     }
+
     for (i = 0; i < 0x20; i++) {
         D_800E00D8_save.stageStatus[i] = D_800DFD30_stageStatus[i];
         D_800E00D8_save.monkeysCaught[i] = D_800DFD58_stageMonkeysCaught[i];
     }
+
     for (i = 0; i < 8; i++) {
         D_800E00D8_save.progressBytes[i] = D_800DFE98_progressBytes[i];
     }
+
     D_800E00D8_save.trainingDone = D_800DFE8C_trainingDone;
     D_800E00D8_save.briefedEras = D_800DFEB8_briefedEras;
     D_800E00D8_save.seenCutscenes = D_800DFEBC_seenCutscenes;

@@ -31,10 +31,12 @@ s32 LibGpu_otc_80109E00(u32 *ot, s32 n) {
     *D_80116564_otcDmaBcr = n;
     *D_80116568_otcDmaChcr = 0x11000002;
     LibGpu_set_alarm_8010AE7C();
+
     while (*D_80116568_otcDmaChcr & 0x01000000) {
         if (LibGpu_get_alarm_8010AEB0()) {
             return -1;
         }
     }
+
     return n;
 }

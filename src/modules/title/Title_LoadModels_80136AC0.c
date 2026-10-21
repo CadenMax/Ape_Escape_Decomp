@@ -54,13 +54,16 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     s32 i;
 
     Mem_Init_8008C0FC();
+
     for (i = 0; i < 4; i += 2) {
         o = &D_80137870_actors[i >> 1];
+
         if (i == 0) {
             Model_BindWide_80015B50(o, (u32 *)h + h->e[0].ofs);
         } else {
             Model_Bind_80015AE0(o, (u32 *)h + h->e[i].ofs);
         }
+
         p = (u32 *)((&h->e[i])[1].ofs * 4 + (s32)h);
         o->animData = p + *p + 1;
         o->animTable = (u32 *)h + (&h->e[i])[1].ofs + 1;
@@ -72,9 +75,11 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
         o->dirY = 0;
         o->dirZ = -0x1000;
     }
+
     for (i = 4; i < 6; i++) { // groundModel[4..5] (0x10 each) are D_801379C0_attachModels[0..1]
         Model_BindRigid_80015D30(&D_80137980_groundModel[i], (u32 *)h + h->e[i].ofs);
     }
+
     for (i = 6; i < 7; i++) {
         RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
         ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->rotOrMtx = 0;

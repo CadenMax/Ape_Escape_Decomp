@@ -45,6 +45,7 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     if (a == 0) {
         return;
     }
+
     SetUnreadGlobal_80082310(0);
     r = &D_800B4DB0_monParams[a->id];
     Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
@@ -55,11 +56,13 @@ void Radar_DrawMonkeyInfo_80060468(Actor *a) {
     while (*s != 0) {
         s++;
     }
+
     if (d < 6) {
         s[-1] = d + 0x6A;
     } else {
         s[-1] = d + 0x74;
     }
+
     Font_DrawString_8008231C(D_800B0314_strMonkeyLevel, 0xC4 - Font_StringWidth_800822C4(D_800B0314_strMonkeyLevel), 0x40, 2);
     Font_DrawString_8008231C(D_800B02FC_strSpeed, 0xE0, 0x20, 2);
     Font_DrawString_8008231C(D_800B0304_strAttack, 0xE0, 0x30, 2);

@@ -19,8 +19,10 @@ void ZakoAI_Type14_Circle_8013EE70(Zako *actor) {
     range = actor->areaRadius;
     speed = (dist > range + 0x600) ? 8 : ((dist < range) ? 0x20 : (((0x600 - dist) / 64) + 8));
     Zako_OrbitPoint_80056258(actor, actor->homeX, actor->homeZ, actor->areaRadius, speed);
+
     if (abs(actor->orbitAngle - actor->rotX) > 0x800) {
         Obj_PlaySE_80055424(actor, 0x2B);
     }
+
     actor->rotX = actor->orbitAngle;
 }

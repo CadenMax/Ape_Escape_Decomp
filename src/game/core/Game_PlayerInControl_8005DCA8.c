@@ -12,5 +12,6 @@ s32 Game_PlayerInControl_8005DCA8(void) {
             return 1;
         }
     }
+
     return 0;
 }

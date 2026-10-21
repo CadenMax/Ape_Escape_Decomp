@@ -22,6 +22,7 @@ void Hud_DrawNumber_8005F8AC(XStep24 *x, s32 y, s32 value) {
             Hud_DrawDigit_8005F7A0(x, y, value / div);
             x++;
         }
+
         value = value % div;
         div = div / 10;
     } while (div > 0);

@@ -18,6 +18,7 @@ s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size) {
     if (spu > 0x80000 || size > 0x80000 || (src & 3)) {
         goto fail;
     }
+
     if (ctrl->dmaBusy != 0) {
         if (++ctrl->dmaQueued <= 0x20) {
             D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].addr = src;
@@ -26,9 +27,11 @@ s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size) {
             ret = 0;
             goto end;
         }
+
         ctrl->dmaQueued--;
         goto fail;
     }
+
     Snd_StartSpuDma_800A132C(0, src, size, spu);
     ret = 1;
     goto end;
@@ -45,6 +48,7 @@ s16 func_800A1A0C(u32 spu, u32 dst, u32 size) {
     if (spu > 0x80000 || size > 0x80000) {
         goto fail;
     }
+
     if (ctrl->dmaBusy != 0) {
         if (++ctrl->dmaQueued <= 0x20) {
             D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].addr = dst;
@@ -53,9 +57,11 @@ s16 func_800A1A0C(u32 spu, u32 dst, u32 size) {
             ret = 0;
             goto end;
         }
+
         ctrl->dmaQueued--;
         goto fail;
     }
+
     Snd_StartSpuDma_800A132C(1, dst, size, spu);
     ret = 1;
     goto end;

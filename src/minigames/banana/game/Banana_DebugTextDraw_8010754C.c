@@ -31,14 +31,17 @@ void Banana_DebugTextDraw_8010754C(Obj *o, Arg *a) {
 
     i = 0;
     r = o->rows;
+
     while (1) {
         if (i >= o->count) {
             break;
         }
+
         Banana_DispAddPrim_8010141C(a, &r->e[a->bufIndex], 0);
         i++;
         r++;
     }
+
     Banana_DispAddPrim_8010141C(a, &o->bg[a->bufIndex], 0);
     o->count = 0;
 }

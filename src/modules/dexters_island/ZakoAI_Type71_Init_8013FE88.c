@@ -36,9 +36,11 @@ void ZakoAI_Type71_Init_8013FE88(Zako *z) {
     z->flags.w |= 0x2000;
     z->attach0 = Zako_AllocAttachPoint_80057160(z, 9, -1);
     Target_Add_8007CDE8(&D_801438A8_type71Target);
+
     for (i = 0; i < 4; i++) {
         Zako_SpawnType_80056BE4(0x70, 0, z->slot);
     }
+
     Zako_SpawnType_80056BE4(0x30, 0, z->slot);
     z->state = 1;
     z->anim = 0;

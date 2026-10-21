@@ -40,5 +40,6 @@ s32 Mechanism_AndGateUpdate_8013F5D4(Obj *g) {
             }
         }
     }
+
     return 0;
 }

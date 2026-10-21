@@ -23,9 +23,11 @@ s32 Mechanism_HazardUpdate_80140738(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags |= 0x8000;
+
     if (obj->unk22 == 0x64) {
         Sound_PlaySEAt_80087AF8(0xB7, obj);
     }
+
     kind = e->unk8;
     if (kind >= 0) {
         if (kind < 2) {
@@ -38,6 +40,7 @@ s32 Mechanism_HazardUpdate_80140738(Mechanism *e) {
             }
         }
     }
+
     box.x = obj->x;
     box.y = obj->y + 0x20;
     box.z = obj->z;

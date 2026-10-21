@@ -21,19 +21,25 @@ s16 Snd_OpenBank_800A1B3C(u32 src, SndBankHdr *hdr, u32 spu) {
     if (src & 3) {
         goto fail;
     }
+
     if ((u32)hdr & 3) {
         goto fail;
     }
+
     if (spu > 0x80000) {
         goto fail;
     }
+
     if (spu & 0xF) {
         goto fail;
     }
+
     size = hdr->sampleSize;
+
     if (hdr->magic != 0x64685353) {
         goto fail;
     }
+
     if (ctrl->dmaBusy != 0) {
         if (++ctrl->dmaQueued <= 0x20) {
             D_800E1840_sndDmaQueue[ctrl->dmaQueued - 1].addr = src;
@@ -48,6 +54,7 @@ s16 Snd_OpenBank_800A1B3C(u32 src, SndBankHdr *hdr, u32 spu) {
     } else {
         ctrl->dmaBusy = 0;
     }
+
     for (i = 0; i < 0x7F; i++) {
         if (D_800E1240_sndBanks[i].used == 0) {
             D_800E1240_sndBanks[i].used = 1;
@@ -56,6 +63,7 @@ s16 Snd_OpenBank_800A1B3C(u32 src, SndBankHdr *hdr, u32 spu) {
             break;
         }
     }
+
     ret = i;
     // shared ret/exit: early returns sign-extend at each return; needed for the byte match
     goto end;
@@ -72,6 +80,7 @@ s16 func_800A1CE4(SndBankHdr *hdr, u32 spu) {
     if ((u32)hdr & 3 || spu > 0x80000 || spu & 0xF) {
         goto fail;
     }
+
     if (hdr->magic == 0x64685353) {
         for (i = 0; i < 0x7F; i++) {
             e = &D_800E1240_sndBanks[i];
@@ -80,6 +89,7 @@ s16 func_800A1CE4(SndBankHdr *hdr, u32 spu) {
             }
         }
     }
+
     return -1;
 found:
     e->used = 1;

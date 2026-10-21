@@ -29,22 +29,28 @@ void SpecterLand_Room56Boss_KnockbackPlayer_8013F598(Room56BossPart *self) {
         D_800EC2A0_player.posZ = nz;
         D_80144BE8_bossCtl.knockX = dx * 7 / 8;
         D_80144BE8_bossCtl.knockZ = dz * 7 / 8;
+
         if (nz < 0x73A) {
             D_800EC2A0_player.posZ = 0x73A;
         }
     }
+
     delta.vx = D_800EC2A0_player.posX - self->posX;
     delta.vy = 0;
     delta.vz = D_800EC2A0_player.posZ - self->posZ;
+
     if (D_80144BE8_bossCtl.knockTimer == 0 && VectorNormalSS(&delta, &delta) <= 0x70E3F) {
         cnt = 0x14;
+
         if (D_80144BE8_bossCtl.phase == 1) {
             cnt = 4;
         }
+
         D_80144BE8_bossCtl.knockTimer = cnt;
         D_80144BE8_bossCtl.knockY = 0;
         D_80144BE8_bossCtl.knockX = delta.vx / 20;
         D_80144BE8_bossCtl.knockZ = delta.vz / 20;
+
         if (D_80144BE8_bossCtl.phase == 0) {
             ringPos.vy = -0x3000;
             ringPos.vx = 0;

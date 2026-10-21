@@ -2,6 +2,7 @@
 typedef struct {u8 pad0,stageMonkeys,pad2,stageCoins;u8 pad4[12];} Entry; // Specter Coins in the level
 s32 Stage_MonkeyCount_800966CC(s32 index) {
  Entry *entries=(Entry *)0x80102400;
+
  if((u32)(index-24)<6)return 24;
  return entries[index].stageMonkeys;
 }

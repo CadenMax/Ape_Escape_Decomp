@@ -48,9 +48,11 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     if (m->targetDist < 0xFA) {
         return 1;
     }
+
     if (mode == 1 && ((D_800AEC40_monkeyClock + m->id) & 1) == 0) {
         return (m->flags.w >> 28) & 1;
     }
+
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
         Model_GetRootTrans_800154FC(D_800B4DB8_monkeyTarget, &tp);
     } else {
@@ -58,12 +60,14 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
         tp.vy = D_800B4DB8_monkeyTarget->posY;
         tp.vz = D_800B4DB8_monkeyTarget->posZ;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     dist = Vec_DistanceXZ_800345F4(&D_800B4DC8_curMonkey->posX, &tp);
     if (dist == 0) {
         return 1;
     }
+
     tx = tp.vx;
     ty = tp.vy;
     my = D_800B4DC8_curMonkey->posY - 0x7D;
@@ -73,19 +77,23 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     if (tx == mx && tz == mz) {
         return 1;
     }
+
     m = D_800B4DC8_curMonkey;
     flagY = abs(my - ty) < 100;
     flagXZ = abs(mx - tx) > abs(mz - tz);
     dy = my - ty;
     stepz = ((m->posZ - tp.vz) << 12) / dist;
     stepx = ((m->posX - tp.vx) << 12) / dist;
+
     for (i = 1;; i++) {
         i16 = i;
         if (i16 >= dist / SquareRoot0(0x20000)) {
             break;
         }
+
         px = tx + SquareRoot0(0x20000) * i16 * stepx / 4096;
         pz = tz + SquareRoot0(0x20000) * i16 * stepz / 4096;
+
         if (flagY) {
             if (Ground_GetHeight_80043420(px, my, pz) - ty < -200) {
                 return 0;
@@ -96,10 +104,12 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
             } else {
                 h = ty + dy * (pz - tz) / (mz - tz);
             }
+
             if (Ground_GetHeight_80043420(px, h, pz) - h < -50) {
                 return 0;
             }
         }
     }
+
     return 1;
 }

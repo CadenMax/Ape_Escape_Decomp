@@ -38,6 +38,7 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
         u32 *ot = D_800EC410_game.ot;
         addPrim24(ot, p);
     }
+
     p = (Line5 *)p + 1;
     ((Tile *)p)->len = 3;
     ((Tile *)p)->color = 0;
@@ -50,5 +51,6 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
         u32 *ot = D_800EC410_game.ot;
         addPrim24(ot, p);
     }
+
     return D_800EC410_game.prim = (Tile *)p + 1;
 }

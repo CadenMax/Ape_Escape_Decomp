@@ -62,32 +62,41 @@ void Effects_Draw_80069980(void) {
     e = D_800B99C0_effects;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
+
     for (; i >= 0; i--, e++) {
         if (e->type == 0) {
             continue;
         }
+
         if (e->w == 0) {
             continue;
         }
+
         gte_ldv0(&e->pos);
         gte_rtps();
         gte_stsxy(scr);
         sx = scr->sx;
         sy = scr->sy;
+
         if ((u16)(sx + 0x20) >= 0x1C1) {
             continue;
         }
+
         y = sy;
         if (y < -0x20) {
             continue;
         }
+
         if (y > 0x120) {
             continue;
         }
+
         gte_stszotz(&scr->otz);
+
         if (scr->otz - 1 >= 0xFFF) {
             continue;
         }
+
         w = (e->w * 328) / scr->otz;
         h = (u32)(e->h * 23930880) / 92160 / scr->otz;
         y = 9;
@@ -107,5 +116,6 @@ void Effects_Draw_80069980(void) {
         ot[scr->otz].addr = (u32)p;
         p++;
     }
+
     D_800EC414_gamePrim = (u8 *)p;
 }

@@ -30,6 +30,7 @@ s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
     if (room == 0x3D) {
         entrance = 0;
     }
+
     Room_GetEntrance_80010C3C(room, entrance, &info);
     x = info.x;
     z = info.z;

@@ -12,8 +12,10 @@ s32 Radar_CanTrackMonkey_8009A25C(Obj *m) {
     s32 ok;
 
     ok = 0;
+
     if (m->state == 4) {
         ok = (m->flags >> 18) & 1;
     }
+
     return ok;
 }

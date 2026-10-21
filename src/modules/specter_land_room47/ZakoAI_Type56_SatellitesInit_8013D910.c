@@ -23,6 +23,7 @@ void ZakoAI_Type56_SatellitesInit_8013D910(void) {
             val = 0x63;
             break;
         }
+
         Zako_SetTypeModel_80052058(&D_80140A60_satellites[i], val);
         D_80140A60_satellites[i].anims = (Type56AnimRange *)Zako_GetAnimTable_800520C8(&D_80140A60_satellites[i], 0x5F);
         D_80140A60_satellites[i].radius = 0x50;

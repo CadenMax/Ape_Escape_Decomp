@@ -36,14 +36,17 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
             o->shadowSize = 0;
             o->flags.w = (o->flags.w & ~0x1000) | 0x200;
         }
+
         if (o->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(o, 0);
             Zako_FacePathPoint_8005868C(o, 1);
         }
+
         o->anim = 0;
         o->animFrame = *o->animTable;
         o->flags.w |= 8;
     }
+
     if ((o->contact >> 28) == 0xB) {
         if (D_800EC410_game.room == 0x51) {
             fn = D_8013D6B8_room51BreakBurst;
@@ -52,6 +55,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         } else {
             fn = D_80141418_type3ABreakBurst;
         }
+
         fn((s16)o->posX, (s16)o->posY, (s16)o->posZ);
         Zako_Defeat_80051F3C(o);
         memset(&v, 0, 8);

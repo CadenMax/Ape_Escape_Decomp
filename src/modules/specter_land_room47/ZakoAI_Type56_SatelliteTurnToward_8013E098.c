@@ -26,10 +26,12 @@ void ZakoAI_Type56_SatelliteTurnToward_8013E098(Type56Satellite *sat, s16 dx, s1
             magnitude = 0x1000 - magnitude;
             direction = -direction;
         }
+
         step = 0x5B;
         if (magnitude < step) {
             step = magnitude;
         }
+
         step = angle + direction * step + 0x1000;
         angle = step % 0x1000;
         sat->dir.vx = rcos(angle);

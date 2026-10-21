@@ -30,13 +30,16 @@ static inline void text(s16 x, s16 y, s16 id) {
     u8 c;
 
     s = D_8012F044_boxerNames[id];
+
     for (i = 0; i < 15; i++) {
         c = *s++;
         if (c == 0) {
             break;
         }
+
         (&m.posCmd)[i + 3] = c;
     }
+
     (&m.posCmd)[i + 3] = -1;
     m.posCmd = -0xFD;
     m.x = x;
@@ -58,6 +61,7 @@ void Boxing_DrawHud_80103A20(s16 advance) {
     if ((D_80135D08_gameFlags & 0xB10) == 0x200) {
         text(0x14, 0xD4, D_80146380_boxers[0].id);
         text(0x412C, 0xD4, D_80146380_boxers[1].id);
+
         for (k = 0; k < 2; k++) {
             o = &D_80146380_boxers[k];
             v = (o->health << 3) >> 4;
@@ -69,14 +73,17 @@ void Boxing_DrawHud_80103A20(s16 advance) {
                 fa = 0;
                 a = 0;
             }
+
             b = (s16)w >> 6;
             if (b < 0) {
                 fb = 0;
                 b = 0;
             }
+
             o->healthBar[1][D_80135D98_bufIdx].w = b - a;
             o->healthBar[0][D_80135D98_bufIdx].w = a;
             o->healthBar[2][D_80135D98_bufIdx].w = 0x80 - b;
+
             if (k != 0) {
                 o->healthBar[0][D_80135D98_bufIdx].x0 = 0xB4;
                 o->healthBar[1][D_80135D98_bufIdx].x0 = a + 0xB4;
@@ -90,6 +97,7 @@ void Boxing_DrawHud_80103A20(s16 advance) {
                 o->healthBar[3][D_80135D98_bufIdx].x0 = 0x8B - a;
                 o->healthBar[4][D_80135D98_bufIdx].x0 = 0x8B - b;
             }
+
             f = fa;
             if (f != 0) {
                 (o->healthBar[3] + D_80135D98_bufIdx)->r0 = o->healthBar[1][0].r0 - (((o->healthBar[1][0].r0 - o->healthBar[0][0].r0) * f) >> 6);
@@ -97,6 +105,7 @@ void Boxing_DrawHud_80103A20(s16 advance) {
                 (o->healthBar[3] + D_80135D98_bufIdx)->b0 = o->healthBar[1][0].b0 - (((o->healthBar[1][0].b0 - o->healthBar[0][0].b0) * f) >> 6);
                 AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[3][D_80135D98_bufIdx]);
             }
+
             f = fb;
             if (f != 0) {
                 (o->healthBar[4] + D_80135D98_bufIdx)->r0 = o->healthBar[2][0].r0 - (((o->healthBar[2][0].r0 - o->healthBar[1][0].r0) * f) >> 6);
@@ -104,16 +113,20 @@ void Boxing_DrawHud_80103A20(s16 advance) {
                 (o->healthBar[4] + D_80135D98_bufIdx)->b0 = o->healthBar[2][0].b0 - (((o->healthBar[2][0].b0 - o->healthBar[1][0].b0) * f) >> 6);
                 AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[4][D_80135D98_bufIdx]);
             }
+
             AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[0][D_80135D98_bufIdx]);
             AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[1][D_80135D98_bufIdx]);
             AddPrim(D_80135D50_hudOt + 0x38, &o->healthBar[2][D_80135D98_bufIdx]);
         }
+
         Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x38, -0x7F60, 0xE0, 0x1E);
     }
+
     if (D_80135D0E_bannerTimer != 0) {
         if (advance != 0) {
             D_80135D0E_bannerTimer--;
         }
+
         Boxing_DrawSpriteList_80101D1C(D_80135D10_bannerSprites);
     }
 }

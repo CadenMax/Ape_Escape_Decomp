@@ -51,20 +51,26 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     } else {
         z = za >> 2;
     }
+
     if (z >= 0x15) {
         z -= 0x14;
     }
+
     if ((u32)(z - 1) >= 0x800) {
         return;
     }
+
     ot += z;
     gte_ReadH(h);
+
     if (za < 0xA4) {
         za = 0xA4;
     }
+
     if (zb < 0xA4) {
         zb = 0xA4;
     }
+
     px = w * d.vx * h;
     ax = px * 3 / za;
     py = w * d.vy * h;

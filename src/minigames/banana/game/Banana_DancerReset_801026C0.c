@@ -37,6 +37,7 @@ void Banana_DancerReset_801026C0(Obj *obj) {
     obj->jumpMode = 0;
     obj->seq0Mode = 0;
     obj->seq1Mode = 0;
+
     for (i = 0; i < 2; i++) {
         obj->blink[i].unk0[0] = 0;
         obj->blink[i].unk0[1] = 0;

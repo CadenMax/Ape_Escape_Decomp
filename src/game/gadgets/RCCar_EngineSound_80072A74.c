@@ -40,12 +40,15 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
 
     dx = car->moveX;
     dz = car->moveZ;
+
     if (dx < 0) {
         dx = -dx;
     }
+
     if (dz < 0) {
         dz = -dz;
     }
+
     if ((s16) (dx + dz) < 3) {
         if (D_800B21B0_rcCarEngineSe.playing != 0) {
             Sound_StopSE_80088144(0x16, D_800B21B0_rcCarEngineSe.loopSE);
@@ -57,12 +60,15 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
             D_800B21B0_rcCarEngineSe.playing = 0;
             D_800B2218_rcCarPrevSpeedSq = 0;
         }
+
         return 0;
     }
+
     if (D_800B21B0_rcCarEngineSe.playing == 0) {
         D_800B21B0_rcCarEngineSe.loopSE = Sound_PlayLooped_800879B8(1, 0x16);
         D_800B21B0_rcCarEngineSe.playing = 1;
     }
+
     pos.x = car->x;
     pos.y = car->y;
     pos.z = car->z;
@@ -72,12 +78,15 @@ s32 RCCar_EngineSound_80072A74(Struct80072A74 *car) {
     if (val >= 0x2000) {
         val = 0x1FFF;
     }
+
     if (val < 0) {
         val = 0;
     }
+
     if (D_800B2214_rcCarEnginePitch != val) {
         Sound_SetSEPitch_80087D00(0x16, D_800B21B0_rcCarEngineSe.loopSE, val);
     }
+
     D_800B2214_rcCarEnginePitch = val;
     D_800B2218_rcCarPrevSpeedSq = (s16) sum;
     return 0;

@@ -11,9 +11,11 @@ s32 GalaxyMonkey_ClaimGridCell_80138998(s32 posX, s32 posY) {
     if (((u32)x >= 8U) || ((u32)y >= 8U)) {
         return -1;
     }
+
     if (D_8013FBD8_enemyGrid[x][y] != 0) {
         return 0;
     }
+
     D_8013FBD8_enemyGrid[x][y] = 1;
     return 1;
 }

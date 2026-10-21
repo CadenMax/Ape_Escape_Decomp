@@ -48,6 +48,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     pa->vz = D_8013906C_sinTable[(p->heading >> 8) & 0x3FF];
     pa->pad = D_8013906C_sinTable[((p->heading >> 8) + 0x100) & 0x3FF];
     tf = 0;
+
     if (id == 0) {
         mm = D_801403A8_pad1Held;
         mm &= 0xC;
@@ -55,7 +56,9 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
         mm = D_801403B0_pad2Held;
         mm &= 0xC;
     }
+
     k = 0;
+
     if (mm == 0xC) {
         if (D_801403F8_raceFlags & 0x40) {
             pa = &a;
@@ -67,19 +70,23 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
             a.vx = (tx >> 10) + 0x400;
             pa->pad = pd; }
         }
+
         k = 1;
     }
+
     if (D_8014048C_camMode[id] != k) {
         D_8014048C_camMode[id] = k;
         D_80140368_camPitch[id] = 0x3000;
         D_80140448_camHeading[id] = (0x800 - (s16)Ski_Atan2_8011DD7C(pa->vz, pa->pad)) << 6;
     }
+
     D_8014039E_geomScreen = 0x1E0;
     D_801403C8_camHeight = 0x40;
     D_801403CC_camDist = 0x300;
     px = p->x;
     py = p->y << 2;
     pz = p->z;
+
     if (flag) {
         ang = p->heading - ((p->angle0 + p->angle1) << 6);
         cur = D_80140448_camHeading[id];
@@ -88,13 +95,17 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
         if (m & 0x20000) {
             m = -m & 0x3FFFF;
         }
+
         m >>= 4;
+
         if (m < 0x10) {
             m = 0x10;
         }
+
         if (m >= 0x4000) {
             m = 0x4000;
         }
+
         if (d & 0x20000) {
             D_80140448_camHeading[id] = cur - m;
             if (!((ang - D_80140448_camHeading[id]) & 0x20000)) {
@@ -106,12 +117,15 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
                 D_80140448_camHeading[id] = ang;
             }
         }
+
         r.vx = D_80140368_camPitch[id] >> 8;
         r.vy = (D_80140448_camHeading[id] >> 6) & 0xFFF;
         r.vz = 0;
+
         if (tf) {
             r.vy ^= 0x800;
         }
+
         RotMatrix(&r, &D_80142C08_viewMatrix);
         r.vx = 0;
         r.vy = 0;
@@ -121,9 +135,11 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
         if (t < 0) {
             t = 0;
         }
+
         if (t > 0x3FFFF) {
             t = 0x40000;
         }
+
         t = (t >> 2) + 0x2200;
         cur2 = D_80140368_camPitch[id];
         d2 = t - cur2;
@@ -143,9 +159,11 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     r.vx = D_80140368_camPitch[id] >> 8;
     r.vy = -(D_80140448_camHeading[id] >> 6);
     r.vz = 0;
+
     if (tf) {
         r.vy ^= 0x800;
     }
+
     RotMatrix(&r, &D_80142C08_viewMatrix);
     w.vx = 0x2400;
     w.vz = 0x2000;

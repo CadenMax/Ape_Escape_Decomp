@@ -22,10 +22,13 @@ void Player_SplashOut_8006B9B0(void) {
     if (speed < 0) {
         speed = -speed;
     }
+
     se = 0x74;
+
     if ((speed >= 0x11) && ((D_800EC2A0_player.groundY - D_800EC2A0_player.posY) < 0xC0)) {
         se = 0x9D;
     }
+
     Sound_PlaySE_800878D0(se);
     D_800BAE38_playerEffect.dripTimer = 0x34;
     D_800BAE38_playerEffect.splashTimer = 0;

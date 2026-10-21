@@ -22,6 +22,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Arg *ev) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
+
     switch (ev->state) {
     case 0:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
@@ -60,5 +61,6 @@ s32 Mechanism_BossEventUpdate_8013D014(Arg *ev) {
     case 5:
         break;
     }
+
     return 0;
 }

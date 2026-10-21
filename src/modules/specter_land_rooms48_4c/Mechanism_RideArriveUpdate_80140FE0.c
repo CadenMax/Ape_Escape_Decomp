@@ -17,6 +17,7 @@ extern s16 SpecterLand_RideRunEmpty_80140374(RoomObj*);
 extern void Sound_ScaleSEVolume_80087C7C(s32,s32,s32,s32);
 s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     RoomObj* entry = &D_800EC410_game.roomObjs[actor->index];
+
     switch (actor->state) {
     case 0:
         if (actor->start != entry->unk32) break;
@@ -40,6 +41,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     case 3:
         if (actor->end != entry->unk32) break;
         actor->state=4;
+
         if (entry->model >= 0) D_800B4E24_roomModels[entry->model].areaMask=0;
         SpecterLand_RideStop_801402D8(entry);
         actor->timer=60;
@@ -47,6 +49,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     case 4:
         Sound_ScaleSEVolume_80087C7C(0xAD,D_801434C0_rideLoopSE_50AD.handle,actor->timer,60);
         Sound_ScaleSEVolume_80087C7C(0xAE,D_801434C4_rideLoopSE_50AE.handle,actor->timer,60);
+
         if (--actor->timer <= 0) {
             actor->state=5;
             SpecterLand_RideStopSounds_801402F8();
@@ -55,5 +58,6 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     case 2:
     case 5: break;
     }
+
     return 0;
 }

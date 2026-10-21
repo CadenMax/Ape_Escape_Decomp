@@ -38,8 +38,10 @@ void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
         z->animFrame = ((Entry *)z->animTable)[0].start;
         z->flags.w |= 8;
     }
+
     z->velY += 4;
     Obj_ApplyVelocity_80055510(z);
+
     if (((z->flags.w >> 2) & 1) == 0) {
         pos.vx = z->posX;
         pos.vy = z->posY;
@@ -47,10 +49,12 @@ void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
         Zako_AddHitSphereNear_80058240(z, 100, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141058_type2FFlameEffect, 0);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141058_type2FFlameEffect, 0);
+
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141058_type2FFlameEffect, 0);
         }
     }
+
     if (z->countdown == 0) {
         if ((groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0)) < z->posY) {
             pos.vx = z->posX;
@@ -58,9 +62,11 @@ void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
             pos.vz = z->posZ;
             Effect_SpawnRings_800702E4(&pos, D_80140F10_type2FRingEffect, 1, 0, 0);
             Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionDisc, 1, 0, 0);
+
             for (i = 0; i < 16; i++) {
                 Effect_SpawnFrom_8006974C(0xCA, &pos, D_80141058_type2FFlameEffect, 0);
             }
+
             Zako_PlaceRandomAroundHome_80056D00(z, z->areaRadius);
             z->velZ = 0;
             z->velX = 0;

@@ -65,6 +65,7 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
         D1(s->v[0], &p[0]);
         D1(s->v[1], &p[1]);
         D1A(s->v[2], &p[2]);
+
         for (i = 0; i < n; i += 3) {
             gte_ldv3_m(&s->v[0], &s->v[1], &s->v[2]);
             gte_rtpt();
@@ -80,6 +81,7 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
         D2(s->v[0], &p[0]);
         D2(s->v[1], &p[1]);
         D2(s->v[2], &p[2]);
+
         for (i = 0; i < n; i += 3) {
             gte_ldv3_m(&s->v[0], &s->v[1], &s->v[2]);
             gte_rtpt();
@@ -95,6 +97,7 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
         D3(s->v[0], &p[0]);
         D3(s->v[1], &p[1]);
         D3(s->v[2], &p[2]);
+
         for (i = 0; i < n; i += 3) {
             gte_ldv3_m(&s->v[0], &s->v[1], &s->v[2]);
             gte_rtpt();
@@ -111,6 +114,7 @@ void RoomModel_ProjectTurned_800162B4(Obj *o, Out *out) {
         EP(s->v[0], &p[0], &p[0].vx);
         EP(s->v[1], &p[1], &p[1].vx);
         EP(s->v[2], &p[2], &p[2].vx);
+
         for (; i < n; i += 3) {
             gte_ldv3c(&s->v[0]);
             gte_rtpt();

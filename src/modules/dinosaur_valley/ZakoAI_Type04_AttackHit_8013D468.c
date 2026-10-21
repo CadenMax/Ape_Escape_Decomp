@@ -19,6 +19,7 @@ void ZakoAI_Type04_AttackHit_8013D468(Zako *z) {
         ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 300);
         return;
     }
+
     if (z->animFrame == base + 0x2D) {
         angle = Math_AngleXZ_80046360(z->dir.vx, z->dir.vz);
         angle = (angle + 0x1638) % 4096;

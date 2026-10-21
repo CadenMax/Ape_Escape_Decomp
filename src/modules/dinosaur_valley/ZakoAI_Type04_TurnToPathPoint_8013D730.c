@@ -14,6 +14,7 @@ void ZakoAI_Type04_TurnToPathPoint_8013D730(Zako *z, s32 away) {
     Node *node;
 
     node = &((Node *)z->path)[z->pathIdx];
+
     if (away != 0) {
         Obj_TurnToward_8005687C(z, (s16)(z->posX - node->x), (s16)(z->posZ - node->z), 0, z->turnSpeed);
     } else {

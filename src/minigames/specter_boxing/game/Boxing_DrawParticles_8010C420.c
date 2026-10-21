@@ -31,21 +31,26 @@ void Boxing_DrawParticles_8010C420(void) {
     SetTransMatrix(D_801360E0_camMatrix);
     e = D_80168970_particles;
     p = D_80135D90_curOt + 0xFFC;
+
     for (i = 0; i < 8; i++) {
         if (e->life) {
             Boxing_DrawParticle_8010C1C8(e, p, f);
         }
+
         e++;
     }
+
     if (f) {
         SetRotMatrix(D_80147450_camMatrix2);
         SetTransMatrix(D_80147450_camMatrix2);
         e = D_80168970_particles;
         p = D_80135D94_curOt2 + 0xFFC;
+
         for (i = 0; i < 8; i++) {
             if (e->life) {
                 Boxing_DrawParticle_8010C1C8(e, p, f);
             }
+
             e++;
         }
     }

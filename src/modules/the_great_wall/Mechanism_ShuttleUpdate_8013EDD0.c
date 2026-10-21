@@ -33,6 +33,7 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
     s32 t;
 
     obj = &D_800EC410_game.roomObjs[self->index];
+
     switch (self->state) {
     case 0:
         if (obj->unk32 >= self->steps * 2 + 1) {
@@ -49,6 +50,7 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
         }
         break;
     }
+
     if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
         pos = D_800EC410_game.cameraEye;
     } else {
@@ -56,6 +58,7 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
         pos.vy = D_800EC2A0_player.posY;
         pos.vz = D_800EC2A0_player.posZ;
     }
+
     if (Vec_Length_80046638(pos.vx - obj->x, pos.vy - obj->y, pos.vz - obj->z) < 0x1800) {
         if (self->loopSE < 0) {
             self->loopSE = Sound_PlayLooped_800879B8(1, 0x7D);
@@ -66,5 +69,6 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
         Sound_StopSE_80088144(0x7D, self->loopSE);
         self->loopSE = -1;
     }
+
     return 0;
 }

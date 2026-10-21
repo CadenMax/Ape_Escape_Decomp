@@ -11,6 +11,7 @@ void Zako_DisableCollision_80051E54(Zako *z) {
         Collision_Remove_80072078(&z->posX);
         flags = z->flags.w | 2;
         z->flags.w = flags;
+
         if ((flags >> 0x1B) & 1) {
             Target_Remove_8007CE24(z->rootTrans);
         }

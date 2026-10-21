@@ -10,10 +10,13 @@ s32 Pad_WaitStable_80012FA4(void) {
         if (v == 0) {
             return -1;
         }
+
         if (v == 2) {
             return -1;
         }
+
         v = PadGetState(0);
     }
+
     return 0;
 }

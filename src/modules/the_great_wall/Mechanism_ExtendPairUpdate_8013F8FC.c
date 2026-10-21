@@ -32,6 +32,7 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     D_800B4E24_roomModels[c->arr[2]].posX = obj->x;
     D_800B4E24_roomModels[c->arr[2]].posY = obj->y - obj->sizeY;
     D_800B4E24_roomModels[c->arr[2]].posZ = obj->z - obj->sizeX;
+
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;
@@ -44,6 +45,7 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         c->arr[k] += c->step;
         if (c->arr[k] >= c->unk6) {
             c->arr[k] = c->unk6;
+
             if (k == 3) {
                 c->state = 2;
             } else {
@@ -57,6 +59,7 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         c->arr[k] -= c->step;
         if (c->arr[k] <= 0x100) {
             c->arr[k] = 0x100;
+
             if (c->unk6 == 0x2AA) {
                 c->state = 5;
                 c->unk6 = 0x14;
@@ -83,6 +86,7 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         }
         break;
     }
+
     GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24_roomModels[c->arr[1]].posX, -1, c->arr[3]);
     GreatWall_ExtendPairHit_8013FC68(c->unk6, &D_800B4E24_roomModels[c->arr[2]].posX, 1, c->arr[4]);
     v.vy = 0x1000;

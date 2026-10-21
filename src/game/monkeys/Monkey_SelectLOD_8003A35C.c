@@ -23,6 +23,7 @@ void Monkey_SelectLOD_8003A35C(void) {
 
     state = D_800B4DC8_curMonkey->action;
     old = D_800B4DC8_curMonkey->lod;
+
     if ((state == 0x1E) || (state == 0x20)) {
         mode = 3;
         D_800B4DC8_curMonkey->height = 0x100;
@@ -36,6 +37,7 @@ void Monkey_SelectLOD_8003A35C(void) {
             mode = 2;
         }
     }
+
     if (old != mode) {
         Model_Bind_80015AE0(D_800B4DC8_curMonkey, D_800EC410_game.monkeyLods[mode]);
         D_800B4DC8_curMonkey->lod = mode;

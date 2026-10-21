@@ -7,9 +7,11 @@ s32 ZakoAI_Type0A_Clamp_8013D968(s32 *p, s32 hi, s32 lo) {
         *p = lo;
         return 0;
     }
+
     if (hi < value) {
         *p = hi;
         return 0;
     }
+
     return 1;
 }

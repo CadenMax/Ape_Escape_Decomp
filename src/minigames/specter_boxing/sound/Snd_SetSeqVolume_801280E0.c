@@ -21,10 +21,12 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
             ret = *D_80170F48_sndCurData;
             *D_80170F48_sndCurData = vol;
             D_80170F4C_sndChannel = (SndChannel *)(p->data + 0x10);
+
             for (i = 0; i < 0x10; i++) {
                 D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;
                 D_80170F4C_sndChannel++;
             }
+
             for (i = 0; i < 0x18; i++) {
                 if (D_8016E370_sndVoices[i].active == 1 && D_8016E370_sndVoices[i].bank == p->bank &&
                     D_8016E370_sndVoices[i].isSE == 0 && D_8016E370_sndVoices[i].seq == seq) {
@@ -37,6 +39,7 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
     } else {
         ret = -1;
     }
+
     return ret;
 }
 
@@ -50,5 +53,6 @@ s16 func_8012828C(s16 seq, s16 ch, s16 target, s16 len) {
     } else {
         ret = -1;
     }
+
     return ret;
 }

@@ -39,11 +39,14 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
 
     d = query->unk0 + 0xC;
     flags = query->unk4;
+
     if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->unk8, wall->y, wall->sizeY) == 0) {
         return 0;
     }
+
     dz = D_800B2194_collisionPos->z - wall->z;
     dx = D_800B2194_collisionPos->x - wall->x;
+
     if ((flags & 0xF000) == 0x6000) {
         switch (flags & 0xF00) {
         case 0:
@@ -91,9 +94,11 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
             break;
         }
     }
+
     if (mode == 1) {
         w = wall->sizeZ + d;
         if (w < dz || dz < -w || cx + d < dx || dx < cx - d) return 0;
+
         if (dx <= cx) {
             out->unk0 = (cx - d) - dx;
         } else {
@@ -102,6 +107,7 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
     } else if (mode == 2) {
         w = wall->sizeX + d;
         if (w < dx || dx < -w || cz + d < dz || dz < cz - d) return 0;
+
         if (dz <= cz) {
             out->unk8 = (cz - d) - dz;
         } else {
@@ -111,5 +117,6 @@ s32 Collision_ShapeEdgeWall_8007620C(StructA *wall, StructC *query, StructC *out
         out->unk0 = ((cx < dx) ? cx + d : cx - d) - dx;
         out->unk8 = ((cz < dz) ? cz + d : cz - d) - dz;
     }
+
     return mode;
 }

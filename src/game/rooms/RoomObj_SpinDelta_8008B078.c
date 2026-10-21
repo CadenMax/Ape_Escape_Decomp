@@ -6,6 +6,7 @@ s32 RoomObj_SpinDelta_8008B078(s16 rate, s16 phase) {
     s32 cur;
 
     cur = (phase << 12) / rate;
+
     if (rate > 0) {
         prev = phase - 1;
         if (prev < 0) {
@@ -17,10 +18,13 @@ s32 RoomObj_SpinDelta_8008B078(s16 rate, s16 phase) {
             prev -= rate;
         }
     }
+
     prev = (prev << 12) / rate;
+
     if (rate < 0) {
         prev = -prev;
         cur = -cur;
     }
+
     return cur - prev;
 }

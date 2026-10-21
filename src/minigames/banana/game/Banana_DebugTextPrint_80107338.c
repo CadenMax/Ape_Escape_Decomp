@@ -46,6 +46,7 @@ void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
 
     x *= 6;
     y *= 8;
+
     while (*str != 0) {
         r.x = (*str - 0x20) * 3 + 0x180;
         r.y = 0x1F0;
@@ -63,6 +64,7 @@ void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
         ((FT4 *)&o->rows[o->count])[k].y3 = y + 8;
         str++;
         x += 6;
+
         if (++o->count >= 0x100) {
             break;
         }

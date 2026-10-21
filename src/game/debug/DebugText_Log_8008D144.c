@@ -14,9 +14,11 @@ void DebugText_Log_8008D144(s32 text, s32 value) {
         for (i = 7; i >= 0; i--) {
             D_800DF860_debugLog[i] = 0;
         }
+
         D_800B3684_debugLogCount = 0;
         return;
     }
+
     if (text == 0) {
         for (i = 0; i < D_800B3684_debugLogCount; i++) {
             if (D_800DF860_debugLog[i] != 0) {

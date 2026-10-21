@@ -31,16 +31,19 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
     if (D_80141880_bossCtl.dormant != 0) {
         return 0;
     }
+
     if (ctx->active == 0) {
         if (D_80141880_bossCtl.camReleased != 0) {
             return 0;
         }
+
         if (D_800EC2C4_playerPosX < -0x180) {
             D_80141880_bossCtl.camReleased = 1;
             Camera_ResetFollowToEye_80049534(&D_80141880_bossCtl);
             Sound_PlaySE_800878D0(4);
         }
     }
+
     if (D_80141880_bossCtl.camReleased != 0) {
         return 0;
     }
@@ -48,9 +51,11 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
     scr->focus.vx = D_800EC2A0_player.posX;
     scr->focus.vy = D_800EC2A0_player.posY - 0x80;
     scr->focus.vz = D_800EC2A0_player.posZ;
+
     if (ctx->posZ < D_800EC2A0_player.posZ) {
         scr->focus.vz = ctx->posZ;
     }
+
     scr->atTarget.vy = -0xA00;
     scr->eyeTarget.vx = ((D_800EC2A0_player.posX - 0x600) * 3) / 2 + 0x600;
     scr->eyeTarget.vy = ctx->posY - 0x44C;
@@ -69,9 +74,11 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
         scr->eyeTarget.vz = scr->eyeTarget.vz - 0x400;
     } else if (D_80141880_bossCtl.state == 0x18) {
         ofs = -0x258;
+
         if (ctx->posX < D_800EC2C4_playerPosX) {
             ofs = 0x258;
         }
+
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         scr->atTarget.vx = scr->atTarget.vx + ((ofs - ctx->velX * 8) + ((D_800AE9D0_rand1 >> 8) - 0x80));
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -92,6 +99,7 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
     if ((D_800EC392_heldGadget == 3) && (D_800E69D6_camSlingshotAim != 1)) {
         Slingshot_AimMarker_8004AF98(cam);
     }
+
     Camera_EaseAt_80047578(cam, 8, 0x18, 0x10);
     Camera_EaseEye_80047484(cam, 8, 0x18, 8);
     return 1;

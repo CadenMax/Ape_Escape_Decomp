@@ -22,6 +22,7 @@ u8 Snd_LookupProgram_8009D950(u8 ch) {
     p = D_800F5B80_sndSeqs;
     p = &p[ch];
     ctrl = &D_800F7680_sndCtl;
+
     if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000) {
         h = &D_800E1930_sndBankHeader->seProgOff;
         if (*h != -1) {
@@ -35,10 +36,13 @@ u8 Snd_LookupProgram_8009D950(u8 ch) {
             goto end;
         }
     }
+
     if (p->playing == 0 || p->sePlaying == 1) {
         return 0;
     }
+
     k = p->status & 0xF;
+
     if (p->status < 0xA0) {
         e = (u8 *)(k * 16 + (s32)D_800E1914_sndSeqData);
         if (D_800E1918_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_800E1918_sndProgramTable[0] < e[0x12] || D_800E1930_sndBankHeader->progOff == -1) {
@@ -46,6 +50,7 @@ u8 Snd_LookupProgram_8009D950(u8 ch) {
             goto end;
         }
     }
+
     ch = 1;
 
     { u8 *e2;

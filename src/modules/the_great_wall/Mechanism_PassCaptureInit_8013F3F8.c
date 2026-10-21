@@ -30,10 +30,12 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     flag = 0;
     self->state = 0;
     self->inside = 0;
+
     if (sub >= 0) {
         entry = &D_800EC410_game.mechanisms[sub];
         flag = entry->unk6;
     }
+
     if (flag != 0) {
         idx = self->target;
         if (idx >= 0) {
@@ -44,8 +46,10 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             if (sub >= 0) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
+
         idx = self->target2;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
@@ -55,10 +59,13 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             if (sub >= 0) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
             }
+
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
+
         Camera_SetAllZonesPersistent_8004BD2C();
         self->state = 3;
     }
+
     return 0;
 }

@@ -10,6 +10,7 @@ void Snd_SetTempo_801347A8(s16 seq, u16 tempo) {
 
     p = D_8017EBB8_sndSeqs;
     p = &p[seq];
+
     if (tempo <= 0x3C0) {
         p->tempo = tempo;
     }

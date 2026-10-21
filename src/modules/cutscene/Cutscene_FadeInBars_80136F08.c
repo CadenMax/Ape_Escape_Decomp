@@ -23,6 +23,7 @@ void Cutscene_FadeInBars_80136F08(void) {
         DrawSync(i);
         D_800EC410_game.db[1].draw.isbg = 0;
         D_800EC410_game.db[0].draw.isbg = 0;
+
         do {
             Gfx_SwapBuffers_8005DF78();
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, i);
@@ -33,6 +34,7 @@ void Cutscene_FadeInBars_80136F08(void) {
             DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
             i += 4;
         } while (i < 0x100);
+
         D_800EC410_game.db[1].draw.isbg = 1;
         D_800EC410_game.db[0].draw.isbg = 1;
     }

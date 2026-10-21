@@ -8,5 +8,6 @@ void ZakoAI_Type39_SetLoopSE_8013F4D4(Zako *z, s32 se) {
     if (z->loopSE != -1) {
         ZakoAI_Type39_StopLoopSE_8013F490(); // takes z; it arrives through a0
     }
+
     z->loopSE = Sound_AddLoopEntry_8008850C(se | 0x7000, 0x1000, &z->posX);
 }

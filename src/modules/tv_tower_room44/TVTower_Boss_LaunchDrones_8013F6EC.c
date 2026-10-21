@@ -24,6 +24,7 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *pos) {
         p->vel.pad = 0;
         p->mode = type;
         p->hp = 2;
+
         switch (type) {
         case 0:
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -44,6 +45,7 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *pos) {
             p->vel.vz = -0x18;
             break;
         }
+
         p->animFrame = 0;
         type = 1;
     }

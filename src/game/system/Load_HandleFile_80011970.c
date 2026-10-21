@@ -20,5 +20,6 @@ s32 Load_HandleFile_80011970(s32 kind, s32 dest) {
         Sound_LoadBank_80086D84(3);
         break;
     }
+
     return 0;
 }

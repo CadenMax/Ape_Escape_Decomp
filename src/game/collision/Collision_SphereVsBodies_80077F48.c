@@ -23,15 +23,18 @@ s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body) {
             node = node->next;
             continue;
         }
+
         // goto ok: entering the body only by jumps makes it re-read node->shape and
         // node->type there; an || test reuses them. Needed for the byte match
         if (node->shape->contact == 0) goto ok;
+
         if (((u32)node->shape->contact >> 28) == 10) goto ok;
         node = node->next;
         continue;
 ok:
         obj = node->shape;
         Collision_GetCenter_80077C88(node->type, obj, pos);
+
         if (Vec_Length_80046638(pos[0] - body->shape->x, 0, pos[2] - body->shape->z) < obj->radius + body->shape->radius) {
             r = body->shape->radius + abs(obj->height / 2);
             if (ABS(pos[1] - body->shape->y) < r) {
@@ -39,7 +42,9 @@ ok:
                 body->shape->contact = 0x60000000;
             }
         }
+
         node = node->next;
     } while (node != 0);
+
     return 0;
 }

@@ -7,6 +7,7 @@ extern void Sound_StopSE_80088144();
 // becomes Sound_StopSE's first argument, so the call stops that SE.
 void FinalGet_LoopSEStop_8013D9E0(void) {
     s32 se;
+
     if (D_80142798_loopSE != -1) {
         Sound_StopSE_80088144(se, D_80142798_loopSE);
     }

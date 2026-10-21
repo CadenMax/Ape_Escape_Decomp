@@ -15,8 +15,10 @@ void ZakoAI_Type10_StartReturn_80140228(Zako *z) {
     angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
     wrapped = angle + 0x1000;
     rounded = wrapped;
+
     if (wrapped < 0) {
         rounded = angle + 0x1FFF;
     }
+
     z->orbitAngle = (s16) (wrapped - ((rounded >> 12) << 12));
 }

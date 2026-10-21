@@ -15,6 +15,7 @@ void ZakoAI_Type09_HitEffect_8013D000(Zako *e, s32 dx, s32 dy, s32 dz) {
     pos.vy = e->posY + dy;
     pos.vz = e->posZ + dz;
     Effect_Spawn_80069918(0x113, &pos);
+
     for (i = 0; i < 3; i++) {
         rot.vx = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0;
         rot.vy = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0;

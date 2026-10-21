@@ -19,6 +19,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
             } else {
                 ZakoAI_Type37_SetAnim_8013D080(e, 5);
             }
+
             Obj_PlaySE_80055424(e, 0xB9);
             e->monkeySignal = 0;
             return;
@@ -40,6 +41,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
             ZakoAI_Type37_SetAnim_8013D080(e, 1);
         } else {
             e->flags.w = flags & ~1;
+
             if ((u32) (e->anim - 2) < 2U) {
                 ZakoAI_Type37_SetAnim_8013D080(e, 5);
             }
@@ -53,5 +55,6 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         }
         break;
     }
+
     e->monkeySignal = 0;
 }

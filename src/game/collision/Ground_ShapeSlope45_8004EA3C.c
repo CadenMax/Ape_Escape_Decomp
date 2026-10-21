@@ -21,10 +21,12 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, Box *size, Pos *pos, s32 *out) {
 
     old = *out;
     *out = 0;
+
     if (pos->x < -size->sizeX || size->sizeX < pos->x ||
         pos->z < -size->sizeZ || size->sizeZ < pos->z) {
         return 0;
     }
+
     switch (shape) {
     case 7:
         *out = pos->z + 0x100;
@@ -54,6 +56,7 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, Box *size, Pos *pos, s32 *out) {
             out[1] = pos->z + 0x100;
             return 1;
         }
+
         return 0;
     case 66:
         if (pos->y < old - (0x100 - pos->z)) {
@@ -63,6 +66,7 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, Box *size, Pos *pos, s32 *out) {
             out[1] = -pos->z + 0x100;
             return 1;
         }
+
         return 0;
     case 67:
         if (pos->y < old - (pos->x + 0x100)) {
@@ -74,6 +78,7 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, Box *size, Pos *pos, s32 *out) {
             out[1] = t;
             return 1;
         }
+
         return 0;
     case 65:
         if (pos->y < old - (0x100 - pos->x)) {
@@ -85,7 +90,9 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, Box *size, Pos *pos, s32 *out) {
             out[1] = t;
             return 1;
         }
+
         return 0;
     }
+
     return 1;
 }

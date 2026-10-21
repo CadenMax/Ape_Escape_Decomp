@@ -32,19 +32,23 @@ void SpecterLand_Room56Boss_DrawPhase2Body_801420BC(Room56BossPart *self) {
         } else {
             self->posY -= D_80144BE8_bossCtl.recoil;
         }
+
         D_80144BE8_bossCtl.recoil += D_80144BE8_bossCtl.recoilVel;
         D_80144BE8_bossCtl.recoilVel += 8;
+
         if (D_80144BE8_bossCtl.recoil > 0) {
             D_80144BE8_bossCtl.recoil = 0;
         }
     }
 
     color = 0;
+
     if (D_80144BE8_bossCtl.flashTimer != 0) {
         x = D_80144BE8_bossCtl.frameCount & 0xF;
         if (x >= 8) {
             x = 0xF - x;
         }
+
         switch (D_80144BE8_bossCtl.flashKind) {
         case 0:
             color = 0x808000 | ((x * 8) + 0x80);
@@ -58,12 +62,14 @@ void SpecterLand_Room56Boss_DrawPhase2Body_801420BC(Room56BossPart *self) {
         if (x >= 8) {
             x = 0xF - x;
         }
+
         color = (x << 4) | 0x10000;
     } else if (self->hp < 2) {
         x = D_80144BE8_bossCtl.frameCount & 7;
         if (x >= 4) {
             x = 7 - x;
         }
+
         color = (x << 5) | 0x10000;
     }
 

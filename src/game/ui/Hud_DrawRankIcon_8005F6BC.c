@@ -21,8 +21,10 @@ void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
 
     if (arr[0] >= v)
         n = 0x1F5;
+
     if (arr[1] >= v)
         n--;
+
     if (arr[2] >= v)
         n--;
     if (n != 0) {

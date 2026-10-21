@@ -26,16 +26,19 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
     s16 s;
 
     base = D_80142C40_type60Debris;
+
     for (i = 0; i < 16; i++) {
         p = &base[i];
         if (p->life == 0) {
             continue;
         }
+
         p->life--;
         p->posX += p->velX;
         p->posY += p->velY;
         p->posZ += p->velZ;
         p->velY += 7;
+
         if (p->floorY < p->posY) {
             p->posY = p->floorY;
             p->velY = -(p->velY / 2);
@@ -43,9 +46,11 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
             pos.vy = p->posY;
             pos.vz = p->posZ;
         }
+
         p->rotX = (p->rotX + p->spinX) % 4096;
         p->rotY = (p->rotY + p->spinY) % 4096;
         p->rotZ = (p->rotZ + p->spinZ) % 4096;
+
         if (Obj_IsOffscreen_80051430(&p->posX, 0, 0) == 0) {
             RotMatrixYXZ(&p->rotX, p->boneMats);
             s = p->scale;

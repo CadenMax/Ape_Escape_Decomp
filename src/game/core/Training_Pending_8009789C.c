@@ -11,5 +11,6 @@ s32 Training_Pending_8009789C(s32 id) {
             return 1;
         }
     }
+
     return 0;
 }

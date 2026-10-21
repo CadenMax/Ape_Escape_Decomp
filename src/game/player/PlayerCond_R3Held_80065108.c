@@ -13,8 +13,10 @@ s32 PlayerCond_R3Held_80065108(void) {
 
     p = (ScratchRegs *)0x1F800000;
     ret = 0;
+
     if (p->rightState == 0) {
         ret = ret < (p->held & 0x400);
     }
+
     return ret;
 }

@@ -16,11 +16,14 @@ s32 Sound_OpenBGM_80087460(void) {
     if ((bgm == 0) || (D_800BF730_sound.bank[1] < 0)) {
         return -1;
     }
+
     seq = Snd_OpenSeq_800A1E90(D_800BF730_sound.bank[1], bgm);
     D_800BF730_sound.bgmSeq = seq;
+
     if (seq < 0) {
         return 0;
     }
+
     D_800BF730_sound.layered = 0;
     Snd_SetSeqVolume_800A2508(seq, 0);
     return 0;

@@ -41,6 +41,7 @@ Node *Ground_FindNode_8004F708(s16 *p) {
             }
         }
     }
+
     return 0;
 start:
     D_800B8DB4_groundNodes = D_800EC410_game.floorNodes;
@@ -52,6 +53,7 @@ start:
     if (k < 0) {
         return 0;
     }
+
     idx = k;
     n = (Node *)(idx * 20 + (s32)D_800B8DB4_groundNodes);
     t = n->y;
@@ -63,14 +65,17 @@ body:
     if (y < D_800B8DB4_groundNodes[idx].y) {
         goto done;
     }
+
     n = &D_800B8DB4_groundNodes[idx];
     if (n->y + n->h / 512 - 1 >= y) {
         goto found;
     }
+
     idx = n->next;
     if (idx < 0) {
         goto done;
     }
+
     n = (Node *)(idx * 20 + (s32)D_800B8DB4_groundNodes);
     t = n->y;
 test:

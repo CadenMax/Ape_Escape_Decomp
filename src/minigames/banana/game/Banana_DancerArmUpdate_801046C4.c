@@ -71,6 +71,7 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             Banana_DancerArmRotate_80104DD4(o, i);
         }
     }
+
     if (o->blink[i].state == 1) {
         if ((s8)o->blink[i].cnt < 0) {
             o->blink[i].state = 0;
@@ -97,6 +98,7 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             o->blink[i].cnt--;
             o->blink[i].jitter[0] = (rand() - 0x3FFF) % 2;
             o->blink[i].jitter[1] = (rand() - 0x3FFF) % 2;
+
             if (o->blink[i].cnt & 1) {
                 (o->a + *(tbl + i))->u0 = 0;
                 (o->a + *(tbl + i))->v0 = 100;
@@ -134,6 +136,7 @@ void Banana_DancerArmUpdate_801046C4(Obj *o, s32 i) {
             }
         }
     }
+
     o->pos[*(tbl + i)].x = (s8)o->swing[i].posX / 4 + (s8)o->blink[i].jitter[0];
     o->pos[*(tbl + i)].y = (s8)o->swing[i].posY / 4 + (s8)o->blink[i].jitter[1];
 }

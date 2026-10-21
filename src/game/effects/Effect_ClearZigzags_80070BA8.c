@@ -20,5 +20,6 @@ void Effect_ClearZigzags_80070BA8(void) {
         i -= 1;
         p += 1;
     } while (i >= 0);
+
     D_800B213C_zigzagNext = 0;
 }

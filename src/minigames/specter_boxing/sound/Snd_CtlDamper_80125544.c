@@ -17,6 +17,7 @@ void Snd_CtlDamper_80125544(u8 seq) {
     p = D_8016F3F8_sndSeqs;
     p += seq;
     D_80170F4C_sndChannel->damper = *(u8 *)(p->pos + D_8016F3D4_sndSeqData + 2);
+
     if (*(u8 *)(p->pos + D_8016F3D4_sndSeqData + 2) == 0) {
         for (i = 0; (i & 0xFF) < 0x18; i++) {
             j = i & 0xFF;
@@ -32,5 +33,6 @@ void Snd_CtlDamper_80125544(u8 seq) {
             }
         }
     }
+
     p->pos += 3;
 }

@@ -15,6 +15,7 @@ void DebugMenu_SetupMonColor_8005CC78(void) {
     s32 i;
 
     D_800B0160_debugMenuMonColValue = &D_800AFC48_monColorItems[0];
+
     for (i = 0; i < 5; i++) {
         DebugMenu_BindValue_8007D240(&D_800AFC48_monColorItems[i], &D_800F46D8_monColor[i], 3);
         DebugMenu_SetCallback_8007D2FC(&D_800AFC48_monColorItems[i], DebugMenu_DrawColorSwatch_8005CBBC);

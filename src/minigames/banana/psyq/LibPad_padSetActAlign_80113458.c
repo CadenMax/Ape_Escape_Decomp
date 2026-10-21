@@ -39,6 +39,7 @@ s32 LibPad_padSetActAlign_80113458(Pad *p, u8 *data) {
     if (D_80118C1C_padFuncChkEng(p) != 0) {
         return 0;
     }
+
     p->step = 1;
     p->sendFunc = LibPad_sendAtActAlign_801134C0;
     p->alignData = data;
@@ -57,20 +58,25 @@ static s32 LibPad_recvAtActAlign_801134DC(Pad *p) {
     u8 *s;
 
     i = 0;
+
     if (p->actCount != 0) {
     do {
         s = p->alignData;
         n = 0;
+
         for (j = 0; j < 6; j++) {
             if (*s++ == i) {
                 n++;
             }
         }
+
         lim = p->actInfo[i].size;
         s = p->alignData;
+
         if (lim == 0) {
             lim = 1;
         }
+
         for (j = 0; j < 6; j++) {
             if (*s++ == i) {
                 if (n < lim) {
@@ -83,6 +89,7 @@ static s32 LibPad_recvAtActAlign_801134DC(Pad *p) {
         }
     } while (++i < p->actCount);
     }
+
     p->step = 0xFE;
     return 0;
 }

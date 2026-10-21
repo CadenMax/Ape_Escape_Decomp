@@ -32,11 +32,13 @@ s32 CountDisplay_Update_80092F54(Arg80092F54 *self) {
     if ((idx >= 0) && (self->firstModel >= 0) && (self->mesh >= 0)) {
         e = &D_800EC410_game.mechanisms[idx];
         count = e->unk16;
+
         for (i = 0; i < self->modelCount; i++) {
             if (i < count) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->firstModel + i], self->mesh);
             }
         }
     }
+
     return 0;
 }

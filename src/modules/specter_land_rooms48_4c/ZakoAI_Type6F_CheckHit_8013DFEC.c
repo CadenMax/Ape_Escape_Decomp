@@ -13,5 +13,6 @@ s32 ZakoAI_Type6F_CheckHit_8013DFEC(Zako *z) {
     } else {
         return 0;
     }
+
     return 1;
 }

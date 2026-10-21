@@ -20,8 +20,10 @@ s32 Sound_SetLoopsAudible_80086860(s32 audible) {
     for (i = 0; i < 0x18; i++) {
         p = &D_800BF430_soundLoops[i];
         if (p->id < 0) continue;
+
         if (p->handle < 0) continue;
         t = p->id & 0xF000;
+
         if (audible == 0) {
             if (t < 0x6000 && t != 0) continue;
             vol[1] = 0;
@@ -29,9 +31,11 @@ s32 Sound_SetLoopsAudible_80086860(s32 audible) {
             Snd_SetSEVolScale_800A3650(p->handle, 0, 0);
         } else {
             if (t != 0) continue;
+
             if (p->quietStart == 1) continue;
             Snd_SetSEVolScale_800A3650(p->handle, 0x1000, 0x1000);
         }
     }
+
     return 0;
 }

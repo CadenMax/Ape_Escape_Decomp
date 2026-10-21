@@ -14,6 +14,7 @@ s32 Zako_MoveAboveGround_80056400(Zako *z, s16 height) {
         z->posY = y;
         return 0;
     }
+
     z->flags.w &= ~0x100;
     return 1;
 }

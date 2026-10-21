@@ -27,6 +27,7 @@ s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
     }
 
     Card_Request_80010000(3, 0);
+
     if ((u16) (D_800E3940_card.status + 2) < 2) {
         CardMenu_SetState_8013784C(0x2A, 0);
         return 0;
@@ -36,18 +37,23 @@ s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
         CardMenu_PocketSetState_8013CD3C(0x12, 0);
         return 0;
     }
+
     CardMenu_PocketCheckType_8013E0B8();
+
     if (D_8013F2B4_notPocketStation != 0) {
         CardMenu_PocketSetState_8013CD3C(0x24, 0);
         return 0;
     }
+
     if (CardMenu_PocketAppRunning_8013E134() != 0) {
         CardMenu_PocketSetState_8013CD3C(0x14, 0);
         return 0;
     }
+
     CardMenu_PocketShowTransfer_8013E1A8(1);
     CardMenu_PocketSetState_8013CD3C(0x30, 0);
     Card_Request_80010000(0xD, 0);
+
     if (D_800E3940_card.status == 0) {
         D_800E3940_card.status = 1;
     } else if (D_800E3940_card.status == -4) {
@@ -63,6 +69,7 @@ s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
         CardMenu_PocketSetState_8013CD3C(0x2E, 0);
         return 0;
     }
+
     CardMenu_PocketSetState_8013CD3C(0x15, 0);
     return 0;
 }

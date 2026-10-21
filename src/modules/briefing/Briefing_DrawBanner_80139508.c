@@ -18,6 +18,7 @@ void Briefing_DrawBanner_80139508(void) {
     u32 *ot = D_800EC410_game.ot;
 
     p->xy = 0x1E001E;
+
     switch (D_800EC410_game.room) {
     case 0x13:
         p->xy = 0x1E003E;
@@ -43,6 +44,7 @@ void Briefing_DrawBanner_80139508(void) {
         p->code = 0x65;
         p->wh = 0x200100;
         p->xy = 0x1E001E;
+
         switch (D_800EC410_game.gameMode) {
         case 0xA:
             p->uv = 0;
@@ -55,6 +57,7 @@ void Briefing_DrawBanner_80139508(void) {
         }
         break;
     }
+
     addPrim24(ot, p);
     p++;
     D_800EC414_gamePrim = p;

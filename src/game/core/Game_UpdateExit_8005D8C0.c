@@ -31,6 +31,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == 0x2D)
             Game_Transition_8005D130(10, D_800EC410_game.room, D_800EC410_game.entrance);
     }
+
     Cd_Manage_800125B8();
     st = D_800EC410_game.transitionReq.h;
     if ((st & 0xC000) && D_800E3950_cd.state == 0) {
@@ -39,7 +40,9 @@ s32 Game_UpdateExit_8005D8C0(void) {
         D_800E3950_cd.loadPhase = 0;
         D_800EC410_game.transitionReq.h = st & 0x7FFF;
     }
+
     flags = D_800EC410_game.transitionReq.h & 0x6000;
+
     switch (D_800EC410_game.transitionReq.h & 0xFF) {
     case 3:
         r = Room_CheckTriggerZones_80010D80(0);
@@ -47,6 +50,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             if (D_800E3950_cd.exitPending < 0) {
                 D_800E3950_cd.exitPending = 0;
                 D_800E3950_cd.exitZone = r;
+
                 if (D_800E3950_cd.seekSector == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
@@ -63,14 +67,17 @@ s32 Game_UpdateExit_8005D8C0(void) {
             Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         if (Room_CheckTriggerZones_80010D80(1) >= 0) {
             D_800EC410_game.freezeFlags = -1;
             D_800EC2A0_player.moveZ = 0;
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.moveX = 0;
         }
+
         if (D_800E3950_cd.state != 0)
             break;
+
         if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
             D_800E3950_cd.loadPhase = 0;
             D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
@@ -87,6 +94,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             Game_Transition_8005D130(flags | 3, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
+
         r = Room_CheckTriggerZones_80010D80(1);
         if (r < 0)
             break;
@@ -96,6 +104,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
     case 6:
         D_800EC410_game.transitionTimer++;
         Transition_SwapAndWipe_8007A1AC();
+
         switch (D_800E3950_cd.loadPhase) {
         case 0:
         case 1:
@@ -125,6 +134,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
         break;
     case 20:
         D_800EC2A0_player.flags |= 0x20;
+
         if (D_800E3950_cd.state == 0)
             Transition_LeaveStageEnd_800956A8();
         break;
@@ -132,5 +142,6 @@ s32 Game_UpdateExit_8005D8C0(void) {
     case 33:
         break;
     }
+
     return 0;
 }

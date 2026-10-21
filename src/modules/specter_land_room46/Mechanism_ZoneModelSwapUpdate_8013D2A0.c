@@ -29,16 +29,19 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
         if (x < 0) {
             x = -x;
         }
+
         if (x < 0x3A0) {
             y = D_800EC2A0_player.posY + 0xA00;
             if (y < 0) {
                 y = -y;
             }
+
             if (y < 0x100) {
                 z = D_800EC2A0_player.posZ + 0xDC0;
                 if (z < 0) {
                     z = -z;
                 }
+
                 if (z < 0x1C0) {
                     self->state = 1;
                     RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh1);
@@ -51,24 +54,29 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
         if (x < 0) {
             x = -x;
         }
+
         if (x < 0x3A0) {
             y = D_800EC2A0_player.posY + 0xA00;
             if (y < 0) {
                 y = -y;
             }
+
             if (y < 0x100) {
                 z = D_800EC2A0_player.posZ + 0xDC0;
                 if (z < 0) {
                     z = -z;
                 }
+
                 if (z < 0x1C0) {
                     break;
                 }
             }
         }
+
         self->state = 0;
         RoomModel_BindFromTable_80015CE8(D_800B4E24_roomModels + (self->model << 5), self->mesh0);
         break;
     }
+
     return 0;
 }

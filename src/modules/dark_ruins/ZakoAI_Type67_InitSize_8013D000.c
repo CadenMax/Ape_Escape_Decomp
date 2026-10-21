@@ -19,6 +19,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
     z->turnSpeed = 0x5B;
     z->hitAnim = 2;
     z->attack = 1;
+
     switch (type) {
     case 0x67:
         z->size = 0x10;

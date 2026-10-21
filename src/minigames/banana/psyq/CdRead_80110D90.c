@@ -40,18 +40,23 @@ s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode) {
         (&D_80117A2C_cdReadState)[0].sectorWords = 0x246;
         break;
     }
+
     p = &D_80117A2C_cdReadState;
     p->mode |= 0x20;
     p->buf = buf;
     p->sectors = sectors;
     p->oldSyncCb = CdSyncCallback_8010DFB4(0);
     p->oldReadyCb = CdReadyCallback_8010DFC8(0);
+
     if (p->readMode & 1) {
         p->oldDataCb = CdDataCallback_8010E3F8(0);
     }
+
     p->startTime = VSync(-1);
+
     if (CdStatus_8010DE30() & 0xE0) {
         ((s32 (*)(s32, s32, float))CdControlB_8010E24C)(9, 0, 0);
     }
+
     return LibCd_cd_read_retry_80110B0C(0) > 0;
 }

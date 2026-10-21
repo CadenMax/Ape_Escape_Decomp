@@ -61,6 +61,7 @@ void Model_ProjectRigid_800161E0(Model *mdl, MATRIX *m, s32 *out) {
     xy0 = v[0].xy;
     xy1 = v[1].xy;
     xy2 = v[2].xy;
+
     for (; i < n; i += 3) {
         gte_ldVXY012(xy0, xy1, xy2);
         gte_ldVZ012r(&v[i]);

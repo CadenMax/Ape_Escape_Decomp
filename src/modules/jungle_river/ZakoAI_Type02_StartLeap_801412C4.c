@@ -13,6 +13,7 @@ void ZakoAI_Type02_StartLeap_801412C4(Zako *z) {
 
     z->velY = -0x62;
     z->state = 3;
+
     if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->areaRadius) != 0) {
         dx = D_800EC2A0_player.posX - z->posX;
         dz = D_800EC2A0_player.posZ - z->posZ;
@@ -20,10 +21,12 @@ void ZakoAI_Type02_StartLeap_801412C4(Zako *z) {
         dx = z->homeX - z->posX;
         dz = z->homeZ - z->posZ;
     }
+
     // the Vec_Length result is discarded; the velocity below uses the current dir
     if (((dx < 0 ? -dx : dx) >= 0x14) || ((dz < 0 ? -dz : dz) >= 0x14)) {
         Vec_Length_80046638(dx, 0, dz);
     }
+
     speed = 0xA;
     z->turnLeft = 0;
     z->unk8F = 0;

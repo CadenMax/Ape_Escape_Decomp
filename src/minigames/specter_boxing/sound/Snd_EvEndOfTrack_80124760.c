@@ -22,6 +22,7 @@ void Snd_EvEndOfTrack_80124760(u8 seq) {
         p->pos = 0x110;
         p->playing = 0;
     }
+
     for (i = 0; i < 0x18; i++) {
         if (D_8016E370_sndVoices[i].seq == seq) {
             if (D_8016E370_sndVoices[i].isSE == 0) {
@@ -30,5 +31,6 @@ void Snd_EvEndOfTrack_80124760(u8 seq) {
             }
         }
     }
+
     p->runStatus = p->status;
 }

@@ -23,6 +23,7 @@ int Mechanism_SlidePairInit_80142840(Task *task)
         object->z += task->offsetZ;
         object->unk2E = task->value;
         object->baseZ = object->z;
+
         if (object->model >= 0) {
             D_800B4E24_roomModels[object->model].posZ = object->z;
         }
@@ -33,5 +34,6 @@ int Mechanism_SlidePairInit_80142840(Task *task)
         object = &D_800EC410_game.roomObjs[task->object + 1];
         object->baseZ = object->z;
     }
+
     return 0;
 }

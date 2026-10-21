@@ -25,6 +25,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         } else {
             D_80143160_type4EPartHits |= 2;
         }
+
         obj->hitFlash = 0x14;
         D_80143168_type4EHitCooldown = 10;
         Obj_PlaySE_80055424(obj, 0xB7);
@@ -36,6 +37,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         r.vz = (u16)obj->posZ;
         pos = r;
         Effect_Spawn_80069918(0x113, &pos);
+
         for (i = 0; i < 3; i++) {
             t = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = t;

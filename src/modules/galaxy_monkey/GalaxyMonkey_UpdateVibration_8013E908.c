@@ -15,6 +15,7 @@ void GalaxyMonkey_UpdateVibration_8013E908(void) {
             } else {
                 p->motor[0] = 0;
             }
+
             if (p->motorTime[1] > 0) {
                 p->motorTime[1]--;
             } else {

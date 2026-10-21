@@ -81,6 +81,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 poseMat, Unk9A654 *dir, s32
     y = pos.vy;
     z = pos.vz;
     Matrix_FromDirXZ_80014824(dir, &m);
+
     if (dir->vy > 0) {
         memset(&tmp, 0, 0x10);
         tmp.vx = dir->vy;
@@ -89,6 +90,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, s32 poseMat, Unk9A654 *dir, s32
         scale = tmp;
         ScaleMatrix(&m, &scale);
     }
+
     m.t[0] = x;
     m.t[1] = y;
     m.t[2] = z;

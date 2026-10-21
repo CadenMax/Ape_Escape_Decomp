@@ -62,6 +62,7 @@ void Credits_UpdateParticles_80136E7C(void) {
             if ((RND() >> 8) & 3) {
                 continue;
             }
+
             p->active = (RND() >> 8) & 7;
             p->x = ((RND() >> 7) & 0x1FE) + 0x40;
             p->y = -0x40;
@@ -70,6 +71,7 @@ void Credits_UpdateParticles_80136E7C(void) {
             p->size = ((RND() >> 8) & 0x3F) + 4;
             p->bright = ((RND() >> 8) & 0x1F) + 8;
         }
+
         p->x += p->dx;
         p->y += p->dy;
         if (p->x < -0x20 - p->size || p->y >= 0x121) {
@@ -99,9 +101,11 @@ void Credits_UpdateParticles_80136E7C(void) {
             b->ot[0xFF0].addr = (u32)prim;
             prim++;
         }
+
         i--;
         p++;
     } while (i >= 0);
+
     D_800EC410_game.prim = prim;
 
     if (D_800EC410_game.gameMode == 0x1E) {
@@ -109,6 +113,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         if (t >= 0x10) {
             t = 0x1F - t;
         }
+
         t = t / 2 + 0x40;
         cy = 0x80;
         h = (u32)((t * 285) << 8) / 92160;

@@ -28,13 +28,16 @@ s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset) {
     if (reset != 0) {
         p = &D_800E394C_cardPocketImage->slingFlashMax;
         D_800E394C_cardPocketImage->monkeysCaught = D_8013F614_counts;
+
         for (i = 4; i >= 0; i--) {
             *p-- = 0;
         }
     }
+
     if (D_8013F2B4_notPocketStation != 0) {
         return 0;
     }
+
     MemCardSync(0, &cmd, &result);
     func_80143F84(0, 1, 0x3C);
     McxSync_8014239C(0, &cmd, &result);

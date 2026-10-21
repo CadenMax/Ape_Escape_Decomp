@@ -13,14 +13,17 @@ extern void Camera_ExitLook_80048450(void);
 // velX/velZ (+0x120 / +0x128) and prevVelX/prevVelZ = prevVelX/prevVelZ scaled by jusp1 percent. Also ends a Dash Hoop dash (halving prevVel while dashing) and calls Camera_ExitLook.
 void PlayerAct_Jump_80065C80(void) {
     s32 x, z, m;
+
     if (D_800EC2A0_player.heldGadget == 4) {
         if (D_800F51E0_gadgets.u.dashHoop.dashing == 1) {
             D_800EC2A0_player.prevVelX >>= 1;
             D_800EC2A0_player.prevVelZ >>= 1;
         }
+
         D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         D_800F51E0_gadgets.u.dashHoop.charge = 0;
     }
+
     Camera_ExitLook_80048450();
     x = D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp1 / 100;
     m = D_800EC0D0_kakeruParams.jump1;

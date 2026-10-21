@@ -23,9 +23,11 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Ent *e) {
     if (trigIdx < 0) {
         return 0;
     }
+
     if (e->state != 0) {
         return 0;
     }
+
     trigger = D_800EC410_game.mechanisms;
     offset = trigIdx * 24;
     trigger = (Mechanism *)((u8 *)trigger + offset);
@@ -35,5 +37,6 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Ent *e) {
         EventCam_Start_8004D3BC(e->eventCam - 1, e);
         D_800EC410_game.freezeFlags = 3;
     }
+
     return 0;
 }

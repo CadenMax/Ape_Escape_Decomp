@@ -18,6 +18,7 @@ void Effects_Init_80069560(void) {
         i--;
         p++;
     } while (i >= 0);
+
     D_800BAE10_effectNext = 0;
     Effects_ClearPools_8006AA10();
     Player_ResetEffects_8006B83C();

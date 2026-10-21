@@ -19,6 +19,7 @@ void Hud_ResetGadgetCursor_80081A10(void) {
     id = D_800EC392_heldGadget;
     x = 0x148;
     y = 0x48;
+
     for (i = 0; i < 4; i++) {
         if (D_800F51E0_gadgets.buttons[i] == id) {
             x = D_800B2314_hudGadgetPos[i].x - 0x18;
@@ -26,6 +27,7 @@ void Hud_ResetGadgetCursor_80081A10(void) {
             break;
         }
     }
+
     D_800F51E0_gadgets.cursorX = x;
     D_800F51E0_gadgets.cursorY = y;
 }

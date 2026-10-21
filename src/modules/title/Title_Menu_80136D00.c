@@ -53,6 +53,7 @@ s32 Title_Menu_80136D00(void) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     p->len = 5;
     p->code = 0x65;
@@ -68,6 +69,7 @@ s32 Title_Menu_80136D00(void) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     p->len = 5;
     p->code = 0x65;
@@ -83,16 +85,20 @@ s32 Title_Menu_80136D00(void) {
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p++;
     sel = D_80137838_fadeState;
     g->prim = p;
+
     if (sel == 1) {
         if ((u16)g->libCryptFailed != 0) {
             return 0;
         }
+
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
         if (btn & 0x860) {
             Sound_PlaySE_800878D0(2);
+
             if (D_8013786C_cursor == 0) {
                 D_80137830_subState = 2;
             } else if (D_8013786C_cursor == sel) {
@@ -100,17 +106,22 @@ s32 Title_Menu_80136D00(void) {
             }
         } else if (btn & 0x1000) {
             Sound_PlaySE_800878D0(0);
+
             if (--D_8013786C_cursor < 0) {
                 D_8013786C_cursor = sel;
             }
+
             D_8013783C_idleTimer = 0;
         } else if (btn & 0x4000) {
             Sound_PlaySE_800878D0(0);
+
             if (++D_8013786C_cursor >= 2) {
                 D_8013786C_cursor = 0;
             }
+
             D_8013783C_idleTimer = 0;
         }
     }
+
     return 0;
 }

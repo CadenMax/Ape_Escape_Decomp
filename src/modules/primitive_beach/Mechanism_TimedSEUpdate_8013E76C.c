@@ -16,14 +16,17 @@ s32 Mechanism_TimedSEUpdate_8013E76C(Mechanism *spawn) {
     if (D_800EC2A0_player.posX >= 0) {
         return 0;
     }
+
     if (D_800EC2A0_player.posZ < -0x7FF) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     timer = obj->unk32;
     if (timer != 2 && timer != 0x3C && timer != 0x66 && timer != 0xA0) {
         return 0;
     }
+
     Sound_PlaySEAt_80087AF8(0x9C, obj);
     return 0;
 }

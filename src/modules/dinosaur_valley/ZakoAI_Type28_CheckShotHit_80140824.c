@@ -17,5 +17,6 @@ s32 ZakoAI_Type28_CheckShotHit_80140824(Zako *z) {
     } else {
         return 0;
     }
+
     return 1;
 }

@@ -11,6 +11,7 @@ s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     if ((e->unk8 >> 8) == 0) {
         e->state = 0;
         e->unk6 = 3;
@@ -22,7 +23,9 @@ s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
+
         obj->flags |= 0x8000;
     }
+
     return 0;
 }

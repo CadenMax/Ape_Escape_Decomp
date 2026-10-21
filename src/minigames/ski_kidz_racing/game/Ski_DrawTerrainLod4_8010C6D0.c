@@ -74,9 +74,11 @@ void Ski_DrawTerrainLod4_8010C6D0(s16 x, s16 y) {
             i += 8;
             v[0].vy = row[(x + i + 0x80) & 0xFF] * 3;
             gte_stsxy2(&e->sx);
+
             if ((u16)e->sx >= 0x141 || (u16)e->sy >= 0x101) {
                 e->flag = 0;
             }
+
             gte_ReadSZ3_io(z);
             z -= zoff;
             if (z < 0) {
@@ -88,20 +90,25 @@ void Ski_DrawTerrainLod4_8010C6D0(s16 x, s16 y) {
                 }
             }
         } while (i < 9);
+
         v[0].vz += 0x400;
         j += 8;
     } while (j < 9);
+
     e = (SPEnt *)0x1F800000;
     t = D_801403A4_curOt + 0x1004;
     row0 = D_801458C0_terrainShades[(y + 0x80) & 0xFF];
     row1 = D_801458C0_terrainShades[(y + 0x88) & 0xFF];
+
     if ((e[0].flag | e[1].flag | e[2].flag | e[3].flag) == 0) {
         return;
     }
+
     D_80140398_terrainPrimIdx -= 0xD;
     if (D_80140398_terrainPrimIdx < 0) {
         return;
     }
+
     pk = (PolyGT4 *)&D_80140388_terrainPrims[D_80140398_terrainPrimIdx];
     pk->xy0 = *(u32 *)&e[0].sx;
     pk->xy1 = *(u32 *)&e[1].sx;

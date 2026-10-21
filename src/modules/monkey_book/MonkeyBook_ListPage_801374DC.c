@@ -57,35 +57,44 @@ s32 MonkeyBook_ListPage_801374DC(void) {
     MonkeyBook_DrawMonkeyGrid_80137EF8();
     MonkeyBook_DrawBluePanel_80136160(0xC, 0x40, 0x160, 0x90);
     MonkeyBook_DrawSpinningModel_80138978();
+
     if (D_801391B6_fadeState != 1) {
         return 0;
     }
+
     if (D_801391BE_stageSlide != 0) {
         if (D_801391BE_stageSlide > 0) {
             D_801391BE_stageSlide--;
         }
+
         if (D_801391BE_stageSlide < 0) {
             D_801391BE_stageSlide++;
         }
+
         if (abs(D_801391BE_stageSlide) == 15) {
             MonkeyBook_BuildMonkeyList_80136FF0();
         }
+
         return 0;
     }
+
     pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (pad & 0x800) {
         Sound_PlaySE_800878D0(1);
         return -1;
     }
+
     if (pad & 0x20) {
         if (D_80139368_monkeyList[D_801391B0_cursor].active == 1) {
             Sound_PlaySE_800878D0(3);
             MonkeyBook_LoadMonkeyData_80137308(D_801391B0_cursor);
             return 0;
         }
+
         Sound_PlaySE_800878D0(0x30);
         return 0;
     }
+
     if (D_800E53E0_pad.repeat == 4) {
         if (--D_801391BA_stageIdx < 0) {
             D_801391BA_stageIdx = 0;
@@ -94,11 +103,13 @@ s32 MonkeyBook_ListPage_801374DC(void) {
             D_801391BE_stageSlide = -0x1E;
         }
     }
+
     if (D_800E5548_padRepeat == 8 && D_801391BE_stageSlide == 0 && D_80139200_stageOrder[D_801391BA_stageIdx + 1] <= D_801391BC_furthestStage) {
         D_801391BA_stageIdx++;
         Sound_PlaySE_800878D0(0xB);
         D_801391BE_stageSlide = 0x1E;
     }
+
     if (D_800E5548_padRepeat == 0x8000) {
         if (--D_801391B0_cursor < 0) {
             D_801391B0_cursor = 0;
@@ -126,5 +137,6 @@ s32 MonkeyBook_ListPage_801374DC(void) {
             Sound_PlaySE_800878D0(0);
         }
     }
+
     return 0;
 }

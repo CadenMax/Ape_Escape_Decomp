@@ -22,27 +22,35 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
         e->flags.w &= 0xFCFFFFFF;
         e->flags.w |= 0x01000000;
         e->animFrame = ((AnimEntry *)e->animTable)[0].start;
+
         if (e->pathLen != 0) {
             Zako_FacePathPoint_8005868C(e, 1);
         }
+
         e->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(e, e->radius);
+
     if (e->monkeySignal == 1) {
         Zako_SetStateAnim_80056E70(e, 2, 1);
         e->countdown = 0x32;
     }
+
     if (e->countdown != 0) {
         e->countdown--;
         if (e->countdown == 0) {
             Zako_SetStateAnim_80056E70(e, 2, 3);
         }
     }
+
     temp = e->state;
     e->monkeySignal = 0;
+
     if (temp == 2) {
         if ((u32)e->animFrame >= (u32)((AnimEntry *)e->animTable)[e->anim].end) {
             e->state = 1;
+
             if (e->anim == 3) {
                 e->anim = 0;
                 e->animFrame = ((AnimEntry *)e->animTable)[0].start;

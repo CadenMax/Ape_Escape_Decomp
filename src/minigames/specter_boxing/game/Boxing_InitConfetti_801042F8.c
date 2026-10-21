@@ -22,6 +22,7 @@ void Boxing_InitConfetti_801042F8(void) {
     Star *p;
 
     p = D_80146100_confetti;
+
     for (i = 0; i < 0x50; i++) {
         p->a = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
         p->b = Boxing_Rand_80111D38() | 0xFE00;
@@ -29,12 +30,15 @@ void Boxing_InitConfetti_801042F8(void) {
         p->d = Boxing_Rand_80111D38() & 0xFF;
         p++;
     }
+
     p = D_80147470_confettiShapes;
+
     for (i = 0; i < 0x20; i++) {
         v.vx = i * 0x80;
         v.vy = -v.vx;
         v.vz = v.vx / 2;
         RotMatrix(&v, &m);
+
         for (j = 0; j < 3; j++) {
             ApplyMatrixSV(&m, &D_8012CC70_confettiTriangle[j * 4], p++);
         }

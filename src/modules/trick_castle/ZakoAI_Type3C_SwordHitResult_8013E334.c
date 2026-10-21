@@ -7,5 +7,6 @@ s32 ZakoAI_Type3C_SwordHitResult_8013E334(s32 z) {
     if (Zako_PopHitResult_8005830C(z, 0) == 6 || Zako_PopHitResult_8005830C(z, 1) == 6) {
         return 1;
     }
+
     return 0;
 }

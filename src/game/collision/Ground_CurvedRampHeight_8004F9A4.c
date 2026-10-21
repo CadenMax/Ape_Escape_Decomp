@@ -62,6 +62,7 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
     s32 res;
 
     m = q->x;
+
     if (o->y < -q->z + p->y) return -1;
     Ground_CurvedRampCentre_8004FE68(o, &c);
     s = o->w - o->unk24;
@@ -71,9 +72,11 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
     if (s + m < ABS(r - d)) {
         return -2;
     }
+
     if (Ground_CurvedRampQuadrant_8004FCAC(o, p, m, ang) < 0) {
         return -3;
     }
+
     v.vx = p->x - c.x;
     v.vy = 0;
     v.vz = p->z - c.z;
@@ -82,16 +85,19 @@ s32 Ground_CurvedRampHeight_8004F9A4(Obj *o, Pos *p, Pos *q, s16 *out) {
     if (a < 0) {
         a += 0x1000;
     }
+
     if ((a & 0x3FF) == 0) {
         if (a == ang[0]) {
             a++;
         } else if (a == ang[1]) {
             a--;
         }
+
         if (a < 0) {
             a += 0x1000;
         }
     }
+
     k = o->unk26;
     t = (o->sizeY - k) * (a % 0x400);
     res = k + t / 0x400;

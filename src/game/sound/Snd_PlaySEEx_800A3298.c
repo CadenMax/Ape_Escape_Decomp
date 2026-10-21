@@ -13,13 +13,16 @@ s16 Snd_PlaySEEx_800A3298(u8 bank, u8 prog, u8 key, s16 volL, s16 volR, s16 pitc
 
     ctrl = &D_800F7680_sndCtl;
     bankId = bank;
+
     if (Snd_WaitTickIdle_800A1478() != 0) {
         return -1;
     }
+
     if (bank & 0x80) {
         bankId = bank & 0x7F;
         ctrl->seReverb = 1;
     }
+
     ctrl->seVolL = Snd_ClampVolume_800A127C(0x1000, volL);
     ctrl->seVolR = Snd_ClampVolume_800A127C(0x1000, volR);
     ctrl->sePitch = pitch;

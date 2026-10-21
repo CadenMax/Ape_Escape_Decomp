@@ -26,12 +26,14 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
     if (Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]) == 1) {
         return 1;
     }
+
     // D_80139988_unlockStages[era][level] / D_801399B4_finalGetStages hold level ids for main's
     // Save_StageStatus_80096660 (clear status, CLEAR_STATUS_*): eras 0-8 need the listed level's
     // status > 0; eras 9 and 10 need status 2 for every level in finalGetStages
     if (era < 9) {
         return Save_StageStatus_80096660(D_80139988_unlockStages[level + (era * 4)]) > 0;
     }
+
     ret = 1;
     i = 0;
     while (D_801399B4_finalGetStages[i] > 0) {
@@ -39,7 +41,9 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
             ret = 0;
             break;
         }
+
         i++;
     }
+
     return ret;
 }

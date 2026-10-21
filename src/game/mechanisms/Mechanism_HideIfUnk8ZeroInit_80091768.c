@@ -15,11 +15,13 @@ s32 Mechanism_HideIfUnk8ZeroInit_80091768(Mechanism *e) {
     obj->flags = (obj->flags & 0xFFF0) | 1;
     e->state = 0;
     e->unk6 = 0;
+
     if (e->unk8 == 0) {
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
+
     return 0;
 }

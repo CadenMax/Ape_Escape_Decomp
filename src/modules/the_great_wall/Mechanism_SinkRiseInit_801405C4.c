@@ -15,9 +15,11 @@ s32 Mechanism_SinkRiseInit_801405C4(Mechanism *se) {
     if (idx >= 0) {
         *D_800B4E24_roomModels[idx].model |= 0x2000;
     }
+
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
+
     if (se->unk8 == 0) {
         se->state = 0;
         se->unk6 = 0;
@@ -25,5 +27,6 @@ s32 Mechanism_SinkRiseInit_801405C4(Mechanism *se) {
         se->state = 2;
         se->unk6 = 0x1000;
     }
+
     return 0;
 }

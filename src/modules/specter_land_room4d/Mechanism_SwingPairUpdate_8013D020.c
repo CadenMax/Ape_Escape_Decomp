@@ -13,14 +13,17 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
     s32 u;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 5:
         if (self->unk10 > 0x200 && self->unk6 == 0) {
             Sound_PlaySEAt_80087AF8(0x77, obj);
         }
+
         self->unk6 += self->unk8;
         if (self->unk10 < self->unk6) {
             self->unk6 = self->unk10;
+
             if (self->unk10 >= 0x200) {
                 self->unk14 = 0;
                 self->state = 6;
@@ -28,6 +31,7 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
                 self->state = 2;
             }
         }
+
         Mechanism_SwingPairApply_8013D1C4(self);
         break;
     case 2:
@@ -42,14 +46,17 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
                 self->state = 5;
                 u = t / 3;
             }
+
             self->unk10 = u;
         }
+
         Mechanism_SwingPairApply_8013D1C4(self);
         break;
     case 6:
         if (self->unk12 < ++self->unk14) {
             self->state = 2;
         }
+
         Mechanism_SwingPairApply_8013D1C4(self);
         break;
     // the explicit cases 1, 3 and 4 make the jump table start at state 1
@@ -58,5 +65,6 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
     case 4:
         break;
     }
+
     return 0;
 }

@@ -15,18 +15,22 @@ void Ski_InitTimeDigitTables_801017A0(void) {
     for (i = 0; i < 1000; i++) {
         rem = i;
         code = 0;
+
         if (i >= 100) {
             code = (i / 100) * 256 + 0x100;
             rem = i % 100;
         }
+
         if (rem >= 10 || code != 0) {
             code |= (rem / 10) * 16 + 0x10;
             rem = rem % 10;
         }
+
         rem = rem + 1;
         val = code | rem;
         D_8015DA18_secondsDigits[i] = val;
     }
+
     for (i = 0; i < 1600; i++) {
         t = (i * 1000) / 1600;
         h = t / 100;

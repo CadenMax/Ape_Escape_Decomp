@@ -31,6 +31,7 @@ void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 ot) {
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
     n = m->vertCount;
     gte_ldv0(v);
+
     while (n != 0) {
         gte_rtps_b();
         v++;
@@ -41,5 +42,6 @@ void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 ot) {
         gte_stsxy(out);
         *z = 0;
     }
+
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
 }

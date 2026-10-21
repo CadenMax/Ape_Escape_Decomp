@@ -24,6 +24,7 @@ s32 ZakoAI_Type11_SpawnDeathGlow_8013D660(Zako *obj, s32 chunks) {
         pos.vz = (s16)obj->posZ + ((s32)((r >> 8) - 0x80) / 2);
         Effect_SpawnFrom_8006974C(0xCA, &pos, D_801426C0_effectSpawnParams, 0);
     }
+
     if (chunks != 0 && !(D_800EC410_game.frame & 1)) {
         pos.vx = obj->posX;
         pos.vy = obj->posY;

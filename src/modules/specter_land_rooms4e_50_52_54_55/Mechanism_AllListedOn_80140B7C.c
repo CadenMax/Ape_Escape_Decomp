@@ -23,11 +23,13 @@ s32 Mechanism_AllListedOn_80140B7C(Obj *self) {
     if (n <= 0) {
         return 0;
     }
+
     for (i = 0; i < n; i++) {
         e = (Entry *) (D_800F4638_mechanisms + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(Entry));
         if (e->state != 1) {
             return 0;
         }
     }
+
     return 1;
 }

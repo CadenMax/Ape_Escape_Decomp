@@ -67,6 +67,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
     } else {
         c = t;
     }
+
     D_80135D28_primCursor->rgbc = c | (c << 8) | (c << 16) | 0x2F000000;
     gte_ReadSZ3SXY2(z, sxy);
     z = (u32)z >> 2;
@@ -75,9 +76,11 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
         if (size > 0x60) {
             size = 0x60;
         }
+
         if (flag != 0 && size > 0x10) {
             size = (u32)(size + 0x10) >> 1;
         }
+
         z -= 0x204;
         if ((u16)z < 0x3FF) {
             w = size;

@@ -17,6 +17,7 @@ void Monkey_NodePos_80034F18(u16 node, VECTOR *out) {
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x400) {
         Monkey_NodeAttachment_80034B94((s16)node, &zako, &bone, &vertex);
+
         if (Zako_VertexPos_80034D50(zako, bone, vertex, vtx) != 0) {
             out->vx = vtx[0];
             out->vy = vtx[1];

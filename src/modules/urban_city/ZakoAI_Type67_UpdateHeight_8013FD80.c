@@ -11,6 +11,7 @@ void ZakoAI_Type67_UpdateHeight_8013FD80(Zako *obj) {
     } else {
         base = 0x46;
     }
+
     if (obj->flags.bits.offscreen) {
         obj->height = base;
     } else {

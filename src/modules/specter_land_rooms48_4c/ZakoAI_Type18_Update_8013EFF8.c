@@ -31,6 +31,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     s32 frame;
 
     other = &D_800E6A20_zako[actor->parent];
+
     if (!((actor->flags.w >> 3) & 1)) {
         actor->shadowSize = 0x32;
         actor->turnSpeed = 0x44;
@@ -59,6 +60,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         actor->unk8F = tmp + 2;
         ZakoAI_Type18_EmergeEffect_8013ECA8(actor, (u8) (tmp + 1));
         ZakoAI_Type18_EmergeModels_8013EF94(actor);
+
         if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
             actor->state = 4;
             actor->anim = state;
@@ -81,8 +83,10 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         } else {
             Zako_TurnToPlayer_8005698C(actor);
         }
+
         ZakoAI_Type18_AttackHit_8013ED00(actor, other);
         ZakoAI_Type18_CheckRange_8013EE30(actor, other);
+
         if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
             actor->state = 5;
             actor->anim = 1;
@@ -92,6 +96,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     case 5:
         phase = (actor->unk8F + 1) % 4;
         actor->unk8F = phase;
+
         switch ((u8) phase) {
         case 0:
             actor->size = 0xA;

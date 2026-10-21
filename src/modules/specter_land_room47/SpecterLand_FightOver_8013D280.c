@@ -9,5 +9,6 @@ s32 SpecterLand_FightOver_8013D280(void) {
     if ((Save_ProgressByte_8009648C(4) >= 4) || ((Mechanism_GetState_8005BB7C(over) < 4) == 0)) {
         over = 1;
     }
+
     return over;
 }

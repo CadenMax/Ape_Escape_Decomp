@@ -34,6 +34,7 @@ s32 Mechanism_CountMoveUpdate_80140D60(Ctl *e) {
 
     count = 0;
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     if (e->watchEntry >= 0) {
         pb = &D_800EC410_game.mechanisms[e->watchEntry];
         count = pb->unk16;
@@ -47,6 +48,7 @@ s32 Mechanism_CountMoveUpdate_80140D60(Ctl *e) {
             e->level = level - e->decayStep;
         } else {
             e->level = count;
+
             if (count >= e->threshold) {
                 e->level = e->threshold;
                 e->state = 1;
@@ -64,6 +66,7 @@ s32 Mechanism_CountMoveUpdate_80140D60(Ctl *e) {
         e->level = e->level - e->decayStep;
         if (e->level < count) {
             e->level = count;
+
             if (count >= e->threshold) {
                 e->level = e->threshold;
                 e->state = 1;
@@ -90,9 +93,12 @@ s32 Mechanism_CountMoveUpdate_80140D60(Ctl *e) {
             e->loopSE = -1;
         }
     }
+
     obj->y = obj->baseY + (u16)e->levelStepY * (u16)e->level;
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posY = obj->baseY + (u16)e->levelStepY * (u16)e->level;
     }
+
     return 0;
 }

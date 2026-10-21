@@ -32,6 +32,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
 
     for (i = 0; i < 2; i++) {
         D_8013FC38_players.pl[i].recv = (PadRecv *)&D_800E5390_padBufs[i];
+
         if (D_800E5390_padBufs[i].type != 0x73) {
             D_800E5390_padBufs[i].status = 0xFF;
             D_800E5390_padBufs[i].btn0 = 0xFF;
@@ -41,6 +42,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
 
     p0 = (PadBuf *)D_8013FC48_playersPl[0].recv;
     val0 = ~((p0->btn0 << 8) | p0->btn1);
+
     if (p0->status != 0xFF) {
         t0 = p0->anaX - 0x80;
         if (t0 >= 0x79) {
@@ -48,6 +50,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
         } else if (t0 < -0x78) {
             val0 |= 0x8000;
         }
+
         t0 = p0->anaY - 0x80;
         if (t0 >= 0x79) {
             val0 |= 0x4000;
@@ -55,12 +58,14 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
             val0 |= 0x1000;
         }
     }
+
     old0 = D_8013FC38_players.held1;
     D_8013FC38_players.held1 = val0;
     D_8013FC38_players.changed1 = old0 ^ val0;
 
     p1 = (PadBuf *)D_8013FC38_players.pl[1].recv;
     val1 = ~((p1->btn0 << 8) | p1->btn1);
+
     if (p1->status != 0xFF) {
         t1 = p1->anaX - 0x80;
         if (t1 >= 0x79) {
@@ -68,6 +73,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
         } else if (t1 < -0x78) {
             val1 |= 0x8000;
         }
+
         t1 = p1->anaY - 0x80;
         if (t1 >= 0x79) {
             val1 |= 0x4000;
@@ -75,6 +81,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
             val1 |= 0x1000;
         }
     }
+
     old1 = D_8013FC38_players.held2;
     D_8013FC38_players.held2 = val1;
     D_8013FC38_players.changed2 = old1 ^ val1;

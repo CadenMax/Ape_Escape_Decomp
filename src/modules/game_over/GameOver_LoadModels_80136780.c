@@ -42,9 +42,11 @@ s32 GameOver_LoadModels_80136780(void) {
 
     D_800EC410_game.modelCount = 2;
     D_800B4E24_roomModels = Mem_Smalloc_8008C17C(0x40);
+
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
         RoomModel_Bind_80015C54(D_800B4E24_roomModels + i * 8, (u32 *)hdr + hdr->s[i].off);
     }
+
     for (i = 0; i < 2; i++) {
         Model_Bind_80015AE0(&D_80136F00_models[i], (u32 *)hdr + hdr->m[i].off);
         q = (u32 *)(hdr->t[i].off * 4 + (s32)hdr);
@@ -58,5 +60,6 @@ s32 GameOver_LoadModels_80136780(void) {
         D_80136F00_models[i].dirY = 0;
         D_80136F00_models[i].dirZ = -0x1000;
     }
+
     return 0;
 }

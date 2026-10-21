@@ -64,6 +64,7 @@ void TrickCastle_EffectRing_8013D794(Ring *r) {
     gte_stszotz(&otz);
     cx = sxy & 0xFFFF;
     cy = sxy >> 16;
+
     if ((u32)(otz - 1) < 0xFFF) {
         c = 0x404040;
         cc = 0x3B000000;
@@ -97,6 +98,7 @@ void TrickCastle_EffectRing_8013D794(Ring *r) {
             p++;
             i--;
         } while (i > 0);
+
         { Tag *o2 = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         D_800EC410_game.prim = (u8 *)p;
         t = (Tpage *)D_800EC410_game.prim;

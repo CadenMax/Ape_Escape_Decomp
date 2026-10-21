@@ -16,6 +16,7 @@ void EventCam_Load_8004D154(EventCamEntry *src) {
     if (n == 0) {
         n = 1;
     }
+
     D_800B8D80_eventCam.framesLeft = n + 1;
     D_800B8D80_eventCam.eye = src->eye;
     p0 = &D_800B8D80_eventCam.eyeStep;

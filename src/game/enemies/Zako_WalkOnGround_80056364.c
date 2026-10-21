@@ -13,6 +13,7 @@ s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop) {
         z->posZ += z->velZ;
         return 1;
     }
+
     z->flags.w &= ~0x100;
     return 0;
 }

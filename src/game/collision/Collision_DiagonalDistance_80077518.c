@@ -8,6 +8,7 @@ s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin,
     s32 dz;
 
     sign = -1;
+
     switch (flags & 0xF00) {
     case 0x000:
         foot->vx = ((origin->vx + origin->vz) - (pos->vz - pos->vx)) / 2;
@@ -38,6 +39,7 @@ s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin,
         }
         break;
     }
+
     dx = pos->vx - foot->vx;
     dz = pos->vz - foot->vz;
     return sign * SquareRoot0((dx * dx) + (dz * dz));

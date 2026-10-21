@@ -46,9 +46,11 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
             d1 = a % 10;
             break;
         }
+
         if (t == -1) {
             d1 = d0 = 12;
         }
+
         p->len = 5;
         p->mode = 0xE100025D;
         p->code = 0x65;
@@ -71,6 +73,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
         addp(ot, p);
         p++;
         x += 8;
+
         if (d2 != 0) {
             p->len = 5;
             p->mode = 0xE100025D;
@@ -85,5 +88,6 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
             x += 8;
         }
     }
+
     D_800EC414_gamePrim = p;
 }

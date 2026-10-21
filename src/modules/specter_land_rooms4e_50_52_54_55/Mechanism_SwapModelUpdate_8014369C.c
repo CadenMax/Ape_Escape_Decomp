@@ -59,5 +59,6 @@ s32 Mechanism_SwapModelUpdate_8014369C(Entity *self) {
     case 2:
         break;
     }
+
     return 0;
 }

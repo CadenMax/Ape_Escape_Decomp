@@ -78,6 +78,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     P->v3 = E.v + 0x2F;
     OTADD();
     D_800EC410_game.prim += sizeof(PolyFT4);
+
     for (i = 0; i < 16; i++) {
         P->len = 9;
         P->code = 0x2D;
@@ -102,6 +103,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
         OTADD();
         D_800EC410_game.prim += sizeof(PolyFT4);
     }
+
     P->len = 9;
     P->code = 0x2D;
     P->clut = E.clut;

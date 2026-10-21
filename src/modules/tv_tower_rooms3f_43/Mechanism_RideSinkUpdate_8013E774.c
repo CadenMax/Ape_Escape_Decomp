@@ -36,28 +36,34 @@ s32 Mechanism_RideSinkUpdate_8013E774(Arg *g) {
     if (D_800EC410_game.playerMode == 8) {
         return 0;
     }
+
     if (D_800EC410_game.mechanisms[18].state == 1) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     e = &D_800EC410_game.mechanisms[g->watchEntry];
     if (e->state == 1) {
         g->state = 1;
+
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (D_800EC2F8_playerFloorObj == g->roomObj || Mechanism_ChainRidden_80094B28(g->linked) != 0) {
         g->state = 2;
+
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (g->state != 4) {
         g->state = 3;
+
         if (D_80144630_liftLoopSE >= 0) {
             Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
             D_80144630_liftLoopSE = -1;
         }
     }
+
     switch (g->state) {
     case 0:
         break;
@@ -66,6 +72,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Arg *g) {
         obj->y -= g->returnStep;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
+
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -78,6 +85,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Arg *g) {
         obj->y += g->rideStep;
         if (obj->baseY + g->rideLimit < obj->y) {
             obj->y = obj->baseY + g->rideLimit;
+
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -94,6 +102,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Arg *g) {
         obj->y -= g->returnStep / 2;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
+
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
                 D_80144630_liftLoopSE = -1;
@@ -101,14 +110,18 @@ s32 Mechanism_RideSinkUpdate_8013E774(Arg *g) {
         }
         break;
     }
+
     if (g->state == 0) {
         return 0;
     }
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posY = obj->y;
     }
+
     if (g->linked >= 0) {
         Mechanism_CarryLinked_80094C4C(g->linked, obj, g->prevPos);
     }
+
     return 0;
 }

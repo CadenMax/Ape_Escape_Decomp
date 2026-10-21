@@ -10,5 +10,6 @@ void Camera_SetRadarTarget_80047EAC(void) {
         D_800B4E04_radarTarget = 0;
         return;
     }
+
     D_800B4E04_radarTarget = (s32)D_800F51E0_gadgets.u.radar.target;
 }

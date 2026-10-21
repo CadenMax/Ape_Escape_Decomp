@@ -26,6 +26,7 @@ void SpecterLand_Room46Boss_SeekerSpawn_8013E1D0(s16 *pos, s32 type) {
             p->modeTimer = 0;
             p->hp = 2;
             p->mode = type;
+
             switch (type) {
             case 0:
                 break;
@@ -37,6 +38,7 @@ void SpecterLand_Room46Boss_SeekerSpawn_8013E1D0(s16 *pos, s32 type) {
                 p->vel.dashWait = ((D_800AE9D0_rand1 >> 8) & 0xF) + 8;
                 break;
             }
+
             p->animFrame = 0;
             return;
         }

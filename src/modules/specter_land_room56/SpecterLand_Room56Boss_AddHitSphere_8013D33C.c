@@ -38,6 +38,7 @@ void SpecterLand_Room56Boss_AddHitSphere_8013D33C(Emitter *em, s32 owner, s32 ra
         em->obj = 0;
         return;
     }
+
     obj = Collision_AllocShape_80072280();
     em->obj = obj;
     if (obj != 0) {

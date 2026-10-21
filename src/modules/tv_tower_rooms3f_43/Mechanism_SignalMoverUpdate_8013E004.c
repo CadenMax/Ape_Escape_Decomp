@@ -25,6 +25,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
     int state;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
+
     switch (g->state) {
     case 0:
         e = &D_800EC410_game.mechanisms[g->watchEntry];
@@ -49,5 +50,6 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
     case 2:
         break;
     }
+
     return 0;
 }

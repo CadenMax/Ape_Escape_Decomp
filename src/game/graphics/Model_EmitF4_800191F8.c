@@ -43,6 +43,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
     s32 i0, i1;
 
     prim = D_800EC414_gamePrim;
+
     do {
         w0 = *(u32 *)(p + 4);
         w1 = *(u32 *)(p + 8);
@@ -73,12 +74,14 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             x1 = x0;
             x0 = s->sxy[1].vx;
         }
+
         x2 = s->sxy[2].vx;
         x3 = (s32)(*(u32 *)&s->sxy[3].vx << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vx;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
@@ -90,18 +93,21 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             x1 = x0;
             x0 = s->sxy[1].vy;
         }
+
         x2 = s->sxy[2].vy;
         x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vy;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
         if (x0 < mn) mn = x0;
         if (mx < 0 || mn > 0x100) goto skip;
         } while (0);
+
         gte_stopz_m(&s->opz);
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
@@ -119,21 +125,26 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
         z = s->otz;
         if (z < 0x1B) { p += 0x10; continue; }
         if (!(s->emitFlags & 1) && z - s->fogStart > 0x100) { p += 0x10; continue; }
+
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
+
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {
         case 0:
             o0 = (u32)ot;
+
             if (!(s->emitFlags & 1)) {
                 o0 = (u32)ot + (s->otz << 2);
             }
+
             {
                 u32 t;
                 t = getaddr24(o0);
                 setaddr24m(o0, (u32)prim << 8);
                 setaddr24m(prim, t);
             }
+
             if (p[3] & 2) {
                 *(u32 *)(prim + 4) = ((p[2] << 2) & 0x9FF) | 0xE1000200;
                 prim[3] = 6;
@@ -141,9 +152,11 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 5;
             }
+
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
+
             if (z >= 0) {
                 if (z < 0x1001) {
                     t = z;
@@ -153,6 +166,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
             gte_lddp_n(t);
@@ -166,15 +180,18 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             break;
         case 1:
             o1 = (u32)ot;
+
             if (!(s->emitFlags & 1)) {
                 o1 = (u32)ot + (s->otz << 2);
             }
+
             {
                 u32 t;
                 t = getaddr24(o1);
                 setaddr24m(o1, (u32)prim << 8);
                 setaddr24m(prim, t);
             }
+
             if (s->w0[3] & 2) {
                 *(u32 *)(prim + 4) = ((s->w0[2] << 2) & 0x9FF) | 0xE1000200;
                 prim[3] = 5;
@@ -182,9 +199,11 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 4;
             }
+
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
+
             if (z >= 0) {
                 if (z < 0x1001) {
                     t = z;
@@ -194,6 +213,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
             gte_lddp_n(t);
@@ -205,21 +225,25 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             gte_stsxy_mm(14, prim + 0x10);
             *(u32 *)(prim + 8) = q;
             }
+
             gte_strgb(prim + 4);
             prim[7] = 0x20;
             prim += 0x14;
             { p += 0x10; continue; }
         case 2:
             o2 = (u32)ot;
+
             if (!(s->emitFlags & 1)) {
                 o2 += s->otz << 2;
             }
+
             {
                 u32 t;
                 t = getaddr24(o2);
                 setaddr24m(o2, (u32)prim << 8);
                 setaddr24m(prim, t);
             }
+
             if (s->w0[3] & 2) {
                 *(u32 *)(prim + 4) = ((s->w0[2] << 2) & 0x9FF) | 0xE1000200;
                 prim[3] = 5;
@@ -227,9 +251,11 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 prim[3] = 4;
             }
+
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
             *(u32 *)s->ci = *(u32 *)(p + 0xC);
             s->otz = z;
+
             if (z >= 0) {
                 if (z < 0x1001) {
                     t = z;
@@ -239,6 +265,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
             gte_lddp_n(t);
@@ -256,6 +283,7 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, Vert *v) {
             break;
         }
     } while ((p[3] & 0xFC) == 0x28);
+
     D_800EC414_gamePrim = prim;
     return p;
 }

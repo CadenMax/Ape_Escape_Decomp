@@ -23,23 +23,29 @@ void Monkey_AvoidTargetEdge_80038934(void) {
         Monkey_ReverseEdge_800386B4();
         return;
     }
+
     next = m->nodeHistory[1];
     if (next == tgt) {
         return;
     }
+
     if (Monkey_HasOpenLink_80038628((s16) cur, (s16) next) == 0) {
         return;
     }
+
     if (Monkey_HasOpenLink_80038628(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]) == 0) {
         Monkey_ReverseEdge_800386B4();
         return;
     }
+
     if ((u16) (Monkey_Rand_80032E50() % 10) < 7) {
         return;
     }
+
     if (Monkey_TargetEdgeDots_8003B554(&dot0, &dot1) == 0) {
         return;
     }
+
     if (dot0 > rcos(0x2AA)) {
         if (dot0 > dot1) {
             Monkey_ReverseEdge_800386B4();

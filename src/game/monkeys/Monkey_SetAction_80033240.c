@@ -25,6 +25,7 @@ void Monkey_SetAction_80033240(s32 act) {
             D_800B4DC8_curMonkey->animTable = (void *)(D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animTableAOfs);
             Monkey_RestartAnim_800331D0();
         }
+
         Monkey_RestartAnim_800331D0();
     }
 }

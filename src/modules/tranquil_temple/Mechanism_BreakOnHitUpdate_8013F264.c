@@ -32,5 +32,6 @@ s32 Mechanism_BreakOnHitUpdate_8013F264(Arg *g) {
             Camera_Shake_80048A20(0);
         }
     }
+
     return 0;
 }

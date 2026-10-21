@@ -38,9 +38,11 @@ void ZakoAI_Type16_DrawShot_8013D9C4(s32 owner, SVECTOR *pos, s16 timer) {
     D_8013F8B8_type16ShotModel.posX = pos->vx;
     D_8013F8B8_type16ShotModel.posY = pos->vy;
     D_8013F8B8_type16ShotModel.posZ = pos->vz;
+
     if (Obj_IsOffscreen_80051430(&D_8013F8B8_type16ShotModel.posX, 0, 0) != 0) {
         return;
     }
+
     spin = timer % 8;
     angle = spin << 9;
     D_8013F8B8_type16ShotModel.dirX = rcos(angle);

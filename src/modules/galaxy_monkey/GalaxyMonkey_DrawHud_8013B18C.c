@@ -22,51 +22,63 @@ void GalaxyMonkey_DrawHud_8013B18C(void) {
     if (D_8013FC38_players.pl[0].score > 99999999) {
         D_8013FC38_players.pl[0].score = 99999999;
     }
+
     if (D_8013FC38_players.pl[1].score > 99999999) {
         D_8013FC38_players.pl[1].score = 99999999;
     }
+
     GalaxyMonkey_SetTextPalette_80138390(0);
     t = D_8013FC38_players.pl[0].score;
     buf[8] = 0;
+
     if (D_8013F420_playState.hiScore < t) {
         D_8013F420_playState.hiScore = t;
     }
+
     for (i = 7; i >= 0; i--) {
         d = t % 10;
         buf[i] = d + '0';
         t /= 10;
     }
+
     GalaxyMonkey_DrawText_801383A8(0x10, 0x1A, buf, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(1);
     GalaxyMonkey_DrawSmallText_8013850C(0x22, 0x12, D_8013EEFC_strPlayer1, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(1);
     t = D_8013FC38_players.pl[1].score;
     buf[8] = 0;
+
     if (D_8013F420_playState.hiScore < t) {
         D_8013F420_playState.hiScore = t;
     }
+
     for (i = 7; i >= 0; i--) {
         d = t % 10;
         buf[i] = d + '0';
         t /= 10;
     }
+
     GalaxyMonkey_DrawText_801383A8(0x106, 0x1A, buf, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(0);
     GalaxyMonkey_DrawSmallText_8013850C(0x118, 0x12, D_8013EF08_strPlayer2, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(2);
     st = D_8013F420_playState.hiScore;
+
     for (i = 7; i >= 0; i--) {
         d = st % 10;
         buf[i] = d + '0';
         st /= 10;
     }
+
     GalaxyMonkey_DrawText_801383A8(0x90, 0x1A, buf, 0x808080);
     GalaxyMonkey_DrawSmallText_8013850C(0x98, 0x12, D_8013EF14_strHighScore, 0x808080);
+
     if (D_8013FC38_players.pl[0].state) {
         for (i = 0; i < D_8013FC38_players.pl[0].lives; i++) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x10 + i * 0x18, 0x24);
         }
     }
+
     if (D_8013FC38_players.pl[1].state) {
         for (i = 0; i < D_8013FC38_players.pl[1].lives; i++) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x150 - i * 0x18, 0x24);

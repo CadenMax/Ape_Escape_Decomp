@@ -10,6 +10,7 @@ extern void func_8013DA10(void);
 
 void Boss_Init_8005ABB0(void) {
     D_800AF920_bossOff = 0;
+
     switch (Boss_RoomId_8005AB20()) {
     case 1:
         func_8013DC68();

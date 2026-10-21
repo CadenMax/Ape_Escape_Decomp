@@ -12,8 +12,10 @@ void ZakoAI_Type4F_Bounce_8013E82C(Zako *z) {
     groundY = Zako_GetGroundY_80056C78(z, 0, 0, 0);
     z->velY += 7;
     Obj_ApplyVelocity_80055510(z);
+
     if (groundY < z->posY) {
         z->posY = groundY;
+
         if (z->unk8F == 2) {
             z->state = 2;
             z->velY = 0;

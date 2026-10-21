@@ -10,6 +10,7 @@ void ZakoAI_Type56_SatelliteStepAnim_8013DD64(Type56Satellite *sat) {
     frame = e->animFrame + 1;
     step = (Type56AnimRange *)(e->anim * sizeof(Type56AnimRange) + (u32)e->anims);
     e->animFrame = frame;
+
     if (step->end < frame) {
         e->animFrame = step->start;
     }

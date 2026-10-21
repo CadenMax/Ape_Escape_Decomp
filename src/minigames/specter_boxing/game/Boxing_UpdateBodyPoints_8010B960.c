@@ -11,6 +11,7 @@ void Boxing_UpdateBodyPoints_8010B960(Boxer *p) {
     p->head[1] = p->head[0];
     p->glove[0][1] = p->glove[0][0];
     p->glove[1][1] = p->glove[1][0];
+
     if (p->id >= 0x14) {
         ApplyMatrixSV(&p->bones[2], &D_8012CE4C_targetBodyPointOffsets[0], &p->head[0]);
         p->glove[0][0].vx = p->glove[0][0].vy = p->glove[0][0].vz = 0;
@@ -42,6 +43,7 @@ void Boxing_UpdateBodyPoints_8010B960(Boxer *p) {
         p->feet[1].vx += p->bones[12].t[0];
         p->feet[1].vz += p->bones[12].t[2];
     }
+
     p->rootPos.vx = p->bones[0].t[0];
     p->rootPos.vy = p->bones[0].t[1];
     p->rootPos.vz = p->bones[0].t[2];

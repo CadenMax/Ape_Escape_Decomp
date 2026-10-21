@@ -17,10 +17,12 @@ extern s32 D_800AF3D0_groundSlopeZ;
 
 s32 Ground_ShapeSlopeQuarter_8004EEB4(s16 shape, Box *size, Pos *pos, s32 *out) {
     *out = 0;
+
     if (pos->x < -size->sizeX || size->sizeX < pos->x ||
         pos->z < -size->sizeZ || size->sizeZ < pos->z) {
         return 0;
     }
+
     switch (shape) {
     case 0x13:
     case 0x14:
@@ -55,5 +57,6 @@ s32 Ground_ShapeSlopeQuarter_8004EEB4(s16 shape, Box *size, Pos *pos, s32 *out) 
         D_800AF3D0_groundSlopeZ = 0;
         break;
     }
+
     return 1;
 }

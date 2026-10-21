@@ -30,11 +30,14 @@ void Player_UpdateHurtEffect_8006C394(void) {
         D_800EC398_playerColourTarget = 0xFFFFFF;
         return;
     }
+
     D_800BAE38_playerEffect.hurtTimer--;
+
     switch (D_800BAE38_playerEffect.hurtKind) {
     case 1:
         i = 0;
         p = &D_800EC2A0_player;
+
         for (; i < 2; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.x = (p->posX + ((D_800AE9D0_rand1 >> 8) & 0x7F)) - 0x40;
@@ -55,10 +58,13 @@ void Player_UpdateHurtEffect_8006C394(void) {
         pos.z = (D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
         Effect_Spawn_80069918(2, &pos);
         id = 0x1C;
+
         if (D_800BAE38_playerEffect.hurtTimer & 1) {
             id = 7;
         }
+
         Effect_Spawn_80069918(id, &pos);
+
         if ((D_800BAE3E_hurtEffectTimer & 3) == 0) {
             Effect_SpawnPuffSmall_8006D5E8(&pos);
         }

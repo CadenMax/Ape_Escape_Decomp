@@ -7,6 +7,7 @@ void GalaxyMonkey_DrawSegmentNumber_8013E978(u8 *x, void *y, s32 num) {
     s32 d;
 
     x += 0x90;
+
     for (i = 7; i >= 0; i--) {
         d = num % 10;
         num = num / 10;

@@ -16,6 +16,7 @@ void ZakoAI_Type6B_EmitPuff_8013F630(Zako *z) {
     dir.vx = dir.vx / 64;
     dir.vy = dir.vy / 64;
     dir.vz = dir.vz / 64;
+
     if (z->anim == 5) {
         ZakoAI_Type6B_SpawnPuff_8013EF5C(a, &dir, z->slot, 0);
     } else {

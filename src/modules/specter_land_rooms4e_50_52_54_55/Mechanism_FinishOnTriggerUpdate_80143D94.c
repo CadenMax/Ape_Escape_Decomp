@@ -21,5 +21,6 @@ s32 Mechanism_FinishOnTriggerUpdate_80143D94(Actor *self) {
             actor->state = 5;
         }
     }
+
     return 0;
 }

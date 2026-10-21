@@ -41,6 +41,7 @@ typedef struct {
             s16 y;
         } h;
     } sxy;
+
     s32 otz;
     SVECTOR v;
 } Scr;
@@ -75,23 +76,28 @@ void Effect_UpdatePuffs_8006D608(void) {
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     scr->seed = D_800AE9D0_rand1;
+
     for (i = 31, e = D_800BAE60_puffs; i >= 0; i--, e++) {
         if (e->life == 0) {
             continue;
         }
+
         c = (u8)(e->life * 2 + 0x10);
         col = (c << 16) | (c << 8) | (c + 8);
         tp = 0x3C;
+
         if (e->type != 1) {
             { s32 d = ((scr->seed = scr->seed * 5 + 1) & 0xF) + (u16)-7; e->x += d; }
             { s32 d = ((scr->seed = scr->seed * 5 + 1) & 0xF) + (u16)-0x1C; e->y += d; }
             { s32 d = ((scr->seed = scr->seed * 5 + 1) & 0xF) + (u16)-7; e->z += d; }
         }
+
         if (e->type == 2) {
             k = e->life * 2 + 4;
         } else {
             k = e->life * 3 + 0x10;
         }
+
         for (j = 2; j >= 0; j--) {
             scr->v.vx = e->x + ((scr->seed = scr->seed * 5 + 1) & 0xF) - 7;
             scr->v.vy = e->y + ((scr->seed = scr->seed * 5 + 1) & 0x1F) - 0x10;
@@ -103,18 +109,23 @@ void Effect_UpdatePuffs_8006D608(void) {
             xy = scr->sxy.w;
             sx = scr->sxy.h.x;
             sy = xy >> 16;
+
             if ((u16)(sx + 0x20) >= 0x1C1) {
                 continue;
             }
+
             if (sy < -0x20) {
                 continue;
             }
+
             if (sy > 0x120) {
                 continue;
             }
+
             if ((u32)(scr->otz - 1) >= 0xFFF) {
                 continue;
             }
+
             w = k * 0x3D80 / 48 / scr->otz;
             h = k * 0x16D2800 / 0x16800 / scr->otz;
             p->tag.len = 9;
@@ -134,7 +145,9 @@ void Effect_UpdatePuffs_8006D608(void) {
             ot[scr->otz].addr = (u32)p;
             p++;
         }
+
         e->life--;
     }
+
     D_800EC410_game.prim = (u8 *)p;
 }

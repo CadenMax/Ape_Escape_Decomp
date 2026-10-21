@@ -48,25 +48,31 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
     u16 t;
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
+
     if (c->watchEntry >= 0) {
         a = D_800EC410_game.mechanisms[c->watchEntry].state;
     }
+
     if (c->watchEntry2 >= 0) {
         b = D_800EC410_game.mechanisms[c->watchEntry2].state;
     }
+
     if (a == 1 || b == 1) {
         if (c->state == 2) {
             c->timer = 0;
         } else {
             c->state = 1;
+
             if (D_801413E8_fanSe < 0) {
                 D_801413E8_fanSe = Sound_PlayLooped_800879B8(1, 0xAD);
             }
         }
     }
+
     pos.vz = 0x1400;
     pos.vx = (RAND0() - 0x80) * 3 - 0x300;
     pos.vy = (RAND0() - 0x80) * 3 - 0xC00;
+
     switch (c->state) {
     case 0:
         spd = 0;
@@ -78,16 +84,19 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
             c->state = 2;
             break;
         }
+
         spd = c->topSpeed * c->timer / c->rampFrames;
         Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
         Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 2:
         spd = c->topSpeed;
+
         if (c->holdFrames < ++c->timer) {
             c->state = 3;
             c->timer = c->rampFrames;
         }
+
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 3:
@@ -99,15 +108,18 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
             D_801413E8_fanSe = -1;
             break;
         }
+
         spd = c->topSpeed * c->timer / c->rampFrames;
         Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     }
+
     c->angle += spd;
     if (c->angle > 360) {
         c->angle -= 360;
     }
+
     rot.vy = 0;
     rot.vx = 0;
     rot.vz = (c->angle << 12) / 360;
@@ -115,6 +127,7 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
     if ((*node->model & 0xF) == 3) {
         RotMatrixZYX(&rot, node->rotOrMtx);
     }
+
     obj->unk1C = spd * c->pushAtTop / c->topSpeed;
     return 0;
 }

@@ -12,5 +12,6 @@ s32 Math_AngleXZ_80046360(s32 dx, s32 dz) {
     } else {
         ret = (dx >> 31) & 0x800;
     }
+
     return ret;
 }

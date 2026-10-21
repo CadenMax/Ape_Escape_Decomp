@@ -36,27 +36,33 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     d = D_800EC2C8_playerPosY - obj->posY;
     if ((d >= 0 ? d : obj->posY - D_800EC2C8_playerPosY) < 0x600) {
         obj->size = 10;
     } else {
         obj->size = 0;
     }
+
     if (SpecterLand_FightOver_8013D280() != 0) {
         Zako_Kill_80051EB8(obj, 0);
         return;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type22_CheckRegroup_8014001C(obj);
+
     switch (obj->state) {
     case 1:
         Zako_TurnToPlayer_8005698C(obj);
+
         if (D_80140D48_type39Spawned != 0) {
             ZakoAI_Type22_JoinOrbit_8013FF58(obj);
         }
         break;
     case 2:
         Zako_TurnToPlayer_8005698C(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (ZakoAI_Type22_NearType39_8013FE5C(obj, 0) != 0) {
                 obj->state = 3;

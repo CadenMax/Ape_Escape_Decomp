@@ -30,6 +30,7 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
                 Mechanism_Signal_8005B8A0(9, i + 1, 3);
                 e->state = 0;
                 e->brokenTimer = 0xB4;
+
                 switch (i) {
                 case 0:
                     for (k = 6; k < 12; k++) {
@@ -47,9 +48,11 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
                     }
                     break;
                 }
+
                 Sound_PlaySE_800878D0(0x6C);
             } else {
                 Mechanism_Signal_8005B8A0(9, i + 1, e->blink & 1);
+
                 for (k = 0; k < 4; k++) {
                     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                     v.vx = e->x + ((D_800AE9D0_rand1 >> 8) - 0x80) * 12;

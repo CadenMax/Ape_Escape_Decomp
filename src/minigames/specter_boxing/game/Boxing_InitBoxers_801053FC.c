@@ -29,11 +29,13 @@ void Boxing_InitBoxers_801053FC(void) {
     p[1].slot = 1;
     p[1].x = 0;
     p[1].y = 0;
+
     if (p[1].id >= 0x14) {
         p[1].z = 0x78;
     } else {
         p[1].z = 0x80;
     }
+
     q = D_80146380_boxers;
     q[1].facing = 0x800;
     d = D_8014B7A0_boxerModelBufs;
@@ -62,6 +64,7 @@ void Boxing_InitBoxers_801053FC(void) {
     r->altHeadIndex = 0;
     Boxing_InitCpuParams_8011311C(r, 0);
     D_80135D2C_downTimer = D_80135D2E_downCount = 0;
+
     if (!(D_80135D08_gameFlags & 0x1000)) {
         v = D_80135D0C_menuPadPort;
         q[0].padPort = v;
@@ -70,5 +73,6 @@ void Boxing_InitBoxers_801053FC(void) {
         v = 1;
         q[0].padPort = 0;
     }
+
     q[1].padPort = v;
 }

@@ -50,5 +50,6 @@ s32 Mechanism_SlideZUpdate_80143068(Anim *self) {
             obj->z = obj->baseZ + (timer * self->offsetZ) / duration;
         }
     }
+
     return 0;
 }

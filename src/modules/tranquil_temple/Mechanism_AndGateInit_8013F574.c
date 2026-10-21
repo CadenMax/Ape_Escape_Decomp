@@ -31,6 +31,7 @@ s32 Mechanism_AndGateInit_8013F574(Entity *g) {
         p = &D_800EC410_game.mechanisms[e->target];
         p->state = 5;
     }
+
     e->unk6 = 0;
     return 0;
 }

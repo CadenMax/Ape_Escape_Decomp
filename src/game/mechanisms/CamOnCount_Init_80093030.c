@@ -33,5 +33,6 @@ s32 CamOnCount_Init_80093030(Unk93030 *e) {
     } else {
         e->state = 2;
     }
+
     return 0;
 }

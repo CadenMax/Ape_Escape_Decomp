@@ -12,8 +12,10 @@ void ZakoAI_Type10_Sparks_8013DBBC(Zako *z) {
     if (((z->flags.w >> 2) & 1) == 0) {
         Effect_SpawnZigzag_80070BD0(&z->posX, 1, 0, 0x64);
     }
+
     r = D_800AE9D0_rand1 * 5 + 1;
     D_800AE9D0_rand1 = r;
+
     if (((r >> 8) & 0xF) == 0) {
         Obj_PlaySE_80055424(z, 0x5B);
     }

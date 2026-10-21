@@ -85,11 +85,13 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     wx = D_80141B38_snowWind.dx.u;
     wz = D_80141B38_snowWind.dz.u;
     sp->cam = D_800EC410_game.cameraEye;
+
     if ((s16)wx != -3 && (s16)wz != -3) {
         fall = SquareRoot0((s16)wx * (s16)wx + (s16)wz * (s16)wz) * 2;
         if (fall < 0xC) {
             fall = 0xC;
         }
+
         a = (s16)wx * 4;
         t = (s16)wx * 4; if (a >= -0x40) { if (a > 0x40) t = 0x40; } else t = -0x40; wx = t;
         b = (s16)wz * 4;
@@ -98,6 +100,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     } else {
         fall = 0xC;
     }
+
     D_80141B38_snowWind.dz.s = -3;
     D_80141B38_snowWind.dx.s = -3;
     sp->seed0 = D_800AE9D0_rand1;
@@ -110,6 +113,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     d = D_80141408_snowFlakes;
     ox = (s16)wx << 3;
     oz = (s16)wz << 3;
+
     for (; i >= 0; i--, d++) {
         if (d->flag == 0) {
             d->flag = 1;
@@ -128,6 +132,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
             sp->seed1 = r1;
             d->speed = (r1 >> 8) & 0xF;
         }
+
         d->x += wx;
         d->y += d->speed + fall;
         d->z += wz;
@@ -137,6 +142,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
             continue;
         }
         }
+
         sp->pos.vx = sp->cam.vx + d->x;
         sp->pos.vy = sp->cam.vy + d->y;
         sp->pos.vz = sp->cam.vz + d->z;
@@ -172,6 +178,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
             }
         }
     }
+
     D_800EC410_game.prim = (u8 *)p;
     D_800AE9D0_rand1 = sp->seed0;
     D_800AE9D2_rand2 = sp->seed1;

@@ -17,7 +17,9 @@ s32 Zako_TakeDamage_800525C0(Zako *z, Hit *hit) {
             z->life = 0;
             return 1;
         }
+
         z->life = life;
     }
+
     return 0;
 }

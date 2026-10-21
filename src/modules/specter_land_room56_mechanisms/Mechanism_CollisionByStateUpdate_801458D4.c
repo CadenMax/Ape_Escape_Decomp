@@ -16,5 +16,6 @@ s32 Mechanism_CollisionByStateUpdate_801458D4(Mechanism *e) {
             obj->flags &= 0x7FFF;
         }
     }
+
     return 0;
 }

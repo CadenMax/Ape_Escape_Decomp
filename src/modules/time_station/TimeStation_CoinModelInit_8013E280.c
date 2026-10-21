@@ -14,5 +14,6 @@ s32 TimeStation_CoinModelInit_8013E280(Mechanism *spawn) {
     if (TimeStation_CoinCount_8013E2DC() >= need) {
         RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[spawn->unkC], spawn->unkE);
     }
+
     return 0;
 }

@@ -21,6 +21,7 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
     s16 newY;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 0:
         signal = &D_800EC410_game.mechanisms[self->watchEntry];
@@ -36,8 +37,10 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
             self->state = 2;
             Sound_PlaySE_800878D0(0x81);
         }
+
         newY = obj->baseY - self->raised;
         obj->y = newY;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY = newY;
         }
@@ -45,5 +48,6 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
     case 2:
         break;
     }
+
     return 0;
 }

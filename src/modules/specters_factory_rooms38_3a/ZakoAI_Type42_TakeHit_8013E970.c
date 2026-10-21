@@ -34,6 +34,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
         Effect_Spawn_80069918(0x108, &pos);
 
         e->status = 0;
+
         if (e->life != 0) {
             e->life--;
             if (e->life != 0 && (e->flags.w & 1)) {
@@ -56,11 +57,14 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
                 e->animFrame = ((Sub88 *)e->animTable)->anim1Start;
                 Zako_SetTypeModel_80052058(e, 0x8D);
             }
+
             Obj_TurnToward_8005687C(e, (s16)(D_800EC2A0_player.posX - e->posX), (s16)(D_800EC2A0_player.posZ - e->posZ), 0, 0x1000);
             return 1;
         }
+
         Obj_PlaySE_80055424(e, 0x60);
         return 1;
     }
+
     return 0;
 }

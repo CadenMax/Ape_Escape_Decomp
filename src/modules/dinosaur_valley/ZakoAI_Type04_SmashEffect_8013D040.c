@@ -21,12 +21,14 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
     Obj_PlaySE_80055424(e, 0x4D);
     Effect_SpawnChunks_80070310(&pos, D_80141064_type04SmashChunks);
     Camera_Shake_80048A20(2);
+
     for (i = 0; i < 0x20; i++) {
         p2.vx = pos.vx + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
         p2.vy = pos.vy + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
         p2.vz = pos.vz + ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
         Effect_Spawn_80069918(6, &p2);
     }
+
     Effect_Spawn_80069918(0x113, &pos);
     Effect_SpawnRings_800702E4(&pos, D_800B1DB0_ringTemplate3, 2, 0, &e->dir.vx);
 }

@@ -111,6 +111,7 @@ loop:
                 Boxing_FadeOutBgm_801121B4(0x32);
             }
         }
+
         // do/while(0) around the frame body: its loop weighting swaps the s5/s6 allocation; needed for the byte match
         do {
             Boxing_BeginFrame_801135E8(1);
@@ -118,6 +119,7 @@ loop:
             Boxing_DrawSprite_80101F00(D_80135D50_hudOt, 8, 0x10, 0x14);
             Boxing_DrawBackdrop_8010CCCC();
             m2 = D_8012F160_ladderKoText;
+
             for (i = 0; i < 6; i++) {
                 n = D_80147770_ladder[i].id;
                 r = &D_80147770_ladder[i];
@@ -145,9 +147,11 @@ loop:
                 Boxing_PrintText_80104BA4(m1);
                 Boxing_PrintText_80104BA4(m2);
                 y2 = y;
+
                 if (sel != i || !(D_80135D00_frameCount & 8)) {
                     Boxing_PrintBoxerName_80104BE4(0x3C, (s16)y + 7, (s16)n);
                 }
+
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }
                 ((Tile *)D_80135D28_primCursor)->len = 3;
                 ((Tile *)D_80135D28_primCursor)->x = 0xC;
@@ -159,6 +163,7 @@ loop:
             }
         } while (0);
     }
+
     // goto rather than a do/while: a real loop's notes reallocate the frame body's registers; needed for the byte match
     if (!(D_80135D8C_padPressed & 0x860)) goto loop;
     DrawSync(0);

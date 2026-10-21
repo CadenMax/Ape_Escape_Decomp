@@ -21,6 +21,7 @@ s32 ZakoAI_Type6C_UpdateBonePoints_8013E134(Zako *z) {
     if (((z->flags.w >> 2) & 1) == 0) {
         Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
         Model_PoseBones_800157A0(z, 3);
+
         for (i = 4; i >= 0; i--) {
             Zako_GetBonePoint_80051640(z, D_8013FC50_bonePoints[i].bone, D_8013FC50_bonePoints[i].vertex, &D_8013FC50_bonePoints[i]);
         }

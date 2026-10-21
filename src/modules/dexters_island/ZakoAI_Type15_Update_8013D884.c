@@ -35,6 +35,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
         z->animFrame = ((Frame *)z->animTable)->start;
         z->flags.w |= 8;
     }
+
     switch (z->state) {
     case 1:
         ZakoAI_Type15_CheckSpikeHit_8013D7FC(z);
@@ -61,6 +62,7 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
     case 4:
         frame = z->animFrame - 2;
         z->animFrame = frame;
+
         if (((Frame *)z->animTable)[z->anim].start >= frame) {
             z->state = 1;
             z->anim = 0;

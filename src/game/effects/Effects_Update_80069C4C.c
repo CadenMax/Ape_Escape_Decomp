@@ -66,19 +66,24 @@ void Effects_Update_80069C4C(void) {
         if (p->type == 0) {
             continue;
         }
+
         run = 1;
         pc = p->pc;
+
         do {
             if (p->wait > 0) {
                 p->wait--;
                 break;
             }
+
             switch (*pc++) {
             default:
                 printf(D_800A5CD0_strEffectIllegalCmd, p->type);
+
                 for (k = -1; k < 5; k++) {
                     printf(D_800A5CF0_strFmtDSpace, pc[k]);
                 }
+
                 printf(D_800A5CF4_strNewline);
                 run = 0;
                 break;
@@ -114,6 +119,7 @@ void Effects_Update_80069C4C(void) {
                 if (p->sp >= 2) {
                     printf(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
+
                 p->ret[p->sp] = pc + 1;
                 p->cnt[p->sp] = *(u8 *)pc;
                 pc++;
@@ -123,6 +129,7 @@ void Effects_Update_80069C4C(void) {
                 if (p->sp >= 2) {
                     printf(D_800A5CF8_strEffectLoopDepth, p->type, pc[-1]);
                 }
+
                 p->ret[p->sp] = pc + 2;
                 p->cnt[p->sp] = *(u8 *)pc;
                 pc++;
@@ -132,6 +139,7 @@ void Effects_Update_80069C4C(void) {
                 if (p->cnt[p->sp] != 0) {
                     p->cnt[p->sp]--;
                 }
+
                 if (p->cnt[p->sp] == 0) {
                     p->sp--;
                 } else {
@@ -340,15 +348,19 @@ void Effects_Update_80069C4C(void) {
                 break;
             }
         } while (run);
+
         p->pc = pc;
+
         if (p->type == 0) {
             continue;
         }
+
         if (p->mode == 0) {
             p->pos.vx += p->vx;
             p->pos.vy += p->vy;
             p->pos.vz += p->vz;
         }
+
         if (p->pos.fade > 0) {
             s32 r;
             s32 g;
@@ -368,5 +380,6 @@ void Effects_Update_80069C4C(void) {
             p->color.b[2] = b;
         }
     }
+
     D_800AE9D0_rand1 = seed;
 }

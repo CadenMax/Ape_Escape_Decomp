@@ -26,6 +26,7 @@ s32 Mechanism_AmbientSEInit_80143A1C(Actor *self) {
          p->state != 0)) {
         self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
     }
+
     if (Save_ProgressByte_8009648C(0xD) == 5) {
         if (Sound_GetStartedBGMSeq_800864F0() < 0) {
             Sound_StartBGM_80087534();
@@ -34,5 +35,6 @@ s32 Mechanism_AmbientSEInit_80143A1C(Actor *self) {
         self->loopSEB7 = Sound_PlayLooped_800879B8(1, 0xB7);
         self->loopSEB8 = Sound_PlayLooped_800879B8(1, 0xB8);
     }
+
     return 0;
 }

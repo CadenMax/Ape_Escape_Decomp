@@ -15,11 +15,14 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
     if (D_800BF730_sound.bgmSeq < 0) {
         return 0;
     }
+
     if (D_800BF730_sound.layered == 0) {
         if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
             return 0;
         }
+
         D_800BF730_sound.layered = 1;
+
         for (i = 0; i < 0x10; i++) {
             temp = Snd_GetChannelProgram_800A31B8(D_800BF730_sound.bgmSeq, i, 0);
             if ((u16) (temp - 0x14) < 0x14) {
@@ -28,10 +31,13 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
                 Snd_FadeChannel_800A26AC(D_800BF730_sound.bgmSeq, i, D_800BF730_sound.layerVol, 0xF);
             }
         }
+
         return 0;
     }
+
     if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
         D_800BF730_sound.layered = 0;
+
         for (i = 0; i < 0x10; i++) {
             temp = Snd_GetChannelProgram_800A31B8(D_800BF730_sound.bgmSeq, i, 0);
             if ((u16) (temp - 0x14) < 0x14) {
@@ -41,5 +47,6 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
             }
         }
     }
+
     return 0;
 }

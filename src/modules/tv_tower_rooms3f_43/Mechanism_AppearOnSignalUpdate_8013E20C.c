@@ -20,16 +20,19 @@ s32 Mechanism_AppearOnSignalUpdate_8013E20C(Arg *g) {
     s32 idx;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
+
     if (g->state == 0) {
         e = D_800EC410_game.mechanisms + g->watchEntry;
         if (e->state != 0) {
             g->state = 1;
             idx = obj->model;
             obj->flags = obj->flags & 0x7FFF;
+
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }
         }
     }
+
     return 0;
 }

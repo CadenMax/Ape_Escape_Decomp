@@ -9,6 +9,7 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
     short active = 1;
     char (*text)[36] = (char (*)[36])D_80141854_pocketMenuItems;
     short *coords = (short *)D_80141854_pocketMenuItems - 2;
+
     for (i = 0; i < 7; i++) {
         if (enabled[i] == active) {
             if (selected == i) {
@@ -18,5 +19,6 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
             }
         }
     }
+
     return 0;
 }

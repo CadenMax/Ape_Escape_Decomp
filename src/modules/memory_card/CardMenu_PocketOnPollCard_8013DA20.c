@@ -19,5 +19,6 @@ s32 CardMenu_PocketOnPollCard_8013DA20(void) {
     case 8:
     case 9: break;
     }
+
     return 0;
 }

@@ -10,5 +10,6 @@ s32 Sound_RoomSwapsBGM_80086FD8(s32 newRoom, s32 oldRoom) {
         (newRoom == 0x9 && oldRoom == 0xA) || (newRoom == 0xA && oldRoom == 0x9)) {
         return 1;
     }
+
     return 0;
 }

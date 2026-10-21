@@ -31,6 +31,7 @@ s32 Monkey_StartJump_80035A9C(void) {
     Monkey_RefreshNodeDest_800355FC();
     Monkey_SolveJump_800364DC();
     Monkey_SpawnFootEffect_80038F20();
+
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         Monkey_QueueVoice_80033764(0xB1, 0);
         Monkey_QueueVoice_80033764(0x11, 0);
@@ -41,5 +42,6 @@ s32 Monkey_StartJump_80035A9C(void) {
         Monkey_QueueVoice_80033764(0x45, (((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end -
                              ((UnkEntry *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].start) + 1);
     }
+
     return 1;
 }

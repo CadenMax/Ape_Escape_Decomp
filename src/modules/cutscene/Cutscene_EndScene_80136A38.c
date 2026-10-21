@@ -36,6 +36,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     RoomGrid *p;
 
     StUnSetRing();
+
     if (D_800EC410_game.cutscene == 6 && arg0 == 0) {
         base = CdPosToInt(&D_8013C1C0_end3StrPos);
         a.minute = 0;
@@ -48,13 +49,18 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
         CdIntToPos(base + CdPosToInt(&b), &b);
         Cutscene_PlayXAUntilButton_801364A8(&a, &b, 1, 0);
     }
+
     Sound_SetCDVolume_80086320(2);
     Cutscene_SetXAChannel_80136ED0(0);
+
     while (CdControl(9, 0, 0) == 0) {
     }
+
     Cutscene_SetXAChannel_80136ED0(0);
+
     while (CdControl(9, 0, 0) == 0) {
     }
+
     Cutscene_FadeOut_80137050(arg0);
     Cutscene_FreeObjects_80139E2C();
     Mem_Sfree_8008C144(D_8013C218_ringBuf);

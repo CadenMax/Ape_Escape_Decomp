@@ -15,6 +15,7 @@ void ZakoAI_Type30_3B_Update_8013FF9C(Zako *z) {
     Zako *parent;
 
     parent = &D_800E6A20_zako[z->parent];
+
     if (!((z->flags.w >> 3) & 1)) {
         z->turnSpeed = 0x44;
         z->shadowSize = 0;
@@ -25,11 +26,14 @@ void ZakoAI_Type30_3B_Update_8013FF9C(Zako *z) {
         z->animFrame = z->animTable[0];
         z->flags.w |= 8;
     }
+
     if (parent->state == 3) {
         Zako_Kill_80051EB8(z, 0);
     }
+
     ZakoAI_Type30_FollowParent_8013FF44(z, parent);
     ZakoAI_Type30_AttachEffect_8013FEF8(z);
+
     switch (z->state) {
     case 1:
         if (parent->state == 4) {

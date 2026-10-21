@@ -12,9 +12,11 @@ void Cutscene_StreamInit_80136000(void *arg0, s32 nSectors) {
     if (count == 0) {
         count = 0x28;
     }
+
     if (D_8013C218_ringBuf == 0) {
         D_8013C218_ringBuf = Mem_Smalloc_8008C17C(count << 11);
     }
+
     StSetRing(D_8013C218_ringBuf, count);
     StSetStream(0, 0, -1, 0, 0);
 }

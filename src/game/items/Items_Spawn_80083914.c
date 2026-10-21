@@ -35,12 +35,14 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
         } else if (e->type != 0) {
             continue;
         }
+
         e->type = type;
         e->age = 0;
         e->obj = 0;
         e->rotY = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F;
         e->state = 0;
         e->timer = 0;
+
         switch (mode) {
         case 0:
         default:
@@ -77,6 +79,7 @@ void Items_Spawn_80083914(u8 type, SVECTOR *pos, s32 mode, s32 slot) {
             e->vy = -0x1F - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F);
             break;
         }
+
         return;
     }
 }

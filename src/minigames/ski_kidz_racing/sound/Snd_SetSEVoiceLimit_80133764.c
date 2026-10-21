@@ -11,12 +11,14 @@ s16 Snd_SetSEVoiceLimit_80133764(s16 limit) {
 
     p = &D_801806C0_sndCtl;
     count = 0;
+
     if (limit < 0x19) {
         for (i = 0; i < 0x18; i++) {
             if (D_8017DB30_sndVoices[i].isSE != 0) {
                 count++;
             }
         }
+
         if ((s32)count > limit) {
             limit = -1;
         } else {
@@ -26,5 +28,6 @@ s16 Snd_SetSEVoiceLimit_80133764(s16 limit) {
     } else {
         limit = -1;
     }
+
     return limit;
 }

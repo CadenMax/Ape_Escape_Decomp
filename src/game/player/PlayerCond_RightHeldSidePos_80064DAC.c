@@ -14,5 +14,6 @@ s32 PlayerCond_RightHeldSidePos_80064DAC(void) {
     if (p->rightMag != 0) {
         ret = p->rightSide > 0xDDB;
     }
+
     return ret;
 }

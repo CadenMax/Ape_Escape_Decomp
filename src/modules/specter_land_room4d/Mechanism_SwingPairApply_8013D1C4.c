@@ -29,21 +29,26 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     if (type != 3) {
         return 0;
     }
+
     rot.vz = 0;
     rot.vx = 0;
     rot.vy = self->unk6;
     RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx);
+
     if ((*D_800B4E24_roomModels[self->unkC].model & 0xF) != type) {
         return 0;
     }
+
     rot.vz = 0;
     rot.vx = 0;
     // "* -1" keeps the sign-extending lh; a plain negation narrows to lhu
     rot.vy = self->unk6 * -1;
     RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkC].rotOrMtx);
+
     if (self->state == 6) {
         return 0;
     }
+
     rot.vy = 0;
     rot.vx = 0;
     rot.vz = -0x1000;
@@ -51,6 +56,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     if (e == 0) {
         return 0;
     }
+
     e->rot = rot;
     x = D_800B4E24_roomModels[self->unkA].posX;
     e->x = x + (D_800B4E24_roomModels[self->unkC].posX - x) / 2;

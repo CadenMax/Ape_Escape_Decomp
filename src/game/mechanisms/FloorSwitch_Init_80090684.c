@@ -25,5 +25,6 @@ s32 FloorSwitch_Init_80090684(Mechanism *e) {
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, e->unkE, val);
     }
+
     return 0;
 }

@@ -25,6 +25,7 @@ s32 Sound_StartBGM_80087534(void) {
     if (p->bgmSeq < 0) {
         return 0;
     }
+
     if (Game_IsPlayMode_800874E4() != 0) {
         if (D_800E3974_cdLoadRoom == 0x46 && Save_ProgressByte_8009648C(8) == 5) {
             Snd_FadeInSeq_800A2F1C(p->bgmSeq, 0x5A, p->bgmVol / 3);
@@ -46,6 +47,7 @@ s32 Sound_StartBGM_80087534(void) {
             Snd_FadeInSeq_800A2F1C(p->bgmSeq, 0x5A, 0x4B);
         }
     }
+
     D_800BF730_sound.startedBgmSeq = D_800BF730_sound.bgmSeq;
     return 0;
 }

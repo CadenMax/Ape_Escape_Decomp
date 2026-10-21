@@ -45,7 +45,9 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
         a->animFrame = ((Entry *)a->animTable)[1].start;
         a->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(a, a->radius);
+
     switch (a->state) {
     case 1:
         if (D_800EC410_game.room != 0x33 || D_800E78A2_zakoGenTrigger == 1) {
@@ -67,13 +69,17 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             s32 t = a->posY + 0x100;
             d = (D_800EC2C8_playerPosY - t) >> 3;
         }
+
         if (ABS(d) > 0x32) {
             d = (d > 0) ? 0x32 : -0x32;
         }
+
         a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
+
         if (Zako_PopHitResult_8005830C(a, 0) != 6) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
+
             if (a->animFrame == ((Entry *)a->animTable)[a->anim].start) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 if ((D_800AE9D0_rand1 >> 8) & 1) {
@@ -82,10 +88,12 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
                     Obj_PlaySE_80055424(a, 0x71);
                 }
             }
+
             if (Obj_Countdown_800558AC(a, -1) != 0) {
                 break;
             }
         }
+
         a->state = 3;
         break;
     case 3:
@@ -98,11 +106,14 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             a->animFrame = ((Entry *)a->animTable)[1].start;
             break;
         }
+
         Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x12);
         a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
+
         if (ABS(d) > 0x14) {
             d = (d > 0) ? 0x14 : -0x14;
         }
+
         a->velY = d + ((rsin(a->orbitAngle) * 30) >> 12);
         Obj_ApplyVelocity_80055510(a);
         break;

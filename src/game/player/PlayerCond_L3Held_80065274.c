@@ -19,5 +19,6 @@ int PlayerCond_L3Held_80065274(void)
     if (scratch->state == 0) {
         result = result < (scratch->flags & 0x200);
     }
+
     return result;
 }

@@ -50,6 +50,7 @@ s32 SpecterLand_Room53Boss_CameraHook_8013D57C(Actor *cam) {
     if (p[0].vy > obj->posY - 0x280) {
         p[0].vy = obj->posY - 0x280;
     }
+
     p[0].vz = obj->posZ;
 
     Camera_EaseAt_80047578(cam, 0x10, 0x10, 0x10);

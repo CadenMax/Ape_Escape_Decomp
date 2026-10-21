@@ -21,5 +21,6 @@ s32 Mechanism_RideCueSE_80141CD4(Arg0 *self) {
     if (e->unk32 == self->cueAt) {
         Sound_PlaySE_800878D0(0x78);
     }
+
     return 0;
 }

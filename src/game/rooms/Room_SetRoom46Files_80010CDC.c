@@ -11,5 +11,6 @@ s32 Room_SetRoom46Files_80010CDC(s32 which) {
     } else {
         D_800A84C0_room46FilesPtr = D_800A7D00_room46FilesAlt;
     }
+
     return 0;
 }

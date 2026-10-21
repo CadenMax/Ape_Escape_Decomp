@@ -26,6 +26,7 @@ void Snd_CtlModulation_8009ED28(u8 seq) {
     p = D_800F5B80_sndSeqs;
     p += seq;
     i = 0;
+
     if (p->sePlaying != 0) {
         do {
             q = &D_800E08B0_sndVoices[i];
@@ -38,11 +39,14 @@ void Snd_CtlModulation_8009ED28(u8 seq) {
                     q->vibDepth = depth;
                 }
             }
+
             i++;
         } while (i < 0x18);
+
         p->pos += 5;
     } else {
         D_800B4EA0_sndChannel->modulation = ((UnkAnim *)(p->pos + D_800E1914_sndSeqData))->value;
+
         do {
             q2 = &D_800E08B0_sndVoices[i];
             if (q2->midiCh == (p->status & 0xF) && q2->bank == p->bank &&
@@ -51,8 +55,10 @@ void Snd_CtlModulation_8009ED28(u8 seq) {
                 q2->vibOn = q2->active;
                 q2->vibDepth = depth2;
             }
+
             i++;
         } while (i < 0x18);
+
         p->pos += 3;
     }
 }

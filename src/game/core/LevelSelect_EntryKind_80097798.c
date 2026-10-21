@@ -22,17 +22,21 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
         D_800B397C_trainingReturnRoom = room;
         return 2;
     }
+
     if ((Save_StageStatus_80096660(Room_Stage_80010CC0(room)) == 2) && (padRepeat == 0x800)) {
         return 3;
     }
+
     if (Training_Pending_8009789C(room) != 0) {
         return 2;
     }
+
     level = D_800B38B0_briefingStageByKind[Room_Kind_80010CA4(room)];
     if (level == Room_Stage_80010CC0(room)) {
         if (Save_EraBriefed_800965F4(room) == 0) {
             return 0;
         }
     }
+
     return 1;
 }

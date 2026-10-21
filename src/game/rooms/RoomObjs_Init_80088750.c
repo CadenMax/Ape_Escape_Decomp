@@ -53,6 +53,7 @@ s32 RoomObjs_Init_80088750(void) {
     D_800B3448_pushBlockSeTimer = 0;
     b = (u8 *)&D_800EC410_game;
     o8 = 0x8000;
+
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         Hi *g = (Hi *)(b + o8);
         if (g->roomObjs[i].flags & 0x8000) {
@@ -62,16 +63,19 @@ s32 RoomObjs_Init_80088750(void) {
         } else {
             res = RoomObj_AreaMask_80088ACC(&g->roomObjs[i]);
         }
+
         g->roomObjs[i].areaMask = res;
         // do/while(0): stops the constant 3 being hoisted into a saved register for the loop; needed for the byte match
         // (goto next = continue; a plain continue would bind to the do/while)
         do { if ((g->roomObjs[i].flags & 0xF) == 3) goto next; } while (0);
+
         if (g->roomObjs[i].model >= 0) {
             { s32 b = (s32)D_800B4E24_roomModels; n = (RoomModel *)(g->roomObjs[i].model * 32 + b); }
             n->posX = g->roomObjs[i].x;
             n->posY = g->roomObjs[i].y;
             n->posZ = g->roomObjs[i].z;
         }
+
         k = g->roomObjs[i].kind;
         if (k >= 3 && k < 7) {
             r = g->roomObjs[i].unk1C;
@@ -79,6 +83,7 @@ s32 RoomObjs_Init_80088750(void) {
             g->roomObjs[i].phase = c;
             d = r * 2;
             g->roomObjs[i].unk1C = d;
+
             if (k == 5) {
                 g->roomObjs[i].unk32 = c / 5;
                 g->roomObjs[i].unk34 = d / 5;
@@ -90,6 +95,7 @@ s32 RoomObjs_Init_80088750(void) {
             }
         } else if (k == 8 || k == 12 || k == 14) {
             g->roomObjs[i].unk32 = g->roomObjs[i].phase;
+
             if (k == 12) {
                 { Thing *t = g->roomObjs;
                 v.vx = 0;
@@ -106,7 +112,9 @@ s32 RoomObjs_Init_80088750(void) {
             g->roomObjs[i].unk2E *= 2;
             g->roomObjs[i].unk36 = 0;
         }
+
     next:;
     }
+
     return 0;
 }

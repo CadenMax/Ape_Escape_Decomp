@@ -13,9 +13,11 @@ void ZakoAI_Type6A_DamageEffects_8013F184(Zako *z) {
     if (z->state == 0xD) {
         return;
     }
+
     if ((D_800EC410_game.frame & 1) == 0) {
         return;
     }
+
     life = z->life;
     if (life < 5U) {
         ZakoAI_Type6A_DamageSmoke_8013EF18(z);

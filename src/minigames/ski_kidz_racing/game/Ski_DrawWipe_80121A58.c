@@ -51,6 +51,7 @@ void Ski_DrawWipe_80121A58(s32 ot, Prim *p, s16 step) {
             p++;
             x += 0x38;
         } while (x < 0x15C);
+
         y += 0x38;
     } while (y < 0x11C);
 }

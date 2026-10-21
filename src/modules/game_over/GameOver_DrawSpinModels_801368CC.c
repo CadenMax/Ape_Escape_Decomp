@@ -56,6 +56,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
         D_80136F00_models.animFrame = D_80136F00_models.anims[(s16)D_80136F00_models.loopAnim].start;
         D_80136F00_models.anim = D_80136F00_models.loopAnim;
     }
+
     Model_PoseBones_800157A0(&D_80136F00_models, 1);
     Model_ProjectVerts_80016A80(&D_80136F00_models);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models);

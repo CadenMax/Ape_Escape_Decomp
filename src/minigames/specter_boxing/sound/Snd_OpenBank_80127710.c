@@ -20,6 +20,7 @@ s16 Snd_OpenBank_80127710(u32 src, SndBankHdr *hdr, u32 spuAddr) {
 
     if (!(src & 3) && !((u32)hdr & 3) && spuAddr <= 0x80000 && !(spuAddr & 0xF)) {
         sampleSize = hdr->sampleSize;
+
         if (hdr->magic == 0x64685353) {
             if (p->dmaBusy != 0) {
                 if (++p->dmaQueued <= 0x20) {
@@ -45,6 +46,7 @@ s16 Snd_OpenBank_80127710(u32 src, SndBankHdr *hdr, u32 spuAddr) {
                     break;
                 }
             }
+
             ret = i & 0xFF;
         } else {
             ret = -1;

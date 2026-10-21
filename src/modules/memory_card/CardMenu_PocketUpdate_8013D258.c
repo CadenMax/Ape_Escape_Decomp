@@ -39,6 +39,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         return 1;
     case 29:
         CardMenu_PocketDrawTransferScreen_8013E2B0();
+
         if (CardMenu_PocketTransferInput_8013E32C()) {
             return 1;
         }
@@ -49,22 +50,27 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
+
         if (r == 0) {
             break;
         }
+
         if (r == 2) {
             CardMenu_PocketSetState_8013CD3C(0x1D, 1);
             break;
         }
+
         CardMenu_PocketSetState_8013CD3C(0x20, 0);
         break;
     case 49:
         func_8014019C();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
+
         if (!CardMenu_ConfirmPressed_8013A418()) {
             break;
         }
+
         Sound_PlaySE_800878D0(3);
         CardMenu_PocketSetState_8013CD3C(0x1D, 1);
         break;
@@ -77,6 +83,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
             for (i = 1; i < 6; i++) {
                 D_8013F614_counts[i] = D_8013F644_countStart[i] + D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
             }
+
             for (i = 7; i < 12; i++) {
                 D_8013F614_counts[i] = D_8013F644_countStart[i] - D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
             }
@@ -94,14 +101,18 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         } else {
             func_8014019C();
         }
+
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
+
         if (D_800E3944_cardOp != 11) {
             break;
         }
+
         if (!CardMenu_ConfirmPressed_8013A418()) {
             break;
         }
+
         Sound_PlaySE_800878D0(3);
         return 1;
     case 21:
@@ -122,9 +133,11 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         func_8014019C();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
+
         if (!CardMenu_ConfirmPressed_8013A418()) {
             break;
         }
+
         Sound_PlaySE_800878D0(3);
         return 1;
     case 24:
@@ -132,12 +145,15 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
+
         if (r == 0) {
             break;
         }
+
         if (r == 2) {
             return 1;
         }
+
         CardMenu_PocketSetState_8013CD3C(0x19, 0);
         return 0;
     case 26:
@@ -147,15 +163,19 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
+
         if (r == 0) {
             break;
         }
+
         if (D_8013F2C0_downloadConfirmed != 0) {
             break;
         }
+
         if (r == 2) {
             return 1;
         }
+
         D_8013F2C0_downloadConfirmed = 1;
         break;
     case 25:
@@ -164,5 +184,6 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         CardMenu_DrawBackground_80139A80();
         return 0;
     }
+
     return 0;
 }

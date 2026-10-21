@@ -28,12 +28,15 @@ u8 Banana_GameArmDirDistance_80105FE8(Obj *o, s32 i, s32 dir) {
     while (cur != target) {
         cur += dir;
         n++;
+
         if (dir < 0) {
             if (cur <= 0) cur = 8;
         } else {
             if (cur >= 9) cur = 1;
         }
+
         if (n >= 8) break;
     }
+
     return n;
 }

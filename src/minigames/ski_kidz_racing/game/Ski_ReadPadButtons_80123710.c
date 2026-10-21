@@ -16,5 +16,6 @@ s32 Ski_ReadPadButtons_80123710(s32 idx) {
     if (D_801404F8_padState[idx] != 2) {
         return 0;
     }
+
     return ~((D_80179BD0_padBufs[idx].buttonsHi << 8) | D_80179BD0_padBufs[idx].buttonsLo);
 }

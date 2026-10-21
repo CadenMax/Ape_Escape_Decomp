@@ -24,25 +24,30 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
 
     x0 = x;
     t = D_801403A4_curOt + 0x10F8;
+
     for (;;) {
         c = *str++;
         if (c == 0) {
             return;
         }
+
         if (c < 0x20) {
             if (c == 0xA) {
                 x = x0;
                 y += 8;
             }
+
             if (c >= 0x10) {
                 clut = D_80140366_textClut + c - 0x10;
             }
         } else {
             if (c != 0x20) {
                 c -= 0x20;
+
                 if (D_801403D8_textGlyphCount >= 0x80) {
                     return;
                 }
+
                 g = &D_80140D30_textGlyphs[D_801403D0_bufIdx][D_801403D8_textGlyphCount++];
                 g->u0 = (c & 0xF) << 3;
                 g->clut = clut;
@@ -51,6 +56,7 @@ void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
                 g->v0 = (c & 0x70) >> 1;
                 AddPrim(t, g);
             }
+
             x += 8;
         }
     }

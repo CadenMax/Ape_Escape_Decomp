@@ -37,6 +37,7 @@ s32 Mechanism_CountEventUpdate_8013D08C(Arg8013D08C *g) {
             Mechanism_Trigger_8008FD10(g->target1, g);
             Mechanism_Trigger_8008FD10(g->target2, g);
             g->state = 2;
+
             if (D_800EC410_game.gameMode != 0x13) {
                 if (g->eventCam > 0) {
                     EventCam_Start_8004D3BC(g->eventCam - 1);
@@ -48,5 +49,6 @@ s32 Mechanism_CountEventUpdate_8013D08C(Arg8013D08C *g) {
     case 2:
         break;
     }
+
     return 0;
 }

@@ -38,19 +38,25 @@ void *func_80111DC0(s32 size) {
         next = cur->next;
         blk = (Block *)((u8 *)cur + cur->size);
         limit = (u8 *)next;
+
         if (next == 0) {
             limit = D_80135E10_heapEnd;
         }
+
         if (!(limit - (u8 *)blk < size)) {
             blk->next = next;
             blk->size = size;
+
             if (cur != blk) {
                 cur->next = blk;
             }
+
             return (u8 *)blk + 8;
         }
+
         cur = next;
     } while (next != 0);
+
     return 0;
 }
 
@@ -69,13 +75,16 @@ search:
         if (cur->size == 0) {
             HEAP_PANIC();
         }
+
         cur->size = 0;
         goto merge;
     }
+
     cur = cur->next;
     if (cur == 0) {
         HEAP_PANIC();
     }
+
     goto search;
 merge:
     cur = D_80135E0C_heapHead;
@@ -84,10 +93,12 @@ scan:
     if (next == 0) {
         return;
     }
+
     if (next->size == 0) {
         cur->next = next->next;
     } else {
         cur = next;
     }
+
     goto scan;
 }

@@ -21,12 +21,14 @@ void Cutscene_DrawSavedVramRects_8013BC18(void) {
     prim = D_800EC410_game.prim;
     r = D_8013C810_vramStripRect;
     r.y = D_800EC410_game.db[D_800EC410_game.bufIdx].draw.ofs[1];
+
     for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
         r.x = i << 6;
         SetDrawMove(prim, &r, D_8013C820_savedVramRects[i].x, D_8013C820_savedVramRects[i].y);
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
         prim += 0x18;
     }
+
     SetDrawStp(prim, 1);
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
     D_800EC410_game.prim = prim + 0xC;

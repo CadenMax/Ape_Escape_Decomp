@@ -46,26 +46,36 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
 
     if (bank == 1) {
         handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80100000, 0x1010);
+
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
+
         D_800BF730_sound.bank[0] = handle;
+
         if (handle >= 0) {
             Snd_SetBankSEVolume_800A2720(handle, D_800BF730_sound.seVol);
         }
+
         return 0;
     }
+
     if (bank == 3) {
         handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80146000, 0x41810);
+
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
+
         Snd_SetReverbType_800A2110(4);
         Snd_SetReverbDepth_800A21D4(10, 10);
         D_800BF730_sound.bank[2] = handle;
+
         if (handle >= 0) {
             Snd_SetBankSEVolume_800A2720(handle, D_800BF730_sound.seVol);
         }
+
         return 0;
     }
+
     if (bank == 2) {
         Sound_StopAllSE_800A350C(1);
         VSync(0);
@@ -82,22 +92,31 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         ov->stageBankSamples += (s32)ov;
         D_800EC410_game.bgmSeq = ov->bgmSeq;
         handle = Snd_OpenBank_800A1B3C(ov->bgmBankSamples, ov->bgmBankHdr, 0x41810);
+
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
+
         D_800BF732_soundBgmBank.handle = handle;
+
         if (((Overlay *)D_800EC410_game.soundFile)->unk4 != 0) {
             handle = Snd_OpenBank_800A1B3C(((Overlay *)D_800EC410_game.soundFile)->stageBankSamples, ((Overlay *)D_800EC410_game.soundFile)->stageBankHdr, 0x69010);
+
             while (Snd_IsDmaBusy_800A1D88() != 0) {
             }
+
             D_800BF734_soundStageBank.handle = handle;
         }
+
         if (D_800BF730_sound.bank[2] >= 0) {
             Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[2], D_800BF730_sound.seVol);
         }
+
         Sound_OpenBGM_80087460();
+
         if (D_800E3974_cdLoadRoom != 0x35 && D_800E3974_cdLoadRoom != 0x18 && D_800E3974_cdLoadRoom != 0x48 && D_800E3974_cdLoadRoom != 0x57 && D_800E3974_cdLoadRoom != 0x4E) {
             Sound_StartBGM_80087534();
         }
     }
+
     return 0;
 }

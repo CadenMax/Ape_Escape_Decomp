@@ -38,8 +38,10 @@ void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 atta
         em->shape = 0;
         return;
     }
+
     obj = Collision_AllocShape_80072280();
     em->shape = obj;
+
     if (obj != 0) {
         obj->x = em->x;
         em->shape->y = em->y;

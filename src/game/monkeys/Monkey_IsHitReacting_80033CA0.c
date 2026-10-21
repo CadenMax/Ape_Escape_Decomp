@@ -12,5 +12,6 @@ int Monkey_IsHitReacting_80033CA0(void)
         state == 0x25 || state == 6) {
         result = 1;
     }
+
     return result;
 }

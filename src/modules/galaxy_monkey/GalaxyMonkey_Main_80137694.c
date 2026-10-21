@@ -67,21 +67,26 @@ void GalaxyMonkey_Main_80137694(void) {
     D_800EC060_roomGrid.fogStart = 0x1000;
     VSync(0);
     Load_StartList_80011194(D_8013F024_loadList);
+
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     SetGeomScreen(0x148);
     GalaxyMonkey_InitAssets_80138634();
     D_800EC410_game.frame = 0;
     Sound_StopSEResetVolume_80086248();
+
     while ((choice = GalaxyMonkey_TitleMenu_80136F70()) >= 0) {
         if (choice == 1) {
             GalaxyMonkey_HowTo_8013DBB4();
             continue;
         }
+
         GalaxyMonkey_JoinScreen_80136744();
         GalaxyMonkey_Play_80138C70();
+
         switch (D_8013F420_playState.mode) {
         case 2:
             D_8013F420_playState.hiNormal = D_8013F420_playState.hiScore;
@@ -91,6 +96,7 @@ void GalaxyMonkey_Main_80137694(void) {
             break;
         }
     }
+
     DrawSync(0);
     rect = D_8013EC18_clearRect;
     VSync(0);

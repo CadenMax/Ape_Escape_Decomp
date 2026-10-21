@@ -37,8 +37,10 @@ void MonkeyAct_LookHold_8003F328(void) {
             mode = 0;
             break;
         }
+
         if (Monkey_DetectTarget_800405E4(mode) != 0) {
             D_800B4DC8_curMonkey->alerted = 1;
+
             if (Monkey_InRoom29_35_43_800339AC() != 0) {
                 Monkey_QueueVoice_80033764(Monkey_AlertVoice_800356E0(), 0);
                 Monkey_DecideAlert_80037570();
@@ -62,6 +64,7 @@ void MonkeyAct_LookHold_8003F328(void) {
             D_800B4DC8_curMonkey->action = 0x3C;
             break;
         }
+
         Monkey_RestartAnim_800331D0();
     } else if (Monkey_ActionRunning_80033A5C() != 0) {
         Monkey_StartEdgeAction_80036CF0();

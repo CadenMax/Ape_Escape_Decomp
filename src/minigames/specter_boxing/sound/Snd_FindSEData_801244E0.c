@@ -24,6 +24,7 @@ s32 Snd_FindSEData_801244E0(u8 id, u8 prog, u8 key) {
     if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_8016ED00_sndBanks[id].used == 1 && t[0] >= prog) {
         u32 sh = 1;
         u32 hf;
+
         if (t[prog + 1] != 0xFFFF && t[t[prog + 1] >> sh] >= key) {
             D_8016F3D8_sndProgramTable = (u8 *)h + off;
             D_8016F3E0_sndVelocityTable = (u8 *)h + h->velOff;
@@ -32,6 +33,7 @@ s32 Snd_FindSEData_801244E0(u8 id, u8 prog, u8 key) {
             goto end; // skips the shared ret = 0; an early return or if/else reallocates registers; needed for the byte match
         }
     }
+
     ret = 0;
 end:
     return ret;

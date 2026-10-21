@@ -9,9 +9,11 @@ s32 Player_IsUnderwater_8006BA58(void) {
     s32 ret;
 
     ret = 0;
+
     if (D_800BAE3B_playerInWater != 0) {
         ret = D_800EC2A0_player.posY - 0x100;
         ret = D_800EC2A0_player.waterY < ret;
     }
+
     return ret;
 }

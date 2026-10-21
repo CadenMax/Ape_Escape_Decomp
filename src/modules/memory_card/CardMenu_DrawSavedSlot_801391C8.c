@@ -51,17 +51,21 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
 
     held = D_800E53E0_pad.held;
     D_8013AF86_infoPage = 0;
+
     if (held & 4) {
         D_8013AF86_infoPage = 1;
+
         if (D_800E53E0_pad.changed & held & 4) {
             Sound_PlaySE_800878D0(4);
         }
     } else if (held & 8) {
         D_8013AF86_infoPage = 2;
+
         if (D_800E53E0_pad.changed & held & 8) {
             Sound_PlaySE_800878D0(4);
         }
     }
+
     CardMenu_DrawSlotInfo_80138DD8(1, D_800E3940_card.slot);
     CardMenu_DrawSlotCursor_80139588(0x38, 0x48);
     P->len = 9;
@@ -90,6 +94,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
         setaddr24(D_800EC410_game.prim, t);
     }
+
     D_800EC410_game.prim += sizeof(PolyFT4);
     return 0;
 }

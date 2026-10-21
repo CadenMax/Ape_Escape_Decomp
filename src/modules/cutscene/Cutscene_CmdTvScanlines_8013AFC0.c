@@ -39,11 +39,13 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
     addp(ot, p);
     p += 0x18;
     c = 0x104 - D_800EC410_game.frame % 300;
+
     for (i = 1; i < 0x100; i += 2) {
         d = c - i;
         if (d < 0) {
             d = -d;
         }
+
         if (d < 26) {
             *(u32 *)(p + 4) = 0x202020;
             *(u32 *)(p + 0xC) = 0x101010;
@@ -51,6 +53,7 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
             *(u32 *)(p + 4) = 0x101010;
             *(u32 *)(p + 0xC) = 0x202020;
         }
+
         p[3] = 4;
         p[7] = 0x52;
         *(s16 *)(p + 8) = 0;
@@ -64,19 +67,23 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
         addp(ot, p);
         p += 0x30;
     }
+
     D_800EC410_game.prim = p;
     t = D_8013C7F0_jitterTimer;
     D_8013C7F0_jitterTimer = t - 1;
+
     if (t >= 11) {
         lim = 0;
         amp = 4;
     } else {
         lim = 10;
         amp = 4;
+
         if (t <= 0) {
             D_8013C7F0_jitterTimer = (u16)(rnd() % 200) + 20;
         }
     }
+
     y = (D_800EC410_game.bufIdx != 0) << 8;
     for (j = 0; j < 0x100; j += 2, y += 2) {
         if ((u16)(rnd() % 100) <= lim) {
@@ -97,6 +104,7 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
                 addp(ot, p);
                 p += 0x18;
             }
+
             if (off > 0) {
                 r.x = 0;
                 r.y = (yoff + 0xFF);
@@ -115,5 +123,6 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
             }
         }
     }
+
     D_800EC410_game.prim = p;
 }

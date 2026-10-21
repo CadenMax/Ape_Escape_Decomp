@@ -6,10 +6,13 @@ s32 RoomObj_QuadrantBit_80088A94(s16 x, s16 z) {
         if (z < 0) {
             return 1;
         }
+
         return 0x1000;
     }
+
     if (z < 0) {
         return 0x10;
     }
+
     return 0x100;
 }

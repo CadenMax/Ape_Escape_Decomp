@@ -15,6 +15,7 @@ void ZakoAI_Type6A_ChooseAttack_8013E99C(Zako *z) {
         ZakoAI_Type6A_StartSwing_8013E804(z);
         return;
     }
+
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0x800) == 0) {
         z->state = 5;
         z->anim = 6;

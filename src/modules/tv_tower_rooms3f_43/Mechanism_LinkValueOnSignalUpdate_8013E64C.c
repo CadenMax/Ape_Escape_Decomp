@@ -47,6 +47,7 @@ int Mechanism_LinkValueOnSignalUpdate_8013E64C(Task *task)
     Object *object;
     Link *link;
     engine = (Engine *)(base + 0x8000);
+
     if (task->state == 0) {
         entry = &engine->entries[task->entry];
         if (entry->state != 0) {
@@ -60,5 +61,6 @@ int Mechanism_LinkValueOnSignalUpdate_8013E64C(Task *task)
             }
         }
     }
+
     return 0;
 }

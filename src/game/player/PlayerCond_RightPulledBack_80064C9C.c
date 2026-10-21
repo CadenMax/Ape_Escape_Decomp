@@ -13,8 +13,10 @@ s32 PlayerCond_RightPulledBack_80064C9C(void) {
     s32 ret;
 
     ret = 0;
+
     if ((s16) SCRATCH->rightFwd < -0xB50) {
         ret = (SCRATCH->rightMag < 0x6F) ^ 1;
     }
+
     return ret;
 }

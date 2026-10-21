@@ -13,16 +13,20 @@ void Game_VSyncCallback_8005CF54(void) {
     u32 clock;
 
     Gfx_VSyncFlip_8005DE24();
+
     if (StageClock_Tick_8005DDD0() != 0) {
         clock = D_800EC410_game.stageClock + 1;
         D_800EC410_game.stageClock = clock;
+
         if (clock > 0x493DF) {
             D_800EC410_game.stageClock = 0x493DF;
         }
     }
+
     if (D_800A8B38_demoPlaying == 0) {
         Pad_ReadSticks_8001300C();
     }
+
     Snd_Tick_8009BB70();
     Sound_ClearFrameSE_80088650();
 }

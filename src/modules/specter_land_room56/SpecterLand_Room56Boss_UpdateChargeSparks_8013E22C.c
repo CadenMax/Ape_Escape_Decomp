@@ -49,10 +49,12 @@ void SpecterLand_Room56Boss_UpdateChargeSparks_8013E22C(void) {
             }
         }
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 31; i >= 0; i--) {
         p = &D_80144FD8_chargeSparks[i];
         if (p->life != 0 && p->delay == 0) {
@@ -60,9 +62,11 @@ void SpecterLand_Room56Boss_UpdateChargeSparks_8013E22C(void) {
             gte_rtps();
             gte_stsxy(sxy0);
             gte_stszotz(&otz);
+
             if ((u32)(otz - 1) >= 0xFFF) {
                 break;
             }
+
             v.vx = p->x - p->vx * 2;
             v.vy = p->y - p->vy * 2;
             v.vz = p->z - p->vz * 2;
@@ -83,5 +87,6 @@ void SpecterLand_Room56Boss_UpdateChargeSparks_8013E22C(void) {
             prim++;
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
 }

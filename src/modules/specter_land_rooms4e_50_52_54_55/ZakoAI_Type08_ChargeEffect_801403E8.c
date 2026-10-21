@@ -29,6 +29,7 @@ void ZakoAI_Type08_ChargeEffect_801403E8(Zako *z) {
             ZakoAI_Type08_MuzzlePos_80140380(z, &muzzle, 0x72);
             ZakoAI_Type08_SpawnBolt_80140274(&muzzle, &vel);
         }
+
         if (z->countdown >= 0x4B) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
@@ -39,9 +40,11 @@ void ZakoAI_Type08_ChargeEffect_801403E8(Zako *z) {
         u8 d;
 
         d = 0x40 - c;
+
         if (c == 0x40) {
             Obj_PlaySE_80055424(z, 0x8E);
         }
+
         Effect_DrawTexturedSphere_8006E614(&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
         z->countdown = z->countdown * 3 / 4;
     }

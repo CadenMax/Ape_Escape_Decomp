@@ -36,9 +36,11 @@ int Mechanism_CountGrowInit_80140224(Task *task)
     object->unk32 = x;
     object->unk34 = y;
     object->unk36 = z;
+
     if (task->watchEntry >= 0) {
         entry = &D_800EC410_game.mechanisms[task->watchEntry];
         entry->unk6 = task->threshold;
     }
+
     return 0;
 }

@@ -18,6 +18,7 @@ void ZakoAI_Type09_MouthPuff_8013D7AC(Zako *o, SVECTOR *pos) {
     } else {
         n = 30;
     }
+
     if (D_800EC410_game.frame % n < 5) {
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         t = pos->vx + ((o->dir.vx * 75) >> 11) - 10;

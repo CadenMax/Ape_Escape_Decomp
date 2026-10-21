@@ -20,5 +20,6 @@ s32 Monkey_CollisionOff_80033088(void) {
         Target_Remove_8007CE24(sp->rootTrans);
         ret = 1;
     }
+
     return ret;
 }

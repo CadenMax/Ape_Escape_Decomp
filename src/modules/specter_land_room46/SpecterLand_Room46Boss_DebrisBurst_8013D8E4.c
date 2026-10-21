@@ -22,6 +22,7 @@ void SpecterLand_Room46Boss_DebrisBurst_8013D8E4(Pos *pos) {
     x = pos->x;
     y = pos->y;
     z = pos->z;
+
     for (i = 0x4F; i >= 0; i--) {
         p = &D_80142368_debris[i];
         p->life = ((RND() >> 8) & 0x1F) + 0x28;

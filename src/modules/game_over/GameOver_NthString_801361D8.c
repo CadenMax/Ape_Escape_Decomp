@@ -7,14 +7,17 @@ u8 *GameOver_NthString_801361D8(u8 *strs, s32 n) {
 
     p = strs;
     count = 0;
+
     if (n > 0) {
         do {
             if (*p == 0) {
                 count += 1;
             }
+
             var_v0 = count < n;
             p += 1;
         } while (var_v0 != 0);
     }
+
     return p;
 }

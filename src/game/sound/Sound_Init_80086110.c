@@ -35,14 +35,18 @@ s32 Sound_Init_80086110(void) {
     Sound_ClearFrameSE_80088650();
 
     p = (s32 *)0x80154000;
+
     for (i = 0x3FFF; i >= 0; i--) {
         *p = 0;
         p++;
     }
+
     Snd_QueueSpuWrite_800A1910((void *)0x80154000, 0x6FFFF, 0x10000);
+
     while (Snd_GetDmaBusy_800A1B04() != 0) {
         ;
     }
+
     Snd_SetSEVoiceLimit_800A206C(0xC);
     Snd_SetReverbType_800A2110(4);
     Snd_SetReverbDepth_800A21D4(0xA, 0xA);

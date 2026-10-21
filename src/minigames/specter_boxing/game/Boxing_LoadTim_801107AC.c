@@ -36,16 +36,19 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     if (*p++ != 0x10) {
         return 1;
     }
+
     flags = *p++;
     if (flags & 8) {
         s16 w;
         s16 h;
 
         q = p;
+
         if (cx < 0) {
             cx = ((u16 *)p)[2];
             cy = ((u16 *)p)[3];
         }
+
         w = ((u16 *)p)[4];
         h = ((u16 *)p)[5];
         r.x = cx;
@@ -63,10 +66,12 @@ s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     } else {
         D_80135D60_timClutX = D_80135D62_timClutY = D_80135D5E_timClutW = D_80135D56_timClutH = D_80135D58_timClut = -1;
     }
+
     if (ix < 0) {
         ix = ((u16 *)p)[2];
         iy = ((u16 *)p)[3];
     }
+
     iw = ((u16 *)p)[4];
     ih = ((u16 *)p)[5];
     r.x = ix;

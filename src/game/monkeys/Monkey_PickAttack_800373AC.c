@@ -20,5 +20,6 @@ s32 Monkey_PickAttack_800373AC(void) {
             return idx;
         }
     }
+
     return 0x64;
 }

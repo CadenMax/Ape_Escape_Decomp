@@ -12,6 +12,7 @@ void Save_ClearCoins_80084990(void) {
     Struct80084990 *p;
 
     p = Save_GetCoinTable_800963C8();
+
     for (i = 0; i < 0x80; i++) {
         p[i].room = 0xFF;
         p[i].unk1 = 0;

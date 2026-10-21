@@ -35,6 +35,7 @@ s32 Mechanism_TriggerCamUpdate_80141C38(Actor *p) {
     if (idx < 0) {
         return 0;
     }
+
     st = p->state;
     if (st != 1) {
         if (st < 2) {
@@ -54,10 +55,12 @@ s32 Mechanism_TriggerCamUpdate_80141C38(Actor *p) {
     } else {
         tmr = p->timer + 1;
         p->timer = tmr;
+
         if (tmr >= 0x59) {
             Sound_StopSE_80088144(0x7C, p->loopSE);
             p->state = 2;
         }
     }
+
     return 0;
 }

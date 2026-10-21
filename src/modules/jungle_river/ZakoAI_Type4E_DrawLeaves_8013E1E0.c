@@ -69,6 +69,7 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
     prim = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sp->base = D_800E7980_viewMatrix;
+
     for (i = 0, p = D_80142860_type4ELeaves; i < 64; i++, p++) {
         p->tick++;
         p->x += p->vx;
@@ -78,10 +79,12 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
         if (p->vy >= 0xC && p->vy < 0x10) {
             p->vy = 0xC;
         }
+
         if (p->y > p->limit) {
             p->active = 0;
             continue;
         }
+
         p->rot.vx = (p->rot.vx + p->drx) & 0xFFF;
         p->rot.vy = (p->rot.vy + p->dry) & 0xFFF;
         p->rot.vz = (p->rot.vz + p->drz) & 0xFFF;
@@ -96,20 +99,25 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
         gte_rtpt();
         gte_stsxy3c(&sp->sxy[0]);
         gte_stszotz(&sp->otz);
+
         if ((u32)(sp->otz - 1) >= 0xFFF) {
             continue;
         }
+
         xy = sp->sxy[0];
         if ((u32)((s16)xy + 0x20) >= 0x1C1) {
             continue;
         }
+
         sy = xy >> 16;
         if (sy < -0x20) {
             continue;
         }
+
         if (sy > 0x120) {
             continue;
         }
+
         gte_ldv0(&D_801426F0_leafQuadVert3);
         gte_rtps();
         gte_stsxy(&sp->sxy[3]);
@@ -127,5 +135,6 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
         ot[sp->otz].addr = (u32)prim;
         prim++;
     }
+
     D_800EC410_game.prim = (u8 *)prim;
 }

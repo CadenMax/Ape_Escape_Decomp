@@ -13,6 +13,7 @@ extern void __builtin_delete(void);
 void Banana_CaptionDestroy_80106610(Obj *obj, s32 flags) {
     obj->vtable = D_80100198_captionVtable;
     obj->data = 0;
+
     if (flags & 1) {
         __builtin_delete();
     }

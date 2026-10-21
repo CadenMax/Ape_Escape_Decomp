@@ -9,6 +9,7 @@ typedef struct {
 void LibPad_clrInfo_80113EE4(P *p) {
     s32 i;
     u8 *q;
+
     if (p->state) {
         p->state = 0;
         p->step = 0;
@@ -24,6 +25,7 @@ void LibPad_clrInfo_80113EE4(P *p) {
         p->actInfo = 0;
         p->combInfo = 0;
         q = p->actAlign;
+
         for (i = 0; i < 6; i++) {
             *q++ = 0xFF;
         }

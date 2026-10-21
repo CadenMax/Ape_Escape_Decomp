@@ -8,9 +8,11 @@ void Cutscene_DrawString_8013ADB0(s32 str, s32 color) {
 
     while (1) {
         str = Text_NextGlyph_8008DE48(str, &glyph);
+
         if (glyph == 0) {
             break;
         }
+
         Text_DrawGlyph_8008DAB0(glyph, color, 0);
     }
 }

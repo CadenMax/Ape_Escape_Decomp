@@ -20,5 +20,6 @@ s32 PlayerCond_NetFlickForward_8006518C(void) {
             ret = (D_800EC392_heldGadget == 1);
         }
     }
+
     return ret;
 }

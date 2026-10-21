@@ -48,6 +48,7 @@ s32 Mechanism_CountRiseUpdate_8008F61C(Arg8F61C *entry) {
         e = &D_800EC410_game.mechanisms[idx0];
         sum = e->unk16;
     }
+
     idx1 = entry->entry2;
     if (idx1 >= 0) {
         e = &D_800EC410_game.mechanisms[idx1];
@@ -59,6 +60,7 @@ s32 Mechanism_CountRiseUpdate_8008F61C(Arg8F61C *entry) {
         if (idx2 >= 0) {
             D_800B4E24_roomModels[idx2].areaMask = 0;
         }
+
         entry->state = 0;
     } else if (sum <= 0) {
         if (entry->state == 5) {
@@ -67,12 +69,14 @@ s32 Mechanism_CountRiseUpdate_8008F61C(Arg8F61C *entry) {
                 Sound_PlaySEAt_80087AF8(sfx, obj);
             }
         }
+
         entry->state = 3;
     } else {
         idx3 = obj->model;
         if (idx3 >= 0) {
             D_800B4E24_roomModels[idx3].areaMask = 0xFFFF;
         }
+
         entry->state = 5;
     }
 
@@ -91,8 +95,10 @@ s32 Mechanism_CountRiseUpdate_8008F61C(Arg8F61C *entry) {
 
     idx4 = obj->model;
     obj->y = obj->baseY - sum;
+
     if (idx4 >= 0) {
         D_800B4E24_roomModels[idx4].posY = obj->baseY - sum;
     }
+
     return 0;
 }

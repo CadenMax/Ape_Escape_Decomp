@@ -92,6 +92,7 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
     n = m->vertCount;
     gte_ldv0(v);
+
     while (n != 0) {
         gte_rtps_b();
         v++;
@@ -102,6 +103,7 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
         gte_stsxy(out);
         *z = 0;
     }
+
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
 }
 
@@ -125,6 +127,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     gte_ldv0(v);
     gte_rtps();
     v++;
+
     while (n != 0) {
         out++;
         z++;
@@ -134,6 +137,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
         gte_rtps_zst(z, bias);
         v++;
     }
+
     Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
 }
 
@@ -160,15 +164,18 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
         body = MDL(0x1C);
         break;
     }
+
     switch (mode) {
     default:
         if (D_80135D08_gameFlags & 0x20) {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
+
             if ((D_80135D08_gameFlags & 0x10C0) != 0x10C0) {
                 drawz(MDL(0x18), &D_801360E0_camMatrix, D_80135D90_curOt, -0x20);
             }
+
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
             draw0(MDL(0x10), &D_80147450_camMatrix2, D_80135D94_curOt2);
@@ -176,6 +183,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
+
             if (D_80135D08_gameFlags & 0x2000) {
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
@@ -183,6 +191,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 break;
             }
         }
+
         AddPrim(D_80135D50_hudOt, D_8012C46C_clearTiles[D_80135D98_bufIdx]);
         break;
     case 1:
@@ -211,9 +220,11 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             s16 i;
 
             p = D_80146380_boxers[0].bones[1];
+
             for (i = 0; i < 9; i++) {
                 (&p.m[0][0])[i] -= (&D_80146380_boxers[0].bones[0].m[0][0])[i] >> 1;
             }
+
             MatrixNormal(&p, &p);
             m = D_801360E0_camMatrix;
             MulMatrix(&m, &p);
@@ -223,11 +234,13 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             m.t[2] += D_801360E0_camMatrix.t[2];
             drawz(MDL(0x28), &m, D_80135D90_curOt, -8);
         }
+
         Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, D_80135D90_curOt + 0xFFC);
         drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
         drawz(MDL(0x14), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
     }
+
     if (D_80135D08_gameFlags & 0x20) {
         if (D_80135D08_gameFlags & 0x800) {
             if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
@@ -235,10 +248,12 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             }
         } else if ((D_80135D08_gameFlags & 0xD20) == 0x20 && D_80135D2C_downTimer > 0) {
             Boxing_DrawSpriteList_80101D1C(D_8012C514_downSpriteLists[0]);
+
             if ((((s16)D_80135D08_gameFlags << 8) & D_80135D0A_playerFlags & 0xC000) && (D_80135D00_frameCount & 0x18)) {
                 Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_80135D50_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
             }
         }
+
         if ((D_80135D08_gameFlags & 0x520) == 0x20) {
             a = D_80135D2E_downCount;
             if ((s16)a != 0) {

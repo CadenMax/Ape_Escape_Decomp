@@ -41,13 +41,16 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
             z->kbMode = z->kbForce;
         } else {
             z->kbIndex = shape->flags;
+
             if ((shape->flags & 0x3F00) == 0x200) {
                 z->kbMode = 4;
             } else {
                 z->kbMode = 5;
             }
         }
+
         speed = 0x23;
+
         if (z->kbMode == 4) {
             entry = &D_800AF410_knockbackTable[z->kbIndex];
             speed = (s8) entry->speed;
@@ -57,10 +60,12 @@ void Zako_ApplyKnockback_8005242C(Zako *z, Struct5242CB *shape) {
         }
         break;
     }
+
     if ((s8)z->weight == 10) {
         speed = 0;
     } else {
         speed = (speed * (10 - D_800E78AF_zakoWeight - (s8)z->weight)) / 10;
     }
+
     Zako_StartKnockback_800522C8(z, &shape->dir, speed, var_a3);
 }

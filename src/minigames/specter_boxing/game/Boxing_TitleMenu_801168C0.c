@@ -20,6 +20,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
                 if (x >= -0x10) {
                     return x;
                 }
+
                 if ((x & 0xFFFFF000) == 0xFFFFF000) {
                     D_80135D04_options ^= 1 << x;
                     Boxing_ApplySoundMode_8011218C();
@@ -27,6 +28,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
                     arg = x & 0xFF;
                     D_80135E34_menuCursor = (x >> 8) & 0xFF;
                 }
+
                 D_80135E36_menuTimer = 0;
                 return arg;
             }
@@ -35,13 +37,16 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
         if (D_80135D00_frameCount & 0x10) {
             Boxing_PrintText_80104BA4(&D_8012F094_pressStartText);
         }
+
         if (D_80135D8C_padPressed & 0x860) {
             arg = 1;
             D_80135E36_menuTimer = 0;
             D_80135E34_menuCursor = 0;
             Boxing_PlaySE_80112038(3);
         }
+
         Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x38, 8, 0xA0, 0x1A);
     }
+
     return arg;
 }

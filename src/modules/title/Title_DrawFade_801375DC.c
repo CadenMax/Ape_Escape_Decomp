@@ -43,7 +43,9 @@ s32 Title_DrawFade_801375DC(void) {
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
+
     prim += 0x10;
+
     if (D_80137838_fadeState == 0 || D_80137838_fadeState == 3) {
         ((Mode *)prim)->len = 1;
         ((Mode *)prim)->code = 0xE1000220;
@@ -51,12 +53,14 @@ s32 Title_DrawFade_801375DC(void) {
         ((Mode *)prim)->len = 1;
         ((Mode *)prim)->code = 0xE1000240;
     }
+
     {
         Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
+
     prim += 8;
     D_800EC410_game.prim = prim;
     return 0;

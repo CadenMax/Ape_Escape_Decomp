@@ -41,6 +41,7 @@ s32 DemoRoom_Main_80136000(void) {
     u8 *zako;
 
     VSync(4);
+
     switch (D_800EC410_game.cutscene) {
     case 0:
         D_800EC410_game.room = 0x63;
@@ -63,32 +64,39 @@ s32 DemoRoom_Main_80136000(void) {
         list = D_80136300_room67LoadList;
         break;
     }
+
     buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
     list[3].dest = (s32)buf;
     D_800A8B30_demoInput = buf;
     i = 0;
     m = D_800E55C0_monkeys;
+
     while (i < 8) {
         Mem_ZeroWords_80032728(m, 0x94);
         i++;
         m++;
     }
+
     Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
     i = 0;
     zako = D_800E6A20_zako;
+
     while (i < 0x10) {
         Mem_ZeroWords_80032728(zako, 0x39);
         i++;
         zako += 0xE4;
     }
+
     Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
     Mem_ZeroWords_80032728(&D_800E6980_camZoneBox, 4);
     Mem_ZeroWords_80032728(&D_800F51E0_gadgets, 0x2A);
     Load_StartList_80011194(list);
+
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     Game_InGame_8005BF90();
     D_800EC410_game.gameMode = 3;
     return 0;

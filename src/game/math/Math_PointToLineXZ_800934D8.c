@@ -78,10 +78,12 @@ s32 HazardSphere_Update_800936D0(Trig *t) {
     if (t->radius < d) {
         return 0;
     }
+
     v.vx = c->posX - t->x;
     v.vy = c->posY - t->y;
     v.vz = c->posZ - t->z;
     VectorNormalSS(&v, &v);
+
     switch (t->unk10) {
     case 1:
         k = 0x301;
@@ -93,6 +95,7 @@ s32 HazardSphere_Update_800936D0(Trig *t) {
         k = 0x201;
         break;
     }
+
     e = Collision_AllocShape_80072280();
     if (e != 0) {
         e->unk18 = v;
@@ -104,6 +107,7 @@ s32 HazardSphere_Update_800936D0(Trig *t) {
         e->flags = 0x202;
         Collision_Set_80071EA4(6, e, 0);
     }
+
     return 0;
 }
 

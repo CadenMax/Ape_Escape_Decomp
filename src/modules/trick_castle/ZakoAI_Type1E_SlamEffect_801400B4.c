@@ -30,11 +30,13 @@ void ZakoAI_Type1E_SlamEffect_801400B4(Zako *z, s32 withRings) {
     Obj_PlaySE_80055424(z, 0x79);
     Zako_ShakeCamera_800553EC(z, 2);
     Effect_GroundImpact_8006B5D0(attach->x, attach->y, attach->z);
+
     if (withRings != 0) {
         Effect_SpawnRings_800702E4(&pos, &D_801449F0_slamRings[0], 1, 0, 0);
         Effect_SpawnRings_800702E4(&pos, &D_801449F0_slamRings[0x54], 1, 0, 0);
         Effect_SpawnRings_800702E4(&pos, &D_801449F0_slamRings[0xA8], 1, 0, 0);
     }
+
     D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
     if ((D_800AE9D0_rand1 >> 8) & 1) {
         Items_Drop_80083B78(1, &pos, 3, 0);

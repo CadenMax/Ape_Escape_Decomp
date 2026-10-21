@@ -21,5 +21,6 @@ s32 Mechanism_EventSeqInit_801432F0(Actor *self) {
     } else {
         self->state = 0;
     }
+
     return 0;
 }

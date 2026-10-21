@@ -19,6 +19,7 @@ void Player_UpdateEyes_80067B50(void) {
     u32 temp;
 
     eye = -1;
+
     if (Cutscene_IsActive_8009B880() == 1) {
         eye = 0;
     } else if (D_800EC388_playerCookies <= 0) {

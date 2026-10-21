@@ -25,6 +25,7 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
     s32 i;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->list[0] == 0) {
         self->state = 0;
         self->counter = 0;
@@ -34,7 +35,9 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
         if (tmp >= 0) {
             D_800B4E24_roomModels[tmp].areaMask = 0;
         }
+
         obj->flags |= 0x8000;
+
         for (i = 1; i < 4; i++) {
             tmp = self->list[i];
             if (tmp >= 0) {
@@ -42,11 +45,13 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
                 link->flags = (link->flags & 0xFFF0) | 1;
             }
         }
+
         tmp = self->targetEntry;
         if (tmp >= 0) {
             e = &D_800EC410_game.mechanisms[tmp];
             e->unkA = 0;
         }
     }
+
     return 0;
 }

@@ -26,13 +26,16 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
         if (e->unk6 == 0x40) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 > e->unk12) {
             e->unk6 = e->unk12;
+
             if (e->type == 1) {
                 e->state = 0;
             } else {
                 e->state = 1;
             }
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
@@ -43,6 +46,7 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
     case 0:
         if (Mechanism_ActorInBox_8008EC38(obj, 2, &e->unkE) == 0) {
             e->state = 2;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
@@ -53,8 +57,10 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
         if (e->unk6 == (e->unk12 / 32 - 2) * 32) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 < 0) {
             e->unk6 = 0;
+
             if (e->type == 1) {
                 e->state = 3;
             } else {
@@ -68,5 +74,6 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
     case 4:
         break;
     }
+
     return 0;
 }

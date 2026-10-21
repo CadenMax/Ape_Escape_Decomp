@@ -19,5 +19,6 @@ s32 Sound_PlayedThisFrame_80088680(s16 sound) {
             }
         }
     }
+
     return 0;
 }

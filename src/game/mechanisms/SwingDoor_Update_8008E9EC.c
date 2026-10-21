@@ -27,8 +27,10 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
         if (e->unk6 == 0xC0) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 > 0x400) {
             SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 2);
+
             if (e->type == 1) {
                 e->state = 0;
             } else {
@@ -48,13 +50,16 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
         if (e->unk6 == 0x340) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 < 0) {
             SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 5);
+
             if (e->type == 1) {
                 e->state = 3;
             } else {
                 e->state = 4;
             }
+
             e->unk6 = 0;
             obj->flags &= 0x7FFF;
         }
@@ -63,5 +68,6 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
     case 4:
         break;
     }
+
     return 0;
 }

@@ -25,6 +25,7 @@ int Mechanism_LinkValueOnSignalInit_8013E59C(Task *task)
     Mechanism *entry = &D_800EC410_game.mechanisms[task->entry];
     RoomObj *object;
     Link *link;
+
     if (entry->state != 0) {
         task->state = 1;
         object = &D_800EC410_game.roomObjs[task->object];
@@ -37,6 +38,7 @@ int Mechanism_LinkValueOnSignalInit_8013E59C(Task *task)
     } else {
         task->state = 0;
     }
+
     task->counter = 0;
     return 0;
 }

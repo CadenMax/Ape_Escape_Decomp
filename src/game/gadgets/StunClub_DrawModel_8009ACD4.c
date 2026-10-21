@@ -38,9 +38,11 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s16 stretch) {
     clubMtx.t[2] = -8;
     Model_ProjectRigid_800161E0(p, (UnkE9D20 *)mtx, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
+
     if (poseMat != 0) {
         CompMatrix(poseMat, &clubMtx, &D_800F51E4);
     }
+
     CompMatrix(mtx, &clubMtx, &clubMtx);
     p += 9;
     Model_ProjectRigid_800161E0(p, (UnkE9D20 *)&clubMtx, D_800E7DC0_projVerts);
@@ -49,5 +51,6 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s16 stretch) {
     if (glow > 0x10) {
         glow = 0x20 - glow;
     }
+
     Effect_DrawGlowLine_8002022C(&D_800E7DC0_projVerts[0x10], &D_800E7DC0_projVerts[0x12], glow + 0x18, 0xFF8080);
 }

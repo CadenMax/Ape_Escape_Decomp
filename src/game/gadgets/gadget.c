@@ -250,9 +250,11 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
             if (D_800F51E0_gadgets.u.propeller.playing & 1) {
                 Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.u.propeller.voiceA);
             }
+
             if (D_800F51E0_gadgets.u.propeller.playing & 2) {
                 Sound_StopSE_80088144(0x1E, D_800F51E0_gadgets.u.propeller.voiceB);
             }
+
             D_800F51E0_gadgets.u.propeller.playing = 0;
         }
         break;
@@ -267,6 +269,7 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
             Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
             D_800F51E0_gadgets.u.radar.voiceSearch = -1;
         }
+
         if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
             Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
             D_800F51E0_gadgets.u.radar.voiceSignal = -1;
@@ -277,6 +280,7 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
             Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
             D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
         }
+
         if (D_800F51E0_gadgets.u.dashHoop.voiceDash != -1) {
             Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceDash);
             D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
@@ -338,6 +342,7 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
             if (D_800F5150_slingLockOns[i].ring > 0) {
                 D_800F5150_slingLockOns[i].ring--;
             }
+
             RotTransPers((void *)D_800F5150_slingLockOns[i].target, &sxy, &depth, &depth);
             Slingshot_DrawLockOnRing_80085ED8(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].ring);
         }
@@ -389,9 +394,11 @@ void MagicPunch_Update_8007A574(void) {
     st = pa->u.magicPunch.state;
     if (st == 2) {
         pa->u.magicPunch.reachTarget = 0x400;
+
         if (D_800E555A_padRightState == 0) {
             pa->u.magicPunch.state = 0;
         }
+
         if (D_800EC2FE_playerState == 0x82) {
             Player_SetState_80064268(1);
         }
@@ -413,6 +420,7 @@ void MagicPunch_Update_8007A574(void) {
                 if (st != 0) {
                     pa->u.magicPunch.state = 0;
                     pa->u.magicPunch.reachTarget = (D_800E53E0_pad.rightMag << 3) + 0x400;
+
                     if (D_800E53E0_pad.state.s.right != 0) {
                         D_800EC2A0_player.animFrame--;
                     }
@@ -444,6 +452,7 @@ void MagicPunch_Update_8007A574(void) {
 
     pb = &D_800F51E0_gadgets;
     snd = 0;
+
     if (pb->u.magicPunch.fistShape != 0) {
         if ((((CollisionShape *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
@@ -451,6 +460,7 @@ void MagicPunch_Update_8007A574(void) {
             pb->u.magicPunch.state = 2;
             Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
+
         pb->u.magicPunch.fistShape = 0;
     }
 
@@ -462,6 +472,7 @@ void MagicPunch_Update_8007A574(void) {
             pc->u.magicPunch.state = 2;
             Pad_Vibrate_8001418C(1, 0xC8, 4);
         }
+
         pc->u.magicPunch.armShape = 0;
     }
 
@@ -490,9 +501,11 @@ void MagicPunch_Update_8007A574(void) {
         Gadget_SetShown_8007CD6C(0);
         return;
     }
+
     Gadget_SetShown_8007CD6C(1);
 
     mm = &sc->m;
+
     if ((D_800EC310_playerStateFlags & 0xF0) == 0x80) {
         Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
@@ -510,9 +523,11 @@ void MagicPunch_Update_8007A574(void) {
             o->dir = D_800EC2A0_player.dir;
             o->x = p->u.magicPunch.fist.vx;
             y = p->u.magicPunch.fist.vy;
+
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
+
             o->y = y;
             t = p->u.magicPunch.fist.vz;
             o->z = t;
@@ -528,9 +543,11 @@ void MagicPunch_Update_8007A574(void) {
             o->dir = D_800EC2A0_player.dir;
             o->x = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
             y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
+
             if (D_800EC2A0_player.state == 0x81) {
                 y -= 0x40;
             }
+
             o->y = y;
             o->z = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
             o->radius = 0x96;
@@ -560,6 +577,7 @@ void StunClub_InitSpin_8007AA7C(void) {
         p->u.stunClub.stretchSpeed = var_v1;
         var_v1 = -0x80;
     }
+
     p->u.stunClub.stretch = 0;
     p->u.stunClub.accel = var_v1;
 }
@@ -586,10 +604,12 @@ void Slingshot_Fire_8007AAF8(void) {
     Player *p;
 
     mode = SHOT_NORMAL;
+
     switch (D_800F51E0_gadgets.slingAmmoType) {
     case 1:
         if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
             mode = SHOT_FLASH;
+
             if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoFlash--;
             }
@@ -598,6 +618,7 @@ void Slingshot_Fire_8007AAF8(void) {
     case 2:
         if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
             mode = SHOT_GUIDED;
+
             if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
                 D_800F51E0_gadgets.slingAmmoGuided--;
             }
@@ -675,6 +696,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             D_800F51E0_gadgets.slingAmmoType = 0;
             D_800F51E0_gadgets.u.slingshot.pouchSet = 0;
         }
+
         if (D_800E69C2_camLookMode == 1) {
             Camera_StartSlingshotAim_8004B4D8();
         }
@@ -685,6 +707,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Camera_AimAtRCCar_8004AA44();
             Sound_PlaySE_800878D0(0x2E);
         }
+
         if (D_800E69D6_camSlingshotAim == 1) {
             Camera_EndSlingshotAim_8004B530();
         }
@@ -726,18 +749,24 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         if (b != -1 && a != 9) {
             Sound_PlaySE_800878D0(0x24);
         }
+
         if (D_800EC2A0_player.state >= 0x80) {
             Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
         }
+
         Player_SwapStateForGadget_80067A7C();
+
         if (Pause_GetState_8007F634() == 0) {
             Player_GadgetSwitchGlow_8006CE40();
         }
+
         if (a == 7) {
             RCCar_ResetSignal_8006D004();
         }
+
         return 1;
     }
+
     return 0;
 }
 
@@ -815,6 +844,7 @@ s32 Gadget_PresetForRoom_8007B024(s32 heldGadget) {
         D_800F51E0_gadgets.buttons[3] = 1;
         break;
     }
+
     return ret;
 }
 
@@ -822,6 +852,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
     s32 r;
 
     r = D_800EC392_heldGadget;
+
     switch (D_800EC410_game.transitionReq.b) {
     case 0:
     case 7:
@@ -847,6 +878,7 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
             D_800F51E0_gadgets.buttons[0] = -1;
             D_800F51E0_gadgets.buttons[1] = -1;
             D_800F51E0_gadgets.buttons[2] = -1;
+
             if (D_800EC410_game.room == 19) {
                 D_800F51E0_gadgets.buttons[3] = -1;
                 r = 9;
@@ -909,16 +941,20 @@ void Player_SetMode_8007B3D4(s32 mode) {
     if (mode == 0xB || mode == 0xE) {
         D_800EC410_game.inputLock = 0xB;
         D_800F4E70_hudPanels.flags &= ~0x10;
+
         if (mode == 0xB) {
             D_800EC410_game.freezeFlags = 0xE;
         }
+
         D_800EC2A0_player.moveX = 0;
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveZ = 0;
+
         if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.u.dashHoop.dashing != 0) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
             D_800F51E0_gadgets.u.dashHoop.charge = 0;
         }
+
         return;
     }
 
@@ -941,9 +977,11 @@ void Player_SetMode_8007B3D4(s32 mode) {
 
             D_800EC410_game.playerMode = 1;
             Camera_CallVehicleHook_8004B5B0(0, 0);
+
             if (D_800EC410_game.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
             }
+
             Gadget_Switch_8007ACC4(9, c4->heldGadget);
             Player_GroundImpact_8006BFE4();
             break;
@@ -997,12 +1035,15 @@ void Player_SetMode_8007B3D4(s32 mode) {
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
             c9->state = 0x80;
             c9->animFrame = 0;
+
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
             }
+
             if (D_800E6990_cameraCtl.lookMode == 1) {
                 D_800E6990_cameraCtl.lookMode = 0;
             }
+
             Player_SetIdleAnim_80032AFC(D_800B4E30_idleAnim->file);
             break;
         case 9:
@@ -1071,6 +1112,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         if (D_800E69D6_camSlingshotAim == 1) {
             Camera_EndSlingshotAim_8004B530();
         }
+
         Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
         break;
     case 3:
@@ -1100,6 +1142,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         case 0:
         default:
             D_800EC410_game.freezeFlags = 0;
+
             if (D_800EC410_game.stage == 0x20) {
                 Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
                 D_800EC410_game.playerMode = mode;
@@ -1247,6 +1290,7 @@ void Capture_Draw_8007BD98(void) {
             ScaleMatrixL(D_800F5170_captureModel.boneMats, &sc);
             RotMatrixY(k * 2, D_800F5170_captureModel.boneMats);
         }
+
         Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60_captureAnims[D_800F5170_captureModel.animId]);
         Model_BuildBoneMats_80015524(&D_800F5170_captureModel, 1);
         Model_ProjectVerts_80016A80(&D_800F5170_captureModel);
@@ -1276,6 +1320,7 @@ void Capture_Draw_8007BD98(void) {
             SetTransMatrix(&D_800E9D20_boneMats[j[i].bone]);
             RotTransPers(&j[i].point, &D_800E7DC0_projVerts[j[i].vert * 2], &flag, &flag);
         }
+
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
     }
 }
@@ -1409,18 +1454,21 @@ void WaterNet_ShotUpdate_8007C72C(void) {
     Model_ProjectRigid_800161E0(D_800EC1F0_waterNetShotModel, &mtx, D_800E7DC0_projVerts);
 
     col = 0xFF;
+
     if (timer - 10 > 0) {
         col = 0xFF - ((timer - 10) * 51);
         if (col < 0) {
             col = 0;
         }
     }
+
     col <<= 4;
     Light_SetMode_80015D78(2, col, col, col);
 
     if (timer < 0x10 || (timer & 1)) {
         Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0_waterNetShotModel);
     }
+
     Light_SetMode_80015D78(3, 0, 0, 0);
 
     if (timer < 0x10) {
@@ -1489,12 +1537,15 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if (D_800EC2A0_player.cookies <= 0) {
         return 0;
     }
+
     if (D_800EC410_game.playerMode == 5) {
         return 0;
     }
+
     if (D_800EC410_game.playerMode == 6) {
         return 0;
     }
+
     if (D_800EC410_game.inputLock == 0xB) {
         return 0;
     }
@@ -1503,12 +1554,15 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     if ((u32) (state - 0xE) < 2U) {
         return 0;
     }
+
     if ((u32) (state - 0x2F) < 2U) {
         return 0;
     }
+
     if ((u32) (state - 0x42) < 2U) {
         return 0;
     }
+
     return ((u32) (state - 0x1B) < 7U) ^ 1;
 }
 
@@ -1532,9 +1586,11 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     m2 = m1;
     scale.vx = 0x1000;
     scale.vz = stretch;
+
     if (temp > 0x1000) {
         temp = 0x1000;
     }
+
     scale.vx = temp;
     ScaleMatrix(&m1, &scale);
 
@@ -1544,6 +1600,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     SetRotMatrix(&m1);
     SetTransMatrix(&m1);
     RotTrans(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
+
     if (setFist != 0) {
         D_800F51E0_gadgets.u.magicPunch.fist.vx = m2.t[0];
         D_800F51E0_gadgets.u.magicPunch.fist.vy = m2.t[1];

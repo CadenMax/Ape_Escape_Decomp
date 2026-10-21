@@ -42,6 +42,7 @@ s32 Ground_TestShape_8004F8A4(s32 shape, Struct8004F8A4 *obj, Vec3_8004F8A4 *pos
     work.rot[2] = obj->sizeZ;
     work.out[0] = obj->y;
     ret = ((s32 (*)(s16, u16 *, s32 *, s32 *)) D_800AF260_groundShapes[shape])(shape, work.rot, work.pos, work.out);
+
     if ((u32) (shape - 0x40) < 4U) {
         out->y = obj->y - work.out[1];
         out->height = work.out[0] - work.out[1];
@@ -49,5 +50,6 @@ s32 Ground_TestShape_8004F8A4(s32 shape, Struct8004F8A4 *obj, Vec3_8004F8A4 *pos
         out->y = obj->y;
         out->height = work.out[0];
     }
+
     return ret;
 }

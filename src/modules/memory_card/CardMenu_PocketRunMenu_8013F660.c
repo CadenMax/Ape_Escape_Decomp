@@ -61,9 +61,11 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
+
         if (CardMenu_UpdateFade_8013A64C() < 0) {
             break;
         }
+
         temp = CardMenu_PocketMenuUpdate_8013F838();
         if (temp != 0) {
             screen = temp;
@@ -72,6 +74,7 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
             D_8013AF8E_fadeState = 2;
             D_8013AF8E_fadeState = 2;
         }
+
         DrawSync(0);
         VSync(0);
         idx = D_800EC410_game.bufIdx;
@@ -80,11 +83,14 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
+
     if (screen < 0) {
         return -1;
     }
+
     D_8013F2B0_pocketScreen = screen;
     return 0;
 }

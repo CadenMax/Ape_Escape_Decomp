@@ -71,5 +71,6 @@ void ZakoAI_Type07_BurstDebris_8013D16C(Zako *obj) {
         p->life = 0x3C;
         p->owner = obj->slot;
     }
+
     Zako_AddFrameHook_800575A8(ZakoAI_Type07_UpdateDebris_8013D488);
 }

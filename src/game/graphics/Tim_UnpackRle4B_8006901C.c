@@ -14,6 +14,7 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
 
     i = 0;
     dst = Mem_Smalloc_8008C17C(size);
+
     while ((i >> 1) < size) {
         c = *src;
         hi = c >> 4;
@@ -23,6 +24,7 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
             for (j = 0; j < (u32)(*src + 2); j++) {
                 p = dst + (i >> 1);
                 c = *p;
+
                 if (i & 1) {
                     c &= 0xF0;
                     c |= hi;
@@ -30,12 +32,15 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
                     c &= 0xF;
                     c |= lo << 4;
                 }
+
                 *p = c;
                 i++;
             }
+
             src++;
         } else {
             p = dst + (i >> 1);
+
             if (i & 1) {
                 c = *p;
                 i += 2;
@@ -51,8 +56,10 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
                 *p = c;
                 i += 2;
             }
+
             src++;
         }
     }
+
     return dst;
 }

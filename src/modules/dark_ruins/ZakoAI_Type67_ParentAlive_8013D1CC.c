@@ -13,5 +13,6 @@ s32 ZakoAI_Type67_ParentAlive_8013D1CC(Unk8013D1CC *z) {
     if (z->type == 0x68) {
         return ZakoAI_Type67_FindTwin_8013D130(z, 0x67, 1);
     }
+
     return 0;
 }

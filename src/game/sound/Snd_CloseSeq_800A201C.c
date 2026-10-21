@@ -16,5 +16,6 @@ s16 Snd_CloseSeq_800A201C(s16 seq) {
         p->seActive = 0;
         ret = 0;
     }
+
     return ret;
 }

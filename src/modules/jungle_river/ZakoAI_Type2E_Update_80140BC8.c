@@ -47,7 +47,9 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         if (obj->pathIdx == 2) {
@@ -56,16 +58,20 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         }
     case 2:
         Zako_FollowPath_800585F0(obj, 0x3C, 0, 1);
+
         if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].end) {
             obj->anim = 1;
             obj->animFrame = ((Entry *)obj->animTable)[1].start;
         }
+
         if (obj->pathIdx == 0) {
             obj->state = 3;
             break;
         }
+
         Obj_ApplyVelocity_80055510(obj);
         Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY - 0x190, obj->posZ, 0xA01, 0x200);
+
         if (!((obj->flags.w >> 2) & 1)) {
             ZakoAI_Type2E_SpawnTrail_80140A70(obj);
         }
@@ -78,9 +84,11 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         b = a;
         Effect_SpawnChunks_80070310(&b, D_801426F8_type2EChunks);
         b.vy -= 0x80;
+
         for (i = 0; i < 9; i++) {
             Effect_Spawn_80069918(6, &b);
         }
+
         Sound_FreeLoopSlot_800881F8(obj->loopSE);
         Obj_PlaySE_80055424(obj, 0x4D);
         D_800E7860_zakoGen.live--;

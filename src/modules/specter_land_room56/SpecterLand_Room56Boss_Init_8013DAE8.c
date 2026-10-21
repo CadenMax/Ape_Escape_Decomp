@@ -36,11 +36,14 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
 
     D_800E6A7E_zako0Status = 0;
     hdr = D_800EC410_game.zakoData;
+
     if (Save_ProgressByte_8009648C(3) == 5) {
         D_800AF920_bossOff = 1;
         return;
     }
+
     e = (u16 *)((u8 *)D_800EC410_game.zakoData + hdr->spawnsOfs);
+
     for (i = 0, p = D_80144460_bossParts; i < 7; i++, p++) {
         SpecterLand_Room56Boss_BindPartModel_8013D000(i, p, (u8 *)&p->animTable);
         p->attach = 1;
@@ -54,6 +57,7 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
         p->dir.vx = 0;
         p->dir.vy = 0;
         p->dir.vz = -0x1000;
+
         if (*e == 0xD4) {
             Collision_Set_80071EA4(5, &p->posX, p);
             p->hitWord = 0;
@@ -61,8 +65,10 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
             p->radius = 0x258;
             p->height = 0x384;
         }
+
         e += 0x10;
     }
+
     for (i = 0, q = D_80144888_armTipBoxes, p = &D_80144460_bossParts[3]; i < 2; i++, p++, q++) {
         Collision_Set_80071EA4(5, &q->posX, q);
         q->stump.vx = 0x180 - i * 0x300;
@@ -75,10 +81,12 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
         p->maxHp = 2;
         p->hp = 2;
     }
+
     {
         s32 v = D_801444E4_bodyAnimTable;
         D_80144BE8_bossCtl.animTable = (Room56BossAnimRange *)v;
     }
+
     SpecterLand_Room56Boss_SetAnim_801406F8(0);
     D_80144BE8_bossCtl.timer = 0x5A;
     D_80144BE8_bossCtl.lastAttack = 3;

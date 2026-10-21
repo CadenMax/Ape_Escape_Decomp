@@ -43,6 +43,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     if (Monkey_StageKind368OrRoom46_80033A0C()) {
         return Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount);
     }
+
     if (Monkey_IgnoreTargetDir_80032F44() != 0) {
         speed = rcos(0);
     } else if (Monkey_InRoom29_35_43_800339AC()) {
@@ -52,9 +53,11 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     } else {
         speed = rcos(Monkey_AvoidConeAngle_80037E0C());
     }
+
     if (Monkey_IsSwimming_80033C20()) {
         speed <<= 1;
     }
+
     toTarget.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     toTarget.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     toTarget.vz = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
@@ -62,10 +65,12 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     bestIdx = -1;
     Monkey_MarkBlockedLinks_80038074(D_800B4DC8_curMonkey->nodeHistory[0]);
     cnt = 0;
+
     for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
         link = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
         if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->linkBlocked[i] == 0) {
             list[cnt++] = link;
+
             if (D_800B4DC0_monkeyNodes[link].goalField[D_800B4DC8_curMonkey->nearSlot] > best) {
                 best = D_800B4DC0_monkeyNodes[link].goalField[D_800B4DC8_curMonkey->nearSlot];
                 bestIdx = i;
@@ -73,13 +78,16 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
             }
         }
     }
+
     own = D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].goalField[D_800B4DC8_curMonkey->nearSlot];
     if (best == 0 && own == 0) {
         if ((D_800B4DC8_curMonkey->flags.w >> 27) & 1) {
             D_800B4DC8_curMonkey->flags.w &= ~0x08000000;
         }
+
         return -1;
     }
+
     if (own < best || (s16)force != 0) {
         if (bestIdx >= 0) {
             if (D_800B4DC8_curMonkey->alerted == 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
@@ -87,6 +95,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
                 return bestId;
             }
         }
+
         for (i = 0; i < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount; i++) {
             link = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], i);
             if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->linkBlocked[i] == 0) {
@@ -99,5 +108,6 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
             }
         }
     }
+
     return -1;
 }

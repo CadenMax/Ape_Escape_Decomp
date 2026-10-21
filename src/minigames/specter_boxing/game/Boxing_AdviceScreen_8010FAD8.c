@@ -103,6 +103,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Boxer *e;
 
     dst = D_80159FA0_boxerModelCopies;
+
     for (i = 0; i < 2; i++) {
         base = (u8 *)D_80135D48_models;
         src = base + ((s32 *)base)[i + 14];
@@ -112,11 +113,13 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         memcpy(dst, src, len);
         dst += len;
     }
+
     for (i = 0; i < 2; i++) {
         ofs.x = D_8016A4D0_drawEnvs[i].ofs[0] - 0x5D;
         ofs.y = D_8016A4D0_drawEnvs[i].ofs[1];
         SetDrawOffset(&spr[i], &ofs);
     }
+
     Boxing_InitBoxers_801053FC();
     Boxing_ResetRound_8010A19C();
     D_80146380_boxers[0].z = -0x20;
@@ -140,6 +143,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     e->stick[0] = 0;
     sel = 0;
     seq = D_8012D0E8_adviceDemoScripts[0] - 5;
+
     do {
         if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
             if (D_80135DC2_bgmIndex < 0 || D_80135DCC_bgmVolume == 0) {
@@ -148,6 +152,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
                 Boxing_FadeOutBgm_801121B4(0x32);
             }
         }
+
         Boxing_BeginFrame_801135E8(0);
         ClearOTag(D_80135D90_curOt, 0x400);
         D_80135D00_frameCount++;
@@ -158,9 +163,11 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         p = D_80135D28_primCursor;
         Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0xA8, 0xE1, 0x20);
         p->w = 0x12;
+
         if (D_80135D00_frameCount & 0x10) {
             p->u0 += 0x12;
         }
+
         if (D_80135D00_frameCount & 8) {
             box.x = 0xAC;
             box.y = 0x31;
@@ -168,9 +175,11 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             box.h = 0x10;
             Boxing_DrawArrows_80115334(&box, D_80135D50_hudOt + 0x34, 3);
         }
+
         if (mark != 0 && ((D_80135D00_frameCount - mark) & 0x18)) {
             Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0x2D, 0x90, 0x1F);
         }
+
         D_80135D40_camRot.vx = 0x240;
         D_80135D40_camRot.vz = 0;
         D_80135D40_camRot.vy = ((D_80135D20_padHeld & 0xC) != 0) << 11;
@@ -178,6 +187,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         D_801360E0_camMatrix.t[1] = 0x50;
         D_801360E0_camMatrix.t[0] = 0;
         D_801360E0_camMatrix.t[2] = 0x12C0;
+
         if (--cnt < 0) {
             seq += 5;
             cnt = seq[0];
@@ -189,14 +199,18 @@ void Boxing_AdviceScreen_8010FAD8(void) {
                     } else {
                         mark = 0;
                     }
+
                     seq += 2;
                 } else {
                     seq = D_8012D0E8_adviceDemoScripts[sel] + k;
                 }
+
                 cnt = seq[0];
             }
         }
+
         e = D_80146380_boxers;
+
         for (i = 0; i < 4; i++) {
             c = seq[i + 1];
             d = c - e->stick[i];
@@ -205,13 +219,16 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             } else {
                 d -= 0x10;
             }
+
             e->stick[i] += d / 4;
             if ((d ^ (c - e->stick[i])) < 0) {
                 e->stick[i] = c;
             }
         }
+
         Boxing_UpdateBoxer_80108468(e);
         Boxing_DrawBoxer_80101620(e, 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
+
         for (i = 0; i < 4; i += 2) {
             m.t[0] = i * 36 - 36;
             m.t[1] = 0x90;
@@ -227,20 +244,24 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             RotMatrix(&rot, &m);
             Boxing_DrawModel_80104818(bufs[i], &m, D_80135D90_curOt, 0);
         }
+
         AddPrim(D_80135D50_hudOt + 0x10, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
         AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
         AddPrim(D_80135D50_hudOt + 0x10, &spr[D_80135D98_bufIdx]);
         i = sel;
+
         if (D_80135D8C_padPressed & 0x8000) {
             if (--sel < 0) {
                 sel = 3;
             }
         }
+
         if (D_80135D8C_padPressed & 0x2000) {
             if (++sel >= 4) {
                 sel = 0;
             }
         }
+
         if (i != sel) {
             Boxing_PlaySE_80112038(1);
             cnt = 0;
@@ -248,6 +269,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             seq = D_8012D0E8_adviceDemoScripts[sel] - 5;
         }
     } while (!(D_80135D8C_padPressed & 0x860));
+
     DrawSync(0);
     VSync(0);
     Boxing_PlaySE_80112038(1);

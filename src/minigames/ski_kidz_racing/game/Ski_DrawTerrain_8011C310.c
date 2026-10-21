@@ -153,6 +153,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         lo = -0x280;
         hi = 0x80;
     }
+
     pn = &D_80177F00_skyPanels[view * 2 + D_801403D0_bufIdx];
     ot = D_801403A4_curOt;
     a = Ski_Atan2_8011DD7C(0xA0, -D_8014039E_geomScreen);
@@ -166,8 +167,10 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     y1 = ((hi - top) << 8) / ht;
     ang = ((c - a) >> 1) & 0x7FF;
     span = ((((c + a) >> 1) - ang + 0x400) & 0x7FF) - 0x400;
+
     if (y0 < 0x100 && y1 >= 0) {
         dv = ((hi - lo) << 8) / ht;
+
         if (y0 < 0) {
             v0t = (-y0 << 8) / dv;
             yt = y0 + v0t * dv / 256;
@@ -175,22 +178,27 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             yt = y0;
             v0t = 0;
         }
+
         if (y1 > 0x100) {
             v1b = ((0x100 - y0) << 8) / dv;
             if (v1b >= 0x100) {
                 v1b = 0xFF;
             }
+
             yb = yt + (v1b - v0t) * dv / 256;
         } else {
             yb = y1;
             v1b = 0xFF;
         }
+
         ft = pn->ft;
         an = ang & 0x700;
+
         while (1) {
             q0 = ((((an - ang) + 0x400) & 0x7FF) - 0x400) * 0x140 / span;
             q1 = (((((s16)(an + 0x100) - ang) + 0x400) & 0x7FF) - 0x400) * 0x140 / span;
             dq = 0x14000 / span;
+
             if (q0 < 0) {
                 u0l = (-q0 << 8) / dq;
                 xl = q0 + u0l * dq / 256;
@@ -198,16 +206,19 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                 xl = q0;
                 u0l = 0;
             }
+
             if (q1 > 0x140) {
                 u1r = ((0x140 - q0) << 8) / dq + 1;
                 if (u1r >= 0x100) {
                     u1r = 0xFF;
                 }
+
                 xr = xl + (u1r - u0l) * dq / 256;
             } else {
                 u1r = 0xFF;
                 xr = q1;
             }
+
             ft->x2 = xl;
             ft->x0 = xl;
             ft->x3 = xr;
@@ -226,25 +237,31 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             ft->v2 = v1b;
             AddPrim(ot, ft);
             an += 0x100;
+
             if (q1 > 0x140) {
                 break;
             }
+
             ft++;
         }
     }
+
     if (y0 > 0) {
         if (y0 > 0x100) {
             y0 = 0x100;
         }
+
         pn->t0.y0 = 0;
         pn->t0.h = y0;
         AddPrim(ot, &pn->t0);
     }
+
     if (y1 < 0x100) {
         if (y1 < 0x80) {
             if (y1 < 0) {
                 y1 = 0;
             }
+
             pn->spr.y0 = y1;
             pn->spr.h = 0x80 - y1;
             pn->spr.u0 = ((ang - 0x400) * 0x140) / span;
@@ -260,33 +277,41 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             AddPrim(ot, &pn->t1);
         }
     }
+
     SetRotMatrix(&D_80142C08_viewMatrix);
     SetTransMatrix(&D_80142C08_viewMatrix);
     SetGeomScreen(D_8014039E_geomScreen);
     SetGeomOffset(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
+
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140398_terrainPrimIdx = 0x1520;
         D_80140460_modelPrimWords = 0;
         pp = D_801403FC_terrainPrimBufs;
+
         if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
+
         D_80140388_terrainPrims = (u32 *)pp;
         D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
     } else {
         D_80140398_terrainPrimIdx = 0xA90;
         D_80140460_modelPrimWords = 0x400;
         pp = D_801403FC_terrainPrimBufs;
+
         if (D_801403D0_bufIdx != 0) {
             pp += 0x5480;
         }
+
         D_80140388_terrainPrims = (u32 *)pp;
         D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
+
         if (view) {
             D_80140388_terrainPrims = (u32 *)(pp + 0x2A40);
             D_80140464_modelPrimCursor = D_80140464_modelPrimCursor + 0x1000;
         }
     }
+
     sv.vz = 0x200;
     sv.vx = 0x200;
     sv.vy = 0;
@@ -296,10 +321,12 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     if (m < tm) {
         m = tm;
     }
+
     tm = ABS(d.vy);
     if (m < tm) {
         m = tm;
     }
+
     if (!(D_801403F8_raceFlags & 0x400)) {
         base = 0;
         lo2 = (D_8014039E_geomScreen >> 1) - m;
@@ -313,16 +340,19 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
         lo2 = (D_8014039E_geomScreen >> 1) - m;
         hi2 = D_8014039E_geomScreen + 0x3600 + m;
     }
+
     // grid cell = distance band k (-1 = skip): base + (vz >= mid1) + (vz >= mid2), so 0 (near) / 1 without
     // raceFlags 0x400 and 2 (near) / 3 / 4 with it; Ski_DrawTerrainLod0..4 are numbered by this band, not by detail
     g = grid[0];
     y = GRID(D_80140360_camZ);
     sv.vz = (y << 7) + 0x200;
+
     for (j = 0; j < 9; j++) {
         x = GRID(D_80140358_camX);
         sv.vx = (x << 7) + 0x200;
         col = (u32)(sv.vx + 0x4000) >> 10;
         row = D_80140530_terrainBlockAvg[((sv.vz + 0x4000) >> 10) & 0x1F];
+
         for (i = 0; i < 9; i++) {
             t = col++;
             sv.vy = row[t & 0x1F];
@@ -335,55 +365,75 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                     k = base + (o.vz >= mid1) + (o.vz >= mid2);
                 }
             } } while (0);
+
             *g++ = k;
             sv.vx += 0x400;
         }
+
         sv.vz += 0x400;
     }
+
     x = D_80142C08_viewMatrix.m[2][0];
     base = 1;
+
     if (x < 0) {
         base = 3;
         x = -x;
     }
+
     y = D_80142C08_viewMatrix.m[2][2];
     alt = 0;
+
     if (y < 0) {
         alt = 2;
         y = -y;
     }
+
     if (x < y) {
         base = alt;
     }
+
     switch (base) {
     case 0:
         g = &grid[0][0];
         y = GRID(D_80140360_camZ);
+
         for (j = 0; j < 9; j++) {
             up = g;
+
             if (j > 0) {
                 up = g - 9;
             }
+
             dn = g;
+
             if (j < 8) {
                 dn = g + 9;
             }
+
             x = GRID(D_80140358_camX);
+
             for (i = 0; i < 9; i++) {
                 u16 l;
                 u16 r;
                 h = (s16)*g;
                 hh = *g;
+
                 if (h >= 0) {
                     l = hh;
+
                     if (i > 0) {
                         l = g[-1];
                     }
+
                     r = hh;
+
                     if (i < 8) {
                         r = g[1];
                     }
+
                     Ski_DrawCellShape_8011A454(x, y);
+
                     switch (h) {
                     default:
                         Ski_DrawTerrainLod0_8010A3F8(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -402,42 +452,56 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         break;
                     }
                 }
+
                 x += 8;
                 g++;
                 up++;
                 dn++;
             }
+
             y += 8;
         }
         break;
     case 1:
         g = &grid[8][0];
         x = GRID(D_80140358_camX);
+
         for (i = 0; i < 9; i++) {
             up = g;
+
             if (i > 0) {
                 up = g - 1;
             }
+
             dn = g;
+
             if (i < 8) {
                 dn = g + 1;
             }
+
             y = GRID(D_80140360_camZ) + 0x40;
+
             for (j = 8; j >= 0; j--) {
                 u16 l;
                 u16 r;
                 h = (s16)*g;
                 hh = *g;
+
                 if (h >= 0) {
                     l = hh;
+
                     if (j > 0) {
                         l = g[-9];
                     }
+
                     r = hh;
+
                     if (j < 8) {
                         r = g[9];
                     }
+
                     Ski_DrawCellShape_8011A454(x, y);
+
                     switch (h) {
                     default:
                         Ski_DrawTerrainLod0_8010A3F8(x, y, *up - hh, *dn - hh, l - hh, r - hh);
@@ -456,11 +520,13 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         break;
                     }
                 }
+
                 y -= 8;
                 g -= 9;
                 up -= 9;
                 dn -= 9;
             }
+
             g += 82;
             x += 8;
         }
@@ -468,31 +534,43 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     case 2:
         g = &grid[8][8];
         y = GRID(D_80140360_camZ) + 0x40;
+
         for (j = 8; j >= 0; j--) {
             up = g;
+
             if (j > 0) {
                 up = g - 9;
             }
+
             dn = g;
+
             if (j < 8) {
                 dn = g + 9;
             }
+
             x = GRID(D_80140358_camX) + 0x40;
+
             for (i = 8; i >= 0; i--) {
                 u16 l;
                 u16 r;
                 h = (s16)*g;
                 hh = *g;
+
                 if (h >= 0) {
                     l = hh;
+
                     if (i > 0) {
                         l = g[-1];
                     }
+
                     r = hh;
+
                     if (i < 8) {
                         r = g[1];
                     }
+
                     Ski_DrawCellShape_8011A454(x, y);
+
                     switch (h) {
                     default:
                         Ski_DrawTerrainLod0_8010A3F8(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -511,42 +589,56 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         break;
                     }
                 }
+
                 x -= 8;
                 g--;
                 up--;
                 dn--;
             }
+
             y -= 8;
         }
         break;
     case 3:
         g = &grid[0][8];
         x = GRID(D_80140358_camX) + 0x40;
+
         for (i = 8; i >= 0; i--) {
             up = g;
+
             if (i > 0) {
                 up = g - 1;
             }
+
             dn = g;
+
             if (i < 8) {
                 dn = g + 1;
             }
+
             y = GRID(D_80140360_camZ);
+
             for (j = 0; j < 9; j++) {
                 u16 l;
                 u16 r;
                 h = (s16)*g;
                 hh = *g;
+
                 if (h >= 0) {
                     l = hh;
+
                     if (j > 0) {
                         l = g[-9];
                     }
+
                     r = hh;
+
                     if (j < 8) {
                         r = g[9];
                     }
+
                     Ski_DrawCellShape_8011A454(x, y);
+
                     switch (h) {
                     default:
                         Ski_DrawTerrainLod0_8010A3F8(x, y, *up - hh, *dn - hh, l - hh, r - hh);
@@ -565,11 +657,13 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         break;
                     }
                 }
+
                 y += 8;
                 g += 9;
                 up += 9;
                 dn += 9;
             }
+
             g -= 82;
             x -= 8;
         }

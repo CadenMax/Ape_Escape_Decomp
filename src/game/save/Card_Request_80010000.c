@@ -58,6 +58,7 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
+
         switch (MemCardCreateFile(0, D_800A38D0_cardSysName, 1)) {
         case 0:
             D_800E3940_card.status = 0;
@@ -78,9 +79,11 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
             D_800E3940_card.status = -4;
             break;
         }
+
         if (D_800E3940_card.status != 0) {
             return -1;
         }
+
         Card_BuildHeader_8001088C();
         MemCardWriteFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x100);
         break;
@@ -95,6 +98,7 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
+
         switch (MemCardCreateFile(0, D_800A38E0_cardPktName, 0xC)) {
         case 0:
             D_800E3940_card.status = 0;
@@ -115,9 +119,11 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
             D_800E3940_card.status = -4;
             break;
         }
+
         if (D_800E3940_card.status != 0) {
             return -1;
         }
+
         MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
         break;
     case 14:
@@ -136,6 +142,7 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
+
         switch (MemCardFormat(0)) {
         case 0:
             D_800E3940_card.status = 0;
@@ -159,5 +166,6 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
     case 6:
         break;
     }
+
     return 0;
 }

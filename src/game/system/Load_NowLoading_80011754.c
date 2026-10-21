@@ -61,17 +61,21 @@ s32 Load_NowLoading_80011754(void) {
 
     while (1) {
         Gfx_SwapBuffers_8005DF78();
+
         if (Load_Poll_800116C0() < 0) {
             i++;
             if (D_800A8608_nowLoadingTables[i] < 0) {
                 return 0;
             }
+
             Load_StartTable_80011104(0, D_800A8608_nowLoadingTables[i]);
         }
+
         if (D_800EC410_game.frame % 40 >= 0x15U) {
             Text_SetPos_8008DE90(0x6E, 0xB4);
             Text_Print_8008DEA8(&D_800A85EC_strNowLoading);
         }
+
         Cd_Manage_800125B8();
         DrawSync(0);
         VSync(0);

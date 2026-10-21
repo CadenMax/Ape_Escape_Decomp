@@ -35,6 +35,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     outer.vx = h + (SquareRoot0(w * w + h * h) >> 1);
     RotMatrixZ(0x111, &step);
     SetTransMatrix(&step);
+
     for (i = 0; i < 15; i++) {
         MulMatrix0(&rot, &step, &rot);
         SetRotMatrix(&rot);
@@ -47,5 +48,6 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
         p->c[i].v.vy = out.vy;
         p->c[i].v.vz = 0;
     }
+
     D_8013C76C_ringInited = 1;
 }

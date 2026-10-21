@@ -34,6 +34,7 @@ DrawEnv *PutDrawEnv_80108ED0(DrawEnv *env) {
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_80100428_putDrawEnvFmt, env);
     }
+
     LibGpu_SetDrawEnv2_8010998C(&env->tag, env);
     env->tag |= 0xFFFFFF;
     D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->cwc, &env->tag, 0x40, 0);
@@ -46,6 +47,7 @@ void func_80108F90(u32 *ot, DrawEnv *env) {
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_80100440_drawOTagEnvFmt, ot, env);
     }
+
     LibGpu_SetDrawEnv2_8010998C(&env->tag, env);
     env->tag = (env->tag & 0xFF000000) | ((u32)ot & 0xFFFFFF);
     D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->cwc, &env->tag, 0x40, 0);

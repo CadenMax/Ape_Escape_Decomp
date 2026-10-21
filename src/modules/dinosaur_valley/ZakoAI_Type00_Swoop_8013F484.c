@@ -23,6 +23,7 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
     if (dy >= 0x33) {
         dy = 0x32;
     }
+
     z->velY = dy;
     dir[0] = z->scaleX - grab[0];
     dir[1] = 0;
@@ -35,7 +36,9 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
         z->velX = dir[0];
         z->velZ = dir[2];
     }
+
     Obj_ApplyVelocity_80055510(z);
+
     if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(z) != 0) {
         z->state = 4;
         z->orbitAngle = 0;
@@ -44,5 +47,6 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
         z->state = 4;
         z->flags.w &= ~1;
     }
+
     ZakoAI_Type00_FlapSE_8013F100(z);
 }

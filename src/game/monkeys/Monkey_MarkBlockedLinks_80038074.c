@@ -22,6 +22,7 @@ void Monkey_MarkBlockedLinks_80038074(s16 node) {
         ((Monkey *)q)->linkBlocked[0] = 0;
         q--;
     } while (--i >= 0);
+
     count = D_800B4DC0_monkeyNodes[node].openLinkCount;
     for (i = 0; i < count; i++) {
         if (Monkey_CanTakeLink_80037EAC(node, Monkey_NodeLink_8003388C(node, i)) == 0) {

@@ -20,8 +20,10 @@ int Mechanism_RideNoHopZone_80141C70(Arg *arg) {
     e = D_800EC410_game.roomObjs + arg->roomObj;
     val = e->unk32;
     D_801434D2_noHop = 0;
+
     if ((val >= arg->start) && (arg->end >= val)) {
         D_801434D2_noHop = 1;
     }
+
     return 0;
 }

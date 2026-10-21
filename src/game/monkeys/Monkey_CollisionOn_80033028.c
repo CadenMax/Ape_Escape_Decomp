@@ -20,5 +20,6 @@ s32 Monkey_CollisionOn_80033028(void) {
         Target_Add_8007CDE8(sp->rootTrans);
         ret = 1;
     }
+
     return ret;
 }

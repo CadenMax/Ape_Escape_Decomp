@@ -60,6 +60,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
 
     flag = 0;
     p = &D_80136F88_character;
+
     if (D_80137010_camera.frame >= D_80137010_camera.startDelay) {
         p->animFrame = p->animFrame + 1;
         if (p->anims[p->anim].end < (s32) p->animFrame) {
@@ -71,8 +72,10 @@ void GameOver_DrawCharacter_80136AA0(void) {
                 p->anim = p->loopAnim;
             }
         }
+
         VectorNormalSS(p->dir, &dir);
         Matrix_FromDirXZ_80014824(&dir, p->boneMats);
+
         if (flag != 0) {
             p->posX = Math_StepToward_800463C4(p->posX, 0x13C, 0x10);
             p->posZ = -0x12C;
@@ -81,6 +84,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
             p->posZ = -0x12C;
             p->posY = (p->posY + D_80137060_variantCharacterY + 0x30) >> 1;
         }
+
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);

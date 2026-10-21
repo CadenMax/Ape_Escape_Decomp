@@ -25,5 +25,6 @@ void Cutscene_ComposeBoneMatrices_80139888(Unk20 *bones, Unk80139888 *obj) {
     for (i = 0; i < obj->model->boneCount; i++) {
         CompMatrix(&D_800E7980_viewMatrix, &bones[i], &D_800E9D40_boneMat1[i]);
     }
+
     Model_ProjectVerts_80016A80(obj);
 }

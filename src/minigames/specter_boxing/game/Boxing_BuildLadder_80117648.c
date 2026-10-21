@@ -28,6 +28,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         r2 = Boxing_Rand_80111D38();
         keys[i] = k + (s16)((r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
     }
+
     for (i = 0; i < 19; i++) {
         for (k = i + 1; k < 20; k++) {
             if (keys[i] > keys[k]) {
@@ -40,13 +41,16 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
             }
         }
     }
+
     for (i = 0; i < 5; i++) {
         k = (i * 19) / 4;
         if (ids[k] == playerId) {
             k -= (k != 0) ? 1 : -1;
         }
+
         D_80147770_ladder[i].id = ids[k];
     }
+
     for (i = 0; i < 5; i++) {
         r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
@@ -55,18 +59,22 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         if (k <= 0) {
             k = 1;
         }
+
         if (k >= 10) {
             k = 9;
         }
+
         p = &D_80147770_ladder[i];
         p->win = k;
         x = (k * (i + 4)) / 10 + (Boxing_Rand_80111D38() & 3) - 2;
         if (x < 0) {
             x = 0;
         }
+
         if (k < x) {
             x = k;
         }
+
         p->kos = k - x;
         r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
@@ -74,11 +82,14 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
         r += r2 & 3;
         r -= 3;
         k = r;
+
         if (r < 0) {
             k = 0;
         }
+
         p->lose = k;
     }
+
     D_80147770_ladder[5].id = playerId;
     D_80147770_ladder[5].win = 0;
     D_80147770_ladder[5].lose = 0;

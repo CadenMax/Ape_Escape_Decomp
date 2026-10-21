@@ -38,11 +38,13 @@ void Effect_SpawnOne_8006968C(s32 id, Unk8006968CSub *pos, s32 *scripts) {
     p = Effect_Alloc_800695A8();
     p->type = id;
     p->pos = *pos;
+
     if (id < 200) {
         p->pc = scripts[id];
     } else {
         p->pc = scripts[id - 200];
     }
+
     p->sp = -1;
     p->color = 0x2C000000;
     p->mode = 0;

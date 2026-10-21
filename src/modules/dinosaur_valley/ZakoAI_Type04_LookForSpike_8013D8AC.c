@@ -22,6 +22,7 @@ void ZakoAI_Type04_LookForSpike_8013D8AC(Zako *z) {
         ZakoAI_Type04_FacePathPoint_8013D7B4(z, 0);
         return;
     }
+
     if (sight & 2) {
         z->state = 6;
         z->anim = 4;

@@ -21,13 +21,16 @@ void Boxing_PrintBoxerName_80104BE4(s16 x, s16 y, s16 id) {
     u8 c;
 
     s = D_8012F044_boxerNames[id];
+
     for (i = 0; i < 15; i++) {
         c = *s++;
         if (c == 0) {
             break;
         }
+
         (&m.posCmd)[i + 3] = c;
     }
+
     (&m.posCmd)[i + 3] = -1;
     m.posCmd = -0xFD;
     m.x = x;

@@ -11,6 +11,7 @@ s32 Monkey_RoomConeAngle_80037D8C(void) {
 
     if (value < 800)
         return 50;
+
     if (value > 2000)
         return 0;
     return (((2000 - value) / 24) << 12) / 360;

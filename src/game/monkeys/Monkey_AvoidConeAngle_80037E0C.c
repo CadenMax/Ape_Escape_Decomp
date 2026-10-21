@@ -15,8 +15,10 @@ s32 Monkey_AvoidConeAngle_80037E0C(void) {
     if (t < min) {
         return 0x2AA;
     }
+
     if (t > max) {
         return 0;
     }
+
     return ((((max - t) * 60) / (max - min)) << 12) / 360;
 }

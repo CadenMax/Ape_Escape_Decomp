@@ -31,5 +31,6 @@ s32 Mechanism_StartOnStepInit_80143B14(Arg *self) {
         obj->flags = (obj->flags & 0xFFF0) | 1;
         self->state = 0;
     }
+
     return 0;
 }

@@ -48,6 +48,7 @@ void Banana_DancerArmMove_80104F30(Obj *o, s32 i) {
         o->fade[i].x += o->fade[i].dx;
         o->fade[i].y += o->fade[i].dy;
     }
+
     o->fade[i].posX = o->fade[i].x;
     o->fade[i].posY = o->fade[i].y;
 }

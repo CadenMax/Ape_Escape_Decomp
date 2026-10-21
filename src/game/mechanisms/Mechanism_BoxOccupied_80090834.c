@@ -22,6 +22,7 @@ s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj) {
     if (RoomObj_ContainsPoint_800909FC(obj, D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ) != 0) {
         return 1;
     }
+
     if (D_800F5AE0_rcCar.active != 0) {
         if (RoomObj_ContainsPoint_800909FC(obj, D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ) != 0) {
             return 1;
@@ -58,5 +59,6 @@ s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj) {
             }
         }
     }
+
     return 0;
 }

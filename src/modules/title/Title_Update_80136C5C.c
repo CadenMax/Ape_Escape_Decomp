@@ -20,5 +20,6 @@ s32 Title_Update_80136C5C(void) {
     case 3:
     case 7: break;
     }
+
     return 0;
 }

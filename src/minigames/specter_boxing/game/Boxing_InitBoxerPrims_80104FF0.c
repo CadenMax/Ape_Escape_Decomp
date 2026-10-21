@@ -44,8 +44,10 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
     obj->anim = 0;
     obj->animFrame = 0;
     obj->altHeadIndex = 0;
+
     for (i = 0; i < 2; i++) {
         t = &D_80135F20_shadowTexUv;
+
         for (j = 0; j < 8; j++) {
             obj->shadow[i][j].code = 0x2E;
             obj->shadow[i][j].tag = 0x09000000;
@@ -55,18 +57,23 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
             *(s32 *)&obj->shadow[i][j].u0 = w0;
             *(s32 *)&obj->shadow[i][j].u1 = w1; }
             *(s32 *)&obj->shadow[i][j].u3 = t->uv[3].w;
+
             if (!(j & 1)) {
                 *(s32 *)&obj->shadow[i][j].u2 = t->uv[1].w;
             } else {
                 *(s32 *)&obj->shadow[i][j].u2 = t->uv[2].w;
             }
+
             obj->shadow[i][j].tpage = t->tpage;
             obj->shadow[i][j].clut = t->clut;
         }
+
         for (j = 0; j < 4; j++) {
             SetDrawMode(&obj->shadowMode[i][j], 0, 1, 0x15, 0);
         }
+
         t = &D_80135F00_lowHealthEffectTexUv;
+
         for (j = 0; j < 2; j++) {
             ((u8 *)&obj->lowHealthEffect[i][j].tag)[3] = 9;
             *(u16 *)&obj->lowHealthEffect[i][j].u0 = t->uv[0].w;
@@ -78,6 +85,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
             SetDrawMode(&obj->lowHealthEffectMode[i][j], 0, 1, 0x15, 0);
         }
     }
+
     for (i = 0; i < 2; i++) {
         setlen(&obj->healthBar[0][i], 3);
         setcode(&obj->healthBar[0][i], 0x60);

@@ -25,6 +25,7 @@ s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz) {
         p01 = D_8015F240_heightMap[(y + 1) & 0xFF][x & 0xFF] * 3;
         p11 = D_8015F240_heightMap[(y + 1) & 0xFF][(x + 1) & 0xFF] * 3;
     }
+
     p00 = (p00 << 7) + (p10 - p00) * (px & 0x7F);
     p01 = (p01 << 7) + (p11 - p01) * (px & 0x7F);
     return ((p00 << 7) + (p01 - p00) * (pz & 0x7F)) >> 4;

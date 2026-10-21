@@ -37,6 +37,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
     flag = Save_StageStatus_80096660(0x18) > 0;
     id = CardMenu_TotalMonkeyCount_80137424();
     CardMenu_FormatNumber_80137C9C(Save_TotalMonkeysCaught_80096390(0), &caughtText);
+
     if (flag != 0) {
         CardMenu_FormatNumber_80137C9C(id, &totalText);
     } else {
@@ -45,6 +46,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
         totalText.g = c;
         totalText.b = 0;
     }
+
     ptr = CardMenu_GetMonkeyBookText_8013FC50();
     ptr->a.r = caughtText.r;
     ptr->a.g = caughtText.g;

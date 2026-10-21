@@ -35,5 +35,6 @@ s32 CamOnTrigger_Init_80093184(Unk93030 *e) {
     } else {
         e->state = 1;
     }
+
     return 0;
 }

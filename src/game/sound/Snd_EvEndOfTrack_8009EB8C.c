@@ -23,6 +23,7 @@ void Snd_EvEndOfTrack_8009EB8C(u8 seq) {
         p->pos = 0x110;
         p->playing = 0;
     }
+
     i = 0;
     do {
         q = &D_800E08B0_sndVoices[i];
@@ -30,7 +31,9 @@ void Snd_EvEndOfTrack_8009EB8C(u8 seq) {
             q->vibOn = 0;
             q->bend = 0x40;
         }
+
         i++;
     } while (i < 0x18);
+
     p->runStatus = p->status;
 }

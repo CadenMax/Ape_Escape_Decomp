@@ -10,6 +10,7 @@ extern void __builtin_delete(void);
 
 void Banana_DancerDestroy_80102300(Obj *obj, s32 flags) {
     obj->vtable = D_801000B8_dancerVtable;
+
     if (flags & 1) {
         __builtin_delete();
     }

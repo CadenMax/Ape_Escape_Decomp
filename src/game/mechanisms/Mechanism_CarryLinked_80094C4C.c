@@ -12,6 +12,7 @@ s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s16 *pos, Vec3s16 *prevPos) {
     if (idx < 0) {
         return 0;
     }
+
     Mechanism_MoveWithRiders_80094CF0(idx, pos->x - prevPos->x, pos->y - prevPos->y, pos->z - prevPos->z);
     prevPos->x = pos->x;
     prevPos->y = pos->y;

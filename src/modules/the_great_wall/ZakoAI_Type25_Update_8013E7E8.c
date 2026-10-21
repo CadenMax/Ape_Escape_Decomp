@@ -41,13 +41,16 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
         ZakoAI_Type25_StartOrbit_8013E5C4(actor);
         actor->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(actor, actor->radius);
     ZakoAI_Type25_BuzzSE_8013E358(actor);
+
     switch (actor->state) {
     case 1:
         Zako_OrbitHome_80055E8C(actor, 0xC);
         ZakoAI_Type25_BobToY_8013E51C(actor, actor->homeY);
         Obj_ApplyVelocity_80055510(actor);
+
         if (Obj_Countdown_800558AC(actor, -1) == 0) {
             if (Player_WithinXZ_80057114(actor->posX, actor->posZ, 0x500) != 0) {
                 ptr = &D_800EC2A0_player;
@@ -70,12 +73,14 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
         ZakoAI_Type25_Chase_8013E6F8(actor);
         ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8_playerPosY - 0x200);
         Obj_ApplyVelocity_80055510(actor);
+
         if (ZakoAI_Type25_CheckGiveUp_8013E604(actor) == 0) {
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (actor->anim == 1) {
                     if (actor->animFrame == ((AnimEntry *)actor->animTable)[actor->anim].start + 0x13) {
                         ZakoAI_Type25_Fire_8013E3AC(actor);
                     }
+
                     if (actor->animFrame >= ((AnimEntry *)actor->animTable)[actor->anim].end) {
                         ZakoAI_Type25_StartOrbit_8013E5C4(actor);
                     }

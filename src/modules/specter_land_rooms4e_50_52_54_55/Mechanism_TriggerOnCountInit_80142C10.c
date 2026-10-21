@@ -30,5 +30,6 @@ s32 Mechanism_TriggerOnCountInit_80142C10(Actor *self) {
     } else {
         self->state = 0;
     }
+
     return 0;
 }

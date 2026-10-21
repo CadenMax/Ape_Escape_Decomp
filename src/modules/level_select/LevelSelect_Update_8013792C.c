@@ -106,17 +106,22 @@ s32 LevelSelect_Update_8013792C(void) {
             Sound_StopAndUnload_800870A8(0);
             return -1;
         }
+
         if (PAD & 0x800) {
             Sound_PlaySE_800878D0(2);
+
             if (D_80139BA4_selEra < 0xB) {
                 D_80139BBC_menuState = 3;
                 D_80139BA8_selRoom = 0;
                 D_80139BC8_lastRoom = 0;
+
                 while (1) { // lastRoom ends on the era's last roomIds index; nothing reads it afterwards
+
                     if (D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_80139BC8_lastRoom] == -2) {
                         D_80139BC8_lastRoom--;
                         break;
                     }
+
                     D_80139BC8_lastRoom++;
                 }
             }
@@ -155,16 +160,19 @@ s32 LevelSelect_Update_8013792C(void) {
 draw:
         DebugText_SetPos_8008C4A0(0x82, 0xA);
         DebugText_Printf_8008C7D0(D_801389E8_debugTitle);
+
         for (i = 0; i < 0xB; i++) {
             if (i == D_80139BA4_selEra) {
                 t = 5 - D_80139BC4_cursorFlash;
             } else {
                 t = 0;
             }
+
             // u is never read; the assignment in the argument is needed for the byte match
             DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
             DebugText_Printf_8008C7D0(D_801389F8_strFmtS, &D_80138A00_eraTable[i]);
         }
+
         ((PolyG4 *)D_800EC410_game.prim)->len = 8;
         ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
         ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
@@ -206,9 +214,11 @@ draw:
             D_80139CD0_textCursor.ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             LevelSelect_DrawText_801386DC(s);
         }
+
         if (D_80139BB8_slidePhase != 0) {
             break;
         }
+
         switch (D_800E5548_padRepeat) {
         case 0x80:
         case 0x10:
@@ -221,19 +231,23 @@ draw:
             if (D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage] == -1) {
                 break;
             }
+
             idx = D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].firstRoom;
             // room id of the chosen level's first room
             D_800EC410_game.room = D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx];
             D_80139BA8_selRoom = idx; // an index into roomIds, not a room id; never read
             r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0_pad.repeat);
+
             if (D_800E53E0_pad.repeat == 0x800) {
                 if (r != 3) {
                     break;
                 }
+
                 if (D_800EC410_game.room == 0x57) {
                     break;
                 }
             }
+
             Sound_StopAndUnload_800870A8(1);
             Sound_PlaySE_800878D0(3);
             // remembered cursor: LevelSelect_Main_8013606C restores it from the same
@@ -246,12 +260,15 @@ draw:
             if (r == 0) {
                 return -3;
             }
+
             if (r == 2) {
                 return -6;
             }
+
             if (r == 3) {
                 return -8;
             }
+
             return -4;
         case 0x2000:
             if (D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selStage + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selStage + 1) != 0) {
@@ -260,6 +277,7 @@ draw:
                 Sound_PlaySE_800878D0(0);
                 break;
             }
+
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
                 D_80139BB8_slidePhase = -1;
                 D_80139BB4_slideX = 0;
@@ -302,5 +320,6 @@ draw:
         }
         break;
     }
+
     return 0;
 }

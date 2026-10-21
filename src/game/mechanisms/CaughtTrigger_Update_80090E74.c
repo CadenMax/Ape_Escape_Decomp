@@ -28,6 +28,7 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
     if (trig->fired != 0) {
         return 0;
     }
+
     if (trig->countMode == 0) {
         caught = Monkey_RoomCaughtCheck_80097534(&count);
         need = trig->threshold;
@@ -42,6 +43,7 @@ s32 CaughtTrigger_Update_80090E74(Unk80090E74 *trig) {
             trig->fired = 1;
         }
     }
+
     trig->count = count;
     return 0;
 }

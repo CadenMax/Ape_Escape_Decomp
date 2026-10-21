@@ -111,6 +111,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
 
     cur = initial;
     dst = D_80159FA0_boxerModelCopies;
+
     for (i = 0; i < 3; i++) {
         base = (u8 *)D_80135D48_models;
         src = base + ((s32 *)base)[i + 11];
@@ -120,6 +121,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
         memcpy(dst, src, len);
         dst += len;
     }
+
     Boxing_ClearOTs_80117EC4();
     spin = 0;
     zoom = (cur == 0) << 3;
@@ -133,6 +135,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     D_80135D20_padHeld = -1;
     DrawSync(0);
     VSync(0);
+
     do {
         do {
             if (D_80135DC2_bgmIndex != 1 || D_80135DCC_bgmVolume == 0) {
@@ -142,6 +145,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                     Boxing_FadeOutBgm_801121B4(0x32);
                 }
             }
+
             Boxing_BeginFrame_801135E8(1);
             ClearOTag(D_80135D90_curOt, 0x400);
             ang = -0x100;
@@ -150,11 +154,13 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             Boxing_DrawBackdrop_8010CCCC();
             rot.vx = 0x28;
             rot.vz = 0;
+
             if (spin >= 0) {
                 ang += D_8012CFFC_carouselSpin[spin];
             } else {
                 ang -= D_8012CFFC_carouselSpin[-spin];
             }
+
             for (i = -1; i < 4; i++) {
                 k = (sel + i + 5) % 6;
                 rot.vy = -ang * 2;
@@ -168,15 +174,18 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 if (t > 0x20) {
                     t = 0x20;
                 }
+
                 if (t < 0) {
                     t = 0;
                 }
+
                 v = (0x20 - t) * zoom;
                 sc.vx = sc.vy = sc.vz = (v << 2) + 0xC00;
                 ScaleMatrix(&m, &sc);
                 ang += 0x80;
                 Boxing_DrawModel_80104818(bufs[k], &m, D_80135D90_curOt, -0x7D0);
             }
+
             AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
             r = D_8016A4D0_drawEnvs[D_80135D98_bufIdx].clip;
             r.x = 0x20;
@@ -185,27 +194,33 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             AddPrim(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
             D_80135D28_primCursor += 0xC;
             AddPrim(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+
             if (cur >= 3) {
                 D_8012F440_noAnalogText[0].var1 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
                 Boxing_GetTextRect_80104CB4(D_8012F440_noAnalogText, &b1);
                 Boxing_DrawWindow_80118290(&b1);
             }
+
             for (i = 0; i < 3; i++) {
                 if (i != 0) {
                     txt = D_80135C4C_strAdviceReturn[i - 1];
                 } else {
                     txt = D_8012D020_modeNames[sel];
                 }
+
                 Boxing_PrintText_80104BA4(txt);
+
                 if (i == cur) {
                     Boxing_GetTextRect_80104CB4(txt, &b2);
                     Boxing_DrawFrame_80114F98(&b2, D_80135D50_hudOt + 0x34, 0xF);
+
                     if (i == 0 && (D_80135D00_frameCount & 8)) {
                         Boxing_DrawArrows_80115334(&b2, D_80135D50_hudOt + 0x34, 3);
                     }
                 }
             }
+
             if (spin != 0) {
                 if (spin >= 0) {
                     spin--;
@@ -213,47 +228,60 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                     spin++;
                 }
             }
+
             if (cur < 3) {
                 if ((D_80135D8C_padPressed & 0x1000) && cur > 0) {
                     cur--;
                     Boxing_PlaySE_80112038(1);
                 }
+
                 if ((D_80135D8C_padPressed & 0x4000) && cur < 2) {
                     cur++;
                     Boxing_PlaySE_80112038(1);
                 }
             }
+
             if (cur == 0) {
                 if (zoom < 8) {
                     zoom++;
                 }
+
                 if (D_80135D8C_padPressed & 0x8000) {
                     sel--;
                     spin = -0x10;
+
                     if (sel < 0) {
                         sel = 2;
                     }
+
                     Boxing_PlaySE_80112038(1);
                 }
+
                 if (D_80135D8C_padPressed & 0x2000) {
                     sel++;
                     spin = 0x10;
+
                     if (sel >= 3) {
                         sel = 0;
                     }
+
                     Boxing_PlaySE_80112038(1);
                 }
             } else if (zoom != 0) {
                 zoom--;
             }
         } while (!(D_80135D8C_padPressed & 0x860));
+
         D_80135D0C_menuPadPort = !(D_80135DA4_pad1Pressed & 0x860);
+
         if (cur != 0) {
             ret = D_8012D02C_modeActions[cur - 1];
         } else {
             ret = sel;
         }
+
         cur = 0;
+
         if ((u16)ret < 3) {
             if (ret == 1) {
             for (k = 1; k >= 0; k--) {
@@ -265,12 +293,14 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             }
             }
         }
+
         if (ret >= 0) {
             Boxing_PlaySE_80112038(0);
         } else {
             Boxing_PlaySE_80112038(1);
         }
     } while (ret < -1);
+
     DrawSync(0);
     VSync(0);
     D_80135DD4_modeSelectCursor = sel;

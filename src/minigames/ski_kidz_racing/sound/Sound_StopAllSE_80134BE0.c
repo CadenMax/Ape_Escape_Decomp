@@ -13,6 +13,7 @@ void Sound_StopAllSE_80134BE0(s32 clear) {
     SndVoice *q;
 
     p = D_8017EBB8_sndSeqs;
+
     if (Snd_WaitTickIdle_80132B44(clear) != 0) {
         return;
     }
@@ -21,17 +22,21 @@ void Sound_StopAllSE_80134BE0(s32 clear) {
         q = &D_8017DB30_sndVoices[i];
         if (q->isSE != 0) {
             q->released = 1;
+
             if ((s16)clear != 0) {
                 D_8017EBB4_spuRegs->voice[i].adsr1 = 0;
                 D_8017EBB4_spuRegs->voice[i].adsr2 = 0;
             }
+
             if (i < 0x10) {
                 D_8017EBB4_spuRegs->keyOffLo = 1 << i;
             } else {
                 D_8017EBB4_spuRegs->keyOffHi = 1 << (i - 0x10);
             }
+
             Snd_SpinDelay_8012EFB0(2);
         }
+
         if (p->seActive != 0) {
             p->wait = 0;
             p->seActive = 0;

@@ -28,16 +28,19 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     if (*p++ != 0x10) {
         return 1;
     }
+
     flags = *p++;
     if (flags & 8) {
         s16 w;
         s16 h;
 
         q = p;
+
         if (cx < 0) {
             cx = ((u16 *)p)[2];
             cy = ((u16 *)p)[3];
         }
+
         w = ((u16 *)p)[4];
         h = ((u16 *)p)[5];
         r.x = cx;
@@ -55,10 +58,12 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     } else {
         D_801403DE_timClutX = D_801403E0_timClutY = D_801403DC_timClutW = D_801403D2_timClutH = D_801403D4_timClut = -1;
     }
+
     if (ix < 0) {
         ix = ((u16 *)p)[2];
         iy = ((u16 *)p)[3];
     }
+
     iw = ((u16 *)p)[4];
     ih = ((u16 *)p)[5];
     r.x = ix;

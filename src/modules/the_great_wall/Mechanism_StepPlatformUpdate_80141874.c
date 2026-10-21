@@ -41,6 +41,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Arg *self) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
             break;
         }
+
         if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
             self->riderLatch = 0;
         }
@@ -49,6 +50,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Arg *self) {
         if (obj->unk32 == 0xB5) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
+
         if (obj->unk32 >= ((self->steps * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 2;
@@ -66,6 +68,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Arg *self) {
             self->unk16 = obj->z;
             break;
         }
+
         if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
             self->riderLatch = 0;
         }
@@ -74,6 +77,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Arg *self) {
         if (obj->unk32 == 0xDD) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
+
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
@@ -83,5 +87,6 @@ block_24:
         }
         break;
     }
+
     return 0;
 }

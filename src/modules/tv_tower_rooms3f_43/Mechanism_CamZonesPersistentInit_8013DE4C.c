@@ -29,9 +29,11 @@ s32 Mechanism_CamZonesPersistentInit_8013DE4C(Thing *g) {
     p = (Entry *)((s8 *)D_800EC410_game.mechanisms + slot * 0x18);
     cond = p->count < g->threshold;
     g->state = 0;
+
     if (!cond) {
         g->state = 2;
         Camera_SetAllZonesPersistent_8004BD2C(slot, g);
     }
+
     return 0;
 }

@@ -26,5 +26,6 @@ s32 Mechanism_BarrierFlagUpdate_80142424(Arg0 *self) {
             D_800AFB02_barrierFlag = st;
         }
     }
+
     return 0;
 }

@@ -15,6 +15,7 @@ void CardMenu_PocketTransferThread_8013D784(void) {
         switch (D_8013AF7E_state) {
         case 19:
             CardMenu_PocketOnTransferCheck_8013D94C();
+
             if (D_800E3940_card.op != 13) {
                 Card_Request_80010000(11, 0);
             }

@@ -29,6 +29,7 @@ s32 Load_SeekRoom_800114D8(s32 room) {
     files = D_800A8290_rooms[room].files;
     cd->room = room;
     cd->list = files;
+
     if (Load_StartsAtFirstFile_800115F4(c->room, (s16)room) != 0) {
         cd->listIdx = 0;
         Cd_FilePos_80012C0C(&filePos, files[0].file);
@@ -36,6 +37,7 @@ s32 Load_SeekRoom_800114D8(s32 room) {
         cd->listIdx = 1;
         Cd_FilePos_80012C0C(&filePos, files[1].file);
     }
+
     mode = 0x80;
     D_800E3950_cd.seekPos = CdPosToInt(&filePos);
     Cd_Queue_80012360(0xE, &mode, D_800E3950_cd.result, 0);

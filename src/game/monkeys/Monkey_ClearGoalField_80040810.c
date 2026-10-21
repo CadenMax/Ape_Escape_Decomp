@@ -12,6 +12,7 @@ void Monkey_ClearGoalField_80040810(void) {
     for (i = 0; i < D_800B4DD8_monkeyNodeCount; i++) {
         D_800B4DC0_monkeyNodes[i].goalField[D_800B4DC8_curMonkey->nearSlot] = 0;
     }
+
     p = D_800B4DC8_curMonkey;
     p->goalAge = 0;
     p->goalNode = -1;

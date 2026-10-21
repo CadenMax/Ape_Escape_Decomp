@@ -53,6 +53,7 @@ void DashHoop_Draw_80098EAC(void) {
         ScaleMatrixL(&sc->m, &sc->v);
         break;
     }
+
     Model_ProjectRigid_800161E0(m, &sc->m, D_800E7DC0_projVerts);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, m);
 }

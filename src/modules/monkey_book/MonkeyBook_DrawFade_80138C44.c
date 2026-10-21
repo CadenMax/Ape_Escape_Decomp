@@ -35,6 +35,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     } else {
         ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8_fadeLevel * 255 / 30;
     }
+
     ((Tile *)p)->len = 3;
     ((Tile *)p)->code = 0x62;
     ((Tile *)p)->w = 0x180;
@@ -47,6 +48,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p += sizeof(Tile);
     ((Tpage *)p)->len = 1;
     ((Tpage *)p)->code = 0xE1000200 | tp;
@@ -56,6 +58,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
+
     p += sizeof(Tpage);
     D_800EC410_game.prim = p;
     return 0;

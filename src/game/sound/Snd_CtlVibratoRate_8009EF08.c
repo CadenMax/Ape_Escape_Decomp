@@ -16,6 +16,7 @@ void Snd_CtlVibratoRate_8009EF08(u8 seq) {
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
     rate = 240 / (60 - ((((u8 *)(p->pos + D_800E1914_sndSeqData))[2] * 58) / 127));
+
     if (p->sePlaying != 0) {
         for (i = 0; i < 0x18; i++) {
             e = &D_800E08B0_sndVoices[i];
@@ -27,9 +28,11 @@ void Snd_CtlVibratoRate_8009EF08(u8 seq) {
                 }
             }
         }
+
         p->pos += 5;
     } else {
         D_800B4EA0_sndChannel->vibRate = rate;
+
         for (i = 0; i < 0x18; i++) {
             e = &D_800E08B0_sndVoices[i];
             if ((e->midiCh == (p->status & 0xF)) && (e->bank == p->bank) &&
@@ -37,6 +40,7 @@ void Snd_CtlVibratoRate_8009EF08(u8 seq) {
                 e->vibRate = rate;
             }
         }
+
         p->pos += 3;
     }
 }

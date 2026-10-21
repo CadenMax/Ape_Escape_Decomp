@@ -40,10 +40,12 @@ s32 Cd_XAManage_80012110(void) {
                 if (CdControl(0x11, 0, result) != 0) {
                     sector = CdPosToInt(&result[5]);
                     D_800E3950_cd.xaSector = sector;
+
                     if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].length < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].start) {
                         if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
                             Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
                         }
+
                         D_800E3950_cd.state = 0x50000;
                     }
                 } else {
@@ -51,6 +53,7 @@ s32 Cd_XAManage_80012110(void) {
                 }
             } else {
                 CdControl(1, 0, result);
+
                 if (result[0] & 5) {
                     printf(D_800A41D8_strXaManageResult, result[0]);
                 }
@@ -65,13 +68,16 @@ s32 Cd_XAManage_80012110(void) {
     case 5:
         CdControl(1, 0, result);
         printf(D_800A4204_strCdDiskErrorStatus, result[0]);
+
         if (D_800E3950_cd.state & 0x10000) {
             D_800E3950_cd.state = 0xF0000;
+
             if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
                 Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
             }
         }
         break;
     }
+
     return 0;
 }

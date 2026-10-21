@@ -19,6 +19,7 @@ void Zako_PlayCycleSE_80054240(Zako *z) {
             if (z->animFrame == ((Struct80054240Entry *)z->animTable)[z->anim].start + 8) {
                 r = (D_800AE9D0_rand1 * 5) + 1;
                 D_800AE9D0_rand1 = r;
+
                 if ((r >> 8) & 1) {
                     Obj_PlaySE_80055424(z, 0x70);
                 } else {

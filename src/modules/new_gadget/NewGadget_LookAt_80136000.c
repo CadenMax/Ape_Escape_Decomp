@@ -28,6 +28,7 @@ void NewGadget_LookAt_80136000(SVECTOR *eye, SVECTOR *target) {
     if (dir.vx == 0 && dir.vz == 0) {
         dir.vz = 0x1000;
     }
+
     VectorNormal(&dir, &unit);
     x0 = -unit.vx;
     z0 = unit.vz;

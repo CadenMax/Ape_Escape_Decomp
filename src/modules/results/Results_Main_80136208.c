@@ -78,6 +78,7 @@ s32 Results_Main_80136208(void) {
     Mem_Init_8008C0FC();
     DrawSync(0);
     D_80139B74_scriptCtlClut = 0x3FDF;
+
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
@@ -91,6 +92,7 @@ s32 Results_Main_80136208(void) {
         Load_StartList_80011194(D_80139594_loadList);
         break;
     }
+
     D_800EC410_game.bufIdx = 0;
     Results_SelectVoiceAndRank_80138F8C();
     D_80139590_state = 0;
@@ -112,16 +114,20 @@ s32 Results_Main_80136208(void) {
     D_800EC410_game.db[1].draw.b0 = 0;
     D_800EC410_game.db[0].draw.b0 = 0;
     Results_InitSwirlMesh_80138B60();
+
     do {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
         D_80139B70_scriptCtl.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080);
+
         if (Results_Update_801368FC() < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(2);
+
         switch (D_80139590_state) {
         case 1:
             k = D_80139B70_scriptCtl.wipePhase;
@@ -167,27 +173,33 @@ s32 Results_Main_80136208(void) {
             PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
             break;
         }
+
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     } while (D_80139590_state != 4);
+
     DrawSync(0);
     VSync(0);
     Cd_StopXA_8001231C();
     Sound_StopAndUnload_800870A8(1);
+
     if (D_80139592_allCleared != 0) {
         D_800EC410_game.room = 0xFF;
     } else if (D_800EC410_game.gameMode == 0x14) {
         D_800EC410_game.gameMode = 9;
     } else {
         D_800EC410_game.gameMode = 0xD;
+
         if (D_800EC410_game.room == 0xFF) {
             return 0;
         }
+
         switch (D_800EC410_game.stage) {
         case 6:
             if (Save_RaceFlags_80096590(0x13) & 1) {
                 return 0;
             }
+
             D_800EC410_game.room = 0x13;
             D_800EC410_game.gameMode = 0x17;
             D_800EC410_game.selEra = 2;
@@ -197,6 +209,7 @@ s32 Results_Main_80136208(void) {
             if (Save_RaceFlags_80096590(0x24) & 1) {
                 return 0;
             }
+
             D_800EC410_game.room = 0x24;
             D_800EC410_game.gameMode = 0x17;
             D_800EC410_game.selEra = 5;
@@ -211,6 +224,7 @@ s32 Results_Main_80136208(void) {
             if (Save_CutsceneSeen_80096648(4)) {
                 return 0;
             }
+
             D_800EC410_game.gameMode = 0x1A;
             D_800EC410_game.cutscene = 4;
             break;
@@ -218,10 +232,12 @@ s32 Results_Main_80136208(void) {
             if (Save_CutsceneSeen_80096648(1)) {
                 return 0;
             }
+
             D_800EC410_game.gameMode = 0x1A;
             D_800EC410_game.cutscene = 1;
             break;
         }
     }
+
     return 0;
 }

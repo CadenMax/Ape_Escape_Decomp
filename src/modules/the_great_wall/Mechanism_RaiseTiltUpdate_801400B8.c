@@ -27,6 +27,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Ent *self) {
         if ((st < 3) || (st == 4) || (st != 5)) {
             goto end;
         }
+
         self->angle += self->velUp;
         if (self->angle >= 0x4AB) {
             self->angle = 0x4AA;
@@ -40,6 +41,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Ent *self) {
             self->state = 4;
         }
     }
+
     GreatWall_RaiseTiltApply_8014019C(self);
 end:
     return 0;

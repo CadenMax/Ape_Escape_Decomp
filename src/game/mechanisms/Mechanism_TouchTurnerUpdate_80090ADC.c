@@ -61,6 +61,7 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(Struct90ADC *e) {
             rot.vz = 0;
             rot.vy = 0;
             rot.vx = 0;
+
             switch (e->unk8[0]) {
             case 0x38:
                 rot.vx = -ang - e->turn;
@@ -99,8 +100,10 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(Struct90ADC *e) {
                 }
                 break;
             }
+
             RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[e->unk8[i + 1]].rotOrMtx);
         }
     }
+
     return 0;
 }

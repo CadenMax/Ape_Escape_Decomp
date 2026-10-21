@@ -35,6 +35,7 @@ void Briefing_UpdateSwirlColors_8013A944(void) {
             p++;
             x++;
         } while (x < 16);
+
         i--;
         p -= 32;
     } while (i >= 2);
@@ -50,14 +51,19 @@ void Briefing_UpdateSwirlColors_8013A944(void) {
 
     if (D_800EC410_game.frame & 0xFF) {
         v = D_800EC410_game.frame << 5;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += (((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
         }
+
         v = (D_800EC410_game.frame << 5) + 0x555;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
         }
+
         v = (D_800EC410_game.frame << 5) + 0xAAA;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
         }

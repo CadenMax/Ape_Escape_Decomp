@@ -23,5 +23,6 @@ s32 Collision_MemoIsNew_800723E0(s16 id, s32 key) {
             }
         }
     }
+
     return 1;
 }

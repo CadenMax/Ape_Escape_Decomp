@@ -27,6 +27,7 @@ s32 CD_initvol_8010F5CC(void) {
         D_801179CC_spuRegs->mainVolL = 0x3FFF;
         D_801179CC_spuRegs->mainVolR = 0x3FFF;
     }
+
     D_801179CC_spuRegs->cdVolL = 0x3FFF;
     D_801179CC_spuRegs->cdVolR = 0x3FFF;
     D_801179CC_spuRegs->ctrl = 0xC001;

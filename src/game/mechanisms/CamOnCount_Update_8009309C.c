@@ -24,6 +24,7 @@ s32 CamOnCount_Update_8009309C(Arg8009309C *e) {
     if (idx < 0) {
         return 0;
     }
+
     switch (e->state) {
     case 0:
         target = &D_800EC410_game.mechanisms[idx];
@@ -41,5 +42,6 @@ s32 CamOnCount_Update_8009309C(Arg8009309C *e) {
     case 2:
         break;
     }
+
     return 0;
 }

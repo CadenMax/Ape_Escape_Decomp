@@ -37,6 +37,7 @@ s32 Mechanism_SpinEaseInit_8013E2A8(Actor *g) {
         g->easeStart1 = D_800EC410_game.roomObjs[g->roomObj + 1].unk2A;
         g->loopSE = Sound_PlayLooped_800879B8(0, 0xB4);
     }
+
     g->unk6 = 0;
     return 0;
 }

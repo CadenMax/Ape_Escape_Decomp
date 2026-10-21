@@ -28,6 +28,7 @@ typedef struct {
             u8 r, g, b, code;
         } c;
     } u;
+
     u32 xy;
     u32 wh;
 } TileP;
@@ -99,10 +100,12 @@ s32 GameOver_Main_80136208(void) {
     D_80136E30_timer = 0;
     GameOver_PickVariant_80136C94();
     Load_StartList_80011194(D_80136E34_loadList);
+
     while (Load_Poll_800116C0() >= 0) {
         VSync(2);
         Cd_Manage_800125B8();
     }
+
     Cd_Sync_8001256C(0);
     GameOver_LoadModels_80136780();
     Sound_StopSEResetVolume_80086248();
@@ -125,6 +128,7 @@ s32 GameOver_Main_80136208(void) {
     GameOver_LookAt_80136000(&D_80137010_camera.pos, &D_80137010_camera.tgt);
     GameOver_StartCharacterAnim_80136C04();
     GameOver_PlayVoice_80136C6C();
+
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
@@ -154,9 +158,11 @@ s32 GameOver_Main_80136208(void) {
         ot2 = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF];
         addp(ot2, t);
         D_800EC410_game.prim = (u8 *)(t + 1);
+
         if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == 0) {
             break;
         }
+
         DrawSync(0);
         VSync(0);
         D_800EC410_game.frame++;
@@ -175,9 +181,11 @@ s32 GameOver_Main_80136208(void) {
             D_80137010_camera.pos.vy += dy;
             D_80137010_camera.pos.vz += dz;
         }
+
         GameOver_LookAt_80136000(&D_80137010_camera.pos, &D_80137010_camera.tgt);
         D_80137010_camera.frame++;
     }
+
     D_800EC410_game.gameMode = 0xD;
     ClearImage(&r, 0, 0, 0);
     DrawSync(0);

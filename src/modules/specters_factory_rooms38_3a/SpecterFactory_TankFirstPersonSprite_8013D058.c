@@ -29,9 +29,11 @@ void SpecterFactory_TankFirstPersonSprite_8013D058(void) {
     f = D_800EC410_game.frame;
     t = f & 0x1F;
     g = f & 8;
+
     if (t >= 0x10) {
         t = 0x1F - t;
     }
+
     t = (t << 3) + 0x60;
     p = D_800EC410_game.prim;
     ot = (OtBuf8013 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

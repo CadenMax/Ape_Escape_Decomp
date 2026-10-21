@@ -57,17 +57,21 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
     dirs = D_800A5E64_diagonalDirs;
     w = shape->sizeX + query->radius;
     d = shape->sizeZ + query->radius;
+
     if (D_800B2194_collisionPos->x > shape->x + w || shape->x - w > D_800B2194_collisionPos->x ||
         D_800B2194_collisionPos->z > shape->z + d || shape->z - d > D_800B2194_collisionPos->z) {
         return 0;
     }
+
     if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, shape->y, shape->sizeY) == 0) {
         return 0;
     }
+
     dist = Collision_DiagonalDistance_80077518(query->shape, D_800B2194_collisionPos, shape, foot);
     if (query->radius + 0x20 < dist) {
         return 0;
     }
+
     e1 = ABS(foot[0] - shape->x);
     // e3 is never read, but the assignment inside the test is needed for the byte match
     if (shape->sizeX + shape->sizeZ >= (e3 = e1 + ABS(foot[2] - shape->z))) {
@@ -75,6 +79,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
         dx = D_800B2194_collisionPos->x - shape->x;
         dz = D_800B2194_collisionPos->z - shape->z;
         q = ((dx * shape->sizeZ / shape->sizeX < dz) << 1) | (dx * -shape->sizeZ / shape->sizeX < dz);
+
         switch (side) {
         case 0:
             if (q == 0 || q == 2) {
@@ -97,9 +102,11 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
             }
             break;
         }
+
         if (dist == 0) {
             q = 4;
         }
+
         if (q == 0 || q == 3) {
             out[2] = shape->z - D_800B2194_collisionPos->z;
             out[2] = (D_800B2194_collisionPos->z < shape->z) ? out[2] - d : out[2] + d;
@@ -111,6 +118,7 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
             uz = dirs.v[side].vz / 2048;
             ax = ABS(foot[0] - D_800B2194_collisionPos->x);
             az = ABS(foot[2] - D_800B2194_collisionPos->z);
+
             if (dist > 0) {
                 out[0] = ux * (ax * (query->radius + 0x20) / dist - ax);
                 out[2] = uz * (az * (query->radius + 0x20) / dist - az);
@@ -122,12 +130,15 @@ s32 Collision_ShapeDiagonal_800744FC(StructA *shape, StructC *query, s32 *out) {
                 out[2] = uz * (az * (query->radius + 0x20) / dist + az);
             }
         }
+
         if (D_800B2194_collisionPos->y - query->height < shape->y && shape->y - shape->sizeY < D_800B2194_collisionPos->y) {
             if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, shape) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, shape) && dist < 0) {
                 out[3] = shape->y - (D_800B2194_collisionPos->y - query->height);
             }
         }
+
         return 1;
     }
+
     return 0;
 }

@@ -15,6 +15,7 @@ void Pause_BlurStep_8007FA30(void) {
     if (D_800BF038_pauseBlur.done == 0) {
         row = D_800BF038_pauseBlur.row;
         last = 1;
+
         if (row >= 4) {
             last = row - 4;
         }
@@ -22,7 +23,9 @@ void Pause_BlurStep_8007FA30(void) {
             Pause_BlurRow_8007F954(row);
             row -= 1;
         }
+
         D_800BF038_pauseBlur.row = last;
+
         if (last == 1) {
             D_800BF038_pauseBlur.done = last;
         }

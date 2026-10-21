@@ -34,6 +34,7 @@ void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
         if ((s16) sc->posY < ground + 0x100) {
             cam->eye.vy = top;
         }
+
         if (cam->eye.vy < (s16) sc->posY - 0x400) {
             cam->eye.vy = sc->posY - 0x400;
         }

@@ -19,6 +19,7 @@ void Ski_DrawMenuBackground_80105118(void) {
     for (i = 0; i < 0x18; i++) {
         AddPrim(D_801403A4_curOt, (u8 *)p++);
     }
+
     AddPrim(D_801403A4_curOt, D_8016F240_menuBgDrawModes + D_801403D0_bufIdx * 12);
     AddPrim(D_801403A4_curOt + 4, D_80141E10_menuBgEdgeTiles + D_801403D0_bufIdx * 16);
     AddPrim(D_801403A4_curOt + 4, D_8016F268_menuBgPanelTiles + D_801403D0_bufIdx * 16);

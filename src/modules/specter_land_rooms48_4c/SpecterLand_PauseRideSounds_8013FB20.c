@@ -12,9 +12,11 @@ s32 SpecterLand_PauseRideSounds_8013FB20(s32 resume) {
         if (D_801434C0_rideLoopSE_50AD.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAD, D_801434C0_rideLoopSE_50AD.handle, 0, 0x3C);
         }
+
         if (D_801434C4_rideLoopSE_50AE.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAE, D_801434C4_rideLoopSE_50AE.handle, 0, 0x3C);
         }
+
         if (D_801434C8_boardSE.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAC, D_801434C8_boardSE.handle, 0, 0x3C);
         }
@@ -22,12 +24,15 @@ s32 SpecterLand_PauseRideSounds_8013FB20(s32 resume) {
         if (D_801434C0_rideLoopSE_50AD.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAD, D_801434C0_rideLoopSE_50AD.handle, 1, 1);
         }
+
         if (D_801434C4_rideLoopSE_50AE.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAE, D_801434C4_rideLoopSE_50AE.handle, 1, 1);
         }
+
         if (D_801434C8_boardSE.handle >= 0) {
             Sound_ScaleSEVolume_80087C7C(0xAC, D_801434C8_boardSE.handle, 1, 1);
         }
     }
+
     return 0;
 }

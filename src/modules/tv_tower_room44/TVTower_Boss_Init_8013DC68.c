@@ -38,10 +38,12 @@ void TVTower_Boss_Init_8013DC68(void) {
     st = &D_80143EF8_bossCtl;
     st->waiting = 1;
     hdr = D_800EC410_game.zakoData;
+
     if (Save_ProgressByte_8009648C(0) == 5) {
         D_800AF920_bossOff = 1;
         return;
     }
+
     i = 0;
     o = D_80143D70_bossActors;
     D_800E6A7E_zako0Status[0] = 0;
@@ -50,6 +52,7 @@ void TVTower_Boss_Init_8013DC68(void) {
     st->timer = 0;
     st->itemDropped = 0;
     src = (Src *)((u8 *)D_800EC410_game.zakoData + hdr->spawnsOfs);
+
     for (; i < 2; i++, o++) {
         TVTower_BindActorModel_8013D1F0(i, o, &o->anims);
         o->posX = src[i].x;
@@ -66,6 +69,7 @@ void TVTower_Boss_Init_8013DC68(void) {
         o->dir.vx = 0x1000;
         o->dir.vy = 0;
         o->dir.vz = 0;
+
         if (src[i].type == 0xC8) {
             o->state = 0;
             TVTower_SetActorAnim_80140948(o, 2);
@@ -78,6 +82,7 @@ void TVTower_Boss_Init_8013DC68(void) {
             o->height = 0x300;
         }
     }
+
     TVTower_Boss_InitDrones_8013F68C();
     TVTower_Boss_InitBomb_8013F130();
     TVTower_Boss_ClearGroundWaves_8013ECF4();

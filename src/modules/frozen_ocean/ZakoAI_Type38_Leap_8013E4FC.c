@@ -11,11 +11,13 @@ void ZakoAI_Type38_Leap_8013E4FC(Zako *actor) {
     s32 speed;
 
     actor->velY = -(actor->unkA8 + 7) * 11;
+
     if (actor->unkA8 != 0) {
         speed = Vec_Length_80046638(D_800EC2A0_player.posX - actor->posX, 0, D_800EC2A0_player.posZ - actor->posZ) / 22;
     } else {
         speed = 0x11;
     }
+
     actor->turnLeft = 0;
     actor->unkDD = 0;
     actor->flags.w = (actor->flags.w | 0x400) & ~0x20;

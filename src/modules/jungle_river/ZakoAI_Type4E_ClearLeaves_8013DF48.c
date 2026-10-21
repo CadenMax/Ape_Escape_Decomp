@@ -15,5 +15,6 @@ Entry *ZakoAI_Type4E_ClearLeaves_8013DF48(void)
     for (i = 0; i < 64; i++, entry++) {
         entry->active = 0;
     }
+
     return entry;
 }

@@ -17,11 +17,13 @@ void ZakoAI_Type18_AttackHit_8013ED00(Zako *z, s32 parent) {
     if (frame == 0x2A) {
         Obj_PlaySE_80055424(z, 0x1A);
     }
+
     if (!(z->flags.w & 1) && (frame >= 0x30) && (frame < 0x36)) {
         if (Zako_PopHitResult_8005830C(z, 0) == 6) {
             z->flags.w |= 1;
             return;
         }
+
         z->hit[0] = Zako_AddHitSphere_8005815C(parent, 0x12C,
             (s16) (z->posX + ((z->dir.vx * 25) >> 9)),
             (s16) (z->posY - 0xC8),

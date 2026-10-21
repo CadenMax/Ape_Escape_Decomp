@@ -21,5 +21,6 @@ s16 Snd_GetChannelProgram_8013489C(s16 seq, s16 ch, s16 arg2) {
     } else {
         ret = -1;
     }
+
     return ret;
 }

@@ -65,20 +65,24 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     } else if (D_80146380_boxers[1].id >= 0x14) {
         D_80146380_boxers[1].id = 1;
     }
+
     for (i = 0; i < 2; i++) {
         if (D_80146380_boxers[i].id >= 0x14) {
             k = 0x28;
         } else {
             k = i + D_80146380_boxers[i].id * 2;
         }
+
         if (D_80135E20_loadedModel[i] != k) {
             D_80135E20_loadedModel[i] = k;
             D_8012EE60_bxsaruPackEntry[0].b0 = 0;
             D_8012EE60_bxsaruPackEntry[0].b1 = k;
             Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, &D_8014B7A0_boxerModelBufs[i]);
         }
+
         bcopy(&D_8014B7A0_boxerModelBufs[i], &D_80159FA0_boxerModelCopies[i], 0x7400);
     }
+
     switch (arg & 0x3800) {
     default:
         D_80135D0A_playerFlags = 0x5000;
@@ -101,30 +105,37 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         D_80135D08_gameFlags = 0x210;
         break;
     }
+
     Boxing_ClearScreen_801119F4();
     SetDispMask(1);
     Boxing_SeedRand_80111D28();
+
     for (i = D_80146380_boxers[0].id + D_80146380_boxers[1].id; i != 0; i--) {
         Boxing_Rand_80111D38();
     }
+
     Boxing_ResetCamera_80110324();
     Boxing_InitBoxers_801053FC();
     Boxing_InitTrainingHud_8010E0B4();
     Boxing_ClearParticles_801101FC();
+
     for (j = 0; j < 2; j++) {
         D_80135E38_vibSmallTimer[j] = 0;
         D_80135E40_vibLargeTimer[j] = 0;
         D_80135E3C_vibLevel[j] = 0;
     }
+
     SetVib();
     SsUtVibrateOn();
     Boxing_HideBanner_801049F8();
     Boxing_InitCrowdNoise_80110490();
+
     for (i = 0; i < 2; i++) {
         ClearOTag(D_801473D0_hudOts + i * 64, 0x10);
         ClearOTag(D_801477A0_ots + i * 0x2000, 0x400);
         ClearOTag(D_801477A0_ots + 0x1000 + i * 0x2000, 0x400);
     }
+
     D_80135D50_hudOt = D_801473D0_hudOts;
     D_80135D90_curOt = D_801477A0_ots;
     D_80135D94_curOt2 = D_801477A0_ots + 0x1000;
@@ -133,6 +144,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     D_80135D00_frameCount = 0;
     D_80135D08_gameFlags &= 0x1210;
     ret = 0;
+
     switch (arg & 0x3800) {
     default:
         ret = Boxing_RunMatch_801158F8(arg);
@@ -142,11 +154,14 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
             ret = -1;
             break;
         }
+
         D_80135E36_menuTimer = 0;
         D_80135E34_menuCursor = 0;
+
         do {
             D_80135E18_frameFunc();
         } while (menu_step(D_8012ED68_vsRetryMenu, 1) == 0);
+
         if (D_80135E34_menuCursor == 0) {
             ret = -2;
         }
@@ -156,11 +171,14 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
             ret = -1;
             break;
         }
+
         D_80135E36_menuTimer = 0;
         D_80135E34_menuCursor = 0;
+
         do {
             Boxing_FightFrame_8011493C();
         } while (menu_step(D_8012ED5C_trainingRetryMenu, 1) == 0);
+
         if (D_80135E34_menuCursor == 0) {
             ret = -2;
         }
@@ -170,6 +188,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         ret = Boxing_RunDemo_80116B00(arg);
         break;
     }
+
     Boxing_StopCrowdNoise_801104EC();
     DrawSync(0);
     VSync(0);

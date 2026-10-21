@@ -24,16 +24,20 @@ void Cutscene_LoadText_8013A910(s32 *data) {
     for (i = 0; i < D_8013C784_textCount; i++) {
         cnt = 1;
         text = (u8 *)data + D_8013C7C8_textEntries[i].off;
+
         for (j = 0; j < D_8013C7C8_textEntries[i].count; j++) {
             if (text[j] == 0xD && j > 0 && text[j - 1] >= 0x10) {
                 text[j] = 0;
                 cnt++;
             }
         }
+
         D_8013C7C8_textEntries[i].count = cnt;
     }
+
     r = D_8013C770_textClutRect;
     StoreImage(&r, D_8013C788_savedTextClut);
+
     for (i = 0; i < 32; i++) {
         if (i == 0 || i == 4 || i == 8 || i == 12 || i == 16 || i == 17 || i == 18 || i == 19) {
             clut[i] = 0;
@@ -41,6 +45,7 @@ void Cutscene_LoadText_8013A910(s32 *data) {
             clut[i] = 0x421;
         }
     }
+
     LoadImage(&r, clut);
     DrawSync(0);
 }

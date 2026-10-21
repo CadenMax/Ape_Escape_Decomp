@@ -15,6 +15,7 @@ void Zako_UnmarkParentKills_80054A28(s32 *killMask) {
                 ((u32)(D_800E6A20_zako[i].type - 0x68) < 2U)) {
                 *killMask &= ~(1 << D_800E6A20_zako[D_800E6A20_zako[i].parent].spawner);
             }
+
             i--;
         } while (i >= 0);
     }

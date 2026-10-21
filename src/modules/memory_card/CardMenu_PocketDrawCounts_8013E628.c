@@ -51,6 +51,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
     s16 v;
 
     p = (Sprt *)D_800EC410_game.prim;
+
     for (i = 0; i < 12; i++) {
         if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
             p->len = 4;
@@ -62,8 +63,10 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
             p->g0 = 0x30;
             p->b0 = 0x30;
         }
+
         p->clut = (D_8013F484_countItems[i].clutY << 6) | ((D_8013F484_countItems[i].clutX >> 4) & 0x3F);
         p->x0 = D_8013F484_countItems[i].x;
+
         if (D_8013F484_countItems[i].row == 0) {
             p->y0 = D_8013F484_countItems[i].y + 3;
             p->w = D_8013F5C4_countGlyphs[12].w;
@@ -77,28 +80,35 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
             p->u0 = D_8013F484_countItems[i].u + D_8013F5C4_countGlyphs[10].u;
             p->v0 = D_8013F484_countItems[i].v + D_8013F5C4_countGlyphs[10].v;
         }
+
         p->y0 += 0x10;
         addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
         p++;
         v = D_8013F614_counts[i];
+
         if (i == 1) {
             v--;
         }
+
         d[0] = (s16)(v % 10);
         if (d[0] == 0) {
             d[0] = 10;
         }
+
         d[0]--;
         d[1] = (s16)((s16)(v % 100) / 10);
         if (d[1] == 0) {
             d[1] = 10;
         }
+
         d[1]--;
         d[2] = (s16)(v / 100);
         if (d[2] == 0) {
             d[2] = 10;
         }
+
         d[2]--;
+
         if (i == 0 || i == 6) {
             n = 3;
             x = D_8013F484_countItems[i].x + 0x34;
@@ -106,6 +116,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
             n = 2;
             x = D_8013F484_countItems[i].x + 0x26;
         }
+
         for (j = 0; j < n; j++) {
             if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
                 p->len = 4;
@@ -117,6 +128,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
                 p->g0 = 0x30;
                 p->b0 = 0x30;
             }
+
             p->clut = (D_8013F484_countItems[i].clutY << 6) | ((D_8013F484_countItems[i].clutX >> 4) & 0x3F);
             p->x0 = x - D_8013F5C4_countGlyphs[d[j]].w;
             p->y0 = D_8013F484_countItems[i].y + 0x10;
@@ -129,6 +141,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
             { s32 t = x - 2; x = t - D_8013F5C4_countGlyphs[d[j]].w; }
         }
     }
+
     ((u8 *)p)[3] = 1;
     ((u32 *)p)[1] = 0xE1000209;
     addp(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);

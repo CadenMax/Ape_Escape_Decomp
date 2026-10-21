@@ -10,5 +10,6 @@ void GalaxyMonkey_ClearEnemies_8013A2DC(void) {
     for (i = 15; i >= 0; i--) {
         D_8013F458_enemies[i].type = 0;
     }
+
     D_8013FC30_kills = 0;
 }

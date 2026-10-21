@@ -70,6 +70,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
     Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, D_8013B234_models);
+
     if (g->gameMode == 0x15) { // also the mode-0x15 carousel of models[1..3]; models[1] (the PocketStation, seen in the running game) only while pocketEnabled
         lim = -D_8013AF7A_actionCursor << 9;
         if (D_8013AFA0_carouselAngle < lim - 0x80) {
@@ -79,6 +80,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
         } else {
             D_8013AFA0_carouselAngle = lim;
         }
+
         for (i = 0; i < 3; i++) {
             pos.vx = rsin(D_8013AFA0_carouselAngle + (i << 9)) >> 1;
             pos.vy = (rcos(D_8013AFA0_carouselAngle + (i << 9)) >> 2) - 0xC8;
@@ -86,11 +88,13 @@ s32 CardMenu_DrawBackground_80139A80(void) {
             rot.vx = 0x80;
             rot.vz = 0;
             rot.vy = -(u16)D_800EC410_game.frame << 3;
+
             if (i != 0 || D_8013AF94_pocketEnabled != 0) {
                 CardMenu_DrawModel_8013A81C(&pos, &rot, &D_8013B234_models[i + 1], 0x1000);
             }
         }
     }
+
     t = Math_StepToward_800463C4(D_8013AF9C_spinSpeed, 0x10, 0x20);
     D_8013AF9C_spinSpeed = t;
     D_8013AF98_spinAngle += t;

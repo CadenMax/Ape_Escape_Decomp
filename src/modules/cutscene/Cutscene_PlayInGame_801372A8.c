@@ -95,15 +95,18 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     cnt = flag;
     Gfx_WaitFlip_8005DEBC();
     D_8013C4FC_savedGeomScreen = ReadGeomScreen();
+
     if (D_800F5B60_cutsceneReq.objects == 0) {
         printf(D_8013C0EC_strDemoError);
         exit(1);
     }
+
     Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].cdFile, D_8013C2B4_inGameScenes[scene].file);
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
     Cutscene_BindObjects_8013998C(D_800F5B60_cutsceneReq.objects);
+
     switch (scene) {
     case 1:
     case 3:
@@ -112,31 +115,40 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         break;
     case 12:
         buf = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount);
+
         for (i = D_800EC410_game.modelCount - 1; i >= 0; i--) {
             buf[i] = (*D_800B4E24_roomModels[i].model & 0xF0000) >> 16;
             *D_800B4E24_roomModels[i].model |= 0xF0000;
         }
         break;
     }
+
     if (D_800F5B60_cutsceneReq.text != 0) {
         Cutscene_LoadText_8013A910(D_800F5B60_cutsceneReq.text);
     }
+
     if (scene == 6) {
         D_8013C228_cmdSetCameraHandler = Cutscene_CmdSetCameraScaled_80138114;
     }
+
     if ((D_8013C2B4_inGameScenes[scene].flags >> 1) & 1) {
         mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }
+
     Sound_SetCDVolume_80086320(-1);
+
     while (CdControlB(0xC, 0, 0) == 0) {
     }
+
     Cutscene_StreamStart_8013644C(CdIntToPos(CdPosToInt(D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
+
     if (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         // two nested do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match
         do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
         return 1;
     }
+
     t24 = D_800EC060_roomGrid.fogScale;
     t28 = D_800EC060_roomGrid.fogStart;
     D_800EC060_roomGrid.fogScale = 0xF000;
@@ -148,6 +160,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     D_8013C524_vsyncRate = 2;
     t = VSync(-1);
     D_800EC410_game.frame = 1;
+
     while (1) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
@@ -155,39 +168,51 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
             D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
             p += *p;
         }
+
         RoomModels_Draw_80016F54();
         Hud_Draw_8005E120();
+
         if (D_800EC410_game.room != 0x46) {
             Boss_Update_8005AD08();
         }
+
         Effects_Update_80069C4C();
         Effects_UpdatePools_8006AA58();
         Vram_AnimateTextures_80069258();
+
         if (p[1] == 0xFFFF) {
             break;
         }
+
         // the frame-limit exit jumps into the skip-button exit below; a separate
         // EndInGame call and return here changes the code, needed for the byte match
         if (D_8013C2C0_frameLimit != 0 && D_800EC410_game.frame >= D_8013C2C0_frameLimit) {
             goto fail;
         }
+
         StFreeRing(cmds);
         D_800EC410_game.frame++;
+
         while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
         }
+
         if (flag) {
             n = cnt >> 1;
             flag = 0;
             cnt -= n * 2;
+
             do {
                 StRingStatus(&freeSectors, &overSectors);
+
                 if (overSectors >= 4) {
                     StFreeRing(cmds);
+
                     while (Cutscene_StreamNext_80136E68(&cmds, &header) != 0) {
                     }
                 }
             } while (--n);
         }
+
         DrawSync(0);
         n = t;
         VSync(D_8013C524_vsyncRate);
@@ -198,6 +223,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         if (cnt >= 3) {
             flag = 1;
         }
+
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Pad_Update_80013254(0);
         prev = pad;
@@ -208,6 +234,7 @@ fail:
             return 1;
         }
     }
+
     DrawSync(0);
     VSync(D_8013C524_vsyncRate);
     PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);

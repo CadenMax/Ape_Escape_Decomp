@@ -22,10 +22,12 @@ void MessageWindow_DrawText_8008E060(void) {
     p = D_800F5AC0_messageWindow.pageStart;
     end = D_800F5AC0_messageWindow.cursor;
     val = D_800F5AC0_messageWindow.clutY;
+
     for (;;) {
         if (p >= end) {
             return;
         }
+
         p = Text_NextGlyph_8008DE48(p, &glyph);
         Text_DrawGlyph_8008DAB0(glyph, val, 1);
     }

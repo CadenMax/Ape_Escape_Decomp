@@ -5,5 +5,6 @@ void Monkey_StartSwimTurning_80035F74(void) {
     if (Monkey_IsSwimming_80033C20() == 0) {
         Monkey_Splash_80039268();
     }
+
     Monkey_SetAction_80033240(0xC);
 }

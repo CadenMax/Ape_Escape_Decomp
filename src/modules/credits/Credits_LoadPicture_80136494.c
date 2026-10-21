@@ -14,6 +14,7 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
     u32 *p;
 
     p = (u32 *)0x80155000;
+
     if (index != 0) {
         do {
             p += 2;
@@ -22,6 +23,7 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
             p += p[0] >> 2;
         } while (index != 0);
     }
+
     p += 2;
     rect = *(ImgRect *)((u8 *)p + 4);
     rect.x = 0x1C0;

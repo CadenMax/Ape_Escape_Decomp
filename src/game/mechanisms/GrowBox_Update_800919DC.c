@@ -21,6 +21,7 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
         if (e->unk6 == 0) {
             Sound_PlaySEAt_80087AF8(0x9B, obj);
         }
+
         e->unk6 += e->unkA;
         if (e->unk6 > 0x1000) {
             e->unk6 = 0x1000;
@@ -36,8 +37,10 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
         }
         break;
     }
+
     if (e->state != 0) {
         GrowBox_Apply_80091BD0(obj, e);
     }
+
     return 0;
 }

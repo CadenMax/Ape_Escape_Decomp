@@ -64,6 +64,7 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
     D_800EC2A0_player.stateFlags = 1;
+
     if ((D_800EC2A0_player.area >> 12) == 1) {
         D_800EC2A0_player.waterBoxY = ((HwBlk *)0x1F8003D4)->y;
         D_800EC2A0_player.waterY = ((HwBlk *)0x1F8003D4)->y - ((HwBlk *)0x1F8003D4)->sizeY;
@@ -73,6 +74,7 @@ void TVTower_BoatRidden_801433F0(void) {
             D_800EC2A0_player.moveY = 0;
             D_800EC2A0_player.accelY = 0;
         }
+
         a->savedX = D_800EC2A0_player.posX;
         a->savedY = D_800EC2A0_player.posY;
         a->savedZ = D_800EC2A0_player.posZ;
@@ -85,8 +87,10 @@ void TVTower_BoatRidden_801433F0(void) {
             D_800EC2A0_player.moveZ = -D_800EC2A0_player.prevVelZ;
             D_800EC2A0_player.moveY = 0;
         }
+
         D_800EC2A0_player.accelY += D_800EC0D4_gravt << 7;
     }
+
     D_800EC2A0_player.moveX = CLAMP(D_800EC2A0_player.moveX, -0x20, 0x20);
     D_800EC2A0_player.moveZ = CLAMP(D_800EC2A0_player.moveZ, -0x20, 0x20);
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
@@ -98,8 +102,10 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800EC2A0_player.velY = CLAMP(D_800EC2A0_player.velY, -0x1E000, 0x1E000);
 
     dx = 0;
+
     if (D_800E69C2_camLookMode != 1) {
         dz = 0;
+
         if (pad->rightY > 100) {
             a->extra.oar.rightHold++;
         } else if (pad->rightY < -100) {
@@ -108,6 +114,7 @@ void TVTower_BoatRidden_801433F0(void) {
             a->extra.oar.rightHold = 0;
             a->extra.oar.rightAngle = 0;
         }
+
         if (pad->leftY > 100) {
             a->extra.oar.leftHold++;
         } else if (pad->leftY < -100) {
@@ -115,9 +122,11 @@ void TVTower_BoatRidden_801433F0(void) {
         } else {
             a->extra.oar.leftHold = 0;
         }
+
         if ((a->extra.oar.rightHold >= 0x10 && a->extra.oar.leftHold >= 0x10) || (a->extra.oar.rightHold < -0xF && a->extra.oar.leftHold < -0xF)) {
             a->extra.oar.leftAngle = a->extra.oar.rightAngle;
         }
+
         if (a->extra.oar.rightHold >= 0xF) {
             a->extra.oar.rightHold = 0xF;
             ang = a->extra.oar.rightAngle + 0x100;
@@ -139,6 +148,7 @@ void TVTower_BoatRidden_801433F0(void) {
             a->extra.oar.sticks.rightX = t;
             a->extra.oar.rightAngle = ang & 0xFFF;
         }
+
         if (a->extra.oar.sticks.rightX > 0x50) {
             if (a->extra.oar.rightHold >= 0xF) {
                 dx -= 0x20;
@@ -150,6 +160,7 @@ void TVTower_BoatRidden_801433F0(void) {
                 dx -= D_800E5584_padRightTurn >> 6;
                 dz += D_800E5584_padRightTurn >> 4;
             }
+
             if (!(a->unk8C & 1)) {
                 a->unk8C = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
@@ -163,6 +174,7 @@ void TVTower_BoatRidden_801433F0(void) {
                 a->unk8C = 0;
             }
         }
+
         if (a->extra.oar.leftHold >= 0xF) {
             a->extra.oar.leftHold = 0xF;
             ang = a->extra.oar.leftAngle + 0x100;
@@ -184,6 +196,7 @@ void TVTower_BoatRidden_801433F0(void) {
             a->extra.oar.sticks.leftX = t;
             a->extra.oar.leftAngle = ang & 0xFFF;
         }
+
         if (a->extra.oar.sticks.leftX < -0x50) {
             if (a->extra.oar.leftHold >= 0xF) {
                 dx += 0x20;
@@ -195,6 +208,7 @@ void TVTower_BoatRidden_801433F0(void) {
                 dx -= D_800E5588_padLeftTurn >> 6;
                 dz -= D_800E5588_padLeftTurn >> 4;
             }
+
             if (!(a->unk8D & 1)) {
                 a->unk8D = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
@@ -208,12 +222,14 @@ void TVTower_BoatRidden_801433F0(void) {
                 a->unk8D = 0;
             }
         }
+
         Matrix_Identity_8004639C(&m);
         RotMatrixY(dx, &m);
         ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         D_800EC2A0_player.accelX += (D_800EC2A0_player.dir.vx * dz) >> 2;
         D_800EC2A0_player.accelZ += (D_800EC2A0_player.dir.vz * dz) >> 2;
     }
+
     D_800EC2A0_player.velX += D_800EC2A0_player.accelX;
     D_800EC2A0_player.velY += D_800EC2A0_player.accelY;
     D_800EC2A0_player.velZ += D_800EC2A0_player.accelZ;
@@ -245,9 +261,11 @@ void TVTower_BoatRidden_801433F0(void) {
     Model_BuildBoneMats_80015524(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, a);
+
     if (++D_800EC2A0_player.animFrame >= 0x1E) {
         D_800EC2A0_player.animFrame = 0;
     }
+
     Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
     RotMatrixY(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
@@ -263,9 +281,11 @@ void TVTower_BoatRidden_801433F0(void) {
     Model_BuildBoneMats_80015524(&D_800EC2A0_player, 1);
     Model_ProjectVerts_80016A80(&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800EC2A0_player);
+
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
         Player_SetMode_8007B3D4(0);
         Camera_ClearFollowTimers_8004B85C();
     }
+
     Boat_UpdateSplashes_8006C018();
 }

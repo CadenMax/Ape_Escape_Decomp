@@ -19,8 +19,10 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *z) {
         z->animFrame = *z->animTable;
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, ((s32) (s16) z->unkA8 >> 3) + 4);
+
     switch (z->state) {
     case 1:
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x15E) != 0) {

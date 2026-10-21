@@ -38,8 +38,10 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->animFrame = ((Entry *)z->animTable)[z->anim].start;
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type11_UpdateHitSpheres_8013D520(z);
+
     switch (z->state) {
     case 1:
         Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
@@ -49,6 +51,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if (z->animFrame == ((Entry *)z->animTable)[z->anim].start + 7) {
             Obj_PlaySE_80055424(z, 0x69);
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             z->state = 3;
             z->anim = 3;
@@ -61,6 +64,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             z->state = 4;
             Obj_PlaySE_80055424(z, 0x99);
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 6;
             z->anim = 3;
@@ -72,6 +76,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if ((z->animFrame - ((Entry *)z->animTable)[z->anim].start) % 10 == 0) {
             Obj_PlaySE_80055424(z, 0x99);
         }
+
         if (ZakoAI_Type11_SticksShakenHard_8013D040() != 0) {
             z->state = 5;
             z->anim = 2;
@@ -111,12 +116,15 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->heading = (z->heading + 0xB6) % 0x1000;
         z->dir.vx = rcos(z->heading);
         z->dir.vz = rsin(z->heading);
+
         if (z->countdown != 0) {
             z->countdown--;
             z->size = z->countdown * 2;
+
             if (z->countdown < 13) {
                 z->shadowSize -= 10;
             }
+
             ZakoAI_Type11_SpawnDeathGlow_8013D660(z, z->countdown >= 6);
         } else {
             z->size = 0;
@@ -129,6 +137,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             z->shadowSize -= 10;
             Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             if (++z->unk8F == 5) {
                 z->state = 10;
@@ -144,6 +153,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
     case 10:
         z->size = 0x19 - z->countdown;
         z->shadowSize = (0x19 - z->countdown) * 8;
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             Zako_EnableCollision_80051DEC(z);
             z->height = 0;

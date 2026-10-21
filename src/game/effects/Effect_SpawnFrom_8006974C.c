@@ -48,6 +48,7 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s16_80069944 *pos, void *scripts, s16
         pt.y = pos->y + *p;
         pt.z = pos->z;
         p++;
+
         switch (cmd) {
         default:
             count = *p++;
@@ -71,6 +72,7 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s16_80069944 *pos, void *scripts, s16
             Effect_SpawnGlow_8006EDD8(&pt, a, b, c);
             break;
         }
+
         cmd = *p++;
     }
 }

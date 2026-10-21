@@ -42,7 +42,9 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
         D_800B99B0_vramMoveList.ptr = 0;
         return;
     }
+
     D_800B99B0_vramMoveList.ptr = p;
+
     while (p->type != 0) {
         type = p->type;
         // one/two in locals: hoists the type constants into saved registers; needed for the byte match
@@ -57,6 +59,7 @@ void Vram_MoveList_80069148(Struct80069148 *p) {
                 MoveImage(&rect, p->x2, p->y2);
             }
         }
+
         D_800B99B0_vramMoveList.count++;
         p++;
     }

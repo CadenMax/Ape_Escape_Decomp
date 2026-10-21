@@ -22,6 +22,7 @@ void Boxing_PollPads_80113448(void) {
     s16 k;
 
     D_80135D0A_playerFlags &= 0xF0FF;
+
     for (i = 0; i < 2; i++) {
         k = i << 4;
         r = PadGetState(k);
@@ -33,11 +34,13 @@ void Boxing_PollPads_80113448(void) {
             D_80135E2C_padState[i] = 2;
         } else if (r == 6) {
             D_80135D0A_playerFlags |= 0x100 << (i * 2);
+
             switch (D_80135E2C_padState[i]) {
             case 0:
                 if (PadSetActAlign(k, &D_80135C54_padActAlign)) {
                     D_80135E2C_padState[i] = 1;
                 }
+
                 PadSetAct(k, &D_8016A468_padAct[i].smallMotor, 2);
                 break;
             case 1:

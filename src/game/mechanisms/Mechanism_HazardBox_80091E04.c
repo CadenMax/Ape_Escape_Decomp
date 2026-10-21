@@ -36,6 +36,7 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
     s32 size;
 
     mode = dirMode;
+
     if (box->x - box->sizeX < D_800EC2A0_player.posX && D_800EC2A0_player.posX < box->x + box->sizeX &&
         box->y > D_800EC2A0_player.posY && box->y - box->sizeY < D_800EC2A0_player.posY &&
         box->z - box->sizeZ < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < box->z + box->sizeZ) {
@@ -48,6 +49,7 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
                 mode = 2;
             }
         }
+
         pos.vx = D_800EC2A0_player.posX;
         pos.vy = D_800EC2A0_player.posY;
         pos.vz = D_800EC2A0_player.posZ;
@@ -55,6 +57,7 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
         dir.vz = 0;
         dir.vy = 0;
         dir.vx = 0;
+
         switch (mode) {
         case 0:
             dir.vx = 0x1000;
@@ -83,6 +86,7 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
             size = box->sizeX;
             break;
         }
+
         shape = Collision_AllocShape_80072280();
         if (shape != 0) {
             shape->unk18 = dir;
@@ -95,5 +99,6 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, Box *box, s16 radius) {
             Collision_Set_80071EA4(6, shape, 0);
         }
     }
+
     return 0;
 }

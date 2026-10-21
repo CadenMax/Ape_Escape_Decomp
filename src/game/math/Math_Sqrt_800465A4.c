@@ -6,6 +6,7 @@
 
 s32 Math_Sqrt_800465A4(s32 x) {
     s32 root, rem, n, i, t;
+
     if (x <= 0) return 0;
     gte_ldlzc(x);
     root = 0;
@@ -19,5 +20,6 @@ s32 Math_Sqrt_800465A4(s32 x) {
         t = (root << 1) + 1;
         if (rem >= t) { rem -= t; root++; }
     }
+
     return (root >> 1) + (root & 1);
 }

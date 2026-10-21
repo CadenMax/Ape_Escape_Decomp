@@ -12,6 +12,7 @@ void Monkey_EdgeY_80040D1C(s16 fromJump) {
     VECTOR pos1;
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], &pos0);
+
     if (fromJump != 0) {
         pos1.vx = D_800B4DC8_curMonkey->jumpStart.vx;
         pos1.vy = D_800B4DC8_curMonkey->jumpStart.vy;
@@ -19,5 +20,6 @@ void Monkey_EdgeY_80040D1C(s16 fromJump) {
     } else {
         Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], &pos1);
     }
+
     Monkey_LerpEdgeY_80040BFC(&pos0, &pos1);
 }

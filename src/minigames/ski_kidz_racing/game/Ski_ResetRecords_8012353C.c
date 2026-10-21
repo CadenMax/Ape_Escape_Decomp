@@ -28,5 +28,6 @@ void Ski_ResetRecords_8012353C(void) {
         D_801404FC_recordTimeHolders[i] = (i + 3) % 5;
         D_801404D0_courseRanks[i] = 0xC;
     }
+
     D_8014040C_options &= 0xBFFF;
 }

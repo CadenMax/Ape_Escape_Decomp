@@ -27,6 +27,7 @@ void Effect_StartLightColumn_8006B37C(Blob8 *pos) {
         Effect_Spawn_80069918(0x29, pos);
         i++;
     } while (i < 0x28);
+
     Effect_Spawn_80069918(0x112, pos);
     Effect_SpawnRings_800702E4(pos, &D_800B1D08_ringTemplate1, 2, 0, (void *)0);
     D_800BAE28_lightColumn.pos = *pos;

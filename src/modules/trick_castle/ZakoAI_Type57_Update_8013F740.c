@@ -61,17 +61,21 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
         ZakoAI_Type57_InitDebris_8013F124(z);
         z->flags.w = z->flags.w | 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     height = (z->posY - z->rootTrans[1]) * 100;
     if (height < 0) {
         height += 0x3FF;
     }
+
     z->shadowSize = 0x12C - (height >> 10);
+
     if ((z->unkDD == 0) && (z->animFrame == 0)) {
         Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
         Obj_PlaySE_80055424(z, 0xB2);
         Zako_ShakeCamera_800553EC(z, 0);
     }
+
     state = z->state;
     switch (state) {
     case 1:
@@ -83,6 +87,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
             z->posY = groundY;
             bouncy = z->unkDD;
             z->unk8F = z->unk8F + 1;
+
             switch (bouncy) {
             case 0:
                 z->velZ = 0;
@@ -96,6 +101,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
                 Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
                 Obj_PlaySE_80055424(z, 0xB2);
                 Zako_ShakeCamera_800553EC(z, 0);
+
                 if (z->unk8F == 2) {
                     z->velZ = 0;
                     z->velY = 0;
@@ -107,22 +113,27 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
                 } else {
                     z->velY = -z->velY / 4;
                 }
+
                 hitFlags = 0xA00;
                 break;
             }
         }
+
         Zako_AddHitSphereNear_80058240(z, 0xC8, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2], hitFlags | 1, 0x201);
         break;
     case 2:
         Zako_FollowPath_800585F0(z, 0x23, 0, 1);
+
         if (Zako_IsNearPathPoint_8005848C(z, &z->posX, 0xC8, (u8)(z->pathLen - 1)) != 0) {
             ZakoAI_Type57_Burst_8013F65C(z);
         } else {
             Obj_ApplyVelocity_80055510(z);
         }
+
         if (Zako_PopHitResult_8005830C(z, 0) == 6) {
             Obj_Countdown_800558AC(z, 0xA);
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type57_AddHitSphere_8013F6DC(z);
         }

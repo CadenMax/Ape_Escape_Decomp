@@ -15,5 +15,6 @@ u8 *Mem_BumpAlloc_8008C298(s32 size) {
         D_800DF858_bumpPtr = ptr + (((size + 3) >> 2) * 4);
         ret = ptr;
     }
+
     return ret;
 }

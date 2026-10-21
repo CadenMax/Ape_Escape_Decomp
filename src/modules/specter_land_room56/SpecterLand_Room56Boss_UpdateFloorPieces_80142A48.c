@@ -30,19 +30,23 @@ void SpecterLand_Room56Boss_UpdateFloorPieces_80142A48(void) {
         if (p->active == 0) {
             continue;
         }
+
         p->pos[0] += p->vel[0];
         p->pos[1] += p->vel[1];
         p->pos[2] += p->vel[2];
         p->vel[1] += 8;
         r = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = r;
+
         if (((r >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x60);
         }
+
         if (p->pos[1] >= -0x2DFF) {
             for (j = 0; j < 16; j++) {
                 Effect_SpawnFrom_8006974C(0xCD, p->pos, D_80143F00_effectScripts, 0);
             }
+
             Effect_SpawnRings_800702E4(p->pos, D_80144068_impactRing, 1, 0, 0);
             Sound_PlaySE_800878D0(0xBA);
             SpecterLand_Room56Boss_RumbleStrong_8013D9DC();

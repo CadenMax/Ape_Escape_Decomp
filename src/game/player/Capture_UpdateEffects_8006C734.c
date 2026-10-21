@@ -40,7 +40,9 @@ void Capture_UpdateEffects_8006C734(void) {
     if (timer == 0) {
         return;
     }
+
     pos = D_800BAE40_captureEffect.pos;
+
     if (timer == 30) {
         for (i = 0; i < 3; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -51,6 +53,7 @@ void Capture_UpdateEffects_8006C734(void) {
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             Effect_SpawnRings_800702E4(&pos, &D_800B1B6C_tiltedRingsTemplate, 1, i, &v);
         }
+
         Effect_SpawnRings_800702E4(&pos, &D_800B1BC0_captureStartRing, 1, 0, 0);
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x108, &pos);
@@ -58,19 +61,24 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x37);
     }
+
     if (timer == 18) {
         Sound_PlaySE_800878D0(0x38);
     }
+
     if (timer == 14) {
         Sound_PlaySE_800878D0(0x39);
     }
+
     if (timer == 5) {
         Effect_SpawnRings_800702E4(&pos, &D_800B1B18_lateRingsTemplate, 2, 3, 0);
     }
+
     if (timer == 1) {
         for (i = 0; i < 20; i++) {
             Effect_Spawn_80069918(0x29, &pos);
         }
+
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x109, &pos);
         Effect_Spawn_80069918(0x108, &pos);
@@ -80,6 +88,7 @@ void Capture_UpdateEffects_8006C734(void) {
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x3C);
     }
+
     timer--;
     D_800BAE40_captureEffect.timer = timer;
 }

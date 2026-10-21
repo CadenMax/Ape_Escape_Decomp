@@ -33,20 +33,24 @@ s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
 
     val = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->plusEntry >= 0) {
         n = &D_800EC410_game.mechanisms[self->plusEntry];
         val = n->unk16;
     }
+
     if (self->minusEntry >= 0) {
         n = &D_800EC410_game.mechanisms[self->minusEntry];
         val -= n->unk16;
     }
+
     c = self->limit;
     if (val > c) {
         val = c;
     } else if (val < -c) {
         val = -c;
     }
+
     if (val != 0) {
         if (self->loopSE < 0) {
             self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
@@ -57,9 +61,12 @@ s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
         Sound_StopSE_80088144(0x7F, self->loopSE);
         self->loopSE = -1;
     }
+
     obj->z = obj->baseZ - val;
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posZ = obj->baseZ - val;
     }
+
     return 0;
 }

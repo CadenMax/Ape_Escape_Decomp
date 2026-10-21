@@ -6,6 +6,7 @@ typedef struct {
 // Psy-Q LIBPAD padportd.obj internal, same logic as main's LIBPAD_PADPORTD_2CC, with the port-struct byte fields one lower (0x36/0x35 vs main's 0x37/0x36), a different LIBPAD build: direct-port helper.
 s32 LibPad_getTxByte_80114050(Port *p) {
     s32 i = p->txCount - 3;
+
     switch (p->cmd) {
     case 0:
         if (i < 6 && p->unk57[i] == 0) return 0;

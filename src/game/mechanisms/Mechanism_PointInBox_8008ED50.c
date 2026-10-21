@@ -23,5 +23,6 @@ int Mechanism_PointInBox_8008ED50(Position *position, Bounds *bounds, int unused
             }
         }
     }
+
     return 0;
 }

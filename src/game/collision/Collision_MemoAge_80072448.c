@@ -25,5 +25,6 @@ s32 Collision_MemoAge_80072448(void) {
             }
         }
     }
+
     return 0;
 }

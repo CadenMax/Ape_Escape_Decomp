@@ -18,6 +18,7 @@ void ZakoAI_Type10_Return_8013F19C(Zako *self) {
         self->state = 1;
         Obj_Countdown_800558AC(self, 0x1E);
     }
+
     Zako_ReturnToHomeY_80055BBC(self, 8);
     ZakoAI_Type10_KeepAboveGround_8013F17C(self);
 }

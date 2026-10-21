@@ -28,6 +28,7 @@ void ZakoAI_Type16_UpdateShots_8013DAFC(void) {
                     ZakoAI_Type16_DrawShot_8013D9C4(&D_800E6A20_zako[e->owner], e, e->timer);
                 }
             }
+
             i++;
         } while (i < D_8013F8B0_type16ShotCount);
     }

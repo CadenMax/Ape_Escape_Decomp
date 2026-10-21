@@ -13,8 +13,10 @@ s32 PlayerCond_StickBack_80064FBC(void) {
     s32 ret;
 
     ret = 0;
+
     if ((s16) SCRATCH->leftFwd < -0xB50) {
         ret = SCRATCH->leftState != 0;
     }
+
     return ret;
 }

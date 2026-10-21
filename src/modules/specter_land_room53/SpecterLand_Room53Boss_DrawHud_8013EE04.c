@@ -99,6 +99,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (; i < 0xB8; i += 3) {
         ((Tile1 *)p)->tag.len = 2;
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
@@ -111,6 +112,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(Tile1);
     }
+
     for (i = D_801408C0_bossCtl.frame % 3; i < 0x78; i += 3) {
         ((Tile1 *)p)->tag.len = 2;
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
@@ -123,6 +125,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(Tile1);
     }
+
     for (i = 0; i >= 0; i--) {
         if ((D_801408C0_bossCtl.lockOnWait & 7) < 5) {
             ((SprM *)p)->tag.len = 5;
@@ -135,6 +138,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
             p += sizeof(SprM);
         }
     }
+
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000208;
     ((SprM *)p)->rgbc = 0x67000000;
@@ -143,6 +147,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     ((SprM *)p)->uvc = 0x3877A830;
     ADDP(p);
     p += sizeof(SprM);
+
     if (D_801408C0_bossCtl.dist < 0x47C && (D_801408C0_bossCtl.frame & 7) < 3) {
         ((PolyFT4 *)p)->tag.len = 9;
         ((PolyFT4 *)p)->rgbc = 0x2E000040;
@@ -157,15 +162,19 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         ADDP(p);
         p += sizeof(PolyFT4);
     }
+
     col = D_801408CC_hitTimer;
     col = ((0xAA - col * 4) << 16) | ((0x3C - col * 2) << 8) | (col * 6 + 0x28);
+
     if (D_80140900_shockwave.state == 2) {
         col = D_80140900_shockwave.timer & 0xF;
         if (col >= 8) {
             col = 15 - col;
         }
+
         col = ((0xAA - col * 8) << 16) | ((0x40 - col * 4) << 8) | (col * 12 + 0x28);
     }
+
     ((PolyG4 *)p)->tag.len = 8;
     ((PolyG4 *)p)->c0 = 0x3A000000;
     ((PolyG4 *)p)->xy0 = 0;
@@ -186,9 +195,11 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     gte_stsxy(&scr->sxy);
     y = ((s32)scr->sxy >> 16) - 0x20;
     sx = scr->sxy;
+
     if (y < 0x92) {
         y = 0x92;
     }
+
     ((SprM *)p)->tag.len = 5;
     ((SprM *)p)->mode = 0xE1000286;
     ((SprM *)p)->rgbc = 0x65000000;

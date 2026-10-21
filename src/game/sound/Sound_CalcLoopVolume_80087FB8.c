@@ -32,9 +32,11 @@ s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
     out->volL = 0;
     mode = (s16)(loop->id & 0xF000);
     h = loop->posY - loop->offsetY;
+
     if ((D_800EC310_playerStateFlags & 0xF0) == 0xC0) {
         return 0;
     }
+
     if (mode == 0x3000) {
         dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
                              ((s32)D_800BF748_soundListener.vz - loop->posZ) * ((s32)D_800BF748_soundListener.vz - loop->posZ));
@@ -42,11 +44,13 @@ s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
         if (rad < dist) {
             return 0;
         }
+
         if (dist >= 0x801) {
             valx = ((rad - dist) << 12) / (rad - 0x800);
         } else {
             valx = 0x1000;
         }
+
         valz = valx;
     } else {
         dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
@@ -55,17 +59,22 @@ s32 Sound_CalcLoopVolume_80087FB8(Unk80087FB8 *loop, Unk80087FB8Out *out) {
         if (rad < dist) {
             return 0;
         }
+
         if (dist < 0x801) {
             valx = 0x1000;
         } else {
             valx = ((rad - dist) << 12) / (rad - 0x800);
         }
+
         valz = valx;
     }
+
     out->volR = valz;
     out->volL = valx;
+
     if (valz < 8 && valx < 8) {
         return 0;
     }
+
     return 1;
 }

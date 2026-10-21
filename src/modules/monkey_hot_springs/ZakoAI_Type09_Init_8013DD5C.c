@@ -24,10 +24,12 @@ void ZakoAI_Type09_Init_8013DD5C(Zako *obj) {
     obj->flags.w &= ~0x1000;
     obj->dir.vx = rcos(0);
     obj->dir.vz = rsin(obj->heading);
+
     if (obj->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(obj, 0);
         Zako_FacePathPoint_8005868C(obj, 1);
     }
+
     obj->flags.w |= 0x2000;
     obj->attach0 = Zako_AllocAttachPoint_80057160(obj, 9, 0);
     obj->loopSE = -1;

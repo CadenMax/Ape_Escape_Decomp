@@ -23,6 +23,7 @@ void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *z) {
     pos.y = z->posY - 0xC8;
     phase = D_800EC410_game.frame & 3;
     pos.z = z->posZ - ((s32) (z->dir.vz * 0x7D) >> 0xB);
+
     if (phase == 0) {
         Effect_SpawnFrom_8006974C(0xC8, &pos, &D_801409FC_effectScripts, 0);
     } else if (phase == 2) {

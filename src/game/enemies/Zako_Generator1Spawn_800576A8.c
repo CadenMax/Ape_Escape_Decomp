@@ -38,6 +38,7 @@ void Zako_Generator1Spawn_800576A8(s32 type, s32 genX, s32 genZ) {
         pos[2] = z + ((rcos(angle) * D_800E6A20_zako[D_800E7860_zakoGen.slot].searchRadius) >> 12);
         pos[1] = D_800EC2A0_player.posY - 0xFA0;
     }
+
     if (Zako_SpawnType_80056BE4((s16) type, pos, D_800E7860_zakoGen.slot) != 0) {
         D_800E7860_zakoGen.live++;
     }

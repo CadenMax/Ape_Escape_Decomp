@@ -53,9 +53,11 @@ void DinosaurValley_CameraFaceZone_80140B0C(Entity *cam) {
     if (dist >= 1001) {
         scale = dist * 2;
     }
+
     if (scale >= 0xD49) {
         scale = 0xD48;
     }
+
     sc[1].vx = pos.vx - ((dir.vx * scale / 4) >> 12);
     sc[1].vy = sc[2].vy - 0x82;
     sc[1].vz = pos.vz - ((dir.vz * scale / 4) >> 12);

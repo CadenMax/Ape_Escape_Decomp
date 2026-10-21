@@ -46,6 +46,7 @@ void Title_DrawBackground_8013654C(void) {
     if (D_80137868_groundScroll > 0x400) {
         D_80137868_groundScroll -= 0x400;
     }
+
     for (j = 0; j < 16; j++) {
         for (i = 0; i < 16; i++) {
             v->vx = (i - 8) * 0x400;
@@ -55,6 +56,7 @@ void Title_DrawBackground_8013654C(void) {
             RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, D_800E7DC0_projVerts, D_80137980_groundModel, 0);
         }
     }
+
     p = D_800EC414_gamePrim;
     y = 8 - (s16)(D_800E798E_viewMatrixM21 / 18);
     if (y >= -0x80) {
@@ -62,6 +64,7 @@ void Title_DrawBackground_8013654C(void) {
     } else {
         t = -0x80;
     }
+
     {
         s32 c;
         c = *(u8 *)&D_800EC410_game.frame;
@@ -73,6 +76,7 @@ void Title_DrawBackground_8013654C(void) {
         *(s32 *)&p->w = 0x800180;
         *(u16 *)&p->u = (0xFF - c) | 0x4000;
     }
+
     addp(D_800EC410_game.ot + 0xFFF, p);
     p++;
     D_800EC410_game.prim = p;

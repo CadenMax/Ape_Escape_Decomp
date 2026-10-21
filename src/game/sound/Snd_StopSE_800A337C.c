@@ -17,6 +17,7 @@ void Snd_StopSE_800A337C(s16 seq) {
     u16 i;
 
     p = D_800F5B80_sndSeqs;
+
     if (Snd_WaitTickIdle_800A1478() == 0) {
         if (((s32) seq & 0x7FFF) < 0x18 && seq < 0x18) {
             p = &p[(s32) seq & 0x7FFF];
@@ -31,11 +32,13 @@ void Snd_StopSE_800A337C(s16 seq) {
                 p->loopCount = 0;
                 p->loopJump = 0;
             }
+
             i = 0;
             base = (u32) D_800E08B0_sndVoices;
             idx = (s32) seq & 0x7FFF;
             id = seq;
             flag = id & 0x8000;
+
             for (; i < 0x18; i++) {
                 e = (SndVoice *) (i * sizeof(SndVoice) + base);
                 if (e->isSE != 0 && (e->seq == id || e->seq == idx)) {
@@ -44,12 +47,15 @@ void Snd_StopSE_800A337C(s16 seq) {
                         D_800E1934_spuRegs->voice[i].adsr2 = 0;
                         e->active = 0;
                     }
+
                     e->released = 1;
+
                     if (i < 0x10) {
                         D_800E1934_spuRegs->keyOffLo = 1 << i;
                     } else {
                         D_800E1934_spuRegs->keyOffHi = 1 << (i - 0x10);
                     }
+
                     Snd_SpinDelay_8009D87C(2);
                 }
             }

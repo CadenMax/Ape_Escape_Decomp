@@ -49,40 +49,48 @@ s16 Boxing_RunTraining_80116D74(void) {
     D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x600;
     Boxing_ResetRound_8010A19C();
     D_80135D1A_sceneTimer = 0;
+
     while (i < 100) {
         Boxing_FightFrame_8011493C();
         ret = Boxing_PauseMenu_80115728();
         if (ret != 0) {
             break;
         }
+
         if (D_80135E4A_notPaused != 0) {
             if (i == 0x5C) {
                 Boxing_ShowBanner_80104A04(0, 0x25);
             }
+
             i++;
         }
     }
+
     if (ret == 0) {
         Boxing_PlaySE_80112038(0xD);
         D_80135E1C_clockSeconds = 0;
         D_80135E44_secondFrames = 0x32;
         D_80135D1A_sceneTimer = 0;
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x200;
+
         for (;;) {
             if (Boxing_FightFrame_8011493C() == 0) {
                 ret = Boxing_PauseMenu_80115728(D_80135E4A_notPaused);
                 if (ret != 0) {
                     break;
                 }
+
                 v = D_80135E1C_clockSeconds;
                 D_8012EED4_trainingTimeText.secTensChar = v / 10 + '0';
                 D_8012EED4_trainingTimeText.secOnesChar = v % 10 + '0';
                 Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
+
                 if (D_80135E4A_notPaused != 0) {
                     if (D_80135E44_secondFrames != 0) {
                         D_80135E44_secondFrames--;
                     } else {
                         D_80135E44_secondFrames = 0x32;
+
                         if (++D_80135E1C_clockSeconds >= 60) {
                             // jump to the in-loop finish; break + a test after the loop adds a
                             // branch on the pause-menu exit -- needed for the byte match
@@ -90,10 +98,12 @@ s16 Boxing_RunTraining_80116D74(void) {
                         }
                     }
                 }
+
                 if (!(D_80135D08_gameFlags & 0xC000)) {
                     continue;
                 }
             }
+
         fin:
             if (ret == 0) {
                 D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x600;
@@ -101,6 +111,7 @@ s16 Boxing_RunTraining_80116D74(void) {
                 i = 0;
                 Boxing_FadeOutBgm_801121B4(0x96);
                 Boxing_EmptyStub_8010A22C();
+
                 do {
                     Boxing_FightFrame_8011493C();
                     i++;
@@ -109,5 +120,6 @@ s16 Boxing_RunTraining_80116D74(void) {
             break;
         }
     }
+
     return ret;
 }

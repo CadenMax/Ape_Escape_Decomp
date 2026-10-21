@@ -76,6 +76,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
         if (!(p->flags & 1)) {
             continue;
         }
+
         if ((m1 = p->dirSteps) > 0) {
             dx = (p->dirToX - p->dirX) / m1;
             dy = (p->dirToY - p->dirY) / m1;
@@ -85,12 +86,14 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             p->dirY += dy;
             p->dirZ += dz;
         }
+
         if ((n = p->posSteps) > 0) {
             p->posX += (p->posToX - p->posX) / n;
             p->posY += (p->posToY - p->posY) / n;
             p->posZ += (p->posToZ - p->posZ) / n;
             p->posSteps = --n;
         }
+
         VectorNormalSS(&p->dirX, m);
         Matrix_FromDirXZ_80014824(m, p->boneMats);
         p->animFrame++;
@@ -103,17 +106,21 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
                 p->animFrame--;
             }
         }
+
         Model_PoseBones_800157A0(p, 1);
         Model_ProjectVerts_80016A80(p);
+
         if (p->flags & 2) {
             if (D_800EC410_game.gameMode == 0x17) {
                 continue;
             }
+
             if (D_8013B9D8_scriptCtl.pc == (u16 *)D_8013B090_script) {
                 k = rsin(D_800EC410_game.frame << 4) / 80 + 0x96;
             } else {
                 k = rsin(D_800EC410_game.frame << 4) / 50 + 0x8C;
             }
+
             Briefing_ClampVertsY_80139F18(1, p->model->vertCount, k);
             Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120_vertWork, p);
             Briefing_ClampVertsY_80139F18(0, p->model->vertCount, k);
@@ -121,6 +128,7 @@ void Briefing_UpdateModels_801399DC(Item *arr) {
             Briefing_CopySplitRow_80139E44(k);
         } else {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
+
             if (D_8013B9D8_scriptCtl.unk48 != 0) {
                 RoomModel_Project_8001610C(D_800B4E24_roomModels + 0x80, &D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
                 RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels + 0x80, 0);

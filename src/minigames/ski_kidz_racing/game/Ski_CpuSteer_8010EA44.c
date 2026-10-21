@@ -26,10 +26,13 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
         if (v >= 60) {
             amp = (v - 60) >> 1;
             k = id * 3;
+
             if (amp >= 32) {
                 amp = 32;
             }
+
             s = (D_8013906C_sinTable[((s16)(k << 8) + D_801403E2_raceFrame * 12 + amp * 32) & 0x3FF] * amp) / 256;
+
             if (racer & 1) {
                 t = c->skiSpreadTarget + 0x60;
                 c->skiSpreadTarget = s + t;
@@ -47,7 +50,9 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             }
         }
     }
+
     c->wobblePhase = (c->wobblePhase + c->wobbleStep) & 0xFFF;
+
     if (c->skiSpread > c->skiSpreadTarget) {
         t = c->skiSpread - 8;
         c->skiSpread = t + (c->skiSpreadTarget - c->skiSpread) / 8;
@@ -61,6 +66,7 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             c->skiSpread = c->skiSpreadTarget;
         }
     }
+
     d = (c->angleTarget0 - c->angle0) / 8;
     if (d >= 0) {
         if (d == 0) {
@@ -79,6 +85,7 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             c->angle0 = c->angleTarget0;
         }
     }
+
     d = (c->angleTarget1 - c->angle1) / 8;
     if (d >= 0) {
         if (d == 0) {
@@ -97,6 +104,7 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
             c->angle1 = c->angleTarget1;
         }
     }
+
     c->push0 = c->cpuPush0;
     c->push1 = c->cpuPush1;
 }

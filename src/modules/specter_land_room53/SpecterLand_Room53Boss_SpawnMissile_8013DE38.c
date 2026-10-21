@@ -17,11 +17,14 @@ void SpecterLand_Room53Boss_SpawnMissile_8013DE38(s32 unused, SVECTOR *src) {
             p->timer = 1;
             p->target = *src;
             p->target.vy += 0xC0;
+
             for (i = 0; i < 8; i++) {
                 p->trail[i] = D_801408C0_bossCtl.muzzle;
             }
+
             return;
         }
+
         p++;
     } while (--n >= 0);
 }

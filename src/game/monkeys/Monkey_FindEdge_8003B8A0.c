@@ -18,26 +18,32 @@ s32 Monkey_FindEdge_8003B8A0(s16 from, s16 to, s32 *param) {
 
     lo = from;
     hi = to;
+
     if (Monkey_HasOpenLink_80038628(from, to) == 0) {
         return 0;
     }
+
     if (to < from) {
         hi = from;
         lo = to;
     }
+
     for (i = 0; i < D_800B4DE0_monkeyEdgeCount; i++) {
         if (lo < D_800B4DDC_monkeyEdges[i].minNode) {
             return 0;
         }
+
         if (D_800B4DDC_monkeyEdges[i].minNode == lo) {
             if (hi < D_800B4DDC_monkeyEdges[i].maxNode) {
                 return 0;
             }
+
             if (D_800B4DDC_monkeyEdges[i].maxNode == hi) {
                 *param = D_800B4DDC_monkeyEdges[i].param;
                 return D_800B4DDC_monkeyEdges[i].flags;
             }
         }
     }
+
     return 0;
 }

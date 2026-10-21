@@ -11,6 +11,7 @@ void Cutscene_SaveRestoreVram_8013BAF0(s32 restore) {
     s32 i;
 
     D_8013C850_savedVramRectCount = 6;
+
     if (restore == 0) {
         i = 0;
         do {

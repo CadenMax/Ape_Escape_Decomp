@@ -15,8 +15,10 @@ void SpecterLand_Room56Boss_UpdatePaletteCycle_8014063C(void) {
         D_80144BE8_bossCtl.paletteFlash = D_80144BE8_bossCtl.paletteFlash - 1;
         val = D_80144BE8_bossCtl.paletteFlash % 10;
     }
+
     if (val >= 5) {
         val = 9 - val;
     }
+
     SpecterLand_Room56Boss_CopyClutRowC1_80140564(val);
 }

@@ -16,6 +16,7 @@ void ZakoAI_Type60_InitDebris_8013F380(void) {
         i = 0;
         scale = 0x1000;
         mode = 3;
+
         for (; i < 0x10; i++) {
             Zako_SetTypeModel_80052058(&D_80142C40_type60Debris[i], 0xB5);
             Zako_GetAnimTable_800520C8(&D_80142C40_type60Debris[i], 0xB5);

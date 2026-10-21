@@ -64,26 +64,33 @@ void EnemyShots_Update_80059FC4(void) {
         if (p->type == 0) {
             continue;
         }
+
         if (p->startDelay != 0) {
             p->startDelay--;
             p->hide = 1;
             continue;
         }
+
         p->hide = 0;
+
         switch (p->type) {
         case 5:
             p->frameTimer--;
+
             if (p->ground > p->y) {
                 p->x += p->vx;
                 p->y += p->vy;
                 p->z += p->vz;
                 p->vy += 6;
+
                 if (p->frameTimer == 0) {
                     p->frameTimer = 2;
+
                     if (p->frame < 4) {
                         p->frame++;
                     }
                 }
+
                 if (p->y >= p->ground) {
                     p->y = p->ground;
                     Effect_Spawn_80069918(4, &p->x);
@@ -91,13 +98,16 @@ void EnemyShots_Update_80059FC4(void) {
             } else {
                 if (p->frameTimer == 0) {
                     p->frameTimer = 2;
+
                     if (p->frame < 7) {
                         p->frame++;
                     }
                 }
+
                 if (++p->timer >= 0x5A) {
                     p->type = 0;
                 }
+
                 if (p->timer >= 0x3C) {
                     if (p->timer & 1) {
                         p->hide = 1;
@@ -114,35 +124,44 @@ void EnemyShots_Update_80059FC4(void) {
                     EnemyShot_AddHitSphere_80059A74(p, 0x80, 0x600, 0);
                 }
             }
+
             p->v = 0x40;
             p->u = (p->frame & 7) << 5;
             continue;
         case 6:
             p->timer++;
             D_800EC410_game.queryMode = 2;
+
             if (p->timer & 1) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }
+
             if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
                 p->type = 0;
+
                 if ((p->y - p->ground >= 0 ? p->y - p->ground : -(p->y - p->ground)) < 0x154) {
                     p->y = p->ground;
                 }
+
                 Effect_Spawn_80069918(0x102, &p->x);
                 Sound_PlaySE_800878D0(0x4D);
                 Camera_Shake_80048A20(1);
                 continue;
             }
+
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
             Effect_Spawn_80069918(0x1A, &p->x);
+
             if (!(p->timer & 3)) {
                 Effect_Spawn_80069918(4, &p->x);
             }
+
             if (p->steerDelay != 0 && --p->steerDelay == 0) {
                 Effect_Spawn_80069918(0x10B, &p->x);
             }
+
             if (p->nearSpike == 0) {
                 if (p->steerDelay == 0) {
                 memset(&v18, 0, 8);
@@ -164,25 +183,31 @@ void EnemyShots_Update_80059FC4(void) {
             } else {
                 p->vy += 2;
             }
+
             g = p->y + 0x80;
             d = (p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (g - D_800EC2A0_player.posY) * (g - D_800EC2A0_player.posY) +
                 (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ);
+
             if (d <= 0x960F) {
                 p->nearSpike = 1;
             }
+
             if (d < 0x4000) {
                 EnemyShot_AddHitSphere_80059A74(p, 0x28, 1, 0x200);
             }
+
             continue;
         case 7:
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
+
             if (p->timer < 0x400) {
                 p->vy += 4;
                 if (p->vy >= 0x180) {
                     p->vy = 0x180;
                 }
+
                 if (p->vy > 0) {
                     p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                     if (p->y >= p->ground) {
@@ -194,6 +219,7 @@ void EnemyShots_Update_80059FC4(void) {
                         Effect_Spawn_80069918(4, &p->x);
                     }
                 }
+
                 if (p->shape != 0 && (p->shape->contact >> 28) == 6) {
                     p->vx = -p->vx / 4;
                     p->vz = -p->vz / 4;
@@ -202,11 +228,13 @@ void EnemyShots_Update_80059FC4(void) {
                     Effect_Spawn_80069918(4, &p->x);
                     p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                 }
+
                 if (SquareRoot0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                     EnemyShot_AddHitSphere_80059A74(p, 0x20, 1, 0);
                 }
             } else {
                 p->vy += 8;
+
                 if (p->y >= p->ground) {
                     p->vy = -p->vy / 2;
                     if (p->vy >= -7) {
@@ -216,6 +244,7 @@ void EnemyShots_Update_80059FC4(void) {
                     }
                 }
             }
+
             p->timer++;
             continue;
         case 8:
@@ -224,19 +253,23 @@ void EnemyShots_Update_80059FC4(void) {
             p->y += p->vy;
             p->z += p->vz;
             p->vy += 4;
+
             if (p->timer < 0x400) {
                 if (p->vy > 0) {
                     p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                     if (p->y >= p->ground) {
                         p->y = p->ground;
                         p->vy = -0x14;
+
                         if (p->type == 8) {
                             p->vx = p->vx * 4;
                             p->vz = p->vz * 4;
                         }
+
                         p->timer = 0x400;
                         Effect_Spawn_80069918(5, &p->x);
                     }
+
                     if (SquareRoot0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
                         EnemyShot_AddHitSphere_80059A74(p, 0x50, 0, 0);
                     }
@@ -251,6 +284,7 @@ void EnemyShots_Update_80059FC4(void) {
                     }
                 }
             }
+
             p->timer++;
             continue;
         case 10:
@@ -260,29 +294,35 @@ void EnemyShots_Update_80059FC4(void) {
                 Camera_Shake_80048A20(0);
                 Sound_PlaySE_800878D0(0x4D);
             }
+
             continue;
         case 1:
         case 2:
             if (p->projectile[0] - 1 < 2U) {
                 p->type = 0;
             }
+
             continue;
         case 3:
             if (p->timer == 0) {
                 EnemyShot_AddHitSphere_80059A74(p, 0xC8, 0, 0x102);
             }
+
             if (p->timer == 1) {
                 p->type = 0;
             }
+
             p->timer++;
             continue;
         case 4:
             if (p->timer == 0) {
                 EnemyShot_AddHitSphere_80059A74(p, 0xC8, 1, 0x201);
             }
+
             if (p->timer == 1) {
                 p->type = 0;
             }
+
             p->timer++;
             continue;
         default:

@@ -42,6 +42,7 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
     code = 0x40;
     ot = (PTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
+
     for (; i < 0x40; i++) {
         if (D_800BF750_smallocOwners[i] == 0) {
             col.r = 0;
@@ -52,6 +53,7 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
             col.g = ((D_800BF750_smallocOwners[i] & 0x1000) >> 5) + 0x40;
             col.b = ((D_800BF750_smallocOwners[i] & 0x2000) >> 6) + 0x40;
         }
+
         p->x0 = p->x1 = i + 0x118;
         p->y0 = top;
         p->y1 = bottom;
@@ -62,5 +64,6 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
         ot->addr = (u32)p;
         p++;
     }
+
     D_800EC414_gamePrim = p;
 }

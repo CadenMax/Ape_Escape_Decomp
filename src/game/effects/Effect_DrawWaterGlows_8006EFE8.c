@@ -65,10 +65,12 @@ void Effect_DrawWaterGlows_8006EFE8(void) {
     i = 7;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = (PolyFT4 *)D_800EC410_game.prim;
+
     for (; i >= 0; i--) {
         if (D_800F4F50_waterGlows[i].t == 0) {
             continue;
         }
+
         t = D_800F4F50_waterGlows[i].t;
         D_800F4F50_waterGlows[i].t = t - 1;
         r = t * 12 + 0x18;
@@ -95,21 +97,26 @@ void Effect_DrawWaterGlows_8006EFE8(void) {
         if ((u32)((s16)xy + 0x20) >= 0x1C1) {
             continue;
         }
+
         y = xy >> 16;
         if (y < -0x20) {
             continue;
         }
+
         if (y > 0x120) {
             continue;
         }
+
         if ((u32)(scr->otz - 1) >= 0xFFF) {
             continue;
         }
+
         {
         s32 c = D_800F4F50_waterGlows[i].t;
         p->tag.len = 9;
         p->c0 = (c << 20) | ((c * 3) << 10) | (c << 3) | 0x2E000000;
         }
+
         p->xy0 = scr->sxy[0];
         p->xy1 = scr->sxy[1];
         p->xy2 = scr->sxy[2];
@@ -122,5 +129,6 @@ void Effect_DrawWaterGlows_8006EFE8(void) {
         ot[scr->otz].addr = (u32)p;
         p++;
     }
+
     D_800EC414_gamePrim = (u8 *)p;
 }

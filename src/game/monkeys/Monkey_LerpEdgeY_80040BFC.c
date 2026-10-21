@@ -17,8 +17,10 @@ s32 Monkey_LerpEdgeY_80040BFC(VECTOR *p0, VECTOR *p1) {
     if (((dx == 0) && (dz == 0)) || (D_800B4DC8_curMonkey->action == 9)) {
         return D_800B4DC8_curMonkey->posY;
     }
+
     if (abs(dx) < abs(dz)) {
         return y1 + (((y0 - y1) * (D_800B4DC8_curMonkey->posZ - z1)) / dz);
     }
+
     return y1 + (((y0 - y1) * (D_800B4DC8_curMonkey->posX - x1)) / dx);
 }

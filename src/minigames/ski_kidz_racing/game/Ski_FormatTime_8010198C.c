@@ -21,5 +21,6 @@ u8 *Ski_FormatTime_8010198C(s16 *time) {
         D_80140338_timeStrBuf[6] = (v & 0xF) + 0x2F;
         return D_80140338_timeStrBuf;
     }
+
     return D_80140258_noTimeStr;
 }

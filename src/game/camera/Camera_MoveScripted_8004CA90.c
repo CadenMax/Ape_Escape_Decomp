@@ -18,18 +18,23 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
     s16 h;
 
     o->snap = 0;
+
     if (o->timer == 0) {
         return;
     }
+
     if (o->timer > 0) {
         o->timer--;
     }
+
     if (o->motionHook != 0) {
         Camera_CallMotionHook_8004D8A0(o, o->motionHook);
         return;
     }
+
     Camera_GetAimPoint_8004B914(o, o->aim, &a);
     b = o->eye;
+
     switch (o->mode) {
     case 2:
         Camera_GetAimPoint_8004B914(o, o->aim, &b);
@@ -72,10 +77,12 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         o->snap = 1;
         break;
     }
+
     if (D_800AF211_scriptLookDown != 0) {
         a.vy += 3;
         b.vy -= 6;
     }
+
     o->at = a;
     o->eye = b;
 }

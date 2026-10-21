@@ -82,13 +82,17 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
     if (D_800EC2A0_player.heldGadget != 4) {
         return;
     }
+
     if (Game_PlayerInControl_8005DCA8() == 0) {
         return;
     }
+
     scr->flag = 0;
+
     if (D_800F51E0_gadgets.u.dashHoop.dashing != 1) {
         scr->flag = 1;
     }
+
     scr->dx = D_800EC2A0_player.moveX * 2 / 3;
     scr->dz = D_800EC2A0_player.moveZ * 2 / 3;
     scr->seed = D_800AE9D0_rand1;
@@ -100,11 +104,13 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
     p = D_800F4F90_hoopRingGlow;
     prim = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 39; i >= 0; i--, p++) {
         if ((p->f.w & 0x1F) == 0) {
             if (scr->flag != 0) {
                 continue;
             }
+
             p->f.b.timer = ((scr->seed = scr->seed * 5 + 1) & 7) + 3;
             a = (scr->seed = scr->seed * 5 + 1) & 0xFFF;
             p->x = D_800EC2A0_player.posX + rcos(a) * scr->rad / 4096;
@@ -116,10 +122,12 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
             if (p->f.b.timer < 3) {
                 p->f.b.size = 3;
             }
+
             p->x += scr->dx;
             p->y = scr->v.vy;
             p->z += scr->dz;
         }
+
         gte_ldv0(p);
         gte_rtps();
         gte_stsxy(&scr->sxy);
@@ -128,20 +136,25 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
         if ((u32)((s16)xy + 0x20) >= 0x1C1) {
             continue;
         }
+
         sy = xy >> 16;
         if (sy < -0x20) {
             continue;
         }
+
         if (sy > 0x120) {
             continue;
         }
+
         if ((u32)(scr->otz - 1) >= 0xFFF) {
             continue;
         }
+
         k = p->f.b.size * scr->otz;
         if (k == 0) {
             continue;
         }
+
         w = 0x3D80 / k;
         h = 0x30B0 / k;
         x0 = xy & 0xFFFF;
@@ -162,5 +175,6 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
         ot[scr->otz].addr = (u32)prim;
         prim++;
     }
+
     D_800EC410_game.prim = (u8 *)prim;
 }

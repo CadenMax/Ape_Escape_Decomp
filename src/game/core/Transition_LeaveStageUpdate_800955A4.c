@@ -12,6 +12,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
     s16 timer;
 
     Player_WarpToEntrance_80032D58(1, (s16)D_800EC410_game.room, 1);
+
     switch (D_800B38A2_leaveStageState) {
     case 0:
         D_800B38A2_leaveStageState = 2;
@@ -20,6 +21,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
     case 2:
         timer = D_800B38A0_leaveStageTimer - 1;
         D_800B38A0_leaveStageTimer = timer;
+
         if (timer < 0) {
             D_800B38A2_leaveStageState = 4;
         }
@@ -28,5 +30,6 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
         Game_Transition_8005D130(0x14, (u16) D_800EC410_game.room, (u16) D_800EC410_game.entrance);
         break;
     }
+
     return 0;
 }

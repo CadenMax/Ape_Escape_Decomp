@@ -27,7 +27,9 @@ static __inline__ void num_split(Num *n, s16 v) {
     if (v < 0) {
         v = -v;
     }
+
     n->val = v;
+
     for (i = 0; i < 4; i++) {
         n->dig[i] = v / D_80135C3C_digitDivisors2[i];
         v = v % D_80135C3C_digitDivisors2[i];

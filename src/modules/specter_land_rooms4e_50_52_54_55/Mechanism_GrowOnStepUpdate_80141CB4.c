@@ -50,9 +50,11 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
         if (D_800EC2F8_playerFloorObj == id && self->blocked == 0) {
             self->state = 1;
             self->blocked = 0;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
+
             self->loopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         } else if (D_800EC2F8_playerFloorObj < 0 && self->blocked != 0) {
             self->blocked = 0;
@@ -79,25 +81,31 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
         if (self->growFrame < 0) {
             self->state = 0;
             self->growFrame = 0;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
+
             self->blocked = (D_800EC2F8_playerFloorObj == self->id);
         }
         break;
     }
 
     obj->sizeY = obj->baseY + (self->growHeight * self->growFrame) / self->growFrames;
+
     if (D_800EC2A0_player.floorObj == self->id) {
         D_800EC2A0_player.posY += self->prevSizeY - obj->sizeY;
         Camera_MoveCurrent_800476B0(0, (s16)(self->prevSizeY - obj->sizeY), 0);
     }
+
     self->prevSizeY = obj->sizeY;
 
     scale.x = scale.z = 0x1000;
     scale.y = (self->growFrame << 12) / self->growFrames;
+
     if (obj->model >= 0) {
         Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
+
     return 0;
 }

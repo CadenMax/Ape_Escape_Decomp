@@ -7,6 +7,7 @@ void LibGpu_memset_8010B4D4(s8 *dst, s8 val, s32 n) {
 
     p = dst;
     left = n - 1;
+
     if (n != 0) {
         do {
             *p = val;

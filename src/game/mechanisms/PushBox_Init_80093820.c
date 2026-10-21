@@ -67,6 +67,7 @@ s32 func_80093868(Obj *o) {
     SVECTOR v;
 
     e = &D_800EC410_game.roomObjs[o->roomObj];
+
     switch (o->state) {
     case 0:
         if (Mechanism_PushDirInBox_80093928(o->axis, e, &v) != 0) {
@@ -81,5 +82,6 @@ s32 func_80093868(Obj *o) {
         }
         break;
     }
+
     return 0;
 }

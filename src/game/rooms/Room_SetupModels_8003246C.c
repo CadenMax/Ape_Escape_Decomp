@@ -49,6 +49,7 @@ s32 Room_SetupModels_8003246C(void) {
 
     D_800EC060_roomGrid.w = ((MapHdr *)D_800EC410_game.roomMap)->w;
     D_800EC060_roomGrid.d = ((MapHdr *)D_800EC410_game.roomMap)->h;
+
     if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
         D_800EC060_roomGrid.colourCount = ((MapHdr *)D_800EC410_game.roomMap)->n;
         D_800EC060_roomGrid.cells = ((MapHdr *)D_800EC410_game.roomMap)->data;
@@ -56,13 +57,16 @@ s32 Room_SetupModels_8003246C(void) {
         D_800EC060_roomGrid.colourIndices = &((MapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d] + D_800EC060_roomGrid.colourCount;
         D_800EC060_roomGrid.heights = (s16 *)(D_800EC060_roomGrid.colourIndices + D_800EC060_roomGrid.w * D_800EC060_roomGrid.d * 2);
     }
+
     // o is never read; the extra temp swaps s0/s1 in the prologue, needed for the byte match
     D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
+
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {
         RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((UnkEntry *)((u8 *)D_800EC410_game.modelTable + ((Inst *)D_800EC410_game.modelPlacements)[i].model * 4))->hdrOfs * 4);
         x = D_800B4E24_roomModels[i].posX = ((Inst *)D_800EC410_game.modelPlacements)[i].x;
         y = D_800B4E24_roomModels[i].posY = ((Inst *)D_800EC410_game.modelPlacements)[i].y;
         z = D_800B4E24_roomModels[i].posZ = ((Inst *)D_800EC410_game.modelPlacements)[i].z;
+
         switch (*D_800B4E24_roomModels[i].model & 0xFF) {
         case 4:
         case 5:
@@ -72,18 +76,22 @@ s32 Room_SetupModels_8003246C(void) {
             D_800B4E24_roomModels[i].areaMask = Room_AreaMaskAt_8004628C(x, y, z, 0);
             break;
         }
+
         if ((*D_800B4E24_roomModels[i].model & 0xF) != 3) {
             D_800B4E24_roomModels[i].rotOrMtx = ((Inst *)D_800EC410_game.modelPlacements)[i].rot;
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];
             Matrix_Identity_8004639C(&D_800E79C0_roomModelMats[cnt]);
             RotMatrixY(((Inst *)D_800EC410_game.modelPlacements)[i].rot, &D_800E79C0_roomModelMats[cnt]);
+
             if (++cnt > 0x20) {
                 printf(D_800A49C0_strRtModelOver);
                 exit(1);
             }
         }
+
         *D_800B4E24_roomModels[i].model &= 0xFFFF1FFF;
     }
+
     return 0;
 }

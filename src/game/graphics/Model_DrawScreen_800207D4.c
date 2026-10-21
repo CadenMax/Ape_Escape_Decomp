@@ -64,15 +64,18 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
     gte_SetGeomScreen(0x148);
     Model_ProjectRigid_800161E0(m, &mt, &D_800E7DC0_projVerts);
     gte_SetGeomScreen(h);
+
     switch (s->drawMode) {
     case 0:
         src = m->hdr->colors;
+
         for (i = 0; i < m->hdr->count; i++) {
             s->cols[i] = src[i];
         }
         break;
     case 1:
         src = m->hdr->colors;
+
         for (i = 0; i < m->hdr->count; i++) {
             s->cols[i] = (src[i] & 0xFCFCFC) >> 2;
         }
@@ -85,6 +88,7 @@ void Model_DrawScreen_800207D4(Model *m, SVECTOR *pos, SVECTOR *rot, VECTOR *sca
         Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, &D_800E7DC0_projVerts, m);
         return;
     }
+
     s->uvOffset = 0;
     s->clutOffset = 0;
     s->emitFlags = 7;

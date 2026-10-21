@@ -59,8 +59,10 @@ void Boot_ShowModchipWarning_80137F48(void) {
         if (m == one) {
             disp.screen.y = 0x11;
         }
+
         draw.isbg = one;
     }
+
     draw.r0 = 0;
     draw.g0 = 0;
     draw.b0 = 0;
@@ -71,6 +73,7 @@ void Boot_ShowModchipWarning_80137F48(void) {
     prim[2] = 0;
     DrawPrim(prim);
     D_801384A0_glyphColor = 0xFFFF;
+
     for (i = 0; i < 2; i++) {
         r.x = i + 0x50;
         r.h = 0xF;
@@ -79,6 +82,7 @@ void Boot_ShowModchipWarning_80137F48(void) {
         Boot_DrawKanjiText_80138090(T_801383D0, &r);
         D_801384A0_glyphColor = 0x8000;
     }
+
     Boot_DrawProhibitionSign_80138244();
     SetDispMask(1);
     exit();

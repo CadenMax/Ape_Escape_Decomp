@@ -16,5 +16,6 @@ s32 ZakoAI_Type28_CheckHide_8013F4A8(Zako *z) {
         ZakoAI_Type28_SpawnEffect_8013F220(z);
         return 1;
     }
+
     return 0;
 }

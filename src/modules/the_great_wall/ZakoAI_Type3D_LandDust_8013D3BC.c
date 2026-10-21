@@ -23,6 +23,7 @@ void ZakoAI_Type3D_LandDust_8013D3BC(s16 x, s16 y, s16 z) {
     pos.y = by;
     pos.z = z;
     Effect_SpawnRings_800702E4(&pos, D_80141B00_type3DLandRings, 1, 4, 0);
+
     for (i = 0x18; i >= 0; i--) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         pos.x = x + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);

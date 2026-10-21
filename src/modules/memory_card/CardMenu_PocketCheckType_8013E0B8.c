@@ -12,10 +12,12 @@ s32 CardMenu_PocketCheckType_8013E0B8(void) {
     MemCardSync(0, &cmd, &result);
     func_80144504(0);
     McxSync_8014239C(0, &cmd, &result);
+
     if (result == 0) {
         D_8013F2B4_notPocketStation = 0;
     } else {
         D_8013F2B4_notPocketStation = 1;
     }
+
     return 0;
 }

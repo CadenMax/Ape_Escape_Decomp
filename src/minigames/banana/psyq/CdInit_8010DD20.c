@@ -23,6 +23,7 @@ loop:
         printf(D_80100818_cdInitFailedStr);
         return 0;
     }
+
     CdSyncCallback_8010DFB4(LibCd_def_cbsync_8010DDA4);
     CdReadyCallback_8010DFC8(LibCd_def_cbready_8010DDCC);
     CdReadCallback_80110F58(LibCd_def_cbread_8010DDF4);

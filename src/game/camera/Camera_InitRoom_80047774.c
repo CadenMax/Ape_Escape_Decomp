@@ -56,9 +56,11 @@ void Camera_InitRoom_80047774(void) {
     s32 r;
 
     q = (u8 *)&D_800E6990_cameraCtl;
+
     for (k = 0; k < sizeof(D_800E6990_cameraCtl); k++) {
         *q++ = 0;
     }
+
     d = &D_800E6990_cameraCtl.shift;
     d->vx = 0;
     d->vy = 0;
@@ -87,11 +89,13 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.tblBase = (s32)D_800EC410_game.cameraTable;
     base = (u8 *)hdr;
     D_800E6990_cameraCtl.tblList = (CameraScriptRef *)((s32)D_800EC410_game.cameraTable + 8);
+
     if (hdr != (Hdr *)0x80154000 && hdr->magic == 0x4143 && hdr->magic2 == 0x4D) {
         *(u8 *)hdr = 0x78;
     } else {
         hdr = &D_800AF200_defaultCameraData;
     }
+
     //  Keep the count load before the entries store and publish the count last.
     // The scopes preserve GCC 2.8.1's register weights and scheduling boundaries.
     D_800E6990_cameraCtl.zoneCount = ({
@@ -112,8 +116,10 @@ void Camera_InitRoom_80047774(void) {
                 } while (0);
             } while (0);
         } while (0);
+
         count;
     });
+
     D_800E6990_cameraCtl.dataBase = (u16 *)(base + hdr->dataOfs);
     D_800E6990_cameraCtl.dataList = (CameraScriptRef *)(D_800E6990_cameraCtl.dataBase + 4);
     D_800E6990_cameraCtl.eventCamCount = hdr->eventCamCount;
@@ -123,9 +129,11 @@ void Camera_InitRoom_80047774(void) {
     ent = D_800E6990_cameraCtl.zones;
     cnt = D_800E6990_cameraCtl.dataBase;
     list = D_800E6990_cameraCtl.dataList;
+
     for (k = 0; k < D_800E6990_cameraCtl.zoneCount; k++) {
         j = 0;
         ek = ent[k].name;
+
         if (*cnt != 0) {
             e = &ent[k];
             l = list;
@@ -140,6 +148,7 @@ void Camera_InitRoom_80047774(void) {
                 do { do { e->script = j; e->flags = l->flags; } while (0); } while (0);
                 continue;
             }
+
             l++;
             j++;
             if (j < *cnt) {
@@ -147,19 +156,24 @@ void Camera_InitRoom_80047774(void) {
             }
         }
     }
+
     D_800E6990_cameraCtl.camCount = 0;
     D_800B4E00_cameras = (CameraActor *)Mem_BumpAlloc_8008C298(0x840);
+
     for (k = 0; k < 12; k++) {
         D_800B4E00_cameras[k].type = 0;
     }
+
     sv = D_800EC410_game.cameraEye;
     e2 = D_800E6990_cameraCtl.zones;
     D_800E6990_cameraCtl.followCam = Camera_Create_80047204(1, &sv);
     D_800E6990_cameraCtl.lookCam = Camera_Create_80047204(2, &sv);
     D_800E6990_cameraCtl.radarCam = Camera_Create_80047204(3, &sv);
+
     for (k = 0; k < D_800E6990_cameraCtl.zoneCount; k++) {
         f = e2[k].flags;
         e2[k].flags = f & 0xFFF0;
+
         if ((f & 0x6000) == 0x2000) {
             r = Camera_Create_80047204(5, &e2[k].x);
             off = r & 0xF;
@@ -167,6 +181,7 @@ void Camera_InitRoom_80047774(void) {
             Camera_SetScript_8004BAF8(r, e2[k].script, (e2[k].flags >> 13) & 3, 1);
         }
     }
+
     D_800E6990_cameraCtl.selIdx = D_800E6990_cameraCtl.followCam;
     Camera_SetCurrent_80046DCC(D_800E6990_cameraCtl.followCam);
     Camera_LookAt_80046690(&D_800F4670_cameraEye[0], &D_800F4670_cameraEye[1], D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);

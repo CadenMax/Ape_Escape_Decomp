@@ -8,6 +8,7 @@ void ZakoAI_Type1F_RandomSE_8013D6EC(s32 self) {
 
     rnd = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = rnd;
+
     if (((rnd >> 8) & 7) == 0) {
         Obj_PlaySE_80055424(self, 0xB1);
     }

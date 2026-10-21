@@ -15,6 +15,7 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
 
     idx = spawn->roomObj;
     obj = &D_800EC410_game.roomObjs[idx];
+
     switch (spawn->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx && spawn->unk6 == 0) {
@@ -27,6 +28,7 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
         if (obj->unk32 >= spawn->unkC * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             spawn->state = 2;
+
             if (spawn->unk8 >= 0) {
                 Sound_PlaySEAt_80087AF8(spawn->unk8, obj);
             }
@@ -35,5 +37,6 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
     case 2:
         break;
     }
+
     return 0;
 }

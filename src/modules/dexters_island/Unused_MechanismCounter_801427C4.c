@@ -19,5 +19,6 @@ int Unused_MechanismCounter_801427C4(CounterState *object)
             }
         }
     }
+
     return 0;
 }

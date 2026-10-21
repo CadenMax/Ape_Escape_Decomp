@@ -24,6 +24,7 @@ typedef struct Hdr {
         u16 x;
         u16 y;
     } pt[5];
+
     u16 nodeCount;                      // number of course nodes
 } Hdr;
 
@@ -77,7 +78,9 @@ void Ski_InitCourseData_8011A034(s16 idx) {
             p[3] = 0x3C; }
         }
     }
+
     D_80140488 = 0x40000000 | (D_801386DC[idx].b << 16) | (D_801386DC[idx].g << 8) | D_801386DC[idx].r;
+
     for (i = 0; i < 64; i++) {
         u8 *d = D_80177E00_cellShadeColors[i];
         v = i * 48 / 63 + 0x70;
@@ -86,30 +89,36 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         d[1] = v;
         d[2] = v;
     }
+
     h = D_80140440_courseData + *(s32 *)D_80140440_courseData;
     D_8014047C_cellIndex = h + 4;
     D_80140494_cellGrid = h;
     D_80140480_cellShapes = h + 0x4004;
+
     if (*(s16 *)h != 0x40) {
         for (;;) {
         }
     }
+
     if (((s16 *)D_80140494_cellGrid)[1] != 0x40) {
         for (;;) {
         }
     }
+
     q1 = (Hdr *)(D_80140440_courseData + ((s32 *)D_80140440_courseData)[2]);
     D_801404A8_courseNodes = q1;
     D_80140478_startLineX = q1->startLineX;
     D_8014047A_startLineZ = q1->startLineZ;
     D_80140484_startLineDX = q1->startLineDX;
     D_80140486_startLineDZ = q1->startLineDZ;
+
     for (i = 0; i < 5; i++) {
         D_80173DD0_gridX[i] = ((Hdr *)((u8 *)D_801404A8_courseNodes + i * 4))->pt[0].x;
         D_80173DF0_gridZ[i] = ((Hdr *)((u8 *)D_801404A8_courseNodes + i * 4))->pt[0].y;
         D_80173DE0_gridY[i] = Ski_GetTerrainHeight_80117324(D_80173DD0_gridX[i], D_80173DF0_gridZ[i]) >> 10;
         D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_80140478_startLineX + D_80140484_startLineDX / 2 - D_80173DD0_gridX[i], D_8014047A_startLineZ + D_80140486_startLineDZ / 2 - D_80173DF0_gridZ[i]) + 0x800;
     }
+
     q2 = D_801404A8_courseNodes;
     D_801404A4_courseNodeTotal = q2->unk6;
     D_80140472_courseNodeCount = q2->nodeCount;

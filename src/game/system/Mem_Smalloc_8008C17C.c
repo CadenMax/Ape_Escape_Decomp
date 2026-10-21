@@ -21,10 +21,13 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
     if (nblocks == 0) {
         return 0;
     }
+
     if ((0x40 - D_800BF850_smallocStart) < nblocks) {
         Mem_SmallocFail_8008C428(size);
     }
+
     count = 0;
+
     for (i = D_800BF850_smallocStart; i < 0x40; i++) {
         if (D_800BF750_smallocOwners[i] == 0) {
             count++;
@@ -32,6 +35,7 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
                 j = i;
                 start = j - count;
                 ptr = &D_800BF858_smallocPool[(start + 1) * 0x800];
+
                 if (start < j) {
                     k = start;
                     do {
@@ -39,6 +43,7 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
                         j--;
                     } while (k < j);
                 }
+
                 D_800BF850_smallocStart = 0;
                 return ptr;
             }
@@ -46,5 +51,6 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
             count = 0;
         }
     }
+
     return Mem_SmallocFail_8008C428(size);
 }

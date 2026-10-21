@@ -14,5 +14,6 @@ s32 ZakoAI_Type06_CheckAlert_80140FD4(Zako *z) {
     } else {
         return 0;
     }
+
     return 1;
 }

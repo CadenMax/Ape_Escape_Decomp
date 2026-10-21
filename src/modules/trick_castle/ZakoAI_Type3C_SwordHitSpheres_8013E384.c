@@ -18,6 +18,7 @@ void ZakoAI_Type3C_SwordHitSpheres_8013E384(Zako *z, Vec3s *from, Vec3s *to) {
             z->flags.w = z->flags.w | flag;
             return;
         }
+
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xC8, from->x, from->y, from->z, flag, 0x203);
         z->hit[1] = Zako_AddHitSphereNear_80058240(z, 0xC8,
             (s16) ((from->x + to->x * 2) / 3),

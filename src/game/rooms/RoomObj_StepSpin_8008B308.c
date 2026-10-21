@@ -15,6 +15,7 @@ s32 RoomObj_StepSpin_8008B308(Obj *obj) {
     if ((obj->shape & 0xF000) != 0x3000) {
         return 0;
     }
+
     if (obj->unk2C != 0) {
         if (obj->unk2C > 0) {
             obj->unk36++;
@@ -52,5 +53,6 @@ s32 RoomObj_StepSpin_8008B308(Obj *obj) {
             }
         }
     }
+
     return 0;
 }

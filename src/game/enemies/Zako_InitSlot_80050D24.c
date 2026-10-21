@@ -31,6 +31,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     } else {
         z->flags.w &= ~0x10;
     }
+
     t = z->type;
     if (t != 0x30 && t != 0x18 && t != 0x3B && t != 0x12 && t != 0x17 && t != 0x3A && t != 0x32 &&
         t != 0x33 && t != 0x24 && t != 0x70 && t != 0x2C && t != 0x71 && t != 0x3D && t != 0x2E &&
@@ -40,12 +41,14 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     } else {
         z->flags.w &= ~0x4000;
     }
+
     t = z->type;
     if (t != 0x37 && t != 0x44 && t != 0x54 && t != 0x3D && t != 0x20 && t != 7 && t != 0x22 && t != 0x56 && t != 0x19 && (t < 0x59 || t > 0x5E)) {
         z->flags.w |= 0x08000000;
     } else {
         z->flags.w &= ~0x08000000;
     }
+
     if ((z->flags.w & 0x4010) == 0x4010) {
         t = z->type;
         if (t == 1 || t == 4 || t == 9 || t == 0x3F) {
@@ -53,11 +56,14 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
         } else {
             k = 4;
         }
+
         Collision_Set_80071EA4(k, &z->posX, z);
+
         if ((z->flags.w >> 27) & 1) {
             Target_Add_8007CDE8(z->rootTrans);
         }
     }
+
     z->flags.w &= ~0x20000;
     z->dir.vx = 0x1000;
     z->flags.w &= ~0x80000;

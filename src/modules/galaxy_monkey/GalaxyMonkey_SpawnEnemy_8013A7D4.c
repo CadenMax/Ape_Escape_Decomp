@@ -18,6 +18,7 @@ s32 GalaxyMonkey_SpawnEnemy_8013A7D4(s32 type, s16 *pos) {
     if (n > 0x10) {
         n = 0x10;
     }
+
     for (i = 0; i < n; i++, e++) {
         if (e->type == 0) {
             GalaxyMonkey_CopyWords_8013A7A0(&e->body, &D_8013FEA0_enemyTemplates[type], 0x74);
@@ -33,5 +34,6 @@ s32 GalaxyMonkey_SpawnEnemy_8013A7D4(s32 type, s16 *pos) {
             return 0;
         }
     }
+
     return 1;
 }

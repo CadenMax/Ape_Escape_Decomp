@@ -12,6 +12,7 @@ void ZakoAI_Type2D_ApproachY_8013DE24(Zako *z, s16 targetY, s16 maxSpeed) {
     magnitude = abs(diff);
     if (maxSpeed < magnitude) {
         z->velY = maxSpeed;
+
         if (diff <= 0) {
             z->velY = -maxSpeed;
         }

@@ -41,12 +41,14 @@ void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg
     s = (ScratchBA20 *)0x1F800000;
     p = a->prims;
     src = a->colours;
+
     for (i = 0; i < a->model->colourCount; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
+
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
     s->uvOffset = params->uvOffset;

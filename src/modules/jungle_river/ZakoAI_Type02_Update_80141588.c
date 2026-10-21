@@ -30,11 +30,14 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[obj->anim].start + (obj->slot * 17) % (((Entry *)obj->animTable)[obj->anim].end - ((Entry *)obj->animTable)[obj->anim].start);
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     switch (obj->state) {
     case 1:
         ZakoAI_Type02_SnoutPuff_801413F8(obj);
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 2;
             obj->anim = 2;
@@ -43,6 +46,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         break;
     case 2:
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].start + 7) {
             ZakoAI_Type02_StartLeap_801412C4(obj);
         }
@@ -51,6 +55,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         if (++obj->unk8F == 2) {
             ZakoAI_Type02_PlaySENear_801413AC(obj, 0x68);
         }
+
         if (Zako_UpdateLeap_800572EC(obj) != 0) {
             obj->state = 4;
             obj->velY = 0;
@@ -58,12 +63,14 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
             obj->velZ >>= 1;
             ZakoAI_Type02_PlaySENear_801413AC(obj, 0x47);
         }
+
         if (((Entry *)obj->animTable)[obj->anim].start + 0x1E < obj->animFrame) {
             Zako_AddHitSphereNear_80058240(obj, 0x6E, obj->posX, obj->posY - 0x50, obj->posZ, 0xA01, 0x203);
         }
         break;
     case 4:
         Obj_ApplyVelocity_80055510(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;

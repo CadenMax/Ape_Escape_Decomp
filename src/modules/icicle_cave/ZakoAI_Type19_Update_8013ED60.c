@@ -33,6 +33,7 @@ void ZakoAI_Type19_Update_8013ED60(Zako *z) {
         z->scaleX = 0;
         z->flags.w |= 8;
     }
+
     if (z->monkeySignal == 1) {
         z->state = 2;
         z->anim = 1;
@@ -41,6 +42,7 @@ void ZakoAI_Type19_Update_8013ED60(Zako *z) {
         Zako_SetTypeModel_80052058(z, 0x84);
         Obj_PlaySE_80055424(z, 0x5C);
     }
+
     z->monkeySignal = 0;
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;

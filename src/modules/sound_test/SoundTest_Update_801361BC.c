@@ -20,5 +20,6 @@ s32 SoundTest_Update_801361BC(void) {
         SoundTest_SightTest_8013684C();
         break;
     }
+
     return 0;
 }

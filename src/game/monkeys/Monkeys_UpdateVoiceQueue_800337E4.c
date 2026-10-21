@@ -26,6 +26,7 @@ void Monkeys_UpdateVoiceQueue_800337E4(void) {
                 Sound_PlaySEAt_80087AF8(D_800E6840_monkeyVoiceQueue[i].sound, &pos);
             }
         }
+
         if (D_800E6840_monkeyVoiceQueue[i].delay >= 0) {
             D_800E6840_monkeyVoiceQueue[i].delay--;
         }

@@ -9,12 +9,14 @@ void Snd_SetReverbType_80127CE8(s16 type) {
     u16 i;
 
     D_80170F30_sndReverbType = type;
+
     if (type != 0) {
         idx = type - 1;
         p[0xCD] = 0;
         p[0xCC] = 0;
         p[0xD5] |= 0x80;
         p[0xD1] = D_8013590C_sndReverbTable[idx * 33];
+
         for (i = 0; i < 32; i++) {
             p[0xE0 + i] = D_8013590C_sndReverbTable[idx * 33 + 1 + i];
         }

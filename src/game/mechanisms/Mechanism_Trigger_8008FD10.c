@@ -22,8 +22,10 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     if (idx < 0) {
         return 0;
     }
+
     s = &D_800EC410_game.mechanisms[idx];
     e = &D_800EC410_game.roomObjs[s->roomObj];
+
     switch (s->type) {
     case 101:
         switch (s->state) {
@@ -33,6 +35,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
                 e->flags |= 0x8000;
                 break;
             }
+
             if (other->state == 0) {
                 s->state = 5;
             }
@@ -44,6 +47,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
                 SwingDoor_RotateBox_8008EDDC(e, s->unk8, 2);
                 break;
             }
+
             if (other->state == 1) {
                 s->state = 2;
             }
@@ -55,6 +59,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
                 SwingDoor_RotateBox_8008EDDC(e, s->unk8, 5);
                 break;
             }
+
             if (other->state == 0) {
                 s->state = 5;
             }
@@ -65,10 +70,12 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
                 s->state = 2;
                 break;
             }
+
             if (other->state == 1) {
                 if (e->model >= 0) {
                     D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
                 }
+
                 s->state = 2;
             }
             break;
@@ -80,6 +87,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         // instead duplicates the code, so the gotos are needed for the byte match
         if ((u32)(((u16)s->unk8) - 0x2E) < 4) {
             Sound_PlaySEAt_80087AF8(0x75, e);
+
             if (s->state == 2) {
                 y = 0;
                 x = s->unkE;
@@ -109,6 +117,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         } else {
             break;
         }
+
         e->flags |= 0x8000;
         break;
     case 22:
@@ -117,9 +126,11 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         }
     case 6:
         s->state = 1;
+
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
+
         e->flags = (e->flags & 0xFFF0) | 2;
         break;
     case 10:
@@ -129,13 +140,16 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     case 5:
         e->colFlags = s->unkA;
         e->kind &= 0xF0FF;
+
         if (s->unkA & 0xE) {
             e->kind |= 0x400;
         } else {
             e->kind |= 0x500;
         }
+
         Mechanism_Trigger_8008FD10(s->unkC, s);
         s->state = 2;
+
         if (D_800EC410_game.room == 0x10) {
             Sound_PlaySE_800878D0(0xB0);
         }
@@ -159,6 +173,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         } else {
             s->state = 2;
         }
+
         if (D_800EC410_game.room == 0x15) {
             Sound_PlaySEAt_80087AF8(0x9B, e);
         }
@@ -167,6 +182,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
         }
+
         s = &D_800EC410_game.mechanisms[idx + 1];
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
@@ -195,11 +211,13 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     // type 28: mesh unk10 while the triggering entry's state is 0, else mesh unkE
     case 28:
         y = 0;
+
         if (other->state == 0) {
             x = s->unk10;
         } else {
             x = s->unkE;
         }
+
     call:
         Mechanism_SwapModel_80090F34(e->model, x, x, y);
         break;
@@ -214,5 +232,6 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         }
         break;
     }
+
     return 0;
 }

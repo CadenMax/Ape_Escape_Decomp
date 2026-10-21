@@ -24,12 +24,15 @@ s32 Mechanism_EnableOnCrossXUpdate_80142EA0(Arg *self) {
         cam = self->eventCam;
         self->state = 2;
         self->unk6 = 0;
+
         if (cam > 0) {
             EventCam_Start_8004D3BC(cam - 1);
             D_800EC410_game.freezeFlags = 5;
         }
+
         e = D_800EC410_game.mechanisms + self->enableEntry;
         e->state = 0;
     }
+
     return 0;
 }

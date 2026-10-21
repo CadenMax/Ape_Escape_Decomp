@@ -14,5 +14,6 @@ s32 Mechanism_CounterSEUpdate_80140E40(Mechanism *entry) {
     if ((id == 1) || (id == 0x3D) || (id == 0xA1) || (id == 0xDD)) {
         Sound_PlaySEAt_80087AF8(0x9C, e);
     }
+
     return 0;
 }

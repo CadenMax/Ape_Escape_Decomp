@@ -165,10 +165,12 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     mats[0].t[2] = t2 = D_80144E40_modelViewTrans.t[2] + (v10.vz + v20.vz) / 1024;
     D_80140468_modelViewX = t0;
     D_8014046C_modelViewZ = t2 - D_8014039E_geomScreen * 2;
+
     if (t2 < D_8014039E_geomScreen || (D_801403CC_camDist + 0x1800) * 4 < t2 ||
         (s = t2 * 160 / D_8014039E_geomScreen, ret = t2 >> 2, ABS(t0) - 0x20 > s) || s < ABS(t1) - 0x30) {
         return 0;
     }
+
     tab[25] = (bones[6].x + pose[8].vx) << 10;
     tab[26] = (bones[6].y + pose[8].vy) << 10;
     tab[27] = (bones[6].z + pose[8].vz) << 10;
@@ -182,6 +184,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     } else {
         i = 0;
     }
+
     ((SVECTOR *)(hdr + 2))[42].vx = ((SVECTOR *)(hdr + 2))[40].vx - i;
     ((SVECTOR *)(hdr + 2))[43].vx = ((SVECTOR *)(hdr + 2))[41].vx + i;
     ((SVECTOR *)(hdr + 2))[52].vx = ((SVECTOR *)(hdr + 2))[50].vx + i;
@@ -213,19 +216,23 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 mats[k].t[1] = m->t[1] + v10.vy / 1024;
                 mats[k].t[2] = m->t[2] + v10.vz / 1024;
             }
+
             // do/while(0) around the decrement: swaps the s4/s5 allocation of cnt and m; needed for the byte match
             do { cnt--; } while (0);
         }
     }
+
     nf = hdr[1];
     nv = hdr[0];
     if (nv > 0x100) {
         return ret;
     }
+
     sc = SCR - 1;
     zc = mats[0].t[2];
     p = (u16 *)(hdr + 2);
     gte_ldv0(p);
+
     for (i = 0; i < 8; i++) {
         SetRotMatrix(&mats[i]);
         SetTransMatrix(&mats[i]);
@@ -250,11 +257,13 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             }
         }
     }
+
     {
     u32 *ot2;
     prim = D_80140464_modelPrimCursor;
     fl = (s16 *)((SVECTOR *)(hdr + 2) + nv);
     ot2 = ot + 62;
+
     for (i = 0; i < nf; i++) {
         code = *fl++;
         switch (code) {
@@ -269,14 +278,17 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PF3 *)prim)->xy0 = sc->sxy;
             ((PF3 *)prim)->xy1 = s1->sxy;
             ((PF3 *)prim)->xy2 = s2->sxy;
+
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PF3 *)prim)->rgbc = c0;
             } else {
                 ((PF3 *)prim)->rgbc = c1;
             }
+
             prim[7] = 0x20;
             prim[3] = 4;
             AddPrim(ot2 - ((sc->z * 2 + s1->z + s2->z) >> 3), prim);
@@ -295,9 +307,11 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PFT3 *)prim)->xy0 = sc->sxy;
             ((PFT3 *)prim)->xy1 = s1->sxy;
             ((PFT3 *)prim)->xy2 = s2->sxy;
+
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PFT3 *)prim)->uv0 = uva[0];
                 ((PFT3 *)prim)->uv1 = uva[1];
@@ -307,6 +321,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 ((PFT3 *)prim)->uv1 = uvb[1];
                 ((PFT3 *)prim)->uv2 = uvb[2];
             }
+
             ((PFT3 *)prim)->tpage = tp;
             ((PFT3 *)prim)->clut = cl;
             prim[7] = 0x25;
@@ -326,15 +341,18 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PF4 *)prim)->xy0 = sc->sxy;
             ((PF4 *)prim)->xy1 = s1->sxy;
             ((PF4 *)prim)->xy2 = s2->sxy;
             ((PF4 *)prim)->xy3 = s3->sxy;
+
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PF4 *)prim)->rgbc = c0;
             } else {
                 ((PF4 *)prim)->rgbc = c1;
             }
+
             prim[7] = 0x28;
             prim[3] = 5;
             AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
@@ -351,6 +369,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (cl == key) {
                 cl += clad;
             }
+
             uva = (u16 *)&fl[6];
             uvb = (u16 *)&fl[10];
             fl += 14;
@@ -358,10 +377,12 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PFT4 *)prim)->xy0 = sc->sxy;
             ((PFT4 *)prim)->xy1 = s1->sxy;
             ((PFT4 *)prim)->xy2 = s2->sxy;
             ((PFT4 *)prim)->xy3 = s3->sxy;
+
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
                 ((PFT4 *)prim)->uv0 = uva[0];
                 ((PFT4 *)prim)->uv1 = uva[1];
@@ -373,6 +394,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 ((PFT4 *)prim)->uv2 = uvb[2];
                 ((PFT4 *)prim)->uv3 = uvb[3];
             }
+
             ((PFT4 *)prim)->tpage = tp;
             ((PFT4 *)prim)->clut = cl;
             prim[7] = 0x2D;
@@ -389,6 +411,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (D_80140460_modelPrimWords > 0x800) {
                 break;
             }
+
             ((PL2 *)prim)->xy0 = sc->sxy;
             ((PL2 *)prim)->xy1 = s1->sxy;
             ((PL2 *)prim)->rgbc = c0;
@@ -400,6 +423,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
         }
     }
     }
+
     D_80140464_modelPrimCursor = prim;
     return ret;
 }

@@ -15,5 +15,6 @@ s32 Collision_MemoClearSeen_800724B4(void) {
         i -= 1;
         entry -= 0xC;
     } while (i >= 0);
+
     return -1;
 }

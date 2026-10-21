@@ -14,5 +14,6 @@ s32 PlayerCond_RightHeldSideNeg_80064D78(void) {
     if (p->rightMag != 0) {
         ret = p->rightSide < -0xDDB;
     }
+
     return ret;
 }

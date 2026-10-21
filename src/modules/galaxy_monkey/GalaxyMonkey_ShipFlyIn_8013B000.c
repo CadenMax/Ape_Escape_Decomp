@@ -24,13 +24,16 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
         if (old == next) {
             st->flyIn = 1;
         }
+
         ship->posX = next;
         break;
     case 1:
         delta = 0x200;
+
         if (player == 0) {
             delta = -0x200;
         }
+
         ship->posX = Math_StepToward_800463C4(ship->posX, delta, 0x10);
         ship->posY = Math_StepToward_800463C4(ship->posY, 0x3D8, 0x10);
         ship->posZ = Math_StepToward_800463C4(ship->posZ, 0xA40, 0x10);
@@ -40,6 +43,7 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
         ship->up.vx = Math_StepToward_800463C4(ship->up.vx, 0, 0x3F);
         ship->up.vy = Math_StepToward_800463C4(ship->up.vy, 0, 0x3F);
         ship->up.vz = Math_StepToward_800463C4(ship->up.vz, 0x1000, 0x3F);
+
         if (ship->posZ == 0xA40) {
             st->state = 3;
             ship->timer = 0xB4;
@@ -48,5 +52,6 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
     default:
         return;
     }
+
     GalaxyMonkey_DrawShip_8013AF54(ship);
 }

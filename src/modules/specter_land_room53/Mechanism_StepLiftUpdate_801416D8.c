@@ -28,6 +28,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Actor *self) {
     idx = self->index;
     state = self->state;
     obj = D_800EC410_game.roomObjs + idx;
+
     switch (state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
@@ -46,6 +47,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Actor *self) {
         if ((frame == (self->seStep1 * 2) + 1) || (frame == (self->seStep2 * 2) + 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
+
         if (obj->unk32 >= (self->stopStep * 2) + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
@@ -54,5 +56,6 @@ s32 Mechanism_StepLiftUpdate_801416D8(Actor *self) {
         }
         break;
     }
+
     return 0;
 }

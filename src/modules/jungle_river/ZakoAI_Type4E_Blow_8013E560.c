@@ -26,6 +26,7 @@ void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
         pos.x = (u16)z->posX + ((vx * 15) >> 10);
         pos.y = (u16)z->posY - 0x2C6;
         pos.z = (u16)z->posZ + ((vz * 15) >> 10);
+
         if (D_800EC410_game.room == 9) {
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_effectSpawnParams, 0);
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_effectSpawnParams, 0);
@@ -33,6 +34,7 @@ void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
             Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_effectSpawnParams, 0);
             Effect_SpawnFrom_8006974C(0xC8, &pos, D_801426C0_effectSpawnParams, 0);
         }
+
         if (z->loopSE == -1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x7065, 0x1000, &z->posX);
             z->unkA8 = 0x78;

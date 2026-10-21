@@ -18,9 +18,11 @@ void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 satelliteId) {
     if (id == last) {
         return;
     }
+
     if (id >= idx) {
         idx = id + 1;
     }
+
     cnt = last;
     while (id < cnt) {
         p = &D_80140A60_satellites[idx];
@@ -28,10 +30,12 @@ void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 satelliteId) {
             p->timer = 0;
             return;
         }
+
         idx++;
         if (idx >= D_80140CF4_satelliteCount) {
             idx = id + 1;
         }
+
         cnt--;
     }
 }

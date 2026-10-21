@@ -19,13 +19,17 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
     u8 i;
 
     p = &D_801806C0_sndCtl;
+
     if ((src & 3) || ((s32)hdr & 3) || spu > 0x80000 || (spu & 0xF)) {
         goto error;
     }
+
     size = hdr->sampleSize;
+
     if (hdr->magic != 0x64685353) {
         goto error;
     }
+
     if (p->dmaBusy != 0) {
         p->dmaQueued++;
         if (p->dmaQueued <= 0x20) {
@@ -41,6 +45,7 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
     } else {
         p->dmaBusy = 0;
     }
+
     for (i = 0; i < 0x7F; i++) {
         if (D_8017E4C0_sndBanks[i].used == 0) {
             D_8017E4C0_sndBanks[i].used = 1;
@@ -49,6 +54,7 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
             break;
         }
     }
+
     ret = i;
     goto end;
 error:

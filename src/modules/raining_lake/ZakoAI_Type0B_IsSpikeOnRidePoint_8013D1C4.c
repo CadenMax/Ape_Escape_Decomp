@@ -13,8 +13,10 @@ s32 ZakoAI_Type0B_IsSpikeOnRidePoint_8013D1C4(void)
 
     distance = abs(D_800E7860_zakoGen.rideY - D_800EC2C8_playerPosY);
     result = 0;
+
     if (distance < 50) {
         result = Player_WithinXZ_80057114(D_800E7860_zakoGen.rideX, D_800E7860_zakoGen.rideZ, 200) != 0;
     }
+
     return result;
 }

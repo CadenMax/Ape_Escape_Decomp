@@ -20,5 +20,6 @@ void Zako_PlayHitEffect_80052884(Zako *z) {
         Obj_PlaySE_80055424(z, 0x5F);
         break;
     }
+
     Obj_PlaySE_80055424(z, 0x15);
 }

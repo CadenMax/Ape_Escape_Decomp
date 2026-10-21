@@ -32,6 +32,7 @@ void ZakoAI_Type4E_SpawnLeafBurst_8013E068(SVECTOR *pos, s16 limit) {
     i = 0;
     p = D_80142860_type4ELeaves;
     one = 1;
+
     for (; i < 0x40; i++, p++) {
         if (p->active == 0) {
             p->active = one;

@@ -48,6 +48,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     c = (fade & 0xFF) * 2 - 0xFF;
     p = D_800EC414_gamePrim;
     tx = D_8013C820_savedVramRects;
+
     for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
         sp = (Sprt *)p;
         sp->len = 4;
@@ -70,12 +71,15 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
         p += sizeof(Sprt) + sizeof(Tpage);
 
     }
+
     t = (Tile *)(tp + 1);
     t->len = 3;
     t->code = 0x62;
+
     if ((s16)c < 0) {
         c = 0;
     }
+
     t->w = 0x180;
     t->r0 = c;
     t->g0 = c;

@@ -26,6 +26,7 @@ extern u8 D_80115E0C_bobTable[];
 
 void Banana_DancerBounce_80103E5C(Obj *o) {
     s32 i, j;
+
     switch (o->bounceState) {
     case 0:
     case 1:
@@ -41,9 +42,11 @@ void Banana_DancerBounce_80103E5C(Obj *o) {
                 ((Ent *)((u8 *)o + i * 0xB))->cnt = 2;
             }
         }
+
         for (j = 2; j < 4; j++) {
             { s8 *t = (s8 *)D_80115E0C_bobTable; o->off[j].b = t[D_80118CC8_bobFrame]; }
         }
+
         for (i = 4; i < 6; i++) {
             { s8 *t = (s8 *)D_80115E0C_bobTable; o->off[i].b += t[D_80118CC8_bobFrame]; }
         }

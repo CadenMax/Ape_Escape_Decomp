@@ -15,17 +15,22 @@ s32 Monkey_CheckHit_80039310(void) {
         D_800B4DC8_curMonkey->hitKind = 0;
         return 0;
     }
+
     D_800B4DC8_curMonkey->hitKind = kind;
+
     if ((kind == 8) || (kind == 1) || (kind == 0xB) || (kind == 0xA)) {
         return 1;
     }
+
     if (kind != 3) {
         return 0;
     }
+
     if ((D_800B4DC8_curMonkey->action == 2) || (Monkey_IsIdleOrLooking_80033B30() != 0) || (D_800B4DC8_curMonkey->edgeFlags & 0x8000)) {
         if (D_800B4DC8_curMonkey->bodyHitCooldown <= 0) {
             return 1;
         }
     }
+
     return 0;
 }

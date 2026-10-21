@@ -23,8 +23,10 @@ s32 ZakoAI_Type42_CheckValidHit_8014018C(Entity *z) {
         if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
             return 1;
         }
+
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
+
     return 0;
 }

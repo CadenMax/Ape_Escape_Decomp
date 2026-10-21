@@ -31,11 +31,13 @@ DrawEnv *SetDefDrawEnv_80108400(DrawEnv *env, s32 x, s32 y, s32 w, s32 h) {
     env->b0 = 0;
     env->dtd = 1;
     env->clip.h = h;
+
     if (mode) {
         env->dfe = h < 0x121;
     } else {
         env->dfe = h < 0x101;
     }
+
     env->ofs[0] = x;
     env->ofs[1] = y;
     env->tpage = 10;

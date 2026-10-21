@@ -10,9 +10,11 @@ s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
 
     self->state = self->unk8;
     self->unk6 = 0;
+
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
+
     if (self->state == 5) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= 0x8000;
@@ -24,5 +26,6 @@ s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= 0x8000;
     }
+
     return 0;
 }

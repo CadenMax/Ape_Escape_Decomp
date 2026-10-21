@@ -87,6 +87,7 @@ void Title_DrawScene_8013674C(void) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
+
     Model_PoseBones_800157A0(a, 1);
     Model_ProjectVerts_80016A80(a);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a);
@@ -113,6 +114,7 @@ void Title_DrawScene_8013674C(void) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
+
     Model_PoseBones_800157A0(a, 3);
     Model_ProjectVerts_80016A80(a);
     Model_DrawWithClut_80017DB4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a, 0x400);

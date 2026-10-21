@@ -94,13 +94,16 @@ void Player_UpdateIdleAnim_80068838(void) {
     Model_ProjectVerts_80016A80((Unk6A20 *)((u8 *)D_800B4E30_idleAnim + 0x10));
     Model_Draw_80017CF4((UnkEC410Entry *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (s32 *)D_800E7DC0_projVerts,
                   (UnkArg80039E70 *)((u8 *)D_800B4E30_idleAnim + 0x10));
+
     if (D_800B4E30_idleAnim->variant == 5) {
         temp = D_800EC410_game.frame & 0x1F;
         if (temp >= 0x11U) {
             temp = 0x20 - temp;
         }
+
         Effect_DrawGlowLine_8002022C((s32 *)&D_800E7DC0_projVerts[0x268], (s32 *)&D_800E7DC0_projVerts[0x270], temp + 0x18, 0xFF8080);
     }
+
     scr->states = D_800B4E30_idleAnim->states;
     scr->transitions = D_800B4E30_idleAnim->transitions;
     scr->script = D_800B4E30_idleAnim->script;

@@ -101,6 +101,7 @@ void EnemyShots_Draw_80059B74(void) {
         if (e->type == 0 || e->hide != 0 || e->type < 5) {
             continue;
         }
+
         if (e->type >= 6) {
             memset(&u, 0, 0x10);
             u.v.vx = e->x;
@@ -117,6 +118,7 @@ void EnemyShots_Draw_80059B74(void) {
             Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
             continue;
         }
+
         SetRotMatrix(&D_800E7980_viewMatrix);
         SetTransMatrix(&D_800E7980_viewMatrix);
         u.sv.vx = e->x;
@@ -126,9 +128,11 @@ void EnemyShots_Draw_80059B74(void) {
         if (d <= 0 || d >= 0x1000) {
             continue;
         }
+
         x = o.u.s.x; { s32 yy = o.u.s.y; if ((u16)(x + 0x20) > 0x1C0 || (y = yy) < -0x20 || y > 0x120) continue; } if (0) {
             continue;
         }
+
         w = e->w * 0x148 / d;
         h = e->h * 0x148 * 0x11D00 / 0x16800 / d;
         p = D_800EC410_game.prim;

@@ -21,6 +21,7 @@ static __inline__ s16 angdiff(s32 a, s16 b) {
     } else {
         r = b & 0xFFF;
     }
+
     return r;
 }
 
@@ -52,22 +53,27 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         RotMatrix(&r, &m);
         ApplyMatrixSV(&m, &o->pose[1], &v);
         n = 0;
+
         if (o->x + v.vx < -0x154) {
             v.vx = -0x154 - o->x;
             n = 1;
         }
+
         if (o->x + v.vx > 0x154) {
             v.vx = 0x154 - o->x;
             n++;
         }
+
         if (o->z + v.vz < -0x154) {
             v.vz = -0x154 - o->z;
             n++;
         }
+
         if (o->z + v.vz > 0x154) {
             v.vz = 0x154 - o->z;
             n++;
         }
+
         if (n) {
             r.vx = 0;
             r.vy = -o->facing;
@@ -75,15 +81,19 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             RotMatrix(&r, &m);
             ApplyMatrixSV(&m, &v, &o->pose[1]);
         }
+
         s = o->damageBuildup >> 6;
         if (s > 0x100) {
             s = 0x100;
         }
+
         if (s < 0x40) {
             s = 0x40;
         }
+
         o->phaseStep += (s - o->phaseStep) >> 4;
         o->pose[16].vz = o->phase += o->phaseStep;
+
         if (o->flags & 0x10) {
             k = *(s16 *)o->anim << 7;
             o->animFrame += 0x73;
@@ -96,12 +106,14 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                     } else {
                         o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[1];
                     }
+
                     o->animFrame = 0;
                     o->flags |= 0x40;
                 } else {
                     if (!(o->flags & 0x20)) {
                         Boxing_PlaySE_80112038(0xC);
                     }
+
                     o->animFrame = k - 0x80;
                     o->flags |= 0x20;
                 }
@@ -112,9 +124,11 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             } else {
                 q = D_80135D84_anims + ((s32 *)D_80135D84_anims)[5];
             }
+
             q2 = D_80135D84_anims + ((s32 *)D_80135D84_anims)[6];
             a = *(u16 *)q;
             b = *(u16 *)q2;
+
             if (D_80135D08_gameFlags & 0xD00) {
                 {
                     s32 z = o->damageBuildup;
@@ -124,10 +138,12 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                     }
                 }
             }
+
             k = o->damageBuildup * 2;
             if (k < (a + b + 8) << 7) {
                 if (k < (b + 8) << 7) {
                     o->anim = q2;
+
                     if (k < 0x400) {
                         o->animFrame = (b << 7) - 1;
                     } else {
@@ -151,9 +167,11 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         if (s > 0x100) {
             s = 0x100;
         }
+
         if (s < 0x40) {
             s = 0x40;
         }
+
         o->phaseStep += (s - o->phaseStep) >> 4;
         o->pose[16].vz = o->phase += o->phaseStep;
         o->pose[0].vx -= o->pose[0].vx >> 4;
@@ -169,10 +187,12 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             if (o->fallVelY > 0) {
                 o->fallVelY = 0;
             }
+
             o->fallVelZ = 0;
             o->fallVelX = 0;
             o->pose[1].vy = 0;
         }
+
         o->pose23VelY += 0x20;
         o->pose[2].vx += (0x60 - o->pose[2].vx) >> 4;
         o->pose[3].vx += (-0x60 - o->pose[3].vx) >> 4;
@@ -186,16 +206,20 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                 o->pose23VelY = 0;
             }
         }
+
         if (o->pose[2].vy < -0x10) {
             o->pose[2].vy = -0x10;
         }
+
         if (o->pose[3].vy < -0x10) {
             o->pose[3].vy = -0x10;
         }
+
         s = o->pose23VelY + (D_8012CD10_basePose4X[0] - (o->headSwayY >> 4));
         if (s < o->pose[1].vy * 16) {
             s = o->pose[1].vy * 16;
         }
+
         o->pose[4].vx = angdiff((u16)o->pose[4].vx, s) >> 3;
         o->pose[4].vy = D_8012CD12_basePose4Y[0] + (o->headSwayX >> 4);
         o->blowPose4Z -= o->blowPose4Z >> 5;
@@ -204,6 +228,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         if (s > 0x80) {
             s = 0x80;
         }
+
         mm = o->headSwayY * s;
         o->pose[5].vx = D_8012CCF0_basePose[0x10] + o->headSwayX;
         o->pose[5].vy = D_8012CCF0_basePose[0x11] + mm / 128;
@@ -227,6 +252,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                 o->pose8VelZ = 0;
             }
         }
+
         if (o->pose[9].vz < o->pose[1].vy - 0x10) {
             o->pose[9].vz = o->pose[1].vy - 0x10;
             o->pose9VelZ = -(o->pose9VelZ >> 1) + 4;
@@ -234,18 +260,21 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                 o->pose9VelZ = 0;
             }
         }
+
         d = Boxing_Length3_801109D0(o->pose[8].vx, o->pose[8].vy, o->pose[8].vz);
         if (d > 0x80) {
             o->pose[8].vx = (o->pose[8].vx << 7) / d;
             o->pose[8].vy = (o->pose[8].vy << 7) / d;
             o->pose[8].vz = (o->pose[8].vz << 7) / d;
         }
+
         d = Boxing_Length3_801109D0(o->pose[9].vx, o->pose[9].vy, o->pose[9].vz);
         if (d > 0x80) {
             o->pose[9].vx = (o->pose[9].vx << 7) / d;
             o->pose[9].vy = (o->pose[9].vy << 7) / d;
             o->pose[9].vz = (o->pose[9].vz << 7) / d;
         }
+
         o->pose12VelZ += 0x10;
         o->pose13VelZ += 0x10;
         o->pose12VelX -= o->pose12VelX / 16;
@@ -271,19 +300,23 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             if (o->pose12VelZ > 0) {
                 o->pose12VelZ = 0;
             }
+
             o->pose12VelY = 0;
             o->pose12VelX = 0;
             o->pose[12].vz = o->pose[1].vy;
         }
+
         if (o->pose[1].vy - o->pose[13].vz > 0) {
             o->pose13VelZ = -(o->pose13VelZ >> 1) + 4;
             if (o->pose13VelZ > 0) {
                 o->pose13VelZ = 0;
             }
+
             o->pose13VelY = 0;
             o->pose13VelX = 0;
             o->pose[13].vz = o->pose[1].vy;
         }
+
         o->pose[10].vz = o->pose[12].vz + 0x20;
         o->pose[10].vy = o->pose[12].vy;
         o->pose[11].vz = o->pose[13].vz + 0x20;
@@ -297,6 +330,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             o->pose[10].vy = (o->pose[10].vy << 7) / d;
             o->pose[10].vz = (o->pose[10].vz << 7) / d;
         }
+
         d = Boxing_Length3_801109D0(o->pose[13].vx, o->pose[13].vy, o->pose[13].vz);
         if (d > 0x80) {
             o->pose[13].vx = (o->pose[13].vx << 7) / d;
@@ -306,6 +340,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
             o->pose[11].vy = (o->pose[11].vy << 7) / d;
             o->pose[11].vz = (o->pose[11].vz << 7) / d;
         }
+
         o->pose[14].vx += angdiff((u16)o->pose[14].vx, -0x100) >> 3;
         o->pose[15].vx += angdiff((u16)o->pose[15].vx, -0x100) >> 3;
         o->pose[14].vz += angdiff((u16)o->pose[14].vz, -0x100) >> 3;

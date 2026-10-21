@@ -14,21 +14,27 @@ void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *z) {
         D_80142000_hitSphereCooldown -= 1;
         return;
     }
+
     if (Zako_PopHitResult_8005830C(z, 1) == 6) {
         if (z->state != 0x11) {
             D_80142000_hitSphereCooldown = 0xA;
         }
+
         return;
     }
+
     if (((z->flags.w >> 1) & 1) != 0) {
         return;
     }
+
     collFlags = 0x101;
+
     if (z->state == 0x11) {
         collFlags = 0x203;
         attack = 0x801;
     } else {
         attack = 0x800;
     }
+
     z->hit[1] = Zako_AddHitSphere_8005815C(z, 0x104, (s16)z->posX, (s16)(z->posY - 0x190), (s16)z->posZ, attack, collFlags);
 }

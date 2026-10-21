@@ -51,6 +51,7 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
     o->animData = (s32)((u32 *)hdr + (hdr->animOfs + 1));
     o->boneMats = (s32)D_800E9D20_boneMats;
     o->remountDelay = 0;
+
     switch (D_800EC410_game.stage) {
     case 21:
         D_800B4E90_tankIdleCb = D_80141128_specterFactoryTankIdle;
@@ -72,6 +73,7 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
         D_800B4E80_boatRiddenCb = D_80140AFC_icicleCaveBoatRidden;
         break;
     }
+
     if (kind == 1) {
         Model_BindRigid_80015D30(o->extra.subModel, (u32 *)hdr + hdr->subModelOfs);
         o->hp = 6;

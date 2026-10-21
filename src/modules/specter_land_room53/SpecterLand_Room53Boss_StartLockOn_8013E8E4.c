@@ -16,6 +16,7 @@ void SpecterLand_Room53Boss_StartLockOn_8013E8E4(void) {
 
     do {
         i--;
+
         if (p->active == 0) {
             p->active = flag;
             p->timer = type;
@@ -26,6 +27,7 @@ void SpecterLand_Room53Boss_StartLockOn_8013E8E4(void) {
             Sound_PlaySE_800878D0(0x18, i, src, flag);
             return;
         }
+
         p++;
     } while (i >= 0);
 }

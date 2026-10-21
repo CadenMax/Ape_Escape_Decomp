@@ -11,5 +11,6 @@ s32 Collision_BoxOutOfRange_80073B00(Bounds *box, VECTOR *pos) {
         (box->z - pos->vz < 0 ? pos->vz - box->z : box->z - pos->vz) < box->radiusZ + 512) {
         return 0;
     }
+
     return -1;
 }

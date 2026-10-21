@@ -28,5 +28,6 @@ int Mechanism_CountUnlockInit_80141A54(Task *task)
     } else {
         task->state = 0;
     }
+
     return 0;
 }

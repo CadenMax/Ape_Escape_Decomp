@@ -28,6 +28,7 @@ void SpecterLand_Room53Boss_UpdatePlayerKnockback_8013F520(void) {
     p = (Room53BossCtl *) ((u8 *) &D_801408EC_zapPoint - 0x2C);
     timer = p->knockTimer;
     u = (u16) p->knockTimer;
+
     if (timer != 0) {
         c = u - 1;
         t = (s16) p->knockX;
@@ -37,6 +38,7 @@ void SpecterLand_Room53Boss_UpdatePlayerKnockback_8013F520(void) {
         p->knockX = t * 7 / 8;
         p->knockY = p->knockY * 7 / 8;
         p->knockZ = p->knockZ * 7 / 8;
+
         if ((c & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.vx = px + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);

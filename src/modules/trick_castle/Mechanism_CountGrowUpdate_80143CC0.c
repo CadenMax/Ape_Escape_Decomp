@@ -30,6 +30,7 @@ s32 Mechanism_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
 
     cur = count;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->countEntry >= 0) {
         ent = &D_800EC410_game.mechanisms[self->countEntry];
         cur = ent->unk16;
@@ -41,6 +42,7 @@ s32 Mechanism_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
             self->state = 2;
         } else {
             self->scale = cur;
+
             if (cur >= 0x1000) {
                 self->scale = 0x1000;
                 self->state = 1;
@@ -75,6 +77,7 @@ s32 Mechanism_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
         Sound_StopSE_80088144(0x7F, self->loopSE);
         self->loopSE = -1;
     }
+
     TrickCastle_CountGrowApply_80143E94(obj, self);
     return 0;
 }

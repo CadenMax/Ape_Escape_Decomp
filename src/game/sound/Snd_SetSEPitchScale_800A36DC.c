@@ -9,6 +9,7 @@ void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale) {
 
     p = D_800F5B80_sndSeqs;
     p += seq;
+
     if (Snd_WaitTickIdle_800A1478(seq) == 0) {
         p->pitchScale = scale & 0x3FFF;
         p->pitchScaleOn = 1;

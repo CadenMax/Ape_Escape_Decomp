@@ -23,6 +23,7 @@ void Boxing_CountTrainingHit_80110650(s16 arg0) {
         D_80135DEE_gaugeTarget = arg0;
         D_80135DF2_gaugeHoldTimer = 0x10;
     }
+
     D_80135DEC_trainingHits++;
     if (D_80135D54_bestTrainingHits < D_80135DEC_trainingHits) {
         D_80135D54_bestTrainingHits = D_80135DEC_trainingHits;
@@ -37,6 +38,7 @@ void func_801106A4(u8 *base, s16 x, s16 y, u8 *widths) {
 
     tp = D_80135F98_digitTexUv[0];
     p = base + (D_80135D98_bufIdx * 0xA0 + 8);
+
     for (i = 0; i < 4; i++) {
         *(s16 *)(p + 8) = x;
         *(s16 *)(p + 0xA) = y;

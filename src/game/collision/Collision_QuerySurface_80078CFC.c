@@ -54,10 +54,12 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
     *hit = 0;
     d[0] = pos[3];
     d[2] = pos[4];
+
     for (i = 7; i >= 0; i--) {
         if (D_800B2190_collisionProbes[i].node == 0) {
             continue;
         }
+
         d[1] = D_800B2190_collisionProbes[i].node->shape;
         k = (u16)D_800B2190_collisionProbes[i].node->shape;
         r[0] = 0;
@@ -69,26 +71,34 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         if (D_800B21C0_gridShapeFns[k >> 12](&D_800B2190_collisionProbes[i], d, r) == 0) {
             continue;
         }
+
         if (mode == 2 && (D_800B2190_collisionProbes[i].node->colFlags & 0x2000)) {
             continue;
         }
+
         if (Collision_ShapeFilter_80079A88(D_800B2190_collisionProbes[i].node->shape, D_800B2190_collisionProbes[i].node->colFlags & 0x8000) == 0) {
             continue;
         }
+
         res = D_800B2190_collisionProbes[i].node->surface;
+
         if (mode != 0 && Collision_MemoIsNew_800723E0(1, D_800B2190_collisionProbes[i].node) == 0) {
             continue;
         }
+
         *hit = 1;
+
         if (mode != 0) {
             Collision_MemoAdd_80072394(1, D_800B2190_collisionProbes[i].node);
         }
     }
+
     g = &D_800EC410_game;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         if (D_800B21A0_collisionSkip[i] != 0) {
             continue;
         }
+
         *D_800B219C_collisionObj = g->roomObjs[i];
         d[1] = (u16)D_800B219C_collisionObj->shape;
         k2 = D_800B219C_collisionObj->shape;
@@ -101,13 +111,17 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         if (D_800B21E8_objShapeFns[(k2 & 0xF000) >> 12](D_800B219C_collisionObj, d, r) == 0) {
             continue;
         }
+
         if (Collision_ShapeFilter_80079A88(((s16)D_800B219C_collisionObj->shape), D_800B219C_collisionObj->colFlags & 0x8000) == 0) {
             continue;
         }
+
         if (mode == 2 && (D_800B219C_collisionObj->colFlags & 0x2000)) {
             continue;
         }
+
         res = D_800B219C_collisionObj->surface;
+
         if (mode == 1) {
             if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
                 *hit = mode;
@@ -115,33 +129,43 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
                 D_800B219C_collisionObj->contact = queryCode;
                 g->roomObjs[i] = *D_800B219C_collisionObj;
             }
+
             if (res == 10) {
                 return res;
             }
+
             continue;
         }
+
         if ((u16)(mode - 2) < 2) {
             if (Collision_MemoIsNew_800723E0(2, &g->roomObjs[i])) {
                 *hit = 1;
                 Collision_MemoAdd_80072394(2, &g->roomObjs[i]);
             }
         }
+
         return res;
     }
+
     if (res >= 0) {
         return res;
     }
+
     if (Ground_GetHeight_80043420(pos[0], pos[1] - pos[3], pos[2]) < pos[1] - pos[3]) {
         if (q[0] < 0) {
             res = q[5];
+
             if (mode != 0 && Collision_MemoIsNew_800723E0(0, 0) == 0) {
                 return res;
             }
+
             *hit = 1;
+
             if (mode != 0) {
                 Collision_MemoAdd_80072394(0, 0);
             }
         }
     }
+
     return res;
 }

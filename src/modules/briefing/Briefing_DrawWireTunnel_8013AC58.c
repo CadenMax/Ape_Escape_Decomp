@@ -38,6 +38,7 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
     ot = D_800EC410_game.ot + 0xFFF;
     SetRotMatrix(&D_800AF180_aspectMatrix);
     SetTransMatrix(&D_800AF180_aspectMatrix);
+
     for (z = ~(D_800EC410_game.frame * 24) & 0xFF; z < 0x1FFF; z += 0x100) {
         r = rsin(z >> 2);
         cx = (rcos(z >> 1) * r) >> 17;
@@ -47,6 +48,7 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
         v.vz = z;
         gte_ldv0(&v);
         gte_rtps();
+
         for (k = 0x20; k < 0x1001; k += 0x20) {
             w.vx = (rcos(k) >> 4) + cx;
             w.vy = (rsin(k) >> 4) + cy;
@@ -62,5 +64,6 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
             p++;
         }
     }
+
     D_800EC414_gamePrim = p;
 }

@@ -60,15 +60,18 @@ s32 Sound_UpdateLoops_80086944(void) {
         D_800BF748_soundListener.vy = D_800EC2A0_player.posY;
         D_800BF748_soundListener.vz = D_800EC2A0_player.posZ;
     }
+
     for (i = 0; i < 0x18; i++) {
         e = &D_800BF430_soundLoops[i];
         // pv is never read; it puts the loop-invariant base setup ahead of the -1/1 constants, needed for the byte match
         pv = &D_800BF430_soundLoops[i].pos;
         neg = -1;
         one = 1;
+
         if (e->id < 0) {
             continue;
         }
+
         type = e->id & 0xF000;
         if (type == 0x2000) {
             r = Sound_CalcPosVolume_80087D64(&D_800BF430_soundLoops[i].pos, e->rangeOrMonkey, vol);
@@ -76,11 +79,13 @@ s32 Sound_UpdateLoops_80086944(void) {
                 if (e->playing == 0) {
                     continue;
                 }
+
                 Sound_StopSE_80088144(e->id, e->handle);
                 e->playing = 0;
                 e->handle = neg;
                 continue;
             }
+
             if (e->playing == 0) {
                 e->handle = Sound_PlayLooped_800879B8(1, e->id);
                 if (e->handle >= 0) {
@@ -88,6 +93,7 @@ s32 Sound_UpdateLoops_80086944(void) {
                 } else {
                     e->playing = 0;
                 }
+
                 continue;
             }
         } else if (type == 0x3000 || type == 0x4000) {
@@ -96,11 +102,13 @@ s32 Sound_UpdateLoops_80086944(void) {
                 if (e->playing == 0) {
                     continue;
                 }
+
                 Sound_StopSE_80088144(e->id, e->handle);
                 e->playing = 0;
                 e->handle = neg;
                 continue;
             }
+
             if (e->playing == 0) {
                 e->handle = Sound_PlayLooped_800879B8(1, e->id);
                 if (e->handle >= 0) {
@@ -108,6 +116,7 @@ s32 Sound_UpdateLoops_80086944(void) {
                 } else {
                     e->playing = 0;
                 }
+
                 continue;
             }
         } else if (type == 0x5000) {
@@ -130,15 +139,18 @@ s32 Sound_UpdateLoops_80086944(void) {
                 pos.vx = e->posPtr->vx;
                 pos.vy = e->posPtr->vy;
                 pos.vz = e->posPtr->vz;
+
                 if (Sound_CalcPosVolume_80087D64(&pos, e->rangeOrMonkey, vol) == 0) {
                     if (e->playing == 0) {
                         continue;
                     }
+
                     Sound_StopSE_80088144(e->id, e->handle);
                     e->playing = 0;
                     e->handle = neg;
                     continue;
                 }
+
                 if (e->playing == 0) {
                     e->handle = Sound_PlayLooped_800879B8(1, e->id);
                     if (e->handle >= 0) {
@@ -146,6 +158,7 @@ s32 Sound_UpdateLoops_80086944(void) {
                     } else {
                         e->playing = 0;
                     }
+
                     continue;
                 }
             }
@@ -153,18 +166,22 @@ s32 Sound_UpdateLoops_80086944(void) {
             if (D_800F4410_gameHi.transitionKind == 0) {
                 continue;
             }
+
             vol[0] = 0x1000;
             vol[1] = 0x1000;
         } else {
             continue;
         }
+
         if (D_800F4410_gameHi.transitionKind - 1 < 4U) {
             k = 0x30 - D_800F4410_gameHi.transitionTimer;
             vol[0] = k * vol[0] / 48;
             vol[1] = k * vol[1] / 48;
         }
+
         Snd_SetSEVolScale_800A3650(D_800BF430_soundLoops[i].handle, vol[0], vol[1]);
     }
+
     Sound_UpdateBGMLayers_8008772C();
     return 0;
 }

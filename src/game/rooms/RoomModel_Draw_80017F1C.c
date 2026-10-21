@@ -51,21 +51,26 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, Model *m, s32 emitFlags) {
     ((Scratch *)0x1F800000)->unk3F4 = emitFlags;
     s->unk3C6 = 0;
     s->unk3C4 = 0;
+
     if (h->flags & 0x100000) {
         u16 *tbl = (u16 *)((u32 *)h + h->tblofs);
         u32 fr = m->frame;
+
         if (h->flags & 0x2000) {
             k = fr;
         } else {
             k = tbl[fr + 1];
         }
+
         f = k >> 12;
         a = &m->colors[f * h->count];
+
         if (f == h->nframes - 1) {
             b = m->colors;
         } else {
             b = &a[h->count];
         }
+
         k &= 0xFFF;
         n = h->count;
         for (i = 0; i < n; i++) {
@@ -80,12 +85,14 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, Model *m, s32 emitFlags) {
             b++;
             gte_strgb(&s->cols[i]);
         }
+
         gte_ldRFC(D_800EC060_roomGrid.fogColour.r);
         gte_ldGFC(D_800EC060_roomGrid.fogColour.g);
         gte_ldBFC(D_800EC060_roomGrid.fogColour.b);
     } else {
         {
         u32 *cc = m->colors;
+
         for (i = 0; i < h->count; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&cc[i]);
@@ -94,5 +101,6 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, Model *m, s32 emitFlags) {
         }
         }
     }
+
     Model_EmitPrims_800180D8(ot, prims, verts);
 }

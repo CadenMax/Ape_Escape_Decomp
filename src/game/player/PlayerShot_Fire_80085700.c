@@ -21,6 +21,7 @@ s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
     if (kind != SHOT_GUIDED) {
         return PlayerShot_Spawn_80085324(pos, dir, kind, 0);
     }
+
     i = 0;
     out = &vec;
     lock = D_800F5150_slingLockOns;
@@ -34,5 +35,6 @@ s32 PlayerShot_Fire_80085700(s32 pos, void *dir, s32 kind) {
         PlayerShot_Spawn_80085324(pos, out, SHOT_GUIDED, lock->target);
         lock++;
     } while (i < 3);
+
     return 0;
 }

@@ -12,5 +12,6 @@ Zako *Zako_FindFreeSlot_80050CD0(void) {
             return &D_800E6A20_zako[i];
         }
     }
+
     return (Zako *)0;
 }

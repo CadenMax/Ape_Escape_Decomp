@@ -20,6 +20,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
     found = 0;
     g = &D_800F7680_sndCtl;
     min = 0x18;
+
     if (group != 0) {
         for (i = 0; i < 0x18; i++) {
             if (D_800E08B0_sndVoices[i].isSE == 1 && D_800E08B0_sndVoices[i].seGroup == group) {
@@ -28,12 +29,14 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
                         D_800E08B0_sndVoices[j].age = D_800E08B0_sndVoices[j].age - 1;
                     }
                 }
+
                 group = i;
                 g->voices--;
                 goto end;
             }
         }
     }
+
     if (g->seVoices >= g->seVoiceMax) {
         for (j = 0; j < 0x18; j++) {
             for (i = 0; i < 0x18; i++) {
@@ -45,6 +48,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
                     }
                 }
             }
+
             if (priority >= D_800E08B0_sndVoices[found].sePriority) {
                 for (j = 0; j < 0x18; j++) {
                     w = D_800E08B0_sndVoices[j].age;
@@ -52,15 +56,19 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
                         D_800E08B0_sndVoices[j].age = w - 1;
                     }
                 }
+
                 group = found;
                 g->voices--;
                 goto end;
             }
+
             min = 0x18;
         }
+
         group = 0xFF;
         goto end;
     }
+
     for (i = 0; i < 0x18; i++) {
         // volatile: makes the +1 below reload allocCursor instead of reusing the compared value; needed for the byte match
         if (*(volatile u8 *)&g->allocCursor < 0x17) {
@@ -68,6 +76,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
         } else {
             idx = 0;
         }
+
         g->allocCursor = idx;
         if (D_800E08B0_sndVoices[g->allocCursor].active == 0) {
             g->seVoices++;
@@ -75,6 +84,7 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
             goto end;
         }
     }
+
     for (i = 0; i < 0x18; i++) {
         if (D_800E08B0_sndVoices[i].released == 1 && D_800E08B0_sndVoices[i].isSE != 1) {
             for (j = i; j < 0x18; j++) {
@@ -83,9 +93,11 @@ u8 Snd_AllocSEVoice_8009DD80(u8 group, u8 priority) {
                     group = j;
                 }
             }
+
             goto shift;
         }
     }
+
     for (i = 0; i < 0x18; i++) {
         if (D_800E08B0_sndVoices[i].isSE != 1 && D_800E08B0_sndVoices[i].age < min) {
             min = D_800E08B0_sndVoices[i].age;
@@ -99,6 +111,7 @@ shift:
             D_800E08B0_sndVoices[j].age = y - 1;
         }
     }
+
     g->seVoices++;
     g->voices--;
 end:

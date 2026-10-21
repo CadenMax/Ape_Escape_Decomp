@@ -15,9 +15,11 @@ void Monkey_StartEdgeMove09_8003603C(void) {
     D_800B4DC8_curMonkey->turnSteps = 0;
     D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[1];
     Monkey_FindEdge_8003B8A0(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0], &edgeDir);
+
     if ((((D_800B4DC8_curMonkey->action == 0x1A) && (Monkey_StageKind368OrRoom46_80033A0C() == 0)) || (D_800B4DC8_curMonkey->action == 0x35)) && (D_800B4DC8_curMonkey->climbDir == 2)) {
         D_800B4DC8_curMonkey->posY += 0xC8;
     }
+
     Monkey_SetAction_80033240(9);
     Monkey_SetDir8_80036BF0(edgeDir);
 }

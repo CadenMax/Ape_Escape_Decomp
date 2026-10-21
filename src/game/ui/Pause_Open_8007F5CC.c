@@ -19,6 +19,7 @@ void Pause_Open_8007F5CC(s32 mode) {
     state = mode;
     D_800BF034_pause.toGadgets = 0;
     Pause_ResetCheat_8007F460();
+
     if (state != 1) {
         state = 1;
         D_800BF034_pause.toGadgets = 1;
@@ -27,5 +28,6 @@ void Pause_Open_8007F5CC(s32 mode) {
         D_800BF034_pause.timer = 0xF;
         StageClock_Stop_8005DD58();
     }
+
     D_800BF034_pause.state = state;
 }

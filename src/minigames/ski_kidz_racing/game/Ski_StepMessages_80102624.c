@@ -70,17 +70,21 @@ void Ski_StepMessages_80102624(s16 active) {
     if (active == 0) {
         return;
     }
+
     if (D_8015DA08_messageTimers[0] == 0) {
         return;
     }
+
     D_8015DA08_messageTimers[0]--;
     if ((D_8015DA08_messageTimers[0] & 0x3FFF) == 0) {
         D_8015DA08_messageTimers[0] = 0;
     }
+
     if (D_8015DA08_messageTimers[0] != 0) {
         if (D_8015DA08_messageTimers[2] == 0) {
             return;
         }
+
         if ((D_8015DA08_messageTimers[0] & 0x3FFF) >= 0x41) {
             return;
         }
@@ -92,6 +96,7 @@ void Ski_StepMessages_80102624(s16 active) {
         D_80144E70_messageY[i] = D_80144E70_messageY[i + 2];
         D_80155920_messageText[i] = D_80155920_messageText[i + 2];
     }
+
     D_8015DA08_messageTimers[i] = 0;
 
     p = D_80155920_messageText[0];

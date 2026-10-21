@@ -31,12 +31,15 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
     case 2:
         rnd = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = rnd;
+
         if (((rnd >> 8) % 5) == 0) {
             ZakoAI_Type24_Spark_8014198C(z);
         }
+
         if (D_80145D20_type1EPhase == 0) {
             z->state = 1;
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
             Obj_Countdown_800558AC(z, 4);
@@ -52,6 +55,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
                 ZakoAI_Type24_ArmTimer_80141A38(z);
             }
         }
+
         if (D_80145D20_type1EPhase == 0) {
             z->state = 1;
         }

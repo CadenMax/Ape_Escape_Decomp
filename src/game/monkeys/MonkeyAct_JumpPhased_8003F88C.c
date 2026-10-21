@@ -28,6 +28,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
 
     c = D_800B4DC8_curMonkey->action;
     t = D_800B4DC8_curMonkey->actionTime;
+
     switch (c) {
     case 0x2C:
         if (Monkey_ActionRunning_80033A5C() == 0) {
@@ -50,6 +51,7 @@ s32 MonkeyAct_JumpPhased_8003F88C(void) {
             if (D_800B4DC8_curMonkey->animFrame < ((Sub16C *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4()].end) {
                 Monkey_StepAnim_800330E8();
             }
+
             D_800B4DC8_curMonkey->posX = D_800B4DC8_curMonkey->jumpStart.vx + (D_800B4DC8_curMonkey->jumpVel.vx >> 12) * (s16) t;
             D_800B4DC8_curMonkey->posZ = D_800B4DC8_curMonkey->jumpStart.vz + (D_800B4DC8_curMonkey->jumpVel.vz >> 12) * (s16) t;
             D_800B4DC8_curMonkey->posY =

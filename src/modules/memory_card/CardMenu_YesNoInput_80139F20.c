@@ -14,6 +14,7 @@ s32 CardMenu_YesNoInput_80139F20(void) {
     s32 ret;
 
     CardMenu_DrawYesNo_8014001C(D_8013AF82_yesNoCursor);
+
     if (D_8013AF8E_fadeState != 1) {
         ret = 0;
     } else {
@@ -21,10 +22,12 @@ s32 CardMenu_YesNoInput_80139F20(void) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82_yesNoCursor = D_8013AF82_yesNoCursor == 0;
         }
+
         if (D_800E53E0_pad.repeat == 0x4000) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82_yesNoCursor = D_8013AF82_yesNoCursor == 0;
         }
+
         if (CardMenu_ConfirmPressed_8013A418() == 0) {
             ret = 0;
         } else {
@@ -32,5 +35,6 @@ s32 CardMenu_YesNoInput_80139F20(void) {
             ret = D_8013AF82_yesNoCursor + 1;
         }
     }
+
     return ret;
 }

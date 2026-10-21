@@ -22,6 +22,7 @@ s32 Mechanism_TriggerCamSEInit_8013DBF0(Actor *g) {
     s32 state;
 
     g->unk6 = 0;
+
     if (g->unk14 == 0) {
         e = &D_800EC410_game.mechanisms[g->watchEntry];
         state = e->state;
@@ -33,5 +34,6 @@ s32 Mechanism_TriggerCamSEInit_8013DBF0(Actor *g) {
     } else {
         g->state = 2;
     }
+
     return 0;
 }

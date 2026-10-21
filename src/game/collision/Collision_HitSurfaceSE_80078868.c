@@ -10,5 +10,6 @@ s32 Collision_HitSurfaceSE_80078868(s16 bodyType, s16 surface) {
         se == 0x82 || se == 0x81) {
         return 0x29;
     }
+
     return se;
 }

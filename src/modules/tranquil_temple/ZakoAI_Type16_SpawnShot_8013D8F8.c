@@ -29,5 +29,6 @@ s32 ZakoAI_Type16_SpawnShot_8013D8F8(s32 slot, Bytes8 *pos, Bytes8 *vel) {
         D_8013F8B4_type16Shots[idx].owner = owner;
         return idx;
     }
+
     return -1;
 }

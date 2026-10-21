@@ -4,6 +4,7 @@
 void ZakoAI_Type3C_EndAttack_8013E7A8(Zako *obj) {
     if (obj->anim == 11) {
         obj->state = 12;
+
         switch (obj->flags.w & 1) {
         case 1:
             obj->anim = 12;

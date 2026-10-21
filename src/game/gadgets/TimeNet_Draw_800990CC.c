@@ -63,6 +63,7 @@ void TimeNet_Draw_800990CC(void) {
     } else if (x > 0x1000) {
         x = 0x1000;
     }
+
     D_800F51E0_gadgets.netSwing.vx = x;
 
     y = (D_800F51E0_gadgets.netPos.vy - pos.vy) << 6;
@@ -72,6 +73,7 @@ void TimeNet_Draw_800990CC(void) {
     } else if (y > 0x1000) {
         y = 0x1000;
     }
+
     D_800F51E0_gadgets.netSwing.vy = y;
 
     z = (D_800F51E0_gadgets.netPos.vz - pos.vz) << 6;
@@ -80,6 +82,7 @@ void TimeNet_Draw_800990CC(void) {
     } else if (z > 0x1000) {
         z = 0x1000;
     }
+
     D_800F51E0_gadgets.netSwing.vz = z;
 
     D_800F51E0_gadgets.netPos.vx = pos.vx;

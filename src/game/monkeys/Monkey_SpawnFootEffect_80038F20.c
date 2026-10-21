@@ -24,20 +24,25 @@ void Monkey_SpawnFootEffect_80038F20(void) {
     if (D_800AEC40_monkeyClock % 3 != 0) {
         return;
     }
+
     m = D_800B4DC8_curMonkey;
     if (D_800B4DB0_monParams[m->id].speed2 == 0) {
         return;
     }
+
     act = m->action;
     if (act == 0x1A) {
         return;
     }
+
     if (act == 0x35) {
         return;
     }
+
     if (Monkey_IsSwimming_80033C20() != 0) {
         return;
     }
+
     pos.x = D_800B4DC8_curMonkey->posX;
     pos.y = D_800B4DC8_curMonkey->posY - 0x20;
     pos.z = D_800B4DC8_curMonkey->posZ;

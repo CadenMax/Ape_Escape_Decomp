@@ -87,5 +87,6 @@ s32 Mechanism_RideTripUpdate_80140D18(Ent *e) {
         }
         break;
     }
+
     return 0;
 }

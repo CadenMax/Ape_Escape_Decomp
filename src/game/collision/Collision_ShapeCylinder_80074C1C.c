@@ -52,6 +52,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     StructB *P;
 
     r = query->radius;
+
     switch (query->shape & 0xFF) {
     case 0x36:
     case 0x44:
@@ -61,28 +62,35 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x51:
         dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
+
         if (dist == 0) {
             dist = 1;
         }
+
         if (D_800B2194_collisionPos->y < cyl->y - cyl->sizeY + 0x40) {
             return 0;
         }
+
         if (cyl->y < D_800B2194_collisionPos->y - query->height) {
             return 0;
         }
+
         r = cyl->sizeX * 75 / 1000;
         if (r < 0x40) {
             r = 0x40;
         }
+
         t = cyl->sizeX - dist;
         if (t >= 0 ? r < t : r < dist - cyl->sizeX) {
             return 0;
         }
+
         if ((u32)((query->shape & 0xFF) - 0x4E) < 4) {
             if (Ground_HalfPlaneGate_8004FF40(cyl, D_800B2194_collisionPos) == 0) {
                 return 0;
             }
         }
+
         if (dist < cyl->sizeX) {
             dx = (cyl->sizeX - r) * (D_800B2194_collisionPos->x - cyl->x) * 100 / dist / 100;
             dz = (cyl->sizeX - r) * (D_800B2194_collisionPos->z - cyl->z) * 100 / dist / 100;
@@ -90,6 +98,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             dx = (cyl->sizeX + r) * (D_800B2194_collisionPos->x - cyl->x) * 100 / dist / 100;
             dz = (cyl->sizeX + r) * (D_800B2194_collisionPos->z - cyl->z) * 100 / dist / 100;
         }
+
         out[0] = cyl->x + dx - D_800B2194_collisionPos->x;
         out[2] = cyl->z + dz - D_800B2194_collisionPos->z;
         return 1;
@@ -101,29 +110,37 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             }
             break;
         }
+
         dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
+
         if (dist == 0) {
             dist = 1;
         }
+
         if (!(dist < r + cyl->sizeX)) {
             return 0;
         }
+
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, cyl->y, cyl->sizeY) == 0) {
             break;
         }
+
         if (D_800B21AC_collisionKind == 1) {
             if ((query->shape & 0xFF) == 0x3B) {
                 Player_SetClimb_80066E88(cyl->x, cyl->y, cyl->z, cyl->sizeX, cyl->sizeY, 1);
             } else {
                 Player_SetClimb_80066E88(cyl->x, cyl->y, cyl->z, cyl->sizeX, cyl->sizeY, 0);
             }
+
             D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
         }
+
         dx = (r + cyl->sizeX) * (D_800B2194_collisionPos->x - cyl->x) * 100 / dist / 100;
         dz = (r + cyl->sizeX) * (D_800B2194_collisionPos->z - cyl->z) * 100 / dist / 100;
         out[0] = cyl->x + dx - D_800B2194_collisionPos->x;
         out[2] = cyl->z + dz - D_800B2194_collisionPos->z;
+
         if (D_800B2194_collisionPos->y - query->height < cyl->y) {
             if (cyl->y - cyl->sizeY < D_800B2194_collisionPos->y) {
                 if (Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, cyl) && dist < cyl->sizeX) {
@@ -131,6 +148,7 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
                 }
             }
         }
+
         return 2;
     case 0x46:
     case 0x47:
@@ -141,42 +159,52 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
     case 0x25:
         w = cyl->sizeX + query->radius;
         d = cyl->sizeZ + query->radius;
+
         if (D_800B2194_collisionPos->x > cyl->x + w || D_800B2194_collisionPos->x < cyl->x - w ||
             cyl->z + d < D_800B2194_collisionPos->z || D_800B2194_collisionPos->z < cyl->z - d) {
             return 0;
         }
+
         return Collision_ShapeLyingCylinder_80075690(cyl, query, out);
     case 0x53:
         w = cyl->sizeX + query->radius;
         d = cyl->sizeZ + (s16)(query->radius + 0x100);
+
         if (D_800B2194_collisionPos->x > cyl->x + w || D_800B2194_collisionPos->x < cyl->x - w ||
             cyl->z + d < D_800B2194_collisionPos->z || D_800B2194_collisionPos->z < cyl->z - d) {
             return 0;
         }
+
         return Collision_ShapeLyingTube_80075AA0(cyl, query, out);
     case 0x54:
         w = cyl->sizeX + (s16)(query->radius + 0x100);
         d = cyl->sizeZ + query->radius;
         P = D_800B2194_collisionPos;
+
         if (cyl->x + w < D_800B2194_collisionPos->x || D_800B2194_collisionPos->x < cyl->x - w ||
             cyl->z + d < P->z || D_800B2194_collisionPos->z < cyl->z - d) {
             return 0;
         }
+
         return Collision_ShapeLyingTube_80075AA0(cyl, query, out);
     case 0x52:
         return Collision_ShapeSegment_80076EE0(cyl, query, out);
     default:
         dist = SquareRoot0((cyl->x - D_800B2194_collisionPos->x) * (cyl->x - D_800B2194_collisionPos->x) +
                              (cyl->z - D_800B2194_collisionPos->z) * (cyl->z - D_800B2194_collisionPos->z));
+
         if (dist == 0) {
             dist = 1;
         }
+
         if (!(dist < r + cyl->sizeX)) {
             return 0;
         }
+
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, cyl->y, cyl->sizeY) == 0) {
             return 0;
         }
+
         l = r + cyl->sizeX;
         if (l > 0x1000) {
             dx = l * (D_800B2194_collisionPos->x - cyl->x) / dist;
@@ -185,8 +213,10 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
             dx = l * (D_800B2194_collisionPos->x - cyl->x) * 100 / dist / 100;
             dz = l * (D_800B2194_collisionPos->z - cyl->z) * 100 / dist / 100;
         }
+
         out[0] = cyl->x + dx - D_800B2194_collisionPos->x;
         out[2] = cyl->z + dz - D_800B2194_collisionPos->z;
+
         if (D_800B2194_collisionPos->y - query->height < cyl->y) {
             if (cyl->y - cyl->sizeY < D_800B2194_collisionPos->y) {
                 if (Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, cyl) && dist < cyl->sizeX) {
@@ -194,7 +224,9 @@ s32 Collision_ShapeCylinder_80074C1C(StructA *cyl, StructC *query, s32 *out) {
                 }
             }
         }
+
         return 1;
     }
+
     return 0;
 }

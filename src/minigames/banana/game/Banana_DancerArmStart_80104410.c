@@ -15,12 +15,14 @@ typedef struct {
             s8 x, y;
             s8 dx, dy;
         } b;
+
         struct {
             s16 t;
             s16 v;
             s16 d;
         } h;
     } u;
+
     u8 dur;
     u8 padD;
 } Ent;
@@ -54,11 +56,13 @@ void Banana_DancerArmStart_80104410(Obj *o, s32 i, u8 dst, u8 mode, u8 dur) {
             o->ent[i].state = 0;
             break;
         }
+
         o->ent[i].state = 2;
         o->ent[i].dur = dur;
         o->ent[i].dst = dst;
         o->ent[i].u.h.v = D_80115E54_armAngles[o->ent[i].cur];
         o->ent[i].u.h.t = D_80115E54_armAngles[dst];
+
         if (mode == 2) {
             o->ent[i].u.h.d = Banana_DancerArmRotStep_801045F0(o, i, 0x200);
         } else {

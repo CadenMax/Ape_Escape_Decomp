@@ -39,6 +39,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             } else {
                 e->state = 1;
             }
+
             e->unk8 = 0x300;
             e->unkA = 0;
             Pad_Vibrate_8001418C(0, 1, 5);
@@ -52,33 +53,41 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             } else if (room == 0x47) {
                 Sound_PlaySE_800878D0(0xAE);
             }
+
             Player_SetBounce_80066F94();
             break;
         }
+
         if (e->unk12 > 0) {
             break;
         }
+
         dx = obj->x - c->posX;
         dz = obj->z - c->posZ;
         r = obj->sizeX + c->radius + 0x20;
         if (dx * dx + dz * dz > r * r) {
             break;
         }
+
         y = obj->y;
         if (y < c->posY) {
             break;
         }
+
         if (c->posY < y - obj->sizeY) {
             break;
         }
+
         if (e->unkC > 0) {
             e->state = 3;
         } else {
             e->state = 2;
         }
+
         if (D_800EC410_game.room == 0x19) {
             Sound_PlaySE_800878D0(0xBB);
         }
+
         e->unk8 = 0x300;
         e->unkA = 0;
         Pad_Vibrate_8001418C(0, 1, 5);
@@ -103,6 +112,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         v.vx = 0x1000;
         v.vy = 0x1000;
         v.vz = 0x1000;
+
         if (e->unk8 < 0x80) {
             e->state = 0;
         } else {
@@ -113,6 +123,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
                 e->unk8 /= 2;
             }
         }
+
         if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
             Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
@@ -121,6 +132,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         v.vx = 0x1000;
         v.vy = 0x1000;
         v.vz = 0x1000;
+
         if (e->unk8 < 0x80) {
             e->state = 0;
         } else {
@@ -132,6 +144,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
                 e->unk8 /= 2;
             }
         }
+
         if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
             Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
@@ -142,8 +155,10 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             e->unkA = 0;
             e->state = 0;
         }
+
         D_800B4E24_roomModels[obj->model].frame = e->unkA;
         break;
     }
+
     return 0;
 }

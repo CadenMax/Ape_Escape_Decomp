@@ -42,6 +42,7 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
     p = D_800EC410_game.prim;
     n = (s16)n;
     y0 = y;
+
     if (i < n) {
         y += 0x18;
         do {
@@ -57,6 +58,7 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->y2 = y;
         p->x3 = xx + 0x18;
         p->y3 = y;
+
         if ((D_800EC410_game.frame & 0xF) >= 9) {
             p->u0 = (i < k) ? 0x80 : 0xA0;
             p->v0 = 0x20;
@@ -76,6 +78,7 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
             p->u3 = (i < k) ? 0xA0 : 0xC0;
             p->v3 = 0x20;
         }
+
         p->clut = 0x18B4;
         p->tpage = 0xD;
         {
@@ -83,9 +86,11 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
             Tag *ot = buf->ot;
             addp(ot, p);
         }
+
         p++;
         } while (++i < n);
     }
+
     D_800EC414_gamePrim = p;
     return 0;
 }

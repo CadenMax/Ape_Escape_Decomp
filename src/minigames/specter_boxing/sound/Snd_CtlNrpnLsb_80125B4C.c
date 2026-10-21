@@ -22,5 +22,6 @@ void Snd_CtlNrpnLsb_80125B4C(u8 seq) {
         p->nrpnParam = p->data2;
         break;
     }
+
     p->pos = p->pos + 3;
 }

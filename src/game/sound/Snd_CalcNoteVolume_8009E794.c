@@ -25,8 +25,10 @@ u16 Snd_CalcNoteVolume_8009E794(u8 seq, u8 pan, u8 side) {
            D_800E1920_sndVelocityTable[p->data2 + 2] * D_800B4EB0_sndTone->volume;
     tmp = ((vol >> 14) * D_800B4250_panTable[side + ((pan >> 1) & 0x7E)]) >> 7;
     val = tmp;
+
     if (D_800B4EB0_sndTone->volMode != 0) {
         val = (tmp >> 7) | (D_800B4EB0_sndTone->volMode << 8);
     }
+
     return val;
 }

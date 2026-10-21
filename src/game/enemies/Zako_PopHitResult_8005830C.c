@@ -15,6 +15,7 @@ u32 Zako_PopHitResult_8005830C(void *z, s32 slot) {
     } else {
         result = 0;
     }
+
     SLOT(z, slot) = 0;
     return result;
 }

@@ -13,11 +13,14 @@ s32 Items_RollAmmoDrop_8008380C(void) {
     val = (D_800AE9D0_rand1 * 5) + 1;
     bit = (val >> 8) & 1;
     D_800AE9D0_rand1 = val;
+
     if (!(D_800F5284_gadgetsOwned & 8)) {
         return 3;
     }
+
     if (bit != 0) {
         ret = 6;
     }
+
     return ret;
 }

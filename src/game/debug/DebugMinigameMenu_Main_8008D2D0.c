@@ -65,6 +65,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     D_800B36E0_debugMinigameRows.sceneRow = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
     D_800B36E0_debugMinigameRows.demoRow = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
     D_800B3690_debugMinigameCursor = 0;
+
     for (;;) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
@@ -73,6 +74,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         if (r >= 0) {
             break;
         }
+
         DrawSync(0);
         VSync(0);
         D_800EC410_game.frame++;
@@ -80,6 +82,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     if (r != 999) {
       if (r < 2) {
         Minigame_Run_80011A2C(r);
@@ -107,11 +110,13 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             D_800EC410_game.demoIdx = v;
             Game_ResetActors_80010B50(a, v); }
             Load_StartTable_80011104(1, D_800EC410_game.room);
+
             for (;;) {
                 r = Load_Poll_800116C0();
                 if (r != 0) {
                     break;
                 }
+
                 Cd_Manage_800125B8();
                 VSync(2);
             }
@@ -121,5 +126,6 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
     } else {
         D_800EC410_game.gameMode = 3;
     }
+
     return 0;
 }

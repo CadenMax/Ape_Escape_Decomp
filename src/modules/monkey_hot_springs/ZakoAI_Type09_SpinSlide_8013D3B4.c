@@ -20,12 +20,15 @@ s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *z) {
         z->velX = 0;
         z->velZ = 0;
     }
+
     if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
         blocked = 1;
     }
+
     if (blocked == 0) {
         Obj_ApplyVelocity_80055510(z);
     }
+
     newHeading = (z->heading + 0x16) % 0x1000;
     target = z->orbitAngle - 0x1000;
     diff = newHeading - target;
@@ -34,5 +37,6 @@ s32 ZakoAI_Type09_SpinSlide_8013D3B4(Zako *z) {
         z->dir.vx = rcos((s16) newHeading);
         z->dir.vz = rsin(z->heading);
     }
+
     return blocked;
 }

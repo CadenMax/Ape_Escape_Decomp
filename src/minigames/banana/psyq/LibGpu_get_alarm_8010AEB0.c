@@ -29,5 +29,6 @@ s32 LibGpu_get_alarm_8010AEB0(void) {
         SetIntrMask(D_80116580_i_mask_save);
         return -1;
     }
+
     return 0;
 }

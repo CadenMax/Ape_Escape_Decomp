@@ -27,9 +27,11 @@ s32 Breakable_Update_800914CC(Arg *e) {
     s32 idx;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     if (e->state != 0) {
         return 0;
     }
+
     hit = obj->contact;
     if (hit >= 0) {
         // unk8[0] = 1: only contact codes with (& 0xFF00) == 0x800 count. Attack words 0x8xx in C include the
@@ -39,6 +41,7 @@ s32 Breakable_Update_800914CC(Arg *e) {
         if (e->unk8[0] == 1 && (hit & 0xFF00) != 0x800) {
             return 0;
         }
+
         // unk8[1] counts hits, unk8[2] is the hits per mesh step, unk8[3..7] the meshes in order
         Camera_Shake_80048A20(0);
         e->unk8[1]++;
@@ -49,23 +52,30 @@ s32 Breakable_Update_800914CC(Arg *e) {
                 e->state = 1;
                 obj->flags |= 0x8000;
                 Pad_Vibrate_8001418C(0, 1, 3);
+
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0;
+
                     if (D_800EC410_game.room == 0x1D) {
                         Effect_Break_8006AAC0(obj, obj->model, 2);
                         return 0;
                     }
+
                     Effect_Break_8006AAC0(obj, obj->model, 1);
                     return 0;
                 }
+
                 return 0;
             }
+
             if (obj->model >= 0) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
+
             e->meshSlot++;
         }
     }
+
     Mechanism_FallToGround_80091678(obj, e);
     return 0;
 }

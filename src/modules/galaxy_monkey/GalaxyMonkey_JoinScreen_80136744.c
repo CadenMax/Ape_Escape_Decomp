@@ -107,6 +107,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         DebugText_Reset_8008C470();
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
+
         for (x = -0xFA; i < 2; i++) {
             f = 0;
             p = &D_8013FDB0_ships[i];
@@ -133,6 +134,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             Model_ProjectVerts_80016A80(p);
             Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, D_800E7DC0_projVerts, p);
         }
+
         D_8013F020_bgScroll = 0;
         GalaxyMonkey_DrawBackground_80137974();
         GalaxyMonkey_DrawJoinText_80136610();
@@ -142,26 +144,34 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag((u32 *)(D_800EC410_game.bufIdx * 0x4078 + (u32)b + 0x3FFC));
         Cd_Manage_800125B8();
+
         if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
             if (D_8013FC38_players.pl[0].state == 1) {
                 break;
             }
+
             D_8013FC38_players.pl[0].state = 1;
         }
+
         if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
             if (D_8013FC38_players.pl[1].state == 1) {
                 break;
             }
+
             D_8013FC38_players.pl[1].state = 1;
         }
     }
+
     D_8013F420_playState.joined = 0;
+
     if (D_8013FC38_players.pl[0].state) {
         D_8013F420_playState.joined = 1;
     }
+
     if (D_8013FC38_players.pl[1].state) {
         D_8013F420_playState.joined |= 2;
     }
+
     if (D_8013F420_playState.mode == 2) {
         D_8013F420_playState.hiScore = D_8013F420_playState.hiNormal;
     } else {

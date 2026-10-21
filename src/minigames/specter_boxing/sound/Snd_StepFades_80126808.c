@@ -27,6 +27,7 @@ void Snd_StepFades_80126808(u8 seq) {
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
     count = 0;
+
     if (p->fading == 0) {
         return;
     }
@@ -40,12 +41,14 @@ void Snd_StepFades_80126808(u8 seq) {
             } else {
                 D_80170F48_sndCurData->volume = p->fade.f.mTarget[0];
             }
+
             Snd_SetSeqVolume_801280E0(seq, D_80170F48_sndCurData->volume);
             count++;
         }
     }
 
     D_80170F4C_sndChannel = (SndChannel *)p->data + 1;
+
     for (i = 0; i < 0x10; i++) {
         if (D_80170F4C_sndChannel->volume != p->fade.f.target[i] && p->fade.f.on[i] == 1) {
             if (p->fade.f.left[i] != 0) {
@@ -54,9 +57,11 @@ void Snd_StepFades_80126808(u8 seq) {
             } else {
                 D_80170F4C_sndChannel->volume = p->fade.f.target[i];
             }
+
             Snd_SetChannelVolume_80126CB0(seq, i, D_80170F4C_sndChannel->volume);
             count++;
         }
+
         D_80170F4C_sndChannel++;
     }
 
@@ -66,10 +71,12 @@ void Snd_StepFades_80126808(u8 seq) {
                 p->fade.rows[i][j] = 0;
             }
         }
+
         if (p->fadeStop != 0) {
             p->fadeStop = 0;
             Snd_StopOrPauseSeq_80128820(seq, 1);
         }
+
         p->fading = 0;
     }
 }

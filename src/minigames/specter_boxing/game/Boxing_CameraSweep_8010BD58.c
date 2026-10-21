@@ -25,6 +25,7 @@ void Boxing_CameraSweep_8010BD58(void) {
         w = 0x1C2;
         D_80135DD8_camSweepDone = 1;
     }
+
     p = &D_80135D40_camRot;
     half = w >> 1;
     D_80135D40_camRot = 0x15A - half;

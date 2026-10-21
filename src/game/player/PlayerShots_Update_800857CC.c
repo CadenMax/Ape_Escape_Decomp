@@ -93,6 +93,7 @@ void PlayerShots_Update_800857CC(void) {
         if (e->kind == 0) {
             continue;
         }
+
         if ((u8)(e->proj->state - 1) < 2) {
             switch (e->kind) {
             case 5:
@@ -125,6 +126,7 @@ void PlayerShots_Update_800857CC(void) {
                     e->kind = 0;
                     break;
                 }
+
                 e->kind = 7;
                 e->timer = 0;
                 e->velX = -e->proj->velX / 8;
@@ -133,8 +135,10 @@ void PlayerShots_Update_800857CC(void) {
                 e->velY = -((D_800AE9D0_rand1 >> 8) & 0x3F);
                 break;
             }
+
             continue;
         }
+
         switch (e->kind) {
         case 7:
             e->posX += e->velX;
@@ -149,12 +153,14 @@ void PlayerShots_Update_800857CC(void) {
                 t = -e->velY / 3;
                 e->velY = t;
                 e->velZ /= 2;
+
                 if (t >= -0x13) {
                     e->kind = 0;
                 } else {
                     Effect_Spawn_80069918(4, &e->posX);
                 }
             }
+
             if (e->timer >= 0x3C) {
                 e->kind = 0;
             }
@@ -185,6 +191,7 @@ void PlayerShots_Update_800857CC(void) {
                 e->kind = 0;
                 break;
             }
+
             e->shape = p = Collision_AllocShape_80072280();
             if (p != 0) {
                 p->x = e->posX;
@@ -197,6 +204,7 @@ void PlayerShots_Update_800857CC(void) {
             }
             break;
         }
+
         if (e->kind != 6) {
             Matrix_FromDir_8001486C(&e->proj->velX, &m);
             m.t[0] = e->posX;

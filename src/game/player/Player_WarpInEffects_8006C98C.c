@@ -38,19 +38,23 @@ void Player_WarpInEffects_8006C98C(void) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     D_800BAE20_warpInBoltPos.vz = D_800EC2A0_player.posZ + ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
     p = &D_800B4E48_playerBodyPoint;
+
     if (t == 29) {
         Sound_PlaySE_800878D0(8);
         Sound_PlaySE_800878D0(9);
     }
+
     if (t >= 17 && t <= 29) {
         for (i = 0; i < 2; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             Effect_SpawnZigzag_80070BD0(&D_800BAE20_warpInBoltPos, 0, 0x101, ((D_800AE9D0_rand1 >> 4) & 0xFF0) + 0x400);
         }
+
         if ((t & 3) == 0) {
             Effect_Spawn_80069918(0x112, p);
         }
     }
+
     if (t == 20) {
         for (i = 0; i < 3; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -62,21 +66,26 @@ void Player_WarpInEffects_8006C98C(void) {
             Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
     }
+
     if (t == 18) {
         Effect_SpawnGlow_8006EDD8(p, 1, -230, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
     }
+
     if (t == 10) {
         Effect_SpawnGlow_8006EDD8(p, 1, 0xF0, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 1, 4, 0);
         Sound_PlaySE_800878D0(0xC);
     }
+
     if (t == 6) {
         for (i = 0; i < 40; i++) {
             Effect_Spawn_80069918(0x29, p);
         }
+
         Sound_PlaySE_800878D0(0xB);
     }
+
     if (t == 1) {
         Sound_PlaySE_800878D0(10);
     }

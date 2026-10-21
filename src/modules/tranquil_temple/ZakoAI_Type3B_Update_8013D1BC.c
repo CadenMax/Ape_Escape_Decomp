@@ -21,15 +21,18 @@ void ZakoAI_Type3B_Update_8013D1BC(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[3].start;
         obj->flags.w |= 8;
     }
+
     if (obj->monkeySignal == 1) {
         if (obj->flags.w & 1) {
             obj->size = 0;
         } else {
             obj->size = 10;
         }
+
         obj->monkeySignal = 0;
         obj->flags.w = (obj->flags.w & ~1) | ((obj->flags.w & 1) ^ 1);
     }
+
     if (o->state == 2) {
         obj->size = 0;
     }

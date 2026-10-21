@@ -44,6 +44,7 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
         str++;
         x += D_801469D0_glyphWidths[c];
     }
+
     SetDrawTPage(prim, 0, 1, 0x16);
     addPrim24(ot, prim);
     prim += 0x10;

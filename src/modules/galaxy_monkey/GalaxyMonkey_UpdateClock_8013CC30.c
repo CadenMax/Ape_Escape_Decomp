@@ -14,6 +14,7 @@ void GalaxyMonkey_UpdateClock_8013CC30(void) {
     if (frames < 0) {
         return;
     }
+
     if (D_8013F420_playState.delay > 0) {
         return;
     }
@@ -33,12 +34,15 @@ void GalaxyMonkey_UpdateClock_8013CC30(void) {
     }
 
     D_8013F420_playState.clock = -1;
+
     if (D_8013FC38_players.pl[0].state != 0) {
         D_8013FC38_players.pl[0].lives = D_8013FC38_players.pl[0].lives + 1;
     }
+
     if (D_8013FC38_players.pl[1].state != 0) {
         D_8013FC38_players.pl[1].lives = D_8013FC38_players.pl[1].lives + 1;
     }
+
     D_8013FC38_players.pl[0].state = 0;
     D_8013FC38_players.pl[1].state = 0;
 }

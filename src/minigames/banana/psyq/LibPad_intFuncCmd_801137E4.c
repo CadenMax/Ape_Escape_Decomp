@@ -27,12 +27,15 @@ s32 LibPad_intFuncCmd_801137E4(Port *p) {
         D_80118C30_padFuncGetGunPos();
         D_80118C2C_padFuncSetGunPort();
     }
+
     if (D_80118C80_sendAuto) {
         D_80118C18_padFuncSendAuto(p->unkC);
         D_80118C18_padFuncSendAuto(p->unkC + 0xF0);
     }
+
     if (p->cmd != 0) {
         return LibPad_padSioRW2_80112B34(p, p->cmd);
     }
+
     return LibPad_padSioRW2_80112B34(p, 0x42);
 }

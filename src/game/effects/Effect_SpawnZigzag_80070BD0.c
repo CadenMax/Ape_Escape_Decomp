@@ -37,6 +37,7 @@ void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 sca
     p->pos = pos;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offZ = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;
+
     if (tmplFlags & 0x100) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->spanX = -p->offX;
@@ -51,5 +52,6 @@ void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 sca
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         p->spanZ = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 7;
     }
+
     D_800B213C_zigzagNext = (D_800B213C_zigzagNext + 1) % 8;
 }

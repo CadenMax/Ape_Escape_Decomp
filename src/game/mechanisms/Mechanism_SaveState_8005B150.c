@@ -106,8 +106,10 @@ s32 Mechanism_SaveState_8005B150(s16 id, Data *src) {
                 D_800B90F0_mechanismSaves[i].d.unk8 = D_800B90F0_mechanismSaves[i].d.state;
                 break;
             }
+
             return 0;
         }
     }
+
     return -1;
 }

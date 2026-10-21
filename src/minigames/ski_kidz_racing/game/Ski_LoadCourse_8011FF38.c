@@ -34,22 +34,30 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
     if (course >= 0) {
         D_8014043A_course = course;
     }
+
     base = D_8014043A_course;
     off = (alt != 0) << 8;
+
     if (alt != 0) {
         base += 3;
     }
+
     Ski_PlayBGM_8011E9FC(-1);
+
     if (D_801403FC_terrainPrimBufs != 0) {
         Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
+
     D_8014050C_courseLaps = D_8014030C_courseLapCounts[D_8014043A_course];
+
     if (D_80140508_loadedCourse != D_8014043A_course + (s16)off || D_80140440_courseData == 0) {
         D_80140508_loadedCourse = D_8014043A_course + off;
+
         if (D_80140440_courseData != 0) {
             Ski_FreeIfSet_8011F198(D_80140440_courseData);
         }
+
         m = Ski_LoadFile_8011E4E0(&D_80139A64_courseGrdNames[D_8014043A_course * 16], 0);
         Ski_BuildTerrain_80119268(m, D_8014043A_course, (s16)off);
         Ski_LoadTim_8011EC00(m + ((Hdr *)m)->timOfs, -1, -1, -1, -1);

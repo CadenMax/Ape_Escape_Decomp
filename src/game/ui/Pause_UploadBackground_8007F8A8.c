@@ -19,17 +19,22 @@ void Pause_UploadBackground_8007F8A8(void) {
     count = D_800BF03C_pauseBlurRow;
     rect.x = 0;
     rect.w = 0x180;
+
     if (count > 0) {
         rect.h = count;
         rect.y = (D_800EC41C_gameBufIdx != 0) << 8;
         LoadImage(&rect, (void *)0x801A8000);
     }
+
     y = count;
+
     if (count < 0x100) {
         rect.h = 0x100 - count;
+
         if (D_800EC41C_gameBufIdx != 0) {
             y = count + 0x100;
         }
+
         rect.y = y;
         LoadImage(&rect, (void *)(0x801A8000 + (count + 2) * 0x300));
     }

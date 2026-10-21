@@ -24,5 +24,6 @@ s32 Mechanism_CamOnTriggerInit_8013D950(Foo *e) {
     } else {
         e->state = 0;
     }
+
     return 0;
 }

@@ -16,8 +16,10 @@ s32 GrowBox_Init_80091950(Mechanism *e) {
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
+
     if (obj->model >= 0) {
         GrowBox_Apply_80091BD0(obj, e);
     }
+
     return 0;
 }

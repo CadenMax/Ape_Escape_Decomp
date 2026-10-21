@@ -93,6 +93,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     s = *args;
     p = (PolyFT4 *)D_800EC410_game.prim;
+
     for (j = 0; j < 4; j++) {
         k = -1;
         for (; k < 2; k += 2) {
@@ -128,6 +129,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                 r5 >>= 8;
                 ra = r4 & 0x1F;
                 rb = r5 & 0x1F;
+
                 switch (cmd->colourSel) {
                 case 0:
                 default:
@@ -146,6 +148,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                     b = (rb >> 1) + 8;
                     break;
                 }
+
                 p->tag.len = 9;
                 p->xy0 = xy0;
                 p->xy1 = xy1;
@@ -165,5 +168,6 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)p;
 }

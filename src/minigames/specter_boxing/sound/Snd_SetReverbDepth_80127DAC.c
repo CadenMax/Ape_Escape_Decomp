@@ -12,10 +12,12 @@ void Snd_SetReverbDepth_80127DAC(s16 left, s16 right) {
     if (D_80170F00_sndCtl.reverbType != 0 && left < 0x80 && right < 0x80) {
         l = left << 8;
         r = right << 8;
+
         if (D_80170F00_sndCtl.mono != 0) {
             r = Snd_MaxVolume_80126E00((s16)(left << 8), (s16)(right << 8));
             l = r;
         }
+
         spu->reverbVolL = l;
         spu->reverbVolR = r;
     }

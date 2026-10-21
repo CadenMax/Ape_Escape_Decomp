@@ -11,5 +11,6 @@ s32 ZakoAI_Type26_FindFreeShot_8013F49C(void) {
             return i;
         }
     }
+
     return -1;
 }

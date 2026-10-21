@@ -9,6 +9,7 @@ void ZakoAI_Type1E_StayInArea_801409AC(s32 z, s32 clampTimer) {
         Zako_WalkSnap_80055480(z);
         return;
     }
+
     if ((clampTimer != 0) && (D_80145D24_type1EPowerTimer >= 0x1E)) {
         D_80145D24_type1EPowerTimer = 0x1D;
     }

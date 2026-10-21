@@ -35,33 +35,42 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     GEnv *s;
 
     LibGpu_set_alarm_8010AE7C();
+
     while (((D_80116570_queueIn + 1) & 0x3F) == D_80116574_queueOut) {
         if (LibGpu_get_alarm_8010AEB0()) {
             return -1;
         }
+
         func_8010A990();
     }
+
     D_80116578_i_mask_save = SetIntrMask(0);
     s = &D_80116448_gpuEnv;
     s->unk8 = 1;
+
     if (s->intr == 0 ||
         (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && s->drawSyncCb == 0)) {
         while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
+
         exec(param, mode);
         SetIntrMask(D_80116578_i_mask_save);
         return 0;
     }
+
     DMACallback(2, func_8010A990);
+
     if (n) {
         for (i = 0; i < n / 4; i++) {
             volatile u32 *d = D_80118E58_gpuQueue[D_80116570_queueIn].param;
             d[i] = param[i];
         }
+
         D_80118E58_gpuQueue[D_80116570_queueIn].param_p = D_80118E58_gpuQueue[D_80116570_queueIn].param;
     } else {
         D_80118E58_gpuQueue[D_80116570_queueIn].param_p = param;
     }
+
     D_80118E58_gpuQueue[D_80116570_queueIn].mode = mode;
     D_80118E58_gpuQueue[D_80116570_queueIn].exec = exec;
     D_80116570_queueIn = (D_80116570_queueIn + 1) & 0x3F;

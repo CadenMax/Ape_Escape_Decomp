@@ -17,9 +17,11 @@ s32 Cutscene_FindText_8013AD08(u32 id) {
             if ((id >= p->from) && (id <= p->to)) {
                 return i;
             }
+
             i++;
             p++;
         } while (i < n);
     }
+
     return -1;
 }

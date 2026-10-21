@@ -16,6 +16,7 @@ void EventCam_Start_8004D3BC(s32 id) {
         printf(D_800A4E90_strIllegalEventCam);
         return;
     }
+
     D_800E6990_cameraCtl.slingshotAim = 0;
     EventCam_Load_8004D154((s32)(D_800E6990_cameraCtl.eventCams + (id * 32)));
     D_800B8D80_eventCam.inSequence = 0;

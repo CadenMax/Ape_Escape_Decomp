@@ -21,12 +21,15 @@ void Boxing_VsMode_80117D7C(void) {
     if (r >= 0) {
         D_80135E48_player1Boxer = r;
     }
+
     D_80146380_boxers[0].id = D_80135E48_player1Boxer;
     r = Boxing_SelectBoxer_8010CE00(D_80135E4C_player2Boxer, 1, 0xA);
     if (r >= 0) {
         D_80135E4C_player2Boxer = r;
     }
+
     D_80146380_boxers[1].id = D_80135E4C_player2Boxer;
+
     while (Boxing_RunGame_80116FCC(0x1000) == -2) {
         Boxing_PlaySE_80112038(3);
     }

@@ -26,23 +26,29 @@ s32 MonkeyBook_MonkeyRecordIndex_801371C0(s32 monkey) {
     u8 idx;
 
     count = 0;
+
     for (i = 0; i < D_801391BA_stageIdx; i++) {
         idx = D_80139200_stageOrder[i];
         total = tblA[idx].roomCount;
+
         if (idx == 0x18) {
             for (j = 0x19; j < 0x1E; j++) {
                 total += tblA[j].roomCount;
             }
         }
+
         base = Stage_FirstRoom_8009772C(D_80139200_stageOrder[i]);
+
         for (j = 0; j < total; j++) {
             for (k = 0; k < 8; k++) {
                 if (tblB[(base + j) * 8 + k].variant == 0x7B) {
                     break;
                 }
+
                 count++;
             }
         }
     }
+
     return count + monkey;
 }

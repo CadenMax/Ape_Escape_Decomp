@@ -14,6 +14,7 @@ Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent) {
     if (slot == -1) {
         return (Zako *)0;
     }
+
     z = &D_800E6A20_zako[slot];
     Zako_Respawn_80056B04(z, pos, parent);
     return z;

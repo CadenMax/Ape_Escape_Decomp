@@ -60,6 +60,7 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
             r = (c & 0x1F) << 3;
             g = (c >> 2) & 0xF8;
             b = (c >> 7) & 0xF8;
+
             if (c != 0) {
                 nr = r + (cr - r) * i / 8;
                 ng = g + (cg - g) * i / 8;
@@ -72,13 +73,16 @@ void Room_BuildFadeTextures_8005E81C(Rect8 *rect, s32 idx, Color4 col) {
                 ng = g;
                 nb = b;
             }
+
             dst[j] = (a << 15) | ((nb & 0xF8) << 7) | ((ng & 0xF8) << 2) | (((u32) nr & 0xF8) >> 3);
         }
+
         dstRect.x = (i % 4) * 16 + 0x240;
         dstRect.y = (i / 4) * 128 + 0x100;
         LoadImage(&dstRect, dst);
         DrawSync(0);
     }
+
     Mem_Sfree_8008C144(src);
     Mem_Sfree_8008C144(dst);
 }

@@ -13,7 +13,9 @@ void ZakoAI_Type1D_NearSpikeImmune_8013D444(Zako *z) {
     } else {
         radius = -0x3C;
     }
+
     z->height = radius;
+
     if (Player_IsWithinBoxXYZ_80056ECC(z, 0x64) != 0) {
         z->flags.w = z->flags.w | 0x80;
     } else {

@@ -59,34 +59,43 @@ void Items_SpawnRoom_80083540(void) {
 
     h = D_800EC410_game.itemData;
     rec = h->recs;
+
     for (i = 0x1F; i >= 0; i--) {
         D_800BF060_items[i].type = 0;
         D_800BF398_itemFromRoom[i] = 0;
     }
+
     if (D_800EC410_game.itemData == (Hdr *)0x80154000) {
         return;
     }
+
     if (h->magic0 != 0x492E) {
         return;
     }
+
     if (h->magic1 != 0x4D54) {
         return;
     }
+
     *(u8 *)h = 0x78;
     idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (idx >= 8) {
         printf(D_800A6240_strItemSightOverflow);
         idx = 0;
     }
+
     bits = D_800BF378_itemsCollected[idx];
     D_800B2971_itemsSpawningRoom = 1;
+
     for (i = 0; i < h->count; i++, rec++) {
         if (rec->type == 0xFF) {
             break;
         }
+
         pos.x = rec->x;
         pos.y = rec->y;
         pos.z = rec->z;
+
         if (!(bits & 1)) {
             if (rec->type == 4) {
                 if (Save_RoomCoinTaken_800849D4(D_800EC410_game.room) == 0) {
@@ -98,12 +107,15 @@ void Items_SpawnRoom_80083540(void) {
                 D_800BF398_itemFromRoom[i] = 1;
             }
         }
+
         bits >>= 1;
     }
+
     D_800BF3B8_dropTable = D_800B29E0_stageDropTable[D_800EC410_game.stage];
     if (D_800BF3B8_dropTable >= 5) {
         D_800BF3B8_dropTable = 4;
     }
+
     D_800B2970_lifeDropCooldown = 3;
     D_800B2972_coinRiseTimer = 0;
     D_800BF375 = 0;

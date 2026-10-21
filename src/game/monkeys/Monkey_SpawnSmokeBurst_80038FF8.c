@@ -20,6 +20,7 @@ void Monkey_SpawnSmokeBurst_80038FF8(void) {
     pos.x = D_800B4DC8_curMonkey->posX;
     pos.y = D_800B4DC8_curMonkey->posY;
     pos.z = D_800B4DC8_curMonkey->posZ;
+
     for (i = 0; i < 6; i++) {
         at.x = pos.x - (((u16)Monkey_Rand_80032E50() % 200) - 100);
         at.y = pos.y - (((u16)Monkey_Rand_80032E50() % 200) - 50);

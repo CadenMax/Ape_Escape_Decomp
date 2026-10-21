@@ -15,6 +15,7 @@ void FinalGet_ShieldRestore_80140F68(FinalGetBoss *boss, void *pos) {
         Effect_SpawnZigzag_80070BD0(pos, 0, 0x101, 0x800);
         i -= 1;
     } while (i > 0);
+
     FinalGet_EffectBurst_8013DFB0(pos);
     boss->shield = 0xF;
     boss->timer = 0x1E;

@@ -21,13 +21,16 @@ void GalaxyMonkey_TurnToward_8013C514(Vec2s *a, Vec2s *b, s32 c) {
         Matrix_Identity_8004639C((void *)0x1F800000);
         cross = ((a->x * b->z) - (a->z * b->x)) / 4096;
         ang = -c;
+
         if (cross <= 0) {
             ang = c;
         }
+
         RotMatrixZ(ang, (void *)0x1F800000);
         ApplyMatrixSV((void *)0x1F800000, b, b);
     } else {
         *b = *a;
     }
+
     VectorNormalSS(b, b);
 }

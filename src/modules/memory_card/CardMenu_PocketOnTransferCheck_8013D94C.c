@@ -12,7 +12,9 @@ s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
             Card_Request_80010000(0xC,0);
             break;
         }
+
         CardMenu_PocketCheckType_8013E0B8();
+
         if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
         CardMenu_PocketSetState_8013CD3C(0x1D,0);
         break;
@@ -20,6 +22,7 @@ s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
     case 0:
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
+
         if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
         CardMenu_PocketSetState_8013CD3C(0x1E,0);
         break;
@@ -30,5 +33,6 @@ s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

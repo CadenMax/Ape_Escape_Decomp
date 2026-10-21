@@ -39,5 +39,6 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
             }
         }
     }
+
     return 0;
 }

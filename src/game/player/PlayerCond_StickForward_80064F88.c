@@ -15,8 +15,10 @@ s32 PlayerCond_StickForward_80064F88(void) {
 
     temp = D_1F800000_scratchpad.leftFwd;
     ret = 0;
+
     if ((s16) temp >= 0xB51) {
         ret = D_1F800000_scratchpad.leftState > 0;
     }
+
     return ret;
 }

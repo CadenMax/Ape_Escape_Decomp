@@ -34,13 +34,16 @@ s32 Stage0Demo_Run_801361D0(s32 arg0) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
+
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
+
         if (Stage0Demo_Update_80136350(arg0) < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(0);
         idx = D_800EC410_game.bufIdx;
@@ -49,5 +52,6 @@ s32 Stage0Demo_Run_801361D0(s32 arg0) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     return 0;
 }

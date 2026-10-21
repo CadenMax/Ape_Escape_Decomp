@@ -10,6 +10,7 @@ void TVTower_Boss_InitBomb_8013F130(void) {
 
     i = 0;
     e = D_80144598_bomb;
+
     while (i < 1) {
         TVTower_BindActorModel_8013D1F0(3, e, &e->anims);
         e->state = 0;

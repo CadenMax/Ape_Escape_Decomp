@@ -24,11 +24,14 @@ s32 Sound_StopSEResetVolume_80086248(void) {
     } else {
         vol = 0x7F;
     }
+
     if (D_800BF730_sound.bank[0] >= 0) {
         Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[0], vol);
     }
+
     if (D_800BF730_sound.bank[2] >= 0) {
         Snd_SetBankSEVolume_800A2720(D_800BF730_sound.bank[2], vol);
     }
+
     return 0;
 }

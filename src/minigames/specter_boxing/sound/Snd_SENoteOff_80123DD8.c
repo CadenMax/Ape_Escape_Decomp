@@ -29,6 +29,7 @@ u8 Snd_SENoteOff_80123DD8(u8 seq) {
     }
 
     i = 0;
+
     if (mask == 0) {
         mask = otherMask;
     }

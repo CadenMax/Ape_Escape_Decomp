@@ -28,6 +28,7 @@ void Results_DrawBanner_80138368(void) {
     if (D_80139B04 == 0) {
         D_80139B04 = 1;
     }
+
     mode = D_800EC410_game.gameMode;
     r = Save_StageStatus_80096660(D_800EC410_game.stage);
     p->len = 5;
@@ -52,6 +53,7 @@ void Results_DrawBanner_80138368(void) {
         clut = 0x3F27;
         break;
     }
+
     p->uv = uv;
     p->clut = clut;
     addp(ot, p);

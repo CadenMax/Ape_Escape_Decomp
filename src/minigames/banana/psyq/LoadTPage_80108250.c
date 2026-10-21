@@ -13,6 +13,7 @@ u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
     rect.x = x;
     rect.y = y;
     rect.h = h;
+
     switch (tp) {
     case 0:
         rect.w = w / 4;
@@ -24,6 +25,7 @@ u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
         rect.w = w;
         break;
     }
+
     LoadImage_80108B18(&rect, pix);
     return GetTPage(tp, abr, x, y);
 }

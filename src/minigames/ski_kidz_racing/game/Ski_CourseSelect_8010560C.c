@@ -163,22 +163,28 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
         if (c == 0) {
             break;
         }
+
         if (c < 0x20) {
             if (c == '\n') {
                 x = x0;
                 y += 8;
             }
+
             if (c >= 0x10) {
                 clut = D_80140366_textClut + c - 0x10;
             }
+
             continue;
         }
+
         if (c != ' ') {
             n = D_801403D8_textGlyphCount;
             t = c - 0x20;
+
             if (n >= 0x80) {
                 break;
             }
+
             D_801403D8_textGlyphCount++;
             p = &D_80140D30_textGlyphs[D_801403D0_bufIdx][n];
             p->u = (t & 0xF) * 8;
@@ -188,6 +194,7 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
             p->v = (t & 0x70) >> 1;
             AddPrim(ot, p);
         }
+
         x += 8;
     }
 }
@@ -241,39 +248,49 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
 
     cur = D_8014043A_course;
     Ski_PlayMenuBGM_8010A094();
+
     if (D_801403FC_terrainPrimBufs != 0) {
         Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
+
     if (D_80140440_courseData != 0) {
         Ski_FreeIfSet_8011F198(D_80140440_courseData);
         D_80140440_courseData = 0;
     }
+
     for (i = (*D_8014038C_courseSelectPack >> 2) - 2; i > 0; i--) {
         p = (s32 *)((u8 *)D_8014038C_courseSelectPack + D_8014038C_courseSelectPack[i]);
         if (*p > 0x5480) {
             Ski_Fatal_8011F598();
         }
+
         p = (s32 *)Ski_Decompress_8011E748(p, 0);
         Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
+
         if (i - 1 < 3) {
             ma[i - 1] = D_801403E6_timTpage;
             mb[i - 1] = D_801403D4_timClut;
         }
+
         DrawSync(0);
         Ski_Free_8011F244((s32)p);
     }
+
     model = (s32 *)Ski_Decompress_8011E748((s32 *)((u8 *)D_8014038C_courseSelectPack + *D_8014038C_courseSelectPack), 0);
     buf0 = Ski_Alloc_8011F054(0x9C04);
     if (buf0 == 0) {
         Ski_Fatal_8011F598();
     }
+
     if (cur < 0) {
         cur = 0;
     }
+
     if (cur >= 3) {
         cur = 2;
     }
+
     for (i = 0; i < 2; i++) {
         setspr(&sa[i], 0xCE, 0x10, 0x68, 0x30, 0x60, 0x90, 0x7958);
         SetTile(&tb[i]);
@@ -305,6 +322,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         SetDrawMode(&mm[i], 0, 0, (u16)GetTPage(0, 2, 0x280, 0), 0);
         SetDrawMode(&mn[i], 0, 0, (u16)GetTPage(0, 0, 0x180, 0), 0);
     }
+
     Ski_InitMenuBackground_80104C60(0);
     scroll = 0;
     timer = 0;
@@ -313,6 +331,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
     Ski_ResetOTs_80123760();
     rot.vx = rot.vy = rot.vz = 0;
     D_80140394_padHeld = -1;
+
     for (;;) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
@@ -357,6 +376,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
             sk[D_801403D0_bufIdx].x = 0xD1 - v / 2;
             sk[D_801403D0_bufIdx].y = 0x6D - v / 2;
         }
+
         sd[D_801403D0_bufIdx].v = se[D_801403D0_bufIdx].v = cur * 12 + 0xB8;
         sf[D_801403D0_bufIdx].v = sg[D_801403D0_bufIdx].v = cur * 12 + 0xB8;
         sh[D_801403D0_bufIdx].v = si[D_801403D0_bufIdx].v = cur < 2 ? 0xB8 : 0xC4;
@@ -371,12 +391,15 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrim(D_801403A4_curOt + 4, &sk[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 4, &mm[D_801403D0_bufIdx]);
         rot.vy += 8;
+
         if (scroll >= 0) {
             h2 = D_801384B4_menuScrollCurve[scroll];
         } else {
             h2 = -D_801384B4_menuScrollCurve[-scroll];
         }
+
         idx = -1;
+
         for (i = j = 0; i < 5; i++) {
             // vb is never read; the assignment keeps h2 - 0xBC a separate add; needed for the byte match
             tt = (i << 7) + (vb = h2 - 0xBC);
@@ -385,12 +408,15 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
             if (x >= 0) {
                 ya[j] = tt;
                 yb[j] = tt;
+
                 if ((s16)tt < 0) {
                     t = 0;
                 }
+
                 if (x >= 0x100) {
                     x = 0x100;
                 }
+
                 ya[j] -= (s16)t;
                 SetDefDrawEnv(&env, 0x18, ((D_801403D0_bufIdx ^ 1) << 8) + (s16)t, 0xA0, x - (s16)t);
                 env.isbg = 0;
@@ -405,6 +431,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 pg->xy0 = 0;
                 pg->xy2 = 0x780000;
                 pg->xy3 = 0x7800A0;
+
                 if (++j >= 3) {
                     break;
                 }
@@ -412,10 +439,12 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 idx = i;
             }
         }
+
         buf = buf0;
         D_80142C08_viewMatrix.t[1] = 0;
         D_80142C08_viewMatrix.t[0] = 0;
         D_80142C08_viewMatrix.t[2] = 0x800;
+
         if (D_801403D0_bufIdx != 0) {
             buf = buf0 + 0x4E00;
         }
@@ -433,6 +462,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrims(D_801403A4_curOt + 0x1070, w, w + 0x3FC);
         AddPrim(D_801403A4_curOt + 0x1070, &pc[D_801403D0_bufIdx][0]);
         AddPrim(D_801403A4_curOt + 0x1070, &pb[D_801403D0_bufIdx][0]);
+
         if (flags & 1) {
             drawicon(&sl[0][D_801403D0_bufIdx], 0x1C, yb[0] + 0x4C, m);
         }
@@ -442,10 +472,12 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
             if (i >= 9) {
                 i = 8;
             }
+
             rot.vx = i * 0x30 + 0x200;
         } else {
             rot.vx = 0x200 - (D_80140408_rightStickY + D_8014040A_rightStickYP2) * 2;
         }
+
         RotMatrix(&rot, &D_80142C08_viewMatrix);
         SetRotMatrix(&D_80142C08_viewMatrix);
         SetTransMatrix(&D_80142C08_viewMatrix);
@@ -458,6 +490,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrims(D_801403A4_curOt + 0x106C, w, w + 0x3FC);
         AddPrim(D_801403A4_curOt + 0x106C, &pc[D_801403D0_bufIdx][1]);
         AddPrim(D_801403A4_curOt + 0x106C, &pb[D_801403D0_bufIdx][1]);
+
         if (flags & 1) {
             drawicon(&sl[1][D_801403D0_bufIdx], 0x1C, yb[1] + 0x4C, m);
         }
@@ -475,49 +508,62 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrims(D_801403A4_curOt + 0x1068, w, w + 0x3FC);
         AddPrim(D_801403A4_curOt + 0x1068, &pc[D_801403D0_bufIdx][2]);
         AddPrim(D_801403A4_curOt + 0x1068, &pb[D_801403D0_bufIdx][2]);
+
         if (flags & 1) {
             drawicon(&sl[2][D_801403D0_bufIdx], 0x1C, yb[2] + 0x4C, m);
         }
+
         SetDrawEnv(&pa[D_801403D0_bufIdx], &D_80179C80_drawEnvs[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 0x1074, &pa[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 0x10F8, &mn[D_801403D0_bufIdx]);
+
         if (r - buf >= 0x4E00) {
             Ski_Fatal_8011F598();
         }
+
         D_8014040E_propTextCount = 0;
         D_801403D8_textGlyphCount = 0;
+
         if (flags & 1) {
             puttext(0xD0, 0xC4, D_80139904_recordTimeStr, D_80140366_textClut);
             puttext(0xD8, 0xCC, Ski_FormatTime_8010198C(D_80179C38_recordTimes[cur]), D_80140366_textClut);
             puttext(0xD0, 0xDC, D_80139914_fastestLapStr, D_80140366_textClut);
             puttext(0xD8, 0xE4, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[cur]), D_80140366_textClut);
+
             if (Ski_CompareTime_8011ED9C(D_80179D68_fastestLapTimes[cur], D_80179C18_record2Times[cur]) > 0) {
                 puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18_record2Times[cur]), D_80140366_textClut + 5);
             }
         }
+
         AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+
         if (timer == 0) {
             if (D_80140434_padPressed & 0x860) {
                 timer = 1;
                 Ski_PlaySE_8011F2E0(0);
             }
+
             if (D_80140434_padPressed & 0x1000) {
                 if (--cur < 0) {
                     cur = 2;
                 }
+
                 scroll = -0x10;
                 Ski_PlaySE_8011F2E0(1);
             }
+
             if (D_80140434_padPressed & 0x4000) {
                 if (++cur >= 3) {
                     cur = 0;
                 }
+
                 scroll = 0x10;
                 Ski_PlaySE_8011F2E0(1);
             }
         } else if (++timer >= 0x1F) {
             break;
         }
+
         if (scroll != 0) {
             if (scroll >= 0) {
                 if (--scroll < 0) {
@@ -530,12 +576,15 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
             }
         }
     }
+
     Ski_StartFrame_8011FADC(0);
     DrawSync(0);
     Ski_Free_8011F0D4(buf0);
     Ski_Free_8011F244((s32)model);
+
     if (cur >= 0) {
         D_8014043A_course = cur;
     }
+
     return cur;
 }

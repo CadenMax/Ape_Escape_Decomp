@@ -30,5 +30,6 @@ void Effect_SpawnStreak_8006E13C(Vec3s *pos, s32 vel, s32 pattern) {
         pt.z = pos->z + (((D_800AE9D0_rand1 >> 8) & 0x7F) - 0x3F);
         break;
     }
+
     Effect_AddStreak_8006E0B4(&pt, vel);
 }

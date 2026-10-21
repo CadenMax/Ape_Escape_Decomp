@@ -9,8 +9,10 @@ s32 Obj_Countdown_800558AC(Zako *z, s32 count) {
             z->countdown--;
             return 1;
         }
+
         return 0;
     }
+
     z->countdown = count;
     return 0;
 }

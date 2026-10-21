@@ -10,15 +10,18 @@ void ZakoAI_Type36_PushSphere_8013F790(Zako *z) {
     if (z->state == 3) {
         return;
     }
+
     cooldown = z->unkDE;
     if (cooldown != 0) {
         z->unkDE = cooldown - 1;
         return;
     }
+
     if (Zako_PopHitResult_8005830C(z, 1) == 6) {
         z->unkDE = 0xA;
         return;
     }
+
     z->hit[1] = Zako_AddHitSphereNear_80058240(z, 0x96,
         (s16)(z->posX + ((z->dir.vx * 25) >> 9)),
         (s16)(z->posY - 0xBE),

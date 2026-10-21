@@ -42,10 +42,12 @@ s32 TiltPanel_Update_8009218C(StructArg *panel) {
     links = panel->entryPair;
     idx = links & 0xFF;
     obj = &D_800EC410_game.roomObjs[panel->roomObj];
+
     if (idx != 0xFF) {
         e = &D_800EC410_game.mechanisms[idx];
         weight = (s16)e->unk16 / 2;
     }
+
     idx = links >> 8;
     if (idx != 0xFF) {
         e = &D_800EC410_game.mechanisms[idx];
@@ -55,11 +57,13 @@ s32 TiltPanel_Update_8009218C(StructArg *panel) {
     switch (panel->state) {
     case 0:
         cur = panel->angle;
+
         if (weight < panel->angle) {
             panel->state = 2;
             panel->angle = cur - panel->angleStep;
         } else {
             panel->angle = weight;
+
             if ((s16)weight >= panel->angleMax) {
                 panel->angle = panel->angleMax;
                 panel->holdTimer = 0;
@@ -76,8 +80,10 @@ s32 TiltPanel_Update_8009218C(StructArg *panel) {
     case 2:
         tmp = panel->angle - panel->angleStep;
         panel->angle = tmp;
+
         if (tmp < weight) {
             panel->angle = weight;
+
             if (panel->angleMax < (s16)weight) {
                 panel->angle = panel->angleMax;
                 panel->holdTimer = 0;

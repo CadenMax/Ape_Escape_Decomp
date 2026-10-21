@@ -29,7 +29,9 @@ static __inline__ void num_split(Num *n, s16 v) {
     if (v < 0) {
         v = -v;
     }
+
     n->val = v;
+
     for (i = 0; i < 4; i++) {
         n->dig[i] = v / D_80135C3C_digitDivisors2[i];
         v = v % D_80135C3C_digitDivisors2[i];
@@ -50,12 +52,14 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
             D_80135DEE_gaugeTarget = 0;
         }
     }
+
     d = D_80135DEE_gaugeTarget - D_80135DF0_gaugeNeedle;
     if (d >= 0) {
         s = ((d + 15) >> 3) + 8;
         if (s > 0x80) {
             s = 0x80;
         }
+
         if (s < 0x20) {
             s = 0x20;
         }
@@ -64,10 +68,12 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
         if (s < -0x80) {
             s = -0x80;
         }
+
         if (s > -0x20) {
             s = -0x20;
         }
     }
+
     t = D_80135DF6_gaugeNeedleVel + s;
     D_80135DF6_gaugeNeedleVel = t - (t >> 3);
     if ((u16)(D_80135DEE_gaugeTarget - D_80135DF0_gaugeNeedle + 0x20) < 0x42 && (u16)(D_80135DF6_gaugeNeedleVel + 0x20) < 0x42) {
@@ -76,30 +82,37 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
     } else {
         D_80135DF0_gaugeNeedle += D_80135DF6_gaugeNeedleVel;
     }
+
     if (D_80135DF0_gaugeNeedle > D_80135DF8_sessionMaxPower) {
         D_80135DF8_sessionMaxPower = D_80135DF0_gaugeNeedle;
     }
+
     if (D_80135DF0_gaugeNeedle > D_80135DFA_lastPunchPower && D_80135DF2_gaugeHoldTimer != 0) {
         D_80135DFA_lastPunchPower = D_80135DF0_gaugeNeedle;
         D_80135DFC_lastPowerHoldTimer = 0x5A;
     }
+
     if (D_80135DFC_lastPowerHoldTimer != 0) {
         D_80135DFC_lastPowerHoldTimer--;
     } else {
         D_80135DFA_lastPunchPower = D_80135DF0_gaugeNeedle;
     }
+
     if (D_80135DF8_sessionMaxPower > D_80135D5C_bestPunchPower) {
         D_80135D5C_bestPunchPower = D_80135DF8_sessionMaxPower;
         D_80135DD2_newRecordDelay = 2;
     }
+
     if (D_80135DD2_newRecordDelay != 0) {
         if (--D_80135DD2_newRecordDelay == 0) {
             D_80135DF4_newRecordBlink = 0x80;
         }
     }
+
     if (D_80135DF4_newRecordBlink != 0) {
         D_80135DF4_newRecordBlink--;
     }
+
     num_split(D_80168CB0_lastPowerNum, D_80135DFA_lastPunchPower >> 1);
     num_split(D_80168AD8_hitsNum, D_80135DEC_trainingHits);
     num_split(D_801687C0_bestPowerNum, D_80135D5C_bestPunchPower >> 1);

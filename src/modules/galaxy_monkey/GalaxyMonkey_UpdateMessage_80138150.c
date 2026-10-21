@@ -23,20 +23,27 @@ void GalaxyMonkey_UpdateMessage_80138150(void) {
                 play = 0;
                 break;
             }
+
             *dst++ = c;
         }
+
         if (D_800EC410_game.frame & 4) {
             *dst++ = 99;
         }
+
         *dst = 0;
+
         if (D_8013FCC0_text.frame & 7) {
             play = 0;
         }
+
         if (play) {
             Sound_PlaySE_800878D0(0xA4);
         }
+
         GalaxyMonkey_DrawText_801383A8(D_8013FCC0_text.x, D_8013FCC0_text.y,
                       (u8 *)0x1F800000, 0x808080);
+
         if (D_8013FCC0_text.state > 0) {
             D_8013FCC0_text.frame++;
             if (D_8013FCC0_text.frame > D_8013FCC0_text.time) {

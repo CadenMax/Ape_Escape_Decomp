@@ -17,5 +17,6 @@ s32 ZakoAI_Type16_CheckAttack_8013DBF4(Zako *z) {
         z->animFrame = ((UnkSub *)z->animTable)->anim4Start;
         return 1;
     }
+
     return 0;
 }

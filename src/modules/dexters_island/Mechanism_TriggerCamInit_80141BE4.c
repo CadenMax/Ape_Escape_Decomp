@@ -24,5 +24,6 @@ s32 Mechanism_TriggerCamInit_80141BE4(Actor *self) {
     } else {
         self->state = 0;
     }
+
     return 0;
 }

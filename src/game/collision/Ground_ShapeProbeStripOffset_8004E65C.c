@@ -22,9 +22,11 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *he
     s16 offz;
 
     *height = 0;
+
     if (D_800EC410_game.queryMode != 1) {
         return 0;
     }
+
     switch (shape) {
     case 0x2E:
         offx = -0x100;
@@ -77,6 +79,7 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *he
         }
         break;
     }
+
     if (dir == 1) {
         if (offz + 0x40 < pos->x || pos->x < offz - 0x40 || box->sizeZ < pos->z || pos->z < -box->sizeZ) {
             return 0;
@@ -86,6 +89,7 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, Box *box, Pos *pos, s32 *he
             return 0;
         }
     }
+
     *height = box->sizeY;
     return 1;
 }

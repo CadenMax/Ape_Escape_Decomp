@@ -13,6 +13,7 @@ void ZakoAI_Type2C_Init_8013F1D0(Zako *z) {
     z->homeY = z->homeY - 0x28A;
     z->shadowSize = 0;
     z->velY = 0;
+
     if (z->type == 0x2C) {
         z->life = 0xC;
         z->size = 0xF;
@@ -24,6 +25,7 @@ void ZakoAI_Type2C_Init_8013F1D0(Zako *z) {
         z->state = 6;
         z->posY = z->homeY - 0xC30;
     }
+
     z->anim = 0;
     z->animFrame = *z->animTable;
     z->flags.w = z->flags.w | 0x2000;

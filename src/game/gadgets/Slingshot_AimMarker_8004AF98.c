@@ -116,6 +116,7 @@ typedef struct
     u16 vx;
     s16 vy;
   } s;
+
   s32 z;
 } Out;
 extern u8 D_800E69D6_camSlingshotAim;
@@ -162,14 +163,17 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
   u32 *ot;
   mode = 1;
   half = 0;
+
   if (EventCam_IsPlaying_8004D124() != 0)
   {
     return;
   }
+
   if (D_800E69D6_camSlingshotAim != 0)
   {
     x = 0xC0;
     y = 0x80;
+
     switch (D_800EC2FE_playerState)
     {
       case 0x82:
@@ -188,6 +192,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
   else
   {
     half = 1;
+
     switch (D_800EC2FE_playerState)
     {
       case 0x82:
@@ -209,6 +214,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
     {
       pad = &D_800E53E0_pad;
       mode = 2;
+
       if ((pad->leftMag >= 0x33) && (Boss_RoomId_8005AB20() == 0))
       {
         if (pad->stickLeftX > 0)
@@ -221,6 +227,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
           o->yaw = (o->yaw + 0x1016) % 0x1000;
           o->stillFrames = 0;
         }
+
         if (D_800E5483_padStickLeftY < (-0x50))
         {
           scr[1] += o->dist;
@@ -233,11 +240,13 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
           }
         }
         else
+
           if (D_800E5483_padStickLeftY > 0x50)
         {
           scr[1] -= o->dist;
         }
       }
+
       SetRotMatrix(&D_800E7980_viewMatrix);
       SetTransMatrix(&D_800E7980_viewMatrix);
       v.vy = D_800EC2A0_player.posY - 0x80;
@@ -270,10 +279,12 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
       ((Tag *) pp)->addr = ((Tag *) ot)[2].addr;
       ((Tag *) ot)[2].addr = (u32) pp;
       }
+
       pp += sizeof(Tpage);
       D_800EC410_game.prim = pp;
     }
   }
+
   end:
   if (mode == 0)
   {
@@ -289,6 +300,7 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
       {
         t = 0x1F - t;
       }
+
       w = t + 0xC;
       h = t + 0xC;
     }
@@ -298,13 +310,16 @@ void Slingshot_AimMarker_8004AF98(Obj *o)
       w = 0x18;
       h = w;
     }
+
     ot = D_800EC410_game.buf[D_800EC410_game.index].ot;
     p = (PolyFT4 *) D_800EC410_game.prim;
+
     if (half)
     {
       w = ((s16) w) >> 1;
       h = ((s16) h) >> 1;
     }
+
     ((u8 *) p)[3] = 9;
     p->code = 0x2F000000;
     p->xy0 = ((y - ((s16) h)) << 16) | ((x - ((s16) w)) & 0xFFFF);

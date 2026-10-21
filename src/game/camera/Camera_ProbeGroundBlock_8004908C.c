@@ -27,23 +27,29 @@ void Camera_ProbeGroundBlock_8004908C(CameraActor *cam, s32 restoreYaw) {
     if (step >= 0x41) {
         step = 0x40;
     }
+
     h1 = Ground_GetHeight_80043420(cam->eye.vx + ((dir.vx * step) >> 10), cam->eye.vy,
                             cam->eye.vz + ((dir.vz * step) >> 10));
     h2 = Ground_GetHeight_80043420(cam->eye.vx + ((dir.vx * step) >> 11), cam->eye.vy,
                             cam->eye.vz + ((dir.vz * step) >> 11));
+
     if (h1 < sc->eyeTargetY - 0x100 || h2 < sc->eyeTargetY - 0x100) {
         if (restoreYaw != 0 && cam->swingTimer == 0) {
             cam->yaw = cam->prevYaw;
         }
+
         cam->clearFrames = 0;
+
         if (cam->blockFrames < 0xFF) {
             cam->blockFrames++;
         }
+
         cam->blockHold = 6;
     } else {
         if (cam->blockHold == 0) {
             cam->blockFrames = 0;
         }
+
         if (cam->stillFrames == 0) {
             if (cam->clearFrames < 0xFF) {
                 cam->clearFrames++;

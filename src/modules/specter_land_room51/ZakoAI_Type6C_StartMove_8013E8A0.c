@@ -24,6 +24,7 @@ void ZakoAI_Type6C_StartMove_8013E8A0(Zako *e) {
         e->flags.w &= ~0x40;
         e->animFrame = ((SubB *)e->animTable)->anim4Start;
     }
+
     e->state = 6;
     e->unkA8 = 0;
     ZakoAI_Type6C_StartLoopSE_8013E22C(e);

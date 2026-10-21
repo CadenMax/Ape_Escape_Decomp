@@ -27,6 +27,7 @@ void DebugMenu_SetupKakeru_8005CB3C(void) {
         i++;
         p++;
     } while (i < 18U);
+
     DebugMenu_SetCallback_8007D2FC(&D_800AFCFC_kakeruMenuItems[0], &Kakeru_DefaultParams_8005CAA4);
     DebugMenu_SetupSound_8005CA54();
 }

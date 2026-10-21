@@ -29,6 +29,7 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
     s32 state;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
+
     switch (e->state) {
     case 0:
         e->angle -= e->angleDownStep;
@@ -42,6 +43,7 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
         e->holdTimer++;
         if (e->holdFrames < e->holdTimer) {
             e->state = 2;
+
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
                 Sound_PlaySEAt_80087AF8(0xB2, obj);
             }
@@ -58,11 +60,13 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
 
 done:
     obj->shape = TiltPanel_UpdateBox_80092404(e, obj);
+
     if (e->angleMax / 2 < e->angle) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
+
     RoomModel_RotateByDir_80091CE4(3, e->model, e->angle);
     return 0;
 }

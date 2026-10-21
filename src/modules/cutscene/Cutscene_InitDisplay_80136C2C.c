@@ -79,6 +79,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     memset(buf, 0, 0x20);
     SetGeomScreen(0x148);
     SetGeomOffset(0xC0, 0x80);
+
     if (D_8013C4F4_scene->hdr.flags.b.letterbox == 1) {
         m.y = 0x1E;
         m.h = 0x3C;
@@ -86,6 +87,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
         m.h = 0;
         m.y = 0;
     }
+
     draw0 = &D_800EC420_gameDb;
     SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
     SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);

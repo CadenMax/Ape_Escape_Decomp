@@ -15,8 +15,10 @@ s32 PlayerCond_SlingshotPullBack_800651D8(void) {
     s32 ret;
 
     ret = 0;
+
     if ((SCRATCH->rightFwd < -0xB50) && (SCRATCH->rightMag >= 0x6FU)) {
         ret = D_800EC392_heldGadget == 3;
     }
+
     return ret;
 }

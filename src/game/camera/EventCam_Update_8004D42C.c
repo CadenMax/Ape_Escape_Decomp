@@ -56,12 +56,14 @@ void EventCam_Update_8004D42C(void) {
         if (D_800B8D80_eventCam.next == 0) {
             if (D_800B8D80_eventCam.framesLeft < 5 || D_800B8D80_eventCam.fade != 0) {
                 s32 darkness;
+
                 if (D_800B8D80_eventCam.fade != 0) {
                     darkness = D_800B8D80_eventCam.fade * 31;
                     D_800B8D80_eventCam.fade--;
                 } else {
                     darkness = (4 - D_800B8D80_eventCam.framesLeft) * 31;
                 }
+
                 Screen_Darken_800469B0(darkness);
             }
         }

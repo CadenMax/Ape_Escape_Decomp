@@ -9,6 +9,7 @@ s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den) {
     if (handle < 0) {
         return -1;
     }
+
     scale = (num << 12) / den;
     vol[0] = scale;
     vol[1] = scale;

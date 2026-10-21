@@ -41,6 +41,7 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
             p++;
         }
     }
+
     ((Mode *)p)->len = 1;
     ((Mode *)p)->code = 0xE1000220;
     addp(ot, p);

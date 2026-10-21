@@ -28,5 +28,6 @@ s32 Mechanism_AllOnTriggerUpdate_80140AF0(Unk80140AF0 *self) {
         }
         break;
     }
+
     return 0;
 }

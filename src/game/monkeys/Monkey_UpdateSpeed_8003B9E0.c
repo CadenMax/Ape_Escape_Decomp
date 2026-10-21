@@ -34,6 +34,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         D_800B4DC8_curMonkey->speed = 0x32;
         return;
     }
+
     m1 = D_800B4DC8_curMonkey;
     if (m1->flags2 & 1) {
         m1->actionTime++;
@@ -49,6 +50,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             nn = n1 * n1;
             spd = D_800B4DB0_monParams[m1->id].speed2 + D_800B4DB0_monParams[m1->id].speed2 * (d << 2) / nn;
         }
+
         memset(&a, 0, 8);
         a.vx = D_800B4DC8_curMonkey->posX;
         a.vy = D_800B4DC8_curMonkey->posY;
@@ -75,6 +77,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             m2 = D_800B4DC8_curMonkey;
             if (m2->action == 0x1E) {
                 spd = 0x168;
+
                 if (!((m2->flags2 >> 2) & 1)) {
                     if (m2->flags.b[3] & 1) {
                         spd = D_800B4DB0_monParams[m2->id].speed2 * 120 / 100;
@@ -99,23 +102,27 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
                 if (n3 >= 0x259) {
                     n3 = 0x258;
                 }
+
                 ang = (n3 << 12) / 2400;
                 s = rcos(ang) < 0 ? 0 : rcos(ang);
                 t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
                 spd = t16 + t16 / 2 * s / 4096;
             } else {
                 spd = 0;
+
                 if (m2->alerted == 0) {
                     spd = D_800B4DB0_monParams[m2->id].speed1;
                 }
             }
         }
+
         if (Monkey_IsSwimming_80033C20() != 0) {
             spd = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed1 * 2;
         } else if (D_800B4DC8_curMonkey->action == 9) {
             t16 = D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].speed2;
             spd = t16 / 2;
         }
+
         m3 = D_800B4DC8_curMonkey;
         if (m3->turnLeft > 0) {
             spd = spd * 40 / 100;
@@ -127,16 +134,19 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
             }
         }
     }
+
     D_800B4DC8_curMonkey->vel = D_800B4DC8_curMonkey->toDest;
     m4 = D_800B4DC8_curMonkey;
     if (m4->action == 9) {
         m4->vel.vz = 0;
         m4->vel.vx = 0;
     }
+
     m5 = D_800B4DC8_curMonkey;
     m5->vel.vx = m5->vel.vx * spd / 32768;
     m5->vel.vy = m5->vel.vy * spd / 32768;
     m5->vel.vz = m5->vel.vz * spd / 32768;
+
     if (m5->action == 3 || m5->action == 8 || m5->action == 0xC || m5->action == 0x24) {
         D_800B4DC8_curMonkey->speed = spd * 74 / 100;
     } else {

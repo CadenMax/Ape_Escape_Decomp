@@ -70,11 +70,13 @@ void Results_RunScript_801374C4(void) {
 
     s = &D_80139B70_scriptCtl;
     pc = s->pc;
+
     if (s->counterFlags & 1) {
         v = s->counter;
         if (v < 0xFFFF) {
             v++;
         }
+
         s->counter = v;
         s->counterFlags |= 2;
     }
@@ -177,6 +179,7 @@ void Results_RunScript_801374C4(void) {
             if ((u32)D_80139B70_scriptCtl.counter < (s16)pc[1]) {
                 goto done;
             }
+
             pc++;
             break;
         case 0xC0:
@@ -201,6 +204,7 @@ void Results_RunScript_801374C4(void) {
             D_80139B70_scriptCtl.counterFlags = 1;
             break;
         }
+
         pc++;
     }
 done:
@@ -216,6 +220,7 @@ done:
         D_80139B70_scriptCtl.eye.vy += dy;
         D_80139B70_scriptCtl.eye.vz += dz;
     }
+
     d = D_80139B70_scriptCtl.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
@@ -227,12 +232,15 @@ done:
         D_80139B70_scriptCtl.target.vy += dy;
         D_80139B70_scriptCtl.target.vz += dz;
     }
+
     for (e = D_801399B0_textEvents; e->enabled >= 0; e++) {
         if ((u8)e->enabled == 0) {
             continue;
         }
+
         D_80139B70_scriptCtl.x = e->x;
         D_80139B70_scriptCtl.y = e->y;
+
         switch (e->type) {
         case 0:
             D_80139B70_scriptCtl.scale = 0x20;

@@ -24,6 +24,7 @@ s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
     Context *ctx = (Context *)(base + 0x8000);
 
     obj->timer = 0;
+
     if (obj->active == 0) {
         obj->state = 0;
     } else {
@@ -31,11 +32,14 @@ s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
         if (entry->state == 4) {
             entry->state = 5;
         }
+
         entry = ctx->entries + obj->index2;
         if (entry->state == 4) {
             entry->state = 5;
         }
+
         obj->state = 2;
     }
+
     return 0;
 }

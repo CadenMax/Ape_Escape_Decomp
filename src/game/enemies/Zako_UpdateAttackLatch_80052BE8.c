@@ -12,9 +12,11 @@ void Zako_UpdateAttackLatch_80052BE8(Zako *z) {
         } else {
             z->status = 0;
         }
+
         if ((z->flags.w >> 17) & 1) {
             z->contact = 0;
         }
+
         z->flags.w |= 0x20000;
     } else {
         z->status = 0;

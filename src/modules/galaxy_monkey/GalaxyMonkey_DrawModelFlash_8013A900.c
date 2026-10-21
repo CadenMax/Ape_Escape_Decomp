@@ -67,6 +67,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
     prim = (PolyF4 *)D_800EC414_gamePrim;
     p = m->prims;
     s->flags = 2;
+
     for (;;) {
         switch (p[3] & 0xFC) {
         case 0x20:
@@ -81,18 +82,23 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
             *(u32 *)&s->sxy[2] = *(u32 *)&v[s->idx[2]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
+
             if ((s->sxy[0].x > 0x180) & (s->sxy[1].x > 0x180) & (s->sxy[2].x > 0x180) ||
                 (s->sxy[0].y > 0x100) & (s->sxy[1].y > 0x100) & (s->sxy[2].y > 0x100)) {
                 p += p[1] * 4;
                 continue;
             }
+
             gte_stopz(&s->opz);
+
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
                 p += p[1] * 4;
                 continue;
             }
+
             z = ((v[s->idx[0]].sz >> 2) + (v[s->idx[1]].sz >> 2) + (v[s->idx[2]].sz >> 2)) / 3;
             s->otz = z;
+
             if (z >= 0) {
                 if (z < 0xFC0) {
                     t = z;
@@ -102,6 +108,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
             } else {
                 t = 0;
             }
+
             s->otz = t;
             addp((s->flags & 1) ? ot : ot + t, prim);
             *(u32 *)&prim->r0 = 0xFFFFFF;
@@ -125,25 +132,32 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
             *(u32 *)&s->sxy[3] = *(u32 *)&v[s->idx[3]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
+
             if ((s->sxy[0].x > 0x180) & (s->sxy[1].x > 0x180) & (s->sxy[2].x > 0x180) & (s->sxy[3].x > 0x180) ||
                 (s->sxy[0].y > 0x100) & (s->sxy[1].y > 0x100) & (s->sxy[2].y > 0x100) & (s->sxy[3].y > 0x100)) {
                 p += p[1] * 4;
                 continue;
             }
+
             gte_stopz(&s->opz);
             gte_ldsxy0(*(u32 *)&s->sxy[3]);
             gte_nclip();
+
             if (v[s->idx[0]].sz < 0x1B) {
                 p += p[1] * 4;
                 continue;
             }
+
             gte_stopz(&s->opz2);
+
             if (s->opz < 0 && s->opz2 > 0) {
                 p += p[1] * 4;
                 continue;
             }
+
             zq = (v[s->idx[0]].sz >> 4) + (v[s->idx[1]].sz >> 4) + (v[s->idx[2]].sz >> 4) + (v[s->idx[3]].sz >> 4);
             s->otz = zq;
+
             if (zq >= 0) {
                 if (zq < 0xFC0) {
                     tq = zq;
@@ -153,11 +167,14 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, Model *m) {
             } else {
                 tq = 0;
             }
+
             s->otz = tq;
             o = ot;
+
             if (!(s->flags & 1)) {
                 o += tq;
             }
+
             addp(o, prim);
             prim->xy0 = *(u32 *)&s->sxy[0];
             gte_stsxy3_m(&prim->xy3, &prim->xy1, &prim->xy2);

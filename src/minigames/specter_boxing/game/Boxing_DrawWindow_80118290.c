@@ -41,33 +41,44 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
     D_80135E36_menuTimer++;
     old = D_80135E34_menuCursor;
     n = tbl[0];
+
     if (D_80135D8C_padPressed & 0x1000) {
         D_80135E34_menuCursor--;
     }
+
     if (D_80135D8C_padPressed & 0x4000) {
         D_80135E34_menuCursor++;
     }
+
     if (D_80135E34_menuCursor < 0) {
         D_80135E34_menuCursor = 0;
     }
+
     if (D_80135E34_menuCursor >= n) {
         D_80135E34_menuCursor = n - 1;
     }
+
     if (old != D_80135E34_menuCursor) {
         Boxing_PlaySE_80112038(1);
     }
+
     k = -1;
+
     if (*(s32 *)tbl != 1) {
         k = D_80135E36_menuTimer;
     }
+
     Boxing_DrawMenu_801154EC(tbl, k, &r);
+
     if (flag) {
         Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0x38, 0xF);
     }
+
     if (D_80135D8C_padPressed & 0x860) {
         Boxing_PlaySE_80112038(2);
         return -1;
     }
+
     return 0;
 }
 

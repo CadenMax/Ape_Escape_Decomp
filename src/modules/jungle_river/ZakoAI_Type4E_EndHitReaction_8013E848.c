@@ -14,5 +14,6 @@ void ZakoAI_Type4E_EndHitReaction_8013E848(Zako *z) {
         z->animFrame = z->animTable[0x12];
         Obj_Countdown_800558AC(z, 0x3C);
     }
+
     D_80143160_type4EPartHits = 0;
 }

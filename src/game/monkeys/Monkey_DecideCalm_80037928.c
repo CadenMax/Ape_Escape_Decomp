@@ -28,16 +28,20 @@ void Monkey_DecideCalm_80037928(void) {
     cond = D_800B4DC8_curMonkey->alerted == 1;
     c = D_800B4DC8_curMonkey->action;
     flag = 0;
+
     if (c == 0xC || c == 0x24) {
         flag = 1;
     }
+
     if ((D_800B4DC8_curMonkey->flags.w >> 20) & 1) {
         return;
     }
+
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         Monkey_DecideAlert_80037570();
         return;
     }
+
     D_800B4DC8_curMonkey->alerted = 0;
     p = D_800B4DC8_curMonkey;
     if (((D_800AEA20_monkeyActionInfo[p->action].flags >> 3) & 1) && p->shotsLeft > 0) {
@@ -83,6 +87,7 @@ void Monkey_DecideCalm_80037928(void) {
             }
         }
     }
+
     if (Monkey_IsJumping_80033C54() == 0) {
         c = D_800B4DC8_curMonkey->action;
         if (c != 9 && c != 0x1A && c != 0x35 && !(D_800B4DC8_curMonkey->edgeFlags & 0x200) &&
@@ -90,6 +95,7 @@ void Monkey_DecideCalm_80037928(void) {
             D_800B4DC8_curMonkey->avoidNode = -1;
         }
     }
+
     if (flag != 0 && Monkey_IsSwimming_80033C20() == 0) {
         Monkey_Splash_80039268();
     }

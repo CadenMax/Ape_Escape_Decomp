@@ -11,6 +11,7 @@ void ZakoAI_Type52_Charge_801400B0(Zako *e) {
         e->orbitAngle = (u16)e->heading;
         return;
     }
+
     e->velX = (e->dir.vx * ((s32)(s16)e->unkA8 >> 3)) >> 12;
     e->velZ = (e->dir.vz * ((s32)(s16)e->unkA8 >> 3)) >> 12;
     Obj_ApplyVelocity_80055510(e);

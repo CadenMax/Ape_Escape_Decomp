@@ -20,6 +20,7 @@ void Boxing_ResetRecords_801139A4(void) {
         D_80135E78_roster[i] = 0;
         D_80135E50_bestKoTimes[i] = 0x400;
     }
+
     D_80135D5C_bestPunchPower = 2000;
     D_80135D54_bestTrainingHits = 50;
 }

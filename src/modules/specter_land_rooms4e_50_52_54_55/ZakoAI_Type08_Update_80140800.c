@@ -34,11 +34,15 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if (ZakoAI_Type08_CheckHit_80140730(obj) != 0) {
         return;
     }
+
     ZakoAI_Type08_AimAtPlayer_80140694(obj);
+
     switch (obj->state) {
     case 1:
         if (ZakoAI_Type08_PlayerNearHome_801406FC(obj) != 0) {
@@ -59,6 +63,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
     case 3:
         ZakoAI_Type08_MuzzlePos_80140380(obj, &obj->velX, 0xA2);
         ZakoAI_Type08_ChargeEffect_801403E8(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type08_Fire_80140598(obj);
             obj->state = 4;

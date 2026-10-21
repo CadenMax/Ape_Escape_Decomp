@@ -9,6 +9,7 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
     case 0:
     case 3:
         MonkeyBook_DrawFade_80138C44();
+
         if (--D_801391B8_fadeLevel < 0) {
             D_801391B6_fadeState=1;
             D_801391B8_fadeLevel=0;
@@ -16,6 +17,7 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
         break;
     case 2:
         MonkeyBook_DrawFade_80138C44();
+
         if (++D_801391B8_fadeLevel > 30) {
             D_801391B6_fadeState=1;
             D_801391B8_fadeLevel=0;
@@ -25,6 +27,7 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
     case 4:
         Cd_Manage_800125B8();
         MonkeyBook_DrawFade_80138C44();
+
         if (++D_801391B8_fadeLevel > 15) {
             if (D_801391A8_page == 2) D_801391B0_cursor=D_801391B2_nextMonkey;
             D_801391A8_page=2;
@@ -37,5 +40,6 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
         break;
     case 1: break;
     }
+
     return 0;
 }

@@ -34,12 +34,14 @@ s32 MonkeyBook_DrawPanel_80136554(s32 x, s32 y, s32 w, s32 h) {
 
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
+
     for (i = 0; i < 9; i++) {
         *((u8 *)p + 3) = 9;
         p->code = 0x2E;
         p->r0 = 0x40;
         p->g0 = 0x40;
         p->b0 = 0x40;
+
         switch (i) {
         case 0:
             p->x0 = x; p->y0 = y; p->x1 = x + 8; p->y1 = y;
@@ -96,11 +98,13 @@ s32 MonkeyBook_DrawPanel_80136554(s32 x, s32 y, s32 w, s32 h) {
             p->u2 = 0x90; p->v2 = 0xB8; p->u3 = 0x98; p->v3 = 0xB8;
             break;
         }
+
         p->clut = 0x77AB;
         p->tpage = 0x5A;
         addp(ot, p);
         p++;
     }
+
     D_800EC414_gamePrim = p;
     return 0;
 }

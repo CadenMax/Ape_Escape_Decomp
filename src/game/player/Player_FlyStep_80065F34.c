@@ -21,12 +21,15 @@ void Player_FlyStep_80065F34(void) {
     } else {
         temp = 0;
         D_800EC2A0_player.velY += D_800EC0D0_kakeruParams.tobdm << 7;
+
         if ((u16) (D_800E53E0_pad.rightSpin + 7) >= 0xF || D_800E53E0_pad.rightTravel >= 0x321) {
             temp = D_800EC0D0_kakeruParams.toblt << 5;
         }
+
         if (temp < D_800EC2A0_player.velY) {
             D_800EC2A0_player.velY = temp;
         }
+
         Pad_Vibrate_8001418C(1, 0x50, 5);
     }
 }

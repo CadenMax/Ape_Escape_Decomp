@@ -60,21 +60,26 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
+
         if (CardMenu_UpdateFade_8013A64C() < 0) {
             break;
         }
+
         func_8014019C();
         temp = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
+
         if (temp != 0) {
             if (temp == 2) {
                 nextMode = 0;
             } else {
                 nextMode = 0xE;
             }
+
             D_8013AF8E_fadeState = 2;
         }
+
         DrawSync(0);
         VSync(2);
         idx = D_800EC410_game.bufIdx;
@@ -83,6 +88,7 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     D_800EC410_game.gameMode = nextMode;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);

@@ -21,6 +21,7 @@ s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range) {
     s32 ret;
 
     ret = 0;
+
     if (((D_800EC2C4_playerPosX - z->posX) < 0 ? (z->posX - D_800EC2C4_playerPosX)
                                                : (D_800EC2C4_playerPosX - z->posX)) < range &&
         ((D_800EC2C8_playerPosY - z->posY) < 0 ? (z->posY - D_800EC2C8_playerPosY)
@@ -29,5 +30,6 @@ s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range) {
                                                : (D_800EC2CC_playerPosZ - z->posZ)) < range) {
         ret = 1;
     }
+
     return ret;
 }

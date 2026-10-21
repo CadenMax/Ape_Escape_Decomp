@@ -13,6 +13,7 @@ s32 Zako_FallToGround_800564AC(Zako *z) {
         z->posY = y;
         return 0;
     }
+
     z->posY = groundY;
     return 1;
 }

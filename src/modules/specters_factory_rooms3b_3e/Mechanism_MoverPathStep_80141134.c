@@ -72,6 +72,7 @@ s32 Mechanism_MoverPathStep_80141134(EntA *obj) {
         obj->phase = 0;
         next = node->next;
         obj->unk22 = next;
+
         if (((Node *)D_800EC410_game.pathNodes)[next].duration <= 0) {
             obj->baseX = ((Node *)D_800EC410_game.pathNodes)[obj->unk22].x;
             obj->baseY = ((Node *)D_800EC410_game.pathNodes)[obj->unk22].y;
@@ -84,5 +85,6 @@ s32 Mechanism_MoverPathStep_80141134(EntA *obj) {
             obj->baseZ = node->z;
         }
     }
+
     return 0;
 }

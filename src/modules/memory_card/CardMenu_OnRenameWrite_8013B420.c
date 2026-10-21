@@ -16,5 +16,6 @@ s32 CardMenu_OnRenameWrite_8013B420(void) {
     case 5:
     case 9: break;
     }
+
     return 0;
 }

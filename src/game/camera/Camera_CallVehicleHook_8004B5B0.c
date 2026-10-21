@@ -15,5 +15,6 @@ void Camera_CallVehicleHook_8004B5B0(int idx, int arg, Func *tbl) {
     } else if (D_800EC410_game.unk812E == 0x42) {
         tbl = D_8014440C_tvTowerTankCams;
     }
+
     tbl[idx](arg);
 }

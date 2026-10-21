@@ -8,5 +8,6 @@ void Ski_Fatal_8011F598(s32 name) {
     if (name != 0) {
         printf(D_80100334_errFmt, name);
     }
+
     *(s16 *)0x801FFFFF = 0;
 }

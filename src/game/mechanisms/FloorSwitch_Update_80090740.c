@@ -31,5 +31,6 @@ s32 FloorSwitch_Update_80090740(Mechanism *e) {
         }
         break;
     }
+
     return 0;
 }

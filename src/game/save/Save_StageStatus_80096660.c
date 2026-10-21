@@ -9,5 +9,6 @@ u8 Save_StageStatus_80096660(s32 level) {
     if ((u32)(level - 0x18) < 6) {
         return D_800DFD48_specterLandStatus;
     }
+
     return D_800DFD30_stageStatus[level];
 }

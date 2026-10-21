@@ -42,17 +42,21 @@ s32 Collision_ShapeDiagonalWall_800764E8(StructA *wall, s32 *query, s32 *out) {
         || (dist = Collision_DiagonalDistance_80077518(query[1], D_800B2194_collisionPos, wall, (s32 *)0x1F800124), lim < ABS(dist))) {
         return 0;
     }
+
     if (dist == 0) {
         dist = 1;
     }
+
     ax = foot[0] - D_800B2194_collisionPos->x;
     if (ax < 0) {
         ax = D_800B2194_collisionPos->x - foot[0];
     }
+
     az = foot[2] - D_800B2194_collisionPos->z;
     if (az < 0) {
         az = D_800B2194_collisionPos->z - foot[2];
     }
+
     switch (query[1] & 0xF00) {
     case 0:
         if (dist > 0) {
@@ -93,5 +97,6 @@ s32 Collision_ShapeDiagonalWall_800764E8(StructA *wall, s32 *query, s32 *out) {
     default:
         return 1;
     }
+
     return 1;
 }

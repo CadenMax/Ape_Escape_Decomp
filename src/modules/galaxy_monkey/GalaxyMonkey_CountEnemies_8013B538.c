@@ -10,11 +10,14 @@ s32 GalaxyMonkey_CountEnemies_8013B538(void) {
 
     p = D_8013F458_enemies;
     count = 0;
+
     for (i = 0xF; i >= 0; i--) {
         if (p->type != 0) {
             count++;
         }
+
         p++;
     }
+
     return count;
 }

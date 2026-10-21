@@ -40,6 +40,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
+
     prim += 0x10;
     ((Mode *)prim)->len = 1;
     ((Mode *)prim)->code = 0xE1000240;
@@ -49,6 +50,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
+
     prim += 8;
     D_800EC410_game.prim = prim;
     return 0;

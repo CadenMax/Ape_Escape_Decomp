@@ -24,6 +24,7 @@ void Snd_SetChannelVolume_800A10F8(s16 seq, s16 ch, s16 vol) {
     D_800B4EA0_sndChannel->outVol = (vol * *D_800B4EA4_sndCurData) >> 7;
     i = 0;
     state = 1;
+
     for (; i < 0x18; i++) {
         ep = (SndVoice *) (i * sizeof(SndVoice) + base);
         if (ep->active == state && ep->isSE == 0 && ep->bank == sp->bank &&

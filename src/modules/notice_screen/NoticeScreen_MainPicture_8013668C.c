@@ -49,10 +49,12 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
 
     rect = D_80136CE0_clearRect;
     Load_StartList_80011194(D_80136D08_pictureLoadList);
+
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     DrawSync(0);
     Gfx_InitBuffers_8005D00C();
     ResetGraph(1);
@@ -80,14 +82,17 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
+
         if (NoticeScreen_UpdateFade_80136A28() < 0) {
             break;
         }
+
         if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860)) {
             Sound_PlaySE_800878D0(2);
             D_80136CF2_fadeState = 2;
             D_80136CF4_fadeLevel = 0;
         }
+
         NoticeScreen_DrawPicture_8013690C();
         DrawSync(0);
         VSync(2);
@@ -97,6 +102,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     D_800EC410_game.gameMode = 3;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);

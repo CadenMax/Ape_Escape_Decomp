@@ -9,6 +9,7 @@ void Camera_SetAllZonesPersistent_8004BD2C(void) {
 
     p = D_800E6990_cameraCtl.zones;
     i = 0;
+
     if (D_800E6990_cameraCtl.zoneCount != 0) {
         do {
             i += 1;

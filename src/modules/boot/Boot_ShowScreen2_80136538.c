@@ -43,25 +43,30 @@ s32 Boot_ShowScreen2_80136538(void) {
 
     counter = -1;
     flag = 1;
+
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
+
         if (flag != 0) {
             if (Load_Poll_800116C0() < 0) {
                 flag = 0;
             }
         }
+
         if (D_800E3950_cd.listIdx != 6) {
             if (counter < 0) {
                 counter = 0;
             }
         }
+
         if (counter >= 0) {
             counter++;
             if (counter >= 0xD3) {
                 return 0;
             }
         }
+
         Cd_Manage_800125B8();
         DrawSync(0);
         VSync(0);

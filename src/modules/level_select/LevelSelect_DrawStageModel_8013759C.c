@@ -47,11 +47,13 @@ void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, 
     RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
     count = model->header->count;
     colors = model->colors;
+
     for (i = 0; i < count; i++) {
         gte_ldirv(shade, 0, 0);
         gte_ldrgb(&colors[i]);
         gte_cc();
         gte_strgb(&dst[i]);
     }
+
     Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }

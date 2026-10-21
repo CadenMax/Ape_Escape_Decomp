@@ -25,8 +25,10 @@ s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
         target = D_800EC410_game.mechanisms + targetIdx;
         target->unk6 = 0x1000;
     }
+
     if (obj->model >= 0) {
         TrickCastle_CountGrowApply_80143E94(obj, e);
     }
+
     return 0;
 }

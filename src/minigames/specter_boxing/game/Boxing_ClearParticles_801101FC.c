@@ -49,9 +49,11 @@ Part *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 size) {
             break;
         }
     }
+
     if (i >= 8) {
         return 0;
     }
+
     p->px = x << 8;
     p->py = y << 8;
     p->pz = z << 8;

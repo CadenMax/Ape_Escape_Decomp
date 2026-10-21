@@ -22,6 +22,7 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
     if (D_800EC410_game.stage == 0x20) {
         return 0;
     }
+
     for (i = 0; i < D_800EC410_game.mechanismGroupCount; i++) {
         row = &((Row *)D_800EC410_game.mechanismGroups)[i];
         for (j = 0; j < row->count; j++) {
@@ -31,6 +32,7 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
                 if (D_800EC410_game.mechanisms[k].unk8 >= 0x37 && D_800EC410_game.mechanisms[k].unk8 <= 0x3A) {
                     break;
                 }
+
                 // fallthrough
             case 3:
             case 4:
@@ -62,5 +64,6 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
             }
         }
     }
+
     return 0;
 }

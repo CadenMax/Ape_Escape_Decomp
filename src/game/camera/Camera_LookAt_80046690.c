@@ -38,6 +38,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     if (d.vx == 0 && d.vz == 0) {
         d.vz = 0x1000;
     }
+
     VectorNormal(&d, &n);
     x = n.vx;
     z = n.vz;
@@ -63,6 +64,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
     m2->m[0][2] = x;
     m2->m[2][0] = -x;
     m2->m[1][1] = 0x1000;
+
     if (roll != 0) {
         s = rcos(roll);
         c = rsin(roll);
@@ -74,6 +76,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
             rot.m[1][0] = -c;
             rot.m[1][1] = s;
         } while (0);
+
         rot.m[1][2] = 0;
         rot.m[2][0] = 0;
         rot.m[2][1] = 0;
@@ -81,6 +84,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
         memset(rot.t, 0, 12);
         MulMatrix0(&rot, m, m);
     }
+
     ApplyMatrixLV(m, (VECTOR *)m->t, (VECTOR *)m->t);
     CompMatrix(&D_800AF180_aspectMatrix, m, m);
     MulMatrix0(m, m2, &D_800EC090_viewCameraRotMatrix);

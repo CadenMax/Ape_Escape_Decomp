@@ -8,6 +8,7 @@ void GalaxyMonkey_ClearPlayerShots_801394C0(void) {
     s32 i;
 
     p = D_8013FD20_playerShots;
+
     for (i = 0x17; i >= 0; i--) {
         p->active = 0;
         p++;

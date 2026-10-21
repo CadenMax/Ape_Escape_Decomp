@@ -22,6 +22,7 @@ void PlayerAct_TwoStepJump_80066234(void) {
     s16 z;
 
     p = (Scratch *)0x1F800000;
+
     if (D_800E53E0_pad.state.s.left != 0) {
         x = D_800E53E0_pad.leftWorld.vx;
         z = D_800E53E0_pad.leftWorld.vz;
@@ -33,6 +34,7 @@ void PlayerAct_TwoStepJump_80066234(void) {
     } else {
         D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
     }
+
     D_800EC2A0_player.velY = D_800EC0E0_jump3 << 7;
     D_800EC2A0_player.velX = D_800EC2A0_player.prevVelX;
     D_800EC2A0_player.velZ = D_800EC2A0_player.prevVelZ;

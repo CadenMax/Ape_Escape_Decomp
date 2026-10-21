@@ -37,6 +37,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Arg *self) {
         switchObj = &D_800EC410_game.roomObjs[e->roomObj];
         idx = switchObj->model;
         switchObj->flags |= 0x8000;
+
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
@@ -44,6 +45,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Arg *self) {
         self->state = 0;
         D_800AFB04_poweredRideFlag = 0;
     }
+
     self->unk6 = 0;
     return 0;
 }

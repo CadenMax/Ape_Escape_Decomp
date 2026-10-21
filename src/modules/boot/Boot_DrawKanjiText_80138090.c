@@ -24,12 +24,14 @@ void Boot_DrawKanjiText_80138090(u8 *str, GRECT *rr) {
     r = rr;
     len = func_800A37F0(s);
     x0 = r->x;
+
     for (; s < str + len; s++) {
         if (*s == '\n') {
             r->x = x0;
             r->y += r->h + 3;
             continue;
         }
+
         if (*s & 0x80) {
             s32 hi = *s++;
             range = 7;
@@ -37,6 +39,7 @@ void Boot_DrawKanjiText_80138090(u8 *str, GRECT *rr) {
             font.z = 0;
             font.p = Krom2RawAdd(*s | (hi << 8));
         }
+
         DrawSync(0);
         Boot_ExpandGlyph_801381D0(buf, font.p, range, n);
         LoadImage(r, buf);

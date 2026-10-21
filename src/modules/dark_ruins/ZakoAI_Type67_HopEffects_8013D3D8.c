@@ -21,6 +21,7 @@ void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
                 return;
             }
         }
+
         if (frame == 0x15) {
             Zako_SpawnEffect_80057524(z, 5, 0, 0, 0);
         }

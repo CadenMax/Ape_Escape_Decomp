@@ -16,9 +16,11 @@ void TVTower_TankFirstPersonSprite_8013F058(void) {
 
     idx = D_800EC410_game.frame & 0x1F;
     bit = D_800EC410_game.frame & 8;
+
     if (idx >= 0x10) {
         idx = 0x1F - idx;
     }
+
     idx = idx * 8 + 0x60;
     p = D_800EC410_game.prim;
     e = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

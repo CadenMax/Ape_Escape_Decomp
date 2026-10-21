@@ -17,21 +17,26 @@ void Sound_StopAllSE_800A350C(s16 clear) {
     if (Snd_WaitTickIdle_800A1478() != 0) {
         return;
     }
+
     for (i = 0; i < 0x18; i++, p++) {
         if (D_800E08B0_sndVoices[i].isSE != 0) {
             D_800E08B0_sndVoices[i].released = 1;
+
             if (clear != 0) {
                 D_800E1934_spuRegs->voice[i].adsr1 = 0;
                 D_800E1934_spuRegs->voice[i].adsr2 = 0;
                 D_800E08B0_sndVoices[i].active = 0;
             }
+
             if (i < 0x10) {
                 D_800E1934_spuRegs->keyOffLo = 1 << i;
             } else {
                 D_800E1934_spuRegs->keyOffHi = 1 << (i - 0x10);
             }
+
             Snd_SpinDelay_8009D87C(2);
         }
+
         if (p->seActive != 0) {
             p->wait = 0;
             p->seActive = 0;

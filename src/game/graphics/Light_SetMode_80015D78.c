@@ -26,6 +26,7 @@ void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b) {
         break;
     case 1:
         SetBackColor(0, 0, 0);
+
         if ((D_800EC410_game.cameraArea >> 12) == mode) {
             D_800EC0B0_lightColor.m[0][0] = 0xAAA;
             D_800EC0B0_lightColor.m[1][0] = 0xAAA;
@@ -35,6 +36,7 @@ void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b) {
             D_800EC0B0_lightColor.m[1][0] = 0x1000;
             D_800EC0B0_lightColor.m[2][0] = 0x1000;
         }
+
         D_800EC0B0_lightColor.m[0][1] = 0x1000;
         D_800EC0B0_lightColor.m[1][1] = 0x1000;
         D_800EC0B0_lightColor.m[2][1] = 0x1000;

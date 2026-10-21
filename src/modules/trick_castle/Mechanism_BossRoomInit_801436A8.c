@@ -29,15 +29,19 @@ s32 Mechanism_BossRoomInit_801436A8(Arg801436A8 *self) {
         if (ent->state == 4) {
             ent->state = 5;
         }
+
         obj = &D_800EC410_game.roomObjs[ent->roomObj];
         model = obj->model;
         obj->flags |= 0x8000;
+
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
+
         self->state = 5;
         return 0;
     }
+
     raw = self->startState;
     self->timer = 0;
     self->state = raw;
@@ -47,12 +51,15 @@ s32 Mechanism_BossRoomInit_801436A8(Arg801436A8 *self) {
         if (ent->state == 4) {
             ent->state = state;
         }
+
         obj = &D_800EC410_game.roomObjs[ent->roomObj];
         model2 = obj->model;
         obj->flags |= 0x8000;
+
         if (model2 >= 0) {
             D_800B4E24_roomModels[model2].areaMask = 0;
         }
     }
+
     return 0;
 }

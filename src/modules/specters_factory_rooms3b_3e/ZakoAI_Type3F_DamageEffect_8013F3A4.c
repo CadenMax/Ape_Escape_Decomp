@@ -23,6 +23,7 @@ void ZakoAI_Type3F_DamageEffect_8013F3A4(Zako *z) {
             ZakoAI_Type3F_DamageSparks_8013F1C0(z);
             return;
         }
+
         if (life < 0xAU) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 0);
@@ -30,11 +31,13 @@ void ZakoAI_Type3F_DamageEffect_8013F3A4(Zako *z) {
             ZakoAI_Type3F_DamageSparks_8013F1C0(z);
             return;
         }
+
         if (life < 0xFU) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
             ZakoAI_Type3F_DamagePuffs_8013F240(z, 1);
             return;
         }
+
         if (life < 0x14U) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
         }

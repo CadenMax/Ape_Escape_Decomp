@@ -9,8 +9,10 @@ s32 PlayerCond_OnGround_80065344(void) {
     s32 ret;
 
     ret = 0;
+
     if (D_800EC2A0_player.groundY <= D_800EC2A0_player.posY) {
         ret = D_800EC2A0_player.notInPit != 0;
     }
+
     return ret;
 }

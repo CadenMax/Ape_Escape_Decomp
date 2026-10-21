@@ -27,14 +27,18 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
             Zako_Kill_80051EB8(z, 0);
             return;
         }
+
         ZakoAI_Type67_InitSize_8013FA08(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if ((z->flags.w >> 0x14) & 1) {
         ZakoAI_Type67_Split_8013FCE4(z);
         z->flags.w &= 0xFFEFFFFF;
     }
+
     ZakoAI_Type67_UpdateHeight_8013FD80(z);
     state = z->state;
     switch (state) {
@@ -44,7 +48,9 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
         } else {
             Zako_Wander_80055DE0(z, 0xE, 0);
         }
+
         Zako_WalkSnap_80055480(z);
+
         if (Zako_PopHitResult_8005830C(z, 0) == 6) {
             if (z->type == 0x69) {
                 ZakoAI_Type67_Die_8013FD44(z);
@@ -61,6 +67,7 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
     case 3:
         Zako_RunFromPlayer_80056148(z, 0xE);
         Zako_WalkSnap_80055480(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 1;
         }
@@ -76,5 +83,6 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type67_StepEffects_8013FDE0(z);
 }

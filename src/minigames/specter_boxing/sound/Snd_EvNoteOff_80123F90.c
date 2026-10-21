@@ -14,6 +14,7 @@ u8 Snd_EvNoteOff_80123F90(s32 seq) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq & 0xFF;
+
     for (i = 0; (u8)i < 0x18; i++) {
         e = &D_8016E370_sndVoices[(u8)i];
         id = seq & 0xFF;
@@ -30,9 +31,11 @@ u8 Snd_EvNoteOff_80123F90(s32 seq) {
                 e->released = t;
                 e->damperHeld = 0;
             }
+
             Snd_SetKeyOffBit_8012418C(seq, i);
         }
     }
+
     p->pos += 3;
     return seq;
 }

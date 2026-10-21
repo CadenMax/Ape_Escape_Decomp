@@ -57,20 +57,24 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
     if (o->node < 0) {
         return 0;
     }
+
     t = &((Node *)D_800EC410_game.pathNodes)[o->node];
     x = t->x + D_800E7940_rideCar.offX;
     y = t->y + D_800E7940_rideCar.offY;
     z = t->z + D_800E7940_rideCar.offZ;
+
     if (o->model >= 0) {
         D_800B4E24_roomModels[o->model].posX = x;
         D_800B4E24_roomModels[o->model].posY = y;
         D_800B4E24_roomModels[o->model].posZ = z;
+
         if ((*D_800B4E24_roomModels[o->model].model & 0xF) == 3) {
             if (o->rideMode != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;
                 D_800EC2A0_player.posZ = (s16)z;
             }
+
             rot.vx = ((-t->rx / 100) << 12) / 360;
             rot.vy = ((-t->ry / 100) << 12) / 360;
             rot.vz = ((-t->rz / 100) << 12) / 360;
@@ -79,10 +83,12 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             rot.vx = 0;
             rot.vy = 0;
             rot.vz = 0;
+
             if (D_801434CC_crashed == 0) {
                 if (D_800E7940_rideCar.velY != 0) {
                     rot.vz = ((D_800E7940_rideCar.velY * 30 / 128) << 12) / 360;
                 }
+
                 if (D_800E7940_rideCar.pitch != 0) {
                     rot.vx = D_800E7940_rideCar.pitch;
                 }
@@ -92,6 +98,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
                 D_801434D0_crashRoll += 30;
                 D_801434CE_crashPitch += 10;
             }
+
             RotMatrixZYX(&rot, &m1);
             MulMatrix2(m, &m1);
             m2.m[2][2] = 0x1000;
@@ -105,15 +112,18 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
             m2.m[1][1] = 0x1000 - abs(D_800E7958_rideCarPitch * 2);
             MulMatrix(&m1, &m2);
             *m = m1;
+
             if (o->rideMode != 4) {
                 Player_SetRootMatrix_80066E0C(m, 0, -o->sizeY, 0);
             }
         }
     }
+
     o->x = x;
     o->y = y;
     o->z = z;
     o->areaMask = RoomObj_AreaMask_80088ACC(o);
+
     switch (o->rideMode) {
     case 0:
     case 4:
@@ -128,5 +138,6 @@ s32 SpecterLand_RideUpdate_8013FE4C(Obj *o) {
     case 3:
         break;
     }
+
     return 0;
 }

@@ -27,11 +27,13 @@ s32 Sound_FreeLoopSlot_800881F8(s32 slot) {
     if (slot < 0) {
         return 0;
     }
+
     base = D_800BF430_soundLoops;
     p = base + slot;
     if (p->handle >= 0) {
         Snd_StopSE_800A337C(p->handle);
     }
+
     p->id = -1;
     p->handle = -1;
     p->playing = 0;

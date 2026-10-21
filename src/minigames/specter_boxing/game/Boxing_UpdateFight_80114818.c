@@ -55,6 +55,7 @@ void Boxing_UpdateFight_80114818(void) {
         Boxing_UpdateBoxers_80108668();
         Boxing_UpdateParticles_80110394();
         Boxing_UpdateVibration_80113188();
+
         if (D_80135D08_gameFlags & 0x10) {
             Boxing_UpdateTrainingMeter_8010E4B4();
         } else {

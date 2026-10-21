@@ -16,14 +16,17 @@ void EventCam_UpdateSequence_8004D7C0(void) {
                 EventCam_EndSequence_8004D714();
             } else {
                 EventCam_Load_8004D154((s32) (D_800E69F4_camSeqCams + D_800B8D80_eventCam.seqIndex * 32));
+
                 if (D_800B8D80_eventCam.next != 0) {
                     D_800B8D80_eventCam.fade = 0;
                     D_800B8D80_eventCam.next = 0;
                 }
+
                 D_800B8D80_eventCam.seqIndex++;
                 D_800B8D80_eventCam.id = D_800B8D80_eventCam.seqIndex;
             }
         }
+
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & 0x8E0) {
             EventCam_EndSequence_8004D714();
         }

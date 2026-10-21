@@ -12,5 +12,6 @@ s32 Collision_DiagonalOrient_800777AC(s32 flags) {
     case 0xC00:
         return 3;
     }
+
     return 0;
 }

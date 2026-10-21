@@ -22,6 +22,7 @@ void FinalGet_ChargeLinesSpawn_8013EEC0(FinalGetBoss *src, s32 big) {
         p->effect = (RND() >> 8) & 1;
         p->delay = (RND() >> 8) & 0xF;
         k = -0x24E;
+
         if (big != 0) {
             p->x = src->posX + (((RND() >> 8) - 0x80) << 4);
             t = ((RND() >> 4) & 0xFF0) - 0xA4E;

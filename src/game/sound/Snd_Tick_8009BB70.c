@@ -43,16 +43,20 @@ void Snd_Tick_8009BB70(void) {
     c = &D_800F7680_sndCtl;
     Snd_TickLock_800A1458(1);
     Snd_FreeVoices_800A056C();
+
     for (c->curSeq = 0; c->curSeq < 0x18; c->curSeq++, p++) {
         if (p->playing == 1 || p->sePlaying == 1) {
             Snd_SelectSlot_8009D8A8(c->curSeq);
+
             while (p->wait == 0) {
                 Snd_ReadEvent_800A049C(c->curSeq);
+
                 if (Snd_LookupProgram_8009D950(c->curSeq) == 0) {
                     p->pos += 3;
                     c->eventOk = 0;
                 } else {
                     c->eventOk = 1;
+
                     switch (p->status & 0xF0) {
                     case 0xF0:
                         switch (p->data1) {
@@ -125,8 +129,10 @@ void Snd_Tick_8009BB70(void) {
                         break;
                     }
                 }
+
                 Snd_ReadDeltaTime_800A029C(c->curSeq);
             }
+
         out:
             if (c->eventOk != 0) {
                 c->keyOnLo |= p->keyOnLo;
@@ -139,14 +145,17 @@ void Snd_Tick_8009BB70(void) {
                 p->keyOffLo = 0;
                 c->eventOk = 0;
             }
+
             if ((p->tempo != 0 || p->sePlaying == 1) && p->wait != 0) {
                 p->wait--;
             }
+
             if (p->loopJump != 0) {
                 p->status = p->loopStatus;
                 p->runStatus = p->loopStatus;
                 p->pos = p->loopPos;
                 p->loopJump = 0;
+
                 if (p->seLoop != 0) {
                     p->sePlaying = 1;
                     p->seLoop = 0;
@@ -156,21 +165,26 @@ void Snd_Tick_8009BB70(void) {
                 }
             }
         }
+
         Snd_StepFades_800A0C44(c->curSeq);
     }
+
     D_800E1934_spuRegs->noiseOnLo = c->noiseOnLo;
     D_800E1934_spuRegs->noiseOnHi = c->noiseOnHi;
     D_800E1934_spuRegs->reverbOnLo = c->reverbOnLo;
     D_800E1934_spuRegs->reverbOnHi = c->reverbOnHi;
+
     if (c->keyOffLo + c->keyOffHi != 0) {
         D_800E1934_spuRegs->keyOffLo = c->keyOffLo;
         D_800E1934_spuRegs->keyOffHi = c->keyOffHi;
         Snd_SpinDelay_8009D87C(2);
     }
+
     if (c->keyOnLo + c->keyOnHi != 0) {
         D_800E1934_spuRegs->keyOnLo = c->keyOnLo;
         D_800E1934_spuRegs->keyOnHi = c->keyOnHi;
     }
+
     c->keyOnHi = 0;
     c->keyOnLo = 0;
     c->keyOffHi = 0;

@@ -121,13 +121,16 @@ s32 NewGadget_Update_80136954(void) {
             Sound_StopSEResetVolume_80086248();
             D_80138BCC_loading = 0;
         }
+
         D_80138BCE_waitTimer += 2;
         if (D_80138BCE_waitTimer < 0x79) {
             return 0;
         }
+
         if (D_80138BCC_loading != 0) {
             return 0;
         }
+
         D_80138BCE_waitTimer = 0;
         Room_SetAreaBoxes_800433A0(0);
         base = (Table *)0x80154000;
@@ -136,6 +139,7 @@ s32 NewGadget_Update_80136954(void) {
         D_800EC410_game.modelPlacements = ((u8 *)base + base->ent[5].off * 4 + 4);
         D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[5].off * 4);
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
             D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;
             D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
@@ -147,6 +151,7 @@ s32 NewGadget_Update_80136954(void) {
             *o->model &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
+
         for (i = 0; i < 2; i++) {
             t = &D_80138D40_models[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
@@ -158,12 +163,15 @@ s32 NewGadget_Update_80136954(void) {
             t->loopAnim = 0;
             t->flags = 0;
         }
+
         NewGadget_SetCounterLimits_801383B4();
+
         if (D_80138CE0_scriptCtl.unk48 == 7) {
             D_80138CE0_scriptCtl.pc = (u16 *)D_80138AA4_scriptGadget7;
         } else {
             D_80138CE0_scriptCtl.pc = (u16 *)D_80138A14_script;
         }
+
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_scriptCtl.eye, &D_80138CE0_scriptCtl.target);
         RoomModels_Draw_80016F54();
@@ -180,19 +188,23 @@ s32 NewGadget_Update_80136954(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
+
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
             x = D_80138CE0_scriptCtl.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
+
             y = 2;
         } else {
             y = (D_80138CE0_scriptCtl.wipeStep - 5) * 30;
             x = 0xC0;
+
             if (y > 0x80) {
                 y = 0x80;
             }
         }
+
         p->len = 9;
         p->code = 0x2D;
         p->x0 = 0xC0;
@@ -236,9 +248,11 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
+
         if (++D_80138CE0_scriptCtl.wipeStep >= 0xB) {
             D_80138CE0_scriptCtl.wipePhase = 2;
         }
+
         return 0;
         }
     case 2:
@@ -247,12 +261,14 @@ s32 NewGadget_Update_80136954(void) {
         RoomModels_Draw_80016F54();
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         NewGadget_DrawScanlines_8013848C();
+
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_801389F0_state = 3;
             D_80138CE0_scriptCtl.wipePhase = 0;
             D_80138CE0_scriptCtl.wipeStep = 10;
         }
+
         return 0;
     case 3:
         {
@@ -261,11 +277,13 @@ s32 NewGadget_Update_80136954(void) {
         s32 x, y;
         buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = (PolyFT4 *)D_800EC410_game.prim;
+
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
             x = D_80138CE0_scriptCtl.wipeStep * 3 * 64 / 5;
             if (x > 0xC0) {
                 x = 0xC0;
             }
+
             y = 2;
         } else {
             x = 0xC0;
@@ -274,6 +292,7 @@ s32 NewGadget_Update_80136954(void) {
                 y = 0x80;
             }
         }
+
         p->len = 9;
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
@@ -353,11 +372,13 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
+
         if (--D_80138CE0_scriptCtl.wipeStep < 0) {
             D_80138CE0_scriptCtl.wipePhase = 2;
         }
         break;
         }
     }
+
     return 0;
 }

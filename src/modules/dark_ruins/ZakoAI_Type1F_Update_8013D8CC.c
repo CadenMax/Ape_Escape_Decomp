@@ -39,24 +39,32 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->flags.w |= 0x200000;
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
+
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);
             Zako_FacePathPoint_8005868C(obj, 1);
         }
+
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if (obj->kbMode != 0) {
         return;
     }
+
     if ((obj->flags.w >> 20) & 1) {
         obj->flags.w &= ~0x100000;
+
         if (obj->life == 0) {
             ZakoAI_Type1F_Die_8013D868(obj);
             return;
         }
     }
+
     ZakoAI_Type1F_HitSE_8013D834(obj);
+
     switch (obj->state) {
     case 1:
         if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->searchRadius) == 0) {
@@ -73,6 +81,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         } else {
             ZakoAI_Type1F_Move_8013D738(obj);
         }
+
         if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
             obj->state = 3;
             obj->anim = 2;
@@ -84,6 +93,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         break;
     case 3:
         ZakoAI_Type1F_RandomSE_8013D6EC(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             ZakoAI_Type1F_StartReturn_8013D6CC(obj);
         }
@@ -98,6 +108,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
             Obj_Countdown_800558AC(obj, 0x3C);
             obj->flags.w &= ~0x1000;
         }
+
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->anim == 0) {
             obj->state = 1;
         }

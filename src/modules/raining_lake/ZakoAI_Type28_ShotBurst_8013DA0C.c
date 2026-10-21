@@ -18,11 +18,14 @@ void ZakoAI_Type28_ShotBurst_8013DA0C(Unk8013DA0C *shot) {
     pos[2] = shot->z;
     do {
         Effect_Spawn_80069918(0xA, pos);
+
         if (i & 1) {
             Effect_Spawn_80069918(0x16, pos);
         }
+
         i += 1;
     } while (i < 0x10);
+
     Effect_Spawn_80069918(5, pos);
     Effect_Spawn_80069918(0x108, pos);
 }

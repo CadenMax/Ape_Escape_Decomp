@@ -14,10 +14,12 @@ void TrickCastle_RemoveCutsceneActors_8013D000(s32 arg0) {
     if (slot != -1) {
         Zako_Kill_80051EB8(&D_800E6A20_zako[slot], 0);
     }
+
     slot = Zako_FindSlotByType_800569E4(0x65, 1);
     if (slot != -1) {
         Zako_Kill_80051EB8(&D_800E6A20_zako[slot], 0);
     }
+
     slot = Zako_FindSlotByType_800569E4(0x51, 1);
     if (slot != -1) {
         Zako_Kill_80051EB8(&D_800E6A20_zako[slot], 0);

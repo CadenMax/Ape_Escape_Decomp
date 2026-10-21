@@ -10,6 +10,7 @@ typedef struct {
         u32 w;
         struct { s16 x, y; } d;
     } sxy;
+
     union {
         u32 w;
         struct { s16 z, pad; } f;
@@ -105,18 +106,22 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         x1 = x0;
         x0 = s->sxy[1].vx;
     }
+
     x2 = s->sxy[2].vx;
     x3 = *(s32 *)&s->sxy[2].vy >> 16;
     if (x3 < x2) {
         x3 = x2;
         x2 = s->sxy[3].vx;
     }
+
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
     do { // loop note doubles these refs: x0 outranks x1 in global-alloc
+
         if (x0 < mn) mn = x0;
     } while (0);
+
     if (mx < 0 || mn > 0x180) return prim;
     x0 = s->sxy[0].vy;
     x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
@@ -124,18 +129,21 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         x1 = x0;
         x0 = s->sxy[1].vy;
     }
+
     x2 = s->sxy[2].vy;
     x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
     if (x3 < x2) {
         x3 = x2;
         x2 = s->sxy[3].vy;
     }
+
     mx = x3;
     if (mx < x1) mx = x1;
     mn = x2;
     if (x0 < mn) mn = x0;
     if (mx < 0 || mn > 0x100) return prim;
     gte_stopz(&s->opz);
+
     if (depth == 0) {
         t = (p->v[0].zz.f.z >> 4) + (p->v[1].zz.f.z >> 4) + (p->v[2].zz.f.z >> 4) + (p->v[3].zz.f.z >> 4);
         if (t >= 0) {
@@ -147,6 +155,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         } else {
             x3 = 0;
         }
+
         t = x3;
         o = ot;
         if (!(s->emitFlags & 1)) o = ot + t;
@@ -181,17 +190,21 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     p[1].tpage = p->tpage;
     a = p->v[0].zz.f.z;
     b = p->v[1].zz.f.z;
+
     if (a < 0xA4) a = 0xA4;
+
     if (b < 0xA4) b = 0xA4;
     {
         s32 X, Y;
         X = p->v[0].sxy.d.x * a + p->v[1].sxy.d.x * b;
         Y = p->v[0].sxy.d.y * a + p->v[1].sxy.d.y * b;
         if (p->v[1].sxy.d.x < p->v[0].sxy.d.x) Y += a + b;
+
         if (p->v[0].sxy.d.y < p->v[1].sxy.d.y) X += a + b;
         p[1].v[1].sxy.d.x = X / (a + b);
         p[1].v[1].sxy.d.y = Y / (a + b);
     }
+
     p[1].v[1].zz.f.z = (a + b) / 2;
     p[1].uv1.u = (p->uv0.u + p->uv1.u) >> 1;
     p[1].uv1.v = (p->uv0.v + p->uv1.v) >> 1;
@@ -202,10 +215,12 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         X = p->v[0].sxy.d.x * a + p->v[2].sxy.d.x * b;
         Y = p->v[0].sxy.d.y * a + p->v[2].sxy.d.y * b;
         if (p->v[0].sxy.d.x < p->v[2].sxy.d.x) Y += a + b;
+
         if (p->v[2].sxy.d.y < p->v[0].sxy.d.y) X += a + b;
         p[1].v[2].sxy.d.x = X / (a + b);
         p[1].v[2].sxy.d.y = Y / (a + b);
     }
+
     p[1].v[2].zz.f.z = (a + b) / 2;
     p[1].uv2.u = (p->uv0.u + p->uv2.u) >> 1;
     p[1].uv2.v = (p->uv0.v + p->uv2.v) >> 1;
@@ -235,17 +250,21 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     p[1].v[2].zw = p[1].v[3].zw;
     p[1].uv2.u = p[1].uv3.u;
     p[1].uv2.v = p[1].uv3.v;
+
     if (a < 0xA4) a = 0xA4;
+
     if (b < 0xA4) b = 0xA4;
     {
         s32 X, Y;
         X = p->v[1].sxy.d.x * a + p->v[3].sxy.d.x * b;
         Y = p->v[1].sxy.d.y * a + p->v[3].sxy.d.y * b;
         if (p->v[3].sxy.d.x < p->v[1].sxy.d.x) Y += a + b;
+
         if (p->v[1].sxy.d.y < p->v[3].sxy.d.y) X += a + b;
         p[1].v[3].sxy.d.x = X / (a + b);
         p[1].v[3].sxy.d.y = Y / (a + b);
     }
+
     p[1].v[3].zz.f.z = (a + b) / 2;
     p[1].uv3.u = (p->uv1.u + p->uv3.u) >> 1;
     p[1].uv3.v = (p->uv1.v + p->uv3.v) >> 1;
@@ -263,17 +282,21 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     p[1].v[1].zw = p[1].v[3].zw;
     p[1].uv1.u = p[1].uv3.u;
     p[1].uv1.v = p[1].uv3.v;
+
     if (a < 0xA4) a = 0xA4;
+
     if (b < 0xA4) b = 0xA4;
     {
         s32 X, Y;
         X = p->v[2].sxy.d.x * a + p->v[3].sxy.d.x * b;
         Y = p->v[2].sxy.d.y * a + p->v[3].sxy.d.y * b;
         if (p->v[2].sxy.d.x < p->v[3].sxy.d.x) Y += a + b;
+
         if (p->v[3].sxy.d.y < p->v[2].sxy.d.y) X += a + b;
         p[1].v[2].sxy.d.x = X / (a + b);
         p[1].v[2].sxy.d.y = Y / (a + b);
     }
+
     p[1].v[2].zz.f.z = (a + b) / 2;
     p[1].uv2.u = (p->uv2.u + p->uv3.u) >> 1;
     p[1].uv2.v = (p->uv2.v + p->uv3.v) >> 1;
@@ -298,6 +321,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
     p[1].v[2].zw = p->v[2].zw;
     p[1].uv2.u = p->uv2.u;
     p[1].uv2.v = p->uv2.v;
+
     if (a < 0xA4) a = 0xA4;
     b = p->v[2].zz.f.z;
     if (b < 0xA4) b = 0xA4;
@@ -306,14 +330,17 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, Quad *p, s32 depth) {
         X = p->v[0].sxy.d.x * a + p->v[2].sxy.d.x * b;
         Y = p->v[0].sxy.d.y * a + p->v[2].sxy.d.y * b;
         if (p->v[0].sxy.d.x < p->v[2].sxy.d.x) Y += a + b;
+
         if (p->v[2].sxy.d.y < p->v[0].sxy.d.y) X += a + b;
         p[1].v[0].sxy.d.x = X / (a + b);
         p[1].v[0].sxy.d.y = Y / (a + b);
     }
+
     p[1].v[0].zz.f.z = (a + b) / 2;
     p[1].uv0.u = (p->uv0.u + p->uv2.u) >> 1;
     p[1].uv0.v = (p->uv0.v + p->uv2.v) >> 1;
     prim = Model_SubdivFT4_8001E848(ot, prim, p + 1, depth - 1);
     }
+
     return prim;
 }

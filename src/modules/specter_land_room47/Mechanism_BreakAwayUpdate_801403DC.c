@@ -22,10 +22,13 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     if (D_800EC410_game.mechanisms->state == 5) {
         return 0;
     }
+
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
+
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     switch (e->state) {
     case 0:
         break;
@@ -34,6 +37,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
         Camera_Shake_80048A20(0);
         Pad_Vibrate_8001418C(0, 1, 3);
         obj->flags |= 0x8000;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
             Effect_Break_8006AAC0(obj, obj->model, 1);
@@ -43,13 +47,16 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
         if (Vec_Length_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
                 obj->flags &= 0x7FFF;
+
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
                 }
+
                 e->state = 3;
             }
         }
         break;
     }
+
     return 0;
 }

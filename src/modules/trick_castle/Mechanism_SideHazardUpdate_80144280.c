@@ -32,6 +32,7 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
             if (ABS((D_800EC2A0_player.posY - D_800EC2A0_player.height / 2) - (obj->y - obj->sizeY / 2)) <= obj->sizeY / 2 + D_800EC2A0_player.height / 2) {
                 rot.vy = 0;
                 rot.vz = 0;
+
                 if (D_800EC2A0_player.posX < obj->x) {
                     rot.vx = -0x1000;
                     pos.vx = D_800EC2A0_player.posX + 0x40;
@@ -39,6 +40,7 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
                     rot.vx = 0x1000;
                     pos.vx = D_800EC2A0_player.posX - 0x40;
                 }
+
                 pos.vy = D_800EC2A0_player.posY;
                 pos.vz = D_800EC2A0_player.posZ;
                 shape = Collision_AllocShape_80072280();
@@ -55,5 +57,6 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
             }
         }
     }
+
     return 0;
 }

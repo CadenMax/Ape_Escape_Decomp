@@ -31,12 +31,14 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
   s32 i;
   s32 k;
   u8 c;
+
   for (i = 3, s = D_801452E0_beams; i >= 0; i--, s++)
   {
     if (s->state == 0)
     {
       continue;
     }
+
     switch (s->state)
     {
       case 1:
@@ -50,6 +52,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
       {
         break;
       }
+
         s->vel.vx = s->tail.vx - s->from->vx;
         s->vel.vy = s->tail.vy - s->from->vy;
         s->vel.vz = s->tail.vz - s->from->vz;
@@ -60,14 +63,17 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
         s->state = 2;
         s->flight = 0;
         s->width = 0x16;
+
         if (s->kind == 0)
       {
         D_80144BE8_bossCtl.recoil = (D_80144BE8_bossCtl.recoilVel = -0x20);
         D_80144BE8_bossCtl.recoilAxis = 0;
       }
+
         Effect_Spawn_80069918(0x114 - s->kind, &s->tail);
         Effect_SpawnRings_800702E4(&s->tail, D_80143F6C_beamRings[s->kind], 1, 0, &s->vel);
         Camera_Shake_80048A20(0);
+
         if (s->kind == 0)
       {
         D_80144BE8_bossCtl.flashKind = 0;
@@ -84,6 +90,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
 
       case 2:
         s->flight++;
+
         if (s->kind == 0)
       {
         if (D_80144BE8_bossCtl.phase == 1)
@@ -92,34 +99,41 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
           {
             s->width += 8;
           }
+
           Effect_Spawn_80069918(0x2F, &s->pos);
           Effect_DrawTexturedSphere_8006E614(&s->pos, (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 0x7F) + 0x50, 3, 0x606060);
         }
         else
+
           if (s->width < 0x2C)
         {
           s->width += 4;
         }
       }
       else
+
         if (s->width < 0x22)
       {
         s->width += 3;
       }
+
         s->pos.vx += s->vel.vx;
         s->pos.vy += s->vel.vy;
         s->pos.vz += s->vel.vz;
         Effect_SpawnFrom_8006974C(s->kind + 0xC8, &s->pos, D_80143F00_effectScripts, 0);
+
         if (((s->pos.vy >= (-0x3000)) || (s->flight >= 0x20)) || ((s->shape != 0) && ((((HitShape *)s->shape)->contact >> 28) == 6)))
       {
         if ((((s->pos.vy - (-0x3020)) < 0) ? (-(s->pos.vy - (-0x3020))) : (s->pos.vy - (-0x3020))) < 0x100)
         {
           s->pos.vy = -0x3020;
         }
+
         s->state = 3;
         s->timer = s->flight;
         Effect_Spawn_80069918(0x114 - s->kind, &s->pos);
         Effect_SpawnRings_800702E4(&s->pos, D_80143F6C_beamRings[s->kind], 1, 0, 0);
+
         if (s->kind == 1)
         {
           if ((((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 3) < 3)
@@ -127,12 +141,14 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
             D_80144BE8_bossCtl.itemDropped = 1;
             SpecterLand_Room56Boss_DropItem_8013DA54(&s->pos);
           }
+
           if (((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 8) & 1)
           {
             D_80144BE8_bossCtl.itemDropped = 1;
             SpecterLand_Room56Boss_DropItem_8013DA54(&s->pos);
           }
         }
+
         if ((D_80144BE8_bossCtl.phase == 1) && (s->kind == 0))
         {
           SpecterLand_Room56Boss_BreakFloorAt_80142528(&s->pos);
@@ -153,6 +169,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
       {
         s->width = 8;
       }
+
         if ((--s->timer) == 0)
       {
         s->state = 0;

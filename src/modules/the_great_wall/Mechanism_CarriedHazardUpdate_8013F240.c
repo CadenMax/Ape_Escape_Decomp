@@ -44,16 +44,20 @@ s32 Mechanism_CarriedHazardUpdate_8013F240(MyActor *self, s32 arg1) {
     obj->x += carrier->x - self->carrierStartX;
     obj->y += carrier->y - self->carrierStartY;
     obj->z += carrier->z - self->carrierStartZ;
+
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].posX += carrier->x - self->carrierStartX;
         D_800B4E24_roomModels[obj->model].posY += carrier->y - self->carrierStartY;
         D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->carrierStartZ;
     }
+
     Sound_SetSEPosVolume_80087C0C(0xB2, self->loopSE, 0x1000, obj);
     kind = 3;
+
     if (obj->z < D_800EC2CC_playerPosZ) {
         kind = 2;
     }
+
     box.x = obj->x;
     box.y = obj->y + obj->sizeY;
     box.z = obj->z;

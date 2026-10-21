@@ -26,12 +26,16 @@ void ZakoAI_Type48_Update_80140E94(Zako *z) {
         z->animFrame = *z->animTable;
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->state == 1) {
         Zako_FollowPath_800585F0(z, Zako_AnimPhaseWave_80056030(z, 0x12, 2, 0), 0, 0);
+
         if (z->turnLeft == 0) {
             Obj_ApplyVelocity_80055510(z);
         }
     }
+
     ZakoAI_Type48_CheckHit_80140DAC(z);
 }

@@ -25,11 +25,13 @@ s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound) {
     if (idx < 0) {
         return -1;
     }
+
     slot = Sound_AllocLoopSlot_800882A8();
     if (slot == 0) {
         printf(D_800A635C_strSndLoopGetErrorAdd, sound);
         return -1;
     }
+
     slot->id = sound;
     slot->handle = idx;
     slot->playing = 1;

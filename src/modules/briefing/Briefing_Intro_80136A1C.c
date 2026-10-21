@@ -70,6 +70,7 @@ s32 Briefing_Intro_80136A1C(void) {
     D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2B0_introScriptDefault;
     D_8013B9D8_scriptCtl.unk48 = 0;
     n = 0;
+
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
     case 2:
         n = 2;
@@ -97,6 +98,7 @@ s32 Briefing_Intro_80136A1C(void) {
         D_8013B9D8_scriptCtl.unk48 = 1;
         break;
     }
+
     D_8013AF04_introLoadList.file1 += n;
     D_8013AF04_introLoadList.file2 += n;
     Load_StartList_80011194(&D_8013AF04_introLoadList);
@@ -112,16 +114,20 @@ s32 Briefing_Intro_80136A1C(void) {
     D_800EC410_game.db[0].draw.g0 = 0;
     D_800EC410_game.db[1].draw.b0 = 8;
     D_800EC410_game.db[0].draw.b0 = 8;
+
     while (1) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
+
         if (Briefing_IntroUpdate_80137198() < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(2);
         D_800EC410_game.frame++;
+
         if (D_8013AEE0_state == 1 || D_8013AEE0_state == 3) {
             k = D_8013B9D8_scriptCtl.wipePhase;
             if (k == 0) {
@@ -146,9 +152,11 @@ s32 Briefing_Intro_80136A1C(void) {
             PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
             PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         }
+
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
+
     func_800965BC(D_800EC410_game.room);
     return 0;
 }

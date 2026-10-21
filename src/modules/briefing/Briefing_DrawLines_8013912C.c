@@ -23,10 +23,12 @@ void Briefing_DrawLines_8013912C(TriEntry *lines, s32 n) {
         D_8013B9D8_scriptCtl.x = lines[0].x;
         D_8013B9D8_scriptCtl.y = lines[0].y;
         Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[0].message));
+
         if ((n >= 2) && (lines[1].message >= 0)) {
             D_8013B9D8_scriptCtl.x = lines[1].x;
             D_8013B9D8_scriptCtl.y = lines[1].y;
             Briefing_DrawText_80139660(Briefing_NthString_801361D8(&D_8013B4CC_messages, lines[1].message));
+
             if ((n >= 3) && (lines[2].message >= 0)) {
                 D_8013B9D8_scriptCtl.x = lines[2].x;
                 D_8013B9D8_scriptCtl.y = lines[2].y;

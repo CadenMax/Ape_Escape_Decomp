@@ -22,12 +22,15 @@ void Banana_DancerAnimate_801042A8(Obj *obj) {
     u8 buf[4];
     s32 i;
     func_80107810(buf, 0, 4);
+
     for (i = 0; i < 6; i++) {
         obj->off[i].a = 0;
         obj->off[i].b = 0;
     }
+
     Banana_DancerArmUpdate_801046C4(obj, 0);
     Banana_DancerArmUpdate_801046C4(obj, 1);
+
     switch (obj->move) {
     case 1:
         Banana_DancerLiftFoot_8010415C(obj, 0, buf);

@@ -36,6 +36,7 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
             Zako_PlayHitEffect_80052884(z);
             return;
         }
+
         Obj_PlaySE_80055424(z, 0x67);
         Zako_SpawnDeflectSparks_8005746C(z, (s16) (shape->x - z->posX), (s16) (z->posY - shape->y), (s16) (shape->z - z->posZ));
     }

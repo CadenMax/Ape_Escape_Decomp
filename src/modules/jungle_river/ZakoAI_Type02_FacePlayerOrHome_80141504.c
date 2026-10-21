@@ -10,5 +10,6 @@ void ZakoAI_Type02_FacePlayerOrHome_80141504(Zako *z) {
         Zako_TurnToPlayer_8005698C(z);
         return;
     }
+
     Obj_TurnToward_8005687C(z, (s16) ((u16) z->homeX - z->posX), (s16) ((u16) z->homeZ - z->posZ), 0, (s32) z->turnSpeed);
 }

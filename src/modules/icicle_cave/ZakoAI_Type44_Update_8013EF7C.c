@@ -21,26 +21,34 @@ void ZakoAI_Type44_Update_8013EF7C(Zako *z) {
         z->shadowSize = 0;
         z->anim = 0;
         z->animFrame = ((Anim *)z->animTable)[0].start;
+
         if (z->pathLen != 0) {
             Zako_FacePathPoint_8005868C(z, 1);
         }
+
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (z->monkeySignal == 1) {
         Zako_SetStateAnim_80056E70(z, 2, 1);
         z->countdown = 0x32;
     }
+
     if (z->countdown != 0) {
         z->countdown--;
         if (z->countdown == 0) {
             Zako_SetStateAnim_80056E70(z, 2, 3);
         }
     }
+
     state = z->state;
     z->monkeySignal = 0;
+
     if ((state == 2) && (z->animFrame >= ((Anim *)z->animTable)[z->anim].end)) {
         z->state = 1;
+
         if (z->anim == 3) {
             z->anim = 0;
             z->animFrame = ((Anim *)z->animTable)[0].start;

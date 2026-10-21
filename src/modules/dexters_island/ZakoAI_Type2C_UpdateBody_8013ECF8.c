@@ -46,7 +46,9 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
             Zako_AddHitSphere_8005815C(z, 0xC8, pos->x, pos->y, pos->z, 1, 0x203);
         }
     }
+
     DextersIsland_DrawShadow_8013EC9C(out, 0xB4);
+
     if (D_800E78A5_zakoAreaDisp >= 2) {
         center.x = out->x;
         center.y = out->y;

@@ -30,11 +30,13 @@ void Player_CheckTransitions_80064A38(Entry *list) {
         e = (Entry *)(i * 4 + (s32)list);
         if (cur < e->id)
             return;
+
         if (e->id != cur) {
     next:
             i++;
             continue;
         }
+
         if (e->cond > 0) {
             if (D_800B0378_playerConditions[e->cond]() == 0)
                 goto next;
@@ -42,11 +44,14 @@ void Player_CheckTransitions_80064A38(Entry *list) {
             if (D_800B0378_playerConditions[-e->cond]() != 0)
                 goto next;
         }
+
         Player_SetState_80064268(e->arg);
+
         if (e->action != 0) {
             // do/while(0): raises the action table's loop weight so it gets s4 and list s5; needed for the byte match
             do { D_800B048C_playerActions[e->action](); } while (0);
         }
+
         return;
     }
 }

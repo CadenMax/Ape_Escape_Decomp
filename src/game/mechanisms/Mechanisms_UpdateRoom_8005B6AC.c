@@ -26,6 +26,7 @@ s32 Mechanisms_UpdateRoom_8005B6AC(void) {
     if (tbl == 0)
         return 0;
     D_800EC410_game.floorIgnoreObj = -1;
+
     for (i = 0; tbl[i].fn != 0; i++) {
         if (tbl[i].grp == 0) {
             tbl[i].fn(0);
@@ -35,5 +36,6 @@ s32 Mechanisms_UpdateRoom_8005B6AC(void) {
                 tbl[i].fn(&D_800EC410_game.mechanisms[grp->first + j]);
         }
     }
+
     return 0;
 }

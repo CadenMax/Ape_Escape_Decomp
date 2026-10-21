@@ -14,6 +14,7 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
+
     if (e->unkA == 0) {
         e->state = 0;
         e->unk6 = 0;
@@ -22,6 +23,7 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
         if (idx >= 0) {
             *D_800B4E24_roomModels[idx].model |= 0x2000;
         }
+
         e->unkE = obj->sizeX * 2;
         e->unk10 = obj->sizeZ + 0x200;
     } else {
@@ -30,7 +32,9 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
+
         obj->flags |= 0x8000;
     }
+
     return 0;
 }

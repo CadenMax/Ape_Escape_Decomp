@@ -15,6 +15,7 @@ void ZakoAI_Type57_Burst_8013F65C(Zako *z) {
     Obj_PlaySE_80055424(z, 0x4D);
     D_800E7860_zakoGen.live = D_800E7860_zakoGen.live - 1;
     Zako_Kill_80051EB8(z, 0);
+
     if (z->loopSE != -1) {
         Sound_FreeLoopSlot_800881F8(z->loopSE);
     }

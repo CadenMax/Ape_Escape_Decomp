@@ -26,6 +26,7 @@ s32 CdReadSync_80110E90(s32 mode, s32 result) {
             r = D_80117A2C_cdReadState.remain;
         }
     } while (mode == 0 && r > 0);
+
     CdReady_8010DF94(1, result);
     return r;
 }

@@ -47,10 +47,12 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
 
     DebugText_SetPosThunk_8008CD40(0x82, 0x46);
     DebugText_PrintfForced_8008CCDC(D_800A654C_strMiniGameTitle);
+
     for (i = 0; i < 2; i++) {
         DebugText_SetPosThunk_8008CD40(0xA0, 0x6C + i * 15);
         DebugText_PrintfForced_8008CCDC(D_800A655C_strFmtS, D_800B36E0_debugMinigameRows[i]);
     }
+
     ((PolyG4 *)D_800EC410_game.prim)->len = 8;
     ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
     ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
@@ -80,6 +82,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     b0 = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);
+
         if (D_800B3690_debugMinigameCursor < 2) {
             return D_800B3690_debugMinigameCursor;
         }
@@ -88,18 +91,22 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         return 999;
     } else if (b0 & 0x1000) {
         Sound_PlaySE_800878D0(0);
+
         if (--D_800B3690_debugMinigameCursor < 0) {
             D_800B3690_debugMinigameCursor = 1;
         }
     } else if (b0 & 0x4000) {
         Sound_PlaySE_800878D0(0);
+
         if (++D_800B3690_debugMinigameCursor >= 2) {
             D_800B3690_debugMinigameCursor = 0;
         }
     }
+
     if (D_800B3690_debugMinigameCursor == 3) {
         for (i = 0; D_800B3694_debugSceneNames[i] != 0; i++) {
         }
+
         i--;
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
         if (btn & 0x8000) {
@@ -107,16 +114,20 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         } else if (btn & 0x2000) {
             D_800B36D8_debugSceneIdx++;
         }
+
         if (D_800B36D8_debugSceneIdx < 0) {
             D_800B36D8_debugSceneIdx = 0;
         } else if (i < D_800B36D8_debugSceneIdx) {
             D_800B36D8_debugSceneIdx = i;
         }
+
         D_800B36EC_debugSceneRow = D_800B3694_debugSceneNames[D_800B36D8_debugSceneIdx];
     }
+
     if (D_800B3690_debugMinigameCursor == 4) {
         for (i = 0; D_800B36C0_debugDemoNames[i] != 0; i++) {
         }
+
         i--;
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
         if (btn & 0x8000) {
@@ -124,12 +135,15 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         } else if (btn & 0x2000) {
             D_800B36DC_debugDemoIdx++;
         }
+
         if (D_800B36DC_debugDemoIdx < 0) {
             D_800B36DC_debugDemoIdx = 0;
         } else if (i < D_800B36DC_debugDemoIdx) {
             D_800B36DC_debugDemoIdx = i;
         }
+
         D_800B36F0_debugDemoRow = D_800B36C0_debugDemoNames[D_800B36DC_debugDemoIdx];
     }
+
     return -1;
 }

@@ -49,6 +49,7 @@ void Items_DrawEnvModel_800847A8(s32 model, Unk800847A8 *item) {
     } else {
         verts = D_800E7DC0_projVerts;
     }
+
     Model_ProjectRigid_800161E0(entry, &mtx, verts);
     Model_EnvMapUVsRigid_80016D80(entry);
     *(u8 *)0x1F8003F4 = 2;

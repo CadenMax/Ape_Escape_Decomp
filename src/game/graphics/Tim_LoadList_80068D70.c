@@ -32,6 +32,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         case 0x10:
             p++;
             n++;
+
             switch (*p & 0xF) {
             case 2:
                 p++;
@@ -58,6 +59,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         case 0x20010:
             p++;
             n++;
+
             if ((*p & 0xF) == 8) {
                 p++;
                 LoadImage2(p + 1, p + 3);
@@ -65,6 +67,7 @@ void Tim_LoadList_80068D70(u32 *p) {
                 DrawSync(0);
                 sz = ((s16 *)p)[4] * ((s16 *)p)[5];
                 sz2 = sz * 2;
+
                 if ((id >> 16) == 1)
                     q = Tim_UnpackRle4A_80068F6C(p + 3, sz2, sz2, sz);
                 else
@@ -73,10 +76,12 @@ void Tim_LoadList_80068D70(u32 *p) {
                 Mem_Sfree_8008C144(q);
                 break;
             }
+
             // the error exit sits after the loop body; an inline printf/exit lands here instead.
             // Needed for the byte match
             goto err;
         }
+
         p += *p >> 2;
         DrawSync(0);
         continue;

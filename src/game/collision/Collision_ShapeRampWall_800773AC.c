@@ -41,15 +41,19 @@ s32 Collision_ShapeRampWall_800773AC(StructA *obj, StructC *body, StructC *push)
     dist = body->unk0 + 0xC;
     dx = p->x - obj->x;
     dz = p->z - obj->z;
+
     if ((obj->subShape == 0x4A) || (obj->subShape == 0x4C)) {
         height = Ground_RampObjHeight_8004F568(obj, p);
         if (height == 0) {
             return 0;
         }
+
         mode = 2;
+
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, body->unk8, obj->y, height) == 0) {
             return 0;
         }
+
         if (dz > 0) {
             push->unk8 = dist - dz;
         } else {
@@ -60,15 +64,19 @@ s32 Collision_ShapeRampWall_800773AC(StructA *obj, StructC *body, StructC *push)
         if (height == 0) {
             return 0;
         }
+
         mode = 1;
+
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, body->unk8, obj->y, height) == 0) {
             return 0;
         }
+
         if (dx > 0) {
             push->unk0 = dist - dx;
         } else {
             push->unk0 = -dist - dx;
         }
     }
+
     return mode;
 }

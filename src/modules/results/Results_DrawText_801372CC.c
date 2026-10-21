@@ -61,6 +61,7 @@ void Results_DrawText_801372CC(u8 *text) {
         p++;
         x += (D_80139A04_glyphWidths[ch] * scale) / 16;
     }
+
     D_80139B70_scriptCtl.x = x;
     D_800EC414_gamePrim = p;
 }

@@ -73,41 +73,52 @@ void RCCar_DrawSignal_8006D0A4(void) {
     if (D_800EC392_heldGadget != 7) {
         return;
     }
+
     if (D_800EC410_game.playerMode == 0xA) {
         return;
     }
+
     if (D_800E69C2_camLookMode == 1) {
         return;
     }
+
     if (Game_PlayerInControl_8005DCA8() == 0) {
         return;
     }
+
     if (Player_IsSwimming_80068BDC() != 0) {
         return;
     }
+
     e = &D_800BAE50_rcSignalEmitter;
     k = e->phase;
     frame = D_800EC410_game.frame;
     e->phase = (k + 1) % 12;
+
     if (frame & 1) {
         pl = &D_800F5AE0_rcCar;
+
         for (j = 0; j < 2; j++) {
             SVECTOR *w = v;
             RCCar *q = pl;
+
             for (i = 0; i < 2; i++) {
                 w[i].vx = (q->posX * k + e->pos.vx * (16 - k)) / 16;
                 w[i].vy = ((q->posY - 0x20) * k + e->pos.vy * (16 - k)) / 16;
                 w[i].vz = (q->posZ * k + e->pos.vz * (16 - k)) / 16;
                 k += 2;
             }
+
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             Effect_DrawStrip_8006F430(v, 2, D_800B1C80_signalStripTex, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
             k = (k + 5) % 14;
         }
     }
+
     if (frame & 1) {
         return;
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     gte_ldv0(e);
@@ -118,6 +129,7 @@ void RCCar_DrawSignal_8006D0A4(void) {
     if ((u32)(z - 1) >= 0xFFF) {
         return;
     }
+
     hh = 0x5B4 / z;
     u = ((frame >> 1) % 3) * 16 - 0x2F;
     hw = 0x668 / z;

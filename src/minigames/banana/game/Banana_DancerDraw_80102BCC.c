@@ -13,6 +13,7 @@ void Banana_DancerDraw_80102BCC(u8 *obj, u8 *context) {
         if (i < 0) {
             break;
         }
+
         Banana_DispAddPrim_8010141C(context, obj + context[0x84] * 240 + i * 40, 0);
         i--;
     }

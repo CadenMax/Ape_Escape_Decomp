@@ -22,13 +22,16 @@ void Vec_ClampPointsToCircle_8001F4F4(u16 *pts, s32 count, s32 center, s32 radiu
     y = center >> 16;
     sp->vz = 0;
     sq = radius * radius;
+
     for (i = 0; i < count; i++) {
         sp->vx = pts[0] - x;
         sp->vy = pts[1] - y;
+
         if (sq < VectorNormalSS(&sp->vx, &sp->vx)) {
             pts[0] = x + (((s16)sp->vx * radius) >> 12);
             pts[1] = y + (((s16)sp->vy * radius) >> 12);
         }
+
         pts += 4;
     }
 }

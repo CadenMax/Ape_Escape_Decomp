@@ -39,22 +39,26 @@ s32 Ground_RampObjHeight_8004F568(Ent *obj, Pnt *pos) {
         if ((abs(dx) > h) || (abs(dz) > limit)) {
             return 0;
         }
+
         if (obj->unk2C == 0) {
             d = (x + h) - px;
         } else {
             d = px - (x - h);
         }
+
         return (obj->sizeZ * 2) + (((obj->sizeY - (obj->sizeZ * 2)) * d) / (obj->sizeX * 2));
     } else {
         h2 = obj->sizeX;
         if ((abs(dz) > h2) || (abs(dx) > limit)) {
             return 0;
         }
+
         if (obj->unk2C == 0x5A) {
             d = (z + h2) - pz;
         } else {
             d = pz - (z - h2);
         }
+
         return (obj->sizeZ * 2) + (((obj->sizeY - (obj->sizeZ * 2)) * d) / (obj->sizeX * 2));
     }
 }

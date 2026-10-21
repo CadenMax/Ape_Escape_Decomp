@@ -244,14 +244,17 @@ s32 LevelSelect_Main_8013606C(void) {
     D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
     Load_StartList_80011194(D_80139B80_loadList);
+
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     Vram_MoveList_80069148(0);
     base = (u8 *)0x80154000;
     n = *base;
     models = Mem_Smalloc_8008C17C(n << 5);
+
     for (i = 1; i <= n; i++) {
         e = &((Entry *)base)[i];
         switch (e->type) {
@@ -266,6 +269,7 @@ s32 LevelSelect_Main_8013606C(void) {
             break;
         }
     }
+
     // p is reloaded before use; this dead load is needed for the byte match (register allocation)
     p = (PolyFT4 *)D_800EC410_game.prim;
     ang = 0;
@@ -281,6 +285,7 @@ s32 LevelSelect_Main_8013606C(void) {
     Sound_StopSEResetVolume_80086248();
     Player_Init_8003274C();
     Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
+
     while (1) {
         // Dead stores that never reach the output: they make loop.c hoist
         // %hi(D_800EC410_game) and &D_800EC410_game.buf[0].ot (from the pre-loop
@@ -290,10 +295,12 @@ s32 LevelSelect_Main_8013606C(void) {
         ot = (u32 *)&D_800EC410_game;
         ot = D_800EC410_game.buf[0].ot + i;
         Pad_Update_80013254(2);
+
         if (D_800F4410_gameHi.selAdvance != 0) {
             D_800F4410_gameHi.selAdvance = 0;
             D_800E53E0_pad.unk168 |= 0x2000;
         }
+
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
         sp58.vy = 0;
@@ -303,6 +310,7 @@ s32 LevelSelect_Main_8013606C(void) {
         sp60.vx = 0;
         sp60.vy = 0;
         LevelSelect_LookAt_8013853C(&sp60, &sp58);
+
         if (D_80139BBC_menuState != 1) {
             Vram_AnimateTextures_80069258();
             SetGeomScreen(0xA4);
@@ -325,6 +333,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sp38.vz = 0x1EA0;
             sp40.vx = 0;
             sp40.vy = 0;
+
             if (D_80139BB4_slideX == 0) {
                 speed = Math_StepToward_800463C4(speed, 0x10, 0x20);
                 ang += speed;
@@ -332,6 +341,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 speed = Math_StepToward_800463C4(speed, 0xF0, 0x20);
                 ang += speed;
             }
+
             sp40.vz = ang;
             LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[7], 0x1000);
             sp38.vx = -0x2EE;
@@ -363,6 +373,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sp40.vz = 0;
             LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[4], 0x1000);
             SetGeomScreen(0xA4);
+
             if (D_80139BAC_selStage == 0 && D_80139BA4_selEra != 0 && D_80139BA4_selEra != 9) {
                 sp38.vx = -0x60C;
                 sp38.vy = 0x320;
@@ -372,6 +383,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 sp40.vz = 0;
                 LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[1], 0x1000);
             }
+
             if (D_80139BAC_selStage == D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 - 1 && D_80139BA4_selEra < 10 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0)) {
                 sp38.vx = 0x60C;
                 sp38.vy = 0x320;
@@ -381,6 +393,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 sp40.vz = 0;
                 LevelSelect_DrawModel_801376F0(&sp38, &sp40, &models[1], 0x1000);
             }
+
             sp68.vy = 0;
             sp68.vx = 0;
             sp68.vz = 0xA40;
@@ -388,6 +401,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sp70.vx = 0;
             sp70.vy = fp;
             LevelSelect_LookAt_8013853C(&sp70, &sp68);
+
             if (D_80139BA4_selEra == 7 && D_80139BAC_selStage == 2) {
                 if (fp < -0x577) {
                     fp = -0x578;
@@ -399,11 +413,13 @@ s32 LevelSelect_Main_8013606C(void) {
             } else {
                 fp += 0x32;
             }
+
             if (D_80139958_stageNameIndex[D_80139BA4_selEra][0] >= 0) {
                 mp = &models[D_80139958_stageNameIndex[D_80139BA4_selEra][0] + 9];
             } else {
                 mp = &models[4];
             }
+
             if (D_80139BB0_selStageAngle < (-D_80139BAC_selStage << 9) - 0x80) {
                 D_80139BB0_selStageAngle += 0x80;
             } else if ((-D_80139BAC_selStage << 9) + 0x80 < D_80139BB0_selStageAngle) {
@@ -411,6 +427,7 @@ s32 LevelSelect_Main_8013606C(void) {
             } else {
                 D_80139BB0_selStageAngle = -D_80139BAC_selStage << 9;
             }
+
             for (i = 0; i < D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0; i++) {
                 sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selStageAngle + (i << 9)) >> 1);
                 sp38.vy = (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 2) - 0x12C;
@@ -432,6 +449,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     p->code = 0x2D;
                     gte_stsxy(&sp38);
                     gte_stsz(&sz0);
+
                     switch (k) {
                     case 1:
                         w = 0xE6A0 / sz0;
@@ -468,11 +486,13 @@ s32 LevelSelect_Main_8013606C(void) {
                         p->clut = 0x3763;
                         break;
                     }
+
                     p->tpage = 0x27;
                     addPrim24(ot2, p);
                     p++;
                     D_800EC410_game.prim = (u8 *)p;
                 }
+
                 if (LevelSelect_AllCoins_80138444(D_80139BA4_selEra, i)) {
                     p2 = (PolyFT4 *)D_800EC410_game.prim;
                     sp38.vz = 0;
@@ -506,6 +526,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     D_800EC410_game.prim = (u8 *)p2;
                 }
             }
+
             i = D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage];
             if (i != -1) {
                 s = LevelSelect_NthString_801387D8(D_801399C8_stageNames, i);
@@ -516,6 +537,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 D_80139CD0_textCursor.ot = D_800EC410_game.buf[D_800EC410_game.bufIdx].ot;
                 LevelSelect_DrawText_801386DC(s);
             }
+
             switch (D_80139BB8_slidePhase) {
             case -1:
                 D_80139BB4_slideX -= 0x320;
@@ -552,6 +574,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 }
                 break;
             }
+
             spA = (Sprt *)D_800EC410_game.prim;
             spA->mode = 0xE1000207;
             spA->len = 5;
@@ -581,6 +604,7 @@ s32 LevelSelect_Main_8013606C(void) {
             res = Room_Stage_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].arr[D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].unk1]);
             Stage_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;
+
             if (LevelSelect_ClearStatus_801383C8(D_80139BA4_selEra, D_80139BAC_selStage) == 2 && res != 0x1E) {
                 if ((D_80139BC0_statusBlinkTimer++ >> 6) & 1) {
                     Sprt *sp;
@@ -618,8 +642,10 @@ s32 LevelSelect_Main_8013606C(void) {
                     Hud_DrawRankIcon_8005F6BC(0x18, 0xC4, D_800F4410_gameHi.bestTime, TimeAttack_RankTimes_80097F40(res));
                 }
             }
+
             ot = &D_800EC410_game.buf[D_800EC410_game.bufIdx].ot[1];
             l = (LineG2 *)D_800EC410_game.prim;
+
             for (j = 0x20; j < 0x5C; j++) {
                 r = (u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0x7F00;
                 *(u32 *)&l->r0 = 0;
@@ -643,14 +669,17 @@ s32 LevelSelect_Main_8013606C(void) {
                 addPrim24(ot, l);
                 l++;
             }
+
             SetDrawTPage(l, 0, 1, 0);
             addPrim24(ot, l);
             D_800EC410_game.prim = (u8 *)l + 8;
         }
+
         ret = LevelSelect_Update_8013792C();
         if (ret < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(2);
         D_800EC410_game.frame++;
@@ -659,6 +688,7 @@ s32 LevelSelect_Main_8013606C(void) {
         DrawOTag(&D_800EC410_game.buf[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
+
     {
         u8 *str = LevelSelect_NthString_801387D8(D_801399C8_stageNames, D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage]);
         s32 c;
@@ -666,8 +696,10 @@ s32 LevelSelect_Main_8013606C(void) {
             D_800EC410_game.stageName[c] = str[c];
         }
     }
+
     DrawSync(0);
     VSync(0);
+
     switch (ret) {
     case -2:
         D_800EC410_game.gameMode = 0xB;
@@ -691,6 +723,7 @@ s32 LevelSelect_Main_8013606C(void) {
         D_800EC410_game.gameMode = 0xD;
         break;
     }
+
     Save_StoreStageCursor_80095F2C();
     return 0;
 }

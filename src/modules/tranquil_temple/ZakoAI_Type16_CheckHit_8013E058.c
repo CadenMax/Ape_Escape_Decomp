@@ -14,9 +14,11 @@ s32 ZakoAI_Type16_CheckHit_8013E058(Zako *z) {
     if (z->life == 0 || z->state == 1 || z->state == 0xB) {
         return 0;
     }
+
     if ((z->contact >> 28) == 0xB) {
         shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
         Zako_DisableCollision_80051E54(z);
+
         if (Zako_TakeDamage_800525C0(z, shape) != 0) {
             Zako_ApplyKnockback_8005242C(z, shape);
             Zako_PlayHitEffect_80052884(z);
@@ -25,6 +27,7 @@ s32 ZakoAI_Type16_CheckHit_8013E058(Zako *z) {
             z->contact = 0;
             return 1;
         }
+
         ZakoAI_Type16_StartHurt_8013DF60(z);
         z->contact = 0;
         return 0;

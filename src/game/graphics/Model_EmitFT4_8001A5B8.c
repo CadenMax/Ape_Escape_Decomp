@@ -18,6 +18,7 @@ typedef struct {
         u32 w;
         struct { s16 x, y; } d;
     } sxy;
+
     union {
         u32 w;
         struct { s16 z, pad; } f;
@@ -81,6 +82,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
     u32 t, t0, t1, t3;
 
     prim = D_800EC414_gamePrim;
+
     do {
         w0 = *(u32 *)(p + 4);
         w1 = *(u32 *)(p + 8);
@@ -110,12 +112,14 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             x1 = x0;
             x0 = s->sxy[1].vx;
         }
+
         x2 = s->sxy[2].vx;
         x3 = *(s32 *)&s->sxy[2].vy >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vx;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
@@ -130,18 +134,21 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             x1 = x0;
             x0 = s->sxy[1].vy;
         }
+
         x2 = s->sxy[2].vy;
         x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
             x2 = s->sxy[3].vy;
         }
+
         mx = x3;
         if (mx < x1) mx = x1;
         mn = x2;
         if (x0 < mn) mn = x0;
         if (mx < 0 || mn > 0x100) goto skip;
         } while (0);
+
         {
         u32 r0, r1;
         r0 = *(u32 *)p;
@@ -149,6 +156,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)s->w0 = r0;
         s->tpage = r1;
         }
+
         gte_stopz(&s->opz2);
         i1 = (s16)s->idx[1];
         i0 = (s16)s->idx[0];
@@ -160,6 +168,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         gte_ldsz3_m(&v[i1].z.sz);
         gte_avsz4();
         gte_stotz_m(&s->otz);
+
         if (s->otz < 0x1B) { p += 0x1C; continue; }
         nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
@@ -167,14 +176,19 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         z1 = (z1 - nr) << 2;
         z2 = (z2 - nr) << 2;
         z3 = (z3 - nr) << 2;
+
         if (z0 < 0) z0 = 0;
         gte_ldszn_r(16, z0);
+
         if (z1 < 0) z1 = 0;
         gte_ldszn_r(17, z1);
+
         if (z2 < 0) z2 = 0;
         gte_ldszn_r(18, z2);
+
         if (z3 < 0) z3 = 0;
         gte_ldszn_r(19, z3);
+
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
             || (s->emitFlags & 1)) {
@@ -188,10 +202,13 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         } else {
             s->clip = 1;
         }
+
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p += 0x1C; continue; }
+
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
+
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
@@ -203,6 +220,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                             s->tpage &= 0xFF9F;
                         }
                     }
+
                     {
                         s32 zz;
                         *(u32 *)s->ci = *(u32 *)(p + 0x18);
@@ -227,6 +245,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                         gte_dpcs();
                         gte_strgb_m(prim + 0x28);
                     }
+
                     *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
                     *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
                     *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
@@ -237,6 +256,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     prim[7] = s->w0[3] | 0x10;
                     addp(ot + s->otz, prim);
                     prim += 0x34;
+
                     if (!(s->clip & 2)) { p += 0x1C; continue; }
                     {
                         s32 zz;
@@ -269,10 +289,12 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                         *(u32 *)(prim + 0x24) = zz;
                         gte_strgb_m(prim + 0x20);
                     }
+
                     addp(ot + s->otz, prim);
                     prim += 0x28;
                     { p += 0x1C; continue; }
                 }
+
                 if (s->opz - s->opz2 < 0x1388 || (s->w0[3] & 2) || (s->emitFlags & 2)) {
                     *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
                     *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
@@ -292,6 +314,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     prim += 0x28;
                     { p += 0x1C; continue; }
                 }
+
                     w = (Quad *)(sp.i | 0x280);
                     {
                     s32 za, zd;
@@ -318,8 +341,10 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                         WK->v[1].sxy.w = q1;
                         WK->v[1].zz.f.z = zd;
                     }
+
                     WK->rgb = *(u32 *)&s->cols[p[0x18]];
                     }
+
                     WK->uvc0 = *(u32 *)(p + 0xC);
                     WK->uvt1 = *(u32 *)(p + 0x10);
                     depth = 1;
@@ -329,11 +354,14 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     oz = s->opz;
                     WK->code = s->w0[3];
                     WK->uv23 = t;
+
                     if (oz >= 0x4E21) depth = 2;
                     }
+
                     prim = Model_SubdivFT4_8001E848(ot, prim, (Quad *)0x1F800280, depth);
                     { p += 0x1C; continue; }
             }
+
             if (s->clip) {
                 if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                     s->w0[3] |= 2;
@@ -343,6 +371,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                         s->tpage &= 0xFF9F;
                     }
                 }
+
                 {
                     s32 zz;
                     *(u32 *)s->ci = *(u32 *)(p + 0x18);
@@ -362,6 +391,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     gte_strgb_m(prim + 0x1C);
                     gte_stsxy_mm(14, prim + 0x20);
                 }
+
                 *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
                 *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
                 *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
@@ -370,6 +400,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                 prim[7] = (s->w0[3] & 3) | 0x34;
                 addp(ot + s->otz, prim);
                 prim += 0x28;
+
                 if (!(s->clip & 2)) { p += 0x1C; continue; }
                 {
                     s32 zz;
@@ -396,10 +427,12 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     *(u32 *)(prim + 0x1C) = zz;
                     gte_strgb_m(prim + 0x18);
                 }
+
                 addp(ot + s->otz, prim);
                 prim += 0x20;
                 { p += 0x1C; continue; }
             }
+
             *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
             *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
             gte_stsxy_mm(13, prim + 0x10);
@@ -416,7 +449,9 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             prim += 0x20;
             { p += 0x1C; continue; }
         }
+
         if (s->opz2 >= 0) { p += 0x1C; continue; }
+
         if (s->clip) {
             if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
                 s->w0[3] |= 2;
@@ -426,6 +461,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                     s->tpage &= 0xFF9F;
                 }
             }
+
             {
                 s32 zz;
                 *(u32 *)s->ci = *(u32 *)(p + 0x18);
@@ -446,6 +482,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                 gte_stsxy_mm(14, prim + 0x14);
                 gte_stsxy_mm(12, prim + 0x20);
             }
+
             { u32 y1, y2, y3;
             y1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
             y2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
@@ -456,9 +493,11 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
             *(u32 *)(prim + 0x18) = y2;
             *(u16 *)(prim + 0x24) = y3;
             }
+
             prim[7] = (s->w0[3] & 3) | 0x34;
             addp(ot + s->otz, prim);
             prim += 0x28;
+
             if (!(s->clip & 2)) { p += 0x1C; continue; }
             {
                 s32 zz;
@@ -485,10 +524,12 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
                 *(u32 *)(prim + 0x1C) = zz;
                 gte_strgb_m(prim + 0x18);
             }
+
             addp(ot + s->otz, prim);
             prim += 0x20;
             { p += 0x1C; continue; }
         }
+
         *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
         gte_stsxy_mm(13, prim + 8);
         gte_stsxy_mm(14, prim + 0x10);
@@ -503,6 +544,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
         *(u32 *)(prim + 0x14) = x2;
         *(u16 *)(prim + 0x1C) = x3;
         }
+
         prim[7] = s->w0[3] ^ 8;
         o2 = (u32)ot;
         if (!(s->emitFlags & 1)) o2 += s->otz << 2;
@@ -511,6 +553,7 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, Vert *v) {
     skip:
         p += 0x1C;
     } while ((p[3] & 0xFC) == 0x2C);
+
     D_800EC414_gamePrim = prim;
     return p;
 }

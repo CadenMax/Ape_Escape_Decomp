@@ -92,29 +92,35 @@ void Pad_Update_80013254(s32 mode) {
         }
         break;
     }
+
     if (D_800A8B38_demoPlaying != 0) {
         r = Demo_NextInput_80013120();
         if (r != 0) {
             Game_Transition_8005D130(r, D_800EC410_game.room, D_800EC410_game.entrance);
         }
     }
+
     pb = &D_800E53B2_padBufPort2;
     D_800E53E0_pad.id2 = (pb->status << 8) | pb->id;
     Pad_FixRecv_800130D8(pb);
     a = ~((pb->btn[0] << 8) | pb->btn[1]);
     D_800E53E0_pad.changed2 = D_800E53E0_pad.held2 ^ a;
     D_800E53E0_pad.held2 = a;
+
     if (D_800A8B38_demoPlaying == 0) {
         pb--;
         D_800E53E0_pad.id = (pb->status << 8) | pb->id;
         Pad_FixRecv_800130D8(pb);
         a2v = ~((pb->btn[0] << 8) | pb->btn[1]);
+
         if (mode & 2) {
             a2v = Pad_StickToDpad_800140D8(a2v);
         }
+
         D_800E53E0_pad.changed = D_800E53E0_pad.held ^ a2v;
         D_800E53E0_pad.held = a2v;
     }
+
     if ((t = D_800E53E0_pad.held & D_800E53E0_pad.changed) == 0) {
         if (D_800E53E0_pad.repeatTimer > 16) {
             D_800E53E0_pad.repeat = D_800E53E0_pad.held & 0xF000;
@@ -127,6 +133,7 @@ void Pad_Update_80013254(s32 mode) {
         D_800E53E0_pad.repeatTimer = 0;
         D_800E53E0_pad.repeat = t;
     }
+
     if ((t2 = D_800E53E0_pad.held2 & D_800E53E0_pad.changed2) == 0) {
         if (D_800E53E0_pad.repeatTimer2 > 16) {
             D_800E53E0_pad.repeat2 = D_800E53E0_pad.held2 & 0xF000;
@@ -139,19 +146,24 @@ void Pad_Update_80013254(s32 mode) {
         D_800E53E0_pad.repeatTimer2 = 0;
         D_800E53E0_pad.repeat2 = t2;
     }
+
     j = D_800E53E0_pad.head;
+
     for (i = 40; i > 0; i--) {
         if (D_800E53E0_pad.rightGesture[(j + i) % 40] != 0) {
             break;
         }
     }
+
     i++;
     D_800E53E0_pad.rightFlick = 0;
+
     for (; i < 41; i++) {
         cur = (D_800E53E0_pad.head + i) % 40;
         if (D_800E53E0_pad.rightGesture[cur] != 0) {
             break;
         }
+
         sv.vx = (s8)D_800E53E0_pad.samples[cur].ub[0];
         sv.vz = (s8)D_800E53E0_pad.samples[cur].ub[1];
         sv.vy = 0;
@@ -162,10 +174,12 @@ void Pad_Update_80013254(s32 mode) {
         } else {
             D_800E53E0_pad.rightMag = r2 - 21;
         }
+
         D_800E53E0_pad.rightMag = D_800E53E0_pad.rightMag * 127 / 106;
         if (D_800E53E0_pad.rightMag >= 128) {
             D_800E53E0_pad.rightMag = 127;
         }
+
         D_800E53E0_pad.rightMagHist[cur] = D_800E53E0_pad.rightMag;
         sv.vx = (s8)D_800E53E0_pad.samples[cur].ub[2];
         sv.vz = (s8)D_800E53E0_pad.samples[cur].ub[3];
@@ -177,10 +191,12 @@ void Pad_Update_80013254(s32 mode) {
         } else {
             D_800E53E0_pad.leftMag = r2 - 21;
         }
+
         D_800E53E0_pad.leftMag = D_800E53E0_pad.leftMag * 127 / 106;
         if (D_800E53E0_pad.leftMag >= 128) {
             D_800E53E0_pad.leftMag = 127;
         }
+
         D_800E53E0_pad.rightGesture[cur] = 1;
         e1 = D_800E53E0_pad.samples[cur].b;
         e1[0] = D_800E53E0_pad.rightDir.vx * D_800E53E0_pad.rightMag / 4096;
@@ -190,6 +206,7 @@ void Pad_Update_80013254(s32 mode) {
         p1 = D_800E53E0_pad.samples[(cur + 39) % 40].b;
         m = e1[2] * p1[3] - e1[3] * p1[2];
         D_800E53E0_pad.leftTurn = m;
+
         switch (D_800E53E0_pad.state.s.left) {
         case 0:
         case 2:
@@ -209,10 +226,12 @@ void Pad_Update_80013254(s32 mode) {
             D_800E53E0_pad.state.s.left = 0;
             break;
         }
+
         e = D_800E53E0_pad.samples[cur].b;
         p = D_800E53E0_pad.samples[(cur + 39) % 40].b;
         m = e[0] * p[1] - e[1] * p[0];
         D_800E53E0_pad.rightTurn = m;
+
         switch (D_800E53E0_pad.state.s.right) {
         case 0:
             if (D_800E53E0_pad.rightMag >= 125) {
@@ -227,6 +246,7 @@ void Pad_Update_80013254(s32 mode) {
                 if (j < d1) {
                     j = d1;
                 }
+
                 if (j >= 901) {
                     D_800E53E0_pad.state.s.right = 8;
                     D_800E53E0_pad.rightFlick |= 8;
@@ -235,6 +255,7 @@ void Pad_Update_80013254(s32 mode) {
                     D_800E53E0_pad.rightFlick |= 4;
                 }
             }
+
             D_800E53E0_pad.rightSpin = 0;
             break;
         case 4:
@@ -246,6 +267,7 @@ void Pad_Update_80013254(s32 mode) {
         case 0x20:
             sum = 0;
             prev = Math_Quadrant_80014160(D_800E53E0_pad.samples[cur].b[0], D_800E53E0_pad.samples[cur].b[1]);
+
             for (k = 1; k < 30; k++) {
                 q = (cur - k + 40) % 40;
                 o8 = D_800E53E0_pad.samples[q].b;
@@ -253,11 +275,14 @@ void Pad_Update_80013254(s32 mode) {
                 if (n - prev == 1 || n - prev == -3) {
                     sum += (30 - k) / 4;
                 }
+
                 if (n - prev == -1 || n - prev == 3) {
                     sum -= (30 - k) / 4;
                 }
+
                 prev = n;
             }
+
             if (sum > 7) {
                 v = 0x10;
             } else if (sum < -7) {
@@ -267,6 +292,7 @@ void Pad_Update_80013254(s32 mode) {
             } else {
                 v = 0x80;
             }
+
             D_800E53E0_pad.state.s.right = v;
             D_800E53E0_pad.rightSpin = sum;
             break;
@@ -277,8 +303,10 @@ void Pad_Update_80013254(s32 mode) {
                 D_800E53E0_pad.state.s.right = 0;
                 break;
             }
+
             sum = 0;
             prev8 = Math_Quadrant_80014160(x, z);
+
             for (k8 = 1; k8 < 30; k8++) {
                 q = (cur - k8 + 40) % 40;
                 o8 = D_800E53E0_pad.samples[q].b;
@@ -286,21 +314,26 @@ void Pad_Update_80013254(s32 mode) {
                 if (n8 - prev8 == 1 || n8 - prev8 == -3) {
                     sum += (30 - k8) / 4;
                 }
+
                 if (n8 - prev8 == -1 || n8 - prev8 == 3) {
                     sum -= (30 - k8) / 4;
                 }
+
                 prev8 = n8;
             }
+
             if (abs(sum) >= 15) {
                 if (sum <= 0) {
                     D_800E53E0_pad.state.s.right = 0x20;
                     D_800E53E0_pad.rightSpin = sum;
                     break;
                 }
+
                 v = 0x10;
             } else {
                 v = 0x80;
             }
+
             D_800E53E0_pad.state.s.right = v;
             D_800E53E0_pad.rightSpin = sum;
             break;
@@ -308,6 +341,7 @@ void Pad_Update_80013254(s32 mode) {
             D_800E53E0_pad.state.s.right = 0;
             break;
         }
+
         if (mode & 1) {
             ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
             ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
@@ -322,6 +356,7 @@ void Pad_Update_80013254(s32 mode) {
             if (D_800E53E0_pad.actionStickMode != 0) {
                 goto other;
             }
+
             D_800E53E0_pad.rightSide = (sv.vx * D_800E53E0_pad.rightWorld.vz - sv.vz * D_800E53E0_pad.rightWorld.vx) / 4096;
             D_800E53E0_pad.rightFwd = (sv.vx * D_800E53E0_pad.rightWorld.vx + sv.vz * D_800E53E0_pad.rightWorld.vz) / 4096;
             goto chain;
@@ -350,18 +385,26 @@ void Pad_Update_80013254(s32 mode) {
             // do/while(0): keeps each dirN store computing its own cur * 2 (no shared CSE); needed for the byte match
             do {
             if (D_800E53E0_pad.rightFwd > 2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir2;
+
             if (D_800E53E0_pad.rightSide < -2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir4;
+
             if (D_800E53E0_pad.rightSide > 2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir8;
+
             if (D_800E53E0_pad.rightFwd < -2896 && (D_800E53E0_pad.state.s.right & 0xC)) goto dir40;
+
             if (D_800E53E0_pad.rightTurn > 2845) goto dir10;
+
             if (D_800E53E0_pad.rightTurn < -2845) goto dir20;
             D_800E53E0_pad.rightGesture[cur] = 1;
             } while (0);
         }
+
     next:
         D_800E53E0_pad.rightStateHist[cur] = D_800E53E0_pad.state.s.right;
     }
+
     fb = fa = 0;
+
     for (i = 0; i < 39; i++) {
         s8 *e2, *p2;
         u32 w;
@@ -376,14 +419,18 @@ void Pad_Update_80013254(s32 mode) {
         fb += abs(e2[2] - p2[2]);
         fb += abs(e2[3] - p2[3]);
     }
+
     D_800E53E0_pad.rightTravel = fa;
     D_800E53E0_pad.leftTravel = fb;
+
     if (D_800E53E0_pad.motorTime[0] == 0 || --D_800E53E0_pad.motorTime[0] == 0) {
         Pad_StopVibrate_8001422C(0);
     }
+
     if (D_800E53E0_pad.motorTime[1] == 0 || --D_800E53E0_pad.motorTime[1] == 0) {
         Pad_StopVibrate_8001422C(1);
     }
+
     qw = &D_800E53E0_pad.stick.w;
     *qw = D_800E53E0_pad.samples[D_800E53E0_pad.head].w;
 }

@@ -43,6 +43,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vx = (a * (0x1000 - t) + b * t) / 0x1000;
 
         a = p1[i + 2].y * 4;
@@ -52,6 +53,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vy = (a * (0x1000 - t) + b * t) / 0x1000;
 
         a = p1[i + 2].z * 4;
@@ -61,6 +63,7 @@ void Anim_BlendFramePtrs_8001528C(MainStruct *anim, Packed *p1, Packed *p2, s32 
         } else if (b - a < -0x800) {
             b += 0x1000;
         }
+
         D_800F4BF0_boneAngles[i].vz = (a * (0x1000 - t) + b * t) / 0x1000;
     }
 

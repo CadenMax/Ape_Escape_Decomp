@@ -51,15 +51,19 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     if (obj->kbMode != 0) {
         return;
     }
+
     if ((obj->flags.w >> 20) & 1) {
         ZakoAI_Type1A_Die_8013DE6C(obj);
         return;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
     ZakoAI_Type1A_CheckHit_8013E020(obj);
+
     switch (obj->state) {
     case 1:
         if (o->state == 2) {
@@ -78,6 +82,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
     case 3:
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
+
         if (D_801413F0_type20Stack.hitState != 0) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
@@ -86,15 +91,18 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         Zako_ClampAnimFrame_800570F4(obj, ((Entry *)obj->animTable)[obj->anim].end);
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
+
         if (D_801413F0_type20Stack.hitState != 1) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
     case 5:
         ZakoAI_Type1A_Fire_8013DF40(obj);
+
         if (D_801413F0_type20Stack.hitSegment < obj->unk8F) {
             obj->posY = obj->homeY + D_801413F0_type20Stack.dropOffset;
         }
+
         if (D_801413F0_type20Stack.hitState == 0) {
             obj->state = 3;
             obj->anim = 2;

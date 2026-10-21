@@ -31,9 +31,11 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
     Mem_Init_8008C0FC();
     func_800A3830(1);
     D_8013C4F4_scene = &D_8013C100_scenes[sceneId];
+
     if (Cutscene_LoadSceneFiles_80136898(sceneId) != 0) {
         return 1;
     }
+
     temp = D_8013C4F4_scene->vsyncRate;
     D_8013C524_vsyncRate = temp;
     D_8013C520_sceneVSyncRate = temp;
@@ -41,16 +43,21 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
     Cutscene_AllocWork_80137DA0();
     Cutscene_StreamInit_80136000(0, D_8013C4F4_scene->ringSectors);
     *mode = 0x120;
+
     if (D_8013C4F4_scene->hdr.flags.w & 1) {
         *mode = 0x1A0;
     }
+
     if ((D_8013C4F4_scene->hdr.flags.w >> 1) & 1) {
         *mode |= 0x48;
         Cutscene_SetXAChannel_80136ED0(1);
     }
+
     Sound_SetCDVolume_80086320(-1);
+
     while (CdControlB(0xC, 0, 0) == 0) {
     }
+
     Cutscene_FadeInBars_80136F08();
     Cutscene_InitDisplay_80136C2C();
     Cutscene_LoadText_8013A910((void *)0x80193000);

@@ -13,5 +13,6 @@ s32 ZakoAI_Type0B_IsSpikeOffRidePoint_8013D224(void) {
         (result = 0, Player_WithinXZ_80057114(D_800E7860_zakoGen.rideX, D_800E7860_zakoGen.rideZ, 0xFA) == 0)) {
         result = 1;
     }
+
     return result;
 }

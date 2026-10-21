@@ -83,6 +83,7 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
     m->t[2] = mdl->posZ;
     D_800F47F0_poseMats[0] = *m;
     CompMatrix(&D_800E7980_viewMatrix, m, m);
+
     for (i = 0; i < n; i++) {
         if (k->bone == i + 1 && k->type == 1) {
             r.vx = d->x * 4;
@@ -94,6 +95,7 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
         } else {
             Matrix_Identity_8004639C(&m[i + 1]);
         }
+
         if (k->bone == i + 1 && k->type == 2) {
             m[i + 1].t[0] = d->x;
             m[i + 1].t[1] = d->y;
@@ -105,6 +107,7 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
             m[i + 1].t[1] = b->y;
             m[i + 1].t[2] = b->z;
         }
+
         if (k->bone == i + 1 && k->type == 3) {
             s.vx = d->x << 4;
             s.vy = d->y << 4;
@@ -113,12 +116,15 @@ void Model_PoseBones_800157A0(Model *mdl, s32 flags) {
             k++;
             d++;
         }
+
         if (flags & 2) {
             CompMatrix(&D_800F47F0_poseMats[b->parent], &m[i + 1], &D_800F47F0_poseMats[i + 1]);
         }
+
         CompMatrix(&m[b->parent], &m[i + 1], &m[i + 1]);
         b++;
     }
+
     mdl->rootTransX = D_800F47F0_poseMats[1].t[0];
     mdl->rootTransY = D_800F47F0_poseMats[1].t[1];
     mdl->rootTransZ = D_800F47F0_poseMats[1].t[2];

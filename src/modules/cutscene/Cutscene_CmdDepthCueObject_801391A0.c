@@ -43,6 +43,7 @@ void Cutscene_CmdDepthCueObject_801391A0(Arg0 *cmd, Arg1 *args) {
     a = ent->srcColours;
     b = ent->colours;
     d = args->p;
+
     for (i = 0; i < count; i++) {
         DpqColor(a++, d, b++);
     }

@@ -11,6 +11,7 @@ s32 LibPad_dirSendAuto_80114418(Port *p) {
         LibPad_padCmdParaMode_801136F0(p, 0);
         return 0;
     }
+
     switch (p->step) {
     case 1:
         LibPad_padCmdParaMode_801136F0(p, 1);
@@ -29,5 +30,6 @@ s32 LibPad_dirSendAuto_80114418(Port *p) {
         }
         break;
     }
+
     return 0;
 }

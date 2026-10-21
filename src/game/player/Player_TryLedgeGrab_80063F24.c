@@ -41,9 +41,11 @@ void Player_TryLedgeGrab_80063F24(void) {
     if (D_800EC2A0_player.cookies <= 0) {
         return;
     }
+
     if ((D_800EC2A0_player.contact >> 28) == 8) {
         return;
     }
+
     switch (D_800EC410_game.playerMode) {
     case 1:
     case 3:
@@ -53,6 +55,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     }
 
     dir.vy = 0;
+
     if (D_800EC300_playerDir > 0x800) {
         dir.vx = 1;
     } else if (D_800EC300_playerDir < -0x800) {
@@ -60,6 +63,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     } else {
         dir.vx = 0;
     }
+
     if (D_800EC304_playerDirZ > 0x800) {
         dir.vz = 1;
     } else if (D_800EC304_playerDirZ < -0x800) {
@@ -67,17 +71,21 @@ void Player_TryLedgeGrab_80063F24(void) {
     } else {
         dir.vz = 0;
     }
+
     VectorNormalSS(&dir, &dir);
 
     if (D_800EC2A0_player.moveY <= 0) {
         return;
     }
+
     if (D_800EC2A0_player.posY >= (s16)Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
         return;
     }
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0) {
         return;
     }
+
     D_800EC410_game.queryMode = 1;
     h = Ground_HeightAt_800433D0(D_800EC2A0_player.posX + dir.vx / 32, D_800EC2A0_player.posY - 0x100,
                       D_800EC2A0_player.posZ + dir.vz / 32, &D_800EC2A0_player.slopeX);
@@ -89,34 +97,44 @@ void Player_TryLedgeGrab_80063F24(void) {
     if (D_800EC2A0_player.posY - h < 0x81 || D_800EC2A0_player.posY - h >= 0x100) {
         return;
     }
+
     if (*(s32 *)&D_800EC2A0_player.slopeX != 0) {
         return;
     }
+
     if (sp->source < 0) {
         return;
     }
+
     if (sp->colFlags & 0x4000) {
         return;
     }
+
     id = sp->shape & 0xFF;
     if (id == 0x24) {
         return;
     }
+
     if (id == 0x25) {
         return;
     }
+
     if (id == 0x53) {
         return;
     }
+
     if (id == 0x54) {
         return;
     }
+
     if ((sp->kind & 0xFF) == 0xA) {
         return;
     }
+
     if (Collision_QuerySurface_80078CFC(0, &box, &hit) >= 0) {
         return;
     }
+
     D_800EC2A0_player.posX += dir.vx / 32;
     D_800EC2A0_player.posZ += dir.vz / 32;
     D_800EC2A0_player.posY = h;

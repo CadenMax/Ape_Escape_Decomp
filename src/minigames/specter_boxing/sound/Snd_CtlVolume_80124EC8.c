@@ -26,6 +26,7 @@ void Snd_CtlVolume_80124EC8(u8 seq) {
     p = D_8016F3F8_sndSeqs;
     p += seq;
     g = &D_80170F00_sndCtl;
+
     if (p->sePlaying != 0) {
         for (i = 0; (u8)i < 0x18; i++) {
             e = &D_8016E370_sndVoices[(u8)i];
@@ -40,10 +41,12 @@ void Snd_CtlVolume_80124EC8(u8 seq) {
                 e->volSlideLen = ((D_8016F3D4_sndSeqData[p->pos + 2] << 2) * g->rate) / 60;
             }
         }
+
         p->pos += 6;
     } else {
         D_80170F4C_sndChannel->volume = D_8016F3D4_sndSeqData[p->pos + 2];
         D_80170F4C_sndChannel->outVol = (*D_80170F48_sndCurData * D_80170F4C_sndChannel->volume) >> 7;
+
         for (i = 0; (u8)i < 0x18; i++) {
             f = &D_8016E370_sndVoices[(u8)i];
             t = f->active;
@@ -60,6 +63,7 @@ void Snd_CtlVolume_80124EC8(u8 seq) {
                 q->volR = r;
             }
         }
+
         p->pos += 3;
     }
 }

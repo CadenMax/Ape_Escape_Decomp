@@ -30,6 +30,7 @@ s32 Mechanism_EnableOnCrossXInit_80142D9C(Actor *self) {
         e = &D_800EC410_game.mechanisms[self->enableEntry];
         e->state = 3;
     }
+
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags |= 0x8000;
     self->unk6 = -1;

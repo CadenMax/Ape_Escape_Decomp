@@ -24,6 +24,7 @@ s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
     s16 x;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
+
     switch (g->state) {
     case 0:
         trigger = &D_800EC410_game.mechanisms[g->watchEntry];
@@ -36,13 +37,16 @@ s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
         if (g->unk6 % (g->limit / 4) == 0) {
             Sound_PlaySE_800878D0(0xAE);
         }
+
         g->unk6 += g->step;
         if (g->limit < g->unk6) {
             g->state = 2;
             g->unk6 = g->limit;
         }
+
         x = obj->baseX + g->scale * (u16)g->unk6;
         obj->x = x;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posX = x;
         }
@@ -50,5 +54,6 @@ s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
     case 2:
         break;
     }
+
     return 0;
 }

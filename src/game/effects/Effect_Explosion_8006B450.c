@@ -33,6 +33,7 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
         Effect_Spawn_80069918(0x17, &pos);
         i++;
     } while (i < 0x10);
+
     for (i = 0; i < 0x10; i++) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.vx = (x + (D_800AE9D0_rand1 >> 8)) - 0x80;
@@ -42,5 +43,6 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
         pos.vz = (z + (D_800AE9D0_rand1 >> 8)) - 0x80;
         Effect_Spawn_80069918(7, &pos);
     }
+
     Camera_Shake_80048A20(1);
 }

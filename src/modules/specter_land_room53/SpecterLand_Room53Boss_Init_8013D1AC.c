@@ -38,6 +38,7 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
     h = D_800EC410_game.zakoData;
     D_800E6A7E_zako0Status[0] = 0;
     e = (Entry *)((u8 *)h + h->spawnsOfs);
+
     for (; i < 8; i++, a++) {
         SpecterLand_Room53Boss_BindPartModel_8013D10C(i, a, &a->anims);
         a->posY = -0x3600;
@@ -47,6 +48,7 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
         a->dir.vx = 0;
         a->dir.vy = 0;
         a->dir.vz = -0x1000;
+
         if (e[i].type == 0xD4) {
             Collision_Set_80071EA4(5, &a->posX, a);
             a->hitWord = 0;
@@ -55,6 +57,7 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
             a->height = 0x384;
         }
     }
+
     D_801408C0_bossCtl.unk8 = 1;
     D_801408C0_bossCtl.frame = 0;
     D_801408C0_bossCtl.lockOnWait = 0;

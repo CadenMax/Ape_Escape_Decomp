@@ -33,6 +33,7 @@ s32 Mechanism_ZapBarrierInit_801430B0(Entity801430B0 *self) {
         self->state = 0;
         self->loopSE = Sound_PlayLooped_800879B8(1, 0x66);
     }
+
     self->unk6 = 0;
     return 0;
 }

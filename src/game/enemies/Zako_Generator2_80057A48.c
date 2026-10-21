@@ -20,9 +20,11 @@ void Zako_Generator2_80057A48(void) {
     if (D_800E7860_zakoGen.timer != 0) {
         D_800E7860_zakoGen.timer--;
     }
+
     if (D_800E7860_zakoGen.live < 3 && D_800E7860_zakoGen.timer == 0) {
         z = &D_800E6A20_zako[D_800E7860_zakoGen.slot];
         dist = Vec_Length_80046638(D_800EC2A0_player.posX - z->homeX, 0, D_800EC2A0_player.posZ - z->homeZ);
+
         if (z->type == 0x2E && Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.slot) != 0) {
             D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
             D_800E7860_zakoGen.timer = (((D_800AE9D2_rand2 >> 8) * 15) >> 7) + 0x1E;
@@ -35,6 +37,7 @@ void Zako_Generator2_80057A48(void) {
             } else {
                 D_800E7860_zakoGen.timer = 0;
             }
+
             D_800E7860_zakoGen.live++;
         }
     }

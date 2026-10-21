@@ -12,16 +12,20 @@ s32 Camera_FindZone_8004BDB8(SVECTOR *p) {
     s16 x0, x1, y0, y1, z0, z1;
 
     e = D_800E6990_cameraCtl.zones;
+
     if (D_800E6990_cameraCtl.zoneCount == 0) {
         return -1;
     }
+
     for (i = 0; i < D_800E6990_cameraCtl.zoneCount; i++) {
         if ((e[i].flags & 0x6000) == 0x6000) {
             continue;
         }
+
         if ((e[i].flags & 0x8300) == 0x8100) {
             continue;
         }
+
         x = e[i].x;
         y = e[i].y;
         z = e[i].z;
@@ -50,5 +54,6 @@ s32 Camera_FindZone_8004BDB8(SVECTOR *p) {
             return i;
         }
     }
+
     return -1;
 }

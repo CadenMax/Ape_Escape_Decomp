@@ -87,7 +87,9 @@ s32 Player_HandleContact_80067028(void) {
     } else {
         n = 0;
     }
+
     D_800EC2A0_player.hurtTimer = n;
+
     if (D_800EC2A0_player.state == 0x4D) {
         if (--D_800EC2A0_player.hazardTimer == 0) {
             D_800EC2A0_player.velY = 0xFFF80000;
@@ -95,12 +97,15 @@ s32 Player_HandleContact_80067028(void) {
             Player_PlaySE_800689CC(0xB);
             Player_GroundImpact_8006BFE4();
         }
+
         return 0;
     }
+
     if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == 0x4C || D_800EC2A0_player.state == 0x22 || D_800F4E8E_playerBlink > 0) {
         D_800EC390_playerHurtLatch = 0;
         return 0;
     }
+
     if (D_800EC410_game.playerMode == 0xA) {
         switch (D_800EC2A0_player.contact >> 28) {
         case 4:
@@ -110,10 +115,12 @@ s32 Player_HandleContact_80067028(void) {
             break;
         }
     }
+
     c = &D_800EC2A0_player;
     if (c->cookies <= 0) {
         return 0;
     }
+
     switch (c->contact >> 28) {
     default:
         c->hurtLatch = 0;
@@ -123,9 +130,11 @@ s32 Player_HandleContact_80067028(void) {
         if ((c->area >> 12) == 1) {
             return 0;
         }
+
         if (c->groundY < c->posY + 0x20) {
             return 0;
         }
+
         o = Collision_GetShape_800721D0((u16)c->contact & 0xFFF);
         scr->v18.vx = o->x - c->posX;
         scr->v18.vy = 0;
@@ -136,28 +145,35 @@ s32 Player_HandleContact_80067028(void) {
         z = scr->v8.vz;
         c->accelX = -(x << 3);
         c->accelZ = -(z << 3); }
+
         if (c->state == 0x24) {
             goto ret0;
         }
+
         c->velY = 0;
         Player_SetState_80064268(0x24);
         return 0;
     case 11:
         break;
     }
+
     o = Collision_GetShape_800721D0((u16)c->contact & 0xFFF);
     m = &D_800E6990_cameraCtl;
     s5 = o->flags;
     s6 = o->unk24;
+
     if (m->radarView == 1) {
         Camera_EndRadarView_80048768();
     }
+
     if (m->slingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
+
     if (m->lookMode == 1) {
         Camera_ExitLook_80048450();
     }
+
     switch (s6 & 0xFF00) {
     case 0x600:
         Player_SetState_80064268(0x2F);
@@ -168,14 +184,17 @@ s32 Player_HandleContact_80067028(void) {
         if ((c->stateFlags & 0xF0) == 0xD0 || c->state == 0x4C) {
             return 1;
         }
+
         c->squashTimer = 0x3C;
         Player_Damage_8005E720(1);
         Pad_Vibrate_8001418C(1, 0xF0, 5);
+
         switch (D_800EC410_game.playerMode) {
         case 6:
             if (c->cookies <= 0) {
                 PlayerAct_SegmentLetGo_80066494();
             }
+
             PlayerAct_StartBlink_80066078();
             Player_PlaySE_800689CC(8);
             goto r2;
@@ -183,10 +202,12 @@ s32 Player_HandleContact_80067028(void) {
             if (c->cookies <= 0) {
                 PlayerAct_ClimbJumpOff_800663B8();
             }
+
             PlayerAct_StartBlink_80066078();
             Player_PlaySE_800689CC(8);
             goto r2;
         }
+
         Player_GroundImpact_8006BFE4();
         Player_SetState_80064268(0x4B);
         Sound_PlaySE_800878D0(0x42);
@@ -197,13 +218,16 @@ s32 Player_HandleContact_80067028(void) {
     r1:
         return 1;
     }
+
     if ((s5 & 0x3FFF) != 0x100) {
         Player_HitFlash_8006C320();
     }
+
     c = &D_800EC2A0_player;
     if (c->hurtLatch == 0) {
         Player_Damage_8005E720(s6 & 0xF);
     }
+
     if ((k = c->state) < 0x1D) {
         if (k >= 0x1B) {
             if (c->knockbackHits++ >= 6) {
@@ -215,6 +239,7 @@ s32 Player_HandleContact_80067028(void) {
     } else {
         D_800EC38F_playerKnockbackHits = 0;
     }
+
     switch (s6 & 0xFF00) {
     case 0x300:
         Player_StartHurtEffect_8006C348(1);
@@ -231,20 +256,24 @@ s32 Player_HandleContact_80067028(void) {
         Sound_PlaySE_800878D0(0x35);
         break;
     }
+
     {
     Player *cc = &D_800EC2A0_player;
     scr->v18.vx = o->x - cc->posX;
     scr->v18.vy = 0;
     scr->v18.vz = o->z - cc->posZ;
     }
+
     if (scr->v18.vx != 0 || scr->v18.vz != 0) {
         VectorNormalS(&scr->v18, &scr->v10);
     }
+
     switch (D_800EC410_game.playerMode) {
     case 6:
         if (D_800EC388_playerCookies <= 0) {
             PlayerAct_SegmentLetGo_80066494();
         }
+
         PlayerAct_StartBlink_80066078();
         Player_PlaySE_800689CC(8);
         break;
@@ -252,6 +281,7 @@ s32 Player_HandleContact_80067028(void) {
         if (D_800EC388_playerCookies <= 0) {
             PlayerAct_ClimbJumpOff_800663B8();
         }
+
         PlayerAct_StartBlink_80066078();
         Player_PlaySE_800689CC(8);
         break;
@@ -273,6 +303,7 @@ s32 Player_HandleContact_80067028(void) {
                 cc->prevVelZ = b_g2;
                 cc->velZ = b_g2;
                 PlayerAct_StartBlink_80066078();
+
                 if (s6 & 0xF) {
                     Player_PlaySE_800689CC(8);
                 }
@@ -283,6 +314,7 @@ s32 Player_HandleContact_80067028(void) {
                     Player_SetState_80064268(0x1B);
                     Player_PlaySE_800689CC(8);
                 }
+
                 a_g3 = -scr->v10.vx * s3;
                 b_g3 = -scr->v10.vz * s3;
                 D_800EC2A0_player.prevVelX = a_g3;
@@ -290,8 +322,10 @@ s32 Player_HandleContact_80067028(void) {
                 D_800EC2A0_player.prevVelZ = b_g3;
                 D_800EC2A0_player.velZ = b_g3;
             }
+
             D_800EC2A0_player.dir.vx = scr->v10.vx;
             D_800EC2A0_player.dir.vz = scr->v10.vz;
+
             if (s3 == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
@@ -313,6 +347,7 @@ s32 Player_HandleContact_80067028(void) {
             c->dir.vx = x;
             c->dir.vz = z;
             }
+
             c->prevVelY = a_g4;
             c->velY = a_g4;
             Player_SetState_80064268(0x2B);
@@ -346,16 +381,19 @@ s32 Player_HandleContact_80067028(void) {
                 c->dir.vx = x;
                 c->dir.vz = z;
                 }
+
                 c->prevVelY = a_g6;
                 c->velY = a_g6;
                 Player_SetState_80064268(0x1D);
                 Sound_PlaySE_800878D0(0x5F);
             }
+
             Player_PlaySE_800689CC(9);
             break;
         }
         break;
     }
+
     Pad_Vibrate_8001418C(1, 0xF0, 5);
     Camera_Shake_80048A20(0);
     // the remaining goto r1 / r2 / ret0 choose which shared return block a path jumps to;

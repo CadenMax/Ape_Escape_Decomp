@@ -19,10 +19,12 @@ Vec Boxing_CrossNormalize_8010A51C(Vec *a, Vec *b) {
         D_801687A0_crossProduct.vy >>= 1;
         D_801687A0_crossProduct.vz >>= 1;
     }
+
     if (D_801687A0_crossProduct.vx | D_801687A0_crossProduct.vy | D_801687A0_crossProduct.vz) {
         VectorNormal(&D_801687A0_crossProduct, &D_801687B0_crossNormal);
     } else {
         D_801687B0_crossNormal = D_801687A0_crossProduct;
     }
+
     return D_801687B0_crossNormal;
 }

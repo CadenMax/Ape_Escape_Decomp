@@ -19,6 +19,7 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
             break;
         case 1:
             ZakoAI_Type11_CheckGrab_8013D4C8(obj);
+
             if (Player_WithinXZ_80057114(obj->posX, obj->posZ, 0x400)) {
                 ZakoAI_Type11_AddHitSphere_8013D430(obj, 0, 0xB01, 0x200);
             }

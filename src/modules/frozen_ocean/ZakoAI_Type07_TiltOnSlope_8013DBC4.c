@@ -20,9 +20,11 @@ void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
     int diff;
 
     diff = a->posY.w - a->prevY;
+
     if ((u32) (a->pathIdx - 5) < 2U) {
         diff = 0;
     }
+
     if (diff == 0) {
         if (a->rotX > 0) {
             a->rotX -= 10;
@@ -36,6 +38,7 @@ void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
         if (v < 0) {
             v = -v;
         }
+
         if (v < 0x71) {
             if (diff > 0) {
                 a->rotX += 10;
@@ -44,5 +47,6 @@ void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
             }
         }
     }
+
     a->prevY = a->posY.h;
 }

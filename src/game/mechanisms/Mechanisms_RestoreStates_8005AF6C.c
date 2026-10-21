@@ -96,10 +96,12 @@ s32 Mechanisms_RestoreStates_8005AF6C(void) {
                 D_800F4410_gameHi.mechanisms[k].unk8 = D_800B90F0_mechanismSaves[i].unkE;
                 break;
             }
+
             D_800B90F0_mechanismSaves[i].used = -1;
             D_800B90F0_mechanismSaves[i].room = -1;
             D_800B90F0_mechanismSaves[i].index = -1;
         }
     }
+
     return 0;
 }

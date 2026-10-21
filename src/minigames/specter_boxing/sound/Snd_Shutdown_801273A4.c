@@ -24,11 +24,13 @@ void Snd_Shutdown_801273A4(void) {
     EnterCriticalSection();
     CloseEvent(p->spuEvent);
     ExitCriticalSection();
+
     for (j = 0; j < 0x18; j++) {
         for (i = 0; i < 0x32; i++) {
             D_8016E370_sndVoices[j][i] = 0;
         }
     }
+
     for (j = 0; j < 0x7F; j++) {
         for (i = 0; i < 3; i++) {
             D_8016ED00_sndBanks[j][i] = 0;

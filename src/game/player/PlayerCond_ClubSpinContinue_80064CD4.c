@@ -20,5 +20,6 @@ s32 PlayerCond_ClubSpinContinue_80064CD4(void) {
     if ((D_800F5224_clubSpinHold != 0) || (p->rightState & 0x30) || ((s16)p->rightFwd < 0xB50)) {
         ret = 1;
     }
+
     return ret;
 }

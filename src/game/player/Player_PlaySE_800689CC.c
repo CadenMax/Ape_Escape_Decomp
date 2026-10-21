@@ -36,5 +36,6 @@ void Player_PlaySE_800689CC(s32 id) {
     case 6:
         return;
     }
+
     Sound_PlaySE_800878D0(sound);
 }

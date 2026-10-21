@@ -40,22 +40,26 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         obj->searchRadius = obj->areaRadius;
         obj->areaRadius -= 0x190;
         obj->flags.w &= ~0x80000;
+
         if (obj->pathLen != 0) {
             Zako_WarpToPathPoint_80058658(obj, 0);
             Zako_FacePathPoint_8005868C(obj, 1);
             obj->pathIdx = 0;
             obj->turnSpeed = 0x5B;
         }
+
         ZakoAI_Type0A_TurnAround_8013D850(obj);
         obj->anim = 0;
         obj->animFrame = ((Entry *)obj->animTable)[0].start;
         obj->flags.w |= 8;
     }
+
     switch (obj->state) {
     case 1:
         if (obj->unkA8 != 0) {
             obj->unkA8 -= 20;
         }
+
         if (ZakoAI_Type0A_Patrol_8013DC34(obj, (obj->unkA8 >> 3) + 0x21) == 0 && ZakoAI_Type0A_CanCharge_8013D8BC(obj) != 0) {
             obj->state = 3;
             obj->anim = 2;
@@ -73,9 +77,12 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
             if (ZakoAI_Type0A_Lunge_8013DDA8(obj, k) != 0) {
                 break;
             }
+
             ZakoAI_Type0A_HitSphereAhead_8013DE0C(obj, 0x190, 0xC8);
         }
+
         ZakoAI_Type0A_AttackSE_8013DEA8(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 4;
             obj->anim = 0;
@@ -87,6 +94,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         break;
     case 2:
         ZakoAI_Type0A_Decelerate_8013DF8C(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].start + 0x23) {
             ZakoAI_Type0A_FrontEffect_8013DF04(obj);
             obj->state = 5;
@@ -95,6 +103,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         break;
     case 5:
         ZakoAI_Type0A_BackOff_8013E004(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             ZakoAI_Type0A_TurnAround_8013D850(obj);
             obj->state = 1;

@@ -28,13 +28,17 @@ loop:
             do {
                 best = d;
             } while (0);
+
             idx = i;
         }
     }
+
     i++;
     if (i < 32) goto loop;
+
     if (idx != -1) {
         return D_800F52B0_targets[idx];
     }
+
     return 0;
 }

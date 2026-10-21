@@ -26,18 +26,22 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
         if (e->unk6 == 0x80) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 > obj->sizeY) {
             e->unk6 = obj->sizeY;
+
             if (e->type == 1) {
                 e->state = 0;
             } else {
                 e->state = 1;
             }
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
         } else {
             obj->y -= 0x20;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].posY -= 0x20;
             }
@@ -46,6 +50,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
     case 0:
         if (Mechanism_ActorInBox_8008EC38(obj, 1, &e->unkE) == 0) {
             e->state = 2;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
@@ -56,8 +61,10 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
         if (e->unk6 == (obj->sizeY / 32 - 4) * 32) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
         }
+
         if (e->unk6 < 0) {
             e->unk6 = 0;
+
             if (e->type == 1) {
                 e->state = 3;
             } else {
@@ -65,6 +72,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             }
         } else {
             obj->y += 0x20;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].posY += 0x20;
             }
@@ -74,5 +82,6 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
     case 4:
         break;
     }
+
     return 0;
 }

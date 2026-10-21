@@ -49,6 +49,7 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void) {
             break;
         }
     }
+
     DrawSync(0);
     return 0;
 }

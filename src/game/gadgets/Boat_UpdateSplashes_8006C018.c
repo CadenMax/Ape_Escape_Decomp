@@ -28,24 +28,29 @@ void Boat_UpdateSplashes_8006C018(void) {
 
     boat = D_800B4E84_vehicle;
     pos.y = boat->posY + 0x20;
+
     if (!(D_800EC410_game.frame & 1)) {
         mask = ((D_800E53E0_pad.leftMag | D_800E53E0_pad.rightMag) != 0) * 8;
         pos.x = boat->posX - (D_800EC2A0_player.dir.vx / 64);
         pos.z = boat->posZ - (D_800EC2A0_player.dir.vz / 64);
         Effect_SpawnWaterGlow_8006EF68(&pos);
+
         if (!(D_800EC410_game.frame & (mask + 7))) {
             pos.x = boat->posX;
             pos.z = boat->posZ;
             Effect_SpawnRings_800702E4(&pos, D_800B1E04_waterRing, 1, 0, 0);
         }
     }
+
     pos.y = boat->posY;
+
     if (D_800B4E84_vehicle->unk8D & 0x10) {
         pos.x = boat->posX - (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ + (D_800EC2A0_player.dir.vx / 20);
         Effect_SpawnRings_800702E4(&pos, D_800B1E04_waterRing, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &pos);
     }
+
     if (D_800B4E84_vehicle->unk8C & 0x10) {
         pos.x = boat->posX + (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ - (D_800EC2A0_player.dir.vx / 20);

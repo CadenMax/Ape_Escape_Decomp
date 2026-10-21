@@ -48,19 +48,23 @@ void TVTower_Boss_UpdateChargeEffect_8013E6E4(void) {
             }
         }
     }
+
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     prim = (LineG2T *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 31, p = D_80144370_chargeStreaks; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
             gte_ldv0(p);
             gte_rtps();
             gte_stsxy(sxy0);
             gte_stszotz(&otz);
+
             if ((u32)(otz - 1) >= 0xFFF) {
                 break;
             }
+
             if (p->asEffect == 0) {
                 v.vx = p->x - p->vx * 8;
                 v.vy = p->y - p->vy * 8;
@@ -82,5 +86,6 @@ void TVTower_Boss_UpdateChargeEffect_8013E6E4(void) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
 }

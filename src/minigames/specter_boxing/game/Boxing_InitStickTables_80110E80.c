@@ -20,19 +20,24 @@ void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     if (a >= 0x40) {
         a = 0x40;
     }
+
     if (b < 2) {
         b = 1;
     }
+
     if (b >= 0x400) {
         b = 0x400;
     }
+
     D_80135E08_deadzoneInner = a;
     D_80135E0A_stickRange = b;
+
     for (i = 0; i < 0x81; i++) {
         q = (D_8012E354_sinTable[i] << 7) / D_8012E354_sinTable[(i - 0x100) & 0x3FF];
         w = dist2d(q, 0x80);
         D_80169030_deadzoneScale[i] = (b * (w << 4)) / (w - a);
     }
+
     for (i = 0; i < 0x400; i++) {
         D_80169238_deadzoneRing[i].x = (D_8012E354_sinTable[i] * a) / 1024;
         D_80169238_deadzoneRing[i].y = (D_8012E354_sinTable[(i + 0x100) & 0x3FF] * a) / 1024;

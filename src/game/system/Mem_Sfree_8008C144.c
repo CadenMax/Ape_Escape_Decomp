@@ -13,6 +13,7 @@ void Mem_Sfree_8008C144(s32 ptr) {
         if (*p == ptr) {
             *p = 0;
         }
+
         i++;
         p++;
     } while (i < 0x40);

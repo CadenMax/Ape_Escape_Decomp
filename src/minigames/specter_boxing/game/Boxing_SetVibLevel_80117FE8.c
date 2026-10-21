@@ -55,6 +55,7 @@ s32 func_80118000(s32 i) {
     if (D_80135E2C_padState[i] != 2) {
         return 0;
     }
+
     return ~((D_8016A3A0_padBufs[i].b2 << 8) | D_8016A3A0_padBufs[i].b3);
 }
 
@@ -109,6 +110,7 @@ s32 func_801181D0(void) {
         D_80135D1A_sceneTimer = b + 1;
         D_80135D08_gameFlags = f & 0xDFDF;
     }
+
     Boxing_StepAnimScript_8010A02C(D_80146380_boxers);
     Boxing_UpdateParticles_80110394();
     Boxing_UpdateVibration_80113188();

@@ -35,5 +35,6 @@ s32 Mechanism_ZoneChainOffUpdate_80140574(Mechanism *e) {
         }
         break;
     }
+
     return 0;
 }

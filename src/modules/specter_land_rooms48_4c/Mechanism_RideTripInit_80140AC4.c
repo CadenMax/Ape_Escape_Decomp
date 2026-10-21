@@ -31,6 +31,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->unk6 = 0;
+
     if (D_800EC410_game.entrance == 0) {
         D_801434C0_rideLoopSE_50AD.handle = -1;
         D_801434C0_rideLoopSE_50AD.active = 0;
@@ -40,6 +41,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         self->state = 0;
         i = 0;
         self->unkC = obj->unk22;
+
         if (self->unkA > 0) {
             do {
                 node = &((Node *)D_800EC410_game.pathNodes)[obj->unk22];
@@ -47,6 +49,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
                 i++;
             } while (i < self->unkA);
         }
+
         D_800B4E24_roomModels[obj->model].posX = node->x;
         D_800B4E24_roomModels[obj->model].posY = node->y;
         D_800B4E24_roomModels[obj->model].posZ = node->z;
@@ -61,14 +64,17 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         self->state = 2;
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = 2;
+
         if (D_801434C0_rideLoopSE_50AD.handle < 0) {
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
             D_801434C0_rideLoopSE_50AD.active = 1;
         }
+
         if (D_801434C4_rideLoopSE_50AE.handle < 0) {
             D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
             D_801434C4_rideLoopSE_50AE.active = 1;
         }
     }
+
     return 0;
 }

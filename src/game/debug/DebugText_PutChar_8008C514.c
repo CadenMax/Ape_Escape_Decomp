@@ -86,8 +86,10 @@ void DebugText_PutChar_8008C514(s32 ch) {
     s32 row;
 
     ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+
     if (D_800DF8BC_debugTextColour < 4) {
         s = D_800EC410_game.prim;
+
         if (ch != 0) {
             CVec cc; CVec *col;
             col = &D_800DF898_debugText.rgb;
@@ -109,6 +111,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
         } else {
             D_800DF898_debugText.offsetX += 8;
         }
+
         D_800EC410_game.prim = s;
     } else {
         x = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
@@ -117,11 +120,13 @@ void DebugText_PutChar_8008C514(s32 ch) {
         w = D_800B3450_debugGlyphs[ch].w;
         row = (ch >= 0x4F) + (ch >= 0x34);
         h = 16;
+
         if (ch >= 0x1C) {
             v = row * 16 + 0x50;
         } else {
             v = (row * 16) | 0x40;
         }
+
         { CVec *col = &D_800DF898_debugText.rgb;
         p->c = *col; }
         p->len = 9;

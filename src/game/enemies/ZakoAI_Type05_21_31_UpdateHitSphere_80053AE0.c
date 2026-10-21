@@ -13,7 +13,9 @@ void ZakoAI_Type05_21_31_UpdateHitSphere_80053AE0(Zako *z) {
         if (speed > 0) {
             z->unkA8 = -speed;
         }
+
         return;
     }
+
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xA0, (s16)z->posX, (s16)(z->posY - 0x72), (s16)z->posZ, z->attack, z->collFlags);
 }

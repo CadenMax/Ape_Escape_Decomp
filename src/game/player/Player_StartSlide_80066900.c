@@ -19,10 +19,13 @@ void Player_StartSlide_80066900(Struct80066900 *normal) {
 
     if (D_800EC2A0_player.cookies > 0) {
         temp = (D_800EC2A0_player.dir.vx * normal->vx) + (D_800EC2A0_player.dir.vz * normal->vz);
+
         if (D_800EC2A0_player.velY < 0) {
             D_800EC2A0_player.velY = 0;
         }
+
         Sound_PlaySE_800878D0(0x2B);
+
         if (temp > 0) {
             Player_SetState_80064268(0x2F);
             D_800EC2A0_player.velX = D_800EC2A0_player.velX / 4;
@@ -32,6 +35,7 @@ void Player_StartSlide_80066900(Struct80066900 *normal) {
             D_800EC2A0_player.velX = D_800EC2A0_player.velX / 2;
             D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 2;
         }
+
         D_800EC38E_playerVelSettled = 0;
     }
 }

@@ -20,9 +20,11 @@ void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *z) {
 
     dist = Math_AngleXZ_80046360(z->posX - D_800EC2A0_player.posX, z->posZ - D_800EC2A0_player.posZ);
     ang = rsin(z->orbitAngle) / 32;
+
     if (z->flags.h[1] & 1) {
         Zako_StepSpeedRamp_80056DE4(z, 0x28, 0x14, 0);
     }
+
     rad = (dist + 0x200) % 4096;
     scale = ang + 0x12C;
     Zako_WalkToXZ_80055AC0(z,

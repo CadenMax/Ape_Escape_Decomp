@@ -16,12 +16,15 @@ void Snd_StopSE_80128F40(s16 slot) {
     if (Snd_WaitTickIdle_80127024() != 0) {
         return;
     }
+
     if ((slot & 0x7FFF) >= 0x18) {
         return;
     }
+
     if (slot >= 0x18) {
         return;
     }
+
     p += slot & 0x7FFF;
     if (p->seActive != 0) {
         p->wait = 0;
@@ -32,6 +35,7 @@ void Snd_StopSE_80128F40(s16 slot) {
         p->loopCount = 0;
         p->loopJump = 0;
     }
+
     for (i = 0; i < 0x18; i++) {
         e = &D_8016E370_sndVoices[i];
         if (e->isSE != 0 && (e->seq == slot || e->seq == (slot & 0x7FFF))) {
@@ -40,12 +44,15 @@ void Snd_StopSE_80128F40(s16 slot) {
                 D_8016F3F4_spuRegs->voice[i].adsr2 = 0;
                 e->active = 0;
             }
+
             e->released = 1;
+
             if (i < 0x10) {
                 D_8016F3F4_spuRegs->keyOffLo = 1 << i;
             } else {
                 D_8016F3F4_spuRegs->keyOffHi = 1 << (i - 0x10);
             }
+
             Snd_SpinDelay_80123490(2);
         }
     }

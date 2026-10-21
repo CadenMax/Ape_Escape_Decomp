@@ -17,14 +17,17 @@ void ZakoAI_Type10_Charge_801407DC(Zako *entity) {
         ZakoAI_Type10_StartReturn_8014061C(entity);
         return;
     }
+
     if (entity->flags.h[1] & 1) {
         Zako_StepSpeedRamp_80056DE4(entity, 0x53, 0x37, 0);
     }
+
     if (Zako_MoveToPoint_80055738(entity, entity->unkBC, entity->unkBE, entity->unkC0,
                       (s32)((u16)entity->unkA8 << 16) >> 19) != 0) {
         ZakoAI_Type10_StartReturn_8014061C(entity);
         return;
     }
+
     dst = &entity->dir.vx;
     dst[0] = entity->velX;
     dst[1] = entity->velY;

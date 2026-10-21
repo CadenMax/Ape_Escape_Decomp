@@ -14,11 +14,13 @@ s32 Snd_CloseBank_800A1DAC(s16 bank) {
                     return -1;
                 }
             }
+
             D_800E1240_sndBanks[bank].used = 0;
             D_800E1240_sndBanks[bank].hdr = 0;
             D_800E1240_sndBanks[bank].spuAddr = 0;
             return 0;
         }
     }
+
     return -1;
 }

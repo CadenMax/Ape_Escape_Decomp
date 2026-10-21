@@ -39,18 +39,23 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_Init_8013D95C(obj);
         obj->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(obj, obj->radius);
+
     if (obj->monkeySignal == 4) {
         obj->life = 0;
         obj->monkeySignal = 0;
     }
+
     obj->turnSpeed = 0x2D;
     ZakoAI_Type04_StepSounds_8013D5A4(obj);
     ZakoAI_Type04_Nop_8013D1B0(obj);
+
     switch (obj->state) {
     case 1:
         Zako_FollowPath_800585F0(obj, 0x14, 0, 1);
         Obj_ApplyVelocity_80055510(obj);
+
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type04_LookForSpike_8013D8AC(obj);
         }
@@ -83,10 +88,12 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_HandleHits_8013D260(obj);
         Obj_ApplyVelocity_80055510(obj);
         Zako_SpawnEffect_80057524(obj, 6, 0, 0, 0);
+
         if (obj->anim == 8 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].end) {
             obj->anim = 3;
             obj->animFrame = ((Entry *)obj->animTable)[3].start;
         }
+
         if (obj->countdown == 0 || --obj->countdown == 0 || Zako_IsNearPathPoint_8005848C(obj, &obj->posX, 0x32, obj->pathIdx) != 0) {
             obj->state = 5;
             obj->velZ = 0;
@@ -100,10 +107,12 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         if (obj->anim == 9) {
             ZakoAI_Type04_HandleHits_8013D260(obj);
         }
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
             obj->animFrame = ((Entry *)obj->animTable)[0].start;
+
             if (D_80141154_type04SmashPending != 0) {
                 D_80141154_type04SmashPending = 0;
                 Obj_Countdown_800558AC(obj, 0x5A);
@@ -112,6 +121,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         break;
     case 8:
         ZakoAI_Type04_AttackHit_8013D468(obj);
+
         if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
@@ -119,6 +129,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         }
         break;
     }
+
     if (obj->life == 0) {
         obj->status = 1;
     }

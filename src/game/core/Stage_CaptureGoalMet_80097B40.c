@@ -16,22 +16,27 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     if (g->gameMode == 0x13) {
         return g->monkeysCaught >= g->monkeysToCatch;
     }
+
     switch (g->stage) {
     case 0x16:
         if (Save_ProgressByte_8009648C(0) != 5) {
             return 0;
         }
+
         if (g->monkeysCaught >= g->monkeysToCatch) {
             goto yes;
         }
+
         return 0;
     case 0x11:
         if (Save_ProgressByte_8009648C(1) != 5) {
             return 0;
         }
+
         if (g->monkeysCaught >= g->monkeysToCatch) {
             goto yes;
         }
+
         return 0;
     case 0x18:
     case 0x19:
@@ -42,24 +47,30 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         if (Save_ProgressByte_8009648C(3) != 5) {
             return 0;
         }
+
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
         // every "goto yes" shares this one return 1 inside the switch; plain
         // return 1 statements lay the function out differently; needed for the byte match
         yes:
             return 1;
         }
+
         return 0;
     }
+
     h = &D_800EC410_game;
     n = h->clearStatus;
     if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;
     }
+
     if (n == 1 && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
+
     if (n == 2 && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
+
     return 0;
 }

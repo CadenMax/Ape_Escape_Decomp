@@ -12,11 +12,14 @@ s32 Sound_StopSE_80088144(s32 sound, s32 handle) {
     if (handle < 0) {
         return 0;
     }
+
     id = handle;
     Snd_StopSE_800A337C(id);
+
     if ((sound & -0x1000) != 0) {
         return 0;
     }
+
     Sound_ReleaseLoopSlot_800882E4(sound, id);
     return 0;
 }

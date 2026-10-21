@@ -15,14 +15,17 @@ u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size) {
 
     i = 0;
     dst = Mem_Smalloc_8008C17C(size);
+
     while ((i >> 1) < size) {
         count = *src & 0xF;
         val = *src >> 4;
         hi = val << 4;
         j = 0;
+
         do {
             p = dst + (i >> 1);
             c = *p;
+
             if (i & 1) {
                 c &= 0xF0;
                 c |= val;
@@ -30,11 +33,14 @@ u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size) {
                 c &= 0x0F;
                 c |= hi;
             }
+
             *p = c;
             j++;
             i++;
         } while (count >= j);
+
         src++;
     }
+
     return dst;
 }

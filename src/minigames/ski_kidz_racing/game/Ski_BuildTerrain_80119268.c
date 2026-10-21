@@ -22,6 +22,7 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
         D_80173DA0_crossVec.vy >>= 1;
         D_80173DA0_crossVec.vz >>= 1;
     }
+
     if (D_80173DA0_crossVec.vx | D_80173DA0_crossVec.vy | D_80173DA0_crossVec.vz) {
         VectorNormal(&D_80173DA0_crossVec, &D_80173DB0_crossNormal);
     } else {
@@ -55,26 +56,31 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     s32 ax, ay, az, bx, by, bz;
 
     src = data + *(s32 *)data + 4;
+
     if (flag) {
         shade = 0;
     } else {
         shade = data + *(s32 *)(data + 8);
     }
+
     hdr = data + *(s32 *)data;
     w = ((u16 *)hdr)[0];
     h = ((u16 *)hdr)[1];
     ox = (0x100 - ((s16 *)hdr)[0]) / 2;
     oz = (0x100 - ((s16 *)hdr)[1]) / 2;
+
     for (i = 0; i < 256; i++) {
         for (j = 0; j < 256; j++) {
             D_8015F240_heightMap[i][j] = 0;
         }
     }
+
     for (i = 0; i < h; i++) {
         for (j = 0; j < w; j++) {
             D_8015F240_heightMap[oz + i][ox + j] = src[(h - 1 - i) * w + j] + 0x80;
         }
     }
+
     for (i = 0; i < 256; i += 8) {
         for (j = 0; j < 256; j += 8) {
             sum = 0;
@@ -84,9 +90,11 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
                     sum += D_8015F240_heightMap[i + k][j + l] * 3;
                 }
             }
+
             D_80140530_terrainBlockAvg[i / 8][j / 8] = sum / 64;
         }
     }
+
     for (i = 0; i < 256; i++) {
         for (j = 0; j < 256; j++) {
             nrm(0, -0x40, -0x40, D_8015F240_heightMap[i][(j - 1) & 0xFF] - D_8015F240_heightMap[i][j], 0, D_8015F240_heightMap[(i - 1) & 0xFF][j] - D_8015F240_heightMap[i][j]);
@@ -104,27 +112,34 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
             if (c < 0) {
                 c = 0;
             }
+
             if (c >= 0x40) {
                 c = 0x3F;
             }
+
             x = j - ox;
             z = i - oz;
+
             if (shade == 0) {
                 l = 0;
             } else {
                 st = (w + 3) >> 2;
+
                 if ((u16)x < w && (u16)z < h) {
                     zi = z + 1;
                     hc = (shade[(h - zi) * st + (x >> 2)] >> (6 - (x & 3) * 2)) & 3;
                 } else {
                     hc = 0;
                 }
+
                 l = hc;
             }
+
             x = l;
             if (x != 0) {
                 c -= c * x / 3;
             }
+
             D_801458C0_terrainShades[i][j] = c;
         }
     }

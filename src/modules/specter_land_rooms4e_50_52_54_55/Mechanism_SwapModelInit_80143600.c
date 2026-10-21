@@ -28,5 +28,6 @@ s32 Mechanism_SwapModelInit_80143600(Actor *self) {
     } else {
         self->state = 0;
     }
+
     return 0;
 }

@@ -40,9 +40,11 @@ s32 Mechanism_AmbientSEUpdate_80143AEC(Obj *self) {
         pos[2] = -0x2600;
         Sound_SetSEPosVolume_80087C0C(0x91, self->loopSE91, 0x1800, pos);
     }
+
     if (Save_ProgressByte_8009648C(0xD) != 5) {
         Snd_SetSEVolScale_800A3650(self->loopSEB7, 0x1000, 0x1000);
         Snd_SetSEVolScale_800A3650(self->loopSEB8, 0x1000, 0x1000);
     }
+
     return 0;
 }

@@ -37,6 +37,7 @@ s32 RoomObjKind06_Turntable_80089BF0(Unk80089BF0 *obj, s16 id) {
     if (ang < 0) {
         ang += 0x1000;
     }
+
     if ((obj->kind & 0xF000) == 0) {
         sc = obj->unk1C;
         ang2 = ((((ang * sc) / 4096) + obj->phase) << 12) / sc;
@@ -44,19 +45,23 @@ s32 RoomObjKind06_Turntable_80089BF0(Unk80089BF0 *obj, s16 id) {
         sc = obj->unk1C;
         ang2 = ((((ang * sc) / 4096) - obj->phase) << 12) / sc;
     }
+
     dist = Vec_Length_80046638(D_800EC2A0_player.posX - obj->x, 0, D_800EC2A0_player.posZ - obj->z);
     dx = ((dist * rcos(ang)) / 4096) - ((dist * rcos(ang2)) / 4096);
     dz = ((dist * rsin(ang)) / 4096) - ((dist * rsin(ang2)) / 4096);
     dy = 0;
+
     if (dx == 0 && dz == 0) {
         obj->phase = obj->phase + 1;
     } else {
         obj->phase = 1;
     }
+
     if (D_800EC2A0_player.floorObj == id) {
         D_800EC2A0_player.posX += dx;
         D_800EC2A0_player.posY += dy;
         D_800EC2A0_player.posZ += dz;
     }
+
     return 0;
 }

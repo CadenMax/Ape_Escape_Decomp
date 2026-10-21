@@ -47,7 +47,9 @@ void Banana_GameDestroy_801050A4(Obj *obj, s32 flags) {
             } while (b != p);
         }
     }
+
     Banana_BgDestroy_80101E48(obj, 2);
+
     if (flags & 1) {
         __builtin_delete(obj);
     }

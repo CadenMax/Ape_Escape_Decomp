@@ -14,5 +14,6 @@ void Snd_SetKeyOnBit_8009E514(u32 seq, u32 voice) {
         p->keyOnLo |= 1 << idx;
         return;
     }
+
     p->keyOnHi |= 1 << (idx - 0x10);
 }

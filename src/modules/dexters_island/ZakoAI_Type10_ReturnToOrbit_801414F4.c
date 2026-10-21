@@ -18,6 +18,7 @@ void ZakoAI_Type10_ReturnToOrbit_801414F4(Zako *self) {
         self->state = 1;
         Obj_Countdown_800558AC(self, 0x1E);
     }
+
     Zako_ReturnToHomeY_80055BBC(self, 8);
     ZakoAI_Type10_KeepAboveGround_801414D4(self);
 }

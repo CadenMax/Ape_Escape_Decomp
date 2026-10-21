@@ -8,6 +8,7 @@ void Pad_FixRecv_800130D8(u8 *buf) {
         buf[2] = status;
         buf[3] = status;
     }
+
     if ((buf[1] & 0xF) < 3U) {
         buf[4] = 0x80;
         buf[5] = 0x80;

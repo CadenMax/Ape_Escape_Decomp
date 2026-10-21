@@ -31,6 +31,7 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
 
     count = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->watchEntry >= 0) {
         counter = &D_800EC410_game.mechanisms[self->watchEntry];
         count = counter->unk16;
@@ -39,11 +40,13 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
     switch (self->state) {
     case 0:
         prev = self->scale;
+
         if (count < self->scale) {
             self->state = 2;
             self->scale = prev - self->decayStep;
         } else {
             self->scale = count;
+
             if (count >= self->threshold) {
                 self->scale = self->threshold;
                 self->state = 1;
@@ -61,6 +64,7 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
         self->scale = self->scale - self->decayStep;
         if (self->scale < count) {
             self->scale = count;
+
             if (count >= self->threshold) {
                 self->scale = self->threshold;
                 self->state = 1;
@@ -87,6 +91,7 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
             self->loopSE = -1;
         }
     }
+
     GreatWall_CountGrowApply_801404B0(obj, self);
     return 0;
 }

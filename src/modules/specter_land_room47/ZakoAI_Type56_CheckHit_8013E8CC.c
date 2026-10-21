@@ -25,9 +25,11 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         Zako_PlayHitEffect_80052884(obj);
         Obj_PlaySE_80055424(obj, 0xAD);
         obj->contact = 0;
+
         if (obj->life < 13) {
             D_80140CF4_satelliteCount = 5;
         }
+
         if (obj->life == 0) {
             obj->anim = 0xB;
             obj->animFrame = ((Entry *)obj->animTable)[0xB].start;
@@ -44,11 +46,13 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
             obj->animFrame = ((Entry *)obj->animTable)[1].start;
             obj->prevAnim = 4;
         }
+
         D_80140D40_hittable = 0;
         Zako_SetTypeModel_80052058(obj, 0xA5);
     } else if ((obj->flags.w >> 20) & 1) {
         obj->flags.w &= 0xFFEFFFFF;
         Zako_SetTypeModel_80052058(obj, 0x56);
+
         if (obj->life == 0) {
             ZakoAI_Type56_SpawnType39_8013E83C(obj);
             ZakoAI_Type56_Remove_8013E88C(obj);
@@ -61,6 +65,7 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
             ZakoAI_Type56_StartJuggle_8013E7C8(obj);
         }
     }
+
     if (D_80140D44_rearmTimer != 0) {
         if (--D_80140D44_rearmTimer == 0) {
             D_80140D40_hittable = 1;

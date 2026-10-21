@@ -31,6 +31,7 @@ void StunClub_Update_8009A8E0(void) {
         StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
+
     v = D_800EC2FE_playerState;
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.stretch < 0x2000) {
@@ -38,25 +39,31 @@ void StunClub_Update_8009A8E0(void) {
             D_800F51E0_gadgets.u.stunClub.stretchSpeed += abs(D_800E5594_padRightSpin) * 4;
         }
     }
+
     D_800F51E0_gadgets.u.stunClub.stretch += D_800F51E0_gadgets.u.stunClub.stretchSpeed;
     D_800F51E0_gadgets.u.stunClub.stretchSpeed += D_800F51E0_gadgets.u.stunClub.accel;
+
     if (D_800F51E0_gadgets.u.stunClub.stretch < 0) {
         D_800F51E0_gadgets.u.stunClub.stretch = 0;
         D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
         D_800F51E0_gadgets.u.stunClub.accel = 0;
     }
+
     k = D_800F51E0_gadgets.u.stunClub.spinHold;
     if (k > 0) {
         if (k > 5) {
             k = 5;
         }
+
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
+
     f = &D_800F51E0_gadgets;
     z = f->u.stunClub.stretch;
     if (z > 0x800) {
         z = 0x800;
     }
+
     StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
     SetRotMatrix(&f->u.stunClub.mat);
     SetTransMatrix(&f->u.stunClub.mat);
@@ -70,10 +77,12 @@ void StunClub_Update_8009A8E0(void) {
             if (f->u.stunClub.voice == -1) {
                 f->u.stunClub.voice = Sound_PlayLooped_800879B8(0, 0x3D);
             }
+
             Trail_Push_8001F8D0();
             goto end;
         }
     }
+
     if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
         Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
         D_800F51E0_gadgets.u.stunClub.voice = -1;
@@ -93,6 +102,7 @@ void func_8009AB08(void) {
         StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
+
     v = D_800EC2FE_playerState;
     if (v < 0x8C) {
         if (v >= 0x8A && D_800F51E0_gadgets.u.stunClub.stretch < 0x2000) {
@@ -100,8 +110,10 @@ void func_8009AB08(void) {
             D_800F51E0_gadgets.u.stunClub.stretchSpeed += abs(D_800E5594_padRightSpin) * 4;
         }
     }
+
     D_800F51E0_gadgets.u.stunClub.stretch += D_800F51E0_gadgets.u.stunClub.stretchSpeed;
     D_800F51E0_gadgets.u.stunClub.stretchSpeed += D_800F51E0_gadgets.u.stunClub.accel;
+
     if (D_800F51E0_gadgets.u.stunClub.stretch < 0) {
         D_800F51E0_gadgets.u.stunClub.stretch = 0;
         D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
@@ -110,13 +122,16 @@ void func_8009AB08(void) {
         D_800F51E0_gadgets.u.stunClub.stretch = 0x960;
         D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
     }
+
     k = D_800F51E0_gadgets.u.stunClub.spinHold;
     if (k > 0) {
         if (k > 5) {
             k = 5;
         }
+
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
+
     StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
     f = &D_800F51E0_gadgets;
     SetRotMatrix(&f->u.stunClub.mat);

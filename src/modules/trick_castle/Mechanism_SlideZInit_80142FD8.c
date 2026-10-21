@@ -28,5 +28,6 @@ s32 Mechanism_SlideZInit_80142FD8(UnkArg *self) {
         self->timer = 0;
         obj->baseZ = obj->z;
     }
+
     return 0;
 }

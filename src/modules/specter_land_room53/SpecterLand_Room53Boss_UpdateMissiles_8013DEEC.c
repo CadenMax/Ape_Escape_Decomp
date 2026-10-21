@@ -44,9 +44,11 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
         if (q->state == 0) {
             continue;
         }
+
         for (j = 6; j >= 0; j--) {
             q->trail[j + 1] = q->trail[j];
         }
+
         switch (q->state) {
         case 1:
             q->size = 1;
@@ -63,21 +65,26 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, &q->vx);
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(4, &q->trail[0]);
+
                 for (k = 0; k < 5; k++) {
                     Effect_SpawnFrom_8006974C(0xC8, &q->trail[0], D_80140394_effectScripts, 0);
                 }
+
                 Sound_PlaySE_800878D0(0x8F);
                 Sound_PlaySE_800878D0(0x77);
             }
             break;
         case 2:
             q->count++;
+
             if (q->size < 0x14) {
                 q->size += 2;
             }
+
             d.vx = q->target.vx - q->trail[0].vx;
             d.vy = q->target.vy - q->trail[0].vy;
             d.vz = q->target.vz - q->trail[0].vz;
+
             if (VectorNormalSS(&d, &d) <= 0x960F || q->count >= 0x40 ||
                 (q->shape != 0 && (q->shape->contact >> 28) == 6)) {
                 q->trail[0].vy = -0x3620;
@@ -88,6 +95,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             } else {
                 SpecterLand_Room53Boss_AddHitSphere_8013D708(q, D_80140470_bossParts, 0x80);
             }
+
             q->vx = (q->vx * 925) >> 10;
             q->vy = (q->vy * 925) >> 10;
             q->vz = (q->vz * 925) >> 10;
@@ -100,9 +108,11 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             q->vx = q->vx < -0xC4 ? -0xC4 : (q->vx > 0xC4 ? 0xC4 : q->vx);
             q->vy = q->vy < -0xC4 ? -0xC4 : (q->vy > 0xC4 ? 0xC4 : q->vy);
             q->vz = q->vz < -0xC4 ? -0xC4 : (q->vz > 0xC4 ? 0xC4 : q->vz);
+
             if (q->trail[0].vy >= -0x3640) {
                 q->trail[0].vy = -0x3640;
             }
+
             v.vx = q->trail[0].vx;
             v.vy = q->trail[0].vy;
             v.vz = q->trail[0].vz;
@@ -112,6 +122,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
         case 3:
             if (--q->timer == 0) {
                 q->state = 0;
+
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
                     SpecterLand_Room53Boss_DropItem_8013D078(&q->trail[0]);
                 }
@@ -119,6 +130,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             break;
         }
     }
+
     for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
         if (q->state != 0) {
             Effect_DrawStrip_8006F430(&q->trail[0], 7, D_80140448_missileTrailTexture, q->size);

@@ -13,6 +13,7 @@ u8 Snd_EvNoteOff_8009E3BC(u8 seq) {
 
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
+
     for (i = 0; i < 0x18; i++) {
         e = &D_800E08B0_sndVoices[i];
         if (e->active == 1 && e->isSE == 0 && e->seq == seq && e->bank == p->bank &&
@@ -27,9 +28,11 @@ u8 Snd_EvNoteOff_8009E3BC(u8 seq) {
                 e->released = e->active;
                 e->damperHeld = 0;
             }
+
             Snd_SetKeyOffBit_8009E5B8(seq, (u8) i);
         }
     }
+
     p->pos += 3;
     return seq;
 }

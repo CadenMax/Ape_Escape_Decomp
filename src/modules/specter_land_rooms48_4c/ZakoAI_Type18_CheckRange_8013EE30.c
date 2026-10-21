@@ -21,6 +21,7 @@ void ZakoAI_Type18_CheckRange_8013EE30(Zako *z, Zako *parent) {
         z->unk8F = 0;
         return;
     }
+
     near = 0x40000;
     if (z->state != 6 && d < near) {
         z->state = 6;

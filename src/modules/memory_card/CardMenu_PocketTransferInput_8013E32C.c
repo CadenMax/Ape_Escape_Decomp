@@ -27,6 +27,7 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
             D_8013F2B8_transferRow = fade;
         }
     }
+
     if (D_800E5548_padRepeat == 0x4000) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8_transferRow += 1;
@@ -40,8 +41,10 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
         Sound_PlaySE_800878D0(1);
         return 1;
     }
+
     if (flags & 0x20) {
         Sound_PlaySE_800878D0(3);
+
         if (D_8013F2B8_transferRow == 0) {
             if (D_8013F614_counts[0] > D_8013F614_counts[6]) {
                 CardMenu_PocketSetState_8013CD3C(0x1F, 0);
@@ -52,5 +55,6 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
             CardMenu_PocketSetState_8013CD3C(0x28, 0);
         }
     }
+
     return 0;
 }

@@ -11,9 +11,11 @@ s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
         dst[0] = src[0];
         dst[1] = src[2] - (s16)src[0x11] / 2;
         dst[2] = src[4];
+
         if (type == 1 && (D_800EC310_playerStateFlags & 0xF0) == 0x60) {
             dst[1] = src[2] + (s16)src[0x11] / 2;
         }
     }
+
     return 0;
 }

@@ -55,10 +55,12 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
     if (h < 0) {
         return 0;
     }
+
     h = ramp->y - h;
     if (D_800B2194_collisionPos->y < h + 0x40) {
         return 0;
     }
+
     Ground_CurvedRampCentre_8004FE68(ramp, &centre);
     r1 = ramp->sizeX - ramp->unk24;
     dx = ramp->unk24;
@@ -67,19 +69,23 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
     if (dist == 0) {
         dist = 1;
     }
+
     if ((r2 - dist < 0 ? dist - r2 : r2 - dist) <= r1) {
         if (ramp->unk26 < ramp->sizeY) {
             m = ramp->unk26;
         } else {
             m = ramp->sizeY;
         }
+
         t = D_800B2194_collisionPos->y - query->unk8;
         if (t < ramp->y && ramp->y - m < D_800B2194_collisionPos->y) {
             out->unkC = ramp->y - t;
             return 1;
         }
+
         return 0;
     }
+
     if (dist < r2) {
         k = r2 - r1 - query->unk0;
         dx = D_800B2194_collisionPos->x - centre.x;
@@ -92,6 +98,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
             } else {
                 nx++;
             }
+
             if (D_800B2194_collisionPos->z > centre.z) {
                 nz--;
             } else {
@@ -110,6 +117,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
             } else {
                 nx--;
             }
+
             if (D_800B2194_collisionPos->z > centre.z) {
                 nz++;
             } else {
@@ -117,6 +125,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(StructA *ramp, StructC *query, StructC *o
             }
         }
     }
+
     ((s32 *)out)[0] = centre.x + nx - D_800B2194_collisionPos->x;
     ((s32 *)out)[2] = centre.z + nz - D_800B2194_collisionPos->z;
     return 1;

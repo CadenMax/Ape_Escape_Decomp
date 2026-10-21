@@ -12,11 +12,13 @@ void Snd_SetMasterVolume_80128098(s32 l, s32 r) {
     } else {
         volL = l << 7;
     }
+
     if (r & 0x80) {
         volR = (r << 7) + 0x7FFF;
     } else {
         volR = r << 7;
     }
+
     D_8016F3F4_spuRegs->mainVolL = volL;
     D_8016F3F4_spuRegs->mainVolR = volR;
 }

@@ -17,6 +17,7 @@ void Briefing_ClampVertsY_80139F18(s32 mode, s32 count, s32 limit) {
 
     src = D_800E7DC0_projVerts;
     dst = D_800EA120_vertWork;
+
     switch (mode) {
     case 0:
         for (i = 0; i < count; i++) {

@@ -38,6 +38,7 @@ void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hit
         em->obj = 0;
         return;
     }
+
     obj = Collision_AllocShape_80072280();
     em->obj = obj;
     if (obj != 0) {

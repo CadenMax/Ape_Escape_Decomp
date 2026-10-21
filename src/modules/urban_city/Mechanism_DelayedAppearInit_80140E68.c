@@ -26,5 +26,6 @@ s32 Mechanism_DelayedAppearInit_80140E68(Arg *e) {
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
     }
+
     return 0;
 }

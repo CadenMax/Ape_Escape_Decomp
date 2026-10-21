@@ -42,25 +42,33 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
         D_80146770_state = 1;
         return 1;
     }
+
     if (t & 0x100) {
         return -1;
     }
+
     if (t & 0x1000) {
         Sound_PlaySE_800878D0(0);
+
         if (--D_80146774_cursor < 0) {
             D_80146774_cursor = 0xB;
         }
     }
+
     if ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 0x4000) {
         Sound_PlaySE_800878D0(0);
+
         if (++D_80146774_cursor >= 0xC) {
             D_80146774_cursor = 0;
         }
     }
+
     CutsceneViewer_DrawText_8014666C(D_80146908_title, 0xA0, 0x28, 0);
+
     for (i = 0; i < 12; i++) {
         CutsceneViewer_DrawText_8014666C(D_80146910_rowNames[i], 0x6E, i * 20 + 0x46, 1);
     }
+
     ((PolyG4 *)D_800EC410_game.prim)->len = 8;
     ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
     ((PolyG4 *)D_800EC410_game.prim)->code |= 2;

@@ -20,10 +20,12 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     self->unk8F = 0;
     self->flags.w &= ~0x40;
     self->pathIdx = 1;
+
     if (self->pathLen != 0) {
         Zako_WarpToPathPoint_80058658(self, 0);
         Zako_FacePathPoint_8005868C(self, 1);
     }
+
     ZakoAI_Type52_ClearBolts_8013F904();
     self->state = 1;
     self->anim = 0;

@@ -29,13 +29,16 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
     }
 
     D_8013AF86_infoPage = 0;
+
     if (D_800E53E0_pad.held & 4) {
         D_8013AF86_infoPage = 1;
+
         if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 4) {
             Sound_PlaySE_800878D0(0xB);
         }
     } else if (D_800E53E0_pad.held & 8) {
         D_8013AF86_infoPage = 2;
+
         if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 8) {
             Sound_PlaySE_800878D0(0xB);
         }
@@ -44,6 +47,7 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
     if (D_8013AF7C_choosingSlot == 0) {
         if (D_800E5548_padRepeat == 0x1000) {
             Sound_PlaySE_800878D0(0);
+
             do {
                 D_8013AF7A_actionCursor--;
                 if (D_8013AF7A_actionCursor < 0) {
@@ -52,6 +56,7 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
             } while (D_8013B010_actionEnabled[D_8013AF7A_actionCursor] != 1);
         } else if (D_800E5548_padRepeat == 0x4000) {
             Sound_PlaySE_800878D0(0);
+
             do {
                 D_8013AF7A_actionCursor++;
                 if (D_8013AF7A_actionCursor >= 5) {
@@ -65,19 +70,24 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
                 Sound_PlaySE_800878D0(3);
                 return -4;
             }
+
             return 0;
         }
+
         if (D_8013AF7A_actionCursor < 0) {
             return 0;
         }
+
         if (D_8013AF7A_actionCursor >= 5) {
             return 0;
         }
+
         if (CardMenu_ConfirmPressed_8013A418() != 0) {
             D_8013AF7C_choosingSlot = 1;
             D_800E3946_cardSlot = 0;
             Sound_PlaySE_800878D0(3);
         }
+
         return 0;
     }
 
@@ -90,6 +100,7 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
     if (CardMenu_ConfirmPressed_8013A418() != 0) {
         if (D_8013AF7A_actionCursor == 1) {
             Sound_PlaySE_800878D0(3);
+
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room >= 0) {
                 nextState = 0xD;
             } else if (D_8013AF8C_unformatted != 0) {
@@ -102,23 +113,27 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
+
             Sound_PlaySE_800878D0(3);
             nextState = 5;
         } else if (D_8013AF7A_actionCursor == 3) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
+
             Sound_PlaySE_800878D0(3);
             nextState = 0xF;
         } else if (D_8013AF7A_actionCursor == 4) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
                 goto bad;
             }
+
             Sound_PlaySE_800878D0(3);
             nextState = 7;
         } else {
             return 0;
         }
+
         CardMenu_SetState_8013784C(nextState, 0);
         return 0;
 bad:
@@ -139,5 +154,6 @@ bad:
             D_800E3940_card.slot = 0;
         }
     }
+
     return 0;
 }

@@ -13,6 +13,7 @@ s32 Monkey_PickRunAttack_80037440(void) {
     if (D_800EC38A_playerHurtTimer != 0) {
         return 0x64;
     }
+
     for (i = 0; i < 0xC; i++) {
         index = Monkey_Rand_80032E50() & 7;
         if (((D_800AEC94_monkeyAttackSlots[index].classes >> 1) & 1) != 0) {
@@ -21,5 +22,6 @@ s32 Monkey_PickRunAttack_80037440(void) {
             }
         }
     }
+
     return 0x64;
 }

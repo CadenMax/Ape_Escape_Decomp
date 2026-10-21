@@ -30,9 +30,11 @@ void Player_WarpOutEffects_8006CC88(void) {
 
     t = D_800EC3A0_playerFlyTimer;
     p = &D_800B4E48_playerBodyPoint;
+
     if (t < 8 && (t & 3) == 0) {
         Effect_Spawn_80069918(0x112, p);
     }
+
     if (t == 1) {
         for (i = 0; i < 4; i++) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -43,15 +45,18 @@ void Player_WarpOutEffects_8006CC88(void) {
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
+
         Effect_SpawnGlow_8006EDD8(p, 1, 0xE0, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 2, 4, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
         Sound_PlaySE_800878D0(0xC);
     }
+
     if (t == 7) {
         for (i = 0; i < 40; i++) {
             Effect_Spawn_80069918(0x29, p);
         }
+
         Effect_SpawnRings_800702E4(p, &D_800B1A70_warpOutColumn, 1, 0, 0);
         Sound_PlaySE_800878D0(10);
     }

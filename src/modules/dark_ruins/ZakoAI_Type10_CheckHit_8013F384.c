@@ -19,5 +19,6 @@ s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
         Zako_PlayHitEffect_80052884(self);
         return 1;
     }
+
     return 0;
 }

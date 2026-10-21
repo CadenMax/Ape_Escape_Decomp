@@ -49,6 +49,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     Room_SetAreaBoxes_800433A0(0);
     // arr is never read; the extra temp changes register allocation, needed for the byte match
     D_800B4E24_roomModels = arr = Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
+
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
         D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;
         D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
@@ -60,6 +61,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
         *nd->model &= 0xFFFF1FFF;
         nd->areaMask = 0xFFFF;
     }
+
     for (i = 0; i < n; i++) {
         Model_Bind_80015AE0(&D_8013B730_models[i], base + (u16)base[i + 1]);
         q = (u32 *)(((u16)base[i + 6] << 2) + (u32)base);
@@ -73,5 +75,6 @@ s32 Briefing_LoadModels_80138138(s32 n) {
         D_8013B730_models[i].dirY = 0;
         D_8013B730_models[i].dirZ = -0x1000;
     }
+
     return 0;
 }

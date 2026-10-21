@@ -34,6 +34,7 @@ void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(void *pos, SVECTOR *dir, void *kin
 
     s = (Scratch *)0x1F800000;
     GalaxyMonkey_SpawnEnemyShot_80139508(pos, dir, kind);
+
     for (i = 1; i >= 0; i--) {
         GalaxyMonkey_SetSpreadRotation_80139880(i);
         gte_ldv0_t0(dir);

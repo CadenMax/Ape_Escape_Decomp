@@ -25,10 +25,12 @@ Obj *Banana_GameCreate_80105014(Obj *obj) {
     obj->vtable = D_80100174_gameVtable;
     Banana_BgCreate_80101E34(obj);
     p = obj->dancers;
+
     for (i = 1; i != -1; i--) {
         Banana_DancerCreate_801022EC(p);
         p++;
     }
+
     Banana_DancerCreate_801022EC(&obj->playerDancer);
     Banana_DebugTextCreate_8010709C(obj->pad924);
     Banana_CaptionCreate_801065F4(obj->caption);

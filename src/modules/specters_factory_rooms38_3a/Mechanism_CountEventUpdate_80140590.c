@@ -38,11 +38,13 @@ s32 Mechanism_CountEventUpdate_80140590(Actor *e)
             Mechanism_Trigger_8008FD10(e->target1, e);
             Mechanism_Trigger_8008FD10(e->target2, e);
             e->state = 2;
+
             if (D_800EC410_game.gameMode != 0x13) {
                 cam = e->eventCam;
                 if (cam > 0) {
                     EventCam_Start_8004D3BC(cam - 1);
                 }
+
                 D_800EC410_game.freezeFlags = 7;
             }
         }
@@ -50,5 +52,6 @@ s32 Mechanism_CountEventUpdate_80140590(Actor *e)
     case 2:
         break;
     }
+
     return 0;
 }

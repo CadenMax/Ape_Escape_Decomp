@@ -35,6 +35,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     } else {
         n = (arg0 != 0) << 8;
     }
+
     switch (D_8013C4F4_scene->fadeType) {
     case 2:
     case 3:
@@ -53,6 +54,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         col.cd = 0;
         break;
     }
+
     DrawSync(0);
     VSync(D_8013C524_vsyncRate);
     i = 0;
@@ -65,6 +67,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     D_800EC410_game.db[0].draw.isbg = 0;
     Gfx_SwapBuffers_8005DF78();
     DrawSync(i);
+
     for (; i < n; i += 4) {
         col.b = i;
         col.g = i;
@@ -75,11 +78,14 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+
         if (col.cd == 0) {
             return;
         }
+
         Gfx_SwapBuffers_8005DF78();
     }
+
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
 }

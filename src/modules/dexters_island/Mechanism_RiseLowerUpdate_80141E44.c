@@ -20,18 +20,25 @@ s32 Mechanism_RiseLowerUpdate_80141E44(Mechanism *e) {
     // goto dispatch (2 first, then <3 / 4 / 5): a switch builds a different compare
     // tree and the two bodies share the update tail -- needed for the byte match
     if (state == 2) goto down;
+
     if (state < 3) goto end;
+
     if (state == 4) goto end;
+
     if (state != 5) goto end;
+
     if (e->unk6 == 0) {
         Sound_PlaySEAt_80087AF8(0xAD, obj);
     }
+
     val = e->unk6 + 0x20;
     e->unk6 = val;
+
     if (obj->sizeY < val) {
         e->unk6 = obj->sizeY;
         e->state = 1;
         e->unkA = 0x2000;
+
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         } else {
@@ -46,11 +53,13 @@ s32 Mechanism_RiseLowerUpdate_80141E44(Mechanism *e) {
             e->unkA = 0x2000;
         }
     }
+
         goto update;
 down:
         if (e->unk6 == obj->sizeY) {
             Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
+
         e->unk6 -= 0x20;
         if (e->unk6 < 0) {
             e->unk6 = 0;

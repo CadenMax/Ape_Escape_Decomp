@@ -12,9 +12,11 @@ s32 PlayerCond_RightHeldBack_80064E0C(void) {
     s16 v;
 
     ret = 0;
+
     if (((Scratch *)0x1F800000)->rightMag != 0) {
         v = ((Scratch *)0x1F800000)->rightFwd;
         ret = v < -0xDDB;
     }
+
     return ret;
 }

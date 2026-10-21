@@ -10,5 +10,6 @@ void ZakoAI_Type6A_StopLoopSE_8013E260(Zako *z) {
     if (slot != -1) {
         Sound_FreeLoopSlot_800881F8(slot);
     }
+
     z->loopSE = -1;
 }

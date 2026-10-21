@@ -39,6 +39,7 @@ s32 Mechanism_TipUpInit_801408E0(Entity *g) {
         obj->sizeX = 0x40;
         rot.vx = rot.vy = 0;
         rot.vz = -g->angle;
+
         if (g->model >= 0) {
             RotMatrixZYX(&rot, D_800B4E24_roomModels[g->model].rotOrMtx);
         }
@@ -46,5 +47,6 @@ s32 Mechanism_TipUpInit_801408E0(Entity *g) {
         g->state = 4;
         g->angle = 0;
     }
+
     return 0;
 }

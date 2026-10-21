@@ -36,18 +36,23 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         ZakoAI_Type4E_Init_8013E8A8(z);
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
+
     if (D_80143168_type4EHitCooldown != 0) {
         D_80143168_type4EHitCooldown--;
     }
+
     if (z->unkA8 != 0) {
         z->unkA8 -= 10;
+
         if (D_800EC410_game.room == 9) {
             D_800EC2A0_player.moveX = -z->unkA8 / 2;
             D_800EC2A0_player.moveZ = -z->unkA8 / 2 - 10;
         } else {
             D_800EC2D8_playerMoveZ = z->unkA8;
         }
+
         if (z->unkA8 == 0) {
             if (z->loopSE != -1) {
                 Sound_FreeLoopSlot_800881F8(z->loopSE);
@@ -55,9 +60,11 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             }
         }
     }
+
     switch (z->state) {
     case 1:
         Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+
         if (z->monkeySignal == 1) {
             z->state = 2;
             z->anim = 0;
@@ -74,12 +81,14 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         break;
     case 3:
         Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
     case 4:
         ZakoAI_Type4E_Blow_8013E560(z);
+
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 8;
             z->anim = 5;
@@ -100,14 +109,17 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
                 }
             }
         }
+
         if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type4E_EndHitReaction_8013E848(z);
         }
         break;
     case 9:
         ZakoAI_Type4E_CheckHit_8013E688(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 7;
+
             if (D_800EC410_game.frame & 1) {
                 z->anim = 10;
                 z->animFrame = ((Entry *)z->animTable)[z->anim].start;
@@ -126,12 +138,14 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         } else if (d == 0x10 || d == 0x11) {
             ZakoAI_Type4E_Blow_8013E560(z);
         }
+
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
     case 8:
         ZakoAI_Type4E_Blow_8013E560(z);
+
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
             if (z->anim == 5) {
                 z->anim = 6;

@@ -25,6 +25,7 @@ s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, s32 posPtr) {
         printf(D_800A635C_strSndLoopGetErrorAdd, id);
         return -1;
     }
+
     p->handle = -1;
     p->playing = 0;
     p->id = sound;

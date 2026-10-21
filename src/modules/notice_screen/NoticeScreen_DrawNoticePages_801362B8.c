@@ -32,6 +32,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
     s32 x;
 
     t = (Sprt *)D_800EC410_game.prim;
+
     if (D_80136CF0_page == 0) {
         x = 0x28;
         Text_SetPos_8008DE90(x, 0x46);
@@ -120,6 +121,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         addp(D_800EC410_game.ot, t);
         t = (Sprt *)((u8 *)t + 8);
     }
+
     D_800EC414_gamePrim = (u8 *)t;
     return 0;
 }

@@ -11,7 +11,9 @@ void ZakoAI_Type25_Accelerate_8013E46C(s16 *vel, s16 *out, s32 delta, s32 maxVel
     } else if (v < -maxVel) {
         *vel = -maxVel;
     }
+
     *out = *vel;
+
     if (*vel < 0) {
         *vel = *vel + 1;
     } else if (*vel > 0) {

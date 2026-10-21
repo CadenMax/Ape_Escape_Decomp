@@ -62,6 +62,7 @@ void Snd_Init_800A14CC(void) {
     D_800E1934_spuRegs->ctrl = 0xC000;
     Snd_SpinDelay_8009D87C(2);
     Snd_QueueSpuWrite_800A1910(&buf, 0x1010, 0x10);
+
     while (Snd_GetDmaBusy_800A1B04() != 0) {
     }
 

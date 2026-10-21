@@ -38,11 +38,13 @@ void ZakoAI_Type16_InitShots_8013D77C(void) {
     if (D_8013F8B0_type16ShotCount >= 0x21) {
         D_8013F8B0_type16ShotCount = 0x20;
     }
+
     for (i = D_8013F8B0_type16ShotCount - 1; i >= 0; i--) {
         D_8013F8B4_type16Shots[i].timer = 0;
         D_8013F8B4_type16Shots[i].unk11 = 0;
         D_8013F8B4_type16Shots[i].owner = -1;
     }
+
     Zako_SetTypeModel_80052058(&D_8013F8B8_type16ShotModel, 0x6D);
     Zako_GetAnimTable_800520C8(&D_8013F8B8_type16ShotModel, 0x6D);
     D_8013F8B8_type16ShotModel.animFrame = 0;

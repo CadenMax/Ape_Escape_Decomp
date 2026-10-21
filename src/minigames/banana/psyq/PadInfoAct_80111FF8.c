@@ -5,11 +5,14 @@ extern Port *(*D_80118C14_padFuncPort2Info)();
 s32 PadInfoAct_80111FF8(s32 port, s32 a, s32 b) {
     Port *p = D_80118C14_padFuncPort2Info(port);
     Mode *m;
+
     if (a < 0) {
         return p->actCount;
     }
+
     if (a < p->actCount) {
         m = &p->actInfo[a];
+
         switch (b) {
         case 1: return m->b[0];
         case 2: return m->b[1];
@@ -18,5 +21,6 @@ s32 PadInfoAct_80111FF8(s32 port, s32 a, s32 b) {
         case 5: return m->b[4];
         }
     }
+
     return 0;
 }

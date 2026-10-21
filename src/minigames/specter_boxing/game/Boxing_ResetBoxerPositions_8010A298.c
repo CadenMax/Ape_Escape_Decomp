@@ -14,11 +14,13 @@ void Boxing_ResetBoxerPositions_8010A298(void) {
     D_80146380_boxers[1].slot = 1;
     D_80146380_boxers[1].x = 0;
     D_80146380_boxers[1].y = 0;
+
     if (D_80146380_boxers[1].id >= 0x14) {
         D_80146380_boxers[1].z = 0x78;
     } else {
         D_80146380_boxers[1].z = 0x80;
     }
+
     D_80146BB0_boxer2Facing[0] = 0x800;
 }
 
@@ -31,6 +33,7 @@ s16 func_8010A2F4(s32 a, s32 b) {
     } else {
         r = b & 0xFFF;
     }
+
     return r;
 }
 
@@ -50,8 +53,10 @@ s32 func_8010A31C(Boxer *o) {
             o->altHeadIndex = v & 0xFF;
             break;
         }
+
         v = *o->animScript++;
     }
+
     o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[v];
     return 0;
 }

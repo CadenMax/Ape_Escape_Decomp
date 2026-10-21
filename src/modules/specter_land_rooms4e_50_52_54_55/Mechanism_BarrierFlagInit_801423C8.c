@@ -26,6 +26,7 @@ s32 Mechanism_BarrierFlagInit_801423C8(Obj *self) {
         self->state = 0;
         D_800AFB02_barrierFlag = 0;
     }
+
     self->unk6 = 0;
     return 0;
 }

@@ -26,6 +26,7 @@ void MonkeyBook_LookAt_801368E8(SVECTOR *a, SVECTOR *b)
     if (d.vx == 0 && d.vz == 0) {
         d.vz = 0x1000;
     }
+
     VectorNormal(&d, &n);
     cy = n.vz;
     sy = -n.vx;

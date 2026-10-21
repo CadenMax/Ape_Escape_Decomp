@@ -44,5 +44,6 @@ s32 Mechanism_RevealSeqUpdate_801418DC(Anim801418DC *self) {
             }
         }
     }
+
     return 0;
 }

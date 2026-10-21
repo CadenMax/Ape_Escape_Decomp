@@ -13,9 +13,11 @@ s32 Ski_Sqrt_8011EECC(s32 n) {
     s32 hi;
 
     i = 12;
+
     if (n < 0) {
         n = -n;
     }
+
     step = 0x1000;
     val = D_8013902C_sqrtTable[12];
     res = 1;
@@ -26,19 +28,24 @@ s32 Ski_Sqrt_8011EECC(s32 n) {
     while (1) {
         if (acc >= n) {
             i--;
+
             if (n == acc) {
                 break;
             }
+
             ptr--;
+
             if (i < 0) {
                 break;
             }
+
             res -= step;
             step >>= 1;
             val = *ptr;
             acc -= delta;
             delta = res * (step + step) - val;
         }
+
         res += step;
         delta += val * 2;
         acc += delta;
@@ -49,5 +56,6 @@ s32 Ski_Sqrt_8011EECC(s32 n) {
     if (n - delta < hi) {
         res -= step;
     }
+
     return res;
 }

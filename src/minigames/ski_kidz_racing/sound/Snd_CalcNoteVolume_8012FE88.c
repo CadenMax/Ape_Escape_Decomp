@@ -20,8 +20,10 @@ u16 Snd_CalcNoteVolume_8012FE88(u8 seq, u32 pan, u8 side) {
     q = D_80180704_sndTone;
     tmp = tmp * q->volume;
     val = ((tmp >> 14) * D_8013FF00_panTable[side + ((pan >> 1) & 0x7E)]) >> 7;
+
     if (q->volMode != 0) {
         val = (val >> 7) | (q->volMode << 8);
     }
+
     return val;
 }

@@ -69,11 +69,13 @@ void Briefing_RunScript_801385B0(void) {
 
     s = &D_8013B9D8_scriptCtl;
     pc = s->pc;
+
     if (s->counterFlags & 1) {
         v = s->counter;
         if (v < 0xFFFF) {
             v++;
         }
+
         s->counter = v;
         s->counterFlags |= 2;
     }
@@ -189,6 +191,7 @@ void Briefing_RunScript_801385B0(void) {
             if ((u32)D_8013B9D8_scriptCtl.counter < (s16)pc[1]) {
                 goto done;
             }
+
             pc++;
             break;
         case 0x3C0:
@@ -197,6 +200,7 @@ void Briefing_RunScript_801385B0(void) {
                 Cd_PlayXA_80011F6C(0x28);
             } else {
                 m = 0;
+
                 switch (Room_Kind_80010CA4(w)) {
                 case 2:
                     m = 1;
@@ -217,10 +221,12 @@ void Briefing_RunScript_801385B0(void) {
                     m = 6;
                     break;
                 }
+
                 Cd_PlayXA_80011F6C(m | 0x10);
             }
             break;
         }
+
         pc++;
     }
 done:
@@ -236,6 +242,7 @@ done:
         D_8013B9D8_scriptCtl.eye.vy += dy;
         D_8013B9D8_scriptCtl.eye.vz += dz;
     }
+
     d = D_8013B9D8_scriptCtl.targetSteps;
     if (d > 0) {
         s32 dx, dy, dz;
@@ -247,12 +254,15 @@ done:
         D_8013B9D8_scriptCtl.target.vy += dy;
         D_8013B9D8_scriptCtl.target.vz += dz;
     }
+
     for (e = D_8013AF24_textEvents; e->enabled >= 0; e++) {
         if ((u8)e->enabled == 0) {
             continue;
         }
+
         D_8013B9D8_scriptCtl.x = e->x;
         D_8013B9D8_scriptCtl.y = e->y;
+
         switch (e->type) {
         case 0:
             Briefing_DrawStageInfo_80139248();
@@ -262,6 +272,7 @@ done:
         case 2:
             if (D_800EC410_game.frame % 30 < 15) {
                 Briefing_DrawBanner_80139508();
+
                 if (D_800F4410_gameHi.room != 0x13 && D_800F4410_gameHi.room != 0x24 && D_800EC410_game.frame % 30 == 0) {
                     Sound_PlaySE_800878D0(0xAF);
                 }

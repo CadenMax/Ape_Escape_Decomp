@@ -35,6 +35,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Anim *self) {
                 self->state = state;
                 self->timer = 0;
             }
+
             return 0;
         case 1:
             self->timer++;
@@ -48,6 +49,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Anim *self) {
                 sub = &D_800EC410_game.mechanisms[self->target2];
                 sub->state = 1;
             }
+
             return 0;
         case 2:
             self->timer++;
@@ -60,8 +62,10 @@ s32 Mechanism_EventSeqUpdate_80143344(Anim *self) {
                 sub->state = 5;
                 Sound_PlaySE_800878D0(0xB3);
             }
+
             return 0;
         }
     }
+
     return 0;
 }

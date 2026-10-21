@@ -35,6 +35,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
 
     if (z->kbMode != 0) {
         ZakoAI_Type6B_StopLoopSE_8013F1B0();
+
         if (z->life != 0) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 1000) != 0) {
                 Part *a = (Part *)z->attach0;
@@ -50,14 +51,18 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
         } else {
             z->prevAnim = 9;
         }
+
         if (z->homeY + 0x600 < z->posY) {
             ZakoAI_Type6B_Remove_8013F800(z);
         }
+
         return 1;
     }
+
     flags = z->flags.w;
     if ((flags >> 20) & 1) {
         z->flags.w = flags & 0xFFEFFFFF;
+
         if (z->life != 0) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 1000) != 0) {
                 z->state = 0xA;
@@ -65,6 +70,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
                 ZakoAI_Type6B_StartLoopSE_8013F170(z, 0x65);
                 return 0;
             }
+
             z->state = 9;
             ZakoAI_Type6B_SetAnim_8013F1F4(z, 8);
             z->unkDD = 0;
@@ -89,5 +95,6 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
             }
         }
     }
+
     return 0;
 }

@@ -98,6 +98,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
     sp->tri[3].v[2].vz = 0;
     prim = (PolyG3 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     for (i = 15; i >= 0; i--) {
         p = &D_80141880_debris[i];
         if (p->life != 0) {
@@ -106,18 +107,22 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             p->y += p->vy;
             p->z += p->vz;
             p->vy += 4;
+
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
                 Effect_Spawn_80069918(4, p);
+
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
                 }
+
                 if (p->vy >= -0xB) {
                     p->life = 0;
                     continue;
                 }
             }
+
             sp->rot.vx = (p->life << 7) & 0xFFF;
             sp->rot.vy = (p->life << 7) & 0xFFF;
             sp->rot.vz = (p->life << 7) & 0xFFF;
@@ -132,6 +137,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             gte_rtpt();
             gte_stsxy3c(sp->sxy);
             gte_stszotz(&sp->otz);
+
             if ((u32)(sp->otz - 1) < 0xFFF) {
                 prim->tag.len = 6;
                 prim->c0 = 0x323C8028;
@@ -151,6 +157,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             }
         }
     }
+
     D_800EC414_gamePrim = (u8 *)prim;
     return 0;
 }

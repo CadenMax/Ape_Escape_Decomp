@@ -22,6 +22,7 @@ void ZakoAI_Type07_CheckBackHit_8013D870(Zako *z) {
                 ZakoAI_Type07_RemoveBackTarget_8013D81C(z);
                 return;
             }
+
             z->state = 4;
             Obj_Countdown_800558AC(z, 0x1E);
             Obj_PlaySE_80055424(z, 0x6A);

@@ -33,13 +33,16 @@ int Mechanism_CountSlideZInit_80140C00(Task *task)
     task->state = 0;
     task->counter = 0;
     task->field16 = -1;
+
     if (task->entry >= 0) {
         entry = &D_800EC410_game.mechanisms[task->entry];
         entry->unk6 = task->value;
     }
+
     if (task->other >= 0) {
         entry = &D_800EC410_game.mechanisms[task->other];
         entry->unk6 = task->value;
     }
+
     return 0;
 }

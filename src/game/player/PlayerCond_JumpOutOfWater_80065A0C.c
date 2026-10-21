@@ -20,7 +20,9 @@ s32 PlayerCond_JumpOutOfWater_80065A0C(void) {
                 return 1;
             }
         }
+
         return 0;
     }
+
     return 0;
 }

@@ -8,6 +8,7 @@ s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius
     s32 ret;
 
     ret = 0;
+
     if (Zako_IsPlayerOutOfRangeY_8005650C(z, y) != 0) {
         ret = 1;
     } else if (radius != 0) {
@@ -15,5 +16,6 @@ s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius
             ret = 1;
         }
     }
+
     return ret;
 }

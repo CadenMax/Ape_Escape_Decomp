@@ -14,17 +14,21 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     s32 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
+
     switch (e->state) {
     case 0:
         if (e->unkA == 1 && obj->contact >= 0) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
+
             if (e->unk8 == 0) {
                 model = obj->model;
                 if (model >= 0) {
                     D_800B4E24_roomModels[model].areaMask = 0xFFFF;
                 }
             }
+
             e->state = 2;
+
             if (e->unkE >= 0) {
                 Mechanism_PathChainStart_8013DC70(e->unkE, 1);
             }
@@ -33,6 +37,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     case 1:
         if (obj->unk32 >= e->unkC * 2) {
             e->state = 2;
+
             if (e->unkE >= 0) {
                 Mechanism_PathChainStart_8013DC70(e->unkE, 1);
             }
@@ -41,12 +46,15 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     case 2:
         if (obj->unk32 >= e->unk10 * 2) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
+
             if (e->unk12 >= 0) {
                 Sound_PlaySEAt_80087AF8(e->unk12, obj);
             }
+
             e->state = 3;
         }
         break;
     }
+
     return 0;
 }

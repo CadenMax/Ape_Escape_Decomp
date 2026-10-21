@@ -8,6 +8,7 @@ extern void Effect_SpawnDebris_80071180(void *arg0, s32 arg1);
 void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant) {
     Effect_Spawn_80069918(0x109, pos);
     Effect_SpawnDebris_80071180(pos, model);
+
     switch (variant) {
     case 0:
     default:

@@ -24,6 +24,7 @@ s32 Mechanism_BreakOnTriggerUpdate_801412C4(Arg0 *self) {
     s32 trigState;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     if (self->state == 0) {
         trigger = &D_800EC410_game.mechanisms[self->watchEntry];
         trigState = trigger->state;
@@ -32,11 +33,13 @@ s32 Mechanism_BreakOnTriggerUpdate_801412C4(Arg0 *self) {
             Pad_Vibrate_8001418C(0, 1, 3);
             self->state = trigState;
             obj->flags |= 0x8000;
+
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
                 Effect_Break_8006AAC0(obj, obj->model, 1);
             }
         }
     }
+
     return 0;
 }

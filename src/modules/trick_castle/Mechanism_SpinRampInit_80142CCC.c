@@ -44,6 +44,7 @@ s32 Mechanism_SpinRampInit_80142CCC(Task *task) {
 
     if (channel->state == 3) {
         task->state = 2;
+
         if (task->kind == 1) {
             entry->unk2E = task->value;
         } else if (task->kind == 2) {
@@ -60,5 +61,6 @@ s32 Mechanism_SpinRampInit_80142CCC(Task *task) {
         task->state = 0;
         task->counter = 0;
     }
+
     return 0;
 }

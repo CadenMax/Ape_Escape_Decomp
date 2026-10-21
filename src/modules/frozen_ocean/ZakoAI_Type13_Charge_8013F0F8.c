@@ -17,13 +17,16 @@ void ZakoAI_Type13_Charge_8013F0F8(Zako *e) {
         ZakoAI_Type13_StartReturn_8013EF6C(e);
         return;
     }
+
     if (e->flags.h[1] & 1) {
         Zako_StepSpeedRamp_80056DE4(e, 0x53, 0x37, 0);
     }
+
     if (Zako_MoveToPoint_80055738(e, e->unkBC, e->unkBE, e->unkC0, (s32)e->unkA8 >> 3) != 0) {
         ZakoAI_Type13_StartReturn_8013EF6C(e);
         return;
     }
+
     p = &e->dir;
     p->vx = e->velX;
     p->vy = e->velY;

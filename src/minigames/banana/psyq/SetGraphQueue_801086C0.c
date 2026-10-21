@@ -43,10 +43,12 @@ s32 SetGraphQueue_801086C0(s32 mode) {
             D_80116444_gpuPrintf(D_8010032C_setGraphQueFmt, mode);
         } while (0);
     }
+
     if (mode != D_80116448_gpuEnv.que) {
         D_80116440_gpuJtbPtr->reset(1);
         D_80116448_gpuEnv.que = mode;
         DMACallback(2, 0);
     }
+
     return old;
 }

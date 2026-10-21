@@ -66,9 +66,11 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
     frame = o->animFrame >> 7;
     cur = (Key *)o->anim;
     nbu = ((Anim *)cur)->nb;
+
     if (frame + 1 == ((Anim *)cur)->n) {
         frac = 0;
     }
+
     nb = (s16)nbu;
     cur = &((Anim *)cur)->k[frame * nb];
     nxt = &cur[nb];
@@ -78,12 +80,14 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
             src = &m1;
         } else {
             dst = &o->bones[i];
+
             if (i == 0) {
                 src = &m3;
             } else {
                 src = &o->bones[D_8012CDA8_boneParents[i]];
             }
         }
+
         if (frac == 0) {
             sv.vx = -cur->r[0];
             sv.vy = cur->r[1];
@@ -118,10 +122,12 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
             continue;
 
         }
+
         dst->t[0] += sv.vx;
         dst->t[1] += sv.vy;
         dst->t[2] += sv.vz;
     }
+
     dst = &o->bones[i];
     src = &o->bones[D_8012CDA8_boneParents[i]];
     RotMatrix(&o->pose[16], &mt);

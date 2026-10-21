@@ -58,10 +58,12 @@ void Effect_UpdateRings_8006FF48(void) {
     p = D_800BAFC0_rings;
     for (; i >= 0; i--, p++) {
         if (p->life == 0) continue;
+
         if (p->delay != 0) {
             p->delay--;
             continue;
         }
+
         p->life--;
         Effect_DrawRing_8006FA70(p);
         p->color -= p->colorStep;
@@ -72,13 +74,16 @@ void Effect_UpdateRings_8006FF48(void) {
         p->r1ZStep = p->r1ZStep * 7 / 8;
         p->r1Step = p->r1Step * 15 / 16;
         p->r2Step = p->r2Step * 15 / 16;
+
         if (p->shape != 0 && ((u32)p->shape->contact >> 28) == 6) {
             p->addShape = 0;
             continue;
         }
+
         if (p->addShape == 0) continue;
         o = Collision_AllocShape_80072280();
         p->shape = o;
+
         if (o == 0) continue;
         d = p->r1 - p->r2;
         r = d < 0 ? -d : d;

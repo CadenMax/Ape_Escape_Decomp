@@ -48,9 +48,11 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
 
     if (((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         Camera_ExitLook_80048450();
+
         switch (D_800E6990_cameraCtl.radarView) {
         case 0:
             Camera_SetRadarTarget_80047EAC();
+
             if (D_800B4E04_radarTarget != 0) {
                 D_800E6990_cameraCtl.radarView = 1;
                 Camera_EndSlingshotAim_8004B530();

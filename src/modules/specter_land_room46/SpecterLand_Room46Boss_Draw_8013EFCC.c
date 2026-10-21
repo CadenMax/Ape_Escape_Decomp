@@ -8,12 +8,15 @@ extern void SpecterLand_DrawModel_8013D63C(Room46BossBody *,void *,s32);
 void SpecterLand_Room46Boss_Draw_8013EFCC(Room46BossBody *a) {
  s32 light;
  s32 phase;
+
  if(a->recoil) {
   a->posZ -= a->recoil;
   a->recoil += a->recoilStep;
   a->recoilStep += 8;
+
   if(a->recoil > 0) a->recoil=0;
  }
+
  light=0;
  if(a->hp==0) { phase=(D_800EC410_game.frame&1)*240; light=phase|0x10000; }
  else if(a->hp==2) { phase=D_80141870_glowPhase&15; if(phase>=8) phase=15-phase; light=(phase<<4)|0x10000; }

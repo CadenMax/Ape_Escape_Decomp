@@ -36,6 +36,7 @@ s32 Banana_LoadTim_801019F8(tim, px, py, cx, cy, out)
             LoadImage_80108B18(img.crect, img.caddr);
             DrawSync_8010886C(0);
         }
+
         if (img.paddr != 0) {
             img.prect->x = px;
             img.prect->y = py;
@@ -43,6 +44,7 @@ s32 Banana_LoadTim_801019F8(tim, px, py, cx, cy, out)
             DrawSync_8010886C(0);
         }
     }
+
     mode = img.mode & 7;
     switch (mode) {
     case 0:
@@ -54,14 +56,17 @@ s32 Banana_LoadTim_801019F8(tim, px, py, cx, cy, out)
     case 2:
         break;
     }
+
     if (out == 0) {
         return mode;
     }
+
     {
         out->x = img.prect->x;
         out->y = img.prect->y;
         out->w = img.prect->w * mul;
         out->h = img.prect->h;
     }
+
     return mode;
 }

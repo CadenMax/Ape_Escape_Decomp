@@ -24,6 +24,7 @@ s32 Snd_FindSEData_8009E90C(u8 id, u8 prog, u8 key) {
     if (off != -1 && !(id & 0x80) && s->seVoiceMax != 0 && D_800E1240_sndBanks[id].used == 1 && t[0] >= prog) {
         u32 sh = 1;
         u32 hf;
+
         if (t[prog + 1] != 0xFFFF && t[t[prog + 1] >> sh] >= key) {
             D_800E1918_sndProgramTable = (u8 *)h + off;
             D_800E1920_sndVelocityTable = (u8 *)h + h->velOff;
@@ -33,6 +34,7 @@ s32 Snd_FindSEData_8009E90C(u8 id, u8 prog, u8 key) {
             goto end;
         }
     }
+
     ret = 0;
 end:
     return ret;

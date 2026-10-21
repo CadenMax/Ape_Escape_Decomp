@@ -38,6 +38,7 @@ void Mechanism_DebrisSpawn_80140D88(Vec4sT *p, s32 n) {
             D_80141880_debris[i].vx = (s8)((s32)(RND - 0x80) / 8);
             D_80141880_debris[i].vy = (s8)(-(RND & 0x1F) - 0x18);
             D_80141880_debris[i].vz = (s8)((s32)(RND - 0x80) / 8);
+
             if (--count == 0) {
                 break;
             }

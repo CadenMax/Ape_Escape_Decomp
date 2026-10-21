@@ -10,13 +10,16 @@ s32 Monkey_RouteGoal_80038A3C(s16 force, s16 arg1) {
     s16 next;
 
     Monkey_UpdateDest_80035494();
+
     if ((force != 0) || (Monkey_ReachedDest_8003518C() != 0)) {
         next = Monkey_StepTowardGoal_80038140(arg1);
         if (next == -1) {
             return 0;
         }
+
         Monkey_PushNode_800350A0(next);
         return 1;
     }
+
     return Monkey_CheckTurnBack_800386E8();
 }

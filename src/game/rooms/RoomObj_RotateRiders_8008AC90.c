@@ -21,6 +21,7 @@ s32 RoomObj_RotateRiders_8008AC90(Struct8008AC90 *obj, SVECTOR *center, s16 id) 
     if ((obj->shape & 0xF000) != 0x3000) {
         return 0;
     }
+
     if (D_800EC2A0_player.floorObj == id) {
         rel.vx = D_800EC2A0_player.posX - center->vx;
         rel.vy = D_800EC2A0_player.posY - center->vy;
@@ -34,9 +35,11 @@ s32 RoomObj_RotateRiders_8008AC90(Struct8008AC90 *obj, SVECTOR *center, s16 id) 
         delta.vz = D_800EC2A0_player.posZ - prev.vz;
         Camera_MoveCurrent_800476B0(delta.vx, delta.vy, delta.vz);
     }
+
     if (D_800F5AE0_rcCar.floorObj != id) {
         return 0;
     }
+
     rel.vx = D_800F5AE0_rcCar.posX - center->vx;
     rel.vy = D_800F5AE0_rcCar.posY - center->vy;
     rel.vz = D_800F5AE0_rcCar.posZ - center->vz;

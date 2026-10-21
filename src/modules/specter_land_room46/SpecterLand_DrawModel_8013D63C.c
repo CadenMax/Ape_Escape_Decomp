@@ -44,10 +44,12 @@ s32 SpecterLand_DrawModel_8013D63C(Actor *actor, void *scale, s32 tint) {
     depth = RotTransPers(&pos, &screen, &flags, &flags);
     x = screen;
     y = screen >> 16;
+
     if (x < -0x80 || x > 0x200 ||
         y < -0x80 || y > 0x1C8 || depth > 0x1000 || depth <= 0) {
         return 1;
     }
+
     Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
     ScaleMatrix(actor->boneMats, scale);
     Model_PoseBones_800157A0(actor, 3);

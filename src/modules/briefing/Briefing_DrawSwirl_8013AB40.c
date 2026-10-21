@@ -44,6 +44,7 @@ void Briefing_DrawSwirl_8013AB40(void) {
     Briefing_UpdateSwirlColors_8013A944();
 
     i = 0;
+
     do {
         j = 0;
         do {
@@ -65,6 +66,7 @@ void Briefing_DrawSwirl_8013AB40(void) {
             src++;
             j++;
         } while (j < 16);
+
         i++;
     } while (i < 11);
 

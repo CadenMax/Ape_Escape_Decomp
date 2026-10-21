@@ -24,14 +24,17 @@ void TrickCastle_EffectRibbon_8013D628(Anim *fx) {
 
     other = &D_80144F34_effectSlots[fx->prev];
     mode = 4;
+
     if (other->timer != 0) {
         quad[0] = fx->h[0];
         quad[1] = fx->h[1];
         quad[2] = other->h[0];
         quad[3] = other->h[1];
+
         if (D_800E6A20_zako[fx->zakoSlot].type == 0x3C) {
             mode = 8;
         }
+
         TrickCastle_DrawFadeQuad_8013D230(quad, fx->timer - 1, other->timer - 1, mode);
     }
 }

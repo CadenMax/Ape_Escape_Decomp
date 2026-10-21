@@ -34,10 +34,12 @@ void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *from) {
     } else {
         ZakoAI_Type6A_AimBeam_8013E3B4(z);
     }
+
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         z->state = 2;
         z->flags.w |= 1;
     }
+
     ZakoAI_Type6A_BeamGlow_8013E310(z, &D_801418F8_type6ABeam, 0x78, 0x78);
     Effect_DrawBolt_8006F2D4(from, &D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
 }

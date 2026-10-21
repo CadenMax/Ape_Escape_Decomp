@@ -15,8 +15,10 @@ void ZakoAI_Type13_StartReturn_8013EF6C(Zako *z) {
     angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
     temp_v1 = angle + 0x1000;
     var_v0 = temp_v1;
+
     if (temp_v1 < 0) {
         var_v0 = angle + 0x1FFF;
     }
+
     z->orbitAngle = temp_v1 - ((var_v0 >> 12) << 12);
 }

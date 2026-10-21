@@ -122,6 +122,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     s32 o0, o1, o2, o3, o4;
 
     D_800A8B34_demoInputIdx = 0;
+
     if (room < 0x68) {
         if (room >= 0x63) {
             D_800A8B38_demoPlaying = 1;
@@ -135,16 +136,19 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     } else {
         D_800A8B38_demoPlaying = 0;
     }
+
     if (D_800EC410_game.clearStatus == 2) {
         D_800AE9D0_rand1 = 0x3039;
         D_800EC410_game.frame = 0;
         D_800AE9D2_rand2 = 0xD432;
     }
+
     if (D_800EC410_game.transitionReq.b == 1) {
         D_800EC410_game.freezeFlags = 1;
     } else {
         D_800EC410_game.freezeFlags = 0;
     }
+
     Mem_Init_8008C0FC();
     tbl = (s32 *)0x801544C4;
     tbl2 = (s32 *)0x80154504;
@@ -161,10 +165,12 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.debugText = 0;
     D_800EC410_game.unk8270 = 0;
     D_800F4E90_hudPanelFlags[0] = 0x32;
+
     for (i = 0; i < 32; i++) {
         Matrix_Identity_8004639C(&D_800E9D20_boneMats[i]);
         Matrix_Identity_8004639C(&D_800F47F0_poseMats[i]);
     }
+
     Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     Matrix_Identity_8004639C(&D_800EC3F0_cameraRot);
     Vehicle_ClearFlags_8007B018();
@@ -172,12 +178,15 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Room_SetAreaBoxes_800433A0(0);
     MessageObj_ClearAll_80071600();
     Cutscene_SetRoomData_8009B8A8(0);
+
     for (i = 0; i < 8; i++) {
         t = p->sections[i].b;
         if (t == 0) {
             continue;
         }
+
         a = (s32 *)p + (p->sections[i].w >> 8);
+
         switch (t) {
         case 64:
             Vehicle_Init_8009B4AC(a, 1);
@@ -210,6 +219,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
             break;
         }
     }
+
     base = (u8 *)0x80154000;
     D_800EC410_game.cameraTable = (void *)0x80102800;
     D_800EC410_game.zakoData = base + tbl[7];
@@ -217,12 +227,15 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.cameraData = base + tbl[5];
     D_800EC410_game.effData = base + tbl[9];
     D_800EC410_game.monkeyData = (s32)(base + tbl[8]);
+
     if (Sound_RoomSwapsBGM_80086FD8(room, (s16)old) != 0) {
         dst = (u32 *)D_800EC410_game.bgmSeq;
         src = (s32 *)(base + tbl[0]);
+
         for (i = 0; i < (u32)(*tbl2 + 3) >> 2; i++) {
             *dst++ = *src++;
         }
+
         if (D_800EC410_game.transitionReq.b == 2) {
             if (room == 0x4B || room == 4 || room == 3 || room == 0x21 || room == 0x22 || room == 0x1E ||
                 room == 0x20 || room == 6 || room == 8 || room == 9 || room == 0xA) {
@@ -233,13 +246,16 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
             }
         }
     }
+
     D_800EC410_game.stageData = (void *)0x80154000;
     D_800EC410_game.triggerZoneCount = *(s32 *)0x80154240;
+
     if (*(s32 *)0x80154240 == 0) {
         D_800EC410_game.triggerZones = 0;
     } else {
         D_800EC410_game.triggerZones = (void *)0x80154244;
     }
+
     D_800EC410_game.roomMap = (s32 *)p + p->roomMapOfs;
     o1 = ((s32 *)p)[p->offsetTableOfs + 1];
     o0 = ((s32 *)p)[p->offsetTableOfs];
@@ -267,17 +283,20 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.mechanisms = (u8 *)tbl[4] + (z * 8 + 0x80154004);
     D_800EC410_game.monColor = D_800AE9F4_monColorByRoom[room % 9];
     D_800EC060_roomGrid.fogColour = p->fogColour;
+
     if (p->fogOn != 0) {
         i = p->fogFar - p->fogNear;
         if (i <= 0) {
             i = 1;
         }
+
         D_800EC060_roomGrid.fogScale = 0x1000000 / i;
         D_800EC060_roomGrid.fogStart = p->fogNear;
     } else {
         D_800EC060_roomGrid.fogStart = 0x4B0;
         D_800EC060_roomGrid.fogScale = 0;
     }
+
     D_800EC060_roomGrid.fogScale = 0xF000;
     D_800EC060_roomGrid.modelFarZ = D_800EC060_roomGrid.fogStart * 4 + 0x400;
     Room_ApplyFog_80032418();
@@ -304,6 +323,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Boss_Init_8005ABB0();
     Items_SpawnRoom_80083540();
     Gadget_SetupOnRoomEnter_8007B1CC();
+
     if (p->fadeTex != 0) {
         buf = D_800A48D0_fadeTexSrcRect;
         d = p->fadeR | (p->fadeG << 8);
@@ -311,6 +331,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         d |= p->unk27 << 24;
         Room_BuildFadeTextures_8005E81C(&buf, 0, d);
     }
+
     RCCar_Remove_8009954C();
     return 0;
 }

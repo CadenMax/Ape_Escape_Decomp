@@ -31,6 +31,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
             BuzzAttack_AddMonkeyHitShapes_8013D290(0xF, -1);
             break;
         }
+
         for (i = 0; i < 8; i++) {
             m = &D_800E55C0_monkeys[i];
             if (m->state == 4 && ABS(m->posZ - s->unkC) < s->unk10 && ABS(m->posX - s->unk8) < s->unkE) {
@@ -53,5 +54,6 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
         BuzzAttack_AddMonkeyHitShapes_8013D290(0xE, s->unk14);
         break;
     }
+
     return 0;
 }

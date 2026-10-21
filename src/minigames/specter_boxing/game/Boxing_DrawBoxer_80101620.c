@@ -78,9 +78,11 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     s16 tx;
 
     which = arg4;
+
     if (o->altHeadIndex == 0) {
         useAltHead = 0;
     }
+
     alt = (u8 *)D_80135D24_altBoneVerts + D_80135D24_altBoneVerts[o->altHeadIndex - 1] + 4;
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
@@ -106,12 +108,15 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
             n = *(s16 *)pc;
             pc += 5;
             vp = vb;
+
             if (i == 2 && flag != 0) {
                 vp = (SVECTOR *)alt;
             }
+
             vb += n;
             gte_ldv0(vp);
             gte_rtps_nn();
+
             if (n != 0) {
                 do {
                     vp++;
@@ -125,7 +130,9 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
             }
         }
     }
+
     Boxing_DrawModelPrims_80100CC0(mdl, buf, (s16 *)0x1F800000, otz + 0xFFC);
+
     if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
         c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;
         c = c | (c << 8) | (c << 16);
@@ -137,9 +144,11 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         sv.vz = o->bones[13].t[2];
         r = RotTransPers(&sv, (s32 *)&sxy, &pr[0], &pr[0]);
         d = r;
+
         if ((s16)r < 0x200) {
             d = 0x200;
         }
+
         d = 0x7000 / (s16)d;
         ((PolyFT4 *)q)->c0 = c | 0x2E000000;
         ((PolyFT4 *)q)->x0 = ((PolyFT4 *)q)->x2 = sxy.vx - d;
@@ -150,9 +159,11 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         if (dz < 0) {
             dz = 0;
         }
+
         if (dz >= 0x400) {
             dz = 0x3FF;
         }
+
         ot1 = dz;
         ot1 *= 4;
         ot1 -= 0xFFC;
@@ -160,8 +171,10 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         AddPrim(ot1, &o->lowHealthEffectMode[D_80135D98_bufIdx][which]);
         AddPrim(ot1, q);
     }
+
     SetRotMatrix(mat);
     SetTransMatrix(mat);
+
     for (i = (o->id >= 0x14); i < 2; i++) {
         v.vy = 0;
         v.vx = x = o->feet[i].vx;
@@ -179,12 +192,15 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         gte_ldv0(&v);
         z = (z - 0x7D0) >> 2;
         gte_rtps_nr();
+
         if (z < 0) {
             z = 0;
         }
+
         if (z >= 0x400) {
             z = 0x3FF;
         }
+
         v.vx += 0xC0;
         gte_stsxy(p + 8);
         gte_stsxy(p + 0x30);

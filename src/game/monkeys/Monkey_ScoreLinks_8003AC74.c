@@ -38,6 +38,7 @@ void Monkey_ScoreLinks_8003AC74(s16 node) {
     toTarget.x = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     toTarget.y = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     toTarget.z = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
+
     for (i = 0; i < D_800B4DC0_monkeyNodes[node].openLinkCount; i++) {
         Monkey_NodePos_80034F18(Monkey_NodeLink_8003388C(node, i), &pos);
         toLink.x = pos.x - D_800B4DC8_curMonkey->posX;

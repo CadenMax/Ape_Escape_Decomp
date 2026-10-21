@@ -29,6 +29,7 @@ s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
     Player *player;
 
     idx = spawn->roomObj;
+
     if (spawn->unk6 == 0) {
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && hi->unk815A != 0xB) {
@@ -45,5 +46,6 @@ s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
         D_800EC2A0_player.moveZ = 0;
         D_800EC2A0_player.moveX = 0;
     }
+
     return 0;
 }

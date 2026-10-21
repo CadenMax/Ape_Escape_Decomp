@@ -25,7 +25,9 @@ void Boxing_VSyncCallback_80113888(void) {
             PutDispEnv((D_80135E28_vsyncCount & 0x10) ? &D_8016A478_dispEnvs[0] : &D_8016A478_dispEnvs[1]);
         }
     }
+
     Boxing_UpdateBgmFade_80112224();
+
     if (D_80135E30_vsyncFlags & 2) {
         Snd_Tick_80121778();
     }

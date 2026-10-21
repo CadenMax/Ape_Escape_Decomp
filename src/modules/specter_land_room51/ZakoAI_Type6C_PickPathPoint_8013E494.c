@@ -40,11 +40,13 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 away) {
     if (self->pathIdx == 0) {
         return 1;
     }
+
     count = self->pathLen;
     idx = self->pathIdx;
     if (idx == count - 1) {
         return count - 2;
     }
+
     pts = self->path;
     toPlayer.vx = D_800EC2A0_player.posX - self->x;
     toPlayer.vy = D_800EC2A0_player.posY - self->y;
@@ -62,14 +64,18 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Ent *self, s32 away) {
     VectorNormalSS(&toPrev, &toPrev);
     d1 = ((toPlayer.vx * toNext.vx) + (toPlayer.vz * toNext.vz)) / 4096;
     d2 = ((toPlayer.vx * toPrev.vx) + (toPlayer.vz * toPrev.vz)) / 4096;
+
     if (away != 0) {
         if (d2 < d1) {
             return self->pathIdx - 1;
         }
+
         return self->pathIdx + 1;
     }
+
     if (d2 < d1) {
         return self->pathIdx + 1;
     }
+
     return self->pathIdx - 1;
 }

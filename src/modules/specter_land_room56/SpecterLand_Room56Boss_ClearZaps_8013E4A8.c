@@ -15,5 +15,6 @@ void SpecterLand_Room56Boss_ClearZaps_8013E4A8(void) {
         i--;
         p++;
     } while (i >= 0);
+
     D_801452D8_nextZap = 0;
 }

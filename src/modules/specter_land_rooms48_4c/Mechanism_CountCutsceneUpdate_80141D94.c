@@ -35,6 +35,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Actor *self) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
+
     state = self->state;
     if (state != 4) {
         if (state < 5) {
@@ -44,19 +45,23 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Actor *self) {
                     link = self->hideEntry;
                     self->state = 4;
                     self->unk6 = 0;
+
                     if (link >= 0) {
                         e = &D_800EC410_game.mechanisms[link];
                         obj = &D_800EC410_game.roomObjs[e->roomObj];
                         model = obj->model;
                         obj->flags |= 0x8000;
+
                         if (model >= 0) {
                             D_800B4E24_roomModels[model].areaMask = 0;
                         }
                     }
+
                     t3 = self->model;
                     if (t3 >= 0) {
                         D_800B4E24_roomModels[t3].areaMask = 0;
                     }
+
                     Sound_SetBGMVolume_80086488(2, 0x28);
                     Cutscene_Request_8009B890(5);
                 }
@@ -69,5 +74,6 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Actor *self) {
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }
+
     return 0;
 }

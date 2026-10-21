@@ -44,13 +44,16 @@ s32 SoundTest_Main_80136000(void) {
     D_80136B4C_page = 0;
     D_80136B50_menuRow = 0;
     D_800EC410_game.debugText |= 2;
+
     while (1) {
         Pad_Update_80013254(2);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
+
         if (SoundTest_Update_801361BC() < 0) {
             break;
         }
+
         DrawSync(0);
         VSync(0);
         idx = D_800EC410_game.bufIdx;
@@ -59,6 +62,7 @@ s32 SoundTest_Main_80136000(void) {
         PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
+
     D_800EC410_game.gameMode = 3;
     return 0;
 }

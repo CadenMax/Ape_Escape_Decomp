@@ -64,5 +64,6 @@ s32 CardMenu_LoadSlotPicture_8013A490(s32 slotNo) {
             break;
         }
     }
+
     return 0;
 }

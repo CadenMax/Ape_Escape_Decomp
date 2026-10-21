@@ -39,6 +39,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         z->animFrame = ((AnimFrame *)z->animTable)[0].start;
         z->flags.w |= 8;
     }
+
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
@@ -64,5 +65,6 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
         }
         break;
     }
+
     ZakoAI_Type60_CheckHit_8013F818(z);
 }

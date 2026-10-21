@@ -37,12 +37,14 @@ void Model_Draw_80017CF4(void *ot, void *verts, UnkA17CF4 *mdl) {
     n = mdl->model->colourCount;
     p = mdl->prims;
     src = mdl->colours;
+
     for (i = 0; i < n; i++) {
         gte_ldirv(0x1000, 0, 0);
         gte_ldrgb(&src[i]);
         gte_cc();
         gte_strgb(&s->cols[i]);
     }
+
     s->uvOffset = 0;
     s->clutOffset = 0;
     s->emitFlags = 2;

@@ -11,6 +11,7 @@ s32 ZakoAI_Type1E_CheckHit_80140244(Zako *z) {
     if (D_80145D24_type1EPowerTimer != 0 || (z->contact >> 0x1C) != 0xB) {
         return 0;
     }
+
     Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
     Sound_PlaySE_800878D0(0x60);
     Sound_PlaySE_800878D0(0x15);

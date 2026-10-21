@@ -12,5 +12,6 @@ CollisionNode *Collision_AllocNode_8007203C(void) {
             return &D_800BBE60_collisionNodes[i];
         }
     }
+
     return (CollisionNode *)0;
 }

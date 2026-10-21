@@ -40,6 +40,7 @@ extern u32 D_801164F4_otTermNop;
 
 u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
     u32 *t;
+
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_801003E4_clearOTagFmt, ot, n);
     }
@@ -48,6 +49,7 @@ u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
         ((PTag *)ot)->addr = (u32)(ot + 1);
         ot++;
     }
+
     t = &D_80116508_nop2;
     *t = ((u32)&D_801164F4_otTermNop & 0xFFFFFF) | 0x04000000;
     *ot = (u32)t & 0xFFFFFF;
@@ -57,9 +59,11 @@ u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
 // libgpu ClearOTagR
 u32 *func_80108D58(u32 *ot, s32 n) {
     u32 *t;
+
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_801003FC_clearOTagRFmt, ot, n);
     }
+
     D_80116440_gpuJtbPtr->otc(ot, n);
     t = &D_80116508_nop2;
     *t = ((u32)&D_801164F4_otTermNop & 0xFFFFFF) | 0x04000000;

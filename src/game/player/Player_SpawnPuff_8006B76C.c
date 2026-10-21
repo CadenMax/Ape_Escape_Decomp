@@ -25,6 +25,7 @@ void Player_SpawnPuff_8006B76C(void) {
         func_8013F0C0();
         return;
     }
+
     if (D_800EC410_game.frame & 1) {
         memset(&pos, 0, 8);
         pos.x = D_800EC2A0_player.posX - (D_800EC2A0_player.moveX * 2);

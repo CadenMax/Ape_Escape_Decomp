@@ -35,5 +35,6 @@ s32 Ground_CurvedRampCentre_8004FE68(Trigger *obj, Pos *out) {
         out->z = obj->z + obj->sizeZ;
         break;
     }
+
     return 0;
 }

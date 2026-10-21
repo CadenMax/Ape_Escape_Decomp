@@ -37,6 +37,7 @@ void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32
     if (tint == 0) {
         dst = sp->colours;
         src = actor->model->colours;
+
         for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x1000, 0, 0);
             gte_ldrgb(&src[i]);
@@ -46,6 +47,7 @@ void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32
     } else {
         dst = sp->colours;
         src = actor->model->colours;
+
         for (i = 0; i < actor->model->colourCount; i++) {
             gte_ldirv(0x800, 0, 0);
             gte_ldrgb(&src[i]);
@@ -54,6 +56,7 @@ void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32
             dst[i] += tint;
         }
     }
+
     sp->uvOffset = 0;
     sp->clutOffset = 0;
     sp->emitFlags = 6;

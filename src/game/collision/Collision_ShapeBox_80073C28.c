@@ -51,15 +51,19 @@ s32 Collision_ShapeBox_80073C28(StructA *box, StructD *query, s32 *out) {
         box->x += box->sizeX;
         break;
     }
+
     if (box->sizeX == 0) {
         box->sizeX = 1;
     }
+
     w = box->sizeX + query->radius;
     d = box->sizeZ + query->radius;
+
     if (box->x + w < D_800B2194_collisionPos->x || D_800B2194_collisionPos->x < box->x - w
         || box->z + d < D_800B2194_collisionPos->z || D_800B2194_collisionPos->z < box->z - d) {
         return 0;
     }
+
     if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, box->y, box->sizeY) != 0) {
         dx = D_800B2194_collisionPos->x - box->x;
         dz = D_800B2194_collisionPos->z - box->z;
@@ -70,6 +74,7 @@ s32 Collision_ShapeBox_80073C28(StructA *box, StructD *query, s32 *out) {
         } else {
             side = ((dx * box->sizeZ / box->sizeX < dz) << 1) | (dx * -box->sizeZ / box->sizeX < dz);
         }
+
         if (side == 0 || side == 3) {
             out[2] = box->z - D_800B2194_collisionPos->z;
             out[2] = (D_800B2194_collisionPos->z < box->z) ? out[2] - d : out[2] + d;
@@ -77,12 +82,15 @@ s32 Collision_ShapeBox_80073C28(StructA *box, StructD *query, s32 *out) {
             out[0] = box->x - D_800B2194_collisionPos->x;
             out[0] = (D_800B2194_collisionPos->x < box->x) ? out[0] - w : out[0] + w;
         }
+
         if (D_800B2194_collisionPos->y - query->height < box->y && box->y - box->sizeY < D_800B2194_collisionPos->y) {
             if (Collision_InsideBoxXZ_80073BC4(D_800B2194_collisionPos, box) && Collision_InsideBoxXZ_80073BC4(D_800B2198_collisionPrev, box)) {
                 out[3] = box->y - (D_800B2194_collisionPos->y - query->height);
             }
         }
+
         return 1;
     }
+
     return 0;
 }

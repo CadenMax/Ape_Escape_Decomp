@@ -16,5 +16,6 @@ void ZakoAI_Type67_Split_8013D2DC(Zako *z) {
         nextType = 0x69;
         ZakoAI_Type67_SplitInto_8013D228(z, nextType);
     }
+
     Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
 }

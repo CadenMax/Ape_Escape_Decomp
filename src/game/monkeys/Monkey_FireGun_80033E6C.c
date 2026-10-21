@@ -50,11 +50,13 @@ void Monkey_FireGun_80033E6C(s16 kind) {
 
     vel.vx = D_800B4DB8_monkeyTarget->posX + rcos((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
     vel.vz = D_800B4DB8_monkeyTarget->posZ + rsin((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
+
     if (kind == 0) {
         vel.vy = D_800B4DB8_monkeyTarget->posY + 0x7D - D_800B4DC8_curMonkey->posY;
     } else {
         vel.vy = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     }
+
     VectorNormalSS(&vel, &vel);
     // do/while(0) here and below: they steer register allocation (vx/vy in t1/t0); needed for the byte match
     do {
@@ -65,18 +67,23 @@ void Monkey_FireGun_80033E6C(s16 kind) {
         pos.vy = py = (u16)D_800B4DC8_curMonkey->posY;
         pos.vz = pz = (u16)D_800B4DC8_curMonkey->posZ;
     } while (0);
+
     if (D_800B4DC8_curMonkey->action == 0x1E) {
         pos.vy = py + 0x14;
     } else {
         pos.vx = px + vx * 3;
+
         do {
             t = py - 100;
             pos.vy = t + vy * 2;
         } while (0);
+
         pos.vz = pz + vz * 3;
     }
+
     y = vel.vy;
     n = ((y << 6) >= 0) ? (y << 6) : -(y << 6);
+
     if (D_800B4DC8_curMonkey->action != 0x1E) {
         if ((s16)n < 0x424) {
             k = 4;
@@ -85,13 +92,16 @@ void Monkey_FireGun_80033E6C(s16 kind) {
         } else {
             k = (y > 0) ? 0 : 8;
         }
+
             D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart = ((u16 *)D_800B4DC8_curMonkey->animTable)[Monkey_AnimId_80032EA4() * 4] + k;
         D_800B4DC8_curMonkey->dir.vx = vel.vx;
         D_800B4DC8_curMonkey->dir.vz = vel.vz;
         VectorNormalSS(&D_800B4DC8_curMonkey->dir, &D_800B4DC8_curMonkey->dir);
     }
+
     if ((kind == 0 && (D_800AEC40_monkeyClock & 3) == 0) || (kind == 5 && D_800AEC40_monkeyClock % 5 == 0)) {
         D_800B4DC8_curMonkey->actionTime++;
+
         if (kind == 5) {
             j = 2;
             vel.vx = vel.vx * 180 / 100;
@@ -106,6 +116,7 @@ void Monkey_FireGun_80033E6C(s16 kind) {
             Monkey_QueueVoice_80033764(100, j);
             Monkey_QueueVoice_80033764(100, 3);
         }
+
         EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, j, &vel);
         D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
         D_800B4DC8_curMonkey->shotsLeft--;

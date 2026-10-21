@@ -87,10 +87,12 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     SetRotMatrix(&scr->m);
     SetTransMatrix(&scr->m);
     sxy = scr->sxy;
+
     for (i = 0; i < 12; i++) {
         angle = (i << 11) / 11 - 0x400;
         cosA = rcos(angle);
         scr->v.vy = rsin(angle);
+
         for (j = 0; j < 12; j++) {
             angle = (j << 12) / 11;
             scr->v.vx = rcos(angle) * cosA / 4096;
@@ -101,14 +103,17 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
             sxy++;
         }
     }
+
     gte_stszotz(&scr->otz);
     scr->otz -= scale >> 2;
     if (scr->otz <= 0) {
         scr->otz = 1;
     }
+
     if (scr->otz >= 0x800) {
         return;
     }
+
     clut = D_800B1C24_sphereTextures[kind & 0xFF].clut;
     u0 = D_800B1C24_sphereTextures[kind & 0xFF].u0;
     v0 = D_800B1C24_sphereTextures[kind & 0xFF].v0;
@@ -116,19 +121,23 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     dv = D_800B1C24_sphereTextures[kind & 0xFF].dv;
     p = (PolyFT4 *)D_800EC410_game.prim;
     ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+
     if (!(kind & 0x100)) {
         k = 0;
         v = v0;
+
         for (i = 0; i < 0x84; i += 12) {
             k++;
             nv = v0 + dv * k / 11;
             u = u0;
             m = 0;
+
             for (j = i; j < i + 12; j++) {
                 n = j + 1;
                 if (n >= i + 12) {
                     n = i;
                 }
+
                 gte_ldsxy3(scr->sxy[j], scr->sxy[n], scr->sxy[j + 12]);
                 gte_nclip();
                 gte_stopz(&scr->opz);
@@ -149,18 +158,22 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                 p++;
                 u = nu;
             }
+
             v = nv;
         }
     }
+
     if (kind & 0x200) {
         DrMode *d;
         u8 r2;
         u16 tpage;
+
         if (D_800EC41C_gameBufIdx != 0) {
             tpage = 0x112;
         } else {
             tpage = 0x102;
         }
+
         r2 = 0;
         d = (DrMode *)p;
         d->tag.len = 2;
@@ -169,15 +182,18 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
         d->tag.addr = ot[1].addr;
         ot[1].addr = (u32)d;
         p = (PolyFT4 *)(d + 1);
+
         for (i = 0; i < 0x84; r2 += 0x15, i += 12) {
             for (m = 0, j = i; j < i + 12; m += 0x15, j++) {
                 n = j + 1;
                 if (n >= i + 12) {
                     n = i;
                 }
+
                 gte_ldsxy3(scr->sxy[j], scr->sxy[n], scr->sxy[j + 12]);
                 gte_nclip();
                 gte_stopz(&scr->opz);
+
                 if (scr->opz < 0) {
                     p->tag.len = 9;
                     p->c0 = 0x2F000000;
@@ -195,6 +211,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                 }
             }
         }
+
         d = (DrMode *)p;
         d->tag.len = 2;
         d->code = 0xE6000001;
@@ -203,5 +220,6 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
         ot[1].addr = (u32)d;
         p = (PolyFT4 *)(d + 1);
     }
+
     D_800EC414_gamePrim = p;
 }

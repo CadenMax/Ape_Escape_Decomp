@@ -31,6 +31,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
         do {
             r = (x == 15) ? p - 15 : p + 1;
             l = (x == 0) ? p + 15 : p - 1;
+
             if (!f) {
                 p->col.b[0] = ((r - 16)->col.b[0] + (l - 16)->col.b[0] + ((p - 16)->col.b[0] * 2)) >> 2;
                 p->col.b[1] = ((r - 16)->col.b[1] + (l - 16)->col.b[1] + ((p - 16)->col.b[1] * 2)) >> 2;
@@ -40,9 +41,11 @@ void Credits_UpdateMeshColours_8013748C(void) {
                 p->col.b[1] = ((r - 16)->col.b[1] + (l - 16)->col.b[1] + ((p - 16)->col.b[1] * 2)) >> 3;
                 p->col.b[2] = ((r - 16)->col.b[2] + (l - 16)->col.b[2] + ((p - 16)->col.b[2] * 2)) >> 2;
             }
+
             p++;
             x++;
         } while (x < 16);
+
         i--;
         p -= 32;
     } while (i >= 2);
@@ -58,14 +61,19 @@ void Credits_UpdateMeshColours_8013748C(void) {
 
     if (D_800EC410_game.frame & 0xFF) {
         v = D_800EC410_game.frame << 5;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += (((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 8;
         }
+
         v = (D_800EC410_game.frame << 5) + 0x555;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF;
         }
+
         v = (D_800EC410_game.frame << 5) + 0xAAA;
+
         for (i = 0; i < 16; i++) {
             p[i].col.w += ((((rsin(v + (i << 8)) + 0x1000) >> 6) & 0xFF) << 16);
         }

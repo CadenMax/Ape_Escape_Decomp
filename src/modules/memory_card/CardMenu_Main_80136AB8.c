@@ -53,6 +53,7 @@ s32 CardMenu_Main_80136AB8(void) {
     ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
+
     if (Sound_GetBGMSeq_800864E0() < 0) {
         Load_StartList_80011194(D_8013AFA4_loadListBgm);
     } else {
@@ -62,6 +63,7 @@ s32 CardMenu_Main_80136AB8(void) {
         Cd_Manage_800125B8();
         VSync(2);
     }
+
     CardMenu_ThreadReset_80141B20();
     D_8013B230_savedVSyncCallback = VSyncCallback(CardMenu_VSyncCallback_80136D58);
     ResetGraph(1);
@@ -70,6 +72,7 @@ s32 CardMenu_Main_80136AB8(void) {
     Sound_StopSEResetVolume_80086248();
     CardMenu_Init_80136D90();
 if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; CardMenu_RunMenu_80136ED8(); } else if (D_800EC410_game.gameMode == 0x23) { D_8013AF92_caller = 0x23; CardMenu_RunSavePrompt_80137104(); }
+
     while (1) {
         switch (D_800EC410_game.gameMode) {
         case 0:

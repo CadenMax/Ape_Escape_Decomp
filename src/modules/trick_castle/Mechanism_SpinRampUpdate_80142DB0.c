@@ -21,12 +21,14 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Anim *self) {
     s32 spin;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
+
     switch (self->state) {
     case 0:
         trigger = &D_800EC410_game.mechanisms[self->watchEntry];
         if (trigger->state == 2) {
             self->state = 1;
             self->timer = 0;
+
             if (self->mode == 2) {
                 obj->unk1C = 2;
                 obj->unk36 = 0;
@@ -43,14 +45,17 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Anim *self) {
             self->state = 2;
             self->timer = self->duration;
         }
+
         if (self->mode == 1) {
             obj->unk2E = 360 - (self->timer * (360 - __builtin_abs(self->rampEnd))) / self->duration;
+
             if (self->rampEnd < 0) {
                 spin = obj->unk2E;
                 obj->unk2E = -spin;
             }
         } else if (self->mode == 2) {
             obj->unk2C = 360 - (self->timer * (360 - __builtin_abs(self->rampEnd))) / self->duration;
+
             if (self->rampEnd < 0) {
                 spin = obj->unk2C;
                 obj->unk2C = -spin;
@@ -60,5 +65,6 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Anim *self) {
     case 2:
         break;
     }
+
     return 0;
 }

@@ -72,5 +72,6 @@ s32 Mechanism_FlipPoleUpdate_80140EF8(Ctrl *ctrl) {
         }
         break;
     }
+
     return 0;
 }

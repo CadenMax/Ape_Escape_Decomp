@@ -58,11 +58,13 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
         D_800DF8D0_textPos.y += 0x12;
         return;
     }
+
     if (!(ch & 0xFF00)) {
         // the four empty loops raise ch's loop-depth-weighted ref count so it
         // gets its register first; needed for the byte match (fewer = different regs)
         do { do { do { do { if ((u8)ch < 0x10) return; } while (0); } while (0); } while (0); } while (0);
     }
+
     x = D_800DF8D0_textPos.x;
     p = D_800EC410_game.prim;
     y = D_800DF8D0_textPos.y;
@@ -70,16 +72,20 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
     // oo is dead: the copy inside an empty loop only adds weight to ot's
     // register priority; needed for the byte match
     do { oo = ot; } while (0);
+
     if (ch & 0x100) {
         c = ch & 0xFF;
         e = &D_800B37F8_esc0AGlyphs[c];
         yy = y;
+
         if (c == 0xB) {
             yy = y - 5;
+
             if (D_800EC410_game.frame & 8) {
                 e++;
             }
         }
+
         { u32 lm, hm, hh; s32 ty;
         ty = yy;
         p->len = 5;
@@ -111,6 +117,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
         } else {
             e = &D_800B3880_esc0BGlyphOther;
         }
+
         p->len = 5;
         p->mode = 0xE1000217;
         p->code = 0x65000000;
@@ -133,11 +140,14 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal) {
             ot->addr = (u32)p;
             p++;
         }
+
         x += D_800B3700_textWidths[ch];
+
         if (ch != 0xCC && ch != 0xCE) {
             x++;
         }
     }
+
     D_800DF8D0_textPos.x = x;
     D_800EC410_game.prim = p;
 }

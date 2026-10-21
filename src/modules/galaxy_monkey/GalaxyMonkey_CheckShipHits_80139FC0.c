@@ -52,38 +52,47 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
         pl->timer--;
         return;
     }
+
     p = D_8013FD20_playerShots;
     x = pl->posX;
     y = pl->posY;
+
     for (i = 0; i < 24; i++, p++) {
         if (p->active == 0) {
             continue;
         }
+
         if (p->owner == idx + 1) {
             continue;
         }
+
         dx = p->x - x;
         dy = p->y - y;
         gte_ldir12(dx, dy);
         gte_sqr0();
         gte_stmac12(dx, dy);
+
         if (dx + dy > 0x8FFF) {
             continue;
         }
+
         p->active = 0;
         Effect_Spawn_80069918(0x10A, p);
         GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 1);
     }
+
     p = D_8013FD24_enemyShots;
     for (i = 0; i < 32; i++, p++) {
         if (p->active == 0) {
             continue;
         }
+
         dx = p->x - x;
         dy = p->y - y;
         gte_ldir12(dx, dy);
         gte_sqr0();
         gte_stmac12(dx, dy);
+
         if (dx + dy < 0x4000) {
             p->active = 0;
             p->x = p->x >> 1;
@@ -97,17 +106,20 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
             return;
         }
     }
+
     o = D_8013F458_enemies;
     for (i = 0; i < 16; i++, o++) {
         if (o->type == 0) {
             continue;
         }
+
         dx = o->body.posX - x;
         dy = o->body.posY - y;
         r = o->body.radius;
         gte_ldirv(dx, dy, r);
         gte_sqr0();
         gte_stmacv(dx, dy, r);
+
         if (dx + dy < r) {
             v = (SVECTOR *)0x1F800000;
             v->vx = x >> 1;

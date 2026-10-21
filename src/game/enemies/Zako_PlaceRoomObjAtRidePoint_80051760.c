@@ -18,10 +18,12 @@ void Zako_PlaceRoomObjAtRidePoint_80051760(Zako *z) {
     s32 temp;
 
     angle = Math_AngleXZ_80046360(D_800EC2A0_player.dir.vx, D_800EC2A0_player.dir.vz);
+
     if (z->turnLeft != 0) {
         temp = angle + z->turnStep + 0x1000;
         angle = temp % 0x1000;
     }
+
     D_800EC410_game.roomObjs[z->roomObj].unk2A = rcos(angle);
     D_800EC410_game.roomObjs[z->roomObj].unk2C = 0;
     D_800EC410_game.roomObjs[z->roomObj].unk2E = rsin(angle);

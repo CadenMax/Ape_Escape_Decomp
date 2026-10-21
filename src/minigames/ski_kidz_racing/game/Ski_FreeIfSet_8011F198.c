@@ -25,6 +25,7 @@ void Ski_FreeIfSet_8011F198(void *ptr) {
     if (ptr == 0) {
         return;
     }
+
     blk = (Block *)((u8 *)ptr - 8);
     cur = D_801404B8_heapHead;
     // goto loop: as a for/while loop, loop.c hoists the HEAP_PANIC address out of the search; needed for the byte match
@@ -33,13 +34,16 @@ search:
         if (cur->size == 0) {
             HEAP_PANIC();
         }
+
         cur->size = 0;
         goto merge;
     }
+
     cur = cur->next;
     if (cur == 0) {
         HEAP_PANIC();
     }
+
     goto search;
 merge:
     cur = D_801404B8_heapHead;

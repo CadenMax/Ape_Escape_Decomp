@@ -31,6 +31,7 @@ void IcicleCave_BoatIdle_8014163C(void) {
 
     obj = D_800B4E84_vehicle;
     lim = Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ);
+
     if ((s32) ((Room_AreaAt_80079858(obj->posX, obj->posY, obj->posZ) & 0xFFFF) >> 12) == 1) {
         y = obj->posY;
         base = (s16) ((HwBlk *) 0x1F8003D4)->y - ((HwBlk *) 0x1F8003D4)->sizeY;
@@ -39,6 +40,7 @@ void IcicleCave_BoatIdle_8014163C(void) {
         } else {
             obj->posY = base + 0x20;
         }
+
         obj->savedX = obj->posX;
         obj->savedY = obj->posY;
         obj->savedZ = obj->posZ;

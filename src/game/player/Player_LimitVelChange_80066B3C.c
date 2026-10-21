@@ -21,5 +21,6 @@ s32 Player_LimitVelChange_80066B3C(s32 maxDelta) {
         D_800EC2A0_player.velZ = D_800EC2A0_player.prevVelZ + (dz * maxDelta) / (len / 64);
         return len;
     }
+
     return 0;
 }

@@ -89,6 +89,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
     s32 f;
 
     dir = 0;
+
     if (x + y != 0) {
         if (func_801077B0(ang) > 0x700) {
             dir = 1;
@@ -108,6 +109,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             dir = 8;
         }
     }
+
     mag = x * x + y * y;
     {
         s32 ex = o->ent[idx].x;
@@ -115,6 +117,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
 
         D_80118CD4_armStill[idx] = x >= ex - 2 && x <= ex + 2 && y >= ey - 2 && y <= ey + 2;
     }
+
     st = o->ent[idx].state;
     if (st < 5) if (st >= 2) {
         if (D_80118CD4_armStill[idx]) {
@@ -131,6 +134,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             D_80118CD8_armShakeTimer[idx] = 3;
         }
     }
+
     switch (o->ent[idx].state) {
     case 0:
         if (dir == 0) {
@@ -147,22 +151,26 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             o->ent[idx].dir2 = dir;
             o->ent[idx].flag = 0;
         }
+
         D_80118CD0_armMoved[idx] = 0;
         o->ent[idx].dir = dir;
         break;
     case 4:
         D_80118CD0_armMoved[idx] = 1;
+
         if (dir != o->ent[idx].dir && mag > 0x1000) {
             u8 prev, next;
 
             prev = o->ent[idx].dir - 1 > 0 ? o->ent[idx].dir - 1 : 8;
             next = o->ent[idx].dir + 1 < 9 ? o->ent[idx].dir + 1 : 1;
+
             if (prev == dir) {
                 o->ent[idx].state = 2;
             } else if (next == dir) {
                 o->ent[idx].state = 3;
             }
         }
+
         o->ent[idx].dir = dir;
         break;
     case 2:
@@ -183,6 +191,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             }
         }
         }
+
         o->ent[idx].dir = dir;
         break;
     case 3:
@@ -203,6 +212,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             }
         }
         }
+
         o->ent[idx].dir = dir;
         break;
     case 1:
@@ -226,11 +236,13 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
                 if (D_80118CD0_armMoved[idx]) {
                     Banana_PadMotorPulse_80101818(pad, 0, 0, 1);
                 }
+
                 if (--e->timer < 0) {
                     e->timer = 4;
                     e->cnt--;
                     e->jx = (rand() - 0x3FFF) % 2;
                     e->jy = (rand() - 0x3FFF) % 2;
+
                     if (e->cnt & 1) {
                         SETUV(&o->prims[0][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
                         SETUV(&o->prims[1][tbl[idx]], 0, 0x64, 0x1E, 0x1E);
@@ -243,6 +255,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
         }
         break;
     }
+
     if (!D_80118CD4_armStill[idx]) {
         e = E(o, idx);
         d = (x - e->x) * (x - e->x) + (y - e->y) * (y - e->y);
@@ -250,13 +263,16 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
         if (d > 0xFA) {
             d = 0xFA;
         }
+
         if (d < 0x3C) {
             d = 0x3C;
         }
+
         Banana_PadSetMotor_80101844(pad, 0, 1, (u8)d, 4, 0);
         e->x = x;
         e->y = y;
     }
+
     o->off[tbl[idx]].x = o->ent[idx].x / 4 + (s8)o->ent[idx].jx;
     o->off[tbl[idx]].y = o->ent[idx].y / 4 + (s8)o->ent[idx].jy;
 }

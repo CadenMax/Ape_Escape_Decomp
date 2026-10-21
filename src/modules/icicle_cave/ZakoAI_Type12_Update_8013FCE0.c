@@ -39,6 +39,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
         Obj_Countdown_800558AC(z, (RND() >> 9) + 0x40);
         z->flags.w |= 8;
     }
+
     switch (z->state) {
     case 1:
         if (ZakoAI_Type12_ShouldChase_8013F8BC(z) != 0) {
@@ -46,6 +47,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
         } else {
             ZakoAI_Type12_ReturnHome_8013FC04(z);
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 2;
             Obj_Countdown_800558AC(z, 0xF);
@@ -59,6 +61,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
             ZakoAI_Type12_Spark_8013F7F8(z, D_800EC410_game.frame & 1);
             ZakoAI_Type12_ReturnHome_8013FC04(z);
         }
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type12_Rest_8013F9D4(z);
             ZakoAI_Type12_Spark_8013F7F8(z, 1);
@@ -67,6 +70,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
     case 3:
         if (ZakoAI_Type12_ShouldChase_8013F8BC(z) != 0) {
             ZakoAI_Type12_MoveTo_8013FB54(z, D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xD7, D_800EC2A0_player.posZ);
+
             if (ZakoAI_Type12_PlayerInBox_8013F91C(z, 0x96) != 0) {
                 z->state = 4;
                 z->flags.w &= ~1;
@@ -79,6 +83,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
     case 4:
         ZakoAI_Type12_Spark_8013F7F8(z, D_800EC410_game.frame & 1);
         ZakoAI_Type12_AddHitSphere_8013FC4C(z);
+
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 5;
             ZakoAI_Type12_Spark_8013F7F8(z, 1);
@@ -91,6 +96,7 @@ void ZakoAI_Type12_Update_8013FCE0(Zako *z) {
         }
         break;
     }
+
     z->turnLeft = 0;
     ZakoAI_Type12_Tilt_8013FAB8(z);
 }

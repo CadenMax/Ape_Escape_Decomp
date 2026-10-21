@@ -32,10 +32,13 @@ s32 Mechanism_SpinBarInit_8014039C(Thing *self) {
     model = self->model;
     self->state = 0;
     self->angle = 0;
+
     if (model >= 0) {
         self->initY = D_800B4E24_roomModels[model].posY;
     }
+
     self->loopSEB1 = self->speed;
+
     if (self->speed == 0) {
         self->state = 1;
         D_800B4E24_roomModels[self->model].areaMask = 0;
@@ -45,5 +48,6 @@ s32 Mechanism_SpinBarInit_8014039C(Thing *self) {
         self->loopSEB1 = Sound_PlayLooped_800879B8(1, 0xB1);
         self->loopSEB2 = Sound_PlayLooped_800879B8(1, 0xB2);
     }
+
     return 0;
 }

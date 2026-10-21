@@ -33,6 +33,7 @@ void SetDrawEnv_80109794(u8 *dr, DrawEnv *env) {
     p[5] = LibGpu_get_tw_80109D68(&env->tw);
     p[6] = 0xE6000000;
     len = 7;
+
     if (env->isbg) {
         rect.x = env->clip.x;
         rect.y = env->clip.y;
@@ -46,5 +47,6 @@ void SetDrawEnv_80109794(u8 *dr, DrawEnv *env) {
         p[len++] = *(u32 *)&rect.x;
         p[len++] = *(u32 *)&rect.w;
     }
+
     *(u8 *)((u8 *)p + 3) = len - 1;
 }

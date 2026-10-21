@@ -43,8 +43,10 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Actor *self) {
                 EventCam_Start_8004D3BC(cam - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
+
             self->state = 2;
         }
     }
+
     return 0;
 }
