@@ -332,6 +332,7 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
+
     for (i = 0; i < 3; i++) {
         if (D_800F5150_slingLockOns[i].target != 0) {
             if (D_800F5150_slingLockOns[i].ring > 0) {
@@ -1269,6 +1270,7 @@ void Capture_Draw_8007BD98(void) {
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
     } else {
         Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
+
         for (i = 0; i < 6; i++) {
             SetRotMatrix(&D_800E9D20_boneMats[j[i].bone]);
             SetTransMatrix(&D_800E9D20_boneMats[j[i].bone]);
