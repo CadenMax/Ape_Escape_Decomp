@@ -137,9 +137,12 @@ $APE asm-sync
 rm -rf "$OUT/gen" "$OUT/obj"
 mkdir -p "$OUT/gen" "$OUT/obj"
 
-# 1. C -> asm with the per-function pipeline (one function per file -- see README).
-# Unit basenames are unique tree-wide (each ends in its VRAM address), so the
-# flat $OUT/gen intermediates cannot collide across image directories.
+# 1. C -> asm, one cc1 run + assembler pipeline per unit. A unit is usually one
+# function (<Name>_<ADDR>.c) but may define several (a multi-function file,
+# docs/build.md): cc-config then requires all of them to share one config, and
+# gen-link places each function at the address in its own name. Unit basenames
+# are unique per image (cc-config refuses a duplicate), so the flat $OUT/gen
+# intermediates cannot collide.
 # cc-config is read once (it parses 800.s) into a lookup file; bash 3.2 on macOS
 # has no associative arrays, so build.sh looks each unit up with awk.
 $APE cc-config > "$OUT/gen/ccconfig.txt"

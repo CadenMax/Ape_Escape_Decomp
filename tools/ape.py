@@ -100,7 +100,10 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       a psyq4.x pin's also from PSYQ_PIN_CC1_FLAGS:
                                       -mmips-as), or
                                       one line per src/**/*.c unit (build.sh
-                                      reads this); audited assignment
+                                      reads this; a multi-function file's
+                                      functions must all resolve to one
+                                      config, else it names the conflict);
+                                      audited assignment
                                       (incl. the -fno-schedule-insns, gp
                                       -mno-split-addresses and -mhard-float
                                       loop-hoisting pins, the latter also on
@@ -114,6 +117,11 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       original CC1PSX.EXE via win32emu)
   check-c [--all-images]              reject new explicit asm/register bindings
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
+                                      (one section per function, so a unit may
+                                      define several: a multi-function file's
+                                      definitions must be in address order,
+                                      back to back in the image, and exactly
+                                      the functions cc1 emitted)
                                       (a switch function's jump table is placed
                                       from .rodata.<fn> at its original address,
                                       cut at the first word that is not a target
@@ -1162,17 +1170,124 @@ def src_files():
     return sorted(out)
 
 
-def src_by_addr():
-    """VRAM address -> src/**/*.c path, keyed on the address suffix in the
-    filename rather than on the filename matching the 800.s symbol. Renaming a
-    matched function (func_800975E4.c -> Lamp_CountGlobalMonkeys_800975E4.c)
-    must not make it look unmatched to the picker, the grid or psyq-match."""
+# A C unit may define SEVERAL functions (a multi-function file, like the
+# developers' own translation units: src/game/gadgets/projectile.c). Every
+# function definition keeps its _XXXXXXXX name, so the addresses come from the
+# definitions inside the file, never from the file name; a one-function file
+# named <Name>_<ADDR>.c is just the one-entry case. `static inline` helpers
+# (addp, setquad, an inlined copy of a matched function) are left out: cc1 never
+# emits them as functions of their own. gen-link checks this list against the
+# `.ent` names cc1 actually wrote, so a parser miss fails the build loudly.
+_C_SKIP_RE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+_C_IDENT_RE = re.compile(r"[A-Za-z_]\w*")
+_C_NOT_FUNCS = {"__attribute__", "__attribute", "asm", "__asm", "__asm__",
+                "sizeof", "typeof", "__typeof__"}
+
+
+@functools.lru_cache(maxsize=None)
+def _c_function_defs(text):
+    """Names of the non-inline functions DEFINED at file scope in C source
+    `text`, in source order: an identifier, its parenthesised parameter list,
+    then `{` (or K&R parameter declarations and `{`), at brace depth 0."""
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))
+    t = _C_SKIP_RE.sub(blank, text.replace("\\\n", "  "))
+    t = re.sub(r"^[ \t]*#.*$", "", t, flags=re.M)          # preprocessor lines
+    out, depth, i, n = [], 0, 0, len(t)
+    pending, pending_kr, decl_start = None, False, 0
+    while i < n:
+        c = t[i]
+        if c == "{":
+            if depth == 0 and pending:
+                out.append(pending)
+            pending = None
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                decl_start = i + 1
+        elif depth:
+            pass
+        elif c == ";":
+            if not (pending and pending_kr):     # K&R `int a;` keeps it open
+                pending = None
+                decl_start = i + 1
+        elif c == "=":
+            pending = None
+        else:
+            m = _C_IDENT_RE.match(t, i)
+            if m and pending is None:
+                k = m.end()
+                while k < n and t[k].isspace():
+                    k += 1
+                if k < n and t[k] == "(":
+                    d, q = 0, k
+                    while q < n:
+                        d += {"(": 1, ")": -1}.get(t[q], 0)
+                        if d == 0:
+                            break
+                        q += 1
+                    r = q + 1
+                    while r < n and t[r].isspace():
+                        r += 1
+                    nxt = t[r] if r < n else ""
+                    # `{` = a definition; an identifier = K&R parameter
+                    # declarations before the body; `;` `,` `(` `)` `=` = a
+                    # prototype, a declarator list or a function pointer
+                    if m.group(0) in _C_NOT_FUNCS:
+                        pass                 # __attribute__((packed)) etc.
+                    elif nxt == "{" or ((w := _C_IDENT_RE.match(t, r))
+                                        and w.group(0) not in _C_NOT_FUNCS):
+                        specs = t[decl_start:i]
+                        if not re.search(r"\b(?:inline|__inline|__inline__)\b", specs):
+                            pending, pending_kr = m.group(0), nxt != "{"
+                    i = q + 1
+                    continue
+                i = m.end()
+                continue
+        i += 1
+    return tuple(out)
+
+
+def unit_functions(path):
+    """The address-named functions a src/ unit defines, in source order: every
+    non-inline definition in a .c file whose name ends in _XXXXXXXX, or the
+    file's own stem for a handwritten .s unit."""
+    path = Path(path)
+    if path.suffix != ".c":
+        return [path.stem] if addr_in_name(path.stem) is not None else []
+    return [d for d in _c_function_defs(path.read_text(errors="replace"))
+            if addr_in_name(d) is not None]
+
+
+def src_funcs_by_addr():
+    """VRAM address -> (function name, src/**/*.c path) for every function
+    every unit of the selected image defines. Keyed on the address suffix of
+    the DEFINITION, so renaming a function (func_800975E4 ->
+    Lamp_CountGlobalMonkeys_800975E4) or merging it into a multi-function file
+    never makes it look unmatched to the grid, psyq-match or the ledger."""
     out = {}
     for p in src_files():
-        a = addr_in_name(p.stem)
-        if a is not None:
-            out[a] = p
+        for name in unit_functions(p):
+            a = addr_in_name(name)
+            if a in out and out[a][1] != p:
+                sys.exit(f"src: 0x{a:08X} is defined in both "
+                         f"{out[a][1].relative_to(ROOT)} and {p.relative_to(ROOT)}")
+            out[a] = (name, p)
     return out
+
+
+def src_by_addr():
+    """VRAM address -> src/**/*.c path (see src_funcs_by_addr)."""
+    return {a: p for a, (_n, p) in src_funcs_by_addr().items()}
+
+
+def src_func_name(path, addr):
+    """The name the function at `addr` carries in src/ unit `path`: its
+    definition's name in a multi-function file, else the file's stem."""
+    for name in unit_functions(path) if path is not None else ():
+        if addr_in_name(name) == addr:
+            return name
+    return path.stem if path is not None else None
 
 
 def addr_of(name):
@@ -1813,6 +1928,32 @@ def cmd_gen_link(args):
     if pos < end_vram:
         items.append(("chunk", pos, end_vram, None))
 
+    # ---- multi-function units: what cc1 wrote must be what the file defines,
+    # and the definitions must tile one stretch of the image in source order.
+    # Every function still gets its own .text.<name> section at its own
+    # address (above), so this is a rule about the SOURCE, not a link need:
+    # a file is one of the developers' translation units only if its functions
+    # sit back to back in the image, as a linker lays out one object's .text.
+    cfunc_end = {n: e for kind, s, e, n in items if kind == "cfunc"}
+    by_stem = {s.stem: s for s in src_files()}
+    for p, names in units.items():
+        src = by_stem.get(p.name.replace(".mas.s", ""))
+        if src is None:
+            continue                     # handwritten .s unit
+        want = unit_functions(src)
+        if sorted(want) != sorted(names):
+            sys.exit(f"gen-link: {src.relative_to(ROOT)} defines {want} but cc1 emitted "
+                     f"{names}; every emitted function must be address-named and non-inline")
+        for a, b in zip(want, want[1:]):
+            if addr_of(b) <= addr_of(a):
+                sys.exit(f"gen-link: {src.relative_to(ROOT)}: {b} comes after {a} in the "
+                         "file but before it in the image; order the definitions by address")
+        for a, b in zip(want, want[1:]):
+            if cfunc_end[a] != addr_of(b):
+                sys.exit(f"gen-link: {src.relative_to(ROOT)}: {a} ends at 0x{cfunc_end[a]:08X} "
+                         f"but the next definition, {b}, starts at 0x{addr_of(b):08X}; a "
+                         "multi-function file must cover one contiguous run of the image")
+
     # ---- linker script ----
     ld = ["OUTPUT_ARCH(mips)"]
     gp = image_gp()
@@ -2370,11 +2511,42 @@ def cmd_cc_config(args):
     if args.name:
         print(config_for(args.name))
         return
-    # every src/ unit, for build.sh. A unit is named for the function it
-    # defines; a merged group shares one translation unit and one config.
+    # every src/ unit, for build.sh, keyed by the file's stem. A unit compiles
+    # with ONE cc1 run and one assembler pipeline, so every function it defines
+    # must resolve to the same config (unit_config refuses otherwise).
     lines, funcs, _ = parse_800()
+    seen = {}
     for src in src_files():
-        print(f"{src.stem} {config_for(src.stem, lines, funcs)}")
+        if src.stem in seen:
+            sys.exit(f"cc-config: two units named {src.stem} ({seen[src.stem]} and "
+                     f"{src.relative_to(ROOT)}); unit file names must be unique per image")
+        seen[src.stem] = src.relative_to(ROOT)
+        print(f"{src.stem} {unit_config(src, config_for, lines, funcs)}")
+
+
+def unit_config(src, config_for, lines, funcs):
+    """The one config a src/ unit compiles with. Each function the file defines
+    is looked up on its own (its compiler_assignments.json pin, else the image
+    default or heuristic over its own span of the dump). A function that sits
+    INSIDE a span spimdisasm merged with the one before it has no span of its
+    own and goes with that span's config. A file whose functions disagree is
+    an error naming them: pin them to one config or split the file."""
+    names = unit_functions(src) or [src.stem]
+    starts = sorted((vram_of(f["start_off"]), n) for n, f in funcs.items())
+    span_starts = [a for a, _ in starts]
+    configs = {}
+    for n in names:
+        a = addr_in_name(n)
+        i = bisect.bisect_right(span_starts, a) - 1 if a is not None else -1
+        if len(names) > 1 and i >= 0 and span_starts[i] != a and \
+                vram_of(funcs[starts[i][1]]["end_off"]) > a:
+            continue                     # interior of a merged span
+        configs[n] = config_for(n, lines, funcs)
+    if len(set(configs.values())) > 1:
+        sys.exit(f"cc-config: {src.relative_to(ROOT)} mixes configs -- one file is "
+                 "one cc1 run and one assembler pipeline, so its functions must agree:\n  "
+                 + "\n  ".join(f"{n}: {c}" for n, c in configs.items()))
+    return next(iter(configs.values())) if configs else config_for(names[0], lines, funcs)
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
@@ -4540,9 +4712,14 @@ def cmd_src_layout(args):
         key, root = owner
         dest_root = image_by_key(key)["src"]
         if p.suffix in (".c", ".s"):
-            group = _src_group(key, p.stem)
+            # a multi-function file (projectile.c) is filed by its first
+            # function's name, as if it were still that function's own file
+            stem = p.stem
+            if addr_in_name(stem) is None and p.suffix == ".c":
+                stem = next(iter(unit_functions(ROOT / p)), stem)
+            group = _src_group(key, stem)
             if group is False:
-                unknown.add(f"{key}: {p.stem.split('_', 1)[0]}")
+                unknown.add(f"{key}: {stem.split('_', 1)[0]}")
                 continue
             dest = f"{dest_root}/{group}/{p.name}" if group else f"{dest_root}/{p.name}"
         else:
@@ -4950,8 +5127,9 @@ def _grid_html(cells, psyq_names, rel="../../"):
             if c in "mh" and src is not None:
                 # the src file may carry a renamed symbol; link to the real file
                 # and show that name, or the link 404s after any rename
-                if src.stem != n:
-                    tip = f"{src.stem} ({n}) · {STATUS_LABEL[c]}"
+                sname = src_func_name(src, addr)
+                if sname != n:
+                    tip = f"{sname} ({n}) · {STATUS_LABEL[c]}"
                 row.append(f'<a href="{rel}{src.relative_to(ROOT).as_posix()}" '
                            f'title="{tip}"><img src="{rel}{CELL_DIR}/{CELL_FILE[c]}.svg"></a>')
             else:
@@ -5256,7 +5434,7 @@ def _verified_counts():
         for n, c, src, key in cells:
             addr = addr_in_name(n)
             a = f"{addr:08X}" if addr is not None else ""
-            name = src.stem if src is not None else n
+            name = src_func_name(src, addr) if src is not None else n
             if c in "pP":
                 lvl = "source"
             elif ("func", key, a) in led:
@@ -5309,8 +5487,8 @@ def _verified_guard():
                 select_image(key)
             except SystemExit:
                 continue
-            for a, p in src_by_addr().items():
-                funcs[(key, f"{a:08X}")] = re.sub(r"_[0-9A-F]{8}$", "", p.stem)
+            for a, (name, _p) in src_funcs_by_addr().items():
+                funcs[(key, f"{a:08X}")] = re.sub(r"_[0-9A-F]{8}$", "", name)
             for vram in _handwritten(key):      # handwritten assembly is named by its .s file, as in the progress grid
                 hs = sorted((ROOT / image_by_key(key)["src"]).rglob(f"*{vram:08X}.s"))
                 if hs:
