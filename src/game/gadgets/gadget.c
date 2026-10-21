@@ -1,0 +1,1523 @@
+// gadget.c: the gadgets (switching, loadouts, Slingshot lock-on and firing, Stun Club, Magic Punch,
+// Water Net shot), Player_SetMode and the capture (net) animation, 0x8007A1E0-0x8007CDB4,
+// Gadget_StopSounds .. Gadget_SetShown in address order. One of the developers' original files,
+// recovered from the link layout: nop padding closes the text on both sides (3 words after
+// Transition_SwapAndWipe, 3 before Target_Clear at 0x8007CDC0) and its rodata starts on a padded
+// 16-byte boundary at D_800A5FD0 (build/tu-map/main.tsv).
+#include "ctx.h"
+#include "pad.h"
+#include "hud.h"
+#include "game.h"
+#include "camera.h"
+#include "player.h"
+#include "vehicle.h"
+#include "gadget.h"
+
+// A collision shape as this file fills it (Collision_AllocShape_80072280). include/collision.h's
+// CollisionShape has the same layout (these are its first 0x30 bytes), but it keeps +0x18 as pad18 (no
+// SVECTOR to assign the direction to) and contact as s32, while this code shifts contact unsigned (srl).
+typedef struct AttackShape {
+    s32 x;                              // CollisionShape.x (position)
+    s32 y;                              // CollisionShape.y
+    s32 z;                              // CollisionShape.z
+    s32 moveX;                          // CollisionShape.moveX (velocity)
+    s32 moveY;                          // CollisionShape.moveY
+    s32 moveZ;                          // CollisionShape.moveZ
+    SVECTOR unk18;                      // set to the player's / the Water Net shot's dir here; include/collision.h keeps it as pad18
+    s16 radius;                         // CollisionShape.radius (radius)
+    s16 height;                         // CollisionShape.height (height)
+    s16 unk24;                          // CollisionShape.attack
+    s16 flags;                          // CollisionShape.flags (collision flags)
+    s16 node;                           // CollisionShape.node (node index)
+    s16 life;                           // CollisionShape.life (attack life)
+    u32 contact;                        // CollisionShape.contact
+} AttackShape;
+
+// The scratchpad as MagicPunch_Update uses it (0x1F800000).
+typedef struct PunchScratch {
+    u8 pad0[0x28];
+    MATRIX m;
+    s32 unk48;
+} PunchScratch;
+
+// A 3 x s16 vector: Slingshot_Fire's aim vectors are 6 bytes on the stack, not an 8-byte SVECTOR
+// (the frame layout depends on it).
+typedef struct Vec3s16 {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s16;
+
+// The player seen from D_800EC2C4_playerPosX (Player.posX, player + 0x24).
+typedef struct PlayerFromPos {
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 pad0C[0x30];
+    Vec3s16 dir;                        // Player.dir (+0x60)
+} PlayerFromPos;
+
+// The idle animation state D_800B4E30_idleAnim points to (player mode 10).
+typedef struct IdleAnimBuf {
+    u8 pad0[0x80];
+    s32 file;                           // 0x80 the 0xA000-byte buffer the idle animation file is read into
+    s16 savedGadget;                    // 0x84 heldGadget when mode 10 started; restored when it ends
+} IdleAnimBuf;
+
+// The header of the player data file at 0x80103000.
+typedef struct PlayerFileHdr {
+    u8 pad0[0xB4];
+    u16 captureAnimsOfs;                // 0xB4 word offset of the capture animation ranges (D_800B4E60_captureAnims)
+    u16 unkB6;
+    u16 captureAnimDataOfs;             // 0xB8 word offset of the capture model's animation data
+} PlayerFileHdr;
+
+// A capture animation's frame range: D_800B4E60_captureAnims[animId].
+typedef struct CaptureAnimRange {
+    u16 min;
+    u16 max;
+    s32 pad;
+} CaptureAnimRange;
+
+// The captured monkey's model: D_800F5170_captureModel.
+typedef struct CaptureModel {
+    u8 pad0[0x14];
+    MATRIX *boneMats;                   // 0x14 MATRIX * per bone
+    void *animData;                     // 0x18 animation data (object header animData)
+    u8 pad1C[0x24 - 0x1C];
+    s32 posX;                           // 0x24 position x
+    s32 posY;                           // 0x28 position y
+    s32 posZ;                           // 0x2C position z
+    u8 pad30[0x5C - 0x30];
+    u16 animFrame;                      // 0x5C animation frame, wraps between captureAnims->min and max
+    u16 animId;                         // 0x5E index into D_800B4E60_captureAnims (monkey.h animId)
+    SVECTOR dir;                        // 0x60 facing direction (first vector of Matrix_FromDirYAxis)
+    SVECTOR up;                         // 0x68 Y axis (second vector of Matrix_FromDirYAxis, as Player.yAxis)
+} CaptureModel;
+
+// A capture net joint: D_800B2220_captureNetJoints[6] / D_800B2268_captureNetJointsSwim[6].
+typedef struct CaptureNetJoint {
+    s16 bone;                           // 0x00 D_800E9D20_boneMats index whose matrix projects the point
+    s16 vert;                           // 0x02 index of the projected vertex (8 bytes) the point overwrites
+    SVECTOR point;                      // 0x04 point in bone space
+} CaptureNetJoint;
+
+// D_800EC1A0_waterNetModel read as the start of a run of gadget models: +0x6C is model 14's
+// (D_800EC200_captureNetSwimModel) verts.
+typedef struct GadgetModelRun {
+    u8 pad0[0x6C];
+    SVECTOR *unk6C;
+} GadgetModelRun;
+
+// Player.dir and Player.yAxis seen from D_800EC300_playerDir.
+typedef struct PlayerAxes {
+    s32 dir[2];                         // 0x00 Player.dir (0x800EC300 = player + 0x60)
+    s32 up[38];                         // 0x08 Player.yAxis (player + 0x68)
+} PlayerAxes;
+
+// The translations of pose matrices 15 and 16 in D_800F47F0_poseMats.
+typedef struct PoseMatTranslations {
+    u8 pad0[0x1F4];
+    s32 pose15TransX;                   // translation of D_800F47F0_poseMats[15]
+    s32 pose15TransY;                   // translation of D_800F47F0_poseMats[15]
+    s32 pose15TransZ;                   // translation of D_800F47F0_poseMats[15]
+    u8 pad200[0x14];
+    s32 pose16TransX;                   // translation of D_800F47F0_poseMats[16]
+    s32 pose16TransY;                   // translation of D_800F47F0_poseMats[16]
+    s32 pose16TransZ;                   // translation of D_800F47F0_poseMats[16]
+} PoseMatTranslations;
+
+extern Game D_800EC410_game;
+extern Player D_800EC2A0_player;
+extern PlayerFromPos D_800EC2C4_playerPosX;
+extern PlayerAxes D_800EC300_playerDir;
+extern u8 D_800EC2BC_playerRootTrans;
+extern u16 D_800EC2FE_playerState;
+extern s32 D_800EC310_playerStateFlags;
+extern s16 D_800EC32C_playerBlendTimer;
+extern s8 D_800EC392_heldGadget;
+extern s16 D_800EC3A0_playerFlyTimer;
+extern Gadgets D_800F51E0_gadgets;
+extern s16 D_800F51E6_punchReach;
+extern s32 D_800F51E8;
+extern s16 D_800F5234_captureTimer;
+extern s8 D_800F526B_gadgetButtonCross;
+extern u8 D_800F5283_gadgetShown;
+extern SwimState D_800F5290_swim;
+extern s32 D_800F52A0_swimShotTimer;
+extern SlingLockOn D_800F5150_slingLockOns[3];
+extern Pad D_800E53E0_pad;
+extern u16 D_800E555A_padRightState;
+extern u16 D_800E555E_padRightFlick;
+extern u16 D_800E5562_padRightMag;
+extern CameraCtl D_800E6990_cameraCtl;
+extern u8 D_800E69C2_camLookMode;
+extern u8 D_800E69D6_camSlingshotAim;
+extern HudPanels D_800F4E70_hudPanels;
+extern s32 D_800F4E90_hudPanelFlags;
+extern Vehicle *D_800B4E84_vehicle;
+extern IdleAnimBuf *D_800B4E30_idleAnim;
+extern void (*D_800B4E90_tankIdleCb)(s32);
+extern SVECTOR D_800A5FD0;
+extern s32 D_800F4EF4;
+extern MATRIX D_800F4810_poseMat1;
+extern PoseMatTranslations D_800F47F0_poseMats;
+extern MATRIX D_800E7980_viewMatrix;
+extern MATRIX D_800E9D20_boneMats[];
+extern MATRIX D_800E9F00_gadgetBoneMat;
+extern MATRIX D_800F49D0_gadgetPoseMat;
+extern s32 D_800E7DC0_projVerts[];
+extern void *D_800EC418_gameOt;
+extern GadgetModelRun D_800EC1A0_waterNetModel;
+extern SVECTOR *D_800EC13C_timeNetVerts;
+extern GadgetModel D_800EC130_timeNetModel;
+extern GadgetModel D_800EC170_magicPunchArmModel;
+extern GadgetModel D_800EC1C0_magicPunchFistModel;
+extern s32 D_800EC1F0_waterNetShotModel[];
+extern GadgetModel D_800EC200_captureNetSwimModel;
+extern GadgetModel D_800F46F0_monkeyAttachModels[];
+extern u8 D_800AECD8_variantAttachModel[];
+extern CaptureModel D_800F5170_captureModel;
+extern CaptureAnimRange *D_800B4E60_captureAnims;
+extern s32 D_800F5194_captureModelPos[];
+extern CaptureNetJoint D_800B2268_captureNetJointsSwim[];
+extern CaptureNetJoint D_800B2220_captureNetJoints[];
+
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
+extern void Sound_StopSE_80088144(s32, s16);
+extern void Sound_PlaySE_800878D0(s32);
+extern void Camera_GetCurrentAt_8004B56C(SVECTOR *);
+extern s32 VectorNormalSS(void *, void *);
+extern Vec3s16 *Target_FindAlongDir_8007CE5C(void *, void *, s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+extern void RotTransSV(SVECTOR *, SVECTOR *, s32 *);
+extern void RotTrans(SVECTOR *, VECTOR *, VECTOR *);
+extern void RotMatrixX(s32, MATRIX *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void ScaleMatrix(MATRIX *, VECTOR *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
+extern void Matrix_FromDirYAxis_80014AA4(void *, void *, MATRIX *, s32);
+extern void Slingshot_DrawLockOnRing_80085ED8(s32, s32, s32);
+extern void Player_SetState_80064268(s32);
+extern AttackShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, void *, void *);
+extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
+extern void Trail_Clear_8001F8A4(void);
+extern void Camera_StartSlingshotAim_8004B4D8(void);
+extern void RCCar_Spawn_80099440(s32, s32, s32);
+extern void Camera_AimAtRCCar_8004AA44(void);
+extern void Camera_EndSlingshotAim_8004B530(void);
+extern void DashHoop_ClearRingGlow_8006DB28(void);
+extern void Radar_ResetGadget_80099E00(void);
+extern void Player_SwapStateForGadget_80067A7C(void);
+extern s32 Pause_GetState_8007F634(void);
+extern void Player_GadgetSwitchGlow_8006CE40(void);
+extern void RCCar_ResetSignal_8006D004(void);
+extern void Hud_ResetGadgetCursor_80081A10(void);
+extern void Camera_CallVehicleHook_8004B5B0(s32, s32);
+extern void Player_GroundImpact_8006BFE4(void);
+extern s32 Vec_Length_80046638(s32, s32, s32);
+extern s32 Math_Sqrt_800465A4(s32);
+extern void Player_SetIdleAnim_80032AFC(s32);
+extern void Camera_ExitLook_80048450(void);
+extern void Effect_Explosion_8006B450(s16, s16, s16);
+extern void Game_Transition_8005D130(s32, s32, s32);
+extern s32 Stage_CaptureGoalMet_80097B40(void);
+extern void Hud_ShowMonkeyPanel_80095324(s32);
+extern void Mem_Sfree_8008C144(void *);
+extern void Model_Bind_80015AE0(void *, s32);
+extern s32 Player_IsSwimming_80068BDC(void);
+extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(void *, s32 *, void *);
+extern void Anim_SampleEntry_80014F10(CaptureModel *, CaptureAnimRange *);
+extern void Anim_DecodeFrame_80014D90(void *);
+extern void Model_BuildBoneMats_80015524(void *, s32);
+extern void Model_ProjectVerts_80016A80(void *);
+extern s32 Monkey_CaughtVariant_80032E78(void);
+extern void Model_DrawWithClut_80017DB4(void *, s32 *, CaptureModel *, s32);
+extern void Player_PlaySE_800689CC(s32);
+extern void Camera_StartCaptureShot_8004BCBC(void);
+extern void Capture_StartEffects_8006C704(void *);
+extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32, s32, s32);
+extern s32 Ground_GetHeight_80043420(s32, s32, s32);
+extern void Effect_Spawn_80069918(s32, void *);
+
+void Slingshot_AddLockOn_8007A4EC(s32);
+void Gadget_SaveLoadout_8007CA38(void);
+void Gadget_RestoreLoadout_8007CA70(void);
+void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
+void Gadget_SetShown_8007CD6C(s32);
+
+// Stops the sounds `gadget` left running (voices stored in
+// D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey
+// Radar) with Sound_StopSE, then for any gadget the swim voice D_800F5290_swim.
+// Callers: Gadget_Switch, Pause_Update (for the held gadget), Player_Draw and
+// PlayerCond_EnterWater.
+void Gadget_StopSounds_8007A1E0(s32 gadget) {
+    switch (gadget) {
+    case 6:
+        if (D_800F51E0_gadgets.u.propeller.playing != 0) {
+            if (D_800F51E0_gadgets.u.propeller.playing & 1) {
+                Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.u.propeller.voiceA);
+            }
+            if (D_800F51E0_gadgets.u.propeller.playing & 2) {
+                Sound_StopSE_80088144(0x1E, D_800F51E0_gadgets.u.propeller.voiceB);
+            }
+            D_800F51E0_gadgets.u.propeller.playing = 0;
+        }
+        break;
+    case 0:
+        if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
+            Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
+            D_800F51E0_gadgets.u.stunClub.voice = -1;
+        }
+        break;
+    case 2:
+        if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
+            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
+            D_800F51E0_gadgets.u.radar.voiceSearch = -1;
+        }
+        if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
+            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
+            D_800F51E0_gadgets.u.radar.voiceSignal = -1;
+        }
+        break;
+    case 4:
+        if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
+            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
+            D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
+        }
+        if (D_800F51E0_gadgets.u.dashHoop.voiceDash != -1) {
+            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceDash);
+            D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
+        }
+        break;
+    }
+
+    if (D_800F5290_swim.voice != -1) {
+        Sound_StopSE_80088144(D_800F5290_swim.voiceSe, D_800F5290_swim.voice);
+        D_800F5290_swim.voice = -1;
+        D_800F5290_swim.voiceSe = -1;
+    }
+}
+
+void Slingshot_ClearLockOns_8007A364(void) {
+    s32 *p;
+    s32 i;
+    u8 *base;
+
+    i = 2;
+    base = (u8 *)D_800F5150_slingLockOns;
+    p = (s32 *)(base + 0x10);
+    do {
+        *p = 0;
+        i -= 1;
+        p -= 2;
+    } while (i >= 0);
+}
+
+void Slingshot_UpdateLockOn_8007A38C(void) {
+    SVECTOR aimDir;
+    s32 sxy;
+    s32 depth;
+    s32 i;
+    s32 target;
+
+    if (D_800E69D6_camSlingshotAim == 1) {
+        Camera_GetCurrentAt_8004B56C(&aimDir);
+        aimDir.vx -= D_800EC2A0_player.posX;
+        aimDir.vy -= D_800EC2A0_player.posY;
+        aimDir.vz -= D_800EC2A0_player.posZ;
+        VectorNormalSS(&aimDir, &aimDir);
+    } else {
+        aimDir = D_800EC2A0_player.dir;
+    }
+    target = (s32)Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &aimDir, 0x190);
+    if (target != 0) {
+        Slingshot_AddLockOn_8007A4EC(target);
+    }
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
+    for (i = 0; i < 3; i++) {
+        if (D_800F5150_slingLockOns[i].target != 0) {
+            if (D_800F5150_slingLockOns[i].ring > 0) {
+                D_800F5150_slingLockOns[i].ring--;
+            }
+            RotTransPers((void *)D_800F5150_slingLockOns[i].target, &sxy, &depth, &depth);
+            Slingshot_DrawLockOnRing_80085ED8(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].ring);
+        }
+    }
+}
+
+void Slingshot_AddLockOn_8007A4EC(s32 target) {
+    s32 i;
+
+    for (i = 2; i >= 0; i--) {
+        if (D_800F5150_slingLockOns[i].target == target) {
+            return;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_800F5150_slingLockOns[i].target == 0) {
+            D_800F5150_slingLockOns[i].target = target;
+            D_800F5150_slingLockOns[i].ring = 8;
+            Sound_PlaySE_800878D0(0x18);
+            return;
+        }
+    }
+}
+
+void MagicPunch_Update_8007A574(void) {
+    u8 unused[0x50];
+    SVECTOR sv;
+    PunchScratch *sc = (PunchScratch *)0x1F800000;
+    Gadgets *p;
+    Gadgets *pa;
+    Gadgets *pb;
+    Gadgets *pc;
+    AttackShape *o;
+    MATRIX *m;
+    MATRIX *mm;
+    s32 st;
+    s32 t;
+    s32 snd;
+    s32 y;
+
+    // sv is never read, but the original performs this copy; needed for the byte match
+    sv = D_800A5FD0;
+    sc->unk48 = D_800F4EF4;
+    pa = &D_800F51E0_gadgets;
+    st = pa->u.magicPunch.state;
+    if (st == 2) {
+        pa->u.magicPunch.reachTarget = 0x400;
+        if (D_800E555A_padRightState == 0) {
+            pa->u.magicPunch.state = 0;
+        }
+        if (D_800EC2FE_playerState == 0x82) {
+            Player_SetState_80064268(1);
+        }
+    } else {
+        switch (D_800EC2A0_player.state) {
+        case 0x80:
+            switch (D_800EC2A0_player.animFrame) {
+            case 0:
+                if (D_800E53E0_pad.rightMag < 0x79) {
+                    pa->u.magicPunch.state = 0;
+                    pa->u.magicPunch.reachTarget = 0x400;
+                } else {
+                    pa->u.magicPunch.state = 1;
+                    // volatile: forces the reload of rightMag after the compare; needed for the byte match
+                    pa->u.magicPunch.reachTarget = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
+                }
+                break;
+            case 0xD:
+                if (st != 0) {
+                    pa->u.magicPunch.state = 0;
+                    pa->u.magicPunch.reachTarget = (D_800E53E0_pad.rightMag << 3) + 0x400;
+                    if (D_800E53E0_pad.state.s.right != 0) {
+                        D_800EC2A0_player.animFrame--;
+                    }
+                }
+                break;
+            }
+            break;
+        case 0x82:
+            pa->u.magicPunch.state = 0;
+            pa->u.magicPunch.reachTarget = (D_800E5562_padRightMag << 3) + 0x400;
+            break;
+        case 0x81:
+            t = D_800EC2A0_player.animFrame - 0x13;
+            if (t == 0) {
+                pa->u.magicPunch.state = 1;
+                pa->u.magicPunch.reachTarget = 0x1000;
+            } else if (t >= 0xE) {
+                pa->u.magicPunch.state = 0;
+                pa->u.magicPunch.reachTarget = 0x400;
+            }
+            break;
+        default:
+            D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
+            D_800F51E0_gadgets.u.magicPunch.state = 0;
+            D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
+            break;
+        }
+    }
+    pb = &D_800F51E0_gadgets;
+    snd = 0;
+    if (pb->u.magicPunch.fistShape != 0) {
+        if ((((AttackShape *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
+            snd = 0x1C;
+            pb->u.magicPunch.reachTarget = 0x400;
+            pb->u.magicPunch.state = 2;
+            Pad_Vibrate_8001418C(1, 0xC8, 4);
+        }
+        pb->u.magicPunch.fistShape = 0;
+    }
+    pc = &D_800F51E0_gadgets;
+    if (pc->u.magicPunch.armShape != 0) {
+        if ((((AttackShape *)pc->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
+            snd = 0x1C;
+            pc->u.magicPunch.reachTarget = 0x400;
+            pc->u.magicPunch.state = 2;
+            Pad_Vibrate_8001418C(1, 0xC8, 4);
+        }
+        pc->u.magicPunch.armShape = 0;
+    }
+    if (snd != 0) {
+        Sound_PlaySE_800878D0(snd);
+    }
+    D_800F51E0_gadgets.u.magicPunch.reach = (D_800F51E0_gadgets.u.magicPunch.reach + D_800F51E0_gadgets.u.magicPunch.reachTarget) / 2;
+    switch (D_800EC2FE_playerState) {
+    case 0xE:
+    case 0xF:
+    case 0x31:
+    case 0x32:
+    case 0x33:
+    case 0x38:
+    case 0x39:
+    case 0x3A:
+    case 0x3B:
+    case 0x3C:
+    case 0x3D:
+    case 0x3E:
+    case 0x3F:
+    case 0x40:
+    case 0x41:
+        Gadget_SetShown_8007CD6C(0);
+        return;
+    }
+    Gadget_SetShown_8007CD6C(1);
+    mm = &sc->m;
+    if ((D_800EC310_playerStateFlags & 0xF0) == 0x80) {
+        Matrix_Identity_8004639C(mm);
+        sc->m.t[2] = -0x30;
+        sc->m.t[1] = 0x20;
+        CompMatrix(&D_800F4810_poseMat1, mm, mm);
+        MagicPunch_Draw_8007CB40(mm, D_800F51E6_punchReach, 1);
+    } else {
+        MagicPunch_Draw_8007CB40(&D_800F4810_poseMat1, D_800F51E6_punchReach, 1);
+    }
+    p = &D_800F51E0_gadgets;
+    if (p->u.magicPunch.state == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
+        o = Collision_AllocShape_80072280();
+        if (o != 0) {
+            o->unk18 = D_800EC2A0_player.dir;
+            o->x = p->u.magicPunch.fist.vx;
+            y = p->u.magicPunch.fist.vy;
+            if (D_800EC2A0_player.state == 0x81) {
+                y -= 0x40;
+            }
+            o->y = y;
+            t = p->u.magicPunch.fist.vz;
+            o->z = t;
+            o->radius = 0x96;
+            o->unk24 = 0x836;
+            o->flags = 0x202;
+            p->u.magicPunch.fistShape = o;
+            Collision_Set_80071EA4(0xD, o, &D_800EC2A0_player);
+        }
+        o = Collision_AllocShape_80072280();
+        if (o != 0) {
+            o->unk18 = D_800EC2A0_player.dir;
+            o->x = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
+            y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
+            if (D_800EC2A0_player.state == 0x81) {
+                y -= 0x40;
+            }
+            o->y = y;
+            o->z = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
+            o->radius = 0x96;
+            o->unk24 = 0x836;
+            o->flags = 0x202;
+            D_800F51E0_gadgets.u.magicPunch.armShape = o;
+            Collision_Set_80071EA4(0xC, o, &D_800EC2A0_player);
+        }
+    }
+}
+
+// State-script op 4 entry 6 (D_800B035C_playerScriptCallbacks): sets angle gadgets+0x28 = 0 (despite the name a stretch: StunClub_Update passes min(angle, 0x800) + 0x800 to StunClub_DrawModel as the club's y scale), speed +0x2A = 0x190 / 0x320 and accel +0x2C = -0x40 / -0x80 by D_800E555E_padRightFlick & 8 (StunClub_Update_8009A8E0 integrates them). Which in-game move this is has not been checked; the 360 spin of the help text is driven by spinHold (PlayerAct_ClubSpinStart).
+void StunClub_InitSpin_8007AA7C(void) {
+    Gadgets *p;
+    s16 var_v1;
+
+    if (D_800E555E_padRightFlick & 8) {
+        p = &D_800F51E0_gadgets;
+        var_v1 = 0x190;
+        p->u.stunClub.stretchSpeed = var_v1;
+        var_v1 = -0x40;
+    } else {
+        p = &D_800F51E0_gadgets;
+        var_v1 = 0x320;
+        p->u.stunClub.stretchSpeed = var_v1;
+        var_v1 = -0x80;
+    }
+    p->u.stunClub.stretch = 0;
+    p->u.stunClub.accel = var_v1;
+}
+
+// Resets the Stun Club state gadgets+0x24..+0x50 (angle/speed/accel +0x28..+0x2C = 0, +0x48 = -1, +0x4A = 0x1000); Gadget_Switch runs it when switching to gadget 0 from another gadget.
+void StunClub_ResetState_8007AAC4(void) {
+    D_800F51E0_gadgets.u.stunClub.voice = -1;
+    D_800F51E0_gadgets.u.stunClub.unk24 = 0;
+    D_800F51E0_gadgets.u.stunClub.stretch = 0;
+    D_800F51E0_gadgets.u.stunClub.stretchSpeed = 0;
+    D_800F51E0_gadgets.u.stunClub.accel = 0;
+    D_800F51E0_gadgets.u.stunClub.unk4A = 0x1000;
+    D_800F51E0_gadgets.u.stunClub.hitA = 0;
+    D_800F51E0_gadgets.u.stunClub.hitB = 0;
+}
+
+void Slingshot_Fire_8007AAF8(void) {
+    Vec3s16 toTarget;
+    Vec3s16 aimDir;
+    s32 mode;
+    Vec3s16 *target;
+    Player *p;
+
+    mode = SHOT_NORMAL;
+    switch (D_800F51E0_gadgets.slingAmmoType) {
+    case 1:
+        if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
+            mode = SHOT_FLASH;
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
+                D_800F51E0_gadgets.slingAmmoFlash--;
+            }
+        }
+        break;
+    case 2:
+        if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
+            mode = SHOT_GUIDED;
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
+                D_800F51E0_gadgets.slingAmmoGuided--;
+            }
+        }
+        break;
+    }
+    if (D_800E69D6_camSlingshotAim == 1) {
+        aimDir.x = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
+        aimDir.y = D_800EC410_game.cameraAt.vy - D_800EC410_game.cameraEye.vy;
+        aimDir.z = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
+        VectorNormalSS(&aimDir, &aimDir);
+        PlayerShot_Fire_80085700(&D_800EC2BC_playerRootTrans, &aimDir, mode);
+    } else {
+        target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
+        if (target != 0) {
+            p = (Player *)((u8 *)&D_800EC2C4_playerPosX - 0x24);
+            toTarget.x = target->x - p->posX;
+            toTarget.y = target->y - p->posY;
+            toTarget.z = target->z - p->posZ;
+            VectorNormalSS(&toTarget, &toTarget);
+            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &toTarget, mode);
+        } else {
+            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.dir, mode);
+        }
+    }
+}
+
+// Switches from gadget `b` to gadget `a`: releases what `b` had running
+// (Gadget_StopSounds) and sets up `a`; returns 1 when the gadget changed.
+// With a == b it acts on the held gadget instead: the Slingshot cycles its
+// ammo row, the RC Car is spawned (unless stateFlags & 0xF0 is 0xC0).
+// Callers: Gadget_SwitchOnPress, Pause_Run (the gadget screen),
+// Gadget_SetupOnRoomEnter, Player_SetMode, Player_Update, Save_Load and
+// Slingshot_UpdateGadget.
+s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
+    switch (b) {
+    case 6:
+        if (a != b) Gadget_StopSounds_8007A1E0(6);
+        break;
+    case 0:
+        if (a != 0) Gadget_StopSounds_8007A1E0(0);
+        break;
+    case 2:
+        if (a != b) Gadget_StopSounds_8007A1E0(2);
+        break;
+    case 4:
+        Gadget_StopSounds_8007A1E0(4);
+        break;
+    }
+    switch (a) {
+    case 0:
+        if (b != 0) {
+            StunClub_ResetState_8007AAC4();
+            Trail_Clear_8001F8A4();
+        }
+        break;
+    case 6:
+        if (b != 6) {
+            D_800F51E8 = 0;
+        }
+        break;
+    case 3:
+        if (D_800EC392_heldGadget == a) {
+            D_800F51E0_gadgets.ammoCycleTimer = 28;
+            D_800F51E0_gadgets.slingAmmoType = (D_800F51E0_gadgets.slingAmmoType + 1) % 3;
+            Sound_PlaySE_800878D0(3);
+            Slingshot_ClearLockOns_8007A364();
+        } else {
+            D_800F51E0_gadgets.ammoPanelIn = 1;
+            D_800F51E0_gadgets.ammoPanelX = 400;
+            D_800F51E0_gadgets.slingAmmoType = 0;
+            D_800F51E0_gadgets.u.slingshot.pouchSet = 0;
+        }
+        if (D_800E69C2_camLookMode == 1) {
+            Camera_StartSlingshotAim_8004B4D8();
+        }
+        break;
+    case 7:
+        if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xC0 && b == a) {
+            RCCar_Spawn_80099440(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
+            Camera_AimAtRCCar_8004AA44();
+            Sound_PlaySE_800878D0(0x2E);
+        }
+        if (D_800E69D6_camSlingshotAim == 1) {
+            Camera_EndSlingshotAim_8004B530();
+        }
+        break;
+    case 4:
+        D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+        D_800F51E0_gadgets.u.dashHoop.charge = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[0] = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[1] = 0;
+        D_800F51E0_gadgets.u.dashHoop.hoops[2] = 0;
+        D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
+        D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
+        DashHoop_ClearRingGlow_8006DB28();
+        break;
+    case 2:
+        if (b != 2) {
+            Radar_ResetGadget_80099E00();
+        }
+        break;
+    case 5:
+        D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
+        D_800F51E0_gadgets.u.magicPunch.state = 0;
+        D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
+        D_800F51E0_gadgets.u.magicPunch.armShape = 0;
+        D_800F51E0_gadgets.u.magicPunch.reach = 0x400;
+        break;
+    case 1:
+        break;
+    }
+    D_800EC2A0_player.heldGadget = a;
+    D_800EC2A0_player.prevGadget = b;
+    if (a != 3 && D_800E69D6_camSlingshotAim == 1) {
+        Camera_EndSlingshotAim_8004B530();
+    }
+    if (b != a) {
+        if (b != -1 && a != 9) {
+            Sound_PlaySE_800878D0(0x24);
+        }
+        if (D_800EC2A0_player.state >= 0x80) {
+            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
+        }
+        Player_SwapStateForGadget_80067A7C();
+        if (Pause_GetState_8007F634() == 0) {
+            Player_GadgetSwitchGlow_8006CE40();
+        }
+        if (a == 7) {
+            RCCar_ResetSignal_8006D004();
+        }
+        return 1;
+    }
+    return 0;
+}
+
+// Room_Enter: clears D_800F51E0_gadgets.vehicleFlags.
+void Vehicle_ClearFlags_8007B018(void) {
+    D_800F51E0_gadgets.vehicleFlags = 0;
+}
+
+s32 Gadget_PresetForRoom_8007B024(s32 heldGadget) {
+    s32 ret;
+
+    ret = heldGadget;
+    Gadget_SaveLoadout_8007CA38();
+    D_800F51E0_gadgets.buttons[0] = -1;
+    D_800F51E0_gadgets.buttons[1] = -1;
+    D_800F51E0_gadgets.buttons[2] = -1;
+    D_800F51E0_gadgets.buttons[3] = -1;
+
+    switch (D_800EC410_game.room) {
+    case 0x5C:
+        D_800F526B_gadgetButtonCross = 2;
+        ret = 2;
+        break;
+    case 0x5D:
+        D_800F526B_gadgetButtonCross = 3;
+        ret = 3;
+        break;
+    case 0x5E:
+        D_800F526B_gadgetButtonCross = 4;
+        ret = 4;
+        break;
+    case 0x5F:
+        D_800F526B_gadgetButtonCross = 5;
+        ret = 5;
+        break;
+    case 0x60:
+        D_800F526B_gadgetButtonCross = 6;
+        ret = 6;
+        break;
+    case 0x61:
+        D_800F526B_gadgetButtonCross = 7;
+        ret = 7;
+        break;
+    case 0x62:
+        D_800F526B_gadgetButtonCross = 0;
+        ret = 0;
+        break;
+    case 0x63:
+    case 0x64:
+        ret = 0;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        break;
+    case 0x65:
+        ret = 0;
+        D_800F51E0_gadgets.buttons[1] = 3;
+        D_800F51E0_gadgets.buttons[2] = 7;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.slingAmmoFlash = 9;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.slingAmmoGuided = 5;
+        break;
+    case 0x66:
+        ret = 0;
+        D_800F51E0_gadgets.buttons[1] = 2;
+        D_800F51E0_gadgets.buttons[2] = 4;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        break;
+    case 0x67:
+        ret = 0;
+        D_800F51E0_gadgets.buttons[1] = 6;
+        D_800F51E0_gadgets.buttons[2] = 7;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        break;
+    }
+    return ret;
+}
+
+void Gadget_SetupOnRoomEnter_8007B1CC(void) {
+    s32 r;
+
+    r = D_800EC392_heldGadget;
+    switch (D_800EC410_game.transitionReq.b) {
+    case 0:
+    case 7:
+    case 8:
+        r = 0;
+        D_800F51E0_gadgets.buttons[1] = -1;
+        D_800F51E0_gadgets.buttons[2] = -1;
+        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.owned = 3;
+        Gadget_SaveLoadout_8007CA38();
+        break;
+    case 1:
+        switch (D_800EC410_game.stageKind) {
+        case 14:
+            r = Gadget_PresetForRoom_8007B024(r);
+            break;
+        case 15:
+            r = Gadget_PresetForRoom_8007B024(r);
+            break;
+        case 3:
+            Gadget_SaveLoadout_8007CA38();
+            D_800F51E0_gadgets.buttons[0] = -1;
+            D_800F51E0_gadgets.buttons[1] = -1;
+            D_800F51E0_gadgets.buttons[2] = -1;
+            if (D_800EC410_game.room == 19) {
+                D_800F51E0_gadgets.buttons[3] = -1;
+                r = 9;
+            } else {
+                D_800F51E0_gadgets.buttons[3] = 6;
+                r = 6;
+            }
+            break;
+        }
+        break;
+    case 2:
+        if (D_800EC410_game.room == 90 && D_800EC410_game.entrance != 0) {
+            Gadget_RestoreLoadout_8007CA70();
+            r = D_800EC392_heldGadget;
+        } else if (D_800EC410_game.room >= 92 && D_800EC410_game.room < 99) {
+            r = Gadget_PresetForRoom_8007B024(r);
+        }
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        break;
+    }
+    D_800EC392_heldGadget = 9;
+    D_800F5290_swim.voice = -1;
+    D_800F5290_swim.voiceSe = -1;
+    D_800F5283_gadgetShown = 1;
+    Gadget_Switch_8007ACC4(r, -1);
+    Hud_ResetGadgetCursor_80081A10();
+}
+
+void Gadget_Give_8007B3B8(s32 mask) {
+    D_800F51E0_gadgets.owned = D_800F51E0_gadgets.owned | mask;
+}
+
+void Player_SetMode_8007B3D4(s32 mode) {
+    SVECTOR v;
+    Player *c10;
+    Player *c11;
+    Player *c16;
+    Player *c17;
+    Player *c21;
+    Player *c4;
+    Player *c5;
+    Player *c7;
+    Player *c8;
+    Player *c9;
+    Vehicle *e16;
+    Vehicle *e17;
+    Vehicle *e4;
+    Vehicle *e5;
+    s32 d1;
+    s32 d2;
+    s32 t;
+
+    if (mode == 0xB || mode == 0xE) {
+        D_800EC410_game.inputLock = 0xB;
+        D_800F4E70_hudPanels.flags &= ~0x10;
+        if (mode == 0xB) {
+            D_800EC410_game.freezeFlags = 0xE;
+        }
+        D_800EC2A0_player.moveX = 0;
+        D_800EC2A0_player.moveY = 0;
+        D_800EC2A0_player.moveZ = 0;
+        if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.u.dashHoop.dashing != 0) {
+            D_800F51E0_gadgets.u.dashHoop.dashing = 0;
+            D_800F51E0_gadgets.u.dashHoop.charge = 0;
+        }
+        return;
+    }
+    switch (D_800EC410_game.playerMode) {
+    case 0:
+    case 5:
+    case 6:
+        switch (mode) {
+        case 1:
+            e4 = D_800B4E84_vehicle;
+            c4 = &D_800EC2A0_player;
+            c4->posX = e4->posX;
+            c4->posY = e4->posY;
+            c4->posZ = e4->posZ;
+            c4->dir = e4->dir;
+            e4->roomObj->flags |= 0x8000;
+            c4->moveX = 0;
+            c4->moveY = 0;
+            c4->moveZ = 0;
+            D_800EC410_game.playerMode = 1;
+            Camera_CallVehicleHook_8004B5B0(0, 0);
+            if (D_800EC410_game.room != 0x52) {
+                Sound_PlaySE_800878D0(0xAC);
+            }
+            Gadget_Switch_8007ACC4(9, c4->heldGadget);
+            Player_GroundImpact_8006BFE4();
+            break;
+        case 3:
+            e5 = D_800B4E84_vehicle;
+            c5 = &D_800EC2A0_player;
+            c5->posX = e5->posX;
+            c5->posY = e5->posY;
+            c5->posZ = e5->posZ;
+            c5->dir = e5->dir;
+            e5->roomObj->flags |= 0x8000;
+            c5->moveX = 0;
+            c5->moveY = 0;
+            c5->moveZ = 0;
+            D_800EC410_game.playerMode = 3;
+            Sound_PlaySE_800878D0(0xAF);
+            Gadget_Switch_8007ACC4(9, c5->heldGadget);
+            break;
+        case 8:
+            D_800EC410_game.playerMode = 8;
+            D_800F5234_captureTimer = 0x26;
+            break;
+        case 5:
+            D_800EC410_game.playerMode = mode;
+            Player_SetState_80064268(0x38);
+            c7 = &D_800EC2A0_player;
+            c7->targetDir.vy = 0;
+            c7->targetDir.vx = c7->climbX - c7->posX;
+            c7->targetDir.vz = c7->climbZ - c7->posZ;
+            VectorNormalSS(&c7->targetDir, &c7->targetDir);
+            break;
+        case 6:
+            D_800EC410_game.playerMode = mode;
+            Player_SetState_80064268(0x3D);
+            c8 = &D_800EC2A0_player;
+            d1 = Vec_Length_80046638(c8->posX - c8->segAX, 0, c8->posZ - c8->segAZ);
+            d2 = Vec_Length_80046638(c8->posX - c8->segBX, 0, c8->posZ - c8->segBZ);
+            t = (d2 << 12) / (d1 + d2);
+            v.vx = c8->segBX - c8->segAX;
+            v.vy = c8->segBY - c8->segAY;
+            v.vz = c8->segBZ - c8->segAZ;
+            c8->segPos = t;
+            c8->segLen = Math_Sqrt_800465A4(VectorNormalSS(&v, &c8->segDir));
+            break;
+        case 10:
+            D_800EC410_game.playerMode = mode;
+            c9 = &D_800EC2A0_player;
+            D_800B4E30_idleAnim->savedGadget = c9->heldGadget;
+            Gadget_Switch_8007ACC4(9, c9->heldGadget);
+            c9->state = 0x80;
+            c9->animFrame = 0;
+            if (D_800E6990_cameraCtl.slingshotAim == 1) {
+                Camera_EndSlingshotAim_8004B530();
+            }
+            if (D_800E6990_cameraCtl.lookMode == 1) {
+                D_800E6990_cameraCtl.lookMode = 0;
+            }
+            Player_SetIdleAnim_80032AFC(D_800B4E30_idleAnim->file);
+            break;
+        case 9:
+            D_800EC410_game.playerMode = mode;
+            Player_SetState_80064268(0x48);
+            c10 = &D_800EC2A0_player;
+            c10->prevVelZ = 0;
+            c10->prevVelX = 0;
+            c10->moveZ = 0;
+            c10->moveX = 0;
+            D_800F4E90_hudPanelFlags = 0;
+            Camera_EndSlingshotAim_8004B530();
+            Camera_ExitLook_80048450();
+            break;
+        case 12:
+            D_800EC410_game.playerMode = mode;
+            c11 = &D_800EC2A0_player;
+            c11->flyWarpTimer = 0x1E;
+            c11->posY -= 0x200;
+            Player_SetState_80064268(0x24);
+            c11->blendTimer = 0;
+            break;
+        case 7:
+            D_800EC410_game.playerMode = mode;
+            Player_SetState_80064268(0x2E);
+            break;
+        case 0:
+            D_800EC410_game.playerMode = mode;
+            D_800EC410_game.inputLock = 0;
+            D_800EC410_game.freezeFlags = 0;
+            break;
+        case 13:
+            D_800EC410_game.playerMode = mode;
+            D_800EC3A0_playerFlyTimer = 0;
+            break;
+        default:
+            D_800EC410_game.playerMode = mode;
+            break;
+        }
+        break;
+    case 1:
+        D_800EC410_game.playerMode = mode;
+        e16 = D_800B4E84_vehicle;
+        if (e16->hp <= 0) {
+            Sound_PlaySE_800878D0(0x79);
+            Effect_Explosion_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
+            D_800B4E90_tankIdleCb(1);
+        } else {
+            e16->roomObj->flags &= 0x7FFF;
+            e16->roomObj->x = D_800EC2A0_player.posX;
+            e16->roomObj->y = D_800EC2A0_player.posY;
+            e16->roomObj->z = D_800EC2A0_player.posZ;
+            e16->dir = D_800EC2A0_player.dir;
+            e16->yAxis = D_800EC2A0_player.yAxis;
+        }
+        e16->remountDelay = 10;
+        Player_SetState_80064268(8);
+        c16 = &D_800EC2A0_player;
+        c16->moveY = -0x1E;
+        c16->velY = 0xFFFE2000;
+        c16->prevVelY = 0xFFFE2000;
+        c16->flags = 0;
+        c16->posY -= 0xA2;
+        if (D_800E69D6_camSlingshotAim == 1) {
+            Camera_EndSlingshotAim_8004B530();
+        }
+        Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
+        break;
+    case 3:
+        D_800EC410_game.playerMode = mode;
+        Player_SetState_80064268(8);
+        e17 = D_800B4E84_vehicle;
+        c17 = &D_800EC2A0_player;
+        e17->roomObj->x = c17->posX;
+        e17->roomObj->y = c17->posY + 0x80;
+        e17->roomObj->z = c17->posZ;
+        e17->dir = c17->dir;
+        e17->roomObj->flags &= 0x7FFF;
+        e17->remountDelay = 10;
+        c17->moveY = -0x1E;
+        c17->velY = 0xFFFE2000;
+        c17->prevVelY = 0xFFFE2000;
+        c17->flags = 0;
+        c17->posY -= 2;
+        c17->dir.vx = -c17->dir.vx;
+        c17->dir.vz = -c17->dir.vz;
+        Gadget_Switch_8007ACC4(c17->prevGadget, c17->heldGadget);
+        break;
+    case 8:
+        switch (mode) {
+        case 0:
+        default:
+            D_800EC410_game.freezeFlags = 0;
+            if (D_800EC410_game.stage == 0x20) {
+                Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+                D_800EC410_game.playerMode = mode;
+            } else if (Stage_CaptureGoalMet_80097B40() != 0) {
+                Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
+            } else {
+                Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+                Hud_ShowMonkeyPanel_80095324(0);
+                D_800EC410_game.playerMode = mode;
+            }
+            break;
+        case 9:
+            D_800EC410_game.playerMode = mode;
+            Player_SetState_80064268(0x48);
+            c21 = &D_800EC2A0_player;
+            c21->prevVelZ = 0;
+            c21->prevVelX = 0;
+            c21->moveZ = 0;
+            c21->moveX = 0;
+            D_800F4E90_hudPanelFlags = 0;
+            break;
+        }
+        break;
+    case 10:
+        D_800EC410_game.playerMode = mode;
+        Gadget_Switch_8007ACC4(D_800B4E30_idleAnim->savedGadget, -1);
+        Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->file);
+        Mem_Sfree_8008C144(D_800B4E30_idleAnim);
+        Player_SetIdleAnim_80032AFC(0);
+        Player_SetState_80064268(0);
+        D_800EC32C_playerBlendTimer = 0;
+        break;
+    default:
+        if (mode == 0xD) {
+            D_800EC410_game.playerMode = mode;
+            D_800EC3A0_playerFlyTimer = 0;
+        } else {
+            D_800EC410_game.playerMode = mode;
+        }
+        break;
+    }
+}
+
+// Clears Game.inputLock, the 0xB lock Player_SetMode sets for modes 0xB and 0xE; MessageObj_DrawAll_80071A58 calls it when the hint-object playback (MessageObj_Activate_80071814) ends.
+void Player_EndFreeze_8007BCFC(void) {
+    D_800EC410_game.inputLock = 0;
+}
+
+void Capture_InitModel_8007BD14(void) {
+    PlayerFileHdr *p = (PlayerFileHdr *)0x80103000;
+
+    if (D_800EC410_game.stage != 0x20) {
+        Model_Bind_80015AE0(&D_800F5170_captureModel, D_800EC410_game.monkeyLods[0]);
+        D_800F5170_captureModel.animData = (void *)((u32 *)p + p->captureAnimDataOfs);
+        D_800B4E60_captureAnims = (void *)((u32 *)p + p->captureAnimsOfs);
+    }
+}
+
+void Capture_Draw_8007BD98(void) {
+    MATRIX m;
+    SVECTOR a;
+    SVECTOR b;
+    SVECTOR c;
+    SVECTOR mid;
+    SVECTOR d1;
+    SVECTOR unused;
+    SVECTOR d2;
+    VECTOR sc;
+    s32 flag;
+    SVECTOR *pts;
+    s32 i0;
+    s32 i1;
+    s32 i2;
+    s32 k;
+    s32 t;
+    GadgetModel *mdl;
+    GadgetModel *mdl2;
+    CaptureNetJoint *j;
+    s32 i;
+    s32 *buf;
+
+    if (Player_IsSwimming_80068BDC() != 0) {
+        Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
+        i1 = 0xC;
+        i2 = 0xB;
+        Matrix_FromDir_8001486C(&D_800F5290_swim.dir, &m);
+        m.t[0] = D_800F5290_swim.x;
+        m.t[1] = D_800F5290_swim.y;
+        m.t[2] = D_800F5290_swim.z;
+        SetRotMatrix(&m);
+        SetTransMatrix(&m);
+        CompMatrix(&D_800E7980_viewMatrix, &m, &m);
+        pts = D_800EC1A0_waterNetModel.unk6C;
+        i0 = 2;
+    } else {
+        m = D_800E9D20_boneMats[15];
+        SetRotMatrix(&D_800F49D0_gadgetPoseMat);
+        SetTransMatrix(&D_800F49D0_gadgetPoseMat);
+        i0 = 0;
+        i1 = 0x51;
+        i2 = 8;
+        pts = D_800EC13C_timeNetVerts;
+    }
+    if (D_800EC410_game.stage == 0x20) {
+        return;
+    }
+    RotTransSV(&pts[i0], &a, &flag);
+    RotTransSV(&pts[i1], &b, &flag);
+    RotTransSV(&pts[i2], &c, &flag);
+    D_800F5170_captureModel.animId = 0;
+    mid.vx = (a.vx + c.vx) / 2;
+    mid.vy = (a.vy + c.vy) / 2;
+    mid.vz = (a.vz + c.vz) / 2;
+    D_800F5170_captureModel.posX = mid.vx;
+    D_800F5170_captureModel.posY = mid.vy;
+    D_800F5170_captureModel.posZ = mid.vz;
+    d1.vx = mid.vx - b.vx;
+    d1.vy = mid.vy - b.vy;
+    d1.vz = mid.vz - b.vz;
+    d2.vx = a.vx - mid.vx;
+    d2.vy = a.vy - mid.vy;
+    d2.vz = a.vz - mid.vz;
+    D_800F5170_captureModel.animFrame++;
+    if (D_800F5170_captureModel.animFrame < D_800B4E60_captureAnims->min || D_800B4E60_captureAnims->max < D_800F5170_captureModel.animFrame) {
+        D_800F5170_captureModel.animFrame = D_800B4E60_captureAnims->min;
+    }
+    VectorNormalSS(&d1, &D_800F5170_captureModel.up);
+    VectorNormalSS(&d2, &D_800F5170_captureModel.dir);
+    Matrix_FromDirYAxis_80014AA4(&D_800F5170_captureModel.dir, &D_800F5170_captureModel.up, D_800F5170_captureModel.boneMats, 0);
+    if (D_800F5234_captureTimer > 0) {
+        if (D_800F5234_captureTimer < 9) {
+            k = (D_800F5234_captureTimer << 12) / 9;
+            sc.vz = k;
+            sc.vx = k;
+            sc.vy = 0x2000 - k;
+            ScaleMatrixL(D_800F5170_captureModel.boneMats, &sc);
+            RotMatrixY(k * 2, D_800F5170_captureModel.boneMats);
+        }
+        Anim_SampleEntry_80014F10(&D_800F5170_captureModel, &D_800B4E60_captureAnims[D_800F5170_captureModel.animId]);
+        Model_BuildBoneMats_80015524(&D_800F5170_captureModel, 1);
+        Model_ProjectVerts_80016A80(&D_800F5170_captureModel);
+        t = Monkey_CaughtVariant_80032E78();
+        Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F5170_captureModel, t);
+        mdl2 = &D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[t >> 6]];
+        Model_ProjectRigid_800161E0(mdl2, &D_800E9D20_boneMats[mdl2->model->bone], D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl2);
+    }
+    if (Player_IsSwimming_80068BDC() != 0) {
+        mdl = &D_800EC200_captureNetSwimModel;
+        j = D_800B2268_captureNetJointsSwim;
+    } else {
+        mdl = &D_800EC130_timeNetModel;
+        j = D_800B2220_captureNetJoints;
+    }
+    if (D_800F5234_captureTimer < 9) {
+        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
+    } else {
+        Model_ProjectRigid_800161E0(mdl, &m, D_800E7DC0_projVerts);
+        for (i = 0; i < 6; i++) {
+            SetRotMatrix(&D_800E9D20_boneMats[j[i].bone]);
+            SetTransMatrix(&D_800E9D20_boneMats[j[i].bone]);
+            RotTransPers(&j[i].point, &D_800E7DC0_projVerts[j[i].vert * 2], &flag, &flag);
+        }
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, mdl);
+    }
+}
+
+void Capture_Update_8007C300(void) {
+    s32 *base;
+    Player *p;
+
+    base = D_800EC300_playerDir.dir;
+    p = (Player *)((u8 *)base - 0x60);
+    Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, (MATRIX *)p->boneMats, 0);
+    Anim_DecodeFrame_80014D90(p);
+    Model_BuildBoneMats_80015524(p, 3);
+    Model_ProjectVerts_80016A80(p);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
+    Capture_Draw_8007BD98();
+    if (D_800F5234_captureTimer >= 13) {
+        if ((D_800F5234_captureTimer % 5) == 0) {
+            Pad_Vibrate_8001418C(1, 0xC8, 3);
+        }
+    } else if (D_800F5234_captureTimer >= 4) {
+        Pad_Vibrate_8001418C(0, 1, 1);
+    }
+    switch (D_800F5234_captureTimer) {
+    case 0x26:
+        Player_PlaySE_800689CC(5);
+        Camera_StartCaptureShot_8004BCBC();
+        Capture_StartEffects_8006C704(D_800F5194_captureModelPos);
+        break;
+    case 0x25:
+        D_800EC410_game.freezeFlags |= 0xE;
+        break;
+    case 9:
+        Player_PlaySE_800689CC(6);
+        break;
+    }
+    D_800F51E0_gadgets.captureTimer--;
+    if (D_800F51E0_gadgets.captureTimer == 0) {
+        Player_SetMode_8007B3D4(0);
+    }
+}
+
+// arg0 is unused (Player_RunStateScript passes &sv). The two spheres sit between the u.stunClub inner and outer points, 1/8 and 5/8 of the way out; the first is 0x20 wider.
+void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags) {
+    AttackShape *shape;
+
+    shape = Collision_AllocShape_80072280();
+    if (shape != 0) {
+        shape->x = (D_800F51E0_gadgets.u.stunClub.outer.vx + D_800F51E0_gadgets.u.stunClub.inner.vx * 7) >> 3;
+        shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy + D_800F51E0_gadgets.u.stunClub.inner.vy * 7) >> 3;
+        shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz + D_800F51E0_gadgets.u.stunClub.inner.vz * 7) >> 3;
+        shape->radius = radius + 0x20;
+        shape->unk18 = D_800EC2A0_player.dir;
+        shape->unk24 = arg2;
+        shape->flags = collFlags;
+        D_800F51E0_gadgets.u.stunClub.hitA = shape;
+        Collision_Set_80071EA4(6, shape, &D_800EC2A0_player);
+    }
+    shape = Collision_AllocShape_80072280();
+    if (shape != 0) {
+        shape->x = (D_800F51E0_gadgets.u.stunClub.outer.vx * 5 + D_800F51E0_gadgets.u.stunClub.inner.vx * 3) >> 3;
+        shape->y = (D_800F51E0_gadgets.u.stunClub.outer.vy * 5 + D_800F51E0_gadgets.u.stunClub.inner.vy * 3) >> 3;
+        shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz * 5 + D_800F51E0_gadgets.u.stunClub.inner.vz * 3) >> 3;
+        shape->radius = radius;
+        shape->unk18 = D_800EC2A0_player.dir;
+        shape->unk24 = arg2;
+        shape->flags = collFlags;
+        D_800F51E0_gadgets.u.stunClub.hitB = shape;
+        Collision_Set_80071EA4(6, shape, &D_800EC2A0_player);
+    }
+}
+
+// Starts the Water Net shot (Player_Draw: R3 newly pressed while swimming, with cookies, when no shot is
+// running). The game's help text says R3 in the water will "launch the net" (PAL .bin 0x2AA2F9), and
+// Capture_Draw_8007BD98 draws the water net at the shot position.
+void WaterNet_ShotStart_8007C678(void) {
+    s32 shift = 1;
+
+    D_800F5290_swim.dir = D_800EC2A0_player.swimDir;
+    D_800F5290_swim.shotTimer = shift;
+    D_800F5290_swim.scale = 0x200;
+    D_800F5290_swim.x = (D_800F47F0_poseMats.pose15TransX + D_800F47F0_poseMats.pose16TransX) >> shift;
+    D_800F5290_swim.y = (D_800F47F0_poseMats.pose15TransY + D_800F47F0_poseMats.pose16TransY) >> shift;
+    D_800F5290_swim.z = (D_800F47F0_poseMats.pose15TransZ + D_800F47F0_poseMats.pose16TransZ) >> shift;
+    Pad_Vibrate_8001418C(shift, 0xFF, 6);
+    Sound_PlaySE_800878D0(0x28);
+}
+
+// Water Net shot, once per frame (timer = swim.shotTimer, 1 at the start): grows and draws
+// D_800EC1F0_waterNetShotModel (fading after timer 10, blinking from 0x10). While timer < 0x10 (at most 15
+// frames) it moves by dir >> 6; it stops once it leaves the water (area kind 1) or goes below the ground,
+// otherwise it registers a type-8 (capture) collision shape of radius shotTimer << 4 (with cookies, and
+// inputLock != 0xB). Effects 0x14/0x12/0x15 spawn at it while it moves; the timer is cleared after 0x15.
+void WaterNet_ShotUpdate_8007C72C(void) {
+    MATRIX mtx;
+    MATRIX rotMtx;
+    VECTOR scale;
+    AttackShape *shape;
+    s32 timer;
+    s32 col;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 temp;
+
+    timer = D_800F5290_swim.shotTimer;
+    temp = D_800F5290_swim.scale + 0x400;
+    scale.vx = temp;
+    scale.vy = temp;
+    scale.vz = temp;
+    D_800F5290_swim.scale = temp;
+
+    Matrix_Identity_8004639C(&rotMtx);
+    RotMatrixX(0x400, &rotMtx);
+    Matrix_FromDir_8001486C(&D_800F5290_swim.dir, &mtx);
+    ScaleMatrix(&mtx, &scale);
+    MulMatrix0(&mtx, &rotMtx, &mtx);
+    mtx.t[0] = D_800F5290_swim.x;
+    mtx.t[1] = D_800F5290_swim.y;
+    mtx.t[2] = D_800F5290_swim.z;
+    CompMatrix(&D_800E7980_viewMatrix, &mtx, &mtx);
+    Model_ProjectRigid_800161E0(D_800EC1F0_waterNetShotModel, &mtx, D_800E7DC0_projVerts);
+
+    col = 0xFF;
+    if (timer - 10 > 0) {
+        col = 0xFF - ((timer - 10) * 51);
+        if (col < 0) {
+            col = 0;
+        }
+    }
+    col <<= 4;
+    Light_SetMode_80015D78(2, col, col, col);
+
+    if (timer < 0x10 || (timer & 1)) {
+        Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, D_800EC1F0_waterNetShotModel);
+    }
+    Light_SetMode_80015D78(3, 0, 0, 0);
+
+    if (timer < 0x10) {
+        x = D_800F5290_swim.x + (D_800F5290_swim.dir.vx >> 6);
+        y = D_800F5290_swim.y + (D_800F5290_swim.dir.vy >> 6);
+        D_800F5290_swim.x = x;
+        D_800F5290_swim.y = y;
+        z = D_800F5290_swim.z + (D_800F5290_swim.dir.vz >> 6);
+        D_800F5290_swim.z = z;
+        if (((Room_AreaAt_80079858(x, y + 0x20, z) & 0xFFFF) >> 12) != 1) {
+            timer = 0x10;
+        } else if (Ground_GetHeight_80043420(x, y, z) < y) {
+            timer = 0x10;
+        } else if (D_800EC410_game.inputLock != 0xB) {
+            if (D_800EC2A0_player.cookies > 0) {
+                shape = Collision_AllocShape_80072280();
+                if (shape != 0) {
+                    shape->unk18 = D_800F5290_swim.dir;
+                    shape->x = D_800F5290_swim.x;
+                    shape->y = D_800F5290_swim.y;
+                    shape->z = D_800F5290_swim.z;
+                    shape->radius = (u16)D_800F5290_swim.shotTimer << 4;
+                    Collision_Set_80071EA4(8, shape, &D_800EC2A0_player);
+                    shape->unk24 = 0x100;
+                    shape->flags = 0;
+                }
+            }
+        }
+    }
+
+    if (timer++ >= 0x15) {
+        D_800F52A0_swimShotTimer = 0;
+    } else {
+        D_800F52A0_swimShotTimer = timer;
+    }
+    if (timer < 0x10) {
+        Effect_Spawn_80069918(0x14, &D_800F5290_swim);
+        Effect_Spawn_80069918(0x12, &D_800F5290_swim);
+        Effect_Spawn_80069918(0x15, &D_800F5290_swim);
+    }
+}
+
+void Gadget_SaveLoadout_8007CA38(void) {
+    D_800F51E0_gadgets.savedButtons[0] = D_800F51E0_gadgets.buttons[0];
+    D_800F51E0_gadgets.savedButtons[1] = D_800F51E0_gadgets.buttons[1];
+    D_800F51E0_gadgets.savedButtons[2] = D_800F51E0_gadgets.buttons[2];
+    D_800F51E0_gadgets.savedButtons[3] = D_800F51E0_gadgets.buttons[3];
+    D_800F51E0_gadgets.savedHeld = D_800EC392_heldGadget;
+}
+
+void Gadget_RestoreLoadout_8007CA70(void) {
+    D_800F51E0_gadgets.buttons[0] = D_800F51E0_gadgets.savedButtons[0];
+    D_800F51E0_gadgets.buttons[1] = D_800F51E0_gadgets.savedButtons[1];
+    D_800F51E0_gadgets.buttons[2] = D_800F51E0_gadgets.savedButtons[2];
+    D_800F51E0_gadgets.buttons[3] = D_800F51E0_gadgets.savedButtons[3];
+    D_800EC392_heldGadget = *(u8 *)&D_800F51E0_gadgets.savedHeld;
+}
+
+s32 Gadget_CanUse_8007CAA8(s32 arg0) {
+    u16 state;
+
+    if (D_800EC2A0_player.cookies <= 0) {
+        return 0;
+    }
+    if (D_800EC410_game.playerMode == 5) {
+        return 0;
+    }
+    if (D_800EC410_game.playerMode == 6) {
+        return 0;
+    }
+    if (D_800EC410_game.inputLock == 0xB) {
+        return 0;
+    }
+    state = D_800EC2A0_player.state;
+    if ((u32) (state - 0xE) < 2U) {
+        return 0;
+    }
+    if ((u32) (state - 0x2F) < 2U) {
+        return 0;
+    }
+    if ((u32) (state - 0x42) < 2U) {
+        return 0;
+    }
+    return ((u32) (state - 0x1B) < 7U) ^ 1;
+}
+
+void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
+    VECTOR scale;
+    SVECTOR rot;
+    MATRIX m1;
+    MATRIX m2;
+    s32 sp68[2];
+    s32 temp;
+    s32 val;
+
+    Matrix_Identity_8004639C(&m1);
+    m1.t[1] = -0x10;
+    m1.t[2] = -0x40;
+    CompMatrix(base, &m1, &m1);
+    temp = 0x1000000 / stretch;
+    m2 = m1;
+    scale.vx = 0x1000;
+    scale.vz = stretch;
+    if (temp > 0x1000) {
+        temp = 0x1000;
+    }
+    scale.vx = temp;
+    ScaleMatrix(&m1, &scale);
+    rot.vx = 0;
+    rot.vy = 0;
+    rot.vz = -0x1AE;
+    SetRotMatrix(&m1);
+    SetTransMatrix(&m1);
+    RotTrans(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
+    if (setFist != 0) {
+        D_800F51E0_gadgets.u.magicPunch.fist.vx = m2.t[0];
+        D_800F51E0_gadgets.u.magicPunch.fist.vy = m2.t[1];
+        D_800F51E0_gadgets.u.magicPunch.fist.vz = m2.t[2];
+    }
+    CompMatrix(&D_800E7980_viewMatrix, &m1, &m1);
+    Model_ProjectRigid_800161E0(&D_800EC170_magicPunchArmModel, &m1, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC170_magicPunchArmModel);
+    temp = stretch * 3;
+    val = temp < 0x1000 ? 0x1000 : (temp > 0x2000 ? 0x2000 : temp);
+    temp = val;
+    scale.vx = temp;
+    scale.vy = temp;
+    scale.vz = temp;
+    CompMatrix(&D_800E7980_viewMatrix, &m2, &m2);
+    ScaleMatrix(&m2, &scale);
+    Model_ProjectRigid_800161E0(&D_800EC1C0_magicPunchFistModel, &m2, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC1C0_magicPunchFistModel);
+}
+
+// Shows (1) or hides (0) the held gadget: stores it in gadgets+0xA3 and, when it changes, spawns effect 0x115 at Spike's body point (Player_GadgetSwitchGlow_8006CE40). Its callers MagicPunch_Update, DashHoop_Update and Radar_DrawGadget pass 0 in some player states (and skip drawing their gadget) and 1 otherwise.
+// No other code reads shown (Gadget_SetupOnRoomEnter only writes 1), so besides the store the only effect is the puff on a change.
+void Gadget_SetShown_8007CD6C(s32 shown) {
+    if (D_800F51E0_gadgets.shown != shown) {
+        Player_GadgetSwitchGlow_8006CE40();
+        D_800F51E0_gadgets.shown = shown;
+    }
+}
