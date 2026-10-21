@@ -1653,6 +1653,186 @@
       ],
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-10-06."
+    },
+    "0x80099E00": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: radar.c, proved by the byte-identical build"
+    },
+    "0x80099E50": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: radar.c, proved by the byte-identical build"
+    },
+    "0x8009A25C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: radar.c, proved by the byte-identical build"
+    },
+    "0x8009A5C8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: radar.c, proved by the byte-identical build"
+    },
+    "0x8009A654": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: radar.c, proved by the byte-identical build"
+    },
+    "0x80085300": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: player_shot.c, proved by the byte-identical build"
+    },
+    "0x80085700": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: player_shot.c, proved by the byte-identical build"
+    },
+    "0x800837B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x8008380C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x80083860": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x80083B78": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x8008442C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x80084668": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x800846B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x800847A8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x80084894": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x800848BC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x80084980": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: item.c, proved by the byte-identical build"
     }
   },
   "mini3": {

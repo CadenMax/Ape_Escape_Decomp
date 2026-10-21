@@ -1,10 +1,17 @@
+// dash_hoop.c: the Dash Hoop gadget (right-stick spin charges it; past 0x140 it dashes, spawning three
+// attack shapes round Spike), 0x800987C0-0x80099088, DashHoop_Update and DashHoop_Draw. One of the
+// developers' original files, recovered from the link layout: nop padding closes the text on both sides
+// (1 word after Countdown_Draw, 2 before TimeNet_InitModel at 0x80099090); no data of its own
+// (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
 #include "game.h"
 #include "gadget.h"
+#include "collision.h"
 
-typedef struct Scr {
+// The scratchpad as DashHoop_Update uses it (0x1F800000).
+typedef struct HoopScratch {
     u8 pad0[0x28];
     MATRIX m;
     u8 pad48[0x1E];
@@ -13,41 +20,30 @@ typedef struct Scr {
     s16 rightSpin;                      // copy of pad.rightSpin
     u8 pad7A[2];
     u16 rightTravel;                    // copy of pad.rightTravel
-} Scr;
+} HoopScratch;
 
-typedef struct Obj {
-    s32 x;                              // CollisionShape.x
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    u8 padC[0xC];
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
-    s16 pad1E;
-    s16 radius;                         // CollisionShape.radius
-    s16 pad22;
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-    u8 pad28[4];
-    u32 contact;                        // CollisionShape.contact
-} Obj;
-
-typedef struct Mdl {
-    u8 pad0[4];
-    u16 bone;                           // RigidModelHdr.bone
-} Mdl;
+// The scratchpad as DashHoop_Draw uses it (0x1F800000).
+typedef struct HoopDrawScratch {
+    u8 pad0[0x18];
+    VECTOR v;
+    MATRIX m;
+} HoopDrawScratch;
 
 extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
 extern Pad D_800E53E0_pad;
 extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800F51E8;
-extern Mdl *D_800EC160_dashHoopModel;
+extern RigidModelHdr *D_800EC160_dashHoopModel;
+extern GadgetModel D_800EC120_gadgetModels[];
+extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
+extern MATRIX D_800E7980_viewMatrix;
+extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800EC2FE_playerState;
 extern Player D_800EC2A0_player;
 
-extern void DashHoop_Draw_80098EAC(void);
+void DashHoop_Draw_80098EAC(void);
 extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 Gadget_CanUse_8007CAA8(s32);
@@ -58,13 +54,17 @@ extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern Obj *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void Collision_Set_80071EA4(s32, Obj *, Player *);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, Player *);
+extern void Matrix_RotateY_80014770(s32, MATRIX *);
+extern void ScaleMatrixL(MATRIX *, VECTOR *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 
-static inline Obj *spawn(s32 ang) {
-    Obj *o;
+static inline CollisionShape *spawn(s32 ang) {
+    CollisionShape *o;
     s32 sn;
     s32 cs;
     s32 m;
@@ -74,14 +74,14 @@ static inline Obj *spawn(s32 ang) {
         sn = rsin(ang);
         cs = rcos(ang);
         m = D_800F51E0_gadgets.u.dashHoop.charge;
-        o->unk18 = cs;
-        o->unk1A = 0;
-        o->unk1C = sn;
+        o->dir.vx = cs;
+        o->dir.vy = 0;
+        o->dir.vz = sn;
         o->x = D_800EC2A0_player.posX + ((cs * m) >> 14);
         o->y = D_800EC2A0_player.posY - 0x80;
         o->z = D_800EC2A0_player.posZ + ((sn * m) >> 14);
         o->radius = 0x80;
-        o->unk24 = 0x12;
+        o->attack = 0x12;
         o->flags = 0x201;
         Collision_Set_80071EA4(6, o, &D_800EC2A0_player);
     }
@@ -91,10 +91,10 @@ static inline Obj *spawn(s32 ang) {
 
 void DashHoop_Update_800987C0(void) {
     SVECTOR v;
-    Scr *sc;
+    HoopScratch *sc;
     Gadgets *f;
     Player *p;
-    Obj *o;
+    CollisionShape *o;
     s32 d;
     s32 a;
     s32 s;
@@ -108,7 +108,7 @@ void DashHoop_Update_800987C0(void) {
     s32 cs;
     s32 m;
 
-    sc = (Scr *)0x1F800000;
+    sc = (HoopScratch *)0x1F800000;
 
     if (D_800EC410_game.freezeFlags & 1) {
         DashHoop_Draw_80098EAC();
@@ -199,24 +199,24 @@ void DashHoop_Update_800987C0(void) {
         o = D_800F51E0_gadgets.u.dashHoop.hoops[0];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            p->velX -= o->unk18 << 5;
-            p->velZ -= o->unk1C << 5;
+            p->velX -= o->dir.vx << 5;
+            p->velZ -= o->dir.vz << 5;
             D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
 
         o = D_800F51E0_gadgets.u.dashHoop.hoops[1];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            D_800EC2A0_player.velX -= o->unk18 << 5;
-            D_800EC2A0_player.velZ -= o->unk1C << 5;
+            D_800EC2A0_player.velX -= o->dir.vx << 5;
+            D_800EC2A0_player.velZ -= o->dir.vz << 5;
             D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
 
         o = D_800F51E0_gadgets.u.dashHoop.hoops[2];
         if (o != 0 && (o->contact >> 28)) {
             flag = 1;
-            D_800EC2A0_player.velX -= o->unk18 << 5;
-            D_800EC2A0_player.velZ -= o->unk1C << 5;
+            D_800EC2A0_player.velX -= o->dir.vx << 5;
+            D_800EC2A0_player.velZ -= o->dir.vz << 5;
             D_800F51E0_gadgets.u.dashHoop.charge -= 0x3C;
         }
 
@@ -265,4 +265,39 @@ void DashHoop_Update_800987C0(void) {
         g->u.dashHoop.hoops[2] = spawn(ang);
         break;
     }
+}
+
+// Draws the Dash Hoop (called from DashHoop_Update_800987C0): model 4 on the right-stick
+// offset while idle, model 12 spun by the frame counter and scaled by the charge while dashing. While dashing a green
+// ring is seen round Spike; it stays when DashHoop_UpdateRingGlow is stubbed (2026-10-09-ingame-tests-round3 R0, hoop-stub), so it is this model's; the help text calls it a shield: "Spin the Dash Hoop round and round to create a shield" (PAL .bin 0xC9E20).
+void DashHoop_Draw_80098EAC(void) {
+    HoopDrawScratch *sc = (HoopDrawScratch *)0x1F800000;
+    Gadgets *g = &D_800F51E0_gadgets;
+    GadgetModel *m;
+    s32 scale;
+
+    switch (g->u.dashHoop.dashing) {
+    case 0:
+        Matrix_Identity_8004639C(&sc->m);
+        sc->m.t[0] = g->u.dashHoop.stickX;
+        sc->m.t[1] = 0;
+        sc->m.t[2] = g->u.dashHoop.stickZ;
+        CompMatrix(&sc->m, &D_800F47F0_poseMats[D_800EC120_gadgetModels[4].model->bone], &sc->m);
+        CompMatrix(&D_800E7980_viewMatrix, &sc->m, &sc->m);
+        m = &D_800EC120_gadgetModels[4];
+        break;
+    case 1:
+        sc->m = D_800E9D20_boneMats[D_800EC120_gadgetModels[4].model->bone];
+        Matrix_RotateY_80014770(D_800EC410_game.frame * 250, &sc->m);
+        scale = (g->u.dashHoop.charge << 2) + 0x1000;
+        m = &D_800EC120_gadgetModels[12];
+        sc->v.vx = scale;
+        sc->v.vy = scale;
+        sc->v.vz = scale;
+        ScaleMatrixL(&sc->m, &sc->v);
+        break;
+    }
+
+    Model_ProjectRigid_800161E0(m, &sc->m, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, m);
 }

@@ -1,3 +1,8 @@
+// stun_club.c: the Stun Club gadget (the right-stick spin stretches the club; its two tip points
+// feed the trail), 0x8009A8E0-0x8009AE38, StunClub_Update, func_8009AB08 and StunClub_DrawModel. One
+// of the developers' original files, recovered from the link layout: nop padding closes the text on
+// both sides (1 word after Radar_DrawGadgetModel, 2 before Slingshot_UpdateGadget at 0x8009AE40); no
+// data of its own (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -7,10 +12,12 @@ extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern s16 D_800E5594_padRightSpin;
 extern GadgetModel D_800EC120_gadgetModels[];
-extern u8 D_800E9F00_gadgetBoneMat[];
+extern MATRIX D_800E9F00_gadgetBoneMat[];
 extern MATRIX D_800F49D0_gadgetPoseMat;
+extern s32 D_800E7DC0_projVerts[];
+extern MATRIX D_800F51E4;
 
-extern void StunClub_DrawModel_8009ACD4(void *, MATRIX *, s32);
+void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
@@ -18,6 +25,10 @@ extern void Sound_StopSE_80088144(s32, s16);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Trail_Push_8001F8D0(void);
 extern void Trail_Draw_8001F974(void);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
+extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
+extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 
 void StunClub_Update_8009A8E0(void) {
     SVECTOR sv;
@@ -139,4 +150,43 @@ void func_8009AB08(void) {
     RotTransSV(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
     RotTransSV(&D_800EC120_gadgetModels[9].verts[9], &f->u.stunClub.inner, pv);
     Trail_Draw_8001F974();
+}
+
+void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch) {
+    MATRIX clubMtx;
+    u32 *ot;
+    GadgetModel *p;
+    u32 glow;
+
+    p = D_800EC120_gadgetModels;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    clubMtx.m[0][0] = 0x1000;
+    clubMtx.m[0][1] = 0;
+    clubMtx.m[0][2] = 0;
+    clubMtx.m[1][0] = 0;
+    clubMtx.m[1][1] = stretch;
+    clubMtx.m[1][2] = 0;
+    clubMtx.m[2][0] = 0;
+    clubMtx.m[2][1] = 0;
+    clubMtx.m[2][2] = 0x1000;
+    clubMtx.t[0] = 0x10;
+    clubMtx.t[1] = 0x4A;
+    clubMtx.t[2] = -8;
+    Model_ProjectRigid_800161E0(p, mtx, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
+
+    if (poseMat != 0) {
+        CompMatrix(poseMat, &clubMtx, &D_800F51E4);
+    }
+
+    CompMatrix(mtx, &clubMtx, &clubMtx);
+    p += 9;
+    Model_ProjectRigid_800161E0(p, &clubMtx, D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
+    glow = D_800EC410_game.frame & 0x1F;
+    if (glow > 0x10) {
+        glow = 0x20 - glow;
+    }
+
+    Effect_DrawGlowLine_8002022C(&D_800E7DC0_projVerts[0x10], &D_800E7DC0_projVerts[0x12], glow + 0x18, 0xFF8080);
 }
