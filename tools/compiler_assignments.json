@@ -351,10 +351,11 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "docs/history/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result."
+      "evidence": "one original file: zako.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: next easy batch main:func_800527AC; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match velocity integration, the large engine-field offset, and the signed-short result.)"
     },
     "0x80087C0C": {
       "compiler": "2.8.1",
@@ -438,13 +439,14 @@
       "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling)."
     },
     "0x8004B56C": {
-      "compiler": "2.7.2",
+      "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G8"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling)."
+      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build; alone it built with 2.7.2 -O2 -G8 maspsx (Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling).)"
     },
     "0x800833CC": {
       "compiler": "2.7.2",
@@ -468,10 +470,11 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "Native GCC 2.8.1 with MASPSX 2.79 reproduces all 116 target bytes. GNU as moves the final vector-copy store into the return delay slot and emits 112 bytes. Complete-image relink verified with unchanged report-diff; no instruction rewriting or boundary changes."
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 maspsx (Native GCC 2.8.1 with MASPSX 2.79 reproduces all 116 target bytes. GNU as moves the final vector-copy store into the return delay slot and emits 112 bytes. Complete-image relink verified with unchanged report-diff; no instruction rewriting or boundary changes.)"
     },
     "0x80065850": {
       "compiler": "2.8.1",
@@ -646,10 +649,12 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 + MASPSX 2.79 matches all 272 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs MASPSX 2.79 assembler. Hand match with complete-image verification, 2026-09-22."
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 maspsx (Native GCC 2.8.1 -O2 -G0 + MASPSX 2.79 matches all 272 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs MASPSX 2.79 assembler. Hand match with complete-image verification, 2026-09-22.)"
     },
     "0x80050B24": {
       "compiler": "2.8.1",
@@ -844,10 +849,12 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 + MASPSX 2.79 matches all 720 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs MASPSX 2.79 assembler. Hand match with complete-image verification, 2026-09-22."
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 maspsx (Native GCC 2.8.1 -O2 -G0 + MASPSX 2.79 matches all 720 bytes; the same source fails under the default 2.8.1 -O2 -G0 + GNU as. Needs MASPSX 2.79 assembler. Hand match with complete-image verification, 2026-09-22.)"
     },
     "0x800511C4": {
       "compiler": "2.8.1",
@@ -1166,8 +1173,8 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24."
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24.)"
     },
     "0x8005F9A8": {
       "compiler": "2.8.1",
@@ -1335,8 +1342,8 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24."
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-24.)"
     },
     "0x80018624": {
       "compiler": "2.8.1",
@@ -1592,8 +1599,9 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "GCC 2.8.1 -O2 -G0 -mhard-float with GNU as matches all 287 instructions; the default soft-float hoisting threshold does not. A GNU C statement expression reads the count before publishing the entries pointer, then stores the count; nested scopes preserve register weighting and store order. Uses the existing hoist configuration without pipeline changes. Full main-image build verified byte-identical (SHA-1 b15a1e38c653524b800b9fb80b4ab17e26a06986), 2026-09-26."
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (GCC 2.8.1 -O2 -G0 -mhard-float with GNU as matches all 287 instructions; the default soft-float hoisting threshold does not. A GNU C statement expression reads the count before publishing the entries pointer, then stores the count; nested scopes preserve register weighting and store order. Uses the existing hoist configuration without pipeline changes. Full main-image build verified byte-identical (SHA-1 b15a1e38c653524b800b9fb80b4ab17e26a06986), 2026-09-26.)"
     },
     "0x8001B3EC": {
       "compiler": "2.8.1",
@@ -1833,6 +1841,1281 @@
       ],
       "assembler": "gas",
       "evidence": "one original file: item.c, proved by the byte-identical build"
+    },
+    "0x8004B914": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BA2C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BAF8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BB88": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BC10": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BC7C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BCBC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BD2C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BD74": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004BF40": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004C304": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004CA90": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004CEC8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x8004CED4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: camera_script.c, proved by the byte-identical build"
+    },
+    "0x80059300": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: enemy_shot.c, proved by the byte-identical build"
+    },
+    "0x80059A74": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: enemy_shot.c, proved by the byte-identical build"
+    },
+    "0x80059B28": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: enemy_shot.c, proved by the byte-identical build"
+    },
+    "0x8005ADB0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005AE18": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005B558": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005B6AC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005B7DC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005B8A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005BB7C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005BBB8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x8005BC30": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: mechanism_save.c, proved by the byte-identical build"
+    },
+    "0x800505A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800505E8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800508D8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800509C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800509EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80050B1C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80050C54": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80050CD0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80050D24": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051430": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051554": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051640": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800516F8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051760": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800518CC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051A48": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051AC4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051C20": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051DEC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051E54": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051EB8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80051F3C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052008": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052058": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800520C8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052154": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x8005218C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800522C8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x8005242C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800525C0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052600": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052660": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052678": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800526A8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052820": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052884": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052900": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x800529C0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052A44": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052BE8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052C6C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052CC0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052D0C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052D18": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80052D24": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako.c, proved by the byte-identical build"
+    },
+    "0x80046690": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x8004690C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046990": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046998": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800469B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046A98": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046AEC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046BE4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046DA0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046DCC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80046E08": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800470EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047124": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047204": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800472B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047380": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047484": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047578": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047674": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800476B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047740": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047BF0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047DC4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80047EAC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800482E0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800483B8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048450": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048474": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048768": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x8004877C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x800489AC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048A0C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048A20": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048BDC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048D30": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "expand_div": true,
+      "evidence": "one original file: camera.c, proved by the byte-identical build"
+    },
+    "0x80048DF0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x80048F8C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004908C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004925C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x800493F4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x80049534": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x80049614": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004A960": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004A998": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004AA44": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004AA78": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004ACA4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004B4D8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004B530": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+    },
+    "0x8004B5A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+    },
+    "0x8004B5B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+    },
+    "0x8004B61C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+    },
+    "0x8004B85C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
     }
   },
   "mini3": {
