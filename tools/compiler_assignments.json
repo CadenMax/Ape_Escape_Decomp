@@ -6105,6 +6105,46 @@
       ],
       "assembler": "maspsx",
       "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x80058720": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako_debug.c, proved by the byte-identical build"
+    },
+    "0x800587BC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako_debug.c, proved by the byte-identical build"
+    },
+    "0x8005880C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako_debug.c, proved by the byte-identical build"
+    },
+    "0x800590EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: zako_debug.c, proved by the byte-identical build"
     }
   },
   "mini3": {
