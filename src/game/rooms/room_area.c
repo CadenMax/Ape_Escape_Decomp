@@ -1,0 +1,1504 @@
+// room_area.c: the room's ground and grid: the area boxes, ground height and slope queries, the half-size
+// room map, drawing the room grid and its depth-cued GT4 emitter, 0x800433A0-0x80045C04, Room_SetAreaBoxes ..
+// Gfx_EmitDepthCuedGT4 in address order. The link layout shows one original file from Room_SetAreaBoxes to
+// Room_AreaMaskAt (0x800433A0-0x8004635C; nop padding on both sides: 2 words after
+// DebugMenu_MonParamsChanged, 1 before Math_AngleXZ at 0x80046360, no boundary in between; its data
+// D_800AF0C0_gridNearUVs0 .. starts on a padded 16-byte boundary); it is split in two only because no
+// single assembler setting of this build reproduces both halves: Gfx_EmitDepthCuedGT4 needs GNU as,
+// Gfx_EmitDepthCuedG4 needs MASPSX. The rest is room_area_tail.c. This half builds with 2.8.1 -O2 -G0
+// -mhard-float (the loop-invariant hoisting pin Room_BuildHalfMap and RoomGrid_Draw need) and GNU as.
+#include "ctx.h"
+#include "roomgrid.h"
+#include "game.h"
+#include "tag24.h"
+
+// gte_stsxy3_s8 / gte_stsz3_s8 / gte_ldsxy3_s8 (include/gte_extra.h): SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
+// gte_ldfc1 (include/gte_extra.h): the same register written to all three far-colour components
+
+// The room's area boxes D_800B4DF0_areaBoxes: a count and the entries.
+typedef struct AreaBoxList {
+    s32 count;                          // entry count (the data's first word)
+    s32 *items;                         // the entries after the count
+} AreaBoxList;
+
+// The ground hit record at 0x1F8003F0 as Ground_HeightAt_800433D0 reads it (halfwords unsigned).
+typedef struct GroundHitU16 {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 slopeX;                         // 0x0C ground slope along x
+    u16 slopeZ;                         // 0x0E ground slope along z
+} GroundHitU16;
+
+// A ground slope as Ground_HeightAt_800433D0 returns it.
+typedef struct GroundSlope {
+    u16 slopeX;                         // ground slope along x (from the hit record)
+    u16 slopeZ;                         // ground slope along z
+} GroundSlope;
+
+// The ground hit record at 0x1F8003F0 (Ground_GetHeight_80043420 fills it).
+typedef struct GroundHit {
+    s16 source;                         // 0x00 -1 no floor node or room object found (Ground_GetHeight_80043420 resets it; it is left as 0/1 when the heightmap beats the one found), 0 floor node, 1 room object (Ground_FindFloor_8004D8E0)
+    s16 index;                          // 0x02 index of the room object or grid node
+    s16 shape;                          // 0x04 shape word
+    s16 kind;                           // 0x06 RoomObj.kind; 0 for a floor node or the heightmap
+    u16 colFlags;                       // 0x08 colFlags of the room object / floor node; for source -1 the heightmap cell word >> 16, bits 0-4 cleared when the point is above the ground (Ground_GetHeight_80043420)
+    s16 surface;                        // 0x0A surface code
+    s16 slopeX;                         // 0x0C ground slope along x
+    s16 slopeZ;                         // 0x0E ground slope along z
+} GroundHit;
+
+// The scratchpad (0x1F800000) as RoomGrid_Draw_80043AAC uses it.
+typedef struct {
+    u32 cols[0x80];
+    SVECTOR v[4];
+    SVECTOR p[13];
+    VECTOR mac;
+    u16 uv[5];
+    u16 pad2A2;
+    u16 w;
+    u16 h;
+    s32 d0;
+    s32 d1;
+    s32 otz;
+    u32 ci;
+    u16 clut;
+    u16 tpage;
+    u16 code;
+    u16 tpage2;
+    u16 near;
+    u16 far;
+    u32 *ot;
+    u32 cell;
+    s32 tex;
+    u16 x;
+    u16 z;
+    u8 pad2D4[4];
+    s32 lim;
+} GridDrawScratch;
+
+// A screen position as a word or its halves.
+typedef union {
+    u32 w;
+    struct { s16 x, y; } d;
+} SXY;
+
+// A depth as a word or its low half.
+typedef union {
+    u32 w;
+    struct { s16 z, pad; } f;
+} SZ;
+
+// A vertex of a quad being emitted.
+typedef struct {
+    SXY sxy;
+    SZ z;
+} QuadVert;
+
+// A GT4 quad as Gfx_EmitDepthCuedGT4_80044F14 gathers it (Model_SubdivGT4_8001DB94 splits it).
+typedef struct {
+    QuadVert v[4];
+    u32 col[4];
+    u32 t0;
+    u32 t1;
+    u32 t23;
+    u8 code;
+} QuadGT4;
+
+// The scratchpad (0x1F800000) as Gfx_EmitDepthCuedGT4_80044F14 uses it.
+typedef struct {
+    CVECTOR cols[0x80];
+    QuadVert v[4];
+    u8 pad220[0x298 - 0x220];
+    u16 uv[4];
+    u8 pad2A0[0x2A8 - 0x2A0];
+    s32 d0;
+    s32 d1;
+    s32 otz;
+    u8 ci[4];
+    u16 clut;
+    u16 tpage;
+    u16 code;
+    u16 tpage2;
+    u16 near;
+    u8 pad2C2[2];
+    u32 *ot;
+    u8 pad2C8[0x2DC - 0x2C8];
+    s32 dc;
+    u8 pad2E0[0x33C - 0x2E0];
+    QuadGT4 q;
+    u8 pad37C[0x3F4 - 0x37C];
+    u8 depth;
+} DepthCuedGT4Scratch;
+
+// A fog POLY_G4 packet with its draw-mode word.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u32 mode;
+    u32 rgb0;
+    u32 xy0;
+    u32 rgb1;
+    u32 xy1;
+    u32 rgb2;
+    u32 xy2;
+    u32 rgb3;
+    u32 xy3;
+} FogG4;
+
+// A POLY_GT4 packet.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u32 uvc0;
+    u32 rgb1;
+    u32 xy1;
+    u32 uvt1;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+    u32 rgb3;
+    u32 xy3;
+    u16 uv3;
+    u16 pad3;
+} PolyGT4;
+
+// colours are CVECTORs copied as whole words
+// colour word read as a struct member: a varying-address struct read, which alias analysis
+// keeps apart from a fixed-address scalar store (the *(u32 *)&q->col[0] stores below)
+typedef struct { u32 w; } ColourWord;
+
+// three SZ halfwords 8 bytes apart, read by ld_svzyx_m as vz, vy, vx (an asm read: cse can't
+// fold the later >> 2 into the sign extension, and reorg won't pull the q constant past it);
+// needed for the byte match
+typedef struct {
+    s16 vz;
+    s16 pad0[3];
+    s16 vy;
+    s16 pad1[3];
+    s16 vx;
+} ZTrip;
+
+extern AreaBoxList D_800B4DF0_areaBoxes;
+extern Game D_800EC410_game;
+extern MATRIX D_800E7980_viewMatrix;
+extern u32 D_800AF0C0_gridNearUVs0[];
+extern u32 D_800AF100_gridNearUVs1[];
+extern u32 D_800AF140_gridFarUVs[];
+extern u8 *D_800EC414_gamePrim;
+
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+void Gfx_EmitDepthCuedGT4_80044F14(s32 mask);
+extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
+extern u8 *Mem_BumpAlloc_8008C298(s32);
+extern void SetRotMatrix(MATRIX *);
+extern void SetTransMatrix(MATRIX *);
+extern void Gfx_EmitDepthCuedG4_80045C04(void);
+extern u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, QuadGT4 *q, s32 depth);
+
+// ---- Area boxes and ground height ----------------------------------------
+
+// Installs the room's area boxes (room-file section type 8, via Room_Enter): count and pointer in
+// D_800B4DF0_areaBoxes. NULL clears it (Room_Enter first, and the results, briefing and new-gadget modules). Their only reader is Room_AreaMaskAt_8004628C, which ORs the flags
+// of the boxes containing a point; no ground code reads them (runtime evidence/exp-v-m1-roomenter.json.gz).
+void Room_SetAreaBoxes_800433A0(s32 *data) {
+    s32 count;
+
+    if (data == 0) {
+        D_800B4DF0_areaBoxes.count = 0;
+        return;
+    }
+
+    count = *data;
+    D_800B4DF0_areaBoxes.items = data + 1;
+    D_800B4DF0_areaBoxes.count = count;
+}
+
+// Ground height at (x, y, z) from the room's ground data (Ground_GetHeight_80043420), with
+// the ground slope (slopeX, slopeZ) copied to *out. Player_Update stores the result as
+// Player.groundY (+0x12C): in the running game it stayed -2016 while Spike's y went
+// -2016 -> -2208 -> -2028 in a hop.
+s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, GroundSlope *out) {
+    GroundHitU16 *regs = (GroundHitU16 *)0x1F8003F0;
+    s16 height;
+
+    height = Ground_GetHeight_80043420(x, y, z);
+    out->slopeZ = regs->slopeZ;
+    out->slopeX = regs->slopeX;
+    return height;
+}
+
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
+    GroundHit *p = (GroundHit *)0x1F8003F0;
+    s16 nrm[2];
+    s32 h[5];
+    s16 res;
+    s32 ax;
+    u16 w;
+    u16 d;
+    u16 fx;
+    u16 fz;
+    s16 cx;
+    s16 cz;
+    u32 type;
+    u32 cell;
+    s32 i;
+    s32 v;
+
+    res = 0x4000;
+    p->source = -1;
+    p->index = 0;
+    p->shape = 0;
+    p->kind = 0;
+    p->surface = 0;
+    p->colFlags = 0;
+    p->slopeZ = 0;
+    p->slopeX = 0;
+
+    if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
+        w = D_800EC060_roomGrid.w;
+        d = D_800EC060_roomGrid.d;
+        ax = x + (w << 8);
+        cx = ax >> 9;
+        cz = (z + (d << 8)) >> 9;
+        if (cx >= w || cz >= d || cx < 0 || cz < 0) {
+            return 0;
+        }
+
+        { s32 tx = ax & 0x1FF; s32 tz;
+        fx = tx;
+        cell = D_800EC060_roomGrid.cells[cz * w + cx];
+        tz = (z + (D_800EC060_roomGrid.d << 8)) & 0x1FF;
+        fz = tz;
+        type = ((tx < tz) << 1) | (0x200 - tx < tz); }
+        p->colFlags = cell >> 16;
+
+        if ((cell >> 11) & 1) {
+            type |= 0x80 | ((cell >> 8) & 0x70);
+        }
+
+        i = (w + 1) * cz + cx;
+        h[0] = D_800EC060_roomGrid.heights[i];
+        h[1] = D_800EC060_roomGrid.heights[i + 1];
+        i += 1 + w;
+        h[2] = D_800EC060_roomGrid.heights[i];
+        h[3] = D_800EC060_roomGrid.heights[i + 1];
+        h[4] = D_800EC060_roomGrid.heights[(w + 1) * (D_800EC060_roomGrid.d + 1) + cz * w + cx];
+
+        switch (type) {
+        case 0:
+        case 0x90:
+        case 0xA0:
+            nrm[0] = h[1] - h[0];
+            nrm[1] = (h[4] - nrm[0] / 2 - h[0]) * 2;
+            res = h[0] + fx * nrm[0] / 512 + fz * nrm[1] / 512;
+            break;
+        case 1:
+        case 0xA1:
+        case 0xB1:
+            nrm[1] = h[3] - h[1];
+            nrm[0] = (h[1] + nrm[1] / 2 - h[4]) * 2;
+            res = h[1] + -nrm[0] * (0x200 - fx) / 512;
+            res += fz * nrm[1] / 512;
+            break;
+        case 2:
+        case 0x92:
+        case 0xC2:
+            nrm[1] = h[2] - h[0];
+            nrm[0] = (h[4] - h[0] - nrm[1] / 2) * 2;
+            res = h[0] + fx * nrm[0] / 512 + fz * nrm[1] / 512;
+            break;
+        case 3:
+        case 0xB3:
+        case 0xC3:
+            nrm[0] = h[3] - h[2];
+            nrm[1] = (h[2] + nrm[0] / 2 - h[4]) * 2;
+            res = h[2] + fx * nrm[0] / 512 + -nrm[1] * (0x200 - fz) / 512;
+            break;
+        default:
+            res = 0x4000;
+            nrm[0] = 0;
+            nrm[1] = 0;
+            break;
+        }
+    }
+
+    if (y < res) {
+        v = (s16)Ground_FindFloor_8004D8E0(x, y, z);
+    } else {
+        v = (s16)Ground_FindFloor_8004D8E0(x, res, z);
+    }
+
+    if (res < v) {
+        p->slopeX = nrm[0];
+        p->slopeZ = nrm[1];
+
+        if (y < res) {
+            p->colFlags &= 0xFFE0;
+        }
+
+        return res;
+    }
+
+    if (y < v) {
+        p->colFlags &= 0xFFE0;
+    }
+
+    return v;
+}
+
+// ---- The room grid -------------------------------------------------------
+
+// Allocates a half-resolution byte map of the D_800EC060_roomGrid grid: 0xFF where all four cells lack bit 0, else 0; called by Room_Enter.
+u8 *Room_BuildHalfMap_80043918(void) {
+    u8 *out;
+    s32 x;
+    s32 y;
+
+    out = Mem_BumpAlloc_8008C298((D_800EC060_roomGrid.w >> 1) * (D_800EC060_roomGrid.d >> 1));
+
+    for (y = 0; y < D_800EC060_roomGrid.d >> 1; y++) {
+        for (x = 0; x < D_800EC060_roomGrid.w >> 1; x++) {
+            if (!(D_800EC060_roomGrid.cells[x * 2 + y * (D_800EC060_roomGrid.w << 1)] & 1) &&
+                !(D_800EC060_roomGrid.cells[x * 2 + y * (D_800EC060_roomGrid.w << 1) + 1] & 1) &&
+                !(D_800EC060_roomGrid.cells[x * 2 + (y * 2 + 1) * D_800EC060_roomGrid.w] & 1) &&
+                !(D_800EC060_roomGrid.cells[x * 2 + (y * 2 + 1) * D_800EC060_roomGrid.w + 1] & 1)) {
+                out[y * D_800EC060_roomGrid.w / 2 + x] = 0xFF;
+            } else {
+                out[y * D_800EC060_roomGrid.w / 2 + x] = 0;
+            }
+        }
+    }
+
+    return out;
+}
+
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+// s16 read as the low half of the word at p (lw/sll/sra, which combine turns back into lh); a
+// separate expression from the plain field read, so the swap branch's reload of the same field
+// is not CSE'd into it (the sibling Model_Emit* functions use the same form)
+#define LHW(p) ((s32)(*(u32 *)(p) << 16) >> 16)
+
+void RoomGrid_Draw_80043AAC(void) {
+    GridDrawScratch *s;
+    u32 *src;
+    s32 y;
+    s32 x;
+    s32 k;
+    s32 r;
+    s32 c;
+    s32 m;
+    s32 d;
+    s32 x0;
+    s32 x2;
+    s32 x3;
+    s32 mn;
+
+    src = D_800EC060_roomGrid.colours;
+    s = (GridDrawScratch *)0x1F800000;
+
+    if (*(u32 *)D_800EC410_game.roomHeader & 1) {
+        return;
+    }
+
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
+    gte_ldfc1(0);
+
+    for (y = 0; y < (u32)D_800EC060_roomGrid.colourCount; y++) {
+        gte_ldirv(0x1000, 0, 0);
+        gte_ldrgb(&src[y]);
+        gte_cc();
+        gte_strgb(&s->cols[y]);
+    }
+
+    s->tpage = 0x18;
+    s->w = D_800EC060_roomGrid.w;
+    s->h = D_800EC060_roomGrid.d;
+    s->lim = *(u16 *)((u8 *)D_800EC410_game.roomHeader + 0x16);
+    s->near = *(u16 *)&D_800EC060_roomGrid.fogStart;
+    s->far = *(u16 *)&D_800EC060_roomGrid.fogScale;
+    s->ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot + 0x28;
+    s->z = ((s->h >> 1) - (s->h >> 2)) << 10;
+    // w in a scoped temporary: one lhu of s->w feeds all three terms
+    { u32 w = s->w; s->x = (((w >> 1) - (w >> 2)) << 10) - (w << 9); }
+
+    for (y = (s->h >> 1) - 1; y >= 0; y--) {
+        s->z -= 0x400;
+        s->x += s->w << 9;
+        for (x = (s->w >> 1) - 1; x >= 0; x--) {
+            s->x -= 0x400;
+            s->v[0].vy = D_800EC060_roomGrid.heights[x * 2 + (s->w + 1) * (y * 2 + 1) + 1];
+            s->v[0].vx = s->x + 0x200;
+            s->v[0].vz = s->z + 0x200;
+            gte_ldv0(&s->v[0]);
+            gte_rtv0tr();
+
+            if (D_800EC060_roomGrid.halfMap[y * s->w / 2 + x] == 0xFF) {
+                continue;
+            }
+
+            gte_stlvnl(&s->mac);
+            d = s->mac.vz;
+            s->mac.vx = m = ABS(s->mac.vx);
+            if (d < m * 2 - 0x800 || s->lim < d || d < -0x200 || m >= 0x1001) {
+                continue;
+            }
+
+            k = 2;
+
+            if (d >= 0xC01) {
+                k = 1;
+            }
+
+            switch (k) {
+            case 2:
+                s->v[0].vx = s->x;
+                s->v[0].vz = s->z;
+                s->v[1].vx = s->v[0].vx + 0x200;
+                s->v[1].vz = s->v[0].vz;
+                s->v[2].vx = s->v[1].vx + 0x200;
+                s->v[2].vz = s->v[0].vz;
+                k = ((s->w + 1) << 1) * y + x * 2;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_ldv3c(&s->v[0]);
+                gte_rtpt();
+                k = k + (s->w + 1);
+                s->v[0].vz += 0x200;
+                s->v[1].vz += 0x200;
+                s->v[2].vz += 0x200;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_stsxy3_s8(&s->p[0]);
+                gte_stsz3_s8(&s->p[0].vz);
+                gte_ldv3c(&s->v[0]);
+                gte_rtpt();
+                k = k + (s->w + 1);
+                s->v[0].vz += 0x200;
+                s->v[1].vz += 0x200;
+                s->v[2].vz += 0x200;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_stsxy3_s8(&s->p[3]);
+                gte_stsz3_s8(&s->p[3].vz);
+                gte_ldv3c(&s->v[0]);
+                gte_rtpt();
+                gte_stsxy3(&s->p[6], &s->p[7], &s->p[8]);
+                gte_stsz3(&s->p[6].vz, &s->p[7].vz, &s->p[8].vz);
+                k = (s->w + 1) * (s->h + 1) + (s->w << 1) * y + x * 2;
+                // x first, then z, as the target loads them
+                { s32 xx; xx = s->x; xx += 0x100; d = s->z + 0x100; s->v[0].vx = xx; s->v[0].vz = d; }
+                s->v[1].vx = s->v[0].vx + 0x200;
+                s->v[1].vz = s->v[0].vz;
+                s->v[2].vx = s->v[0].vx;
+                s->v[2].vz = s->v[0].vz + 0x200;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + s->w];
+                gte_ldv3c(&s->v[0]);
+                gte_rtpt();
+                gte_stsxy3_s8(&s->p[9]);
+                gte_stsz3_s8(&s->p[9].vz);
+                s->v[1].vz += 0x200;
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + s->w + 1];
+                gte_ldv0(&s->v[1]);
+                gte_rtps();
+                gte_stsxy(&s->p[12]);
+                gte_stsz(&s->p[12].vz);
+
+                for (r = 1; r >= 0; r--) {
+                    for (c = 1; c >= 0; c--) {
+                        s->cell = D_800EC060_roomGrid.cells[s->w * (y * 2 + r) + x * 2 + c];
+                        if (!(s->cell & 1)) {
+                            continue;
+                        }
+
+                        s->tex = (s->cell >> 3) & 0xF;
+                        k = r * 3 + c;
+                        s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
+                        s->v[0] = s->p[k];
+                        s->v[1] = s->p[k + 3];
+                        s->v[2] = s->p[r * 2 + 9 + c];
+                        s->v[3] = s->p[k + 4];
+                        gte_ldsxy3_s8(&s->v[0]);
+                        gte_nclip();
+                        gte_stopz(&s->d0);
+                        gte_ldsxy0(*(u32 *)&s->v[3]);
+                        gte_nclip();
+                        gte_stopz(&s->d1);
+
+                        if (s->d0 < 0 && s->d1 > 0) {
+                            goto half2;
+                        }
+
+                        // x1 and mx are per-test locals; x0, x2, x3 and mn are shared
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vx;
+                            x1 = LHW(&s->v[1].vx);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vx;
+                            }
+
+                            x2 = s->v[2].vx;
+                            x3 = LHW(&s->v[3].vx);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vx;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x180) {
+                                goto half2;
+                            }
+                        }
+
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vy;
+                            x1 = LHW(&s->v[1].vy);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vy;
+                            }
+
+                            x2 = s->v[2].vy;
+                            x3 = LHW(&s->v[3].vy);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vy;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x100) {
+                                goto half2;
+                            }
+                        }
+
+                        s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2];
+
+                        if ((s->cell >> 1) & 1) {
+                            *(u32 *)&s->uv[0] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2];
+                            *(u32 *)&s->uv[2] = D_800AF0C0_gridNearUVs0[((s->cell >> 7) & 0xF) * 2 + 1];
+                            // block-local t keeps the texture offset out of x0's register
+                            { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
+                            t |= t << 16;
+                            *(u32 *)&s->uv[0] += t;
+                            *(u32 *)&s->uv[2] += t; }
+                            Gfx_EmitDepthCuedGT4_80044F14(3);
+                        } else {
+                            Gfx_EmitDepthCuedG4_80045C04();
+                        }
+
+                    half2:
+                        s->v[1] = s->p[r * 2 + 9 + c];
+                        s->v[2] = s->p[k + 1];
+                        gte_ldsxy3_s8(&s->v[0]);
+                        gte_nclip();
+                        gte_stopz(&s->d0);
+                        gte_ldsxy0(*(u32 *)&s->v[3]);
+                        gte_nclip();
+                        gte_stopz(&s->d1);
+
+                        if (s->d0 < 0 && s->d1 > 0) {
+                            continue;
+                        }
+
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vx;
+                            x1 = LHW(&s->v[1].vx);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vx;
+                            }
+
+                            x2 = s->v[2].vx;
+                            x3 = LHW(&s->v[3].vx);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vx;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x180) {
+                                continue;
+                            }
+                        }
+
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vy;
+                            x1 = LHW(&s->v[1].vy);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vy;
+                            }
+
+                            x2 = s->v[2].vy;
+                            x3 = LHW(&s->v[3].vy);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vy;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x100) {
+                                continue;
+                            }
+                        }
+
+                        s->ci = D_800EC060_roomGrid.colourIndices[(s->w * (y * 2 + r) + x * 2 + c) * 2 + 1];
+
+                        if ((s->cell >> 1) & 1) {
+                            *(u32 *)&s->uv[0] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2];
+                            *(u32 *)&s->uv[2] = D_800AF100_gridNearUVs1[((s->cell >> 7) & 0xF) * 2 + 1];
+                            { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
+                            t |= t << 16;
+                            *(u32 *)&s->uv[0] += t;
+                            *(u32 *)&s->uv[2] += t; }
+                            Gfx_EmitDepthCuedGT4_80044F14(3);
+                        } else {
+                            Gfx_EmitDepthCuedG4_80045C04();
+                        }
+                    }
+                }
+                break;
+            case 1:
+                s->v[0].vx = s->x;
+                s->v[0].vz = s->z;
+                s->v[1].vx = s->v[0].vx + 0x200;
+                s->v[1].vz = s->v[0].vz;
+                s->v[2].vx = s->v[1].vx + 0x200;
+                s->v[2].vz = s->v[0].vz;
+                k = ((s->w + 1) << 1) * y + x * 2;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_ldv3(&s->v[0], &s->v[1], &s->v[2]);
+                gte_rtpt();
+                k = k + (s->w + 1);
+                s->v[0].vz += 0x200;
+                s->v[1].vz += 0x200;
+                s->v[2].vz += 0x200;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_stsxy3(&s->p[0], &s->p[1], &s->p[2]);
+                gte_stsz3(&s->p[0].vz, &s->p[1].vz, &s->p[2].vz);
+                gte_ldv3(&s->v[0], &s->v[1], &s->v[2]);
+                gte_rtpt();
+                k = k + (s->w + 1);
+                s->v[0].vz += 0x200;
+                s->v[1].vz += 0x200;
+                s->v[2].vz += 0x200;
+                s->v[0].vy = D_800EC060_roomGrid.heights[k];
+                s->v[1].vy = D_800EC060_roomGrid.heights[k + 1];
+                s->v[2].vy = D_800EC060_roomGrid.heights[k + 2];
+                gte_stsxy3(&s->p[3], &s->p[4], &s->p[5]);
+                gte_stsz3(&s->p[3].vz, &s->p[4].vz, &s->p[5].vz);
+                gte_ldv3(&s->v[0], &s->v[1], &s->v[2]);
+                gte_rtpt();
+                gte_stsxy3(&s->p[6], &s->p[7], &s->p[8]);
+                gte_stsz3(&s->p[6].vz, &s->p[7].vz, &s->p[8].vz);
+
+                for (r = 1; r >= 0; r--) {
+                    for (c = 1; c >= 0; c--) {
+                        s->cell = D_800EC060_roomGrid.cells[s->w * (y * 2 + r) + x * 2 + c];
+                        if (!(s->cell & 1)) {
+                            continue;
+                        }
+
+                        s->tex = (s->cell >> 3) & 0xF;
+                        k = r * 3 + c;
+                        s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
+
+                        switch ((s->cell >> 2) & 1) {
+                        case 0:
+                            s->v[0] = s->p[k];
+                            s->v[1] = s->p[k + 3];
+                            s->v[2] = s->p[k + 1];
+                            s->v[3] = s->p[k + 4];
+                            break;
+                        case 1:
+                            s->v[0] = s->p[k + 3];
+                            s->v[1] = s->p[k + 4];
+                            s->v[2] = s->p[k];
+                            s->v[3] = s->p[k + 1];
+                            break;
+                        }
+
+                        gte_ldsxy3_s8(&s->v[0]);
+                        gte_nclip();
+                        gte_stopz(&s->d0);
+                        gte_ldsxy0(*(u32 *)&s->v[3]);
+                        gte_nclip();
+                        gte_stopz(&s->d1);
+
+                        if (s->d0 < 0 && s->d1 > 0) {
+                            continue;
+                        }
+
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vx;
+                            x1 = LHW(&s->v[1].vx);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vx;
+                            }
+
+                            x2 = s->v[2].vx;
+                            x3 = LHW(&s->v[3].vx);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vx;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x180) {
+                                continue;
+                            }
+                        }
+
+                        {
+                            s32 x1, mx;
+                            x0 = s->v[0].vy;
+                            x1 = LHW(&s->v[1].vy);
+                            if (x1 < x0) {
+                                x1 = x0;
+                                x0 = s->v[1].vy;
+                            }
+
+                            x2 = s->v[2].vy;
+                            x3 = LHW(&s->v[3].vy);
+                            if (x3 < x2) {
+                                x3 = x2;
+                                x2 = s->v[3].vy;
+                            }
+
+                            mx = x3;
+                            if (mx < x1) mx = x1;
+                            mn = x2;
+                            if (x0 < mn) mn = x0;
+                            if (mx < 0 || mn > 0x100) {
+                                continue;
+                            }
+                        }
+
+                        *(u32 *)&s->uv[0] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2];
+                        *(u32 *)&s->uv[2] = D_800AF140_gridFarUVs[((s->cell >> 7) & 0xF) * 2 + 1];
+                        { s32 t; t = (s->tex % 4) << 6 | (s->tex / 4) << 14;
+                        t |= t << 16;
+                        *(u32 *)&s->uv[0] += t;
+                        *(u32 *)&s->uv[2] += t; }
+                        {
+                        s32 j = s->w * (y * 2 + r) + x * 2 + c;
+
+                        switch ((s->cell >> 2) & 1) {
+                        case 0:
+                            s->ci = *(u16 *)&D_800EC060_roomGrid.colourIndices[j * 2];
+                            s->ci |= D_800EC060_roomGrid.colourIndices[j * 2 + 1] & 0xFFFF0000;
+                            break;
+                        case 1: {
+                            u32 w0 = D_800EC060_roomGrid.colourIndices[j * 2];
+                            u32 w1 = D_800EC060_roomGrid.colourIndices[j * 2 + 1];
+                            // rotate the UVs through the spare slot uv[4], stored back after ci
+                            s->uv[4] = s->uv[0];
+                            s->uv[0] = s->uv[1];
+                            s->uv[1] = s->uv[3];
+                            s->uv[3] = s->uv[2];
+                            s->ci = ((w0 & 0xFF) << 16) | ((w0 & 0xFF00) >> 8) | ((w1 & 0xFF0000) << 8) |
+                                    ((w1 >> 16) & 0xFF00);
+                            s->uv[2] = s->uv[4];
+                            break;
+                        }
+                        }
+                        }
+
+                        if ((s->cell >> 1) & 1) {
+                            Gfx_EmitDepthCuedGT4_80044F14(0);
+                        } else {
+                            Gfx_EmitDepthCuedG4_80045C04();
+                        }
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    // Never runs ((u16)y >> 16 is 0) and combine deletes it, but this second assignment of s
+    // stops combine from treating s as the constant 0x1F800000: with s known, combine rewrites
+    // s + 0x200 as s | 0x200 and the s16 scratch reads stay lhu/sll/sra instead of lh.
+    if ((u16)y >> 16) {
+        s = (GridDrawScratch *)x;
+        Gfx_EmitDepthCuedGT4_80044F14((s32)s);
+    }
+}
+
+#undef ABS
+#undef LHW
+
+#define COLW(i) (((ColourWord *)s)[i].w)
+#define COL(i) (*(u32 *)&s->cols[i])
+#define Q ((QuadGT4 *)0x1F80033C)
+#define PG ((PolyGT4 *)prim)
+// volatile s16 read: combine leaves it as lhu + sll/sra instead of folding it into an lh;
+// needed for the byte match
+#define VH(x) (*(volatile s16 *)&(x))
+
+// The textured counterpart of Gfx_EmitDepthCuedG4_80045C04: emits the ground-grid quad set up in the scratchpad
+// (4 vertices, UVs, CLUT/tpage). The signs of the two NCLIP results (d0/d1), masked by `mask`, pick the path:
+// both halves -> a GT4 (0x3C) with raw vertex colours; in the fog range it first links a depth-cued G4 (0x3A)
+// and then the GT4 as semi-transparent 0x3E with dpcs-cued colours, both in the same OT slot (G4 ahead of the GT4).
+// One half only -> that half as a GT3 (0x34). Quads past the d0/d1 limits (5000) go through Model_SubdivGT4_8001DB94.
+// Called only by RoomGrid_Draw_80043AAC (also seen in PCSX-Redux).
+void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
+    DepthCuedGT4Scratch *s = (DepthCuedGT4Scratch *)0x1F800000;
+    s32 m;
+
+    {
+        // u8: m = t is then a zero-extension, not a plain copy, so cse keeps t and m apart;
+        // needed for the byte match
+        u8 t = (s->d0 >> 31) & 2;
+        m = t;
+
+        if (s->d1 > 0) {
+            m = (t | 1) & mask;
+        } else {
+            m &= mask;
+        }
+    }
+
+    switch (m) {
+    case 0: {
+        u8 *prim = D_800EC414_gamePrim;
+
+        if (mask == 0 || s->d0 - s->d1 < 5000) {
+            s32 z0, z1, z2, z3, n;
+            u32 a;
+            gte_ldsz0_m(&s->v[0].z.w);
+            gte_ldsz1_m(&s->v[1].z.w);
+            gte_ldsz2_m(&s->v[2].z.w);
+            gte_ldsz3_m(&s->v[3].z.w);
+            gte_avsz4();
+            gte_stotz_m(&s->otz);
+            n = s->near << 2;
+            gte_ReadSZ4r(z0, z1, z2, z3);
+            z0 = (z0 - n) << 2;
+            z1 = (z1 - n) << 2;
+            z2 = (z2 - n) << 2;
+            z3 = (z3 - n) << 2;
+
+            if (z0 < 0) {
+                z0 = 0;
+            }
+
+            gte_ldszn_r(16, z0);
+
+            if (z1 < 0) {
+                z1 = 0;
+            }
+
+            gte_ldszn_r(17, z1);
+
+            if (z2 < 0) {
+                z2 = 0;
+            }
+
+            gte_ldszn_r(18, z2);
+
+            if (z3 < 0) {
+                z3 = 0;
+            }
+
+            gte_ldszn_r(19, z3);
+
+            if (!((z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0) &&
+                (z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001))) {
+                s->dc = 0;
+            } else {
+                s->dc = 1;
+            }
+
+            if (s->near < s->otz && s->dc == 0) {
+                return;
+            }
+
+            {
+                s32 t = s->otz;
+                if (t >= 0) {
+                    if (t < 0xFC0) {
+                        a = t;
+                    } else {
+                        a = 0xFBF;
+                    }
+                } else {
+                    a = 0;
+                }
+            }
+
+            s->otz = a;
+
+            if (s->dc != 0) {
+                FogG4 *f = (FogG4 *)prim;
+                u8 *next;
+                u16 tp;
+                s->code = 0x3E;
+                tp = s->tpage;
+                s->tpage2 = (tp & 0xFF9F) | 0x20;
+                gte_ldRGB(-1);
+                gte_stszn_r(16, a);
+                gte_lddp_n(a);
+                a = s->v[0].sxy.w;
+                gte_dpcs();
+                f->xy0 = a;
+                gte_strgbn_mm(22, &f->rgb0);
+                gte_stszn_r(17, a);
+                gte_lddp_n(a);
+                a = s->v[1].sxy.w;
+                gte_dpcs();
+                f->len = 9;
+                f->mode = 0xE1000240;
+                ((u8 *)&f->rgb0)[3] = 0x3A;
+                f->xy1 = a;
+                gte_strgbn_mm(22, &f->rgb1);
+                gte_stszn_r(18, a);
+                gte_lddp_n(a);
+                a = s->v[2].sxy.w;
+                gte_dpcs();
+                f->xy2 = a;
+                gte_strgbn_mm(22, &f->rgb2);
+                gte_stszn_r(19, a);
+                gte_lddp_n(a);
+                a = s->v[3].sxy.w;
+                gte_dpcs();
+                f->xy3 = a;
+                gte_strgbn_mm(22, &f->rgb3);
+                {
+                    u32 *o = s->ot + s->otz;
+                    a = getaddr24(o);
+                    next = prim + 0x28;
+                    setaddr24(o, (u32)next << 8);
+                    a = (a >> 8) | 0x0C000000;
+                    *(u32 *)next = a;
+                }
+
+                addPrim24(s->ot + s->otz, prim);
+                prim = next;
+            } else {
+                u16 tp = s->tpage;
+                s->code = 0x3C;
+                s->tpage2 = tp;
+                {
+                    u32 *o = s->ot + s->otz;
+                    a = getaddr24(o);
+                    setaddr24(o, (u32)prim << 8);
+                    a = (a >> 8) | 0x0C000000;
+                    *(u32 *)prim = a;
+                }
+            }
+
+            {
+                u32 x0 = s->v[0].sxy.w;
+                u32 x1 = s->v[1].sxy.w;
+                u32 x2 = s->v[2].sxy.w;
+                u32 x3 = s->v[3].sxy.w;
+                PG->xy0 = x0;
+                PG->xy1 = x1;
+                PG->xy2 = x2;
+                PG->xy3 = x3;
+            }
+
+            if (s->dc != 0) {
+                u32 z;
+                u32 i;
+                i = s->ci[0];
+                gte_stszn_r(16, z);
+                gte_ldrgb_m(&COL(i));
+                gte_lddp_n(z);
+                gte_dpcs();
+                i = s->ci[1];
+                gte_strgbn_mm(22, &PG->r0);
+                gte_stszn_r(17, z);
+                gte_ldrgb_m(&COL(i));
+                gte_lddp_n(z);
+                gte_dpcs();
+                i = s->ci[2];
+                gte_strgbn_mm(22, &PG->rgb1);
+                gte_stszn_r(18, z);
+                gte_ldrgb_m(&COL(i));
+                gte_lddp_n(z);
+                gte_dpcs();
+                i = s->ci[3];
+                gte_strgbn_mm(22, &PG->rgb2);
+                gte_stszn_r(19, z);
+                gte_ldrgb_m(&COL(i));
+                gte_lddp_n(z);
+                gte_dpcs();
+                gte_strgbn_mm(22, &PG->rgb3);
+                // the original assembler left the jump's delay slot empty here; the fence
+                // stops gas filling it, needed for the byte match
+                gas_fence();
+            } else {
+                u32 i0, i1;
+                i0 = s->ci[0];
+                i1 = s->ci[1];
+                a = COL(i0);
+                i0 = COL(i1);
+                *(u32 *)&PG->r0 = a;
+                PG->rgb1 = i0;
+                i0 = s->ci[2];
+                i1 = s->ci[3];
+                a = COL(i0);
+                i0 = COL(i1);
+                PG->rgb2 = a;
+                PG->rgb3 = i0;
+            }
+
+            PG->uvc0 = s->uv[0] | (s->clut << 16);
+            PG->uvt1 = s->uv[1] | (s->tpage2 << 16);
+            PG->uv2 = s->uv[2];
+            PG->uv3 = s->uv[3];
+            PG->code = s->code;
+            prim += 0x34;
+            D_800EC414_gamePrim = prim;
+            return;
+        } else {
+            QuadGT4 *q = (QuadGT4 *)0x1F80033C;
+            s32 idx;
+            s32 lvl;
+            u8 *p;
+            {
+                s32 z0, z1, z2, z3, m, n;
+                z0 = s->v[0].z.f.z;
+                ld_svzyx_m((ZTrip *)&s->v[1].z, z1, z2, z3);
+
+                if (z1 < z0) {
+                    m = z0;
+                } else {
+                    m = z1;
+                }
+
+                if (z2 < m) {
+                    n = m;
+                } else {
+                    n = z2;
+                }
+
+                m = n;
+
+                if (z3 < n) {
+                    idx = m >> 2;
+                } else {
+                    idx = z3 >> 2;
+                }
+            }
+
+            p = prim;
+            lvl = 1;
+            {
+                u32 i0 = s->ci[0];
+                u32 w0 = s->v[0].sxy.w;
+                u32 w1 = s->v[0].z.w;
+                u32 w2 = s->v[1].sxy.w;
+                u32 w3 = s->v[1].z.w;
+                u32 w4 = s->v[2].sxy.w;
+                u32 w5 = s->v[2].z.w;
+                u32 w6 = s->v[3].sxy.w;
+                u32 w7 = s->v[3].z.w;
+                q->v[0].sxy.w = w0;
+                q->v[0].z.w = w1;
+                q->v[1].sxy.w = w2;
+                q->v[1].z.w = w3;
+                q->v[2].sxy.w = w4;
+                q->v[2].z.w = w5;
+                q->v[3].sxy.w = w6;
+                q->v[3].z.w = w7;
+                {
+                    u8 i1 = s->ci[1];
+                    u8 i2 = s->ci[2];
+                    u8 i3 = s->ci[3];
+                    u32 cl = s->clut;
+                    u32 k0 = COL(i0);
+                    u32 k1 = COL(i1);
+                    u32 k2 = COL(i2);
+                    u32 u0 = s->uv[0];
+                    u32 k3 = COL(i3);
+                    q->col[0] = k0;
+                    q->t0 = u0 | (cl << 16);
+                    q->col[1] = k1;
+                    q->col[2] = k2;
+                    q->col[3] = k3;
+                }
+            }
+
+            q->t1 = s->uv[1] | (s->tpage << 16);
+            q->code = 0x3C;
+            s->depth = lvl;
+            {
+                u32 *o = s->ot + idx;
+                q->t23 = s->uv[2] | (s->uv[3] << 16);
+                D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+            }
+
+            return;
+        }
+    }
+    case 1: {
+        u8 *prim = D_800EC414_gamePrim;
+
+        if (s->d0 < 5000) {
+            s32 idx;
+            {
+                s32 z0, z1, z2;
+                s32 mx;
+                ld_svzyx_m((ZTrip *)&s->v[0].z, z0, z1, z2);
+
+                if (z1 < z0) {
+                    mx = z0;
+                } else {
+                    mx = z1;
+                }
+
+                if (z2 < mx) {
+                    idx = mx >> 2;
+                } else {
+                    idx = z2 >> 2;
+                }
+            }
+
+            {
+                u32 x0 = s->v[0].sxy.w;
+                u32 x1 = s->v[1].sxy.w;
+                u32 x2 = s->v[2].sxy.w;
+                PG->xy0 = x0;
+                PG->xy1 = x1;
+                PG->xy2 = x2;
+            }
+
+            {
+                u32 tt = getaddr24(s->ot + idx);
+                setaddr24(s->ot + idx, (u32)prim << 8);
+                setaddr24(prim, tt);
+            }
+
+            {
+                u32 c0 = COL(s->ci[0]);
+                u32 c1 = COL(s->ci[1]);
+                u32 c2 = COL(s->ci[2]);
+                *(u32 *)&PG->r0 = c0;
+                PG->rgb1 = c1;
+                PG->rgb2 = c2;
+            }
+
+            PG->uvc0 = s->uv[0] | (s->clut << 16);
+            PG->uvt1 = s->uv[1] | (s->tpage << 16);
+            {
+                u16 u = s->uv[2];
+                PG->len = 9;
+                PG->code = 0x34;
+                PG->uv2 = u;
+            }
+
+            prim += 0x28;
+            D_800EC414_gamePrim = prim;
+            return;
+        } else {
+            QuadGT4 *q = (QuadGT4 *)0x1F80033C;
+            s32 idx;
+            s32 lvl;
+            s32 za, zb, xa, xb, ya, yb, sx, sy, n, qx, qy;
+            u32 a, b, c, i0, i1, i2;
+            {
+                s32 z0, z1, z2;
+                ld_svzyx_m((ZTrip *)&s->v[0].z, z0, z1, z2);
+
+                if (z1 < z0) {
+                    idx = z0;
+                } else {
+                    idx = z1;
+                }
+
+                idx = (z2 < idx) ? idx >> 2 : z2 >> 2;
+            }
+
+            {
+                a = s->v[0].sxy.w;
+                c = s->v[2].sxy.w;
+                b = s->v[1].sxy.w;
+                q->v[0].sxy.w = a;
+                i2 = s->ci[1];
+                q->v[2].sxy.w = c;
+                a = s->v[0].z.w;
+                c = s->v[2].z.w;
+                q->v[3].sxy.w = b;
+                // scalar store: the COLW load below does not depend on it (scheduling priority)
+                *(u32 *)&q->col[0] = COL(s->ci[0]);
+                za = VH(s->v[0].z.f.z);
+                i1 = COLW(i2);
+                i0 = COL(s->ci[2]);
+                // stored before the z words: the later q->col[3] read is not forwarded by cse, and
+                // reload turns it into a copy of i1 (the target's move + in-place and)
+                q->col[3] = i1;
+                q->v[0].z.w = a;
+                q->v[2].z.w = c;
+                b = s->v[1].z.w;
+                q->v[3].z.w = b;
+                q->col[2] = i0;
+                q->col[1] = ((q->col[0] & 0xFEFEFEFE) >> 1) + ((q->col[3] & 0xFEFEFEFE) >> 1);
+                zb = VH(s->v[1].z.f.z);
+            }
+
+            if (za < 0xA4) {
+                za = 0xA4;
+            }
+
+            if (zb < 0xA4) {
+                zb = 0xA4;
+            }
+
+            xa = VH(s->v[0].sxy.d.x);
+            sx = xa * za;
+            xb = VH(s->v[1].sxy.d.x);
+            sy = xb * zb;
+            ya = VH(s->v[0].sxy.d.y);
+            {
+                s32 t = ya * za;
+                yb = VH(s->v[1].sxy.d.y);
+                sx += sy;
+                sy = t + yb * zb;
+            }
+
+            if (xb < xa) {
+                sy += za + zb;
+            }
+
+            if (ya < yb) {
+                sx += za + zb;
+            }
+
+            n = za + zb;
+            // quotients in their own variables: sx/sy die at the divides, which ranks sx above q
+            qx = sx / n;
+            {
+                u8 *p = prim;
+                qy = sy / n;
+                lvl = 1;
+                q->v[1].z.f.z = n / 2;
+                q->code = 0x3C;
+                s->depth = lvl;
+                {
+                    u32 *o = s->ot + idx;
+                    q->t0 = (s->clut << 16) | s->uv[0];
+                    q->t1 = (s->tpage << 16) | (((s->uv[0] & 0xFEFE) >> 1) + ((s->uv[1] & 0xFEFE) >> 1));
+                    q->t23 = (s->uv[1] << 16) | s->uv[2];
+                    q->v[1].sxy.d.x = qx;
+                    q->v[1].sxy.d.y = qy;
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+                }
+            }
+
+            return;
+        }
+    }
+    case 2: {
+        u8 *prim = D_800EC414_gamePrim;
+
+        if (s->d1 < -5000) {
+            s32 idx;
+            {
+                s32 z0, z1, z2;
+                s32 mx;
+                ld_svzyx_m((ZTrip *)&s->v[1].z, z0, z1, z2);
+
+                if (z1 < z0) {
+                    mx = z0;
+                } else {
+                    mx = z1;
+                }
+
+                if (z2 < mx) {
+                    idx = mx >> 2;
+                } else {
+                    idx = z2 >> 2;
+                }
+            }
+
+            {
+                u32 x0 = s->v[1].sxy.w;
+                u32 x1 = s->v[2].sxy.w;
+                u32 x2 = s->v[3].sxy.w;
+                PG->xy0 = x0;
+                PG->xy1 = x1;
+                PG->xy2 = x2;
+            }
+
+            {
+                u32 tt = getaddr24(s->ot + idx);
+                setaddr24(s->ot + idx, (u32)prim << 8);
+                setaddr24(prim, tt);
+            }
+
+            {
+                u32 c0 = COL(s->ci[1]);
+                u32 c1 = COL(s->ci[2]);
+                u32 c2 = COL(s->ci[3]);
+                *(u32 *)&PG->r0 = c0;
+                PG->rgb1 = c1;
+                PG->rgb2 = c2;
+            }
+
+            PG->uvc0 = s->uv[1] | (s->clut << 16);
+            PG->uvt1 = s->uv[2] | (s->tpage << 16);
+            {
+                u16 u = s->uv[3];
+                PG->len = 9;
+                PG->code = 0x34;
+                PG->uv2 = u;
+            }
+
+            prim += 0x28;
+            D_800EC414_gamePrim = prim;
+            return;
+        } else {
+            QuadGT4 *q = (QuadGT4 *)0x1F80033C;
+            s32 idx;
+            s32 lvl;
+            s32 za, zb, xa, xb, ya, yb, sx, sy, n, qx, qy;
+            {
+                s32 z0, z1, z2;
+                ld_svzyx_m((ZTrip *)&s->v[1].z, z0, z1, z2);
+
+                if (z1 < z0) {
+                    idx = z0;
+                } else {
+                    idx = z1;
+                }
+
+                idx = (z2 < idx) ? idx >> 2 : z2 >> 2;
+            }
+
+            {
+                u32 a, b, c, i0, i1, i2;
+                a = s->v[1].sxy.w;
+                c = s->v[2].sxy.w;
+                b = s->v[3].sxy.w;
+                q->v[0].sxy.w = a;
+                a = s->v[1].z.w;
+                q->v[2].sxy.w = c;
+                q->v[3].sxy.w = b;
+                // scalar store: the COLW load below does not depend on it (scheduling priority)
+                *(u32 *)&q->col[0] = COL(s->ci[1]);
+                c = s->v[2].z.w;
+                b = s->v[3].z.w;
+                za = VH(s->v[1].z.f.z);
+                i0 = COLW(s->ci[2]);
+                i2 = s->ci[3];
+                i1 = COL(i2);
+                q->col[2] = i0;
+                q->v[0].z.w = a;
+                zb = VH(s->v[3].z.f.z);
+                q->col[3] = i1;
+                q->col[1] = ((q->col[0] & 0xFEFEFEFE) >> 1) + ((q->col[3] & 0xFEFEFEFE) >> 1);
+                q->v[2].z.w = c;
+                q->v[3].z.w = b;
+            }
+
+            if (za < 0xA4) {
+                za = 0xA4;
+            }
+
+            if (zb < 0xA4) {
+                zb = 0xA4;
+            }
+
+            xa = VH(s->v[1].sxy.d.x);
+            sx = xa * za;
+            xb = VH(s->v[3].sxy.d.x);
+            sy = xb * zb;
+            ya = VH(s->v[1].sxy.d.y);
+            {
+                s32 t = ya * za;
+                yb = VH(s->v[3].sxy.d.y);
+                sx += sy;
+                sy = t + yb * zb;
+            }
+
+            if (xb < xa) {
+                sy += za + zb;
+            }
+
+            if (ya < yb) {
+                sx += za + zb;
+            }
+
+            // (u16)za >> 16 is 0 (combine folds it); the extra za reference lifts za above q in
+            // global-alloc priority, so za gets t3 and q t4
+            n = za + zb + ((u16)za >> 16);
+            // quotients in their own variables: sx/sy die at the divides, which ranks sx above q
+            qx = sx / n;
+            {
+                u8 *p = prim;
+                qy = sy / n;
+                lvl = 1;
+                q->v[1].z.f.z = n / 2;
+                q->code = 0x3C;
+                s->depth = lvl;
+                {
+                    u32 *o = s->ot + idx;
+                    q->t0 = (s->clut << 16) | s->uv[1];
+                    q->t1 = (s->tpage << 16) | (((s->uv[1] & 0xFEFE) >> 1) + ((s->uv[3] & 0xFEFE) >> 1));
+                    q->t23 = (s->uv[3] << 16) | s->uv[2];
+                    q->v[1].sxy.d.x = qx;
+                    q->v[1].sxy.d.y = qy;
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+                }
+            }
+
+            return;
+        }
+    }
+    }
+
+    // Never runs ((u16)mask >> 16 is 0) and is deleted, but the second assignment of s keeps s
+    // from being treated as the constant 0x1F800000 (same trick as RoomGrid_Draw_80043AAC): with s known
+    // the s16 scratch reads stay lhu/sll/sra and the colour addresses flip their addu operands.
+    if ((u16)mask >> 16) {
+        s = (DepthCuedGT4Scratch *)mask;
+        Model_SubdivGT4_8001DB94((u32 *)s, 0, 0, 0);
+    }
+}
+
+#undef COLW
+#undef COL
+#undef Q
+#undef PG
+#undef VH

@@ -1,0 +1,207 @@
+// mem.c: memory: the bump allocator over the area below D_800DF858_bumpPtr and the 64-block small
+// allocator (Mem_Smalloc / Mem_Sfree) with its debug view and failure report, 0x8008C0E0-0x8008C464,
+// Mem_GetBufBelowBumpPtrVar .. Mem_SmallocFail in address order. One of the developers' original files,
+// recovered from the link layout: nop padding closes its text on both sides (2 words after
+// RoomObj_ProbePoint, 3 before DebugText_Reset at 0x8008C470), and its rodata (D_800A6420_strSmallocError
+// ..) starts and ends on padded 16-byte boundaries (8 bytes of padding before it, 12 after its last string;
+// build/tu-map/main.tsv).
+#include "ctx.h"
+#include "game.h"
+
+// An ordering table entry.
+typedef struct {
+    u32 addr : 24;
+    u32 len : 8;
+} OtTag;
+
+// A packet's colour word, or its bytes.
+typedef union {
+    u32 val;
+    struct {
+        u8 r, g, b, cd;
+    } c;
+} LineColour;
+
+// A LINE_F2 packet.
+typedef struct {
+    u32 addr : 24;
+    u32 len : 8;
+    LineColour col;
+    s16 x0, y0;
+    s16 x1, y1;
+} LineF2;
+
+extern u8 *D_800DF858_bumpPtr;
+extern s32 D_800BF750_smallocOwners[64];
+extern s32 D_800BF850_smallocStart;
+extern u8 D_800BF858_smallocPool[];
+extern Game D_800EC410_game;
+extern LineF2 *D_800EC414_gamePrim;
+extern char D_800A6420_strSmallocError[];
+extern char D_800A6430_strSmallocSize[];
+
+u8 *Mem_SmallocFail_8008C428(s32 size);
+extern void printf();
+extern void exit(s32) __attribute__((noreturn));
+
+// Returns &D_800DF858_bumpPtr minus the size rounded up to 4 (the address of the bump pointer itself, not its value); Game_ResetActors_80010B50 and DemoRoom_Main_80136000 (bns.0D9000) call it.
+int Mem_GetBufBelowBumpPtrVar_8008C0E0(int size) {
+    int aligned = (size + 3) >> 2;
+    aligned <<= 2;
+    return (int)&D_800DF858_bumpPtr - aligned;
+}
+
+void Mem_Init_8008C0FC(void) {
+    s32 *p;
+    s32 i;
+    char *base;
+
+    i = 0x3F;
+    base = (char *)D_800BF750_smallocOwners;
+    p = (s32 *)(base + 0xFC);
+    do {
+        *p = 0;
+        i -= 1;
+        p--;
+    } while (i >= 0);
+
+    D_800BF850_smallocStart = 0;
+    D_800DF858_bumpPtr = (u8 *)0x80102800;
+}
+
+void Mem_SetBumpPtr_8008C138(s32 ptr) {
+    D_800DF858_bumpPtr = (u8 *)ptr;
+}
+
+// Frees an allocation from Mem_Smalloc by clearing every pool block it owns.
+void Mem_Sfree_8008C144(s32 ptr) {
+    s32 *p;
+    s32 i;
+
+    i = 0;
+    p = D_800BF750_smallocOwners;
+    do {
+        if (*p == ptr) {
+            *p = 0;
+        }
+
+        i++;
+        p++;
+    } while (i < 0x40);
+}
+
+// The game's allocator; its failure message calls it "Smalloc". Hands out
+// runs of 0x800-byte blocks from a 64-block pool (block owners D_800BF750_smallocOwners, search
+// start D_800BF850_smallocStart); running out calls Mem_SmallocFail.
+u8 *Mem_Smalloc_8008C17C(s32 size) {
+    s32 nblocks;
+    s32 i;
+    s32 count;
+    s32 start;
+    s32 k;
+    s32 j;
+    u8 *ptr;
+
+    nblocks = (size + 0x7FF) / 0x800;
+    if (nblocks == 0) {
+        return 0;
+    }
+
+    if ((0x40 - D_800BF850_smallocStart) < nblocks) {
+        Mem_SmallocFail_8008C428(size);
+    }
+
+    count = 0;
+
+    for (i = D_800BF850_smallocStart; i < 0x40; i++) {
+        if (((u8 **)D_800BF750_smallocOwners)[i] == 0) {
+            count++;
+            if (count == nblocks) {
+                j = i;
+                start = j - count;
+                ptr = &D_800BF858_smallocPool[(start + 1) * 0x800];
+
+                if (start < j) {
+                    k = start;
+                    do {
+                        ((u8 **)D_800BF750_smallocOwners)[j] = ptr;
+                        j--;
+                    } while (k < j);
+                }
+
+                D_800BF850_smallocStart = 0;
+                return ptr;
+            }
+        } else {
+            count = 0;
+        }
+    }
+
+    return Mem_SmallocFail_8008C428(size);
+}
+
+u8 *Mem_BumpAlloc_8008C298(s32 size) {
+    u8 *ptr;
+    u8 *ret;
+
+    ptr = D_800DF858_bumpPtr;
+    if ((u32) (ptr + size) > 0x801027FFU) {
+        ret = Mem_Smalloc_8008C17C(size);
+    } else {
+        D_800DF858_bumpPtr = ptr + (((size + 3) >> 2) * 4);
+        ret = ptr;
+    }
+
+    return ret;
+}
+
+void Mem_DebugDrawBlocks_8008C2F4(void) {
+    CVECTOR col;
+    LineF2 *p;
+    OtTag *ot;
+    s32 i;
+    s16 top;
+    s16 bottom;
+    u8 len;
+    u8 code;
+
+    i = 0;
+    top = 10;
+    bottom = 0x1A;
+    len = 3;
+    code = 0x40;
+    ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    p = D_800EC410_game.prim;
+
+    for (; i < 0x40; i++) {
+        if (((u32 *)D_800BF750_smallocOwners)[i] == 0) {
+            col.r = 0;
+            col.g = 0;
+            col.b = 0;
+        } else {
+            col.r = ((((u32 *)D_800BF750_smallocOwners)[i] & 0x800) >> 4) + 0x40;
+            col.g = ((((u32 *)D_800BF750_smallocOwners)[i] & 0x1000) >> 5) + 0x40;
+            col.b = ((((u32 *)D_800BF750_smallocOwners)[i] & 0x2000) >> 6) + 0x40;
+        }
+
+        p->x0 = p->x1 = i + 0x118;
+        p->y0 = top;
+        p->y1 = bottom;
+        p->col.val = *(u32 *)&col;
+        p->len = len;
+        p->col.c.cd = code;
+        p->addr = ot->addr;
+        ot->addr = (u32)p;
+        p++;
+    }
+
+    D_800EC414_gamePrim = p;
+}
+
+// Out-of-memory in Mem_Smalloc: prints "Smalloc Error!" and "Size(%d),Cur(%d)",
+// then stops (exit(1)).
+u8 *Mem_SmallocFail_8008C428(s32 size) {
+    printf(D_800A6420_strSmallocError);
+    printf(D_800A6430_strSmallocSize, size, D_800BF850_smallocStart);
+    exit(1);
+}

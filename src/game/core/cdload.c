@@ -1,0 +1,1166 @@
+// cdload.c: the CD loader and the room table around it: the actor reset and room lookups a room load
+// starts from, the trigger zones that end a room, the load lists (Load_*), file and sector reads, the
+// mini-game executables, the HED file table, XA streaming and the command ring Cd_Manage runs every
+// frame, 0x80010B50-0x80012C70, Game_ResetActors .. Cd_FilePos in address order. One of the developers'
+// original files, recovered from the link layout: nop padding opens its text (3 words after
+// Card_Shutdown) and Sony's LIBGPU object follows it; its rodata (D_800A41B0_hedFileName ..), data
+// (D_800A7200_loadTables ..) and bss (D_800B7710_exeHeader ..) start on 16-byte boundaries
+// (build/tu-map/main.tsv).
+#include "ctx.h"
+#include "game.h"
+#include "cd.h"
+#include "card.h"
+#include "monkey.h"
+#include "player.h"
+#include "camera.h"
+#include "gadget.h"
+
+#define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
+
+// An entrance record of the loaded stage data (Game.stageData), 0x24 bytes, copied whole.
+typedef struct {
+    s32 unk0[9];
+} RoomEntrance;
+
+// A trigger zone of the room (Game.triggerZones, 0x28 bytes each).
+typedef struct {
+    s32 type;
+    s32 x;
+    s32 y;
+    s32 z;
+    u32 r;
+    s32 hx;
+    s32 hy;
+    s32 hz;
+    s32 room;                           // destination room
+    s32 entrance;                       // entrance in the destination room
+} TriggerZone;
+
+// A CD position (the libcd CdlLOC bytes: minute, second, sector, track).
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} CdLoc;
+
+// A file's position and size as Cd_FilePos_80012C0C fills it in (its callers' 0x18-byte buffer).
+typedef struct {
+    CdLoc pos;                          // CdlLOC
+    u32 size;                           // file size in bytes
+    u8 unk8[0x10];
+} CdFileLoc;
+
+// The parameter of a queued data read (command 0x20, CdCommand.data).
+typedef struct {
+    CdLoc pos;                          // CdlLOC, the CdlSetloc parameter
+    s32 dest;                           // read destination
+    u32 sectors;                        // sectors to read
+} CdReadRequest;
+
+// A VRAM rectangle (ClearImage).
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} VramRect;
+
+// A PS-X EXE's exec info (Sony's struct EXEC): read from the file header, passed to Exec.
+typedef struct {
+    u32 pc0;                            // struct EXEC.pc0
+    u32 gp0;                            // struct EXEC.gp0
+    u32 t_addr;                         // struct EXEC.t_addr
+    u32 t_size;                         // struct EXEC.t_size
+    u32 unk10[4];
+    void *s_addr;                       // EXEC stack address
+    s32 s_size;                         // EXEC stack size
+    u32 unk28[5];
+} ExecInfo;
+
+// The first sector of a PS-X EXE file (D_800B7710_exeHeader).
+typedef struct {
+    u8 unk0[0x10];
+    ExecInfo exec;                      // XF_HDR.exec
+} ExeHeader;
+
+// An XA track (D_800A8610_xaTracks).
+typedef struct {
+    s32 start;                          // XA start sector (int; CdIntToPos turns it into the CdlReadS position)
+    s32 length;                         // sectors played before it stops / loops
+    u8 file;                            // CdlFILTER.file
+    u8 chan;                            // CdlFILTER.chan
+    u8 flags;                           // bit 0 double speed, bit 1 loop, bits 2-3 CD volume
+    u8 unkB;
+} XaTrack;
+
+// An entry of the HED file table D_800B7F10_fileTable (KKIIDDZZ.HED, made absolute by Cd_LoadFileTable_80011CF8).
+typedef struct {
+    u32 sector : 20;                    // first sector
+    u32 sectors : 12;                   // length in sectors
+} HedEntry;
+
+// D_800E3950_cd's XA fields as Cd_PlayXA_80011F6C reaches them from D_800E3994_cdResult.
+typedef struct {
+    u8 pad0[0x30];
+    s32 xaSector;                       // CdManager.xaSector
+    u8 pad34[0xC];
+    s16 xaTrack;                        // CdManager.xaTrack
+} CdManagerXaView;
+
+extern Game D_800EC410_game;
+extern Player D_800EC2A0_player;
+extern Monkey D_800E55C0_monkeys[];
+extern u8 D_800E6A20_zako[];
+extern CameraCtl D_800E6990_cameraCtl;
+extern CamZoneBox D_800E6980_camZoneBox;
+extern Gadgets D_800F51E0_gadgets;
+extern void *D_800A8B30_demoInput;
+extern RoomDef D_800A8290_rooms[];
+extern u8 D_800A7CD8_room46Files[];
+extern u8 D_800A7D00_room46FilesAlt[];
+extern void *D_800A84C0_room46FilesPtr;
+extern CdManager D_800E3950_cd;
+extern LoadEntry D_800A7200_loadTables[];
+extern s32 D_800E3978;
+extern u8 D_800A85FC_firstFileRooms[];
+extern s16 D_800A8608_nowLoadingTables[];
+extern s32 D_800A85EC_strNowLoading;
+extern s8 D_800A85E8_minigameFiles[];
+extern ExeHeader D_800B7710_exeHeader;
+extern XaTrack D_800A8610_xaTracks[];
+extern HedEntry D_800B7F10_fileTable[];
+extern u8 D_800A41B0_hedFileName[];
+extern u8 D_800E3994_cdResult[];
+extern char D_800A41C0_strGetLocPError[];
+extern char D_800A41D8_strXaManageResult[];
+extern char D_800A41F0_strXaManageNoIntr[];
+extern char D_800A4204_strCdDiskErrorStatus[];
+extern u8 D_800A4220_strCdCurFlowWarning[];
+extern u8 D_800A423C_strCdReadRetryRd[];
+extern u8 D_800A425C_strCdManageReadRetry[];
+extern u8 D_800A4274_strCdManageDiskError[];
+extern u8 D_800A4290_strCdReadRetryEr[];
+extern u8 D_800A42B0_strCdGetSectorError[];
+
+s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
+s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
+s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to);
+s32 Load_Poll_800116C0(void);
+s32 Load_HandleFile_80011970(s32 kind, s32 dest);
+s32 Cd_LoadExe_80011C1C(s8 file, ExecInfo *exec);
+s32 Cd_PlayXA_80011F6C(s32 track);
+s32 Cd_StopXA_8001231C(void);
+s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
+void Cd_Sync_8001256C(s32 unused);
+void Cd_Manage_800125B8(void);
+void Cd_ReadyCallback_800128C8(s32 status);
+void Cd_Flush_80012964(s32 mode);
+s32 Cd_Issue_80012A0C(CdCommand *c);
+CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
+extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
+extern void Mem_ZeroWords_80032728(void *, s32);
+extern void Game_Transition_8005D130(s32, s32, s32);
+extern u32 Vec_Length_80046638(s32, s32, s32);
+extern void Tim_LoadList_80068D70(s32);
+extern void Gfx_InitBuffers_8005D00C(void);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(s32 *);
+extern void Sound_LoadBank_80086D84(s32);
+extern CardSlot *Save_GetBlock_8009636C(void);
+extern void Sound_SaveVolume_800865B4(void);
+extern void Sound_RestoreVolume_800865D4(void);
+extern void Game_ShutdownSystem_8005CEE0(void);
+extern void Game_InitSystem_8005CD70(void);
+extern s32 Sound_SetCDVolume_80086320(s32);
+extern void ClearImage(VramRect *, s32, s32, s32);
+extern void DrawSync(s32);
+extern void ResetGraph(s32);
+extern s32 VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void EnterCriticalSection(void);
+extern void Exec(ExecInfo *, s32, s32);
+extern void SetGraphDebug(s32);
+extern s32 CdSearchFile(void *, void *);
+extern s32 CdPosToInt(void *);
+extern void *CdIntToPos(s32, void *);
+extern s32 CdControl(s32, void *, void *);
+extern s32 CdControlB(s32, void *, void *);
+extern s32 CdRead(s32, void *, s32);
+extern void CdReadSync(s32, void *);
+extern s32 CdSync(s32, s32);
+extern s32 CdLastCom(void);
+extern void CdReadyCallback(void *);
+extern void CdGetSector(s32, s32);
+extern void printf();
+
+// ---- Room setup ----------------------------------------------------------
+
+// Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (Mem_GetBufBelowBumpPtrVar_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
+s32 Game_ResetActors_80010B50(s32 room) {
+    void *buf;
+    s32 i;
+    Monkey *m;
+    u8 *zako;
+
+    buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
+    D_800A8B30_demoInput = buf;
+    D_800A8290_rooms[room].files[3].dest = (s32)buf;
+    i = 0;
+    m = D_800E55C0_monkeys;
+
+    while (i < 8) {
+        Mem_ZeroWords_80032728(m, 0x94);
+        i++;
+        m++;
+    }
+
+    Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
+    i = 0;
+    zako = D_800E6A20_zako;
+
+    while (i < 0x10) {
+        Mem_ZeroWords_80032728(zako, 0x39);
+        i++;
+        zako += 0xE4;
+    }
+
+    Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
+    Mem_ZeroWords_80032728(&D_800E6980_camZoneBox, 4);
+    Mem_ZeroWords_80032728(&D_800F51E0_gadgets, 0x2A);
+    return 0;
+}
+
+// room is unused: entrance idx is read from the loaded stage data
+s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, RoomEntrance *dst) {
+    *dst = ((RoomEntrance *)D_800EC410_game.stageData)[idx];
+    return 0;
+}
+
+// Kind of `room` (D_800A8290_rooms[room] +6), stored at D_800EC410_game+0x812A:
+// 3 makes the stage timed (Stage_IsTimed); 0xD makes the pause STATUS page use Pause_HubStatusScreen_80082ACC.
+s16 Room_Kind_80010CA4(s32 room) {
+    return D_800A8290_rooms[room].kind;
+}
+
+// Level number of `room` (D_800A8290_rooms[room] +4): room 1 -> 1 (Ancient
+// Plain), 6 -> 4 (Jungle River), 19 -> 7 and 36 -> 14 (the Buzz Attack races).
+s16 Room_Stage_80010CC0(s32 room) {
+    return D_800A8290_rooms[room].stage;
+}
+
+// Points D_800A84C0_room46FilesPtr at table D_800A7CD8_room46Files (which == 0) or D_800A7D00_room46FilesAlt. Called by Mechanism_PickRoom46FilesInit_8013D66C (bns 092000): 1 when Save_ProgressByte(8) == 5, else 0.
+s32 Room_SetRoom46Files_80010CDC(s32 which) {
+    if (which == 0) {
+        D_800A84C0_room46FilesPtr = D_800A7CD8_room46Files;
+    } else {
+        D_800A84C0_room46FilesPtr = D_800A7D00_room46FilesAlt;
+    }
+
+    return 0;
+}
+
+// CdPosToInt of the first file Load_SeekRoom would read for the given room (entry +0 when Load_StartsAtFirstFile_800115F4, else +8); the value is returned in v0 and Game_UpdateExit compares it with D_800E3950_cd.seekSector.
+void Load_RoomStartSector_80010D04(s32 room) {
+    CdFileLoc filePos;
+    u16 file;
+    LoadEntry *files;
+
+    files = D_800A8290_rooms[room].files;
+
+    if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room) != 0) {
+        file = files[0].file;
+    } else {
+        file = files[1].file;
+    }
+
+    Cd_FilePos_80012C0C(&filePos, file);
+    CdPosToInt(&filePos);
+}
+
+s32 Room_CheckTriggerZones_80010D80(s32 mode) {
+    TriggerZone *z;
+    TriggerZone *zones;
+    s32 i;
+    u32 d;
+    s32 zx, zy, zz;
+
+    if (D_800EC410_game.triggerZones == 0) {
+        return -1;
+    }
+
+    if (D_800EC410_game.gameMode == 0x24) {
+        return -1;
+    }
+
+    zones = D_800EC410_game.triggerZones;
+    // dead store (the loop sets z first); it changes the register allocation; needed for the byte match
+    z = zones;
+
+    for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
+        z = zones + i;
+
+        if (mode == 0) {
+            if (z->type == 2 && D_800EC410_game.gameMode == 0x11) {
+                if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
+                    ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
+                    Game_Transition_8005D130(0x16, D_800EC410_game.room, D_800EC410_game.entrance);
+                    return -1;
+                }
+            } else {
+                zx = z->x;
+                zy = z->y;
+                zz = z->z;
+                d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
+            }
+
+            if (d < z->r) {
+                return (z->room << 8) | z->entrance;
+            }
+        } else if (z->type == 0) {
+            zx = z->x;
+                zy = z->y;
+                zz = z->z;
+                d = Vec_Length_80046638(D_800EC2A0_player.posX - zx, D_800EC2A0_player.posY - zy, D_800EC2A0_player.posZ - zz);
+            if (d < z->hx) {
+                return (z->room << 8) | z->entrance;
+            }
+        } else if (z->type == 3) {
+            return -1;
+        } else if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
+                   ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
+            if (z->type == 4) {
+                Game_Transition_8005D130(0x1B, D_800EC410_game.room, D_800EC410_game.entrance);
+                return -1;
+            }
+
+            return (z->room << 8) | z->entrance;
+        }
+    }
+
+    return -1;
+}
+
+// ---- Load lists and file reads -------------------------------------------
+
+s32 Cd_InitManager_800110B0(void) {
+    D_800E3950_cd.state = 0x50000;
+    D_800E3950_cd.exitPending = -1;
+    D_800E3950_cd.seekSector = -1;
+    D_800E3950_cd.exitZone = -1;
+    D_800E3950_cd.room = -1;
+    D_800E3950_cd.loadPhase = 0;
+    D_800E3950_cd.exitDest = 0;
+    D_800E3950_cd.list = 0;
+    D_800E3950_cd.listIdx = 0;
+    D_800E3950_cd.tail = 0;
+    D_800E3950_cd.head = 0;
+    D_800E3950_cd.ticks = 0;
+    D_800E3950_cd.wait = 0;
+    D_800E3950_cd.mode = 0x80;
+    return 0;
+}
+
+// Starts loading a predefined file list: kind 0 -> D_800A7200_loadTables from entry n,
+// kind 1 -> the list for room n (D_800A8290_rooms[n]). Each entry is {file id, kind,
+// destination} (LoadEntry); the load then proceeds through Load_Poll_800116C0.
+s32 Load_StartTable_80011104(s32 kind, s32 n) {
+    LoadEntry *p;
+    u16 file;
+    s32 dest;
+
+    if (kind == 0) {
+        p = D_800A7200_loadTables;
+        file = p[n].file;
+        dest = p[n].dest;
+        D_800E3950_cd.list = p;
+        D_800E3950_cd.listIdx = n;
+        D_800E3950_cd.room = -1;
+    } else {
+        p = D_800A8290_rooms[n].files;
+        file = p->file;
+        dest = p->dest;
+        D_800E3950_cd.list = p;
+        D_800E3950_cd.listIdx = 0;
+        D_800E3950_cd.room = n;
+    }
+
+    D_800E3978 = 0;
+    Cd_ReadFile_800112E4(file, dest);
+    return 0;
+}
+
+// Starts loading a caller-supplied list of {file id, kind, destination} entries
+// (LoadEntry); finish it by polling Load_Poll_800116C0.
+s32 Load_StartList_80011194(LoadEntry *list) {
+    if (D_800E3950_cd.state & 0x10000) {
+        D_800E3950_cd.state = 0x50000;
+        Cd_Flush_80012964(0);
+    }
+
+    D_800E3950_cd.list = list;
+    D_800E3950_cd.listIdx = 0;
+    D_800E3950_cd.room = -1;
+    Cd_ReadFile_800112E4(list->file, list->dest);
+    return 0;
+}
+
+s32 Load_ReadCurrent_80011208(void) {
+    CdFileLoc filePos;
+    CdReadRequest req;
+
+    Cd_FilePos_80012C0C(&filePos, D_800E3950_cd.list[D_800E3950_cd.listIdx].file);
+    req.pos = filePos.pos;
+    req.dest = D_800E3950_cd.list[D_800E3950_cd.listIdx].dest;
+    req.sectors = filePos.size >> 11;
+    Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, (void *)0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, 0);
+    return 0;
+}
+
+// Queues a CD read of file `file` (an index into the KKIIDDZZ.HED sector
+// table built by Cd_LoadFileTable_80011CF8) to address `dst`. Returns immediately;
+// callers wait with Cd_Sync_8001256C(0) or poll for the idle state (Load_Poll_800116C0).
+s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
+    CdFileLoc pos;
+    CdReadRequest req;
+
+    if (D_800E3950_cd.state & 0x10000) {
+        Cd_StopXA_8001231C();
+        Cd_Flush_80012964(0);
+    }
+
+    Cd_FilePos_80012C0C(&pos, file);
+    req.pos = pos.pos;
+    req.dest = dst;
+    req.sectors = pos.size >> 11;
+    Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, 0);
+    return 0;
+}
+
+s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
+    CdFileLoc pos;
+    CdReadRequest req;
+
+    if (D_800E3950_cd.state & 0x10000) {
+        Cd_StopXA_8001231C();
+        Cd_Flush_80012964(0);
+    }
+
+    Cd_FilePos_80012C0C(&pos, file);
+    CdIntToPos(CdPosToInt(&pos) + sector, &pos);
+    req.pos = pos.pos;
+    req.dest = (s32)dst;
+    req.sectors = count;
+    Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, 0);
+    return 0;
+}
+
+s32 Load_SeekRoom_800114D8(s32 room) {
+    CdFileLoc filePos;
+    u8 mode;
+    LoadEntry *files;
+    Game *c;
+    CdManager *cd;
+
+    c = &D_800EC410_game;
+    cd = &D_800E3950_cd;
+    files = D_800A8290_rooms[room].files;
+    cd->room = room;
+    cd->list = files;
+
+    if (Load_StartsAtFirstFile_800115F4(c->room, (s16)room) != 0) {
+        cd->listIdx = 0;
+        Cd_FilePos_80012C0C(&filePos, files[0].file);
+    } else {
+        cd->listIdx = 1;
+        Cd_FilePos_80012C0C(&filePos, files[1].file);
+    }
+
+    mode = 0x80;
+    D_800E3950_cd.seekPos = CdPosToInt(&filePos);
+    Cd_Queue_80012360(0xE, &mode, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(2, &filePos, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(0x15, 0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
+    return 0;
+}
+
+// True when transitionReq != 0xB and rooms from and to are both in the 0xFF-terminated list D_800A85FC_firstFileRooms: the room load then starts at file-list entry 0 (+0) instead of entry 1 (+8), and Game_Transition unloads sound bank 1 first.
+s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
+    s32 count;
+    s32 i;
+
+    if (D_800EC410_game.transitionReq.b == 0xB) {
+        return 0;
+    }
+
+    count = 0;
+    i = 0;
+    while (D_800A85FC_firstFileRooms[i] != 0xFF) {
+        if (D_800A85FC_firstFileRooms[i] == from) {
+            count++;
+            break;
+        }
+
+        i++;
+    }
+
+    if (count == 0) {
+        return 0;
+    }
+
+    i = 0;
+    while (D_800A85FC_firstFileRooms[i] != 0xFF) {
+        if (D_800A85FC_firstFileRooms[i] == to) {
+            return 1;
+        }
+
+        i++;
+    }
+
+    return 0;
+}
+
+// Polled every frame during a load: when the CD is idle it finishes the entry
+// that arrived (Load_HandleFile_80011970) and starts the next one. Returns -1 once the list
+// is done, else 0, so callers loop on `Load_Poll() >= 0` or `== 0` while
+// calling Cd_Manage, or test `< 0` / `!= 0` once per frame.
+s32 Load_Poll_800116C0(void) {
+    LoadEntry *e;
+    LoadEntry *e2;
+
+    if (D_800E3950_cd.state == 0) {
+        e = (LoadEntry *)((D_800E3950_cd.listIdx * 8) + (u32)D_800E3950_cd.list);
+        Load_HandleFile_80011970(e->kind, e->dest);
+        e2 = (LoadEntry *)((++D_800E3950_cd.listIdx * 8) + (u32)D_800E3950_cd.list);
+        if (e2->kind < 0) {
+            D_800E3950_cd.loadEnd = D_800E3950_cd.readPtr;
+            return -1;
+        }
+
+        Cd_ReadFile_800112E4(e2->file, e2->dest);
+    }
+
+    return 0;
+}
+
+s32 Load_NowLoading_80011754(void) {
+    VramRect rect;
+    OtBuf *entry;
+    s32 i;
+
+    rect.x = 0;
+    rect.y = 0;
+    rect.w = 0x180;
+    rect.h = 0x100;
+    ClearImage(&rect, 0, 0, 0);
+    rect.x = 0;
+    rect.y = 0x100;
+    rect.w = 0x180;
+    rect.h = 0x100;
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    Cd_ReadFile_800112E4(6, 0x80154000);
+    Cd_Sync_8001256C(0);
+    Tim_LoadList_80068D70(0x80154000);
+    DrawSync(0);
+    Gfx_InitBuffers_8005D00C();
+    ResetGraph(1);
+
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    D_800EC410_game.bufIdx = 0;
+    i = 0;
+    Load_StartTable_80011104(0, D_800A8608_nowLoadingTables[i]);
+
+    while (1) {
+        Gfx_SwapBuffers_8005DF78();
+
+        if (Load_Poll_800116C0() < 0) {
+            i++;
+            if (D_800A8608_nowLoadingTables[i] < 0) {
+                return 0;
+            }
+
+            Load_StartTable_80011104(0, D_800A8608_nowLoadingTables[i]);
+        }
+
+        if (D_800EC410_game.frame % 40 >= 0x15U) {
+            Text_SetPos_8008DE90(0x6E, 0xB4);
+            Text_Print_8008DEA8(&D_800A85EC_strNowLoading);
+        }
+
+        Cd_Manage_800125B8();
+        DrawSync(0);
+        VSync(0);
+        D_800EC410_game.frame++;
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        entry = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        DrawOTag(&entry->ot[0xFFF]);
+    }
+}
+
+s32 Load_HandleFile_80011970(s32 kind, s32 dest) {
+    switch (kind) {
+    case 1:
+        Tim_LoadList_80068D70(dest);
+        DrawSync(0);
+        break;
+    case 2:
+        Sound_LoadBank_80086D84(2);
+        break;
+    case 3:
+        Sound_LoadBank_80086D84(1);
+        break;
+    case 4:
+        Sound_LoadBank_80086D84(3);
+        break;
+    }
+
+    return 0;
+}
+
+// ---- Mini-games ----------------------------------------------------------
+
+u16 *Save_MinigameData_800119F4(s32 idx) {
+    CardSlot *slot;
+
+    slot = Save_GetBlock_8009636C();
+    return (u16 *)((u8 *)slot + (idx * 0x84 + 0x168));
+}
+
+// Runs mini-game `id` as a separate executable and comes back: loads HED file
+// D_800A85E8_minigameFiles[id] (0x55 = a copy of MINI1.EXE, ski; 0x56 = MINI2.EXE,
+// boxing; both byte-identical to the disc's EXE files) with Cd_LoadExe, then
+// Exec()s it with its stack at 0x801EFFF0. Passes the stereo (+0x8142) and
+// vibration (+0x8140) flags and 0x40 halfwords of that game's save data
+// (Save_MinigameData_800119F4) through the scratchpad, and copies them back afterwards.
+// Callers: the in-game loop on exit reason 21 (index +0x8166, the arcade room
+// 0x5B), the debug MINI GAME menu (mode 6), and mode 2 (always 1, boxing).
+s32 Minigame_Run_80011A2C(s32 id) {
+    ExecInfo exe;
+    u16 *buf;
+    u16 *src;
+    s16 i;
+
+    src = Save_MinigameData_800119F4(id);
+    buf = (u16 *)0x1F800000;
+    buf[0] = 0;
+
+    if (D_800EC410_game.stereo != 0) {
+        buf[0] = 1;
+    }
+
+    if (D_800EC410_game.vibration != 0) {
+        buf[0] |= 2;
+    }
+
+    for (i = 0; i < 0x40; i++) {
+        buf[i + 1] = src[i];
+    }
+
+    Sound_SaveVolume_800865B4();
+    Cd_LoadExe_80011C1C(D_800A85E8_minigameFiles[id], &exe);
+    Game_ShutdownSystem_8005CEE0();
+    exe.s_addr = (void *)0x801EFFF0;
+    exe.s_size = 0;
+    EnterCriticalSection();
+    Exec(&exe, 1, 0);
+    ResetGraph(0);
+    SetGraphDebug(0);
+    Game_InitSystem_8005CD70();
+
+    if (buf[0] & 1) {
+        D_800EC410_game.stereo = 1;
+    } else {
+        D_800EC410_game.stereo = 0;
+    }
+
+    if (buf[0] & 2) {
+        D_800EC410_game.vibration = 1;
+    } else {
+        D_800EC410_game.vibration = 0;
+    }
+
+    src = Save_MinigameData_800119F4(id);
+
+    for (i = 0; i < 0x40; i++) {
+        src[i] = buf[i + 1];
+    }
+
+    Sound_RestoreVolume_800865D4();
+    Load_NowLoading_80011754();
+    D_800EC410_game.gameMode = 3;
+    return 0;
+}
+
+// ---- Executables and the HED file table ----------------------------------
+
+// Reads the PS-X EXE header from HED file `file` (its first sector), copies the
+// exec info (+0x10) to *exec, then reads the body to its load address.
+s32 Cd_LoadExe_80011C1C(s8 file, ExecInfo *exec) {
+    Cd_ReadSectors_800113CC(file, 0, 1, &D_800B7710_exeHeader);
+    Cd_Sync_8001256C(0);
+    *exec = D_800B7710_exeHeader.exec;
+    Cd_ReadSectors_800113CC(file, 1, (exec->t_size + 0x7FF) >> 11, (void *)exec->t_addr);
+    Cd_Sync_8001256C(0);
+    return 0;
+}
+
+s32 Cd_LoadFileTable_80011CF8(void) {
+    u8 pos[0x18];
+    u8 param[8];
+    u8 result[8];
+    s32 base;
+    s32 i;
+    u32 next;
+
+    while (CdSearchFile(pos, D_800A41B0_hedFileName) == 0) {
+    }
+
+    base = CdPosToInt(pos);
+
+    while (CdControl(2, pos, 0) == 0) {
+    }
+    while (CdRead(1, D_800B7F10_fileTable, 0x80) == 0) {
+    }
+
+    CdReadSync(0, result);
+
+    for (i = 0; i < 0x1C0; i++) {
+        next = D_800B7F10_fileTable[i].sector + 1;
+        D_800B7F10_fileTable[i].sector = next + base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C5);
+    base = CdPosToInt(pos);
+
+    for (i = 4; i < 0x10; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C4);
+    base = CdPosToInt(pos);
+
+    for (i = 0x10; i < 0x18; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C1);
+    base = CdPosToInt(pos);
+
+    for (i = 0x18; i < 0x1F; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C0);
+    base = CdPosToInt(pos);
+
+    for (i = 0x1F; i < 0x2B; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C2);
+    base = CdPosToInt(pos);
+
+    for (i = 0x2B; i < 0x33; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C3);
+    base = CdPosToInt(pos);
+
+    for (i = 0x33; i < 0x3A; i++) {
+        D_800A8610_xaTracks[i].start = base;
+    }
+
+    param[0] = 0xC8;
+    while (CdControlB(0xE, param, 0) == 0) {
+    }
+    while (CdControlB(0xC, 0, 0) == 0) {
+    }
+
+    return 0;
+}
+
+// ---- XA streaming --------------------------------------------------------
+
+s32 Cd_PlayXA_80011F6C(s32 track) {
+    u8 filter[8];
+    u8 pos[8];
+    u8 mode[8];
+    XaTrack *e;
+    s32 vol;
+    CdManagerXaView *c;
+
+    switch (D_800A8610_xaTracks[track].flags & 0xC) {
+    case 4:
+        vol = 0;
+        break;
+    case 8:
+        vol = 1;
+        break;
+    default:
+        vol = -1;
+        break;
+    }
+
+    Sound_SetCDVolume_80086320(vol);
+    Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
+    filter[0] = D_800A8610_xaTracks[track].file;
+    filter[1] = D_800A8610_xaTracks[track].chan;
+    Cd_Queue_80012360(0xD, filter, D_800E3994_cdResult, 0);
+    mode[0] = 0x48;
+
+    if (D_800A8610_xaTracks[track].flags & 1) {
+        mode[0] = 0xC8;
+    }
+
+    Cd_Queue_80012360(0xE, mode, D_800E3994_cdResult, 0);
+    CdIntToPos(D_800A8610_xaTracks[track].start, pos);
+    Cd_Queue_80012360(0xC, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(1, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(0x1B, pos, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
+    Cd_Queue_80012360(9, 0, D_800E3994_cdResult, 0);
+    c = (CdManagerXaView *)(D_800E3994_cdResult - 0x44);
+    c->xaTrack = track;
+    c->xaSector = D_800A8610_xaTracks[track].start;
+    return 0;
+}
+
+// XA audio stream manager, called from Cd_Manage on every 5th call while streaming;
+// its messages call it "XAmanage".
+s32 Cd_XAManage_80012110(void) {
+    u8 result[8];
+    s32 ret;
+    s32 mode;
+    s32 sector;
+
+    ret = CdSync(1, 0);
+    mode = ret;
+    switch (mode) {
+    case 2:
+        if (D_800E3950_cd.wait == 0) {
+            if (D_800E3950_cd.ticks % 10 != 0) {
+                if (CdControl(0x11, 0, result) != 0) {
+                    sector = CdPosToInt(&result[5]);
+                    D_800E3950_cd.xaSector = sector;
+
+                    if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].length < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].start) {
+                        if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
+                            Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
+                        }
+
+                        D_800E3950_cd.state = 0x50000;
+                    }
+                } else {
+                    printf(D_800A41C0_strGetLocPError);
+                }
+            } else {
+                CdControl(1, 0, result);
+
+                if (result[0] & 5) {
+                    printf(D_800A41D8_strXaManageResult, result[0]);
+                }
+            }
+        } else {
+            D_800E3950_cd.wait--;
+        }
+        break;
+    case 0:
+        printf(D_800A41F0_strXaManageNoIntr);
+        break;
+    case 5:
+        CdControl(1, 0, result);
+        printf(D_800A4204_strCdDiskErrorStatus, result[0]);
+
+        if (D_800E3950_cd.state & 0x10000) {
+            D_800E3950_cd.state = 0xF0000;
+
+            if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
+                Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
+            }
+        }
+        break;
+    }
+
+    return 0;
+}
+
+s32 Cd_StopXA_8001231C(void) {
+    if (D_800E3950_cd.state & 0x10000) {
+        D_800E3950_cd.state = 0x50000;
+        Cd_Flush_80012964(0);
+    }
+
+    return 0;
+}
+
+// Unused_ReturnZero_80012358 - verified byte-identical
+// Empty (returns 0); no callers.
+int Unused_ReturnZero_80012358(void) { return 0; }
+
+// ---- The command ring ----------------------------------------------------
+
+s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag) {
+    s32 n;
+    CdCommand *c;
+
+    { s32 t; s32 q; t = D_800E3950_cd.head + 1; q = t / 16; n = t - q * 16; }
+    if (n == D_800E3950_cd.tail) {
+        c = &D_800E3950_cd.q[n];
+        printf(D_800A4220_strCdCurFlowWarning);
+
+        while (Cd_Issue_80012A0C(c) == 0) {
+        }
+    }
+
+    D_800E3950_cd.q[D_800E3950_cd.head].com = cmd;
+
+    if (args == 0) {
+        D_800E3950_cd.q[D_800E3950_cd.head].param = 0;
+    } else {
+        D_800E3950_cd.q[D_800E3950_cd.head].param = D_800E3950_cd.q[D_800E3950_cd.head].data;
+        *D_800E3950_cd.q[D_800E3950_cd.head].data = ((s32 *)args)[0];
+
+        if (cmd == 0x20) {
+            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[2] = ((s32 *)args)[1];
+            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[3] = ((s32 *)args)[2];
+        }
+    }
+
+    D_800E3950_cd.q[D_800E3950_cd.head].result = (s32)result;
+    D_800E3950_cd.q[D_800E3950_cd.head].flag = flag;
+    D_800E3950_cd.head = (D_800E3950_cd.head + 1) % 16;
+
+    if (flag != 0) {
+        *flag = 0;
+    }
+
+    if (D_800E3950_cd.state == 0) {
+        D_800E3950_cd.state = 0x50000;
+    }
+
+    return 1;
+}
+
+void Cd_Sync_8001256C(s32 unused) {
+    while (D_800E3950_cd.state != 0) {
+        Cd_Manage_800125B8();
+        VSync(2);
+    }
+}
+
+// CD command state machine in D_800E3950_cd, called from the per-frame loops and
+// from the Cd_Sync_8001256C / Cd_Flush_80012964 wait loops: issues queued commands,
+// times out and retries data reads, and runs Cd_XAManage every 5th call while XA
+// streams. Its debug messages name it: "CdManage: Read Retry",
+// "Cd ReadRetry started(RD)...".
+void Cd_Manage_800125B8(void) {
+    CdManager *p;
+    u8 f;
+    CdCommand *e;
+
+    p = &D_800E3950_cd;
+    p->ticks++;
+
+    switch (D_800E3950_cd.state) {
+    case 0x10000:
+        if (p->ticks % 5 == 0) {
+            Cd_XAManage_80012110();
+        }
+        break;
+    case 0x40000:
+        if (VSync(-1) - p->issueTime >= 0x259) {
+            D_800E3950_cd.state = 0xE0000;
+            printf(D_800A423C_strCdReadRetryRd);
+            CdReadyCallback(0);
+        }
+        break;
+    case 0xE0000:
+        while (CdControlB(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
+        }
+
+        D_800E3950_cd.readPtr = D_800E3950_cd.readDst;
+        e = &D_800E3950_cd.q[D_800E3950_cd.tail];
+        D_800E3950_cd.readLeft = D_800E3950_cd.readCount;
+
+        if (CdControlB(6, (void *)e->param, (void *)e->result) == 1) {
+            D_800E3950_cd.issueTime = VSync(-1);
+            D_800E3950_cd.state = 0x40000;
+            CdReadyCallback(Cd_ReadyCallback_800128C8);
+            printf(D_800A425C_strCdManageReadRetry);
+        }
+        break;
+    case 0xF0000:
+        if (CdSync(1, 0) == 2 && CdLastCom() == 1) {
+            f = p->result[0];
+            if (f & 0x10) {
+                CdControl(1, 0, D_800E3950_cd.result);
+            } else if (f & 2) {
+                D_800E3950_cd.state = 0x50000;
+            } else {
+                while (CdControlB(7, 0, D_800E3950_cd.result) == 0) {
+                }
+                while (CdControlB(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
+                }
+            }
+        } else {
+            CdControl(1, 0, D_800E3950_cd.result);
+        }
+        break;
+    default:
+        switch (CdSync(1, 0)) {
+        case 2:
+            if (D_800E3950_cd.tail != D_800E3950_cd.head) {
+                Cd_Issue_80012A0C(&D_800E3950_cd.q[D_800E3950_cd.tail]);
+            } else {
+                if (D_800E3950_cd.state == 0x20000) {
+                    D_800E3950_cd.pos = D_800E3950_cd.setlocPos;
+                }
+
+                D_800E3950_cd.state = 0;
+            }
+            break;
+        case 5:
+            printf(D_800A4274_strCdManageDiskError);
+
+            if (D_800E3950_cd.state == 0x40000) {
+                D_800E3950_cd.state = 0xE0000;
+                printf(D_800A4290_strCdReadRetryEr);
+            } else {
+                D_800E3950_cd.state = 0xF0000;
+                CdControl(1, 0, D_800E3950_cd.result);
+            }
+            break;
+        }
+        break;
+    }
+}
+
+void Cd_ReadyCallback_800128C8(s32 status) {
+    s32 left;
+    s32 mode;
+
+    mode = status & 0xFF;
+    if (mode == 1) {
+        CdGetSector(D_800E3950_cd.readPtr, 0x200);
+        left = D_800E3950_cd.readLeft - 1;
+        D_800E3950_cd.readPtr += 0x800;
+        D_800E3950_cd.readLeft = left;
+
+        if (left <= 0) {
+            CdReadyCallback(0);
+
+            if (D_800E3950_cd.readFlag != 0) {
+                *D_800E3950_cd.readFlag = mode;
+            }
+
+            D_800E3950_cd.state = 0x50000;
+        }
+    } else {
+        printf(D_800A42B0_strCdGetSectorError);
+    }
+}
+
+void Cd_Flush_80012964(s32 mode) {
+    if (D_800E3950_cd.tail != D_800E3950_cd.head) {
+        if (mode == -1) {
+            D_800E3950_cd.tail = D_800E3950_cd.head;
+            return;
+        }
+        while (D_800E3950_cd.state != 0) {
+            Cd_Manage_800125B8();
+
+            if (D_800E3950_cd.state & 0x10000) {
+                D_800E3950_cd.state = 0x50000;
+            }
+
+            VSync(2);
+        }
+    }
+}
+
+s32 Cd_Issue_80012A0C(CdCommand *c) {
+    CdManager *p;
+
+    if (c->com == 0x20) {
+        p = &D_800E3950_cd;
+        p->readDst = p->readPtr = c->data[1];
+        p->readCount = p->readLeft = c->data[2];
+        p->readFlag = c->flag;
+
+        if (CdControl(6, c->param, (void *)c->result) == 1) {
+            CdReadyCallback(Cd_ReadyCallback_800128C8);
+            D_800E3950_cd.state = 0x40000;
+            c->com = 9;
+            p->issueTime = VSync(-1);
+            return 1;
+        }
+    } else {
+        D_800E3950_cd.wait = 0;
+
+        if (CdControl(c->com, c->param, (void *)c->result) == 1) {
+            switch (c->com) {
+            case 2:
+                D_800E3950_cd.pos = -1;
+                D_800E3950_cd.setlocPos = CdPosToInt(c->param);
+                break;
+            case 6:
+                D_800E3950_cd.state = 0x40000;
+                D_800E3950_cd.wait = 2;
+                break;
+            case 27:
+                D_800E3950_cd.state = 0x10000;
+                D_800E3950_cd.wait = 0x14;
+                D_800E3950_cd.ticks = 0;
+                break;
+            case 9:
+                D_800E3950_cd.state = 0x50000;
+                break;
+            case 21:
+            case 22:
+                D_800E3950_cd.state = 0x20000;
+                D_800E3950_cd.wait = 2;
+                break;
+            case 14:
+                D_800E3950_cd.modeTail = D_800E3950_cd.tail;
+                break;
+            }
+
+            p = &D_800E3950_cd;
+            p->lastCom = c->com;
+
+            if (c->flag != 0) {
+                *c->flag = 1;
+            }
+
+            p->tail = (p->tail + 1) % 16;
+            p->issueTime = VSync(-1);
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file) {
+    CdIntToPos(D_800B7F10_fileTable[file].sector, pos);
+    pos->size = D_800B7F10_fileTable[file].sectors << 11;
+    return pos;
+}
