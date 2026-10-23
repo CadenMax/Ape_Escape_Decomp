@@ -13,7 +13,11 @@
     "",
     "bns_dirs: KKIIDDZZ.BNS segment offset -> its folder under src/modules/ (the image key is",
     "bns.<OFFSET>). Every module is listed, so this map is how a path under src/modules/ resolves to its",
-    "image; names are unique. docs/modules.md gives each folder's offset, load address and evidence."
+    "image; names are unique. docs/modules.md gives each folder's offset, load address and evidence.",
+    "",
+    "files: per image, a multi-function file's name -> its subfolder, for a file whose first function's",
+    "prefix names a different subject than the file's own (anim.c opens with three Matrix_* helpers but",
+    "is the skeletal animation file). It wins over the prefix rule."
   ],
   "groups": {
     "main": {
@@ -225,6 +229,11 @@
         "Crt0"
       ],
       "default": "psyq"
+    }
+  },
+  "files": {
+    "main": {
+      "anim.c": "graphics"
     }
   },
   "bns_dirs": {

@@ -4783,7 +4783,9 @@ def cmd_src_layout(args):
             stem = p.stem
             if addr_in_name(stem) is None and p.suffix == ".c":
                 stem = next(iter(unit_functions(ROOT / p)), stem)
-            group = _src_group(key, stem)
+            # ... unless src_layout.json's "files" names its folder outright
+            group = (_src_layout().get("files", {}).get("bns" if key.startswith("bns.") else key, {})
+                     .get(p.name) or _src_group(key, stem))
             if group is False:
                 unknown.add(f"{key}: {stem.split('_', 1)[0]}")
                 continue

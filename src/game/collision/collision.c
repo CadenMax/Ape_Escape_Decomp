@@ -1,18 +1,18 @@
-// collision.c: collision, first part: the node list and shape pool, the hit memo, the per-frame update, the
-// engine sounds of the RC car and the tank, vertical moves, gathering nearby ground and objects, pushing
-// out of them through the grid and object shape tests, pushing bodies apart, rings and spheres against
-// bodies, attacks and the item pickup check, 0x80071D80-0x80078A78, Ground_CountQuery .. Item_CheckPickup
-// in address order. The link layout shows one original file from Ground_CountQuery at 0x80071D80 to
-// Collision_ShapeFilter (0x80071D80-0x80079B68; nop padding on both sides: 1 word after MessageObj_DrawAll,
-// 2 before Transition_Update at 0x80079B70, no boundary in between; its rodata
-// D_800A5E00_strCollisionSetError .. starts on a 16-byte boundary and ends in 12 bytes of padding before
-// D_800A5FB0, and its data D_800B2190_collisionProbes .. and bss D_800BBE60_collisionNodes .. start on
-// 16-byte boundaries); it is split in four only because no single compiler setting of this build reproduces
-// all of it: Collision_Update, several shape tests and Collision_FindObjUnder need -mhard-float (the
-// loop-invariant hoisting pin), Item_Collect needs the first scheduling pass off (-fno-schedule-insns) and
-// Collision_QuerySurface the default register count. All four parts use GNU as. The other parts are
-// collision_part2.c (Item_Collect), collision_part3.c (Collision_QuerySurface) and collision_tail.c. This
-// part builds with 2.8.1 -O2 -G0 -mhard-float.
+// collision.c: collision: the node list and shape pool, the hit memo, the per-frame update, the engine
+// sounds of the RC car and the tank, vertical moves, gathering nearby ground and objects, pushing out of
+// them through the grid and object shape tests, pushing bodies apart, rings and spheres against bodies,
+// attacks, the item pickup check and collecting an item, querying the surface under a point, the room
+// object under a shape, the area at a point and the shape filter, 0x80071D80-0x80079B68,
+// Ground_CountQuery .. Collision_ShapeFilter in address order. One of the developers' original files,
+// recovered from the link layout (nop padding on both sides: 1 word after MessageObj_DrawAll, 2 before
+// Transition_Update at 0x80079B70, no boundary in between; its rodata D_800A5E00_strCollisionSetError ..
+// starts on a 16-byte boundary and ends in 12 bytes of padding before D_800A5FB0, and its data
+// D_800B2190_collisionProbes .. and bss D_800BBE60_collisionNodes .. start on 16-byte boundaries). It
+// builds in three parts, because no single compiler setting of this build reproduces all of it:
+// Collision_Update, several shape tests and Collision_FindObjUnder need -mhard-float (the loop-invariant
+// hoisting pin; every function but the next two), Item_Collect needs the first scheduling pass off
+// (-fno-schedule-insns) and Collision_QuerySurface the default register count. All three parts use 2.8.1
+// -O2 -G0 and GNU as.
 #include "ctx.h"
 #include "collision.h"
 #include "game.h"
@@ -20,6 +20,8 @@
 #include "player.h"
 #include "roomobj.h"
 #include "rccar.h"
+#include "hud.h"
+#include "gadget.h"
 
 // A slot of the hit-shape pool D_800BD260_hitShapes (0x38 bytes, a CollisionShape).
 typedef struct HitShapeBytes {
@@ -132,7 +134,7 @@ typedef struct {
 typedef struct GroundNode {
     s16 x, y, z;
     s16 sizeX, sizeY, sizeZ;            // 0x0A box[2]
-    u8 padC[2];
+    u16 colFlags;                       // 0x0C collision flags
     s16 surface;                        // 0x0E surface code
     u8 pad10[2];
     u16 shape;                          // 0x12 shape word
@@ -297,6 +299,8 @@ typedef struct RampWallBox {
     u8 subShape;                        // 0x10 low byte of RoomObj.shape
 } RampWallBox;
 
+struct FindPos;
+
 extern CollisionNode *D_800B21B8_collisionHead;
 extern CollisionNode *D_800B21BC_collisionTail;
 extern CollisionNode D_800BBE60_collisionNodes[256];
@@ -358,6 +362,9 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self);
 s32 Collision_HitSurfaceSE_80078868(s16 bodyType, s16 surface);
 s32 Collision_OwnerType_800788C4(CollisionOwner *obj);
 s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item);
+void Item_Collect_80078A78(s16 type);
+s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit);
+s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 objY, s32 objSizeY);
 extern s32 SquareRoot0(s32);
@@ -367,7 +374,6 @@ extern s32 printf(char *, ...);
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
 extern void Sound_StopSE_80088144(s32, s16);
 extern void Player_TryLedgeGrab_80063F24(void);
-extern void Collision_FindObjUnder_80079328(CollisionShape *, s32);
 extern void func_8013FB20(s32);
 extern void Sound_SetLoopsAudible_80086860(s32);
 extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, SoundPos *);
@@ -386,7 +392,7 @@ extern int abs(int);
 extern s32 Ground_TestShape_8004F8A4(s32 arg0, ShapeBox *arg1, s32 *arg2, s32 *arg3);
 extern s32 Ground_HalfPlaneGate_8004FF40(ShapeBox *, CollisionPos *);
 extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
-extern void Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
+extern s32 Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
 extern s32 Ground_CurvedRampHeight_8004F9A4(CurvedRampBox *, CollisionPos *, ShapeQuery *, PointXZ *);
 extern void Ground_CurvedRampCentre_8004FE68(CurvedRampBox *, PointXZ *);
 extern void Player_SetSegment_80066EEC(SegmentEnds *arg0, s16 *arg1);
@@ -394,9 +400,7 @@ extern s32 Ground_RampObjHeight_8004F568(RampWallBox *arg0, CollisionPos *arg1);
 extern void VectorNormalS(s32 *, s16 *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 extern s32 Collision_ReturnZero_80098400(void);
-extern s32 Collision_QuerySurface_80078CFC(s32, s32 *, s16 *);
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
-extern void Item_Collect_80078A78(s16 arg0);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -826,7 +830,7 @@ s32 Collision_Update_800724DC(void) {
             Collision_GatherNearby_800730AC(1, (GatherPos *)o);
             Collision_MoveVertical_80072E2C((MoveShape *)o, n->type, Collision_PushOut_800734B0(n->type, (Mover *)o));
             Player_TryLedgeGrab_80063F24();
-            Collision_FindObjUnder_80079328(o, 1);
+            Collision_FindObjUnder_80079328((struct FindPos *)o, 1);
             break;
         case 2:
             *D_800B2198_collisionPrev = *o;
@@ -836,7 +840,7 @@ s32 Collision_Update_800724DC(void) {
             Collision_ReturnZero_80072E24(o);
             Collision_GatherNearby_800730AC(2, (GatherPos *)o);
             Collision_MoveVertical_80072E2C((MoveShape *)o, n->type, Collision_PushOut_800734B0(n->type, (Mover *)o));
-            Collision_FindObjUnder_80079328(o, 2);
+            Collision_FindObjUnder_80079328((struct FindPos *)o, 2);
             break;
         case 3:
         case 4:
@@ -3078,4 +3082,562 @@ s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item) {
     }
 
     return 0;
+}
+
+extern Gadgets D_800F51E0_gadgets;
+extern HudPanels D_800F4E70_hudPanels;
+
+extern void Player_AddCookies_8005E7C4(s32);
+extern void Hud_ShowLivesPanel_800956E0(s32, s32);
+extern void StageClock_AddFreeze_8005DDA8(s32);
+extern void Hud_ShowChipCounter_800959A0(s32);
+extern void Save_AddRoomCoin_80084A34(s32);
+
+void Item_Collect_80078A78(s16 type) {
+    s32 snd;
+    s32 n;
+    s32 k;
+    s32 ammo;
+
+    snd = type;
+    if (snd == 4) {
+        snd = 0xE;
+    } else if (snd == 2) {
+        snd = 0xD;
+    } else {
+        snd = 0x7A;
+    }
+
+    Sound_PlaySE_800878D0(snd);
+
+    switch (type) {
+    case 1:
+        Player_AddCookies_8005E7C4(1);
+        break;
+    case 2:
+        D_800EC410_game.lives++;
+        if (D_800EC410_game.lives > 100) {
+            D_800EC410_game.lives = 100;
+        }
+
+        Hud_ShowLivesPanel_800956E0(0, 1);
+        break;
+    case 3:
+    case 5:
+        if (D_800EC410_game.gameMode == 19) {
+            k = 5;
+
+            if (type == 3) {
+                k = 1;
+            }
+
+            StageClock_AddFreeze_8005DDA8(k);
+        } else {
+            n = D_800EC410_game.energyChips;
+            k = 1;
+
+            if (type == 5) {
+                k = 5;
+            }
+
+            n += k;
+            D_800F4E70_hudPanels.chipPending = k;
+            D_800F4E70_hudPanels.chipTickDelay = 3;
+
+            if (n >= 100) {
+                D_800EC410_game.lives++;
+                n -= 100;
+
+                if (D_800EC410_game.lives > 100) {
+                    D_800EC410_game.lives = 100;
+                }
+
+                Sound_PlaySE_800878D0(0xD);
+                Hud_ShowLivesPanel_800956E0(0, 1);
+            }
+
+            D_800EC410_game.energyChips = n;
+            Hud_ShowChipCounter_800959A0(0);
+        }
+        break;
+    case 4:
+        D_800EC410_game.coins++;
+        if (D_800EC410_game.coins > 60) {
+            D_800EC410_game.coins = 60;
+        }
+
+        Save_AddRoomCoin_80084A34(D_800EC410_game.room);
+        break;
+    case 6:
+        ammo = D_800F51E0_gadgets.slingAmmoFlash;
+        if (ammo < D_800EC410_game.slingFlashMax) {
+            ammo++;
+        }
+
+        D_800F51E0_gadgets.slingAmmoFlash = ammo;
+        break;
+    case 7:
+        ammo = D_800F51E0_gadgets.slingAmmoGuided;
+        if (ammo < D_800EC410_game.slingGuidedMax) {
+            ammo++;
+        }
+
+        D_800F51E0_gadgets.slingAmmoGuided = ammo;
+        break;
+    }
+}
+
+// ---- The surface under a point -------------------------------------------
+
+extern RoomObj *D_800B219C_collisionObj;
+
+extern s32 Collision_ShapeFilter_80079A88(s32, s16);
+
+s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
+    s16 *q = (s16 *)0x1F8003F0;
+    s32 *d = (s32 *)0x1F800114;
+    s32 *r = (s32 *)0x1F800124;
+    s16 i;
+    s32 res;
+    Game *g;
+    u32 k;
+    u16 k2;
+    s32 mode;
+
+    mode = queryCode >> 16;
+    res = -1;
+    ((s32 *)D_800B2194_collisionPos)[0] = pos[0];
+    ((s32 *)D_800B2194_collisionPos)[1] = pos[1];
+    ((s32 *)D_800B2194_collisionPos)[2] = pos[2];
+    *hit = 0;
+    d[0] = pos[3];
+    d[2] = pos[4];
+
+    for (i = 7; i >= 0; i--) {
+        if (D_800B2190_collisionProbes[i].node == 0) {
+            continue;
+        }
+
+        d[1] = (s16)D_800B2190_collisionProbes[i].node->shape;
+        k = (u16)D_800B2190_collisionProbes[i].node->shape;
+        r[0] = 0;
+        r[5] = 0;
+        r[4] = 0;
+        r[3] = 0;
+        r[2] = 0;
+        r[1] = 0;
+        if (D_800B21C0_gridShapeFns[k >> 12](&D_800B2190_collisionProbes[i], d, r) == 0) {
+            continue;
+        }
+
+        if (mode == 2 && (D_800B2190_collisionProbes[i].node->colFlags & 0x2000)) {
+            continue;
+        }
+
+        if (Collision_ShapeFilter_80079A88((s16)D_800B2190_collisionProbes[i].node->shape, D_800B2190_collisionProbes[i].node->colFlags & 0x8000) == 0) {
+            continue;
+        }
+
+        res = D_800B2190_collisionProbes[i].node->surface;
+
+        if (mode != 0 && Collision_MemoIsNew_800723E0(1, (s32)D_800B2190_collisionProbes[i].node) == 0) {
+            continue;
+        }
+
+        *hit = 1;
+
+        if (mode != 0) {
+            Collision_MemoAdd_80072394(1, (s32)D_800B2190_collisionProbes[i].node);
+        }
+    }
+
+    g = &D_800EC410_game;
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
+        if (D_800B21A0_collisionSkip[i] != 0) {
+            continue;
+        }
+
+        *D_800B219C_collisionObj = g->roomObjs[i];
+        d[1] = (u16)D_800B219C_collisionObj->shape;
+        k2 = D_800B219C_collisionObj->shape;
+        r[0] = 0;
+        r[5] = 0;
+        r[4] = 0;
+        r[3] = 0;
+        r[2] = 0;
+        r[1] = 0;
+        if (D_800B21E8_objShapeFns[(k2 & 0xF000) >> 12](D_800B219C_collisionObj, d, r) == 0) {
+            continue;
+        }
+
+        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C_collisionObj->shape), D_800B219C_collisionObj->colFlags & 0x8000) == 0) {
+            continue;
+        }
+
+        if (mode == 2 && (D_800B219C_collisionObj->colFlags & 0x2000)) {
+            continue;
+        }
+
+        res = D_800B219C_collisionObj->surface;
+
+        if (mode == 1) {
+            if (Collision_MemoIsNew_800723E0(2, (s32)&g->roomObjs[i])) {
+                *hit = mode;
+                Collision_MemoAdd_80072394(2, (s32)&g->roomObjs[i]);
+                D_800B219C_collisionObj->contact = queryCode;
+                g->roomObjs[i] = *D_800B219C_collisionObj;
+            }
+
+            if (res == 10) {
+                return res;
+            }
+
+            continue;
+        }
+
+        if ((u16)(mode - 2) < 2) {
+            if (Collision_MemoIsNew_800723E0(2, (s32)&g->roomObjs[i])) {
+                *hit = 1;
+                Collision_MemoAdd_80072394(2, (s32)&g->roomObjs[i]);
+            }
+        }
+
+        return res;
+    }
+
+    if (res >= 0) {
+        return res;
+    }
+
+    if (Ground_GetHeight_80043420(pos[0], pos[1] - pos[3], pos[2]) < pos[1] - pos[3]) {
+        if (q[0] < 0) {
+            res = q[5];
+
+            if (mode != 0 && Collision_MemoIsNew_800723E0(0, 0) == 0) {
+                return res;
+            }
+
+            *hit = 1;
+
+            if (mode != 0) {
+                Collision_MemoAdd_80072394(0, 0);
+            }
+        }
+    }
+
+    return res;
+}
+
+// ---- The object under a shape, areas and the shape filter ----------------
+
+// A CollisionShape as Collision_FindObjUnder_80079328 reads it.
+typedef struct FindPos {
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 padC[0x34 - 0xC];
+    s16 floorObj;                       // CollisionShape.floorObj
+} FindPos;
+
+// The area box Room_AreaAt_80079858 leaves at 0x1F8003D4.
+typedef struct AreaHit {
+    u16 unk0;
+    s16 unk2;                           // the box unk1C, which kind 9 multiplies its push direction by (RoomObjKind09_AreaPush_8008A590; roomobj.h:34-41)
+    s16 colFlags;                       // box colFlags of the area box found
+    s16 surface;                        // box surface of the area box found
+    s16 x;                              // box x of the area box found
+    s16 y;                              // box y (its base: y grows down, the box spans y - sizeY .. y) of the area box found
+    s16 z;                              // box z of the area box found
+    s16 sizeX;                          // box sizeX of the area box found
+    s16 sizeY;                          // box sizeY of the area box found
+    s16 sizeZ;                          // box sizeZ of the area box found
+    s16 unk14;                          // box unk2A * 0x1000 (unk16/unk18: unk2C/unk2E * 0x1000), the kind-9 push direction (RoomObjKind09_AreaPush_8008A590; roomobj.h:52-58)
+    s16 unk16;
+    s16 unk18;
+} AreaHit;
+
+extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16, s16 *, s32 *, s32 *);
+
+s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
+    s32 *out = (s32 *)0x1F8000F0;
+    s32 *d = (s32 *)0x1F8000FC;
+    s32 *r = (s32 *)0x1F800108;
+    Game *g;
+    RoomObj *e;
+    s16 i;
+    u16 f;
+    s32 k;
+
+    if (mode == 1) {
+        if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xE0) {
+            return 0;
+        }
+
+        if (D_800EC2A0_player.state == 0x23 || D_800EC2A0_player.state == 0x4A || D_800EC2A0_player.state == 0x2D) {
+            return 0;
+        }
+    }
+
+    if (D_800EC410_game.playerMode == 6 && mode == 1) {
+        return 0;
+    }
+
+    g = &D_800EC410_game;
+    for (i = g->roomObjCount - 1; i >= 0; i--) {
+        e = &g->roomObjs[i];
+        if ((e->flags & 0xF) == 3) {
+            continue;
+        }
+
+        if (e->flags & 0x8000) {
+            continue;
+        }
+
+        if (((u8)e->kind) == 9) {
+            continue;
+        }
+
+        f = e->shape;
+        if ((f & 0xF000) == 0x3000) {
+            k = f & 0xFF;
+            if ((u32)(k - 0x46) < 4) {
+                continue;
+            }
+
+            if ((u32)(k - 0x24) < 2) {
+                d[0] = pos->x - e->x;
+                d[1] = pos->y - e->y;
+                d[2] = pos->z - e->z;
+                if (Ground_ShapeHalfCylinder_8004FFE8(k, &e->sizeX, d, r) == 0) {
+                    continue;
+                }
+
+                if (pos->y < e->y - *r) {
+                    continue;
+                }
+
+                if (e->y + *r < pos->y) {
+                    continue;
+                }
+
+                pos->floorObj = i;
+            } else if ((u32)(k - 0x53) < 2) {
+                d[0] = pos->x - e->x;
+                d[1] = pos->y - e->y;
+                d[2] = pos->z - e->z;
+                if (Ground_LyingTubeHeight_800500F8(k, &e->sizeX, d, r) == 0) {
+                    continue;
+                }
+
+                if (pos->y < e->y - *r) {
+                    continue;
+                }
+
+                if (e->y - *r + 0x40 < pos->y) {
+                    continue;
+                }
+
+                pos->floorObj = i;
+            } else {
+                if ((e->x - pos->x) * (e->x - pos->x) + (e->z - pos->z) * (e->z - pos->z) >= e->sizeX * e->sizeX) {
+                    continue;
+                }
+
+                if (pos->y < e->y - e->sizeY) {
+                    continue;
+                }
+
+                if (e->y < pos->y) {
+                    continue;
+                }
+
+                pos->floorObj = i;
+            }
+        } else if ((f & 0xF000) == 0x4000) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
+                continue;
+            }
+
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
+                continue;
+            }
+
+            if (pos->y < e->y - e->sizeY || e->y < pos->y) {
+                continue;
+            }
+
+            ((s32 *)D_800B2194_collisionPos)[0] = pos->x;
+            ((s32 *)D_800B2194_collisionPos)[1] = pos->y;
+            ((s32 *)D_800B2194_collisionPos)[2] = pos->z;
+
+            if (Collision_DiagonalDistance_80077518(e->shape, (VECTOR *)D_800B2194_collisionPos, (SVECTOR *)e, (VECTOR *)out) > 0) {
+                continue;
+            }
+
+            pos->floorObj = i;
+        } else if ((f & 0xF000) == 0x2000) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
+                continue;
+            }
+
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
+                continue;
+            }
+
+            if (pos->y < e->y - e->sizeY || e->y < pos->y) {
+                continue;
+            }
+
+            ((s32 *)D_800B2194_collisionPos)[0] = pos->x;
+            ((s32 *)D_800B2194_collisionPos)[1] = pos->y;
+            ((s32 *)D_800B2194_collisionPos)[2] = pos->z;
+
+            if (Ground_TestShape_8004F8A4(e->shape & 0xFF, (ShapeBox *)e, (s32 *)D_800B2194_collisionPos, r) == 0) {
+                continue;
+            }
+
+            if (pos->y < e->y - r[1]) {
+                continue;
+            }
+
+            if (e->y < pos->y) {
+                continue;
+            }
+
+            pos->floorObj = i;
+        } else if ((f & 0xF000) == 0) {
+            if (pos->x < e->x - e->sizeX || e->x + e->sizeX < pos->x) {
+                continue;
+            }
+
+            if (pos->z < e->z - e->sizeZ || e->z + e->sizeZ < pos->z) {
+                continue;
+            }
+
+            if (pos->y < e->y - e->sizeY) {
+                continue;
+            }
+
+            if (e->y < pos->y) {
+                continue;
+            }
+
+            pos->floorObj = i;
+        }
+    }
+
+    return 0;
+}
+
+s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
+    AreaHit *out;
+    RoomObj *box;
+    s16 i;
+    s32 ret;
+    s16 f;
+    s16 d;
+    s16 baseY;
+    s16 h;
+    s16 v;
+    s32 fl;
+    s16 fd;
+
+    out = (AreaHit *)0x1F8003D4;
+    ret = 0;
+    out->unk0 = 0;
+    out->unk2 = 0;
+    out->colFlags = 0;
+    out->surface = 0;
+    out->x = 0;
+    out->y = 0;
+    out->z = 0;
+    out->sizeX = 0;
+    out->sizeY = 0;
+    out->sizeZ = 0;
+    out->unk14 = 0;
+    out->unk16 = 0;
+    out->unk18 = 0;
+    D_800EC410_game.areaObj = -1;
+
+    for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
+        box = &D_800EC410_game.roomObjs[i];
+        fl = box->kind;
+        f = fl;
+        if ((f & 0xFF) != 9) continue;
+
+        if (x < box->x - box->sizeX) continue;
+
+        if (box->x + box->sizeX < x) continue;
+
+        if (z < box->z - box->sizeZ) continue;
+
+        if (box->z + box->sizeZ < z) continue;
+
+        if (y < box->y - box->sizeY) continue;
+        baseY = box->y;
+        h = box->sizeY;
+
+        if (box->y < y) continue;
+        f = (f & 0xF00) << 4;
+        out->sizeY = h;
+        fd = baseY - h;
+        d = fd;
+        if (d <= y && y - 0x40 < d) {
+            v = 2;
+        } else {
+            d = fd;
+            if (y - 0x40 < d) {
+                v = 0;
+            } else {
+                v = 0; if (d > y - 0xC0) v = 1;
+            }
+        }
+
+        out->unk0 = f | v;
+        out->unk2 = box->unk1C;
+        out->colFlags = box->colFlags;
+        out->surface = box->surface;
+        out->x = box->x;
+        out->y = box->y;
+        out->z = box->z;
+        out->sizeX = box->sizeX;
+        out->sizeZ = box->sizeZ;
+        out->unk14 = box->unk2A * 0x1000;
+        out->unk16 = box->unk2C * 0x1000;
+        out->unk18 = box->unk2E * 0x1000;
+        ret = out->unk0;
+        D_800EC410_game.areaObj = i;
+        break;
+    }
+
+    return ret;
+}
+
+// Shape filter for Collision_QuerySurface_80078CFC and Ground_RoomObjHeight_8004DF58 by Game.queryMode and colFlags & 0x8000: shapes 1/5-8 and cylinder sub-types 0x36/0x4E-0x51 count only when flagged (mode 0), or only flagged/unflagged pairs match (mode 2); mode 1 accepts all.
+s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
+    u16 needsFlag;
+    u16 lo;
+    s32 hi;
+
+    needsFlag = 0;
+
+    if (D_800EC410_game.queryMode == 1) {
+        return 1;
+    }
+
+    lo = shape & 0xFF;
+    hi = shape & 0xF000;
+    if (hi == 0x1000 || hi == 0x5000 || hi == 0x6000 || hi == 0x7000 || hi == 0x8000) {
+        needsFlag = 1;
+    } else if (hi == 0x3000 && ((lo >= 0x4E && lo <= 0x51) || lo == 0x36)) {
+        needsFlag = 1;
+    }
+
+    if (D_800EC410_game.queryMode == 0) {
+        if (needsFlag != 0 && flagged == 0) return 0;
+    } else if ((needsFlag != 0 && flagged == 0) || (needsFlag == 0 && flagged != 0)) {
+        return 0;
+    }
+
+    return 1;
 }

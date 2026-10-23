@@ -203,7 +203,7 @@
         "-G0",
         "-mhard-float"
       ],
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/toolchain-audit.md: main:func_800774F0 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 emits an extra instruction.)",
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/toolchain-audit.md: main:func_800774F0 matches original PsyQ 4.1/4.3/4.4 and native 2.8.1; native 2.7.2 emits an extra instruction.)",
       "assembler": "gas"
     },
     "0x80034A14": {
@@ -276,7 +276,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: pad.c (built as pad_tail.c, one of its 2 parts pad.c / pad_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns.)"
+      "evidence": "one original file: pad.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: post-cleanup main:func_80014160 matches native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79; native 2.7.2 folds the sign branch and merges the returns.)"
     },
     "0x80033BBC": {
       "compiler": "2.8.1",
@@ -432,7 +432,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets.)"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: next easy batch main:func_80071D9C; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 264 target bytes with three reset loops and chained final state resets.)"
     },
     "0x800154FC": {
       "compiler": "2.8.1",
@@ -441,7 +441,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.7.2 -O2 -G8 maspsx (Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling).)"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build; alone it built with 2.7.2 -O2 -G8 maspsx (Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling).)"
     },
     "0x8004B56C": {
       "compiler": "2.8.1",
@@ -451,7 +451,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build; alone it built with 2.7.2 -O2 -G8 maspsx (Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling).)"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: from Camera_GetCurrentAt on the functions need MASPSX where the rest need GNU as); proved by the byte-identical build; alone it built with 2.7.2 -O2 -G8 maspsx (Needs 2.7.2 under the 2.8.1 default: the matched C still builds byte-identical with 2.7.2/MASPSX, and 2.8.1 misses (2026-09-15 routing audit, return-store scheduling).)"
     },
     "0x800833CC": {
       "compiler": "2.7.2",
@@ -2950,7 +2950,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x80048F8C": {
       "compiler": "2.8.1",
@@ -2960,7 +2960,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004908C": {
       "compiler": "2.8.1",
@@ -2970,7 +2970,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004925C": {
       "compiler": "2.8.1",
@@ -2980,7 +2980,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x800493F4": {
       "compiler": "2.8.1",
@@ -2990,7 +2990,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x80049534": {
       "compiler": "2.8.1",
@@ -3000,7 +3000,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x80049614": {
       "compiler": "2.8.1",
@@ -3010,7 +3010,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004A960": {
       "compiler": "2.8.1",
@@ -3020,7 +3020,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004A998": {
       "compiler": "2.8.1",
@@ -3030,7 +3030,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004AA44": {
       "compiler": "2.8.1",
@@ -3040,7 +3040,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004AA78": {
       "compiler": "2.8.1",
@@ -3050,7 +3050,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004ACA4": {
       "compiler": "2.8.1",
@@ -3060,7 +3060,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004B4D8": {
       "compiler": "2.8.1",
@@ -3070,7 +3070,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004B530": {
       "compiler": "2.8.1",
@@ -3080,7 +3080,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: camera_follow.c (its tail, from 0x8004B56C, is camera_follow_tail.c), proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: GNU as up to 0x8004B56C, MASPSX from there), proved by the byte-identical build"
     },
     "0x8004B5A0": {
       "compiler": "2.8.1",
@@ -3090,7 +3090,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: from Camera_GetCurrentAt on the functions need MASPSX where the rest need GNU as); proved by the byte-identical build"
     },
     "0x8004B5B0": {
       "compiler": "2.8.1",
@@ -3100,7 +3100,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: from Camera_GetCurrentAt on the functions need MASPSX where the rest need GNU as); proved by the byte-identical build"
     },
     "0x8004B61C": {
       "compiler": "2.8.1",
@@ -3110,7 +3110,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: from Camera_GetCurrentAt on the functions need MASPSX where the rest need GNU as); proved by the byte-identical build"
     },
     "0x8004B85C": {
       "compiler": "2.8.1",
@@ -3120,7 +3120,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file with camera_follow.c, split off as camera_follow_tail.c because its Camera_GetCurrentAt needs MASPSX where camera_follow.c needs GNU as; proved by the byte-identical build"
+      "evidence": "one original file: camera_follow.c (it builds in 2 parts, one per setting: from Camera_GetCurrentAt on the functions need MASPSX where the rest need GNU as); proved by the byte-identical build"
     },
     "0x80010B50": {
       "compiler": "2.8.1",
@@ -3450,7 +3450,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: pad.c (built as pad_tail.c, one of its 2 parts pad.c / pad_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: pad.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80014140": {
       "compiler": "2.8.1",
@@ -3460,7 +3460,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: pad.c (built as pad_tail.c, one of its 2 parts pad.c / pad_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: pad.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001418C": {
       "compiler": "2.8.1",
@@ -3470,7 +3470,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: pad.c (built as pad_tail.c, one of its 2 parts pad.c / pad_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: pad.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001422C": {
       "compiler": "2.8.1",
@@ -3480,7 +3480,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: pad.c (built as pad_tail.c, one of its 2 parts pad.c / pad_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: pad.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015524": {
       "compiler": "2.8.1",
@@ -3489,7 +3489,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800157A0": {
       "compiler": "2.8.1",
@@ -3498,7 +3498,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015AE0": {
       "compiler": "2.8.1",
@@ -3507,7 +3507,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015B50": {
       "compiler": "2.8.1",
@@ -3516,7 +3516,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015BC0": {
       "compiler": "2.8.1",
@@ -3525,7 +3525,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015C54": {
       "compiler": "2.8.1",
@@ -3534,7 +3534,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015CE8": {
       "compiler": "2.8.1",
@@ -3543,7 +3543,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015D30": {
       "compiler": "2.8.1",
@@ -3552,7 +3552,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015D78": {
       "compiler": "2.8.1",
@@ -3561,7 +3561,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80015F44": {
       "compiler": "2.8.1",
@@ -3570,7 +3570,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: anim.c (built as anim_tail.c, one of its 2 parts anim.c / anim_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: anim.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001610C": {
       "compiler": "2.8.1",
@@ -3580,7 +3580,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800161E0": {
       "compiler": "2.8.1",
@@ -3590,7 +3590,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800162B4": {
       "compiler": "2.8.1",
@@ -3600,7 +3600,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800168E8": {
       "compiler": "2.8.1",
@@ -3610,7 +3610,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80016A80": {
       "compiler": "2.8.1",
@@ -3620,7 +3620,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80016BB4": {
       "compiler": "2.8.1",
@@ -3630,7 +3630,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80016D80": {
       "compiler": "2.8.1",
@@ -3640,7 +3640,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80016E88": {
       "compiler": "2.8.1",
@@ -3650,7 +3650,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80016EDC": {
       "compiler": "2.8.1",
@@ -3660,7 +3660,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80017CF4": {
       "compiler": "2.8.1",
@@ -3669,7 +3669,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80017DB4": {
       "compiler": "2.8.1",
@@ -3678,7 +3678,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80017E7C": {
       "compiler": "2.8.1",
@@ -3687,7 +3687,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80017F1C": {
       "compiler": "2.8.1",
@@ -3696,7 +3696,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800180D8": {
       "compiler": "2.8.1",
@@ -3705,7 +3705,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80018270": {
       "compiler": "2.8.1",
@@ -3714,7 +3714,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: model.c (built as model_mid.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80018EC0": {
       "compiler": "2.8.1",
@@ -3724,7 +3724,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model_tail.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001A434": {
       "compiler": "2.8.1",
@@ -3734,7 +3734,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model_tail.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001D4C8": {
       "compiler": "2.8.1",
@@ -3744,7 +3744,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model_tail.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001DB94": {
       "compiler": "2.8.1",
@@ -3754,7 +3754,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model_tail.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001E848": {
       "compiler": "2.8.1",
@@ -3764,7 +3764,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: model.c (built as model_tail.c, one of its 3 parts model.c / model_mid.c / model_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: model.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8001F3C0": {
       "compiler": "2.8.1",
@@ -3964,7 +3964,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: room_area.c (built as room_area.c, one of its 2 parts room_area.c / room_area_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: room_area.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800433D0": {
       "compiler": "2.8.1",
@@ -3974,7 +3974,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: room_area.c (built as room_area.c, one of its 2 parts room_area.c / room_area_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: room_area.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80043420": {
       "compiler": "2.8.1",
@@ -3984,7 +3984,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: room_area.c (built as room_area.c, one of its 2 parts room_area.c / room_area_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: room_area.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80044F14": {
       "compiler": "2.8.1",
@@ -3994,7 +3994,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: room_area.c (built as room_area.c, one of its 2 parts room_area.c / room_area_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: room_area.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8004628C": {
       "compiler": "2.8.1",
@@ -4003,7 +4003,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: room_area.c (built as room_area_tail.c, one of its 2 parts room_area.c / room_area_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: room_area.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80068F6C": {
       "compiler": "2.8.1",
@@ -4043,7 +4043,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800695A8": {
       "compiler": "2.8.1",
@@ -4053,7 +4053,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006968C": {
       "compiler": "2.8.1",
@@ -4063,7 +4063,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006974C": {
       "compiler": "2.8.1",
@@ -4073,7 +4073,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80069918": {
       "compiler": "2.8.1",
@@ -4083,7 +4083,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80069944": {
       "compiler": "2.8.1",
@@ -4093,7 +4093,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect.c (built as effect.c, one of its 2 parts effect.c / effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B1C8": {
       "compiler": "2.8.1",
@@ -4103,7 +4103,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B37C": {
       "compiler": "2.8.1",
@@ -4113,7 +4113,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B42C": {
       "compiler": "2.8.1",
@@ -4123,7 +4123,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B450": {
       "compiler": "2.8.1",
@@ -4133,7 +4133,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B5D0": {
       "compiler": "2.8.1",
@@ -4143,7 +4143,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B710": {
       "compiler": "2.8.1",
@@ -4153,7 +4153,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B764": {
       "compiler": "2.8.1",
@@ -4163,7 +4163,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B76C": {
       "compiler": "2.8.1",
@@ -4173,7 +4173,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B83C": {
       "compiler": "2.8.1",
@@ -4183,7 +4183,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B860": {
       "compiler": "2.8.1",
@@ -4193,7 +4193,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B8A8": {
       "compiler": "2.8.1",
@@ -4203,7 +4203,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006B9B0": {
       "compiler": "2.8.1",
@@ -4213,7 +4213,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006BA58": {
       "compiler": "2.8.1",
@@ -4223,7 +4223,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006BA8C": {
       "compiler": "2.8.1",
@@ -4233,7 +4233,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006BF70": {
       "compiler": "2.8.1",
@@ -4243,7 +4243,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006BFE4": {
       "compiler": "2.8.1",
@@ -4253,7 +4253,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C018": {
       "compiler": "2.8.1",
@@ -4263,7 +4263,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C264": {
       "compiler": "2.8.1",
@@ -4273,7 +4273,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C320": {
       "compiler": "2.8.1",
@@ -4283,7 +4283,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C348": {
       "compiler": "2.8.1",
@@ -4293,7 +4293,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C394": {
       "compiler": "2.8.1",
@@ -4303,7 +4303,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C5EC": {
       "compiler": "2.8.1",
@@ -4313,7 +4313,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006C704": {
       "compiler": "2.8.1",
@@ -4323,7 +4323,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006CE40": {
       "compiler": "2.8.1",
@@ -4333,7 +4333,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006CEFC": {
       "compiler": "2.8.1",
@@ -4343,7 +4343,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006CF50": {
       "compiler": "2.8.1",
@@ -4353,7 +4353,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006D004": {
       "compiler": "2.8.1",
@@ -4363,7 +4363,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006D01C": {
       "compiler": "2.8.1",
@@ -4373,7 +4373,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: player_effect.c (built as player_effect.c, one of its 2 parts player_effect.c / player_effect_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: player_effect.c (it builds in 2 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006D520": {
       "compiler": "2.8.1",
@@ -4513,7 +4513,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect_ring.c (built as effect_ring.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006FEDC": {
       "compiler": "2.8.1",
@@ -4523,7 +4523,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect_ring.c (built as effect_ring.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8006FF48": {
       "compiler": "2.8.1",
@@ -4533,7 +4533,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect_ring.c (built as effect_ring.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800702E4": {
       "compiler": "2.8.1",
@@ -4542,7 +4542,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_part2.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80070310": {
       "compiler": "2.8.1",
@@ -4551,7 +4551,7 @@
         "-G0"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_part2.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80070BA8": {
       "compiler": "2.8.1",
@@ -4561,7 +4561,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_part3.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80070BD0": {
       "compiler": "2.8.1",
@@ -4571,7 +4571,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_part3.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80071158": {
       "compiler": "2.8.1",
@@ -4581,7 +4581,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_tail.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80071180": {
       "compiler": "2.8.1",
@@ -4591,7 +4591,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_tail.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800713D0": {
       "compiler": "2.8.1",
@@ -4601,7 +4601,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: effect_ring.c (built as effect_ring_tail.c, one of its 4 parts effect_ring.c / effect_ring_part2.c / effect_ring_part3.c / effect_ring_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: effect_ring.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80071D80": {
       "compiler": "2.8.1",
@@ -4611,7 +4611,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80071EA4": {
       "compiler": "2.8.1",
@@ -4621,7 +4621,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8007203C": {
       "compiler": "2.8.1",
@@ -4631,7 +4631,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072078": {
       "compiler": "2.8.1",
@@ -4641,7 +4641,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800721D0": {
       "compiler": "2.8.1",
@@ -4651,7 +4651,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072214": {
       "compiler": "2.8.1",
@@ -4661,7 +4661,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072280": {
       "compiler": "2.8.1",
@@ -4671,7 +4671,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800722EC": {
       "compiler": "2.8.1",
@@ -4681,7 +4681,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072334": {
       "compiler": "2.8.1",
@@ -4691,7 +4691,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072394": {
       "compiler": "2.8.1",
@@ -4701,7 +4701,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800723E0": {
       "compiler": "2.8.1",
@@ -4711,7 +4711,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072448": {
       "compiler": "2.8.1",
@@ -4721,7 +4721,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800724B4": {
       "compiler": "2.8.1",
@@ -4731,7 +4731,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8007298C": {
       "compiler": "2.8.1",
@@ -4741,7 +4741,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072A2C": {
       "compiler": "2.8.1",
@@ -4751,7 +4751,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072A74": {
       "compiler": "2.8.1",
@@ -4761,7 +4761,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072C48": {
       "compiler": "2.8.1",
@@ -4771,7 +4771,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072D88": {
       "compiler": "2.8.1",
@@ -4781,7 +4781,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072E24": {
       "compiler": "2.8.1",
@@ -4791,7 +4791,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80072E2C": {
       "compiler": "2.8.1",
@@ -4801,7 +4801,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8007343C": {
       "compiler": "2.8.1",
@@ -4811,7 +4811,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80073A5C": {
       "compiler": "2.8.1",
@@ -4821,7 +4821,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80073B00": {
       "compiler": "2.8.1",
@@ -4831,7 +4831,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80073BC4": {
       "compiler": "2.8.1",
@@ -4841,7 +4841,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80073C28": {
       "compiler": "2.8.1",
@@ -4851,7 +4851,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80074034": {
       "compiler": "2.8.1",
@@ -4861,7 +4861,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800744FC": {
       "compiler": "2.8.1",
@@ -4871,7 +4871,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80074C1C": {
       "compiler": "2.8.1",
@@ -4881,7 +4881,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80075690": {
       "compiler": "2.8.1",
@@ -4891,7 +4891,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80075AA0": {
       "compiler": "2.8.1",
@@ -4901,7 +4901,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80075FA8": {
       "compiler": "2.8.1",
@@ -4911,7 +4911,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x8007620C": {
       "compiler": "2.8.1",
@@ -4921,7 +4921,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800764E8": {
       "compiler": "2.8.1",
@@ -4931,7 +4931,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80076B28": {
       "compiler": "2.8.1",
@@ -4941,7 +4941,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80076EE0": {
       "compiler": "2.8.1",
@@ -4951,7 +4951,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800773AC": {
       "compiler": "2.8.1",
@@ -4961,7 +4961,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80077518": {
       "compiler": "2.8.1",
@@ -4971,7 +4971,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800777AC": {
       "compiler": "2.8.1",
@@ -4981,7 +4981,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80077C88": {
       "compiler": "2.8.1",
@@ -4991,7 +4991,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80077D78": {
       "compiler": "2.8.1",
@@ -5001,7 +5001,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80077F48": {
       "compiler": "2.8.1",
@@ -5011,7 +5011,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80078868": {
       "compiler": "2.8.1",
@@ -5021,7 +5021,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x800788C4": {
       "compiler": "2.8.1",
@@ -5031,7 +5031,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80078918": {
       "compiler": "2.8.1",
@@ -5041,7 +5041,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80079858": {
       "compiler": "2.8.1",
@@ -5051,7 +5051,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision_tail.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     },
     "0x80079A88": {
       "compiler": "2.8.1",
@@ -5061,7 +5061,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "one original file: collision.c (built as collision_tail.c, one of its 4 parts collision.c / collision_part2.c / collision_part3.c / collision_tail.c, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+      "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
     }
   },
   "mini3": {
