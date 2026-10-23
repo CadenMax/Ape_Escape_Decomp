@@ -1,0 +1,419 @@
+// stage_transition.c: the stage-level transitions (arrival, the stage start, stage clear and leaving the stage) and
+// the two HUD panels they show (the monkey panel and the lives panel), 0x80095000-0x800959A0,
+// Transition_ArrivalInit .. Hud_DrawLivesPanel in address order. One of the developers' original files, recovered
+// from the link layout: nop padding opens its text (1 word after step_platform.c's Mechanism_MonkeyOnBox_80094F3C),
+// its rodata starts on a 16-byte boundary with jtbl_800A6860 (Hud_DrawMonkeyPanel) and its data on a 16-byte boundary
+// with D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0, read only by
+// save.c, so an object ends there. Hud_DrawLivesPanel's jump table follows Hud_DrawMonkeyPanel's with only a 4-byte
+// .align between them, so the file runs at least to Hud_DrawLivesPanel; where it ends is not proven: the cut is at
+// 0x800959A0 or 0x80095A40, and Hud_ShowChipCounter_800959A0 and Hud_DrawChipCounter_80095A04, which use no data,
+// keep their own files. Inside, the leave-stage timer and state lie below the stage-start state and timer, so
+// Transition_StageStartInit .. Transition_LeaveStageUpdate are one object; the aligned starts 0x80095020 and
+// 0x80095110 have no data of their own to test, and nothing marks a boundary at either. func_80095668 at 0x80095668
+// stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name is ours, from the Transition_
+// prefix; no string names it.
+#include "ctx.h"
+#include "game.h"
+#include "player.h"
+#include "hud.h"
+
+extern Game D_800EC410_game;
+extern s16 D_800B38A4_stageStartState;
+extern u16 D_800B38A6_stageStartTimer;
+extern s32 Stage_IsTimed_80097758(void);
+extern void Cd_PlayXA_80011F6C(s32);
+extern Player D_800EC2A0_player;
+extern void Player_SetMode_8007B3D4(s32 arg0);
+extern void Sound_PlaySE_800878D0(s32);
+extern void Hud_ShowCookies_8005E45C(s32);
+extern s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance);
+extern void Countdown_SetDigit_80098410(s32);
+extern void StageClock_Start_8005DD48(void);
+extern s32 Room_EntryShowsHud_80097700(void);
+extern HudPanels D_800F4E70_hudPanels;
+extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
+extern s16 D_800B38A0_leaveStageTimer;
+extern s16 D_800B38A2_leaveStageState;
+extern void Player_WarpToEntrance_80032D58(s32 arg0, s32 arg1, s32 arg2);
+extern void Camera_StartLeaveStageShot_8004BC7C(void);
+extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
+extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
+extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
+extern void EventCam_StartSequence_8004D75C(void);
+extern void Camera_StartStageClearShot_8004BC10(void);
+extern s32 Sound_FadeOutBGM_800876E4(void);
+
+s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
+s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
+
+// ---- Arrival and the stage start -----------------------------------------
+
+int Transition_ArrivalInit_80095000(void)
+{
+    EventCam_StartSequence_8004D75C();
+    return 0;
+}
+
+// Empty; Game_UpdateExit_8005D8C0's exit-reason 0x18 update (Transition_ArrivalInit_80095000 is the init; the arrival event camera runs on its own).
+int Transition_ArrivalUpdate_80095020(void) {
+    return 0;
+}
+
+s32 Transition_StageStartInit_80095028(void) {
+    D_800B38A6_stageStartTimer = 0x5A;
+
+    if (Stage_IsTimed_80097758() == 0) {
+        D_800EC410_game.freezeFlags = 0;
+        D_800B38A4_stageStartState = 0;
+    } else if (D_800EC410_game.stageKind != 3) {
+        D_800EC410_game.freezeFlags = 0;
+        D_800B38A4_stageStartState = 2;
+    } else {
+        D_800B38A4_stageStartState = 1;
+    }
+
+    if ((D_800EC410_game.stage != 0x1F) && (D_800EC410_game.room != 0x4E) &&
+        (D_800EC410_game.room != 0x56) && (D_800EC410_game.stage != 0x21)) {
+        Cd_PlayXA_80011F6C((D_800EC410_game.frame % 5) + 4);
+    }
+
+    return 0;
+}
+
+s32 Transition_StageStartUpdate_80095110(void) {
+    s32 fly;
+    u16 flyT;
+    s16 timer;
+
+    switch (D_800B38A4_stageStartState) {
+    case 0:
+        flyT = D_800EC2A0_player.flyWarpTimer - 1;
+        D_800EC2A0_player.flyWarpTimer = flyT;
+
+        if ((s16) flyT <= 0) {
+            D_800B38A4_stageStartState = 3;
+        }
+        break;
+    case 2:
+        fly = D_800EC2A0_player.flyWarpTimer;
+        if (fly > 0) {
+            fly--;
+            if (fly == 0) {
+                Player_SetMode_8007B3D4(0);
+                Player_SetMode_8007B3D4(0xB);
+            }
+
+            D_800EC2A0_player.flyWarpTimer = fly;
+        }
+
+        // fallthrough
+    case 1:
+        timer = (s16) D_800B38A6_stageStartTimer;
+        if (timer == 0) {
+            Sound_PlaySE_800878D0(7);
+            Countdown_SetDigit_80098410(1);
+            D_800EC410_game.freezeFlags = 0;
+            D_800B38A4_stageStartState = 3;
+        } else if ((s16) (timer % 30) == 0) {
+            Sound_PlaySE_800878D0(6);
+            Countdown_SetDigit_80098410((s16) ((s16) D_800B38A6_stageStartTimer / 30) + 1);
+        }
+
+        D_800B38A6_stageStartTimer = D_800B38A6_stageStartTimer - 1;
+        break;
+    case 3:
+        StageClock_Start_8005DD48();
+        Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
+        Player_SetMode_8007B3D4(0);
+
+        if (Room_EntryShowsHud_80097700() != 0) {
+            Hud_ShowLivesPanel_800956E0(0, 0);
+            Hud_ShowMonkeyPanel_80095324(0);
+            Hud_ShowCookies_8005E45C(0);
+        }
+
+        D_800B38A4_stageStartState = 4;
+        break;
+    }
+
+    return 0;
+}
+
+// ---- The monkey panel ----------------------------------------------------
+
+s32 Hud_ShowMonkeyPanel_80095324(s32 hold) {
+    HudPanels *p;
+
+    p = &D_800F4E70_hudPanels;
+
+    if (hold == 0) {
+        p->monkeyTimer = 0x28;
+    } else {
+        p->monkeyTimer = 0;
+    }
+
+    p = &D_800F4E70_hudPanels;
+
+    if (hold != 0) {
+        p->monkeyPhase = 2;
+    } else {
+        p->monkeyPhase = 0;
+    }
+
+    D_800F4E70_hudPanels.flags |= 4;
+    return 0;
+}
+
+s32 Hud_DrawMonkeyPanel_8009537C(void) {
+    s16 slideY;
+    s16 t;
+    s32 w;
+
+    if (D_800EC410_game.stage == 0x1F) {
+        return 0;
+    }
+
+    slideY = 0;
+
+    switch (D_800F4E70_hudPanels.monkeyPhase) {
+    case 0:
+        t = 0x28;
+        D_800F4E70_hudPanels.monkeyPhase = 1;
+        D_800F4E70_hudPanels.monkeyTimer = t;
+        slideY = t;
+        break;
+    case 1:
+        t = D_800F4E70_hudPanels.monkeyTimer - 2;
+        D_800F4E70_hudPanels.monkeyTimer = t;
+
+        if (t < 0) {
+            D_800F4E70_hudPanels.monkeyPhase = 2;
+            D_800F4E70_hudPanels.monkeyTimer = 0x28;
+        } else {
+            slideY = t;
+        }
+        break;
+    case 2:
+        D_800F4E70_hudPanels.monkeyTimer -= 1;
+        if (D_800F4E70_hudPanels.monkeyTimer < 0) {
+            D_800F4E70_hudPanels.monkeyPhase = 3;
+            D_800F4E70_hudPanels.monkeyTimer = 0x28;
+        }
+        break;
+    case 3:
+        t = D_800F4E70_hudPanels.monkeyTimer - 2;
+        D_800F4E70_hudPanels.monkeyTimer = t;
+
+        if (t < 0) {
+            D_800F4E70_hudPanels.monkeyPhase = 4;
+            slideY = 0x28 - t;
+            w = slideY;
+        } else {
+            slideY = 0x28 - t;
+            w = slideY;
+        }
+
+        if (w < 0) slideY = 0;
+        break;
+    case 4:
+        D_800F4E70_hudPanels.flags &= ~4;
+        return 0;
+    }
+
+    if (D_800EC410_game.stageMonkeys > 0) {
+        Hud_DrawMonkeyIcons_8005F310(0x136, slideY + 0xD0);
+    }
+
+    return 0;
+}
+
+// ---- Stage clear and leaving the stage -----------------------------------
+
+int Transition_StageClearInit_8009551C(void)
+{
+    Camera_StartStageClearShot_8004BC10();
+    Sound_FadeOutBGM_800876E4();
+    return 0;
+}
+
+// Empty; Game_UpdateExit_8005D8C0's exit-reason 0x12 (stage clear) update, after Transition_StageClearInit_8009551C.
+int Transition_StageClearUpdate_80095544(void) {
+    return 0;
+}
+
+s32 Transition_LeaveStageInit_8009554C(void) {
+    D_800B38A0_leaveStageTimer = 0x50;
+    D_800B38A2_leaveStageState = 0;
+    D_800EC410_game.freezeFlags = 0;
+    Player_WarpToEntrance_80032D58(1, (s16)D_800EC410_game.room, 1);
+    Camera_StartLeaveStageShot_8004BC7C();
+    return 0;
+}
+
+s32 Transition_LeaveStageUpdate_800955A4(void) {
+    s16 timer;
+
+    Player_WarpToEntrance_80032D58(1, (s16)D_800EC410_game.room, 1);
+
+    switch (D_800B38A2_leaveStageState) {
+    case 0:
+        D_800B38A2_leaveStageState = 2;
+        D_800B38A0_leaveStageTimer = 0x50;
+        break;
+    case 2:
+        timer = D_800B38A0_leaveStageTimer - 1;
+        D_800B38A0_leaveStageTimer = timer;
+
+        if (timer < 0) {
+            D_800B38A2_leaveStageState = 4;
+        }
+        break;
+    case 4:
+        Game_Transition_8005D130(0x14, (u16) D_800EC410_game.room, (u16) D_800EC410_game.entrance);
+        break;
+    }
+
+    return 0;
+}
+
+// func_80095668 (0x80095668) stays its own file: a frozen legacy source, tools/legacy_asm.json.
+s32 Transition_LeaveStageEnd_800956A8(void) {
+    Game_Transition_8005D130(8, D_800EC410_game.room, D_800EC410_game.entrance);
+    return 0;
+}
+
+// ---- The lives panel -----------------------------------------------------
+
+s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash) {
+    HudPanels *p;
+
+    p = &D_800F4E70_hudPanels;
+
+    if (hold == 0) {
+        p->livesTimer = 0x28;
+    } else {
+        p->livesTimer = 0;
+    }
+
+    p = &D_800F4E70_hudPanels;
+
+    if (hold != 0) {
+        p->livesPhase = 2;
+    } else {
+        p->livesPhase = 0;
+    }
+
+    p = &D_800F4E70_hudPanels;
+
+    if (flash != 0) {
+        p->livesFlash = 0x34;
+    } else {
+        p->livesFlash = 0;
+    }
+
+    p = &D_800F4E70_hudPanels;
+
+    if (hold != 0) {
+        p->hintsOffsetY = -0x14;
+    } else {
+        p->hintsOffsetY = 0;
+    }
+
+    D_800F4E70_hudPanels.flags |= 8;
+    return 0;
+}
+
+s32 Hud_DrawLivesPanel_80095770(void) {
+    s16 slideY;
+    s16 t;
+    s32 w;
+    s32 t2;
+    s32 f;
+    s16 numberY;
+    s32 lim;
+    s32 base;
+    s16 n;
+    HudPanels *p;
+
+    slideY = 0;
+
+    switch (D_800F4E70_hudPanels.livesPhase) {
+    case 0:
+        t = 0x28;
+        D_800F4E70_hudPanels.livesPhase = 1;
+        D_800F4E70_hudPanels.livesTimer = t;
+        slideY = t;
+        break;
+    case 1:
+        t = D_800F4E70_hudPanels.livesTimer - 2;
+        D_800F4E70_hudPanels.livesTimer = t;
+
+        if (t < 0) {
+            D_800F4E70_hudPanels.livesPhase = 2;
+            D_800F4E70_hudPanels.livesTimer = 0x28;
+        } else {
+            slideY = t;
+        }
+        break;
+    case 2:
+        D_800F4E70_hudPanels.livesTimer -= 1;
+        if ((s16)D_800F4E70_hudPanels.livesTimer < 0) {
+            D_800F4E70_hudPanels.livesPhase = 3;
+            D_800F4E70_hudPanels.livesTimer = 0x28;
+        }
+        break;
+    case 3:
+        t2 = (u16)D_800F4E70_hudPanels.livesTimer - 2;
+        D_800F4E70_hudPanels.livesTimer = t2;
+
+        if ((s16)t2 < 0) {
+            D_800F4E70_hudPanels.livesPhase = 4;
+        }
+
+        w = 0x28 - t2;
+        slideY = w;
+
+        if ((s16)w < 0) {
+            slideY = 0;
+        }
+        break;
+    case 4:
+        D_800F4E70_hudPanels.flags &= ~8;
+        return 0;
+    }
+
+    Hud_DrawDigit_8005F7A0(0x34, slideY + 0xD8, -1);
+    f = 1;
+    numberY = slideY + 0xD8;
+    base = D_800EC410_game.lives;
+    lim = base - 1;
+
+    if (D_800F4E70_hudPanels.livesFlash != 0) {
+        D_800F4E70_hudPanels.livesFlash--;
+        lim = base - 2;
+
+        if (D_800F4E70_hudPanels.livesFlash < 9) {
+            numberY = slideY + 0xD7;
+            n = f;
+            numberY += (D_800F4E70_hudPanels.livesFlash & n) << n;
+            lim = base - 1;
+        } else if (D_800F4E70_hudPanels.livesFlash < 0x1A) {
+            f = D_800F4E70_hudPanels.livesFlash & 2;
+        }
+    }
+
+    if (f) {
+        Hud_DrawNumber_8005F8AC(0x4C, numberY, lim);
+    }
+
+    Hud_DrawLivesIcon_8005F62C(0x14, slideY + 0xD0);
+    p = &D_800F4E70_hudPanels;
+
+    if (slideY < 0x1C) {
+        p->hintsOffsetY = slideY - 0x1C;
+    } else {
+        p->hintsOffsetY = 0;
+    }
+
+    return 0;
+}

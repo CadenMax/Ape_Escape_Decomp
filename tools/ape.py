@@ -1954,6 +1954,9 @@ def cmd_gen_link(args):
     # sit back to back in the image, as a linker lays out one object's .text.
     cfunc_end = {n: e for kind, s, e, n in items if kind == "cfunc"}
     by_stem = {s.stem: s for s in src_files()}
+    frozen = {ROOT / f for f in json.loads((ROOT / "tools" / "legacy_asm.json").read_text())}
+    legacy_at = {addr_of(n): n for src in src_files() if src in frozen
+                 for n in unit_functions(src)}
     emitted = {}                         # src -> names, a file's parts together
     for p, names in units.items():
         src = by_stem.get(re.sub(r"\.v\d+$", "", p.name.replace(".mas.s", "")))
@@ -1971,7 +1974,12 @@ def cmd_gen_link(args):
                 sys.exit(f"gen-link: {src.relative_to(ROOT)}: {b} comes after {a} in the "
                          "file but before it in the image; order the definitions by address")
         for a, b in zip(want, want[1:]):
-            if cfunc_end[a] != addr_of(b):
+            # a frozen legacy unit (tools/legacy_asm.json) keeps its own file,
+            # so the original file it belongs to may run around it
+            gap = cfunc_end[a]
+            while gap in legacy_at:
+                gap = cfunc_end[legacy_at[gap]]
+            if gap != addr_of(b):
                 sys.exit(f"gen-link: {src.relative_to(ROOT)}: {a} ends at 0x{cfunc_end[a]:08X} "
                          f"but the next definition, {b}, starts at 0x{addr_of(b):08X}; a "
                          "multi-function file must cover one contiguous run of the image")

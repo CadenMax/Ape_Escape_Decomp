@@ -61,7 +61,7 @@ typedef struct RoomObj {
     s16 link;               // 0x30 first node in D_800EC410_game.links (RoomObj_RunLinks_8008B8D8), -1 = none
     s16 unk32;              // 0x32 per kind (RoomObj_ResetToBase zeroes it):
                             //   0: shake frames; while >0 it counts down and moves y +-32 alternately; set by the links ('M' node.unk4, 'S' node.unk6, 'T' 0)
-                            //   1: Collision_PushOut stores the touching mover's node (shape+0x28, Collision_PushOut_800734B0.c:155), Collision_GatherNearby sets -1; the block follows the player only while >= 0
+                            //   1: Collision_PushOut stores the touching mover's node (shape+0x28, Collision_PushOut_800734B0 in collision.c), Collision_GatherNearby sets -1; the block follows the player only while >= 0
                             //   2, 8/12/14: path step counter, +1 per frame, 0 at a node with unkC <= 0; 8/12/14 start at phase (RoomObjs_Init); the 'M'/'T' links stop kinds 2/8/12 (not 14) when it is 0
                             //   5: second orbit phase, wraps mod unk34 (RoomObjs_Init: phase / 5); applied (to y only) only for axis 0x100 (kind bits 8-11), else stepped but unused
                             //   13 (bns.09C000): ride node counter, compared with marker values by the ride mechanisms

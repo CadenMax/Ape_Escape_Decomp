@@ -23,7 +23,7 @@ typedef struct RoomGrid {
     s32 colourCount;            // 0x04 words in colours (room map header n)
     u32 *cells;             // 0x08 w * d cell words: bit 0 tested by Room_BuildHalfMap; bit 11 adds bits 12-14 to the triangle type and bits 16+ go to scratchpad +0x3F8 (Ground_GetHeight)
     u32 *colours;               // 0x0C colourCount colour words, lit into the scratchpad colour table by RoomGrid_Draw
-    u32 *colourIndices;                 // 0x10 w * d * 2 words after the cell words (Room_SetupModels_8003246C.c:55); colour indices: RoomGrid_Draw reads them two per cell into its per-quad ci word (rotating their bytes together with the UVs) and Gfx_EmitDepthCuedGT4 uses ci[0..3] as indices into the lit copy of colours (RoomGrid_Draw_80043AAC.c:243-461, Gfx_EmitDepthCuedGT4_80044F14.c:258-275)
+    u32 *colourIndices;                 // 0x10 w * d * 2 words after the cell words (Room_SetupModels_8003246C in room_enter.c); colour indices: RoomGrid_Draw reads them two per cell into its per-quad ci word (rotating their bytes together with the UVs) and Gfx_EmitDepthCuedGT4 uses ci[0..3] as indices into the lit copy of colours (RoomGrid_Draw_80043AAC and Gfx_EmitDepthCuedGT4_80044F14 in room_area.c)
     s16 *heights;           // 0x14 (w + 1) * (d + 1) corner heights, then w * d centre heights (Ground_GetHeight)
     u8 *halfMap;            // 0x18 (w / 2) * (d / 2) bytes, 0xFF where none of the 2x2 cells has bit 0 (Room_BuildHalfMap)
     RoomColour fogColour;   // 0x1C far (fog) colour: SetFarColor (func_80031650, Room_ApplyFog) and the GTE RFC/GFC/BFC (Model_EmitPrims)

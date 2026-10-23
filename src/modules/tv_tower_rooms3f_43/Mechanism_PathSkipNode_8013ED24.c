@@ -5,7 +5,7 @@ typedef struct Frame {
     s16 unk0;
     s16 unk2;
     s16 unk4;
-    s16 unk6;                           // with unk8/unkA: copied into RoomObj.sizeX/Y/Z here; RoomObjKind08_PathStep_80089E4C.c copies them to sizeX/Y/Z for kind 12 (:160-162) but reads them as rotations in degrees*100 for kind 8 (:119-121) and as scale numerators for the other kinds (:139-141), so the role depends on the kind
+    s16 unk6;                           // with unk8/unkA: copied into RoomObj.sizeX/Y/Z here; RoomObjKind08_PathStep_80089E4C (room_obj.c) copies them to sizeX/Y/Z for kind 12 but reads them as rotations in degrees*100 for kind 8 and as scale numerators for the other kinds, so the role depends on the kind
     s16 unk8;
     s16 unkA;
     s16 unkC;

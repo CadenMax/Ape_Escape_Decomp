@@ -274,7 +274,7 @@ typedef struct SpuRegs {
     s16 cdVolR;             // 0x1B2
     s16 extVolL;            // 0x1B4 external input volume (Snd_SetExtVolume_800A2B50)
     s16 extVolR;            // 0x1B6
-    u16 curVolL;            // 0x1B8 current main volume; the fade out starts from it (func_800A2970 in Snd_SetBankSEVolume_800A2720.c; func_80134064 in ski)
+    u16 curVolL;            // 0x1B8 current main volume; the fade out starts from it (func_800A2970 in snd.c; func_80134064 in ski)
     u16 curVolR;            // 0x1BA
 } SpuRegs;
 
