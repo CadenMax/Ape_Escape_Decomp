@@ -16,6 +16,7 @@
 #include "player.h"
 #include "game.h"
 #include "rccar.h"
+#include "libgpu.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -105,15 +106,7 @@ typedef struct {
     u32 xy1;
 } LineF2;
 
-typedef struct {
-    u32 tag;
-    u32 code;
-} Tpage;
-
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} Tag;
+// The tpage packet after the cross is libgpu.h's DR_TPAGE; both are linked with its addPrim.
 
 // CameraActor as Camera_InitFollow_800493F4 writes it, with the halfwords CameraActor leaves as padding
 // (0x50, 0x54, 0x58, 0x5C).
@@ -1083,7 +1076,7 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
     s32 t;
     AimPad *pad;
     LineF2 *l;
-    Tpage *tp;
+    DR_TPAGE *tp;
     PolyFT4 *p;
     u8 *pp;
     u32 *ot;
@@ -1175,16 +1168,14 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
                 ((LineF2 *)pp)->xy0 = sy | ((sx - 7) & 0xFFFF);
                 ((LineF2 *)pp)->xy1 = sy | ((sx + 7) & 0xFFFF);
                 ot = D_800EC410_game.db[idx].ot;
-                ((Tag *)pp)->addr = ((Tag *)ot)[2].addr;
-                ((Tag *)ot)[2].addr = (u32)pp;
+                addPrim(&ot[2], pp);
                 pp += sizeof(LineF2);
                 pp[3] = 1;
-                ((Tpage *)pp)->code = 0xE1000200;
-                ((Tag *)pp)->addr = ((Tag *)ot)[2].addr;
-                ((Tag *)ot)[2].addr = (u32)pp;
+                ((DR_TPAGE *)pp)->code[0] = 0xE1000200;
+                addPrim(&ot[2], pp);
             }
 
-            pp += sizeof(Tpage);
+            pp += sizeof(DR_TPAGE);
             D_800EC410_game.prim = pp;
         }
     }
@@ -1227,8 +1218,7 @@ end:
         p->uv1 = 0x1B006F;
         p->uv2 = 0x3040;
         p->uv3 = 0x306F;
-        ((Tag *)p)->addr = ((Tag *)&ot[1])->addr;
-        ((Tag *)&ot[1])->addr = (u32)p;
+        addPrim(&ot[1], p);
         p++;
         D_800EC410_game.prim = (u8 *)p;
     }

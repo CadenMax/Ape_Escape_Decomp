@@ -4,14 +4,9 @@
 // own (build/tu-map/main.tsv). The file name is ours, from Hud_DebugBar; no string names it.
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
 
-// A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer).
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 w, h;
-} TILE;
+// A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer): libgpu.h's TILE.
 
 extern Game D_800EC410_game;
 extern TILE *D_800EC414_gamePrim;

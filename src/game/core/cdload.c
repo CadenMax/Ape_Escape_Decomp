@@ -14,6 +14,7 @@
 #include "player.h"
 #include "camera.h"
 #include "gadget.h"
+#include "libgpu.h"                     // RECT (ClearImage)
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -57,14 +58,6 @@ typedef struct {
     s32 dest;                           // read destination
     u32 sectors;                        // sectors to read
 } CdReadRequest;
-
-// A VRAM rectangle (ClearImage).
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} VramRect;
 
 // A PS-X EXE's exec info (Sony's struct EXEC): read from the file header, passed to Exec.
 typedef struct {
@@ -174,7 +167,7 @@ extern void Sound_RestoreVolume_800865D4(void);
 extern void Game_ShutdownSystem_8005CEE0(void);
 extern void Game_InitSystem_8005CD70(void);
 extern s32 Sound_SetCDVolume_80086320(s32);
-extern void ClearImage(VramRect *, s32, s32, s32);
+extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void ResetGraph(s32);
 extern s32 VSync(s32);
@@ -558,7 +551,7 @@ s32 Load_Poll_800116C0(void) {
 }
 
 s32 Load_NowLoading_80011754(void) {
-    VramRect rect;
+    RECT rect;
     OtBuf *entry;
     s32 i;
 

@@ -17,6 +17,7 @@
 #include "player.h"
 #include "roomgrid.h"
 #include "tag24.h"
+#include "libgpu.h"
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
 // nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]
@@ -2280,40 +2281,7 @@ typedef struct {
     s16 idx[4];
 } ScreenTexScratch;
 
-// A POLY_FT3 packet.
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad2;
-} PolyFT3;
-
-// A POLY_FT4 packet.
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad2;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad3;
-} PolyFT4;
+// The POLY_FT3 and POLY_FT4 packets are libgpu.h's.
 
 // A LINE_F4 packet.
 typedef struct {
@@ -4714,16 +4682,16 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             s->otz = t;
             addp((u32 *)((u8 *)ot + (t << 2)), prim);
             gte_stsxy3_ft3(prim);
-            ((PolyFT3 *)prim)->len = 7;
-            ((PolyFT3 *)prim)->code = 0x25;
-            ((PolyFT3 *)prim)->tpage = tp;
-            ((PolyFT3 *)prim)->u0 = ((PolyFT3 *)prim)->x0 / 2 + 0x20;
-            ((PolyFT3 *)prim)->v0 = ((PolyFT3 *)prim)->y0;
-            ((PolyFT3 *)prim)->u1 = ((PolyFT3 *)prim)->x1 / 2 + 0x20;
-            ((PolyFT3 *)prim)->v1 = ((PolyFT3 *)prim)->y1;
-            ((PolyFT3 *)prim)->u2 = ((PolyFT3 *)prim)->x2 / 2 + 0x20;
-            ((PolyFT3 *)prim)->v2 = ((PolyFT3 *)prim)->y2;
-            prim += sizeof(PolyFT3);
+            setlen(prim, 7);
+            ((POLY_FT3 *)prim)->code = 0x25;
+            ((POLY_FT3 *)prim)->tpage = tp;
+            ((POLY_FT3 *)prim)->u0 = ((POLY_FT3 *)prim)->x0 / 2 + 0x20;
+            ((POLY_FT3 *)prim)->v0 = ((POLY_FT3 *)prim)->y0;
+            ((POLY_FT3 *)prim)->u1 = ((POLY_FT3 *)prim)->x1 / 2 + 0x20;
+            ((POLY_FT3 *)prim)->v1 = ((POLY_FT3 *)prim)->y1;
+            ((POLY_FT3 *)prim)->u2 = ((POLY_FT3 *)prim)->x2 / 2 + 0x20;
+            ((POLY_FT3 *)prim)->v2 = ((POLY_FT3 *)prim)->y2;
+            prim += sizeof(POLY_FT3);
             p += p[1] * 4;
             continue;
         case 0x28:
@@ -4770,19 +4738,19 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             s->otz = t;
             addp((u32 *)((u8 *)ot + (t << 2)), prim);
             gte_stsxy3_ft4(prim);
-            *(u32 *)&((PolyFT4 *)prim)->x3 = s->sxy[3];
-            ((PolyFT4 *)prim)->len = 9;
-            ((PolyFT4 *)prim)->code = 0x2D;
-            ((PolyFT4 *)prim)->tpage = tp;
-            ((PolyFT4 *)prim)->u0 = ((PolyFT4 *)prim)->x0 / 2 + 0x20;
-            ((PolyFT4 *)prim)->v0 = ((PolyFT4 *)prim)->y0;
-            ((PolyFT4 *)prim)->u1 = ((PolyFT4 *)prim)->x1 / 2 + 0x20;
-            ((PolyFT4 *)prim)->v1 = ((PolyFT4 *)prim)->y1;
-            ((PolyFT4 *)prim)->u2 = ((PolyFT4 *)prim)->x2 / 2 + 0x20;
-            ((PolyFT4 *)prim)->v2 = ((PolyFT4 *)prim)->y2;
-            ((PolyFT4 *)prim)->u3 = ((PolyFT4 *)prim)->x3 / 2 + 0x20;
-            ((PolyFT4 *)prim)->v3 = ((PolyFT4 *)prim)->y3;
-            prim += sizeof(PolyFT4);
+            *(u32 *)&((POLY_FT4 *)prim)->x3 = s->sxy[3];
+            setlen(prim, 9);
+            ((POLY_FT4 *)prim)->code = 0x2D;
+            ((POLY_FT4 *)prim)->tpage = tp;
+            ((POLY_FT4 *)prim)->u0 = ((POLY_FT4 *)prim)->x0 / 2 + 0x20;
+            ((POLY_FT4 *)prim)->v0 = ((POLY_FT4 *)prim)->y0;
+            ((POLY_FT4 *)prim)->u1 = ((POLY_FT4 *)prim)->x1 / 2 + 0x20;
+            ((POLY_FT4 *)prim)->v1 = ((POLY_FT4 *)prim)->y1;
+            ((POLY_FT4 *)prim)->u2 = ((POLY_FT4 *)prim)->x2 / 2 + 0x20;
+            ((POLY_FT4 *)prim)->v2 = ((POLY_FT4 *)prim)->y2;
+            ((POLY_FT4 *)prim)->u3 = ((POLY_FT4 *)prim)->x3 / 2 + 0x20;
+            ((POLY_FT4 *)prim)->v3 = ((POLY_FT4 *)prim)->y3;
+            prim += sizeof(POLY_FT4);
             p += p[1] * 4;
             continue;
         default:

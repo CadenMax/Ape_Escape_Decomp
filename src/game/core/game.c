@@ -11,6 +11,7 @@
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"
+#include "libgpu.h"
 #include "cd.h"
 #include "player.h"
 
@@ -61,7 +62,7 @@ extern s32 D_800E3958_cdLoadPhase;
 extern s32 D_800E3960_cdSeekSector;
 extern s16 D_800EC388_playerCookies;
 extern s16 D_800B02A2_clockHold;
-extern PsxRect D_800A59C0_transitionClearRect;
+extern RECT D_800A59C0_transitionClearRect;
 extern u16 D_800EC2FE_playerState;
 extern s16 D_800B02A0_clockRunning;
 extern FlipQueue D_800B9880_vsyncFlip;
@@ -106,7 +107,7 @@ extern void Stage_EnterRoom_80096794(s32);
 extern void Player_Init_8003274C(void);
 extern void Room_Enter_80031B80(s32, s32);
 extern void Player_SetMode_8007B3D4(s32);
-extern void ClearImage(PsxRect *, s32, s32, s32);
+extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Room_RestoreStateOnEnter_800973C0(s32);
 extern void Sound_StopAndUnload_800870A8(s32);
@@ -294,7 +295,7 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 //   arrival, 16 monkey caught (+0x816E++), 0x1C pause Retry, 0x20 / 0x22 attract demo ended / interrupted.
 // While the reason is 0x20 or 0x22 further requests are ignored.
 s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
-    PsxRect r;
+    RECT r;
     s32 v;
 
     r = D_800A59C0_transitionClearRect;

@@ -19,6 +19,7 @@
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "libgpu.h"
 #include "camera.h"
 #include "vehicle.h"
 #include "gadget.h"
@@ -406,7 +407,7 @@ extern void Player_HitFlash_8006C320(void);
 extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
 extern void Camera_Shake_80048A20(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void SetDrawMove(void *, PsxRect *, s32, s32);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(void *, s32);
 extern void ScaleMatrixL(MATRIX *, Vec3 *);
@@ -3912,7 +3913,7 @@ void Player_UpdateEyes_80067B50(void) {
 // Copies the 16x64 VRAM rect at x 0x3D0 + index * 16 to (0x3C0, 0) through the OT. Called by Player_UpdateEyes_80067B50 and Briefing_Screen.
 void Player_SetEyeTexture_80067C68(s32 index) {
     u8 *p = D_800EC410_game.prim;
-    PsxRect rect;
+    RECT rect;
     DrawBuf *buf;
     Tag *ot;
 

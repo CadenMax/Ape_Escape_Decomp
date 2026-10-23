@@ -10,11 +10,7 @@
 #include "camera.h"
 #include "game.h"
 
-#define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))
-#define getaddr(p) ((u32) ((P_TAG *) (p))->addr)
-#define addPrim(ot, p) (setaddr(p, getaddr(ot)), setaddr(ot, p))
-#define setlen(p, _len) (((P_TAG *) (p))->len = (u8) (_len))
-#define getTPage(tp, abr, x, y)                                                    ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) |                (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
+#include "libgpu.h"                     // setaddr / getaddr / addPrim / setlen / getTPage: Sony's P_TAG macros
 
 typedef struct {
     s16 x;
@@ -35,11 +31,6 @@ typedef struct {
     s16 pad262;
     s16 cameraEyeZ;                     // Game.cameraEye.vz (game + 0x8264)
 } GameHi;
-
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} P_TAG;
 
 extern Player D_800EC2A0_player;
 extern CamZoneBox D_800E6980_camZoneBox;

@@ -17,6 +17,7 @@
 #include "hud.h"
 #include "gadget.h"
 #include "tag24.h"
+#include "libgpu.h"
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style
@@ -137,20 +138,7 @@ typedef struct {
     u32 wh;
 } SprtWords;
 
-// A SPRT_8 / SPRT_16 primitive (no size words).
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-} Sprt8;
-
-// A draw-mode primitive.
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} DrMode;
+// The plain SPRT_8, SPRT_16 and SPRT primitives and the draw-tpage primitive (DR_TPAGE) are libgpu.h's.
 
 // A SPRT_8 / SPRT_16 primitive with the uv/clut as one word.
 typedef struct {
@@ -159,22 +147,6 @@ typedef struct {
     s16 x, y;
     u32 uvclut;
 } Sprt8UVClut;
-
-// A SPRT primitive with the tag as one word.
-typedef struct SprtTag {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} SprtTag;
-
-// A draw-tpage primitive.
-typedef struct DrTpage {
-    u32 tag;
-    u32 code;
-} DrTpage;
 
 extern s32 D_800BF030_cheatHistory;
 extern Pad D_800E53E0_pad;
@@ -245,7 +217,7 @@ extern void StageClock_Stop_8005DD58(void);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
-extern void LoadImage(PsxRect *rect, void *addr);
+extern void LoadImage(RECT *rect, void *addr);
 extern void Cd_Manage_800125B8(void);
 extern void SetPriority(u8 *, s32, s32);
 extern void Pad_Update_80013254(s32);
@@ -253,7 +225,7 @@ extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void Model_DrawWireframe_8001C938(u32 *, s32 *, GadgetModel *);
 extern void DrawSync(s32);
-extern void StoreImage(PsxRect *, void *);
+extern void StoreImage(RECT *, void *);
 extern void ClearOTagR(u32 *, s32);
 extern void DrawOTag(void *);
 extern void PutDrawEnv(void *);
@@ -529,7 +501,7 @@ void Pause_BlurReset_8007F890(void) {
 }
 
 void Pause_UploadBackground_8007F8A8(void) {
-    PsxRect rect;
+    RECT rect;
     s32 count;
     s32 y;
 
@@ -634,7 +606,7 @@ s32 Pause_Run_8007FAB0(void) {
     MATRIX m;
     MATRIX m2;
     u8 *bufs[2];
-    PsxRect rect;
+    RECT rect;
     VECTOR sc;
     SVECTOR v;
     MATRIX m3;
@@ -1682,8 +1654,8 @@ void Pause_DrawLabels_80081DE8(void) {
         p += 0x14;
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100021A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100021A;
     addpOtM(ot, p);
     p += 8;
     D_800EC410_game.prim = p;
@@ -1692,16 +1664,16 @@ void Pause_DrawLabels_80081DE8(void) {
 void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    Sprt8 *p = D_800EC410_game.prim;
+    SPRT_8 *p = D_800EC410_game.prim;
     u32 *ot = &D_800EC410_game.ot[0xFFF];
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
-            *(u32 *)&p->r = 0x606060;
-            p->len = 3;
+            *(u32 *)&p->r0 = 0x606060;
+            setlen(p, 3);
             p->code = 0x76;
-            p->x = x + i;
-            p->y = y + j;
+            p->x0 = x + i;
+            p->y0 = y + j;
             p->clut = 0x77AB;
 
             if (i == 0)
@@ -1710,7 +1682,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
                 u = 0x90;
             else
                 u = 0x88;
-            p->u = u;
+            p->u0 = u;
 
             if (j == 0)
                 v = 0xA0;
@@ -1718,16 +1690,16 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
                 v = 0xB0;
             else
                 v = 0xA8;
-            p->v = v;
+            p->v0 = v;
             addPrim24m(ot, p);
             p++;
         }
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100025A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
     addPrim24m(ot, p);
-    p = (Sprt8 *)((DrMode *)p + 1);
+    p = (SPRT_8 *)((DR_TPAGE *)p + 1);
     D_800EC414_gamePrim = p;
 }
 
@@ -1776,8 +1748,8 @@ u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
     ((Sprt8UVClut *)p)->uvclut = 0x7F2BC0F0;
     addPrim24(ot, p);
     p += 16;
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100021A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100021A;
     addPrim24(ot, p);
     p += 8;
     return D_800EC410_game.prim = p;
@@ -1825,18 +1797,18 @@ void SetUnreadGlobal_80082310(s32 value) {
 }
 
 void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
-    Sprt8 *p = D_800EC410_game.prim;
+    SPRT_16 *p = D_800EC410_game.prim;
     u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     u32 ch;
 
     while ((ch = *text) != 0) {
         if (ch >= 16) {
-            p->len = 3;
+            setlen(p, 3);
             p->code = 0x7D;
-            p->x = x;
-            p->y = y;
-            p->u = (ch & 15) << 4;
-            p->v = ch & 0xF0;
+            p->x0 = x;
+            p->y0 = y;
+            p->u0 = (ch & 15) << 4;
+            p->v0 = ch & 0xF0;
             p->clut = ((palette + 256) << 6) | 27;
             addPrim24(ot, p);
             p++;
@@ -1860,8 +1832,8 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
 void Pause_StatusScreen_8008242C(void) {
     Game *g;
     Game *g2;
-    SprtTag *sp;
-    DrTpage *dr;
+    SPRT *sp;
+    DR_TPAGE *dr;
     u32 *ot;
     s32 i;
     s32 v;
@@ -1871,7 +1843,7 @@ void Pause_StatusScreen_8008242C(void) {
     u8 *buf;
     u8 *b2;
 
-    sp = (SprtTag *)D_800EC410_game.prim;
+    sp = (SPRT *)D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
 
     for (i = 0; i < D_800EC410_game.stageMonkeys; i++) {
@@ -1918,9 +1890,9 @@ void Pause_StatusScreen_8008242C(void) {
     }
 
     ((u8 *)sp)[3] = 1;
-    ((DrTpage *)sp)->code = 0xE100020F;
+    ((DR_TPAGE *)sp)->code[0] = 0xE100020F;
     addpOtM(ot, sp);
-    sp = (SprtTag *)((u8 *)sp + 8);
+    sp = (SPRT *)((u8 *)sp + 8);
     D_800EC410_game.prim = (u8 *)sp;
     Pause_DrawWobbleModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;

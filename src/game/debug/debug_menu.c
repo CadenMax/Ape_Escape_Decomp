@@ -12,55 +12,16 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "libgpu.h"                     // POLY_G4 / POLY_FT4 / SPRT, setaddr / getaddr / addPrim / setlen
 
-#define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))
-#define getaddr(p) ((u32) ((P_TAG *) (p))->addr)
-#define addPrim(ot, p) (setaddr(p, getaddr(ot)), setaddr(ot, p))
 #define ADDP(K) addPrim(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[K], D_800EC410_game.prim)
-#define G4 ((PG4 *) D_800EC410_game.prim)
-#define FT4 ((PFT4 *) D_800EC410_game.prim)
-#define SP ((SPR *) D_800EC410_game.prim)
+#define G4 ((POLY_G4 *) D_800EC410_game.prim)
+#define FT4 ((POLY_FT4 *) D_800EC410_game.prim)
+#define SP ((SPRT *) D_800EC410_game.prim)
 
-// A POLY_G4 primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} PG4;
-
-// A POLY_FT4 primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PFT4;
-
-// A SPRT primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} SPR;
+// The primitives the menu builds at the game's primitive pointer (G4, FT4, SP above) are libgpu.h's
+// POLY_G4, POLY_FT4 and SPRT. An ordering-table entry (or a primitive's tag word): the next pointer's low
+// 24 bits and a length, written through libgpu.h's P_TAG macros (setaddr / getaddr / addPrim / setlen).
 
 // A developer-menu item row (0x24 bytes): {flags, name, value, callback, min, max, initValue, step, type}.
 typedef struct {
@@ -110,12 +71,6 @@ typedef struct {
     s32 shownValue;                     // the number a 0x2006 row prints; copied from items[0].initValue (on open) or items[cursor].initValue (d-pad repeat) of the window whose linkedWindow is this one
 } Win;
 
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} P_TAG;
-
 extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022_debugFocusWindow;
 extern u16 D_800BF024_debugRepeatTimer;
@@ -138,8 +93,8 @@ extern void DrawPrim(void *);
 extern void DrawOTag(void *);
 extern void PutDrawEnv(void *);
 extern void PutDispEnv(void *);
-extern void SetDrawArea(void *, PsxRect *);
-extern void SetDrawMove(void *, PsxRect *, s32, s32);
+extern void SetDrawArea(void *, RECT *);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void SetDrawTPage(void *, s32, s32, s32);
 extern void VSync(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -334,7 +289,7 @@ void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;
     Item *it;
-    PsxRect r;
+    RECT r;
     s32 i;
     s32 j;
     s32 k;
@@ -413,7 +368,7 @@ void DebugMenu_Run_8007D590(void) {
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
                 y = win->y + (cy == D_800EC410_game.db[1].draw.clip.y ? 0x100 : -0x100);
                 tp = 0x5C;
-                G4->len = 8;
+                setlen(G4, 8);
                 G4->code = 0x3B;
                 G4->x0 = win->x;
                 G4->y0 = y;
@@ -438,7 +393,7 @@ void DebugMenu_Run_8007D590(void) {
                 ADDP(0xFFC);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
                 {
-                    PsxRect rs[4] = {
+                    RECT rs[4] = {
                         { win->x, y, 7, win->h },
                         { win->x + win->w - 1, win->h + y, -7, ~win->h },
                         { win->x, y, win->w, 5 },
@@ -448,7 +403,7 @@ void DebugMenu_Run_8007D590(void) {
                     cl = 0x7F2C;
 
                     for (k = 0; k < 2; k++) {
-                        G4->len = 8;
+                        setlen(G4, 8);
                         G4->code = 0x3B;
                         G4->x0 = win->x + k * (win->w - 7);
                         G4->y0 = y + 5;
@@ -475,7 +430,7 @@ void DebugMenu_Run_8007D590(void) {
                     }
 
                     for (k = 3; k >= 0; k--) {
-                        FT4->len = 9;
+                        setlen(FT4, 9);
                         FT4->code = 0x2D;
                         FT4->x0 = rs[k].x;
                         FT4->y0 = rs[k].y;
@@ -583,7 +538,7 @@ void DebugMenu_Run_8007D590(void) {
                 SetDrawTPage(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFF7);
                 D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
-                SP->len = 4;
+                setlen(SP, 4);
                 SP->code = 0x65;
                 b = q - 0x6A;
                 SP->x0 = win->x + win->w / 2 + a;
@@ -802,7 +757,7 @@ void DebugMenu_Run_8007D590(void) {
                 Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10_itemModel2);
             }
 
-            G4->len = 8;
+            setlen(G4, 8);
             G4->code = 0x38;
             G4->x0 = win->cursorX + 0xA;
             G4->y0 = win->cursorY - 1;

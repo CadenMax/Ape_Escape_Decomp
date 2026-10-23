@@ -11,6 +11,8 @@
 #include "gadget.h"
 #include "player.h"
 #include "tag24.h"
+#include "libgpu.h"
+#undef addPrim                          // this file links with its own tag24.h addPrim below, not the SDK macro
 #include "roomgrid.h"
 
 // Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style
@@ -173,14 +175,6 @@ typedef struct {
     s32 z;
 } ProjVert;
 
-// A LINE_F2 packet.
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x0, y0;
-    s16 x1, y1;
-} LineF2;
-
 // A DR_TPAGE word followed by a POLY_G4 with its vertices as x/y halves (Effect_DrawGlowLine_8002022C).
 typedef struct {
     u32 tag;
@@ -284,7 +278,8 @@ static inline void addPrim(u32 *ot, void *p) {
     setaddr24m(p, t);
 }
 
-static inline void addPrimLine(u32 *ot, LineF2 *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
+// The debug lines are libgpu.h's LINE_F2.
+static inline void addPrimLine(u32 *ot, LINE_F2 *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
 static inline void addPrimGlow(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -615,18 +610,18 @@ void Gadget_SmoothAndProjectHeldPts_8001FBB8(void) {
 
 void Player_DebugDrawVectors_80020030(void) {
     SVECTOR v;
-    LineF2 *p;
+    LINE_F2 *p;
     u32 *ot;
 
     p = D_800EC410_game.prim;
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
 
-    p->len = 3;
+    setlen(p, 3);
     p->code = 0x40;
-    p->r = 0xFF;
-    p->g = 0;
-    p->b = 0;
+    p->r0 = 0xFF;
+    p->g0 = 0;
+    p->b0 = 0;
     v.vx = D_800EC2A0_player.posX;
     v.vy = D_800EC2A0_player.posY;
     v.vz = D_800EC2A0_player.posZ;
@@ -641,11 +636,11 @@ void Player_DebugDrawVectors_80020030(void) {
     addPrimLine(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     p++;
 
-    p->len = 3;
+    setlen(p, 3);
     p->code = 0x40;
-    p->r = 0xFF;
-    p->g = 0xFF;
-    p->b = 0;
+    p->r0 = 0xFF;
+    p->g0 = 0xFF;
+    p->b0 = 0;
     v.vx = D_800EC2A0_player.posX;
     v.vy = D_800EC2A0_player.posY;
     v.vz = D_800EC2A0_player.posZ;

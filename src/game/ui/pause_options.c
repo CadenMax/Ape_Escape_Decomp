@@ -9,6 +9,7 @@
 // (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "tag24.h"
+#include "libgpu.h"
 #include "game.h"
 #include "pad.h"
 
@@ -29,11 +30,7 @@ typedef struct {
     u32 uvclut;
 } Sprt16;
 
-// A draw-mode primitive.
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} Mode;
+// The draw-mode primitive is libgpu.h's DR_TPAGE.
 
 // The options page D_800BF050_pauseOptions: the cursor row and the two volumes it edits.
 typedef struct {
@@ -132,8 +129,8 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
     Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
     p = D_800EC410_game.prim;
-    ((Mode *)p)->len = 1;
-    ((Mode *)p)->mode = 0xE100023A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100023A;
     addPrim24(ot, p);
     p += 8;
     D_800EC410_game.prim = p;

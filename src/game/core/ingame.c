@@ -13,6 +13,7 @@
 #include "pad.h"
 #include "gadget.h"
 #include "player.h"
+#include "libgpu.h"
 
 // A developer-menu window as DebugMenu_AddWindow_8007D338 takes it.
 typedef struct {
@@ -26,31 +27,16 @@ typedef struct MenuItem {
     u8 unk0[0x24];
 } MenuItem;
 
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} PTag;
-
-// A POLY_F4 primitive.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 x1, y1;
-    s16 x2, y2;
-    s16 x3, y3;
-} PolyF4;
+// The swatch is libgpu.h's POLY_F4, linked through its P_TAG macros (setlen / setaddr / getaddr).
 
 // A DrawBuffer (include/game.h) from its ordering table: the entry at +0x3FFC that DebugMenu_DrawColorSwatch links into.
 typedef struct {
     u8 unk0[0x3FFC];
-    PTag ot;
+    u32 ot;                             // an ordering-table entry: the next pointer's low 24 bits and a length
     u8 unk4000[0x78];
 } DrawBufOt;
 
-extern PsxRect D_800A5820_resetClearRect;
+extern RECT D_800A5820_resetClearRect;
 extern u8 D_800E7980_viewMatrix[];
 extern s32 D_800EC084_fogScale, D_800EC41C_gameBufIdx;
 extern Game D_800EC410_game;
@@ -80,7 +66,7 @@ extern void *D_800B01CC_debugMenuColTestValue;
 extern u8 D_800F46DC_colTest[];
 
 extern s32 Gfx_InitBuffers_8005D00C(void);
-extern s32 ClearImage(PsxRect *, s32, s32, s32);
+extern s32 ClearImage(RECT *, s32, s32, s32);
 extern s32 DrawSync(s32);
 extern void Matrix_Identity_8004639C(void *);
 extern void Game_Transition_8005D130(s32, s32, s32);
@@ -158,7 +144,7 @@ extern void DebugMenu_SetCallback_8007D2FC(void *, void *);
 // ---- In-game loop --------------------------------------------------------
 
 s32 Gfx_ResetScreen_8005BF10(void) {
-    PsxRect rect = D_800A5820_resetClearRect;
+    RECT rect = D_800A5820_resetClearRect;
 
     Gfx_InitBuffers_8005D00C();
     ClearImage(&rect, 0, 0, 0);
@@ -571,13 +557,13 @@ void DebugMenu_SetupKakeru_8005CB3C(void) {
 }
 
 void DebugMenu_DrawColorSwatch_8005CBBC(void) {
-    PolyF4 *p;
+    POLY_F4 *p;
     DrawBufOt *b;
 
     p = D_800EC410_game.prim;
     b = (DrawBufOt *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     *(u32 *)&p->r0 = D_800F46D8_monColor;
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x28;
     p->x0 = 0xA0;
     p->y0 = 0x72;
@@ -587,8 +573,8 @@ void DebugMenu_DrawColorSwatch_8005CBBC(void) {
     p->y2 = 0x7C;
     p->x3 = 0xE0;
     p->y3 = 0x7C;
-    p->addr = b->ot.addr;
-    b->ot.addr = (u32)p;
+    setaddr(p, getaddr(&b->ot));
+    setaddr(&b->ot, p);
     D_800EC410_game.prim = p + 1;
 }
 

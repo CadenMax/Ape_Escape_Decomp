@@ -8,16 +8,10 @@
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"
+#include "libgpu.h"
 
-#define ADDPRIM(ot, p) \
-    ((OTag *)(p))->addr = ((OTag *)(ot))->addr; \
-    ((OTag *)(ot))->addr = (u32)(p)
-
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct OTag {
-    u32 addr : 24;
-    u32 len : 8;
-} OTag;
+// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
+// read and written as libgpu.h's P_TAG, and linked with its addPrim.
 
 // A primitive of the window frame as words (the border sprites, the line rows, the gradient quad).
 typedef struct {
@@ -243,7 +237,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
             p->w[2] = (y << 16) | ((x + k) & 0xFFFF);
             p->w[4] = 0x6001C;
             p->w[3] = (u + 0xC0) | 0x7EDDB000;
-            ADDPRIM(ot, p);
+            addPrim(ot, p);
             p = (FramePrim *)((u8 *)p + 0x18);
         }
 
@@ -259,7 +253,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
         p->w[2] = (y << 16) | ((x + 9) & 0xFFFF);
         p->w[3] = 0x503C28;
         p->w[4] = (y << 16) | ((x + 0xBB) & 0xFFFF);
-        ADDPRIM(ot, p);
+        addPrim(ot, p);
         p = (FramePrim *)((u8 *)p + 0x18);
         y += 0x12;
     }
@@ -274,7 +268,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
     p->w[6] = (x & 0xFFFF) | 0xBA0000;
     p->w[7] = 0x420C00;
     p->w[8] = ((x + 0xC4) & 0xFFFF) | 0xBA0000;
-    ADDPRIM(ot, p);
+    addPrim(ot, p);
     p = (FramePrim *)((u8 *)p + 0x28);
     D_800EC410_game.prim = p;
 }

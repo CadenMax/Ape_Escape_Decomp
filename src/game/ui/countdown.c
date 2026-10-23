@@ -5,6 +5,7 @@
 // is its own (build/tu-map/main.tsv). The file name is ours, from the Countdown_ prefix; no string names it.
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
 
 // The banner D_800E0880_countdown.
 typedef struct CountdownBanner {
@@ -19,11 +20,8 @@ typedef struct CountdownBanner {
     u16 tpage;                          // tpage word of the POLY_FT4
 } CountdownBanner;
 
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct OTag {
-    u32 addr : 24;
-    u32 len : 8;
-} OTag;
+// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
+// read and written as libgpu.h's P_TAG.
 
 // A POLY_FT4 as words.
 typedef struct Poly {
@@ -81,7 +79,7 @@ void Countdown_SetCoin_80098478(void) {
 void Countdown_Draw_800984C8(void) {
     CountdownBanner *f;
     Poly *p;
-    OTag *ot;
+    P_TAG *ot;
     s32 flag;
     s32 n;
     s32 sz;
@@ -117,7 +115,7 @@ void Countdown_Draw_800984C8(void) {
     n = 4;
     sz = D_800E0880_countdown.extraSize;
     p = D_800EC410_game.prim;
-    ot = (OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     do {
         f = &D_800E0880_countdown;

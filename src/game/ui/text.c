@@ -8,12 +8,10 @@
 // -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
 
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct OTag {
-    u32 addr : 24;
-    u32 len : 8;
-} OTag;
+// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
+// read and written as libgpu.h's P_TAG.
 
 // One glyph as drawn: a draw-mode word and a SPRT (code 0x65 / 0x67) in one packet.
 typedef struct GlyphSprt {
@@ -56,7 +54,7 @@ extern u8 D_800B3700_textWidths[];
 // Every caller passes a third argument (0, or 1 from the message window); the body never reads it.
 void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     GlyphSprt *p;
-    OTag *ot;
+    P_TAG *ot;
     Glyph *e;
     s16 x;
     u16 y;
@@ -64,7 +62,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     s32 c;
     s32 i;
     s32 n;
-    OTag *oo;
+    P_TAG *oo;
 
     if (ch == 0xD) {
         D_800DF8D0_textPos.x = D_800DF8D0_textPos.lineStartX;
@@ -81,7 +79,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     x = D_800DF8D0_textPos.x;
     p = D_800EC410_game.prim;
     y = D_800DF8D0_textPos.y;
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     // oo is dead: the copy inside an empty loop only adds weight to ot's
     // register priority; needed for the byte match
     do { oo = ot; } while (0);

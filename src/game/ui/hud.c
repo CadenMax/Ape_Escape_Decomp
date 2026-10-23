@@ -16,17 +16,13 @@
 #include "game.h"
 #include "gte_extra.h"
 #include "tag24.h"
+#include "libgpu.h"
 #include "player.h"
 #include "pad.h"
 #include "monkey.h"
 
-// A TILE primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    s16 w, h;
-} TilePrim;
+// The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
+// the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
 
 // The room header (Game.roomHeader) as Hud_Draw reads it: the two background colours and the fade-texture flag.
 typedef struct {
@@ -80,16 +76,6 @@ typedef struct {
     u16 fadeDepthEnd;                   // OT depth of the last fade layer
 } RoomHeaderFade;
 
-// A POLY_F4 primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x0, y0;
-    s16 x1, y1;
-    s16 x2, y2;
-    s16 x3, y3;
-} PolyF4;
-
 // A draw-mode word followed by a POLY_F4.
 typedef struct {
     u8 tag[3], len;
@@ -100,16 +86,6 @@ typedef struct {
     s16 x2, y2;
     s16 x3, y3;
 } ModePolyF4;
-
-// A SPRT primitive.
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-    u16 w, h;
-} Sprt;
 
 // A draw-mode word followed by a SPRT, with position and size as words.
 typedef struct {
@@ -181,21 +157,6 @@ typedef struct {
     u16 w, h;
 } SprtColor;
 
-// A SPRT_8 primitive (no size words).
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-} Sprt8;
-
-// A draw-mode primitive.
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} DrMode;
-
 // A draw-mode word followed by a SPRT, with position and size as words and uv, clut split.
 typedef struct {
     u8 tag[3], len;
@@ -216,9 +177,9 @@ extern s16 D_800EC388_playerCookies;
 extern CookiePos D_800B02C0_cookiePos[];
 extern s32 D_800EC310_playerStateFlags[];
 extern Player D_800EC2A0_player;
-extern PsxRect D_800A5AE0_fadeTexDstRect;
-extern PsxRect D_800B9990_fadeTexRects[];
-extern PsxRect D_800A5AE8_fadeTexMoveRect;
+extern RECT D_800A5AE0_fadeTexDstRect;
+extern RECT D_800B9990_fadeTexRects[];
+extern RECT D_800A5AE8_fadeTexMoveRect;
 extern void *D_800EC414_gamePrim;
 extern Pad D_800E53E0_pad;
 extern u8 D_800F4E72_hudChipPending;
@@ -250,10 +211,10 @@ extern void Hud_DrawChipCounter_80095A04(void);
 extern void BuzzAttack_DrawMinimap_8013D424(s32);
 extern u16 *Mem_Smalloc_8008C17C(s32 size);
 extern void Mem_Sfree_8008C144(u16 *ptr);
-extern void StoreImage(PsxRect *rect, u16 *buf);
-extern void LoadImage(PsxRect *rect, u16 *buf);
+extern void StoreImage(RECT *rect, u16 *buf);
+extern void LoadImage(RECT *rect, u16 *buf);
 extern void DrawSync(s32 arg0);
-extern void SetDrawMove(void *, PsxRect *, s32, s32);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern void memset(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
@@ -283,7 +244,7 @@ static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = (
 // header (c1C above, c18 below a split set by the view matrix).
 void Hud_Draw_8005E120(void) {
     RoomHeaderBg *env;
-    TilePrim *p;
+    TILE *p;
     s32 a;
     s32 r;
     s32 b;
@@ -302,25 +263,25 @@ void Hud_Draw_8005E120(void) {
     p = D_800EC410_game.prim;
     gte_ldirv(0x1000, 0, 0);
     gte_ldrgb(&env->c1C);
-    p->x = 0;
-    p->y = 0;
+    p->x0 = 0;
+    p->y0 = 0;
     gte_cc_b();
     p->w = 0x200;
     p->h = a;
-    gte_strgb(&p->r);
-    p->len = 3;
+    gte_strgb(&p->r0);
+    setlen(p, 3);
     p->code = 0x60;
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     gte_ldirv(0x1000, 0, 0);
     gte_ldrgb(&env->c18);
-    p->x = 0;
-    p->y = a;
+    p->x0 = 0;
+    p->y0 = a;
     gte_cc_b();
     p->h = 0x100 - a;
     p->w = 0x200;
-    gte_strgb(&p->r);
-    p->len = 3;
+    gte_strgb(&p->r0);
+    setlen(p, 3);
     p->code = 0x60;
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
@@ -524,8 +485,8 @@ void Player_AddCookies_8005E7C4(s32 n) {
 // ---- Room fade textures --------------------------------------------------
 
 // Room_Enter (header fadeTex +0x2A set): StoreImages the rect, LoadImages it unchanged to D_800A5AE0_fadeTexDstRect (0x240,0x100, slot 0) and 7 copies faded i/8 (i = 1..7) toward the header's colour (bytes 0x24-0x26) to slots 1-7 at x 0x240+ (pixels of value 0 stay unchanged), keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures uses them.
-void Room_BuildFadeTextures_8005E81C(PsxRect *rect, s32 idx, Color4 col) {
-    PsxRect dstRect;
+void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, Color4 col) {
+    RECT dstRect;
     u16 *src;
     u16 *dst;
     s32 i;
@@ -593,7 +554,7 @@ void Room_BuildFadeTextures_8005E81C(PsxRect *rect, s32 idx, Color4 col) {
 // (n = 0) when the header's fadeTex (+0x2A) is set.
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
     u8 *p = D_800EC410_game.prim;
-    PsxRect r = D_800A5AE8_fadeTexMoveRect;
+    RECT r = D_800A5AE8_fadeTexMoveRect;
     u32 a = ((RoomHeaderFade *)D_800EC410_game.roomHeader)->fadeDepthStart;
     u32 b = ((RoomHeaderFade *)D_800EC410_game.roomHeader)->fadeDepthEnd;
     s32 i;
@@ -636,7 +597,7 @@ void Pad_DebugGraph_8005ECCC(void) {
     s32 i;
     s32 j0, j1, j2;
     s32 x;
-    PolyF4 *p = D_800EC410_game.prim;
+    POLY_F4 *p = D_800EC410_game.prim;
     u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     s32 pos = D_800E53E0_pad.head;
 
@@ -645,11 +606,11 @@ void Pad_DebugGraph_8005ECCC(void) {
         j0 = (pos - i + 40) % 40;
         j1 = (j0 + 39) % 40;
         j2 = (j1 + 39) % 40;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x28;
-        p->r = 0;
-        p->g = 0;
-        p->b = 0xFF;
+        p->r0 = 0;
+        p->g0 = 0;
+        p->b0 = 0xFF;
         p->x0 = 0x154 - x;
         p->y0 = 0x78;
         p->x1 = 0x154 - x;
@@ -660,11 +621,11 @@ void Pad_DebugGraph_8005ECCC(void) {
         p->y3 = 0x78 - (D_800E53E0_pad.samples[j0].b[1] / 2 - D_800E53E0_pad.samples[j1].b[1] / 2);
         { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
         p++;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x28;
-        p->r = 0xFF;
-        p->g = 0;
-        p->b = 0;
+        p->r0 = 0xFF;
+        p->g0 = 0;
+        p->b0 = 0;
         p->x0 = 0x154 - x;
         p->y0 = 0x78;
         p->x1 = 0x154 - x;
@@ -681,13 +642,13 @@ void Pad_DebugGraph_8005ECCC(void) {
 }
 
 #define QUAD(X, Y, R) { \
-    p->len = 5; p->code = 0x28; p->r = R; p->g = 0; p->b = 0; \
+    setlen(p, 5); p->code = 0x28; p->r0 = R; p->g0 = 0; p->b0 = 0; \
     p->x0 = X; p->y0 = Y; p->x1 = X + 3; p->y1 = Y; \
     p->x2 = X; p->y2 = Y + 3; p->x3 = X + 3; p->y3 = Y + 3; \
     addpOtM(ot, p); p++; }
 
 void Pad_DebugSticks_8005EF58(void) {
-    PolyF4 *p;
+    POLY_F4 *p;
     u32 *ot;
     s8 *e;
     s32 x0, y0, x1, y1;
@@ -744,7 +705,7 @@ void Pad_DebugSticks_8005EF58(void) {
     ((ModePolyF4 *)p)->x3 = 0xE8;
     ((ModePolyF4 *)p)->y3 = 0x2A;
     addpOtM(ot, p);
-    p = (PolyF4 *)((ModePolyF4 *)p + 1);
+    p = (POLY_F4 *)((ModePolyF4 *)p + 1);
     ((ModePolyF4 *)p)->len = 6;
     ((ModePolyF4 *)p)->mode = 0xE1000200;
     ((ModePolyF4 *)p)->code = 0x2A;
@@ -760,7 +721,7 @@ void Pad_DebugSticks_8005EF58(void) {
     ((ModePolyF4 *)p)->x3 = 0x10C;
     ((ModePolyF4 *)p)->y3 = 0x2A;
     addpOtM(ot, p);
-    p = (PolyF4 *)((ModePolyF4 *)p + 1);
+    p = (POLY_F4 *)((ModePolyF4 *)p + 1);
     D_800EC414_gamePrim = p;
 }
 
@@ -773,7 +734,7 @@ void Pad_DebugSticks_8005EF58(void) {
 // 0x11 and 0x16..0x1E draw a single blinking icon instead unless clearStatus is 2. Nothing is drawn
 // with clearStatus 1, with no monkeys to catch, or in level 0x1E with clearStatus 2.
 void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
-    Sprt *p;
+    SPRT *p;
     u32 *ot;
     s32 step;
     u8 w;
@@ -796,19 +757,19 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     }
 
     if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
-        p->len = 4;
+        setlen(p, 4);
         p->code = 0x65;
-        p->x = x;
-        p->y = y;
+        p->x0 = x;
+        p->y0 = y;
         v = 0xA0;
 
         if (D_800EC410_game.frame % 10 >= 6) {
             v = 0x80;
         }
 
-        p->u = 0xE0;
+        p->u0 = 0xE0;
         p->clut = 0x37FF;
-        p->v = v;
+        p->v0 = v;
         p->w = 0x20;
         p->h = 0x20;
         addpOtM(ot, p);
@@ -821,36 +782,36 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
 
         for (i = 0; i < D_800EC410_game.monkeysToCatch; i++) {
             if (i < D_800EC410_game.monkeysCaught) {
-                p->len = 4;
+                setlen(p, 4);
                 p->code = 0x67;
-                p->x = x;
-                p->y = y;
+                p->x0 = x;
+                p->y0 = y;
                 w = 0x60;
 
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
 
-                p->v = w;
-                p->u = 0x80;
+                p->v0 = w;
+                p->u0 = 0x80;
                 p->clut = 0x3A3F;
                 p->w = 0x20;
                 p->h = 0x20;
                 addpOtM(ot, p);
                 p++;
             } else {
-                p->len = 4;
+                setlen(p, 4);
                 p->code = 0x67;
-                p->x = x;
-                p->y = y;
+                p->x0 = x;
+                p->y0 = y;
                 w = 0x60;
 
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
 
-                p->v = w;
-                p->u = 0xA0;
+                p->v0 = w;
+                p->u0 = 0xA0;
                 p->clut = 0x3A7F;
                 p->w = 0x20;
                 p->h = 0x20;
@@ -862,10 +823,10 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         }
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100020F;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100020F;
     addpOtM(ot, p);
-    p = (Sprt *)((DrMode *)p + 1);
+    p = (SPRT *)((DR_TPAGE *)p + 1);
     D_800EC414_gamePrim = p;
 }
 
@@ -1236,15 +1197,15 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
 void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    Sprt8 *p = D_800EC410_game.prim;
+    SPRT_8 *p = D_800EC410_game.prim;
     u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
-            p->len = 3;
+            setlen(p, 3);
             p->code = 0x77;
-            p->x = x + i;
-            p->y = y + j;
+            p->x0 = x + i;
+            p->y0 = y + j;
             p->clut = 0x77AB;
 
             if (i == 0)
@@ -1253,7 +1214,7 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
                 u = 0x90;
             else
                 u = 0x88;
-            p->u = u;
+            p->u0 = u;
 
             if (j == 0)
                 v = 0xA0;
@@ -1261,16 +1222,16 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
                 v = 0xB0;
             else
                 v = 0xA8;
-            p->v = v;
+            p->v0 = v;
             addPrim24m(ot, p);
             p++;
         }
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100025A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
     addPrim24m(ot, p);
-    p = (Sprt8 *)((DrMode *)p + 1);
+    p = (SPRT_8 *)((DR_TPAGE *)p + 1);
     D_800EC410_game.prim = p;
 }
 

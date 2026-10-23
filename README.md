@@ -41,7 +41,7 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 984 | 1,075 | 3,103 | 3 | 7 | 5 | **99.7%** | – |
-| struct fields | 46 | 306 | 1,859 | 0 | 0 | 78 | **96.5%** | 363 |
+| struct fields | 46 | 320 | 1,859 | 0 | 0 | 78 | **96.6%** | 363 |
 | globals | 208 | 1 | 2,178 | 0 | 2 | 37 | **98.3%** | – |
 <!-- verified:end -->
 

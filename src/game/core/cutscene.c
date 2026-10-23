@@ -8,6 +8,7 @@
 #include "game.h"
 #include "cd.h"
 #include "tag24.h"
+#include "libgpu.h"
 
 // A CD position (the libcd CdlLOC bytes).
 typedef struct {
@@ -39,11 +40,7 @@ typedef struct {
     u32 wh;
 } TilePrim;
 
-// A draw-mode primitive.
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} ModePrim;
+// The draw-mode primitive is libgpu.h's DR_TPAGE.
 
 extern CutsceneReq D_800F5B60_cutsceneReq;
 extern s32 D_800F5B6C_cutsceneRoomData49;
@@ -171,8 +168,8 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
     ((TilePrim *)p)->wh = (b << 16) | 0x180;
     addp(ot, p);
     p += 16;
-    ((ModePrim *)p)->len = 1;
-    ((ModePrim *)p)->mode = 0xE1000240;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE1000240;
     addp(ot, p);
     p += 8;
     D_800EC410_game.prim = p;

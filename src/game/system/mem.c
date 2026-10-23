@@ -7,36 +7,17 @@
 // build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
 
-// An ordering table entry.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} OtTag;
-
-// A packet's colour word, or its bytes.
-typedef union {
-    u32 val;
-    struct {
-        u8 r, g, b, cd;
-    } c;
-} LineColour;
-
-// A LINE_F2 packet.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-    LineColour col;
-    s16 x0, y0;
-    s16 x1, y1;
-} LineF2;
+// The debug view's lines are libgpu.h's LINE_F2, linked into the ordering table with its addPrim; the colour
+// word is written whole.
 
 extern u8 *D_800DF858_bumpPtr;
 extern s32 D_800BF750_smallocOwners[64];
 extern s32 D_800BF850_smallocStart;
 extern u8 D_800BF858_smallocPool[];
 extern Game D_800EC410_game;
-extern LineF2 *D_800EC414_gamePrim;
+extern LINE_F2 *D_800EC414_gamePrim;
 extern char D_800A6420_strSmallocError[];
 extern char D_800A6430_strSmallocSize[];
 
@@ -157,8 +138,8 @@ u8 *Mem_BumpAlloc_8008C298(s32 size) {
 
 void Mem_DebugDrawBlocks_8008C2F4(void) {
     CVECTOR col;
-    LineF2 *p;
-    OtTag *ot;
+    LINE_F2 *p;
+    P_TAG *ot;
     s32 i;
     s16 top;
     s16 bottom;
@@ -170,7 +151,7 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
     bottom = 0x1A;
     len = 3;
     code = 0x40;
-    ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
 
     for (; i < 0x40; i++) {
@@ -187,11 +168,10 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
         p->x0 = p->x1 = i + 0x118;
         p->y0 = top;
         p->y1 = bottom;
-        p->col.val = *(u32 *)&col;
-        p->len = len;
-        p->col.c.cd = code;
-        p->addr = ot->addr;
-        ot->addr = (u32)p;
+        *(u32 *)&p->r0 = *(u32 *)&col;
+        setlen(p, len);
+        p->code = code;
+        addPrim(ot, p);
         p++;
     }
 

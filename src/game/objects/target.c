@@ -5,30 +5,18 @@
 // no data of its own (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} PTag;
-
-// A flat triangle with the tag as a bitfield (the marker drawn over each target).
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 x1, y1;
-    s16 x2, y2;
-} PolyF3x;
+// The marker drawn over each target is libgpu.h's POLY_F3 (a flat triangle), linked with its P_TAG macros.
 
 // One draw buffer seen from its ordering table: ot[1]'s tag, then the rest of the buffer (0x4078 bytes).
 typedef struct {
-    PTag ot;
+    u32 ot;
     u8 pad4[0x4074];
 } OtTagEntry;
 
 extern Game D_800EC410_game;
-extern PolyF3x *D_800EC414_gamePrim;
+extern POLY_F3 *D_800EC414_gamePrim;
 extern SVECTOR *D_800F52B0_targets[32];
 extern u8 D_800E7980_viewMatrix[];
 
@@ -125,7 +113,7 @@ loop:
 
 void Target_DrawMarkers_8007CFB4(void) {
     DVECTOR scr[2];
-    PolyF3x *poly;
+    POLY_F3 *poly;
     OtTagEntry *entries;
     s32 i;
     s32 idx;
@@ -139,7 +127,7 @@ void Target_DrawMarkers_8007CFB4(void) {
     for (i = 0; i < 0x20; i++) {
         if (D_800F52B0_targets[i] != 0) {
             RotTransPers(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
-            poly->len = 4;
+            setlen(poly, 4);
             poly->code = 0x20;
             poly->r0 = 0xFF;
             poly->g0 = 0;
@@ -154,8 +142,8 @@ void Target_DrawMarkers_8007CFB4(void) {
             poly->y2 = y - 8;
             idx = D_800EC410_game.bufIdx;
             entries = (OtTagEntry *)&D_800EC410_game.db[0].ot[1];
-            poly->addr = entries[idx].ot.addr;
-            entries[D_800EC410_game.bufIdx].ot.addr = (u32)poly;
+            setaddr(poly, getaddr(&entries[idx].ot));
+            setaddr(&entries[D_800EC410_game.bufIdx].ot, poly);
             poly++;
         }
     }

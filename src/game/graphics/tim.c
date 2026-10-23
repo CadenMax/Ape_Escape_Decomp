@@ -6,11 +6,7 @@
 // (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
-
-// A VRAM rectangle (MoveImage, SetDrawMove).
-typedef struct {
-    s16 x, y, w, h;
-} VramRect;
+#include "libgpu.h"                     // RECT (MoveImage, SetDrawMove)
 
 // An ordering table entry.
 typedef struct {
@@ -58,8 +54,8 @@ extern void printf(char *, u32);
 extern void exit(s32);
 extern void Mem_Sfree_8008C144(void *);
 extern u8 *Mem_Smalloc_8008C17C();
-extern void MoveImage(VramRect *, u16, u16);
-extern void SetDrawMove(void *, VramRect *, s32, s32);
+extern void MoveImage(RECT *, u16, u16);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
 // Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode
@@ -250,7 +246,7 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
 // and its entry count in D_800B99B0_vramMoveList for Vram_AnimateTextures; room-file section type 32 via Room_Enter
 // (also the level select module). NULL clears the list.
 void Vram_MoveList_80069148(VramMoveEntry *p) {
-    VramRect rect;
+    RECT rect;
     s32 type;
     s32 one;
     s32 two;
@@ -287,7 +283,7 @@ void Vram_MoveList_80069148(VramMoveEntry *p) {
 // scrolls a rect by frame * speed / 4, type 1 copies every unkF frames, type 3 copies from the current draw buffer's
 // half (y + 0x100 for bufIdx 1). Callers: Game_InGame, the level select module (bns 027800) and Cutscene_PlayInGame (bns 000000).
 void Vram_AnimateTextures_80069258(void) {
-    VramRect r;
+    RECT r;
     VramMoveEntry *e;
     u8 *prim;
     OtTag *ot;

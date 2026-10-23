@@ -14,6 +14,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "libgpu.h"
 
 // The debug print state D_800DF898_debugText.
 typedef struct {
@@ -38,11 +39,8 @@ typedef struct CVec {
     u8 cd;
 } __attribute__((aligned(4))) CVec;
 
-// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length.
-typedef struct OTag {
-    u32 addr : 24;
-    u32 len : 8;
-} OTag;
+// An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
+// read and written as libgpu.h's P_TAG.
 
 // A POLY_FT4 primitive.
 typedef struct PolyFT4 {
@@ -110,12 +108,7 @@ typedef char *va_list;
 #define va_arg(ap, T) (((T *)(ap += 4))[-1])
 #define va_end(ap)
 
-// A draw-mode primitive.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-    u32 code;
-} Mode;
+// The draw-mode primitive is libgpu.h's DR_TPAGE.
 
 // D_800DF898_debugText as the quad, message and digit drawers read it: the origin and line offset as halfwords.
 typedef struct DebugTextQuadPen {
@@ -134,19 +127,7 @@ typedef struct {
     u8 v;
 } UV;
 
-// A POLY_G4 primitive.
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, pad1;
-    s16 x1, y1;
-    u8 r2, g2, b2, pad2;
-    s16 x2, y2;
-    u8 r3, g3, b3, pad3;
-    s16 x3, y3;
-} PolyG4;
+// The minigame-menu cursor bar is libgpu.h's POLY_G4.
 
 extern DebugTextState D_800DF898_debugText;
 extern Game D_800EC410_game;
@@ -159,7 +140,7 @@ extern s32 D_800DF860_debugLog[8];
 extern s16 D_800DF880_debugLogValues[8];
 extern u8 D_800DF890_debugLogAge[8];
 extern u8 D_800B3684_debugLogCount;
-extern PsxRect D_800A6544_minigameMenuClearRect;
+extern RECT D_800A6544_minigameMenuClearRect;
 extern s32 D_800B3694_debugSceneNames[];
 extern s32 D_800B36C0_debugDemoNames[];
 extern s32 D_800B36D8_debugSceneIdx;
@@ -175,7 +156,7 @@ extern s32 D_800B36F0_debugDemoRow;
 s32 DebugMinigameMenu_Update_8008D5EC(void);
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void ClearImage(PsxRect *, s32, s32, s32);
+extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
@@ -240,7 +221,7 @@ void DebugText_RestorePos_8008C4E8(void) {
 }
 
 void DebugText_PutChar_8008C514(s32 ch) {
-    OTag *ot;
+    P_TAG *ot;
     Sprt *s;
     PolyFT4 *p;
     u16 x;
@@ -250,7 +231,7 @@ void DebugText_PutChar_8008C514(s32 ch) {
     s32 h;
     s32 row;
 
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
     if (D_800DF8BC_debugTextColour < 4) {
         s = D_800EC410_game.prim;
@@ -325,8 +306,8 @@ void DebugText_PutChar_8008C514(s32 ch) {
 void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     s8 buf[32];
     va_list ap;
-    OTag *ot;
-    Mode *p;
+    P_TAG *ot;
+    DR_TPAGE *p;
     s32 i;
     s32 c;
     s32 n;
@@ -338,7 +319,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     s8 *s;
 
     width = 0;
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
     if ((s16)D_800EC410_game.debugText == 0) {
         return;
@@ -429,20 +410,19 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
     }
 
     p = D_800EC410_game.prim;
-    p->len = 1;
-    p->code = (D_800DF8C0_debugTextTpage & 0x9FF) | 0xE1000200;
-    p->addr = ot->addr;
-    ot->addr = (u32)p;
+    setlen(p, 1);
+    p->code[0] = (D_800DF8C0_debugTextTpage & 0x9FF) | 0xE1000200;
+    addPrim(ot, p);
     D_800EC410_game.prim = p + 1;
 }
 
 // Draws a (w, h) textured quad (uv 0,0x18-0x40,0x28) at the debug-print cursor. No callers.
 void DebugText_DrawQuad_8008CBB4(s32 w, s32 h) {
     PolyFT4 *p;
-    OTag *ot;
+    P_TAG *ot;
 
     p = D_800EC410_game.prim;
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     *(u32 *)&p->c = 0x808080;
     p->len = 9;
     p->c.cd = 0x2C;
@@ -489,17 +469,17 @@ void DebugText_SetPosThunk_8008CD40(s32 x, s32 y) {
 // Draws message msg as a row of 24x24 / 16x16 glyph sprites from D_800B357C_debugMessages[msg] (-1 terminated) at the debug-print position. No callers.
 void DebugText_DrawMessage_8008CD60(s16 msg) {
     Sprt *p;
-    OTag *ot;
+    P_TAG *ot;
     s32 x;
     s16 j;
     s16 ch;
     s32 w;
     s32 h;
-    Mode *m;
+    DR_TPAGE *m;
 
     x = 0;
     p = D_800EC410_game.prim;
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
     for (j = 0; D_800B357C_debugMessages[msg][j] >= 0; j++) {
         ch = D_800B357C_debugMessages[msg][j];
@@ -547,18 +527,17 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
         }
     }
 
-    m = (Mode *)p;
+    m = (DR_TPAGE *)p;
 
     if (msg < 7) {
-        m->len = 1;
-        m->code = 0xE1000298;
+        setlen(m, 1);
+        m->code[0] = 0xE1000298;
     } else {
-        m->len = 1;
-        m->code = 0xE100020D;
+        setlen(m, 1);
+        m->code[0] = 0xE100020D;
     }
 
-    m->addr = ot->addr;
-    ot->addr = (u32)m;
+    addPrim(ot, m);
     m++;
     D_800EC410_game.prim = (Sprt *)m;
 }
@@ -566,10 +545,10 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
 // Draws one 24x24 icon n (5 per row, clut 0x3FDC) at the debug-print position. No callers.
 void DebugText_DrawDigit_8008CFE4(s16 n) {
     Sprt *p;
-    OTag *ot;
+    P_TAG *ot;
 
     p = D_800EC410_game.prim;
-    ot = (OTag *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
+    ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
     *(u32 *)&p->c = 0x808080;
     p->len = 4;
     p->c.cd = 0x64;
@@ -583,10 +562,9 @@ void DebugText_DrawDigit_8008CFE4(s16 n) {
     p->addr = ot->addr;
     ot->addr = (u32)p;
     p = (Sprt *)((u8 *)p + 0x14);
-    ((Mode *)p)->len = 1;
-    ((Mode *)p)->code = 0xE100028D;
-    ((Mode *)p)->addr = ot->addr;
-    ot->addr = (u32)p;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100028D;
+    addPrim(ot, p);
     p = (Sprt *)((u8 *)p + 8);
     D_800EC410_game.prim = p;
 }
@@ -629,7 +607,7 @@ void DebugText_Log_8008D144(s32 text, s32 value) {
 // starts attract demo D_800B36DC_debugDemoIdx (room 0x63 + idx, mode 0x24), but those are
 // unreachable: the cursor wraps at 2 and only rows below 2 are returned.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {
-    PsxRect rect;
+    RECT rect;
     u8 unused[8];
     s32 r;
     s32 v;
@@ -727,32 +705,31 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
         DebugText_PrintfForced_8008CCDC(D_800A655C_strFmtS, D_800B36E0_debugMinigameRows[i]);
     }
 
-    ((PolyG4 *)D_800EC410_game.prim)->len = 8;
-    ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
-    ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
-    ((PolyG4 *)D_800EC410_game.prim)->x0 = 0x90;
-    ((PolyG4 *)D_800EC410_game.prim)->y0 = D_800B3690_debugMinigameCursor * 15 + 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->x1 = 0x108;
-    ((PolyG4 *)D_800EC410_game.prim)->y1 = D_800B3690_debugMinigameCursor * 15 + 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->x2 = 0x90;
-    ((PolyG4 *)D_800EC410_game.prim)->y2 = D_800B3690_debugMinigameCursor * 15 + 0x75;
-    ((PolyG4 *)D_800EC410_game.prim)->x3 = 0x108;
-    ((PolyG4 *)D_800EC410_game.prim)->y3 = D_800B3690_debugMinigameCursor * 15 + 0x75;
-    ((PolyG4 *)D_800EC410_game.prim)->r0 = 0xF5;
-    ((PolyG4 *)D_800EC410_game.prim)->g0 = 0xDC;
-    ((PolyG4 *)D_800EC410_game.prim)->b0 = 0xC8;
-    ((PolyG4 *)D_800EC410_game.prim)->r1 = 0xE6;
-    ((PolyG4 *)D_800EC410_game.prim)->g1 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b1 = 0x28;
-    ((PolyG4 *)D_800EC410_game.prim)->r2 = 0xC4;
-    ((PolyG4 *)D_800EC410_game.prim)->g2 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b2 = 0x3C;
-    ((PolyG4 *)D_800EC410_game.prim)->r3 = 0x5F;
-    ((PolyG4 *)D_800EC410_game.prim)->g3 = 0xA;
-    ((PolyG4 *)D_800EC410_game.prim)->b3 = 8;
-    ((PolyG4 *)D_800EC410_game.prim)->addr = ((OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot)->addr;
-    ((OTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot)->addr = (u32)D_800EC410_game.prim;
-    D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x24);
+    setlen(D_800EC410_game.prim, 8);
+    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
+    ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x90;
+    ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_800B3690_debugMinigameCursor * 15 + 0x6E;
+    ((POLY_G4 *)D_800EC410_game.prim)->x1 = 0x108;
+    ((POLY_G4 *)D_800EC410_game.prim)->y1 = D_800B3690_debugMinigameCursor * 15 + 0x6E;
+    ((POLY_G4 *)D_800EC410_game.prim)->x2 = 0x90;
+    ((POLY_G4 *)D_800EC410_game.prim)->y2 = D_800B3690_debugMinigameCursor * 15 + 0x75;
+    ((POLY_G4 *)D_800EC410_game.prim)->x3 = 0x108;
+    ((POLY_G4 *)D_800EC410_game.prim)->y3 = D_800B3690_debugMinigameCursor * 15 + 0x75;
+    ((POLY_G4 *)D_800EC410_game.prim)->r0 = 0xF5;
+    ((POLY_G4 *)D_800EC410_game.prim)->g0 = 0xDC;
+    ((POLY_G4 *)D_800EC410_game.prim)->b0 = 0xC8;
+    ((POLY_G4 *)D_800EC410_game.prim)->r1 = 0xE6;
+    ((POLY_G4 *)D_800EC410_game.prim)->g1 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b1 = 0x28;
+    ((POLY_G4 *)D_800EC410_game.prim)->r2 = 0xC4;
+    ((POLY_G4 *)D_800EC410_game.prim)->g2 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b2 = 0x3C;
+    ((POLY_G4 *)D_800EC410_game.prim)->r3 = 0x5F;
+    ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
+    ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
+    addPrim(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
+    D_800EC410_game.prim = (POLY_G4 *)((u8 *)D_800EC410_game.prim + 0x24);
     b0 = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);

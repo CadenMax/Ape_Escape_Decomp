@@ -8,7 +8,10 @@
 // D_800F4410_gameHi (= +0x8000) and D_800EC414_gamePrim (= .prim) are separate alias symbols
 // the original code also uses. Evidence: docs/game-block.md.
 
-// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts.
+// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts. src/game's own rects use libgpu.h's RECT; these stay under
+// their Psx names because game.h is also included by BNS modules that define a 4-byte P_TAG of their own (so it
+// cannot include libgpu.h yet) and because the ledger (experiments/runtime/verified.tsv) vouches for PsxDrawEnv /
+// PsxDispEnv fields by these names.
 typedef struct PsxRect {
     s16 x, y, w, h;
 } PsxRect;
