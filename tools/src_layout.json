@@ -233,7 +233,9 @@
   },
   "files": {
     "main": {
-      "anim.c": "graphics"
+      "anim.c": "graphics",
+      "hud_debug.c": "ui",
+      "ingame.c": "core"
     }
   },
   "bns_dirs": {

@@ -383,10 +383,11 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "docs/history/matching-notes.md: next easy batch main:func_8008ED50; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match direct standard abs expressions and the nested bounds comparisons."
+      "evidence": "one original file: door.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: next easy batch main:func_8008ED50; Native 2.8.1/GNU and original PsyQ 4.4/ASPSX 2.79 match direct standard abs expressions and the nested bounds comparisons.)"
     },
     "0x800909FC": {
       "compiler": "2.8.1",
@@ -401,10 +402,11 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "docs/history/matching-notes.md: next easy batch main:func_8008F548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 212 target bytes with local entry pointers."
+      "evidence": "one original file: door.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/matching-notes.md: next easy batch main:func_8008F548; Native GCC 2.8.1 and original PsyQ 4.4 reproduce all 212 target bytes with local entry pointers.)"
     },
     "0x80057C14": {
       "compiler": "2.8.1",
@@ -466,10 +468,11 @@
       "compiler": "2.8.1",
       "flags": [
         "-O2",
-        "-G0"
+        "-G0",
+        "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "Native GCC 2.8.1 with MASPSX 2.79 reproduces all 128 target bytes. GNU as emits 124 bytes with different delay-slot scheduling. Verified by complete-image relink and unchanged report-diff; no instruction rewriting or boundary changes."
+      "evidence": "one original file: ingame.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 maspsx (Native GCC 2.8.1 with MASPSX 2.79 reproduces all 128 target bytes. GNU as emits 124 bytes with different delay-slot scheduling. Verified by complete-image relink and unchanged report-diff; no instruction rewriting or boundary changes.)"
     },
     "0x8004B8A0": {
       "compiler": "2.8.1",
@@ -567,8 +570,8 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the thread-entry address's lui half stays in $s2 across the five-iteration loop). Under the default -O2 -G0 the same source rematerializes it inside the loop: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md."
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the thread-entry address's lui half stays in $s2 across the five-iteration loop). Under the default -O2 -G0 the same source rematerializes it inside the loop: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold. Fixed-source native comparison, 2026-09-22; see docs/build.md.)"
     },
     "0x8008EC38": {
       "compiler": "2.8.1",
@@ -1078,8 +1081,8 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-23."
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-23.)"
     },
     "0x8005BF90": {
       "compiler": "2.8.1",
@@ -1088,8 +1091,8 @@
         "-G0",
         "-mhard-float"
       ],
-      "assembler": "gas",
-      "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-23."
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-23.)"
     },
     "0x800A2C4C": {
       "compiler": "2.8.1",
@@ -5062,6 +5065,1046 @@
       ],
       "assembler": "gas",
       "evidence": "one original file: collision.c (it builds in 3 parts, one per setting, because no single setting of this build reproduces the whole file), proved by the byte-identical build"
+    },
+    "0x8008DE48": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: text.c, proved by the byte-identical build"
+    },
+    "0x8008DE90": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: text.c, proved by the byte-identical build"
+    },
+    "0x8008DEA8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: text.c, proved by the byte-identical build"
+    },
+    "0x8008DEFC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: text.c, proved by the byte-identical build"
+    },
+    "0x8008DF48": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: text.c, proved by the byte-identical build"
+    },
+    "0x8008DFC0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008DFCC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008E000": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008E01C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008E02C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008E060": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x8008E0DC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_window.c, proved by the byte-identical build"
+    },
+    "0x80071600": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x80071614": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x8007165C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x8007169C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x800716F4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x8007174C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x80071814": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: message_obj.c, proved by the byte-identical build"
+    },
+    "0x8008E6A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008E9EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008EBC4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008EDDC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F040": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F19C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F3E8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F61C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F800": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008F9B4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8008FBB0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: door.c, proved by the byte-identical build"
+    },
+    "0x8007D150": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D170": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D178": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D1E8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D240": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D29C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D2F0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D2FC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D304": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D30C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8007D338": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: debug_menu.c, proved by the byte-identical build"
+    },
+    "0x8005E120": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E45C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E4D8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E624": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E720": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E7C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005E81C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005ECCC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005EF58": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005F62C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005F6BC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005F7A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005F8AC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005FCC4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005FDA0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8005FFF4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x80060244": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x80060354": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x80060468": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: hud.c, proved by the byte-identical build"
+    },
+    "0x8007F460": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F5C0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F5CC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F634": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F644": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F890": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F8A8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007F954": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8007FA30": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x800811D8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081214": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081A10": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081A7C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081C30": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081DE8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80081FAC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x800820C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x800821B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80082268": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x800822C4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80082310": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8008231C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x800829C0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x80082ACC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "one original file: pause.c, proved by the byte-identical build"
+    },
+    "0x8005C9AC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005C9D4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CA34": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CA54": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CAA4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CB3C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CBBC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8005CCFC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: ingame.c, proved by the byte-identical build"
+    },
+    "0x8008C470": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008C4A0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008C4BC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008C4E8": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008C514": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008CBB4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008CCDC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008CD40": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008CD60": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008CFE4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008D144": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
+    },
+    "0x8008D5EC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "assembler": "maspsx",
+      "evidence": "one original file: debug_text.c, proved by the byte-identical build"
     }
   },
   "mini3": {

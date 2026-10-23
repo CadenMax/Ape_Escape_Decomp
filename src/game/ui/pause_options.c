@@ -1,0 +1,333 @@
+// pause_options.c: the pause menu's OPTIONS page (vibration, stereo / mono, the music and SFX volumes,
+// default settings) and its helpers, 0x80082E10-0x80083538, Pause_OptionsInit .. Pause_DrawVolumeBar in
+// address order. One of the developers' original files, recovered from the link layout: nop padding closes
+// the text on both sides (2 words after Pause_HubStatusScreen, 2 before Items_SpawnRoom at 0x80083540); its
+// rodata (the jump table jtbl_800A6220) ends in 12 bytes of padding before 0x800A6240, and its data
+// (D_800B2900_optionsIconUVs ..) and bss (D_800BF050_pauseOptions) are its own (build/tu-map/main.tsv). The
+// file name is ours, from the Pause_Options functions; no string names it. It builds in two parts: Str_Nth
+// only reproduces under GCC 2.7.2 -G8 with MASPSX, the rest under the 2.8.1 default
+// (tools/compiler_assignments.json).
+#include "ctx.h"
+#include "tag24.h"
+#include "game.h"
+#include "pad.h"
+
+// A SPRT primitive.
+typedef struct {
+    u8 tag[3], len;
+    u8 r, g, b, code;
+    s16 x, y;
+    u32 uvclut;
+    s16 w, h;
+} Sprt;
+
+// A SPRT_16 primitive (code 0x7D: a 16 x 16 sprite, no size words).
+typedef struct {
+    u8 tag[3], len;
+    u8 r, g, b, code;
+    s16 x, y;
+    u32 uvclut;
+} Sprt16;
+
+// A draw-mode primitive.
+typedef struct {
+    u8 tag[3], len;
+    u32 mode;
+} Mode;
+
+// The options page D_800BF050_pauseOptions: the cursor row and the two volumes it edits.
+typedef struct {
+    s32 sel;
+    s32 seVol;                          // SFX volume (SoundState.seVol), 0..0x7F
+    s32 bgmVol;                         // music volume (SoundState.bgmVol), 0..0x7F
+} OptionsMenu;
+
+// A POLY_G4 primitive.
+typedef struct {
+    u8 tag[3], len;
+    u32 rgb0;
+    s16 x0, y0;
+    u32 rgb1;
+    s16 x1, y1;
+    u32 rgb2;
+    s16 x2, y2;
+    u32 rgb3;
+    s16 x3, y3;
+} PolyG4;
+
+extern Game D_800EC410_game;
+extern OptionsMenu D_800BF050_pauseOptions;
+extern Pad D_800E53E0_pad;
+extern u32 D_800B2918_optionsCursorUV;
+extern u32 D_800B2900_optionsIconUVs[];
+extern u8 D_800B2924_optionsStrings[];
+extern u8 *D_800EC414_gamePrim;
+extern u32 D_800B291C_volumeBarUVs[];
+
+unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
+void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
+extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
+extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
+extern void Pause_DrawCursor_800821B0(s32, s32, s32);
+extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_Print_8008DEA8(u8 *);
+extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_SetStereo_80087D3C(s32);
+extern s32 Sound_SetVolume_800863BC(s32, s32);
+extern void Sound_ResetVolume_80086500(s32);
+extern void Sound_GetVolume_8008658C(void *);
+extern void Pause_DrawLabels_80081DE8(void);
+
+static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
+
+void Pause_OptionsInit_80082E10(void) {
+    D_800BF050_pauseOptions.sel = 0;
+    Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.seVol);
+}
+
+// Pause OPTIONS page (Vibration, Sound Stereo/Mono, Music, SFX, Default
+// Settings). Returns -1 when the player backs out.
+s32 Pause_OptionsScreen_80082E3C(void) {
+    s32 sel = D_800BF050_pauseOptions.sel;
+    u32 *ot = D_800EC410_game.ot;
+    u8 *p;
+    u32 t;
+    s32 i;
+    u32 btn;
+    s32 v;
+    u8 *tbl;
+    s32 t2;
+
+    Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
+    p = D_800EC410_game.prim;
+    ((Sprt *)p)->len = 4;
+    ((Sprt *)p)->code = 0x65;
+    t = (D_800EC410_game.frame >> 2) % 3;
+
+    if (sel < 5) {
+        ((Sprt *)p)->x = 0x1C;
+        ((Sprt *)p)->y = sel * 26 - (t - 0x1C);
+    } else {
+        ((Sprt *)p)->x = 0xDC;
+        ((Sprt *)p)->y = 0x9E - t;
+    }
+
+    ((Sprt *)p)->uvclut = D_800B2918_optionsCursorUV;
+    ((Sprt *)p)->w = 0x20;
+    ((Sprt *)p)->h = 0x20;
+    addPrim24(ot, p);
+    p += 0x14;
+
+    for (i = 0; i < 5; i++) {
+        ((Sprt16 *)p)->len = 3;
+        ((Sprt16 *)p)->code = 0x7D;
+        ((Sprt16 *)p)->x = 0x34;
+        ((Sprt16 *)p)->y = 0x34 + i * 26;
+        ((Sprt16 *)p)->uvclut = D_800B2900_optionsIconUVs[i];
+        addPrim24(ot, p);
+        p += 0x10;
+    }
+
+    D_800EC410_game.prim = p;
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
+    Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
+    p = D_800EC410_game.prim;
+    ((Mode *)p)->len = 1;
+    ((Mode *)p)->mode = 0xE100023A;
+    addPrim24(ot, p);
+    p += 8;
+    D_800EC410_game.prim = p;
+
+    for (i = 0; i < 5; i++) {
+        Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924_optionsStrings, i), 0x54, 0x34 + i * 26, 2);
+    }
+
+    tbl = D_800B2924_optionsStrings;
+    Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 5), 0xB8, 0x34, 1);
+    Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 6), 0xF4, 0x34, 1);
+    Pause_DrawCursor_800821B0(D_800EC410_game.vibration ? 0xC8 : 0x104, 0x34, 0x40);
+    Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 7), 0xB4, 0x4E, 1);
+    Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 8), 0x104, 0x4E, 1);
+    Pause_DrawCursor_800821B0(D_800EC410_game.stereo ? 0xD4 : 0x124, 0x4E, 0x58);
+    Font_DrawString_8008231C(Str_Nth_800833CC(tbl, 9), 0x104, 0xB6, 0);
+    Text_SetPos_8008DE90(0xE4, 0xB6);
+    Text_Print_8008DEA8(Str_Nth_800833CC(tbl, 0xB));
+    btn = D_800E53E0_pad.held & D_800E53E0_pad.changed;
+
+    switch (sel) {
+    case 0:
+        if (btn & 0xA0F0) {
+            D_800EC410_game.vibration ^= 1;
+            Sound_PlaySE_800878D0(3);
+        }
+        break;
+    case 1:
+        if (btn & 0xA0F0) {
+            D_800EC410_game.stereo ^= 1;
+            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
+            Sound_PlaySE_800878D0(3);
+        }
+        break;
+    case 2:
+        v = D_800BF050_pauseOptions.bgmVol;
+
+        if (btn & 0x2000) {
+            v += 8;
+        }
+
+        if (btn & 0x8000) {
+            v -= 8;
+        }
+
+        if (btn & 0xA000) {
+            Sound_PlaySE_800878D0(0x10);
+        }
+
+        if (v >= 0) {
+            if (v < 0x80) {
+                t2 = v;
+            } else {
+                t2 = 0x7F;
+            }
+        } else {
+            t2 = 0;
+        }
+
+        v = t2;
+        D_800BF050_pauseOptions.bgmVol = v;
+        Sound_SetVolume_800863BC(D_800BF050_pauseOptions.seVol, v);
+        break;
+    case 3:
+        v = D_800BF050_pauseOptions.seVol;
+
+        if (btn & 0x2000) {
+            v += 8;
+        }
+
+        if (btn & 0x8000) {
+            v -= 8;
+        }
+
+        if (btn & 0xA000) {
+            Sound_PlaySE_800878D0(0x10);
+        }
+
+        if (v >= 0) {
+            if (v < 0x80) {
+                t2 = v;
+            } else {
+                t2 = 0x7F;
+            }
+        } else {
+            t2 = 0;
+        }
+
+        v = t2;
+        D_800BF050_pauseOptions.seVol = v;
+        Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.bgmVol);
+        break;
+    case 4:
+        if (btn & 0xF0) {
+            Sound_ResetVolume_80086500(1);
+            Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.seVol);
+            D_800EC410_game.vibration = 1;
+            D_800EC410_game.stereo = 1;
+            Sound_SetStereo_80087D3C(1);
+            Sound_PlaySE_800878D0(3);
+        }
+        break;
+    }
+
+    if (btn & 0x1000) {
+        sel--;
+        Sound_PlaySE_800878D0(0);
+    }
+
+    if (btn & 0x4000) {
+        Sound_PlaySE_800878D0(0);
+        sel++;
+    }
+
+    sel = (sel + 5) % 5;
+
+    if (btn & 0x800) {
+        Sound_PlaySE_800878D0(1);
+        return -1;
+    }
+
+    D_800BF050_pauseOptions.sel = sel;
+    Pause_DrawLabels_80081DE8();
+    return 0;
+}
+
+// Str_Nth_800833CC - verified byte-identical
+unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
+    int count = 0;
+
+    if (n <= 0) {
+        return s;
+    }
+
+    do {
+        if (*s == 0) {
+            count++;
+        }
+
+        s++;
+    } while (count < n);
+
+    return s;
+}
+
+void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
+    u8 *p = D_800EC410_game.prim;
+    u32 *ot = D_800EC410_game.ot;
+    s32 i;
+    s32 ty;
+    s32 t;
+    s32 c0;
+    u32 *uv = D_800B291C_volumeBarUVs;
+
+    ((Sprt16 *)p)->len = 3;
+    ((Sprt16 *)p)->code = 0x7D;
+    ((Sprt16 *)p)->uvclut = uv[0];
+    ((Sprt16 *)p)->x = x - 8;
+    ((Sprt16 *)p)->y = y;
+    addp5(ot, p);
+    p += 16;
+    ((Sprt16 *)p)->len = 3;
+    ((Sprt16 *)p)->code = 0x7D;
+    ((Sprt16 *)p)->uvclut = uv[1];
+
+    ((Sprt16 *)p)->x = x + 0x86;
+    ((Sprt16 *)p)->y = y;
+    addp5(ot, p);
+    p += 16;
+    x += 6;
+
+    for (i = 0; i < n; i += 8) {
+        t = y + 16;
+        c0 = 0xFFFF - (i << 9);
+        ty = (i >> 3) - 15;
+        ty = y - ty;
+        ((PolyG4 *)p)->rgb1 = 0xFFFF - ((i + 7) << 9);
+        ((PolyG4 *)p)->rgb3 = 0xFFFF - ((i + 7) << 9);
+        ((PolyG4 *)p)->x0 = x;
+        ((PolyG4 *)p)->y0 = ty;
+        ((PolyG4 *)p)->x2 = x;
+        ((PolyG4 *)p)->y2 = t;
+        ((PolyG4 *)p)->rgb0 = c0;
+        ((PolyG4 *)p)->rgb2 = 0xFFFF - (i << 9);
+        ((PolyG4 *)p)->x1 = x + 7;
+        ((PolyG4 *)p)->y1 = ty;
+        ((PolyG4 *)p)->x3 = x + 7;
+        ((PolyG4 *)p)->y3 = t;
+        ((PolyG4 *)p)->len = 8;
+        p[7] = 0x38;
+        addp5(ot, p);
+        p += 0x24;
+        x += 8;
+    }
+
+    D_800EC414_gamePrim = p;
+}
