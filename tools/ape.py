@@ -116,6 +116,10 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       (native) or psyq4.1/4.3/4.4/4.6 (the
                                       original CC1PSX.EXE via win32emu)
   check-c [--all-images]              reject new explicit asm/register bindings
+  units                               build.sh's compile list, `<key> <source>
+                                      <dir>`; a file whose functions need
+                                      different configs is compiled in parts,
+                                      <stem>.v1.c ... written to build/gen
   gen-link <unit.mas.s ...>           generate split asm + linker script + map
                                       (one section per function, so a unit may
                                       define several: a multi-function file's
@@ -1189,21 +1193,32 @@ def _c_function_defs(text):
     """Names of the non-inline functions DEFINED at file scope in C source
     `text`, in source order: an identifier, its parenthesised parameter list,
     then `{` (or K&R parameter declarations and `{`), at brace depth 0."""
+    return tuple(d["name"] for d in _c_function_spans(text))
+
+
+def _c_function_spans(text):
+    """_c_function_defs with offsets into `text`: per definition its `start`
+    (first character of its declaration specifiers), `open` (the `(` of its
+    parameter list), `close` (the matching `)`), `end` (one past the body's
+    `}`) and `kr` (K&R parameter declarations)."""
     blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))
     t = _C_SKIP_RE.sub(blank, text.replace("\\\n", "  "))
-    t = re.sub(r"^[ \t]*#.*$", "", t, flags=re.M)          # preprocessor lines
+    t = re.sub(r"^[ \t]*#.*$", blank, t, flags=re.M)       # preprocessor lines
     out, depth, i, n = [], 0, 0, len(t)
-    pending, pending_kr, decl_start = None, False, 0
+    pending, pending_kr, decl_start, cur = None, False, 0, None
     while i < n:
         c = t[i]
         if c == "{":
             if depth == 0 and pending:
-                out.append(pending)
+                cur = pending_span
+                out.append(cur)
             pending = None
             depth += 1
         elif c == "}":
             depth -= 1
             if depth == 0:
+                if cur is not None:
+                    cur["end"], cur = i + 1, None
                 decl_start = i + 1
         elif depth:
             pass
@@ -1240,12 +1255,15 @@ def _c_function_defs(text):
                         specs = t[decl_start:i]
                         if not re.search(r"\b(?:inline|__inline|__inline__)\b", specs):
                             pending, pending_kr = m.group(0), nxt != "{"
+                            lead = len(specs) - len(specs.lstrip())
+                            pending_span = {"name": pending, "start": decl_start + lead,
+                                            "open": k, "close": q, "kr": pending_kr}
                     i = q + 1
                     continue
                 i = m.end()
                 continue
         i += 1
-    return tuple(out)
+    return out
 
 
 def unit_functions(path):
@@ -1936,9 +1954,13 @@ def cmd_gen_link(args):
     # sit back to back in the image, as a linker lays out one object's .text.
     cfunc_end = {n: e for kind, s, e, n in items if kind == "cfunc"}
     by_stem = {s.stem: s for s in src_files()}
+    emitted = {}                         # src -> names, a file's parts together
     for p, names in units.items():
-        src = by_stem.get(p.name.replace(".mas.s", ""))
-        if src is None:
+        src = by_stem.get(re.sub(r"\.v\d+$", "", p.name.replace(".mas.s", "")))
+        if src is not None:
+            emitted.setdefault(src, []).extend(names)
+    for src, names in emitted.items():
+        if src.suffix != ".c":
             continue                     # handwritten .s unit
         want = unit_functions(src)
         if sorted(want) != sorted(names):
@@ -2503,17 +2525,19 @@ def _pipeline_opts_for(name):
                                          ("expand_div", "expand-div")) if options.get(key)]
 
 
+def _asm_line_for(name, lines=None, funcs=None):
+    """cc-config --assembler's answer: family, -G and pipeline pins."""
+    return " ".join([_asm_config_for(name, lines, funcs),
+                     _as_flags_for(name, lines, funcs), *_pipeline_opts_for(name)])
+
+
 def cmd_cc_config(args):
-    def asm_config(name, lines=None, funcs=None):
-        return " ".join([_asm_config_for(name, lines, funcs),
-                         _as_flags_for(name, lines, funcs), *_pipeline_opts_for(name)])
-    config_for = asm_config if args.assembler else _cc_config_for
+    config_for = _asm_line_for if args.assembler else _cc_config_for
     if args.name:
         print(config_for(args.name))
         return
-    # every src/ unit, for build.sh, keyed by the file's stem. A unit compiles
-    # with ONE cc1 run and one assembler pipeline, so every function it defines
-    # must resolve to the same config (unit_config refuses otherwise).
+    # every src/ unit, for build.sh, keyed by the file's stem; a file whose
+    # functions need different configs prints one line per part (unit_parts)
     lines, funcs, _ = parse_800()
     seen = {}
     for src in src_files():
@@ -2521,32 +2545,74 @@ def cmd_cc_config(args):
             sys.exit(f"cc-config: two units named {src.stem} ({seen[src.stem]} and "
                      f"{src.relative_to(ROOT)}); unit file names must be unique per image")
         seen[src.stem] = src.relative_to(ROOT)
-        print(f"{src.stem} {unit_config(src, config_for, lines, funcs)}")
+        for key, config, _ in unit_parts(src, lines, funcs):
+            print(f"{key} {config[1] if args.assembler else config[0]}")
 
 
-def unit_config(src, config_for, lines, funcs):
-    """The one config a src/ unit compiles with. Each function the file defines
-    is looked up on its own (its compiler_assignments.json pin, else the image
-    default or heuristic over its own span of the dump). A function that sits
-    INSIDE a span spimdisasm merged with the one before it has no span of its
-    own and goes with that span's config. A file whose functions disagree is
-    an error naming them: pin them to one config or split the file."""
+def unit_parts(src, lines, funcs):
+    """How a src/ unit compiles: [(key, (cc-config, assembler line), names)].
+    Each function the file defines is looked up on its own (its
+    compiler_assignments.json pin, else the image default or heuristic over
+    its own span of the dump). A function that sits INSIDE a span spimdisasm
+    merged with the one before it has no span of its own and goes with that
+    span's config. One config = one part keyed by the file's stem. A file
+    whose functions need several configs (one original file the developers
+    compiled once, but whose recovered C needs a per-function setting) is
+    compiled once per config, as <stem>.v1, <stem>.v2 ... in order of first
+    appearance; unit_part_text writes each part's source."""
     names = unit_functions(src) or [src.stem]
     starts = sorted((vram_of(f["start_off"]), n) for n, f in funcs.items())
     span_starts = [a for a, _ in starts]
-    configs = {}
+    groups, last = {}, None
     for n in names:
         a = addr_in_name(n)
         i = bisect.bisect_right(span_starts, a) - 1 if a is not None else -1
-        if len(names) > 1 and i >= 0 and span_starts[i] != a and \
+        if last is not None and i >= 0 and span_starts[i] != a and \
                 vram_of(funcs[starts[i][1]]["end_off"]) > a:
-            continue                     # interior of a merged span
-        configs[n] = config_for(n, lines, funcs)
-    if len(set(configs.values())) > 1:
-        sys.exit(f"cc-config: {src.relative_to(ROOT)} mixes configs -- one file is "
-                 "one cc1 run and one assembler pipeline, so its functions must agree:\n  "
-                 + "\n  ".join(f"{n}: {c}" for n, c in configs.items()))
-    return next(iter(configs.values())) if configs else config_for(names[0], lines, funcs)
+            groups[last].append(n)       # interior of a merged span
+            continue
+        last = (_cc_config_for(n, lines, funcs), _asm_line_for(n, lines, funcs))
+        groups.setdefault(last, []).append(n)
+    if len(groups) == 1:
+        return [(src.stem, last, names)]
+    return [(f"{src.stem}.v{k}", c, ns) for k, (c, ns) in enumerate(groups.items(), 1)]
+
+
+def unit_part_text(src, keep):
+    """The source of one part of a file compiled in parts: the whole file, with
+    every address-named definition outside `keep` cut down to its prototype
+    (`();` for a K&R one), padded with the newlines it replaced so line
+    numbers still match the file. Declarations, types and function order are
+    untouched, so each kept function sees exactly what it sees in the file."""
+    text = src.read_text()
+    for d in reversed(_c_function_spans(text)):
+        if d["name"] in keep or addr_in_name(d["name"]) is None:
+            continue
+        body = text[d["start"]:d["end"]]
+        proto = (text[d["start"]:d["open"]] + "()" if d["kr"]
+                 else text[d["start"]:d["close"] + 1]) + ";"
+        proto += "\n" * (body.count("\n") - proto.count("\n"))
+        text = text[:d["start"]] + proto + text[d["end"]:]
+    return f'#line 1 "{src.relative_to(ROOT)}"\n' + text
+
+
+def cmd_units(args):
+    """build.sh's unit list: `<key> <source> <directory>` per compile, parts
+    of a file compiled in parts written to build/gen/<key>.c."""
+    lines, funcs, _ = parse_800()
+    gen = BUILD / "gen"
+    gen.mkdir(parents=True, exist_ok=True)
+    for src in src_files():
+        if src.suffix != ".c":
+            print(f"{src.stem} {src.relative_to(ROOT)} {src.parent.relative_to(ROOT)}")
+            continue
+        parts = unit_parts(src, lines, funcs)
+        for key, _, names in parts:
+            path = src
+            if len(parts) > 1:
+                path = gen / f"{key}.c"
+                path.write_text(unit_part_text(src, set(names)))
+            print(f"{key} {path.relative_to(ROOT)} {src.parent.relative_to(ROOT)}")
 
 
 # Sony's prebuilt Psy-Q SDK libraries ("Library Programs (c) 1993-1997" string;
@@ -5786,6 +5852,9 @@ def main():
     p.add_argument("name", nargs="?",
                    help="print just this function's config (default: every src/ unit)")
     p.set_defaults(fn=cmd_cc_config)
+
+    p = sub.add_parser("units")
+    p.set_defaults(fn=cmd_units)
 
     p = sub.add_parser("gen-link")
     p.add_argument("units", nargs="*",

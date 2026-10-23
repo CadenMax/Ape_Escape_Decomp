@@ -139,10 +139,11 @@ mkdir -p "$OUT/gen" "$OUT/obj"
 
 # 1. C -> asm, one cc1 run + assembler pipeline per unit. A unit is usually one
 # function (<Name>_<ADDR>.c) but may define several (a multi-function file,
-# docs/build.md): cc-config then requires all of them to share one config, and
-# gen-link places each function at the address in its own name. Unit basenames
-# are unique per image (cc-config refuses a duplicate), so the flat $OUT/gen
-# intermediates cannot collide.
+# docs/build.md), and gen-link places each function at the address in its own
+# name. A file whose functions need different configs is compiled once per
+# config (ape.py units writes the parts, <stem>.v1.c ..., to $OUT/gen). Unit
+# basenames are unique per image (cc-config refuses a duplicate), so the flat
+# $OUT/gen intermediates cannot collide.
 # cc-config is read once (it parses 800.s) into a lookup file; bash 3.2 on macOS
 # has no associative arrays, so build.sh looks each unit up with awk.
 $APE cc-config > "$OUT/gen/ccconfig.txt"
@@ -157,13 +158,14 @@ $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 mkdir -p "$SRC_DIR"
 # handwritten assembly units (src/**/*.s, tools/handwritten_asm.json) ride the
 # same list: no compiler, straight into gen-link as if cc1 had written them
-SRCS=$(find "$SRC_DIR" -name '*.c' -o -name '*.s' | sort)
+# `<key> <source> <directory of the src/ file>` per compile
+$APE units > "$OUT/gen/units.txt"
 UNITS=()
+KEYS=()             # parallel to UNITS: the unit's key, its object's name (step 3)
 ASFLAGS=()          # parallel to UNITS: the per-unit assembler -G (step 3)
-for src in $SRCS; do
-    base="$(basename "$src" .c)"
+while read -r base src srcdir <&3; do
+    KEYS+=("$base")
     if [ "${src%.s}" != "$src" ]; then
-        base="$(basename "$src" .s)"
         cp "$src" "$OUT/gen/$base.mas.s"
         UNITS+=("$OUT/gen/$base.mas.s")
         ASFLAGS+=("-G0")
@@ -183,7 +185,7 @@ for src in $SRCS; do
     esac
     [ -x "$cc1" ] || { echo "error: $base is pinned to compiler $ver: missing $cc1" >&2; exit 1; }
     "$cpp" ${CPPFLAGS[@]+"${CPPFLAGS[@]}"} -undef -nostdinc \
-        -I include "$src" -o "$OUT/gen/$base.i"
+        -I include -I "$srcdir" "$src" -o "$OUT/gen/$base.i"
     "$cc1" "$@" ${CC1_DEBUG[@]+"${CC1_DEBUG[@]}"} -quiet \
         "$OUT/gen/$base.i" -o "$OUT/gen/$base.cc1.s"
     if [[ "$ver" == psyq* ]]; then
@@ -247,7 +249,7 @@ for src in $SRCS; do
     # no strip-coff-debug here: -gstabs+ emits no COFF records, and that filter
     # also drops the $LM<n> line labels, which stabs line numbers point at
     UNITS+=("$OUT/gen/$base.mas.s")
-done
+done 3< "$OUT/gen/units.txt"
 
 # 2. generate split asm + linker script (drops C-matched functions from 800.s)
 # bash 3.2 + set -u: an empty array must be guarded. An image with no C
@@ -267,8 +269,7 @@ if [ -f "$OUT/gen/psyq_split.s" ]; then
     "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/psyq_split.o" "$OUT/gen/psyq_split.s"
 fi
 i=0
-for src in $SRCS; do
-    base="$(basename "$src" .c)"; base="$(basename "$base" .s)"
+for base in ${KEYS[@]+"${KEYS[@]}"}; do
     unit="$OUT/gen/${base}_split.s"
     asflags="${ASFLAGS[$i]}"; i=$((i + 1))
     # stabs has to be lifted out of the instruction stream before it reaches the
