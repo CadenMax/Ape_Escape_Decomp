@@ -188,7 +188,7 @@ extern Unk80136F88 D_80136F88_character;
 extern s32 D_80137060_variantCharacterY;
 extern s32 D_80137058_variantIndex;
 extern Entry D_80136E4C_variants[];
-extern void *D_8013705C_voiceTrack;
+extern void *D_8013705C_xaTrack;
 extern u16 D_80136E3C_loadListModelFile;
 
 extern void VectorNormal(VECTOR *, VECTOR *);
@@ -582,7 +582,7 @@ void GameOver_StartCharacterAnim_80136C04(void) {
 }
 
 void GameOver_PlayVoice_80136C6C(void) {
-    Cd_PlayXA_80011F6C(D_8013705C_voiceTrack);
+    Cd_PlayXA_80011F6C(D_8013705C_xaTrack);
 }
 
 // Chooses one of 14 game-over variants (XA line, delay, animation, model file), adjusted by story progress.

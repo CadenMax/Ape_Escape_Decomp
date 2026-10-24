@@ -332,7 +332,7 @@ extern Sys D_800F4410_gameHi;
 extern u8 D_800E7DC0_projVerts[];
 extern s32 D_80139B04;
 extern u8 D_80139B08_timeAttackText[];
-extern s32 D_80139BBC_voiceTrack;
+extern s32 D_80139BBC_xaTrack;
 extern s32 D_80139B50_jitterTimer;
 extern u16 D_800AE9D0_rand1;
 extern s8 D_80139B54_allClearStages[];
@@ -1541,7 +1541,7 @@ void Results_PlayXA_80138660(void) {
         return;
     }
 
-    track = D_80139BBC_voiceTrack;
+    track = D_80139BBC_xaTrack;
     if (track != 0) {
         Cd_PlayXA_80011F6C(track);
     }
@@ -1798,7 +1798,7 @@ void Results_DrawSwirl_80138E74(void) {
 
 // ---- Rank, voice and race reward ------------------------------------------
 
-// Sets the model-hide bits (ctl+0x48), the XA voice track (ctl+0x4C; D_80139BBC_voiceTrack in race mode 0x19) and the time-attack loop animation (ctl+0x50) for this results screen.
+// Sets the model-hide bits (ctl+0x48), the XA track (ctl+0x4C; D_80139BBC_xaTrack in race mode 0x19) and the time-attack loop animation (ctl+0x50) for this results screen.
 void Results_SelectVoiceAndRank_80138F8C(void) {
     s16 *p;
     s32 a3;
@@ -1903,9 +1903,9 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         break;
     case 0x19:
         if (D_800EC410_game.transitionReq.h == 8) {
-            D_80139BBC_voiceTrack = 0x2A;
+            D_80139BBC_xaTrack = 0x2A;
         } else {
-            D_80139BBC_voiceTrack = 0x29;
+            D_80139BBC_xaTrack = 0x29;
         }
         break;
     }

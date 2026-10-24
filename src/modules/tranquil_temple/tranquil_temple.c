@@ -1009,7 +1009,7 @@ void ZakoAI_Type14_AddHitSphere_8013ED30(Zako *z, s16 px, s16 py, s16 pz) {
     Zako_AddHitSphereNear_80058240(z, (s16)(z->radius + 0x32), pos.vx, pos.vy, (s32)pos.vz, (s32)z->attack, (s32)z->collFlags);
 }
 
-s32 ZakoAI_Type14_Explode_8013ED9C(Zako *actor, s32 frames, s32 frame) {
+s32 ZakoAI_Type14_ExplosionStep_8013ED9C(Zako *actor, s32 frames, s32 frame) {
     Vec3u pos;
 
     if (frame == 2) {
@@ -1112,7 +1112,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
             z->unk8F = z->unk8F + 1;
             z->animFrame = end - 1;
 
-            if (ZakoAI_Type14_Explode_8013ED9C(z, 8, z->unk8F) != 0) {
+            if (ZakoAI_Type14_ExplosionStep_8013ED9C(z, 8, z->unk8F) != 0) {
                 Zako_Kill_80051EB8(z, 1);
                 Zako_DropItems_8005218C(z);
             }

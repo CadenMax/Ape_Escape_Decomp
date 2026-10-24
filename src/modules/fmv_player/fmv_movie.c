@@ -80,16 +80,18 @@ extern char D_80138ECC_timeOut[];          // "time out in strNext()"
 extern char D_80138EE4_timeOutFrame[];     // "time out in strNext() %d\n"
 extern char D_80138F00_timeOutDecode[];    // "time out in decoding !\n"
 extern u8 D_80138F20_loadList[];
-extern u32 *D_80138F68_ringBuff;
-extern u32 *D_80138F6C_vlcTable;
+// The sample's globals under its own names (Ring_Buff, vlc_table, vlcbuf0/1, imgbuf0/1, StrWidth, StrHeight, dec,
+// Rewind_Switch); the game keeps the buffers as pointers (to 0x80154000 .. 0x8019FD00, in the module data), not arrays.
+extern u32 *D_80138F68_Ring_Buff;
+extern u32 *D_80138F6C_vlc_table;
 extern u32 *D_80138F70_vlcbuf0;
 extern u32 *D_80138F74_vlcbuf1;
 extern u16 *D_80138F78_imgbuf0;
 extern u16 *D_80138F7C_imgbuf1;
-extern s32 D_80138F80_strWidth;
-extern s32 D_80138F84_strHeight;
+extern s32 D_80138F80_StrWidth;
+extern s32 D_80138F84_StrHeight;
 extern DECENV D_80138F90_dec;
-extern s32 D_80138FC8_rewindSwitch;
+extern s32 D_80138FC8_Rewind_Switch;
 extern s32 D_800B4D5C_StCdIntrFlag;
 
 extern void ResetGraph(s32);
@@ -200,7 +202,7 @@ s32 anim_801386FC(void) {
 
     strSetDefDecEnv_801389CC(&D_80138F90_dec, 0, 0, 0, 240);
     strInit_80138A34(&file.pos, strCallback_80138AA0);
-    DecDCTvlcBuild_80136820(D_80138F6C_vlcTable);
+    DecDCTvlcBuild_80136820(D_80138F6C_vlc_table);
 
     while (CdControlB(0xC, 0, 0) == 0);
 
@@ -210,7 +212,7 @@ s32 anim_801386FC(void) {
         strKickCD_80138E30(&save_loc);
     }
 
-    D_80138FC8_rewindSwitch = 0;
+    D_80138FC8_Rewind_Switch = 0;
 
     while (1) {
         Pad_Update_80013254(0);
@@ -236,7 +238,7 @@ s32 anim_801386FC(void) {
         PutDispEnv(&disp);
         SetDispMask(1);
 
-        if (D_80138FC8_rewindSwitch == 1) {
+        if (D_80138FC8_Rewind_Switch == 1) {
             break;
         }
 
@@ -275,7 +277,7 @@ void strSetDefDecEnv_801389CC(DECENV *dec, s32 x0, s32 y0, s32 x1, s32 y1) {
 void strInit_80138A34(CdlLOC *loc, void (*callback)()) {
     DecDCTReset_80136000(0);
     DecDCToutCallback_80136290(callback);
-    StSetRing(D_80138F68_ringBuff, 32);
+    StSetRing(D_80138F68_Ring_Buff, 32);
     StSetStream(1, 2, 0xFFFFFFFF, 0, 0);
     strKickCD_80138E30(loc);
 }
@@ -340,10 +342,10 @@ u32 *strNext_80138C50(DECENV *dec) {
     }
 
     if (sector->frameCount >= 0xECE) {
-        D_80138FC8_rewindSwitch = 1;
+        D_80138FC8_Rewind_Switch = 1;
     }
 
-    if (D_80138F80_strWidth != sector->width || D_80138F84_strHeight != sector->height) {
+    if (D_80138F80_StrWidth != sector->width || D_80138F84_StrHeight != sector->height) {
         RECT16 rect;
 
         rect.x = 0;
@@ -351,13 +353,13 @@ u32 *strNext_80138C50(DECENV *dec) {
         rect.w = 320 * 3 / 2;
         rect.h = 240 * 2;
         ClearImage(&rect, 0, 0, 0);
-        D_80138F80_strWidth = sector->width;
-        D_80138F84_strHeight = sector->height;
+        D_80138F80_StrWidth = sector->width;
+        D_80138F84_StrHeight = sector->height;
     }
 
-    dec->rect[0].w = dec->rect[1].w = D_80138F80_strWidth * 3 / 2;
-    dec->rect[0].h = dec->rect[1].h = D_80138F84_strHeight;
-    dec->slice.h = D_80138F84_strHeight;
+    dec->rect[0].w = dec->rect[1].w = D_80138F80_StrWidth * 3 / 2;
+    dec->rect[0].h = dec->rect[1].h = D_80138F84_StrHeight;
+    dec->slice.h = D_80138F84_StrHeight;
     return addr;
 }
 

@@ -9,7 +9,7 @@
 #include "inline_n.h"
 #include "gte_extra.h"
 
-extern u8 D_80137AB0_vlcTable[];       // in FmvPlayer_Decompress's object, right behind its code
+extern u8 D_80137AB0_vlcCodeTable[];       // in FmvPlayer_Decompress's object, right behind its code
 extern u8 *FmvPlayer_Decompress_801379B0(u8 *dst, u8 *src, s32 n);
 
 // strNextVlc's VLC step for the IKI frames (it stands where the sample calls DecDCTvlc2): turns one frame's
@@ -17,7 +17,7 @@ extern u8 *FmvPlayer_Decompress_801379B0(u8 *dst, u8 *src, s32 n);
 // its width and height (bs[2], bs[3]) gives n = 6 codes per block; each block's first code comes from the two byte
 // planes FmvPlayer_Decompress_801379B0 unpacks (bs[4] bytes of packed data at bs + 5); the rest are read from the
 // 16-bit bit stream behind them with the GTE's leading-zero counter (LZCS/LZCR): a leading 1 is end of block (0xFE00,
-// 2 bits) or a short code (3 bits: 1 or 0x3FF); 1-8 leading zeros index D_80137AB0_vlcTable by the zero count and
+// 2 bits) or a short code (3 bits: 1 or 0x3FF); 1-8 leading zeros index D_80137AB0_vlcCodeTable by the zero count and
 // the bits after them (code in the low 16 bits, its length in the top 6); exactly 5 zeros is an escape, a raw 16-bit
 // code after the 6-bit prefix; 9 or more skip 9 bits and then index the table the same way. The output is padded
 // with 0xFE00 up to out[0] * 2 + 2 halfwords.
@@ -107,7 +107,7 @@ void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out) {
                 }
 
                 t += (bits >> (23 - len)) & 0xFC;
-                v = *(u32 *)(D_80137AB0_vlcTable - 0x100 + t);
+                v = *(u32 *)(D_80137AB0_vlcCodeTable - 0x100 + t);
                 len = v >> 26;
                 dst++;
                 dst[-1] = v;            // the store after the increment, as the original schedules it

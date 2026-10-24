@@ -3,8 +3,8 @@
  *
  * Handwritten assembly, not compiler output: it clears .bss with a raw
  * `sltu $at` compare loop, loads the overlay's own $gp, then jumps to main()
- * at 0x80100DB8 (code inside the data block before the first split function;
- * it starts with main's 0x8820-byte frame setup). Listed in
+ * at 0x80100DB8 (Banana_Main_80100DB8; it starts with main's 0x8820-byte frame
+ * setup). Listed in
  * tools/handwritten_asm.json.
  */
 

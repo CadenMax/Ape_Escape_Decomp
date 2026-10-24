@@ -46,9 +46,9 @@ by the code. [How names are verified](docs/verification.md).
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,095 | 3,106 | 3 | 21 | 5 | **99.4%** | – |
+| functions | 984 | 1,097 | 3,125 | 3 | 0 | 5 | **99.8%** | – |
 | struct fields | 46 | 320 | 1,859 | 0 | 0 | 78 | **96.6%** | 363 |
-| globals | 208 | 1 | 2,178 | 0 | 25 | 37 | **97.4%** | – |
+| globals | 208 | 12 | 2,192 | 0 | 0 | 37 | **98.4%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.
