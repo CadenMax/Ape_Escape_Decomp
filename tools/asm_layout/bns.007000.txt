@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"ce68f877e236a9f0dc4c5cee252667bdf87ef79e"}
+{"fmt":"text","flags":[],"rename":{},"sha1":"7f8ac0041c6d97714ee7e45fd8f6761e1852b4fa","own":["80137B70+1AC","801384B0+30"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -147,8 +147,25 @@
 |nonmatching D_80136B70
 |
 |dlabel D_80136B70
-=1131
+=1024
+|
 |enddlabel T_80136B44
+|
+|nonmatching func_80137B70, 0x1AC
+|
+|glabel func_80137B70
+=34
+|  .L80137BF8:
+=55
+|  .L80137CD4:
+=2
+|  .L80137CDC:
+=2
+|  .L80137CE4:
+=6
+|  .L80137CFC:
+=8
+|endlabel func_80137B70
 |
 |nonmatching func_80137D1C, 0x22C
 |
@@ -309,11 +326,13 @@ b8013842B 4
 =4
 |enddlabel D_8013842B
 |
-|nonmatching T_801384B0
+|nonmatching func_801384B0, 0x30
 |
-|dlabel T_801384B0 # 15
-=28
-|enddlabel T_801384B0
+|glabel func_801384B0
+=12
+|endlabel func_801384B0
+|
+=16
 |
 |/* Handwritten function */
 |nonmatching func_80138520, 0x298

@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{"@80109DE8":"func_80109DE8","@80109E00":"func_80109E00","@80109EE0":"func_80109EE0","@8010A110":"func_8010A110","@8010A34C":"func_8010A34C","@8010A5CC":"func_8010A5CC","@8010A5F0":"func_8010A5F0","@8010A604":"func_8010A604","@801137A4":"func_801137A4","@801137E4":"func_801137E4","@801138BC":"func_801138BC","@8011397C":"func_8011397C","@80113A08":"func_80113A08","D_8010B4AC":"func_8010B4AC","D_80112388":"func_80112388","D_801123F0":"func_801123F0","D_8011313C":"func_8011313C","D_801131E4":"func_801131E4","D_8011363C":"func_8011363C","D_80113690":"func_80113690","D_80113EE4":"func_80113EE4","D_80113F4C":"func_80113F4C","D_80114050":"func_80114050","D_8011410C":"func_8011410C","D_80114388":"func_80114388","D_801143C0":"func_801143C0","D_80114418":"func_80114418","D_801144EC":"func_801144EC","func_80100000":"D_80100000"},"sha1":"3cb2cb46c9a52703707aa5ade007af736f087c78"}
+{"fmt":"text","flags":[],"rename":{"@80109DE8":"func_80109DE8","@80109E00":"func_80109E00","@80109EE0":"func_80109EE0","@8010A110":"func_8010A110","@8010A34C":"func_8010A34C","@8010A5CC":"func_8010A5CC","@8010A5F0":"func_8010A5F0","@8010A604":"func_8010A604","@801137A4":"func_801137A4","@801137E4":"func_801137E4","@801138BC":"func_801138BC","@8011397C":"func_8011397C","@80113A08":"func_80113A08","D_8010B4AC":"func_8010B4AC","D_80112388":"func_80112388","D_801123F0":"func_801123F0","D_8011313C":"func_8011313C","D_801131E4":"func_801131E4","D_8011363C":"func_8011363C","D_80113690":"func_80113690","D_80113EE4":"func_80113EE4","D_80113F4C":"func_80113F4C","D_80114050":"func_80114050","D_8011410C":"func_8011410C","D_80114388":"func_80114388","D_801143C0":"func_801143C0","D_80114418":"func_80114418","D_801144EC":"func_801144EC","func_80100000":"D_80100000"},"sha1":"187fd00e3ad8917b586c3d9aa59c782fbc4123c0","own":["80100DB8+188","8010D960+A0","8011185C+24","80114884+A0"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -673,11 +673,16 @@ b80100C57 4
 |dlabel jtbl_80100D98
 =8
 |
-|nonmatching .L80100DB8
-|
-|alabel .L80100DB8
-=98
 |enddlabel D_80100C56
+|
+|nonmatching func_80100DB8, 0x188
+|
+|glabel func_80100DB8
+|  alabel .L80100DB8
+=50
+|  .L80100E80:
+=48
+|endlabel func_80100DB8
 |
 |nonmatching func_80100F40, 0x64
 |
@@ -3204,11 +3209,23 @@ b80100C57 4
 |endlabel func_8010D8CC
 =1
 |
-|nonmatching T_8010D960
+|nonmatching func_8010D960, 0xA0
 |
-|dlabel T_8010D960 # 140
-=42
-|enddlabel T_8010D960
+|glabel func_8010D960
+=3
+|  .L8010D96C:
+=13
+|  .L8010D9A0:
+=6
+|  .L8010D9B8:
+=9
+|  .L8010D9DC:
+=7
+|  .L8010D9F8:
+=2
+|endlabel func_8010D960
+|
+=2
 |
 |/* Handwritten function */
 |nonmatching func_8010DA08, 0x80
@@ -4191,11 +4208,17 @@ b80100C57 4
 =4
 |endlabel func_8011142C
 |
-|nonmatching T_8011185C
+|nonmatching func_8011185C, 0x24
 |
-|dlabel T_8011185C # 204
-=11
-|enddlabel T_8011185C
+|glabel func_8011185C
+=3
+|  .L80111868:
+=4
+|  .L80111878:
+=2
+|endlabel func_8011185C
+|
+=2
 |
 |/* Handwritten function */
 |nonmatching func_80111888, 0xC
@@ -5189,10 +5212,19 @@ b80100C57 4
 =8
 |endlabel func_80114864
 |
-|nonmatching T_80114884
+|nonmatching func_80114884, 0xA0
 |
-|dlabel T_80114884 # 254
-=40
+|glabel func_80114884
+=17
+|  .L801148C8:
+=1
+|  .L801148CC:
+=14
+|  .L80114904:
+=5
+|  .L80114918:
+=3
+|endlabel func_80114884
 |
 |nonmatching D_80114924
 |
@@ -5337,7 +5369,6 @@ b80100C57 4
 =1
 b80116448 4
 b80116449 4
-|enddlabel T_80114884
 |
 |nonmatching D_8011644A
 |

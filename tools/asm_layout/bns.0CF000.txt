@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"71afb6e96fc15d0f38376173bd15c026f53e433b"}
+{"fmt":"text","flags":[],"rename":{},"sha1":"3d7a6ba6277c0898c71da654fd969bcc4afcd90c","own":["80136820+E4","80137720+288","801379B0+F4","801385B0+14C","801386FC+2D0","801389CC+68","80138A34+6C","80138AA0+12C","80138BCC+84","80138C50+120","80138D70+C0","80138E30+70"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -254,69 +254,218 @@
 |dlabel D_80136818
 =2
 |
-|nonmatching func_80136820
-|
-|alabel func_80136820
-=960
-|
-|nonmatching func_80137720
-|
-|alabel func_80137720
-=161
-|
-|nonmatching func_801379A4
-|
-|alabel func_801379A4
-=3
-|
-|nonmatching func_801379B0
-|
-|alabel func_801379B0
-=43
-|
-|nonmatching func_80137A5C
-|
-|alabel func_80137A5C
-=808
-|
-|nonmatching func_801386FC
-|
-|alabel func_801386FC
-=180
-|
-|nonmatching func_801389CC
-|
-|alabel func_801389CC
-=26
-|
-|nonmatching func_80138A34
-|
-|alabel func_80138A34
-=102
-|
-|nonmatching func_80138BCC
-|
-|alabel func_80138BCC
-=33
-|
-|nonmatching func_80138C50
-|
-|alabel func_80138C50
-=72
-|
-|nonmatching func_80138D70
-|
-|alabel func_80138D70
-=7
-|
-|nonmatching func_80138D8C
-|
-|alabel func_80138D8C
-=41
-|
-|nonmatching func_80138E30
-|
-|alabel func_80138E30
-=84
 |enddlabel T_8013674C
+|
+|nonmatching func_80136820, 0xE4
+|
+|glabel func_80136820
+=8
+|  .L80136840:
+=10
+|  .L80136868:
+=8
+|  .L80136888:
+=2
+|  .L80136890:
+=8
+|  .L801368B0:
+=7
+|  .L801368CC:
+=4
+|  .L801368DC:
+=10
+|endlabel func_80136820
+|
+=903
+|
+|
+|nonmatching func_80137720, 0x288
+|
+|glabel func_80137720
+=54
+|  .L801377F8:
+=8
+|  .L80137818:
+=18
+|  .L80137860:
+=3
+|  .L8013786C:
+=3
+|  .L80137878:
+=13
+|  .L801378AC:
+=2
+|  .L801378B4:
+=11
+|  .L801378E0:
+=5
+|  .L801378F4:
+=1
+|  .L801378F8:
+=9
+|  .L8013791C:
+=10
+|  .L80137944:
+=4
+|  .L80137954:
+=8
+|  .L80137974:
+=5
+|  .L80137988:
+=8
+|endlabel func_80137720
+|
+=2
+|
+|
+|nonmatching func_801379B0, 0xF4
+|
+|glabel func_801379B0
+=4
+|  .L801379C0:
+=4
+|  .L801379D0:
+=8
+|  .L801379F0:
+=12
+|  .L80137A20:
+=5
+|  .L80137A34:
+=6
+|  .L80137A4C:
+=9
+|  .L80137A70:
+=2
+|  .L80137A78:
+=6
+|  .L80137A90:
+=1
+|  .L80137A94:
+=2
+|  .L80137A9C:
+=2
+|endlabel func_801379B0
+|
+=707
+|
+|
+|nonmatching func_801385B0, 0x14C
+|
+|glabel func_801385B0
+=68
+|  .L801386C0:
+=8
+|  .L801386E0:
+=7
+|endlabel func_801385B0
+|
+|nonmatching func_801386FC, 0x2D0
+|
+|glabel func_801386FC
+=20
+|  .L8013874C:
+=16
+|  .L8013878C:
+=8
+|  .L801387AC:
+=15
+|  .L801387E8:
+=6
+|  .L80138800:
+=23
+|  .L8013885C:
+=19
+|  .L801388A8:
+=4
+|  .L801388B8:
+=43
+|  .L80138964:
+=5
+|  .L80138978:
+=6
+|  .L80138990:
+=6
+|  .L801389A8:
+=9
+|endlabel func_801386FC
+|
+|nonmatching func_801389CC, 0x68
+|
+|glabel func_801389CC
+=26
+|endlabel func_801389CC
+|
+|nonmatching func_80138A34, 0x6C
+|
+|glabel func_80138A34
+=27
+|endlabel func_80138A34
+|
+|nonmatching func_80138AA0, 0x12C
+|
+|glabel func_80138AA0
+=10
+|  .L80138AC8:
+=42
+|  .L80138B70:
+=13
+|  .L80138BA4:
+=10
+|endlabel func_80138AA0
+|
+|nonmatching func_80138BCC, 0x84
+|
+|glabel func_80138BCC
+=7
+|  .L80138BE8:
+=18
+|  .L80138C30:
+=2
+|  .L80138C38:
+=6
+|endlabel func_80138BCC
+|
+|nonmatching func_80138C50, 0x120
+|
+|glabel func_80138C50
+=7
+|  .L80138C6C:
+=8
+|  .L80138C8C:
+=10
+|  .L80138CB4:
+=10
+|  .L80138CDC:
+=18
+|  .L80138D24:
+=14
+|  .L80138D5C:
+=5
+|endlabel func_80138C50
+|
+|nonmatching func_80138D70, 0xC0
+|
+|glabel func_80138D70
+=12
+|  .L80138DA0:
+=25
+|  .L80138E04:
+=4
+|  .L80138E14:
+=7
+|endlabel func_80138D70
+|
+|nonmatching func_80138E30, 0x70
+|
+|glabel func_80138E30
+=6
+|  .L80138E48:
+=1
+|  .L80138E4C:
+=6
+|  .L80138E64:
+=15
+|endlabel func_80138E30
+|
+=56
 |

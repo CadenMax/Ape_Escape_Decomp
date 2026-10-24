@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"b3a5033a1e8a5ac25f12aa8b09440f6ed6be8807"}
+{"fmt":"text","flags":[],"rename":{},"sha1":"202ab9c912f08cfc556df1001a209f51039c3fcb","own":["80142B40+14","80142B54+170"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -869,6 +869,31 @@ b80142323 4
 |nonmatching D_801429C0
 |
 |dlabel D_801429C0
-=206
+=96
+|
 |enddlabel D_80142323
+|
+|nonmatching func_80142B40, 0x14
+|
+|glabel func_80142B40
+=5
+|endlabel func_80142B40
+|
+|nonmatching func_80142B54, 0x170
+|
+|glabel func_80142B54
+=42
+|  .L80142BFC:
+=31
+|  .L80142C78:
+=1
+|  .L80142C7C:
+=13
+|  .L80142CB0:
+=1
+|  .L80142CB4:
+=4
+|endlabel func_80142B54
+|
+=13
 |

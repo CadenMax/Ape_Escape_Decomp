@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{"func_80141830":"jtbl_80141830"},"sha1":"22bf3be61b8f490f8cf41a6537ea4b0c8c75340f"}
+{"fmt":"text","flags":[],"rename":{"func_80141830":"jtbl_80141830"},"sha1":"4b16571af3c4a0f4ce2e325c2f7caec62ec6004b","own":["80140D60+28"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -574,8 +574,17 @@
 |nonmatching D_80140D30
 |
 |dlabel D_80140D30
-=22
+=12
+|
 |enddlabel T_80140280
+|
+|nonmatching func_80140D60, 0x28
+|
+|glabel func_80140D60
+=4
+|  .L80140D70:
+=6
+|endlabel func_80140D60
 |
 |nonmatching func_80140D88, 0x1F0
 |

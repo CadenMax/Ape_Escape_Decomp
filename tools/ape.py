@@ -37,7 +37,11 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       The dumps are the game disassembled, so
                                       they are gitignored; the layouts (labels,
                                       directives, comments + how to rebuild each
-                                      line from the disc bytes) are committed
+                                      line from the disc bytes) are committed;
+                                      a function spimdisasm's whole-image run
+                                      prints as data takes its text from a run
+                                      of its own bytes (the layout's "own"
+                                      list, docs/hidden-code.md)
   asm-layout --image KEY | --all      capture a dump into its layout
   asm-regen --image KEY | --all       rebuild a dump from its layout, dropping
                                       uncaptured edits
@@ -2982,29 +2986,65 @@ def _spim_hint_flags(key):
     return ["--symbol-addrs", str(hint)] if hint.exists() else []
 
 
-def _spim_lines(key, flags):
-    """vram -> (indent, text after the comment) from a fresh spimdisasm run."""
+def _spim_lines(key, flags, own=()):
+    """vram -> (indent, text after the comment) from a fresh spimdisasm run.
+
+    `own` lists (vram, size) spans that are disassembled again on their own
+    -- just those bytes, at their own address, same flags -- and override the
+    whole-image run there. They are functions the whole-image run prints as
+    data words: spimdisasm stops looking for function starts for the rest of
+    a file at the first data word that decodes as a branch to before the
+    section start, and a function inside a span it took for data never gets
+    split out, hints or not. The span's run is still a fresh spimdisasm run
+    of the disc's bytes, so a layout that uses it carries nothing from the
+    game either (see layout_encode)."""
     data, t_off, t_addr, t_size = _layout_geometry(key)
     tools = Path(os.environ.get("APE_TOOLS", Path.home() / "ape-tools"))
     exe = tools / "spimdisasm-venv" / "bin" / "singleFileDisasm"
     if not exe.exists():
         sys.exit(f"asm: {exe} not found (see tools/setup_toolchain.sh)")
+
+    def run(tmp, vram, blob, hints):
+        raw = tmp / f"{key}.{vram:08X}.bin"
+        raw.write_bytes(blob)
+        out_dir = tmp / f"out.{vram:08X}"
+        subprocess.run(
+            [str(exe), "--endian", "little", "--vram", f"0x{vram:08X}",
+             "--instr-category", "r3000gte", "--no-cop0-named-registers",
+             *flags, *hints, str(raw), str(out_dir)],
+            check=True, stdout=subprocess.DEVNULL)
+        res = {}
+        for line in sorted(out_dir.glob("*.text.s"))[0].read_text().splitlines():
+            m = _LAY_CL.match(line)
+            if m:
+                res[int(m.group(3), 16)] = (m.group(1), m.group(5))
+        return res
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        raw = tmp / f"{key}.text.bin"
-        raw.write_bytes(data[t_off:t_off + t_size])
-        subprocess.run(
-            [str(exe), "--endian", "little", "--vram", f"0x{t_addr:08X}",
-             "--instr-category", "r3000gte", "--no-cop0-named-registers",
-             *flags, *_spim_hint_flags(key), str(raw), str(tmp / "out")],
-            check=True, stdout=subprocess.DEVNULL)
-        text = sorted((tmp / "out").glob("*.text.s"))[0].read_text()
-    out = {}
-    for line in text.splitlines():
-        m = _LAY_CL.match(line)
-        if m:
-            out[int(m.group(3), 16)] = (m.group(1), m.group(5))
+        out = run(tmp, t_addr, data[t_off:t_off + t_size], _spim_hint_flags(key))
+        for vram, size in own:
+            fo = t_off + vram - t_addr
+            out.update(run(tmp, vram, data[fo:fo + size], []))
     return out
+
+
+def _layout_own_spans(text, fresh):
+    """The dump's functions (glabel .. endlabel) whose instructions the
+    whole-image run printed as `.word` data: [(vram, size)]."""
+    spans, cur = [], None
+    for line in text.split("\n"):
+        if line.startswith("glabel "):
+            cur = []
+        elif line.startswith("endlabel ") and cur is not None:
+            if cur and any(fresh.get(v, ("", ""))[1].startswith(" .word")
+                           and not b.startswith(" .word") for v, b in cur):
+                spans.append((cur[0][0], cur[-1][0] + 4 - cur[0][0]))
+            cur = None
+        elif cur is not None:
+            m = _LAY_CL.match(line)
+            if m:
+                cur.append((int(m.group(3), 16), m.group(5)))
+    return spans
 
 
 def _lay_off(fmt, fo, t_off):
@@ -3016,6 +3056,12 @@ def layout_encode(key, text, fmt, flags):
     the disc bytes, rather than storing it."""
     data, t_off, t_addr, _ = _layout_geometry(key)
     fresh = _spim_lines(key, flags)
+    # a function the whole-image run printed as data words takes its text from
+    # a run of its own bytes (_spim_lines); the head records which, so decode
+    # repeats exactly those runs
+    own = _layout_own_spans(text, fresh)
+    if own:
+        fresh = _spim_lines(key, flags, own)
     names = {m.group(1): m.group(0) for m in _LAY_NAME.finditer(text)}
     used = {}
 
@@ -3085,6 +3131,8 @@ def layout_encode(key, text, fmt, flags):
     flush()
     head = {"fmt": fmt, "flags": flags, "rename": dict(sorted(used.items())),
             "sha1": hashlib.sha1(text.encode()).hexdigest()}
+    if own:
+        head["own"] = [f"{v:08X}+{n:X}" for v, n in own]
     return json.dumps(head, separators=(",", ":")) + "\n" + "\n".join(out) + "\n"
 
 
@@ -3094,7 +3142,8 @@ def layout_decode(key, layout):
     meta = json.loads(head)
     fmt, renames = meta["fmt"], meta["rename"]
     data, t_off, t_addr, _ = _layout_geometry(key)
-    fresh = _spim_lines(key, meta["flags"])
+    own = [(int(v, 16), int(n, 16)) for v, n in (s.split("+") for s in meta.get("own", []))]
+    fresh = _spim_lines(key, meta["flags"], own)
 
     def line(vram, indent, body):
         fo = vram - t_addr + t_off

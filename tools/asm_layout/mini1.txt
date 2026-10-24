@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{"T_8011FDFC":"func_8011FDFC","func_80139DA4":"D_80139DA4"},"sha1":"14ea1598b20ad214bea2cc937945f7650d80cd42"}
+{"fmt":"text","flags":[],"rename":{"T_8011FDFC":"func_8011FDFC","func_80139DA4":"D_80139DA4"},"sha1":"1fc0d41394c589c9dc390c5f72e1c9e80af80ad9","own":["80128148+94","8012CDB4+24","80137E84+A0"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -6845,11 +6845,21 @@ b80100E13 4
 =2
 |endlabel func_801280D8
 |
-|nonmatching T_80128148
+|nonmatching func_80128148, 0x94
 |
-|dlabel T_80128148 # 174
-=42
-|enddlabel T_80128148
+|glabel func_80128148
+=7
+|  .L80128164:
+=3
+|  .L80128170:
+=24
+|  .L801281D0:
+=1
+|  .L801281D4:
+=2
+|endlabel func_80128148
+|
+=5
 |
 |/* Handwritten function */
 |nonmatching func_801281F0, 0x128
@@ -7965,11 +7975,17 @@ b80100E13 4
 =4
 |endlabel func_8012C984
 |
-|nonmatching T_8012CDB4
+|nonmatching func_8012CDB4, 0x24
 |
-|dlabel T_8012CDB4 # 251
-=11
-|enddlabel T_8012CDB4
+|glabel func_8012CDB4
+=3
+|  .L8012CDC0:
+=4
+|  .L8012CDD0:
+=2
+|endlabel func_8012CDB4
+|
+=2
 |
 |nonmatching func_8012CDE0, 0xC
 |
@@ -10379,10 +10395,19 @@ b80100E13 4
 =8
 |endlabel func_80137E64
 |
-|nonmatching T_80137E84
+|nonmatching func_80137E84, 0xA0
 |
-|dlabel T_80137E84 # 380
-=40
+|glabel func_80137E84
+=17
+|  .L80137EC8:
+=1
+|  .L80137ECC:
+=14
+|  .L80137F04:
+=5
+|  .L80137F18:
+=3
+|endlabel func_80137E84
 |
 |nonmatching D_80137F24
 |
@@ -10508,7 +10533,6 @@ b80100E13 4
 |
 |dlabel D_8013906C
 =15
-|enddlabel T_80137E84
 |
 |nonmatching T_801390A8
 |

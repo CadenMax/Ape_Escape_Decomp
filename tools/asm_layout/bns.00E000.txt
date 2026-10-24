@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{"D_80138388":"func_80138388","D_8013D6A8":"func_8013D6A8","D_8013D784":"func_8013D784"},"sha1":"e55ed06eac81e2c51f7ad4d60347bbd5c7b0f870"}
+{"fmt":"text","flags":[],"rename":{"D_80138388":"func_80138388","D_8013D6A8":"func_8013D6A8","D_8013D784":"func_8013D784","T_80141EEC":"func_80141EEC"},"sha1":"55224d9575f850ea663bfd35792f1556f3306bd4","own":["8013BC84+878","8013C600+1D8","8013ED44+1CC","8013FA28+110","8014019C+238","80141EEC+144","80144FB0+60"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -1043,10 +1043,37 @@ h8013AF92 4
 =4
 |endlabel func_8013B6E4
 |
-|nonmatching T_8013BC84
+|nonmatching func_8013BC84, 0x878
 |
-|dlabel T_8013BC84 # 51
-=543
+|glabel func_8013BC84
+=51
+|  .L8013BD50:
+=25
+|  .L8013BDB4:
+=12
+|  .L8013BDE4:
+=21
+|  .L8013BE38:
+=33
+|  .L8013BEBC:
+=18
+|  .L8013BF04:
+=14
+|  .L8013BF3C:
+=2
+|  .L8013BF44:
+=8
+|  .L8013BF64:
+=18
+|  .L8013BFAC:
+=69
+|  .L8013C0C0:
+=36
+|  .L8013C150:
+=235
+|endlabel func_8013BC84
+|
+=1
 |
 |nonmatching jtbl_8013C500
 |
@@ -1073,7 +1100,6 @@ h8013AF92 4
 |dlabel D_8013C570
 =22
 h8013C5C8 4
-|enddlabel T_8013BC84
 |
 |nonmatching D_8013C5CA
 |
@@ -1123,8 +1149,21 @@ h8013C5F6 4
 |
 |dlabel D_8013C5F8
 @8013C5F8=
-=133
+=1
+|
 |enddlabel D_8013C5F6
+|
+|nonmatching func_8013C600, 0x1D8
+|
+|glabel func_8013C600
+=47
+|  .L8013C6BC:
+=61
+|  .L8013C7B0:
+=10
+|endlabel func_8013C600
+|
+=14
 |
 |nonmatching func_8013C810, 0xF8
 |
@@ -1562,10 +1601,19 @@ h8013C5F6 4
 =79
 |endlabel func_8013EC08
 |
-|nonmatching T_8013ED44
+|nonmatching func_8013ED44, 0x1CC
 |
-|dlabel T_8013ED44 # 81
-=115
+|glabel func_8013ED44
+=38
+|  .L8013EDDC:
+=14
+|  .L8013EE14:
+=1
+|  .L8013EE18:
+=5
+|  .L8013EE2C:
+=57
+|endlabel func_8013ED44
 |
 |nonmatching D_8013EF10
 |
@@ -1702,7 +1750,6 @@ h8013C5F6 4
 |dlabel D_8013F620
 =3
 h8013F62C 4
-|enddlabel T_8013ED44
 |
 |nonmatching D_8013F62E
 |
@@ -1757,10 +1804,13 @@ h8013F62E 4
 =4
 |endlabel func_8013F838
 |
-|nonmatching T_8013FA28
+|nonmatching func_8013FA28, 0x110
 |
-|dlabel T_8013FA28 # 84
-=70
+|glabel func_8013FA28
+=68
+|endlabel func_8013FA28
+|
+=2
 |
 |nonmatching D_8013FB40
 |
@@ -1776,7 +1826,6 @@ h8013F62E 4
 |
 |dlabel D_8013FB54
 =3
-|enddlabel T_8013FA28
 |
 |nonmatching func_8013FB60, 0xF0
 |
@@ -1888,10 +1937,25 @@ h8013F62E 4
 =30
 |endlabel func_80140124
 |
-|nonmatching T_8014019C
+|nonmatching func_8014019C, 0x238
 |
-|dlabel T_8014019C # 96
-=193
+|glabel func_8014019C
+=44
+|  .L8014024C:
+=26
+|  .L801402B4:
+=44
+|  .L80140364:
+=1
+|  .L80140368:
+=4
+|  .L80140378:
+=10
+|  .L801403A0:
+=13
+|endlabel func_8014019C
+|
+=51
 |
 |nonmatching D_801404A0
 |
@@ -1962,7 +2026,6 @@ h8013F62E 4
 |
 |dlabel D_8014192C
 =69
-|enddlabel T_8014019C
 |
 |nonmatching func_80141A40, 0xA4
 |
@@ -2044,10 +2107,25 @@ h8013F62E 4
 =4
 |endlabel func_80141C70
 |
-|nonmatching T_80141EEC
+|nonmatching func_80141EEC, 0x144
 |
-|dlabel T_80141EEC # 105
-=83
+|glabel func_80141EEC
+=13
+|  .L80141F20:
+=32
+|  .L80141FA0:
+=13
+|  .L80141FD4:
+=15
+|  .L80142010:
+=3
+|  .L8014201C:
+=1
+|  .L80142020:
+=4
+|endlabel func_80141EEC
+|
+=2
 |
 |nonmatching D_80142038
 |
@@ -2072,8 +2150,9 @@ h8013F62E 4
 |nonmatching D_80142054
 |
 |dlabel D_80142054
-=7
-|enddlabel T_80141EEC
+=1
+@r
+=5
 |
 |nonmatching func_80142070, 0xD4
 |
@@ -2750,10 +2829,19 @@ h8013F62E 4
 =2
 |endlabel func_8014467C
 |
-|nonmatching T_80144FB0
+|nonmatching func_80144FB0, 0x60
 |
-|dlabel T_80144FB0 # 118
-=24
+|glabel func_80144FB0
+=11
+|  .L80144FDC:
+=2
+|  .L80144FE4:
+=6
+|  .L80144FFC:
+=3
+|  .L80145008:
+=2
+|endlabel func_80144FB0
 |
 |nonmatching jtbl_80145010
 |
@@ -2860,7 +2948,6 @@ h8013F62E 4
 |dlabel D_8014513C
 =1
 b80145140 4
-|enddlabel T_80144FB0
 |
 |nonmatching D_80145141
 |

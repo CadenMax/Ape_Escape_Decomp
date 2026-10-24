@@ -2,8 +2,11 @@
 
 The source code of **Ape Escape** (PlayStation, Europe, SCES-01564), rebuilt in C.
 
-Every function on the disc has been rewritten in C that compiles back into the
-**exact same bytes** as the original game. The build checks this byte for byte.
+Almost every function on the disc has been rewritten in C that compiles back into
+the **exact same bytes** as the original game. The build checks this byte for byte.
+24 functions are still assembly: 22 of the game's own, which the disassembly showed
+as data until 2026-10-24, and two Sony BIOS calls not yet linked from the SDK
+([list](docs/hidden-code.md)).
 
 This repository contains no game code or data. You need your own copy of the game.
 
@@ -14,12 +17,12 @@ This repository contains no game code or data. You need your own copy of the gam
 
 | file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,905 | 1,472 | 432 | 1 | **100.0%** |
-| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,180 | 2,155 | 23 | 2 | **100.0%** |
-| [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 392 | 202 | 190 | 0 | **100.0%** |
-| [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 396 | 216 | 180 | 0 | **100.0%** |
-| [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 304 | 218 | 85 | 1 | **100.0%** |
-| **whole disc** | | **5,177** | **4,263** | **910** | **4** | **100.0%** |
+| [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,908 | 1,472 | 433 | 1 | **99.8%** |
+| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,155 | 26 | 2 | **99.0%** |
+| [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 395 | 202 | 193 | 0 | **100.0%** |
+| [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 399 | 216 | 183 | 0 | **100.0%** |
+| [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 218 | 88 | 1 | **99.6%** |
+| **whole disc** | | **5,214** | **4,263** | **923** | **4** | **99.5%** |
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
@@ -40,7 +43,7 @@ by the code. [How names are verified](docs/verification.md).
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,072 | 3,106 | 3 | 7 | 5 | **99.7%** | – |
+| functions | 984 | 1,085 | 3,106 | 3 | 7 | 29 | **99.2%** | – |
 | struct fields | 46 | 320 | 1,859 | 0 | 0 | 78 | **96.6%** | 363 |
 | globals | 208 | 1 | 2,178 | 0 | 2 | 37 | **98.3%** | – |
 <!-- verified:end -->
