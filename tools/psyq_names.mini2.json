@@ -1,22 +1,4 @@
 {
- "0x80104CF8": {
-  "name": "SetVib",
-  "lib": "LIBSND",
-  "module": "VM_VIB",
-  "evidence": "module"
- },
- "0x80104D00": {
-  "name": "SsUtVibrateOn",
-  "lib": "LIBSND",
-  "module": "VM_VIB",
-  "evidence": "module"
- },
- "0x80104D08": {
-  "name": "SsUtVibrateOff",
-  "lib": "LIBSND",
-  "module": "VM_VIB",
-  "evidence": "module"
- },
  "0x801184B8": {
   "name": "ChangeClearPAD",
   "lib": "LIBAPI",

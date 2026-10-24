@@ -152,7 +152,10 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       writes psyq_names.json (grid tooltips)
                                       + psyq_link.json (gen-link relinks all
                                       139 modules from the SDK objects at
-                                      build time); --include-matched --dry-run
+                                      build time); a placement must start a
+                                      function (candidate start, or after a
+                                      jump + delay slot + padding), never sit
+                                      inside one; --include-matched --dry-run
                                       hunts for SDK modules hidden behind
                                       hand-written C
   psyq-funcs [--image KEY ...] [--dry-run]
@@ -2731,8 +2734,10 @@ def scan_func_starts(text, base, entry):
     Deliberately crude: it misses functions reached only through a function
     pointer or jump table. That is fine here because psyq-match accepts a
     placement only on a relink proof, so a loose candidate set costs search
-    time and can never admit a wrong module -- the same reasoning that made
-    widening the main EXE's candidate window free (see cmd_psyq_match)."""
+    time -- the same reasoning that made widening the main EXE's candidate
+    window free (see cmd_psyq_match). The proof alone is NOT enough for a
+    module with no relocations, whose bytes are all there is to check; the
+    placement's own start is also checked (_psyq_after_jump)."""
     n = len(text) // 4
     words = struct.unpack(f"<{n}I", text[:n * 4])
     starts = {entry}
@@ -3571,6 +3576,30 @@ def _psyq_try_relink(mod_parts, text_sid, body, mask, hit, known_syms,
 # BNS carries very little SDK code.
 
 
+def _psyq_after_jump(exe_bytes, vaddr):
+    """True when the code before `vaddr` ends a function: an unconditional
+    jump (j, or jr through any register) and its delay slot, then at most a
+    few zero words of padding."""
+    def word(va):
+        b = exe_bytes(va, 4)
+        return struct.unpack("<I", b)[0] if b else None
+
+    def jump(w):
+        return w is not None and ((w & 0xFC1FFFFF) == 0x00000008
+                                  or w >> 26 == 2)
+
+    if jump(word(vaddr - 8)):
+        return True
+    p = vaddr - 4
+    for _ in range(4):
+        if word(p) != 0:
+            break
+        p -= 4
+        if jump(word(p)) or jump(word(p - 4)):
+            return True
+    return False
+
+
 def _psyq_word_index(data):
     """{aligned word value: [file offsets]} over a whole image."""
     n = len(data) // 4
@@ -4177,7 +4206,18 @@ def cmd_psyq_match(args):
             anchors = ({t - off for t in targets for off, _ in syms} if syms
                        else set(targets))
             for hit in sorted(anchors):
+                # an object's .text starts with a function, so the placement
+                # must not start inside one: it has to be a candidate start or
+                # follow an unconditional jump, its delay slot and any zero
+                # padding (`jr $t2; li $t1; nop` ends a BIOS thunk like
+                # LIBAPI:A91, which the start scan does not follow). Without
+                # this a reloc-free module is proved by its bytes alone:
+                # MINI2's LIBSND:VM_VIB (four `jr $ra; nop` stubs) was
+                # accepted 8 bytes early, swallowing a game function's own
+                # return, because three game stubs followed it
                 if hit % 4:
+                    continue
+                if hit not in targetset and not _psyq_after_jump(exe_bytes, hit):
                     continue
                 e = exe_bytes(hit, len(body))
                 if len(e) != len(body) or not all(

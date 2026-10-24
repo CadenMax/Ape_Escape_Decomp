@@ -28,7 +28,7 @@ extern void ClearOTag(u8 *, s32);
 extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraSweep_8010BD58(void);
 extern void Boxing_DrawScene_801027E0(s32, s32);
-extern void SsUtVibrateOff(s32);
+extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s32);
 extern void AddPrim(u8 *, void *);
 extern void AddPrims(u8 *, u8 *, u8 *);
@@ -43,7 +43,7 @@ s32 Boxing_SplitViewFrame_80114B30(void) {
     Boxing_UpdateFight_80114818();
     Boxing_CameraSweep_8010BD58();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 1);
-    SsUtVibrateOff(D_80135E4A_notPaused);
+    Boxing_EmptyStub_80104D08(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
     p = D_80135D50_hudOt + 0x10;
     AddPrim(p, &D_8012ED0C_splitDividers[D_80135D98_bufIdx]);

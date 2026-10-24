@@ -41,8 +41,8 @@ extern void Boxing_ResetCamera_80110324(void);
 extern void Boxing_InitBoxers_801053FC(void);
 extern void Boxing_InitTrainingHud_8010E0B4(void);
 extern void Boxing_ClearParticles_801101FC(void);
-extern void SetVib(void);
-extern void SsUtVibrateOn(void);
+extern void Boxing_EmptyStub_80104CF8(void);
+extern void Boxing_EmptyStub_80104D00(void);
 extern void Boxing_HideBanner_801049F8(void);
 extern void Boxing_InitCrowdNoise_80110490(void);
 extern void ClearOTag(u8 *, s32);
@@ -125,8 +125,8 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         D_80135E3C_vibLevel[j] = 0;
     }
 
-    SetVib();
-    SsUtVibrateOn();
+    Boxing_EmptyStub_80104CF8();
+    Boxing_EmptyStub_80104D00();
     Boxing_HideBanner_801049F8();
     Boxing_InitCrowdNoise_80110490();
 

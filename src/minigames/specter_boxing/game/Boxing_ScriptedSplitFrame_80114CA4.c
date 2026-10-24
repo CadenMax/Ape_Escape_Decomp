@@ -32,7 +32,7 @@ extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 extern void Boxing_CameraSweep_8010BD58(void);
 extern void Boxing_DrawScene_801027E0(s32, s32);
-extern void SsUtVibrateOff(s32);
+extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s32);
 extern void AddPrim(u8 *, void *);
 extern void AddPrims(u8 *, u8 *, u8 *);
@@ -53,7 +53,7 @@ s32 Boxing_ScriptedSplitFrame_80114CA4(void) {
     Boxing_UpdateCrowdNoise_8010D8FC();
     Boxing_CameraSweep_8010BD58();
     Boxing_DrawScene_801027E0(1, 3);
-    SsUtVibrateOff(1);
+    Boxing_EmptyStub_80104D08(1);
     Boxing_DrawHud_80103A20(1);
     p = D_80135D50_hudOt + 0x10;
     AddPrim(p, &D_8012ED0C_splitDividers[D_80135D98_bufIdx]);

@@ -1,14 +1,4 @@
 {
- "0x80104CF0": {
-  "lib": "LIBSND",
-  "module": "VM_VIB",
-  "size": 32,
-  "values": {
-   "sectbase:.text": 2148551920,
-   "sectstart:.text": 2148551920,
-   "sectend:.text": 2148551952
-  }
- },
  "0x801184B8": {
   "lib": "LIBAPI",
   "module": "A91",

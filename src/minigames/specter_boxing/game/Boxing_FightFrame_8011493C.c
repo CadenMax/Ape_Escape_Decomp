@@ -30,7 +30,7 @@ extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraFight_8010BE34(void);
 extern void Boxing_DrawScene_801027E0(s32, s32);
 extern void Boxing_DrawParticles_8010C420(s32);
-extern void SsUtVibrateOff(s32);
+extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s32);
 extern void Boxing_DrawTrainingHud_8010EAFC(s32);
 extern void AddPrim(u8 *, void *);
@@ -53,7 +53,7 @@ s32 Boxing_FightFrame_8011493C(void) {
     Boxing_CameraFight_8010BE34();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 0);
     Boxing_DrawParticles_8010C420(D_80135E4A_notPaused);
-    SsUtVibrateOff(D_80135E4A_notPaused);
+    Boxing_EmptyStub_80104D08(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
 
     if (D_80135D08_gameFlags & 0x10) {

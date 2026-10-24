@@ -18,7 +18,7 @@ extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
 extern void Boxing_DrawScene_801027E0(s32, s32);
-extern void SsUtVibrateOff(s32);
+extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s32);
 extern void AddPrims(u8 *, u8 *, u8 *);
 
@@ -46,7 +46,7 @@ s32 Boxing_ResultFrame_80114E44(void) {
     Boxing_UpdateCrowdNoise_8010D8FC();
     Boxing_CameraOrbit_8010BC14();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 2);
-    SsUtVibrateOff(D_80135E4A_notPaused);
+    Boxing_EmptyStub_80104D08(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
     AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
     return 0;

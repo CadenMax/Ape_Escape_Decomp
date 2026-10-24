@@ -17,9 +17,9 @@ This repository contains no game code or data. You need your own copy of the gam
 | [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,905 | 1,472 | 432 | 1 | **100.0%** |
 | [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,180 | 2,155 | 23 | 2 | **100.0%** |
 | [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 392 | 202 | 190 | 0 | **100.0%** |
-| [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 396 | 213 | 183 | 0 | **100.0%** |
+| [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 396 | 216 | 180 | 0 | **100.0%** |
 | [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 304 | 218 | 85 | 1 | **100.0%** |
-| **whole disc** | | **5,177** | **4,260** | **913** | **4** | **100.0%** |
+| **whole disc** | | **5,177** | **4,263** | **910** | **4** | **100.0%** |
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
@@ -40,7 +40,7 @@ by the code. [How names are verified](docs/verification.md).
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,075 | 3,103 | 3 | 7 | 5 | **99.7%** | – |
+| functions | 984 | 1,072 | 3,106 | 3 | 7 | 5 | **99.7%** | – |
 | struct fields | 46 | 320 | 1,859 | 0 | 0 | 78 | **96.6%** | 363 |
 | globals | 208 | 1 | 2,178 | 0 | 2 | 37 | **98.3%** | – |
 <!-- verified:end -->
