@@ -1960,6 +1960,15 @@ def cmd_gen_link(args):
     frozen = {ROOT / f for f in json.loads((ROOT / "tools" / "legacy_asm.json").read_text())}
     legacy_at = {addr_of(n): n for src in src_files() if src in frozen
                  for n in unit_functions(src)}
+    # a handwritten function (tools/handwritten_asm.json, its source a src/ .s
+    # file) stays in the dump, so its span is an asm chunk: bns.007000's
+    # Boot_CheckLibCrypt is C around an inline COP0 block kept as assembly, and
+    # boot.c, the original file it sits in, runs around it
+    hand_end = {}
+    for a in _handwritten(IMAGE_KEY):
+        for sname, f in span_list:
+            if vram_of(f["start_off"]) == a:
+                hand_end[a] = vram_of(f["end_off"])
     emitted = {}                         # src -> names, a file's parts together
     for p, names in units.items():
         src = by_stem.get(re.sub(r"\.v\d+$", "", p.name.replace(".mas.s", "")))
@@ -1980,8 +1989,8 @@ def cmd_gen_link(args):
             # a frozen legacy unit (tools/legacy_asm.json) keeps its own file,
             # so the original file it belongs to may run around it
             gap = cfunc_end[a]
-            while gap in legacy_at:
-                gap = cfunc_end[legacy_at[gap]]
+            while gap in legacy_at or gap in hand_end:
+                gap = cfunc_end[legacy_at[gap]] if gap in legacy_at else hand_end[gap]
             if gap != addr_of(b):
                 sys.exit(f"gen-link: {src.relative_to(ROOT)}: {a} ends at 0x{cfunc_end[a]:08X} "
                          f"but the next definition, {b}, starts at 0x{addr_of(b):08X}; a "

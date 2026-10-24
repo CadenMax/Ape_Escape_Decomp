@@ -1,0 +1,1499 @@
+// card_pocket.c: the PocketStation screens: the download and transfer flow, 0x8013C810-0x8013ED44,
+// CardMenu_RunPocketStation_8013C810 .. CardMenu_PocketDrawButtonIcons_8013EC08 in address order (31 functions).
+// The decompiled part of one of the developers' original files, recovered from the link layout: it starts right
+// after the data of the object before it (0x8013C7D8-0x8013C810): this linker places each object's rodata, data and
+// bss right behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an
+// object (that object's code, 0x8013C600-0x8013C7D8, is a function the disassembly carries as data words, not
+// decompiled); the object goes on with a function the disassembly carries as data words, 0x8013ED44-0x8013EF10 (not
+// decompiled; 0x8013ED44 is not 16-aligned, so it belongs to the same object), and the object's data follows that
+// (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 6 of its function starts could begin an
+// object unseen (16-aligned, no padding before them); the rodata order ties 1 of them to the functions before it
+// and the other 5 show nothing either way, so it is one file as far as the layout shows. The file name is ours: no
+// string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with
+// gas, pinned for each of its functions (tools/compiler_assignments.json).
+#include "ctx.h"
+#include "game.h"
+#include "gadget.h"
+#include "card.h"
+#include "pad.h"
+#include "tag24.h"
+
+typedef struct Unk8 {
+    u8 b[8];
+} Unk8;
+
+typedef struct {
+    u8 pad[0x110];
+    s32 counts[7];                      // PocketStation counts (same layout as D_800E1A50_cardFilePocketCounts = card buffer +0x110): [0] lives, [1] slingAmmoGuided, [2] slingAmmoFlash, [3] slingGuidedMax, [4] slingFlashMax, [5] unknown (copied through), [6] monkeys caught
+} Unk394C;
+
+typedef struct Unk8013E034 {
+    u8 unk00[0x70];
+    u8 unk70;
+    u8 unk71[0xC];
+    u8 unk7D;
+} Unk8013E034;
+
+typedef struct UnkStruct8013E1A8 {
+    char unk0[0x110];
+    s32 lives;                          // PKT count added to Game.lives on item transfer
+    s32 slingAmmoGuided;                // PocketStation count moved into Gadgets.slingAmmoGuided
+    s32 slingAmmoFlash;                 // PocketStation count moved into Gadgets.slingAmmoFlash
+    s32 slingGuidedMax;                 // PocketStation count moved into Game.slingGuidedMax
+    s32 slingFlashMax;                  // PocketStation count moved into Game.slingFlashMax; the reset loop zeroes +0x110..+0x120 from here down
+    s32 unk124;
+    s32 monkeysCaught;                  // total monkeys caught (D_8013F614_counts[0] = Save_TotalMonkeysCaught_80096390(0)), sent to the PocketStation
+} UnkStruct8013E1A8;
+
+typedef struct {
+    u32 addr:24;
+    u32 len:8;
+} Tag;
+
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    u16 clut;
+    s16 w;
+    s16 h;
+} PocketDrawButtonIconsSprt;
+
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u32 code;
+} Tpage;
+
+typedef struct {
+    s16 row;                            // transfer row the sprite belongs to (0 monkeys, 1 items); lit when it equals D_8013F2B8_transferRow in state 0x1D
+    s16 tpageX;                         // texture page VRAM x (getTPage x)
+    s16 tpageY;                         // texture page VRAM y (getTPage y)
+    u16 clutX;                          // CLUT VRAM x (getClut x)
+    u16 clutY;                          // CLUT VRAM y (getClut y)
+    u16 x;                              // screen x
+    u16 y;                              // screen y (drawn at +0x10)
+    u16 w;                              // sprite width
+    u16 h;                              // sprite height
+    u8 u;                               // texture u
+    u8 pad13;
+    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it per frame)
+    u8 pad15;
+} Ent;
+
+typedef struct {
+    u8 taD_8013F5C4[3];
+    u8 len;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 u0, v0;
+    u16 clut;
+    s16 w, h;
+} PocketDrawCountsSprt;
+
+typedef struct {
+    s16 row;                            // transfer row the sprite belongs to (0 monkeys, 1 items); lit when it equals D_8013F2B8_transferRow in state 0x1D
+    s16 tpageX;                         // texture page VRAM x (getTPage x)
+    s16 tpageY;                         // texture page VRAM y (getTPage y)
+    u16 clutX;                          // CLUT VRAM x (getClut x)
+    u16 clutY;                          // CLUT VRAM y (getClut y)
+    s16 x;                              // screen x
+    u16 y;                              // screen y (drawn at +0x10)
+    s16 w;                              // sprite width
+    s16 h;                              // sprite height
+    u8 u;                               // texture u
+    u8 pad13;
+    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it per frame)
+    u8 pad15;
+} Item;
+
+typedef struct {
+    u8 u;
+    u8 pad1;
+    u8 v;
+    u8 pad3;
+    s16 w;
+} Glyph;
+
+typedef struct AnimEntry {
+    s16 icon;                           // index into D_8013F2CC_pocketIcons
+    u16 vStep;                          // v distance between frames
+    u16 frame;                          // current frame, wraps at frameCount
+    s16 frameCount;                     // number of frames
+    u16 timer;                          // frame timer: +1 per call, back to 0 once it exceeds delay
+    s16 delay;                          // the frame advances when timer exceeds it (delay + 1 calls per frame)
+    u16 baseV;                          // v of frame 0
+} AnimEntry;
+
+typedef struct AnimTarget {
+    u8 unk0[0x14];
+    s16 v;                              // texture v of the pocket icon record (D_8013F2CC_pocketIcons)
+} AnimTarget;
+
+typedef struct {
+    u8 tag[3], len;
+    u8 r, g, b, code;
+    s16 x, y, w, h;
+} Tile;
+
+typedef struct {
+    u8 tag[3], len;
+    u32 code;
+} Mode;
+
+extern s16 D_8013AF7E_state;
+extern s32 D_8013F2B0_pocketScreen;
+extern s16 D_8013F2B4_notPocketStation;
+extern s32 D_8013F2B8_transferRow;
+extern Game D_800EC410_game;
+extern Gadgets D_800F51E0_gadgets;
+extern short D_8013F614_counts[];
+extern Unk8 D_8013EF10_pocketClearRect;
+extern s16 D_8013AF8E_fadeState;
+extern s16 D_8013AF90_fadeLevel;
+extern s32 D_8013F2C8_downloadStartTime;
+extern s32 D_800E1A50_cardFilePocketCounts[];
+extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
+extern s16 D_8013F620;
+extern s16 D_8013F62C_countDeltas[];
+extern s16 D_8013F644_countStart[];
+extern s32 D_8013F2C4_countAnimFrame;
+extern s32 D_8013F2C0_downloadConfirmed;
+extern s16 D_8013AF82_yesNoCursor;
+extern s16 D_8013F2BC_pocketFormatDelay;
+extern s16 D_800E3944_cardOp;
+extern CardState D_800E3940_card;
+extern s32 D_800E5548_padRepeat;
+extern Pad D_800E53E0_pad;
+extern u8 *D_800EC414_gamePrim;
+extern Ent D_8013F2CC_pocketIcons[];
+extern Item D_8013F484_countItems[];
+extern Glyph D_8013F5C4_countGlyphs[];
+extern AnimEntry D_8013F58C_iconAnims[];
+
+extern void Gfx_InitBuffers_8005D00C(void);
+extern void ResetGraph(int);
+extern s32 CardMenu_PocketRunMenu_8013F660(void);
+extern short Save_TotalMonkeysCaught_80096390(int);
+extern void CardMenu_ThreadStart_80141A40(void *);
+extern void Pad_Update_80013254(s32);
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern s32 CardMenu_UpdateFade_8013A64C(void);
+extern void func_8014019C(void);
+extern s32 CardMenu_YesNoInput_80139F20(void);
+extern void CardMenu_DrawMainWindow_80139A54(s32);
+extern void CardMenu_DrawBackground_80139A80(void);
+extern void DrawSync(s32);
+extern void VSync(s32);
+extern void PutDispEnv(void *);
+extern void PutDrawEnv(void *);
+extern void DrawOTag(void *);
+extern void ClearImage(void *, s32, s32, s32);
+extern void CardMenu_ThreadRun_80141B30(void);
+extern void CardMenu_ThreadStop_80141AE4(void);
+extern void Card_Request_80010000(s32, s32);
+extern void Save_PackHeader_80095E24(void);
+extern void CardMenu_DrawChecking_8013FF2C(s32);
+extern void CardMenu_DrawDialogBox_80136554(s32, s32, s32, s32);
+extern s32 CardMenu_ConfirmPressed_8013A418(void);
+extern void Sound_PlaySE_800878D0(s32);
+extern void func_8013ED44(void);
+extern void CardMenu_SetState_8013784C(s32, s16);
+extern void MemCardSync(s32, s32 *, s32 *);
+extern void func_80144504(s32);
+extern void McxSync_8014239C(s32, s32 *, s32 *);
+extern void func_8014467C(s32, s16 *);
+extern void func_80143F84(s32, s32, s32);
+extern void func_801440B4(s32);
+extern void CardMenu_PocketDrawButtonLabels_8013FED0(void);
+extern void CardMenu_DrawWindow_80136160(s32, s32, s32, s32);
+
+static inline void addp(Tag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
+
+static inline void addpPocketDrawCounts(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
+
+static inline void addpPocketDrawButtonIcons(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
+
+int CardMenu_PocketGetStats_8013C908(void);
+s32 CardMenu_PocketRunDownload_8013C974(void);
+s32 CardMenu_PocketRunTransfer_8013CB50(void);
+s32 CardMenu_PocketStartCheck_8013D1BC(void);
+s32 CardMenu_PocketDownloadUpdate_8013D218(void);
+s32 CardMenu_PocketTransferUpdate_8013D238(void);
+s32 CardMenu_PocketUpdate_8013D258(void);
+void CardMenu_PocketDownloadThread_8013D6A8(void);
+void CardMenu_PocketTransferThread_8013D784(void);
+s32 CardMenu_PocketOnDownloadCheck_8013D854(void);
+s32 CardMenu_PocketOnTransferCheck_8013D94C(void);
+s32 CardMenu_PocketOnPollCard_8013DA20(void);
+s32 CardMenu_PocketOnDownloadNoCard_8013DA9C(void);
+s32 CardMenu_PocketOnTransferNoCard_8013DB68(void);
+s32 CardMenu_PocketOnDownloading_8013DC10(void);
+s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0);
+s32 CardMenu_PocketOnLoading_8013DE10(void);
+s32 CardMenu_PocketOnLoadDone_8013DED4(void);
+s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0);
+s32 CardMenu_PocketCheckType_8013E0B8(void);
+s32 CardMenu_PocketAppRunning_8013E134(void);
+s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset);
+s32 CardMenu_PocketHideTransfer_8013E24C(void);
+s32 CardMenu_PocketDrawTransferScreen_8013E2B0(void);
+s32 CardMenu_PocketTransferInput_8013E32C(void);
+s32 CardMenu_PocketDrawIcons_8013E458(void);
+s32 CardMenu_PocketDrawCounts_8013E628(void);
+s32 CardMenu_PocketAnimateIcons_8013EB4C(void);
+s32 CardMenu_PocketDrawButtonIcons_8013EC08(void);
+
+// ---- PocketStation flow ---------------------------------------------------
+
+s32 CardMenu_RunPocketStation_8013C810(void) {
+    Gfx_InitBuffers_8005D00C();
+    ResetGraph(1);
+    D_8013AF7E_state = 0xE;
+    D_8013F2B0_pocketScreen = 0;
+    D_8013F2B4_notPocketStation = 1;
+    D_8013F2B8_transferRow = 0;
+    CardMenu_PocketGetStats_8013C908();
+
+    while (1) {
+        switch (D_8013F2B0_pocketScreen) {
+        case 0:
+            if (CardMenu_PocketRunMenu_8013F660() < 0) {
+                goto done;
+            }
+            break;
+        case 1:
+            CardMenu_PocketRunDownload_8013C974();
+            break;
+        case 2:
+            CardMenu_PocketRunTransfer_8013CB50();
+            break;
+        }
+    }
+done:
+    D_800EC410_game.gameMode = 0x15;
+    return 0;
+}
+
+int CardMenu_PocketGetStats_8013C908(void) {
+    D_8013F614_counts[0] = Save_TotalMonkeysCaught_80096390(0);
+    D_8013F614_counts[1] = D_800EC410_game.lives;
+    D_8013F614_counts[2] = D_800EC410_game.slingFlashMax;
+    D_8013F614_counts[3] = D_800EC410_game.slingGuidedMax;
+    D_8013F614_counts[4] = D_800F51E0_gadgets.slingAmmoFlash;
+    D_8013F614_counts[5] = D_800F51E0_gadgets.slingAmmoGuided;
+    return 0;
+}
+
+s32 CardMenu_PocketRunDownload_8013C974(void) {
+    Unk8 rect;
+    s16 var_s2;
+    s32 temp;
+    s32 idx;
+    s32 i;
+    DrawBuffer *p;
+
+    rect = D_8013EF10_pocketClearRect;
+
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    i = 0;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+    i = 1;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+
+    D_800EC410_game.bufIdx = 0;
+    CardMenu_PocketStartCheck_8013D1BC();
+    CardMenu_ThreadStart_80141A40(CardMenu_PocketDownloadThread_8013D6A8);
+    D_8013AF8E_fadeState = 0;
+    D_8013AF90_fadeLevel = 0x1E;
+
+    while (1) {
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
+
+        if (CardMenu_UpdateFade_8013A64C() < 0) {
+            break;
+        }
+
+        if (CardMenu_PocketDownloadUpdate_8013D218() != 0) {
+            // Repeated stores preserve GCC loop-invariant scheduling.
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+        }
+
+        CardMenu_ThreadRun_80141B30();
+        DrawSync(0);
+        VSync(0);
+        idx = D_800EC410_game.bufIdx;
+        D_800EC410_game.frame = D_800EC410_game.frame + 1;
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    }
+
+    CardMenu_ThreadStop_80141AE4();
+    Card_Request_80010000(9, 0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    D_8013F2B0_pocketScreen = 0;
+    return 0;
+}
+
+s32 CardMenu_PocketRunTransfer_8013CB50(void) {
+    Unk8 rect;
+    s16 var_s2;
+    s32 temp;
+    s32 idx;
+    s32 i;
+    DrawBuffer *p;
+
+    rect = D_8013EF10_pocketClearRect;
+
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    i = 0;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+    i = 1;
+    p = &D_800EC410_game.db[i];
+    p->draw.r0 = 0;
+    p->draw.g0 = 0;
+    p->draw.b0 = 0;
+
+    D_800EC410_game.bufIdx = 0;
+    CardMenu_PocketStartCheck_8013D1BC();
+    CardMenu_ThreadStart_80141A40(CardMenu_PocketTransferThread_8013D784);
+    D_8013AF90_fadeLevel = 0x1E;
+    D_8013AF8E_fadeState = 0;
+    D_8013F2B8_transferRow = 0;
+
+    while (1) {
+        Pad_Update_80013254(2);
+        Gfx_SwapBuffers_8005DF78();
+
+        if (CardMenu_UpdateFade_8013A64C() < 0) {
+            break;
+        }
+
+        if (CardMenu_PocketTransferUpdate_8013D238() != 0) {
+            // Repeated stores preserve GCC loop-invariant scheduling.
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+            D_8013AF8E_fadeState = 2;
+        }
+
+        CardMenu_ThreadRun_80141B30();
+        DrawSync(0);
+        VSync(0);
+        idx = D_800EC410_game.bufIdx;
+        D_800EC410_game.frame = D_800EC410_game.frame + 1;
+        PutDispEnv(&D_800EC410_game.db[idx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
+    }
+
+    CardMenu_ThreadStop_80141AE4();
+    Card_Request_80010000(9, 0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+    Save_PackHeader_80095E24();
+    D_8013F2B0_pocketScreen = 0;
+    return 0;
+}
+
+s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 arg1) {
+    s32 i;
+    s32 *p;
+    s32 *q;
+    Unk394C *u;
+
+    D_8013AF7E_state = state;
+
+    switch (state) {
+    case 21:
+        D_8013F2C8_downloadStartTime = ((s32 (*)(s32))VSync)(-1);
+        break;
+    case 32:
+        q = D_800E1A50_cardFilePocketCounts;
+        u = (*(Unk394C **)&D_800E394C_cardPocketImage);
+        p = u->counts;
+
+        if (D_8013F2B8_transferRow == 0) {
+            D_8013F620 = 0;
+
+            for (i = 0; i < 6; i++) {
+                p[i] = q[i];
+            }
+
+            p[6] = D_8013F614_counts[0];
+            break;
+        }
+
+        for (i = 0; i < 12; i++) {
+            D_8013F644_countStart[i] = D_8013F614_counts[i];
+        }
+
+        if (D_8013F614_counts[1] + D_8013F614_counts[7] > 100) {
+            D_8013F62C_countDeltas[1] = 100 - D_8013F614_counts[1];
+        } else {
+            D_8013F62C_countDeltas[1] = D_8013F614_counts[7];
+        }
+
+        D_8013F62C_countDeltas[7] = D_8013F62C_countDeltas[1];
+
+        for (i = 2; i < 4; i++) {
+            if (D_8013F614_counts[i] + D_8013F614_counts[i + 6] >= 100) {
+                D_8013F62C_countDeltas[i] = 99 - D_8013F614_counts[i];
+
+                if (i != 1) {
+                    D_8013F62C_countDeltas[i + 6] = D_8013F644_countStart[i + 6];
+                } else {
+                    D_8013F62C_countDeltas[7] = D_8013F62C_countDeltas[1];
+                }
+            } else {
+                D_8013F62C_countDeltas[i + 6] = D_8013F62C_countDeltas[i] = D_8013F614_counts[i + 6];
+            }
+        }
+
+        for (i = 4; i < 6; i++) {
+            if (D_8013F614_counts[i] + D_8013F614_counts[i + 6] > D_8013F614_counts[i - 2] + D_8013F62C_countDeltas[i - 2]) {
+                D_8013F62C_countDeltas[i] = (D_8013F614_counts[i - 2] + D_8013F62C_countDeltas[i - 2]) - D_8013F614_counts[i];
+            } else if (D_8013F614_counts[i] + D_8013F614_counts[i + 6] >= 100) {
+                D_8013F62C_countDeltas[i] = 99 - D_8013F614_counts[i];
+            } else {
+                D_8013F62C_countDeltas[i] = D_8013F614_counts[i + 6];
+            }
+
+            D_8013F62C_countDeltas[i + 6] = D_8013F62C_countDeltas[i];
+        }
+
+        p[0] = D_8013F644_countStart[7] - D_8013F62C_countDeltas[7];
+        p[1] = D_8013F644_countStart[11] - D_8013F62C_countDeltas[11];
+        p[2] = D_8013F644_countStart[10] - D_8013F62C_countDeltas[10];
+        p[3] = D_8013F644_countStart[9] - D_8013F62C_countDeltas[9];
+        p[4] = D_8013F644_countStart[8] - D_8013F62C_countDeltas[8];
+        p[5] = q[5];
+        p[6] = q[6];
+        break;
+    case 29:
+        if (arg1 == 0) {
+            q = D_800E1A50_cardFilePocketCounts;
+            D_8013F614_counts[6] = q[6];
+            D_8013F614_counts[7] = q[0];
+            D_8013F614_counts[8] = q[4];
+            D_8013F614_counts[9] = q[3];
+            D_8013F614_counts[10] = q[2];
+            D_8013F614_counts[11] = q[1];
+            D_8013F2B8_transferRow = 0;
+        }
+        break;
+    case 34:
+        D_8013F2C4_countAnimFrame = 0;
+
+        if (D_8013F2B8_transferRow != 0) {
+            D_800EC410_game.lives += D_8013F62C_countDeltas[1];
+            D_800EC410_game.slingFlashMax += D_8013F62C_countDeltas[2];
+            D_800EC410_game.slingGuidedMax += D_8013F62C_countDeltas[3];
+            D_800F51E0_gadgets.slingAmmoFlash += D_8013F62C_countDeltas[4];
+            D_800F51E0_gadgets.slingAmmoGuided += D_8013F62C_countDeltas[5];
+        }
+
+        u = (*(Unk394C **)&D_800E394C_cardPocketImage);
+        p = u->counts;
+
+        for (i = 0; i < 7; i++) {
+            D_800E1A50_cardFilePocketCounts[i] = p[i];
+        }
+        break;
+    case 24:
+    case 31:
+    case 40:
+        D_8013AF82_yesNoCursor = 1;
+        break;
+    case 26:
+    case 37:
+    case 39:
+        D_8013F2C0_downloadConfirmed = 0;
+        D_8013AF82_yesNoCursor = 1;
+        break;
+    case 25:
+        D_8013F2BC_pocketFormatDelay = 0;
+        break;
+    case 18:
+    case 30:
+    case 36:
+    case 38:
+        D_800E3944_cardOp = 0xB;
+        break;
+    case 14: case 15: case 16: case 17: case 19: case 20: case 22: case 23:
+    case 27: case 28: case 33: case 35: case 41: case 42: case 43: case 44:
+    case 45: case 46: case 47: case 48: case 49:
+        break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketStartCheck_8013D1BC(void) {
+    D_8013AF7E_state = 0x13;
+    ((s32 (*)())Card_Request_80010000)(8, 0);
+    D_800E3940_card.pktData = (void *)0x80158000;
+    D_800E3940_card.status = 1;
+    D_800E3940_card.retries = 0;
+    ((s32 (*)())Card_Request_80010000)(0xA, 0, &D_800E3940_card);
+    return 0;
+}
+
+s32 CardMenu_PocketDownloadUpdate_8013D218(void) {
+    return CardMenu_PocketUpdate_8013D258() != 0;
+}
+
+s32 CardMenu_PocketTransferUpdate_8013D238(void) {
+    return CardMenu_PocketUpdate_8013D258() != 0;
+}
+
+// Per-frame PocketStation state machine; returns 1 to leave the sub-screen.
+s32 CardMenu_PocketUpdate_8013D258(void) {
+    s32 r;
+    s32 i;
+
+    switch (D_8013AF7E_state) {
+    case 19:
+    case 28:
+        CardMenu_DrawChecking_8013FF2C(0);
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+        break;
+    case 14:
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+        return 1;
+    case 29:
+        CardMenu_PocketDrawTransferScreen_8013E2B0();
+
+        if (CardMenu_PocketTransferInput_8013E32C()) {
+            return 1;
+        }
+        break;
+    case 31:
+    case 40:
+        func_8014019C();
+        r = CardMenu_YesNoInput_80139F20();
+        CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
+        CardMenu_PocketDrawTransferScreen_8013E2B0();
+
+        if (r == 0) {
+            break;
+        }
+
+        if (r == 2) {
+            CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+            break;
+        }
+
+        CardMenu_PocketSetState_8013CD3C(0x20, 0);
+        break;
+    case 49:
+        func_8014019C();
+        CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
+        CardMenu_PocketDrawTransferScreen_8013E2B0();
+
+        if (!CardMenu_ConfirmPressed_8013A418()) {
+            break;
+        }
+
+        Sound_PlaySE_800878D0(3);
+        CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+        break;
+    case 34:
+        if (++D_8013F2C4_countAnimFrame >= 0x5B) {
+            CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+        } else if (D_8013F2B8_transferRow == 0) {
+            D_8013F614_counts[6] = D_8013F614_counts[0] * D_8013F2C4_countAnimFrame / 90;
+        } else {
+            for (i = 1; i < 6; i++) {
+                D_8013F614_counts[i] = D_8013F644_countStart[i] + D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
+            }
+
+            for (i = 7; i < 12; i++) {
+                D_8013F614_counts[i] = D_8013F644_countStart[i] - D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
+            }
+        }
+    case 32:
+    case 33:
+        func_8014019C();
+        CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
+        CardMenu_PocketDrawTransferScreen_8013E2B0();
+        break;
+    case 18:
+    case 30:
+        if (D_800E3944_cardOp != 11) {
+            CardMenu_DrawChecking_8013FF2C(0);
+        } else {
+            func_8014019C();
+        }
+
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+
+        if (D_800E3944_cardOp != 11) {
+            break;
+        }
+
+        if (!CardMenu_ConfirmPressed_8013A418()) {
+            break;
+        }
+
+        Sound_PlaySE_800878D0(3);
+        return 1;
+    case 21:
+    case 48:
+        func_8014019C();
+        func_8013ED44();
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+        break;
+    case 20:
+    case 23:
+    case 36:
+    case 38:
+    case 41:
+    case 42:
+    case 46:
+    case 47:
+        func_8014019C();
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+
+        if (!CardMenu_ConfirmPressed_8013A418()) {
+            break;
+        }
+
+        Sound_PlaySE_800878D0(3);
+        return 1;
+    case 24:
+        func_8014019C();
+        r = CardMenu_YesNoInput_80139F20();
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+
+        if (r == 0) {
+            break;
+        }
+
+        if (r == 2) {
+            return 1;
+        }
+
+        CardMenu_PocketSetState_8013CD3C(0x19, 0);
+        return 0;
+    case 26:
+    case 37:
+    case 39:
+        func_8014019C();
+        r = CardMenu_YesNoInput_80139F20();
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+
+        if (r == 0) {
+            break;
+        }
+
+        if (D_8013F2C0_downloadConfirmed != 0) {
+            break;
+        }
+
+        if (r == 2) {
+            return 1;
+        }
+
+        D_8013F2C0_downloadConfirmed = 1;
+        break;
+    case 25:
+        func_8014019C();
+        CardMenu_DrawMainWindow_80139A54(4);
+        CardMenu_DrawBackground_80139A80();
+        return 0;
+    }
+
+    return 0;
+}
+
+// ---- Threads and callbacks ------------------------------------------------
+
+void CardMenu_PocketDownloadThread_8013D6A8(void) {
+    while (1) {
+        switch (D_8013AF7E_state) {
+        case 19:
+            CardMenu_PocketOnDownloadCheck_8013D854();
+
+            if (D_800E3940_card.op != 13) {
+                Card_Request_80010000(11, 0);
+            }
+            break;
+        case 14:
+        case 20:
+        case 23:
+        case 24:
+        case 36:
+            CardMenu_PocketOnPollCard_8013DA20();
+            Card_Request_80010000(11, 0);
+            break;
+        case 26:
+        case 37:
+        case 39:
+        case 48:
+            ((void (*)(void))CardMenu_PocketOnDownloadConfirm_8013DC98)();
+            Card_Request_80010000(11, 0);
+            break;
+        case 18:
+            CardMenu_PocketOnDownloadNoCard_8013DA9C();
+
+            if (D_800E3940_card.op != 13) {
+                Card_Request_80010000(11, 0);
+            }
+            break;
+        case 21:
+            CardMenu_PocketOnDownloading_8013DC10();
+            break;
+        case 25:
+            ((void (*)(void))CardMenu_PocketOnFormat_8013DF60)();
+            break;
+        }
+    }
+}
+
+void CardMenu_PocketTransferThread_8013D784(void) {
+    while (1) {
+        switch (D_8013AF7E_state) {
+        case 19:
+            CardMenu_PocketOnTransferCheck_8013D94C();
+
+            if (D_800E3940_card.op != 13) {
+                Card_Request_80010000(11, 0);
+            }
+            break;
+        case 32:
+            CardMenu_PocketOnLoading_8013DE10();
+            break;
+        case 33:
+            CardMenu_PocketOnLoadDone_8013DED4();
+            break;
+        case 18:
+            CardMenu_PocketOnTransferNoCard_8013DB68();
+            Card_Request_80010000(11, 0);
+            break;
+        case 29:
+        case 30:
+        case 31:
+        case 34:
+        case 36:
+        case 40:
+        case 49:
+            CardMenu_PocketOnPollCard_8013DA20();
+            Card_Request_80010000(11, 0);
+            break;
+        }
+    }
+}
+
+s32 CardMenu_PocketOnDownloadCheck_8013D854(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 3:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x25,0);
+        break;
+    case 8:
+        if (D_800E3944_cardOp == 0xA) { Card_Request_80010000(0xC,0); break; }
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x27,0);
+        break;
+    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 0:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x18,0);
+        break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 2:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8:
+        if (D_800E3944_cardOp == 0xA) {
+            Card_Request_80010000(0xC,0);
+            break;
+        }
+
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x1D,0);
+        break;
+    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 0:
+    case 3:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x1E,0);
+        break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 2:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnPollCard_8013DA20(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 1:
+        if (D_8013AF7E_state == 0x26) break;
+        CardMenu_PocketSetState_8013CD3C(0x12,0);
+        break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 8:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnDownloadNoCard_8013DA9C(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 3:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x25,0);
+        break;
+    case 8:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x27,0);
+        break;
+    case 0:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x18,0);
+        break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnTransferNoCard_8013DB68(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x1D,0);
+        break;
+    case 0:
+    case 3:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        CardMenu_PocketSetState_8013CD3C(0x1E,0);
+        break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnDownloading_8013DC10(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(0); CardMenu_PocketSetState_8013CD3C(0x26,0); break;
+    case 4: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4); CardMenu_PocketSetState_8013CD3C(0x17,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x2E,0); break;
+    case 0:
+    case 2:
+    case 3:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8:
+        if (D_8013F2C0_downloadConfirmed == 0) break;
+
+        if (D_8013AF7E_state == 0x27) {
+            CardMenu_PocketSetState_8013CD3C(0x1A, 0);
+            break;
+        }
+
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) {
+            CardMenu_PocketSetState_8013CD3C(0x24, 0);
+            break;
+        }
+
+        if (CardMenu_PocketAppRunning_8013E134() != 0) {
+            CardMenu_PocketSetState_8013CD3C(0x14, 0);
+            break;
+        }
+
+        CardMenu_PocketShowTransfer_8013E1A8(1);
+
+        if (D_8013AF7E_state == 0x25) {
+            CardMenu_PocketSetState_8013CD3C(0x30, 0);
+            Card_Request_80010000(0xD, 0);
+
+            if (D_800E3940_card.status == 0) {
+                D_800E3940_card.status = 1;
+            } else if (D_800E3940_card.status == -4) {
+                ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4);
+                CardMenu_PocketSetState_8013CD3C(0x17, 0);
+                break;
+            } else if (D_800E3940_card.status == -7) {
+                ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-7);
+                CardMenu_PocketSetState_8013CD3C(0x12, 0);
+                break;
+            } else if ((u16)(D_800E3940_card.status + 2) < 2) {
+                ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-1);
+                CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+                break;
+            }
+        } else {
+            Card_Request_80010000(0xE, 0);
+        }
+
+        CardMenu_PocketSetState_8013CD3C(0x15, 0);
+        break;
+    case 1:
+        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+        break;
+    case 6:
+    case 7:
+        CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+        break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 9:
+        break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnLoading_8013DE10(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8:
+        CardMenu_PocketCheckType_8013E0B8();
+
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+
+        if (CardMenu_PocketAppRunning_8013E134() != 0) { CardMenu_PocketSetState_8013CD3C(0x14,0); break; }
+
+        if (D_8013F2B8_transferRow == 0) CardMenu_PocketShowTransfer_8013E1A8(0);
+        Card_Request_80010000(0xF,0);
+        CardMenu_PocketSetState_8013CD3C(0x21,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x2F,0); break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnLoadDone_8013DED4(void) {
+    switch ((s16)(D_800E3940_card.status + 8)) {
+    case 8:
+        if (D_8013F2B8_transferRow == 0) ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(0);
+        CardMenu_PocketSetState_8013CD3C(0x22,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 6:
+    case 7: CardMenu_PocketSetState_8013CD3C(0x2F,0); break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 9: break;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
+    D_8013F2BC_pocketFormatDelay = D_8013F2BC_pocketFormatDelay + 1;
+    if (D_8013F2BC_pocketFormatDelay < 3) {
+        return 0;
+    }
+
+    Card_Request_80010000(3, 0);
+
+    if ((u16) (D_800E3940_card.status + 2) < 2) {
+        CardMenu_SetState_8013784C(0x2A, 0);
+        return 0;
+    }
+
+    if (D_800E3940_card.status != 0) {
+        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+        return 0;
+    }
+
+    CardMenu_PocketCheckType_8013E0B8();
+
+    if (D_8013F2B4_notPocketStation != 0) {
+        CardMenu_PocketSetState_8013CD3C(0x24, 0);
+        return 0;
+    }
+
+    if (CardMenu_PocketAppRunning_8013E134() != 0) {
+        CardMenu_PocketSetState_8013CD3C(0x14, 0);
+        return 0;
+    }
+
+    CardMenu_PocketShowTransfer_8013E1A8(1);
+    CardMenu_PocketSetState_8013CD3C(0x30, 0);
+    Card_Request_80010000(0xD, 0);
+
+    if (D_800E3940_card.status == 0) {
+        D_800E3940_card.status = 1;
+    } else if (D_800E3940_card.status == -4) {
+        ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4);
+        CardMenu_PocketSetState_8013CD3C(0x17, 0);
+        return 0;
+    } else if (D_800E3940_card.status == -7) {
+        ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-7);
+        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+        return 0;
+    } else if ((u16) (D_800E3940_card.status + 2) < 2) {
+        ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-1);
+        CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+        return 0;
+    }
+
+    CardMenu_PocketSetState_8013CD3C(0x15, 0);
+    return 0;
+}
+
+// ---- Card state -----------------------------------------------------------
+
+s32 CardMenu_PocketCheckType_8013E0B8(void) {
+    s32 cmd;
+    s32 result;
+
+    MemCardSync(0, &cmd, &result);
+    func_80144504(0);
+    McxSync_8014239C(0, &cmd, &result);
+
+    if (result == 0) {
+        D_8013F2B4_notPocketStation = 0;
+    } else {
+        D_8013F2B4_notPocketStation = 1;
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketAppRunning_8013E134(void) {
+    s16 status[16];
+    s32 cmd;
+    s32 result;
+    s32 ret;
+
+    if (D_8013F2B4_notPocketStation == 0) {
+        MemCardSync(0, &cmd, &result);
+        func_8014467C(0, status);
+        McxSync_8014239C(0, &cmd, &result);
+        ret = status[0];
+    } else {
+        ret = 0;
+    }
+
+    return ret;
+}
+
+s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset) {
+    s32 cmd;
+    s32 result;
+    s32 *p;
+    s32 i;
+
+    if (reset != 0) {
+        p = &D_800E394C_cardPocketImage->slingFlashMax;
+        D_800E394C_cardPocketImage->monkeysCaught = (*(s16 *)&D_8013F614_counts);
+
+        for (i = 4; i >= 0; i--) {
+            *p-- = 0;
+        }
+    }
+
+    if (D_8013F2B4_notPocketStation != 0) {
+        return 0;
+    }
+
+    MemCardSync(0, &cmd, &result);
+    func_80143F84(0, 1, 0x3C);
+    McxSync_8014239C(0, &cmd, &result);
+    return 0;
+}
+
+// Callers pass a value (0, -1, -4, -7); it is not read.
+s32 CardMenu_PocketHideTransfer_8013E24C(void) {
+    s32 cmd;
+    s32 result;
+
+    if (D_8013F2B4_notPocketStation != 0) {
+        return 0;
+    }
+
+    MemCardSync(0, &cmd, &result);
+    func_801440B4(0);
+    McxSync_8014239C(0, &cmd, &result);
+    return 0;
+}
+
+// ---- Drawing --------------------------------------------------------------
+
+s32 CardMenu_PocketDrawTransferScreen_8013E2B0(void) {
+    CardMenu_PocketDrawIcons_8013E458();
+    CardMenu_PocketDrawCounts_8013E628();
+
+    if (D_8013AF7E_state == 0x1D) {
+        CardMenu_PocketDrawButtonIcons_8013EC08();
+        CardMenu_PocketDrawButtonLabels_8013FED0();
+    }
+
+    CardMenu_DrawWindow_80136160(0xC, 0x14, 0x160, 0x5E);
+    CardMenu_DrawWindow_80136160(0xC, 0x7E, 0x160, 0x6A);
+    CardMenu_DrawBackground_80139A80();
+    return 0;
+}
+
+s32 CardMenu_PocketTransferInput_8013E32C(void) {
+    s16 fade;
+    s32 flags;
+
+    fade = D_8013AF8E_fadeState;
+    if (fade != 1) {
+        return 0;
+    }
+
+    if (D_800E5548_padRepeat == 0x1000) {
+        Sound_PlaySE_800878D0(0);
+        D_8013F2B8_transferRow -= 1;
+        if (D_8013F2B8_transferRow < 0) {
+            D_8013F2B8_transferRow = fade;
+        }
+    }
+
+    if (D_800E5548_padRepeat == 0x4000) {
+        Sound_PlaySE_800878D0(0);
+        D_8013F2B8_transferRow += 1;
+        if (D_8013F2B8_transferRow >= 2) {
+            D_8013F2B8_transferRow = 0;
+        }
+    }
+
+    flags = D_800E53E0_pad.changed & D_800E53E0_pad.held;
+    if (flags & 0x800) {
+        Sound_PlaySE_800878D0(1);
+        return 1;
+    }
+
+    if (flags & 0x20) {
+        Sound_PlaySE_800878D0(3);
+
+        if (D_8013F2B8_transferRow == 0) {
+            if (D_8013F614_counts[0] > D_8013F614_counts[6]) {
+                CardMenu_PocketSetState_8013CD3C(0x1F, 0);
+            } else {
+                CardMenu_PocketSetState_8013CD3C(0x31, 0);
+            }
+        } else {
+            CardMenu_PocketSetState_8013CD3C(0x28, 0);
+        }
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketDrawIcons_8013E458(void) {
+    u8 *p;
+    s32 i;
+    s32 t;
+
+    p = D_800EC410_game.prim;
+
+    for (i = 0; i < 20; i++) {
+        if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+            ((PocketDrawButtonIconsSprt *)p)->len = 4;
+            ((PocketDrawButtonIconsSprt *)p)->code = 0x65;
+        } else {
+            ((PocketDrawButtonIconsSprt *)p)->len = 4;
+            ((PocketDrawButtonIconsSprt *)p)->code = 0x64;
+            ((PocketDrawButtonIconsSprt *)p)->r = 0x30;
+            ((PocketDrawButtonIconsSprt *)p)->g = 0x30;
+            ((PocketDrawButtonIconsSprt *)p)->b = 0x30;
+        }
+
+        ((PocketDrawButtonIconsSprt *)p)->clut = (D_8013F2CC_pocketIcons[i].clutY << 6) | ((D_8013F2CC_pocketIcons[i].clutX >> 4) & 0x3F);
+        ((PocketDrawButtonIconsSprt *)p)->x = D_8013F2CC_pocketIcons[i].x;
+        ((PocketDrawButtonIconsSprt *)p)->y = D_8013F2CC_pocketIcons[i].y + 0x10;
+        ((PocketDrawButtonIconsSprt *)p)->w = D_8013F2CC_pocketIcons[i].w;
+        t = D_8013F2CC_pocketIcons[i].h;
+        ((PocketDrawButtonIconsSprt *)p)->h = t;
+        ((PocketDrawButtonIconsSprt *)p)->u = D_8013F2CC_pocketIcons[i].u;
+        ((PocketDrawButtonIconsSprt *)p)->v = D_8013F2CC_pocketIcons[i].v;
+        {
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 t = getaddr24(ot);
+            setaddr24(ot, (u32)p << 8);
+            setaddr24(p, t);
+        }
+
+        p += sizeof(PocketDrawButtonIconsSprt);
+        ((Tpage *)p)->len = 1;
+        t = D_8013F2CC_pocketIcons[i].tpageY & 0x100;
+        ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC_pocketIcons[i].tpageX & 0x3FF) >> 6) | ((D_8013F2CC_pocketIcons[i].tpageY & 0x200) << 2) | 0xE1000200;
+        {
+            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 t = getaddr24(ot);
+            setaddr24(ot, (u32)p << 8);
+            setaddr24(p, t);
+        }
+
+        p += sizeof(Tpage);
+    }
+
+    D_800EC414_gamePrim = p;
+    ((void (*)(s32))CardMenu_PocketAnimateIcons_8013EB4C)(1);
+    return 0;
+}
+
+s32 CardMenu_PocketDrawCounts_8013E628(void) {
+    s32 d[3];
+    PocketDrawCountsSprt *p;
+    s32 i, j, n, x;
+    s16 v;
+
+    p = (PocketDrawCountsSprt *)D_800EC410_game.prim;
+
+    for (i = 0; i < 12; i++) {
+        if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+            p->len = 4;
+            p->code = 0x65;
+        } else {
+            p->len = 4;
+            p->code = 0x64;
+            p->r0 = 0x30;
+            p->g0 = 0x30;
+            p->b0 = 0x30;
+        }
+
+        p->clut = (D_8013F484_countItems[i].clutY << 6) | ((D_8013F484_countItems[i].clutX >> 4) & 0x3F);
+        p->x0 = D_8013F484_countItems[i].x;
+
+        if (D_8013F484_countItems[i].row == 0) {
+            p->y0 = D_8013F484_countItems[i].y + 3;
+            p->w = D_8013F5C4_countGlyphs[12].w;
+            p->h = 9;
+            p->u0 = D_8013F484_countItems[i].u + D_8013F5C4_countGlyphs[12].u;
+            p->v0 = D_8013F484_countItems[i].v + D_8013F5C4_countGlyphs[12].v;
+        } else {
+            p->y0 = D_8013F484_countItems[i].y;
+            p->w = D_8013F5C4_countGlyphs[10].w;
+            p->h = 0xF;
+            p->u0 = D_8013F484_countItems[i].u + D_8013F5C4_countGlyphs[10].u;
+            p->v0 = D_8013F484_countItems[i].v + D_8013F5C4_countGlyphs[10].v;
+        }
+
+        p->y0 += 0x10;
+        addpPocketDrawCounts(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+        p++;
+        v = D_8013F614_counts[i];
+
+        if (i == 1) {
+            v--;
+        }
+
+        d[0] = (s16)(v % 10);
+        if (d[0] == 0) {
+            d[0] = 10;
+        }
+
+        d[0]--;
+        d[1] = (s16)((s16)(v % 100) / 10);
+        if (d[1] == 0) {
+            d[1] = 10;
+        }
+
+        d[1]--;
+        d[2] = (s16)(v / 100);
+        if (d[2] == 0) {
+            d[2] = 10;
+        }
+
+        d[2]--;
+
+        if (i == 0 || i == 6) {
+            n = 3;
+            x = D_8013F484_countItems[i].x + 0x34;
+        } else {
+            n = 2;
+            x = D_8013F484_countItems[i].x + 0x26;
+        }
+
+        for (j = 0; j < n; j++) {
+            if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+                p->len = 4;
+                p->code = 0x65;
+            } else {
+                p->len = 4;
+                p->code = 0x64;
+                p->r0 = 0x30;
+                p->g0 = 0x30;
+                p->b0 = 0x30;
+            }
+
+            p->clut = (D_8013F484_countItems[i].clutY << 6) | ((D_8013F484_countItems[i].clutX >> 4) & 0x3F);
+            p->x0 = x - D_8013F5C4_countGlyphs[d[j]].w;
+            p->y0 = D_8013F484_countItems[i].y + 0x10;
+            p->w = D_8013F5C4_countGlyphs[d[j]].w;
+            p->h = 0xF;
+            p->u0 = D_8013F484_countItems[i].u + D_8013F5C4_countGlyphs[d[j]].u;
+            p->v0 = D_8013F484_countItems[i].v + D_8013F5C4_countGlyphs[d[j]].v;
+            addpPocketDrawCounts(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+            p++;
+            { s32 t = x - 2; x = t - D_8013F5C4_countGlyphs[d[j]].w; }
+        }
+    }
+
+    ((u8 *)p)[3] = 1;
+    ((u32 *)p)[1] = 0xE1000209;
+    addpPocketDrawCounts(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
+    p = (PocketDrawCountsSprt *)((u8 *)p + 8);
+    D_800EC410_game.prim = (u8 *)p;
+    return 0;
+}
+
+// PocketDrawIcons passes 1; it is not read.
+s32 CardMenu_PocketAnimateIcons_8013EB4C(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8013F58C_iconAnims[i].timer++;
+        if ((s16) D_8013F58C_iconAnims[i].timer > D_8013F58C_iconAnims[i].delay) {
+            D_8013F58C_iconAnims[i].timer = 0;
+            D_8013F58C_iconAnims[i].frame++;
+            if ((s16) D_8013F58C_iconAnims[i].frame >= D_8013F58C_iconAnims[i].frameCount) {
+                D_8013F58C_iconAnims[i].frame = 0;
+            }
+
+            ((AnimTarget *)&D_8013F2CC_pocketIcons)[D_8013F58C_iconAnims[i].icon].v =
+                D_8013F58C_iconAnims[i].baseV + D_8013F58C_iconAnims[i].vStep * D_8013F58C_iconAnims[i].frame;
+        }
+    }
+
+    return 0;
+}
+
+s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
+    PocketDrawButtonIconsSprt *t;
+
+    t = (PocketDrawButtonIconsSprt *)D_800EC410_game.prim;
+    t->len = 4;
+    t->code = 0x65;
+    t->clut = 0x7C5D;
+    t->x = 0x64;
+    t->y = 0xE8;
+    t->w = 0x13;
+    t->h = 0x11;
+    t->u = 0;
+    t->v = 0x98;
+    addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
+    t++;
+    t->len = 4;
+    t->code = 0x65;
+    t->clut = 0x7C1D;
+    t->x = 0xDC;
+    t->y = 0xE8;
+    t->w = 0x13;
+    t->h = 0x11;
+    t->u = 0;
+    t->v = 0x80;
+    addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
+    t++;
+    ((Mode *)t)->len = 1;
+    ((Mode *)t)->code = 0xE1000217;
+    addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
+    t = (PocketDrawButtonIconsSprt *)((u8 *)t + 8);
+    D_800EC410_game.prim = (u8 *)t;
+    return 0;
+}

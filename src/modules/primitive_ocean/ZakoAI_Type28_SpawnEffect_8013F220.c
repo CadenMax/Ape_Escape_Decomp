@@ -1,7 +1,0 @@
-#include "ctx.h"
-
-extern void Zako_SpawnEffect_80057524(int a, int b, int c, int d, int e);
-
-void ZakoAI_Type28_SpawnEffect_8013F220(int z) {
-    Zako_SpawnEffect_80057524(z, 0x106, 0, 0, 0);
-}
