@@ -1,18 +1,19 @@
 // card_draw.c: the memory card screens' labels and panels: menu titles, action lists, name-entry labels, slot
-// panels, 0x8013FB60-0x8014019C, CardMenu_DrawMenuTitle_8013FB60 .. CardMenu_DrawEmptySlot_80140124 in address
-// order (11 functions). The decompiled part of one of the developers' original files, recovered from the link
-// layout: it starts right after the data of the object before it (0x8013FB38-0x8013FB60): this linker places each
-// object's rodata, data and bss right behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between
-// two runs of code ends an object (that object's code, 0x8013FA28-0x8013FB38, is a function the disassembly carries
-// as data words, not decompiled); the object goes on with a function the disassembly carries as data words,
-// 0x8014019C-0x801403D4 (not decompiled; 0x8014019C is not 16-aligned, so it belongs to the same object), and the
-// object's data follows that (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 3 of its function
-// starts could begin an object unseen (16-aligned, no padding before them); the rodata order ties 2 of them to the
-// functions before it and the other one shows nothing either way, so it is one file as far as the layout shows. The
-// file name is ours: no string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2
-// -G0 -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
+// panels, the current state's message lines, 0x8013FB60-0x801403D4, CardMenu_DrawMenuTitle_8013FB60 ..
+// CardMenu_DrawStateMessages_8014019C in address order (12 functions). One of the developers' original files,
+// recovered from the link layout: it starts right after the data of the object before it (0x8013FB38-0x8013FB60):
+// this linker places each object's rodata, data and bss right behind its code, as Sony's LIBMCX objects in
+// bns.00E000 show, so data between two runs of code ends an object; its object's data (CardMenu_DrawStateMessages'
+// switch table at 0x801403E0, then the message lines and labels, 0x801403D4-0x80141A40) follows, and closes it
+// (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 3 of its function starts could begin an
+// object unseen (16-aligned, no padding before them); the rodata order ties 2 of them to the functions before it and
+// the other one shows nothing either way, so it is one file as far as the layout shows. CardMenu_DrawStateMessages
+// was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name is ours: no string in the
+// module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
+// for each of its functions (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
+#include "card.h"
 
 typedef struct {
     s16 x;                              // row x (CardMenu_DrawText_80136000 x; -1 centres)
@@ -51,6 +52,15 @@ typedef struct Data {
     u8 pad[0x24];
 } Data;
 
+typedef struct TextRange {
+    s16 first;                          // first line in D_801404A0_messages
+    s16 count;                          // number of lines
+} TextRange;
+
+typedef struct SlotName {
+    u8 name[0x7A0];
+} SlotName;
+
 typedef struct Item {
     s16 x;
     s16 y;
@@ -86,12 +96,17 @@ extern Sub D_80141734_nameEntryLabels[];
 extern char D_80141854_pocketMenuItems[];
 extern Data D_8014192C_pocketButtonLabels[];
 extern Item D_801404A0_messages[];
+extern TextRange D_80141970_stateMessages[];
+extern s16 D_8013AF7E_state;
+extern CardState D_800E3940_card;
+extern SlotName D_800E1AD8_cardSlotNames[];
 extern Game D_800EC410_game;
 extern u8 D_80141464_yesNoLabels[];
 extern Buf D_80141680_buttonHelp[];
 extern Unk80141 D_801416E8_emptySlotLabels[2];
 
-extern void CardMenu_DrawText_80136000(void *arg0, s16 arg1, s16 arg2, s32 arg3);
+extern void CardMenu_DrawText_80136000(void *str, s32 x, s32 y, s32 clutY);
+extern s32 CardMenu_TextWidth_80136120(u8 *str);
 extern void Pause_DrawCursor_800821B0(s32, s32, s32);
 
 s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
@@ -264,7 +279,83 @@ s32 CardMenu_DrawEmptySlot_80140124(s32 slot) {
 
     yOff = slot * 0x30;
     D_801416E8_emptySlotLabels[0].text[4] = slot + 0x6B;
-    ((void (*)(void *, s16, s32, s32))CardMenu_DrawText_80136000)(D_801416E8_emptySlotLabels[0].text, D_801416E8_emptySlotLabels[0].x, D_801416E8_emptySlotLabels[0].y + yOff, 1);
-    ((void (*)(void *, s16, s32, s32))CardMenu_DrawText_80136000)(D_801416E8_emptySlotLabels[1].text, D_801416E8_emptySlotLabels[1].x, D_801416E8_emptySlotLabels[1].y + yOff, 0);
+    CardMenu_DrawText_80136000(D_801416E8_emptySlotLabels[0].text, D_801416E8_emptySlotLabels[0].x, D_801416E8_emptySlotLabels[0].y + yOff, 1);
+    CardMenu_DrawText_80136000(D_801416E8_emptySlotLabels[1].text, D_801416E8_emptySlotLabels[1].x, D_801416E8_emptySlotLabels[1].y + yOff, 0);
+    return 0;
+}
+
+// Draws the message lines of the current screen state: D_80141970_stateMessages[D_8013AF7E_state] gives a run of
+// lines in D_801404A0_messages (states 3, 14, 15, 19, 22 and 27-29 draw none). A line at x -2 is centred and blinks
+// (hidden while frame % 20 > 10); a line at x -3 is the selected slot's save name followed by the line's text,
+// centred together; any other line is drawn as it is (x -1 centres it, CardMenu_DrawText).
+s32 CardMenu_DrawStateMessages_8014019C(void) {
+    s32 first;
+    s32 i;
+    s32 x;
+
+    switch (D_8013AF7E_state) {
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 16:
+    case 17:
+    case 18:
+    case 20:
+    case 21:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    case 48:
+    case 49:
+        first = D_80141970_stateMessages[D_8013AF7E_state].first;
+
+        for (i = 0; i < D_80141970_stateMessages[D_8013AF7E_state].count; i++) {
+            if (D_801404A0_messages[first + i].x == -2 && D_800EC410_game.frame % 20 > 10) {
+                continue;
+            }
+
+            if (D_801404A0_messages[first + i].x == -3) {
+                x = 0xC0 - (CardMenu_TextWidth_80136120(D_800E1AD8_cardSlotNames[D_800E3940_card.slot].name)
+                            + CardMenu_TextWidth_80136120(D_801404A0_messages[first + i].data)) / 2;
+                CardMenu_DrawText_80136000(D_800E1AD8_cardSlotNames[D_800E3940_card.slot].name, x,
+                                           D_801404A0_messages[first + i].y, 0);
+                CardMenu_DrawText_80136000(D_801404A0_messages[first + i].data,
+                                           x + CardMenu_TextWidth_80136120(D_800E1AD8_cardSlotNames[D_800E3940_card.slot].name),
+                                           D_801404A0_messages[first + i].y, 0);
+            } else {
+                CardMenu_DrawText_80136000(D_801404A0_messages[first + i].data, D_801404A0_messages[first + i].x,
+                                           D_801404A0_messages[first + i].y, 0);
+            }
+        }
+        break;
+    }
+
     return 0;
 }

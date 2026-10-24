@@ -140,6 +140,9 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       extend that one section, and with two or
                                       more it ends on an 8-byte boundary, the
                                       size GNU as pads that section to)
+                                      (an `alabel .L<ADDR>` inside a span C now
+                                      defines stays as an alias of func_<ADDR>,
+                                      for asm that still jumps to it)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report
                                       (split-funcs, formerly mizuchi-prep, which
@@ -154,9 +157,12 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       placement's load address out of its own
                                       jal sites instead of being given one;
                                       writes psyq_names.json (grid tooltips)
-                                      + psyq_link.json (gen-link relinks all
-                                      139 modules from the SDK objects at
-                                      build time); a placement must start a
+                                      + psyq_link.json (gen-link relinks
+                                      those modules from the SDK objects at
+                                      build time, a BNS module its rows of
+                                      psyq_link.bns.json; one that also holds
+                                      decompiled C stays asm, shown as Psy-Q
+                                      asm); a placement must start a
                                       function (candidate start, or after a
                                       jump + delay slot + padding), never sit
                                       inside one; --include-matched --dry-run
@@ -192,8 +198,12 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       only -- Psy-Q SDK functions are linked
                                       from Sony's objects, not decompiled, and
                                       are reported in their own column, and
-                                      so is handwritten asm (crt0/COP0, listed
-                                      in tools/handwritten_asm.json). The
+                                      so is handwritten asm (crt0/COP0 and the
+                                      FMV decompressor, listed in
+                                      tools/handwritten_asm.json). SDK code
+                                      assembled from the dump (a module gen-link
+                                      does not relink) is counted as "built
+                                      from the dump". The
                                       per-function grids (hover for name,
                                       matched cells link to their src/ file)
                                       live under docs/progress/ because five
@@ -344,7 +354,9 @@ def cmd_extract_disc(args):
 # region and restore whatever mode was in effect, so a div inside one of cc1's
 # own noreorder blocks cannot silently re-enable reordering.
 
-RE_MOVE = re.compile(r"^(\s*)move\t(\$\w+),(\$\w+)\s*$")
+# cc1 may comment a move (`move $sp,$fp  # sp not trusted here`, the epilogue of a
+# frame-pointer function); the comment is dropped with the expansion
+RE_MOVE = re.compile(r"^(\s*)move\t(\$\w+),(\$\w+)\s*(?:#.*)?$")
 RE_DIV = re.compile(r"^\s*(div|divu|rem|remu)\t(\$\w+),(\$\w+),(\$\w+)\s*$")
 
 
@@ -1540,6 +1552,21 @@ def _psyq_func_solve(relocs, body, hit, values, word, half, raw, gp0):
     return env if out == raw(hit, len(body)) else None
 
 
+def _bns_link_map(key):
+    """A BNS module's rows of tools/psyq_link.bns.json (one file for the whole
+    container, keyed by container offset), re-keyed by load address like an
+    image's own psyq_link file; None when the image is not a BNS module."""
+    return _psyq_json(key, "link") if key.startswith("bns.") else None
+
+
+def _psyq_link_map():
+    """The relink map gen-link uses for the selected image: its psyq_link file,
+    or for a BNS module its rows of psyq_link.bns.json; None when there is none."""
+    if PSYQ_LINK.exists():
+        return json.loads(PSYQ_LINK.read_text())
+    return _bns_link_map(IMAGE_KEY)
+
+
 def _psyq_carveouts(funcs, c_extents, libdir, gp0):
     """Every relink-proven module in tools/psyq_link.json becomes a carve at
     its exact address extent [base, base+size). The build drops these ranges
@@ -1549,7 +1576,7 @@ def _psyq_carveouts(funcs, c_extents, libdir, gp0):
     function is skipped (C wins). Returns [(start, end, key, words, labels)]
     with labels = [(offset, symbol, is_global)] for every disassembled
     function start and SDK symbol inside the extent."""
-    link_map = json.loads(PSYQ_LINK.read_text())
+    link_map = dict(_psyq_link_map() or {})
     link_map.pop("__gp0__", None)
     by_key = {}
     for lib, mod, parts, sid, body, mask, syms in _psyq_modules(libdir):
@@ -1706,11 +1733,11 @@ def cmd_gen_link(args):
 
     # ---- Psy-Q modules: SDK objects relinked via tools/psyq_link.json ----
     psyq_items = []
-    if PSYQ_LINK.exists():
+    if _psyq_link_map():
         libdir = Path(os.environ.get(
             "PSYQ_LIBS", str(Path.home() / "ape-tools" / "psyq" / "v45" / "LIB"))).expanduser()
         if libdir.is_dir():
-            link_map_gp0 = json.loads(PSYQ_LINK.read_text()).get("__gp0__", 0)
+            link_map_gp0 = _psyq_link_map().get("__gp0__", 0)
             c_extents = [(vram_of(funcs[n]["start_off"]),
                           vram_of(funcs[n]["end_off"])) for n in span_group]
             psyq_items = _psyq_carveouts(funcs, c_extents, libdir, link_map_gp0)
@@ -1857,10 +1884,20 @@ def cmd_gen_link(args):
                      for n in span_group}
     out = []
     pending_section = None            # a chunk must be opened before next asm
+    kept_locals = {}                  # `.L` labels inside dropped spans -> address
     i = 0
     while i < len(lines):
         if i in drop_by_start:                       # C-matched: drop the span
             end_line, restart = drop_by_start[i]
+            # an assembler-local label inside the span can still be the target
+            # of asm that stays (MINI3's crt0 `j .L80100DB8` into main(), which
+            # the disassembly carried as data until 2026-10-24): keep it as an
+            # alias of the address-named symbol gen-undefined then defines at
+            # its address, so the jump assembles unchanged
+            for k in range(i, end_line + 1):
+                m = re.match(r"\s*alabel\s+(\.L([0-9A-Fa-f]{8}))\s*$", lines[k])
+                if m:
+                    kept_locals[m.group(1)] = int(m.group(2), 16)
             pending_section = restart
             i = end_line + 1
             continue
@@ -1891,6 +1928,7 @@ def cmd_gen_link(args):
         else:
             out.append(wordize_mips3(line))
         i += 1
+    out += [f".set {n}, func_{a:08X}" for n, a in sorted(kept_locals.items())]
     (gen_dir / "800_split.s").write_text("\n".join(out) + "\n")
 
     # ---- write per-unit split asm ----
@@ -2044,7 +2082,7 @@ def cmd_gen_link(args):
     # ---- map for diff reporting ----
     mapping = {"__header__": {"vram": VRAM_BASE - FILE_BASE, "offset": 0, "size": FILE_BASE, "source": "build/gen/header.s (copied from the original EXE)"}}
     psyq_meta = {f"psyq_{int(a, 16):08X}": v for a, v in
-                 json.loads(PSYQ_LINK.read_text()).items()
+                 (_psyq_link_map() or {}).items()
                  if a != "__gp0__"} if psyq_items else {}
     for kind, start, end, name in items:
         # a switch table shares its function's name, so key it by address or it
@@ -5021,7 +5059,8 @@ CELL_RECTS = {
     "h": '<rect x="1" y="1" width="12" height="12" rx="2" fill="#d29922"/>',
 }
 STATUS_LABEL = {"m": "matched", "o": "open (GCC 2.7.2)",
-                "s": "open (GCC 2.8.1)", "p": "Psy-Q library",
+                "s": "open (GCC 2.8.1)",
+                "p": "Psy-Q library code identified by a relink proof, built from the asm dump",
                 "P": "linked from Psy-Q SDK 4.5 objects",
                 "h": "handwritten assembly, stays asm"}
 IMAGES_JSON = ROOT / "tools" / "images.json"
@@ -5101,10 +5140,18 @@ def _cells_for_row(img):
             continue                       # not carved/disassembled yet
         lines, funcs, _ = parse_800()
         by_addr, ext, hand = src_by_addr(), _sdk_extents(key), _handwritten(key)
+        # gen-link relinks a module only when no C function sits inside it (C
+        # wins, _psyq_carveouts); the rest of such a module is identified by its
+        # relink proof but still built from the asm dump: "Psy-Q asm", not "linked"
+        c_addrs = sorted(by_addr)
+        dump_ext = [(lo, hi) for lo, hi in ext
+                    if bisect.bisect_left(c_addrs, lo) < bisect.bisect_left(c_addrs, hi)]
         for n, f in sorted(funcs.items(), key=lambda kv: kv[1]["start_off"]):
             vram, addr = vram_of(f["start_off"]), addr_in_name(n)
             if addr in by_addr:
                 c = "m"
+            elif any(lo <= vram < hi for lo, hi in dump_ext):
+                c = "p"
             elif any(lo <= vram < hi for lo, hi in ext):
                 c = "P"
             elif vram in hand:
@@ -5224,7 +5271,7 @@ def _disc_svg(stats):
     svg += [f'<text x="0" y="15">whole disc · {done:,} / {total:,} · '
             f'{_pct(done, total)}</text>',
             f'<text x="{BAR_W}" y="15" text-anchor="end" class="sub">'
-            f'{matched:,} decompiled · {sdk:,} Psy-Q linked · {hand:,} handwritten asm</text>']
+            f'{matched:,} decompiled · {sdk:,} Psy-Q SDK · {hand:,} handwritten asm</text>']
     svg += _bar("d", 0, 24, BAR_W, 8,
                 [(matched, total, C_MATCH), (sdk, total, C_SDK), (hand, total, C_HAND)])
 
@@ -5242,7 +5289,7 @@ def _disc_svg(stats):
         svg.append(f'<text x="{BAR_W - 58}" y="{y + 14}" text-anchor="end" class="sub">'
                    f'{s["done"]:,} / {s["total"]:,}</text>')
 
-    svg += _legend([("m", "decompiled"), ("P", "Psy-Q SDK linked"), ("h", "handwritten asm"),
+    svg += _legend([("m", "decompiled"), ("P", "Psy-Q SDK"), ("h", "handwritten asm"),
                     ("r", "remaining")],
                    rows_y + row_h * len(stats) + leg_gap)
     svg.append("</svg>")
@@ -5321,6 +5368,13 @@ def _image_sections(stats, grids):
     disc_matched = sum(s["matched"] for s in stats)
     disc_sdk = sum(s["sdk"] for s in stats)
     disc_hand = sum(s["hand"] for s in stats)
+    disc_dump = sum(s["counts"]["p"] for s in stats)
+
+    def sdk_cell(n, dump, bold=""):
+        # Psy-Q code gen-link does not relink (its module holds C functions too)
+        # is identified, but its bytes still come from the asm dump: say so
+        return (f"{bold}{n:,}{bold}" if not dump
+                else f"{bold}{n:,}{bold} ({dump:,} built from the dump)")
 
     for s in stats:
         img = s["img"]
@@ -5328,15 +5382,19 @@ def _image_sections(stats, grids):
         name = (f"[`{img['file']}`]({GRID_DIR}/{s['key']}.md)" if s["key"] in grids
                 else f"`{img['file']}`")
         rows.append(f"| {name} | {img.get('short', img['title'])} | {s['total']:,} | {s['matched']:,} "
-                    f"| {s['sdk']:,} | {s['hand']:,} | {pct} |")
+                    f"| {sdk_cell(s['sdk'], s['counts']['p'])} | {s['hand']:,} | {pct} |")
 
     rows.append(f"| **whole disc** | | **{disc_total:,}** "
-                f"| **{disc_matched:,}** | **{disc_sdk:,}** | **{disc_hand:,}** "
+                f"| **{disc_matched:,}** | {sdk_cell(disc_sdk, disc_dump, '**')} | **{disc_hand:,}** "
                 f"| **{_pct((disc_matched + disc_sdk + disc_hand), disc_total)}** |")
     table = ["| file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |",
              "|---|---|---|---|---|---|---|"] + rows
     return ("![Decompilation progress](docs/images/progress.svg)\n\n"
             + "\n".join(table) + "\n\n"
+            + ("Psy-Q SDK functions \"built from the dump\" are Sony code identified by a relink "
+               "proof whose module also holds functions decompiled to C, so the build assembles "
+               "them from the disassembly instead of relinking Sony's object.\n\n"
+               if disc_dump else "")
             + "Click a file for a map of every function in it.\n")
 
 
@@ -5357,7 +5415,9 @@ def _grid_page(s, grids):
         "<sub>" + " · ".join(facts) + "</sub>", "",
         f"{s['done']:,} of {s['total']:,} functions accounted for — "
         f"{s['matched']:,} decompiled"
-        + (f", {s['sdk']:,} linked from the Psy-Q SDK" if s["sdk"] else "")
+        + (f", {s['counts']['P']:,} linked from the Psy-Q SDK" if s["counts"]["P"] else "")
+        + (f", {s['counts']['p']:,} Psy-Q SDK code identified by a relink proof but built from "
+           "the asm dump" if s["counts"]["p"] else "")
         + (f", {s['hand']:,} handwritten assembly." if s["hand"] else "."), "",
         "One cell per function, in address order. Hover for the name; a green cell "
         "links to its C source. Generated by `ape.py progress` — do not edit.", "",
@@ -5419,9 +5479,11 @@ def cmd_progress(args):
     total = sum(s["total"] for s in stats)
     game = sum(s["game"] for s in stats)
     done = matched + sdk + hand
+    dump = sum(s["counts"]["p"] for s in stats)
     print(f"progress: {done:,} / {total:,} ({_pct(done, total)}) "
-          f"across {len(stats)} images — {matched:,} decompiled, {sdk:,} Psy-Q "
-          f"linked, {hand:,} handwritten asm, {game - matched:,} left -> {args.out} + README")
+          f"across {len(stats)} images — {matched:,} decompiled, {sdk - dump:,} Psy-Q "
+          f"linked, {dump:,} Psy-Q built from the dump, {hand:,} handwritten asm, "
+          f"{game - matched:,} left -> {args.out} + README")
 
 
 # ==============================================================================

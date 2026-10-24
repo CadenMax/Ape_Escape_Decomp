@@ -18,7 +18,7 @@
 Boot_CheckLibCrypt_80136920:
 	addiu   $sp, $sp, -0x20
 	sw      $ra, 0x18($sp)
-	jal     func_801384B0
+	jal     Boot_SetBreakpoints_801384B0
 	 nop
 	addiu   $v0, $zero, 0x20
 	sb      $v0, 0x10($sp)

@@ -1,16 +1,15 @@
-// card_pocket.c: the PocketStation screens: the download and transfer flow, 0x8013C810-0x8013ED44,
-// CardMenu_RunPocketStation_8013C810 .. CardMenu_PocketDrawButtonIcons_8013EC08 in address order (31 functions).
-// The decompiled part of one of the developers' original files, recovered from the link layout: it starts right
-// after the data of the object before it (0x8013C7D8-0x8013C810): this linker places each object's rodata, data and
-// bss right behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an
-// object (that object's code, 0x8013C600-0x8013C7D8, is a function the disassembly carries as data words, not
-// decompiled); the object goes on with a function the disassembly carries as data words, 0x8013ED44-0x8013EF10 (not
-// decompiled; 0x8013ED44 is not 16-aligned, so it belongs to the same object), and the object's data follows that
-// (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 6 of its function starts could begin an
-// object unseen (16-aligned, no padding before them); the rodata order ties 1 of them to the functions before it
-// and the other 5 show nothing either way, so it is one file as far as the layout shows. The file name is ours: no
-// string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with
-// gas, pinned for each of its functions (tools/compiler_assignments.json).
+// card_pocket.c: the PocketStation screens: the download and transfer flow, 0x8013C810-0x8013EF10,
+// CardMenu_RunPocketStation_8013C810 .. CardMenu_PocketDrawDownloadProgress_8013ED44 in address order (32
+// functions). One of the developers' original files, recovered from the link layout: it starts right after the data
+// of the object before it (0x8013C7D8-0x8013C810, card_now_working.c's): this linker places each object's rodata,
+// data and bss right behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code
+// ends an object; its object's data (0x8013EF10-0x8013F660) follows and closes it (build/tu-map/bns.tsv). Every
+// object starts 16-aligned here, so only 6 of its function starts could begin an object unseen (16-aligned, no
+// padding before them); the rodata order ties 1 of them to the functions before it and the other 5 show nothing
+// either way, so it is one file as far as the layout shows. CardMenu_PocketDrawDownloadProgress was data words in
+// the disassembly until 2026-10-24 (docs/hidden-code.md). The file name is ours: no string in the module names a
+// source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its
+// functions (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -186,7 +185,7 @@ extern void CardMenu_ThreadStart_80141A40(void *);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
-extern void func_8014019C(void);
+extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
 extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern void CardMenu_DrawBackground_80139A80(void);
@@ -204,7 +203,7 @@ extern void CardMenu_DrawChecking_8013FF2C(s32);
 extern void CardMenu_DrawDialogBox_80136554(s32, s32, s32, s32);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
 extern void Sound_PlaySE_800878D0(s32);
-extern void func_8013ED44(void);
+s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void);
 extern void CardMenu_SetState_8013784C(s32, s16);
 extern void MemCardSync(s32, s32 *, s32 *);
 extern void func_80144504(s32);
@@ -594,7 +593,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         break;
     case 31:
     case 40:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
@@ -611,7 +610,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         CardMenu_PocketSetState_8013CD3C(0x20, 0);
         break;
     case 49:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
 
@@ -638,7 +637,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         }
     case 32:
     case 33:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
         break;
@@ -647,7 +646,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         if (D_800E3944_cardOp != 11) {
             CardMenu_DrawChecking_8013FF2C(0);
         } else {
-            func_8014019C();
+            CardMenu_DrawStateMessages_8014019C();
         }
 
         CardMenu_DrawMainWindow_80139A54(4);
@@ -665,8 +664,8 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         return 1;
     case 21:
     case 48:
-        func_8014019C();
-        func_8013ED44();
+        CardMenu_DrawStateMessages_8014019C();
+        CardMenu_PocketDrawDownloadProgress_8013ED44();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         break;
@@ -678,7 +677,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
     case 42:
     case 46:
     case 47:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
@@ -689,7 +688,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         Sound_PlaySE_800878D0(3);
         return 1;
     case 24:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
@@ -707,7 +706,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
     case 26:
     case 37:
     case 39:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
@@ -727,7 +726,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         D_8013F2C0_downloadConfirmed = 1;
         break;
     case 25:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         return 0;
@@ -1494,6 +1493,53 @@ s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
     ((Mode *)t)->code = 0xE1000217;
     addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t = (PocketDrawButtonIconsSprt *)((u8 *)t + 8);
+    D_800EC410_game.prim = (u8 *)t;
+    return 0;
+}
+
+// The download meter of state 21 (and 48): ten 32x32 sprites in a row at y 0xD0 (x 0x2A + 30 * i). Sprite i is lit
+// (raw texture, code 0x65) once more than (i + 1) * 150 VSyncs have passed since D_8013F2C8_downloadStartTime while
+// the state is 21, and the lit ones switch texture row (v 0 / 0x20) every 20 VSyncs; the others are drawn dimmed
+// (code 0x64, colour 0x30). Each sprite is followed by a draw-mode packet (tpage 0x209).
+s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void) {
+    PocketDrawButtonIconsSprt *t;
+    s32 now;
+    s32 i;
+    s32 v;
+
+    t = (PocketDrawButtonIconsSprt *)D_800EC410_game.prim;
+    now = ((s32 (*)(s32))VSync)(-1);
+
+    for (i = 0; i < 10; i++) {
+        v = 0;
+
+        if (now - D_8013F2C8_downloadStartTime > (i + 1) * 150 && D_8013AF7E_state == 21) {
+            t->len = 4;
+            t->code = 0x65;
+            v = (now % 40 > 20) ? 0x20 : 0;
+        } else {
+            t->len = 4;
+            t->code = 0x64;
+            t->r = 0x30;
+            t->g = 0x30;
+            t->b = 0x30;
+        }
+
+        t->clut = 0x3E27;
+        t->y = 0xD0;
+        t->x = i * 30 + 0x2A;
+        t->w = 0x20;
+        t->h = 0x20;
+        t->u = 0x78;
+        t->v = v;
+        addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
+        t++;
+        ((Mode *)t)->len = 1;
+        ((Mode *)t)->code = 0xE1000209;
+        addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
+        t = (PocketDrawButtonIconsSprt *)((u8 *)t + 8);
+    }
+
     D_800EC410_game.prim = (u8 *)t;
     return 0;
 }

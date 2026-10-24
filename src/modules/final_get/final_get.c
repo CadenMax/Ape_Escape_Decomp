@@ -1199,7 +1199,9 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
 
 // ---- The fight ------------------------------------------------------------
 
-// No caller found (no jal or address word for 0x8013F370 in bns.0BC000 or main). BossInit leaves the boss inactive (D_80142320_bossCtl.inactive = 1), and this is the only code that clears that flag; what reaches it is unverified (the in-game records forced the boss active with a BossInit patch instead).
+// Called by Mechanism_BossStartUpdate_80142B54 (final_get_mechanism.c, room 0x57's mechanism handler), after cutscene
+// 0xD or straight away from state 2. BossInit leaves the boss inactive (D_80142320_bossCtl.inactive = 1), and this is
+// the only code that clears that flag (the in-game records forced the boss active with a BossInit patch instead).
 void FinalGet_BossStartFight_8013F370(void) {
     D_80142320_bossCtl.inactive = 0;
     FinalGet_SetBossState_8013F398(1);

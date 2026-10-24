@@ -8,6 +8,10 @@
   },
   "bns.007000": {
     "0x80136920": "C around an inline COP0 block: mfc0 $3 (BPC) keys an `addi` loop that XOR-decodes 0x200 words at D_80136B70",
+    "0x801384B0": "COP0 breakpoint-register setup: 5 mtc0 on $3 (BPC), $11 (BPCM), $5 (BDA), $9 (BDAM), $7 (DCIC), empty jr delay slot",
     "0x80138520": "COP0 breakpoint-register routine: 8 mfc0 / 5 mtc0 on $3 (BPC), $5 (BDA), $9 (BDAM)"
+  },
+  "bns.0CF000": {
+    "0x801379B0": "LZ decompressor built on unpaired lwr/lwl partial loads (an lwr without its lwl), which no compiler emits"
   }
 }

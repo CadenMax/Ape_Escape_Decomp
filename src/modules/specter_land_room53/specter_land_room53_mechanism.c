@@ -1,12 +1,13 @@
 // specter_land_room53_mechanism.c: Specter Land room 0x53's mechanisms (debris, the boss trigger, the step lift),
-// 0x80140D88-0x80141830, Mechanism_DebrisSpawn_80140D88 .. Mechanism_StepLiftUpdate_801416D8 in address order (6
-// functions). The decompiled part of one of the developers' original files, recovered from the link layout: its
-// first function starts at 0x80140D88, which is not 16-aligned, so it continues the object of the code before it,
-// 0x80140D60-0x80140D88, a function the disassembly carries as data words (not decompiled; the original file starts
-// with it); it runs to the end of the module's code, where the data begins (build/tu-map/bns.tsv). None of its
-// other function starts is 16-aligned, and every object starts 16-aligned here, so nothing inside can begin another
-// object. The file name is ours: no string in the module names a source file. One setting builds the whole file:
-// GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
+// 0x80140D60-0x80141830, Mechanism_DebrisInit_80140D60 .. Mechanism_StepLiftUpdate_801416D8 in address order (7
+// functions). One of the developers' original files, recovered from the link layout: it starts right after the data of
+// the object before it (0x80140274-0x80140D60, specter_land_room53_boss.c's); it runs to the end of the module's code,
+// where the data begins (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every object
+// starts 16-aligned here, so nothing inside can begin another object. Mechanism_DebrisInit was data words in the
+// disassembly until 2026-10-24 (docs/hidden-code.md); it is the same code as bns.0B9000's and bns.0A3000's
+// Mechanism_DebrisInit. The file name is ours: no string in the module names a source file. One setting builds the
+// whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
+// (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "room53boss.h"
 #include "inline_n.h"
@@ -125,6 +126,16 @@ extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // ---- Mechanisms -----------------------------------------------------------
+
+s32 Mechanism_DebrisInit_80140D60(void) {
+    s32 i;
+
+    for (i = 15; i >= 0; i--) {
+        D_80141880_debris[i].life = 0;
+    }
+
+    return 0;
+}
 
 void Mechanism_DebrisSpawn_80140D88(Vec4s *p, s32 n) {
     s32 i;

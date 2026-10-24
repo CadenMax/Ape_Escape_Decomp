@@ -692,4 +692,12 @@
         :                                                       \
         : "r"( r0 )                                             \
         : "$12", "$13", "$14" )
+//  LZCR (data reg 31), the leading-zero count of the value last written to LZCS ($30, gte_ldlzc), read
+// into a general-purpose register. The vendored inline_n.h only stores it to memory (gte_stlzc). The FMV
+// player's VLC decoder (bns.0CF000 FmvPlayer_DecodeVlc_80137720) counts a code's leading zeros this way
+// (2026-10-24).
+#define gte_ReadLzcr( r0 ) __asm__ volatile ( \
+        "mfc2   %0, $31"                      \
+        : "=r"( r0 ) )
+
 #endif

@@ -1,10 +1,9 @@
 // card_thread.c: the memory card thread (start, stop, reset, run, VSync), 0x80141A40-0x80141B94,
 // CardMenu_ThreadStart_80141A40 .. CardMenu_ThreadVSync_80141B64 in address order (5 functions). One of the
 // developers' original files, recovered from the link layout: it starts right after the data of the object before
-// it (0x801403D4-0x80141A40): this linker places each object's rodata, data and bss right behind its code, as
-// Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object (that object's code,
-// 0x8014019C-0x801403D4, is a function the disassembly carries as data words, not decompiled); its object's data
-// (0x80141B94-0x80141BC0) follows, and this linker puts each object's data right behind its code, so the data
+// it (0x801403D4-0x80141A40, card_draw.c's): this linker places each object's rodata, data and bss right behind its
+// code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its object's
+// data (0x80141B94-0x80141BC0) follows, and this linker puts each object's data right behind its code, so the data
 // closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of its function starts
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the module names a source file. One

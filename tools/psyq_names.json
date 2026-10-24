@@ -2111,6 +2111,12 @@
   "module": "C73",
   "evidence": "module"
  },
+ "0x8002F940": {
+  "name": "HookEntryInt",
+  "lib": "LIBAPI",
+  "module": "A25",
+  "evidence": "module"
+ },
  "0x8002F958": {
   "name": "_96_remove",
   "lib": "LIBAPI",
@@ -2519,6 +2525,12 @@
   "module": "PATCHGTE",
   "evidence": "module-synth"
  },
+ "0x800A3780": {
+  "name": "DsSyncCallback",
+  "lib": "LIBDS",
+  "module": "DSCB",
+  "evidence": "module"
+ },
  "0x800A3794": {
   "name": "DsReadyCallback",
   "lib": "LIBDS",
@@ -2573,6 +2585,12 @@
   "module": "C23",
   "evidence": "module"
  },
+ "0x800A3880": {
+  "name": "strncpy",
+  "lib": "LIBC",
+  "module": "C26",
+  "evidence": "module"
+ },
  "0x800A3898": {
   "name": "puts",
   "lib": "LIBC",
@@ -2583,6 +2601,12 @@
   "name": "strncmp",
   "lib": "LIBC",
   "module": "C24",
+  "evidence": "module"
+ },
+ "0x800A38C0": {
+  "name": "setjmp",
+  "lib": "LIBC",
+  "module": "C19",
   "evidence": "module"
  }
 }

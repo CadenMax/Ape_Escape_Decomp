@@ -315,7 +315,7 @@ extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void Gfx_InitBuffers_8005D00C(void);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
-extern void func_8014019C(void);
+extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
@@ -333,7 +333,7 @@ extern void CardMenu_NameEntryInit_8013B570(void);
 extern void CardMenu_DrawChecking_8013FF2C(s32);
 extern void Save_Load_80095F60(void);
 extern void Card_StoreSave_8001078C(s16 *);
-extern void func_8013BC84(void);
+extern s32 CardMenu_DrawNameEntry_8013BC84(void);
 extern s32 CardMenu_NameEntryInput_8013B6E4(void);
 extern void CardMenu_ConfirmName_8013B49C(void);
 extern void CardMenu_OnRenameWrite_8013B420(void);
@@ -885,7 +885,7 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
             break;
         }
 
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         temp = CardMenu_YesNoInput_80139F20();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
         CardMenu_DrawBackground_80139A80();
@@ -1345,7 +1345,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         if (D_800E3940_card.op != 4) {
             CardMenu_DrawChecking_8013FF2C(1);
         } else {
-            func_8014019C();
+            CardMenu_DrawStateMessages_8014019C();
         }
 
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
@@ -1361,7 +1361,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             CardMenu_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
-            func_8014019C();
+            CardMenu_DrawStateMessages_8014019C();
             r = CardMenu_YesNoInput_80139F20();
         }
 
@@ -1396,7 +1396,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             CardMenu_DrawChecking_8013FF2C(1);
             r = 0;
         } else {
-            func_8014019C();
+            CardMenu_DrawStateMessages_8014019C();
             r = CardMenu_ConfirmPressed_8013A418();
         }
 
@@ -1416,7 +1416,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         Sound_PlaySE_800878D0(3);
         return -4;
     case 5:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
         CardMenu_DrawBackground_80139A80();
@@ -1440,7 +1440,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             return -5;
         }
 
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawSavedSlot_801391C8();
         r = CardMenu_YesNoInput_80139F20();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
@@ -1456,7 +1456,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
 
         return -2;
     case 7:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
         CardMenu_DrawBackground_80139A80();
@@ -1480,12 +1480,12 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
     case 10:
     case 12:
     case 17:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
         CardMenu_DrawBackground_80139A80();
         break;
     case 13:
-        func_8014019C();
+        CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
         CardMenu_DrawBackground_80139A80();
@@ -1504,7 +1504,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         goto L5;
 
     case 15:
-        func_8013BC84();
+        CardMenu_DrawNameEntry_8013BC84();
 
         if (CardMenu_NameEntryInput_8013B6E4() == 0) {
             break;

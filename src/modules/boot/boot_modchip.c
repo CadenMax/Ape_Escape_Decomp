@@ -1,16 +1,15 @@
-// boot_modchip.c: the modchip warning screen: the raw CD command, the kanji text and the prohibition sign,
-// 0x80137D1C-0x801383CC, Boot_CdRawCommand_80137D1C .. Boot_DrawProhibitionSign_80138244 in address order (5
-// functions). The decompiled part of one of the developers' original files, recovered from the link layout: its
-// first function starts at 0x80137D1C, which is not 16-aligned, so it continues the object of the code before it,
-// 0x80137B70-0x80137D1C, a function the disassembly carries as data words (not decompiled; the original file starts
-// with it); its object's data (0x801383CC-0x801384B0) follows, and this linker puts each object's data right behind
-// its code, so the data closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of
-// its function starts could begin an object unseen (16-aligned, no padding before them); none of them shows
-// anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the module
-// names a source file. It builds in 3 parts (docs/build.md), because no single setting of this build reproduces the
-// whole file: most of it with PsyQ 4.1 CC1PSX -O2 -G0 -mmips-as and gas; Boot_ShowModchipWarning_80137F48,
-// Boot_DrawProhibitionSign_80138244: GCC 2.7.2 -O2 -G8 with gas; Boot_DrawKanjiText_80138090: GCC 2.8.1 -O2 -G0
-// -mhard-float with gas.
+// boot_modchip.c: the modchip check and its warning screen: the check's CD command sequence, the raw CD command,
+// the kanji text and the prohibition sign, 0x80137B70-0x801383CC, Boot_CheckModchip_80137B70 ..
+// Boot_DrawProhibitionSign_80138244 in address order (6 functions). One of the developers' original files, recovered
+// from the link layout: it starts right after the data of the object before it (0x80136B34-0x80137B70); its object's
+// data (0x801383CC-0x801384B0) follows, and this linker puts each object's data right behind its code, so the data
+// closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of its function starts
+// could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it is
+// one file as far as the layout shows. Boot_CheckModchip was data words in the disassembly until 2026-10-24
+// (docs/hidden-code.md). The file name is ours: no string in the module names a source file. It builds in 3 parts
+// (docs/build.md), because no single setting of this build reproduces the whole file: most of it with PsyQ 4.1 CC1PSX
+// -O2 -G0 -mmips-as and gas; Boot_ShowModchipWarning_80137F48, Boot_DrawProhibitionSign_80138244: GCC 2.7.2 -O2 -G8
+// with gas; Boot_DrawKanjiText_80138090: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
 #include "ctx.h"
 #include "libgpu.h"
 
@@ -88,8 +87,81 @@ void Boot_DrawKanjiText_80138090(u8 *str, RECT *rr);
 void Boot_ExpandGlyph_801381D0(u16 *dst, u8 *bits, u32 range, s32 n);
 void Boot_DrawProhibitionSign_80138244(void);
 
+s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex);
+void Boot_ShowModchipWarning_80137F48(void);
+extern s32 VSync(s32);
+
+// No static reference (no jal or address word for 0x80137B70 in bns.007000 or main). Runs a fixed sequence of
+// D_80138428_cdCmdTable commands through Boot_CdRawCommand: Test (parameter 0x20), Getstat (stop on a status with any
+// of bits 0xF0 set; Standby when bit 1 is clear), Setloc (a, b, c), Setmode 1, VSync(3), SeekP, Mute, Play, Test
+// (parameter 4), VSync(200), Test (parameter 5). When that last response's second byte is not zero it reads Getstat
+// again and, with status bit 0x10 clear, shows the modchip warning (Boot_ShowModchipWarning_80137F48, which never
+// returns). Always ends with Pause; returns -1 when any command failed (or bit 0x10 was set), else 0.
+s32 Boot_CheckModchip_80137B70(s32 a, s32 b, s32 c) {
+    s32 ret = 0;
+    s32 unused[2];                      // 8 bytes of frame that no instruction touches; needed for the byte match
+
+    D_80138460_cdParams[0] = 0x20;
+
+    if (Boot_CdRawCommand_80137D1C(5) < 0) {
+        ret = -1;
+    } else if (Boot_CdRawCommand_80137D1C(0) < 0) {
+        ret = -1;
+    } else if (D_80138468_cdResponse[0] & 0xF0) {
+        ret = -1;
+    } else if (!(D_80138468_cdResponse[0] & 2) && Boot_CdRawCommand_80137D1C(1) < 0) {
+        ret = -1;
+    } else {
+        D_80138460_cdParams[0] = a;
+        D_80138460_cdParams[1] = b;
+        D_80138460_cdParams[2] = c;
+
+        if (Boot_CdRawCommand_80137D1C(2) < 0) {
+            ret = -1;
+        } else {
+            D_80138460_cdParams[0] = 1;
+
+            if (Boot_CdRawCommand_80137D1C(4) < 0) {
+                ret = -1;
+            } else {
+                VSync(3);
+
+                if (Boot_CdRawCommand_80137D1C(3) < 0 || Boot_CdRawCommand_80137D1C(6) < 0
+                    || Boot_CdRawCommand_80137D1C(7) < 0) {
+                    ret = -1;
+                } else {
+                    D_80138460_cdParams[0] = 4;
+
+                    if (Boot_CdRawCommand_80137D1C(8) < 0) {
+                        ret = -1;
+                    } else {
+                        VSync(200);
+                        D_80138460_cdParams[0] = 5;
+
+                        if (Boot_CdRawCommand_80137D1C(8) < 0) {
+                            ret = -1;
+                        } else if (D_80138468_cdResponse[1] != 0) {
+                            if (Boot_CdRawCommand_80137D1C(0) < 0 || (D_80138468_cdResponse[0] & 0x10)) {
+                                ret = -1;
+                            } else {
+                                Boot_ShowModchipWarning_80137F48();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (Boot_CdRawCommand_80137D1C(9) < 0) {
+        ret = -1;
+    }
+
+    return ret;
+}
+
 // Sends command D_80138428_cdCmdTable[cmdIndex] straight to the CD registers and reads its response.
-// Nothing in the module or main references it.
+// Called only by Boot_CheckModchip_80137B70.
 s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex) {
     s32 cmd = cmdIndex; // copy of the argument: naming the parameter cmd moves it from t0 to t1; needed for the byte match
     s32 i;

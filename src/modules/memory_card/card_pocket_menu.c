@@ -1,14 +1,13 @@
-// card_pocket_menu.c: the PocketStation menu loop, 0x8013F660-0x8013FA28, CardMenu_PocketRunMenu_8013F660 ..
-// CardMenu_PocketMenuUpdate_8013F838 in address order (2 functions). The decompiled part of one of the developers'
-// original files, recovered from the link layout: it starts right after the data of the object before it
-// (0x8013EF10-0x8013F660): this linker places each object's rodata, data and bss right behind its code, as Sony's
-// LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object (that object's code,
-// 0x8013ED44-0x8013EF10, is a function the disassembly carries as data words, not decompiled); the object goes on
-// with a function the disassembly carries as data words, 0x8013FA28-0x8013FB38 (not decompiled; 0x8013FA28 is not
-// 16-aligned, so it belongs to the same object), and the object's data follows that (build/tu-map/bns.tsv). None of
-// its other function starts is 16-aligned, and every object starts 16-aligned here, so nothing inside can begin
-// another object. The file name is ours: no string in the module names a source file. One setting builds the whole
-// file: GCC 2.8.1 -O2 -G0 with gas.
+// card_pocket_menu.c: the PocketStation menu loop and its cursor, 0x8013F660-0x8013FB38,
+// CardMenu_PocketRunMenu_8013F660 .. CardMenu_PocketDrawCursor_8013FA28 in address order (3 functions). One of the
+// developers' original files, recovered from the link layout: it starts right after the data of the object before
+// it (0x8013EF10-0x8013F660, card_pocket.c's): this linker places each object's rodata, data and bss right behind
+// its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its own
+// data (0x8013FB38-0x8013FB60) follows and closes it (build/tu-map/bns.tsv). None of its other function starts is
+// 16-aligned, and every object starts 16-aligned here, so nothing inside can begin another object.
+// CardMenu_PocketDrawCursor was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name
+// is ours: no string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
+// gas.
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -28,6 +27,22 @@ typedef struct {
     u32 code;
 } Tpage;
 
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 code;
+    s16 x;
+    s16 y;
+    u8 u;
+    u8 v;
+    u16 clut;
+    s16 w;
+    s16 h;
+} CursorSprt;
+
 extern s32 D_8013FB50_pocketMenuCursor;
 extern s32 D_8013F2B0_pocketScreen;
 extern Game D_800EC410_game;
@@ -43,7 +58,7 @@ extern void ResetGraph(s32);
 extern void Pad_Update_80013254(s32);
 extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
-extern void func_8014019C(void);
+extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
 extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern void CardMenu_DrawBackground_80139A80(void);
@@ -55,11 +70,11 @@ extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void CardMenu_PocketDrawMenu_8013FE14(s32, u8 *);
 extern void CardMenu_DrawIcon_80139484(s32, s32, s32);
-extern void func_8013FA28(s32);
 extern void Sound_PlaySE_800878D0(s32);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void);
+s32 CardMenu_PocketDrawCursor_8013FA28(s32 row);
 
 s32 CardMenu_PocketRunMenu_8013F660(void) {
     Unk8 rect;
@@ -140,7 +155,7 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
     }
 
     D_800EC410_game.prim += sizeof(Tpage);
-    func_8013FA28(D_8013FB50_pocketMenuCursor - 2);
+    CardMenu_PocketDrawCursor_8013FA28(D_8013FB50_pocketMenuCursor - 2);
     CardMenu_DrawMainWindow_80139A54(4);
     CardMenu_DrawBackground_80139A80();
 
@@ -178,5 +193,42 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
         }
     }
 
+    return 0;
+}
+
+// Draws a 32x32 sprite (texture 0xA0,0xA0, clut 0x7DEB) at x 0x4C beside menu row `row` (the caller passes
+// D_8013FB50_pocketMenuCursor - 2, so rows 0-2 at y 0x51 + row * 25), bobbing up 0-2 pixels with the frame counter,
+// then a draw-mode packet (tpage 0x23A).
+s32 CardMenu_PocketDrawCursor_8013FA28(s32 row) {
+    CursorSprt *t;
+
+    t = (CursorSprt *)D_800EC410_game.prim;
+    t->len = 4;
+    t->code = 0x65;
+    t->x = 0x4C;
+    t->y = row * 25 + 0x51 - (D_800EC410_game.frame / 4) % 3;
+    t->clut = 0x7DEB;
+    t->u = 0xA0;
+    t->v = 0xA0;
+    t->w = 0x20;
+    t->h = 0x20;
+    {
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 a = getaddr24(ot);
+        setaddr24m(ot, (u32)t << 8);
+        setaddr24m(t, a);
+    }
+
+    t++;
+    ((Tpage *)t)->len = 1;
+    ((Tpage *)t)->code = 0xE100023A;
+    {
+        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 a = getaddr24(ot);
+        setaddr24m(ot, (u32)t << 8);
+        setaddr24m(t, a);
+    }
+
+    D_800EC410_game.prim = (u8 *)t + 8;
     return 0;
 }

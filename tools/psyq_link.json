@@ -1413,6 +1413,16 @@
    "sectend:.text": 2147678528
   }
  },
+ "0x8002F940": {
+  "lib": "LIBAPI",
+  "module": "A25",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2147678528,
+   "sectstart:.text": 2147678528,
+   "sectend:.text": 2147678544
+  }
+ },
  "0x8002F950": {
   "lib": "LIBAPI",
   "module": "C114",
@@ -1962,6 +1972,16 @@
    "sectend:.text": 2148153472
   }
  },
+ "0x800A3880": {
+  "lib": "LIBC",
+  "module": "C26",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153472,
+   "sectstart:.text": 2148153472,
+   "sectend:.text": 2148153488
+  }
+ },
  "0x800A3890": {
   "lib": "LIBC",
   "module": "A63",
@@ -1980,6 +2000,16 @@
    "sectbase:.text": 2148153520,
    "sectstart:.text": 2148153520,
    "sectend:.text": 2148153536
+  }
+ },
+ "0x800A38C0": {
+  "lib": "LIBC",
+  "module": "C19",
+  "size": 16,
+  "values": {
+   "sectbase:.text": 2148153536,
+   "sectstart:.text": 2148153536,
+   "sectend:.text": 2148153552
   }
  },
  "__gp0__": 2148257056

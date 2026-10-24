@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{},"sha1":"202ab9c912f08cfc556df1001a209f51039c3fcb","own":["80142B40+14","80142B54+170"]}
+{"fmt":"text","flags":[],"rename":{},"sha1":"7ce32fc7a026f211f9a4e6a9155d21ad93db125c","own":["80142B40+14","80142B54+170"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -895,5 +895,13 @@ b80142323 4
 =4
 |endlabel func_80142B54
 |
-=13
+=3
+|
+|nonmatching jtbl_80142CD0
+|
+|dlabel jtbl_80142CD0
+=6
+|enddlabel jtbl_80142CD0
+|
+=4
 |

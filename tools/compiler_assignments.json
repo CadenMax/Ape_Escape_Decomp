@@ -9496,6 +9496,15 @@
     }
   },
   "mini3": {
+    "0x80100DB8": {
+      "compiler": "psyq4.1",
+      "flags": [
+        "-O2",
+        "-G8"
+      ],
+      "assembler": "maspsx",
+      "evidence": "PsyQ 4.1 CC1PSX -O2 -G8 + MASPSX 2.79 reproduces every byte (also at -G0); the routed default (2.7.2) does not. Hand match with complete-image verification, 2026-10-24 (code the disassembly had carried as data, docs/hidden-code.md)."
+    },
     "0x80101818": {
       "compiler": "2.7.2",
       "flags": [
@@ -10783,6 +10792,75 @@
     }
   },
   "bns.00E000": {
+    "0x8013B420": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_name_entry.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    },
+    "0x8013B49C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_name_entry.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    },
+    "0x8013B570": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_name_entry.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    },
+    "0x8013B6E4": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_name_entry.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    },
+    "0x8013BC84": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_name_entry.c (one setting builds it), proved by the byte-identical build; alone it also needs -mhard-float (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x8013C600": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0"
+      ],
+      "assembler": "maspsx",
+      "evidence": "2.8.1 -O2 -G0 + MASPSX 2.79 reproduces every byte; the routed default (gas) does not. Hand match with complete-image verification, 2026-10-24 (code the disassembly had carried as data, docs/hidden-code.md)."
+    },
+    "0x8013ED44": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_pocket.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    },
     "0x8013FC50": {
       "compiler": "2.8.1",
       "flags": [
@@ -10801,6 +10879,16 @@
         "-mhard-float"
       ],
       "evidence": "one original file: card_draw.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas (docs/history/toolchain-readiness.md: bns.00E000:func_8013FD74 matches original PsyQ 4.4 + ASPSX 2.79; native compiler + GNU assembler path matches without delay-slot rewriting.)",
+      "assembler": "gas"
+    },
+    "0x8014019C": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: card_draw.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
       "assembler": "gas"
     },
     "0x80142144": {
@@ -22542,6 +22630,16 @@
     }
   },
   "bns.007000": {
+    "0x80137B70": {
+      "compiler": "psyq4.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mmips-as"
+      ],
+      "assembler": "gas",
+      "evidence": "PsyQ 4.1 CC1PSX -O2 -G0 -mmips-as + GNU as reproduces every byte, the setting of boot_modchip.c part 1 (Boot_CdRawCommand_80137D1C, Boot_ExpandGlyph_801381D0). Hand match with complete-image verification, 2026-10-24 (code the disassembly had carried as data, docs/hidden-code.md)."
+    },
     "0x801381D0": {
       "compiler": "psyq4.1",
       "flags": [
@@ -23669,6 +23767,16 @@
       ],
       "assembler": "gas",
       "evidence": "2.8.1 -O2 -G0 -mhard-float + GNU as reproduces every byte; the routed default does not. Needs -mhard-float (loop-invariant hoisting pin). Hand match with complete-image verification, 2026-09-22."
+    },
+    "0x80140D60": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: specter_land_room53_mechanism.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
     },
     "0x80140F78": {
       "compiler": "2.8.1",
@@ -25589,6 +25697,108 @@
         "-mhard-float"
       ],
       "evidence": "one original file: stage0_demo.c (one setting builds it), proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 gas",
+      "assembler": "gas"
+    }
+  },
+  "bns.0CF000": {
+    "0x80137720": {
+      "compiler": "2.7.2",
+      "flags": [
+        "-O2",
+        "-G8",
+        "-mhard-float"
+      ],
+      "assembler": "gas",
+      "evidence": "2.7.2 -O2 -G8 -mhard-float + GNU as reproduces every byte; 2.8.1 and PsyQ 4.1 round alloca by 7 without the stack probe the original has, and MASPSX expands `lw $2, sym($8)` through $at where the original uses the destination register. Hand match with complete-image verification, 2026-10-24 (code the disassembly had carried as data, docs/hidden-code.md)."
+    },
+    "0x801385B0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x801386FC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x801389CC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138A34": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138AA0": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138BCC": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138C50": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138D70": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
+      "assembler": "gas"
+    },
+    "0x80138E30": {
+      "compiler": "2.8.1",
+      "flags": [
+        "-O2",
+        "-G0",
+        "-mhard-float"
+      ],
+      "evidence": "one original file: fmv_movie.c (one setting builds it), proved by the byte-identical build (hand match 2026-10-24 of code the disassembly had carried as data, docs/hidden-code.md)",
       "assembler": "gas"
     }
   }

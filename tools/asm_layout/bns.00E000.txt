@@ -1,4 +1,4 @@
-{"fmt":"text","flags":[],"rename":{"D_80138388":"func_80138388","D_8013D6A8":"func_8013D6A8","D_8013D784":"func_8013D784","T_80141EEC":"func_80141EEC"},"sha1":"55224d9575f850ea663bfd35792f1556f3306bd4","own":["8013BC84+878","8013C600+1D8","8013ED44+1CC","8013FA28+110","8014019C+238","80141EEC+144","80144FB0+60"]}
+{"fmt":"text","flags":[],"rename":{"D_80138388":"func_80138388","D_8013D6A8":"func_8013D6A8","D_8013D784":"func_8013D784","T_80141EEC":"func_80141EEC"},"sha1":"6988158160424747e70b6f2901d3c5b760fa7eaf","own":["8013BC84+878","8013C600+1D8","8013ED44+1CC","8013FA28+110","8014019C+238","80141EEC+144","80144FB0+60"]}
 |.include "macro.inc"
 |
 |/* assembler directives */
@@ -1955,7 +1955,13 @@ h8013F62E 4
 =13
 |endlabel func_8014019C
 |
-=51
+=3
+|
+|nonmatching jtbl_801403E0
+|
+|dlabel jtbl_801403E0
+=48
+|enddlabel jtbl_801403E0
 |
 |nonmatching D_801404A0
 |

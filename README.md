@@ -17,19 +17,22 @@ This repository contains no game code or data. You need your own copy of the gam
 
 | file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |
 |---|---|---|---|---|---|---|
-| [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,908 | 1,472 | 433 | 1 | **99.8%** |
-| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,155 | 26 | 2 | **99.0%** |
+| [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,908 | 1,472 | 435 | 1 | **100.0%** |
+| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,174 | 26 (13 built from the dump) | 4 | **100.0%** |
 | [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 395 | 202 | 193 | 0 | **100.0%** |
 | [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 399 | 216 | 183 | 0 | **100.0%** |
-| [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 218 | 88 | 1 | **99.6%** |
-| **whole disc** | | **5,214** | **4,263** | **923** | **4** | **99.5%** |
+| [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 219 | 88 | 1 | **100.0%** |
+| **whole disc** | | **5,214** | **4,283** | **925** (13 built from the dump) | **6** | **100.0%** |
+
+Psy-Q SDK functions "built from the dump" are Sony code identified by a relink proof whose module also holds functions decompiled to C, so the build assembles them from the disassembly instead of relinking Sony's object.
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
 
 - **Decompiled**: the game's own code, written as C in [`src/`](src).
-- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK ([why](docs/psyq.md)).
-- **Handwritten asm**: four functions the developers wrote in assembly.
+- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK objects ([why](docs/psyq.md)); where a module also
+  holds functions decompiled to C, the rest of it is identified by a relink proof but assembled from the disassembly.
+- **Handwritten asm**: six functions the developers wrote in assembly (or with instructions no compiler emits).
 
 ## Names
 
@@ -43,9 +46,9 @@ by the code. [How names are verified](docs/verification.md).
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,085 | 3,106 | 3 | 7 | 29 | **99.2%** | – |
+| functions | 984 | 1,095 | 3,106 | 3 | 21 | 5 | **99.4%** | – |
 | struct fields | 46 | 320 | 1,859 | 0 | 0 | 78 | **96.6%** | 363 |
-| globals | 208 | 1 | 2,178 | 0 | 2 | 37 | **98.3%** | – |
+| globals | 208 | 1 | 2,178 | 0 | 25 | 37 | **97.4%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.
