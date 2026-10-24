@@ -101,6 +101,10 @@ This takes about 15 minutes. It should end with:
 every image is byte-identical
 ```
 
+Sony's Psy-Q SDK is not included, because it is Sony's. Without it, the build assembles Sony's library code from the
+disassembly, and the result is still byte-identical. If you have the Psy-Q 4.5 SDK, put its `LIB` folder at
+`~/ape-tools/psyq/v45/LIB` and the build links Sony's own objects instead ([docs/psyq.md](docs/psyq.md)).
+
 ## Play it
 
 ```sh
