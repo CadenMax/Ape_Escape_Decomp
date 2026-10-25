@@ -2,13 +2,15 @@
 
 The source code of **Ape Escape** (PlayStation, Europe, SCES-01564), rebuilt in C.
 
-Almost every function on the disc has been rewritten in C that compiles back into
-the **exact same bytes** as the original game. The build checks this byte for byte.
-24 functions are still assembly: 22 of the game's own, which the disassembly showed
-as data until 2026-10-24, and two Sony BIOS calls not yet linked from the SDK
-([list](docs/hidden-code.md)).
+Every function on the disc is accounted for: the game's own code is rewritten in C that compiles
+back into the **exact same bytes** as the original game, and the build checks this byte for byte.
+Sony's library code is linked from Sony's SDK (or assembled from the disassembly when you don't have it),
+and six functions stay handwritten assembly because no compiler produces their instructions
+(two startup routines, three that program the CPU's debug registers, and one unpacker).
 
 This repository contains no game code or data. You need your own copy of the game.
+
+This is a fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment.
 
 ## Progress
 
