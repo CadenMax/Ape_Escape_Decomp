@@ -2,10 +2,7 @@
 #include "player.h"
 #include "zako.h"
 
-extern ZakoGen D_800E7860_zakoGen;
 extern ZakoCtl D_800E7890_zakoCtl;
-extern Zako D_800E6A20_zako[];
-extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 

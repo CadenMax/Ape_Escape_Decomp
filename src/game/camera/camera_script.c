@@ -11,6 +11,8 @@
 #include "game.h"
 
 #include "libgpu.h"                     // setaddr / getaddr / addPrim / setlen / getTPage: Sony's P_TAG macros
+#include "sound.h"
+#include "pad.h"
 
 typedef struct {
     s16 x;
@@ -32,10 +34,6 @@ typedef struct {
     s16 cameraEyeZ;                     // Game.cameraEye.vz (game + 0x8264)
 } GameHi;
 
-extern Player D_800EC2A0_player;
-extern CamZoneBox D_800E6980_camZoneBox;
-extern Game D_800EC410_game;
-extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800AF211_scriptLookDown;
 extern Vec3s D_800B4E48_playerBodyPoint;
 extern CameraActor *D_800B4E00_cameras;
@@ -49,13 +47,10 @@ extern Vec3s D_800F4670_cameraEye;
 extern char D_800A4DE4_strCameraScriptError[];
 
 extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Camera_GetEye_800470EC(EyeWords *);
 extern s32 Camera_Create_80047204(s32, EyeWords *);
 extern void Camera_SetCurrent_80046DCC(s32);
 extern void Camera_EndRadarView_80048768(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void memset(void *, s32, s32);
 extern void Camera_Free_800472B0(s32);
 extern void Camera_Select_80046E08(void);

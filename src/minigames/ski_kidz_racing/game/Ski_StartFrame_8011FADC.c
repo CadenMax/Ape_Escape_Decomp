@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 unk0;
@@ -18,14 +19,6 @@ typedef struct {
     u8 b7;
     u8 pad8[0x1A];
 } Pad;
-
-typedef struct {
-    u8 b[0x14];
-} DispEnv;
-
-typedef struct {
-    u8 b[0x5C];
-} DrawEnv;
 
 extern volatile u16 D_80140502_vsyncFlags;
 extern s16 D_801403D0_bufIdx;
@@ -50,14 +43,14 @@ extern volatile u16 D_801404E4_vsyncCount;
 extern u8 D_80142C28_otBufs[][0x1100];
 extern Pad D_80179BD0_padBufs[];
 extern E8 D_80179C28_padAct[];
-extern DispEnv D_80179C58_dispEnvs[];
-extern DrawEnv D_80179C80_drawEnvs[];
+extern DISPENV D_80179C58_dispEnvs[];
+extern DRAWENV D_80179C80_drawEnvs[];
 extern void VSync(s32);
 extern void ClearOTag(u8 *, s32);
 extern void Ski_ApplyStickDeadzone_8011E304(s32, s32);
 extern s32 DrawSync(s32);
-extern void PutDispEnv(DispEnv *);
-extern void PutDrawEnv(DrawEnv *);
+extern void PutDispEnv(DISPENV *);
+extern void PutDrawEnv(DRAWENV *);
 extern void DrawOTag(u8 *);
 extern void Ski_StepBGMFade_8011F500(void);
 extern void Snd_Tick_8012D298(void);

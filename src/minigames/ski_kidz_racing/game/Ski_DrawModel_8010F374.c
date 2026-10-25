@@ -230,7 +230,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
 
     sc = SCR - 1;
     zc = mats[0].t[2];
-    p = (u16 *)(hdr + 2);
+    p = hdr + 2;
     gte_ldv0(p);
 
     for (i = 0; i < 8; i++) {
@@ -300,8 +300,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             s2 = &SCR[fl[2]];
             tp = fl[3];
             cl = fl[4];
-            uva = (u16 *)&fl[5];
-            uvb = (u16 *)&fl[8];
+            uva = &fl[5];
+            uvb = &fl[8];
             fl += 11;
             D_80140460_modelPrimWords += 8;
             if (D_80140460_modelPrimWords > 0x800) {
@@ -370,8 +370,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 cl += clad;
             }
 
-            uva = (u16 *)&fl[6];
-            uvb = (u16 *)&fl[10];
+            uva = &fl[6];
+            uvb = &fl[10];
             fl += 14;
             D_80140460_modelPrimWords += 10;
             if (D_80140460_modelPrimWords > 0x800) {

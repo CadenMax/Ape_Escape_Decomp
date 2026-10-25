@@ -18,13 +18,9 @@ typedef struct {
 
 extern EventCam D_800B8D80_eventCam;
 extern short D_800B8DA0_eventCamFramesLeft;
-extern CameraCtl D_800E6990_cameraCtl;
 extern u8 D_800A4E90_strIllegalEventCam[];
-extern Player D_800EC2A0_player;
-extern Game D_800EC410_game;
 extern CameraActor *D_800B4E00_cameras;
 extern u8 D_800E69A8_camFollowCam;
-extern Pad D_800E53E0_pad;
 extern u8 *D_800E69F4_camSeqCams;
 
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -34,7 +30,6 @@ extern void memset(void *, s32, s32);
 extern void Screen_Darken_800469B0(s32 arg0);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
 extern void StageClock_Start_8005DD48(void);
-extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
 
 void EventCam_Clear_8004D110(void) {
     D_800B8D80_eventCam.framesLeft = 0;

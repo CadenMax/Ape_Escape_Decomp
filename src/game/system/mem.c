@@ -16,7 +16,6 @@ extern u8 *D_800DF858_bumpPtr;
 extern s32 D_800BF750_smallocOwners[64];
 extern s32 D_800BF850_smallocStart;
 extern u8 D_800BF858_smallocPool[];
-extern Game D_800EC410_game;
 extern LINE_F2 *D_800EC414_gamePrim;
 extern char D_800A6420_strSmallocError[];
 extern char D_800A6430_strSmallocSize[];

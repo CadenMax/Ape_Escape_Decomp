@@ -2,10 +2,7 @@
 #include "player.h"
 #include "zako.h"
 
-extern Zako D_800E6A20_zako[];
-extern ZakoGen D_800E7860_zakoGen;
 extern u16 D_800AE9D0_rand1;
-extern Player D_800EC2A0_player;
 
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern void Zako_Generator1Spawn_800576A8(s32, s32, s32);

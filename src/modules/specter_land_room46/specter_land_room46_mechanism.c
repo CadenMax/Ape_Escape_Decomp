@@ -11,6 +11,7 @@
 #include "game.h"
 #include "roomobj.h"
 #include "player.h"
+#include "sound.h"
 
 typedef struct Obj8013D2A0 {
     s16 unk0;
@@ -23,17 +24,12 @@ typedef struct Obj8013D2A0 {
     s16 unk12;
 } Obj8013D2A0;
 
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800E6A7E_zako0Status;
-extern Player D_800EC2A0_player;
 
-extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void RoomModel_BindFromTable_80015CE8(void *, s16);
 
 s32 Mechanism_BossGateInit_8013D000(Mechanism *e) {

@@ -31,7 +31,7 @@ void Ski_InitModels_8010F10C(void) {
     for (i = 0; i < 6; i++) {
         p = (u16 *)&D_801403C0_models[D_801403C0_models[i] / 4];
         D_8016F7B0_modelBones[i] = (E8 *)(p + 2);
-        D_8016F798_modelHeaders[i] = (s16 *)p + *(s16 *)p;
+        D_8016F798_modelHeaders[i] = p + *(s16 *)p;
         D_80173A88_modelBoneOrigins[i][1] = D_8016F7B0_modelBones[i][0].x << 10;
         D_80173A88_modelBoneOrigins[i][2] = D_8016F7B0_modelBones[i][0].y << 10;
         D_80173A88_modelBoneOrigins[i][3] = D_8016F7B0_modelBones[i][0].z << 10;

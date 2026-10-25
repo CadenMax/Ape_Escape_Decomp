@@ -13,6 +13,7 @@
 #include "game.h"
 #include "pad.h"
 #include "libgpu.h"                     // POLY_G4 / POLY_FT4 / SPRT, setaddr / getaddr / addPrim / setlen
+#include "sound.h"
 
 #define ADDP(K) addPrim(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[K], D_800EC410_game.prim)
 #define G4 ((POLY_G4 *) D_800EC410_game.prim)
@@ -75,8 +76,6 @@ extern u16 D_800BF020_debugWindowCount;
 extern u16 D_800BF022_debugFocusWindow;
 extern u16 D_800BF024_debugRepeatTimer;
 extern Win D_800F5330_debugWindows[];
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
 extern s8 D_800A6194_strFmtColour3SNl[];
 extern s8 D_800A619C_strFmtSNl[];
 extern s8 D_800A61A0_strFmtS5DNl[];
@@ -84,7 +83,6 @@ extern Item D_800B22B0_linkedWindowItems[];
 extern s32 D_800F4D10_itemModel2[];
 extern s32 D_800E7DC0_projVerts[];
 
-extern void Pad_Update_80013254(s32);
 extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, void *);
 extern void Ot_SkipEmptyRuns_8001F3C0(u32 *);
@@ -99,10 +97,7 @@ extern void SetDrawTPage(void *, s32, s32, s32);
 extern void VSync(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Game_UpdateExit_8005D8C0(void);
-extern void Gfx_SwapBuffers_8005DF78(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void DebugText_Reset_8008C470(void);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0();

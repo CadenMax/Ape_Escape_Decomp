@@ -1,32 +1,14 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 a, b, c, d, e, f, g, h;
 } Pad8;
 
 typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
-typedef struct {
     s16 x, y;
 } DVec;
-
-typedef struct {
-    Rect disp;
-    Rect screen;
-    u8 isinter, isrgb24, pad0, pad1;
-} DispEnv;
-
-typedef struct {
-    Rect clip;
-    s16 ofs[2];
-    Rect tw;
-    u16 tpage;
-    u8 dtd, dfe, isbg, r0, g0, b0;
-    u8 pad[0x40];
-} DrawEnv;
 
 typedef struct {
     u32 a, b, c;
@@ -104,8 +86,8 @@ extern s16 D_80135DC2_bgmIndex;
 extern Pad8 D_8016A468_padAct[];
 extern u8 D_8016A46A_padActSmallMotor[];
 extern u8 D_8016A3A0_padBufs[];
-extern DispEnv D_8016A478_dispEnvs[];
-extern DrawEnv D_8016A4D0_drawEnvs[];
+extern DISPENV D_8016A478_dispEnvs[];
+extern DRAWENV D_8016A4D0_drawEnvs[];
 extern u32 D_801473D0_hudOts[][0x10];
 extern u32 D_801477A0_ots[][2][0x400];
 extern Blk14 D_8012EE7C_loadScreenSprites[];
@@ -140,8 +122,8 @@ extern void PadInitDirect(void *, void *);
 extern void PadSetAct(s32, void *, s32);
 extern void PadStartCom(void);
 extern void ChangeClearPAD(s32);
-extern void SetDefDispEnv(DispEnv *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
+extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
 extern void ClearOTag(void *, s32);
 extern void Boxing_ClearVram_80111970(void);
 extern u8 *Boxing_LoadFile_801112FC(void *, void *);
@@ -150,11 +132,11 @@ extern void DrawSync(s32);
 extern void Boxing_Free_80111EF0(void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 extern void VSync(s32);
-extern void PutDrawEnv(DrawEnv *);
+extern void PutDrawEnv(DRAWENV *);
 extern void DrawPrim(void *);
 extern void SetDispMask(s32);
-extern void SetDrawEnv(void *, DrawEnv *);
-extern void SetDrawArea(void *, Rect *);
+extern void SetDrawEnv(void *, DRAWENV *);
+extern void SetDrawArea(void *, RECT *);
 extern void SetDrawOffset(void *, DVec *);
 extern void Boxing_ResetRecords_801139A4(void);
 extern s32 strncmp(void *, void *, s32);
@@ -204,7 +186,7 @@ static inline void setbank(s16 i, s16 v) {
 
 s32 Boxing_Main_80113A6C(void) {
     Spr s[3];
-    Rect r;
+    RECT r;
     DVec v;
     s16 i;
     s32 *p;
@@ -222,7 +204,7 @@ s32 Boxing_Main_80113A6C(void) {
     u16 c;
     s32 *q;
     s32 a0v, a1v, a2v;
-    DrawEnv *d;
+    DRAWENV *d;
     Boxer *e;
     s16 t;
     s16 m;
@@ -403,7 +385,7 @@ s32 Boxing_Main_80113A6C(void) {
     D_80135E30_vsyncFlags |= 2;
     Boxing_ResetBgm_80112208();
     q = (s32 *)Boxing_LoadFile_801112FC(D_80100098_bxfixName, 0);
-    D_80135D14_bxfix = (s32 *)q;
+    D_80135D14_bxfix = q;
     D_80135D48_models = (s32 *)((u8 *)q + q[0]);
     D_80135D84_anims = (s32 *)((u8 *)q + q[1]);
     D_80135D24_altBoneVerts = (s32 *)((u8 *)q + q[2]);

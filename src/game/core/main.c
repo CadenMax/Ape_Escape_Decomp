@@ -14,7 +14,6 @@ typedef struct GameModeEntry {
 } GameModeEntry;
 
 extern GameModeEntry D_800AFB10_modeTable[];
-extern Game D_800EC410_game;
 
 extern void Gcc_main_800143D0(void);
 extern void SetVideoMode(s32);

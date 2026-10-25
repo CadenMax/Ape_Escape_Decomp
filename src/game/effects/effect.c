@@ -11,6 +11,7 @@
 #include "effect.h"
 #include "game.h"
 #include "player.h"
+#include "sound.h"
 
 // A particle's position (EffectPos, include/effect.h) copied as bytes.
 typedef struct {
@@ -93,7 +94,6 @@ extern u16 D_800AE9D0_rand1;
 extern RingTemplate D_800B1CB4_ringTemplates[];
 extern s32 D_800B183C_effectScripts;
 extern s32 D_800B1908_effectComposites;
-extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 
@@ -331,7 +331,6 @@ void Effects_Draw_80069980(void) {
 
 // ---- Particle scripts, pools and debris -----------------------------------
 extern u16 D_800AE9D2_rand2;
-extern Player D_800EC2A0_player;
 extern SVECTOR D_800B4E40_playerFootPoint;
 extern SVECTOR D_800B4E48_playerBodyPoint;
 extern s16 D_800B4E50_waterSurfaceY;
@@ -345,7 +344,6 @@ extern u8 D_800B1C58_stripTextures[];
 extern void printf();
 extern void memset(void *, s32, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_SpawnDebris_80071180(void *arg0, s32 arg1);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))

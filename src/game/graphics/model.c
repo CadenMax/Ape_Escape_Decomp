@@ -938,13 +938,10 @@ typedef struct {
 // EmitG4Scratch's address, kept as a pointer or an integer.
 typedef union { EmitG4Scratch *p; u32 i; } EmitG4ScratchPtr;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 struct Flags7Model;
 struct ProjVertZ;
 
-extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800AE920_identityMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800EC090_viewCameraRotMatrix;

@@ -9,6 +9,7 @@
 #include "game.h"
 #include "gadget.h"
 #include "collision.h"
+#include "sound.h"
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {
@@ -29,9 +30,7 @@ typedef struct HoopDrawScratch {
     MATRIX m;
 } HoopDrawScratch;
 
-extern Game D_800EC410_game;
 extern s16 D_800EC388_playerCookies;
-extern Pad D_800E53E0_pad;
 extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800F51E8;
 extern RigidModelHdr *D_800EC160_dashHoopModel;
@@ -41,20 +40,15 @@ extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800EC2FE_playerState;
-extern Player D_800EC2A0_player;
 
 void DashHoop_Draw_80098EAC(void);
-extern void Sound_StopSE_80088144(s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern s32 Gadget_CanUse_8007CAA8(s32);
-extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Gadget_SetShown_8007CD6C(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void Collision_Set_80071EA4(s32, CollisionShape *, Player *);

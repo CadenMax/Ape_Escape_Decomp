@@ -7,7 +7,6 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410_game;
 extern u8 D_800AF920_bossOff;
 
 extern void func_8013DC68(void);

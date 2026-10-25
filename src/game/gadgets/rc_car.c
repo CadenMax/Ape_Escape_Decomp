@@ -10,6 +10,7 @@
 #include "gadget.h"
 #include "rccar.h"
 #include "collision.h"
+#include "sound.h"
 
 // A 4 x s16 vector (an effect / shot position on the stack).
 typedef struct Vec8 {
@@ -36,9 +37,6 @@ typedef struct GroundHitScratch {
 } GroundHitScratch;
 
 extern RCCar D_800F5AE0_rcCar;
-extern Player D_800EC2A0_player;
-extern Pad D_800E53E0_pad;
-extern Game D_800EC410_game;
 extern s32 D_800F5B10_rcCarMoveX;
 extern s32 D_800F5B18_rcCarMoveZ;
 extern u8 D_800F5B40_rcCarDir[];
@@ -54,10 +52,8 @@ extern s32 Gadget_CanUse_8007CAA8(s32);
 void RCCar_Remove_8009954C(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Collision_Remove_80072078(void *);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);

@@ -218,8 +218,8 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         }
 
         // no c1/c2 variables here: branch-local quotients let local-alloc put them in $a0/$v0
-        ex = x2 + ww * (s16)m / (ra * 4);
-        ez = z2 + wd * (s16)m / (ra * 4);
+        ex = x2 + ww * m / (ra * 4);
+        ez = z2 + wd * m / (ra * 4);
     } else {
         a0 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
         da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - a0;
@@ -241,8 +241,8 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             m = ((m - (rs >> 1)) & 0x800) ? 0 : rs * 2;
         }
 
-        ex = x2 + ww * (s16)m / (ra * 2);
-        ez = z2 + wd * (s16)m / (ra * 2);
+        ex = x2 + ww * m / (ra * 2);
+        ez = z2 + wd * m / (ra * 2);
     }
 
     // lifts nx above k so nx, not k, takes $fp

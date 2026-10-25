@@ -130,7 +130,6 @@ typedef struct {
 // The minigame-menu cursor bar is libgpu.h's POLY_G4.
 
 extern DebugTextState D_800DF898_debugText;
-extern Game D_800EC410_game;
 extern s32 D_800DF8BC_debugTextColour;
 extern s32 D_800DF8C0_debugTextTpage;
 extern Glyph D_800B3450_debugGlyphs[];
@@ -146,7 +145,6 @@ extern s32 D_800B36C0_debugDemoNames[];
 extern s32 D_800B36D8_debugSceneIdx;
 extern s32 D_800B36DC_debugDemoIdx;
 extern s32 D_800B3690_debugMinigameCursor;
-extern Pad D_800E53E0_pad;
 extern u8 D_800A654C_strMiniGameTitle[];
 extern u8 D_800A655C_strFmtS[];
 extern s32 D_800B36E0_debugMinigameRows[];          // the menu's row texts: [3] the selected cutscene scene name, [4] the selected attract demo name
@@ -154,12 +152,9 @@ extern s32 D_800B36EC_debugSceneRow;
 extern s32 D_800B36F0_debugDemoRow;
 
 s32 DebugMinigameMenu_Update_8008D5EC(void);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);

@@ -101,12 +101,8 @@ typedef struct {
     s16 xaTrack;                        // CdManager.xaTrack
 } CdManagerXaView;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern Monkey D_800E55C0_monkeys[];
 extern u8 D_800E6A20_zako[];
-extern CameraCtl D_800E6990_cameraCtl;
-extern CamZoneBox D_800E6980_camZoneBox;
 extern Gadgets D_800F51E0_gadgets;
 extern void *D_800A8B30_demoInput;
 extern RoomDef D_800A8290_rooms[];
@@ -139,25 +135,18 @@ extern u8 D_800A42B0_strCdGetSectorError[];
 s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
 s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to);
-s32 Load_Poll_800116C0(void);
 s32 Load_HandleFile_80011970(s32 kind, s32 dest);
 s32 Cd_LoadExe_80011C1C(s8 file, ExecInfo *exec);
 s32 Cd_PlayXA_80011F6C(s32 track);
-s32 Cd_StopXA_8001231C(void);
 s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
-void Cd_Sync_8001256C(s32 unused);
-void Cd_Manage_800125B8(void);
 void Cd_ReadyCallback_800128C8(s32 status);
 void Cd_Flush_80012964(s32 mode);
 s32 Cd_Issue_80012A0C(CdCommand *c);
 CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
 extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern u32 Vec_Length_80046638(s32, s32, s32);
 extern void Tim_LoadList_80068D70(s32);
-extern void Gfx_InitBuffers_8005D00C(void);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void Text_Print_8008DEA8(s32 *);
 extern void Sound_LoadBank_80086D84(s32);

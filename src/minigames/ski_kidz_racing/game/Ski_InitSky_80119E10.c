@@ -1,24 +1,6 @@
 #include "ctx.h"
 #include "sprt.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
-
-typedef struct {
-    u32 tag;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    s16 w;
-    s16 h;
-} Tile;
+#include "libgpu.h"
 
 typedef struct {
     Sprt spr;
@@ -28,8 +10,8 @@ typedef struct {
 } E40;
 
 typedef struct {
-    Tile t0;
-    Tile t1;
+    TILE t0;
+    TILE t1;
     Sprt spr;
     u8 drawMode[0xC];                   // DR_MODE with a texture window
     u8 texWindow[0xC];                  // DR_TWIN
@@ -40,17 +22,17 @@ extern u8 *D_801403FC_terrainPrimBufs;
 extern Panel D_80177F00_skyPanels[];
 extern u8 *Ski_Alloc_8011F054(s32);
 extern void Ski_Fatal_8011F598(void);
-extern void SetTile(Tile *);
+extern void SetTile(TILE *);
 extern void SetSprt(Sprt *);
 extern void SetShadeTex(Sprt *, s32);
-extern void SetDrawMode(u8 *, s32, s32, s32, Rect *);
-extern void SetTexWindow(u8 *, Rect *);
+extern void SetDrawMode(u8 *, s32, s32, s32, RECT *);
+extern void SetTexWindow(u8 *, RECT *);
 extern void SetPolyFT4(Sprt *);
 extern void SetSemiTrans(Sprt *, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 
 void Ski_InitSky_80119E10(void) {
-    Rect r;
+    RECT r;
     s16 i;
     s16 j;
     Panel *p;

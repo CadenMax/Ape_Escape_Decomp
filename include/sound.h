@@ -337,4 +337,13 @@ typedef struct SoundState {
                             //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json.gz); alias D_800BF746_soundStartedBgm
 } SoundState;
 
+extern s32 Sound_FreeLoopSlot_800881F8(s32);
+extern s32 Sound_PlayLooped_800879B8(s32, s32);
+extern s32 Sound_PlaySE_800878D0(s32);
+extern s32 Sound_SetBGMVolume_80086488(s32, s32);
+extern s32 Sound_StartBGM_80087534(void);
+extern s32 Sound_StopAndUnload_800870A8(s32);
+extern s32 Sound_StopSEResetVolume_80086248(void);
+extern s32 Sound_StopSE_80088144(s32, s32);
+
 #endif

@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 extern u32 *D_8011654C_gpuData;
 extern u32 *D_80116550_gpuStatus;

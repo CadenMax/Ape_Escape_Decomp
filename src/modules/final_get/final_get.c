@@ -15,6 +15,8 @@
 #include "roomgrid.h"
 #include "player.h"
 #include "inline_n.h"
+#include "ottag.h"
+#include "libgpu.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -83,12 +85,7 @@ typedef struct SparkSrc {
 } SparkSrc;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 c1;
@@ -96,11 +93,6 @@ typedef struct {
     u32 c2;
     u32 xy2;
 } PolyG3;
-
-typedef struct {
-    Tag tag;
-    u32 code;
-} Tpage;
 
 typedef struct {
     SVECTOR v[3];
@@ -175,7 +167,7 @@ typedef struct {
 } Off;
 
 typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 tpage;
     u32 c0;
     u32 xy0;
@@ -196,10 +188,8 @@ typedef struct UPos {
     u16 z; // 0x4
 } UPos;
 
-extern Game D_800EC410_game;
 extern void *D_80142330_bossModels[];
 extern u16 *D_80142334_bossAnims[];
-extern Player D_800EC2A0_player;
 extern FinalGetChunk D_801423D8_chunks[];
 extern u16 D_800AE9D0_rand1;
 extern u8 *D_800EC414_gamePrim;
@@ -279,7 +269,6 @@ extern void Collision_Remove_80072078(s32 *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_StartCaptureShot_8004BCBC(void);
 extern void Capture_StartEffects_8006C704(VECTOR *);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_Explosion_8006B450(s32, s32, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
@@ -307,10 +296,10 @@ void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **ani
     u16 *ptr;
     u8 *next;
 
-    entries = (ModelEntry *)((u8 *)D_800EC410_game.zakoData + ((ModelFile *)D_800EC410_game.zakoData)->spawnsOfs);
-    D_80142330_bossModels[idx] = (u8 *)D_800EC410_game.zakoData + entries[idx].modelOfs;
+    entries = D_800EC410_game.zakoData + ((ModelFile *)D_800EC410_game.zakoData)->spawnsOfs;
+    D_80142330_bossModels[idx] = D_800EC410_game.zakoData + entries[idx].modelOfs;
     p334 = &D_80142334_bossAnims[idx];
-    ptr = (u16 *)((u8 *)D_800EC410_game.zakoData + entries[idx].animOfs);
+    ptr = D_800EC410_game.zakoData + entries[idx].animOfs;
     *p334 = ptr;
     next = (u8 *)ptr + 4;
     *animOut = (FinalGetAnim *)next;
@@ -383,7 +372,7 @@ void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 atta
 }
 
 void FinalGet_OrbHitSphere_8013D310(int a, int b, int c, s16 d) {
-    FinalGet_AddHitSphere_8013D1FC((Emitter *)a, b, c, 0, (s16)d);
+    FinalGet_AddHitSphere_8013D1FC((Emitter *)a, b, c, 0, d);
 }
 
 // ---- Chunks ---------------------------------------------------------------
@@ -411,9 +400,9 @@ void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
         D_801423D8_chunks[i].x = x + (((RND() >> 8) - 0x80) * 2);
         D_801423D8_chunks[i].y = y - (((RND() >> 8) - 0x80) * 2);
         D_801423D8_chunks[i].z = z + (((RND() >> 8) - 0x80) * 2);
-        D_801423D8_chunks[i].vx = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_801423D8_chunks[i].vx = (((RND() >> 8) - 0x80)) / 2;
         D_801423D8_chunks[i].vy = -((RND() >> 8) & 0x3F) - 0x20;
-        D_801423D8_chunks[i].vz = ((s32) ((RND() >> 8) - 0x80)) / 2;
+        D_801423D8_chunks[i].vz = (((RND() >> 8) - 0x80)) / 2;
     }
 }
 
@@ -421,13 +410,13 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     FinalGetChunk *p;
     PolyG3 *prim;
-    Tag *ot;
+    u32 *ot;
     s32 i;
     s32 v;
 
     sp->base = D_800E7980_viewMatrix;
-    prim = (PolyG3 *)D_800EC410_game.prim;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     v = 0x18;
     sp->tri[0].v[0].vx = -v;
     sp->tri[0].v[0].vy = -v;
@@ -490,26 +479,24 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                prim->tag.len = 6;
+                setlen(prim, 6);
                 prim->c0 = 0x32808080;
                 prim->c1 = 0x404040;
                 prim->c2 = 0;
                 prim->xy0 = sp->sxy[0];
                 prim->xy1 = sp->sxy[1];
                 prim->xy2 = sp->sxy[2];
-                prim->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)prim;
+                addPrim(&ot[sp->otz], prim);
                 prim++;
             }
         }
     }
 
-    ((Tpage *)prim)->tag.len = 1;
-    ((Tpage *)prim)->code = 0xE1000200;
-    ((Tpage *)prim)->tag.addr = ot[0].addr;
-    ot[0].addr = (u32)prim;
-    prim = (PolyG3 *)((Tpage *)prim + 1);
-    D_800EC410_game.prim = (u8 *)prim;
+    setlen(prim, 1);
+    ((DR_TPAGE *)prim)->code[0] = 0xE1000200;
+    addPrim(ot, prim);
+    prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
+    D_800EC410_game.prim = prim;
 }
 
 // ---- Rumble and item drop -------------------------------------------------
@@ -552,6 +539,7 @@ void FinalGet_OrbDropItem_8013D914(s32 pos) {
 
 // ---- Looping sound --------------------------------------------------------
 
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void FinalGet_LoopSEInit_8013D9A8(Unk8013E730 *unused) {
     D_80142798_loopSE = -1;
 }
@@ -562,6 +550,7 @@ void FinalGet_LoopSEStart_8013D9B8(s32 se) {
 
 // Takes the SE id (BossUpdate passes 0xAE / 0xAF / 0xB0) though declared (void): it stays in a0 and
 // becomes Sound_StopSE's first argument, so the call stops that SE.
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 void FinalGet_LoopSEStop_8013D9E0(void) {
     s32 se;
 
@@ -583,7 +572,7 @@ void FinalGet_BossInit_8013DA10(void) {
         return;
     }
 
-    for (i = 0, p = ((FinalGetBoss *)&D_80142338_boss); i < 1; i++, p++) {
+    for (i = 0, p = (&D_80142338_boss); i < 1; i++, p++) {
         FinalGet_BindModel_8013D000(i, p, &p->anims);
         p->posX = ((Start *)&D_80141CC0_teleportPoints)->x;
         p->posY = ((Start *)&D_80141CC0_teleportPoints)->y;
@@ -670,7 +659,7 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
         return 0;
     }
 
-    FinalGet_DrawModelTinted_8013D0A0((s32 *)D_800EC418_gameOt, (s32 *)&D_800E7DC0_projVerts, (Actor *)self, color);
+    FinalGet_DrawModelTinted_8013D0A0(D_800EC418_gameOt, (s32 *)&D_800E7DC0_projVerts, (Actor *)self, color);
     return 0;
 }
 
@@ -833,7 +822,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 e->timer = 0x41;
                 Effect_SpawnGlow_8006EDD8((SVECTOR *)&e->pos, 1, 0x400, 0);
                 Camera_Shake_80048A20(2);
-                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, D_80141FB0_shockwaveLandRing, 1, 0, (SVECTOR *)0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, D_80141FB0_shockwaveLandRing, 1, 0, 0);
                 FinalGet_ChunksBurst_8013D364((SparkSrc *)&e->pos);
                 FinalGet_EffectBurst_8013DFB0((s32)&e->pos);
                 Sound_PlaySE_800878D0(0xB1);
@@ -859,7 +848,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                     Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->pos, D_80141F88_effectScripts, 0);
                 }
 
-                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, &D_80142004_shockwaveRings[e->ring * 84], 1, 0, (SVECTOR *)0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, &D_80142004_shockwaveRings[e->ring * 84], 1, 0, 0);
                 e->ring = 1;
                 Sound_PlaySE_800878D0(0xB1);
             }
@@ -1052,9 +1041,9 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
 
         if (--D_80142320_bossCtl.captureRounds == 0) {
             memset(&va, 0, 16);
-            va.vx = D_800EC2A0_player.posX + (s16)D_800EC2A0_player.dir.vx / 16;
+            va.vx = D_800EC2A0_player.posX + D_800EC2A0_player.dir.vx / 16;
             va.vy = D_800EC2A0_player.posY;
-            va.vz = D_800EC2A0_player.posZ + (s16)D_800EC2A0_player.dir.vz / 16;
+            va.vz = D_800EC2A0_player.posZ + D_800EC2A0_player.dir.vz / 16;
             vb = va;
             Camera_StartCaptureShot_8004BCBC();
             Capture_StartEffects_8006C704(&vb);
@@ -1135,7 +1124,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
     u32 sxy1[1];
     FinalGetChargeLine *p;
     LineG2T *prim;
-    Tag *ot;
+    u32 *ot;
     s32 i;
 
     for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {
@@ -1153,8 +1142,8 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
-    prim = (LineG2T *)D_800EC410_game.prim;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 31, p = D_801427C0_chargeLines; i >= 0; i--, p++) {
         if (p->life != 0 && p->delay == 0) {
@@ -1175,7 +1164,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 gte_rtps();
                 gte_stsxy(sxy1);
                 t3 = 0xE1000220;
-                prim->tag.len = 5;
+                setlen(prim, 5);
                 prim->c0 = 0x52A05A28;
                 t = sxy0[0];
                 prim->c1 = 0x1E140A;
@@ -1183,8 +1172,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 t2 = sxy1[0];
                 prim->tpage = t3;
                 prim->xy1 = t2;
-                prim->tag.addr = ot[otz].addr;
-                ot[otz].addr = (u32)prim;
+                addPrim(&ot[otz], prim);
                 prim++;
             } else {
                 // t3 is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
@@ -1642,7 +1630,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x112, (SVECTOR *)&p->pos);
                 Effect_SpawnGlow_8006EDD8((SVECTOR *)&p->pos, 5, 0x12C, 0);
-                Effect_SpawnRings_800702E4((SVECTOR *)&p->pos, D_801421FC_orbBurstRing, 1, 0, (SVECTOR *)0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&p->pos, D_801421FC_orbBurstRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
@@ -1702,7 +1690,7 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
     x = pos->x;
     y = pos->y;
     z = pos->z;
-    groundY = Ground_GetHeight_80043420((s16) pos->x, (s16) pos->y, (s16) pos->z);
+    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0_floorDebris[i].life == 0) {
@@ -1710,17 +1698,17 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
             D_801429C0_floorDebris[i].life = ((D_800AE9D0_rand1 >> 8) & 0x1F) + 0x28;
             D_801429C0_floorDebris[i].floor = groundY;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            D_801429C0_floorDebris[i].x = x + (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_801429C0_floorDebris[i].x = x + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            D_801429C0_floorDebris[i].y = y - (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_801429C0_floorDebris[i].y = y - (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            D_801429C0_floorDebris[i].z = z + (((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+            D_801429C0_floorDebris[i].z = z + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            D_801429C0_floorDebris[i].vx = ((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+            D_801429C0_floorDebris[i].vx = ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             D_801429C0_floorDebris[i].vy = -((D_800AE9D0_rand1 >> 8) & 0x1F) - 0x18;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            D_801429C0_floorDebris[i].vz = ((s32) (D_800AE9D0_rand1 >> 8) - 0x80) / 4;
+            D_801429C0_floorDebris[i].vz = ((D_800AE9D0_rand1 >> 8) - 0x80) / 4;
             count--;
             if (count == 0) {
                 return;
@@ -1733,7 +1721,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     FinalGetDebris *p;
     PolyG3 *prim;
-    Tag *ot;
+    u32 *ot;
     s32 i;
     s32 v;
 
@@ -1775,8 +1763,8 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = (PolyG3 *)D_800EC410_game.prim;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 31; i >= 0; i--) {
         p = &D_801429C0_floorDebris[i];
@@ -1812,21 +1800,19 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                prim->tag.len = 6;
+                setlen(prim, 6);
                 prim->c0 = 0x32EE9628;
                 prim->c1 = 0xB86E14;
                 prim->c2 = 0x3A1E00;
                 prim->xy0 = sp->sxy[0];
                 prim->xy1 = sp->sxy[1];
                 prim->xy2 = sp->sxy[2];
-                prim->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)prim;
+                addPrim(&ot[sp->otz], prim);
                 prim++;
-                ((Tpage *)prim)->tag.len = 1;
-                ((Tpage *)prim)->code = 0xE1000220;
-                ((Tpage *)prim)->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)prim;
-                prim = (PolyG3 *)((Tpage *)prim + 1);
+                setlen(prim, 1);
+                ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
+                addPrim(&ot[sp->otz], prim);
+                prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
             }
         }
     }
@@ -1856,12 +1842,12 @@ void FinalGet_BossPhase2Init_80140E70(void) {
     D_80142322_orbLaunchSE = 0;
 }
 
-void FinalGet_ShieldBreak_80140F08(FinalGetBoss *boss, s32 pos) {
+void FinalGet_ShieldBreak_80140F08(FinalGetBoss *boss, SVECTOR *pos) {
     boss->timer = 0x168;
     boss->shield = 0;
     boss->radius = 0x80;
     FinalGet_FloorDebrisSpawn_801407E4((UPos *)pos, 0x20);
-    Effect_Spawn_80069918(0x112, (SVECTOR *)pos);
+    Effect_Spawn_80069918(0x112, pos);
     Sound_PlaySE_800878D0(0x92);
     Camera_Shake_80048A20(1);
 }
@@ -2074,7 +2060,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         }
 
         if (--o->shield == 0) {
-            FinalGet_ShieldBreak_80140F08(o, (s32)&D_80142318_bossCenterP2);
+            FinalGet_ShieldBreak_80140F08(o, &D_80142318_bossCenterP2);
             o->timer = o->hp * 16 + 0x96;
         }
     }
@@ -2147,7 +2133,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             if (o->shield != 0) {
                 o->shield -= 2;
                 if (o->shield <= 0) {
-                    FinalGet_ShieldBreak_80140F08(o, (s32)&D_80142318_bossCenterP2);
+                    FinalGet_ShieldBreak_80140F08(o, &D_80142318_bossCenterP2);
                 }
             }
 

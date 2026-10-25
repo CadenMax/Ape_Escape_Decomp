@@ -362,7 +362,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
 
     D_80180704_sndTone += d;
     D_8018070C_sndChannel->bend = 0x40;
-    id = (u8)Snd_AllocSEVoice_8012F484(D_80180704_sndTone->keyLo, D_80180704_sndTone->keyHi);
+    id = Snd_AllocSEVoice_8012F484(D_80180704_sndTone->keyLo, D_80180704_sndTone->keyHi);
     if (id == 0xFF) {
         c->pos += 4;
         g->eventOk = 0;
@@ -443,7 +443,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
 
     if (c->seScaled) {
         s16 ch = id;
-        s32 m = (u16)Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, (s8)D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t) * c->pitchScale;
+        s32 m = Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t) * c->pitchScale;
         SpuVoiceRegs *o2 = &D_8017EBB4_spuRegs->voice[ch];
 
         o2->pitch = m >> 12;
@@ -451,7 +451,7 @@ void Snd_EvSENoteOn_8012D804(u8 seq) {
         r = Snd_ApplyVolScale_801329A8(b, c->volScaleR);
         D_8017DB30_sndVoices.v[id].useScale = 1;
     } else {
-        setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, (s8)D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t), id);
+        setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t), id);
         l = Snd_ApplyVolScale_801329A8(a, 0x1000);
         r = Snd_ApplyVolScale_801329A8(b, 0x1000);
         D_8017DB30_sndVoices.v[id].useScale = 0;
@@ -546,7 +546,7 @@ void Snd_EvNoteOn_8012DF84(u8 seq) {
         }
 
         for (i = c->toneLo; i < c->toneHi + 1; i++) {
-            if ((u8)Snd_ToneKeyInRange_8012FD08(D_80180700_sndProgram[0], i, c->data1) == 0) {
+            if (Snd_ToneKeyInRange_8012FD08(D_80180700_sndProgram[0], i, c->data1) == 0) {
                 continue;
             }
 
@@ -622,7 +622,7 @@ void Snd_EvNoteOn_8012DF84(u8 seq) {
                 t = D_80180704_sndTone->bendRange;
             }
 
-            setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, (s8)D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t), id);
+            setvol(Snd_CalcPitch_8012FD68(D_80180704_sndTone->root, c->data1, D_80180704_sndTone->fine, D_8018070C_sndChannel->bend, t), id);
             l = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, 0), 0);
             r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, 0), 1);
 
@@ -784,7 +784,7 @@ note = D_8017DB30_sndVoices.v[i].pitchNote + ((D_8017DB30_sndVoices.v[i].portaLe
                 scale = 0x1000;
             }
 
-            res = ((u16)Snd_CalcPitch_8012FD68(root, note, fine, bend, bendRange) * scale) >> 12;
+            res = (Snd_CalcPitch_8012FD68(root, note, fine, bend, bendRange) * scale) >> 12;
             tp = D_8017EBB4_spuRegs->voice + i;
             tp->pitch = res;
         }
@@ -861,7 +861,7 @@ SndBankHdr *Snd_SelectSlot_8012EFDC(u32 seq) {
     h = e[p->bank].hdr;
     D_801806C8_sndBank[0] = h;
     D_8017EBB0_sndBankHeader = h;
-    D_8017EB94_sndSeqData = (u8 *)p->data;
+    D_8017EB94_sndSeqData = p->data;
     D_8017EBA8_sndVibWaveData = (u8 *)(D_8017EBA4_sndVibWaveIndex = (u16 *)((u8 *)h + h->vibOff));
     q = &(&h->progOff)[p->sePlaying * 4]; // progOff, or seProgOff for an SE
     D_8017EBA0_sndVelocityTable = (u8 *)h + h->velOff;
@@ -913,7 +913,7 @@ u8 Snd_LookupProgram_8012F084(u8 seq) {
     { u16 *q = &D_8017EB98_sndProgramTable[e2[0x12] + 1];
     D_80180708_sndCurData = p->data;
     D_8018070C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
-    D_80180704_sndTone = (SndTone *)(u8 *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
+    D_80180704_sndTone = (SndTone *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
 end:
     return seq;
 }
@@ -947,7 +947,7 @@ u8 Snd_AllocVoice_8012F2A0(void) {
 
     for (i = 0; i < 0x18; i++) {
         if (D_8017DB30_sndVoices.v[i].isSE == 0 && D_8017DB30_sndVoices.v[i].released == 1 && D_8017DB30_sndVoices.v[i].age < min) {
-            min = (u8)D_8017DB30_sndVoices.v[i].age;
+            min = D_8017DB30_sndVoices.v[i].age;
             g->allocCursor = i;
         }
     }
@@ -956,7 +956,7 @@ u8 Snd_AllocVoice_8012F2A0(void) {
         for (i = 0; i < 0x18; i++) {
             if (D_8017DB30_sndVoices.v[i].isSE == 0) {
                 if (D_8017DB30_sndVoices.v[i].age < min) {
-                    min = (u8)D_8017DB30_sndVoices.v[i].age;
+                    min = D_8017DB30_sndVoices.v[i].age;
                     g->allocCursor = i;
                     goto found;
                 }
@@ -1588,12 +1588,12 @@ void Snd_CtlVolume_801309E8(u8 seq) {
             t = f->active;
             if (t == 1 && f->midiCh == (p->status & 0xF) && f->bank == p->bank &&
                 f->released != t && f->seq == seq) {
-                p->data2 = (u8)f->volVel;
-                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 0);
+                p->data2 = f->volVel;
+                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, f->tone) & 0xFF, 0);
                 q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
                 q->volL = r;
-                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 1);
+                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, f->tone) & 0xFF, 1);
                 q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
                 q->volR = r;
@@ -1643,12 +1643,12 @@ void Snd_CtlPan_80130D34(u8 seq) {
             if (f->midiCh == (p->status & 0xF) && f->bank == p->bank &&
                 f->seq == seq && f->released != 1 && f->active == 1) {
                 f->pan = D_8017EB94_sndSeqData[p->pos + 2];
-                p->data2 = (u8)f->volVel;
-                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 0);
+                p->data2 = f->volVel;
+                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, f->tone) & 0xFF, 0);
                 q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
                 q->volL = r;
-                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, (u8)f->tone) & 0xFF, 1);
+                r = Snd_CalcNoteVolume_8012FE88(seq, Snd_CalcPan_8012FF58(0, f->tone) & 0xFF, 1);
                 q = D_8017EBB4_spuRegs->voice;
                 q += (u8)i;
                 q->volR = r;
@@ -1895,8 +1895,8 @@ void Snd_EvPitchBend_80131808(u8 seq) {
         e = &D_8017DB30_sndVoices.v[i];
         if (e->midiCh == (sp->status & 0xF) && e->bank == sp->bank &&
             e->seq == seq && e->active == 1) {
-            ret = Snd_CalcPitch_8012FD68((u8)e->root, (u8)e->note, (s8)e->fine,
-                                D_8018070C_sndChannel->bend, (u8)e->bendRange);
+            ret = Snd_CalcPitch_8012FD68(e->root, e->note, e->fine,
+                                D_8018070C_sndChannel->bend, e->bendRange);
             q = D_8017EBB4_spuRegs->voice;
             q += i;
             q->pitch = ret;
@@ -2443,7 +2443,7 @@ void Snd_Init_80132B98(void) {
     D_8017EBB4_spuRegs->xferCtrl = 4;
 
     EnterCriticalSection();
-    Snd_SetDmaCallback_80131E9C((void *)((u8 *)Snd_SetDmaCallback_80131E9C + 0x24));
+    Snd_SetDmaCallback_80131E9C((Snd_SetDmaCallback_80131E9C + 0x24));
     tmp = OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     ctl->spuEvent = (s32)tmp;
     EnableEvent(tmp);
@@ -2788,7 +2788,7 @@ s16 Snd_SetSEVoiceLimit_80133764(s16 limit) {
             }
         }
 
-        if ((s32)count > limit) {
+        if (count > limit) {
             limit = -1;
         } else {
             p->seVoiceMax = limit;
@@ -3381,7 +3381,7 @@ s32 Snd_PlaySE_8013491C(s32 bank, s32 prog, s32 key) {
     s32 ret;
 
     if (Snd_WaitTickIdle_80132B44() == 0) {
-        ret = (s16)Snd_StartSE_80130114(bank & 0xFF, prog & 0xFF, key & 0xFF);
+        ret = Snd_StartSE_80130114(bank & 0xFF, prog & 0xFF, key & 0xFF);
     } else {
         ret = -1;
     }

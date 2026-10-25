@@ -16,6 +16,8 @@
 #include "libgpu.h"
 #include "inline_n.h"
 #include "gte_extra.h"
+#include "sound.h"
+#include "cd.h"
 
 #define TPS(tp, px, py, puv, pclut, pwh)                       \
     ((TSprt *)p)->len = 5;                                     \
@@ -247,14 +249,6 @@ typedef struct {
     u32 xy3;
 } PolyF4;
 
-typedef struct Thing {
-    char pad0[0x14];
-    s32 boneMats;                       // GalaxyBody.boneMats (include/galaxymonkey.h:32)
-    char pad18[0x48];
-    SVECTOR dir;                        // GalaxyBody.dir (include/galaxymonkey.h:54)
-    SVECTOR up;                         // GalaxyBody.up (include/galaxymonkey.h:55)
-} Thing;
-
 typedef struct {
     u8 tag[3], len;
     u32 mode;
@@ -308,11 +302,6 @@ typedef struct {
 
 typedef struct {
     u8 tag[3], len;
-    u32 code;
-} Mode;
-
-typedef struct {
-    u8 tag[3], len;
     u8 r0, g0, b0, code;
     s16 x0, y0;
     s16 x1, y1;
@@ -321,13 +310,6 @@ typedef struct {
     s16 x4, y4;
     u32 pad;
 } LineF5;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 x1, y1;
-} LineF2;
 
 typedef struct { u8 pad[0x20]; SVECTOR sv; u8 pad28[0x18]; VECTOR v; } ScrD5;
 
@@ -351,7 +333,6 @@ extern s32 *D_8013FDA0_highScores;
 extern GalaxyPlayers D_8013FC38_players;
 extern GalaxyPlayer D_8013FC48_playersPl[];
 extern PadBuf D_800E5390_padBufs[2];
-extern Game D_800EC410_game;
 extern u8 T_8013EAD0[];
 extern char D_8013EAD4_strPress[];
 extern char D_8013EADC_strStartButton[];
@@ -467,17 +448,14 @@ extern s32 PadSetMainMode(s32, s32, s32);
 extern s32 PadInfoAct(s32, s32, s32);
 extern s32 PadSetActAlign(s32, u8 *);
 extern s32 PadGetState(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Effects_Update_80069C4C(void);
 extern void Effects_UpdatePools_8006AA58(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void DrawSync(s32);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Cd_Manage_800125B8(void);
 extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
@@ -488,16 +466,12 @@ extern void Sound_SetStereo_80087D3C(u16);
 extern s32 rsin(s32);
 extern void Game_VSyncCallback_8005CF54(void);
 extern void VSyncCallback(void *);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void Mem_Init_8008C0FC(void);
 extern void Effects_Init_80069560(void);
 extern void Effects_ClearPools_8006AA10(void);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
 extern void SetGeomScreen(s32);
-extern void Sound_StopSEResetVolume_80086248(void);
 extern void ClearImage(void *, s32, s32, s32);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void Pad_Setup_80012CA0(s32);
 extern void Load_NowLoading_80011754(void);
 extern void *Mem_Smalloc_8008C17C(int size);
@@ -506,7 +480,7 @@ extern void Model_Bind_80015AE0(GalaxyBody *, u32 *);
 extern void RoomModel_Bind_80015C54(Obj20 *, u32 *);
 extern s32 *Save_MinigameData_800119F4(s32);
 extern void printf(u8 *);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
+extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
 extern void SetRotMatrix(MATRIX *);
@@ -526,8 +500,6 @@ extern void ScaleMatrix(MATRIX *m, VECTOR *v);
 extern void RotMatrixZYX(SVECTOR *r, MATRIX *m);
 extern void Text_SetPos_8008DE90(short, short);
 extern void Text_DrawGlyph_8008DAB0(int, int, int);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Sound_StopSE_80088144(s32, s32);
 
 static inline void addpOptionMenu(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -563,7 +535,7 @@ void GalaxyMonkey_SetEnemyTargets_8013A70C(void);
 void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel *m);
 void GalaxyMonkey_ResetPlayer_8013AE5C(s32 player);
 void GalaxyMonkey_RespawnShip_8013AEA4(s32 player);
-void GalaxyMonkey_DrawShip_8013AF54(Thing *ship);
+void GalaxyMonkey_DrawShip_8013AF54(GalaxyBody *ship);
 void GalaxyMonkey_ShipFlyIn_8013B000(s32 player);
 void GalaxyMonkey_DrawHud_8013B18C(void);
 DrawLifeIconPacket *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y);
@@ -849,7 +821,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             p->dir.vx = 0;
             p->dir.vy = 0;
             p->dir.vz = -0x1000;
-            Matrix_FromDirXZ_80014824((void *)q, (s32)p->boneMats);
+            Matrix_FromDirXZ_80014824(q, (s32)p->boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             f = D_800EC410_game.frame;
             D_800F4BF0_boneAngles[0].vy = f << 3;
@@ -862,7 +834,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             D_800F4BF0_boneAngles[2].vz = 0;
             Model_BuildBoneMats_80015524(p, 1);
             Model_ProjectVerts_80016A80(p);
-            Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, p);
+            Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, p);
         }
 
         D_8013F020_bgScroll = 0;
@@ -925,7 +897,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         pad = (D_8013FC38_players.held1 & D_8013FC38_players.changed1) | (D_8013FC38_players.held2 & D_8013FC38_players.changed2);
         DebugText_Reset_8008C470();
         p = D_800EC410_game.prim;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x65;
         p->x = 0x40;
         p->y = 0x18;
@@ -1083,7 +1055,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
         CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410_game.prim;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x65;
         p->x = 0x40;
         p->y = 0x18;
@@ -1118,7 +1090,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             D_800F4BF0_boneAngles[2].vz = 0;
             Model_BuildBoneMats_80015524(&D_8013FDB0_ships[i], 1);
             Model_ProjectVerts_80016A80(&D_8013FDB0_ships[i]);
-            Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, (MATRIX *)((s32 *)&D_800E7DC0_projVerts), &D_8013FDB0_ships[i]);
+            Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)(&D_800E7DC0_projVerts), &D_8013FDB0_ships[i]);
         }
 
         if (pad & 0x4000) {
@@ -1392,10 +1364,10 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     }
 
     for (i = 0; i < 0x40; i++, s++) {
-        ((Tile1 *)p)->rgbc = ((u16)(D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) << 8) |
-                             ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) | 0x808080;
-        ((Tile1 *)p)->len = 2;
-        ((u8 *)p)[7] = 0x68;
+        ((Tile1 *)p)->rgbc = ((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) << 8) |
+                             ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) | 0x808080;
+        setlen(p, 2);
+        (p)[7] = 0x68;
         ((Tile1 *)p)->xy = *(u32 *)&s->x;
         addpDrawBackground(&buf->ot[0xFFF], p);
         p += sizeof(Tile1);
@@ -1408,9 +1380,9 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
         }
     }
 
-    ((Tile *)p)->len = 3;
+    setlen(p, 3);
     ((Tile *)p)->rgbc = 0;
-    ((u8 *)p)[7] = 0x60;
+    (p)[7] = 0x60;
     ((Tile *)p)->w = 0x180;
     ((Tile *)p)->x = 0;
     ((Tile *)p)->y = 0;
@@ -1441,7 +1413,7 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
     u32 c;
 
     while ((c = *text) != 0) {
-        p[0].len = 5;
+        setlen(&p[0], 5);
         p[0].mode = 0xE1000226;
         ((u8 *)&p[0].color)[3] = 0x67;
         p[0].x = x;
@@ -1457,7 +1429,7 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
         p[1].v = p[0].v = c & 0xF0;
         addp(ot, p);
         p++;
-        p[0].len = 5;
+        setlen(&p[0], 5);
         ((u8 *)&p[0].color)[3] = 0x67;
         p[0].mode = 0xE1000246;
         p[0].x = x + 2;
@@ -1484,10 +1456,10 @@ void GalaxyMonkey_ClearMessages_801380F4(void)
     }
 }
 
-void GalaxyMonkey_ShowMessage_80138120(s16 x, s16 y, s32 text, s16 time) {
+void GalaxyMonkey_ShowMessage_80138120(s16 x, s16 y, u8 *text, s16 time) {
     D_8013FCC0_text.x = x;
     D_8013FCC0_text.y = y;
-    D_8013FCC0_text.text = (u8 *)text;
+    D_8013FCC0_text.text = text;
     D_8013FCC0_text.time = time;
     D_8013FCC0_text.state = 1;
     D_8013FCC0_text.frame = 0;
@@ -1546,6 +1518,8 @@ void GalaxyMonkey_UpdateMessage_80138150(void) {
     }
 }
 
+// Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that
+// pass s32 where it takes s16.
 void GalaxyMonkey_SpawnScorePopup_8013829C(s16 x, s16 y, s32 text, s32 player) {
     GalaxyPopup *popup;
     s32 i;
@@ -1556,7 +1530,7 @@ void GalaxyMonkey_SpawnScorePopup_8013829C(s16 x, s16 y, s32 text, s32 player) {
             popup->x = x;
             popup->y = y;
             popup->timer = 0x3C;
-            popup->clut = (s16) (((0xF1 - player) << 6) | 0x37);
+            popup->clut = ((0xF1 - player) << 6) | 0x37;
             return;
         }
     }
@@ -1614,7 +1588,7 @@ void GalaxyMonkey_DrawText_801383A8(s32 x, s32 y, u8 *text, s32 color) {
         }
 
         p->color = color;
-        p->len = 5;
+        setlen(p, 5);
         p->mode = 0xE1000239;
         ((u8 *)&p->color)[3] = 0x64;
         p->x = x;
@@ -1664,7 +1638,7 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
         }
 
         p->color = color;
-        p->len = 5;
+        setlen(p, 5);
         p->mode = 0xE1000239;
         ((u8 *)&p->color)[3] = 0x64;
         p->x = x;
@@ -1805,7 +1779,7 @@ s32 GalaxyMonkey_ClaimGridCell_80138998(s32 posX, s32 posY) {
 
     x = (posX + 0x600) / 328;
     y = (posY + 0x400) / 328;
-    if (((u32)x >= 8U) || ((u32)y >= 8U)) {
+    if ((x >= 8U) || (y >= 8U)) {
         return -1;
     }
 
@@ -1841,20 +1815,20 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
             *(s32 *)p->stick = 0;
         }
 
-        v.vx = (s8)p->stick[2];
+        v.vx = p->stick[2];
         v.vz = 0;
-        v.vy = (s8)p->stick[3];
-        m = ((s32 (*)(SVECTOR *, SVECTOR *))VectorNormalSS)(&v, &p->moveDir) / 128;
+        v.vy = p->stick[3];
+        m = VectorNormalSS(&v, &p->moveDir) / 128;
         m = (m < 0x15) ? 0 : m - 0x15;
         m = (m * 127) / 106;
         m = (m > 0x7F) ? 0x7F : m;
         p->moveMag = m;
         p->stick[2] = (p->moveDir.vx * m) / 4096;
         p->stick[3] = (p->moveDir.vy * m) / 4096;
-        v.vx = (s8)p->stick[0];
+        v.vx = p->stick[0];
         v.vz = 0;
-        v.vy = (s8)p->stick[1];
-        m = ((s32 (*)(SVECTOR *, SVECTOR *))VectorNormalSS)(&v, &p->aimDir) / 128;
+        v.vy = p->stick[1];
+        m = VectorNormalSS(&v, &p->aimDir) / 128;
         m = (m < 0x15) ? 0 : m - 0x15;
         m = (m * 127) / 106;
         m = (m > 0x7F) ? 0x7F : m;
@@ -1875,7 +1849,7 @@ void GalaxyMonkey_Play_80138C70(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, ((u8 *)&D_800E7980_viewMatrix), D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, &D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
 
     while (1) {
@@ -1909,11 +1883,11 @@ void GalaxyMonkey_Play_80138C70(void) {
         GalaxyMonkey_SetTextPalette_80138390(2);
 
         if (D_8013F420_playState.delay == 0xF0) {
-            GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, (s32)D_8013EE38_strReady, 0x64);
+            GalaxyMonkey_ShowMessage_80138120(0x9C, 0x70, D_8013EE38_strReady, 0x64);
         }
 
         if (D_8013F420_playState.delay == 0x78) {
-            GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, (s32)D_8013EE40_strGo, 0x64);
+            GalaxyMonkey_ShowMessage_80138120(0xA8, 0x70, D_8013EE40_strGo, 0x64);
         }
 
         GalaxyMonkey_UpdateMessage_80138150();
@@ -1955,7 +1929,7 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
     void *p = D_800EC410_game.prim;
 
     ((Line5 *)p)->color = 0x8000;
-    ((Line5 *)p)->len = 7;
+    setlen(p, 7);
     ((u8 *)&((Line5 *)p)->color)[3] = 0x4C;
     ((Line5 *)p)->x1 = x + w;
     ((Line5 *)p)->x2 = x + w;
@@ -1974,7 +1948,7 @@ void *GalaxyMonkey_DrawBox_80139014(s32 x, s32 y, s32 w, s32 h) {
     }
 
     p = (Line5 *)p + 1;
-    ((DrawBoxTile *)p)->len = 3;
+    setlen(p, 3);
     ((DrawBoxTile *)p)->color = 0;
     ((u8 *)&((DrawBoxTile *)p)->color)[3] = 0x60;
     ((DrawBoxTile *)p)->x = x;
@@ -2095,6 +2069,7 @@ void GalaxyMonkey_ClearEnemyShots_801394E4(void) {
     }
 }
 
+// Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse).
 void GalaxyMonkey_SpawnEnemyShot_80139508(u16 *pos, Vec2 *dir, s8 owner) {
     GalaxyShot *shot;
     s32 i;
@@ -2148,6 +2123,8 @@ void GalaxyMonkey_SpawnEnemyShot3Way_801395F8(void *pos, SVECTOR *dir, void *kin
     }
 }
 
+// Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that
+// pass s32 where it takes u8.
 void GalaxyMonkey_SpawnPlayerShot_801396AC(Point16 *pos, Vec16 *dir, u8 player)
 {
     GalaxyShot *shot;
@@ -2182,11 +2159,11 @@ void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *pos, Extent *dir, void *pl
     s32 y;
 
     scr = (SpawnPlayerShotTwinScratch *)0x1F800000;
-    h = (s32)(dir->vy << 16) >> 22;
+    h = (dir->vy << 16) >> 22;
     x = pos->x;
     scr->aX = x - h;
     scr->bX = x + h;
-    v = (s32)(dir->vx << 16) >> 22;
+    v = (dir->vx << 16) >> 22;
     y = pos->y;
     scr->aY = y + v;
     scr->bY = y - v;
@@ -2196,7 +2173,7 @@ void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *pos, Extent *dir, void *pl
 
 // gte_ldv0_t0: VXY0/VZ0 loaded through $t0 with lw + mtc2 (not lwc2) -- local, gte_extra.h style
 // gte_stirv: IR1-IR3 read into general registers
-void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(void *pos, SVECTOR *dir, void *player) {
+void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(s32 *pos, SVECTOR *dir, void *player) {
     Scratch *s;
     s32 i;
     s32 x, y, z;
@@ -2266,7 +2243,7 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             q->y = y;
             gte_ldv0_m(&v);
             gte_rtps();
-            p->len = 9;
+            setlen(p, 9);
             p->code = 0x2F;
             p->uv0 = 0;
             p->uv1 = 0x1F;
@@ -2327,7 +2304,7 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             q->y = y;
             gte_ldv0_m(&v);
             gte_rtps();
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000227;
             ((u8 *)&p->color)[3] = 0x65;
             p->uv = (((frame + i) & 3) << 4) + 0xC0;
@@ -2391,7 +2368,7 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
         pl->up.vy = Math_StepToward_800463C4(pl->up.vy, -dy << 7, 0x80);
 
         if (pl->timer == 0 || (pl->timer & 1)) {
-            GalaxyMonkey_DrawShip_8013AF54((Thing *)pl);
+            GalaxyMonkey_DrawShip_8013AF54(pl);
         }
 
         if (e->aimMag >= 0x79 && !(D_800EC410_game.frame & 3)) {
@@ -2403,7 +2380,7 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
                 GalaxyMonkey_SpawnPlayerShotTwin_80139734((Vec2i *)&pl->posX, (Extent *)&e->aimDir, (void *)(i + 1));
                 break;
             case 2:
-                GalaxyMonkey_SpawnPlayerShot3Way_801397CC((void *)&pl->posX, &e->aimDir, (void *)(i + 1));
+                GalaxyMonkey_SpawnPlayerShot3Way_801397CC(&pl->posX, &e->aimDir, (void *)(i + 1));
                 break;
             }
 
@@ -2651,7 +2628,7 @@ void GalaxyMonkey_UpdateEnemies_8013A588(void) {
             if (item->hit && !item->flashed) {
                 item->hit = 0;
                 item->flashed = 1;
-                GalaxyMonkey_DrawModelFlash_8013A900(D_800EC410_game.ot, (Vert *)((MATRIX *)&D_800E7DC0_projVerts), (DrawModelFlashModel *)item);
+                GalaxyMonkey_DrawModelFlash_8013A900(D_800EC410_game.ot, (Vert *)(&D_800E7DC0_projVerts), (DrawModelFlashModel *)item);
             } else {
                 item->flashed = 0;
 
@@ -2660,7 +2637,7 @@ void GalaxyMonkey_UpdateEnemies_8013A588(void) {
                     Model_Draw_80017CF4(D_800EC410_game.ot, ((MATRIX *)&D_800E7DC0_projVerts), item);
                     break;
                 case 1:
-                    RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, (void *)((MATRIX *)&D_800E7DC0_projVerts), (void *)item, 6);
+                    RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, &D_800E7DC0_projVerts, item, 6);
                     break;
                 }
             }
@@ -2701,7 +2678,7 @@ void GalaxyMonkey_CopyWords_8013A7A0(s32 *dst, s32 *src, s32 size) {
 
     d = dst;
     s = src;
-    words = (s32) (size + 3) >> 2;
+    words = (size + 3) >> 2;
     i = 0;
 
     if (words > 0) {
@@ -2806,7 +2783,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel 
             addpDrawBackground((s->flags & 1) ? ot : ot + t, prim);
             *(u32 *)&prim->r0 = 0xFFFFFF;
             gte_stsxy3_m(&prim->xy0, &prim->xy1, &prim->xy2);
-            prim->len = 4;
+            setlen(prim, 4);
             prim->code = 0x20;
             prim = (PolyF4 *)((u8 *)prim + 0x14);
             p += p[1] * 4;
@@ -2871,7 +2848,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel 
             addpDrawBackground(o, prim);
             prim->xy0 = *(u32 *)&s->sxy[0];
             gte_stsxy3_m(&prim->xy3, &prim->xy1, &prim->xy2);
-            prim->len = 5;
+            setlen(prim, 5);
             *(u32 *)&prim->r0 = 0xFFFFFF;
             prim->code = 0x28;
             prim++;
@@ -2934,10 +2911,10 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
     st->flyIn = 0;
 }
 
-void GalaxyMonkey_DrawShip_8013AF54(Thing *ship) {
+void GalaxyMonkey_DrawShip_8013AF54(GalaxyBody *ship) {
     s32 frame;
 
-    Matrix_FromDirYAxis_80014AA4(&ship->dir, &ship->up, (MATRIX *)ship->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(&ship->dir, &ship->up, ship->boneMats, 0);
     frame = D_800EC410_game.frame;
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = frame * 8;
@@ -2948,9 +2925,9 @@ void GalaxyMonkey_DrawShip_8013AF54(Thing *ship) {
     D_800F4BF0_boneAngles[2].vx = 0;
     D_800F4BF0_boneAngles[2].vy = -frame * 64;
     D_800F4BF0_boneAngles[2].vz = 0;
-    Model_BuildBoneMats_80015524((GalaxyBody *)ship, 1);
-    Model_ProjectVerts_80016A80((GalaxyBody *)ship);
-    Model_Draw_80017CF4((u32 *)D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, (GalaxyBody *)ship);
+    Model_BuildBoneMats_80015524(ship, 1);
+    Model_ProjectVerts_80016A80(ship);
+    Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, ship);
 }
 
 void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
@@ -2999,7 +2976,7 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
         return;
     }
 
-    GalaxyMonkey_DrawShip_8013AF54((Thing *)ship);
+    GalaxyMonkey_DrawShip_8013AF54(ship);
 }
 
 void GalaxyMonkey_DrawHud_8013B18C(void) {
@@ -3080,7 +3057,7 @@ DrawLifeIconPacket *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y) {
     u32 *ot;
     DrawLifeIconPacket *p = D_800EC410_game.prim;
 
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x65;
     p->uv = 0x40A0;
     p->mode = 0xE100020F;
@@ -3200,7 +3177,7 @@ void GalaxyMonkey_RunWaveScript_8013B570(void) {
                 text[8] = D_8013F420_playState.level % 10 + '0';
             }
 
-            GalaxyMonkey_ShowMessage_80138120(0x88, 0x70, (s32)text, 0x8C);
+            GalaxyMonkey_ShowMessage_80138120(0x88, 0x70, text, 0x8C);
         }
         break;
     case 0:
@@ -3263,7 +3240,7 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             gte_rtps();
             D_8013FD30_powerUps[i].x = x;
             D_8013FD30_powerUps[i].y = y;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000238;
             ((u8 *)&p->color)[3] = 0x65;
             f = (D_800EC410_game.frame >> 2) & 0x1F;
@@ -3411,7 +3388,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
     it->up.vy = 0;
 
     if (((State *)&D_8013F442_playMode)->mode != 1) {
-        if ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
+        if ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
             s32 *p = D_8013FC18_enemyTargets.target[it->target];
             sv.vx = p[0] - it->posX;
             sv.vy = p[1] - it->posY;
@@ -3481,7 +3458,7 @@ void GalaxyMonkey_UpdateEnemy3_8013C124(GalaxyBody *it) {
     it->up.vy = 0;
 
     if (((State *)&D_8013F442_playMode)->mode != 1) {
-        if ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
+        if ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8 < 8) {
             s32 *p = D_8013FC18_enemyTargets.target[it->target];
             sv.vx = p[0] - it->posX;
             sv.vy = p[1] - it->posY;
@@ -3532,8 +3509,8 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     e->posZ = 0xA40;
 
     if (D_8013F442_playMode != 1) {
-        e->posX += (s16)e->dir.vx >> 8;
-        e->posY += (s16)e->dir.vy >> 8;
+        e->posX += e->dir.vx >> 8;
+        e->posY += e->dir.vy >> 8;
         sc->rot.vx = e->dir.vx;
         sc->rot.vy = e->dir.vy;
         sc->rot.vz = 0;
@@ -3596,12 +3573,12 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
     if (D_8013F442_playMode != 1) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         if ((D_800AE9D0_rand1 >> 8) < 2) {
-            GalaxyMonkey_SpawnEnemyShot3Way_801395F8((void *)&actor->posX, (SVECTOR *)((u16 *)&actor->dir), (void *)1);
+            GalaxyMonkey_SpawnEnemyShot3Way_801395F8(&actor->posX, &actor->dir, (void *)1);
         }
 
         if (GalaxyMonkey_ClaimGridCell_80138998(actor->posX + actor->moveX, actor->posY + actor->moveY) != 0) {
-            actor->posX += ((s32)((u16)actor->dir.vx << 16)) >> 24;
-            actor->posY += ((s32)((u16)actor->dir.vy << 16)) >> 24;
+            actor->posX += (((u16)actor->dir.vx << 16)) >> 24;
+            actor->posY += (((u16)actor->dir.vy << 16)) >> 24;
         }
 
         sp->rot.vx = actor->dir.vx;
@@ -3659,7 +3636,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
 
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000238;
             p->code = 0x66;
             p->xy = i | (8 << 16);
@@ -3677,7 +3654,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
 
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000238;
             p->code = 0x66;
             p->xy = i | (0xC8 << 16);
@@ -3695,7 +3672,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
 
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000238;
             p->code = 0x66;
             p->xy = i << 16;
@@ -3713,7 +3690,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
 
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = 0xE1000238;
             p->code = 0x66;
             p->xy = (i << 16) | 0x160;
@@ -3738,7 +3715,7 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
     for (i = 0; i < 10; i++) {
         if (D_8013F3BC_segmentMasks[digit] & (1 << i)) {
             p->color = 0xFF00;
-            p->len = 5;
+            setlen(p, 5);
             ((u8 *)&p->color)[3] = 0x28;
             p->x0 = x + (D_8013F36C_segmentLines[i][0] >> shift);
             p->y0 = y + (D_8013F36C_segmentLines[i][1] >> shift);
@@ -3753,10 +3730,10 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
         }
     }
 
-    ((Mode *)p)->len = 1;
-    ((Mode *)p)->code = 0xE1000220;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE1000220;
     addp(ot, p);
-    p = (DrawSegmentDigitPolyF4 *)((Mode *)p + 1);
+    p = (DrawSegmentDigitPolyF4 *)((DR_TPAGE *)p + 1);
     D_800EC410_game.prim = p;
 }
 
@@ -3932,7 +3909,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             LineF5 *p = (LineF5 *)prim;
             s = rsin((D_800EC410_game.frame + i * 2) << 5) >> 7;
             c = rcos((D_800EC410_game.frame + i * 2) << 5) >> 7;
-            p->len = 7;
+            setlen(p, 7);
             *(u32 *)&p->r0 = (i + 2) << 13;
             p->code = 0x4C;
             p->x4 = p->x0 = x + c;
@@ -3971,27 +3948,27 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
                 }
             }
 
-            *(u32 *)&((LineF2 *)prim)->r0 = 0xA000;
-            ((LineF2 *)prim)->len = 3;
-            ((LineF2 *)prim)->code = 0x42;
+            *(u32 *)&((LINE_F2 *)prim)->r0 = 0xA000;
+            setlen(prim, 3);
+            ((LINE_F2 *)prim)->code = 0x42;
 
             if (j == 1) {
-                ((LineF2 *)prim)->x0 = x + 0x20;
+                ((LINE_F2 *)prim)->x0 = x + 0x20;
             } else {
-                ((LineF2 *)prim)->x0 = x - 0x20;
+                ((LINE_F2 *)prim)->x0 = x - 0x20;
             }
 
-            ((LineF2 *)prim)->y0 = y - 0x20;
-            ((LineF2 *)prim)->x1 = x;
-            ((LineF2 *)prim)->y1 = y;
+            ((LINE_F2 *)prim)->y0 = y - 0x20;
+            ((LINE_F2 *)prim)->x1 = x;
+            ((LINE_F2 *)prim)->y1 = y;
             addp(D_800EC410_game.ot, prim);
-            prim += sizeof(LineF2);
+            prim += sizeof(LINE_F2);
         }
 
-        ((Mode *)prim)->len = 1;
-        ((Mode *)prim)->code = 0xE1000220;
+        setlen(prim, 1);
+        ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
         addp(D_800EC410_game.ot, prim);
-        prim += sizeof(Mode);
+        prim += sizeof(DR_TPAGE);
         D_800EC410_game.prim = prim;
         GalaxyMonkey_SetTextPalette_80138390(2);
         GalaxyMonkey_DrawText_801383A8(0x40, 0x94, D_8013EF30_strMove, 0x808080);
@@ -4104,7 +4081,7 @@ REST:
     SCR_SV->vy = vd;
     SCR_SV->vz = 0;
     SCR_SV->vx = D_8013F419_howToAimX;
-    d = ((s32 (*)(SVECTOR *, SVECTOR *))VectorNormalSS)(SCR_SV, &D_8013FC38_players.pl[0].aimDir) / 128;
+    d = VectorNormalSS(SCR_SV, &D_8013FC38_players.pl[0].aimDir) / 128;
     d = d > 20 ? d - 21 : 0;
     d = d * 127 / 106;
     if (d < 128) e = d; else e = 127;
@@ -4112,6 +4089,7 @@ REST:
 }
 
 // HowTo calls it with no arguments; neither parameter is read.
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *arg0, s32 arg1) {
     D_8013FEA0_enemyTemplates[0].posX = 0x600;
     D_8013FEA0_enemyTemplates[0].posY = -0x300;
@@ -4176,7 +4154,7 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
             Model_Draw_80017CF4(D_800EC410_game.ot, ((MATRIX *)&D_800E7DC0_projVerts), it);
             break;
         case 1:
-            RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, (void *)((MATRIX *)&D_800E7DC0_projVerts), (void *)it, 6);
+            RoomModel_Draw_80017F1C((s32)D_800EC410_game.ot, &D_800E7DC0_projVerts, it, 6);
             break;
         }
     }
@@ -4185,7 +4163,7 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
 void GalaxyMonkey_DrawPressToSkip_8013DB28(s32 x, s32 y) {
     GalaxyMonkey_SetTextPalette_80138390(2);
     GalaxyMonkey_DrawSmallText_8013850C(x - 8, y, D_8013EFCC_strPressToSkip, 0x808080);
-    Text_SetPos_8008DE90((s16) (x + 0x28), (s16) (y - 4));
+    Text_SetPos_8008DE90((x + 0x28), (y - 4));
     Text_DrawGlyph_8008DAB0(0x101, 0x1F0, 0);
     Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 0);
 }
@@ -4205,7 +4183,7 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, ((u8 *)&D_800E7980_viewMatrix), D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, &D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
     D_800EC410_game.frame = 0;
 

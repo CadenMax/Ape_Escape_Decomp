@@ -14,6 +14,9 @@
 #include "gadget.h"
 #include "player.h"
 #include "libgpu.h"
+#include "sound.h"
+#include "cd.h"
+#include "roommodel.h"
 
 // A developer-menu window as DebugMenu_AddWindow_8007D338 takes it.
 typedef struct {
@@ -39,7 +42,6 @@ typedef struct {
 extern RECT D_800A5820_resetClearRect;
 extern u8 D_800E7980_viewMatrix[];
 extern s32 D_800EC084_fogScale, D_800EC41C_gameBufIdx;
-extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern s32 D_800A8B38_demoPlaying;
@@ -50,7 +52,6 @@ extern void (*D_800B4E90_tankIdleCb)(s32);
 extern s32 D_800F5B50_rcCarActive;
 extern s32 D_800B9870_frameTime;
 extern u32 D_800EC2F0_playerContact;
-extern Pad D_800E53E0_pad;
 extern s32 D_800B00EC_debugMenuMain;
 extern s32 D_800B0254_debugMenuPause;
 extern u8 D_800AFFA8_soundMenuItems[];
@@ -65,16 +66,12 @@ extern MenuItem D_800AFFF0_colTestMenuItems[6];
 extern void *D_800B01CC_debugMenuColTestValue;
 extern u8 D_800F46DC_colTest[];
 
-extern s32 Gfx_InitBuffers_8005D00C(void);
 extern s32 ClearImage(RECT *, s32, s32, s32);
 extern s32 DrawSync(s32);
 extern void Matrix_Identity_8004639C(void *);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Gfx_ResetFlip_8005DE10(void);
-extern void Pad_Update_80013254(s32);
 extern void Game_UpdateExit_8005D8C0(void);
 extern s32 Pause_Update_80082268(void);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugMenu_Run_8007D590(void);
 extern void MessageWindow_Update_8008E02C(void);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
@@ -95,7 +92,6 @@ extern void Boss_Update_8005AD08(void);
 extern void RoomGrid_Draw_80043AAC(void);
 extern void Items_UpdateAndDraw_80084668(void);
 extern void MessageObj_DrawAll_80071A58(void);
-extern void RoomModels_Draw_80016F54(void);
 extern void Effects_Update_80069C4C(void);
 extern void Effects_UpdatePools_8006AA58(void);
 extern void Countdown_Draw_800984C8(void);
@@ -111,17 +107,14 @@ extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern void Pause_StopSounds_8007298C(void);
 extern void Pause_Open_8007F5CC(s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(u32 *);
 extern s32 Pause_GetState_8007F634(void);
 extern void Gfx_QueueFlip_8005DF10(void *, void *, u32 *, s32);
 extern void Gfx_WaitFlip_8005DEBC(void);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void Gadget_RestoreLoadout_8007CA70(void);
 extern void Save_SetRaceResult_800964BC(s32, s32);
-extern void Sound_StartBGM_80087534(void);
 extern void Save_UpdateBestTime_800962B0(void);
 extern void Save_Commit_80095C1C(void);
 extern s32 Stage_IsTimed_80097758(void);
@@ -132,11 +125,7 @@ extern void Training_Complete_80097900(void);
 extern void Training_ExitRoom_800979DC(void);
 extern u16 Stage_FirstRoom_8009772C(s32);
 extern void Cd_ReadFile_800112E4(s32, s32);
-extern void Cd_Sync_8001256C(s32);
 extern void Sound_LoadBank_80086D84(s32);
-extern void Load_StartTable_80011104(s32, s32);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void DebugMenu_AddWindow_8007D338(MenuWindowDef *arg0);
 extern void DebugMenu_BindValue_8007D240(void *, void *, s32);
 extern void DebugMenu_SetCallback_8007D2FC(void *, void *);

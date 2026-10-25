@@ -9,6 +9,8 @@
 #include "player.h"
 #include "game.h"
 #include "collision.h"
+#include "sound.h"
+#include "camera.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -101,9 +103,7 @@ typedef struct {
 typedef union { VECTOR v; SVECTOR sv; } VecUnion;
 
 extern EnemyShot D_800B8DF0_enemyShots[];
-extern Player D_800EC2A0_player;
 extern MissileLaunchProfile D_800AF8E0_missileLaunchProfiles[];
-extern Game D_800EC410_game;
 extern Model D_800F4CF0_itemModels[];
 extern s32 D_800E7DC0_projVerts;
 extern MATRIX D_800E7980_viewMatrix;
@@ -113,7 +113,6 @@ extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Sound_PlaySE_800878D0(s32);
 extern void *memset(void *, s32, s32);
 extern Projectile *Projectile_Alloc_80084B98(void);
 extern void Projectile_SetLife_80084C88(Projectile *, s32);
@@ -121,7 +120,6 @@ extern void Projectile_Set_80084C18(Projectile *, s16 *, SVECTOR *, s32);
 extern void Projectile_SetTrail_80084C44(Projectile *, s32);
 extern void Projectile_SetHitEffect_80084D48(Projectile *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
@@ -131,7 +129,6 @@ extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
-extern void Camera_Shake_80048A20(s32);
 extern s32 SquareRoot0(s32);
 
 void EnemyShots_Draw_80059B74(void);

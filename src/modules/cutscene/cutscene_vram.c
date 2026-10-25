@@ -12,10 +12,9 @@
 #include "cutscene.h"
 #include "tag24.h"
 #include "game.h"
+#include "libgpu.h"
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
-
-#define getTPage(tp, abr, x, y) ((((tp)&0x3)<<7)|(((abr)&0x3)<<5)|(((y)&0x100)>>4)|(((x)&0x3ff)>>6)|(((y)&0x200)<<2))
 
 typedef struct UnkBA20Sub {
     s8 pad0[8];
@@ -44,33 +43,8 @@ typedef struct ScratchBA20 {
     u8 emitFlags;                       // scratchpad draw block +0x3F4
 } ScratchBA20;
 
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 w, h;
-} Tile;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Tpage;
-
 extern s32 D_8013C850_savedVramRectCount;
 extern CutRect D_8013C820_savedVramRects[];
-extern Game D_800EC410_game;
 extern CutRect D_8013C810_vramStripRect;
 extern u8 *D_800EC414_gamePrim;
 
@@ -166,9 +140,9 @@ void Cutscene_DrawSavedVramRects_8013BC18(void) {
 
 // No caller: six 64x256 semi-transparent SPRTs from the D_8013C820_savedVramRects rects with grey fade - 0x7F, then a subtractive full-screen tile of 2 * fade - 0xFF; returns via D_800EC414_gamePrim.
 void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
-    Sprt *sp;
-    Tpage *tp;
-    Tile *t;
+    SPRT *sp;
+    DR_TPAGE *tp;
+    TILE *t;
     u8 *p;
     s32 i;
     s32 c;
@@ -180,8 +154,8 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     tx = D_8013C820_savedVramRects;
 
     for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
-        sp = (Sprt *)p;
-        sp->len = 4;
+        sp = (SPRT *)p;
+        setlen(sp, 4);
         sp->code = 0x66;
         sp->r0 = fade - 0x7F;
         sp->g0 = fade - 0x7F;
@@ -193,17 +167,17 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
         sp->w = 0x40;
         sp->h = 0x100;
         addq(ot, sp);
-        tp = (Tpage *)(p + sizeof(Sprt));
+        tp = (DR_TPAGE *)(p + sizeof(SPRT));
         xx = tx[i].x / 256 * 256;
-        tp->len = 1;
-        tp->code = _get_mode(0, 1, getTPage(2, 1, xx, tx[i].y));
+        setlen(tp, 1);
+        tp->code[0] = _get_mode(0, 1, getTPage(2, 1, xx, tx[i].y));
         addq(ot, tp);
-        p += sizeof(Sprt) + sizeof(Tpage);
+        p += sizeof(SPRT) + sizeof(DR_TPAGE);
 
     }
 
-    t = (Tile *)(tp + 1);
-    t->len = 3;
+    t = (TILE *)(tp + 1);
+    setlen(t, 3);
     t->code = 0x62;
 
     if ((s16)c < 0) {
@@ -218,9 +192,9 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     t->y0 = 0;
     t->h = 0x100;
     addq(ot, t);
-    tp = (Tpage *)(t + 1);
-    tp->len = 1;
-    tp->code = 0xE1000354;
+    tp = (DR_TPAGE *)(t + 1);
+    setlen(tp, 1);
+    tp->code[0] = 0xE1000354;
     addq(ot, tp);
     D_800EC414_gamePrim = (u8 *)t; // the tile itself, not the end of the tpage after it (no caller)
 }

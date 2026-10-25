@@ -14,8 +14,10 @@
 #include "roomgrid.h"
 #include "player.h"
 #include "inline_n.h"
+#include "ottag.h"
+#include "libgpu.h"
 
-#define ADDP(q) (((Tag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
+#define ADDP(q) (((OtTag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
 
 //  ldv0 / stsxy through $t4 ($12) loaded with a constant scratchpad address.
 // The li is its own statement so the compiler can schedule the preceding
@@ -122,8 +124,6 @@ typedef struct {
     u16 pad;
 } Vec3u;
 
-typedef struct { unsigned addr : 24; unsigned len : 8; } PTag;
-
 typedef struct {
     u32 tag;
     u32 rgbc;
@@ -156,18 +156,13 @@ typedef struct {
 typedef union { Scr *p; u32 i; } SP;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 rgbc;
     u32 xy;
 } Tile1;
 
 typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 mode;
     u32 rgbc;
     u32 xy;
@@ -176,7 +171,7 @@ typedef struct {
 } Room53BossDrawHudSprM;
 
 typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 rgbc;
     u32 xy0;
     u32 uv0;
@@ -191,7 +186,7 @@ typedef struct {
 } PolyFT4;
 
 typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 c1;
@@ -201,11 +196,6 @@ typedef struct {
     u32 c3;
     u32 xy3;
 } PolyG4;
-
-typedef struct {
-    Tag tag;
-    u32 mode;
-} DrMode;
 
 typedef struct {
     u8 u;
@@ -223,19 +213,14 @@ typedef struct Vec3s {
 } Vec3s;
 
 typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} Room53BossDrawReadoutTag;
-
-typedef struct {
-    Room53BossDrawReadoutTag tag;
+    OtTag tag;
     u32 code;
     u32 xy0;
     u32 xy1;
 } LineW;
 
 typedef struct {
-    Room53BossDrawReadoutTag tag;
+    OtTag tag;
     u32 tpage;
     u32 code;
     u32 xy;
@@ -257,7 +242,6 @@ typedef struct {
 
 extern s16 D_800EC388_playerCookies;
 extern u16 D_800AE9D0_rand1;
-extern Game D_800EC410_game;
 extern u8 D_800F5281_slingAmmoFlash;
 extern u8 *D_80140870_partModels[];
 extern u16 *D_80140898_partAnims[];
@@ -266,7 +250,6 @@ extern Room53BossCtl D_801408C0_bossCtl;
 extern s16 D_800E6A7E_zako0Status[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
-extern Player D_800EC2A0_player;
 extern u8 D_80140944_shockwaveActive;
 extern Room53BossShockwave D_80140900_shockwave;
 extern MATRIX D_800B1C90_rotX90Matrix;
@@ -305,6 +288,7 @@ extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Room53BossCameraHookActor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Room53BossCameraHookActor *, s32, s32, s32);
 extern Eff *Collision_AllocShape_80072280(void);
+// Called through a cast where the bytes need it: calls that pass 4 arguments.
 extern void Sound_PlaySE_800878D0(s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
@@ -313,6 +297,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
+// Called through a cast where the bytes need it: calls that pass 4 arguments.
 extern void Effect_Spawn_80069918(s32, void *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
@@ -377,7 +362,7 @@ void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl,
     base = (u8 *)h + h->spawnsOfs;
     D_80140870_partModels[idx] = (u8 *)h + ((Elem *)(base + (idx * 0x20)))->modelOfs;
     e = (Elem *)(base + (idx * 0x20));
-    D_80140898_partAnims[idx] = p = (u16 *)((u8 *)D_800EC410_game.zakoData + e->animOfs);
+    D_80140898_partAnims[idx] = p = (D_800EC410_game.zakoData + e->animOfs);
     q = (u8 *)p + 4;
     *outAnim = q;
     mdl->animData = q + (*p * 4);
@@ -492,7 +477,7 @@ s32 SpecterLand_Room53Boss_DrawPart_8013D43C(Room53BossPart *part, void *scale, 
     ScaleMatrix(part->boneMats, scale);
     Model_PoseBones_800157A0(part, 3);
     Model_ProjectVerts_80016A80(part);
-    SpecterLand_Room53Boss_EmitModelTinted_8013D324((s32 *)((Buffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)part, tint);
+    SpecterLand_Room53Boss_EmitModelTinted_8013D324((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)part, tint);
     return 0;
 }
 
@@ -619,7 +604,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
             Sound_PlaySE_800878D0(0x95);
         } else {
             for (j = 0; j < 4; j++) {
-                v.vx = (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
+                v.vx = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
                 v.vy = -0x3800;
                 v.vz = 0x10B8;
                 Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394_effectScripts, 0);
@@ -631,8 +616,8 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
 
     if (b->state == 3) {
         b->outerZ = -0x200;
-        b->r1 = b->timer * 96 + 0x100 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
-        b->r2 = b->timer * 96 + (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
+        b->r1 = b->timer * 96 + 0x100 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
+        b->r2 = b->timer * 96 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->m = D_800B1C90_rotX90Matrix;
         b->color += 0xFFFDFDFE;
         p = b;
@@ -650,7 +635,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 ((Eff *)b->shape)->height = abs(d);
                 ((Eff *)b->shape)->unk24 = 0x201;
                 ((Eff *)b->shape)->flags = 0x200;
-                Collision_Set_80071EA4(0x10, (s32 *)((Eff *)b->shape), (Room53BossPart *)0);
+                Collision_Set_80071EA4(0x10, (s32 *)(b->shape), 0);
             }
         }
 
@@ -658,9 +643,9 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         sw = p->r1;
         sh = p->r2;
         sc = p->color;
-        p->r1 += (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
+        p->r1 += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         p->color = (p->color & 0xFEFEFE) >> 1;
-        p->r2 += (((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
+        p->r2 += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         Effect_DrawRing_8006FA70(p);
         p->r1 = sw;
         p->r2 = sh;
@@ -753,10 +738,10 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             Effect_DrawTexturedSphere_8006E614(&q->trail[0], q->timer * 24, 4, (c << 16) | (c << 8) | c);
             q->timer = q->timer * 3 / 4;
             if (q->timer == 0) {
-                n = ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80;
-                q->vy = -((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 11) - 0x18;
+                n = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80;
+                q->vy = -((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 11) - 0x18;
                 q->vx = n / 3;
-                q->vz = -((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
+                q->vz = -((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
                 q->state = 2;
                 q->count = 0;
                 Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, &q->vx);
@@ -852,6 +837,7 @@ void SpecterLand_Room53Boss_ClearZaps_8013E4D8(void) {
     D_80140CF8_nextZap = 0;
 }
 
+// Called through a cast where the bytes need it: calls that pass s32 where it takes s8.
 void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg2, s8 arg3, s8 arg4) {
     Room53BossZap *p;
     u32 r;
@@ -1002,7 +988,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
-    p = (PFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 3, e = D_80140D00_lockOns; i >= 0; i--, e++) {
@@ -1039,21 +1025,20 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             ((u8 *)p)[3] = 9;
             p->rgbc = ((col & 0xFF) << 16) | ((col & 0xFF) << 8) | (col & 0xFF) | 0x2E000000;
             h = sz + 0x13;
-            y0 = ((s16)sy - h) << 16;
+            y0 = (sy - h) << 16;
             w = sz + 0x17;
             x0 = (sx - w) & 0xFFFF;
             p->xy0 = y0 | x0;
             x1 = (sx + w) & 0xFFFF;
             p->xy1 = y0 | x1;
-            y1 = ((s16)sy + h) << 16;
+            y1 = (sy + h) << 16;
             p->xy2 = y1 | x0;
             p->xy3 = y1 | x1;
             p->uv0 = ((u16)u + 0x30) | 0x38778000;
             p->uv1 = ((u16)u + 0x5F) | 0x288000;
             p->uv2 = (u + 0x30) | 0xA700;
             p->uv3 = (u + 0x5F) | 0xA700;
-            ((PTag *)p)->addr = ((PTag *)&ot[1])->addr;
-            ((PTag *)&ot[1])->addr = (u32)p;
+            addPrim(&ot[1], p);
             p++;
             sz = sz * 4 / 3;
         }
@@ -1066,8 +1051,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             s->xy = ((sy << 16) + 0xFFE00000) | ((sx - 0x40) & 0xFFFF);
             s->wh = 0x100030;
             s->uv = 0x3877A800;
-            ((PTag *)s)->addr = ((PTag *)&ot[1])->addr;
-            ((PTag *)&ot[1])->addr = (u32)s;
+            addPrim(&ot[1], s);
             p = (PFT4 *)(s + 1);
         }
 
@@ -1087,7 +1071,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
         }
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }
 
 // ---- HUD ------------------------------------------------------------------
@@ -1095,7 +1079,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
 void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     Scr *scr;
     u8 *p;
-    Tag *ot;
+    OtTag *ot;
     Icon *e;
     s32 i;
     s32 k;
@@ -1108,15 +1092,15 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     i = D_801408C0_bossCtl.frame % 3;
     p = D_800EC410_game.prim;
     scr = (Scr *)0x1F800000;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (; i < 0xB8; i += 3) {
-        ((Tile1 *)p)->tag.len = 2;
+        setlen(p, 2);
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = (i & 0xFFFF) | 0x800000;
         ADDP(p);
         p += sizeof(Tile1);
-        ((Tile1 *)p)->tag.len = 2;
+        setlen(p, 2);
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = ((0x180 - i) & 0xFFFF) | 0x800000;
         ADDP(p);
@@ -1124,12 +1108,12 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     }
 
     for (i = D_801408C0_bossCtl.frame % 3; i < 0x78; i += 3) {
-        ((Tile1 *)p)->tag.len = 2;
+        setlen(p, 2);
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = (i << 16) | 0xC0;
         ADDP(p);
         p += sizeof(Tile1);
-        ((Tile1 *)p)->tag.len = 2;
+        setlen(p, 2);
         ((Tile1 *)p)->rgbc = 0x69FFFFFF;
         ((Tile1 *)p)->xy = ((0x100 - i) << 16) | 0xC0;
         ADDP(p);
@@ -1138,7 +1122,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
 
     for (i = 0; i >= 0; i--) {
         if ((D_801408C0_bossCtl.lockOnWait & 7) < 5) {
-            ((Room53BossDrawHudSprM *)p)->tag.len = 5;
+            setlen(p, 5);
             ((Room53BossDrawHudSprM *)p)->mode = 0xE1000208;
             ((Room53BossDrawHudSprM *)p)->rgbc = 0x67000000;
             ((Room53BossDrawHudSprM *)p)->xy = (D_80140450_hudSprites[i].y << 16) | (u16)D_80140450_hudSprites[i].x;
@@ -1149,7 +1133,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         }
     }
 
-    ((Room53BossDrawHudSprM *)p)->tag.len = 5;
+    setlen(p, 5);
     ((Room53BossDrawHudSprM *)p)->mode = 0xE1000208;
     ((Room53BossDrawHudSprM *)p)->rgbc = 0x67000000;
     ((Room53BossDrawHudSprM *)p)->xy = ((D_801408C0_bossCtl.spikeSY - 0x20) << 16) | ((D_801408C0_bossCtl.spikeSX - 0x40) & 0xFFFF);
@@ -1159,7 +1143,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     p += sizeof(Room53BossDrawHudSprM);
 
     if (D_801408C0_bossCtl.dist < 0x47C && (D_801408C0_bossCtl.frame & 7) < 3) {
-        ((PolyFT4 *)p)->tag.len = 9;
+        setlen(p, 9);
         ((PolyFT4 *)p)->rgbc = 0x2E000040;
         ((PolyFT4 *)p)->xy0 = 0x400058;
         ((PolyFT4 *)p)->xy1 = 0x400128;
@@ -1185,7 +1169,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         col = ((0xAA - col * 8) << 16) | ((0x40 - col * 4) << 8) | (col * 12 + 0x28);
     }
 
-    ((PolyG4 *)p)->tag.len = 8;
+    setlen(p, 8);
     ((PolyG4 *)p)->c0 = 0x3A000000;
     ((PolyG4 *)p)->xy0 = 0;
     ((PolyG4 *)p)->c1 = col;
@@ -1196,10 +1180,10 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     ((PolyG4 *)p)->xy3 = 0x1000180;
     ADDP(p);
     p += sizeof(PolyG4);
-    ((DrMode *)p)->tag.len = 1;
-    ((DrMode *)p)->mode = 0xE1000220;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE1000220;
     ADDP(p);
-    p += sizeof(DrMode);
+    p += sizeof(DR_TPAGE);
     gte_ldv0(&D_801408E4_muzzlePoint);
     gte_rtps();
     gte_stsxy(&scr->sxy);
@@ -1210,10 +1194,10 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
         y = 0x92;
     }
 
-    ((Room53BossDrawHudSprM *)p)->tag.len = 5;
+    setlen(p, 5);
     ((Room53BossDrawHudSprM *)p)->mode = 0xE1000286;
     ((Room53BossDrawHudSprM *)p)->rgbc = 0x65000000;
-    ((Room53BossDrawHudSprM *)p)->xy = (((s16)y + D_801408C0_bossCtl.roll + D_801408C0_bossCtl.recoil) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.roll * 4) & 0xFFFF);
+    ((Room53BossDrawHudSprM *)p)->xy = ((y + D_801408C0_bossCtl.roll + D_801408C0_bossCtl.recoil) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.roll * 4) & 0xFFFF);
     ((Room53BossDrawHudSprM *)p)->wh = 0x71005C;
     ((Room53BossDrawHudSprM *)p)->uvc = 0x3FE04852;
     ADDP(p);
@@ -1252,11 +1236,11 @@ void SpecterLand_Room53Boss_UpdatePlayerKnockback_8013F520(void) {
     D_801408EC_zapPoint.vz = pz;
     p = (Room53BossCtl *) ((u8 *) &D_801408EC_zapPoint - 0x2C);
     timer = p->knockTimer;
-    u = (u16) p->knockTimer;
+    u = p->knockTimer;
 
     if (timer != 0) {
         c = u - 1;
-        t = (s16) p->knockX;
+        t = p->knockX;
         p->knockTimer = c;
         D_800EC2A0_player.moveX = t / 2;
         D_800EC2A0_player.moveZ = p->knockZ;
@@ -1302,9 +1286,9 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
         D_801408C0_bossCtl.knockY = y;
         D_801408C0_bossCtl.knockZ = z;
         ((void (*)(s32, Vec3s *, s32, s32))Effect_Spawn_80069918)(0x112, &v, tmp, y);
-        v.x = (u16)self->posX;
+        v.x = self->posX;
         v.y = D_800EC2A0_player.posY;
-        v.z = (u16)self->posZ;
+        v.z = self->posZ;
         Effect_SpawnRings_800702E4(&v, &D_801403F4_knockbackRing, 1, 0, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x82);
@@ -1315,7 +1299,7 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
 
 void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
     u8 *p;
-    Room53BossDrawReadoutTag *ot;
+    u32 *ot;
     s32 i;
     s32 j;
     s32 n;
@@ -1324,7 +1308,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
     u32 x;
     u16 r;
 
-    ot = (Room53BossDrawReadoutTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
 
     if ((D_801408C0_bossCtl.frame & 7) < 4) {
@@ -1332,8 +1316,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
         ((LineW *)p)->code = 0x420C280A;
         ((LineW *)p)->xy0 = ((D_80140D30_readout.cur * 6 + 0x5C) << 16) | (D_80140D30_readout.len[D_80140D30_readout.cur] * 3 + 0xFC);
         ((LineW *)p)->xy1 = ((D_80140D30_readout.cur * 6 + 0x5C) << 16) | (D_80140D30_readout.len[D_80140D30_readout.cur] * 3 + 0xFF);
-        ((Room53BossDrawReadoutTag *)p)->addr = ot[1].addr;
-        ot[1].addr = (u32)p;
+        addPrim(&ot[1], p);
         p += sizeof(LineW);
     }
 
@@ -1348,8 +1331,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
             ((TSprt *)p)->xy = ((i * 6 + 0x58) << 16) | (u16)(j * 3 + 0xFC);
             ((TSprt *)p)->wh = 0x50002;
             ((TSprt *)p)->uvclut = 0x3877B800 | ((r & 7) << 2);
-            ((Room53BossDrawReadoutTag *)p)->addr = ot[1].addr;
-            ot[1].addr = (u32)p;
+            addPrim(&ot[1], p);
             p += sizeof(TSprt);
         }
     }

@@ -14,16 +14,11 @@ typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern Game D_800EC410_game;
 extern Unk8 D_801363E0_clearRect;
-extern Pad D_800E53E0_pad;
 extern char D_801363E8_strStage0Demo[];
 extern char D_801363FC_strPushStart[];
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Load_StartTable_80011104(s32, s32);
 extern void DebugText_Log_8008D144(char *, s32);

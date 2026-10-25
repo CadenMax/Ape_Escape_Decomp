@@ -26,7 +26,7 @@ void Ski_FreeIfSet_8011F198(void *ptr) {
         return;
     }
 
-    blk = (Block *)((u8 *)ptr - 8);
+    blk = ptr - 8;
     cur = D_801404B8_heapHead;
     // goto loop: as a for/while loop, loop.c hoists the HEAP_PANIC address out of the search; needed for the byte match
 search:

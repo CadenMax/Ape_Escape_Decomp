@@ -1,51 +1,18 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
-    s16 imageW;                         // TIM image width in VRAM units (D_80135D66_timImageW)
-    u16 imageH;                         // TIM image height (D_80135D5A_timImageH)
-    u16 uv0;                            // u | v << 8 of the image corner (D_80135D7C_timUv0)
-    u8 padA[6];
-} Tex;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} PolyG4;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u32 tag;
-    u32 code[2];
-} DrMode;
+#include "libgpu.h"
+#include "mini2_sprt.h"
 
 extern Tex D_80135EA0_textures[];
-extern PolyG4 D_80168C20_gaugeNeedlePoly[];
-extern PolyG4 D_80168C68_bestPowerNeedlePoly[];
-extern DrMode D_80168DF8_tex15DrawModes[];
-extern DrMode D_80168908_tex16DrawModes[];
-extern Sprt D_80168E38_gaugeDialSprites[];
-extern Sprt D_80168E60_lastPowerPanel[];
-extern Sprt D_80168E10_hitsPanel[];
-extern Sprt D_80168AB0_newRecordSprites[];
-extern Sprt D_80168948_bestPowerPanel[];
-extern Sprt D_80168920_bestHitsPanel[];
+extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
+extern POLY_G4 D_80168C68_bestPowerNeedlePoly[];
+extern DR_MODE D_80168DF8_tex15DrawModes[];
+extern DR_MODE D_80168908_tex16DrawModes[];
+extern SPRT D_80168E38_gaugeDialSprites[];
+extern SPRT D_80168E60_lastPowerPanel[];
+extern SPRT D_80168E10_hitsPanel[];
+extern SPRT D_80168AB0_newRecordSprites[];
+extern SPRT D_80168948_bestPowerPanel[];
+extern SPRT D_80168920_bestHitsPanel[];
 extern u8 D_80168CB0_lastPowerNum[];
 extern u8 D_80168AD8_hitsNum[];
 extern u8 D_801687C0_bestPowerNum[];

@@ -200,7 +200,6 @@ typedef struct {
 } ZTrip;
 
 extern AreaBoxList D_800B4DF0_areaBoxes;
-extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern u32 D_800AF0C0_gridNearUVs0[];
 extern u32 D_800AF100_gridNearUVs1[];

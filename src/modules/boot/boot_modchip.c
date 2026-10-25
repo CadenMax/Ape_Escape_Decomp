@@ -23,26 +23,6 @@ typedef struct {
 typedef union { volatile s32 *p; float f; } PF;
 
 typedef struct {
-    RECT clip;
-    s16 ofs[2];
-    RECT tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-    u32 dr_env[16];
-} DRAWENV;
-
-typedef struct {
-    RECT disp;
-    RECT screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0, pad1;
-} DISPENV;
-
-typedef struct {
     u32 tag;
     u32 color;
     u32 xy[4];

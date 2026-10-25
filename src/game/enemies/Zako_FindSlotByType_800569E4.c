@@ -2,7 +2,6 @@
 #include "zako.h"
 
 extern ZakoCtl D_800E7890_zakoCtl;
-extern Zako D_800E6A20_zako[];
 extern u16 D_800AE9D2_rand2;
 
 s32 Zako_FindSlotByType_800569E4(s16 type, s16 active) {

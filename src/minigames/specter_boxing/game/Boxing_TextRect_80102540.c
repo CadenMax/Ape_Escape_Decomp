@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 x;                               // s8 x offset from the pen
@@ -9,13 +10,9 @@ typedef struct {
     u8 h;                               // glyph height
 } Glyph;
 
-typedef struct {
-    s16 x, y, w, h;
-} Rect16;
-
 extern s16 Boxing_TextWidth_80102034(u16 *s, Glyph *g);
 
-void Boxing_TextRect_80102540(u16 *s, Rect16 *out, Glyph *g) {
+void Boxing_TextRect_80102540(u16 *s, RECT *out, Glyph *g) {
     u16 *start = s;
     s16 x, y, minx, maxx, miny, maxy;
     u16 c;

@@ -7,7 +7,6 @@ typedef struct {
     u16 z;                              // spark position
 } Struct_arg0;
 
-extern Player D_800EC2A0_player;
 extern void *D_800AF600_deflectRingEffect;
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
 

@@ -209,4 +209,12 @@ typedef struct CamZoneBox {
     SVECTOR half;           // 0x08 CameraZone w / 2, h / 2, d / 2 (pad unused)
 } CamZoneBox;
 
+extern CamZoneBox D_800E6980_camZoneBox;
+extern CameraCtl D_800E6990_cameraCtl;
+extern void Camera_EndSlingshotAim_8004B530(void);
+extern void Camera_ClearFollowTimers_8004B85C(void);
+extern void Camera_SetAllZonesPersistent_8004BD2C(void);
+extern void Camera_Shake_80048A20(s32);
+extern void EventCam_Start_8004D3BC(s32);
+
 #endif

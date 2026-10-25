@@ -39,7 +39,6 @@ typedef struct {
     u16 h;
 } Glyph;
 
-extern Game D_800EC410_game;
 extern TextPen D_800DF8D0_textPos;
 extern Glyph D_800B37F8_esc0AGlyphs[];
 extern Glyph D_800B3860_esc0BGlyph1to10;

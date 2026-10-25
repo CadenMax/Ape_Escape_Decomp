@@ -256,8 +256,8 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
 
         if ((D_80135D08_gameFlags & 0x520) == 0x20) {
             a = D_80135D2E_downCount;
-            if ((s16)a != 0) {
-                j = ((s16)a >> 8) * 6;
+            if (a != 0) {
+                j = (a >> 8) * 6;
                 k = 0x32 - (a & 0xFF);
                 w = (s8)D_8012C8B4_countDigitGlyphs[j + 4];
                 h = (s8)D_8012C8B4_countDigitGlyphs[j + 5];

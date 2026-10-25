@@ -3,7 +3,7 @@
 
 void Zako_SetStateAnim_80056E70(Zako *z, u8 state, u8 anim) {
     u32 temp;
-    u16 *tbl;
+    AnimRange *tbl;
 
     temp = z->anim;
     tbl = z->animTable;
@@ -11,5 +11,5 @@ void Zako_SetStateAnim_80056E70(Zako *z, u8 state, u8 anim) {
     z->anim = anim;
     z->prevAnim = temp;
     temp = anim;
-    z->animFrame = tbl[temp * 2];
+    z->animFrame = tbl[temp].start;
 }

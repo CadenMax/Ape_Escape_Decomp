@@ -25,15 +25,10 @@ typedef struct {
     u16 unk815A;                        // 0x815A
 } Extra;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8_playerFloorObj;
-extern RoomModel *D_800B4E24_roomModels;
 
 extern s32 func_8009800C(void);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern void Player_SetMode_8007B3D4(s32);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 Training_IsDone_800979C0(s32);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern s32 Save_CountCoins_80084AD4(void);
@@ -83,7 +78,7 @@ s32 TimeStation_PadInit_8013DDDC(Mechanism *spawn) {
 
 // Room 0x58 (SELECT1) pad (room object 0x15: Spike lands on floorObj 21 in PCSX-Redux, in-game tests round 11 Z0): standing on it while game.inputLock (0x815A) is not 0xB starts exit reason 7 (level select) and pins Spike in place during the fade.
 s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
-    u32 base = (u32)((u8 *)&D_800EC410_game);
+    u32 base = (u32)(&D_800EC410_game);
     Extra *hi = (Extra *)(base + 0x8000);
     s32 idx;
     Player *player;
@@ -113,7 +108,7 @@ s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
 // Room 0x5B arcade pad: once TimeStation_CoinCount_8013E2DC's count reaches unk8, standing on it stores unkA as
 // game.arcadeGame and starts exit reason 0x15 (0x1E for game 2), pinning Spike during the fade.
 s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
-    u32 base = (u32)((u8 *)&D_800EC410_game);
+    u32 base = (u32)(&D_800EC410_game);
     Extra *hi = (Extra *)(base + 0x8000);
     s32 idx;
 
@@ -130,7 +125,7 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
                 Game_Transition_8005D130(0x15, hi->room, hi->entrance);
             }
 
-            ((Game *)((u8 *)&D_800EC410_game))->arcadeGame = spawn->unkA;
+            (&D_800EC410_game)->arcadeGame = spawn->unkA;
             spawn->unk6 = 1;
             spawn->unkC = D_800EC2A0_player.posX;
             spawn->unkE = D_800EC2A0_player.posZ;
@@ -147,7 +142,7 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
 
 // Room 0x58 (SELECT1) pad, object 0x14: standing on it while game.inputLock (0x815A) is not 0xB starts exit reason 0x17 (game mode 0x15, the PocketStation / Memory Card / Monkey Book menu) and pins Spike in place during the fade. Twin of TimeStation_LevelSelectPadUpdate_8013DE28.
 s32 TimeStation_MemCardPadUpdate_8013E014(Mechanism *spawn) {
-    u32 base = (u32)((u8 *)&D_800EC410_game);
+    u32 base = (u32)(&D_800EC410_game);
     Extra *hi = (Extra *)(base + 0x8000);
     s32 idx;
     Player *player;

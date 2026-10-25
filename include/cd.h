@@ -68,4 +68,10 @@ typedef struct CdManager {
     CdCommand q[16];        // 0x78 command ring
 } CdManager;
 
+extern void Cd_Sync_8001256C(s32);
+extern void Cd_Manage_800125B8(void);
+extern s32 Cd_StopXA_8001231C(void);
+extern s32 Load_Poll_800116C0(void);
+extern s32 Load_StartTable_80011104(s32, s32);
+
 #endif

@@ -9,7 +9,7 @@ void ZakoAI_SetupOnly_80055348(Zako *z) {
         z->shadowSize = 0x32;
         z->turnSpeed = 0x5B;
         z->anim = 0;
-        frame = *z->animTable;
+        frame = z->animTable[0].start;
         z->flags.w |= 8;
         z->animFrame = frame;
     }

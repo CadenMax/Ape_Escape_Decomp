@@ -15,7 +15,6 @@ typedef struct {
     u8 pad4[0x4074];
 } OtTagEntry;
 
-extern Game D_800EC410_game;
 extern POLY_F3 *D_800EC414_gamePrim;
 extern SVECTOR *D_800F52B0_targets[32];
 extern u8 D_800E7980_viewMatrix[];

@@ -54,8 +54,6 @@ typedef struct Item {
     u8 timer;                           // 0x17 counts down from 0xF0 in state 1; the item is removed at 0 (Items_Update_80083D88); blinks while 1..45
 } Item;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern Item D_800BF060_items[];
 extern Item D_800BF360_risingCoin;
@@ -89,7 +87,6 @@ extern void printf(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern s32 Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern void Collision_FreeShape_80072334(CollisionShape *);
 extern void Collision_Remove_80072078(CollisionShape *);

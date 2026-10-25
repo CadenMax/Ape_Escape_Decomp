@@ -14,12 +14,16 @@
 #include "roomgrid.h"
 #include "pad.h"
 #include "roommodel.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
 #define TILE_HEAD(p) \
-    (p)->b = 0; \
-    (p)->g = 0; \
-    (p)->r = 0; \
-    (p)->len = 3; \
+    (p)->b0 = 0; \
+    (p)->g0 = 0; \
+    (p)->r0 = 0; \
+    setlen(p, 3); \
     (p)->code = 0x60
 
 #define FMT(buf, N, M)                                  \
@@ -76,50 +80,9 @@ typedef struct {
 } DrawBackgroundImageDrawBuf;
 
 typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u8 tag[3], len;
-    u32 code;
-} Mode;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} Poly;
-
-typedef struct {
-    u32 addr:24, len:8;
-} Tag;
-
-typedef struct {
-    Tag ot[4096];
+    OtTag ot[4096];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y, w, h;
-} Tile;
 
 typedef struct {
     u8 b[8];
@@ -133,18 +96,9 @@ typedef struct {
 } Unk8013AF04;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} AnimateFaceTextureTag;
-
-typedef struct {
-    AnimateFaceTextureTag ot[0x1000];
+    OtTag ot[0x1000];
     u8 pad[0x78];
 } AnimateFaceTextureDrawBuf;
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
 
 typedef struct {
     u8 tag[3], len;
@@ -227,11 +181,6 @@ typedef struct Item {
     u32 *anims;                         // {start, end} per animation
     u8 pad78[0x88 - 0x78];
 } Item;
-
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} DrMode;
 
 typedef struct Entry {
     u16 start;                          // first frame of the animation
@@ -365,10 +314,6 @@ typedef struct UpdateModelsItem {
     s16 posSteps;                       // frames left in the position lerp
 } UpdateModelsItem;
 
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
 typedef struct Vtx3 {
     u16 sx;                             // projected screen x
     u16 sy;                             // projected screen y
@@ -391,39 +336,12 @@ typedef struct Cell {
 } Cell;
 
 typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-} P_TAG;
-
-typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} MESH_POLY_G4;
-
-typedef struct {
     u32 xy;
     u32 rgb;
 } MESH_POINT;
 
-typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-    u8 r0, g0, b0, code;
-    u32 xy0;
-    u32 xy1;
-} LINE_F2;
-
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern s16 D_8013AF4C_boxWipe;
 extern Buf8 D_8013AE30_clearRect;
@@ -445,7 +363,6 @@ extern s32 D_8013BA34_scriptCtlCounter;
 extern s16 D_8013B4B4_introLoading;
 extern s16 D_8013B4B6_introWaitTimer;
 extern Obj D_8013B730_models[];
-extern Pad D_800E53E0_pad;
 extern u8 D_8013B090_script[];
 extern u8 D_8013B1D0_scriptRace[];
 extern u8 D_8013B130_scriptNotCleared[];
@@ -455,7 +372,6 @@ extern u16 D_800AE9D2_rand2;
 extern s16 D_8013B4BC_loading;
 extern s16 D_8013B4BE_waitTimer;
 extern Event D_8013AF24_textEvents[];
-extern RoomModel *D_800B4E24_roomModels;
 extern u32 *D_8013BA08_scriptCtlCounterLimits;
 extern s16 D_8013B4C8_blinkTimer;
 extern s16 D_8013B4C6_blinkRow;
@@ -490,38 +406,28 @@ extern void DrawSync(s32);
 extern s32 Room_Stage_80010CC0(s32);
 extern void Stage_GetInfo_80097DEC(s32, void *);
 extern void VSync(s32);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Mem_Init_8008C0FC(void);
 extern s32 Room_Kind_80010CA4(s32);
 extern void Load_StartList_80011194(void *);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Cd_Manage_800125B8(void);
 extern void func_800965BC(u16);
-extern void SetDrawMove(void *, Rect *, s32, s32);
-extern s32 Load_Poll_800116C0(void);
-extern void Sound_StopSEResetVolume_80086248(void);
-extern void RoomModels_Draw_80016F54(void);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Sound_StopAndUnload_800870A8(s32);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void Player_SetEyeTexture_80067C68(s32);
-extern void Load_StartTable_80011104(s32, s32);
 extern void RoomModel_Bind_80015C54(void *arg0, u32 *arg1);
 extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void Model_Bind_80015AE0(Item *, u32 *);
 extern void Cd_PlayXA_80011F6C(s32);
 extern s32 Save_StageCoins_80098090(s32);
-extern s32 Font_StringWidth_800822C4(s32);
+extern s32 Font_StringWidth_800822C4(u8 *);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 extern void SetDrawStp(void *, s32);
@@ -543,7 +449,7 @@ static inline void addpDrawBackgroundImage(u32 *ot, void *p) { u32 t = getaddr24
 
 static inline void addpDrawIconRow(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
-static inline void addpDrawBoxWipe(Tag *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
+static inline void addpDrawBoxWipe(OtTag *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
 static inline void addpIntroUpdate(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -652,38 +558,38 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
     u8 *p = g->prim;
     u8 *q;
 
-    *(u32 *)&((Sprt *)p)->r = 0x808080;
-    ((Sprt *)p)->len = 4;
-    ((Sprt *)p)->code = 0x64;
-    ((Sprt *)p)->x = 0;
-    ((Sprt *)p)->y = 0;
-    ((Sprt *)p)->u = 0;
-    ((Sprt *)p)->v = 0;
-    ((Sprt *)p)->w = 0xFF;
-    ((Sprt *)p)->h = 0xF0;
-    ((Sprt *)p)->clut = 0x3C5C;
+    *(u32 *)&((SPRT *)p)->r0 = 0x808080;
+    setlen(p, 4);
+    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->x0 = 0;
+    ((SPRT *)p)->y0 = 0;
+    ((SPRT *)p)->u0 = 0;
+    ((SPRT *)p)->v0 = 0;
+    ((SPRT *)p)->w = 0xFF;
+    ((SPRT *)p)->h = 0xF0;
+    ((SPRT *)p)->clut = 0x3C5C;
     { DrawBackgroundImageDrawBuf *bb = (DrawBackgroundImageDrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, p); }
-    q = p + sizeof(Sprt); p = 0;
-    ((Mode *)q)->len = 1;
-    ((Mode *)q)->code = 0xE1000307;
+    q = p + sizeof(SPRT); p = 0;
+    setlen(q, 1);
+    ((DR_TPAGE *)q)->code[0] = 0xE1000307;
     { DrawBackgroundImageDrawBuf *bb = (DrawBackgroundImageDrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, q); }
-    p = q + sizeof(Mode); q = 0;
-    *(u32 *)&((Sprt *)p)->r = 0x808080;
-    ((Sprt *)p)->len = 4;
-    ((Sprt *)p)->code = 0x64;
-    ((Sprt *)p)->x = 0xFF;
-    ((Sprt *)p)->y = 0;
-    ((Sprt *)p)->u = 0;
-    ((Sprt *)p)->v = 0;
-    ((Sprt *)p)->w = 0x80;
-    ((Sprt *)p)->h = 0xF0;
-    ((Sprt *)p)->clut = 0x3C5C;
+    p = q + sizeof(DR_TPAGE); q = 0;
+    *(u32 *)&((SPRT *)p)->r0 = 0x808080;
+    setlen(p, 4);
+    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->x0 = 0xFF;
+    ((SPRT *)p)->y0 = 0;
+    ((SPRT *)p)->u0 = 0;
+    ((SPRT *)p)->v0 = 0;
+    ((SPRT *)p)->w = 0x80;
+    ((SPRT *)p)->h = 0xF0;
+    ((SPRT *)p)->clut = 0x3C5C;
     { DrawBackgroundImageDrawBuf *bb = (DrawBackgroundImageDrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, p); }
-    q = p + sizeof(Sprt); p = 0;
-    ((Mode *)q)->len = 1;
-    ((Mode *)q)->code = 0xE100030B;
+    q = p + sizeof(SPRT); p = 0;
+    setlen(q, 1);
+    ((DR_TPAGE *)q)->code[0] = 0xE100030B;
     { DrawBackgroundImageDrawBuf *bb = (DrawBackgroundImageDrawBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0xFFF]; addPrim24(ot, q); }
-    p = q + sizeof(Mode); q = 0;
+    p = q + sizeof(DR_TPAGE); q = 0;
     g->prim = p;
     return 0;
 }
@@ -691,7 +597,7 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
 // Unreferenced: draws n 24x24 icons 16 px apart, the first k with u 0x80 and the rest with u 0xA0; the texture row flips between v 0 and v 0x20 on a 16-frame cycle (frame & 0xF >= 9).
 s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
     s32 i;
-    Poly *p;
+    POLY_FT4 *p;
     s32 y0;
 
     i = 0;
@@ -703,8 +609,8 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
         y += 0x18;
         do {
         s32 xx = x + i * 16;
-        *(u32 *)&p->r = 0x808080;
-        p->len = 9;
+        *(u32 *)&p->r0 = 0x808080;
+        setlen(p, 9);
         p->code = 0x2C;
         p->x0 = xx;
         p->y0 = y0;
@@ -739,7 +645,7 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
         p->tpage = 0xD;
         {
             DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-            Tag *ot = buf->ot;
+            OtTag *ot = buf->ot;
             addpDrawIconRow(ot, p);
         }
 
@@ -747,62 +653,62 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
         } while (++i < n);
     }
 
-    (*(Poly **)&D_800EC414_gamePrim) = p;
+    (*(POLY_FT4 **)&D_800EC414_gamePrim) = p;
     return 0;
 }
 
 s32 Briefing_DrawBoxWipe_80136588(s16 d) {
     s32 dir = d;
-    Tile *p = D_800EC410_game.prim;
+    TILE *p = D_800EC410_game.prim;
     s32 off;
     s32 q;
 
     off = (dir < 0) ? 0x100 : 0;
     TILE_HEAD(p);
-    p->x = 0;
+    p->x0 = 0;
     p->w = 0x180;
-    p->y = off + (D_8013AF4C_boxWipe + 0x6A);
+    p->y0 = off + (D_8013AF4C_boxWipe + 0x6A);
     p->h = 0x88 - D_8013AF4C_boxWipe;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addpDrawBoxWipe(ot, p);
     }
 
     p++;
     TILE_HEAD(p);
-    p->x = 0;
-    p->y = off;
+    p->x0 = 0;
+    p->y0 = off;
     p->w = 0x180;
     p->h = 0x6A - D_8013AF4C_boxWipe;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addpDrawBoxWipe(ot, p);
     }
 
     p++;
     TILE_HEAD(p);
-    p->x = 0;
-    p->y = off;
+    p->x0 = 0;
+    p->y0 = off;
     p->h = 0x100;
     p->w = 0xC0 - (D_8013AF4C_boxWipe * 384) / 152;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addpDrawBoxWipe(ot, p);
     }
 
     p++;
     TILE_HEAD(p);
     q = (D_8013AF4C_boxWipe * 384) / 152;
-    p->y = off;
+    p->y0 = off;
     p->h = 0x100;
-    p->x = q + 0xC0;
+    p->x0 = q + 0xC0;
     p->w = 0xC0 - q;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addpDrawBoxWipe(ot, p);
     }
 
@@ -1013,9 +919,9 @@ s32 Briefing_Intro_80136A1C(void) {
 }
 
 void Briefing_AnimateFaceTexture_80136EAC(void) {
-    RECT16 r;
+    RECT r;
     u8 *p;
-    AnimateFaceTextureTag *ot;
+    OtTag *ot;
     s32 t;
     s32 k;
     AnimateFaceTextureDrawBuf *buf;
@@ -1030,7 +936,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
         r.h = 0x30;
         r.x = 0x1E0;
         r.y = 0x40;
-        SetDrawMove((void *)p, (Rect *)&r, 0x1C0, 0xD0);
+        SetDrawMove(p, &r, 0x1C0, 0xD0);
         {
             u32 tt = getaddr24(ot);
             setaddr24m(ot, (u32)p << 8);
@@ -1042,7 +948,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
         r.h = 0x10;
         r.x = 0x1E0;
         r.y = 0x70;
-        SetDrawMove((void *)p, (Rect *)&r, 0x1E0, 0xC0);
+        SetDrawMove(p, &r, 0x1E0, 0xC0);
         {
             u32 tt = getaddr24(ot);
             setaddr24m(ot, (u32)p << 8);
@@ -1080,7 +986,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
                 break;
             }
 
-            SetDrawMove((void *)p, (Rect *)&r, 0x1E0, 0x70);
+            SetDrawMove(p, &r, 0x1E0, 0x70);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);
@@ -1122,7 +1028,7 @@ void Briefing_AnimateFaceTexture_80136EAC(void) {
                 break;
             }
 
-            SetDrawMove((void *)p, (Rect *)&r, 0x1E0, 0x40);
+            SetDrawMove(p, &r, 0x1E0, 0x40);
             {
                 u32 tt = getaddr24(ot);
                 setaddr24m(ot, (u32)p << 8);
@@ -1254,7 +1160,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
     }
 
     t = D_800EC410_game.prim;
-    t->len = 3;
+    setlen(t, 3);
     t->rgbc = 0;
     ((u8 *)t)[7] = 0x60;
     t->xy = 0;
@@ -1569,7 +1475,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
 void Briefing_BindExtraModel_801380DC(void) {
     Unk80154000 *s = (Unk80154000 *)0x80154000;
 
-    RoomModel_Bind_80015C54((void *)((u8 *)D_800B4E24_roomModels + 0x80), &s->words[s->extraModelOfs]);
+    RoomModel_Bind_80015C54(((u8 *)D_800B4E24_roomModels + 0x80), &s->words[s->extraModelOfs]);
 }
 
 // Stores the 0x80154000 file's section at word 13 in D_8013BA08_scriptCtlCounterLimits; nothing else in the module reads it.
@@ -1652,32 +1558,32 @@ s32 Briefing_DrawBlinkSprite_80138370(void) {
     }
 
     p = D_800EC410_game.prim;
-    *(u32 *)&((Sprt *)p)->r = 0x808080;
-    ((Sprt *)p)->len = 4;
-    ((Sprt *)p)->code = 0x64;
-    ((Sprt *)p)->x = D_8013B4C0_blinkX[D_8013B4C6_blinkRow];
-    ((Sprt *)p)->y = D_8013B4C6_blinkRow * 40 + 0x3C;
-    ((Sprt *)p)->v = k * 13 - 0x50;
-    ((Sprt *)p)->w = 0x38;
-    ((Sprt *)p)->h = 0xD;
-    ((Sprt *)p)->u = 0;
-    ((Sprt *)p)->clut = 0x5B;
+    *(u32 *)&((SPRT *)p)->r0 = 0x808080;
+    setlen(p, 4);
+    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->x0 = D_8013B4C0_blinkX[D_8013B4C6_blinkRow];
+    ((SPRT *)p)->y0 = D_8013B4C6_blinkRow * 40 + 0x3C;
+    ((SPRT *)p)->v0 = k * 13 - 0x50;
+    ((SPRT *)p)->w = 0x38;
+    ((SPRT *)p)->h = 0xD;
+    ((SPRT *)p)->u0 = 0;
+    ((SPRT *)p)->clut = 0x5B;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addp(ot, p);
     }
 
-    p += sizeof(Sprt);
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100020D;
+    p += sizeof(SPRT);
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100020D;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = buf->ot;
+        OtTag *ot = buf->ot;
         addp(ot, p);
     }
 
-    D_800EC410_game.prim = p + sizeof(DrMode);
+    D_800EC410_game.prim = p + sizeof(DR_TPAGE);
     return 0;
 }
 
@@ -1932,7 +1838,7 @@ void Briefing_DrawCounts_80138E04(void) {
     D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
     p = D_800EC410_game.prim;
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x65;
     p->mode = 0xE100023D;
     p->x = 0x94;
@@ -1947,7 +1853,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p->mode = 0xE100022F;
     p->u = 0xA0;
     p->v = 0x40;
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x65;
     p->x = 0x20;
     p->y = 0xC0;
@@ -1968,17 +1874,17 @@ void Briefing_DrawLines_8013912C(TriEntry *lines, s32 n) {
     if ((n > 0) && (lines[0].message >= 0)) {
         D_8013B9D8_scriptCtl.x = lines[0].x;
         D_8013B9D8_scriptCtl.y = lines[0].y;
-        Briefing_DrawText_80139660((void *)Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, (s32)lines[0].message));
+        Briefing_DrawText_80139660(Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, lines[0].message));
 
         if ((n >= 2) && (lines[1].message >= 0)) {
             D_8013B9D8_scriptCtl.x = lines[1].x;
             D_8013B9D8_scriptCtl.y = lines[1].y;
-            Briefing_DrawText_80139660((void *)Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, (s32)lines[1].message));
+            Briefing_DrawText_80139660(Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, lines[1].message));
 
             if ((n >= 3) && (lines[2].message >= 0)) {
                 D_8013B9D8_scriptCtl.x = lines[2].x;
                 D_8013B9D8_scriptCtl.y = lines[2].y;
-                Briefing_DrawText_80139660((void *)Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, (s32)lines[2].message));
+                Briefing_DrawText_80139660(Briefing_NthString_801361D8((u8 *)&D_8013B4CC_messages, lines[2].message));
             }
         }
     }
@@ -2051,7 +1957,7 @@ void Briefing_DrawStageInfo_80139248(void) {
         if (g != -1) {
             q = D_8013B578_linesCapture + 0x7E;
             Briefing_DrawLines_8013912C((TriEntry *)q, 1);
-            x = Font_StringWidth_800822C4((s32)Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578_linesCapture + 0x7E)));
+            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578_linesCapture + 0x7E)));
             Hud_DrawTime_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
             Hud_DrawRankIcon_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
         }
@@ -2068,7 +1974,7 @@ void Briefing_DrawBanner_80139508(void) {
     switch (D_800EC410_game.room) {
     case 0x13:
         p->xy = 0x1E003E;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x67;
         p->mode = 0xE100022A;
         p->uv = 0;
@@ -2077,7 +1983,7 @@ void Briefing_DrawBanner_80139508(void) {
         break;
     case 0x24:
         p->xy = 0x1E003E;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x67;
         p->uv = 0x4000;
         p->mode = 0xE100022A;
@@ -2085,7 +1991,7 @@ void Briefing_DrawBanner_80139508(void) {
         p->wh = 0x3000C0;
         break;
     default:
-        p->len = 5;
+        setlen(p, 5);
         p->mode = 0xE100022B;
         p->code = 0x65;
         p->wh = 0x200100;
@@ -2120,7 +2026,7 @@ void Briefing_DrawText_80139660(u8 *text) {
         u32 *ot;
 
         p->color = 0x404040;
-        p->len = 5;
+        setlen(p, 5);
         p->mode = (D_8013B9D8_scriptCtl.tpage & 0x9FF) | 0xE1000200;
         ((u8 *)&p->color)[3] = 0x66;
         p->x = x;
@@ -2144,18 +2050,18 @@ void Briefing_DrawText_80139660(u8 *text) {
 // Full-screen black tile at the back of the ordering table, plus a draw-mode
 // packet from main's SetDrawStp.
 void Briefing_DrawBlackBackground_80139748(void) {
-    Tile *p = (Tile *)D_800EC410_game.prim;
+    TILE *p = D_800EC410_game.prim;
 
-    p->len = 3;
-    *(u32 *)&p->r = 0;
+    setlen(p, 3);
+    *(u32 *)&p->r0 = 0;
     p->code = 0x60;
-    p->x = 0;
-    p->y = 0;
+    p->x0 = 0;
+    p->y0 = 0;
     p->w = 0x180;
     p->h = 0x100;
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = &buf->ot[4095];
+        OtTag *ot = &buf->ot[4095];
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
@@ -2165,7 +2071,7 @@ void Briefing_DrawBlackBackground_80139748(void) {
     SetDrawStp(p, 1);
     {
         DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        Tag *ot = &buf->ot[4095];
+        OtTag *ot = &buf->ot[4095];
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
@@ -2187,7 +2093,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
 
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
-    p->len = 5;
+    setlen(p, 5);
     p->mode = 0xE100024B;
     p->code = 0x65;
     p->x = x;
@@ -2202,7 +2108,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     addpDrawBackgroundImage(ot, p);
     p++;
     x += 0x18;
-    p->len = 5;
+    setlen(p, 5);
     p->mode = 0xE100024B;
     p->code = 0x65;
     p->x = x;
@@ -2303,7 +2209,7 @@ void Briefing_CopySplitRow_80139E44(s32 row) {
     u8 *p = g->prim;
     u32 *ot = g->ot;
     u32 *o;
-    Rect rect;
+    RECT rect;
 
     y = row;
 
@@ -2356,10 +2262,10 @@ void Briefing_ClampVertsY_80139F18(s32 mode, s32 count, s32 limit) {
 // ---- Wipes ----------------------------------------------------------------
 
 void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
-    Poly *p = D_800EC410_game.prim;
+    POLY_FT4 *p = D_800EC410_game.prim;
     DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    Tag *ot;
-    p->len = 9;
+    OtTag *ot;
+    setlen(p, 9);
     p->code = 0x2D;
     p->x0 = 192;
     p->y0 = 128-y;
@@ -2381,7 +2287,7 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     ot = &buf->ot[4095];
     addPrim24(ot, p);
     p++;
-    p->len = 9;
+    setlen(p, 9);
     p->code = 0x2D;
     p->x0 = 192-x;
     p->y0 = 128-y;
@@ -2406,11 +2312,11 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
 }
 
 void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
-    Poly *p = D_800EC410_game.prim;
+    POLY_FT4 *p = D_800EC410_game.prim;
     DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    Tag *ot;
-    Tile *t;
-    p->len = 9;
+    OtTag *ot;
+    TILE *t;
+    setlen(p, 9);
     p->code = 0x2D;
     p->x0 = 192-x;
     p->y0 = 128-y;
@@ -2432,7 +2338,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     ot = &buf->ot[4095];
     addPrim24(ot, p);
     p++;
-    p->len = 9;
+    setlen(p, 9);
     p->code = 0x2D;
     p->x0 = 192;
     p->y0 = 128-y;
@@ -2453,42 +2359,42 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     p->v3 = 255;
     addPrim24(ot, p);
     p++;
-    t = (Tile *)p;
-    *(u32 *)&t->r = 0;
-    t->len = 3;
+    t = (TILE *)p;
+    *(u32 *)&t->r0 = 0;
+    setlen(t, 3);
     t->code = 0x60;
-    t->x = 0;
-    t->y = 0;
+    t->x0 = 0;
+    t->y0 = 0;
     t->w = 0x180;
     t->h = 128-y;
     addPrim24(ot, t);
     p++;
-    t = (Tile *)p;
-    *(u32 *)&t->r = 0;
-    t->len = 3;
+    t = (TILE *)p;
+    *(u32 *)&t->r0 = 0;
+    setlen(t, 3);
     t->code = 0x60;
-    t->x = 0;
-    t->y = 128+y;
+    t->x0 = 0;
+    t->y0 = 128+y;
     t->w = 0x180;
     t->h = 128-y;
     addPrim24(ot, t);
     p++;
-    t = (Tile *)p;
-    *(u32 *)&t->r = 0;
-    t->len = 3;
+    t = (TILE *)p;
+    *(u32 *)&t->r0 = 0;
+    setlen(t, 3);
     t->code = 0x60;
-    t->x = 0;
-    t->y = 0;
+    t->x0 = 0;
+    t->y0 = 0;
     t->w = 192-x;
     t->h = 0x100;
     addPrim24(ot, t);
     p++;
-    t = (Tile *)p;
-    *(u32 *)&t->r = 0;
-    t->len = 3;
+    t = (TILE *)p;
+    *(u32 *)&t->r0 = 0;
+    setlen(t, 3);
     t->code = 0x60;
-    t->x = 192+x;
-    t->y = 0;
+    t->x0 = 192+x;
+    t->y0 = 0;
     t->w = 192-x;
     t->h = 0x100;
     addPrim24(ot, t);
@@ -2516,7 +2422,7 @@ s32 Briefing_CenterTextX_8013A364(u8 *text) {
 }
 
 void Briefing_DrawScanlines_8013A3F4(void) {
-    Rect r;
+    RECT r;
     u8 *p;
     u32 *ot;
     s32 yoff, c, i, j, d, y;
@@ -2708,7 +2614,7 @@ void Briefing_UpdateSwirlColors_8013A944(void) {
 }
 
 void Briefing_DrawSwirl_8013AB40(void) {
-    MESH_POLY_G4 *poly;
+    POLY_G4 *poly;
     MESH_POINT *src;
     MESH_POINT *next;
     u32 *ot;
@@ -2731,7 +2637,7 @@ void Briefing_DrawSwirl_8013AB40(void) {
             *(u32 *)&poly->r1 = next->rgb;
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
-            poly->len = 8;
+            setlen(poly, 8);
             poly->code = 0x38;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;
@@ -2747,7 +2653,7 @@ void Briefing_DrawSwirl_8013AB40(void) {
         i++;
     } while (i < 11);
 
-    (*(MESH_POLY_G4 **)&D_800EC414_gamePrim) = poly;
+    (*(POLY_G4 **)&D_800EC414_gamePrim) = poly;
 }
 
 void Briefing_DrawWireTunnel_8013AC58(void) {
@@ -2782,10 +2688,10 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
             gte_ldv0(&w);
             gte_rtps();
             *(u32 *)&p->r0 = 0x8000;
-            p->len = 3;
+            setlen(p, 3);
             p->code = 0x40;
-            gte_stsxy2(&p->xy1);
-            gte_stsxy1(&p->xy0);
+            gte_stsxy2(&p->x1);
+            gte_stsxy1(&p->x0);
             addpIntroUpdate(ot, p);
             p++;
         }

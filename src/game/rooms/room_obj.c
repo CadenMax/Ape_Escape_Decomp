@@ -19,6 +19,7 @@
 #include "roomobj.h"
 #include "player.h"
 #include "rccar.h"
+#include "sound.h"
 
 // A RoomObj (include/roomobj.h) as RoomObjs_Init_80088750 reads it (positions unsigned, kind as its low byte).
 typedef struct RoomObjU {
@@ -157,13 +158,10 @@ typedef struct {
     LinkNode *links;                    // Game.links (game.h:159)
 } GameHiLinks;
 
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800B3444_kind13Obj;
 extern s32 D_800B3448_pushBlockSeTimer;
 extern RoomObj *D_800B3400_roomObjScratch;
 extern s32 D_800B3440_roomObjIdx;
-extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern s16 D_800EC2F8_playerFloorObj;
 extern GameHiLinks D_800F4410_gameHi;
@@ -184,7 +182,6 @@ extern void Matrix_FromScale_800147F0(SVECTOR *, MATRIX *);
 extern void func_8013FC00(s32);
 extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);

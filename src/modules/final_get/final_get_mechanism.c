@@ -9,6 +9,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
+#include "sound.h"
 
 typedef struct Unk80142B40 {
     s16 type;                           // Mechanism.type
@@ -18,12 +19,10 @@ typedef struct Unk80142B40 {
     u16 unk8;                           // start state: Init copies it to state
 } Unk80142B40;
 
-extern Game D_800EC410_game;
 extern s32 D_800EC310_playerStateFlags;
 extern u16 D_800E6A7E_zako0Status;
 
 extern void FinalGet_BossStartFight_8013F370(void);
-extern void Sound_StartBGM_80087534(void);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 

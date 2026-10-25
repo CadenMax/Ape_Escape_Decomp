@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
+#include "libgpu.h"
 
 typedef struct {
     u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
@@ -20,7 +17,7 @@ extern char D_80100390_rectFmt[];
 extern char D_801003A4_funcNameFmt[];
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_3E4 (0x80028754): checks a RECT against the VRAM size and prints '%s:bad RECT' in debug mode.
-void LibGpu_checkRECT_801088D4(char *s, RECT16 *r) {
+void LibGpu_checkRECT_801088D4(char *s, RECT *r) {
     switch (D_80116448_gpuEnv.debug) {
     case 1:
         if (r->w > D_80116448_gpuEnv.w || r->w + r->x > D_80116448_gpuEnv.w ||

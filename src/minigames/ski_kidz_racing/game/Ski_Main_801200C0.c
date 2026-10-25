@@ -1,19 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT;
-
-typedef struct {
-    RECT disp;
-    RECT screen;
-    u8 isinter, isrgb24, pad0, pad1;
-} DISPENV;
-
-typedef struct {
-    u8 d[0x5C];
-} DRAWENV;
+#include "libgpu.h"
 
 typedef struct {
     u32 d[3];

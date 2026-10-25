@@ -1,21 +1,18 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 typedef struct {
     u32 mode;
-    Rect *crect;
+    RECT *crect;
     u32 *caddr;
-    Rect *prect;
+    RECT *prect;
     u32 *paddr;
 } TimImage;
 
 extern s32 OpenTIM(u32 *);
 extern void Banana_ReadFile_80101D78(char *, void *, u32);
 extern s32 ReadTIM(TimImage *);
-extern void LoadImage_80108B18(Rect *, u32 *);
+extern void LoadImage_80108B18(RECT *, u32 *);
 extern void DrawSync_8010886C(s32);
 
 s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
@@ -24,9 +21,9 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
     s16 py;
     s16 cx;
     s16 cy;
-    Rect *out;
+    RECT *out;
 {
-    Rect *o = out;
+    RECT *o = out;
     u8 buf[0x18000 + sizeof(TimImage)];
     TimImage *img;
     s32 mul;

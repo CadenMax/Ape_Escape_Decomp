@@ -149,7 +149,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
             d = 0x200;
         }
 
-        d = 0x7000 / (s16)d;
+        d = 0x7000 / d;
         ((PolyFT4 *)q)->c0 = c | 0x2E000000;
         ((PolyFT4 *)q)->x0 = ((PolyFT4 *)q)->x2 = sxy.vx - d;
         ((PolyFT4 *)q)->x1 = ((PolyFT4 *)q)->x3 = sxy.vx + d;

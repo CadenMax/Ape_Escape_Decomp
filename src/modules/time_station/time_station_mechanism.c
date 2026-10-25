@@ -12,6 +12,9 @@
 #include "game.h"
 #include "monkey.h"
 #include "collision.h"
+#include "sound.h"
+#include "camera.h"
+#include "pad.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -35,8 +38,6 @@ typedef struct {
     Pos pos;
 } StructF5170;
 
-extern RoomModel *D_800B4E24_roomModels;
-extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern Monkey D_800E55C0_monkeys[8];
 extern Unk8013DCE0 D_8013DCE0_bobbingBody;
@@ -44,9 +45,6 @@ extern StructF5170 D_800F5170_captureModel;
 
 extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
-extern void Camera_Shake_80048A20(s32);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
 extern void Cd_PlayXA_80011F6C(s32);
@@ -344,7 +342,7 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
     c->pos.z = d->shape.z;
 
     if (spawn->state == 0) {
-        if (((u32)d->shape.contact >> 28) == 8) {
+        if ((d->shape.contact >> 28) == 8) {
             Mechanism_Trigger_8008FD10(spawn->unk8, spawn);
             Collision_Remove_80072078(&d->shape);
             D_800B4E24_roomModels[spawn->unkC].areaMask = 0;

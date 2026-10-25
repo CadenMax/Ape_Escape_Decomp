@@ -10,59 +10,16 @@
 #include "game.h"
 #include "pad.h"
 #include "tag24.h"
-
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Mode;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0, w, h;
-} Tile;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    u8 u0;
-    u8 v0;
-    u16 clut;
-} Sprt8;
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
 extern u8 D_80136CF8_noticeLoadList[];
 extern s16 D_80136CF0_page;
 extern s16 D_801391BA;
 extern s16 D_80136CF4_fadeLevel;
-extern Pad D_800E53E0_pad;
-extern Game D_800EC410_game;
-extern Unk8 D_80136CE0_clearRect;
+extern RECT D_80136CE0_clearRect;
 extern s16 D_8013AF7E;
 extern s16 D_80136CF2_fadeState;
 extern s16 D_8013AF90;
@@ -72,15 +29,9 @@ extern u8 D_80136D08_pictureLoadList[];
 extern u8 D_80136E98_glyphWidths[];
 
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void func_80136CC4(void);
 extern s32 func_80137470(void);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
 extern void func_80139A54(s32);
@@ -106,7 +57,7 @@ s32 NoticeScreen_UpdateFade_80136A28(void);
 s32 NoticeScreen_DrawFade_80136B00(void);
 
 s32 NoticeScreen_MainNotice_80136000(void) {
-    Unk8 rect;
+    RECT rect;
     s16 var_s2;
     s32 temp;
     s32 idx;
@@ -182,10 +133,10 @@ s32 NoticeScreen_MainNotice_80136000(void) {
 }
 
 s32 NoticeScreen_DrawNoticePages_801362B8(void) {
-    Sprt *t;
+    SPRT *t;
     s32 x;
 
-    t = (Sprt *)D_800EC410_game.prim;
+    t = D_800EC410_game.prim;
 
     if (D_80136CF0_page == 0) {
         x = 0x28;
@@ -224,56 +175,56 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         x += Text_Width_8008DEFC(D_80136D18_noticeWords[10]) + 12;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18_noticeWords[11]);
-        t = (Sprt *)D_800EC410_game.prim;
-        *(u32 *)&t->r = 0x808080;
-        t->len = 4;
+        t = D_800EC410_game.prim;
+        *(u32 *)&t->r0 = 0x808080;
+        setlen(t, 4);
         t->code = 0x64;
-        t->x = 0xC0;
-        t->y = 0x80;
+        t->x0 = 0xC0;
+        t->y0 = 0x80;
         t->w = 0xC0;
         t->h = 0x80;
         t->clut = 0x3FD8;
-        t->u = 0;
-        t->v = 0;
+        t->u0 = 0;
+        t->v0 = 0;
         addp2(D_800EC410_game.ot, t);
         t++;
-        ((Mode *)t)->len = 1;
-        ((Mode *)t)->code = 0xE1000286;
+        setlen(t, 1);
+        ((DR_TPAGE *)t)->code[0] = 0xE1000286;
         addp2(D_800EC410_game.ot, t);
-        t = (Sprt *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + 8);
     } else {
-        *(u32 *)&t->r = 0x808080;
-        t->len = 4;
+        *(u32 *)&t->r0 = 0x808080;
+        setlen(t, 4);
         t->code = 0x64;
-        t->x = 0x20;
-        t->y = 0x10;
+        t->x0 = 0x20;
+        t->y0 = 0x10;
         t->w = 0xFF;
         t->h = 0xF0;
         t->clut = 0x3F98;
-        t->u = 0;
-        t->v = 0;
+        t->u0 = 0;
+        t->v0 = 0;
         addp(D_800EC410_game.ot, t);
         t++;
-        ((Mode *)t)->len = 1;
-        ((Mode *)t)->code = 0xE1000288;
+        setlen(t, 1);
+        ((DR_TPAGE *)t)->code[0] = 0xE1000288;
         addp(D_800EC410_game.ot, t);
-        t = (Sprt *)((u8 *)t + 8);
-        *(u32 *)&t->r = 0x808080;
-        t->len = 4;
+        t = (SPRT *)((u8 *)t + 8);
+        *(u32 *)&t->r0 = 0x808080;
+        setlen(t, 4);
         t->code = 0x64;
-        t->x = 0x11F;
-        t->y = 0x10;
+        t->x0 = 0x11F;
+        t->y0 = 0x10;
         t->w = 0x40;
         t->h = 0xF0;
         t->clut = 0x3F98;
-        t->u = 0;
-        t->v = 0;
+        t->u0 = 0;
+        t->v0 = 0;
         addp(D_800EC410_game.ot, t);
         t++;
-        ((Mode *)t)->len = 1;
-        ((Mode *)t)->code = 0xE100028A;
+        setlen(t, 1);
+        ((DR_TPAGE *)t)->code[0] = 0xE100028A;
         addp(D_800EC410_game.ot, t);
-        t = (Sprt *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + 8);
     }
 
     D_800EC414_gamePrim = (u8 *)t;
@@ -281,7 +232,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
 }
 
 s32 NoticeScreen_MainPicture_8013668C(void) {
-    Unk8 rect;
+    RECT rect;
     s16 var_s2;
     s32 temp;
     s32 idx;
@@ -351,42 +302,42 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
 }
 
 s32 NoticeScreen_DrawPicture_8013690C(void) {
-    Sprt *t;
+    SPRT *t;
 
-    t = (Sprt *)D_800EC410_game.prim;
-    *(u32 *)&t->r = 0x808080;
-    t->len = 4;
+    t = D_800EC410_game.prim;
+    *(u32 *)&t->r0 = 0x808080;
+    setlen(t, 4);
     t->code = 0x64;
-    t->x = 0;
-    t->y = 0x10;
+    t->x0 = 0;
+    t->y0 = 0x10;
     t->w = 0xFF;
     t->h = 0xF0;
     t->clut = 0;
-    t->u = 0;
-    t->v = 0;
+    t->u0 = 0;
+    t->v0 = 0;
     addp(D_800EC410_game.ot, t);
     t++;
-    ((Mode *)t)->len = 1;
-    ((Mode *)t)->code = 0xE1000306;
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE1000306;
     addp(D_800EC410_game.ot, t);
-    t = (Sprt *)((u8 *)t + 8);
-    *(u32 *)&t->r = 0x808080;
-    t->len = 4;
+    t = (SPRT *)((u8 *)t + 8);
+    *(u32 *)&t->r0 = 0x808080;
+    setlen(t, 4);
     t->code = 0x64;
-    t->x = 0xFF;
-    t->y = 0x10;
+    t->x0 = 0xFF;
+    t->y0 = 0x10;
     t->w = 0xC0;
     t->h = 0xF0;
     t->clut = 0;
-    t->u = 0;
-    t->v = 0;
+    t->u0 = 0;
+    t->v0 = 0;
     addp(D_800EC410_game.ot, t);
     t++;
-    ((Mode *)t)->len = 1;
-    ((Mode *)t)->code = 0xE100030A;
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE100030A;
     addp(D_800EC410_game.ot, t);
-    t = (Sprt *)((u8 *)t + 8);
-    D_800EC410_game.prim = (u8 *)t;
+    t = (SPRT *)((u8 *)t + 8);
+    D_800EC410_game.prim = t;
     return 0;
 }
 
@@ -420,25 +371,25 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
     u8 *prim = D_800EC410_game.prim;
     s32 c = D_80136CF4_fadeLevel * 255 / 30;
 
-    ((Tile *)prim)->len = 3;
-    ((Tile *)prim)->code = 0x62;
-    ((Tile *)prim)->w = 0x180;
-    ((Tile *)prim)->x0 = 0;
-    ((Tile *)prim)->y0 = 0;
-    ((Tile *)prim)->h = 0x100;
-    ((Tile *)prim)->r0 = ((Tile *)prim)->g0 = ((Tile *)prim)->b0 = c;
+    setlen(prim, 3);
+    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->w = 0x180;
+    ((TILE *)prim)->x0 = 0;
+    ((TILE *)prim)->y0 = 0;
+    ((TILE *)prim)->h = 0x100;
+    ((TILE *)prim)->r0 = ((TILE *)prim)->g0 = ((TILE *)prim)->b0 = c;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
 
     prim += 0x10;
-    ((Mode *)prim)->len = 1;
-    ((Mode *)prim)->code = 0xE1000240;
+    setlen(prim, 1);
+    ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
@@ -452,13 +403,13 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
 // Not called anywhere in the module.
 void NoticeScreen_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
     u8 *prim = D_800EC410_game.prim;
-    Tag *ot = (Tag *)D_800EC410_game.ot;
-    Sprt8 *sprt;
+    u32 *ot = D_800EC410_game.ot;
+    SPRT_16 *sprt;
     u8 c;
 
     for (c = *str; c != 0; c = *str) {
-        sprt = (Sprt8 *)prim;
-        sprt->len = 3;
+        sprt = (SPRT_16 *)prim;
+        setlen(sprt, 3);
         sprt->code = 0x7D;
         sprt->x0 = x;
         sprt->y0 = y;

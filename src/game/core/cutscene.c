@@ -9,6 +9,7 @@
 #include "cd.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "player.h"
 
 // A CD position (the libcd CdlLOC bytes).
 typedef struct {
@@ -47,10 +48,8 @@ extern s32 D_800F5B6C_cutsceneRoomData49;
 extern s32 D_800F5B70_cutsceneRoomData50;
 extern s32 D_800F4E90_hudPanelFlags;
 extern CdManager D_800E3950_cd;
-extern Game D_800EC410_game;
 
 void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
-extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void Cd_FilePos_80012C0C(CdFileLoc *arg0, u16 arg1);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
 extern void func_801372A8(s32 arg0);

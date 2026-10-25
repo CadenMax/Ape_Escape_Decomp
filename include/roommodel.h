@@ -20,4 +20,7 @@ typedef struct RoomModel {
     s32 rotOrMtx;               // 0x1C MATRIX * for model type 3, else the placement's rotation word (an angle, 0x1000 = full turn; runtime evidence/exp-roommodel-rot-and-msgobj-dir.json.gz)
 } RoomModel;
 
+extern RoomModel *D_800B4E24_roomModels;
+extern void RoomModels_Draw_80016F54(void);
+
 #endif

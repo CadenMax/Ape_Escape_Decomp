@@ -13,6 +13,7 @@
 #include "game.h"
 #include "libgpu.h"
 #include "cd.h"
+#include "sound.h"
 
 typedef struct {
     RECT clip;
@@ -63,7 +64,6 @@ typedef struct {
     s32 count;                          // sectors to read (2)
 } Entry;
 
-extern Game D_800EC410_game;
 extern RECT D_80136B40_clearRect;
 extern u8 D_80136B50_bootLoadList[];
 extern PadRecv D_800E5390_padBufs[2];
@@ -73,33 +73,23 @@ extern Unk8 D_80136B48_boxingClearRect;
 
 extern s32 VSync(s32);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void SetDispMask(s32);
 extern void ResetGraph(s32);
 extern void SetGraphDebug(s32);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Boot_CheckLibCrypt_80136920(void);
-extern void Sound_StopSEResetVolume_80086248(void);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void ClearImage2(RECT *, s32, s32, s32);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
-extern void Load_StartTable_80011104(s32, s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void SetGeomOffset(s32, s32);
 extern void SetDefDrawEnv(MYDRAWENV *, s32, s32, s32, s32);
 extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
 extern void DrawOTag(void *);
 extern void Cd_ReadFile_800112E4(s32, void *);
-extern void Cd_Sync_8001256C(s32);
 extern void Tim_LoadList_80068D70(void *);
 extern s32 Minigame_Run_80011A2C(s32);
 extern void D_80136B70_checkSectors(void);
-extern void Cd_StopXA_8001231C(void);
 extern void Cd_Flush_80012964(s32);
 extern void CdIntToPos(s32, void *);
 extern void Cd_Queue_80012360(s32, void *, void *, s32);
@@ -214,7 +204,7 @@ s32 Boot_ShowScreen1_801362A8(void) {
     Load_StartTable_80011104(0, 0);
 
     D_800EC410_game.bufIdx = 1;
-    D_800EC410_game.prim = (void *)D_800EC410_game.db[D_800EC410_game.bufIdx].primBase; // the word after the OT
+    D_800EC410_game.prim = D_800EC410_game.db[D_800EC410_game.bufIdx].primBase;         // the word after the OT
     PutDispEnv(&D_800EC410_game.db[1].disp);
     timer = -1;
     loading = 1;
@@ -428,7 +418,7 @@ s32 Boot_ReadCheckSectors_80136A50(void) {
     CdIntToPos(0x18, &buf);
     p = D_800E3950_cd.result;
     entry.name = buf.name;
-    entry.dest = (void *)D_80136B70_checkSectors;
+    entry.dest = D_80136B70_checkSectors;
     entry.count = 2;
     Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, p, 0);
     Cd_Queue_80012360(2, &entry, p, 0);

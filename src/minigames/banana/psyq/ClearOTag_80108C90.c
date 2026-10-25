@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} PTag;
+#include "ottag.h"
 
 typedef struct {
     s32 unk0;
@@ -45,8 +41,8 @@ u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
         D_80116444_gpuPrintf(D_801003E4_clearOTagFmt, ot, n);
     }
     while (--n) {
-        ((PTag *)ot)->len = 0;
-        ((PTag *)ot)->addr = (u32)(ot + 1);
+        ((OtTag *)ot)->len = 0;
+        ((OtTag *)ot)->addr = (u32)(ot + 1);
         ot++;
     }
 
@@ -73,7 +69,7 @@ u32 *func_80108D58(u32 *ot, s32 n) {
 
 // libgpu DrawPrim
 void func_80108E04(u32 *p) {
-    s32 len = ((PTag *)p)->len;
+    s32 len = ((OtTag *)p)->len;
     D_80116440_gpuJtbPtr->sync(0);
     D_80116440_gpuJtbPtr->cwb(p + 1, len);
 }

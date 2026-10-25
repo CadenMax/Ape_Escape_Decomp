@@ -9,8 +9,6 @@ typedef struct {
 
 extern EntryE7898 *D_800E7898_zakoPaths;
 
-extern Game D_800EC410_game;
-
 void Zako_SetPath_800583DC(Zako *z, s32 pathId) {
     EntryE7898 *entry;
 

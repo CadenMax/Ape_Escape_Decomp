@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct Struct80116440 {
     u8 unk00[0x18];
@@ -26,10 +27,6 @@ extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void DMACallback(s32, void (*)(void));
 extern void func_8010A990(void);
 void LibGpu_GPU_dummy_8010B4AC(void);
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2A28: GPU type probe through GP1 0x10.
 s32 LibGpu_version_8010AFF4(s32 mode)

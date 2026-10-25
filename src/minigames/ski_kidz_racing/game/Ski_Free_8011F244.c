@@ -22,7 +22,7 @@ void Ski_Free_8011F244(void *ptr) {
     Block *cur;
     Block *next;
 
-    blk = (Block *)((u8 *)ptr - 8);
+    blk = ptr - 8;
     cur = D_801404B8_heapHead;
     // the search is a goto loop, not while/for: a structured loop lets loop.c hoist
     // the HEAP_PANIC address out of it; needed for the byte match

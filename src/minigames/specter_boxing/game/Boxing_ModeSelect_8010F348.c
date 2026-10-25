@@ -1,18 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Box;
-
-typedef struct {
-    s16 x, y, w, h;
-} Rct;
-
-typedef struct {
-    Rct clip;
-    s16 ofs[2];
-    u8 pad[0x5C - 0xC];
-} DrawEnv;
+#include "libgpu.h"
 
 typedef struct {
     u8 pad[0x40];
@@ -48,7 +35,7 @@ extern s16 D_80135D0C_menuPadPort;
 extern u8 *D_80135C4C_strAdviceReturn[2];
 
 extern u8 D_80159FA0_boxerModelCopies[];
-extern DrawEnv D_8016A4D0_drawEnvs[];
+extern DRAWENV D_8016A4D0_drawEnvs[];
 extern u8 D_801473D0_hudOts[];
 extern s16 D_8012CFFC_carouselSpin[];
 extern Blk40 D_8016A3E8_drawEnvPrims[];
@@ -70,16 +57,16 @@ extern void ClearOTag(void *, s32);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(void *);
-extern void Boxing_GetTextRect_80104CB4(void *, Box *);
-extern void Boxing_DrawWindow_80118290(Box *);
-extern void Boxing_DrawFrame_80114F98(Box *, u8 *, s32);
-extern void Boxing_DrawArrows_80115334(Box *, u8 *, s32);
+extern void Boxing_GetTextRect_80104CB4(void *, RECT *);
+extern void Boxing_DrawWindow_80118290(RECT *);
+extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
+extern void Boxing_DrawArrows_80115334(RECT *, u8 *, s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
 extern void AddPrim(u8 *, void *);
 extern void AddPrims(u8 *, u8 *, u8 *);
-extern void SetDrawArea(u8 *, Rct *);
+extern void SetDrawArea(u8 *, RECT *);
 extern void Boxing_PlaySE_80112038(s32);
 extern int abs(int);
 
@@ -88,9 +75,9 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     SVECTOR rot;
     VECTOR sc;
     MATRIX m;
-    Rct r;
-    Box b1;
-    Box b2;
+    RECT r;
+    RECT b1;
+    RECT b2;
     s16 i;
     u8 *dst;
     u8 *base;

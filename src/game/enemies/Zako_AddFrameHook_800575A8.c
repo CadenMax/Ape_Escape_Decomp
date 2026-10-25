@@ -2,7 +2,6 @@
 #include "zako.h"
 
 extern u8 D_800E7865_zakoFrameHookCount;
-extern ZakoGen D_800E7860_zakoGen;
 extern s32 D_800B8DE0_zakoFrameHooks[2];
 
 s32 Zako_AddFrameHook_800575A8(s32 hook) {

@@ -14,27 +14,11 @@
 #include "player.h"
 #include "libgpu.h"
 #include "vehicle.h"
+#include "ottag.h"
+#include "sound.h"
+#include "camera.h"
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-typedef struct Unk88 {
-    u16 start;                          // Zako.animTable entry: first frame
-    u16 end;                            // Zako.animTable entry: last frame
-} Unk88;
-
-typedef struct {
-    u16 a, b;
-} Key;
-
-typedef struct AnimEntry {
-    u16 start;                          // Zako.animTable entry: first frame
-    u16 end;                            // Zako.animTable entry: last frame
-} AnimEntry;
-
-typedef struct Entry {
-    u16 start;                          // Zako.animTable entry: first frame
-    u16 end;                            // Zako.animTable entry: last frame
-} Entry;
 
 typedef struct {
     u8 active;
@@ -77,12 +61,7 @@ typedef struct {
 } Particle;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 uv0;
@@ -164,10 +143,10 @@ typedef struct UnkStruct8013 {
 } UnkStruct8013;
 
 typedef struct {
-    s32 unk00;                          // 0x00
+    s32 unk00;     // 0x00
     s32 unk04;                          // 0x04
     s32 unk08;                          // 0x08
-    s32 unk0C;                          // 0x0C
+    s32 unk0C;   // 0x0C
     s32 life;                           // frames left to draw, 0 = free
 } Type52FindFreeBoltEntry;
 
@@ -186,11 +165,6 @@ typedef struct Unk8013FA90B {
     s16 y;                              // muzzle y
     s16 z;                              // muzzle z
 } Unk8013FA90B;
-
-typedef struct {
-    unsigned short start;
-    unsigned short end;
-} Animation;
 
 typedef struct {
     s16 x;
@@ -241,13 +215,10 @@ typedef struct SpadCam {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } SpadCam;
 
-extern Pad D_800E53E0_pad;
 extern u16 D_800AE9D2_rand2;
 extern u16 D_800AE9D0_rand1;
-extern Game D_800EC410_game;
 extern u8 D_801426C0_effectSpawnParams[];
 extern u8 D_801426CC_type11DeathChunks[];
-extern Player D_800EC2A0_player;
 extern Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
 extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_801426D8_leafQuadVerts[];
@@ -257,14 +228,11 @@ extern s32 D_80143164_type4EAttackSide;
 extern s32 D_80143168_type4EHitCooldown;
 extern s32 D_800EC2D8_playerMoveZ;
 extern u8 D_800B1CB4_ringTemplates[];
-extern Zako D_800E6A20_zako[];
 extern u8 D_800B1D08_ringTemplate1[];
-extern ZakoGen D_800E7860_zakoGen;
 extern VECTOR D_80143170_type52Collider;
 extern Type52FindFreeBoltEntry D_801431B0_type52Bolts[];
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_801426F8_type2EChunks[];
-extern Vehicle *D_800B4E84_vehicle;
 extern PadSampleBytes D_800E5480_padStick;
 extern s32 D_800E5584_padRightTurn;
 extern s32 D_800E5588_padLeftTurn;
@@ -278,10 +246,9 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32 a, s32 b, s32 c);
+// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
 extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern int Zako_PopHitResult_8005830C(Zako *, int);
-extern void Zako_DisableCollision_80051E54(Zako *a);
-extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern s32 Effect_SpawnFrom_8006974C(s32, void *, void *, s32);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, void *);
 extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
@@ -295,9 +262,7 @@ extern s32 rsin(s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
 extern void Shadow_Draw_8001F624(void *, s16, s16, s32);
 extern int abs(int);
-extern void Zako_InitOrbit_80055F3C(Zako *, s32);
 extern void Zako_OrbitHome_80055E8C(Zako *, s32);
-extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -311,8 +276,6 @@ extern void Zako_SetTypeModel_80052058(Zako *, int);
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_SpawnType_80056BE4(s32, s32, s32);
 extern void Zako_AddFrameHook_800575A8(void *);
-extern void Sound_FreeLoopSlot_800881F8(s32);
-extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Zako_SpawnHitEffect_800573C0(s32, s32, s32, s32);
@@ -327,8 +290,6 @@ extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
 extern void Zako_SetMoveDir_80055544(Zako *, SVECTOR *, s32, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
-extern void Zako_TakeHit_80052600(Zako *);
-extern void Zako_PlayHitEffect_80052884(Zako *);
 extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
 extern void Zako_ChasePlayer_80055C20(Zako *, s32);
 extern void Zako_SetForwardVel_80056220(Zako *, s32);
@@ -336,11 +297,8 @@ extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern void Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
 extern void Effect_StartLightColumn_8006B37C(Type19StartLightColumnVec3s *v);
 extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
-extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
 extern void Vec_Length_80046638(s32, s32, s32);
 extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
-extern void Zako_TurnToPlayer_8005698C(Zako *);
-extern s32 Zako_UpdateLeap_800572EC(Zako *);
 extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s32 *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
@@ -351,10 +309,6 @@ extern void Model_BuildBoneMats_80015524(void *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
 extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(MATRIX *);
-extern void Player_LimitVelChangeXZ_800669FC(s32);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Player_SetMode_8007B3D4(s32);
-extern void Camera_ClearFollowTimers_8004B85C(void);
 extern void Boat_UpdateSplashes_8006C018(void);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 
@@ -414,7 +368,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         }
     }
 
-    if ((e->state == 1) && (((u32) e->contact >> 28) == 1)) {
+    if ((e->state == 1) && ((e->contact >> 28) == 1)) {
         sel = (e->anim == 0) ? 6 : 3;
         ZakoAI_Type37_SetAnim_8013D080(e, sel);
         e->monkeySignal = 0;
@@ -430,13 +384,13 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         } else {
             e->flags.w = flags & ~1;
 
-            if ((u32) (e->anim - 2) < 2U) {
+            if ((e->anim - 2) < 2U) {
                 ZakoAI_Type37_SetAnim_8013D080(e, 5);
             }
         }
         break;
     case 3:
-        if ((u32) (e->anim - 3) >= 2U) {
+        if ((e->anim - 3) >= 2U) {
             D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
             sel = ((s32) (((u32) (D_800AE9D2_rand2 >> 8) * 5) >> 7) < 5) ? 3 : 4;
             ZakoAI_Type37_SetAnim_8013D080(e, sel);
@@ -447,6 +401,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
     e->monkeySignal = 0;
 }
 
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void ZakoAI_Type37_Init_8013D274(Zako *obj) {
     obj->height = -0x12C;
     obj->collFlags = -0x3EFF;
@@ -462,7 +417,7 @@ void ZakoAI_Type37_Init_8013D274(Zako *obj) {
     }
 
     obj->anim = 2;
-    obj->animFrame = obj->animTable[4];
+    obj->animFrame = obj->animTable[2].start;
 }
 
 // ZAKO type 0x37 (D_800AF430_zakoHandlers[0x37]): animation-only enemy driven by hits (status 2), Spike's touch (contact kind 1), Spike leaving 0x400 of its home, and monkey signals in monkeySignal (Zako_SignalBySpawn_80052CC0).
@@ -486,15 +441,15 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
         }
         break;
     case 2:
-        if (z->animFrame >= ((Unk88 *)z->animTable)[z->anim].end) {
+        if (z->animFrame >= z->animTable[z->anim].end) {
             z->state = 1;
             animId = z->anim;
             if (animId == 5 || animId == 7 || animId == 6) {
                 z->anim = 0;
-                z->animFrame = ((Unk88 *)z->animTable)[0].start;
+                z->animFrame = z->animTable[0].start;
             } else {
                 z->anim = 2;
-                z->animFrame = ((Unk88 *)z->animTable)[2].start;
+                z->animFrame = z->animTable[2].start;
             }
         }
         break;
@@ -506,7 +461,7 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
 void ZakoAI_Type11_AddHitSphere_8013D430(Zako *z, s32 back, s16 attack, s16 collFlags) {
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xC8,
                                  (u16)z->posX - ((z->dir.vx * back) >> 12),
-                                 (s16)z->posY,
+                                 z->posY,
                                  (u16)z->posZ - ((z->dir.vz * back) >> 12),
                                  attack, collFlags);
 }
@@ -516,7 +471,7 @@ int ZakoAI_Type11_CheckGrab_8013D4C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == 6) {
         z->state = 2;
         z->anim = 1;
-        z->animFrame = z->animTable[2];
+        z->animFrame = z->animTable[1].start;
         Zako_DisableCollision_80051E54(z);
         z->turnLeft = 0;
     }
@@ -527,7 +482,7 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
     if (!((obj->flags.w >> 11) & 1)) {
         switch (obj->state) {
         case 5:
-            if (obj->animFrame == ((Key *)obj->animTable)[obj->anim].a + 2) {
+            if (obj->animFrame == obj->animTable[obj->anim].start + 2) {
                 ZakoAI_Type11_AddHitSphere_8013D430(obj, 0x32, 1, 0x203);
             }
             break;
@@ -553,7 +508,7 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
 void ZakoAI_Type11_StartDeath_8013D608(Zako *z) {
     z->state = 7;
     z->anim = 0;
-    z->animFrame = *z->animTable;
+    z->animFrame = z->animTable[0].start;
     Zako_DisableCollision_80051E54(z);
     Obj_PlaySE_80055424(z, 0x9A);
     Obj_Countdown_800558AC(z, 0xC);
@@ -568,11 +523,11 @@ s32 ZakoAI_Type11_SpawnDeathGlow_8013D660(Zako *obj, s32 chunks) {
     for (i = 4; i != 0; i--) {
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;
-        pos.vx = (s16)obj->posX + ((s32)((r >> 8) - 0x80) / 2);
-        pos.vy = (s16)obj->posY;
+        pos.vx = (s16)obj->posX + (((r >> 8) - 0x80) / 2);
+        pos.vy = obj->posY;
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;
-        pos.vz = (s16)obj->posZ + ((s32)((r >> 8) - 0x80) / 2);
+        pos.vz = (s16)obj->posZ + (((r >> 8) - 0x80) / 2);
         Effect_SpawnFrom_8006974C(0xCA, &pos, D_801426C0_effectSpawnParams, 0);
     }
 
@@ -589,16 +544,16 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
     s32 dy;
     s32 dist;
     u16 frame;
-    AnimEntry *entry;
+    AnimRange *entry;
     s16 ret;
     u32 tmp;
 
     dx = this->homeX - D_800EC2A0_player.posX;
     dy = this->homeZ - D_800EC2A0_player.posZ;
     dist = (dx * dx) + (dy * dy);
-    if (dist < (s32) (this->areaRadius * this->areaRadius)) {
+    if (dist < (this->areaRadius * this->areaRadius)) {
         frame = this->animFrame + 3;
-        entry = (AnimEntry *) (this->anim * sizeof(AnimEntry) + (u32) this->animTable);
+        entry = (AnimRange *) (this->anim * sizeof(AnimRange) + (u32) this->animTable);
         this->animFrame = frame;
 
         if (frame >= entry->end) {
@@ -616,12 +571,12 @@ void ZakoAI_Type11_ChaseNearHome_8013D790(Zako *this) {
         Zako_MoveToPoint_80055738(this, this->homeX, 0, this->homeZ, ret);
         Zako_WalkOnGround_80056364(this, 0x40);
 
-        if (this->animFrame == ((AnimEntry *)this->animTable + this->anim)->end - 1) {
+        if (this->animFrame == (this->animTable + this->anim)->end - 1) {
             tmp = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = tmp;
 
             if (((tmp >> 8) & 0xF) == 0) {
-                this->animFrame = ((AnimEntry *)this->animTable + this->anim)->start;
+                this->animFrame = (this->animTable + this->anim)->start;
             }
         }
     }
@@ -640,7 +595,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->drops = 1;
         z->flags.w &= ~0x800;
         z->anim = 0;
-        z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+        z->animFrame = z->animTable[z->anim].start;
         z->flags.w |= 8;
     }
 
@@ -649,18 +604,18 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
 
     switch (z->state) {
     case 1:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+        Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         ZakoAI_Type11_ChaseNearHome_8013D790(z);
         break;
     case 2:
-        if (z->animFrame == ((Entry *)z->animTable)[z->anim].start + 7) {
+        if (z->animFrame == z->animTable[z->anim].start + 7) {
             Obj_PlaySE_80055424(z, 0x69);
         }
 
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
+        if (z->animFrame >= z->animTable[z->anim].end) {
             z->state = 3;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;
@@ -673,19 +628,19 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 6;
             z->anim = 3;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 2);
         }
         break;
     case 4:
-        if ((z->animFrame - ((Entry *)z->animTable)[z->anim].start) % 10 == 0) {
+        if ((z->animFrame - z->animTable[z->anim].start) % 10 == 0) {
             Obj_PlaySE_80055424(z, 0x99);
         }
 
         if ((s16)ZakoAI_Type11_SticksShakenHard_8013D040() != 0) {
             z->state = 5;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
             z->flags.w |= 0x800;
         } else if ((s16)ZakoAI_Type11_SticksShaken_8013D000() == 0) {
             z->state = 3;
@@ -695,11 +650,11 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 5;
             z->anim = 2;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
         }
         break;
     case 5:
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
+        if (z->animFrame >= z->animTable[z->anim].end) {
             if ((z->flags.w >> 11) & 1) {
                 ZakoAI_Type11_StartDeath_8013D608(z);
                 z->flags.w &= ~0x800;
@@ -707,7 +662,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
                 Zako_EnableCollision_80051DEC(z);
                 z->state = 8;
                 z->anim = 0;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                z->animFrame = z->animTable[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x1E);
             }
         }
@@ -801,7 +756,7 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
         actor->height = 0xA0;
         Zako_InitOrbit_80055F3C(actor, 0x13);
         actor->anim = 0;
-        actor->animFrame = *actor->animTable;
+        actor->animFrame = actor->animTable[0].start;
         actor->flags.w |= 8;
     }
 
@@ -875,22 +830,22 @@ void ZakoAI_Type4E_SpawnLeafBurst_8013E068(SVECTOR *pos, s16 limit) {
             p->active = one;
             p->pos = *pos;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->vx = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
+            p->vx = ((D_800AE9D0_rand1 >> 8) - 0x80) / 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->vy = (s16)((D_800AE9D0_rand1 >> 10) - 0x34);
+            p->vy = (D_800AE9D0_rand1 >> 10) - 0x34;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->vz = (s16)(((s32)(D_800AE9D0_rand1 >> 8) - 0x80) / 8);
+            p->vz = ((D_800AE9D0_rand1 >> 8) - 0x80) / 8;
             p->tick = 0;
             p->limit = limit;
             p->rotX = 0;
             p->rotY = 0;
             p->rotZ = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->drx = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
+            p->drx = (D_800AE9D0_rand1 >> 8) + 0x40;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->dry = (s16)(D_800AE9D0_rand1 >> 8);
+            p->dry = D_800AE9D0_rand1 >> 8;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            p->drz = (s16)((D_800AE9D0_rand1 >> 8) + 0x40);
+            p->drz = (D_800AE9D0_rand1 >> 8) + 0x40;
             count--;
             if (count == 0) {
                 return;
@@ -906,13 +861,13 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Leaf *p;
     PolyFT4 *prim;
-    Tag *ot;
+    u32 *ot;
     s32 i;
     s32 sy;
     s32 xy;
 
-    prim = (PolyFT4 *)D_800EC410_game.prim;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     sp->base = D_800E7980_viewMatrix;
 
     for (i = 0, p = ((Leaf *)&D_80142860_type4ELeaves); i < 64; i++, p++) {
@@ -966,7 +921,7 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
         gte_ldv0(&D_801426F0_leafQuadVert3);
         gte_rtps();
         gte_stsxy(&sp->sxy[3]);
-        prim->tag.len = 9;
+        setlen(prim, 9);
         prim->c0 = 0x2D000000;
         prim->xy0 = sp->sxy[0];
         prim->xy1 = sp->sxy[1];
@@ -976,12 +931,11 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
         prim->uv1 = 0x1BC0F7;
         prim->uv2 = 0xE7E0;
         prim->uv3 = 0xE7F7;
-        prim->tag.addr = ot[sp->otz].addr;
-        ot[sp->otz].addr = (u32)prim;
+        addPrim(&ot[sp->otz], prim);
         prim++;
     }
 
-    D_800EC410_game.prim = (u8 *)prim;
+    D_800EC410_game.prim = prim;
 }
 
 void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
@@ -1028,7 +982,7 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
         if (z->life == 0) {
             z->state = 6;
             z->anim = 4;
-            z->animFrame = z->animTable[8];
+            z->animFrame = z->animTable[4].start;
             Zako_SetTypeModel_80052058(z, 0x78);
             Obj_PlaySE_80055424(z, 0xB8);
         } else {
@@ -1046,14 +1000,14 @@ s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *z) {
     case 1:
         z->state = 5;
         z->anim = 2;
-        z->animFrame = z->animTable[4];
+        z->animFrame = z->animTable[2].start;
         Obj_PlaySE_80055424(z, 0xB6);
         ret = 1;
         break;
     case 2:
         z->state = 5;
         z->anim = 3;
-        z->animFrame = z->animTable[6];
+        z->animFrame = z->animTable[3].start;
         Obj_PlaySE_80055424(z, 0xB6);
         ret = 1;
         break;
@@ -1069,17 +1023,17 @@ void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *z) {
     z->anim = 1;
     r = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = r;
-    z->animFrame = z->animTable[2];
+    z->animFrame = z->animTable[1].start;
     Obj_Countdown_800558AC(z, (r >> 0xA) + 0x1E);
 }
 
 void ZakoAI_Type4E_EndHitReaction_8013E848(Zako *z) {
-    if ((u32) (z->anim - 2) < 2U) {
+    if ((z->anim - 2) < 2U) {
         ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
     } else {
         z->state = 9;
         z->anim = 9;
-        z->animFrame = z->animTable[0x12];
+        z->animFrame = z->animTable[9].start;
         Obj_Countdown_800558AC(z, 0x3C);
     }
 
@@ -1113,7 +1067,7 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
 
     z->state = 1;
     z->anim = 4;
-    z->animFrame = z->animTable[9] - 1;
+    z->animFrame = z->animTable[4].end - 1;
     Zako_SetTypeModel_80052058(z, 0x78);
     ZakoAI_Type4E_ClearLeaves_8013DF48();
     Zako_AddFrameHook_800575A8(ZakoAI_Type4E_DrawLeaves_8013E1E0);
@@ -1154,24 +1108,24 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
 
     switch (z->state) {
     case 1:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+        Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (z->monkeySignal == 1) {
             z->state = 2;
             z->anim = 0;
-            z->animFrame = ((Entry *)z->animTable)[0].start;
+            z->animFrame = z->animTable[0].start;
             Zako_SetTypeModel_80052058(z, 0x4E);
             z->monkeySignal = 0;
         }
         break;
     case 2:
-        if (((Entry *)z->animTable)[z->anim].end - 2 < z->animFrame) {
+        if (z->animTable[z->anim].end - 2 < z->animFrame) {
             z->state = 3;
             Obj_Countdown_800558AC(z, 10);
         }
         break;
     case 3:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+        Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
@@ -1183,25 +1137,25 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 8;
             z->anim = 5;
-            z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
             D_80143164_type4EAttackSide = 0;
         }
         break;
     case 5:
         if ((z->anim == 2 || z->anim == 3) && D_80143160_type4EPartHits == 3) {
             z->animFrame += 3;
-            if (z->animFrame >= ((Entry *)z->animTable)[z->anim].start + 0x1F) {
+            if (z->animFrame >= z->animTable[z->anim].start + 0x1F) {
                 if (z->anim == 2) {
                     z->anim = 8;
-                    z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                    z->animFrame = z->animTable[z->anim].start;
                 } else {
                     z->anim = 7;
-                    z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                    z->animFrame = z->animTable[z->anim].start;
                 }
             }
         }
 
-        if (z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
+        if (z->animFrame >= z->animTable[z->anim].end) {
             ZakoAI_Type4E_EndHitReaction_8013E848(z);
         }
         break;
@@ -1213,34 +1167,34 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
 
             if (D_800EC410_game.frame & 1) {
                 z->anim = 10;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                z->animFrame = z->animTable[z->anim].start;
                 D_80143164_type4EAttackSide = 1;
             } else {
                 z->anim = 11;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                z->animFrame = z->animTable[z->anim].start;
                 D_80143164_type4EAttackSide = 0;
             }
         }
         break;
     case 7:
-        d = z->animFrame - ((Entry *)z->animTable)[z->anim].start;
+        d = z->animFrame - z->animTable[z->anim].start;
         if (d == 0x1B) {
             Obj_PlaySE_80055424(z, 0x1A);
         } else if (d == 0x10 || d == 0x11) {
             ZakoAI_Type4E_Blow_8013E560(z);
         }
 
-        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
+        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
     case 8:
         ZakoAI_Type4E_Blow_8013E560(z);
 
-        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= ((Entry *)z->animTable)[z->anim].end) {
+        if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {
             if (z->anim == 5) {
                 z->anim = 6;
-                z->animFrame = ((Entry *)z->animTable)[z->anim].start;
+                z->animFrame = z->animTable[z->anim].start;
                 D_80143164_type4EAttackSide = 1;
             } else {
                 ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
@@ -1248,7 +1202,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
         }
         break;
     case 6:
-        Zako_ClampAnimFrame_800570F4(z, ((Entry *)z->animTable)[z->anim].end);
+        Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         z->status = 1;
         break;
     }
@@ -1261,10 +1215,10 @@ void ZakoAI_Type50_Slam_8013EEB8(Zako *obj) {
     s32 i;
 
     Camera_Shake_80048A20(0);
-    pos.x = (s16)obj->posX;
-    pos.y = (s16)obj->posY;
-    pos.z = (s16)obj->posZ;
-    Effect_SpawnRings_800702E4((SVECTOR *)&pos, (void *)D_800B1CB4_ringTemplates, 1, 4, (SVECTOR *)0);
+    pos.x = obj->posX;
+    pos.y = obj->posY;
+    pos.z = obj->posZ;
+    Effect_SpawnRings_800702E4((SVECTOR *)&pos, D_800B1CB4_ringTemplates, 1, 4, 0);
 
     for (i = 0x14; i >= 0; i--) {
         pos.x = (s16)obj->posX + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) + 0xFF80);
@@ -1301,9 +1255,9 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         Zako_DisableCollision_80051E54(obj);
         ZakoAI_Type50_SpawnLeafBurst_8013F354(obj, &D_800E6A20_zako[obj->parent]);
         memset(&r, 0, 8);
-        r.vx = (u16)obj->posX;
+        r.vx = obj->posX;
         r.vy = (u16)obj->posY - 0x80;
-        r.vz = (u16)obj->posZ;
+        r.vz = obj->posZ;
         pos = r;
         Effect_Spawn_80069918(0x113, &pos);
 
@@ -1330,9 +1284,9 @@ void ZakoAI_Type50_DropLeaf_8013F1F8(Zako *z, Zako *body) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     if (((D_800AE9D0_rand1 >> 8) & 3) == 0) {
         memset(&tmp, 0, 8);
-        tmp.vx = (s16)z->posX;
-        tmp.vy = (s16)z->posY;
-        tmp.vz = (s16)z->posZ;
+        tmp.vx = z->posX;
+        tmp.vy = z->posY;
+        tmp.vz = z->posZ;
         pos = tmp;
         memset(&vel, 0, 8);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -1342,7 +1296,7 @@ void ZakoAI_Type50_DropLeaf_8013F1F8(Zako *z, Zako *body) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         vel.vz = ((D_800AE9D0_rand1 >> 8) & 0xF) - 7;
         tmp = vel;
-        ZakoAI_Type4E_SpawnLeaf_8013DF6C(&pos, &tmp, (s16)body->posY);
+        ZakoAI_Type4E_SpawnLeaf_8013DF6C(&pos, &tmp, body->posY);
     }
 }
 
@@ -1358,20 +1312,20 @@ void ZakoAI_Type50_SpawnLeafBurst_8013F354(Zako *z, Zako *body) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     tmp.vz = ((u16)z->posZ + (D_800AE9D0_rand1 >> 8)) - 0x80;
     pos = tmp;
-    ZakoAI_Type4E_SpawnLeafBurst_8013E068(&pos, (s16)body->posY);
+    ZakoAI_Type4E_SpawnLeafBurst_8013E068(&pos, body->posY);
 }
 
 void ZakoAI_Type50_Attack_8013F448(Zako *z, Zako *body, s32 from, s32 to) {
     s32 frame;
     SVECTOR pos;
 
-    frame = body->animFrame - body->animTable[body->anim * 2];
+    frame = body->animFrame - body->animTable[body->anim].start;
 
     if (D_80143164_type4EAttackSide == z->unk8F) {
         if (frame >= from && to >= frame) {
-            pos.vx = (u16)z->posX;
+            pos.vx = z->posX;
             pos.vy = (u16)z->posY - 0x12C;
-            pos.vz = (u16)z->posZ;
+            pos.vz = z->posZ;
             ((void (*)(Zako *, s16, s16, s16, s16, s32, s32))Zako_AddHitSphereNear_80058240)(z, (u16)z->radius + 0x64, pos.vx, pos.vy, pos.vz, 1, 0x203);
         }
 
@@ -1419,10 +1373,10 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
     z->unk8F = D_800E7860_zakoGen.live;
     D_800E7860_zakoGen.live = D_800E7860_zakoGen.live + 1;
     z->anim = 0;
-    z->animFrame = *z->animTable;
+    z->animFrame = z->animTable[0].start;
 
     if (z->pathLen != 0) {
-        p = (Pair *)z->path;
+        p = z->path;
         ang = Math_AngleXZ_80046360(p->x1 - p->x0, p->y1 - p->y0);
         z->heading = (ang + 0x1400) % 0x1000;
         z->dir.vx = rcos(z->heading);
@@ -1474,6 +1428,7 @@ void ZakoAI_Type50_Update_8013F71C(Zako *z) {
 
 // ---- Zako type 0x52 -------------------------------------------------------
 
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void ZakoAI_Type52_UpdateCollider_8013F844(Zako *self) {
     s32 x;
     s32 z;
@@ -1537,7 +1492,7 @@ void ZakoAI_Type52_DrawBolts_8013FA20(void) {
         p = &D_801431B0_type52Bolts[i];
         if (*(s32 *)((u8 *)p + 0x10) != 0) {
             *(s32 *)((u8 *)p + 0x10) = *(s32 *)((u8 *)p + 0x10) - 1;
-            Effect_DrawBolt_8006F2D4(p, (void *)((u8 *)p + 8), D_800EC410_game.frame);
+            Effect_DrawBolt_8006F2D4(p, ((u8 *)p + 8), D_800EC410_game.frame);
         }
     }
 }
@@ -1598,9 +1553,9 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
 void ZakoAI_Type52_SwitchAnimAtEnd_8013FD9C(Zako *actor, int animation)
 {
     if (actor->anim != animation &&
-        actor->animFrame == ((Animation *)actor->animTable)[actor->anim].end) {
+        actor->animFrame == actor->animTable[actor->anim].end) {
         actor->anim = animation;
-        actor->animFrame = ((Animation *)actor->animTable)[actor->anim].start;
+        actor->animFrame = actor->animTable[actor->anim].start;
     }
 }
 
@@ -1616,24 +1571,24 @@ void ZakoAI_Type52_StopZap_8013FE4C(Zako *self) {
     Zako_SetTypeModel_80052058(self, 0x52);
     self->state = 6;
     self->anim = 3;
-    self->animFrame = self->animTable[6];
+    self->animFrame = self->animTable[3].start;
 }
 
-void ZakoAI_Type52_ZapIfPlayerNear_8013FE94(s32 self) {
+void ZakoAI_Type52_ZapIfPlayerNear_8013FE94(Zako *self) {
     Unk8013FE94 muzzle;
 
-    ZakoAI_Type52_MuzzlePos_8013FA90((Zako *)self, (Unk8013FA90B *)&muzzle);
+    ZakoAI_Type52_MuzzlePos_8013FA90(self, (Unk8013FA90B *)&muzzle);
 
     if (Player_WithinXZ_80057114(muzzle.x, muzzle.z, 0x400) != 0) {
-        ZakoAI_Type52_Zap_8013FAF4((Zako *)self, (SVECTOR *)&muzzle);
+        ZakoAI_Type52_Zap_8013FAF4(self, (SVECTOR *)&muzzle);
 
         if (D_800EC410_game.frame & 1) {
-            Zako_SetTypeModel_80052058((Zako *)self, 0x52);
+            Zako_SetTypeModel_80052058(self, 0x52);
         } else {
-            Zako_SetTypeModel_80052058((Zako *)self, 0x8A);
+            Zako_SetTypeModel_80052058(self, 0x8A);
         }
     } else {
-        ZakoAI_Type52_StopZap_8013FE4C((Zako *)self);
+        ZakoAI_Type52_StopZap_8013FE4C(self);
     }
 }
 
@@ -1642,8 +1597,8 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
     s32 rem;
     s32 diff;
 
-    Obj_TurnToward_8005687C(self, (s16) (D_800EC2A0_player.posX - (u16)self->posX),
-                  (s16) (D_800EC2A0_player.posZ - (u16)self->posZ), 0, self->turnSpeed);
+    Obj_TurnToward_8005687C(self, (D_800EC2A0_player.posX - (u16)self->posX),
+                  (D_800EC2A0_player.posZ - (u16)self->posZ), 0, self->turnSpeed);
 
     if (self->turnLeft != 0) {
         angle = (self->heading + self->turnStep) + 0x1000;
@@ -1659,7 +1614,7 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
 
         if (self->anim != 0) {
             self->anim = 3;
-            self->animFrame = self->animTable[6];
+            self->animFrame = self->animTable[3].start;
         }
 
         self->turnSpeed = 0x16;
@@ -1676,7 +1631,7 @@ s32 ZakoAI_Type52_PastPathPoint1_80140044(Zako *self) {
     s32 ex;
     s32 ey;
 
-    pt = (Sub *)self->path;
+    pt = self->path;
     x = pt->x;
     dx = x - self->posX;
     y = pt->z;
@@ -1689,12 +1644,12 @@ s32 ZakoAI_Type52_PastPathPoint1_80140044(Zako *self) {
 void ZakoAI_Type52_Charge_801400B0(Zako *e) {
     if (Zako_StepSpeedRamp_80056DE4(e, 0x50, 0, -10) != 0 || ZakoAI_Type52_PastPathPoint1_80140044(e) != 0) {
         e->state = 3;
-        e->orbitAngle = (u16)e->heading;
+        e->orbitAngle = e->heading;
         return;
     }
 
-    e->velX = (e->dir.vx * ((s32)(s16)e->unkA8 >> 3)) >> 12;
-    e->velZ = (e->dir.vz * ((s32)(s16)e->unkA8 >> 3)) >> 12;
+    e->velX = (e->dir.vx * (e->unkA8 >> 3)) >> 12;
+    e->velZ = (e->dir.vz * (e->unkA8 >> 3)) >> 12;
     Obj_ApplyVelocity_80055510(e);
 }
 
@@ -1704,7 +1659,7 @@ void ZakoAI_Type52_ReturnToStart_80140150(Zako *self) {
     s16 dx;
     s16 dz;
 
-    target = (SVECTOR *)self->path;
+    target = self->path;
     dx = target->vx - self->posX;
     delta.vx = dx;
     delta.vy = 0;
@@ -1746,7 +1701,7 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     ZakoAI_Type52_ClearBolts_8013F904();
     self->state = 1;
     self->anim = 0;
-    self->animFrame = *self->animTable;
+    self->animFrame = self->animTable[0].start;
     ZakoAI_Type52_RegisterCollider_8013F8A4((s32)self);
 }
 
@@ -1786,7 +1741,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
             if (Player_WithinXZ_80057114(v.vx, v.vz, 0x400) != 0) {
                 obj->state = 4;
                 obj->anim = 2;
-                obj->animFrame = ((Entry *)obj->animTable)[2].start;
+                obj->animFrame = obj->animTable[2].start;
                 obj->turnSpeed = 5;
                 obj->flags.w &= ~1;
             }
@@ -1795,14 +1750,14 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     case 4:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
+        if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = 5;
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].start;
+            obj->animFrame = obj->animTable[1].start;
         }
         break;
     case 5:
-        ZakoAI_Type52_ZapIfPlayerNear_8013FE94((s32)obj);
+        ZakoAI_Type52_ZapIfPlayerNear_8013FE94(obj);
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
@@ -1812,10 +1767,10 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         }
         break;
     case 6:
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
+        if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = 3;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].start;
+            obj->animFrame = obj->animTable[0].start;
             Obj_Countdown_800558AC(obj, 0x3C);
         }
         break;
@@ -1829,10 +1784,13 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
 
 // ---- Zako type 0x3E -------------------------------------------------------
 
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void ZakoAI_Type3E_StartLoopSE_80140504(Unk80140504 *z) {
     z->loopSE = Sound_AddLoopEntry_8008850C(0x70B4, 0x1000, &z->pos);
 }
 
+// Called through a cast where the bytes need it: calls that pass no arguments; unprototyped calls (no argument
+// conversions).
 void ZakoAI_Type3E_StopLoopSE_80140538(Unk80140538 *z) {
     Sound_FreeLoopSlot_800881F8(z->loopSE);
 }
@@ -1867,7 +1825,7 @@ void ZakoAI_Type3E_SetVelY_801405F8(Zako *z, s32 vy, s32 maxSpeed) {
         vy = clamped;
     }
 
-    z->velY = (s16)(vy + ((rsin(z->orbitAngle) * 0x1E) >> 0xC));
+    z->velY = vy + ((rsin(z->orbitAngle) * 0x1E) >> 0xC);
 }
 
 void ZakoAI_Type3E_ChasePlayer_80140684(Zako *z) {
@@ -1879,12 +1837,13 @@ void ZakoAI_Type3E_ChasePlayer_80140684(Zako *z) {
 }
 
 void ZakoAI_Type3E_ReturnHome_801406D8(Zako *e) {
-    Obj_TurnToward_8005687C(e, (s16)(e->homeX - e->posX), (s16)(e->homeZ - e->posZ), 0, e->turnSpeed);
+    Obj_TurnToward_8005687C(e, (e->homeX - e->posX), (e->homeZ - e->posZ), 0, e->turnSpeed);
     Zako_SetForwardVel_80056220(e, 0x12);
     ZakoAI_Type3E_SetVelY_801405F8(e, (e->homeY - e->posY) >> 2, 0x14);
     Obj_ApplyVelocity_80055510(e);
 }
 
+// Called through a cast where the bytes need it: calls that pass no arguments.
 void ZakoAI_Type3E_Init_80140760(Zako *obj) {
     s32 n = 0x32;
 
@@ -1902,7 +1861,7 @@ void ZakoAI_Type3E_Init_80140760(Zako *obj) {
     ((void (*)(void))ZakoAI_Type3E_StartLoopSE_80140504)();
     Zako_InitOrbit_80055F3C(obj, n);
     obj->anim = 0;
-    obj->animFrame = *obj->animTable;
+    obj->animFrame = obj->animTable[0].start;
 }
 
 // ZAKO type 0x3E (level 4): flier with a loop SE that circles home and swoops at Spike when he is below it (homeY < Spike's y; y grows down).
@@ -1938,8 +1897,8 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
             return;
         }
 
-        z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x32, (s16) z->posX, (s16) z->posY,
-                                    (s16) z->posZ, z->attack, z->collFlags);
+        z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x32, z->posX, z->posY,
+                                    z->posZ, z->attack, z->collFlags);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
@@ -1967,6 +1926,7 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
 // ---- Zako type 0x2E -------------------------------------------------------
 
 // Update calls this with z alone, so the divisor arg1 is whatever a1 holds at the call
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 arg1) {
     SVECTOR pos;
     s32 dx;
@@ -1976,11 +1936,11 @@ void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 arg1) {
     dz = ((z->dir.vz * 25) >> 9) / arg1;
 
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-    pos.vx = z->posX - dx + ((s32) ((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+    pos.vx = z->posX - dx + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     pos.vy = z->posY - (D_800AE9D0_rand1 >> 8);
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-    pos.vz = z->posZ - dz + ((s32) ((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
+    pos.vz = z->posZ - dz + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
     Effect_Spawn_80069918(5, &pos);
 }
 
@@ -2006,7 +1966,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->flags.w &= ~0x40;
         Zako_WarpToPathPoint_80058658(obj, 0);
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].start;
+        obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= 8;
     }
 
@@ -2021,9 +1981,9 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
     case 2:
         Zako_FollowPath_800585F0(obj, 0x3C, 0, 1);
 
-        if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == ((Entry *)obj->animTable)[obj->anim].end) {
+        if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == obj->animTable[obj->anim].end) {
             obj->anim = 1;
-            obj->animFrame = ((Entry *)obj->animTable)[1].start;
+            obj->animFrame = obj->animTable[1].start;
         }
 
         if (obj->pathIdx == 0) {
@@ -2102,7 +2062,7 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
         p->shadowSize = 0;
         p->anim = 0;
         p->flags.w = p->flags.w & ~0x1000;
-        p->animFrame = ((AnimEntry *)p->animTable)[0].start;
+        p->animFrame = p->animTable[0].start;
         Zako_DisableCollision_80051E54(p);
         Zako_SetTypeModel_80052058(p, 0x84);
         p->scaleX = 0;
@@ -2112,7 +2072,7 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
     if (p->monkeySignal == 1) {
         p->state = 2;
         p->anim = 1;
-        p->animFrame = ((AnimEntry *)p->animTable)[1].start;
+        p->animFrame = p->animTable[1].start;
         Zako_EnableCollision_80051DEC(p);
         Zako_SetTypeModel_80052058(p, 0x84);
         Obj_PlaySE_80055424(p, 0x5C);
@@ -2125,10 +2085,10 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
     case 1:
         break;
     case 2:
-        if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
+        if (p->animFrame >= p->animTable[p->anim].end) {
             p->state = 3;
             p->anim = state;
-            p->animFrame = ((AnimEntry *)p->animTable)[2].start;
+            p->animFrame = p->animTable[2].start;
             p->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_80140E9C(p);
             ZakoAI_Type19_StartLightColumn_80140F20(p);
@@ -2140,16 +2100,16 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
         } else {
             p->state = 4;
             p->anim = state;
-            p->animFrame = ((AnimEntry *)p->animTable)[3].start;
+            p->animFrame = p->animTable[3].start;
             ZakoAI_Type19_StopLoopSE_80140EDC(p);
             Obj_PlaySE_80055424(p, 0x5E);
         }
         break;
     case 4:
-        if (p->animFrame >= ((AnimEntry *)p->animTable)[p->anim].end) {
+        if (p->animFrame >= p->animTable[p->anim].end) {
             p->state = 1;
             p->anim = 0;
-            p->animFrame = ((AnimEntry *)p->animTable)[0].start;
+            p->animFrame = p->animTable[0].start;
             Zako_SetTypeModel_80052058(p, 0x19);
             Zako_DisableCollision_80051E54(p);
         }
@@ -2168,13 +2128,13 @@ void ZakoAI_Type32_Update_801411B8(Zako *z) {
         z->unk8F = 0;
         z->anim = 0;
         z->flags.w |= 0x10000;
-        z->animFrame = *z->animTable;
+        z->animFrame = z->animTable[0].start;
         z->flags.w |= 8;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius,
-                  (((s32) (u16) z->unkA8 << 16) >> 19) + 4);
+                  (((u16) z->unkA8 << 16) >> 19) + 4);
 
     switch (z->state) {
     case 1:
@@ -2243,7 +2203,7 @@ void ZakoAI_Type02_SnoutPuff_801413F8(Zako *z) {
     fwdZ = (dirZ * 0x7D) >> 0xC;
     sideX = ((-dirZ) * 0x19) >> 0xC;
     sideZ = (dirX * 0x19) >> 0xC;
-    base = z->animTable[z->anim * 2];
+    base = z->animTable[z->anim].start;
     frame = z->animFrame;
     if ((frame != base + 0xA) && (frame != base + 0x11)) {
         return;
@@ -2260,7 +2220,7 @@ void ZakoAI_Type02_FacePlayerOrHome_80141504(Zako *z) {
         return;
     }
 
-    Obj_TurnToward_8005687C(z, (s16) ((u16) z->homeX - z->posX), (s16) ((u16) z->homeZ - z->posZ), 0, (s32) z->turnSpeed);
+    Obj_TurnToward_8005687C(z, ((u16) z->homeX - z->posX), ((u16) z->homeZ - z->posZ), 0, z->turnSpeed);
 }
 
 // ZAKO type 2 (D_800AF430_zakoHandlers[2]): hopper that faces Spike while he is within areaRadius of its home (else turns toward home) and leaps forward along its facing.
@@ -2275,8 +2235,8 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->drops = 1;
         obj->state = 1;
         obj->anim = 0;
-        obj->animFrame = ((Entry *)obj->animTable)[0].start;
-        obj->animFrame = ((Entry *)obj->animTable)[obj->anim].start + (obj->slot * 17) % (((Entry *)obj->animTable)[obj->anim].end - ((Entry *)obj->animTable)[obj->anim].start);
+        obj->animFrame = obj->animTable[0].start;
+        obj->animFrame = obj->animTable[obj->anim].start + (obj->slot * 17) % (obj->animTable[obj->anim].end - obj->animTable[obj->anim].start);
         obj->flags.w |= 8;
     }
 
@@ -2287,16 +2247,16 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         ZakoAI_Type02_SnoutPuff_801413F8(obj);
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
 
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
+        if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = 2;
             obj->anim = 2;
-            obj->animFrame = ((Entry *)obj->animTable)[2].start;
+            obj->animFrame = obj->animTable[2].start;
         }
         break;
     case 2:
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
 
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].start + 7) {
+        if (obj->animFrame >= obj->animTable[obj->anim].start + 7) {
             ZakoAI_Type02_StartLeap_801412C4(obj);
         }
         break;
@@ -2313,17 +2273,17 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
             ZakoAI_Type02_PlaySENear_801413AC(obj, 0x47);
         }
 
-        if (((Entry *)obj->animTable)[obj->anim].start + 0x1E < obj->animFrame) {
+        if (obj->animTable[obj->anim].start + 0x1E < obj->animFrame) {
             Zako_AddHitSphereNear_80058240(obj, 0x6E, obj->posX, obj->posY - 0x50, obj->posZ, 0xA01, 0x203);
         }
         break;
     case 4:
         Obj_ApplyVelocity_80055510(obj);
 
-        if (obj->animFrame >= ((Entry *)obj->animTable)[obj->anim].end) {
+        if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = 1;
             obj->anim = 0;
-            obj->animFrame = ((Entry *)obj->animTable)[0].start;
+            obj->animFrame = obj->animTable[0].start;
         }
         break;
     }

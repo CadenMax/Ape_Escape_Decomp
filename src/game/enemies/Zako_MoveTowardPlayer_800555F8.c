@@ -9,8 +9,6 @@ typedef struct Vec8 {
     s16 unk6;
 } Vec8;
 
-extern Player D_800EC2A0_player;
-
 extern void *memset(void *, s32, s32);
 extern void Zako_SetMoveDir_80055544(Zako *, Vec8 *, s32, s32);
 

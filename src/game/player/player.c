@@ -24,6 +24,7 @@
 #include "vehicle.h"
 #include "gadget.h"
 #include "collision.h"
+#include "sound.h"
 
 // An entry of a state table (PlayerAnimState) with its behaviour word readable by byte.
 typedef struct Anim {
@@ -245,12 +246,7 @@ typedef struct Vec3 {
     s32 z;
 } Vec3;
 
-extern Player D_800EC2A0_player;
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
-extern CameraCtl D_800E6990_cameraCtl;
 extern IdleAnim *D_800B4E30_idleAnim;
-extern Vehicle *D_800B4E84_vehicle;
 extern void (*D_800B4E88_tankRiddenCb)(void);
 extern void (*D_800B4E80_boatRiddenCb)(void);
 extern CdManager D_800E3950_cd;
@@ -326,16 +322,13 @@ extern void Cd_FilePos_80012C0C(CdFile *arg0, u16 arg1);
 extern s32 CdPosToInt(CdFile *arg0);
 extern void CdIntToPos(s32, u8 *);
 extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Mem_Sfree_8008C144(void *);
 extern void Player_SetIdleAnim_80032AFC(s32);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
 extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Game_NoQuitPending_8005DD14(void);
-extern void Player_SetMode_8007B3D4(s32);
 extern void func_80142808(void);
 extern void Capture_Update_8007C300(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_GroundImpact_8006BFE4(void);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
@@ -344,18 +337,15 @@ extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Player_SwimBoostWake_8006BF70(void);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void Player_StartHurtEffect_8006C348(s32);
 extern void Camera_ExitLook_80048450(void);
-extern void Camera_EndSlingshotAim_8004B530(void);
 extern s32 Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_SpawnPuff_8006B76C(void);
 extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Cd_PlayXA_80011F6C(s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
 extern s32 Anim_FramePtr_80015260(Player *, s32);
@@ -379,7 +369,6 @@ extern void Gadget_StopSounds_8007A1E0(s32);
 extern void Model_ProjectRigid_800161E0(void *, void *, s32 *);
 extern void WaterNet_ShotStart_8007C678(void);
 extern void WaterNet_ShotUpdate_8007C72C(void);
-extern void Sound_StopSE_80088144(s32, s32);
 extern void DashHoop_Update_800987C0(void);
 extern void Slingshot_UpdateGadget_8009AE40(void);
 extern void TimeNet_Draw_800990CC(void);
@@ -405,7 +394,6 @@ extern void VectorNormalS(VECTOR *, SVECTOR *);
 extern void Camera_EndRadarView_80048768(void);
 extern void Player_HitFlash_8006C320(void);
 extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
-extern void Camera_Shake_80048A20(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
@@ -415,7 +403,6 @@ extern void Model_RainbowColours_8001D4C8(s32 *, u16);
 extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 extern void Player_WarpInEffects_8006C98C(void);
 extern void Player_WarpOutEffects_8006CC88(void);
-extern s16 Sound_PlayLooped_800879B8(s32, s32);
 
 void Player_Draw_80063688(void);
 void Player_SetState_80064268(s32 newState);
@@ -427,7 +414,6 @@ s32 PlayerCond_AnimDone_80065BCC(void);
 void PlayerAct_DeathInWater_800660F4(void);
 void PlayerAct_ResetOxygen_80066640(void);
 void Player_StartSlide_80066900(SVECTOR *normal);
-s32 Player_LimitVelChangeXZ_800669FC(s32 maxDelta);
 s32 Player_LimitVelChange_80066B3C(s32 maxDelta);
 void Vec_TurnTowardXZ_80066CF0(SVECTOR *target, SVECTOR *dir, s32 step);
 s32 Player_HandleContact_80067028(void);

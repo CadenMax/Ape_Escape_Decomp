@@ -181,7 +181,7 @@ void Ski_InitRaceHud_80102018(void) {
             k = D_80141E30_racers[j].character;
             q3 = (SubA *)(j * 40 + ii * 20);
             q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
-            u = (u16)D_8013837C_charIconU[k + 1];
+            u = D_8013837C_charIconU[k + 1];
             y = (u16)D_8013837C_charIconU[k];
             u -= y;
             c = (u16)D_80141E30_racers[j].character + 0x7C58;

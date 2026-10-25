@@ -11,6 +11,7 @@
 #include "gadget.h"
 #include "roommodel.h"
 #include "player.h"
+#include "sound.h"
 
 // 8 bytes copied as one unaligned block.
 typedef struct {
@@ -132,7 +133,6 @@ extern s32 D_800A8B34_demoInputIdx;
 extern s32 D_800A8B38_demoPlaying;
 extern s16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
-extern Game D_800EC410_game;
 extern s32 D_800E39A4_cdLoadEnd;
 extern s32 D_800F4E90_hudPanelFlags[];
 extern MATRIX D_800E9D20_boneMats[];
@@ -144,10 +144,8 @@ extern s32 D_80154240_stageTriggerZoneCount;
 extern s32 D_80154000_loadBuf;
 extern Bytes4 D_800AE9F4_monColorByRoom[];
 extern Bytes8 D_800A48D0_fadeTexSrcRect;
-extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800E79C0_roomModelMats[];
 extern u8 D_800A49C0_strRtModelOver[];
-extern Player D_800EC2A0_player;
 extern KakeruParams D_800EC0D0_kakeruParams;
 extern GadgetModel D_800EC120_gadgetModels[];
 extern ModelWords16 D_800F4CF0_itemModels[];
@@ -177,7 +175,6 @@ extern void Cutscene_SetRoomData49_8009B8C4(void *);
 extern void Cutscene_SetRoomData50_8009B8D0(void *);
 extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
 extern void Sound_OpenBGM_80087460(void);
-extern void Sound_StartBGM_80087534(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Sound_StartRoomLoops_80086618(void);
 extern u8 *Room_BuildHalfMap_80043918(void);

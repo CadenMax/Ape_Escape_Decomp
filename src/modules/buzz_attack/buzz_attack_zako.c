@@ -10,18 +10,12 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct Entry {
-    u16 start;                          // animation start frame
-    u16 end;                            // animation end frame; animation end frame (not read in this file)
-} Entry;
-
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u8 D_8013DF28_type2FFlameEffect[];
 extern u8 D_8013DDE0_type2FRingEffect[];
 extern u8 D_800B1FFC_explosionDisc[];
 
-extern s32 Obj_Countdown_800558AC(Zako *, s32);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -31,7 +25,6 @@ extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
-extern void Obj_ApplyVelocity_80055510(Zako *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 
@@ -42,7 +35,7 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 // Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at levels 7 and 14; types 0x59-0x5B take the branch below.
 void ZakoAI_Type59_Update_8013D770(Zako *obj) {
     VECTOR v;
-    Entry *e;
+    AnimRange *e;
     s32 a;
     s32 s;
     s32 c;
@@ -58,11 +51,11 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         obj->flags.w |= 0x200;
         obj->anim = 0;
         obj->flags.w &= ~0x1000;
-        obj->animFrame = ((Entry *)obj->animTable)[0].start;
+        obj->animFrame = obj->animTable[0].start;
 
         if ((u8)(obj->type - 0x59) < 3) {
             obj->flags.w |= 0x80000;
-            obj->animFrame = (((Entry *)obj->animTable)[obj->anim].start + ((Entry *)obj->animTable)[obj->anim].end) >> 1;
+            obj->animFrame = (obj->animTable[obj->anim].start + obj->animTable[obj->anim].end) >> 1;
         } else {
             obj->flags.w &= ~0x80000;
         }
@@ -85,9 +78,9 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
 
     if ((obj->flags.w >> 19) & 1) {
         t = obj->animFrame - 2;
-        if (t < obj->animTable[obj->anim * 2]) {
-            s32 d = obj->animTable[obj->anim * 2] - t;
-            s32 n = obj->animTable[obj->anim * 2 + 1] + 1;
+        if (t < obj->animTable[obj->anim].start) {
+            s32 d = obj->animTable[obj->anim].start - t;
+            s32 n = obj->animTable[obj->anim].end + 1;
             t = n - d;
         }
 
@@ -95,7 +88,7 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
     }
 
     if (!((obj->flags.w >> 2) & 1)) {
-        a = ((obj->animFrame - obj->animTable[obj->anim * 2]) << 12) / (obj->animTable[obj->anim * 2 + 1] - obj->animTable[obj->anim * 2] + 1);
+        a = ((obj->animFrame - obj->animTable[obj->anim].start) << 12) / (obj->animTable[obj->anim].end - obj->animTable[obj->anim].start + 1);
         a = (a + 0x5FA) % 4096;
         s = (rcos(a) * 797) >> 12;
         c = (rsin(a) * 797) >> 12;
@@ -130,7 +123,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
         z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
         z->posY += 100;
         z->anim = 0;
-        z->animFrame = ((Entry *)z->animTable)[0].start;
+        z->animFrame = z->animTable[0].start;
         z->flags.w |= 8;
     }
 

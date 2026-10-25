@@ -13,6 +13,7 @@
 #include "game.h"
 #include "libgpu.h"
 #include "pad.h"
+#include "ottag.h"
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -116,25 +117,6 @@ typedef struct {
     s16 w, h;
 } TSprt;
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0, w, h;
-} Tile;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Mode;
-
-extern Game D_800EC410_game;
 extern u8 D_80137848_titleLoadList[];
 extern s32 D_80137830_subState;
 extern short D_80137838_fadeState;
@@ -155,7 +137,6 @@ extern s32 D_800F4670_cameraEye;
 extern s32 D_800F4678_cameraAt;
 extern s32 D_800EC3F0_cameraRot;
 extern ObjC D_801378C0[];
-extern Pad D_800E53E0_pad;
 extern s32 D_8013786C_cursor;
 extern s32 D_80137834_optionRow;
 extern s32 D_800E55A0_padActionStickMode;
@@ -172,7 +153,6 @@ extern char D_801377E4_strVibration[];
 extern char D_801377F4_strVibrationTest[];
 extern char D_80137808_strRemoteVib[];
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void Game_ResetNewGame_8005CE24(void);
 extern void SetGeomScreen(s32);
 extern void ClearImage(void *, s32, s32, s32);
@@ -184,8 +164,6 @@ extern void VSync(s32);
 extern void Effects_Init_80069560(void);
 extern void Room_ApplyFog_80032418(void);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void Sound_FadeOutBGM_800876E4(void);
 extern void PutDispEnv(void *);
@@ -219,7 +197,6 @@ extern void Model_BindRigid_80015D30(ObjB *, u32 *);
 extern void RoomModel_Bind_80015C54(ObjC *, u32 *);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_SetStereo_80087D3C(s32);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(char *, ...);
 extern void Pad_DebugSticks_8005EF58(void);
@@ -316,7 +293,7 @@ s32 Title_Main_80136000(void) {
 
         p = D_800EC410_game.prim;
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p->len = 5;
+        setlen(p, 5);
         p->tpage = 0xE1000229;
         p->code = 0x65;
         p->xy = 0xD40040;
@@ -325,7 +302,7 @@ s32 Title_Main_80136000(void) {
         p->clut = 0x3CB7;
         addPrim24m(ot, p);
         p++;
-        p->len = 5;
+        setlen(p, 5);
         p->tpage = 0xE10002A9;
         p->code = 0x65;
         p->xy = 0x180040;
@@ -443,7 +420,7 @@ void Title_DrawBackground_8013654C(void) {
     {
         s32 c;
         c = *(u8 *)&D_800EC410_game.frame;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x65;
         p->clut = 0x3F58;
         p->mode = 0xE10002AC;
@@ -611,7 +588,7 @@ s32 Title_Menu_80136D00(void) {
     m = (g->frame >> 2) % 3;
     p = g->prim;
     ot = g->ot;
-    p->len = 5;
+    setlen(p, 5);
     p->tpage = 0xE100023A;
     p->code = 0x65;
     p->y = D_8013786C_cursor * 24 + (m + 0x80);
@@ -626,7 +603,7 @@ s32 Title_Menu_80136D00(void) {
     }
 
     p++;
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x65;
     p->tpage = 0xE100022B;
     p->x = 0x90;
@@ -642,7 +619,7 @@ s32 Title_Menu_80136D00(void) {
     }
 
     p++;
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x65;
     *(u16 *)&p->u = 0xA0;
     p->tpage = 0xE100022B;
@@ -852,15 +829,15 @@ s32 Title_DrawFade_801375DC(void) {
     u8 *prim = D_800EC410_game.prim;
     s32 c = D_8013783A_fadeLevel * 255 / 30;
 
-    ((Tile *)prim)->len = 3;
-    ((Tile *)prim)->code = 0x62;
-    ((Tile *)prim)->w = 0x180;
-    ((Tile *)prim)->x0 = 0;
-    ((Tile *)prim)->y0 = 0;
-    ((Tile *)prim)->h = 0x100;
-    ((Tile *)prim)->r0 = ((Tile *)prim)->g0 = ((Tile *)prim)->b0 = c;
+    setlen(prim, 3);
+    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->w = 0x180;
+    ((TILE *)prim)->x0 = 0;
+    ((TILE *)prim)->y0 = 0;
+    ((TILE *)prim)->h = 0x100;
+    ((TILE *)prim)->r0 = ((TILE *)prim)->g0 = ((TILE *)prim)->b0 = c;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
@@ -869,15 +846,15 @@ s32 Title_DrawFade_801375DC(void) {
     prim += 0x10;
 
     if (D_80137838_fadeState == 0 || D_80137838_fadeState == 3) {
-        ((Mode *)prim)->len = 1;
-        ((Mode *)prim)->code = 0xE1000220;
+        setlen(prim, 1);
+        ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
     } else {
-        ((Mode *)prim)->len = 1;
-        ((Mode *)prim)->code = 0xE1000240;
+        setlen(prim, 1);
+        ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
     }
 
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);

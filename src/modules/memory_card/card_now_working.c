@@ -9,31 +9,26 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "sound.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
 extern Unk8 D_8013C7E0_clearRect;
 extern u8 D_8013C7E8_nowWorking[];         // "Now working.\n"
 extern u8 D_8013C7F8_pushStart[];          // "Push START key.\n"
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Sound_PlaySE_800878D0(s32);
 
 // No static reference (no jal or address word for 0x8013C600 in bns.00E000 or main). Clears the screen to dark
 // blue and prints "Now working." / "Push START key." with the debug text until Start (pad bit 0x800) is held, then

@@ -42,7 +42,6 @@ typedef struct {
 
 extern char D_800A5CB0_strTimCount[];
 extern char D_800A5CC0_strTimPmode[];
-extern Game D_800EC410_game;
 extern VramMoveList D_800B99B0_vramMoveList;
 
 u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size);

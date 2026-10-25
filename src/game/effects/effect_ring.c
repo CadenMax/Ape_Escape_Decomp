@@ -109,7 +109,6 @@ typedef struct RingEffect {
     RingCollisionShape *shape;          // 0x50 the type-0x10 collision shape (Collision_AllocShape_80072280)
 } RingEffect;
 
-extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800B1CB0_ringNext;
 extern RingEffect D_800BAFC0_rings[16];
@@ -727,7 +726,6 @@ extern u16 D_800AE9D2_rand2;
 extern u8 D_800B213D_debrisNext;
 extern DebrisPiece D_800B2140_debrisPieces[];
 extern Debris D_800BB9E0_debris[12];
-extern RoomModel *D_800B4E24_roomModels;
 extern MATRIX D_800E7DC0_projVerts;
 
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);

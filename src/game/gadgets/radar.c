@@ -65,10 +65,7 @@ typedef struct TriggerZone {
     u8 pad24[4];
 } TriggerZone;
 
-extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
-extern Pad D_800E53E0_pad;
-extern Player D_800EC2A0_player;
 extern Monkey D_800E55C0_monkeys[];
 extern s16 D_800EC388_playerCookies;
 extern u16 D_800EC2FE_playerState;
@@ -92,7 +89,6 @@ extern void Model_EmitPrims_800180D8(void *, void *, void *);
 extern void Sound_StopSE_80088144(s32, s16);
 extern s16 Sound_PlayLooped_800879B8(s32, s32);
 extern void Sound_SetSEPitch_80087D00(s32, s16, s32);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_Sqrt_800465A4(s32);
 extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);

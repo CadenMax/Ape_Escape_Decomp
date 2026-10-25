@@ -13,6 +13,8 @@
 #include "hud.h"
 #include "gte_extra.h"
 #include "game.h"
+#include "sound.h"
+#include "player.h"
 
 // DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style)
 #define gte_SetDQ40( ) __asm__ volatile (  \
@@ -90,7 +92,6 @@ extern MessageEntryFields D_800BBDF4_messageEntries[];
 extern u8 D_800E3994_cdResult[];
 extern MessageObjModel D_800BBD14_messageModel;
 extern MessageObjModel D_800BBD84_messageModel2;
-extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
 
@@ -100,9 +101,6 @@ extern void Model_Bind_80015AE0(void *, void *);
 extern void exit(s32) __attribute__((noreturn));
 extern s16 rsin(s32);
 extern s16 rcos(s32);
-extern void Game_Transition_8005D130(s32 a0, s32 a1, s32 a2);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Player_SetMode_8007B3D4(s32 arg0);
 extern void Cd_FilePos_80012C0C(CdFileLoc *arg0, u16 arg1);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern u8 *Mem_Smalloc_8008C17C();

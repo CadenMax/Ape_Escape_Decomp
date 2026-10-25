@@ -1,19 +1,13 @@
 #include "ctx.h"
-
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect16;
+#include "libgpu.h"
 
 extern s16 D_80135E34_menuCursor;
 extern u32 D_80135D04_options;
-extern void Boxing_GetTextRect_80104CB4(s32, Rect16 *);
+extern void Boxing_GetTextRect_80104CB4(s32, RECT *);
 extern void Boxing_PrintText_80104BA4(s16 *);
 
-void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, Rect16 *r) {
-    Rect16 rc;
+void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r) {
+    RECT rc;
     s16 i;
     s16 n;
     s16 *p;

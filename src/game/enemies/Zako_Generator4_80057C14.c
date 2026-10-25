@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern ZakoGen D_800E7860_zakoGen;
-extern Zako D_800E6A20_zako[];
 extern unsigned short D_800AE9D2_rand2;
 extern int Zako_SpawnType_80056BE4(int type, int *position, short actor);
 

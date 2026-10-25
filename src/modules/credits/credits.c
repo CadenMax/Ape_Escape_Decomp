@@ -10,6 +10,11 @@
 // -G0 -mhard-float with maspsx.
 #include "ctx.h"
 #include "game.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
+#include "pad.h"
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -28,11 +33,6 @@ typedef struct Unk8 {
 typedef struct {
     u32 addr:24;
     u32 len:8;
-} P_TAG;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
     u32 mode;
     u32 code;
     u32 xy;
@@ -41,15 +41,8 @@ typedef struct {
 } TextPrim;
 
 typedef struct {
-    P_TAG ot[4126];
+    OtTag ot[4126];
 } GfxBuf;
-
-typedef struct ImgRect {
-    s16 x;                              // RECT.x (LoadImage)
-    s16 y;                              // RECT.y (LoadImage)
-    s16 w;                              // RECT.w (LoadImage)
-    s16 h;                              // RECT.h (LoadImage)
-} ImgRect;
 
 typedef struct {
     u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
@@ -95,12 +88,6 @@ typedef struct {
     u32 xy;
     u32 wh;
 } TilePrim;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u32 mode;
-} ModePrim;
 
 typedef struct {
     u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
@@ -169,24 +156,10 @@ typedef struct {
 } P_TAG_DRAWMESH;
 
 typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} MESH_POLY_G4;
-
-typedef struct {
     u32 xy;
     u32 rgb;
 } MESH_POINT;
 
-extern Game D_800EC410_game;
 extern Unk8 D_80137830_clearRect;
 extern u8 D_80137840_loadListEnd1[];
 extern u8 D_80137860_loadListEnd2[];
@@ -201,25 +174,18 @@ extern u16 D_8013798C_pictureCluts[];
 extern Particle D_801380E8_particles[];
 extern u16 D_801380B0_particleCluts[];
 extern Cell *D_80138568_mesh;
-extern MESH_POLY_G4 *D_800EC414_gamePrim;
+extern POLY_G4 *D_800EC414_gamePrim;
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void VSync(s32);
-extern void Sound_StopSEResetVolume_80086248(void);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Sound_StopAndUnload_800870A8(s32);
-extern void LoadImage(ImgRect *arg0, void *arg1);
+extern void LoadImage(RECT *arg0, void *arg1);
 extern void Sound_FadeOutBGM_800876E4(void);
 extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 rcos(s32);
@@ -308,7 +274,7 @@ s32 Credits_Main_80136000(void) {
 u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
     s32 y;
     TextPrim *p;
-    P_TAG *ot;
+    OtTag *ot;
     u32 semi;
     s32 fade;
     s32 v;
@@ -335,7 +301,7 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
     len = 5;
     {
         GfxBuf *b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        ot = (P_TAG *)((fade << 2) + (u32)b->ot);
+        ot = (OtTag *)((fade << 2) + (u32)b->ot);
     }
 
     p = D_800EC410_game.prim;
@@ -373,11 +339,10 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
             c2 = (v << 16) | (v << 8) | v | 0x64000000;
             p->code = semi | c2;
             p->xy = (y << 16) | (x & 0xFFFF);
-            p->len = len;
+            setlen(p, len);
             p->wh = 0x100010;
             p->uv = ((c >> 4) << 12) | ((c & 0xF) << 4) | (D_80137980_lineCluts[flags] << 16);
-            p->addr = ot->addr;
-            ot->addr = (u32)p;
+            addPrim(ot, p);
             p++;
             x += D_80137880_glyphWidths[c];
         }
@@ -390,7 +355,7 @@ done:
 }
 
 void Credits_LoadPicture_80136494(s32 index, s32 slot) {
-    ImgRect rect;
+    RECT rect;
     u32 *p;
 
     p = (u32 *)0x80155000;
@@ -405,12 +370,12 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
     }
 
     p += 2;
-    rect = *(ImgRect *)((u8 *)p + 4);
+    rect = *(RECT *)((u8 *)p + 4);
     rect.x = 0x1C0;
     rect.y = slot + 0xFE;
     LoadImage(&rect, (u8 *)p + 0xC);
     p += p[0] >> 2;
-    rect = *(ImgRect *)((u8 *)p + 4);
+    rect = *(RECT *)((u8 *)p + 4);
     rect.x = (slot << 7) + 0x1C0;
     rect.y = 0;
     LoadImage(&rect, (u8 *)p + 0xC);
@@ -419,7 +384,7 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
 void Credits_Init_80136590(void) {
     Struct8 rect;
 
-    ((Struct801380C0 *)&D_801380C0_creditsState)->phase = 2;
+    (&D_801380C0_creditsState)->phase = 2;
     ((Struct801380C0 *)&D_801380C0_creditsState)->unk4 = 0;
     ((Struct801380C0 *)&D_801380C0_creditsState)->pictureTimer = 0x3C;
     ((Struct801380C0 *)&D_801380C0_creditsState)->unkC = 0;
@@ -436,29 +401,27 @@ void Credits_Init_80136590(void) {
 
 void Credits_DrawSonyCaption_80136624(s32 y) {
     CaptionPrim *p;
-    P_TAG *ot;
+    u32 *ot;
 
     p = D_800EC410_game.prim;
-    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
-    p->len = 5;
+    setlen(p, 5);
     p->mode = 0xE1000207;
     p->code = 0x65000000;
     p->xy = (y << 16) | 0x20;
     p->wh = 0x180100;
     p->uv = 0x3E9CC800;
-    p->addr = ot[2].addr;
-    ot[2].addr = (u32)p;
+    addPrim(&ot[2], p);
     p++;
 
-    p->len = 5;
+    setlen(p, 5);
     p->mode = 0xE1000208;
     p->code = 0x65000000;
     p->xy = (y << 16) | 0x120;
     p->wh = 0x180040;
     p->uv = 0x3E9CC800;
-    p->addr = ot[2].addr;
-    ot[2].addr = (u32)p;
+    addPrim(&ot[2], p);
     p++;
 
     D_800EC410_game.prim = p;
@@ -472,7 +435,7 @@ s32 Credits_Update_80136730(void) {
     u8 *start;
     s32 n;
     SprPrim *p;
-    P_TAG *ot;
+    u32 *ot;
     s32 t4;
     s32 t6;
     s32 c;
@@ -531,7 +494,7 @@ s32 Credits_Update_80136730(void) {
             }
 
             for (; n > 0; n--) {
-                Credits_DrawLine_8013626C(start, x + (((RAND() >> 8) * 5) >> 8) - 2, (s16)(y + (((RAND() >> 8) * 5) >> 8) - 2), kind | 8);
+                Credits_DrawLine_8013626C(start, x + (((RAND() >> 8) * 5) >> 8) - 2, (y + (((RAND() >> 8) * 5) >> 8) - 2), kind | 8);
             }
         }
 
@@ -561,30 +524,28 @@ s32 Credits_Update_80136730(void) {
     }
 
     p = D_800EC410_game.prim;
-    ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     t6 = D_801380C0_creditsState.pictureSlot;
     t4 = D_801380C0_creditsState.pictureFade;
     if (t4 != 0 && D_801380C0_creditsState.nextPicture == 7) {
         c = t4 << 2;
-        p->len = 5;
+        setlen(p, 5);
         p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
         p->code = (c << 16) | (c << 8) | c | 0x66000000;
         p->xy = 0x7000B0;
         p->wh = 0x8000C0;
         p->uv = D_8013798C_pictureCluts[t6] << 16;
-        p->addr = ot[2].addr;
-        ot[2].addr = (u32)p;
+        addPrim(&ot[2], p);
         p++;
     } else if (t4 == 0) {
         if ((u32)(D_801380C0_creditsState.nextPicture - 1) < 6) {
-            p->len = 5;
+            setlen(p, 5);
             p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
             p->code = 0x65000000;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
             p->uv = D_8013798C_pictureCluts[t6] << 16;
-            p->addr = ot[2].addr;
-            ot[2].addr = (u32)p;
+            addPrim(&ot[2], p);
             p++;
         }
     } else {
@@ -597,7 +558,7 @@ s32 Credits_Update_80136730(void) {
         while (m > 0) {
             s32 k = t6 << 1;
             t6 ^= 1;
-            p->len = 5;
+            setlen(p, 5);
             p->mode = (*(u16 *)((u8 *)D_80137988_pictureTpages + k) & 0x9FF) | 0xE1000200;
             p->code = (a2 << 16) | (a2 << 8) | a2 | 0x66000000;
             a2 ^= 0x7F;
@@ -605,17 +566,15 @@ s32 Credits_Update_80136730(void) {
             p->wh = 0x8000C0;
             m--;
             p->uv = *(u16 *)((u8 *)D_8013798C_pictureCluts + k) << 16;
-            p->addr = ot[2].addr;
-            ot[2].addr = (u32)p;
+            addPrim(&ot[2], p);
             p++;
         }
 
-        ((TilePrim *)p)->len = 3;
+        setlen(p, 3);
         ((TilePrim *)p)->xy = 0x7000B0;
         ((TilePrim *)p)->wh = 0x8000C0;
         ((TilePrim *)p)->code = 0x61000000;
-        ((TilePrim *)p)->addr = ot[2].addr;
-        ot[2].addr = (u32)p;
+        addPrim(&ot[2], p);
         p = (SprPrim *)((TilePrim *)p + 1);
     }
 
@@ -636,7 +595,7 @@ s32 Credits_Update_80136730(void) {
 
         if (D_801380C0_creditsState.fadeOut != 0) {
             TilePrim *q;
-            P_TAG *o;
+            u32 *o;
             s32 v;
 
             if (D_801380C0_creditsState.fadeOut >= 2) {
@@ -645,19 +604,17 @@ s32 Credits_Update_80136730(void) {
 
             q = D_800EC410_game.prim;
             v = 0xFF - D_801380C0_creditsState.fadeOut * 4;
-            o = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-            q->len = 3;
+            o = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            setlen(q, 3);
             q->code = (v << 16) | (v << 8) | v | 0x62000000;
             q->xy = 0;
             q->wh = 0x1000180;
-            q->addr = o[1].addr;
-            o[1].addr = (u32)q;
+            addPrim(&o[1], q);
             q++;
-            ((ModePrim *)q)->len = 1;
-            ((ModePrim *)q)->mode = 0xE1000240;
-            ((ModePrim *)q)->addr = o[1].addr;
-            o[1].addr = (u32)q;
-            q = (TilePrim *)((ModePrim *)q + 1);
+            setlen(q, 1);
+            ((DR_TPAGE *)q)->code[0] = 0xE1000240;
+            addPrim(&o[1], q);
+            q = (TilePrim *)((DR_TPAGE *)q + 1);
             D_800EC410_game.prim = q;
         }
 
@@ -725,7 +682,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         if (p->active != 0) {
             w = p->size;
             h = (u32)((p->size * 285) << 8) / 92160;
-            prim->len = 9;
+            setlen(prim, 9);
             prim->rgbc = (p->bright << 16) | (p->bright << 8) | p->bright | 0x2E000000;
             prim->xy0 = (p->y << 16) | (p->x & 0xFFFF);
             prim->xy1 = (p->y << 16) | ((p->x + w) & 0xFFFF);
@@ -735,8 +692,7 @@ void Credits_UpdateParticles_80136E7C(void) {
             prim->uvt1 = 0x3B003F;
             prim->uv2 = 0x3F00;
             prim->uv3 = 0x3F3F;
-            prim->addr = b->ot[0xFF0].addr;
-            b->ot[0xFF0].addr = (u32)prim;
+            addPrim(&b->ot[0xFF0], prim);
             prim++;
         }
 
@@ -756,7 +712,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         cy = 0x80;
         h = (u32)((t * 285) << 8) / 92160;
         j = D_800EC410_game.bufIdx;
-        prim->len = 9;
+        setlen(prim, 9);
         prim->rgbc = 0x2F000000;
         prim->uvc0 = 0x7E2D80C0;
         prim->uvt1 = 0x7B80FF;
@@ -768,8 +724,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         prim->xy2 = ((h + cy) << 16) | ((cx - (s16)t) & 0xFFFF);
         prim->xy3 = ((h + cy) << 16) | (((s16)t + cx) & 0xFFFF);
         b2 = (GfxBuf *)D_800EC410_game.db[j].ot;
-        prim->addr = b2->ot[0xFF0].addr;
-        b2->ot[0xFF0].addr = (u32)prim;
+        addPrim(&b2->ot[0xFF0], prim);
         D_800EC410_game.prim = prim + 1;
     }
 }
@@ -782,7 +737,7 @@ void Credits_InitMesh_80137374(void) {
     s32 ang;
     s32 r;
 
-    (*(Foo **)&D_80138568_mesh) = (Foo *)Mem_Smalloc_8008C17C(0x600);
+    (* &D_80138568_mesh) = Mem_Smalloc_8008C17C(0x600);
     p = (*(Foo **)&D_80138568_mesh);
     base = 0;
     i = 0;
@@ -872,7 +827,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
 }
 
 void Credits_DrawMesh_801376EC(void) {
-    MESH_POLY_G4 *poly;
+    POLY_G4 *poly;
     MESH_POINT *src;
     MESH_POINT *next;
     u32 *ot;
@@ -895,7 +850,7 @@ void Credits_DrawMesh_801376EC(void) {
             *(u32 *)&poly->r1 = next->rgb;
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
-            poly->len = 8;
+            setlen(poly, 8);
             poly->code = 0x38;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;

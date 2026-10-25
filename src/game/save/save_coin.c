@@ -12,7 +12,6 @@ typedef struct CoinEntry {
     u8 unk1;                            // set 1 when a room is added, 0 by Save_ClearCoins; no reader found
 } CoinEntry;
 
-extern Game D_800EC410_game;
 extern CoinEntry *Save_GetCoinTable_800963C8(void);
 
 void Save_ClearCoins_80084990(void) {

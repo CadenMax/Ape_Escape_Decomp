@@ -16,6 +16,9 @@
 #include "card.h"
 #include "pad.h"
 #include "tag24.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
 
 typedef struct Unk8 {
     u8 b[8];
@@ -43,33 +46,6 @@ typedef struct UnkStruct8013E1A8 {
     s32 unk124;
     s32 monkeysCaught;                  // total monkeys caught (D_8013F614_counts[0] = Save_TotalMonkeysCaught_80096390(0)), sent to the PocketStation
 } UnkStruct8013E1A8;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 code;
-    s16 x;
-    s16 y;
-    u8 u;
-    u8 v;
-    u16 clut;
-    s16 w;
-    s16 h;
-} PocketDrawButtonIconsSprt;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Tpage;
 
 typedef struct {
     s16 row;                            // transfer row the sprite belongs to (0 monkeys, 1 items); lit when it equals D_8013F2B8_transferRow in state 0x1D
@@ -136,22 +112,10 @@ typedef struct AnimTarget {
     s16 v;                              // texture v of the pocket icon record (D_8013F2CC_pocketIcons)
 } AnimTarget;
 
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y, w, h;
-} Tile;
-
-typedef struct {
-    u8 tag[3], len;
-    u32 code;
-} Mode;
-
 extern s16 D_8013AF7E_state;
 extern s32 D_8013F2B0_pocketScreen;
 extern s16 D_8013F2B4_notPocketStation;
 extern s32 D_8013F2B8_transferRow;
-extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern short D_8013F614_counts[];
 extern Unk8 D_8013EF10_pocketClearRect;
@@ -168,41 +132,34 @@ extern s32 D_8013F2C0_downloadConfirmed;
 extern s16 D_8013AF82_yesNoCursor;
 extern s16 D_8013F2BC_pocketFormatDelay;
 extern s16 D_800E3944_cardOp;
-extern CardState D_800E3940_card;
 extern s32 D_800E5548_padRepeat;
-extern Pad D_800E53E0_pad;
 extern u8 *D_800EC414_gamePrim;
 extern Ent D_8013F2CC_pocketIcons[];
 extern Item D_8013F484_countItems[];
 extern Glyph D_8013F5C4_countGlyphs[];
 extern AnimEntry D_8013F58C_iconAnims[];
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(int);
 extern s32 CardMenu_PocketRunMenu_8013F660(void);
 extern short Save_TotalMonkeysCaught_80096390(int);
 extern void CardMenu_ThreadStart_80141A40(void *);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
 extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern void CardMenu_DrawBackground_80139A80(void);
 extern void DrawSync(s32);
-extern void VSync(s32);
+extern s32 VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void CardMenu_ThreadRun_80141B30(void);
 extern void CardMenu_ThreadStop_80141AE4(void);
-extern void Card_Request_80010000(s32, s32);
 extern void Save_PackHeader_80095E24(void);
 extern void CardMenu_DrawChecking_8013FF2C(s32);
 extern void CardMenu_DrawDialogBox_80136554(s32, s32, s32, s32);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
-extern void Sound_PlaySE_800878D0(s32);
 s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void);
 extern void CardMenu_SetState_8013784C(s32, s16);
 extern void MemCardSync(s32, s32 *, s32 *);
@@ -214,7 +171,7 @@ extern void func_801440B4(s32);
 extern void CardMenu_PocketDrawButtonLabels_8013FED0(void);
 extern void CardMenu_DrawWindow_80136160(s32, s32, s32, s32);
 
-static inline void addp(Tag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
+static inline void addp(OtTag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
 static inline void addpPocketDrawCounts(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -235,18 +192,22 @@ s32 CardMenu_PocketOnPollCard_8013DA20(void);
 s32 CardMenu_PocketOnDownloadNoCard_8013DA9C(void);
 s32 CardMenu_PocketOnTransferNoCard_8013DB68(void);
 s32 CardMenu_PocketOnDownloading_8013DC10(void);
+// Called through a cast where the bytes need it: calls that pass no arguments.
 s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0);
 s32 CardMenu_PocketOnLoading_8013DE10(void);
 s32 CardMenu_PocketOnLoadDone_8013DED4(void);
+// Called through a cast where the bytes need it: calls that pass no arguments.
 s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0);
 s32 CardMenu_PocketCheckType_8013E0B8(void);
 s32 CardMenu_PocketAppRunning_8013E134(void);
 s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset);
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 CardMenu_PocketHideTransfer_8013E24C(void);
 s32 CardMenu_PocketDrawTransferScreen_8013E2B0(void);
 s32 CardMenu_PocketTransferInput_8013E32C(void);
 s32 CardMenu_PocketDrawIcons_8013E458(void);
 s32 CardMenu_PocketDrawCounts_8013E628(void);
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 CardMenu_PocketAnimateIcons_8013EB4C(void);
 s32 CardMenu_PocketDrawButtonIcons_8013EC08(void);
 
@@ -427,7 +388,7 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 arg1) {
 
     switch (state) {
     case 21:
-        D_8013F2C8_downloadStartTime = ((s32 (*)(s32))VSync)(-1);
+        D_8013F2C8_downloadStartTime = VSync(-1);
         break;
     case 32:
         q = D_800E1A50_cardFilePocketCounts;
@@ -552,7 +513,7 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 arg1) {
 
 s32 CardMenu_PocketStartCheck_8013D1BC(void) {
     D_8013AF7E_state = 0x13;
-    ((s32 (*)())Card_Request_80010000)(8, 0);
+    (Card_Request_80010000)(8, 0);
     D_800E3940_card.pktData = (void *)0x80158000;
     D_800E3940_card.status = 1;
     D_800E3940_card.retries = 0;
@@ -1292,43 +1253,43 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
 
     for (i = 0; i < 20; i++) {
         if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
-            ((PocketDrawButtonIconsSprt *)p)->len = 4;
-            ((PocketDrawButtonIconsSprt *)p)->code = 0x65;
+            setlen(p, 4);
+            ((SPRT *)p)->code = 0x65;
         } else {
-            ((PocketDrawButtonIconsSprt *)p)->len = 4;
-            ((PocketDrawButtonIconsSprt *)p)->code = 0x64;
-            ((PocketDrawButtonIconsSprt *)p)->r = 0x30;
-            ((PocketDrawButtonIconsSprt *)p)->g = 0x30;
-            ((PocketDrawButtonIconsSprt *)p)->b = 0x30;
+            setlen(p, 4);
+            ((SPRT *)p)->code = 0x64;
+            ((SPRT *)p)->r0 = 0x30;
+            ((SPRT *)p)->g0 = 0x30;
+            ((SPRT *)p)->b0 = 0x30;
         }
 
-        ((PocketDrawButtonIconsSprt *)p)->clut = (D_8013F2CC_pocketIcons[i].clutY << 6) | ((D_8013F2CC_pocketIcons[i].clutX >> 4) & 0x3F);
-        ((PocketDrawButtonIconsSprt *)p)->x = D_8013F2CC_pocketIcons[i].x;
-        ((PocketDrawButtonIconsSprt *)p)->y = D_8013F2CC_pocketIcons[i].y + 0x10;
-        ((PocketDrawButtonIconsSprt *)p)->w = D_8013F2CC_pocketIcons[i].w;
+        ((SPRT *)p)->clut = (D_8013F2CC_pocketIcons[i].clutY << 6) | ((D_8013F2CC_pocketIcons[i].clutX >> 4) & 0x3F);
+        ((SPRT *)p)->x0 = D_8013F2CC_pocketIcons[i].x;
+        ((SPRT *)p)->y0 = D_8013F2CC_pocketIcons[i].y + 0x10;
+        ((SPRT *)p)->w = D_8013F2CC_pocketIcons[i].w;
         t = D_8013F2CC_pocketIcons[i].h;
-        ((PocketDrawButtonIconsSprt *)p)->h = t;
-        ((PocketDrawButtonIconsSprt *)p)->u = D_8013F2CC_pocketIcons[i].u;
-        ((PocketDrawButtonIconsSprt *)p)->v = D_8013F2CC_pocketIcons[i].v;
+        ((SPRT *)p)->h = t;
+        ((SPRT *)p)->u0 = D_8013F2CC_pocketIcons[i].u;
+        ((SPRT *)p)->v0 = D_8013F2CC_pocketIcons[i].v;
         {
-            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
         }
 
-        p += sizeof(PocketDrawButtonIconsSprt);
-        ((Tpage *)p)->len = 1;
+        p += sizeof(SPRT);
+        setlen(p, 1);
         t = D_8013F2CC_pocketIcons[i].tpageY & 0x100;
-        ((Tpage *)p)->code = (t >> 4) | ((D_8013F2CC_pocketIcons[i].tpageX & 0x3FF) >> 6) | ((D_8013F2CC_pocketIcons[i].tpageY & 0x200) << 2) | 0xE1000200;
+        ((DR_TPAGE *)p)->code[0] = (t >> 4) | ((D_8013F2CC_pocketIcons[i].tpageX & 0x3FF) >> 6) | ((D_8013F2CC_pocketIcons[i].tpageY & 0x200) << 2) | 0xE1000200;
         {
-            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24(ot, (u32)p << 8);
             setaddr24(p, t);
         }
 
-        p += sizeof(Tpage);
+        p += sizeof(DR_TPAGE);
     }
 
     D_800EC414_gamePrim = p;
@@ -1342,7 +1303,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
     s32 i, j, n, x;
     s16 v;
 
-    p = (PocketDrawCountsSprt *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
 
     for (i = 0; i < 12; i++) {
         if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
@@ -1438,7 +1399,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
     ((u32 *)p)[1] = 0xE1000209;
     addpPocketDrawCounts(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0], p);
     p = (PocketDrawCountsSprt *)((u8 *)p + 8);
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
     return 0;
 }
 
@@ -1464,36 +1425,36 @@ s32 CardMenu_PocketAnimateIcons_8013EB4C(void) {
 }
 
 s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
-    PocketDrawButtonIconsSprt *t;
+    SPRT *t;
 
-    t = (PocketDrawButtonIconsSprt *)D_800EC410_game.prim;
-    t->len = 4;
+    t = D_800EC410_game.prim;
+    setlen(t, 4);
     t->code = 0x65;
     t->clut = 0x7C5D;
-    t->x = 0x64;
-    t->y = 0xE8;
+    t->x0 = 0x64;
+    t->y0 = 0xE8;
     t->w = 0x13;
     t->h = 0x11;
-    t->u = 0;
-    t->v = 0x98;
+    t->u0 = 0;
+    t->v0 = 0x98;
     addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
-    t->len = 4;
+    setlen(t, 4);
     t->code = 0x65;
     t->clut = 0x7C1D;
-    t->x = 0xDC;
-    t->y = 0xE8;
+    t->x0 = 0xDC;
+    t->y0 = 0xE8;
     t->w = 0x13;
     t->h = 0x11;
-    t->u = 0;
-    t->v = 0x80;
+    t->u0 = 0;
+    t->v0 = 0x80;
     addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
-    ((Mode *)t)->len = 1;
-    ((Mode *)t)->code = 0xE1000217;
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE1000217;
     addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (PocketDrawButtonIconsSprt *)((u8 *)t + 8);
-    D_800EC410_game.prim = (u8 *)t;
+    t = (SPRT *)((u8 *)t + 8);
+    D_800EC410_game.prim = t;
     return 0;
 }
 
@@ -1502,44 +1463,44 @@ s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
 // the state is 21, and the lit ones switch texture row (v 0 / 0x20) every 20 VSyncs; the others are drawn dimmed
 // (code 0x64, colour 0x30). Each sprite is followed by a draw-mode packet (tpage 0x209).
 s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void) {
-    PocketDrawButtonIconsSprt *t;
+    SPRT *t;
     s32 now;
     s32 i;
     s32 v;
 
-    t = (PocketDrawButtonIconsSprt *)D_800EC410_game.prim;
-    now = ((s32 (*)(s32))VSync)(-1);
+    t = D_800EC410_game.prim;
+    now = VSync(-1);
 
     for (i = 0; i < 10; i++) {
         v = 0;
 
         if (now - D_8013F2C8_downloadStartTime > (i + 1) * 150 && D_8013AF7E_state == 21) {
-            t->len = 4;
+            setlen(t, 4);
             t->code = 0x65;
             v = (now % 40 > 20) ? 0x20 : 0;
         } else {
-            t->len = 4;
+            setlen(t, 4);
             t->code = 0x64;
-            t->r = 0x30;
-            t->g = 0x30;
-            t->b = 0x30;
+            t->r0 = 0x30;
+            t->g0 = 0x30;
+            t->b0 = 0x30;
         }
 
         t->clut = 0x3E27;
-        t->y = 0xD0;
-        t->x = i * 30 + 0x2A;
+        t->y0 = 0xD0;
+        t->x0 = i * 30 + 0x2A;
         t->w = 0x20;
         t->h = 0x20;
-        t->u = 0x78;
-        t->v = v;
+        t->u0 = 0x78;
+        t->v0 = v;
         addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t++;
-        ((Mode *)t)->len = 1;
-        ((Mode *)t)->code = 0xE1000209;
+        setlen(t, 1);
+        ((DR_TPAGE *)t)->code[0] = 0xE1000209;
         addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-        t = (PocketDrawButtonIconsSprt *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + 8);
     }
 
-    D_800EC410_game.prim = (u8 *)t;
+    D_800EC410_game.prim = t;
     return 0;
 }

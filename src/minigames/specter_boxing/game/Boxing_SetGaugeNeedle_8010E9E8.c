@@ -1,25 +1,9 @@
 #include "ctx.h"
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad2;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad3;
-} PolyFT4;
+#include "libgpu.h"
 
 extern s16 D_8012E354_sinTable[];
 
-void Boxing_SetGaugeNeedle_8010E9E8(PolyFT4 *poly, s16 value) {
+void Boxing_SetGaugeNeedle_8010E9E8(POLY_FT4 *poly, s16 value) {
     s16 idx;
     s32 tmp0;
     s32 tmp1;

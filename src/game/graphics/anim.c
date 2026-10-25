@@ -377,9 +377,9 @@ typedef struct {
 
 // An animated object as Model_BuildBoneMats_80015524 and Model_PoseBones_800157A0 read it.
 typedef struct {
-    ModelHdr *model;                    // model header (bone count at +4)
+    ModelHdr *model;                // model header (bone count at +4)
     u8 pad4[8];
-    Bone *bones;                        // bone records (12 bytes: vertex count/start, x, y, z, parent)
+    Bone *bones;                    // bone records (12 bytes: vertex count/start, x, y, z, parent)
     u8 pad10[4];
     MATRIX *boneMats;                   // MATRIX * per bone (D_800E9D20_boneMats)
     PoseKeys *animData;                 // animation frames
@@ -396,10 +396,10 @@ typedef struct {
 
 // The model words of an object as Model_Bind_80015AE0 and its variants fill them in from a model header.
 typedef struct {
-    ModelHdr *model;                    // model header (bone count at +4)
+    ModelHdr *model;                // model header (bone count at +4)
     void *colours;                      // header + 0xC: CVECTOR colours lit by Model_Draw
     void *prims;                        // polygon list walked by Model_EmitPrims
-    void *bones;                        // bone records (12 bytes: vertex count/start, x, y, z, parent)
+    void *bones;                    // bone records (12 bytes: vertex count/start, x, y, z, parent)
     u8 *verts;                          // vertex array (8 bytes per vertex; 16 for Model_BindWide)
     void *boneMats;                     // MATRIX * per bone (D_800E9D20_boneMats)
 } BoundModel;
@@ -441,7 +441,6 @@ typedef struct {
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E9D20_boneMats;
-extern Game D_800EC410_game;
 extern MATRIX D_800EC0B0_lightColor;
 extern MATRIX D_800E79A0_lightColorSaved;
 

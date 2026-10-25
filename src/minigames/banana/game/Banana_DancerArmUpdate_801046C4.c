@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 state;                           // 0 idle, 1 linear move, 2 turn (ArmStart Ent.state; 3 is also dispatched to ArmRotate but nothing sets it)
@@ -25,30 +26,13 @@ typedef struct {
 } Blink;
 
 typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} Ft4;
-
-typedef struct {
     s16 x;
     s16 y;
 } Pos;
 
 typedef struct {
-    Ft4 a[6];
-    Ft4 b[6];
+    POLY_FT4 a[6];
+    POLY_FT4 b[6];
     u8 pad1E0[0x1F8 - 0x1E0];
     Pos pos[6];
     Swing swing[2];

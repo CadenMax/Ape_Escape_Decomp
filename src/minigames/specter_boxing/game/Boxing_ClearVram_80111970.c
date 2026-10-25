@@ -1,18 +1,12 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} MyRect;
+#include "libgpu.h"
 
 extern void VSync(s32);
 extern void SetDispMask(s32);
-extern void ClearImage(MyRect *, s32, s32, s32);
+extern void ClearImage(RECT *, s32, s32, s32);
 
 void Boxing_ClearVram_80111970(void) {
-    MyRect rect;
+    RECT rect;
 
     VSync(0);
     SetDispMask(0);

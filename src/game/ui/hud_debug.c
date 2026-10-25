@@ -8,7 +8,6 @@
 
 // A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer): libgpu.h's TILE.
 
-extern Game D_800EC410_game;
 extern TILE *D_800EC414_gamePrim;
 
 // EmptyStub_8005E030 - verified byte-identical

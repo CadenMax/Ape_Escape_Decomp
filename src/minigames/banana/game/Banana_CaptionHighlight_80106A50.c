@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 typedef struct {
     u8 pad0[0x624];
@@ -19,11 +16,11 @@ typedef struct {
     u8 timer;                           // frames to the next list step (0x30 reload)
 } Obj;
 
-extern void LoadImage_80108B18(Rect *, void *);
+extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
 
 void Banana_CaptionHighlight_80106A50(Obj *self, u16 color) {
-    Rect r;
+    RECT r;
     s32 n;
     s32 i, j;
     u8 *p;

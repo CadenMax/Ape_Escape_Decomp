@@ -2,8 +2,6 @@
 #include "player.h"
 #include "zako.h"
 
-extern Player D_800EC2A0_player;
-
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 rsin(s16 arg0);
 extern s32 rcos(s16 arg0);

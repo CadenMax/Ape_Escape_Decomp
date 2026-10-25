@@ -71,7 +71,7 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
         frac = 0;
     }
 
-    nb = (s16)nbu;
+    nb = nbu;
     cur = &((Anim *)cur)->k[frame * nb];
     nxt = &cur[nb];
     for (i = -1; i < 13; cur++, nxt++, i++) {

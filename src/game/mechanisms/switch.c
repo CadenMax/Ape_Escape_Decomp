@@ -15,6 +15,7 @@
 #include "player.h"
 #include "monkey.h"
 #include "rccar.h"
+#include "sound.h"
 
 // A Mechanism (include/roomobj.h) as the touch turner reads it.
 typedef struct TouchTurnerMech {
@@ -44,9 +45,6 @@ typedef struct CaughtTriggerMech {
     s16 count;                          // 0x16 Mechanism.unk16: the caught count
 } CaughtTriggerMech;
 
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
-extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[8];
 
@@ -57,7 +55,6 @@ s32 CaughtTrigger_Update_80090E74(CaughtTriggerMech *trig);
 s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3);
 extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void Sound_PlaySE_800878D0(s32);
 extern void func_801414A0(Mechanism *);
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);

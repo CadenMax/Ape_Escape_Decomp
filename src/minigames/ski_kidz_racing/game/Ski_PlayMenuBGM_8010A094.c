@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "sprt.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
+#include "libgpu.h"
 
 extern s16 D_80140376_bgmIndex;
 extern void Ski_StopAllSE_8011F424(void);
@@ -16,7 +10,7 @@ extern s32 Ski_PlayBGM_8011E9FC(s32);
 extern void SetSprt(Sprt *);
 extern void SetSemiTrans(Sprt *, s32);
 extern void SetShadeTex(Sprt *, s32);
-extern void MoveImage(Rect *, s32, s32);
+extern void MoveImage(RECT *, s32, s32);
 extern void DrawSync(s32);
 
 void Ski_PlayMenuBGM_8010A094(void) {
@@ -45,7 +39,7 @@ void func_8010A0D4(Sprt *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) 
 }
 
 s16 func_8010A190(s16 x, s16 y, u8 *str) {
-    Rect r;
+    RECT r;
     s16 count;
     s32 d;
 

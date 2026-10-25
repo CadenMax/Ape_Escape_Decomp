@@ -13,10 +13,8 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
+#include "libgpu.h"
+#include "cd.h"
 
 // Sony's DECENV (sample cd/MOVIE/TUTO0.C)
 typedef struct {
@@ -24,9 +22,9 @@ typedef struct {
     s32 vlcid;
     u16 *imgbuf[2];
     s32 imgid;
-    RECT16 rect[2];
+    RECT rect[2];
     s32 rectid;
-    RECT16 slice;
+    RECT slice;
     s32 isdone;
 } DECENV;
 
@@ -54,26 +52,7 @@ typedef struct {
     u32 loc;
 } StHEADER;
 
-typedef struct {
-    RECT16 clip;
-    s16 ofs[2];
-    RECT16 tw;
-    u16 tpage;
-    u8 dtd, dfe, isbg, r0, g0, b0;
-    u32 dr_env[16];
-} DRAWENV;
-
-typedef struct {
-    RECT16 disp;
-    RECT16 screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0, pad1;
-} DISPENV;
-
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
-extern RECT16 D_80138EA0_clearRect;
+extern RECT D_80138EA0_clearRect;
 extern char D_80138EA8_fileName[];         // "\\STR\\SAMPLE.IKI;1"
 extern char D_80138EBC_notFound[];         // "file not found\n"
 extern char D_80138ECC_timeOut[];          // "time out in strNext()"
@@ -95,23 +74,19 @@ extern s32 D_80138FC8_Rewind_Switch;
 extern s32 D_800B4D5C_StCdIntrFlag;
 
 extern void ResetGraph(s32);
-extern void ClearImage(RECT16 *, s32, s32, s32);
+extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern s32 VSync(s32);
 extern void InitGeom(void);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern s32 CdSearchFile(CdlFILE *, char *);
 extern s32 printf(const char *, ...);
 extern void DecDCTvlcBuild_80136820(u32 *);
 extern s32 CdControlB(s32, u8 *, u8 *);
 extern s32 CdControl(s32, u8 *, u8 *);
 extern s32 CdRead2(s32);
-extern void Pad_Update_80013254(s32);
 extern void DecDCTin_80136158(u32 *, s32);
 extern void DecDCTout_801361D4(u32 *, s32);
 extern void DecDCTReset_80136000(s32);
@@ -125,7 +100,7 @@ extern void StSetStream(s32, s32, s32, void *, void *);
 extern void StCdInterrupt(void);
 extern s32 StGetNext(u32 **, u32 **);
 extern void StFreeRing(u32 *);
-extern void LoadImage(RECT16 *, u32 *);
+extern void LoadImage(RECT *, u32 *);
 extern void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out);
 
 s32 anim_801386FC(void);
@@ -143,7 +118,7 @@ void strKickCD_80138E30(CdlLOC *loc);
 // (anim) and then restores the game's display and starts loading D_80138F20_loadList, sets gameMode 3 and runs the
 // CD manager until the load is done. This function replaces the sample's main().
 s32 FmvPlayer_Main_801385B0(void) {
-    RECT16 rect;
+    RECT rect;
     DrawBuffer *p;
     s32 i;
 
@@ -223,9 +198,11 @@ s32 anim_801386FC(void) {
         while (strNextVlc_80138BCC(&D_80138F90_dec) == -1) {
             frame_no = StGetBackloc(&save_loc);
             printf(D_80138EE4_timeOutFrame, frame_no);
+
             if (frame_no > 0xECE || frame_no <= 0) {
                 save_loc = file.pos;
             }
+
             strKickCD_80138E30(&save_loc);
         }
 
@@ -249,7 +226,9 @@ s32 anim_801386FC(void) {
 
     DecDCToutCallback_80136290(0);
     StUnSetRing();
+
     while (CdControlB(0xB, 0, 0) == 0);
+
     while (CdControlB(9, 0, 0) == 0);
     return 0;
 }
@@ -284,7 +263,7 @@ void strInit_80138A34(CdlLOC *loc, void (*callback)()) {
 
 // The sample's strCallback() (its RGB24 branch: StCdInterrupt when D_800B4D5C_StCdIntrFlag is set).
 void strCallback_80138AA0(void) {
-    RECT16 snap_rect;
+    RECT snap_rect;
     s32 id;
 
     if (D_800B4D5C_StCdIntrFlag) {
@@ -346,7 +325,7 @@ u32 *strNext_80138C50(DECENV *dec) {
     }
 
     if (D_80138F80_StrWidth != sector->width || D_80138F84_StrHeight != sector->height) {
-        RECT16 rect;
+        RECT rect;
 
         rect.x = 0;
         rect.y = 0;
@@ -388,6 +367,7 @@ void strKickCD_80138E30(CdlLOC *loc) {
 
 loop:
     while (CdControl(2, (u8 *)loc, 0) == 0);
+
     while (CdControl(0xE, &param, 0) == 0);
     VSync(3);
 

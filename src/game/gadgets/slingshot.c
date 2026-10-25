@@ -33,8 +33,6 @@ typedef struct {
     u32 term;
 } LineG3;
 
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
 extern u16 D_800EC2FE_playerState;
 extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800E69D6_camSlingshotAim;
@@ -44,7 +42,6 @@ extern GadgetModel D_800EC240_propellerFlyModel; // gadgetModels[18], drawn inst
 extern MATRIX D_800E9F00_gadgetBoneMat;
 extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800F49D0_gadgetPoseMat[];
-extern Player D_800EC2A0_player;
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F5204_slingPouchSet;
 extern SVECTOR D_800F51E4;

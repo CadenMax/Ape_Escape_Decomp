@@ -1,23 +1,14 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgpu.h"
 
 typedef struct {
     s16 x, y;
 } DVec;
 
 typedef struct {
-    s16 x, y, w, h;
-} Box;
-
-typedef struct {
     u32 a, b, c;
 } Spr;
-
-typedef struct {
-    s16 clip[4];
-    s16 ofs[2];
-    u8 pad[0x5C - 0xC];
-} DrawEnv;
 
 typedef struct {
     u8 pad[0x40];
@@ -46,7 +37,7 @@ extern SVECTOR D_80135D40_camRot;
 extern s32 D_80135D8C_padPressed;
 
 extern u8 D_80159FA0_boxerModelCopies[];
-extern DrawEnv D_8016A4D0_drawEnvs[];
+extern DRAWENV D_8016A4D0_drawEnvs[];
 extern Boxer D_80146380_boxers[];
 extern u8 D_801473D0_hudOts[];
 extern s8 *D_8012D0E8_adviceDemoScripts[];
@@ -70,7 +61,7 @@ extern void ClearOTag(void *, s32);
 extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(u8 *);
-extern void Boxing_DrawArrows_80115334(Box *, u8 *, s32);
+extern void Boxing_DrawArrows_80115334(RECT *, u8 *, s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void Boxing_UpdateBoxer_80108468(Boxer *);
 extern void Boxing_DrawBoxer_80101620(Boxer *, s32, MATRIX *, u8 *, s32, s32);
@@ -83,7 +74,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];
     u8 *bufs[4];
     DVec ofs;
-    Box box;
+    RECT box;
     SVECTOR rot;
     MATRIX m;
     s16 i;

@@ -88,4 +88,6 @@ typedef struct Vehicle {
     VehicleExtra extra;    // 0x90
 } Vehicle;
 
+extern Vehicle *D_800B4E84_vehicle;
+
 #endif

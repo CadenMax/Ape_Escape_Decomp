@@ -11,6 +11,8 @@
 #include "camera.h"
 #include "gadget.h"
 #include "collision.h"
+#include "sound.h"
+#include "pad.h"
 
 typedef struct {
     u32 addr:24;
@@ -88,10 +90,7 @@ typedef struct GameHiView {
     s16 cameraEyeZ;                     // 0x264 Game.cameraEye.vz
 } GameHiView;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern PlayerShot D_800BF3C0_playerShots[];
-extern CameraCtl D_800E6990_cameraCtl;
 extern GameHiView D_800F4410_gameHi;
 extern s32 D_800B2A20_guidedShotAngles[];
 extern SlingLockOn D_800F5150_slingLockOns[];
@@ -107,10 +106,7 @@ extern void Projectile_Set_80084C18(ShotProjectile *, void *, SVECTOR *, s32);
 extern void Projectile_SetHitEffect_80084D48(ShotProjectile *, s32, s32, s32);
 extern void Projectile_SetTrail_80084C44(ShotProjectile *, s32);
 extern void VectorNormalSS(void *, SVECTOR *);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
@@ -119,7 +115,6 @@ extern void ApplyMatrixSV(MATRIX *, void *, SVECTOR *);
 extern void func_8014263C(s16 *, SVECTOR *);
 extern void func_8014022C(s16 *, SVECTOR *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, CollisionShape *, Player *);
 extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);

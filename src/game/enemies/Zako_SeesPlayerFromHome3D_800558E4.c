@@ -20,7 +20,6 @@ typedef struct Struct800558E4 {
     s16 searchRadius;
 } Struct800558E4;
 
-extern Player D_800EC2A0_player;
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Struct800558E4 *, s32, s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 

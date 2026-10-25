@@ -1,18 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
-
-typedef struct {
-    RECT16 clip;
-    s16 ofs[2];
-    RECT16 tw;
-    u16 tpage;
-    u8 dtd, dfe, isbg;
-    u8 r0, g0, b0;
-    u8 pad[0x5C - 0x1C];
-} DrawEnv;
+#include "libgpu.h"
 
 typedef struct {
     u8 pad0[0x84];
@@ -20,10 +7,10 @@ typedef struct {
     u8 pad85;
     u8 r, g, b;
     u8 pad89[3];
-    DrawEnv env[2];
+    DRAWENV env[2];
 } Obj;
 
-extern void ClearImage_801089F0(RECT16 *, s32, s32, s32);
+extern void ClearImage_801089F0(RECT *, s32, s32, s32);
 extern void DrawSync_8010886C(s32);
 
 void Banana_DispSetBgColor_801012B0(Obj *o, s32 r, s32 g, s32 b) {

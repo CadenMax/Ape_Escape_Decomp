@@ -9,28 +9,14 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "ottag.h"
+#include "libgpu.h"
+#include "sound.h"
+#include "cd.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, pad1;
-    s16 x1, y1;
-    u8 r2, g2, b2, pad2;
-    s16 x2, y2;
-    u8 r3, g3, b3, pad3;
-    s16 x3, y3;
-} PolyG4;
 
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
@@ -38,12 +24,10 @@ typedef struct {
     u16 val; // HED file id written into D_80136FB4_sightLoadList (kind 2) for main's Load_StartList_80011194
 } Rec;
 
-extern Game D_800EC410_game;
 extern Unk8 D_80136A80_clearRect;
 extern s32 D_80136B40_sightSet;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
-extern Pad D_800E53E0_pad;
 extern u8 D_80136AA0_strMainMenu[];
 extern u8 D_80136AB8_strFmtS[];
 extern s32 D_80136FC4_menuItems[];
@@ -64,10 +48,7 @@ extern s32 D_80136FE4_sightSeV;
 extern char D_80136B18_strSightTest[];
 extern char D_80136B28_strBgmMute[];
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
@@ -77,15 +58,11 @@ extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
 extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
-extern s32 Sound_PlaySE_800878D0(s32);
 extern void Load_StartList_80011194(u16 *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0(char *, ...);
 extern void Sound_StopAllSE_800A350C(s32);
 extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void Sound_SetVolume_800863BC(s32, s32);
 
 s32 SoundTest_Update_801361BC(void);
@@ -177,32 +154,31 @@ s32 SoundTest_MainMenu_80136244(void) {
     DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name);
     DebugText_SetPosThunk_8008CD40(0x104, 0x96);
     DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name2);
-    ((PolyG4 *)D_800EC410_game.prim)->len = 8;
-    ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
-    ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
-    ((PolyG4 *)D_800EC410_game.prim)->x0 = 0x90;
-    ((PolyG4 *)D_800EC410_game.prim)->y0 = D_80136B50_menuRow * 20 + 0x66;
-    ((PolyG4 *)D_800EC410_game.prim)->x1 = 0x108;
-    ((PolyG4 *)D_800EC410_game.prim)->y1 = D_80136B50_menuRow * 20 + 0x66;
-    ((PolyG4 *)D_800EC410_game.prim)->x2 = 0x90;
-    ((PolyG4 *)D_800EC410_game.prim)->y2 = D_80136B50_menuRow * 20 + 0x6D;
-    ((PolyG4 *)D_800EC410_game.prim)->x3 = 0x108;
-    ((PolyG4 *)D_800EC410_game.prim)->y3 = D_80136B50_menuRow * 20 + 0x6D;
-    ((PolyG4 *)D_800EC410_game.prim)->r0 = 0xF5;
-    ((PolyG4 *)D_800EC410_game.prim)->g0 = 0xDC;
-    ((PolyG4 *)D_800EC410_game.prim)->b0 = 0xC8;
-    ((PolyG4 *)D_800EC410_game.prim)->r1 = 0xE6;
-    ((PolyG4 *)D_800EC410_game.prim)->g1 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b1 = 0x28;
-    ((PolyG4 *)D_800EC410_game.prim)->r2 = 0xC4;
-    ((PolyG4 *)D_800EC410_game.prim)->g2 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b2 = 0x3C;
-    ((PolyG4 *)D_800EC410_game.prim)->r3 = 0x5F;
-    ((PolyG4 *)D_800EC410_game.prim)->g3 = 0xA;
-    ((PolyG4 *)D_800EC410_game.prim)->b3 = 8;
-    ((PolyG4 *)D_800EC410_game.prim)->addr = ((Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot)->addr;
-    ((Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot)->addr = (u32)D_800EC410_game.prim;
-    D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x24);
+    setlen(D_800EC410_game.prim, 8);
+    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
+    ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x90;
+    ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_80136B50_menuRow * 20 + 0x66;
+    ((POLY_G4 *)D_800EC410_game.prim)->x1 = 0x108;
+    ((POLY_G4 *)D_800EC410_game.prim)->y1 = D_80136B50_menuRow * 20 + 0x66;
+    ((POLY_G4 *)D_800EC410_game.prim)->x2 = 0x90;
+    ((POLY_G4 *)D_800EC410_game.prim)->y2 = D_80136B50_menuRow * 20 + 0x6D;
+    ((POLY_G4 *)D_800EC410_game.prim)->x3 = 0x108;
+    ((POLY_G4 *)D_800EC410_game.prim)->y3 = D_80136B50_menuRow * 20 + 0x6D;
+    ((POLY_G4 *)D_800EC410_game.prim)->r0 = 0xF5;
+    ((POLY_G4 *)D_800EC410_game.prim)->g0 = 0xDC;
+    ((POLY_G4 *)D_800EC410_game.prim)->b0 = 0xC8;
+    ((POLY_G4 *)D_800EC410_game.prim)->r1 = 0xE6;
+    ((POLY_G4 *)D_800EC410_game.prim)->g1 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b1 = 0x28;
+    ((POLY_G4 *)D_800EC410_game.prim)->r2 = 0xC4;
+    ((POLY_G4 *)D_800EC410_game.prim)->g2 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b2 = 0x3C;
+    ((POLY_G4 *)D_800EC410_game.prim)->r3 = 0x5F;
+    ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
+    ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
+    addPrim(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
+    D_800EC410_game.prim = D_800EC410_game.prim + 0x24;
     pad = &D_800E53E0_pad;
     b0 = pad->held & pad->changed;
     if (b0 & 0x800) {

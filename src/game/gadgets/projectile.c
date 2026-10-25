@@ -4,6 +4,7 @@
 // Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300; build/tu-map/main.tsv).
 #include "ctx.h"
 #include "collision.h"
+#include "sound.h"
 
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
@@ -54,13 +55,11 @@ extern u8 D_800B1C58_stripTextures[];
 
 extern void PlayerShots_Clear_80085300(void);
 extern void PlayerShots_Update_800857CC(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Sound_PlaySEAt_80087AF8(s32, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void memset(void *, s32, s32);
 extern void VectorNormalSS(void *, void *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 

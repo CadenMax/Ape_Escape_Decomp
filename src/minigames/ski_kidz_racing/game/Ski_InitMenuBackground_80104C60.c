@@ -1,84 +1,48 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
-typedef struct {
-    Rect disp;
-    Rect screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0;
-    u8 pad1;
-} DispEnv;
-
-typedef struct {
-    u8 b[0x5C];
-} DrawEnv;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 w, h;
-} Tile;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u32 b[3];
-} DrMode;
-
-typedef struct {
-    Sprt s[24];
+    SPRT s[24];
 } SprtSet;
 
 typedef struct {
     s16 r0, g0, b0, r1, g1, b1;
 } ColPair;
 
-extern DispEnv D_80179C58_dispEnvs[2];
-extern DrawEnv D_80179C80_drawEnvs[2];
-extern Tile D_8016F268_menuBgPanelTiles[2];
-extern Tile D_80141E10_menuBgEdgeTiles[2];
+extern DISPENV D_80179C58_dispEnvs[2];
+extern DRAWENV D_80179C80_drawEnvs[2];
+extern TILE D_8016F268_menuBgPanelTiles[2];
+extern TILE D_80141E10_menuBgEdgeTiles[2];
 extern SprtSet D_8015EE68_menuBgSprites[2];
-extern DrMode D_8016F240_menuBgDrawModes[2];
+extern DR_MODE D_8016F240_menuBgDrawModes[2];
 extern s32 D_801383C4_menuBgColors[];
 extern u16 D_8014040C_options;
 extern u16 D_801403F8_raceFlags;
 
-extern void SetDefDispEnv(DispEnv *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
-extern void SetTile(Tile *);
+extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
+extern void SetTile(TILE *);
 extern void SetSemiTrans(void *, s32);
-extern void SetSprt(Sprt *);
+extern void SetSprt(SPRT *);
 extern void SetShadeTex(void *, s32);
 extern u16 GetTPage(s32, s32, s32, s32);
-extern void SetDrawMode(DrMode *, s32, s32, s32, s32);
-extern void MoveImage(Rect *, s32, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
+extern void MoveImage(RECT *, s32, s32);
 extern void DrawSync(s32);
-extern void LoadImage(Rect *, u16 *);
+extern void LoadImage(RECT *, u16 *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 void Ski_InitMenuBackground_80104C60(s16 theme) {
-    Rect r;
+    RECT r;
     u16 clut[16];
-    Rect r2;
+    RECT r2;
     s16 i;
     s16 x;
     s16 y;
     s16 j;
-    Sprt *s;
-    Tile *t;
-    Tile *t2;
+    SPRT *s;
+    TILE *t;
+    TILE *t2;
     ColPair *c;
     s32 dr;
     s32 dg;

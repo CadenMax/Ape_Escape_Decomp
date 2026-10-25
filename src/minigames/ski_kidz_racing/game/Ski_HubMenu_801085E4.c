@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
+#include "libgpu.h"
 extern int abs(int);
 
 typedef struct {
@@ -10,13 +11,6 @@ typedef struct {
     s16 clut;
     s16 w, h;
 } Spr;
-
-typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    s16 w, h;
-} Tile;
 
 typedef struct {
     s32 unk0;
@@ -44,13 +38,13 @@ typedef struct {
 
 typedef struct {
     Spr a[2];
-    Tile b[2];
+    TILE b[2];
     Mode c[2];
     Spr d[2][7];
     Spr e[2][7];
     Mode f[2];
     Spr g[2][3];
-    Tile h[2][3];
+    TILE h[2][3];
     Mode m[2][3];
     Spr n[2][2];
     s16 ya[4];
@@ -98,7 +92,7 @@ extern void Ski_Free_8011F244(s32);
 extern void SetSprt(Spr *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(Spr *, s32);
-extern void SetTile(Tile *);
+extern void SetTile(TILE *);
 extern void SetDrawMode(Mode *, s32, s32, s32, s32);
 extern void Ski_InitMenuBackground_80104C60(s32);
 extern void SetDispMask(s32);
@@ -178,13 +172,13 @@ static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 
 // Returns D_801385C4_hubMenuActions[ofs + cur]: 1P rows 0,1,2,3,4,5,-1 and Match Race rows 0,1,6,5,-1 (ofs 7); the replay row (index 4) is skipped while D_801404DE_hasReplay is 0.
 s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     Spr sa[2];
-    Tile tb[2];
+    TILE tb[2];
     Mode mc[2];
     Spr sd[2][7];
     Spr se[2][7];
     Mode mf[2];
     Spr sg[2][3];
-    Tile th[2][3];
+    TILE th[2][3];
     Mode mm[2][3];
     Spr sn[2][2];
     s16 ya[4];
@@ -214,7 +208,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     s32 *p;
     Spr *s;
     Spr *s2;
-    Tile *tl;
+    TILE *tl;
     Pic *e;
     u16 u0;
     s16 x;
@@ -252,13 +246,13 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         setspr(&sa[i], 0xCE, 0x10, 0x68, 0x30, 0, 0xD0, 0x7918);
         SetTile(&tb[i]);
         SetSemiTrans(&tb[i], 1);
-        tb[i].x = 0xD4;
-        tb[i].y = 0x16;
+        tb[i].x0 = 0xD4;
+        tb[i].y0 = 0x16;
         tb[i].w = 0x68;
         tb[i].h = 0x30;
-        (&tb[i])->g = 0x40;
-        (&tb[i])->r = 0;
-        (&tb[i])->b = 0x20;
+        (&tb[i])->g0 = 0x40;
+        (&tb[i])->r0 = 0;
+        (&tb[i])->b0 = 0x20;
         SetDrawMode(&mc[i], 0, 0, 0x8A, 0);
 
         for (j = 0; j < count; j++) {
@@ -274,9 +268,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             setspr(&sg[i][j], 0, 0, 0, 0, 0, 0, 0x78DD);
             SetTile(&th[i][j]);
             SetSemiTrans(&th[i][j], 0);
-            (&th[i][j])->r = 0;
-            (&th[i][j])->g = 0;
-            (&th[i][j])->b = 0x20;
+            (&th[i][j])->r0 = 0;
+            (&th[i][j])->g0 = 0;
+            (&th[i][j])->b0 = 0x20;
         }
 
         if (!(D_801403F8_raceFlags & 0x400)) {
@@ -394,8 +388,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s = &sg[D_801403D0_bufIdx][0];
         tl = &th[D_801403D0_bufIdx][0];
         s->x = 0x18;
-        tl->x = 0x18;
-        tl->y = yb[0];
+        tl->x0 = 0x18;
+        tl->y0 = yb[0];
         s->y = yb[0] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
@@ -412,8 +406,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s = &sg[D_801403D0_bufIdx][1];
         tl = &th[D_801403D0_bufIdx][1];
         s->x = 0x18;
-        tl->x = 0x18;
-        tl->y = yb[1];
+        tl->x0 = 0x18;
+        tl->y0 = yb[1];
         s->y = yb[1] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
@@ -430,8 +424,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s = &sg[D_801403D0_bufIdx][2];
         tl = &th[D_801403D0_bufIdx][2];
         s->x = 0x18;
-        tl->x = 0x18;
-        tl->y = yb[2];
+        tl->x0 = 0x18;
+        tl->y0 = yb[2];
         s->y = yb[2] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;

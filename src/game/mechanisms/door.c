@@ -56,11 +56,9 @@ typedef struct {
     s16 loopSE;                         // looped SE 0x7F handle, -1 = none
 } CountRiseMech;
 
-extern Game D_800EC410_game;
 extern VECTOR D_800EC2C4_playerPosX;
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[];
-extern RoomModel *D_800B4E24_roomModels;
 
 s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj);
 s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent);

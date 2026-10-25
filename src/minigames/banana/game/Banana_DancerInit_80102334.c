@@ -1,28 +1,12 @@
 #include "ctx.h"
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PolyFT4;
+#include "libgpu.h"
 
 typedef struct {
     s16 x, y;
 } Pos;
 
 typedef struct {
-    PolyFT4 prims[2][6];
+    POLY_FT4 prims[2][6];
     Pos pos[6];
     Pos off[6];
 } Obj;
@@ -50,12 +34,12 @@ extern void Banana_DancerUpdatePrims_80102798(Obj *, s32);
     (p)->u3 = (u) + (w);     \
     (p)->v3 = (v) + (h)
 
-static inline void setuv(PolyFT4 *q, s32 u, s32 v, s32 w, s32 h) {
+static inline void setuv(POLY_FT4 *q, s32 u, s32 v, s32 w, s32 h) {
     SETUV(q, u, v, w, h);
 }
 
 static inline void setup_uv(Obj *o, s32 i) {
-    PolyFT4 *b;
+    POLY_FT4 *b;
 
     b = o->prims[i];
     b[3].clut = 0x7C70;
@@ -84,7 +68,7 @@ static inline void setup_uv(Obj *o, s32 i) {
 void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
     s32 i;
     s32 j;
-    PolyFT4 *p;
+    POLY_FT4 *p;
 
     if (!D_80118CC9_partsLoaded) {
         D_80118CC9_partsLoaded = 1;
@@ -117,7 +101,7 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
         for (j = 0; j < 6; j++) {
             o->off[j].x = 0;
             o->off[j].y = 0;
-            p = (PolyFT4 *)(j * 0x28 + (i * 0xF0 + (s32)o));
+            p = (POLY_FT4 *)(j * 0x28 + (i * 0xF0 + (s32)o));
             ((u8 *)p)[3] = 9;
             p->code = 0x2C;
             SetSemiTrans(p, 0);

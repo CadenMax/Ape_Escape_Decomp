@@ -53,11 +53,9 @@ typedef struct {
 } PolyF4;
 
 extern ZakoCtl D_800E7890_zakoCtl;
-extern Zako D_800E6A20_zako[];
 extern ZakoMenuItem D_800AF670_zakoMenuItems[];
 extern ZakoMenuItem *D_800B0184_debugMenuZakoValue;
 extern u8 D_800E78A4_zakoMask[];
-extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern char D_800A53D8_strFmtBracketD[];
 extern char D_800A53E0_strO[];

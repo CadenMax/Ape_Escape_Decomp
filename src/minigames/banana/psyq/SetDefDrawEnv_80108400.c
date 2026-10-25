@@ -1,23 +1,9 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect16;
-
-typedef struct {
-    Rect16 clip;
-    s16 ofs[2];
-    Rect16 tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-} DrawEnv;
+#include "libgpu.h"
 
 extern s32 GetVideoMode(void);
 
-DrawEnv *SetDefDrawEnv_80108400(DrawEnv *env, s32 x, s32 y, s32 w, s32 h) {
+DRAWENV *SetDefDrawEnv_80108400(DRAWENV *env, s32 x, s32 y, s32 w, s32 h) {
     s32 mode = GetVideoMode();
     env->clip.x = x;
     env->clip.y = y;

@@ -110,7 +110,6 @@ typedef struct {
     s32 pos[3];
 } ShapeQuery;
 
-extern Game D_800EC410_game;
 extern GroundNode *D_800B8DB4_groundNodes;
 extern s16 *D_800B8DB0_groundGrid;
 extern s32 D_800AF3CC_groundSlopeX;

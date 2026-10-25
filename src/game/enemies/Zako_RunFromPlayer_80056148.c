@@ -2,7 +2,6 @@
 #include "player.h"
 #include "zako.h"
 
-extern Player D_800EC2A0_player;
 extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s16, s16);
 
 void Zako_RunFromPlayer_80056148(Zako *z, s16 speed) {

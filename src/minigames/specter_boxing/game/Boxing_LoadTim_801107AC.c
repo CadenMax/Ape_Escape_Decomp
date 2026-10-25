@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT;
+#include "libgpu.h"
 
 extern s16 D_80135D60_timClutX;
 extern s16 D_80135D62_timClutY;

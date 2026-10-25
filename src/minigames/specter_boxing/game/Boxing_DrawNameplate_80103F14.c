@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
@@ -25,40 +26,14 @@ typedef struct {
     s16 pad6;
 } Glyph;
 
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PolyFT4;
-
 extern u8 *D_80135D28_primCursor;
 extern Tex D_80135FB0_nameplateTex;
 extern Glyph D_8012C8F0_nameplateGlyphs[];
 extern void AddPrim(void *, void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 
-#define SP ((Sprt *)D_80135D28_primCursor)
-#define FT ((PolyFT4 *)D_80135D28_primCursor)
+#define SP ((SPRT *)D_80135D28_primCursor)
+#define FT ((POLY_FT4 *)D_80135D28_primCursor)
 
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     Tex *t = &D_80135FB0_nameplateTex;

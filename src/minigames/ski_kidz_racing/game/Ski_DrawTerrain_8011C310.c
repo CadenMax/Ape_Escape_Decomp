@@ -1,53 +1,14 @@
 #include "ctx.h"
 #include "sprt.h"
+#include "libgpu.h"
 
 typedef struct {
-    u32 tag;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    s16 w;
-    s16 h;
-} Tile;
-
-typedef struct {
-    u32 tag;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    u8 u0;
-    u8 v0;
-    u16 clut;
-    s16 x1;
-    s16 y1;
-    u8 u1;
-    u8 v1;
-    u16 tpage;
-    s16 x2;
-    s16 y2;
-    u8 u2;
-    u8 v2;
-    u16 pad1;
-    s16 x3;
-    s16 y3;
-    u8 u3;
-    u8 v3;
-    u16 pad2;
-} PolyFT4;
-
-typedef struct {
-    Tile t0;
-    Tile t1;
+    TILE t0;
+    TILE t1;
     Sprt spr;
     u8 drawMode[0xC];                   // DR_MODE with a texture window
     u8 texWindow[0xC];                  // DR_TWIN
-    PolyFT4 ft[2];
+    POLY_FT4 ft[2];
 } Panel;
 
 extern u16 D_801403F8_raceFlags;
@@ -116,7 +77,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     s16 v1b;
     s16 yb;
     s16 an;
-    PolyFT4 *ft;
+    POLY_FT4 *ft;
     s16 q0;
     s16 q1;
     s16 dq;

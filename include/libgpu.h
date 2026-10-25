@@ -1,4 +1,5 @@
-// libgpu.h: Sony's Psy-Q libgpu primitive types and P_TAG macros, under the SDK's own names.
+// libgpu.h: Sony's Psy-Q libgpu types (primitives, RECT, the drawing and display environments) and primitive
+// macros, under the SDK's own names.
 // The names, field names and layouts are copied from Psy-Q's LIBGPU.H (~/ape-tools/psyq/v45/INCLUDE,
 // the SDK release whose objects the game links; v40-v47 agree on every type here), so they are SDK
 // evidence (docs/glossary.md). Only the member types are spelled with ctx.h's names: Sony's u_long /
@@ -9,9 +10,10 @@
 // tpage word in front of the primitive, u16 coordinates) keeps that view locally: the bytes depend on the
 // field split. A local `u8 tag[3], len` tag was replaced by setlen() where the build stays byte-identical
 // (the len byte is the same sb either way). The ordering-table entry itself is u32 ot[] in the game
-// block (game.h) and in Sony's API; the 24-bit OT link through lwl/swl is the game's own tag24.h.
-// include/game.h keeps its PsxRect / PsxDrawEnv / PsxDispEnv (RECT / DRAWENV / DISPENV layouts) because
-// the BNS modules that include game.h still define their own 4-byte P_TAG.
+// block (game.h) and in Sony's API; read as bitfields it is ottag.h's OtTag (4 bytes, so an OT is an array of
+// them, which this header's 8-byte P_TAG cannot be), and the 24-bit OT link through lwl/swl is the game's own
+// tag24.h. include/game.h keeps its PsxRect / PsxDrawEnv / PsxDispEnv (the RECT / DRAWENV / DISPENV layouts
+// below) under those names because the ledger vouches for their fields by them.
 // Keep this header C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef LIBGPU_H
 #define LIBGPU_H
@@ -28,6 +30,34 @@ typedef struct {
     s16 x, y;                           // offset point on VRAM
     s16 w, h;                           // width and height
 } RECT;
+
+// Packed drawing environment.
+typedef struct {
+    u32 tag;
+    u32 code[15];
+} DR_ENV;
+
+// Drawing environment (PutDrawEnv, SetDefDrawEnv).
+typedef struct {
+    RECT clip;                          // clip area
+    s16 ofs[2];                         // drawing offset
+    RECT tw;                            // texture window
+    u16 tpage;                          // texture page
+    u8 dtd;                             // dither flag (0: off, 1: on)
+    u8 dfe;                             // flag to draw on display area (0: off, 1: on)
+    u8 isbg;                            // enable to auto-clear
+    u8 r0, g0, b0;                      // initial background color
+    DR_ENV dr_env;                      // reserved
+} DRAWENV;
+
+// Display environment (PutDispEnv, SetDefDispEnv).
+typedef struct {
+    RECT disp;                          // display area
+    RECT screen;                        // display start point
+    u8 isinter;                         // interlace 0: off 1: on
+    u8 isrgb24;                         // RGB24 bit mode
+    u8 pad0, pad1;                      // reserved
+} DISPENV;
 
 // Flat triangle.
 typedef struct {
@@ -74,6 +104,17 @@ typedef struct {
     u8 u3, v3; u16 pad2;
 } POLY_FT4;
 
+// Gouraud triangle.
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 r1, g1, b1, pad1;
+    s16 x1, y1;
+    u8 r2, g2, b2, pad2;
+    s16 x2, y2;
+} POLY_G3;
+
 // Gouraud quadrangle.
 typedef struct {
     u32 tag;
@@ -86,6 +127,23 @@ typedef struct {
     u8 r3, g3, b3, pad3;
     s16 x3, y3;
 } POLY_G4;
+
+// Gouraud textured quadrangle.
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 u0, v0; u16 clut;
+    u8 r1, g1, b1, p1;
+    s16 x1, y1;
+    u8 u1, v1; u16 tpage;
+    u8 r2, g2, b2, p2;
+    s16 x2, y2;
+    u8 u2, v2; u16 pad2;
+    u8 r3, g3, b3, p3;
+    s16 x3, y3;
+    u8 u3, v3; u16 pad3;
+} POLY_GT4;
 
 // Unconnected flat line.
 typedef struct {
@@ -128,6 +186,18 @@ typedef struct {
     s16 w, h;
 } TILE;
 
+// Drawing mode (SetDrawMode).
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DR_MODE;
+
+// Drawing area (SetDrawArea).
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DR_AREA;
+
 // Drawing tpage (SetDrawTPage).
 typedef struct {
     u32 tag;
@@ -148,5 +218,22 @@ typedef struct {
 
 #define getTPage(tp, abr, x, y) \
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
+#define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3f))
+
+// Primitive member macros.
+#define setRGB0(p, _r0, _g0, _b0) (p)->r0 = _r0, (p)->g0 = _g0, (p)->b0 = _b0
+#define setXY4(p, _x0, _y0, _x1, _y1, _x2, _y2, _x3, _y3) \
+    (p)->x0 = (_x0), (p)->y0 = (_y0), (p)->x1 = (_x1), (p)->y1 = (_y1), \
+    (p)->x2 = (_x2), (p)->y2 = (_y2), (p)->x3 = (_x3), (p)->y3 = (_y3)
+#define setUV4(p, _u0, _v0, _u1, _v1, _u2, _v2, _u3, _v3) \
+    (p)->u0 = (_u0), (p)->v0 = (_v0), (p)->u1 = (_u1), (p)->v1 = (_v1), \
+    (p)->u2 = (_u2), (p)->v2 = (_v2), (p)->u3 = (_u3), (p)->v3 = (_v3)
+#define setUVWH(p, _u0, _v0, _w, _h) \
+    (p)->u0 = (_u0), (p)->v0 = (_v0), (p)->u1 = (_u0) + (_w), (p)->v1 = (_v0), \
+    (p)->u2 = (_u0), (p)->v2 = (_v0) + (_h), (p)->u3 = (_u0) + (_w), (p)->v3 = (_v0) + (_h)
+
+// Primitive initializers (length and GPU code).
+#define setPolyF4(p) setlen(p, 5), setcode(p, 0x28)
+#define setPolyFT4(p) setlen(p, 9), setcode(p, 0x2c)
 
 #endif // LIBGPU_H

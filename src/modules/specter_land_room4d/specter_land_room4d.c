@@ -20,9 +20,6 @@ typedef struct Eff {
     s16 flags;                          // CollisionShape.flags
 } Eff;
 
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
-
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern Eff *Collision_AllocShape_80072280(void);

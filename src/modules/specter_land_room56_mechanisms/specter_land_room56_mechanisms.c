@@ -9,26 +9,23 @@
 #include "roomobj.h"
 #include "game.h"
 #include "roommodel.h"
+#include "sound.h"
 
 typedef struct Arg {
     u8 pad0[0x2];
     s16 state;                          // Mechanism.state
 } Arg;
 
-extern Game D_800EC410_game;
 extern u16 D_800E6A7E_zako0Status;
-extern RoomModel *D_800B4E24_roomModels;
-
-extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
+
 extern void Cutscene_Request_8009B890(s32);
 extern void SpecterLand_Room56Boss_StartFight_80140A20(void);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *arg0, s32 arg1);
 
 s32 Mechanism_Room56BossEventInit_80145670(Mechanism *e) {
     e->unk6 = 0;
-    e->state = (u16)e->unk8;
+    e->state = e->unk8;
     return 0;
 }
 

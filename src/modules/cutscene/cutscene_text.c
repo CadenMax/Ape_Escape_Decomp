@@ -30,7 +30,6 @@ extern s32 D_8013C7E0_cdReadSectors;
 extern s32 D_8013C7E4_cdReadDst;
 extern s32 D_8013C7E8_cdReadLastSize;
 extern s32 D_8013C7EC_savedReadyCallback;
-extern Game D_800EC410_game;
 extern s32 D_8013C7F0_jitterTimer;
 extern u16 D_800AE9D0_rand1;
 
@@ -248,7 +247,7 @@ void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
     }
 
     (*(volatile s32 *)&D_8013C7D0_cdReadBusy) = 1;
-    D_8013C7E0_cdReadSectors = (s32) ((u32) (file->size + 0x7FF) >> 11);
+    D_8013C7E0_cdReadSectors = (u32) (file->size + 0x7FF) >> 11;
     D_8013C7E8_cdReadLastSize = (file->size & 0x7FF) ? file->size - ((D_8013C7E0_cdReadSectors - 1) << 11) : 0;
     D_8013C7E4_cdReadDst = dst;
     mode = 0x80;

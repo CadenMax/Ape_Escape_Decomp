@@ -18,6 +18,8 @@
 #include "gadget.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "sound.h"
+#include "cd.h"
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style
@@ -149,14 +151,11 @@ typedef struct {
 } Sprt8UVClut;
 
 extern s32 D_800BF030_cheatHistory;
-extern Pad D_800E53E0_pad;
 extern GameHiSling D_800F4410_gameHi;
-extern Player D_800EC2A0_player;
 extern s32 D_800B2300_cheatCodes[];
 extern PauseState D_800BF034_pause;
 extern PauseState D_800BF034_pause;
 extern s16 D_800BF036_pauseTimer;
-extern Game D_800EC410_game;
 extern void *D_800EC414_gamePrim;
 extern u8 D_800F4D60_itemModel7[];
 extern PauseBlur D_800BF038_pauseBlur;
@@ -212,15 +211,12 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
 void Pause_StatusScreen_8008242C(void);
 void Pause_DrawWobbleModel_800829C0(s32 x, s32 y);
 void Pause_HubStatusScreen_80082ACC(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void StageClock_Stop_8005DD58(void);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 extern void LoadImage(RECT *rect, void *addr);
-extern void Cd_Manage_800125B8(void);
 extern void SetPriority(u8 *, s32, s32);
-extern void Pad_Update_80013254(s32);
 extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void Model_DrawWireframe_8001C938(u32 *, s32 *, GadgetModel *);

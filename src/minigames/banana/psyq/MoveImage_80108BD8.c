@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
+#include "libgpu.h"
 
 typedef struct { u32 a, b; } W2;
 
@@ -22,9 +19,9 @@ extern Unk80116440 *D_80116440_gpuJtbPtr;
 typedef struct { u32 tag; u32 cmd; u32 xy; u32 dst; u32 wh; } Param;
 extern Param D_801164E0_com;
 extern char D_801003D8_moveImageStr[];
-extern void LibGpu_checkRECT_801088D4(char *, RECT16 *);
+extern void LibGpu_checkRECT_801088D4(char *, RECT *);
 
-s32 MoveImage_80108BD8(RECT16 *rect, s32 x, s32 y) {
+s32 MoveImage_80108BD8(RECT *rect, s32 x, s32 y) {
     LibGpu_checkRECT_801088D4(D_801003D8_moveImageStr, rect);
 
     if (rect->w == 0 || rect->h == 0) {

@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410_game;
-
 extern void func_801412FC(void);
 extern void ZakoAI_SetupOnly_80055348(void);
 

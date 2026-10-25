@@ -36,9 +36,6 @@ typedef struct Vec3s16 {
     s16 z;
 } Vec3s16;
 
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
-extern Player D_800EC2A0_player;
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[8];
 

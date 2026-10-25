@@ -115,4 +115,8 @@ typedef struct Pad {
     u8 pad1C4[0xC];
 } Pad;
 
+extern Pad D_800E53E0_pad;
+extern void Pad_Update_80013254(s32);
+extern void Pad_Vibrate_8001418C(s32, s32, s32);
+
 #endif

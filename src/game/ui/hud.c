@@ -20,6 +20,7 @@
 #include "player.h"
 #include "pad.h"
 #include "monkey.h"
+#include "sound.h"
 
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
@@ -168,7 +169,6 @@ typedef struct {
     u32 wh;
 } ModeSprtXYWH;
 
-extern Game D_800EC410_game;
 extern s16 D_800E798E_viewMatrixM21;
 extern u8 D_800E69C8_camRadarView;
 extern HudPanels D_800F4E70_hudPanels;
@@ -176,12 +176,10 @@ extern s16 D_800F4E8C;
 extern s16 D_800EC388_playerCookies;
 extern CookiePos D_800B02C0_cookiePos[];
 extern s32 D_800EC310_playerStateFlags[];
-extern Player D_800EC2A0_player;
 extern RECT D_800A5AE0_fadeTexDstRect;
 extern RECT D_800B9990_fadeTexRects[];
 extern RECT D_800A5AE8_fadeTexMoveRect;
 extern void *D_800EC414_gamePrim;
-extern Pad D_800E53E0_pad;
 extern u8 D_800F4E72_hudChipPending;
 extern s8 D_800B02E0_itemCountDropY[];
 extern VECTOR D_800A5AF0_itemCountModelScale;
@@ -215,7 +213,6 @@ extern void StoreImage(RECT *rect, u16 *buf);
 extern void LoadImage(RECT *rect, u16 *buf);
 extern void DrawSync(s32 arg0);
 extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void memset(void *, s32, s32);
 extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 extern void SetUnreadGlobal_80082310(s32);

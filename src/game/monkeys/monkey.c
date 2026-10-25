@@ -22,6 +22,7 @@
 #include "zako.h"
 #include "roomobj.h"
 #include "player.h"
+#include "effect.h"
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -212,9 +213,7 @@ extern u8 D_800A4A44_strMonkeyGoal[];
 extern u8 D_800A4A68_strMonkeyGoalNode[];
 extern u8 D_800A4A7C_strSelectNodeFailed[];
 extern u8 D_800A4C9C_strFmtD[];
-extern Game D_800EC410_game;
 extern GameHi D_800F4410_gameHi;
-extern Player D_800EC2A0_player;
 extern VECTOR D_800EC2C4_playerPosX;
 extern s16 D_800EC38A_playerHurtTimer;
 extern u8 D_800F5B04_rcCarPosX[];
@@ -222,7 +221,6 @@ extern s32 D_800A8B38_demoPlaying;
 extern u8 D_800E69C8_camRadarView;
 extern u8 D_800F4670_cameraEye[];
 extern MATRIX D_800E7980_viewMatrix;
-extern Zako D_800E6A20_zako[];
 extern PoseMatLow D_800F4810_poseMat1[];
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E9D20_boneMats[];
@@ -268,7 +266,6 @@ extern void Sound_StopLoop_800881A8(s32, s32);
 extern s32 EnemyShot_Spawn_80059324(SVECTOR *, Monkey *, s32, void *);
 extern void Effect_Hit_8006B42C(Vec3s *arg0);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Effect_Explosion_8006B450(s16 a, s16 b, s16 c);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Effect_SpawnStreak_8006E13C(SVECTOR *, SVECTOR *, s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);

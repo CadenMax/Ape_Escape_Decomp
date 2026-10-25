@@ -18,11 +18,14 @@
 #include "pad.h"
 #include "roomgrid.h"
 #include "card.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
-#define P ((PolyFT4 *)D_800EC410_game.prim)
+#define P ((POLY_FT4 *)D_800EC410_game.prim)
 
 #define OTADD() { \
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
+        OtTag *ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
         u32 t = getaddr24(ot); \
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8); \
         setaddr24(D_800EC410_game.prim, t); \
@@ -31,11 +34,6 @@
 #define E D_8013AFD4_fileScreenTex[0]
 
 #define D_80170000_slotPictureTims ((TimSlot *)0x80170000)
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
 
 typedef struct {
     u8 tag[3];
@@ -53,26 +51,6 @@ typedef struct {
     s16 w;
     s16 h;
 } SprtT;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad3;
-} PolyGT4;
 
 typedef struct Unk8 {
     u8 b[8];
@@ -133,30 +111,6 @@ typedef struct {
 typedef struct { char data[0x7A0]; } Save;
 
 typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Tpage;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PolyFT4;
-
-typedef struct {
     u16 clut;
     u8 u;
     u8 v;
@@ -172,8 +126,6 @@ typedef struct {
     u8 name[0x7A0];
 } DrawSlotInfoSave;
 
-typedef struct {u8 tag[3],len;u8 r,g,b,code;s16 x,y;u8 u,v;u16 clut,w,h;} Sprite;
-
 typedef struct {u32 ot[4096];u8 pad[0x78];} DrawBuf;
 
 typedef struct {u16 clutX,clutY,w,h;u8 u,pad9,v,padB;} Texture;
@@ -186,7 +138,7 @@ typedef struct {
 } UnkE53E0;
 
 typedef struct {
-    Tag ot[0x1000];
+    OtTag ot[0x1000];
     u8 pad[0x78];
 } DrawBackgroundDrawBuf;
 
@@ -206,19 +158,6 @@ typedef struct {
 } TimSlot;
 
 typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0, w, h;
-} Tile;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Mode;
-
-typedef struct {
     u8  pad_00[0x3C4];
     s16 clutOffset;                     // scratchpad draw block +0x3C4
     s16 uvOffset;                       // scratchpad draw block +0x3C6
@@ -230,7 +169,6 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 
 typedef struct { Header *header; CVECTOR *colors; void *data; } DrawModelModel;
 
-extern Game D_800EC410_game;
 extern u8 D_8013B04C_glyphWidths[];
 extern POLY_FT4 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
@@ -262,7 +200,6 @@ extern s16 D_8013B010_actionEnabled[];
 extern DrawSlotInfoEntry D_8013B238_slotInfo[];
 extern CardFile D_800E1940_cardFile;
 extern u8 D_8013B040_digitGlyphs[];
-extern CardState D_800E3940_card;
 extern s16 D_8013AF80;
 extern s16 D_800E3944_cardOp;
 extern s16 D_8013AF8C_unformatted;
@@ -273,7 +210,6 @@ extern s16 D_8013AF86_infoPage;
 extern s8 D_8013AF50_stageNameIndex[];
 extern u8 D_8013AE10_stageNames[];
 extern DrawSlotInfoSave D_800E1AD8_cardSlotNames[];
-extern Pad D_800E53E0_pad;
 extern Texture D_8013B14C_iconTextures[];
 extern MATRIX D_800E7DC0_projVerts;
 extern TRect4 D_8013ADC8_slotPictureRects;
@@ -294,17 +230,13 @@ extern void ChangeClearPAD(s32);
 extern void Pad_Setup_80012CA0(s32);
 extern s32 Sound_GetBGMSeq_800864E0(void);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void VSync(s32);
 extern void CardMenu_ThreadReset_80141B20(void);
 extern void *VSyncCallback(void *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Sound_StopSEResetVolume_80086248(void);
 extern void CardMenu_RunPocketStation_8013C810(void);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Mdl *, void *);
@@ -312,22 +244,17 @@ extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Room_ApplyFog_80032418(void);
 extern void Matrix_Identity_8004639C(MATRIX *m);
-extern void Gfx_InitBuffers_8005D00C(void);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void CardMenu_ThreadRun_80141B30(void);
 extern void CardMenu_ThreadStop_80141AE4(void);
-extern void Card_Request_80010000(s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
 extern s16 Save_TotalMonkeysCaught_80096390(s32);
 extern ColorPair *CardMenu_GetMonkeyBookText_8013FC50(void);
 extern void CardMenu_ThreadStart_80141A40(void (*)(void));
 extern void CardMenu_DrawMenuTitle_8013FB60(s16);
-extern void Sound_PlaySE_800878D0(s32);
 extern s16 Save_CompletionScore_8009824C(s16 *);
 extern void CardMenu_NameEntryInit_8013B570(void);
 extern void CardMenu_DrawChecking_8013FF2C(s32);
@@ -344,7 +271,7 @@ extern void RotMatrixZ(s32, Mat *);
 extern void RotMatrixY(s32, Mat *);
 extern void RotMatrixX(s32, Mat *);
 extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
-extern void Model_DrawFlags7_8001A434(Tag *, u8 *, Mdl *);
+extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -366,6 +293,7 @@ s32 CardMenu_RunMenu_80136ED8(void);
 s32 CardMenu_RunSavePrompt_80137104(void);
 s32 CardMenu_MenuInit_8013730C(void);
 int CardMenu_TotalMonkeyCount_80137424(void);
+// Called through a cast where the bytes need it: calls that read the return value as s32.
 s16 CardMenu_MenuUpdate_80137454(void);
 s32 CardMenu_RunFileScreen_8013758C(s32 caller);
 s32 CardMenu_FormatNumber_80137C9C(s16 value, u8 *buf);
@@ -387,6 +315,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void);
 s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y);
 s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y);
 s32 CardMenu_SlotLastStage_801399FC(s32 slot);
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 CardMenu_DrawMainWindow_80139A54(void);
 s32 CardMenu_DrawBackground_80139A80(void);
 s32 CardMenu_DrawMenuSprite_80139D08(void);
@@ -394,6 +323,7 @@ s32 CardMenu_YesNoInput_80139F20(void);
 s32 CardMenu_FileScreenInput_80139FE0(void);
 s32 CardMenu_ConfirmPressed_8013A418(void);
 s32 CardMenu_CancelPressed_8013A454(void);
+// Called through a cast where the bytes need it: calls that pass 2 arguments.
 s32 CardMenu_LoadSlotPicture_8013A490(s32 slotNo);
 s32 CardMenu_UpdateFade_8013A64C(void);
 s32 CardMenu_DrawFade_8013A724(void);
@@ -403,7 +333,7 @@ void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model,
 
 void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     u8 *prim = D_800EC410_game.prim;
-    Tag *ot = (Tag *)D_800EC410_game.ot;
+    u32 *ot = D_800EC410_game.ot;
     SprtT *sprt;
     u8 c;
 
@@ -413,7 +343,7 @@ void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
 
     for (c = *str; c != 0; c = *str) {
         sprt = (SprtT *)prim;
-        sprt->len = 5;
+        setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
         sprt->code = 0x67;
         sprt->x0 = x;
@@ -448,7 +378,7 @@ s32 CardMenu_TextWidth_80136120(u8 *str) {
 }
 
 s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
-    PolyGT4 *p;
+    POLY_GT4 *p;
     u32 *ot;
     s32 i;
     s32 c;
@@ -521,7 +451,7 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
         p++;
     }
 
-    (*(PolyGT4 **)&D_800EC414_gamePrim) = p;
+    (*(POLY_GT4 **)&D_800EC414_gamePrim) = p;
     return 0;
 }
 
@@ -768,7 +698,7 @@ s32 CardMenu_Init_80136D90(void) {
     D_800EC060_roomGrid.modelFarZ = 4096;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
-    Matrix_Identity_8004639C((MATRIX *)((char *)&D_800E7980_viewMatrix));
+    Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     D_8013AF98_spinAngle = 0;
     D_8013AF9C_spinSpeed = 16;
     D_8013AF92_caller = -1;
@@ -1168,7 +1098,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
                 D_8013B238_slotInfo[i].monkeysCaught += D_800E1940_cardFile.slot[i].monkeysCaught[j];
             }
 
-            D_8013B238_slotInfo[i].coins = (s16)CardMenu_SlotCoinCount_801377F8((unsigned char *)D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
+            D_8013B238_slotInfo[i].coins = CardMenu_SlotCoinCount_801377F8((unsigned char *)D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
             v = Save_CompletionScore_8009824C(&D_800E1940_cardFile.slot[i].room);
             D_8013B238_slotInfo[i].completion = v;
 
@@ -1805,10 +1735,10 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         CardMenu_DrawIcon_80139484(5, 0x32, 0xAA);
     }
 
-    ((Tpage *)D_800EC410_game.prim)->len = 1;
-    ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
+    setlen(D_800EC410_game.prim, 1);
+    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
     OTADD();
-    D_800EC410_game.prim += sizeof(Tpage);
+    D_800EC410_game.prim += sizeof(DR_TPAGE);
 
     if (D_8013AF7C_choosingSlot == 1) {
         CardMenu_DrawSlotCursor_80139588(0x60, D_800E3946_cardSlot * 48 + 0x18);
@@ -1816,7 +1746,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
 
     for (i = 0; i < 4; i++) {
         if (D_8013B238_slotInfo[i].lastStage >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
-            P->len = 9;
+            setlen(P, 9);
             P->code = 0x2D;
             P->clut = D_8013AFD4_fileScreenTex[i + 0xB].clut;
             P->tpage = 0x87;
@@ -1837,12 +1767,12 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
             P->u3 = D_8013AFD4_fileScreenTex[i + 0xB].u + 0x3F;
             P->v3 = D_8013AFD4_fileScreenTex[i + 0xB].v + 0x1F;
             OTADD();
-            D_800EC410_game.prim += sizeof(PolyFT4);
+            D_800EC410_game.prim += sizeof(POLY_FT4);
         }
     }
 
     for (i = 0; i < 15; i++) {
-        P->len = 9;
+        setlen(P, 9);
         P->code = 0x2D;
         P->clut = D_8013AFD4_fileScreenTex[2].clut;
         P->tpage = 8;
@@ -1863,7 +1793,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         P->u3 = D_8013AFD4_fileScreenTex[2].u + 0x4F;
         P->v3 = D_8013AFD4_fileScreenTex[2].v + 0xF;
         OTADD();
-        D_800EC410_game.prim += sizeof(PolyFT4);
+        D_800EC410_game.prim += sizeof(POLY_FT4);
     }
 
     ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(0);
@@ -1890,16 +1820,16 @@ s32 CardMenu_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
     if (mode == 1) {
         CardMenu_DrawIcon_80139484(0x11, x - 0x24, y);
         CardMenu_DrawIcon_80139484(0x10, x - 0x24, y + 0x10);
-        ((Tpage *)D_800EC410_game.prim)->len = mode;
-        ((Tpage *)D_800EC410_game.prim)->code = 0xE1000208;
+        setlen(D_800EC410_game.prim, mode);
+        ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000208;
         {
-            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
             setaddr24(D_800EC410_game.prim, t);
         }
 
-        D_800EC410_game.prim += sizeof(Tpage);
+        D_800EC410_game.prim += sizeof(DR_TPAGE);
         CardMenu_DrawText_80136000(D_8013B238_slotInfo[idx].monkeysLine, x + 0x1E, y, 1);
         CardMenu_DrawText_80136000(D_8013B238_slotInfo[idx].coinsLine, x + 0x1E, y + 0x10, 1);
     } else if (mode == 2) {
@@ -1938,16 +1868,16 @@ s32 CardMenu_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
             CardMenu_DrawIcon_80139484(0xA, x + 0x5A, y);
         }
 
-        ((Tpage *)D_800EC410_game.prim)->len = 1;
-        ((Tpage *)D_800EC410_game.prim)->code = 0xE1000208;
+        setlen(D_800EC410_game.prim, 1);
+        ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000208;
         {
-            Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+            u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
             setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
             setaddr24(D_800EC410_game.prim, t);
         }
 
-        D_800EC410_game.prim += sizeof(Tpage);
+        D_800EC410_game.prim += sizeof(DR_TPAGE);
         CardMenu_DrawText_80136000(D_8013B238_slotInfo[idx].energyChipsText, x + 0x48, y + 0x10, 1);
         CardMenu_DrawText_80136000(D_8013B238_slotInfo[idx].livesText, x - 0x10, y + 0x10, 1);
     } else {
@@ -1983,7 +1913,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
 
     CardMenu_DrawSlotInfo_80138DD8(1, D_800E3940_card.slot);
     CardMenu_DrawSlotCursor_80139588(0x38, 0x48);
-    P->len = 9;
+    setlen(P, 9);
     P->code = 0x2D;
     P->clut = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].clut;
     P->tpage = 0x87;
@@ -2004,32 +1934,32 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
     P->u3 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].u + 0x3F;
     P->v3 = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].v + 0x1F;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
         setaddr24(D_800EC410_game.prim, t);
     }
 
-    D_800EC410_game.prim += sizeof(PolyFT4);
+    D_800EC410_game.prim += sizeof(POLY_FT4);
     return 0;
 }
 
 s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y) {
  DrawBuf *buf;
  u32 *ot;
- ((Sprite *)D_800EC410_game.prim)->len=4;
- ((Sprite *)D_800EC410_game.prim)->code=0x65;
- ((Sprite *)D_800EC410_game.prim)->x=x;
- ((Sprite *)D_800EC410_game.prim)->y=y;
- ((Sprite *)D_800EC410_game.prim)->clut=(D_8013B14C_iconTextures[texture].clutY<<6)|((D_8013B14C_iconTextures[texture].clutX>>4)&63);
- ((Sprite *)D_800EC410_game.prim)->w=D_8013B14C_iconTextures[texture].w;
- ((Sprite *)D_800EC410_game.prim)->h=D_8013B14C_iconTextures[texture].h;
- ((Sprite *)D_800EC410_game.prim)->u=D_8013B14C_iconTextures[texture].u;
- ((Sprite *)D_800EC410_game.prim)->v=D_8013B14C_iconTextures[texture].v;
+ setlen(D_800EC410_game.prim, 4);
+ ((SPRT *)D_800EC410_game.prim)->code=0x65;
+ ((SPRT *)D_800EC410_game.prim)->x0=x;
+ ((SPRT *)D_800EC410_game.prim)->y0=y;
+ ((SPRT *)D_800EC410_game.prim)->clut=(D_8013B14C_iconTextures[texture].clutY<<6)|((D_8013B14C_iconTextures[texture].clutX>>4)&63);
+ ((SPRT *)D_800EC410_game.prim)->w=D_8013B14C_iconTextures[texture].w;
+ ((SPRT *)D_800EC410_game.prim)->h=D_8013B14C_iconTextures[texture].h;
+ ((SPRT *)D_800EC410_game.prim)->u0=D_8013B14C_iconTextures[texture].u;
+ ((SPRT *)D_800EC410_game.prim)->v0=D_8013B14C_iconTextures[texture].v;
  buf=(DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
  ot=buf->ot;
  addPrim24(ot,D_800EC410_game.prim);
- D_800EC410_game.prim = (Sprite *)D_800EC410_game.prim + 1;
+ D_800EC410_game.prim = (SPRT *)D_800EC410_game.prim + 1;
  return 0;
 }
 
@@ -2037,7 +1967,7 @@ s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y) {
 s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     s32 i;
 
-    P->len = 9;
+    setlen(P, 9);
     P->code = 0x2D;
     P->clut = E.clut;
     P->tpage = 8;
@@ -2058,10 +1988,10 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     P->u3 = E.u + 7;
     P->v3 = E.v + 0x2F;
     OTADD();
-    D_800EC410_game.prim += sizeof(PolyFT4);
+    D_800EC410_game.prim += sizeof(POLY_FT4);
 
     for (i = 0; i < 16; i++) {
-        P->len = 9;
+        setlen(P, 9);
         P->code = 0x2D;
         P->clut = E.clut;
         P->tpage = 8;
@@ -2082,10 +2012,10 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
         P->u3 = E.u + 0x17;
         P->v3 = E.v + 0x2F;
         OTADD();
-        D_800EC410_game.prim += sizeof(PolyFT4);
+        D_800EC410_game.prim += sizeof(POLY_FT4);
     }
 
-    P->len = 9;
+    setlen(P, 9);
     P->code = 0x2D;
     P->clut = E.clut;
     P->tpage = 8;
@@ -2106,7 +2036,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     P->u3 = E.u + 0x1F;
     P->v3 = E.v + 0x2F;
     OTADD();
-    D_800EC410_game.prim += sizeof(PolyFT4);
+    D_800EC410_game.prim += sizeof(POLY_FT4);
     return 0;
 }
 
@@ -2155,7 +2085,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     RotMatrixZ(D_8013AF98_spinAngle / 8, &m);
     RotMatrixY(D_8013AF98_spinAngle / 8, &m);
     RotMatrixX(D_8013AF98_spinAngle / 8, &m);
-    RoomModel_Project_8001610C((void *)D_8013B234_models, (MATRIX *)&m, (MATRIX *)((u8 *)&D_800E7DC0_projVerts));
+    RoomModel_Project_8001610C(D_8013B234_models, (MATRIX *)&m, &D_800E7DC0_projVerts);
     buf = (DrawBackgroundDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
     Model_DrawFlags7_8001A434(&buf->ot[0xFFF], ((u8 *)&D_800E7DC0_projVerts), D_8013B234_models);
@@ -2179,7 +2109,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
             rot.vy = -(u16)D_800EC410_game.frame << 3;
 
             if (i != 0 || D_8013AF94_pocketEnabled != 0) {
-                CardMenu_DrawModel_8013A81C(&pos, (void *)&rot, (DrawModelModel *)(&D_8013B234_models[i + 1]), 0x1000);
+                CardMenu_DrawModel_8013A81C(&pos, &rot, (DrawModelModel *)(&D_8013B234_models[i + 1]), 0x1000);
             }
         }
     }
@@ -2192,9 +2122,9 @@ s32 CardMenu_DrawBackground_80139A80(void) {
 
 // Mode 0x15 menu only: draws a 3-frame animated 48x64 sprite at (0x10A, 0xBE) (frame = frame counter / 4 % 3) and a static 80x64 panel at the same spot. Both go to the head of ot[0]; the panel is added second, so it is drawn first and the animated sprite lies over it.
 s32 CardMenu_DrawMenuSprite_80139D08(void) {
-    PolyFT4 *p = (PolyFT4 *)D_800EC410_game.prim;
+    POLY_FT4 *p = D_800EC410_game.prim;
 
-    p->len = 9;
+    setlen(p, 9);
     p->code = 0x2D;
     p->clut = 0x3EE0;
     p->tpage = 8;
@@ -2215,7 +2145,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
     p->u3 = 0xFF;
     p->v3 = ((D_800EC410_game.frame >> 2) % 3 << 6) + 0x3F;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
@@ -2227,7 +2157,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
     p->x3 = 0x15A;
     p->v0 = 0x80;
     p->v1 = 0x80;
-    p->len = 9;
+    setlen(p, 9);
     p->code = 0x2D;
     p->tpage = 8;
     p->x0 = 0x10A;
@@ -2243,14 +2173,14 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
     p->u3 = 0x50;
     p->v3 = 0xBF;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)p << 8);
         setaddr24(p, t);
     }
 
     p++;
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
     return 0;
 }
 
@@ -2520,25 +2450,25 @@ s32 CardMenu_DrawFade_8013A724(void) {
     u8 *prim = D_800EC410_game.prim;
     s32 c = D_8013AF90_fadeLevel * 255 / 30;
 
-    ((Tile *)prim)->len = 3;
-    ((Tile *)prim)->code = 0x62;
-    ((Tile *)prim)->w = 0x180;
-    ((Tile *)prim)->x0 = 0;
-    ((Tile *)prim)->y0 = 0;
-    ((Tile *)prim)->h = 0x100;
-    ((Tile *)prim)->r0 = ((Tile *)prim)->g0 = ((Tile *)prim)->b0 = c;
+    setlen(prim, 3);
+    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->w = 0x180;
+    ((TILE *)prim)->x0 = 0;
+    ((TILE *)prim)->y0 = 0;
+    ((TILE *)prim)->h = 0x100;
+    ((TILE *)prim)->r0 = ((TILE *)prim)->g0 = ((TILE *)prim)->b0 = c;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);
     }
 
     prim += 0x10;
-    ((Mode *)prim)->len = 1;
-    ((Mode *)prim)->code = 0xE1000240;
+    setlen(prim, 1);
+    ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)prim << 8);
         setaddr24(prim, t);

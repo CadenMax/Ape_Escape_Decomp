@@ -17,6 +17,7 @@
 #include "roommodel.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "ottag.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -61,40 +62,9 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} UpdateTag;
-
-typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } UpdateDrawBuf;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PolyFT4;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x, y;
-    s16 w, h;
-} Tile;
 
 typedef struct {
     u8 pad0[0x18];
@@ -110,29 +80,7 @@ typedef struct {
 } Anim;
 
 typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} DrawTextPolyFT4;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag ot[0x1000];
+    OtTag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
 
@@ -216,10 +164,6 @@ typedef struct Item {
     s16 posSteps;                       // frames left in the position lerp
 } Item;
 
-typedef struct BigElem {
-    u8 pad[0x4078];
-} BigElem;
-
 typedef struct {
     u8 unk00[0x1C];
     u16 unk1C;
@@ -228,7 +172,6 @@ typedef struct {
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern Unk8 D_801388C0_clearRect;
-extern Game D_800EC410_game;
 extern ScriptCtl D_80138CE0_scriptCtl;
 extern Unk801389F4 D_801389F4_loadList;
 extern s16 D_801389F0_state;
@@ -237,11 +180,9 @@ extern s32 D_80138D28_gadgetId;
 extern Gadgets D_800F51E0_gadgets;
 extern s16 D_80138BCC_loading;
 extern s16 D_80138BCE_waitTimer;
-extern RoomModel *D_800B4E24_roomModels;
 extern Obj D_80138D40_models[];
 extern s16 D_80138AA4_scriptGadget7[];
 extern s16 D_80138A14_script[];
-extern Pad D_800E53E0_pad;
 extern u8 *D_800EC414_gamePrim;
 extern u8 D_80138BD0_glyphWidths[];
 extern s32 D_80138D3C_scriptCtlCounter;
@@ -262,15 +203,12 @@ extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -285,7 +223,6 @@ extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
-extern void RoomModels_Draw_80016F54(void);
 extern void Sound_PlaySE_800878D0(s32);
 extern void Text_SetPos_8008DE90(s16 arg0, s16 arg1);
 extern void Text_Print_8008DEA8(s32 arg0);
@@ -578,7 +515,7 @@ s32 NewGadget_Update_80136954(void) {
     RoomModel *o;
     Anim *t;
     s32 *q;
-    PolyFT4 *p;
+    POLY_FT4 *p;
     UpdateDrawBuf *buf;
     s32 k;
     s32 x;
@@ -615,7 +552,7 @@ s32 NewGadget_Update_80136954(void) {
             D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
             D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].y;
             D_800B4E24_roomModels[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
             D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
@@ -637,15 +574,15 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_SetCounterLimits_801383B4();
 
         if (D_80138CE0_scriptCtl.unk48 == 7) {
-            D_80138CE0_scriptCtl.pc = (u16 *)D_80138AA4_scriptGadget7;
+            D_80138CE0_scriptCtl.pc = D_80138AA4_scriptGadget7;
         } else {
-            D_80138CE0_scriptCtl.pc = (u16 *)D_80138A14_script;
+            D_80138CE0_scriptCtl.pc = D_80138A14_script;
         }
 
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_scriptCtl.eye, &D_80138CE0_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        NewGadget_UpdateModels_80137DEC((Item *)((Anim *)&D_80138D40_models));
+        NewGadget_UpdateModels_80137DEC((Item *)(&D_80138D40_models));
         D_801389F0_state = 1;
         D_80138CE0_scriptCtl.wipePhase = 0;
         D_80138CE0_scriptCtl.wipeStep = 0;
@@ -654,10 +591,10 @@ s32 NewGadget_Update_80136954(void) {
     case 1:
         {
         UpdateDrawBuf *buf;
-        PolyFT4 *p;
+        POLY_FT4 *p;
         s32 x, y;
         buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
 
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
             x = D_80138CE0_scriptCtl.wipeStep * 3 * 64 / 5;
@@ -675,7 +612,7 @@ s32 NewGadget_Update_80136954(void) {
             }
         }
 
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
@@ -696,7 +633,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
@@ -717,7 +654,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
 
         if (++D_80138CE0_scriptCtl.wipeStep >= 0xB) {
             D_80138CE0_scriptCtl.wipePhase = 2;
@@ -729,7 +666,7 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_scriptCtl.eye, &D_80138CE0_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        NewGadget_UpdateModels_80137DEC((Item *)((Anim *)&D_80138D40_models));
+        NewGadget_UpdateModels_80137DEC((Item *)(&D_80138D40_models));
         NewGadget_DrawScanlines_8013848C();
 
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_scriptCtl.pc == 0x3FC0) {
@@ -743,10 +680,10 @@ s32 NewGadget_Update_80136954(void) {
     case 3:
         {
         UpdateDrawBuf *buf;
-        PolyFT4 *p;
+        POLY_FT4 *p;
         s32 x, y;
         buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
 
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
             x = D_80138CE0_scriptCtl.wipeStep * 3 * 64 / 5;
@@ -763,7 +700,7 @@ s32 NewGadget_Update_80136954(void) {
             }
         }
 
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
@@ -785,7 +722,7 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[0xFFF], p);
         p++;
         p->code = 0x2D;
-        p->len = 9;
+        setlen(p, 9);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
         p->x1 = x + 0xC0;
@@ -805,43 +742,43 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0x180;
-        ((Tile *)p)->h = 0x80 - y;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0x180;
+        ((TILE *)p)->h = 0x80 - y;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = y + 0x80;
-        ((Tile *)p)->w = 0x180;
-        ((Tile *)p)->h = 0x80 - y;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = y + 0x80;
+        ((TILE *)p)->w = 0x180;
+        ((TILE *)p)->h = 0x80 - y;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0xC0 - x;
-        ((Tile *)p)->h = 0x100;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0xC0 - x;
+        ((TILE *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = x + 0xC0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0xC0 - x;
-        ((Tile *)p)->h = 0x100;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = x + 0xC0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0xC0 - x;
+        ((TILE *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
 
         if (--D_80138CE0_scriptCtl.wipeStep < 0) {
             D_80138CE0_scriptCtl.wipePhase = 2;
@@ -856,7 +793,7 @@ s32 NewGadget_Update_80136954(void) {
 // ---- Text -----------------------------------------------------------------
 
 void NewGadget_DrawText_80137210(u8 *text) {
-    DrawTextPolyFT4 *p = (*(DrawTextPolyFT4 **)&D_800EC414_gamePrim);
+    POLY_FT4 *p = *(POLY_FT4 **)&D_800EC414_gamePrim;
     s32 x = D_80138CE0_scriptCtl.x, y = D_80138CE0_scriptCtl.y;
     s32 scale = D_80138CE0_scriptCtl.scale;
     u32 ch;
@@ -873,7 +810,7 @@ void NewGadget_DrawText_80137210(u8 *text) {
         p->u2 = u;
         p->v0 = v;
         p->v1 = v;
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2F;
         p->x0 = x;
         p->x2 = x;
@@ -893,13 +830,13 @@ void NewGadget_DrawText_80137210(u8 *text) {
     }
 
     D_80138CE0_scriptCtl.x = x;
-    (*(DrawTextPolyFT4 **)&D_800EC414_gamePrim) = p;
+    (*(POLY_FT4 **)&D_800EC414_gamePrim) = p;
 }
 
 void NewGadget_PrintBold_80137330(s32 str) {
     Text_SetPos_8008DE90(D_80138CE0_scriptCtl.x, D_80138CE0_scriptCtl.y);
     Text_Print_8008DEA8(str);
-    Text_SetPos_8008DE90((s16) (D_80138CE0_scriptCtl.x + 1), D_80138CE0_scriptCtl.y);
+    Text_SetPos_8008DE90((D_80138CE0_scriptCtl.x + 1), D_80138CE0_scriptCtl.y);
     Text_Print_8008DEA8(str);
 }
 
@@ -910,7 +847,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
     s32 k = 0;
     u8 *prim;
     DrawBuf *buf;
-    Tag *ot;
+    OtTag *ot;
     RECT r;
 
     if (n >= 6 && n < 100) {
@@ -1174,7 +1111,7 @@ done:
 void NewGadget_AddDrawStp_80137CD0(void) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
-    Tag *ot;
+    OtTag *ot;
 
     SetDrawStp(prim, 1);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
@@ -1186,7 +1123,7 @@ void NewGadget_AddDrawStp_80137CD0(void) {
 void NewGadget_CopyVramTile_80137D48(s32 tile) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
-    Tag *ot;
+    OtTag *ot;
     RECT r;
 
     r.w = 0x10;
@@ -1256,7 +1193,7 @@ void NewGadget_DrawGadget_801380D4(void) {
     SVECTOR v;
     MATRIX m2;
     s32 state;
-    BigElem *elem;
+    u32 *elem;
     s32 f;
 
     D_800E7980_viewMatrix = D_800AF180_aspectMatrix;
@@ -1265,7 +1202,7 @@ void NewGadget_DrawGadget_801380D4(void) {
     m.t[1] = 0x10;
     m.t[2] = 0x148;
     state = D_80138D28_gadgetId;
-    elem = (BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    elem = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     RotMatrixZ(0x8C8, &m);
     RotMatrixY(D_800EC410_game.frame << 4, &m);
 

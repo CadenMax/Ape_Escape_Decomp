@@ -317,7 +317,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
             ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
-            ((u8 *)D_80140464_modelPrimCursor)[3] = 9;
+            (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             D_80140464_modelPrimCursor += 0x28;
 
@@ -339,7 +339,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             s2 >>= 6;
             k = (rel + dz) >> 2;
             bx = D_8013906C_sinTable[k & 0x3FF] >> 5;
-            bz = D_8013906C_sinTable[((s16)k + 0x100) & 0x3FF] >> 5;
+            bz = D_8013906C_sinTable[(k + 0x100) & 0x3FF] >> 5;
             qx = cx + ax;
             qz = cz + az;
             v.vx = bx + qx;
@@ -382,11 +382,11 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
             ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
-            ((u8 *)D_80140464_modelPrimCursor)[3] = 9;
+            (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             k = (rel + dx) >> 2;
             bx = D_8013906C_sinTable[k & 0x3FF] >> 5;
-            bz = D_8013906C_sinTable[((s16)k + 0x100) & 0x3FF] >> 5;
+            bz = D_8013906C_sinTable[(k + 0x100) & 0x3FF] >> 5;
             qx = cx - ax;
             qz = cz - az;
             D_80140464_modelPrimCursor += 0x28;
@@ -430,7 +430,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
             ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
-            ((u8 *)D_80140464_modelPrimCursor)[3] = 9;
+            (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             D_80140464_modelPrimCursor += 0x28;
         } while (0);
@@ -483,7 +483,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                 dx0 = -(D_8013906C_sinTable[((-rel >> 2) + 0x100) & 0x3FF] * l4) >> 17;
                 dz0 = -(D_8013906C_sinTable[(-rel >> 2) & 0x3FF] * l4) >> 17;
                 ux = D_8013906C_sinTable[kb & 0x3FF] >> 5;
-                uz = D_8013906C_sinTable[((s16)kb + 0x100) & 0x3FF] >> 5;
+                uz = D_8013906C_sinTable[(kb + 0x100) & 0x3FF] >> 5;
                 wx += ox0;
                 wz += oz0;
                 w.vx = wx;
@@ -540,7 +540,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                     p0->code = 0x2F;
                 }
 
-                ((u8 *)D_80140464_modelPrimCursor)[3] = 9;
+                (D_80140464_modelPrimCursor)[3] = 9;
                 AddPrim(D_801403A4_curOt + (0x41D - sz2[0]), D_80140464_modelPrimCursor);
                 cur[0].pad = 1;
                 D_80140464_modelPrimCursor += 0x28;
@@ -556,7 +556,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                     ((GT4 *)D_80140464_modelPrimCursor)->rgb0 = ((GT4 *)D_80140464_modelPrimCursor)->rgb1 = 0x3E808080;
                     ((GT4 *)D_80140464_modelPrimCursor)->rgb2 = ((GT4 *)D_80140464_modelPrimCursor)->rgb3 = 0x200000;
                     gte_stsxy(&((GT4 *)D_80140464_modelPrimCursor)->xy2);
-                    ((u8 *)D_80140464_modelPrimCursor)[3] = 0xC;
+                    (D_80140464_modelPrimCursor)[3] = 0xC;
                     AddPrim(D_801403A4_curOt + (0x41D - sz2[0]), D_80140464_modelPrimCursor);
                     D_80140464_modelPrimCursor += 0x34;
                 }
@@ -589,7 +589,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                 dz0 = -(D_8013906C_sinTable[(-rel >> 2) & 0x3FF] * l4) >> 17;
                 kb = (ang >> 2) - obj->angleSmooth1;
                 ux = D_8013906C_sinTable[kb & 0x3FF] >> 5;
-                uz = D_8013906C_sinTable[((s16)kb + 0x100) & 0x3FF] >> 5;
+                uz = D_8013906C_sinTable[(kb + 0x100) & 0x3FF] >> 5;
                 wx = bx0 - ox0;
                 wz = bz0 - oz0;
                 w.vx = wx;
@@ -646,7 +646,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                     p0->code = 0x2F;
                 }
 
-                ((u8 *)D_80140464_modelPrimCursor)[3] = 9;
+                (D_80140464_modelPrimCursor)[3] = 9;
                 AddPrim(D_801403A4_curOt + (0x41D - sz2[0]), D_80140464_modelPrimCursor);
                 cur[2].pad = 1;
                 D_80140464_modelPrimCursor += 0x28;
@@ -662,7 +662,7 @@ void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u8 *work, s16
                     ((GT4 *)D_80140464_modelPrimCursor)->rgb0 = ((GT4 *)D_80140464_modelPrimCursor)->rgb1 = 0x3E808080;
                     ((GT4 *)D_80140464_modelPrimCursor)->rgb2 = ((GT4 *)D_80140464_modelPrimCursor)->rgb3 = 0x200000;
                     gte_stsxy(&((GT4 *)D_80140464_modelPrimCursor)->xy2);
-                    ((u8 *)D_80140464_modelPrimCursor)[3] = 0xC;
+                    (D_80140464_modelPrimCursor)[3] = 0xC;
                     AddPrim(D_801403A4_curOt + (0x41D - sz2[0]), D_80140464_modelPrimCursor);
                     D_80140464_modelPrimCursor += 0x34;
                 }

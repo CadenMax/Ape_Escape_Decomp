@@ -8,10 +8,9 @@
 // D_800F4410_gameHi (= +0x8000) and D_800EC414_gamePrim (= .prim) are separate alias symbols
 // the original code also uses. Evidence: docs/game-block.md.
 
-// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts. src/game's own rects use libgpu.h's RECT; these stay under
-// their Psx names because game.h is also included by BNS modules that define a 4-byte P_TAG of their own (so it
-// cannot include libgpu.h yet) and because the ledger (experiments/runtime/verified.tsv) vouches for PsxDrawEnv /
-// PsxDispEnv fields by these names.
+// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts (libgpu.h has them under Sony's names). The game's own rects
+// use libgpu.h's RECT; these stay under their Psx names because the ledger (experiments/runtime/verified.tsv)
+// vouches for PsxDrawEnv / PsxDispEnv fields by these names.
 typedef struct PsxRect {
     s16 x, y, w, h;
 } PsxRect;
@@ -240,5 +239,10 @@ typedef struct CutsceneReq {
     s32 text;               // 0x0C room-file chunk 49 (Cutscene_SetRoomData49_8009B8C4): text for Cutscene_LoadText_8013A910
     s32 text50;             // 0x10 room-file chunk 50 (Cutscene_SetRoomData50_8009B8D0), copied to text for scenes 1, 3 and 8
 } CutsceneReq;
+
+extern Game D_800EC410_game;
+extern void Gfx_SwapBuffers_8005DF78(void);
+extern s32 Game_Transition_8005D130(s32, s32, s32);
+extern s32 Gfx_InitBuffers_8005D00C(void);
 
 #endif

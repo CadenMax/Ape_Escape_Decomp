@@ -17,6 +17,7 @@
 #include "vehicle.h"
 #include "camera.h"
 #include "rccar.h"
+#include "sound.h"
 
 // An ordering table entry.
 typedef struct {
@@ -144,7 +145,6 @@ typedef struct TransMatrixHalves {
     u16 transZ;                         // MATRIX translation (low half of t[])
 } TransMatrixHalves;
 
-extern Game D_800EC410_game;
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u16 D_800B1970_glowCluts[];
@@ -154,7 +154,6 @@ extern u8 D_800B1974_lightColumnRings[];
 extern RingTemplate D_800B1D08_ringTemplate1;
 extern u8 D_800B1FFC_explosionDisc[];
 extern s32 D_800B1CB4_ringTemplates;
-extern Player D_800EC2A0_player;
 extern WaterEffect D_800BAE38_playerEffect;
 extern s32 D_800BAE30;
 extern s16 D_800B4E50_waterSurfaceY;
@@ -164,8 +163,6 @@ extern u8 D_800E69C2_camLookMode;
 extern s32 D_800EC310_playerStateFlags;
 extern u8 D_800B1E04_waterRing[];
 extern u8 D_800B4E40_playerFootPoint[];
-extern Vehicle *D_800B4E84_vehicle;
-extern Pad D_800E53E0_pad;
 extern SVECTOR D_800B4E48_playerBodyPoint;
 extern u32 D_800EC398_playerColourTarget;
 extern u16 D_800BAE3E_hurtEffectTimer;
@@ -180,7 +177,6 @@ extern SVECTOR D_800BAE20_warpInBoltPos;
 extern s32 D_800EC300_playerDir;
 extern s16 D_800EC3A0_playerFlyTimer;
 extern s32 D_800B1A70_warpOutColumn; // the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
-extern CameraCtl D_800E6990_cameraCtl;
 extern RcSignalEmitter D_800BAE50_rcSignalEmitter;
 extern u8 *D_800EC19C_rcRemoteVerts;
 
@@ -192,8 +188,6 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Camera_Shake_80048A20(s32 arg0);
 extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void func_8013F0C0(void);

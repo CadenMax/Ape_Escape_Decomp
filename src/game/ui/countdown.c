@@ -42,7 +42,6 @@ typedef struct Poly {
 
 extern u8 D_800B2972_coinRiseTimer;
 extern CountdownBanner D_800E0880_countdown;
-extern Game D_800EC410_game;
 
 extern s32 Stage_IsTimed_80097758(void);
 

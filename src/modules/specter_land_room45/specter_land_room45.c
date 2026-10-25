@@ -28,9 +28,7 @@ typedef struct Eff {
     s16 flags;                          // CollisionShape.flags
 } Eff;
 
-extern Game D_800EC410_game;
 extern s32 D_800EC310_playerStateFlags;
-extern Player D_800EC2A0_player;
 extern u16 D_800AE9D0_rand1;
 
 extern s32 Save_ProgressByte_8009648C(s32);

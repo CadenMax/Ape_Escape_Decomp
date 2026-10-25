@@ -7,14 +7,11 @@
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
+#include "ottag.h"
+#include "libgpu.h"
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 rgbc;
     u32 xy0;
     u32 uv0;
@@ -43,7 +40,6 @@ typedef struct {
     u8 colourSel;                       // packet byte 3: picks one of three random r/g/b formulas (0 and default: blue largest; 1: red and green, low blue; 2: red largest)
 } Arg0;
 
-extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
@@ -62,7 +58,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     MATRIX m;
     Scratch *sp;
     PolyFT4 *p;
-    Tag *ot;
+    u32 *ot;
     s32 fp;
     s32 ang;
     s32 j;
@@ -96,9 +92,9 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     sp = (Scratch *)0x1F800000;
     sp->c8 = (rcos(ang) * 48) >> 12;
     sp->cC = (rsin(ang) * 48) >> 12;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     s = *args;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
 
     for (j = 0; j < 4; j++) {
         k = -1;
@@ -117,10 +113,10 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 base = j * 3 + (s16)(((D_800AE9D0_rand1 >> 8) & 7) + 2);
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-                e1 = base + (s32)(((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
+                e1 = base + (((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-                e2 = base + (s32)(((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
-                w = (u32)((((u32)(e2 * s) >> 12) * fp) * 72960) / 92160 / sp->otz;
+                e2 = base + (((D_800AE9D0_rand1 >> 8) & 0xF) * j) / 4;
+                w = ((((u32)(e2 * s) >> 12) * fp) * 72960) / 92160 / sp->otz;
                 e1 = (u32)(e1 * s) >> 12;
                 h = (u32)(e1 * fp) / sp->otz;
                 r4 = D_800AE9D0_rand1 * 5 + 1;
@@ -155,7 +151,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                     break;
                 }
 
-                p->tag.len = 9;
+                setlen(p, 9);
                 p->xy0 = xy0;
                 p->xy1 = xy1;
                 p->xy2 = xy2;
@@ -168,8 +164,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                 p->uv2 = 0x3F00;
                 p->uv1 = 0x3B003F;
                 p->uv3 = 0x3F3F;
-                p->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)p;
+                addPrim(&ot[sp->otz], p);
                 p++;
             }
         }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 extern int abs(int);
 
 typedef struct {
@@ -9,13 +10,6 @@ typedef struct {
     s16 clut;
     s16 w, h;
 } Spr;
-
-typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    s16 w, h;
-} Tile;
 
 typedef struct {
     s32 unk0;
@@ -39,18 +33,6 @@ typedef struct {
     u8 dat[0x40];
 } DrEnv;
 
-typedef struct {
-    s16 clip[4];
-    s16 ofs[2];
-    s16 tw[4];
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-    u8 pad[0x40];
-} DrawEnv;
-
 extern s32 D_801403FC_terrainPrimBufs;
 extern s32 *D_8014037C_charSelectPack;
 extern s32 D_80140394_padHeld;
@@ -69,7 +51,7 @@ extern u16 D_801384B4_menuScrollCurve[];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
 extern u8 D_80144E98_modelOts[][2][0x100];
-extern DrawEnv D_80179C80_drawEnvs[];
+extern DRAWENV D_80179C80_drawEnvs[];
 extern u8 D_8015F228_textDrawModes[][12];
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
@@ -85,7 +67,7 @@ extern s32 Ski_Rand_8011EF80(void);
 extern void SetSprt(Spr *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(Spr *, s32);
-extern void SetTile(Tile *);
+extern void SetTile(TILE *);
 extern void SetDrawMode(Mode *, s32, s32, s32, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 extern void Ski_InitModels_8010F10C(void);
@@ -96,8 +78,8 @@ extern void Ski_UpdatePads_8011F930(void);
 extern void Ski_StartFrame_8011FADC(s32);
 extern void Ski_DrawMenuBackground_80105118(void);
 extern void AddPrim(u8 *, void *);
-extern void SetDefDrawEnv(DrawEnv *, s32, s32, s32, s32);
-extern void SetDrawEnv(void *, DrawEnv *);
+extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
+extern void SetDrawEnv(void *, DRAWENV *);
 extern void Ski_ResetModelPrims_80117240();
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
@@ -129,7 +111,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     s16 rnd[8];
     SVECTOR rot;
     Spr sa[2];
-    Tile tb[2];
+    TILE tb[2];
     Mode mc[2];
     Spr sd[2];
     Spr se[2];
@@ -143,7 +125,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     s16 ya[4];
     SVECTOR pose[11];
     VECTOR scale;
-    DrawEnv env;
+    DRAWENV env;
     s16 scroll;
     s16 cur;
     s16 anim;
@@ -216,13 +198,13 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         setspr(&sa[i], 0xCE, 0x10, 0x68, 0x30, 0x60, 0x60, 0x7918);
         SetTile(&tb[i]);
         SetSemiTrans(&tb[i], 1);
-        tb[i].x = 0xD4;
-        tb[i].y = 0x16;
+        tb[i].x0 = 0xD4;
+        tb[i].y0 = 0x16;
         tb[i].w = 0x68;
         tb[i].h = 0x30;
-        (&tb[i])->g = 0x40;
-        (&tb[i])->r = 0;
-        (&tb[i])->b = 0x20;
+        (&tb[i])->g0 = 0x40;
+        (&tb[i])->r0 = 0;
+        (&tb[i])->b0 = 0x20;
         SetDrawMode(&mc[i], 0, 0, (u16)GetTPage(1, 0, 0x280, 0), 0);
         setspr(&sd[i], 0, 0, 0x40, 0x10, 0, 0, 0x78D8);
         se[i] = sd[i];

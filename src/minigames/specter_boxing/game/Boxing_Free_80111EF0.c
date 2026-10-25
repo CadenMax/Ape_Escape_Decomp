@@ -26,7 +26,7 @@ void Boxing_Free_80111EF0(void *ptr) {
         return;
     }
 
-    blk = (Block *)((u8 *)ptr - 8);
+    blk = ptr - 8;
     cur = D_80135E0C_heapHead;
     // goto loop: as a for/while loop, loop.c hoists the HEAP_PANIC address out of the search; needed for the byte match
 search:
@@ -66,7 +66,7 @@ void func_80111F9C(void *ptr) {
     Block *cur;
     Block *next;
 
-    blk = (Block *)((u8 *)ptr - 8);
+    blk = ptr - 8;
     cur = D_80135E0C_heapHead;
     // goto loop: as a for/while loop, loop.c hoists the HEAP_PANIC address out of the search; needed for the byte match
 search:

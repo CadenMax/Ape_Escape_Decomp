@@ -1,14 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rct;
-
-typedef struct {
-    Rct clip;
-    s16 ofs[2];
-    u8 pad[0x5C - 0xC];
-} DrawEnv;
+#include "libgpu.h"
 
 typedef struct {
     u8 pad[0x40];
@@ -41,7 +32,7 @@ extern s16 D_8012CF70_bestKoTimeText[];
 extern u8 *D_8012F044_boxerNames[];
 extern u8 D_8012F110_player1Text[];
 extern u8 D_8012F128_player2Text[];
-extern DrawEnv D_8016A4D0_drawEnvs[];
+extern DRAWENV D_8016A4D0_drawEnvs[];
 extern Blk40 D_8016A3E8_drawEnvPrims[];
 
 extern void Boxing_Decompress_801116E0(void *, void *);
@@ -60,18 +51,18 @@ extern void Boxing_PlaySE_80112038(s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
 extern void Boxing_PrintText_80104BA4(void *);
-extern void Boxing_GetTextRect_80104CB4(void *, Rct *);
-extern void Boxing_DrawFrame_80114F98(Rct *, u8 *, s32);
-extern void Boxing_DrawArrows_80115334(Rct *, u8 *, s32);
+extern void Boxing_GetTextRect_80104CB4(void *, RECT *);
+extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
+extern void Boxing_DrawArrows_80115334(RECT *, u8 *, s32);
 extern void AddPrims(u8 *, u8 *, u8 *);
-extern void SetDrawArea(u8 *, Rct *);
+extern void SetDrawArea(u8 *, RECT *);
 extern void AddPrim(u8 *, void *);
 extern int abs(int);
 
 s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     u8 *bufs[4];
     SVECTOR rot;
-    Rct r;
+    RECT r;
     s16 sel;
     s16 base;
     s16 dir;

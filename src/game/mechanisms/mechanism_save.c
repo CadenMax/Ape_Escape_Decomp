@@ -11,6 +11,7 @@
 #include "roomobj.h"
 #include "roommodel.h"
 #include "player.h"
+#include "camera.h"
 
 // A saved mechanism: D_800B90F0_mechanismSaves[64], 0x1E bytes each.
 typedef struct MechanismSave {
@@ -43,14 +44,11 @@ typedef struct {
 } MechanismInfo;
 
 extern MechanismSave D_800B90F0_mechanismSaves[64];
-extern Game D_800EC410_game;
 extern s16 D_800AFB00_slideZFlag;
 extern s16 D_800AFB02_barrierFlag;
 extern s16 D_800AFB04_poweredRideFlag;
 extern GameHi D_800F4410_gameHi;
 extern MechanismHandler *D_800AF948_mechanismTables[];
-extern RoomModel *D_800B4E24_roomModels;
-extern Player D_800EC2A0_player;
 extern VECTOR D_800EC2C4_playerPosX;
 
 extern s32 Save_GetFlag_8009640C(s16);
@@ -61,9 +59,7 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Mechanism_Trigger_8008FD10(s32, Mechanism *);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
-extern void Camera_Shake_80048A20(s32);
 extern void Zako_TriggerGenerator_80052D0C(s32);
-extern void EventCam_Start_8004D3BC(s32);
 extern void Player_WarpToEntrance_80032D58(s32, s32, s32);
 extern void func_8013FE04(void);
 extern void func_8013D000(void);

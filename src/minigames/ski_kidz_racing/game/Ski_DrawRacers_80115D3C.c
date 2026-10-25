@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 // A racer's render record, 0x34 bytes (D_80173980_racerRender), filled each frame and
 // drawn by Ski_DrawRacer_8011028C; only the position is read here.
@@ -7,19 +8,6 @@ typedef struct {
     s32 z;                              // racer z
     u8 pad8[0x2C];
 } Obj;
-
-// A course-map dot (TILE layout, see Ski_InitRaceHud_80102018).
-typedef struct {
-    u32 tag;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    s16 w;
-    s16 h;
-} Line;
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_801403D0_bufIdx;
@@ -34,7 +22,8 @@ extern Obj D_80173980_racerRender[];
 extern void *D_80173D88_racerPoses[];
 extern SVECTOR D_8016F298_racerPointHistory[][8][4];
 extern u8 D_80144E98_modelOts[][2][0x100];
-extern Line D_80142B28_courseMapDots[][5];
+// The course-map dots, TILEs (see Ski_InitRaceHud_80102018).
+extern TILE D_80142B28_courseMapDots[][5];
 extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
 extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
 extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);

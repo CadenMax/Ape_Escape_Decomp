@@ -108,8 +108,6 @@ typedef struct UnkStruct800EC410 {
 } UnkStruct800EC410;
 
 extern void *D_8013C218_ringBuf;
-extern Game D_800EC410_game;
-extern Pad D_800E53E0_pad;
 extern s32 D_8013C4F0_cdMode;
 extern Scene *D_8013C4F4_scene;
 extern s32 D_8013C520_sceneVSyncRate;
@@ -132,16 +130,15 @@ extern s32 D_8013C510_inGameSavedDepthCue24;
 extern s32 D_8013C514_inGameSavedDepthCue28;
 extern u32 D_8013C2C0_frameLimit;
 extern void *D_8013C228_cmdSetCameraHandler;
-extern RoomModel *D_800B4E24_roomModels;
 
 extern void *Mem_Smalloc_8008C17C(int);
 extern void StSetRing(void *, int);
 extern void StSetStream(int, int, int, int, int);
 extern s32 CdPosToInt(CdlLOC *);
+// Called through a cast where the bytes need it: calls that read an s32 return value.
 extern void CdIntToPos(s32, CdlLOC *);
 extern void SetDispMask(s32);
 extern s32 VSync(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void Cutscene_ClearObjectFlags_80139E80(void);
 extern void Effects_Update_80069C4C(void);
 extern void Effects_UpdatePools_8006AA58(void);
@@ -151,13 +148,12 @@ extern void DrawSync(s32 arg0);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Pad_Update_80013254(s32);
 extern s32 CdControl(s32, s32, s32);
 extern s32 CdSync(s32,void*);
 extern s32 CdRead2(s32);
 extern s32 CdReady(s32,void*);
 extern s32 CdControlB(s32, s32, s32);
-extern void VSyncCallback(s32);
+extern s32 VSyncCallback(s32);
 extern s32 ReadGeomScreen(void);
 extern void Cutscene_SaveRestoreVram_8013BAF0(s32);
 extern void Cutscene_ClearWords_8013AB38(void *, s32);
@@ -191,12 +187,10 @@ extern void printf(void *);
 extern void exit(s32);
 extern void Cd_FilePos_80012C0C(void *, s32);
 extern void Cutscene_CmdSetCameraScaled_80138114(void);
-extern void RoomModels_Draw_80016F54(void);
 extern void Hud_Draw_8005E120(void);
 extern void Boss_Update_8005AD08(void);
 extern void Vram_AnimateTextures_80069258(void);
 extern void Cutscene_EndRoomFixup_8005BC30(void);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 
 void Cutscene_StreamStart_8013644C(s32 pos, s32 mode);
@@ -358,10 +352,10 @@ void Cutscene_StreamStart_8013644C(s32 pos, s32 mode) {
     } while (CdRead2(mode) == 0);
 }
 
-void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 channel,s32 restart){
+void Cutscene_PlayXAUntilButton_801364A8(CdlLOC *start,CdlLOC *end,s32 channel,s32 restart){
  u8 result[8];Pos pos;Params params={1,channel,0};u32 limit,i;
  
- CdPosToInt((CdlLOC *)start);limit=CdPosToInt((CdlLOC *)end);
+ CdPosToInt(start);limit=CdPosToInt(end);
 
  do{
  if(restart){
@@ -376,7 +370,7 @@ void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 channel,s32 res
  CdControl(16,0,(s32)result);
  pos.m=result[0];pos.s=result[1];pos.f=result[2];
 
- if((u32)CdPosToInt((CdlLOC *)&pos)>limit)restart=1;
+ if(CdPosToInt((CdlLOC *)&pos)>limit)restart=1;
  Pad_Update_80013254(0);
  }while(!((u16)D_800E53E0_pad.held|(D_800E53E0_pad.held2<<16)));
 
@@ -386,7 +380,7 @@ void Cutscene_PlayXAUntilButton_801364A8(Pos *start,Pos *end,s32 channel,s32 res
 void Cutscene_SaveRenderState_801365FC(void) {
     RoomGrid *p;
 
-    D_8013C4F8_savedVSyncCallback = ((s32 (*)(s32))VSyncCallback)(0);
+    D_8013C4F8_savedVSyncCallback = VSyncCallback(0);
     D_8013C4FC_savedGeomScreen = ReadGeomScreen();
     p = &D_800EC060_roomGrid;
     D_8013C508_savedBackColor = p->backColour;
@@ -518,7 +512,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
         b.second = 0x42;
         b.sector = 0x33;
         CdIntToPos(base + CdPosToInt(&b), &b);
-        Cutscene_PlayXAUntilButton_801364A8((Pos *)&a, (Pos *)&b, 1, 0);
+        Cutscene_PlayXAUntilButton_801364A8(&a, &b, 1, 0);
     }
 
     Sound_SetCDVolume_80086320(2);
@@ -576,7 +570,7 @@ void Cutscene_InitDisplay_80136C2C(void) {
     }
 
     draw0 = ((MYDRAWENV *)&D_800EC420_gameDb);
-    SetDefDrawEnv(((MYDRAWENV *)&D_800EC420_gameDb), 0, m.y, 0x180, 0x100 - m.h);
+    SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
     SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);
     draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
     db = (DB *)((u8 *)draw0 - 0x10);

@@ -11,22 +11,14 @@
 #include "game.h"
 #include "pad.h"
 #include "tag24.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} PolyG4;
 
 typedef struct {
     u32 ot[4096];
@@ -39,49 +31,22 @@ typedef struct {
     s32 loadList;                       // file list for Load_StartList_80011194
 } Entry;
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 code;
-    s16 x0;
-    s16 y0;
-    u8 u0;
-    u8 v0;
-    u16 clut;
-} Sprt8;
-
 extern s32 D_80146770_state;
-extern Game D_800EC410_game;
 extern Unk8 D_80146760_clearRect;
 extern s32 D_80146774_cursor;
-extern Pad D_800E53E0_pad;
 extern u8 D_80146908_title[];
 extern u8 D_80146910_rowNames[][16];
 extern Entry D_80146878_entries[];
 extern u8 D_801469D0_glyphWidths[];
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
-extern void Cd_Manage_800125B8(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Load_StartList_80011194(s32);
-extern s32 Load_Poll_800116C0(void);
 extern void Gfx_ResetScreen_8005BF10(void);
 extern void Room_Enter_80031B80(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
@@ -206,33 +171,33 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
         CutsceneViewer_DrawText_8014666C(D_80146910_rowNames[i], 0x6E, i * 20 + 0x46, 1);
     }
 
-    ((PolyG4 *)D_800EC410_game.prim)->len = 8;
-    ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
-    ((PolyG4 *)D_800EC410_game.prim)->code |= 2;
-    ((PolyG4 *)D_800EC410_game.prim)->x0 = 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->y0 = D_80146774_cursor * 20 + 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->x1 = 0x104;
-    ((PolyG4 *)D_800EC410_game.prim)->y1 = D_80146774_cursor * 20 + 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->x2 = 0x6E;
-    ((PolyG4 *)D_800EC410_game.prim)->y2 = D_80146774_cursor * 20 + 0x56;
-    ((PolyG4 *)D_800EC410_game.prim)->x3 = 0x104;
-    ((PolyG4 *)D_800EC410_game.prim)->y3 = D_80146774_cursor * 20 + 0x56;
-    ((PolyG4 *)D_800EC410_game.prim)->r0 = 0xF5;
-    ((PolyG4 *)D_800EC410_game.prim)->g0 = 0xDC;
-    ((PolyG4 *)D_800EC410_game.prim)->b0 = 0xC8;
-    ((PolyG4 *)D_800EC410_game.prim)->r1 = 0xE6;
-    ((PolyG4 *)D_800EC410_game.prim)->g1 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b1 = 0x28;
-    ((PolyG4 *)D_800EC410_game.prim)->r2 = 0xC4;
-    ((PolyG4 *)D_800EC410_game.prim)->g2 = 0x46;
-    ((PolyG4 *)D_800EC410_game.prim)->b2 = 0x3C;
-    ((PolyG4 *)D_800EC410_game.prim)->r3 = 0x5F;
-    ((PolyG4 *)D_800EC410_game.prim)->g3 = 0xA;
-    ((PolyG4 *)D_800EC410_game.prim)->b3 = 8;
+    setlen(D_800EC410_game.prim, 8);
+    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
+    ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x6E;
+    ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_80146774_cursor * 20 + 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->x1 = 0x104;
+    ((POLY_G4 *)D_800EC410_game.prim)->y1 = D_80146774_cursor * 20 + 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->x2 = 0x6E;
+    ((POLY_G4 *)D_800EC410_game.prim)->y2 = D_80146774_cursor * 20 + 0x56;
+    ((POLY_G4 *)D_800EC410_game.prim)->x3 = 0x104;
+    ((POLY_G4 *)D_800EC410_game.prim)->y3 = D_80146774_cursor * 20 + 0x56;
+    ((POLY_G4 *)D_800EC410_game.prim)->r0 = 0xF5;
+    ((POLY_G4 *)D_800EC410_game.prim)->g0 = 0xDC;
+    ((POLY_G4 *)D_800EC410_game.prim)->b0 = 0xC8;
+    ((POLY_G4 *)D_800EC410_game.prim)->r1 = 0xE6;
+    ((POLY_G4 *)D_800EC410_game.prim)->g1 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b1 = 0x28;
+    ((POLY_G4 *)D_800EC410_game.prim)->r2 = 0xC4;
+    ((POLY_G4 *)D_800EC410_game.prim)->g2 = 0x46;
+    ((POLY_G4 *)D_800EC410_game.prim)->b2 = 0x3C;
+    ((POLY_G4 *)D_800EC410_game.prim)->r3 = 0x5F;
+    ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
+    ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = buf->ot;
     addPrim24(ot, D_800EC410_game.prim);
-    D_800EC410_game.prim = (PolyG4 *)D_800EC410_game.prim + 1;
+    D_800EC410_game.prim = (POLY_G4 *)D_800EC410_game.prim + 1;
     return 0;
 }
 
@@ -277,13 +242,13 @@ s32 CutsceneViewer_Play_80146500(void) {
 
 void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
     u8 *prim = D_800EC410_game.prim;
-    Tag *ot = (Tag *)D_800EC410_game.ot;
-    Sprt8 *sprt;
+    u32 *ot = D_800EC410_game.ot;
+    SPRT_16 *sprt;
     u8 c;
 
     for (c = *str; c != 0; c = *str) {
-        sprt = (Sprt8 *)prim;
-        sprt->len = 3;
+        sprt = (SPRT_16 *)prim;
+        setlen(sprt, 3);
         sprt->code = 0x7D;
         sprt->x0 = x;
         sprt->y0 = y;

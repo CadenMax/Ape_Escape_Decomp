@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "sprt.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT;
+#include "libgpu.h"
 
 extern u16 D_80140366_textClut;
 extern void MoveImage(RECT *, s32, s32);

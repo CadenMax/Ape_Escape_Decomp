@@ -12,6 +12,7 @@
 #include "libgpu.h"
 #include "game.h"
 #include "pad.h"
+#include "sound.h"
 
 // A SPRT primitive.
 typedef struct {
@@ -52,9 +53,7 @@ typedef struct {
     s16 x3, y3;
 } PolyG4;
 
-extern Game D_800EC410_game;
 extern OptionsMenu D_800BF050_pauseOptions;
-extern Pad D_800E53E0_pad;
 extern u32 D_800B2918_optionsCursorUV;
 extern u32 D_800B2900_optionsIconUVs[];
 extern u8 D_800B2924_optionsStrings[];
@@ -68,7 +67,6 @@ extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern void Pause_DrawCursor_800821B0(s32, s32, s32);
 extern void Text_SetPos_8008DE90(s32, s32);
 extern void Text_Print_8008DEA8(u8 *);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 Sound_SetStereo_80087D3C(s32);
 extern s32 Sound_SetVolume_800863BC(s32, s32);
 extern void Sound_ResetVolume_80086500(s32);

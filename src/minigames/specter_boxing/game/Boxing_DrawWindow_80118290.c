@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
+#include "libgpu.h"
 
 typedef struct {
     u8 pad0[6];
@@ -22,18 +16,18 @@ extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
 extern Txt D_8012EEC0_roundClockText;
 extern Txt D_8012EED4_trainingTimeText;
-extern void Boxing_DrawFrame_80114F98(Rect *, u8 *, s32);
+extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
 extern void Boxing_PlaySE_80112038(s32);
-extern void Boxing_DrawMenu_801154EC(u16 *, s32, Rect *);
+extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
 extern void Boxing_PrintText_80104BA4(Txt *);
 
 // Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0x38). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
-void Boxing_DrawWindow_80118290(Rect *r) {
+void Boxing_DrawWindow_80118290(RECT *r) {
     Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0x38, 0xF);
 }
 
 s32 func_801182B8(u16 *tbl, s16 flag) {
-    Rect r;
+    RECT r;
     s16 old;
     s16 n;
     s16 k;

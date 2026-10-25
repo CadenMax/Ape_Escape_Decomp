@@ -1,14 +1,11 @@
 #include "ctx.h"
+#include "libgpu.h"
 
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
-
-extern void LoadImage_80108B18(RECT16 *, u32 *);
+extern void LoadImage_80108B18(RECT *, u32 *);
 extern u16 GetTPage(s32, s32, s32, s32);
 
 u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
-    RECT16 rect;
+    RECT rect;
 
     rect.x = x;
     rect.y = y;

@@ -6,7 +6,6 @@ typedef struct Vec8 {
     s16 vx, vy, vz, pad;
 } Vec8;
 
-extern Game D_800EC410_game;
 // two overlay entry points that share one load address (Game.room 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
 extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
@@ -14,7 +13,6 @@ extern void D_80141418_type3ABreakBurst(s32, s32, s32);
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *, s32);
-extern void Zako_Defeat_80051F3C(Zako *);
 extern void memset(void *, s32, s32);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
@@ -43,7 +41,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         }
 
         o->anim = 0;
-        o->animFrame = *o->animTable;
+        o->animFrame = o->animTable[0].start;
         o->flags.w |= 8;
     }
 

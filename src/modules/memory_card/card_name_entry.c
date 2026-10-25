@@ -16,21 +16,8 @@
 #include "game.h"
 #include "libgpu.h"
 #include "tag24.h"
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-} POLY_G3;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
+#include "ottag.h"
+#include "sound.h"
 
 // The packet being built, at the game's packet cursor.
 #define G4 ((POLY_G4 *)D_800EC410_game.prim)
@@ -38,14 +25,12 @@ typedef struct {
 
 // Links the packet at the cursor in front of the current draw buffer's ordering table.
 #define LINK_PRIM() { \
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
+        OtTag *ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; \
         u32 t = getaddr24(ot); \
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8); \
         setaddr24(D_800EC410_game.prim, t); \
     }
 
-extern Game D_800EC410_game;
-extern CardState D_800E3940_card;
 extern s16 D_8013C5D4_savedFileListMode;
 extern CardFile D_800E1940_cardFile;
 extern u8 D_8013C5E0_name[];
@@ -58,7 +43,6 @@ extern s16 D_8013C5D2_pageColumns;
 extern s16 D_8013C560_nameLabelShown[];
 extern s16 D_8013C5F0_buttonPressTimers[];
 extern u16 D_8013AF78_fileListMode;
-extern Pad D_800E53E0_pad;
 extern u8 D_8013C570_charGrid[];
 extern s32 D_800E5548_padRepeat;
 
@@ -67,9 +51,7 @@ extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
 extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern void CardMenu_DrawBackground_80139A80(void);
-extern void Card_Request_80010000(s32, s32);
 extern u8 *CardMenu_GetDefaultName_8013FD74(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Pause_DrawCursor_800821B0(s32, s32, s32);
 extern s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown);
 extern void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY);

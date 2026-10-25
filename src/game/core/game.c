@@ -14,6 +14,8 @@
 #include "libgpu.h"
 #include "cd.h"
 #include "player.h"
+#include "sound.h"
+#include "camera.h"
 
 // The Game block (include/game.h) from +0x8000, as Game_ResetNewGame_8005CE24 writes it through a pointer to D_800EC410_game + 0x8000.
 typedef struct {
@@ -52,11 +54,9 @@ typedef struct FlipQueue {
 
 extern PadRecv D_800E5390_padBufs[2];
 extern s32 D_800E55A0_padActionStickMode;
-extern Game D_800EC410_game;
 extern s32 D_800A8B38_demoPlaying;
 extern int D_800B4E20_drawSyncTime;
 extern DrawBuffer D_800EC420_gameDb[2];
-extern Player D_800EC2A0_player;
 extern CdManager D_800E3950_cd;
 extern s32 D_800E3958_cdLoadPhase;
 extern s32 D_800E3960_cdSeekSector;
@@ -106,21 +106,16 @@ extern void SetDispMask(s32);
 extern void Stage_EnterRoom_80096794(s32);
 extern void Player_Init_8003274C(void);
 extern void Room_Enter_80031B80(s32, s32);
-extern void Player_SetMode_8007B3D4(s32);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Room_RestoreStateOnEnter_800973C0(s32);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
-extern void Sound_StartBGM_80087534(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Transition_ArrivalInit_80095000(void);
 extern void Transition_StageStartInit_80095028(void);
 extern void Save_SetProgressByte_80096440(s32, s32);
 extern void Stage_StoreProgress_80096EEC(void);
 extern void Sound_FadeOutBGM_800876E4(void);
 extern void Camera_ExitLook_80048450(void);
-extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Stage_UpdateClearStatus_80097CDC(void);
 extern void Save_StoreStageStatus_80096718(s32);
 extern void Load_SeekRoom_800114D8(s32);
@@ -132,11 +127,9 @@ extern void Transition_LeaveStageInit_8009554C(void);
 extern void Cd_PlayXA_80011F6C(s32);
 extern void Transition_LeaveStageEndInit_80095668(void);
 extern void func_8013EA24(void);
-extern void Cd_Manage_800125B8(void);
 extern s32 Room_CheckTriggerZones_80010D80(s32);
 extern s32 Load_RoomStartSector_80010D04(s32);
 extern void Transition_SwapAndWipe_8007A1AC(void);
-extern s32 Load_Poll_800116C0(void);
 extern void Transition_ArrivalUpdate_80095020(void);
 extern void Transition_StageStartUpdate_80095110(void);
 extern void Transition_StageClearUpdate_80095544(void);

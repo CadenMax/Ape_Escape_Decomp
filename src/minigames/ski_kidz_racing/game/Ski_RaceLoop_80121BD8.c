@@ -1,38 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT;
-
-typedef struct {
-    RECT disp;
-    RECT screen;
-    u8 isinter, isrgb24, pad0, pad1;
-} DISPENV;
-
-typedef struct {
-    RECT clip;
-    s16 ofs[2];
-    RECT tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-    u32 dr_env[16];
-} DRAWENV;
-
-typedef struct {
-    u32 tag;
-    u32 code[2];
-} DR_AREA;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    s16 w, h;
-} TILE;
+#include "libgpu.h"
 
 typedef struct {
     s32 a;
@@ -302,7 +269,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         break;
     }
 
-    Ski_LoadCourse_8011FF38(-1, (u16)(D_801403F8_raceFlags & 0x400));
+    Ski_LoadCourse_8011FF38(-1, (D_801403F8_raceFlags & 0x400));
     Ski_InitSky_80119E10(D_8014043A_course);
 
     if (D_801403F8_raceFlags & 0x80) {

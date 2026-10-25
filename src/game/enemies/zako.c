@@ -34,12 +34,6 @@ typedef struct {
     s32 animOfs;                        // 0x1C .ZED offset of this type's animation block (u16 count, a second u16, then count {start, end} pairs)
 } ZakoTypeData;
 
-// An animation of Zako.animTable.
-typedef struct {
-    u16 start;                          // first frame of the animation
-    u16 end;                            // last frame of the animation
-} AnimRange;
-
 // The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
 typedef struct {
     u8 pad0[0x298];
@@ -113,16 +107,12 @@ typedef struct Vec3s32 {
     s32 z;
 } Vec3s32;
 
-extern Game D_800EC410_game;
 extern ZakoCtl D_800E7890_zakoCtl;
-extern ZakoGen D_800E7860_zakoGen;
-extern Zako D_800E6A20_zako[];
 extern s8 D_800E7870_zakoSpawnSlots[];
 extern s16 D_800B4E10_offscreenFarZ;
 extern s16 D_800B4E12_offscreenFarZWide;
 extern u32 D_800B8DC0_zakoRoomKills[];
 extern s32 D_800A5040_strZakoSightOverflow;
-extern Player D_800EC2A0_player;
 extern u8 D_800E78A4_zakoMask;
 extern s16 D_800E78A0_zakoCount;
 extern GameHi D_800F4410_gameHi;
@@ -193,7 +183,6 @@ void Zako_UpdateAll_800511C4(void);
 void Zako_DrawAll_80051554(void);
 void Zako_SetTypeModel_80052058(s32 model, s32 type);
 void Zako_SetAnimSet_80052154(Zako *z, s32 type);
-void Zako_Defeat_80051F3C(Zako *z);
 void Zako_EndKnockback_80052900(Zako *z);
 s16 Zako_UpdateKnockback_80052A44(Zako *obj);
 void Zako_UpdateAttackLatch_80052BE8(Zako *z);
@@ -581,8 +570,8 @@ void Zako_UpdateAll_800511C4(void) {
 
         p->flags.w &= ~0x100;
         p->animFrame++;
-        if (((AnimRange *)p->animTable)[p->anim].end < p->animFrame) {
-            p->animFrame = ((AnimRange *)p->animTable)[p->anim].start;
+        if (p->animTable[p->anim].end < p->animFrame) {
+            p->animFrame = p->animTable[p->anim].start;
         }
 
         if (p->turnLeft != 0) {
@@ -995,7 +984,7 @@ void Zako_SetAnimSet_80052154(Zako *z, s32 type) {
 
     anims = (s32 *)Zako_GetAnimTable_800520C8(z, type);
     if (anims != 0) {
-        z->animTable = (u16 *)anims;
+        z->animTable = (AnimRange *)anims;
         z->animFrame = 0;
         z->anim = 0;
     }
@@ -1250,7 +1239,7 @@ void Zako_EndKnockback_80052900(Zako *z) {
         anim = z->prevAnim;
         if (anim != z->anim) {
             z->anim = anim;
-            z->animFrame = ((AnimRange *)z->animTable)[z->anim].start;
+            z->animFrame = z->animTable[z->anim].start;
         }
     }
 }
@@ -1259,7 +1248,7 @@ void Zako_CheckHit_800529C0(Zako *z) {
     if (((z->flags.w >> 12) & 1) && (Zako_IsHitBySpike_80052660((u8 *)z) == 1)) {
         z->prevAnim = z->anim;
         z->anim = z->hitAnim;
-        z->animFrame = z->animTable[z->anim * 2];
+        z->animFrame = z->animTable[z->anim].start;
         Zako_TakeHit_80052600(z);
         Zako_PlayHitEffect_80052884(z);
     }
@@ -1303,7 +1292,7 @@ s16 Zako_UpdateKnockback_80052A44(Zako *obj) {
 
         return 1;
     } else {
-        if (obj->animFrame == ((AnimRange *)obj->animTable)[obj->anim].end)
+        if (obj->animFrame == obj->animTable[obj->anim].end)
             return 2;
     }
 }

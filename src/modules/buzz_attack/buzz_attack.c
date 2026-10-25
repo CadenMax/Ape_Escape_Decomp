@@ -85,15 +85,11 @@ typedef struct ScratchPad {
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } ScratchPad;
 
-extern Game D_800EC410_game;
 extern s32 D_800EC2C4_playerPosX;
 extern s32 D_800EC2CC_playerPosZ;
 extern Monkey D_800E55C0_monkeys[8];
-extern Player D_800EC2A0_player;
 extern void *D_800EC414_gamePrim;
-extern CamZoneBox D_800E6980_camZoneBox;
 
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern Eff *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);
@@ -103,6 +99,7 @@ extern void Camera_EaseEye_80047484(Obj *, s32, s32, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
+// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
 s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx);
 
 // ---- Mechanisms -----------------------------------------------------------

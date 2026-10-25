@@ -1,16 +1,10 @@
 #include "ctx.h"
+#include "libgpu.h"
 
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect16;
-
-extern void ClearImage(Rect16 *rect, s32 r, s32 g, s32 b);
+extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 
 void Ski_ClearFrameBuffers_8011EB8C(void) {
-    Rect16 rect;
+    RECT rect;
 
     rect.x = 0;
     rect.y = 0;

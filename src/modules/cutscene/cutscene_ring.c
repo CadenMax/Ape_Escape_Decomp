@@ -7,6 +7,7 @@
 #include "ctx.h"
 #include "cutscene.h"
 #include "tag24.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 tag[3];
@@ -96,7 +97,7 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
 
     for (i = 0; i < 14; i++) {
         j = i + 1;
-        p->len = 5;
+        setlen(p, 5);
         p->rgbc = D_8013C768_ringColor;
         p->xy0 = (&D_8013C600_ring.a[1])[i].xy;
         p->xy1 = D_8013C600_ring.a[i].xy;
@@ -115,7 +116,7 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
 
     {
         u32 *c = &D_8013C600_ring.rgbc;
-        p->len = 5;
+        setlen(p, 5);
         p->rgbc = *c;
     }
 

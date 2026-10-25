@@ -34,7 +34,6 @@ typedef struct {
     s32 unk0[4];
 } CardTitle16;
 
-extern CardState D_800E3940_card;
 extern CardFile D_800E1940_cardFile;
 extern char D_800A38D0_cardSysName[];
 extern char D_800A38E0_cardPktName[];

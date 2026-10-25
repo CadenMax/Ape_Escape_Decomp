@@ -128,7 +128,6 @@ typedef struct FrameSE {
 
 extern SoundState D_800BF730_sound;
 extern s16 D_800BF73A_soundMasterVol;
-extern Game D_800EC410_game;
 extern u16 D_800BF740_soundSfxVolume;
 extern s16 D_800BF73E_soundBgmVolume;
 extern s16 D_800BF736_soundBgmSeq;
@@ -139,7 +138,6 @@ extern RoomLoops D_800B2A70_roomSoundLoops[];
 extern char D_800A62E0_strSndLoopGetErrorLoop[];
 extern Monkey D_800E55C0_monkeys[];
 extern GameHiTransition D_800F4410_gameHi;
-extern Player D_800EC2A0_player;
 extern SVECTOR D_800BF748_soundListener;
 extern u8 D_800E69C8_camRadarView;
 extern BankHandle D_800BF732_soundBgmBank;
@@ -153,15 +151,11 @@ extern char D_800A633C_strSndLoopGetError[];
 extern char D_800A635C_strSndLoopGetErrorAdd[];
 extern FrameSE D_800BF6D0_frameSEs[12];
 
-s32 Sound_StopSEResetVolume_80086248(void);
 s32 Sound_ResetVolume_80086500(s32 apply);
 s32 Sound_OpenBGM_80087460(void);
-s32 Sound_StartBGM_80087534(void);
 s32 Sound_UpdateBGMLayers_8008772C(void);
-s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out);
 s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out);
-s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 s32 Sound_ClearLoops_8008826C(void);
 SoundLoop *Sound_AllocLoopSlot_800882A8(void);
 s32 Sound_ReleaseLoopSlot_800882E4(s16 sound, s16 handle);

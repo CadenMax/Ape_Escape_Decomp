@@ -15,6 +15,8 @@
 #include "player.h"
 #include "roommodel.h"
 #include "collision.h"
+#include "camera.h"
+#include "pad.h"
 
 // A position as three s16.
 typedef struct Vec3s {
@@ -196,9 +198,6 @@ typedef struct HazardSphereMech {
     s16 unk10;                          // hurt kind: 1 -> hit word 0x301 (Player_StartHurtEffect kind 1, SE 0x34), 2 -> 0x401 (kind 3, SE 0x35), else 0x201 (kind 2, SE 0x33); damage is 1 in every case
 } HazardSphereMech;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
-extern RoomModel *D_800B4E24_roomModels;
 extern s32 D_800EC2C8_playerPosY;
 extern s16 D_800EC2F8_playerFloorObj;
 
@@ -214,8 +213,6 @@ extern s16 MessageObj_Add_8007174C(s16, Vec3s *, s16);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
 extern void Effect_SpawnXYZ_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Camera_Shake_80048A20(s32 arg0);
 extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
 extern void Effect_Break_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -223,7 +220,6 @@ extern void Sound_PlaySEAt_80087AF8(s32, SoundPos *);
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern s32 Sound_PlayLooped_800879B8(s16, s16);
 extern void Sound_StopSE_80088144(s32, s16);
@@ -231,7 +227,6 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, SoundPos *);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void EventCam_Start_8004D3BC(s32);
 
 // ---- Simple handlers -----------------------------------------------------
 

@@ -149,7 +149,7 @@ loop:
                 y2 = y;
 
                 if (sel != i || !(D_80135D00_frameCount & 8)) {
-                    Boxing_PrintBoxerName_80104BE4(0x3C, (s16)y + 7, (s16)n);
+                    Boxing_PrintBoxerName_80104BE4(0x3C, y + 7, (s16)n);
                 }
 
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }

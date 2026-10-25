@@ -16,17 +16,13 @@
 #include "game.h"
 #include "player.h"
 #include "hud.h"
+#include "sound.h"
 
-extern Game D_800EC410_game;
 extern s16 D_800B38A4_stageStartState;
 extern u16 D_800B38A6_stageStartTimer;
 extern s32 Stage_IsTimed_80097758(void);
 extern void Cd_PlayXA_80011F6C(s32);
-extern Player D_800EC2A0_player;
-extern void Player_SetMode_8007B3D4(s32 arg0);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Hud_ShowCookies_8005E45C(s32);
-extern s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance);
 extern void Countdown_SetDigit_80098410(s32);
 extern void StageClock_Start_8005DD48(void);
 extern s32 Room_EntryShowsHud_80097700(void);

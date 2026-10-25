@@ -44,11 +44,11 @@ void Banana_DancerBounce_80103E5C(Obj *o) {
         }
 
         for (j = 2; j < 4; j++) {
-            { s8 *t = (s8 *)D_80115E0C_bobTable; o->off[j].b = t[D_80118CC8_bobFrame]; }
+            { s8 *t = D_80115E0C_bobTable; o->off[j].b = t[D_80118CC8_bobFrame]; }
         }
 
         for (i = 4; i < 6; i++) {
-            { s8 *t = (s8 *)D_80115E0C_bobTable; o->off[i].b += t[D_80118CC8_bobFrame]; }
+            { s8 *t = D_80115E0C_bobTable; o->off[i].b += t[D_80118CC8_bobFrame]; }
         }
         break;
     }

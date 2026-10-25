@@ -1,18 +1,12 @@
 #include "ctx.h"
-
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect16;
+#include "libgpu.h"
 
 extern void VSync(int);
 extern void SetDispMask(int);
-extern void ClearImage(Rect16 *, int, int, int);
+extern void ClearImage(RECT *, int, int, int);
 
 void Ski_ClearVram_8011EB08(void) {
-    Rect16 rect;
+    RECT rect;
 
     VSync(0);
     SetDispMask(0);

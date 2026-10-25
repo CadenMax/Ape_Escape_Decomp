@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 extern u32 *D_8011654C_gpuData;
 extern u32 *D_80116550_gpuStatus;
@@ -24,7 +21,7 @@ extern u32 LibGpu_param_8010A68C(u32);
 extern void LibGpu_cwc_8010A644(u32 *);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1914: builds and sends the fill-rectangle packet behind ClearImage.
-s32 LibGpu_clr_80109EE0(Rect *rect, u32 color) {
+s32 LibGpu_clr_80109EE0(RECT *rect, u32 color) {
 
     rect->w = rect->w < 0 ? 0 : (rect->w > D_8011644C_vramWidth - 1 ? D_8011644C_vramWidth - 1 : rect->w);
     rect->h = rect->h < 0 ? 0 : (rect->h > D_8011644E_vramHeight - 1 ? D_8011644E_vramHeight - 1 : rect->h);

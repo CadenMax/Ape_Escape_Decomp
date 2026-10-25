@@ -8,6 +8,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
+#include "sound.h"
 
 typedef struct Unk8013D000 {
     s16 type;                           // Mechanism.type
@@ -22,16 +23,12 @@ typedef struct Arg {
     s16 state;                          // Mechanism.state: 0 and 2 wait for Spike z >= -0x7FF (0 calls Cutscene_Request_8009B890(0) -> 1, 2 starts the boss -> 3); 1 waits for Cutscene_IsActive 0, starts the boss -> 3; 3 until zako 0 status 1 -> Cutscene_Request_8009B890(1), 4; 4 waits for the cutscene, Game_Transition 0x12 -> 5
 } Arg;
 
-extern Game D_800EC410_game;
 extern s32 D_800EC2CC_playerPosZ;
 extern u16 D_800E6A7E_zako0Status;
-
-extern void Sound_StopAndUnload_800870A8(s32);
-extern void Sound_StartBGM_80087534(void);
 extern s32 Cutscene_IsActive_8009B880(void);
+
 extern void Cutscene_Request_8009B890(s32);
 extern void TVTower_Boss_Start_80140760(void);
-extern void Game_Transition_8005D130(s32, s32, s32);
 
 s32 Mechanism_BossEventInit_8013D000(Unk8013D000 *ev) {
     ev->unk6 = 0;

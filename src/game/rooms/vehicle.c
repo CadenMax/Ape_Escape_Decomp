@@ -22,10 +22,7 @@ typedef struct VehicleFileHdr {
     u16 unkE;
 } VehicleFileHdr;
 
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern Gadgets D_800F51E0_gadgets;
-extern Vehicle *D_800B4E84_vehicle;
 extern void *D_800B4E80_boatRiddenCb;
 extern void *D_800B4E88_tankRiddenCb;
 extern void *D_800B4E8C_boatIdleCb;

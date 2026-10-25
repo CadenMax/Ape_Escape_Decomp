@@ -14,6 +14,10 @@
 #include "pad.h"
 #include "roommodel.h"
 #include "tag24.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -49,40 +53,9 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} UpdateTag;
-
-typedef struct {
     u32 ot[0x1000];
     u8 pad[0x78];
 } UpdateDrawBuf;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} PolyFT4;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x, y;
-    s16 w, h;
-} Tile;
 
 typedef struct {
     u8 pad0[0x18];
@@ -96,23 +69,6 @@ typedef struct {
     void *anims;                        // {start, end} per animation
     u8 pad78[0x88 - 0x78];
 } Anim;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} DrawTextPolyFT4;
 
 typedef struct Entry {
     u16 start;                          // first frame of the animation
@@ -151,32 +107,9 @@ typedef struct Sys {
 } Sys;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag ot[0x1000];
+    OtTag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u8 tag[3], len;
-    u32 mode;
-} DrMode;
 
 typedef struct Pair {
     u16 start;                          // first frame of the animation
@@ -212,14 +145,6 @@ typedef struct Item {
 
 typedef struct {
     u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-} Sprt8;
-
-typedef struct {
-    u8 tag[3], len;
     u32 mode;
     u8 r, g, b, code;
     s16 x, y;
@@ -241,24 +166,6 @@ typedef struct Cell {
         u8 b[4];
     } col;
 } Cell;
-
-typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-} P_TAG;
-
-typedef struct {
-    unsigned int addr : 24;
-    unsigned char len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} MESH_POLY_G4;
 
 typedef struct {
     u32 xy;
@@ -305,7 +212,6 @@ typedef struct {
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern Unk8 D_801394C0_clearRect;
-extern Game D_800EC410_game;
 extern ScriptCtl D_80139B70_scriptCtl;
 extern s16 D_80139B74_scriptCtlClut;
 extern u8 D_801395D4_loadListRace[];
@@ -315,16 +221,14 @@ extern s16 D_80139590_state;
 extern s16 D_80139592_allCleared;
 extern s16 D_80139A00_loading;
 extern s16 D_80139A02_waitTimer;
-extern RoomModel *D_800B4E24_roomModels;
 extern Obj D_80139BD0_models[];
 extern s16 D_80139894_scriptRaceWin[];
 extern s16 D_8013990C_scriptRaceLose[];
-extern Pad D_800E53E0_pad;
 extern s16 D_80139848_scriptAllStagesCleared[];
 extern s16 D_801395EC_scriptClear[];
 extern s16 D_80139678_scriptAllClear[];
 extern s16 D_801397C4_scriptTimeAttack[];
-extern DrawTextPolyFT4 *D_800EC414_gamePrim;
+extern POLY_FT4 *D_800EC414_gamePrim;
 extern u8 D_80139A04_glyphWidths[];
 extern Event D_801399B0_textEvents[];
 extern u8 D_80139980_strings[];
@@ -346,7 +250,6 @@ extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
@@ -354,36 +257,28 @@ extern void Light_SetMode_80015D78(s32, s32, s32, s32);
 extern void Mem_Init_8008C0FC(void);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Cd_Manage_800125B8(void);
-extern void Cd_StopXA_8001231C(void);
-extern void Sound_StopAndUnload_800870A8(s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_CutsceneSeen_80096648(s32);
-extern s32 Load_Poll_800116C0(void);
-extern void Sound_StopSEResetVolume_80086248(void);
 extern void Room_SetAreaBoxes_800433A0(s32);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern void Model_Bind_80015AE0(Anim *, void *);
 extern s32 Save_StageStatus_80096660(s32);
-extern void RoomModels_Draw_80016F54(void);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Text_SetPos_8008DE90(short a, short b);
 extern void Text_Print_8008DEA8(int a);
 extern s32 Text_Width_8008DEFC(u8 *);
 extern void SetDrawStp(u8 *, s32);
-extern void SetDrawMove(void *, Rect *, s32, s32);
+extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void VectorNormalSS(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
 extern void Model_Draw_80017CF4(void *, s32 *, Item *);
+// Called through a cast where the bytes need it: calls that pass s32 where it takes u16.
 extern s16 *TimeAttack_RankTimes_80097F40(u16);
 extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s16 *);
@@ -697,7 +592,7 @@ s32 Results_Update_801368FC(void) {
     RoomModel *o;
     Anim *t;
     s32 *q;
-    PolyFT4 *p;
+    POLY_FT4 *p;
     UpdateDrawBuf *buf;
     s32 k;
     s32 x;
@@ -724,8 +619,8 @@ s32 Results_Update_801368FC(void) {
         Room_SetAreaBoxes_800433A0(0);
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
-        D_800EC410_game.modelTable = (Table *)((u8 *)base + base->ent[10].off * 4);
-        D_800EC410_game.modelPlacements = (Rec *)((u8 *)base + base->ent[11].off * 4 + 4);
+        D_800EC410_game.modelTable = (u8 *)base + base->ent[10].off * 4;
+        D_800EC410_game.modelPlacements = (u8 *)base + base->ent[11].off * 4 + 4;
         D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
 
@@ -734,7 +629,7 @@ s32 Results_Update_801368FC(void) {
             D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
             D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].y;
             D_800B4E24_roomModels[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
             D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
             *o->model &= 0xFFFF1FFF;
@@ -754,27 +649,27 @@ s32 Results_Update_801368FC(void) {
         }
 
         if (D_800EC410_game.room == 0xFF) {
-            D_80139B70_scriptCtl.pc = (u16 *)D_80139848_scriptAllStagesCleared;
+            D_80139B70_scriptCtl.pc = D_80139848_scriptAllStagesCleared;
             D_80139B70_scriptCtl.counterLimits = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
             case 0xC:
                 if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
-                    D_80139B70_scriptCtl.pc = (u16 *)D_80139678_scriptAllClear;
+                    D_80139B70_scriptCtl.pc = D_80139678_scriptAllClear;
                     Results_CheckAllCleared_80138AF0();
                 } else {
-                    D_80139B70_scriptCtl.pc = (u16 *)D_801395EC_scriptClear;
+                    D_80139B70_scriptCtl.pc = D_801395EC_scriptClear;
                     D_800EC410_game.selAdvance = 1;
                 }
                 break;
             case 0x14:
-                D_80139B70_scriptCtl.pc = (u16 *)D_801397C4_scriptTimeAttack;
+                D_80139B70_scriptCtl.pc = D_801397C4_scriptTimeAttack;
                 break;
             case 0x19:
                 if (D_800EC410_game.transitionReq.h == 8) {
-                    D_80139B70_scriptCtl.pc = (u16 *)D_80139894_scriptRaceWin;
+                    D_80139B70_scriptCtl.pc = D_80139894_scriptRaceWin;
                 } else {
-                    D_80139B70_scriptCtl.pc = (u16 *)D_8013990C_scriptRaceLose;
+                    D_80139B70_scriptCtl.pc = D_8013990C_scriptRaceLose;
                 }
                 break;
             }
@@ -784,7 +679,7 @@ s32 Results_Update_801368FC(void) {
         Results_RunScript_801374C4();
         Results_LookAt_80136000(&D_80139B70_scriptCtl.eye, &D_80139B70_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        Results_UpdateModels_80137F48((Item *)((Anim *)&D_80139BD0_models));
+        Results_UpdateModels_80137F48((Item *)(&D_80139BD0_models));
         D_80139590_state = 1;
         D_80139B70_scriptCtl.wipePhase = 0;
         D_80139B70_scriptCtl.wipeStep = 0;
@@ -793,10 +688,10 @@ s32 Results_Update_801368FC(void) {
     case 1:
         {
         UpdateDrawBuf *buf;
-        PolyFT4 *p;
+        POLY_FT4 *p;
         s32 x, y;
         buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
 
         if (D_80139B70_scriptCtl.wipeStep < 6) {
             x = D_80139B70_scriptCtl.wipeStep * 3 * 64 / 5;
@@ -814,7 +709,7 @@ s32 Results_Update_801368FC(void) {
             }
         }
 
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
@@ -835,7 +730,7 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
@@ -856,7 +751,7 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
 
         if (++D_80139B70_scriptCtl.wipeStep >= 0xB) {
             D_80139B70_scriptCtl.wipePhase = 2;
@@ -868,7 +763,7 @@ s32 Results_Update_801368FC(void) {
         Results_RunScript_801374C4();
         Results_LookAt_80136000(&D_80139B70_scriptCtl.eye, &D_80139B70_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        Results_UpdateModels_80137F48((Item *)((Anim *)&D_80139BD0_models));
+        Results_UpdateModels_80137F48((Item *)(&D_80139BD0_models));
 
         if (D_800EC410_game.gameMode == 0x19) {
             Results_DrawSwirl_80138E74();
@@ -887,10 +782,10 @@ s32 Results_Update_801368FC(void) {
     case 3:
         {
         UpdateDrawBuf *buf;
-        PolyFT4 *p;
+        POLY_FT4 *p;
         s32 x, y;
         buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
 
         if (D_80139B70_scriptCtl.wipeStep < 6) {
             x = D_80139B70_scriptCtl.wipeStep * 3 * 64 / 5;
@@ -907,7 +802,7 @@ s32 Results_Update_801368FC(void) {
             }
         }
 
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2D;
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
@@ -929,7 +824,7 @@ s32 Results_Update_801368FC(void) {
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
         p->code = 0x2D;
-        p->len = 9;
+        setlen(p, 9);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
         p->x1 = x + 0xC0;
@@ -949,43 +844,43 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0x180;
-        ((Tile *)p)->h = 0x80 - y;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0x180;
+        ((TILE *)p)->h = 0x80 - y;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = y + 0x80;
-        ((Tile *)p)->w = 0x180;
-        ((Tile *)p)->h = 0x80 - y;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = y + 0x80;
+        ((TILE *)p)->w = 0x180;
+        ((TILE *)p)->h = 0x80 - y;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = 0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0xC0 - x;
-        ((Tile *)p)->h = 0x100;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = 0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0xC0 - x;
+        ((TILE *)p)->h = 0x100;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((Tile *)p)->r0 = 0;
-        ((Tile *)p)->len = 3;
-        ((Tile *)p)->code = 0x60;
-        ((Tile *)p)->x = x + 0xC0;
-        ((Tile *)p)->y = 0;
-        ((Tile *)p)->w = 0xC0 - x;
-        ((Tile *)p)->h = 0x100;
+        *(u32 *)&((TILE *)p)->r0 = 0;
+        setlen(p, 3);
+        ((TILE *)p)->code = 0x60;
+        ((TILE *)p)->x0 = x + 0xC0;
+        ((TILE *)p)->y0 = 0;
+        ((TILE *)p)->w = 0xC0 - x;
+        ((TILE *)p)->h = 0x100;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
 
         if (--D_80139B70_scriptCtl.wipeStep < 0) {
             D_80139B70_scriptCtl.wipePhase = 2;
@@ -1002,7 +897,7 @@ s32 Results_Update_801368FC(void) {
 // Draws a glyph string as textured quads scaled to D_80139B70_scriptCtl.scale
 // pixels per glyph (16 = normal size).
 void Results_DrawText_801372CC(u8 *text) {
-    DrawTextPolyFT4 *p = D_800EC414_gamePrim;
+    POLY_FT4 *p = D_800EC414_gamePrim;
     s32 x = D_80139B70_scriptCtl.x, y = D_80139B70_scriptCtl.y;
     s32 scale = D_80139B70_scriptCtl.scale;
     u32 ch;
@@ -1019,7 +914,7 @@ void Results_DrawText_801372CC(u8 *text) {
         p->u2 = u;
         p->v0 = v;
         p->v1 = v;
-        p->len = 9;
+        setlen(p, 9);
         p->code = 0x2F;
         p->x0 = x;
         p->x2 = x;
@@ -1165,7 +1060,7 @@ void Results_RunScript_801374C4(void) {
         case 0x400:
             n = op & 0x3F;
             if (n < 5) if (n >= 0) {
-                D_80139BD0_models[n].loopAnim = (u16)D_80139B70_scriptCtl.resultLoopAnim;
+                D_80139BD0_models[n].loopAnim = D_80139B70_scriptCtl.resultLoopAnim;
             }
             break;
         case 0x180:
@@ -1288,7 +1183,7 @@ done:
 void Results_AddDrawStp_80137CA4(void) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
-    Tag *ot;
+    OtTag *ot;
 
     SetDrawStp(prim, 1);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
@@ -1300,8 +1195,8 @@ void Results_AddDrawStp_80137CA4(void) {
 void Results_CopyVramTile_80137D1C(s32 tile) {
     u8 *prim = D_800EC410_game.prim;
     DrawBuf *buf;
-    Tag *ot;
-    Rect r;
+    OtTag *ot;
+    RECT r;
 
     r.w = 0x10;
     r.h = 0x40;
@@ -1319,7 +1214,7 @@ void Results_CopyVramTile_80137D1C(s32 tile) {
 void Results_DrawMonkeyIcons_80137DC0(void) {
     s32 i;
     s32 n;
-    Sprt *p = D_800EC410_game.prim;
+    SPRT *p = D_800EC410_game.prim;
     u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
 
     n = D_800EC410_game.monkeysCaught;
@@ -1327,25 +1222,25 @@ void Results_DrawMonkeyIcons_80137DC0(void) {
         s32 x, y;
         x = D_80139B70_scriptCtl.x + (i % 8) * 24;
         y = D_80139B70_scriptCtl.y;
-        p->x = x;
+        p->x0 = x;
         y += (i / 8) * 24;
-        p->y = y;
-        p->len = 4;
+        p->y0 = y;
+        setlen(p, 4);
         p->code = 0x67;
         p->w = 0x20;
         p->h = 0x20;
-        p->v = (D_800EC410_game.frame % 10 >= 6) ? 0x40 : 0x60;
-        p->u = 0xA0;
+        p->v0 = (D_800EC410_game.frame % 10 >= 6) ? 0x40 : 0x60;
+        p->u0 = 0xA0;
         p->clut = 0x3A7F;
         addpDrawMonkeyIcons(ot, p);
         p++;
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100024F;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100024F;
     addpDrawMonkeyIcons(ot, p);
     p++;
-    (*(Sprt **)&D_800EC414_gamePrim) = p;
+    (*(SPRT **)&D_800EC414_gamePrim) = p;
 }
 
 void Results_UpdateModels_80137F48(Item *arr) {
@@ -1404,16 +1299,16 @@ void Results_UpdateModels_80137F48(Item *arr) {
 void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    Sprt8 *p = D_800EC410_game.prim;
+    SPRT_8 *p = D_800EC410_game.prim;
     u32 *ot = D_800EC410_game.ot;
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
-            *(u32 *)&p->r = 0x606060;
-            p->len = 3;
+            *(u32 *)&p->r0 = 0x606060;
+            setlen(p, 3);
             p->code = 0x76;
-            p->x = x + i;
-            p->y = y + j;
+            p->x0 = x + i;
+            p->y0 = y + j;
             p->clut = 0x77AB;
 
             if (i == 0)
@@ -1422,7 +1317,7 @@ void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
                 u = 0x90;
             else
                 u = 0x88;
-            p->u = u;
+            p->u0 = u;
 
             if (j == 0)
                 v = 0xA0;
@@ -1430,17 +1325,17 @@ void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
                 v = 0xB0;
             else
                 v = 0xA8;
-            p->v = v;
+            p->v0 = v;
             addPrim24m(ot, p);
             p++;
         }
     }
 
-    ((DrMode *)p)->len = 1;
-    ((DrMode *)p)->mode = 0xE100025A;
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
     addPrim24m(ot, p);
-    p = (Sprt8 *)((DrMode *)p + 1);
-    (*(Sprt8 **)&D_800EC414_gamePrim) = p;
+    p = (SPRT_8 *)((DR_TPAGE *)p + 1);
+    (*(SPRT_8 **)&D_800EC414_gamePrim) = p;
 }
 
 void Results_DrawBanner_80138368(void) {
@@ -1456,7 +1351,7 @@ void Results_DrawBanner_80138368(void) {
 
     mode = D_800EC410_game.gameMode;
     r = Save_StageStatus_80096660(D_800EC410_game.stage);
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x67;
     p->x = 0x1E;
     p->y = 0x1E;
@@ -1548,7 +1443,7 @@ void Results_PlayXA_80138660(void) {
 }
 
 void Results_DrawScanlines_801386B8(void) {
-    Rect r;
+    RECT r;
     u8 *p;
     u32 *ot;
     s32 yoff, c, i, j, d, y;
@@ -1754,7 +1649,7 @@ void Results_UpdateSwirlColors_80138C78(void) {
 }
 
 void Results_DrawSwirl_80138E74(void) {
-    MESH_POLY_G4 *poly;
+    POLY_G4 *poly;
     MESH_POINT *src;
     MESH_POINT *next;
     u32 *ot;
@@ -1777,7 +1672,7 @@ void Results_DrawSwirl_80138E74(void) {
             *(u32 *)&poly->r1 = next->rgb;
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
-            poly->len = 8;
+            setlen(poly, 8);
             poly->code = 0x38;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;
@@ -1793,7 +1688,7 @@ void Results_DrawSwirl_80138E74(void) {
         i++;
     } while (i < 11);
 
-    (*(MESH_POLY_G4 **)&D_800EC414_gamePrim) = poly;
+    (*(POLY_G4 **)&D_800EC414_gamePrim) = poly;
 }
 
 // ---- Rank, voice and race reward ------------------------------------------
@@ -1921,7 +1816,7 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
     mtx.t[1] = obj->y;
     mtx.t[2] = obj->z;
     Matrix_RotateY_80014770(obj->rotY << 6, &mtx);
-    CompMatrix((MATRIX *)((u8 *)&D_800E7980_viewMatrix), &mtx, &mtx);
+    CompMatrix(&D_800E7980_viewMatrix, &mtx, &mtx);
     ptr = &D_800F4CF0_itemModels[modelId];
     if (ptr->model->unkA != 0) {
         verts = (u8 *)0x1F800080;

@@ -92,6 +92,7 @@ extern CutObjEntry *D_8013C5D0_objectEntries;
 extern u32 D_8013C5D8_objectCount;
 extern u8 *D_8013C5E4_objectFlags;
 
+// Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
 extern Obj **Mem_Smalloc_8008C17C(s32);
 extern void memcpy(void *, void *, s32);
 extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
@@ -99,8 +100,10 @@ extern void Mem_Sfree_8008C144(void *ptr);
 extern void RoomModel_Bind_80015C54(BindRoomModelObj *);
 extern void Model_Bind_80015AE0(void);
 
+// Called through a cast where the bytes need it: calls that pass 2 arguments.
 void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj);
 void Cutscene_BindModel_80139F08(Unk80139F08 *obj, s32 model);
+// Called through a cast where the bytes need it: calls that pass 1 argument.
 void Cutscene_AllocObjectFlags_80139F8C(void);
 s32 Cutscene_PrimListSize_80139FB8(UnkEntry *list, s32 n);
 u32 Cutscene_PrimListSpan_80139FEC(UnkEntry *list, u32 words);
@@ -202,7 +205,7 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
                 o++;
                 size = src->model->roomPrimWords;
                 (*(Obj ***)&D_8013C5D4_objects)[i]->prims = buf;
-                m = (s32)Cutscene_PrimListSpan_80139FEC((UnkEntry *)b, (u32)size);
+                m = Cutscene_PrimListSpan_80139FEC((UnkEntry *)b, size);
                 d = buf;
                 break;
             case 3:
@@ -292,7 +295,7 @@ void Cutscene_CmdSetObjectFlags_80139F44(u16 *cmd, Unk80139F44 *args) {
     s32 i;
     s32 count;
 
-    count = (s32)((u32)(*cmd - 2) >> 1);
+    count = (u32)(*cmd - 2) >> 1;
     for (i = 0; i < count; i++) {
         D_8013C5E4_objectFlags[args[i].object] = args[i].flags;
     }

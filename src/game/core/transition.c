@@ -11,6 +11,7 @@
 #include "game.h"
 #include "tag24.h"
 #include "libgpu.h"                     // RECT (ClearImage)
+#include "sound.h"
 
 // A POLY_F4 (one wedge of the wipe).
 typedef struct {
@@ -22,7 +23,6 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-extern Game D_800EC410_game;
 extern RECT D_800A5FB0_transitionUpdateClearRect;
 extern CdManager D_800E3950_cd;
 extern PolyF4 *D_800EC414_gamePrim;
@@ -30,21 +30,16 @@ extern PolyF4 *D_800EC414_gamePrim;
 void Transition_DrawFade_80079ED8(void);
 s32 Transition_DrawWipe_80079F2C(void);
 extern s32 Stage_IsTimed_80097758(void);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Hud_ShowLivesPanel_800956E0(s32, s32);
 extern void Hud_ShowMonkeyPanel_80095324(s32);
 extern void Hud_ShowCookies_8005E45C(s32);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Sound_StopAndUnload_800870A8(s32);
-extern void Cd_Manage_800125B8(void);
 extern void VSync(s32);
 extern void Load_ReadCurrent_80011208(void);
-extern s32 Load_Poll_800116C0(void);
 extern void Screen_Darken_800469B0(s32 arg0);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 
 static inline void addp1(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

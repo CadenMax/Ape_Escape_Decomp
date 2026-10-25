@@ -10,8 +10,6 @@
 #include "camera.h"
 #include "gadget.h"
 
-extern Game D_800EC410_game;
-
 // File lists for rooms 0x63..0x67 (switch cases 0..4); entry [3] (dest 0x801A0800) is redirected to the
 // recorded-input buffer.
 extern LoadEntry D_80136240_room63LoadList[];
@@ -23,17 +21,12 @@ extern LoadEntry D_80136300_room67LoadList[];
 extern void *D_800A8B30_demoInput;
 extern Monkey D_800E55C0_monkeys[];
 extern u8 D_800E6A20_zako[];
-extern CameraCtl D_800E6990_cameraCtl;
-extern CamZoneBox D_800E6980_camZoneBox;
 extern Gadgets D_800F51E0_gadgets;
-extern Player D_800EC2A0_player;
 
 extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern void VSync(s32);
 extern void Load_StartList_80011194(LoadEntry *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern s32 Game_InGame_8005BF90(void);
 
 // Entry of module file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays

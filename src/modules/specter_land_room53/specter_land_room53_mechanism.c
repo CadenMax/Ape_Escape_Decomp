@@ -14,6 +14,9 @@
 #include "game.h"
 #include "player.h"
 #include "roomobj.h"
+#include "ottag.h"
+#include "libgpu.h"
+#include "sound.h"
 
 #define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
@@ -25,12 +28,7 @@ typedef struct {
 } Vec4s;
 
 typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 c1;
@@ -38,11 +36,6 @@ typedef struct {
     u32 c2;
     u32 xy2;
 } PolyG3;
-
-typedef struct {
-    Tag tag;
-    u32 code;
-} Tpage;
 
 typedef struct {
     SVECTOR v[3];
@@ -100,10 +93,8 @@ typedef struct Actor {
 
 extern Room53BossDebris D_80141880_debris[16];
 extern u16 D_800AE9D0_rand1;
-extern Game D_800EC410_game;
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-extern Player D_800EC2A0_player;
 extern s16 D_800EC2F8_playerFloorObj;
 extern u16 D_800E6A7E_zako0Status;
 
@@ -113,16 +104,12 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Effect_Spawn_80069918(s32, void *);
-extern void Sound_PlaySE_800878D0(s32);
 extern void memset(void *dst, s32 val, s32 len);
 extern void Effect_SpawnGlow_8006EDD8(Vec4s *p, s32 a, s32 b, s32 c);
 extern s32 Save_ProgressByte_8009648C(s32);
-extern void Sound_SetBGMVolume_80086488(s32, s32);
 extern void Cutscene_Request_8009B890(s32);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
-extern void Player_SetMode_8007B3D4(s32);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // ---- Mechanisms -----------------------------------------------------------
@@ -155,12 +142,12 @@ void Mechanism_DebrisSpawn_80140D88(Vec4s *p, s32 n) {
         if (D_80141880_debris[i].life == 0) {
             D_80141880_debris[i].life = (RND & 0x1F) + 0x28;
             D_80141880_debris[i].floor = groundY;
-            D_80141880_debris[i].x = x + ((s32)(RND - 0x80) / 4);
-            D_80141880_debris[i].y = y - ((s32)(RND - 0x80) / 4);
-            D_80141880_debris[i].z = z + ((s32)(RND - 0x80) / 4);
-            D_80141880_debris[i].vx = (s8)((s32)(RND - 0x80) / 8);
-            D_80141880_debris[i].vy = (s8)(-(RND & 0x1F) - 0x18);
-            D_80141880_debris[i].vz = (s8)((s32)(RND - 0x80) / 8);
+            D_80141880_debris[i].x = x + ((RND - 0x80) / 4);
+            D_80141880_debris[i].y = y - ((RND - 0x80) / 4);
+            D_80141880_debris[i].z = z + ((RND - 0x80) / 4);
+            D_80141880_debris[i].vx = (RND - 0x80) / 8;
+            D_80141880_debris[i].vy = -(RND & 0x1F) - 0x18;
+            D_80141880_debris[i].vz = (RND - 0x80) / 8;
 
             if (--count == 0) {
                 break;
@@ -174,7 +161,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Room53BossDebris *p;
     PolyG3 *prim;
-    Tag *ot;
+    u32 *ot;
     s32 i;
     s32 v;
 
@@ -216,8 +203,8 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = (PolyG3 *)D_800EC410_game.prim;
-    ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    prim = D_800EC410_game.prim;
+    ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 15; i >= 0; i--) {
         p = &D_80141880_debris[i];
@@ -259,21 +246,19 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                prim->tag.len = 6;
+                setlen(prim, 6);
                 prim->c0 = 0x323C8028;
                 prim->c1 = 0x1E4014;
                 prim->c2 = 0xA1C00;
                 prim->xy0 = sp->sxy[0];
                 prim->xy1 = sp->sxy[1];
                 prim->xy2 = sp->sxy[2];
-                prim->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)prim;
+                addPrim(&ot[sp->otz], prim);
                 prim++;
-                ((Tpage *)prim)->tag.len = 1;
-                ((Tpage *)prim)->code = 0xE1000220;
-                ((Tpage *)prim)->tag.addr = ot[sp->otz].addr;
-                ot[sp->otz].addr = (u32)prim;
-                prim = (PolyG3 *)((Tpage *)prim + 1);
+                setlen(prim, 1);
+                ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
+                addPrim(&ot[sp->otz], prim);
+                prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
             }
         }
     }

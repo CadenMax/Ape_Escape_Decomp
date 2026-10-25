@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern Zako D_800E6A20_zako[];
-
 extern s16 Zako_FindSlotByType_800569E4(s16 arg0, s32 arg1);
 extern void Zako_Respawn_80056B04(Zako *arg0, s32 arg1, s16 arg2);
 

@@ -5,14 +5,10 @@
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
 #include "game.h"
-
-extern Game D_800EC410_game;
+#include "cd.h"
 
 extern void VSync(s32);
 extern void Cutscene_PlayScene_80136074(s32);
-extern void Load_StartTable_80011104(s32, s32);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
 extern void Save_MarkCutsceneSeen_80096620(s32);
 extern void Save_SetProgressByte_80096440(s32, s32);
 

@@ -1,24 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
-
-typedef struct {
-    RECT16 clip;
-    s16 ofs[2];
-    RECT16 tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-} DrawEnv;
-
-typedef struct {
-    u32 tag;
-    u32 code[15];
-} DrEnv;
+#include "libgpu.h"
 
 extern s16 D_8011644C_vramWidth;
 extern s16 D_8011644E_vramHeight;
@@ -26,15 +7,15 @@ extern u32 LibGpu_get_cs_80109C1C(s16, s16);
 extern u32 LibGpu_get_ce_80109CB4(s16, s16);
 extern u32 LibGpu_get_ofs_80109D4C(s16, s16);
 extern u32 LibGpu_get_mode_80109BFC(s32, s32, s32);
-extern u32 LibGpu_get_tw_80109D68(RECT16 *);
+extern u32 LibGpu_get_tw_80109D68(RECT *);
 
 #define LIMIT(v, max) ((v) < 0 ? 0 : ((v) > (max) - 1 ? (max) - 1 : (v)))
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_13C0 (0x80029730): builds the DR_ENV packet PutDrawEnv sends.
-void LibGpu_SetDrawEnv2_8010998C(u8 *d, DrawEnv *env) {
+void LibGpu_SetDrawEnv2_8010998C(u8 *d, DRAWENV *env) {
     u32 *dr = (u32 *)d;
     s32 n;
-    RECT16 r;
+    RECT r;
 
     dr[1] = LibGpu_get_cs_80109C1C(env->clip.x, env->clip.y);
     dr[2] = LibGpu_get_ce_80109CB4(env->clip.w + env->clip.x - 1, env->clip.y + env->clip.h - 1);
@@ -65,5 +46,5 @@ void LibGpu_SetDrawEnv2_8010998C(u8 *d, DrawEnv *env) {
         }
     }
 
-    *(u8 *)((u8 *)dr + 3) = n - 1;
+    *((u8 *)dr + 3) = n - 1;
 }

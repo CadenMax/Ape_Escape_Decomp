@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 typedef struct {
     u8 data[0x200];
@@ -21,13 +18,13 @@ typedef struct {
 
 extern void func_80107810(void *, s32, s32);
 extern void Banana_GlyphFromKrom_80106FA4(Obj *, u16 *, Blk *);
-extern void LoadImage_80108B18(Rect *, void *);
+extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
 
 void Banana_CaptionBuildGlyphs_80106DF0(Obj *o) {
     Blk buf;
-    Rect r;
-    Rect r0;
+    RECT r;
+    RECT r0;
     s32 i;
 
     func_80107810(&r0, 0, 8);

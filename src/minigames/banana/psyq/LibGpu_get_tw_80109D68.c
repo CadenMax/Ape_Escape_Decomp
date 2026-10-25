@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
+#include "libgpu.h"
 
 extern u32 *D_8011654C_gpuData;
 extern u32 *D_80116550_gpuStatus;
@@ -24,7 +21,7 @@ extern u32 LibGpu_param_8010A68C(u32);
 extern void LibGpu_cwc_8010A644(u32 *);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_179C: returns the 0xE2 texture-window command for a RECT (0 when NULL).
-u32 LibGpu_get_tw_80109D68(Rect *tw) {
+u32 LibGpu_get_tw_80109D68(RECT *tw) {
     u32 pt[4];
 
     if (tw != 0) {

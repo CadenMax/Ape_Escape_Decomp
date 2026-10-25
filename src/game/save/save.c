@@ -120,7 +120,6 @@ extern s32 D_800E07EC_saveStageCursor;
 extern u32 D_800E07F0_saveSeenCutscenes;
 extern CardFile D_800E1940_cardFile;
 extern s16 D_800E3946_cardSlot;
-extern Game D_800EC410_game;
 extern s8 D_800EC392_heldGadget;
 extern Gadgets D_800F51E0_gadgets;
 extern Monkey D_800E55C0_monkeys[8];

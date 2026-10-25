@@ -66,4 +66,6 @@ typedef struct WaterEffect {
     u16 hurtTimer;          // 0x06 50 at the start of a hurt effect, counts down (alias D_800BAE3E_hurtEffectTimer)
 } WaterEffect;
 
+extern void Effect_Explosion_8006B450(s16, s16, s16);
+
 #endif

@@ -13,6 +13,7 @@
 #include "tag24.h"
 #include "libgpu.h"
 #include "pad.h"
+#include "sound.h"
 
 typedef struct {
     u8 tag[3];
@@ -174,13 +175,11 @@ typedef struct { char pad[0x48]; s32 variantIndex,xaTrack,d,startDelay; } State;
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern Game D_800EC410_game;
 extern RECT D_80136DF0_clearRect;
 extern u16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
 extern CdManager D_800E3950_cd;
-extern Pad D_800E53E0_pad;
 extern u32 *D_800B4E24_roomModels;
 extern Actor D_80136F00_models;
 extern MATRIX D_800E7DC0_projVerts;
@@ -198,7 +197,6 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Matrix_Identity_8004639C(MATRIX *);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Mem_Init_8008C0FC(void);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void PutDispEnv(void *);
@@ -206,14 +204,8 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void VSync(s32);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
-extern void Cd_Sync_8001256C(s32);
-extern void Sound_StopSEResetVolume_80086248(void);
 extern void SetGeomScreen(s32);
 extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void DebugText_Reset_8008C470(void);
 extern void *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(void *, u32 *);
@@ -369,9 +361,9 @@ s32 GameOver_Main_80136208(void) {
         Pad_Update_80013254(0);
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
-        p = (SprtT *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
         ot = D_800EC410_game.ot;
-        p->len = 5;
+        setlen(p, 5);
         p->code = 0x65;
         p->y = 0x20;
         p->w = 0xC0;
@@ -382,18 +374,18 @@ s32 GameOver_Main_80136208(void) {
         p->v = 0;
         p->clut = 0x3C1B;
         addp(ot + 0xFFF, p);
-        D_800EC410_game.prim = (u8 *)(p + 1);
+        D_800EC410_game.prim = p + 1;
         GameOver_DrawSpinModels_801368CC();
         GameOver_DrawCharacter_80136AA0();
-        t = (TileP *)D_800EC410_game.prim;
+        t = D_800EC410_game.prim;
         t->u.rgbc = 0;
-        t->len = 3;
+        setlen(t, 3);
         t->u.c.code = 0x60;
         t->xy = 0;
         t->wh = 0x1000180;
         ot2 = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF];
         addp(ot2, t);
-        D_800EC410_game.prim = (u8 *)(t + 1);
+        D_800EC410_game.prim = t + 1;
 
         if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == 0) {
             break;
@@ -504,8 +496,8 @@ void GameOver_DrawSpinModels_801368CC(void) {
     Model_PoseBones_800157A0(&D_80136F00_models, 1);
     Model_ProjectVerts_80016A80(&D_80136F00_models);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models);
-    RoomModel_Project_8001610C((*(u8 **)&D_800B4E24_roomModels), D_80136F00_models.boneMats, &D_800E7DC0_projVerts);
-    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (*(u8 **)&D_800B4E24_roomModels), 0);
+    RoomModel_Project_8001610C((* &D_800B4E24_roomModels), D_80136F00_models.boneMats, &D_800E7DC0_projVerts);
+    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (* &D_800B4E24_roomModels), 0);
 
     rot.vx = 0;
     rot.vz = 0;
@@ -537,7 +529,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
 
     if (((UnkB *)&D_80137010_camera)->frame >= ((UnkB *)&D_80137010_camera)->startDelay) {
         p->animFrame = p->animFrame + 1;
-        if (p->anims[p->anim].end < (s32) p->animFrame) {
+        if (p->anims[p->anim].end < p->animFrame) {
             if (p->loopAnim < 0) {
                 p->animFrame = p->animFrame - 1;
                 flag = 1;
@@ -561,7 +553,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
 
         Model_PoseBones_800157A0((Actor *)p, 1);
         Model_ProjectVerts_80016A80((Actor *)p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (MATRIX *)&D_800E7DC0_projVerts, (Actor *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (Actor *)p);
     }
 }
 

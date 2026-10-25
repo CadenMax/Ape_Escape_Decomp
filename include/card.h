@@ -96,4 +96,7 @@ typedef struct CardState {
     void *pktData;          // 0x0C PocketStation file data written by ops 13/14/15 (0x80158000, set by CardMenu_PocketStartCheck_8013D1BC)
 } CardState;
 
+extern CardState D_800E3940_card;
+extern s32 Card_Request_80010000(s32, s32);
+
 #endif

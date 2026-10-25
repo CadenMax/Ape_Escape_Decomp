@@ -14,6 +14,7 @@
 #include "player.h"
 #include "pad.h"
 #include "monkey.h"
+#include "sound.h"
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 
@@ -135,16 +136,13 @@ typedef struct {
     u8 level;                           // strength of the running shake (Camera_Shake arg, 0..2)
 } CameraShake;
 
-extern Game D_800EC410_game;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800EC090_viewCameraRotMatrix;
 extern s8 D_800EC392_heldGadget;
-extern CameraCtl D_800E6990_cameraCtl;
 extern HudIconSprite D_800AF1C0_hudIconSprites[];
 extern HudPanels D_800F4E70_hudPanels;
 extern Gadgets D_800F51E0_gadgets;
 extern CameraActor *D_800B4E00_cameras;
-extern Player D_800EC2A0_player;
 extern CameraFileHeader D_800AF200_defaultCameraData;
 extern Monkey *D_800B4E04_radarTarget;
 extern s32 D_800A4DA0_strCameraNameError;
@@ -155,7 +153,6 @@ extern SVECTOR D_800E69A0_camShift;
 extern u8 D_800E69C8_camRadarView;
 extern u8 D_800E69C2_camLookMode;
 extern u8 D_800E69D6_camSlingshotAim;
-extern Pad D_800E53E0_pad;
 extern CameraShake D_800E6A10_camShake;
 extern u16 D_800AE9D0_rand1;
 
@@ -176,7 +173,6 @@ extern s32 Camera_ResetFollowToEye_80049534(void);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_InitFollow_800493F4(void);
 extern void Camera_InitScripted_8004C304(void);
-extern void Camera_EndSlingshotAim_8004B530(void);
 extern void printf(s32 *, s32 *);
 extern u8 *Mem_BumpAlloc_8008C298(s32);
 extern void Camera_SetScript_8004BAF8(s32, s32, s32, s32);
@@ -195,7 +191,6 @@ extern void Camera_FollowAimRCCar_8004AA78(CameraActor *);
 extern void func_8013D000(CameraActor *);
 extern s32 Boss_CameraFollow_8005AC48(s32);
 extern void Camera_FollowStep_80049614(CameraActor *, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 Boss_RoomId_8005AB20(void);
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);

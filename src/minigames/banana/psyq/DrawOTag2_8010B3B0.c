@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct Struct80116440 {
     u8 unk00[0x18];
@@ -27,9 +28,6 @@ extern void DMACallback(s32, void (*)(void));
 extern void func_8010A990(void);
 void LibGpu_GPU_dummy_8010B4AC(void);
 
-typedef struct {
-    s16 x, y, w, h;
-} RECT16;
 extern void LibGpu_GPU_dummy_8010B4AC(void);
 static inline void set_alarm(void)
 {

@@ -173,4 +173,8 @@ typedef struct KakeruParams {
     s32 toblt;                  // 0x44 TOBLT 2650: fall speed cap (<< 5) while flying and the right stick spins; otherwise the cap is 0
 } KakeruParams;
 
+extern Player D_800EC2A0_player;
+extern void Player_SetMode_8007B3D4(s32);
+extern s32 Player_LimitVelChangeXZ_800669FC(s32);
+
 #endif

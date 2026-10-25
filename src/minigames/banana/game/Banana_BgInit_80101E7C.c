@@ -1,24 +1,8 @@
 #include "ctx.h"
-
-typedef struct FT4 {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} FT4;
+#include "libgpu.h"
 
 typedef struct {
-    FT4 prims[2][7];
+    POLY_FT4 prims[2][7];
 } Obj;
 
 extern u8 D_80118CC0_bgTimName[];
@@ -48,19 +32,19 @@ extern void SetShadeTex(void *, s32);
     (p)->x3 = (x) + (w);     \
     (p)->y3 = (y) + (h)
 
-static inline void setuv(FT4 *q, s32 u, s32 v, s32 w, s32 h) {
+static inline void setuv(POLY_FT4 *q, s32 u, s32 v, s32 w, s32 h) {
     SETUV(q, u, v, w, h);
 }
 
-static inline void setuv0(FT4 *q, s16 w, s32 h) {
+static inline void setuv0(POLY_FT4 *q, s16 w, s32 h) {
     q->u0 = 0; q->v0 = 0; q->u1 = w; q->v1 = 0; q->u2 = 0; q->v2 = h; q->u3 = w; q->v3 = h;
 }
-static inline void setxy(FT4 *q, s32 x, s32 y, s32 w, s32 h) {
+static inline void setxy(POLY_FT4 *q, s32 x, s32 y, s32 w, s32 h) {
     SETXY(q, x, y, w, h);
 }
 
 static inline void setup(Obj *o, s32 i) {
-    FT4 *b;
+    POLY_FT4 *b;
 
     b = o->prims[i];
     b[0].clut = 0x7DB0;
@@ -97,7 +81,7 @@ static inline void setup(Obj *o, s32 i) {
 void Banana_BgInit_80101E7C(Obj *o) {
     s32 i;
     s32 j;
-    FT4 *p;
+    POLY_FT4 *p;
 
     Banana_LoadTimFile_80101B8C(D_80118CC0_bgTimName, 0, 0x100, 0x300, 0x1F6, 0);
     Banana_LoadTimFile_80101B8C(D_80100050_bgBackName, 0xC0, 0x100, 0x300, 0x1F7, 0);
@@ -105,7 +89,7 @@ void Banana_BgInit_80101E7C(Obj *o) {
 
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         for (j = 0; j < 7; j++) {
-            p = (FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
+            p = (POLY_FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
             ((u8 *)p)[3] = 9;
             p->code = 0x2C;
             SetSemiTrans(p, 0);

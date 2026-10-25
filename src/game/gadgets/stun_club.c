@@ -7,7 +7,6 @@
 #include "game.h"
 #include "gadget.h"
 
-extern Game D_800EC410_game;
 extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
 extern s16 D_800E5594_padRightSpin;

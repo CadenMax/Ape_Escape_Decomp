@@ -1,7 +1,6 @@
 #include "ctx.h"
 #include "game.h"
 
-extern Game D_800EC410_game;
 extern void func_8013F740(void);
 extern void func_8013E200(void);
 

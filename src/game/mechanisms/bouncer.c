@@ -10,6 +10,8 @@
 #include "game.h"
 #include "roomobj.h"
 #include "roommodel.h"
+#include "sound.h"
+#include "pad.h"
 
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
@@ -29,18 +31,12 @@ typedef struct Pos {
     s32 z;
 } Pos;
 
-extern Player D_800EC2A0_player;
-extern Game D_800EC410_game;
-extern RoomModel *D_800B4E24_roomModels;
-
 s32 Mechanism_PushDirInBox_80093928(s16 axis, RoomObj *box, SVECTOR *dir);
 s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Pos *p, s16 mx, s16 mz);
 extern s32 rsin(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
 extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void Player_SetBounce_80066F94(void);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);

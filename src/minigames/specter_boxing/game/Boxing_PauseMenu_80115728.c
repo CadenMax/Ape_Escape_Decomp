@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
+#include "libgpu.h"
 
 extern s16 D_80135E4A_notPaused;
 extern s32 D_80135D8C_padPressed;
@@ -19,11 +13,11 @@ extern u16 D_8012ED50_pauseMenuVs[];
 extern u8 D_8012F198_pauseText[];
 extern void Boxing_PlaySE_80112038(s32);
 extern void Boxing_PrintText_80104BA4(u8 *);
-extern void Boxing_DrawMenu_801154EC(u16 *, s32, Rect *);
-extern void Boxing_DrawFrame_80114F98(Rect *, u8 *, s32);
+extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
+extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
 
 s32 Boxing_PauseMenu_80115728(void) {
-    Rect r;
+    RECT r;
     u16 *tbl;
     s16 old;
     s16 n;

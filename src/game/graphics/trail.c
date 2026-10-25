@@ -233,12 +233,10 @@ typedef struct FlatColourScratch {
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } FlatColourScratch;
 
-extern Game D_800EC410_game;
 extern MATRIX D_800E7980_viewMatrix;
 extern Trail D_800B8B70_trail;
 extern Gadgets D_800F51E0_gadgets;
 extern void *D_800EC414_gamePrim;
-extern Player D_800EC2A0_player;
 extern GadgetModel D_800EC120_gadgetModels[];
 extern MATRIX D_800F47F0_poseMats[];
 extern SVECTOR D_800B8D28_heldGadgetPts[];

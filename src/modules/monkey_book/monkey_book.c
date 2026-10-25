@@ -12,11 +12,9 @@
 #include "libgpu.h"
 #include "roomgrid.h"
 #include "pad.h"
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
+#include "ottag.h"
+#include "sound.h"
+#include "cd.h"
 
 typedef struct {
     u8 tag[3];
@@ -34,26 +32,6 @@ typedef struct {
     s16 w;
     s16 h;
 } SprtT;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad3;
-} PolyGT4;
 
 typedef struct Unk8 {
     u8 b[8];
@@ -113,54 +91,10 @@ typedef struct {
 } Label;
 
 typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 code;
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Tile;
-
-typedef struct {
-    u8 tag[3], len;
-    u32 code;
-} Mode;
-
-typedef struct {
-    u8 tag[3], len;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
-    u32 tag;
-    u32 code;
-} DrMode;
-
-typedef struct {
     s16 active;
     s16 id;
     void *ptr;
 } DrawMonkeyGridSlot;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 r1, g1, b1, p1;
-    s16 x1, y1;
-    u8 r2, g2, b2, p2;
-    s16 x2, y2;
-    u8 r3, g3, b3, p3;
-    s16 x3, y3;
-} PolyG4;
 
 typedef struct {
     u8 pad0[0x1C];
@@ -177,7 +111,7 @@ typedef struct {
 } DrawMonkeyStatsSlot;
 
 typedef struct {
-    Tag ot[0x1000];
+    OtTag ot[0x1000];
     u8 pad[0x78];
 } DrawBuf;
 
@@ -192,13 +126,6 @@ typedef struct {
     unsigned char pad2[14];
 } Entry;
 
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Tpage;
-
-extern Game D_800EC410_game;
 extern u8 D_80139230_glyphWidths[];
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
@@ -236,7 +163,6 @@ extern s8 D_80139180_stageNameIndex[];
 extern u8 D_80139108_eraNames[];
 extern u8 D_80138FC8_stageNames[];
 extern Label D_80138F80_listLabels[];
-extern Pad D_800E53E0_pad;
 extern s32 D_800E5548_padRepeat;
 extern Label D_80138EF0_statLabels[];
 extern s32 D_80139330_statGlow;
@@ -249,12 +175,7 @@ extern int SquareRoot0(int);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
-extern void Cd_Manage_800125B8(void);
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
 extern void func_80139A54(s32);
@@ -277,14 +198,12 @@ extern void Matrix_Identity_8004639C(void *);
 extern s32 Stage_FirstRoom_8009772C(s32);
 extern u8 *Save_GetRoomMonkeyStates_80096384(void);
 extern void Cd_ReadSectors_800113CC(s32, s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern void RotMatrixZ(s32, Mat *);
 extern void RotMatrixY(s32, Mat *);
 extern void RotMatrixX(s32, Mat *);
 extern void RoomModel_Project_8001610C(s32, Mat *, u8 *);
-extern void Model_DrawFlags7_8001A434(Tag *, u8 *, s32);
+extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void Cd_Sync_8001256C(s32);
 extern void LoadImage2(RECT *rect, u32 *data);
 extern void printf(char *fmt, u32 arg);
 
@@ -316,7 +235,7 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void);
 
 void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     u8 *prim = D_800EC410_game.prim;
-    Tag *ot = (Tag *)D_800EC410_game.ot;
+    u32 *ot = D_800EC410_game.ot;
     SprtT *sprt;
     u8 c;
 
@@ -326,7 +245,7 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
 
     for (c = *str; c != 0; c = *str) {
         sprt = (SprtT *)prim;
-        sprt->len = 5;
+        setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
         sprt->code = 0x67;
         sprt->x0 = x;
@@ -362,7 +281,7 @@ s32 MonkeyBook_TextWidth_80136120(u8 *str) {
 
 // Six Gouraud pieces: the top row and the middle row (y + 8 .. y + h - 8); no bottom edge is drawn.
 s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
-    PolyGT4 *p;
+    POLY_GT4 *p;
     u32 *ot;
     s32 i;
     s32 c;
@@ -435,7 +354,7 @@ s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
         p++;
     }
 
-    (*(PolyGT4 **)&D_800EC414_gamePrim) = p;
+    (*(POLY_GT4 **)&D_800EC414_gamePrim) = p;
     return 0;
 }
 
@@ -725,7 +644,7 @@ s32 MonkeyBook_Init_80136CC4(void) {
     D_800EC060_roomGrid.modelFarZ = 4096;
     *(s32 *)&D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
-    Matrix_Identity_8004639C(((char *)&D_800E7980_viewMatrix));
+    Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     D_801391C0_spinAngle = 0;
     D_801391C4_spinSpeed = 16;
     D_80139478_monkeyData = Mem_Smalloc_8008C17C(0x4800);
@@ -1071,36 +990,36 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
 // ---- Drawing --------------------------------------------------------------
 
 s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
-    Sprt *t;
+    SPRT *t;
 
-    t = (Sprt *)D_800EC410_game.prim;
-    t->len = 4;
+    t = D_800EC410_game.prim;
+    setlen(t, 4);
     t->code = 0x65;
     t->clut = 0x7C5D;
-    t->x = 0x64;
-    t->y = 0xE0;
+    t->x0 = 0x64;
+    t->y0 = 0xE0;
     t->w = 0x13;
     t->h = 0x11;
-    t->u = 0;
-    t->v = 0x98;
+    t->u0 = 0;
+    t->v0 = 0x98;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
-    t->len = 4;
+    setlen(t, 4);
     t->code = 0x65;
     t->clut = 0x7C1D;
-    t->x = 0xDC;
-    t->y = 0xE0;
+    t->x0 = 0xDC;
+    t->y0 = 0xE0;
     t->w = 0x13;
     t->h = 0x11;
-    t->u = 0;
-    t->v = 0x80;
+    t->u0 = 0;
+    t->v0 = 0x80;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
-    ((Mode *)t)->len = 1;
-    ((Mode *)t)->code = 0xE1000217;
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE1000217;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (Sprt *)((u8 *)t + 8);
-    D_800EC410_game.prim = (u8 *)t;
+    t = (SPRT *)((u8 *)t + 8);
+    D_800EC410_game.prim = t;
     return 0;
 }
 
@@ -1108,9 +1027,9 @@ s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
 // >= 2 (completed: every monkey caught, except levels 0x11, 0x16 and 0x18-0x1D, where the required ones are enough, and 0x1E,
 // which is 2 on any clear; Stage_UpdateClearStatus_80097CDC).
 s32 MonkeyBook_DrawClearMarks_80137D40(void) {
-    Sprt *t;
+    SPRT *t;
 
-    t = (Sprt *)D_800EC410_game.prim;
+    t = D_800EC410_game.prim;
 
     if (Save_StageStatus_80096660(D_80139200_stageOrder[D_801391BA_stageIdx]) < 2) {
         return 0;
@@ -1121,33 +1040,33 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
     }
 
     {
-        t->len = 4;
+        setlen(t, 4);
         t->code = 0x65;
         t->clut = 0x3F9C;
-        t->x = 0x32;
-        t->y = 0x10;
+        t->x0 = 0x32;
+        t->y0 = 0x10;
         t->w = 0x30;
         t->h = 0x30;
-        t->u = 0;
-        t->v = 0;
+        t->u0 = 0;
+        t->v0 = 0;
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t++;
-        t->len = 4;
+        setlen(t, 4);
         t->code = 0x65;
         t->clut = 0x3F9C;
-        t->x = 0x11E;
-        t->y = 0x10;
+        t->x0 = 0x11E;
+        t->y0 = 0x10;
         t->w = 0x30;
         t->h = 0x30;
-        t->u = 0;
-        t->v = 0;
+        t->u0 = 0;
+        t->v0 = 0;
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t++;
-        ((Mode *)t)->len = 1;
-        ((Mode *)t)->code = 0xE1000207;
+        setlen(t, 1);
+        ((DR_TPAGE *)t)->code[0] = 0xE1000207;
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-        t = (Sprt *)((u8 *)t + 8);
-        D_800EC410_game.prim = (u8 *)t;
+        t = (SPRT *)((u8 *)t + 8);
+        D_800EC410_game.prim = t;
     }
 
     return 0;
@@ -1230,9 +1149,9 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     }
 done:
     p[3] = 1;
-    ((DrMode *)p)->code = 0xE1000287;
+    ((DR_TPAGE *)p)->code[0] = 0xE1000287;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    p += sizeof(DrMode);
+    p += sizeof(DR_TPAGE);
 
     if (D_801391BE_stageSlide == 0) {
         s = (SPRT *)p;
@@ -1280,9 +1199,9 @@ done:
     }
 
     p[3] = 1;
-    ((DrMode *)p)->code = 0xE1000207;
+    ((DR_TPAGE *)p)->code[0] = 0xE1000207;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    p += sizeof(DrMode);
+    p += sizeof(DR_TPAGE);
     D_800EC410_game.prim = p;
     return 0;
 }
@@ -1292,7 +1211,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s32 v;
     s32 k;
     u8 s[2];
-    PolyG4 *p;
+    POLY_G4 *p;
     s32 i;
     s32 j;
     s32 n;
@@ -1311,7 +1230,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
     s[0] = D_801391E0_digitGlyphs[k];
     s[1] = 0;
     MonkeyBook_DrawText_80136000(s, 0x150, 0x74, 0);
-    p = (*(PolyG4 **)&D_800EC414_gamePrim);
+    p = *(POLY_G4 **)&D_800EC414_gamePrim;
 
     if (D_80139334_statGlowDir == 1) {
         D_80139330_statGlow += 4;
@@ -1376,30 +1295,30 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
         }
     }
 
-    (*(PolyG4 **)&D_800EC414_gamePrim) = p;
+    (*(POLY_G4 **)&D_800EC414_gamePrim) = p;
     return 0;
 }
 
 s32 MonkeyBook_DrawPortrait_801388A4(void) {
-    Sprt *t;
+    SPRT *t;
 
-    t = (Sprt *)D_800EC410_game.prim;
-    t->len = 4;
+    t = D_800EC410_game.prim;
+    setlen(t, 4);
     t->code = 0x65;
     t->clut = 0x3F5C;
-    t->x = 0x28;
-    t->y = 0x58;
+    t->x0 = 0x28;
+    t->y0 = 0x58;
     t->w = 0x80;
     t->h = 0x60;
-    t->u = 0;
-    t->v = 0;
+    t->u0 = 0;
+    t->v0 = 0;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (Sprt *)((u8 *)t + 0x14);
-    ((Mode *)t)->len = 1;
-    ((Mode *)t)->code = 0xE1000289;
+    t = (SPRT *)((u8 *)t + 0x14);
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE1000289;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (Sprt *)((u8 *)t + 8);
-    D_800EC410_game.prim = (u8 *)t;
+    t = (SPRT *)((u8 *)t + 8);
+    D_800EC410_game.prim = t;
     return 0;
 }
 
@@ -1491,35 +1410,35 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     s32 c; s32 tp = 0x40;
 
     if ((u16)(D_801391B6_fadeState - 3) < 2) {
-        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8_fadeLevel * 17;
+        ((TILE *)p)->r0 = ((TILE *)p)->g0 = ((TILE *)p)->b0 = D_801391B8_fadeLevel * 17;
     } else {
-        ((Tile *)p)->r = ((Tile *)p)->g = ((Tile *)p)->b = D_801391B8_fadeLevel * 255 / 30;
+        ((TILE *)p)->r0 = ((TILE *)p)->g0 = ((TILE *)p)->b0 = D_801391B8_fadeLevel * 255 / 30;
     }
 
-    ((Tile *)p)->len = 3;
-    ((Tile *)p)->code = 0x62;
-    ((Tile *)p)->w = 0x180;
-    ((Tile *)p)->x = 0;
-    ((Tile *)p)->y = 0;
-    ((Tile *)p)->h = 0x100;
+    setlen(p, 3);
+    ((TILE *)p)->code = 0x62;
+    ((TILE *)p)->w = 0x180;
+    ((TILE *)p)->x0 = 0;
+    ((TILE *)p)->y0 = 0;
+    ((TILE *)p)->h = 0x100;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
 
-    p += sizeof(Tile);
-    ((Tpage *)p)->len = 1;
-    ((Tpage *)p)->code = 0xE1000200 | tp;
+    p += sizeof(TILE);
+    setlen(p, 1);
+    ((DR_TPAGE *)p)->code[0] = 0xE1000200 | tp;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
         setaddr24(p, t);
     }
 
-    p += sizeof(Tpage);
+    p += sizeof(DR_TPAGE);
     D_800EC410_game.prim = p;
     return 0;
 }

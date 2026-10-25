@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 t0, t1, t2, len;
@@ -13,17 +14,13 @@ typedef struct {
     u32 pad;
 } LineF3;
 
-typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
 extern u8 *D_80135D28_primCursor;
 extern u32 D_8012EEB8_frameColors[];
 extern void AddPrim(void *, void *);
 extern void SetLineF3(void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 
-void Boxing_DrawFrame_80114F98(Rect *r, void *ot, u16 flags) {
+void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
     u32 col = D_8012EEB8_frameColors[(flags >> 8) & 0xF];
     u32 c2;
     Tile *t;

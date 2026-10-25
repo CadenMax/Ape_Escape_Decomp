@@ -11,41 +11,17 @@
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
+#include "libgpu.h"
+#include "ottag.h"
+#include "sound.h"
+#include "pad.h"
 
 typedef struct Unk8 {
     u8 b[8];
 } Unk8;
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u32 code;
-} Tpage;
-
-typedef struct {
-    u8 tag[3];
-    u8 len;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 code;
-    s16 x;
-    s16 y;
-    u8 u;
-    u8 v;
-    u16 clut;
-    s16 w;
-    s16 h;
-} CursorSprt;
-
 extern s32 D_8013FB50_pocketMenuCursor;
 extern s32 D_8013F2B0_pocketScreen;
-extern Game D_800EC410_game;
 extern Unk8 D_8013FB40_pocketMenuClearRect;
 extern s16 D_8013AF7E_state;
 extern s16 D_8013AF8E_fadeState;
@@ -53,10 +29,7 @@ extern s16 D_8013AF90_fadeLevel;
 extern u8 D_8013FB54_pocketMenuEnabled[];
 extern s32 D_800E5548_padRepeat;
 
-extern void Gfx_InitBuffers_8005D00C(void);
 extern void ResetGraph(s32);
-extern void Pad_Update_80013254(s32);
-extern void Gfx_SwapBuffers_8005DF78(void);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
@@ -70,7 +43,6 @@ extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void CardMenu_PocketDrawMenu_8013FE14(s32, u8 *);
 extern void CardMenu_DrawIcon_80139484(s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void);
@@ -145,16 +117,16 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
     CardMenu_PocketDrawMenu_8013FE14(D_8013FB50_pocketMenuCursor, D_8013FB54_pocketMenuEnabled);
     CardMenu_DrawIcon_80139484(0, 0xFE, 0xD8);
     CardMenu_DrawIcon_80139484(1, 0x112, 0xD8);
-    ((Tpage *)D_800EC410_game.prim)->len = 1;
-    ((Tpage *)D_800EC410_game.prim)->code = 0xE1000217;
+    setlen(D_800EC410_game.prim, 1);
+    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8);
         setaddr24(D_800EC410_game.prim, t);
     }
 
-    D_800EC410_game.prim += sizeof(Tpage);
+    D_800EC410_game.prim += sizeof(DR_TPAGE);
     CardMenu_PocketDrawCursor_8013FA28(D_8013FB50_pocketMenuCursor - 2);
     CardMenu_DrawMainWindow_80139A54(4);
     CardMenu_DrawBackground_80139A80();
@@ -200,30 +172,30 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
 // D_8013FB50_pocketMenuCursor - 2, so rows 0-2 at y 0x51 + row * 25), bobbing up 0-2 pixels with the frame counter,
 // then a draw-mode packet (tpage 0x23A).
 s32 CardMenu_PocketDrawCursor_8013FA28(s32 row) {
-    CursorSprt *t;
+    SPRT *t;
 
-    t = (CursorSprt *)D_800EC410_game.prim;
-    t->len = 4;
+    t = D_800EC410_game.prim;
+    setlen(t, 4);
     t->code = 0x65;
-    t->x = 0x4C;
-    t->y = row * 25 + 0x51 - (D_800EC410_game.frame / 4) % 3;
+    t->x0 = 0x4C;
+    t->y0 = row * 25 + 0x51 - (D_800EC410_game.frame / 4) % 3;
     t->clut = 0x7DEB;
-    t->u = 0xA0;
-    t->v = 0xA0;
+    t->u0 = 0xA0;
+    t->v0 = 0xA0;
     t->w = 0x20;
     t->h = 0x20;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 a = getaddr24(ot);
         setaddr24m(ot, (u32)t << 8);
         setaddr24m(t, a);
     }
 
     t++;
-    ((Tpage *)t)->len = 1;
-    ((Tpage *)t)->code = 0xE100023A;
+    setlen(t, 1);
+    ((DR_TPAGE *)t)->code[0] = 0xE100023A;
     {
-        Tag *ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 a = getaddr24(ot);
         setaddr24m(ot, (u32)t << 8);
         setaddr24m(t, a);

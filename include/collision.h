@@ -62,4 +62,7 @@ typedef struct CollisionNode {
     struct CollisionNode *prev; // 0x10 previous active node
 } CollisionNode;
 
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern s32 Collision_GetType_80072214(s32);
+
 #endif

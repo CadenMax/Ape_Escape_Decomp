@@ -17,6 +17,7 @@
 #include "game.h"
 #include "rccar.h"
 #include "libgpu.h"
+#include "sound.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -180,13 +181,9 @@ typedef void (*VehicleCamFn)(int);
 
 extern u32 D_800E5560_padLeftMag;
 extern u8 D_800E69C8_camRadarView;
-extern Pad D_800E53E0_pad;
 extern PadHeld D_800E5538_padHeld;
-extern Player D_800EC2A0_player;
 extern u8 D_800E69A8_camFollowCam;
 extern CameraActor *D_800B4E00_cameras;
-extern Game D_800EC410_game;
-extern CameraCtl D_800E6990_cameraCtl;
 extern MATRIX D_800E7980_viewMatrix;
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
@@ -221,7 +218,6 @@ extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 EventCam_IsPlaying_8004D124(void);
 extern s32 Boss_DenySlingshotAim_8005AB8C(void);
-extern void Sound_PlaySE_800878D0(s32);
 
 s32 RCCar_UseAimCamera_8004A998(void);
 void Slingshot_AimMarker_8004AF98(AimCamView *o);

@@ -1,28 +1,8 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
-    s16 x, y, w, h;
-} Rect;
-
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    s16 x2, y2;
-    u8 u2, v2;
-    u16 pad1;
-    s16 x3, y3;
-    u8 u3, v3;
-    u16 pad2;
-} FT4;
-
-typedef struct {
-    FT4 e[2];
+    POLY_FT4 e[2];
 } Row;
 
 typedef struct {
@@ -38,10 +18,10 @@ typedef struct {
     u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
 } Arg;
 
-extern void MoveImage_80108BD8(Rect *, s32, s32);
+extern void MoveImage_80108BD8(RECT *, s32, s32);
 
 void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
-    Rect r;
+    RECT r;
     s32 k = a->bufIndex;
 
     x *= 6;
@@ -54,14 +34,14 @@ void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
         r.h = 8;
         MoveImage_80108BD8(&r, o->vramX + (o->rows[o->count].e[k].u0 >> 1),
                       o->vramY + o->rows[o->count].e[k].v0);
-        ((FT4 *)&o->rows[o->count])[k].x0 = x;
-        ((FT4 *)&o->rows[o->count])[k].y0 = y;
-        ((FT4 *)&o->rows[o->count])[k].x1 = x + 6;
-        ((FT4 *)&o->rows[o->count])[k].y1 = y;
-        ((FT4 *)&o->rows[o->count])[k].x2 = x;
-        ((FT4 *)&o->rows[o->count])[k].y2 = y + 8;
-        ((FT4 *)&o->rows[o->count])[k].x3 = x + 6;
-        ((FT4 *)&o->rows[o->count])[k].y3 = y + 8;
+        ((POLY_FT4 *)&o->rows[o->count])[k].x0 = x;
+        ((POLY_FT4 *)&o->rows[o->count])[k].y0 = y;
+        ((POLY_FT4 *)&o->rows[o->count])[k].x1 = x + 6;
+        ((POLY_FT4 *)&o->rows[o->count])[k].y1 = y;
+        ((POLY_FT4 *)&o->rows[o->count])[k].x2 = x;
+        ((POLY_FT4 *)&o->rows[o->count])[k].y2 = y + 8;
+        ((POLY_FT4 *)&o->rows[o->count])[k].x3 = x + 6;
+        ((POLY_FT4 *)&o->rows[o->count])[k].y3 = y + 8;
         str++;
         x += 6;
 

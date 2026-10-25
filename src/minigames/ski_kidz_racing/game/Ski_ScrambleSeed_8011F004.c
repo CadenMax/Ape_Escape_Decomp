@@ -13,5 +13,5 @@ s16 Ski_ScrambleSeed_8011F004(s16 seed) {
     v &= 0xFFFF;
     t = v << 15;
     v = t | (v >> 1);
-    return (s16)v;
+    return v;
 }

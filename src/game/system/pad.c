@@ -16,7 +16,6 @@ typedef struct {
     u32 buttons;                        // raw active-low button bytes; 0 ends the demo
 } DemoInputRec;
 
-extern Pad D_800E53E0_pad;
 extern s32 D_800A8B38_demoPlaying;
 extern PadRecv D_800E5390_padBufs[2];
 extern DemoInputRec *D_800A8B30_demoInput;
@@ -250,13 +249,10 @@ end:
 // ---- Per-frame read and vibration ----------------------------------------
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-extern Pad D_800E53E0_pad;
 extern PadRecv D_800E5390_padBufs[2];
 extern PadRecv D_800E53B2_padBufPort2;
 extern s32 D_800E5554_padFlags;
 extern s32 D_800A8B38_demoPlaying;
-extern Game D_800EC410_game;
-extern Player D_800EC2A0_player;
 extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_800E5564_padLeftDir[];
 extern u8 D_800E5528_padMotor0;
@@ -268,7 +264,6 @@ void Pad_StopVibrate_8001422C(s32 motor);
 extern s32 PadGetState(s32);
 extern s32 PadInfoMode(s32, s32, s32);
 extern s32 Demo_NextInput_80013120(void);
-extern void Game_Transition_8005D130(s32, s32, s32);
 extern s32 VectorNormalSS(SVECTOR *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern int abs(int);

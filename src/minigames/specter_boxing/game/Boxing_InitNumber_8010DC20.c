@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
@@ -7,19 +8,10 @@ typedef struct {
 } Tex;
 
 typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    s16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    s16 w, h;
-} Sprt;
-
-typedef struct {
     s16 val;
     u8 d[4];
     u8 pad6[2];
-    Sprt spr[2][8];
+    SPRT spr[2][8];
 } Num;
 
 extern s16 D_80135C34_digitDivisors[4];

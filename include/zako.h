@@ -1,6 +1,13 @@
 #ifndef ZAKO_H
 #define ZAKO_H
 
+// An animation of Zako.animTable: its first and last frame (the .ZED animation block holds count of these
+// pairs; Zako_GetAnimTable_800520C8, Zako_UpdateAll_800511C4 wraps animFrame from end back to start).
+typedef struct AnimRange {
+    u16 start;              // 0x00 first frame of the animation
+    u16 end;                // 0x02 last frame of the animation
+} AnimRange;
+
 // A ZAKO (regular enemy) slot: D_800E6A20_zako[16], 0xE4 bytes each
 // (Game_ResetActors_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
 // Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in
@@ -47,7 +54,7 @@ typedef struct Zako {
     u8 hitFlash;            // 0x84 0x14 on a hit
     u8 kbFrames;                // 0x85 frames since the knockback started; never read
     s16 groundY;            // 0x86 ground height cache
-    u16 *animTable;         // 0x88 {start, end} frames per animation
+    AnimRange *animTable;   // 0x88 {start, end} frames per animation
     u16 pathLen;            // 0x8C patrol point count
     u8 pathIdx;             // 0x8E current patrol point
     u8 unk8F;                   // 0x8F per-type scratch byte: mostly a repeat counter (Type10/13/28 count to 3, Type11 to 5, Type57 2/5), also a hit cooldown (Type0B reload 0xA, Type39/56 0x1E, Type4A/6C 0x3C), an index (Type24 pylon point and Type50 side from zakoGen.live, Type1A segment number), and for Type06/6B a toggle
@@ -214,5 +221,19 @@ typedef struct ZakoCtl {
     u8 attachCount;         // 0x23 D_800E78C0_zakoAttachPoints records handed out (Zako_AllocAttachPoint_80057160, max 10)
     u8 pad24[0xC];
 } ZakoCtl;
+
+extern Zako D_800E6A20_zako[];
+extern ZakoGen D_800E7860_zakoGen;
+extern void Zako_DisableCollision_80051E54(Zako *);
+extern void Zako_TakeHit_80052600(Zako *);
+extern void Zako_PlayHitEffect_80052884(Zako *);
+extern void Zako_Defeat_80051F3C(Zako *);
+extern void Zako_PlayCycleSE_80054240(Zako *);
+extern void Obj_ApplyVelocity_80055510(Zako *);
+extern void Zako_InitOrbit_80055F3C(Zako *, s32);
+extern void Zako_TurnToPlayer_8005698C(Zako *);
+extern s32 Zako_IsSpikeInBoxXYZ_80057014(Zako *, s32);
+extern s32 Zako_UpdateLeap_800572EC(Zako *);
+extern s32 Obj_Countdown_800558AC(Zako *, s32);
 
 #endif
